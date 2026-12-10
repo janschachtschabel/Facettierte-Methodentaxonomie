@@ -71,6 +71,9 @@ export function WloOerCards({
   const [customNote, setCustomNote] = useState('');
 
   const autoSearchedRef = useRef<string>('');
+  const themaRef = useRef(thema);
+  /** Nummer der jüngsten Suche: eine ältere, später eintreffende Antwort überschreibt die Treffer nicht. */
+  const sucheNrRef = useRef(0);
 
   useEffect(() => {
     if (initialStepKey && scenarioRows.some((r) => r.key === initialStepKey)) {
@@ -84,6 +87,8 @@ export function WloOerCards({
 
   /** Methode der gewählten Phase: der Server stellt Treffer ihrer Materialart nach vorn (ohne gewählten Medientyp). */
   const methodeVon = (stepKey: string) => scenarioRows.find((r) => r.key === stepKey)?.methodId || undefined;
+  /** Methode mit Materialrolle; ohne Rolle sucht der Server ohne Vorrang, deshalb teilen sich solche Methoden eine Suche. */
+  const mitRolle = (methode: string) => (bundle?.wloMaterialrollen?.methoden && Object.hasOwn(bundle.wloMaterialrollen.methoden, methode) ? methode : '');
 
   const fetchWlo = async (q: string, lrt: string, maxItems = 6, methode?: string) => {
     const res = await fetch('/api/oer/wlo-search', {
@@ -119,18 +124,20 @@ export function WloOerCards({
   const runSearch = async (overrideQuery?: string, stepKey = targetStep) => {
     const q = (overrideQuery ?? query).trim() || thema.trim() || fach.trim();
     if (!q) return;
+    const nr = ++sucheNrRef.current;
     setBusy(true);
     setError(null);
     setHint(null);
     try {
       const { items, hinweis } = await fetchWlo(q, inhaltstyp, 6, methodeVon(stepKey));
+      if (nr !== sucheNrRef.current) return;
       setResults(items);
       if (hinweis) setHint(hinweis);
       else if (items.length === 0) setHint('Keine Treffer – versuche einen kürzeren Fachbegriff oder „Alle Medientypen“.');
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Netzwerkfehler bei WLO-Suche');
+      if (nr === sucheNrRef.current) setError(e instanceof Error ? e.message : 'Netzwerkfehler bei WLO-Suche');
     } finally {
-      setBusy(false);
+      if (nr === sucheNrRef.current) setBusy(false);
     }
   };
 
@@ -138,37 +145,56 @@ export function WloOerCards({
   // decides which kinds of material come first.
   useEffect(() => {
     const seed = (thema || fach).trim();
-    const key = `${seed}|${fach}|${fachbereich || ''}|${bildungsstufe}|${methodeVon(targetStep) || ''}`;
+    const methode = inhaltstyp ? '' : methodeVon(targetStep) || '';
+    const key = `${seed}|${fach}|${fachbereich || ''}|${bildungsstufe}|${methode}`;
     if (!seed || autoSearchedRef.current === key) return;
     autoSearchedRef.current = key;
-    void runSearch(query.trim() || seed, targetStep);
-  }, [thema, fach, fachbereich, bildungsstufe, targetStep]);
+    // Neues Thema: mit dem Thema suchen und das Suchfeld nachziehen; sonst gilt der eingegebene Suchbegriff.
+    const neuesThema = themaRef.current !== thema;
+    themaRef.current = thema;
+    if (neuesThema) setQuery(seed);
+    void runSearch(neuesThema ? seed : query.trim() || seed, targetStep);
+  }, [thema, fach, fachbereich, bildungsstufe, targetStep, methodeVon(targetStep)]);
 
   // Smart batch search: one search per method of an empty phase (its material kinds first), 1 suggestion per empty phase
   const runAutoSuggestAllPhases = async () => {
     const q = (query || thema || fach).trim();
     if (!q) return;
+    const next = { ...oerByStep };
+    const leer = scenarioRows.filter((row) => (next[row.key] || []).length === 0);
+    if (!leer.length) {
+      setError(null);
+      setHint('Alle Phasen haben bereits OER-Materialien zugeordnet.');
+      return;
+    }
     setBusyAutoAll(true);
     setError(null);
     setHint(null);
     try {
-      const next = { ...oerByStep };
-      const leer = scenarioRows.filter((row) => (next[row.key] || []).length === 0);
-      const jeMethode = new Map<string, OerResource[]>();
-      for (const methode of new Set(leer.map((row) => row.methodId))) {
-        jeMethode.set(methode, (await fetchWlo(q, '', 12, methode)).items);
-      }
+      // Eine Suche je Materialrolle, gleichzeitig; Methoden ohne Rolle teilen sich eine Suche ohne Vorrang.
+      const rollen = [...new Set(leer.map((row) => mitRolle(row.methodId)))];
+      const antworten = await Promise.allSettled(rollen.map((m) => fetchWlo(q, '', 12, m || undefined)));
+      const jeMethode = new Map<string, OerResource[]>(
+        rollen.map((m, i) => {
+          const a = antworten[i];
+          return [m, a.status === 'fulfilled' ? a.value.items : []];
+        })
+      );
       const alle = [...jeMethode.values()].flat();
       if (!alle.length) {
+        const fehler = antworten.find((a): a is PromiseRejectedResult => a.status === 'rejected');
+        if (fehler) throw fehler.reason;
         setHint('Keine WLO-Treffer für automatische Phasenzuordnung gefunden.');
         return;
       }
-      setResults(jeMethode.get(methodeVon(targetStep) || '') || jeMethode.values().next().value || []);
+      const zielListe = jeMethode.get(mitRolle(methodeVon(targetStep) || ''));
+      const einmal = alle.filter((x, i) => alle.findIndex((y) => getOerWwwUrl(y) === getOerWwwUrl(x)) === i);
+      setResults(zielListe?.length ? zielListe : einmal);
       const usedUrls = new Set(Object.values(next).flat().map((x) => getOerWwwUrl(x)));
       let assigned = 0;
 
       for (const row of leer) {
-        const items = jeMethode.get(row.methodId) || [];
+        const items = jeMethode.get(mitRolle(row.methodId)) || [];
         const match = items.find((it) => !usedUrls.has(getOerWwwUrl(it)));
         if (match) {
           usedUrls.add(getOerWwwUrl(match));
@@ -183,7 +209,7 @@ export function WloOerCards({
       setHint(
         assigned > 0
           ? `${assigned} WLO-OER-Vorschläge aus der Prod-Instanz den Phasen zugeordnet. Du kannst unten jeden Vorschlag anpassen, verschieben oder entfernen.`
-          : 'Alle Phasen haben bereits OER-Materialien zugeordnet.'
+          : 'Für die leeren Phasen fand sich kein weiterer, noch nicht genutzter WLO-Treffer.'
       );
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Automatische WLO-Zuordnung fehlgeschlagen.');

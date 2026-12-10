@@ -29,6 +29,10 @@ export class LruTtlCache<V> {
     this.map.set(key, { value, expiresAt: Date.now() + this.ttlMs });
   }
 
+  clear(): void {
+    this.map.clear();
+  }
+
   delete(key: string): void {
     this.map.delete(key);
   }

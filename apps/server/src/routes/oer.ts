@@ -103,7 +103,7 @@ export interface WloSearchResponse {
   fachfilter?: WloFachfilter;
   hinweis?: string;
   /** Nur bei Inhaltstyp-Vorrang: die Typen (Klartext) und wie viele Treffer davon in der Liste stehen. */
-  vorrang?: { inhaltstypen: string[]; treffer: number };
+  vorrang?: { inhaltstypen: string[]; treffer: number; ids: string[] };
   /** Was die Treffer sind (WLO_EINORDNUNG). */
   einordnung: string;
   anzahl: number;
@@ -244,7 +244,7 @@ export const WLO_INHALTSTYP_LABEL: Record<WloInhaltstyp, string> = {
   nachschlagewerk: 'Nachschlagewerk',
   tool: 'Tool'
 };
-const istInhaltstyp = (t: string): t is WloInhaltstyp => Object.hasOwn(WLO_INHALTSTYP_URI, t);
+export const istInhaltstyp = (t: string): t is WloInhaltstyp => Object.hasOwn(WLO_INHALTSTYP_URI, t);
 
 // Guard against edu-sharing Trap #2.8 ("Ein Rahmenwort ruiniert eine Anfrage"):
 const DE_STOPWORDS = new Set([
@@ -456,9 +456,17 @@ const wloCache = new LruTtlCache<{ items: OerItem[]; hinweis?: string; fachfilte
 
 /**
  * Gleiche Anfragen an edu-sharing laufen nur einmal: eine laufende oder kurz zurückliegende Anfrage mit denselben
- * Kriterien wird geteilt (mehrere Phasen eines Plans teilen sich die Suche ohne Inhaltstyp). Fehler werden nicht gemerkt.
+ * Kriterien wird geteilt (mehrere Phasen eines Plans teilen sich die Suche ohne Inhaltstyp). Die geteilte Anfrage hat
+ * ein eigenes Zeitlimit; jeder Aufrufer wartet nur so lange, wie sein eigenes Signal es erlaubt. Fehler werden nicht gemerkt.
  */
 const anfrageCache = new LruTtlCache<Promise<OerItem[]>>(300, 2 * 60 * 1000);
+const ANFRAGE_LIMIT_MS = 9000;
+
+/** Leert die Zwischenspeicher der WLO-Suche (für Tests). */
+export function leereWloCaches(): void {
+  anfrageCache.clear();
+  wloCache.clear();
+}
 
 function queryEduSharing(
   criteria: Array<{ property: string; values: string[] }>,
@@ -466,12 +474,32 @@ function queryEduSharing(
   signal: AbortSignal
 ): Promise<OerItem[]> {
   const key = JSON.stringify([criteria, maxItems]);
-  const vorhanden = anfrageCache.get(key);
-  if (vorhanden) return vorhanden;
-  const anfrage = fetchEduSharing(criteria, maxItems, signal);
-  anfrageCache.set(key, anfrage);
-  anfrage.catch(() => anfrageCache.delete(key));
-  return anfrage;
+  let anfrage = anfrageCache.get(key);
+  if (!anfrage) {
+    const neu = fetchEduSharing(criteria, maxItems, AbortSignal.timeout(ANFRAGE_LIMIT_MS));
+    anfrage = neu;
+    anfrageCache.set(key, neu);
+    neu.catch(() => {
+      if (anfrageCache.get(key) === neu) anfrageCache.delete(key);
+    });
+  }
+  return mitSignal(anfrage, signal);
+}
+
+/** Wartet auf das Promise, längstens bis das Signal abbricht (dann AbortError); das Promise selbst läuft weiter. */
+function mitSignal<T>(p: Promise<T>, signal: AbortSignal): Promise<T> {
+  if (signal.aborted) return Promise.reject(abbruchFehler());
+  return new Promise<T>((resolve, reject) => {
+    const ab = () => reject(abbruchFehler());
+    signal.addEventListener('abort', ab, { once: true });
+    p.then(resolve, reject).finally(() => signal.removeEventListener('abort', ab));
+  });
+}
+
+function abbruchFehler(): Error {
+  const e = new Error('Die Anfrage wurde abgebrochen.');
+  e.name = 'AbortError';
+  return e;
 }
 
 async function fetchEduSharing(
@@ -515,23 +543,31 @@ function vergleichsform(text: string): string {
 }
 
 /**
- * Ordnet WLO-Treffer nach (1) wie viele Suchwörter im Titel oder in den Schlagworten stehen, (2) ob der Treffer zum
+ * Ordnet WLO-Treffer nach (0) Treffern der strengen Anfrage vor solchen, die erst eine Lockerung (Fach, Stufe, gewählter
+ * Medientyp) brachte, sofern `streng` angegeben ist, (1) wie viele Suchwörter im Titel oder in den Schlagworten stehen, (2) ob der Treffer zum
  * Inhaltstyp-Vorrang gehört, (3) Treffer mit eigenem Link vor bloßen WLO-Ansichten, (4) der Reihenfolge von WLO.
  * Die Volltextsuche von WLO wertet Beschreibungen so hoch wie Titel; das holt Treffer zum Thema nach vorn.
  */
-export function sortiereWloTreffer(items: OerItem[], suchbegriff: string, vorrang: ReadonlySet<string> = new Set()): OerItem[] {
+export function sortiereWloTreffer(
+  items: OerItem[],
+  suchbegriff: string,
+  vorrang: ReadonlySet<string> = new Set(),
+  streng?: ReadonlySet<string>
+): OerItem[] {
   const woerter = [...new Set(vergleichsform(suchbegriff).split(' ').filter((w) => w.length >= 3))];
   const wertung = items.map((item, index) => {
     const ort = ` ${vergleichsform([item.titel, ...item.schlagworte].join(' '))} `;
     return {
       item,
       index,
-      thema: woerter.filter((w) => ort.includes(w)).length,
+      // Kurze Wörter nur am Wortanfang („eis“ nicht in „Kreis“), längere auch im Wortinneren (Komposita).
+      thema: woerter.filter((w) => ort.includes(w.length <= 4 ? ` ${w}` : w)).length,
+      streng: streng && !streng.has(item.id) ? 1 : 0,
       typ: vorrang.has(item.id) ? 0 : 1,
       link: item.wwwurl.startsWith(WLO_PROD_ORIGIN) ? 1 : 0
     };
   });
-  wertung.sort((a, b) => b.thema - a.thema || a.typ - b.typ || a.link - b.link || a.index - b.index);
+  wertung.sort((a, b) => a.streng - b.streng || b.thema - a.thema || a.typ - b.typ || a.link - b.link || a.index - b.index);
   return wertung.map((w) => w.item);
 }
 
@@ -545,6 +581,8 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
   const vorrangTypen = inhaltstyp
     ? []
     : [...new Set((params.inhaltstypen || []).map((t) => String(t).trim().toLowerCase()).filter(istInhaltstyp))];
+  // Für Anfrage und Zwischenspeicher zählt nur die Menge der Typen, nicht ihre Reihenfolge.
+  const vorrangUris = vorrangTypen.map((t) => WLO_INHALTSTYP_URI[t]).sort();
   const nurOffeneLizenz = Boolean(params.nurOffeneLizenz);
   const maxItems = Math.max(1, Math.min(16, Number(params.maxItems) || 8));
   const rawFetchLimit = Math.min(24, Math.max(16, maxItems * 2));
@@ -564,7 +602,7 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
 
   const cacheKey = crypto
     .createHash('sha256')
-    .update(JSON.stringify(['v5', cleanWord.toLowerCase(), fachUris, ctxUri, lrtUri, vorrangTypen, nurOffeneLizenz, maxItems]))
+    .update(JSON.stringify(['v5', cleanWord.toLowerCase(), fachUris, ctxUri, lrtUri, vorrangUris, nurOffeneLizenz, maxItems]))
     .digest('hex');
 
   const cached = wloCache.get(cacheKey);
@@ -621,12 +659,18 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
     let hinweis: string | undefined;
     // The subject filter only counts as applied while no query had to drop it.
     let fachGelockert = false;
+    let vorrangAusgefallen = false;
     // Inhaltstyp-Vorrang: eine zusätzliche Anfrage mit allen Typen der Materialrolle (ODER), parallel zur üblichen.
     // Fällt sie aus, bleibt es bei der üblichen Suche.
     const vorrangAnfrage: Promise<OerItem[]> = vorrangTypen.length
-      ? queryEduSharing(buildCriteria(cleanWord, true, true, true, vorrangTypen.map((t) => WLO_INHALTSTYP_URI[t])), rawFetchLimit, controller.signal).catch(() => [])
+      ? queryEduSharing(buildCriteria(cleanWord, true, true, true, vorrangUris), rawFetchLimit, controller.signal).catch(() => {
+          vorrangAusgefallen = true;
+          return [];
+        })
       : Promise.resolve([]);
     let items = await queryEduSharing(buildCriteria(cleanWord, true, true, true), rawFetchLimit, controller.signal);
+    // Treffer der strengen Anfrage (alle Filter) bleiben vor solchen, die erst eine Lockerung bringt.
+    const strengIds = new Set(items.map((x) => x.id));
 
     // Progressive relaxation if strict URI combination yields fewer than 4 hits
     if (items.length < minWanted && lrtUri) {
@@ -655,6 +699,7 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
     }
     const getypt = await vorrangAnfrage;
     const vorrangIds = new Set(getypt.map((x) => x.id));
+    for (const id of vorrangIds) strengIds.add(id);
     // Getypte Treffer zuerst zusammenführen, damit sie Doppelte gewinnen; dann nach Thema und Vorrang ordnen.
     const alle = getypt.length ? [...getypt, ...items] : items;
     const seenU = new Set<string>();
@@ -666,17 +711,22 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
       seenT.add(nt);
       return true;
     });
-    items = sortiereWloTreffer(eindeutig, cleanWord, vorrangIds).slice(0, maxItems);
+    items = sortiereWloTreffer(eindeutig, cleanWord, vorrangIds, strengIds).slice(0, maxItems);
+    const ids = items.filter((x) => vorrangIds.has(x.id)).map((x) => x.id);
     const vorrang = vorrangTypen.length
-      ? { inhaltstypen: vorrangTypen.map((t) => WLO_INHALTSTYP_LABEL[t]), treffer: items.filter((x) => vorrangIds.has(x.id)).length }
+      ? { inhaltstypen: vorrangTypen.map((t) => WLO_INHALTSTYP_LABEL[t]), treffer: ids.length, ids }
       : undefined;
     if (vorrang && vorrang.treffer > 0) {
       const satz = `Nach Materialart der Methode vorsortiert (${vorrang.inhaltstypen.join(', ')}).`;
       hinweis = hinweis ? `${satz} ${hinweis}` : satz;
+    } else if (vorrangAusgefallen) {
+      const satz = 'Vorsortierung nach Materialart derzeit nicht möglich.';
+      hinweis = hinweis ? `${satz} ${hinweis}` : satz;
     }
 
     const appliedFilter = fachGelockert ? undefined : fachfilter;
-    wloCache.set(cacheKey, { items, hinweis, fachfilter: appliedFilter, vorrang });
+    // Ein Ergebnis ohne die ausgefallene Vorrang-Anfrage wird nicht gemerkt.
+    if (!vorrangAusgefallen) wloCache.set(cacheKey, { items, hinweis, fachfilter: appliedFilter, vorrang });
     return {
       quelle: 'wlo',
       instanz: WLO_PROD_ORIGIN,
@@ -691,6 +741,7 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
     };
   } finally {
     clearTimeout(timer);
+    controller.abort();
     optionen.signal?.removeEventListener('abort', abbrechen);
   }
 }

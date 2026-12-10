@@ -8,7 +8,7 @@ import { buildApp } from '../src/app.js';
 import { loadConfig, type ServerConfig } from '../src/config.js';
 import type { CatalogStore } from '../src/catalog-store.js';
 import { createFmtMcpServer } from '../src/mcp/server.js';
-import { WLO_INHALTSTYPEN, WLO_INHALTSTYP_URI, normalizeWloNodes, searchWloOer, sortiereWloTreffer } from '../src/routes/oer.js';
+import { WLO_INHALTSTYPEN, WLO_INHALTSTYP_URI, leereWloCaches, normalizeWloNodes, searchWloOer, sortiereWloTreffer, type WloKachel } from '../src/routes/oer.js';
 import { wloTrefferFuerPlan } from '../src/wlo-plan.js';
 
 /**
@@ -53,6 +53,7 @@ function attrappe(offen: unknown[], getypt: unknown[] | 'fehler') {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  leereWloCaches();
 });
 
 describe('Inhaltstypen', () => {
@@ -101,9 +102,9 @@ describe('searchWloOer mit Inhaltstyp-Vorrang', () => {
     const r = await searchWloOer({ query: 'Vorrangthema eins', inhaltstypen: ['video', 'interaktiv'], maxItems: 8 });
     const mitTyp = aufrufe.filter((b) => lrtWerte(b).length);
     expect(mitTyp).toHaveLength(1);
-    expect(lrtWerte(mitTyp[0])).toEqual([WLO_INHALTSTYP_URI.video, WLO_INHALTSTYP_URI.interaktiv]);
+    expect([...lrtWerte(mitTyp[0])].sort()).toEqual([WLO_INHALTSTYP_URI.video, WLO_INHALTSTYP_URI.interaktiv].sort());
     expect(r.ergebnisse.map((i) => i.id)).toEqual(['t1', 'o2', 'o1', 'o3', 'o4']);
-    expect(r.vorrang).toEqual({ inhaltstypen: ['Video', 'Interaktives Medium'], treffer: 2 });
+    expect(r.vorrang).toEqual({ inhaltstypen: ['Video', 'Interaktives Medium'], treffer: 2, ids: ['t1', 'o2'] });
     expect(r.hinweis).toMatch(/Materialart/);
   });
 
@@ -111,7 +112,8 @@ describe('searchWloOer mit Inhaltstyp-Vorrang', () => {
     vi.stubGlobal('fetch', attrappe([knoten('x1', 'Ausfallthema'), knoten('x2', 'Ausfallthema 2'), knoten('x3', 'c'), knoten('x4', 'd')], 'fehler').fn);
     const r = await searchWloOer({ query: 'Ausfallthema', inhaltstypen: ['arbeitsblatt'] });
     expect(r.ergebnisse.map((i) => i.id)).toEqual(['x1', 'x2', 'x3', 'x4']);
-    expect(r.vorrang).toEqual({ inhaltstypen: ['Arbeitsblatt'], treffer: 0 });
+    expect(r.vorrang).toEqual({ inhaltstypen: ['Arbeitsblatt'], treffer: 0, ids: [] });
+    expect(r.hinweis).toMatch(/nicht möglich/);
   });
 
   it('unbekannte Typen werden übergangen; ohne bekannte Typen keine zweite Anfrage', async () => {
@@ -120,6 +122,30 @@ describe('searchWloOer mit Inhaltstyp-Vorrang', () => {
     const r = await searchWloOer({ query: 'Typlosthema', inhaltstypen: ['gibtsnicht', 'constructor'] });
     expect(aufrufe.every((b) => lrtWerte(b).length === 0)).toBe(true);
     expect(r).not.toHaveProperty('vorrang');
+  });
+
+  it('ein Ausfall der Anfrage mit Typen wird nicht gespeichert: die nächste gleiche Suche fragt neu', async () => {
+    const offen = [knoten('c1', 'Cachethema'), knoten('c2', 'Cachethema 2')];
+    vi.stubGlobal('fetch', attrappe(offen, 'fehler').fn);
+    const erst = await searchWloOer({ query: 'Cachethema', inhaltstypen: ['video'] });
+    expect(erst.vorrang?.treffer).toBe(0);
+    vi.stubGlobal('fetch', attrappe(offen, [knoten('c3', 'Cachethema Video')]).fn);
+    const dann = await searchWloOer({ query: 'Cachethema', inhaltstypen: ['video'] });
+    expect(dann.vorrang).toEqual({ inhaltstypen: ['Video'], treffer: 1, ids: ['c3'] });
+    expect(dann.ergebnisse[0].id).toBe('c3');
+  });
+
+  it('eine gespeicherte Antwort trägt den Vorrang weiter; maxItems kürzt nach dem Sortieren', async () => {
+    const offen = [knoten('m1', 'Anderes'), knoten('m2', 'Kürzthema'), knoten('m3', 'Kürzthema 3')];
+    const { fn, aufrufe } = attrappe(offen, [knoten('m4', 'Kürzthema Video')]);
+    vi.stubGlobal('fetch', fn);
+    const erst = await searchWloOer({ query: 'Kürzthema', inhaltstypen: ['video'], maxItems: 2 });
+    expect(erst.ergebnisse.map((i) => i.id)).toEqual(['m4', 'm2']);
+    const anzahl = aufrufe.length;
+    const dann = await searchWloOer({ query: 'Kürzthema', inhaltstypen: ['video'], maxItems: 2 });
+    expect(aufrufe.length).toBe(anzahl);
+    expect(dann.vorrang).toEqual(erst.vorrang);
+    expect(dann.ergebnisse.map((i) => i.id)).toEqual(['m4', 'm2']);
   });
 
   it('ein ausdrücklich gewählter Inhaltstyp bleibt ein Filter wie bisher', async () => {
@@ -157,6 +183,50 @@ describe('WLO je Phase: Materialrolle der Methode vor der Phasenregel', () => {
       { phase: 'Erarbeitung', inhaltstyp: 'video', inhaltstypen: ['video', 'interaktiv'], herkunft: 'methode' },
       { phase: 'Lernstand prüfen', inhaltstyp: 'quiz', inhaltstypen: ['quiz'], herkunft: 'phase' },
       { phase: 'Reflexion', inhaltstyp: null, inhaltstypen: [], herkunft: null }
+    ]);
+  });
+});
+
+describe('WLO je Phase: Vergabe der Treffer', () => {
+  const kachel = (id: string) => ({ id, wwwurl: `https://example.org/${id}`, titel: id }) as unknown as WloKachel;
+
+  it('jede Phase bekommt zuerst Treffer ihrer eigenen Materialart, auch wenn eine frühere Phase sie auch hätte nehmen können', async () => {
+    // Beide Phasen sehen dieselbe offene Liste; nur für die zweite sind v1 und v2 Vorrangtreffer.
+    const suche = vi.fn(async (p: { inhaltstypen?: string[] }) =>
+      p.inhaltstypen?.includes('video')
+        ? { ergebnisse: ['v1', 'v2', 'a1', 'a2'].map(kachel), vorrang: { ids: ['v1', 'v2'] } }
+        : { ergebnisse: ['v1', 'v2', 'a1', 'a2'].map(kachel), vorrang: { ids: [] } }
+    );
+    const r = await wloTrefferFuerPlan(
+      [
+        { key: 's0', phaseLabel: 'Reflexion' },
+        { key: 's1', phaseLabel: 'Erarbeitung', inhaltstypen: ['video'] }
+      ],
+      { thema: 'Vergabethema' },
+      { proPhase: 2 },
+      { suche }
+    );
+    expect(r.jePhase.map((ph) => ph.treffer.map((k) => k.id))).toEqual([['a1', 'a2'], ['v1', 'v2']]);
+  });
+
+  it('unbekannte Typen einer Methode fallen weg; bleibt keiner, gilt die Phasenregel', async () => {
+    const anfragen: Array<{ inhaltstypen?: string[] }> = [];
+    const suche = vi.fn(async (p: { inhaltstypen?: string[] }) => {
+      anfragen.push(p);
+      return { ergebnisse: [] };
+    });
+    const r = await wloTrefferFuerPlan(
+      [
+        { key: 's0', phaseLabel: 'Erarbeitung', inhaltstypen: ['gibtsnicht', 'video'] },
+        { key: 's1', phaseLabel: 'Lernstand prüfen', inhaltstypen: ['constructor'] }
+      ],
+      { thema: 'Typthema' },
+      { proPhase: 1 },
+      { suche }
+    );
+    expect(r.suchangaben.phasen.map((ph) => [ph.inhaltstypen, ph.herkunft])).toEqual([
+      [['video'], 'methode'],
+      [['quiz'], 'phase']
     ]);
   });
 });

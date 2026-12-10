@@ -2,6 +2,7 @@ import {
   WLO_BILDUNGSSTUFEN,
   WLO_EINORDNUNG,
   alsKachel,
+  istInhaltstyp,
   sanitizeWloSearchWord,
   searchWloOer,
   type WloInhaltstyp,
@@ -99,7 +100,8 @@ export interface WloPlanErgebnis {
   fehler?: string;
 }
 
-type Suche = (p: WloSearchParams, o: WloSuchOptionen) => Promise<{ ergebnisse: WloKachel[] }>;
+type Suchantwort = { ergebnisse: WloKachel[]; vorrang?: { ids: string[] } };
+type Suche = (p: WloSearchParams, o: WloSuchOptionen) => Promise<Suchantwort>;
 
 export interface WloAbhaengigkeiten {
   suche?: Suche;
@@ -170,7 +172,9 @@ export async function wloTrefferFuerPlan(
   const bildungsstufe = rahmen.bildungsstufe && (WLO_BILDUNGSSTUFEN as readonly string[]).includes(rahmen.bildungsstufe) ? rahmen.bildungsstufe : undefined;
   const fachbereich = rahmen.fachbereich && rahmen.fachbereich !== 'uebergreifend' ? rahmen.fachbereich : undefined;
   const vorrang = phasen.map((p): { inhaltstypen: string[]; herkunft: WloVorrangHerkunft } => {
-    if (p.inhaltstypen?.length) return { inhaltstypen: [...p.inhaltstypen], herkunft: 'methode' };
+    // Nur Typen, die die Suche kennt; bleibt keiner übrig, gilt der Rückfall über die Phase.
+    const bekannt = [...new Set((p.inhaltstypen ?? []).filter(istInhaltstyp))];
+    if (bekannt.length) return { inhaltstypen: bekannt, herkunft: 'methode' };
     const t = inhaltstypFuerPhase(p.phaseLabel);
     return t ? { inhaltstypen: [t], herkunft: 'phase' } : { inhaltstypen: [], herkunft: null };
   });
@@ -194,7 +198,7 @@ export async function wloTrefferFuerPlan(
   const maxItems = Math.min(16, Math.max(n * 2, n * phasen.length));
   const gesamt = new AbortController();
   const gesamtTimer = setTimeout(() => gesamt.abort(), abh.gesamtMs ?? WLO_GESAMT_MS);
-  let ergebnisse: Array<PromiseSettledResult<{ ergebnisse: WloKachel[] }>>;
+  let ergebnisse: Array<PromiseSettledResult<Suchantwort>>;
   try {
     ergebnisse = await begrenztParallel(
       schluessel.map((typ) => () =>
@@ -215,18 +219,38 @@ export async function wloTrefferFuerPlan(
   }
   const jeSchluessel = new Map(schluessel.map((s, i) => [s, ergebnisse[i]]));
 
+  // Vergabe in drei Durchgängen: erst bekommt jede Phase Treffer ihrer eigenen Materialart, dann füllen noch nicht
+  // vergebene Treffer auf, zuletzt lieber ein Treffer doppelt als eine leere Phase. Die Reihenfolge der Suche bleibt.
+  const kennung = (k: WloKachel) => k.wwwurl || k.id;
   const vergeben = new Set<string>();
+  const listen = phasen.map((_, i) => {
+    const r = jeSchluessel.get(typen[i])!;
+    return r.status === 'fulfilled' ? r.value : null;
+  });
+  const auswahl: WloKachel[][] = phasen.map(() => []);
+  const nimm = (i: number, passt: (k: WloKachel) => boolean) => {
+    const liste = listen[i]?.ergebnisse;
+    if (!liste) return;
+    for (const k of liste) {
+      if (auswahl[i].length >= n) break;
+      if (auswahl[i].includes(k) || !passt(k)) continue;
+      auswahl[i].push(k);
+      vergeben.add(kennung(k));
+    }
+  };
+  phasen.forEach((_, i) => {
+    const eigene = new Set(listen[i]?.vorrang?.ids ?? []);
+    nimm(i, (k) => eigene.has(k.id) && !vergeben.has(kennung(k)));
+  });
+  phasen.forEach((_, i) => nimm(i, (k) => !vergeben.has(kennung(k))));
+  phasen.forEach((_, i) => nimm(i, () => true));
+
   const jePhase: WloPhasenTreffer[] = phasen.map((p, i) => {
     const r = jeSchluessel.get(typen[i])!;
     const basis = { key: p.key, phase: p.phaseLabel, ...angaben(i) };
     if (r.status === 'rejected') return { ...basis, treffer: [], fehler: fehlerText(r.reason) };
     const liste = r.value.ergebnisse;
-    const kennung = (k: WloKachel) => k.wwwurl || k.id;
-    // Zuerst noch nicht vergebene Treffer; reicht das nicht, lieber ein Treffer doppelt als eine leere Phase.
-    const neu = liste.filter((k) => !vergeben.has(kennung(k))).slice(0, n);
-    const auffuellen = liste.filter((k) => !neu.includes(k)).slice(0, n - neu.length);
-    const treffer = [...neu, ...auffuellen].map(alsKachel);
-    for (const k of treffer) vergeben.add(kennung(k));
+    const treffer = [...auswahl[i]].sort((a, b) => liste.indexOf(a) - liste.indexOf(b)).map(alsKachel);
     return { ...basis, treffer };
   });
 

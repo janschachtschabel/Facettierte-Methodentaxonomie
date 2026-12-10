@@ -48,9 +48,8 @@ describe('wloInhaltstypenFuerMethode', () => {
   });
 
   it('folgt Weiterleitungen früherer Kennungen', () => {
-    const [alt, neu] = Object.entries(D.weiterleitungen || {}).find(([, ziel]) => rollen.methoden[ziel]) || [];
-    if (!alt || !neu) return;
-    expect(wloInhaltstypenFuerMethode(D, alt)).toEqual(rollen.methoden[neu]);
+    const daten = { weiterleitungen: { 'alte-kennung': 'erklaervideo' }, wloMaterialrollen: rollen };
+    expect(wloInhaltstypenFuerMethode(daten, 'alte-kennung')).toEqual(['video', 'interaktiv']);
   });
 
   it('gibt für Methoden ohne Rolle, unbekannte Kennungen und fehlende Daten eine leere Liste', () => {
