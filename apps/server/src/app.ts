@@ -14,6 +14,7 @@ import { registerApiV3Routes } from './routes/api-v3.js';
 import { registerLinkedDataRoutes } from './routes/linked-data.js';
 import { registerAssistantRoutes } from './routes/assistant.js';
 import { oehDisciplinesForFachbereich } from '@fmt/core';
+import { wloInhaltstypenFuerMethode } from '@fmt/core';
 import { registerOerRoutes, setWloAreaLookup, setWloSubjectLookup } from './routes/oer.js';
 import { registerMcpHttpRoutes } from './mcp/http.js';
 import { registerContactRoutes } from './routes/contact.js';
@@ -111,7 +112,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   registerAssistantRoutes(app, store, config);
   setWloSubjectLookup((name) => store.subjects.schulfachUri(name));
   setWloAreaLookup((fachbereich) => oehDisciplinesForFachbereich(store.bundle.faecher, fachbereich).map((f) => f.uri));
-  registerOerRoutes(app, config);
+  registerOerRoutes(app, config, (kennung) => wloInhaltstypenFuerMethode(store.data, kennung));
   registerContactRoutes(app);
   registerMcpHttpRoutes(app, store, config);
   registriereAliasse(app);

@@ -823,7 +823,8 @@ export function buildAllArtefacts(rootDir: string) {
     beispiele: D.beispiele,
     oeh,
     faecher: D.faecher,
-    weiterleitungen: D.weiterleitungen
+    weiterleitungen: D.weiterleitungen,
+    wloMaterialrollen: D.wloMaterialrollen
   });
   const versionHash = crypto.createHash('sha256').update(hashPayload).digest('hex');
 
@@ -850,7 +851,8 @@ export function buildAllArtefacts(rootDir: string) {
     oeh,
     rules: FMT_RULES,
     faecher: D.faecher,
-    weiterleitungen: D.weiterleitungen
+    weiterleitungen: D.weiterleitungen,
+    wloMaterialrollen: D.wloMaterialrollen
   };
   write('catalog.bundle.json', json(bundle));
   // Engine-Daten der FMT-3-Schicht für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.

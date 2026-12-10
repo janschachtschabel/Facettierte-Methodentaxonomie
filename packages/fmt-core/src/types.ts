@@ -605,6 +605,24 @@ export interface FmtData {
   faecher?: OehSubjectCrosswalk;
   /** Former method ids that now point to another method (merged duplicates, renamed ids). */
   weiterleitungen?: Record<string, string>;
+  /** Learning material a method needs, as WLO content types (data/crosswalk/wlo-materialrollen.json, optional). */
+  wloMaterialrollen?: WloMaterialrollen;
+}
+
+/**
+ * Material roles of the methods in WirLernenOnline content types (OEH vocabulary new_lrt_aggregated). The WLO search
+ * ranks hits of these types first but never drops other hits. Order is weight; at most four types per method.
+ */
+export interface WloMaterialrollen {
+  titel: string;
+  beschreibung: string;
+  status: string;
+  stand: string;
+  vokabular: string;
+  /** Content type key → URI and German label in the OEH vocabulary. */
+  inhaltstypen: Record<string, { uri: string; label: string }>;
+  /** Method id → content type keys, most important first. */
+  methoden: Record<string, string[]>;
 }
 
 export interface RuleMeta {
@@ -932,4 +950,5 @@ export interface CatalogBundle {
   rules: RuleMeta[];
   faecher?: OehSubjectCrosswalk;
   weiterleitungen?: Record<string, string>;
+  wloMaterialrollen?: WloMaterialrollen;
 }

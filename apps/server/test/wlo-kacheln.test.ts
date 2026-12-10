@@ -146,13 +146,13 @@ describe('WLO je Phase: Ablaufsteuerung (ohne Netz)', () => {
     let gleichzeitig = 0;
     let hoechstens = 0;
     const anfragen: string[] = [];
-    const suche = vi.fn(async (p: { inhaltstyp?: string }) => {
-      anfragen.push(p.inhaltstyp || 'ohne');
+    const suche = vi.fn(async (p: { inhaltstypen?: string[] }) => {
+      anfragen.push((p.inhaltstypen || []).join('+') || 'ohne');
       gleichzeitig++;
       hoechstens = Math.max(hoechstens, gleichzeitig);
       await new Promise((r) => setTimeout(r, 20));
       gleichzeitig--;
-      return { ergebnisse: Array.from({ length: 12 }, (_, i) => kachel(`${p.inhaltstyp}-${i}`)) };
+      return { ergebnisse: Array.from({ length: 12 }, (_, i) => kachel(`${(p.inhaltstypen || []).join('+')}-${i}`)) };
     });
     const viele = Array.from({ length: 8 }, (_, i) => ({ key: `s${i}`, phaseLabel: ['Einstieg', 'Erarbeitung', 'Üben', 'Lernstand prüfen', 'Reflexion'][i % 5] }));
     const r = await wloTrefferFuerPlan(viele, { thema: 'Bruchrechnung' }, { proPhase: 2 }, { suche });
@@ -260,7 +260,8 @@ describe('WLO-Inhalte über REST und MCP', () => {
     // Suchwort ist das Thema, nie der Methodenname; gleiche Anfragen nur einmal.
     const woerter = aufrufe.map((a) => (JSON.parse(a.body).criteria as Kriterium[]).find((c) => c.property === 'ngsearchword')!.values[0]);
     for (const w of woerter) expect(w).toMatch(/Bruchrechnung/);
-    const schluessel = aufrufe.map((a) => lrtVon(a.body));
+    // Jede Anfrage an edu-sharing (je Inhaltstyp-Vorrang und die gemeinsame ohne Typ) läuft nur einmal.
+    const schluessel = aufrufe.map((a) => JSON.stringify(JSON.parse(a.body).criteria));
     expect(new Set(schluessel).size).toBe(schluessel.length);
   });
 

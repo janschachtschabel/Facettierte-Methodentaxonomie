@@ -1,6 +1,7 @@
 import { textsignale } from './textsignale.js';
 import {
   ENTWURF_LEITPLANKEN,
+  wloInhaltstypenFuerMethode,
   FMT_GUARDRAILS,
   suchkern,
   adaptScenario,
@@ -1200,10 +1201,10 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   const briefing = buildElaborateBriefing(store, elabPayload);
   const dauerMs = Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100;
 
-  // WLO-Inhalte je Phase (Parameter wlo): Thema, Fach und Stufe des Plans, Inhaltstyp nach der Funktion der Phase.
+  // WLO-Inhalte je Phase (Parameter wlo): Thema, Fach und Stufe des Plans; die Materialrolle der Methode ordnet vor.
   const wloErgebnis = wloOption.optionen
     ? await wloTrefferFuerPlan(
-      briefing.fallbackTable,
+      briefing.fallbackTable.map((row) => ({ ...row, inhaltstypen: wloInhaltstypenFuerMethode(store.data, row.methodId) })),
       { thema, fach, fachbereich: planFachbereich, bildungsstufe: args.bildungsstufe || (matched.kriterien.bildungsstufe as string | undefined) },
       wloOption.optionen
     )

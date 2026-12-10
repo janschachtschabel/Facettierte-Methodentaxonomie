@@ -586,7 +586,8 @@ function planEndpunkte(meta: ReturnType<typeof useCatalog>['meta']): Array<[stri
       <>
         Live-OER-Suche auf WirLernenOnline Prod (<code>redaktion.openeduhub.net</code>); Treffer im Kachel-Format und mit den
         bisherigen Feldern. Filter: <code>fach</code>, sonst <code>fachbereich</code> (alle OEH-Fächer des Bereichs), dazu{' '}
-        <code>bildungsstufe</code> und <code>inhaltstyp</code>
+        <code>bildungsstufe</code> und <code>inhaltstyp</code>. Mit <code>methode</code> (Kennung) stehen Treffer der Materialart, die
+        die Methode braucht, vorn; andere bleiben in der Liste (Antwortfeld <code>vorrang</code>)
       </>
     ],
     ['GET /api/oer/vorschau', 'Vorschaubild eines WLO-Treffers über den Server (für die Kacheln der Web-App)'],
@@ -746,7 +747,8 @@ export function ApiMcpPage() {
           <code>POST /api/plan</code> und <code>plan_scenario</code> nehmen dafür den freiwilligen Parameter <code>wlo</code>{' '}
           an (Voreinstellung aus): <code>true</code> oder <code>{'{ "proPhase": n }'}</code> (Voreinstellung 3, höchstens 6).
           Dann trägt jede Zeile von <code>methodenDetails</code> das Feld <code>wloTreffer</code>, gesucht mit Thema, Fach und
-          Bildungsstufe des Plans und einem Inhaltstyp nach der Funktion der Phase; der Block <code>wlo</code> nennt die{' '}
+          Bildungsstufe des Plans. Treffer der Materialart, die die Methode braucht (ohne Angabe an der Methode: nach der
+          Funktion der Phase), stehen vorn, ohne andere auszuschließen; der Block <code>wlo</code> nennt die{' '}
           <code>suchangaben</code>. Ist WLO nicht erreichbar oder zu langsam, kommt der Plan trotzdem, mit{' '}
           <code>wlo.fehler</code> statt Treffern. Die Binnendifferenzierung bleibt davon unberührt und eigenständig nutzbar (
           <code>differentiate_plan</code> mit <code>art</code> <code>anpassen</code>, <code>matrix</code> oder{' '}

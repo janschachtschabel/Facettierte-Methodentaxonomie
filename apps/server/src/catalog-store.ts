@@ -300,7 +300,8 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     bausteine: bundle.bausteine,
     beispiele: bundle.beispiele,
     faecher: bundle.faecher,
-    weiterleitungen: bundle.weiterleitungen
+    weiterleitungen: bundle.weiterleitungen,
+    wloMaterialrollen: bundle.wloMaterialrollen
   };
 
   const subjects = createSubjectDetector(data.faecher);

@@ -73,7 +73,7 @@ const wloTreffer: Schema = {
 };
 
 const wloParameter: Schema = {
-  description: `Freiwillig, Voreinstellung aus. true oder { proPhase: n } (Voreinstellung ${WLO_PRO_PHASE.voreinstellung}, höchstens ${WLO_PRO_PHASE.max}): jede Zeile von methodenDetails bekommt wloTreffer mit bis zu n Treffern im Kachel-Format, gesucht mit Thema, Fach und Bildungsstufe des Plans und einem Inhaltstyp nach der Funktion der Phase.`,
+  description: `Freiwillig, Voreinstellung aus. true oder { proPhase: n } (Voreinstellung ${WLO_PRO_PHASE.voreinstellung}, höchstens ${WLO_PRO_PHASE.max}): jede Zeile von methodenDetails bekommt wloTreffer mit bis zu n Treffern im Kachel-Format, gesucht mit Thema, Fach und Bildungsstufe des Plans; Treffer der Materialart, die die Methode braucht, stehen vorn (kein Filter).`,
   oneOf: [
     { type: 'boolean' },
     { type: 'object', additionalProperties: false, properties: { proPhase: { type: 'integer', minimum: 1, maximum: WLO_PRO_PHASE.max } } }
@@ -98,7 +98,15 @@ const wloPlanBlock: Schema = {
         proPhase: { type: 'integer' },
         phasen: {
           type: 'array',
-          items: { type: 'object', properties: { phase: { type: 'string' }, inhaltstyp: { type: ['string', 'null'], enum: [...WLO_INHALTSTYPEN, null] } } }
+          items: {
+            type: 'object',
+            properties: {
+              phase: { type: 'string' },
+              inhaltstyp: { type: ['string', 'null'], enum: [...WLO_INHALTSTYPEN, null], description: 'Wichtigster Inhaltstyp des Vorrangs' },
+              inhaltstypen: { type: 'array', items: { type: 'string', enum: [...WLO_INHALTSTYPEN] }, description: 'Inhaltstypen, deren Treffer vorn stehen (kein Filter)' },
+              herkunft: { type: ['string', 'null'], enum: ['methode', 'phase', null], description: 'Materialrolle der Methode oder Bezeichnung der Phase' }
+            }
+          }
         }
       }
     },
@@ -240,7 +248,8 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
                 fach: { type: 'string', description: 'Fachname, z. B. Mathematik' },
                 fachbereich: { type: 'string', description: 'FMT-Fachbereich; ohne erkanntes Fach filtert die Suche nach allen OEH-Fächern des Bereichs' },
                 bildungsstufe: { type: 'string', enum: [...WLO_BILDUNGSSTUFEN] },
-                inhaltstyp: { type: 'string', enum: [...WLO_INHALTSTYPEN] },
+                inhaltstyp: { type: 'string', enum: [...WLO_INHALTSTYPEN], description: 'Filtert auf einen Inhaltstyp (wird bei zu wenig Treffern gelockert)' },
+                methode: { type: 'string', description: 'Kennung der Methode; Treffer der Materialart, die sie braucht, stehen vorn, andere bleiben (ohne inhaltstyp)' },
                 nurOffeneLizenz: { type: 'boolean' },
                 maxItems: { type: 'integer', minimum: 1, maximum: 16 }
               },
@@ -259,7 +268,12 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
                   gecacht: { type: 'boolean' },
                   suchbegriff: { type: 'string' },
                   fachfilter: { type: 'object' },
-                  hinweis: { type: 'string', description: 'Welche Filter die Suche für mehr Treffer gelockert hat' },
+                  hinweis: { type: 'string', description: 'Welche Filter die Suche für mehr Treffer gelockert hat und ob sie nach Materialart vorsortiert hat' },
+                  vorrang: {
+                    type: 'object',
+                    description: 'Nur mit methode: Inhaltstypen der Materialrolle und wie viele Treffer davon in der Liste stehen',
+                    properties: { inhaltstypen: { type: 'array', items: { type: 'string' } }, treffer: { type: 'integer' } }
+                  },
                   einordnung: { type: 'string', const: WLO_EINORDNUNG },
                   anzahl: { type: 'integer' },
                   ergebnisse: { type: 'array', items: ref('WloTreffer') }

@@ -29,7 +29,7 @@ interface Props {
 }
 
 const WLO_CONTENT_TYPES = [
-  { id: '', label: 'Alle Medientypen' },
+  { id: '', label: 'Alle Medientypen (Materialart der Methode zuerst)' },
   { id: 'arbeitsblatt', label: 'Arbeitsblatt' },
   { id: 'uebung', label: 'Übungsmaterial' },
   { id: 'interaktiv', label: 'Interaktives Medium' },
@@ -39,15 +39,6 @@ const WLO_CONTENT_TYPES = [
   { id: 'rollenspiel', label: 'Rollenspiel' },
   { id: 'fallstudie', label: 'Fallstudie' }
 ];
-
-function preferredContentTypeForRow(row: ScenarioPhaseRow): string {
-  const fns = row.block?.lernfunktion || [];
-  if (row.block?.piktogramm === 'experiment') return 'experiment';
-  if (fns.includes('diagnose') || row.methodId === 'abrufquiz') return 'quiz';
-  if (fns.includes('erwerb')) return 'video';
-  if (fns.includes('konsolidierung')) return 'uebung';
-  return 'arbeitsblatt';
-}
 
 export function WloOerCards({
   scenarioRows,
@@ -80,6 +71,9 @@ export function WloOerCards({
   const [customNote, setCustomNote] = useState('');
 
   const autoSearchedRef = useRef<string>('');
+  const themaRef = useRef(thema);
+  /** Nummer der jüngsten Suche: eine ältere, später eintreffende Antwort überschreibt die Treffer nicht. */
+  const sucheNrRef = useRef(0);
 
   useEffect(() => {
     if (initialStepKey && scenarioRows.some((r) => r.key === initialStepKey)) {
@@ -91,7 +85,12 @@ export function WloOerCards({
     if (!query && thema) setQuery(thema);
   }, [thema, query]);
 
-  const fetchWlo = async (q: string, lrt: string, maxItems = 6) => {
+  /** Methode der gewählten Phase: der Server stellt Treffer ihrer Materialart nach vorn (ohne gewählten Medientyp). */
+  const methodeVon = (stepKey: string) => scenarioRows.find((r) => r.key === stepKey)?.methodId || undefined;
+  /** Methode mit Materialrolle; ohne Rolle sucht der Server ohne Vorrang, deshalb teilen sich solche Methoden eine Suche. */
+  const mitRolle = (methode: string) => (bundle?.wloMaterialrollen?.methoden && Object.hasOwn(bundle.wloMaterialrollen.methoden, methode) ? methode : '');
+
+  const fetchWlo = async (q: string, lrt: string, maxItems = 6, methode?: string) => {
     const res = await fetch('/api/oer/wlo-search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -101,6 +100,7 @@ export function WloOerCards({
         fachbereich: fachbereich || undefined,
         bildungsstufe,
         inhaltstyp: lrt || undefined,
+        methode: lrt ? undefined : methode,
         nurOffeneLizenz,
         maxItems
       })
@@ -121,59 +121,81 @@ export function WloOerCards({
     };
   };
 
-  const runSearch = async (overrideQuery?: string) => {
+  const runSearch = async (overrideQuery?: string, stepKey = targetStep) => {
     const q = (overrideQuery ?? query).trim() || thema.trim() || fach.trim();
     if (!q) return;
+    const nr = ++sucheNrRef.current;
     setBusy(true);
     setError(null);
     setHint(null);
     try {
-      const { items, hinweis } = await fetchWlo(q, inhaltstyp, 6);
+      const { items, hinweis } = await fetchWlo(q, inhaltstyp, 6, methodeVon(stepKey));
+      if (nr !== sucheNrRef.current) return;
       setResults(items);
       if (hinweis) setHint(hinweis);
       else if (items.length === 0) setHint('Keine Treffer – versuche einen kürzeren Fachbegriff oder „Alle Medientypen“.');
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Netzwerkfehler bei WLO-Suche');
+      if (nr === sucheNrRef.current) setError(e instanceof Error ? e.message : 'Netzwerkfehler bei WLO-Suche');
     } finally {
-      setBusy(false);
+      if (nr === sucheNrRef.current) setBusy(false);
     }
   };
 
-  // Auto-run an initial WLO Prod search once when entering Step 3 with a topic so tiles are immediately visible!
+  // Auto-run a WLO Prod search when entering the step with a topic, and again for another target phase: its method
+  // decides which kinds of material come first.
   useEffect(() => {
     const seed = (thema || fach).trim();
-    if (!seed || autoSearchedRef.current === `${seed}|${fach}|${fachbereich || ''}|${bildungsstufe}`) return;
-    autoSearchedRef.current = `${seed}|${fach}|${fachbereich || ''}|${bildungsstufe}`;
-    void runSearch(seed);
-  }, [thema, fach, fachbereich, bildungsstufe]);
+    const methode = inhaltstyp ? '' : methodeVon(targetStep) || '';
+    const key = `${seed}|${fach}|${fachbereich || ''}|${bildungsstufe}|${methode}`;
+    if (!seed || autoSearchedRef.current === key) return;
+    autoSearchedRef.current = key;
+    // Neues Thema: mit dem Thema suchen und das Suchfeld nachziehen; sonst gilt der eingegebene Suchbegriff.
+    const neuesThema = themaRef.current !== thema;
+    themaRef.current = thema;
+    if (neuesThema) setQuery(seed);
+    void runSearch(neuesThema ? seed : query.trim() || seed, targetStep);
+  }, [thema, fach, fachbereich, bildungsstufe, targetStep, methodeVon(targetStep)]);
 
-  // Smart batch search: fetches topic OERs across phase-appropriate content types and assigns 1 suggestion per empty phase
+  // Smart batch search: one search per method of an empty phase (its material kinds first), 1 suggestion per empty phase
   const runAutoSuggestAllPhases = async () => {
     const q = (query || thema || fach).trim();
     if (!q) return;
+    const next = { ...oerByStep };
+    const leer = scenarioRows.filter((row) => (next[row.key] || []).length === 0);
+    if (!leer.length) {
+      setError(null);
+      setHint('Alle Phasen haben bereits OER-Materialien zugeordnet.');
+      return;
+    }
     setBusyAutoAll(true);
     setError(null);
     setHint(null);
     try {
-      const { items } = await fetchWlo(q, '', 12);
-      setResults(items);
-      if (!items.length) {
+      // Eine Suche je Materialrolle, gleichzeitig; Methoden ohne Rolle teilen sich eine Suche ohne Vorrang.
+      const rollen = [...new Set(leer.map((row) => mitRolle(row.methodId)))];
+      const antworten = await Promise.allSettled(rollen.map((m) => fetchWlo(q, '', 12, m || undefined)));
+      const jeMethode = new Map<string, OerResource[]>(
+        rollen.map((m, i) => {
+          const a = antworten[i];
+          return [m, a.status === 'fulfilled' ? a.value.items : []];
+        })
+      );
+      const alle = [...jeMethode.values()].flat();
+      if (!alle.length) {
+        const fehler = antworten.find((a): a is PromiseRejectedResult => a.status === 'rejected');
+        if (fehler) throw fehler.reason;
         setHint('Keine WLO-Treffer für automatische Phasenzuordnung gefunden.');
         return;
       }
-      const next = { ...oerByStep };
+      const zielListe = jeMethode.get(mitRolle(methodeVon(targetStep) || ''));
+      const einmal = alle.filter((x, i) => alle.findIndex((y) => getOerWwwUrl(y) === getOerWwwUrl(x)) === i);
+      setResults(zielListe?.length ? zielListe : einmal);
       const usedUrls = new Set(Object.values(next).flat().map((x) => getOerWwwUrl(x)));
       let assigned = 0;
 
-      for (const row of scenarioRows) {
-        if ((next[row.key] || []).length > 0) continue;
-        const wantedType = preferredContentTypeForRow(row);
-        const match =
-          items.find(
-            (it) =>
-              !usedUrls.has(getOerWwwUrl(it)) &&
-              (it.resourceType || '').toLowerCase().includes(wantedType.slice(0, 5))
-          ) || items.find((it) => !usedUrls.has(getOerWwwUrl(it)));
+      for (const row of leer) {
+        const items = jeMethode.get(mitRolle(row.methodId)) || [];
+        const match = items.find((it) => !usedUrls.has(getOerWwwUrl(it)));
         if (match) {
           usedUrls.add(getOerWwwUrl(match));
           next[row.key] = [
@@ -187,7 +209,7 @@ export function WloOerCards({
       setHint(
         assigned > 0
           ? `${assigned} WLO-OER-Vorschläge aus der Prod-Instanz den Phasen zugeordnet. Du kannst unten jeden Vorschlag anpassen, verschieben oder entfernen.`
-          : 'Alle Phasen haben bereits OER-Materialien zugeordnet.'
+          : 'Für die leeren Phasen fand sich kein weiterer, noch nicht genutzter WLO-Treffer.'
       );
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Automatische WLO-Zuordnung fehlgeschlagen.');
@@ -260,6 +282,7 @@ export function WloOerCards({
           </strong>
           <p className="muted" style={{ fontSize: 13.5, margin: '2px 0 0' }}>
             Live-Suche auf der <strong>WLO-Produktionsinstanz</strong> mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs.
+            Treffer mit dem Thema im Titel und in der Materialart, die die Methode der Ziel-Phase braucht, stehen vorn.
             Jede zugeordnete Ressource wird mit ihrer <strong>wwwurl</strong> als Anlage in den Plan und alle Exporte übernommen.
           </p>
         </div>
