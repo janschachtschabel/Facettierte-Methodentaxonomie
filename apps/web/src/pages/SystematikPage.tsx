@@ -41,8 +41,8 @@ type suchkernProfil = NonNullable<ReturnType<typeof useProfile>['buendel']>;
 const zahl = (n: number) => n.toLocaleString('de-DE');
 
 /**
- * Sprungziele der Seite in ihrer Reihenfolge: zuerst die vier Schaubilder, dann die Vertiefung, am Ende Stand und
- * Grenzen.
+ * Sprungziele der Seite in ihrer Reihenfolge: zuerst die vier Schaubilder, dann die Vertiefung und der Bezug zur
+ * Forschung, am Ende Stand und Grenzen.
  */
 export const ABSCHNITTE: Array<[string, string]> = [
   ['gesamtbild', 'Das Gesamtbild'],
@@ -54,6 +54,7 @@ export const ABSCHNITTE: Array<[string, string]> = [
   ['differenzierung', 'Binnendifferenzierung'],
   ['ablaufplanung', 'Ablaufplanung'],
   ['vokabulare', 'Vokabulare'],
+  ['forschung', 'Bezug zur Forschung'],
   ['bestand', 'Stand der Datenbank'],
   ['grenzen', 'Grenzen und offene Punkte']
 ];
@@ -92,6 +93,18 @@ const ACHSWERT: Record<string, string> = {
   ohne_befund: 'ohne Befund',
   kein_bekannter_vorbehalt: 'kein bekannter Vorbehalt'
 };
+
+/**
+ * Bezüge zur Forschung. Jede Quelle ist an Verlagsseite oder Volltext geprüft; Zuordnungen, die sich dort nicht fanden,
+ * stehen hier nicht.
+ */
+const FORSCHUNG_QUELLEN: Array<{ kurz: string; titel: string; doi: string }> = [
+  { kurz: 'Pizard und Vallespir 2020', titel: 'Developing a Taxonomy for Software Engineering Education Through an Empirical Approach. CLEI Electronic Journal', doi: '10.19153/cleiej.23.2.5' },
+  { kurz: 'Miller-Young u. a. 2025', titel: 'A Systems-Inspired Taxonomy of SoTL Research. Teaching & Learning Inquiry', doi: '10.20343/teachlearninqu.13.55' },
+  { kurz: 'Nind und Lewthwaite 2019', titel: 'A conceptual-empirical typology of social science research methods pedagogy. Research Papers in Education', doi: '10.1080/02671522.2019.1601756' },
+  { kurz: 'Emin, Pernin und Guéraud 2009', titel: 'Model and Tool to Clarify Intentions and Strategies in Learning Scenarios Design. EC-TEL, Springer', doi: '10.1007/978-3-642-04636-0_44' },
+  { kurz: 'Sundstrom u. a. 2026', titel: 'Beyond named methods: A typology of active learning based on classroom observation networks. Physical Review Physics Education Research', doi: '10.1103/ylsr-968q' }
+];
 
 /* ---------- Daten der Grafiken ---------- */
 
@@ -616,7 +629,51 @@ export function SystematikPage() {
         <Vokabulare suchkern={b} />
       </Abschnitt>
 
-      {/* 10 Bestand */}
+      {/* 10 Forschung */}
+      <Abschnitt id="forschung" titel="Wie die Taxonomie zur Forschung steht">
+        <p className="suchkern-text">
+          Eine allgemein anerkannte Ordnung der Lehrmethoden gibt es nicht. Vier Befunde aus neueren Arbeiten zeigen, wo die
+          Taxonomie an die Forschung anschließt und wo sie weiter geht.
+        </p>
+        <ul aria-label="Bezüge zur Forschung" style={{ ...text, fontSize: 15, display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <li>
+            <strong>W-Fragen als Ordnung.</strong> Fachvokabulare für die Lehre ordnen ihre Begriffe immer wieder nach was, wie,
+            wo, wer und warum (Pizard und Vallespir 2020; Miller-Young u. a. 2025). Die neun W-Felder folgen derselben Logik und
+            sind feiner unterteilt.
+          </li>
+          <li>
+            <strong>Ebenen von der Ausrichtung bis zur Aufgabe.</strong> Die Forschung trennt etwa Ansatz, Strategie, Taktik und
+            Aufgabe (Nind und Lewthwaite 2019) oder eine intentionale, strategische, taktische und operative Ebene (Emin, Pernin
+            und Guéraud 2009). Die Taxonomie trennt ebenso Ansätze, Ablaufmuster und Methoden.
+          </li>
+          <li>
+            <strong>Das Lernziel gehört dazu.</strong> In 14 untersuchten Klassifikationen von Lehrstrategien kommt das
+            Lernergebnis kaum vor (Tremblay-Wragg u. a. 2025). Die Taxonomie führt es über Zielart, Lernhandlung und Lernzustände
+            mit.
+          </li>
+          <li>
+            <strong>Der Name sagt wenig über das Vorgehen.</strong> Bei 30 beobachteten Lehrenden sagte der Name der Methode nicht
+            vorher, welcher von fünf Unterrichtstypen stattfand (Sundstrom u. a. 2026). Deshalb beschreibt die Taxonomie Methoden
+            über Facetten und bindet Befunde auch an Prinzipien, nicht nur an Namen.
+          </li>
+        </ul>
+        <p className="suchkern-text">
+          Offen ist, ob Fachleute die Facetten übereinstimmend vergeben. Das ist noch nicht geprüft.
+        </p>
+        <ul aria-label="Quellen" data-zitat className="muted" style={{ ...text, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+          {FORSCHUNG_QUELLEN.map((q) => (
+            <li key={q.doi}>
+              {q.kurz}: {q.titel}.{' '}
+              <a href={`https://doi.org/${q.doi}`} target="_blank" rel="noreferrer">
+                doi:{q.doi}
+              </a>
+            </li>
+          ))}
+          <li>Tremblay-Wragg u. a. 2025: Quelles stratégies pour l’enseignement? Une revue intégrative de classifications qui les répertorient. Didactique, Jahrgang 6, Heft 1.</li>
+        </ul>
+      </Abschnitt>
+
+      {/* 11 Bestand */}
       <Abschnitt id="bestand" titel="Stand der Methodenprofile">
         <div className="suchkern-kacheln">
           {[
@@ -666,7 +723,7 @@ export function SystematikPage() {
         </div>
       </Abschnitt>
 
-      {/* 11 Grenzen */}
+      {/* 12 Grenzen */}
       <Abschnitt id="grenzen" titel="Grenzen und offene Punkte">
         <ul aria-label="Grenzen" style={{ ...text, fontSize: 15, display: 'flex', flexDirection: 'column', gap: 8 }}>
           <li>
