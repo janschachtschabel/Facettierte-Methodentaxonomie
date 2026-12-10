@@ -178,26 +178,26 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
         <div className="card" style={{ padding: 14, borderTop: '3px solid var(--dA)' }}>
           <div className="muted" style={{ fontSize: 13, fontFamily: 'var(--display)' }}>Bausteine gesamt</div>
-          <div style={{ fontFamily: 'var(--display)', fontSize: 30, fontWeight: 700 }}>{blocks.length}</div>
+          <div style={{ fontFamily: 'var(--display)', fontSize: 30, fontWeight: 600 }}>{blocks.length}</div>
           <div className="muted" style={{ fontSize: 12.5 }}>{totalCurated} kuratiert · {blocks.length - totalCurated} Ersterfassung</div>
         </div>
         <div className="card" style={{ padding: 14, borderTop: '3px solid var(--dC)' }}>
           <div className="muted" style={{ fontSize: 13, fontFamily: 'var(--display)' }}>Evidenzverteilung</div>
-          <div style={{ fontFamily: 'var(--display)', fontSize: 22, fontWeight: 700, marginTop: 4 }}>
+          <div style={{ fontFamily: 'var(--display)', fontSize: 22, fontWeight: 600, marginTop: 4 }}>
             A: {totalA} · B: {totalB} · C: {totalC}
           </div>
           <div className="muted" style={{ fontSize: 12.5 }}>Grad A = ≥ 2 unabhängige Synthesen</div>
         </div>
         <div className="card" style={{ padding: 14, borderTop: '3px solid var(--dB)' }}>
           <div className="muted" style={{ fontSize: 13, fontFamily: 'var(--display)' }}>Reichweiten (Granularität)</div>
-          <div style={{ fontFamily: 'var(--display)', fontSize: 18, fontWeight: 700, marginTop: 6 }}>
+          <div style={{ fontFamily: 'var(--display)', fontSize: 18, fontWeight: 600, marginTop: 6 }}>
             {reichweiten.map((r) => `${r.id.toUpperCase()}: ${blocks.filter((b) => b.reichweite === r.id).length}`).join(' · ')}
           </div>
           <div className="muted" style={{ fontSize: 12.5 }}>Interaktion → Szenario → Reihe → Modul</div>
         </div>
         <div className="card" style={{ padding: 14, borderTop: '3px solid var(--dD)' }}>
           <div className="muted" style={{ fontSize: 13, fontFamily: 'var(--display)' }}>Ohne Technik einsetzbar</div>
-          <div style={{ fontFamily: 'var(--display)', fontSize: 30, fontWeight: 700 }}>
+          <div style={{ fontFamily: 'var(--display)', fontSize: 30, fontWeight: 600 }}>
             {blocks.filter((b) => b.technik === 't-keine').length}
           </div>
           <div className="muted" style={{ fontSize: 12.5 }}>
@@ -303,7 +303,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
           <text x={Rt} y={B + 22} textAnchor="end" fontSize={14} fill="var(--ink-2)" fontFamily="var(--display)">
             offen-entdeckend
           </text>
-          <text x={(L + Rt) / 2} y={B + 46} textAnchor="middle" fontSize={15} fontWeight={700} fill="var(--ink)" fontFamily="var(--display)">
+          <text x={(L + Rt) / 2} y={B + 46} textAnchor="middle" fontSize={15} fontWeight={600} fill="var(--ink)" fontFamily="var(--display)">
             B1 Anleitungsgrad
           </text>
           <text
@@ -311,7 +311,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
             y={(T + B) / 2}
             textAnchor="middle"
             fontSize={15}
-            fontWeight={700}
+            fontWeight={600}
             fill="var(--ink)"
             fontFamily="var(--display)"
             transform={`rotate(-90 18 ${(T + B) / 2})`}
@@ -404,7 +404,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
                   y={cy + 4}
                   textAnchor={anchor}
                   fontSize={13}
-                  fontWeight={700}
+                  fontWeight={600}
                   fill="var(--ink)"
                   fontFamily="var(--display)"
                   style={{ paintOrder: 'stroke', stroke: 'var(--surface)', strokeWidth: 4.5, strokeLinejoin: 'round' }}
@@ -458,7 +458,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
             <tbody>
               {reichweiten.map((r, ri) => (
                 <tr key={r.id}>
-                  <td style={{ fontFamily: 'var(--display)', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                  <td style={{ fontFamily: 'var(--display)', fontWeight: 600, whiteSpace: 'nowrap' }}>
                     {r.id.toUpperCase()} {r.label}
                   </td>
                   {lernfunktionen.map((lf, ci) => {
@@ -580,8 +580,8 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
               className="card"
               style={{ padding: 12, textDecoration: 'none', color: 'inherit', background: 'var(--paper)' }}
             >
-              <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14 }}>{b.label}</div>
-              <div style={{ fontFamily: 'var(--display)', fontSize: 24, fontWeight: 700, color: 'var(--dA)', marginTop: 4 }}>
+              <div style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14 }}>{b.label}</div>
+              <div style={{ fontFamily: 'var(--display)', fontSize: 24, fontWeight: 600, color: 'var(--dA)', marginTop: 4 }}>
                 {b.count} Methoden
               </div>
               <div className="muted" style={{ fontSize: 12.5 }}>

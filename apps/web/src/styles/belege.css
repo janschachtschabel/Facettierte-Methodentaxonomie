@@ -44,7 +44,7 @@
 }
 .belege-ansicht button[aria-pressed='true'] {
   border-color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 .belege-ansicht button:focus-visible {
   outline: 2px solid var(--ink);

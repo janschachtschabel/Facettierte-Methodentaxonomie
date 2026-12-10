@@ -668,7 +668,7 @@ export function DifferentiationMatrixPanel({
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                         <label
-                          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer', fontFamily: 'var(--display)', fontWeight: 700 }}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer', fontFamily: 'var(--display)', fontWeight: 600 }}
                         >
                           <input
                             type="checkbox"
@@ -821,7 +821,7 @@ export function DifferentiationMatrixPanel({
 
                   <div className="diff-grid-2" style={{ marginTop: 4 }}>
                     <div>
-                      <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 13, marginBottom: 6, color: 'var(--dC)' }}>
+                      <div style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, marginBottom: 6, color: 'var(--dC)' }}>
                         ✓ Empfohlene Maßnahmen
                       </div>
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -839,7 +839,7 @@ export function DifferentiationMatrixPanel({
 
                     {activeMatrix.avoidMeasures.length > 0 && (
                       <div>
-                        <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 13, marginBottom: 6, color: 'var(--err)' }}>
+                        <div style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, marginBottom: 6, color: 'var(--err)' }}>
                           ⚠ Eher vermeiden
                         </div>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -989,7 +989,7 @@ export function DifferentiationMatrixPanel({
                               }}
                             >
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                                <label htmlFor={textareaId} style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 13.5 }}>
+                                <label htmlFor={textareaId} style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5 }}>
                                   {g.label}
                                   {g.count ? ` (${g.count} Pers.)` : ''}
                                 </label>

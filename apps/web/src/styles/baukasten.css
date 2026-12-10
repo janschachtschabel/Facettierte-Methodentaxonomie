@@ -287,7 +287,7 @@ textarea.bk-feld {
   top: var(--s3);
   width: 20px;
   color: var(--dA);
-  font-weight: 700;
+  font-weight: 600;
 }
 .bk-auf[open] > summary::before {
   content: '–';
@@ -555,7 +555,8 @@ html.bk-aktiv {
 
 .bk-meldung {
   margin-top: var(--s3);
-  font: 600 13.5px/1.4 var(--display);
+  font: 400 14px/1.45 var(--display);
+  color: var(--ink-2);
 }
 
 /* ------------------------------------------------------------------ 1 · Einstieg */
@@ -707,7 +708,7 @@ html.bk-aktiv {
  * (Ablauf nach Rollen, Material, Prüfung, Tausch). Eine schmale Leiste rechts ließ links Fläche leer und war selbst zu eng.
  */
 .bk-flaeche {
-  margin-top: var(--s6);
+  margin-top: var(--s4);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s6);
@@ -1898,7 +1899,7 @@ html.bk-aktiv {
 }
 .bk-pt-gruppe-name {
   display: block;
-  font-weight: 700;
+  font-weight: 600;
 }
 .bk-pt-gruppe small,
 .bk-pt-karte-gruppe dt small {
@@ -2147,4 +2148,24 @@ html.bk-aktiv {
 .bk-angabe-feld-mit-link {
   display: flex;
   flex-direction: column;
+}
+
+/* Signatur: Phasennummer im Kreis, wie im Verlaufsplan */
+.bk-phasennr {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  margin-right: 8px;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 1;
+  vertical-align: 1px;
+}
+.bk-block[aria-pressed='true'] .bk-phasennr {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
 }

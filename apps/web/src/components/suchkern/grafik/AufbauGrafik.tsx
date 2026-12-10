@@ -57,11 +57,11 @@ function Kasten({ g }: { g: Gesetzt }) {
       <rect className="fokus" x={x - 3} y={y - 3} width={w + 6} height={h + 6} rx={11} fill="none" />
       <rect className="kasten" x={x + 0.5} y={y + 0.5} width={w - 1} height={h - 1} rx={8} />
       <rect x={x + 1} y={y + 1} width={w - 2} height={5} rx={2.5} fill={STREIFEN[k.id]} aria-hidden="true" />
-      <text x={x + PAD} y={yTitel} fontSize={TITEL} fontWeight={700}>
+      <text x={x + PAD} y={yTitel} fontSize={TITEL} fontWeight={600}>
         {k.titel}
       </text>
       {z && (
-        <text x={x + PAD} y={yZahl} fontSize={ZAHL} fontWeight={700} style={{ fontVariantNumeric: 'tabular-nums' }}>
+        <text x={x + PAD} y={yZahl} fontSize={ZAHL} fontWeight={600} style={{ fontVariantNumeric: 'tabular-nums' }}>
           {z}
         </text>
       )}
@@ -172,7 +172,7 @@ export function AufbauGrafik({ kaesten }: { kaesten: AufbauKasten[] }) {
               stroke="var(--rule)"
               strokeDasharray="5 3"
             />
-            <text x={bandRahmen.x + BAND_PAD} y={bandRahmen.y + 20} fontSize={12.5} fontWeight={700} className="t2" letterSpacing={0.6}>
+            <text x={bandRahmen.x + BAND_PAD} y={bandRahmen.y + 20} fontSize={12.5} fontWeight={600} className="t2" letterSpacing={0.6}>
               Begleitet von
             </text>
           </g>

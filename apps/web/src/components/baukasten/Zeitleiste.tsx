@@ -123,7 +123,8 @@ export function Zeitleiste({
                 <b data-katalogtext>{p.name}</b>
                 <span className="bk-block-fuss">
                   <span className="bk-min bk-num">
-                    {p.nr} · {p.minuten} min
+                    <span className="bk-phasennr" aria-hidden="true">{p.nr}</span>
+                    {p.minuten} min
                     {p.zweige.length ? ` · ${p.zweige.length + 1} Zweige` : ''}
                     {p.eingebettet.length ? ` · ${p.eingebettet.length} eingebettet` : ''}
                   </span>

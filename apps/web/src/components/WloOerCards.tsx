@@ -453,7 +453,7 @@ export function WloOerCards({
                         padding: '0 10px',
                         fontFamily: 'var(--display)',
                         fontSize: 12,
-                        fontWeight: 700,
+                        fontWeight: 600,
                         color: 'var(--dA)'
                       }}
                     >
@@ -465,7 +465,7 @@ export function WloOerCards({
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14.5, lineHeight: 1.25, display: 'block' }}
+                      style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14.5, lineHeight: 1.25, display: 'block' }}
                     >
                       {item.title} ↗
                     </a>
@@ -556,7 +556,7 @@ export function WloOerCards({
                       ))}
                     </select>
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14 }}>
+                      <div style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14 }}>
                         <a href={href} target="_blank" rel="noreferrer">
                           {o.title} ↗
                         </a>{' '}

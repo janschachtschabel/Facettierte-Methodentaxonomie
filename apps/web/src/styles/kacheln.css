@@ -2,8 +2,29 @@
 .kacheln {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 14px;
+  gap: 16px;
   padding-bottom: 16px;
+}
+/* Übersicht: Methoden sind der Kern des Katalogs und bekommen die große Kachel, die übrigen Arten ordnen sich darum. */
+@media (min-width: 1100px) {
+  .kacheln {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .kacheln > .kachel:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+    padding: 24px;
+  }
+  .kacheln > .kachel:first-child .kachel-zahl {
+    font-size: 64px;
+  }
+  .kacheln > .kachel:first-child h2 {
+    font-size: 24px;
+  }
+  .kacheln > .kachel:first-child p {
+    font-size: 15px;
+    max-width: 36em;
+  }
 }
 .kacheln--liste {
   list-style: none;
@@ -46,7 +67,7 @@ button.kachel[aria-expanded='true'] {
   box-shadow: inset 0 0 0 1px var(--ink);
 }
 .kachel-zahl {
-  font: 700 34px/1 var(--display);
+  font: 500 32px/1 var(--display);
   font-variant-numeric: tabular-nums;
 }
 /* Maße und Texte nur für die Kacheln der Übersicht (Links und Platzhalter): Die Methodenkarte trägt nur den Rahmen und
@@ -60,7 +81,7 @@ button.kachel[aria-expanded='true'] {
 .kacheln--liste > li > .kachel h3,
 .kacheln--liste > li > .kachel .kachel-titel,
 .kacheln > .kachel h2 {
-  font: 600 18px var(--display);
+  font: 500 18px var(--display);
   margin: 0;
 }
 .kacheln--klein > li > .kachel h2,
@@ -76,8 +97,8 @@ button.kachel[aria-expanded='true'] {
   color: var(--ink-2);
 }
 .kachel-pruef {
-  font: 500 12.5px var(--display);
-  color: var(--dC);
+  font: 400 12px var(--mono);
+  color: var(--ink-2);
 }
 .kachel-fuss {
   font: 500 13px var(--display);
@@ -132,4 +153,7 @@ button.kachel[aria-expanded='true'] {
   background: var(--dB-soft);
   color: var(--dB);
   border-color: var(--dB);
+}
+.page-section > h1:first-child {
+  margin-bottom: 24px;
 }

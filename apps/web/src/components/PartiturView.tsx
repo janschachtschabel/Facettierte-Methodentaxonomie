@@ -94,7 +94,7 @@ function rangeBadgeStyle(r: string): React.CSSProperties {
   return {
     fontFamily: 'var(--display)',
     fontSize: 12,
-    fontWeight: 700,
+    fontWeight: 600,
     padding: '2px 8px',
     borderRadius: 999,
     background: bg,
@@ -238,7 +238,7 @@ export function PartiturView({
                             </span>
                           )}
                           {chainStep && (
-                            <span style={{ fontFamily: 'var(--display)', fontSize: 12.5, fontWeight: 700, color: 'var(--ink-2)' }}>
+                            <span style={{ fontFamily: 'var(--display)', fontSize: 12.5, fontWeight: 600, color: 'var(--ink-2)' }}>
                               {chainStep.id.toUpperCase()} · {chainStep.label} (Ziel: {labelOf('lernzustand', chainStep.ziel)})
                             </span>
                           )}
@@ -463,7 +463,7 @@ export function PartiturView({
                               }}
                             >
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                                <span style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 700 }}>
+                                <span style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 600 }}>
                                   ↳ Teil von {b.name.replace(/ \(.*\)$/, '')}: Slot „{sl.name}“
                                 </span>
                                 <span style={{ fontFamily: 'var(--display)', fontSize: 11.5, color: sl.pflicht ? 'var(--dB)' : 'var(--ink-2)' }}>
@@ -588,7 +588,7 @@ export function PartiturView({
                     const optDur = opt?.typ === 'Einsatz' ? opt.dauerMin ?? optB?.dauerMin ?? 15 : 15;
                     return (
                       <div key={oi} className="alt-branch">
-                        <div style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 700, marginBottom: 4 }}>
+                        <div style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 600, marginBottom: 4 }}>
                           Option {oi + 1}
                         </div>
                         <select
@@ -670,7 +670,7 @@ export function PartiturView({
       {/* Add Step + Parallel + Wiederkehr Controls */}
       <div className="card" style={{ padding: 14, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 14 }}>
         <div>
-          <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14, marginBottom: 6 }}>
+          <div style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14, marginBottom: 6 }}>
             + Schritt anfügen (Sequenz)
           </div>
           <select
@@ -696,7 +696,7 @@ export function PartiturView({
         </div>
 
         <div>
-          <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14, marginBottom: 6 }}>
+          <div style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14, marginBottom: 6 }}>
             ═ Begleitstrang (Parallel)
           </div>
           <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
@@ -764,7 +764,7 @@ export function PartiturView({
         </div>
 
         <div>
-          <div style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14, marginBottom: 6 }}>
+          <div style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14, marginBottom: 6 }}>
             ◆ Verteilte Wiederkehr (Regel R-07)
           </div>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

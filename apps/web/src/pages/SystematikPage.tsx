@@ -682,7 +682,7 @@ export function SystematikPage() {
             [`${best.facettenMitAussagen} von ${nF}`, 'Facetten mit Aussagen', 'die übrigen sind vorgesehen, aber noch nicht belegt']
           ].map(([z, t, u]) => (
             <div key={t} className="card" style={{ padding: 14 }}>
-              <div style={{ fontFamily: 'var(--display)', fontSize: 28, fontWeight: 700 }}>{z}</div>
+              <div style={{ fontFamily: 'var(--display)', fontSize: 28, fontWeight: 600 }}>{z}</div>
               <div style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>{t}</div>
               {u ? (
                 <div className="muted" style={{ fontSize: 13 }}>

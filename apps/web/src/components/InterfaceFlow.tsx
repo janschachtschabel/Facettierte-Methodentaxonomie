@@ -36,7 +36,7 @@ export function InterfaceFlow({ baustein, allBlocks, labelOf }: Props) {
         }}
       >
         <div className="card" style={{ padding: 12 }}>
-          <div style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', marginBottom: 6 }}>
+          <div style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 600, color: 'var(--ink-2)', marginBottom: 6 }}>
             Vorbedingungen
           </div>
           {pre.length ? (
@@ -60,7 +60,7 @@ export function InterfaceFlow({ baustein, allBlocks, labelOf }: Props) {
 
         <div className="card" style={{ padding: 12, borderColor: 'var(--dA)', borderWidth: 2 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-            <span style={{ fontFamily: 'var(--display)', fontWeight: 700 }}>{baustein.name}</span>
+            <span style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>{baustein.name}</span>
             <span className="range-badge">{baustein.reichweite.toUpperCase()}</span>
           </div>
           <div className="muted" style={{ fontSize: 13.5 }}>
@@ -88,7 +88,7 @@ export function InterfaceFlow({ baustein, allBlocks, labelOf }: Props) {
         </span>
 
         <div className="card" style={{ padding: 12 }}>
-          <div style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', marginBottom: 6 }}>
+          <div style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 600, color: 'var(--ink-2)', marginBottom: 6 }}>
             Nachbedingungen
           </div>
           {post.length ? (
@@ -111,7 +111,7 @@ export function InterfaceFlow({ baustein, allBlocks, labelOf }: Props) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12 }}>
           {fitsBefore.length > 0 && (
             <div>
-              <div style={{ fontFamily: 'var(--display)', fontSize: 13.5, fontWeight: 700, color: 'var(--ink-2)', marginBottom: 6 }}>
+              <div style={{ fontFamily: 'var(--display)', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-2)', marginBottom: 6 }}>
                 Passt gut davor (liefert Vorbedingung):
               </div>
               <ul className="chips">
@@ -127,7 +127,7 @@ export function InterfaceFlow({ baustein, allBlocks, labelOf }: Props) {
           )}
           {fitsAfter.length > 0 && (
             <div>
-              <div style={{ fontFamily: 'var(--display)', fontSize: 13.5, fontWeight: 700, color: 'var(--ink-2)', marginBottom: 6 }}>
+              <div style={{ fontFamily: 'var(--display)', fontSize: 13.5, fontWeight: 600, color: 'var(--ink-2)', marginBottom: 6 }}>
                 Passt gut danach (baut auf Nachbedingung auf):
               </div>
               <ul className="chips">

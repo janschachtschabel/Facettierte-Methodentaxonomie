@@ -70,7 +70,7 @@
 }
 .kat .suchkern-zahl strong {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -161,7 +161,7 @@
 }
 .kat-trefferzahl strong {
   font-size: 21px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 

@@ -82,7 +82,7 @@ export function VertraegeGrafik({ daten }: { daten: VertraegeDaten }) {
           strokeWidth={l.s.offen ? 1.5 : 2}
           strokeDasharray={l.s.offen ? '7 5' : undefined}
         />
-        <text x={x + pad} y={y + 22} fontSize={12} fontWeight={700} className="t2" letterSpacing={0.6}>
+        <text x={x + pad} y={y + 22} fontSize={12} fontWeight={600} className="t2" letterSpacing={0.6}>
           {l.s.wer.toUpperCase()}
         </text>
         <TextZeilen zeilen={l.titelZ} x={x + pad} y={y + 30 + 17} schrift={19} zeilenhoehe={23} gewicht={700} />
@@ -93,7 +93,7 @@ export function VertraegeGrafik({ daten }: { daten: VertraegeDaten }) {
           return (
             <g key={p.titel}>
               <rect x={x + pad} y={y0 + 4} width={4} height={14 + p.z.length * 17} rx={2} fill="var(--ink-2)" />
-              <text x={x + pad + 10} y={y0 + 15} fontSize={14} fontWeight={700}>
+              <text x={x + pad + 10} y={y0 + 15} fontSize={14} fontWeight={600}>
                 {p.titel}
               </text>
               <TextZeilen zeilen={p.z} x={x + pad + 10} y={y0 + 15 + 17} schrift={13} zeilenhoehe={17} />
@@ -188,7 +188,7 @@ export function VertraegeGrafik({ daten }: { daten: VertraegeDaten }) {
             });
           })()
         )}
-        <text x={0} y={obenH + 30} fontSize={15} fontWeight={700}>
+        <text x={0} y={obenH + 30} fontSize={15} fontWeight={600}>
           Wie eine Angabe der Anfrage bindet
         </text>
         {vbLayout.map((l, i) => {
@@ -210,7 +210,7 @@ export function VertraegeGrafik({ daten }: { daten: VertraegeDaten }) {
                 strokeWidth={st.w}
                 strokeDasharray={st.d}
               />
-              <text x={x + pad} y={y + 12 + 13} fontSize={14.5} fontWeight={700}>
+              <text x={x + pad} y={y + 12 + 13} fontSize={14.5} fontWeight={600}>
                 {l.v.titel}
               </text>
               <text x={x + pad} y={y + 12 + 18 + 15} fontSize={13} fontWeight={600} className="t2">

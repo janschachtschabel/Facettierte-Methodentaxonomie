@@ -178,7 +178,7 @@ export function ProfileRadarSvg({
               y={yLab + 4}
               textAnchor="middle"
               fontSize="11"
-              fontWeight="700"
+              fontWeight="600"
               fontFamily="var(--display)"
               fill={active ? 'var(--on-domain)' : 'var(--ink)'}
             >
@@ -214,7 +214,7 @@ export function ProfileRadarSvg({
         y={cy + 4}
         textAnchor="middle"
         fontSize="12"
-        fontWeight="700"
+        fontWeight="600"
         fontFamily="var(--display)"
         fill="var(--ink)"
       >

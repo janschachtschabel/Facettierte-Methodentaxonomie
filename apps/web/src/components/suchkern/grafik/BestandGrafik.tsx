@@ -85,7 +85,7 @@ export function AussagenBalken({ zeilen, sichten }: { zeilen: BalkenZeile[]; sic
               <rect x={0} y={y} width={W} height={zh} fill="transparent" />
               <SichtSymbol sicht={z.sicht} x={6} y={y + zh / 2} r={5} />
               <text x={16} y={y + zh / 2 + 4.5} fontSize={13}>
-                <tspan fontWeight={700}>{z.id}</tspan>
+                <tspan fontWeight={600}>{z.id}</tspan>
                 {!schmal && <tspan className="t2"> {kuerze(z.label, maxZeichen - 4)}</tspan>}
               </text>
               <path

@@ -298,7 +298,7 @@ export function TimelineBandSvg({
                       y={badgeY + badgeH / 2 + 3.5}
                       textAnchor="middle"
                       fontSize="10"
-                      fontWeight="700"
+                      fontWeight="600"
                       fill="#1B466E"
                       fontFamily="var(--display)"
                     >
@@ -314,7 +314,7 @@ export function TimelineBandSvg({
                       y={badgeY + badgeH / 2 + 3.5}
                       textAnchor="middle"
                       fontSize="10"
-                      fontWeight="700"
+                      fontWeight="600"
                       fill="#7A4400"
                       fontFamily="var(--display)"
                     >

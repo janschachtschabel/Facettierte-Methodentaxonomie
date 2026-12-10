@@ -348,7 +348,7 @@
 
 .filter-gruppe > legend {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13px;
   padding: 0 8px 0 0;
 }
@@ -476,7 +476,7 @@
 .suchkern-taxo-zahl {
   font-family: var(--display);
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -597,7 +597,7 @@
 }
 .suchkern-dl dt {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
 }
 .suchkern-dl dd {
   margin: 0;

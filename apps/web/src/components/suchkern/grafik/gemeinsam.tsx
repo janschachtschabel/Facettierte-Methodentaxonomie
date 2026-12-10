@@ -138,8 +138,8 @@ export function useBreite(vorgabe = 960): [RefObject<HTMLDivElement | null>, num
   return [ref, breite];
 }
 
-/** Geschätzte Zeichenbreite der Anzeigeschrift (Barlow Semi Condensed) als Anteil der Schriftgröße, mit Reserve. */
-const ZEICHEN = 0.49;
+/** Geschätzte Zeichenbreite der Anzeigeschrift (IBM Plex Sans) als Anteil der Schriftgröße, mit Reserve. */
+const ZEICHEN = 0.56;
 
 /** Höchstzahl Zeichen je Zeile für eine Breite in Pixeln und eine Schriftgröße. */
 export const zeichenJeZeile = (breite: number, schrift: number, faktor = ZEICHEN) => Math.max(4, Math.floor(breite / (schrift * faktor)));
