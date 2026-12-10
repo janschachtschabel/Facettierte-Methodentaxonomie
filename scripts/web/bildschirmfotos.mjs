@@ -1,6 +1,6 @@
 /**
- * Bildschirmfotos der Oberfläche mit Seitenleiste und drei Prüfungen (Plan auf 1280 px, Leisten sichtbar, kein
- * waagerechter Bildlauf auf 390 px).
+ * Bildschirmfotos der Oberfläche mit Seitenleiste und vier Prüfungen (Plan auf 1280 px, Leisten sichtbar, kein
+ * waagerechter Bildlauf auf 390 px, Kachel-Klick bei den Ablaufmustern ohne Sprung nach oben).
  *
  * Aufruf (nach `npm run build`):
  *   node scripts/web/bildschirmfotos.mjs
@@ -103,6 +103,25 @@ try {
         const breiteGesamt = await seite.evaluate(() => document.documentElement.scrollWidth);
         pruefung(`Kein waagerechter Bildlauf auf 390 px (${adresse})`, breiteGesamt <= 390, `scrollWidth ${breiteGesamt}`);
       }
+    }
+    if (breite === 1280) {
+      // Katalog-Art Ablaufmuster: Ein Klick auf eine Kachel weit unten bleibt an Ort und Stelle; die Details sind zu sehen.
+      await seite.goto(`${BASIS}/katalog/ablaufmuster`);
+      const kachel = seite.locator('#muster .am-kachel').last();
+      await kachel.waitFor();
+      await kachel.scrollIntoViewIfNeeded();
+      const vorher = await seite.evaluate(() => window.scrollY);
+      await kachel.click();
+      await seite.locator('#am-muster-details').waitFor();
+      await warte(400);
+      const nachher = await seite.evaluate(() => window.scrollY);
+      const details = await seite.locator('#am-muster-details').boundingBox();
+      pruefung(
+        'Kachel-Klick bei den Ablaufmustern rollt nicht nach oben, die Details sind im Bild',
+        vorher > 0 && nachher > 0 && !!details && details.y < HOEHEN[1280] && details.y + Math.min(details.height, 200) > 0,
+        `scrollY ${vorher} → ${nachher}, Details y ${details?.y}`
+      );
+      await foto('katalog-ablaufmuster-offen');
     }
     await kontext.close();
   }
