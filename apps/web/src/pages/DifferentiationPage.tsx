@@ -2,6 +2,7 @@ import { useMemo, useState, type KeyboardEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { ArtKopf } from '../components/ArtKopf.js';
+import { ArtSuche, KeineTreffer } from '../components/ArtSuche.js';
 import { useKatalogArt } from '../data/useKatalogArten.js';
 import { SzenarioPruefung } from '../components/matrix/SzenarioPruefung.js';
 import { MatrixAuswahlPanel } from '../components/matrix/MatrixAuswahlPanel.js';
@@ -13,6 +14,8 @@ import {
   matrixCsv,
   matrixMarkdown,
   mitVorzeichen,
+  MERKMAL_GRUPPEN,
+  passtMerkmal,
   type Bewertung,
   type MatrixAuswahl,
   type TopFilter
@@ -41,6 +44,8 @@ export const MATRIXWERT_HERKUNFT = 'Die Werte stammen aus der Differenzierungsma
 export const MATRIXWERT_INFO =
   'Summe der Matrixwerte (−2 bis +2) über die gewählten Lernvoraussetzungen, im Verhältnis zum Höchstwert: −100 % bis +100 %. Keine empirische Effektstärke.';
 
+const MERKMALE_GESAMT = MERKMAL_GRUPPEN.reduce((n, g) => n + g.merkmale.length, 0);
+
 const TOP_LABEL: Record<TopFilter, string> = { top5: 'Top 5', top10: 'Top 10', alle: 'alle' };
 const LEER_VORLAGEN = ['languageAndCulture', 'foerderLernen', 'highPerforming'];
 
@@ -58,6 +63,7 @@ export function DifferentiationPage() {
   const [top, setTop] = useState<TopFilter>('top10');
   const [reiter, setReiter] = useState<Reiter>('massnahmen');
   const [hinweis, setHinweis] = useState<string | null>(null);
+  const [suche, setSuche] = useState('');
   const [altOffen, setAltOffen] = useState(ausBaukasten);
 
   const ergebnis = useMemo(() => bewerte(auswahl, mindest), [auswahl, mindest]);
@@ -177,6 +183,8 @@ export function DifferentiationPage() {
     </li>
   );
 
+  const merkmalTreffer = MERKMAL_GRUPPEN.reduce((n, g) => n + g.merkmale.filter((m) => passtMerkmal(suche, m)).length, 0);
+
   return (
     <div className="page-section mx">
       <header className="mx-kopf">
@@ -197,8 +205,19 @@ export function DifferentiationPage() {
         </p>
       </header>
 
+      <ArtSuche
+        wert={suche}
+        onWert={setSuche}
+        treffer={merkmalTreffer}
+        gesamt={MERKMALE_GESAMT}
+        einheit="Lernvoraussetzungen"
+        platzhalter="z. B. Sprache, Konzentration"
+      />
+      {merkmalTreffer === 0 && <KeineTreffer />}
+
       <div className="mx-raster">
         <MatrixAuswahlPanel
+          suche={suche}
           auswahl={auswahl}
           vorlageAktiv={vorlageAktiv?.id ?? null}
           mindest={mindest}

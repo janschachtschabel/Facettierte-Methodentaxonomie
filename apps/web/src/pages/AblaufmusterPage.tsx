@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import type { fmt4 } from '@fmt/core';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { ArtKopf } from '../components/ArtKopf.js';
+import { ArtSuche, KeineTreffer, trifftSuche } from '../components/ArtSuche.js';
 import { useMusterDaten } from '../data/musterDaten.js';
 import { useKatalogArt } from '../data/useKatalogArten.js';
 import '../styles/ablaufmuster.css';
@@ -19,6 +20,11 @@ const ANSATZ_PFAD = '/katalog/ansaetze';
 const SPRINGEN = { springen: true };
 /** Ein Kachel-Klick öffnet die Details an Ort und Stelle. */
 const OEFFNEN = { oeffnen: true };
+
+/** Wonach die Suche ein Muster oder einen Ansatz findet. */
+const passtMuster = (q: string, m: Muster) =>
+  trifftSuche(q, m.label, m.zielarten.map((z) => z.label).join(' '), m.schritte.map((x) => x.label).join(' '), m.varianten.join(' '));
+const passtAnsatz = (q: string, a: Ansatz) => trifftSuche(q, a.name, a.artLabel, a.bereich);
 
 const ART_TEXT: Record<string, string> = {
   approach_family: 'bestimmt oder variiert ein Ablaufmuster',
@@ -234,6 +240,7 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
   }, [daten, id]);
 
   const ansatzName = useMemo(() => new Map((daten?.ansaetze ?? []).map((a) => [a.id, a.name])), [daten]);
+  const [suche, setSuche] = useState('');
 
   if (fehler)
     return (
@@ -257,18 +264,30 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
   const ansatz = teil === 'ansaetze' ? daten.ansaetze.find((a) => a.id === id) : undefined;
   const unbekannt = id && !gewaehlt && !ansatz;
 
+  const gesamt = teil === 'muster' ? daten.muster.length : daten.ansaetze.length;
+  const treffer = teil === 'muster' ? daten.muster.filter((m) => passtMuster(suche, m)).length : daten.ansaetze.filter((a) => passtAnsatz(suche, a)).length;
+
   return (
     <div className="page-section am-seite">
       <ArtKopf art={art} />
+      <ArtSuche
+        wert={suche}
+        onWert={setSuche}
+        treffer={treffer}
+        gesamt={gesamt}
+        einheit={teil === 'muster' ? 'Ablaufmustern' : 'Ansätzen'}
+        platzhalter={teil === 'muster' ? 'z. B. Forschend, Übung' : 'z. B. Kooperativ, Inklusion'}
+      />
+      {treffer === 0 && <KeineTreffer />}
       {unbekannt && (
         <p role="status" className="am-hinweis">
           Diesen Eintrag gibt es nicht. <Link to={basis}>Alle anzeigen</Link>
         </p>
       )}
       {teil === 'muster' ? (
-        <MusterTeil daten={daten} gewaehlt={gewaehlt} ansatzName={ansatzName} onWaehle={waehle} />
+        <MusterTeil daten={daten} suche={suche} gewaehlt={gewaehlt} ansatzName={ansatzName} onWaehle={waehle} />
       ) : (
-        <AnsatzTeil daten={daten} gewaehlt={ansatz} onWaehle={waehle} />
+        <AnsatzTeil daten={daten} suche={suche} gewaehlt={ansatz} onWaehle={waehle} />
       )}
     </div>
   );
@@ -276,11 +295,13 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
 
 function MusterTeil({
   daten,
+  suche,
   gewaehlt,
   ansatzName,
   onWaehle
 }: {
   daten: fmt4.MusterAnsicht;
+  suche: string;
   gewaehlt: Muster | undefined;
   ansatzName: Map<string, string>;
   onWaehle: (id: string) => void;
@@ -290,15 +311,15 @@ function MusterTeil({
       titel: 'Im Baukasten',
       liste: 'Ablaufmuster im Baukasten',
       text: 'Nach diesen Mustern setzt der Baukasten einen Ablauf zusammen; die Zielart wählt das Muster.',
-      muster: daten.muster.filter((m) => m.imBaukasten)
+      muster: daten.muster.filter((m) => m.imBaukasten && passtMuster(suche, m))
     },
     {
       titel: 'Im Entwurf',
       liste: 'Ablaufmuster im Entwurf',
       text: 'Beschrieben, aber noch nicht im Baukasten: Sie werden erst nach einer Erprobung aufgenommen.',
-      muster: daten.muster.filter((m) => !m.imBaukasten)
+      muster: daten.muster.filter((m) => !m.imBaukasten && passtMuster(suche, m))
     }
-  ];
+  ].filter((g) => g.muster.length > 0 || !suche.trim());
   return (
     <>
       <p className="am-lede">
@@ -337,7 +358,17 @@ function MusterTeil({
   );
 }
 
-function AnsatzTeil({ daten, gewaehlt, onWaehle }: { daten: fmt4.MusterAnsicht; gewaehlt: Ansatz | undefined; onWaehle: (id: string) => void }) {
+function AnsatzTeil({
+  daten,
+  suche,
+  gewaehlt,
+  onWaehle
+}: {
+  daten: fmt4.MusterAnsicht;
+  suche: string;
+  gewaehlt: Ansatz | undefined;
+  onWaehle: (id: string) => void;
+}) {
   return (
     <>
       <p className="am-lede">
@@ -350,7 +381,7 @@ function AnsatzTeil({ daten, gewaehlt, onWaehle }: { daten: fmt4.MusterAnsicht; 
           beide Listen stehen hier nebeneinander, bis sie zusammengeführt sind.
         </p>
         {daten.arten.map((art) => {
-          const liste = daten.ansaetze.filter((a) => a.art === art.id);
+          const liste = daten.ansaetze.filter((a) => a.art === art.id && passtAnsatz(suche, a));
           if (!liste.length) return null;
           return (
             <section key={art.id} aria-label={art.label} className="am-gruppe">
@@ -378,7 +409,7 @@ function AnsatzTeil({ daten, gewaehlt, onWaehle }: { daten: fmt4.MusterAnsicht; 
                   </li>
                 ))}
               </ul>
-              {gewaehlt && gewaehlt.art === art.id && <AnsatzDetails a={gewaehlt} />}
+              {gewaehlt && liste.includes(gewaehlt) && <AnsatzDetails a={gewaehlt} />}
             </section>
           );
         })}

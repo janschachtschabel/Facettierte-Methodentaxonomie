@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { fmt4 } from '@fmt/core';
+import { ArtSuche, KeineTreffer, trifftSuche } from '../ArtSuche.js';
 import { AUSSAGEART_KLARTEXT, ROLLE_KLARTEXT, WERTTYP_KLARTEXT } from './klartext.js';
 
 /** Tabelle aller Methodenfacetten mit Suche und Filter nach W-Feld; darunter die Szenariofacetten. */
@@ -7,20 +8,16 @@ export function FacettenTabelle({ buendel }: { buendel: fmt4.ProfilBuendel }) {
   const [suche, setSuche] = useState('');
   const [wFeld, setWFeld] = useState('');
   const wName = new Map(buendel.wFelder.map((w) => [w.id, w.name]));
-  const q = suche.trim().toLowerCase();
-  const zeilen = buendel.facetten.filter(
-    (f) => (!wFeld || f.w_felder.includes(wFeld)) && (!q || `${f.label} ${f.id} ${f.definition ?? ''}`.toLowerCase().includes(q))
-  );
+  const zeilen = buendel.facetten.filter((f) => (!wFeld || f.w_felder.includes(wFeld)) && trifftSuche(suche, f.label, f.id, f.definition));
+  const wFeldId = useId();
   return (
     <div>
-      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'end', marginBottom: 8 }}>
-        <label>
-          Facetten durchsuchen
-          <input type="search" value={suche} onChange={(e) => setSuche(e.target.value)} placeholder="z. B. Gruppengröße" style={{ display: 'block' }} />
-        </label>
-        <label>
-          W-Feld
-          <select value={wFeld} onChange={(e) => setWFeld(e.target.value)} style={{ display: 'block' }}>
+      <ArtSuche wert={suche} onWert={setSuche} treffer={zeilen.length} gesamt={buendel.facetten.length} einheit="Facetten" platzhalter="z. B. Gruppengröße">
+        <div className="art-suche-filter">
+          <label htmlFor={wFeldId} className="bk-lbl">
+            W-Feld
+          </label>
+          <select id={wFeldId} className="bk-feld" value={wFeld} onChange={(e) => setWFeld(e.target.value)}>
             <option value="">alle</option>
             {buendel.wFelder.map((w) => (
               <option key={w.id} value={w.id}>
@@ -28,11 +25,9 @@ export function FacettenTabelle({ buendel }: { buendel: fmt4.ProfilBuendel }) {
               </option>
             ))}
           </select>
-        </label>
-        <span className="muted" role="status">
-          {zeilen.length} von {buendel.facetten.length} Facetten
-        </span>
-      </div>
+        </div>
+      </ArtSuche>
+      {zeilen.length === 0 && <KeineTreffer />}
       <div style={{ overflowX: 'auto' }}>
         <table className="profil-facetten-tabelle" aria-label="Alle Facetten">
           <thead>

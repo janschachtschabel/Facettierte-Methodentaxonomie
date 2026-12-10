@@ -1,12 +1,13 @@
 import { useId } from 'react';
 import { InfoKnopf } from '../InfoKnopf.js';
-import { MERKMAL_GRUPPEN, VORLAGEN, type MatrixAuswahl } from './matrixRechnung.js';
+import { MERKMAL_GRUPPEN, VORLAGEN, passtMerkmal, type MatrixAuswahl } from './matrixRechnung.js';
 
 /**
  * Linke Spalte der Binnendifferenzierungsmatrix: Teilgruppen-Vorlagen als Marken, die Lernvoraussetzungen nach
  * Oberkategorien als Aufklapper mit Zähler (je Merkmal eine Ausprägung), Mindestwert und „Auswahl zurücksetzen“.
  */
 export function MatrixAuswahlPanel({
+  suche = '',
   auswahl,
   vorlageAktiv,
   mindest,
@@ -15,6 +16,8 @@ export function MatrixAuswahlPanel({
   onMindest,
   onZuruecksetzen
 }: {
+  /** Suche der Seite: Nur passende Lernvoraussetzungen stehen da, ihre Gruppen sind aufgeklappt. */
+  suche?: string;
   auswahl: MatrixAuswahl;
   vorlageAktiv: string | null;
   mindest: number;
@@ -57,8 +60,11 @@ export function MatrixAuswahlPanel({
         <div className="mx-gruppen">
           {MERKMAL_GRUPPEN.map((g) => {
             const n = g.merkmale.filter((m) => auswahl[m.id]).length;
+            const sucht = suche.trim() !== '';
+            const sichtbar = g.merkmale.filter((m) => passtMerkmal(suche, m));
+            if (!sichtbar.length) return null;
             return (
-              <details key={g.id} className="mx-gruppe" data-gewaehlt={n > 0 ? '' : undefined}>
+              <details key={g.id} className="mx-gruppe" data-gewaehlt={n > 0 ? '' : undefined} open={sucht || undefined}>
                 <summary>
                   <span className="mx-gruppe-name">{g.name}</span>
                   <span className="mx-gruppe-zahl">
@@ -71,7 +77,7 @@ export function MatrixAuswahlPanel({
                   </span>
                 </summary>
                 <div className="mx-felder">
-                  {g.merkmale.map((m) => {
+                  {sichtbar.map((m) => {
                     const id = `${basis}-${m.id}`;
                     return (
                       <div key={m.id} className="mx-feld">

@@ -11,6 +11,7 @@ import { vergissMuster } from '../src/data/musterDaten.js';
 import { KLASSE_GERUEST, katalogArten, type ArtId } from '../src/data/katalogArten.js';
 import { BUNDLE, SUCHKERN, labelOf } from './katalogMock.js';
 import { PROFILE, ROOT } from './suchkern-hilfe.js';
+import { MERKMAL_GRUPPEN } from '../src/components/matrix/matrixRechnung.js';
 
 vi.mock('../src/data/CatalogContext.js', async () => {
   const { CATALOG: C } = await import('./katalogMock.js');
@@ -189,6 +190,45 @@ describe('Katalog-Arten als eigene Seiten', () => {
       expect(screen.getAllByRole('heading', { level: 1 }).length).toBe(1);
     }
   );
+
+  // Je Art: Einträge mit Name und dem, was sonst durchsucht wird; wie sich ein Eintrag auf der Seite finden lässt.
+  const MERKMALE = MERKMAL_GRUPPEN.flatMap((g) => g.merkmale);
+  const SUCHFAELLE: Array<[string, string, Array<{ name: string; text: string; da: () => boolean }>]> = [
+    ['Ablaufmuster', '/katalog/ablaufmuster', ANSICHT.muster.map((m) => ({ name: m.label, text: JSON.stringify(m), da: () => kachelDa(m.label) }))],
+    ['Ansätze', '/katalog/ansaetze', ANSICHT.ansaetze.map((a) => ({ name: a.name, text: JSON.stringify(a), da: () => kachelDa(a.name) }))],
+    [
+      'Teilgruppen',
+      '/katalog/teilgruppen',
+      MERKMALE.map((m) => ({ name: m.name, text: JSON.stringify(m), da: () => within(screen.getByRole('complementary', { name: 'Auswahl' })).queryByLabelText(m.name) !== null }))
+    ],
+    ['Facetten', '/katalog/facetten', PROFILE.facetten.map((f) => ({ name: f.label, text: JSON.stringify(f), da: () => screen.queryByTestId(`facette-${f.id}`) !== null }))]
+  ];
+  const kachelDa = (name: string) => screen.queryAllByRole('button').some((b) => b.querySelector('.am-kachel-titel')?.textContent === name);
+
+  it.each(SUCHFAELLE)('%s: „Suchen“ filtert nach dem Namen und zählt „n von m“', async (_titel, url, eintraege) => {
+    zeige(url);
+    const feld = (await screen.findByRole('searchbox', { name: 'Suchen' })) as HTMLInputElement;
+    expect(feld.type).toBe('search');
+    const zahl = screen.getByTestId('art-treffer');
+    await vi.waitFor(() => expect(zahl.textContent).toBe(`${eintraege.length} von ${eintraege.length}`));
+    expect(eintraege.every((e) => e.da())).toBe(true);
+    const gesucht = eintraege[0];
+    const q = gesucht.name.toLowerCase();
+    const andere = eintraege.find((e) => !e.text.toLowerCase().includes(q))!;
+    fireEvent.change(feld, { target: { value: gesucht.name } });
+    const n = Number(zahl.textContent!.match(/^(\d+) von /)![1]);
+    expect(zahl.textContent).toBe(`${n} von ${eintraege.length}`);
+    expect(n).toBeGreaterThanOrEqual(1);
+    expect(n).toBeLessThan(eintraege.length);
+    expect(gesucht.da()).toBe(true);
+    expect(andere.da()).toBe(false);
+    // Kein Treffer: ein Satz statt einer leeren Liste.
+    fireEvent.change(feld, { target: { value: 'xyzxyz' } });
+    expect(zahl.textContent).toBe(`0 von ${eintraege.length}`);
+    expect(screen.getByText('Keine Treffer.')).toBeTruthy();
+    fireEvent.change(feld, { target: { value: '' } });
+    expect(eintraege.every((e) => e.da())).toBe(true);
+  });
 
   it('Kennzahlenzeile der Methoden nennt die kuratierten', () => {
     zeige('/katalog/methoden');
