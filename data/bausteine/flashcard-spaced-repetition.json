@@ -33,11 +33,11 @@
     "explizit"
   ],
   "steuerung": {
-    "organisation": "lehrkraft",
-    "lernweg": "geteilt",
-    "inhalt": "lehrkraft",
-    "sozial": "geteilt",
-    "bewertung": "lehrkraft"
+    "organisation": "lernende",
+    "lernweg": "lehrkraft",
+    "inhalt": "geteilt",
+    "sozial": "lehrkraft",
+    "bewertung": "lernende"
   },
   "adaptivitaet": [
     "mikro",

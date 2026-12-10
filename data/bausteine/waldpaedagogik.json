@@ -46,8 +46,8 @@
     "organisation": "lehrkraft",
     "lernweg": "geteilt",
     "inhalt": "lehrkraft",
-    "sozial": "geteilt",
-    "bewertung": "lehrkraft"
+    "bewertung": "lehrkraft",
+    "sozial": "lehrkraft"
   },
   "adaptivitaet": [
     "uniform"

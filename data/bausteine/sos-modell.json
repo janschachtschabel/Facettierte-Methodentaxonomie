@@ -36,8 +36,8 @@
     "organisation": "lehrkraft",
     "lernweg": "lehrkraft",
     "inhalt": "lehrkraft",
-    "sozial": "geteilt",
-    "bewertung": "lehrkraft"
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
   },
   "adaptivitaet": [
     "diff-inhalt",

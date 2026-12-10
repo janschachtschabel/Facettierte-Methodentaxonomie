@@ -32,11 +32,11 @@
     "geleitet"
   ],
   "steuerung": {
-    "organisation": "geteilt",
-    "lernweg": "lernende",
     "inhalt": "lehrkraft",
     "sozial": "lehrkraft",
-    "bewertung": "geteilt"
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "bewertung": "lehrkraft"
   },
   "adaptivitaet": [
     "diff-tempo"

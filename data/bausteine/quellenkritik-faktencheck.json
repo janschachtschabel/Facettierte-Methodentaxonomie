@@ -43,10 +43,10 @@
   ],
   "steuerung": {
     "organisation": "lehrkraft",
-    "lernweg": "geteilt",
-    "inhalt": "geteilt",
-    "sozial": "geteilt",
-    "bewertung": "geteilt"
+    "bewertung": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "lernweg": "lehrkraft"
   },
   "adaptivitaet": [
     "makro",

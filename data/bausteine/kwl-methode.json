@@ -38,10 +38,10 @@
   ],
   "steuerung": {
     "organisation": "lehrkraft",
-    "lernweg": "geteilt",
-    "inhalt": "lehrkraft",
     "sozial": "lehrkraft",
-    "bewertung": "geteilt"
+    "lernweg": "lehrkraft",
+    "inhalt": "lernende",
+    "bewertung": "lernende"
   },
   "adaptivitaet": [
     "uniform"

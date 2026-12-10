@@ -161,41 +161,8 @@
     {
       "facette": "decision.authority",
       "wert": {
-        "bereich": "lernweg",
-        "traeger": "geteilt"
-      },
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
-      "facette": "decision.authority",
-      "wert": {
-        "bereich": "inhalt",
-        "traeger": "lehrkraft"
-      },
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
-      "facette": "decision.authority",
-      "wert": {
         "bereich": "sozial",
         "traeger": "lehrkraft"
-      },
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
-      "facette": "decision.authority",
-      "wert": {
-        "bereich": "bewertung",
-        "traeger": "geteilt"
       },
       "rolle": "angebot",
       "stand": "aktiv",
@@ -479,56 +446,35 @@
     {
       "facette": "decision.authority",
       "wert": {
-        "bereich": "decision.path",
-        "modus": "authority.sole",
-        "halter": [
-          "lehrkraft"
-        ]
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
       },
       "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
-      "fmt3": {
-        "merkmal": "F17",
-        "status": "ki_geprueft"
-      }
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-DA120"
     },
     {
       "facette": "decision.authority",
       "wert": {
-        "bereich": "decision.content",
-        "modus": "authority.sole",
-        "halter": [
-          "lernende"
-        ]
+        "bereich": "inhalt",
+        "traeger": "lernende"
       },
       "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
-      "fmt3": {
-        "merkmal": "F17",
-        "status": "ki_geprueft"
-      }
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-DA120"
     },
     {
       "facette": "decision.authority",
       "wert": {
-        "bereich": "decision.assessment",
-        "modus": "authority.sole",
-        "halter": [
-          "lernende"
-        ]
+        "bereich": "bewertung",
+        "traeger": "lernende"
       },
       "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
-      "fmt3": {
-        "merkmal": "F17",
-        "status": "ki_geprueft"
-      }
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-DA120"
     },
     {
       "facette": "support.function",
@@ -981,6 +927,79 @@
         ],
         "freigegeben": "2026-12-08",
         "begruendung": "Spalte K hält vor der Einheit fest, was die Lernenden zu wissen glauben; die Durchführung sieht ausdrücklich vor, Fehlvorstellungen in K zu markieren."
+      },
+      {
+        "id": "K41-DA120",
+        "facette": "decision.authority",
+        "vorher": [
+          {
+            "bereich": "organisation",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "lernweg",
+            "traeger": "geteilt"
+          },
+          {
+            "bereich": "inhalt",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "sozial",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "bewertung",
+            "traeger": "geteilt"
+          }
+        ],
+        "nachher": [
+          {
+            "bereich": "organisation",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "sozial",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "lernweg",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "inhalt",
+            "traeger": "lernende"
+          },
+          {
+            "bereich": "bewertung",
+            "traeger": "lernende"
+          }
+        ],
+        "vorschlaege_erledigt": [
+          {
+            "bereich": "decision.path",
+            "modus": "authority.sole",
+            "halter": [
+              "lehrkraft"
+            ]
+          },
+          {
+            "bereich": "decision.content",
+            "modus": "authority.sole",
+            "halter": [
+              "lernende"
+            ]
+          },
+          {
+            "bereich": "decision.assessment",
+            "modus": "authority.sole",
+            "halter": [
+              "lernende"
+            ]
+          }
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg geteilt → Lehrkraft; Inhalt Lehrkraft → Lernende; Bewertung geteilt → Lernende. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
       }
     ]
   }

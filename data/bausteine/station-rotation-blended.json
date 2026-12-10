@@ -40,10 +40,10 @@
   ],
   "steuerung": {
     "organisation": "lehrkraft",
-    "lernweg": "geteilt",
-    "inhalt": "geteilt",
-    "sozial": "geteilt",
-    "bewertung": "geteilt"
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
   },
   "adaptivitaet": [
     "diff-tempo",

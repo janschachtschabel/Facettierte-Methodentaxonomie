@@ -398,3 +398,34 @@ Namen im Code ohne Fassung: Namensraum `fmt3` → `suchkern` (`packages/fmt-core
 und `@fmt/core/suchkern-suche-laden`. Datenfelder in `data/fmt4` (`kuration.fmt3`, `fmt3_abgeloest` …), frühere
 Werkzeugnamen und das Testgut `fixtures/fmt3` behalten ihren Namen. Wächter: `apps/web/test/ohne-versionen.test.ts`
 (sichtbare Texte) und `packages/fmt-core/test/neutrale-namen.test.ts` (Datei- und Bezeichnernamen).
+
+## 18. Entscheidungsrecht bereinigt (2026-12-10)
+
+Befund der Außenprüfung: Die Facette `decision.authority` trug an 281 Methoden zwei Wahrheiten, den aktiven Wert aus
+2.1 (`{bereich, traeger}`) und offene KI-Vorschläge aus der Merkmalskuration (`{bereich, modus, halter}`). An 271
+Methoden widersprachen sie sich. Die Suche ließ den Vorschlag den aktiven Wert überschreiben, Planung und Anzeige lasen
+den aktiven Wert. Jan (2026-12-10): „bereinige das bitte mit und entscheide und kuratiere selbst“.
+
+Entscheidung je Methode, als Korrekturen `K41-DA001` bis `K41-DA273` in `data/fmt4/freigabe/datenkorrekturen.json`:
+
+- Die aktiven Werte waren meist Vorlagenwerte (Organisation, Inhalt, Bewertung: Lehrkraft; Lernweg, Sozialform: geteilt).
+  Deshalb gilt der KI-Vorschlag, wenn er der Methode entspricht.
+- Regel: Was die Methode festlegt, entscheidet die Lehrkraft. „Geteilt“ oder „Lernende“ nur, wenn die Methode Wahl vorsieht.
+- Kuratierte Werte bleiben, außer sie sind offensichtlich falsch (4 Fälle korrigiert). Der alte Wert bleibt auch an
+  23 Methoden ganz oder je Bereich, wo der Vorschlag der Methode widerspricht (z. B. Flipped, KI-Tutor, Lerntagebuch,
+  Productive Failure, Think-Pair-Share).
+- Ergebnis: je Methode und Bereich genau ein aktiver Wert; 644 erledigte Vorschläge aus `fmt3-vorschlaege.json`
+  gestrichen. Die 18 Vorschläge für den Bereich „Ziele“ bleiben offen, weil das 4.1-Vokabular ihn nicht kennt.
+
+Werkzeug: `freigabe-anwenden.mjs` kennt das Feld `vorschlaege_erledigt`. Es entfernt die genannten Vorschläge aus dem
+Profil und aus dem Register und protokolliert sie in `provenienz.korrekturen_4_0`.
+
+Engine: `lehrkraftGebunden` (Teilgruppen) wertete „Lernweg: Lehrkraft“ als „Lehrkraft leitet die ganze Phase“. Das traf
+schon vorher 16 Methoden wie Peer-Tutoring oder Brain-Dump zu Unrecht. Jetzt bindet eine Methode die Lehrkraft nur bei der
+Rolle Instrukteur oder bei festem Lernweg im lehrergeleiteten Plenum.
+
+Prüfung: `packages/fmt-core/test/fmt4/entscheidungsrecht.test.ts` (keine Vorschläge in den fünf Bereichen, jeder Bereich
+genau einmal, Korrekturen protokolliert, Register stimmig), drei Tests zu `lehrkraftGebunden`. Abweichungen im
+Engine-Vergleich (F17, fünf Wahlmöglichkeiten) sind in `fixtures/abloesung/gruende.json` begründet. Die Messung auf den
+300 Szenarien (`evaluation/fmt4/entscheidungsrecht.json`) ist in allen Kennzahlen gleich wie vorher (u. a. Fehlbesetzungen
+120/469, Fach 279/293).

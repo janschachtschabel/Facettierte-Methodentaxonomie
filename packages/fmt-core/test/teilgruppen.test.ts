@@ -10,6 +10,7 @@ import {
   entscheideTeilgruppe,
   erfuelltRichtung,
   istGleichwertig,
+  lehrkraftGebunden,
   type TeilgruppenProfil
 } from '../src/teilgruppen.js';
 
@@ -288,5 +289,24 @@ describe('Teilgruppen: Gleichwertigkeit eines Ersatzes', () => {
     const g = istGleichwertig(stell, geplant, kontext({ raum: 'hoersaal', zeitMin: 45 }));
     expect(g.ok).toBe(false);
     expect(g.gruende.join(' ')).toMatch(/Bedarf/);
+  });
+});
+
+describe('lehrkraftGebunden: wann die Lehrkraft eine Phase ganz bindet', () => {
+  const b = (lernweg: string, interaktion: string[], rolle: string[]) =>
+    ({ steuerung: { lernweg }, interaktion, rolle }) as unknown as Pick<Baustein, 'steuerung' | 'rolle' | 'interaktion'>;
+
+  it('Lernweg von der Lehrkraft festgelegt, Lernende arbeiten selbst (Partner, Gruppe): nicht gebunden', () => {
+    expect(lehrkraftGebunden(b('lehrkraft', ['partner'], ['coach']))).toBe(false);
+    expect(lehrkraftGebunden(b('lehrkraft', ['kleingruppe-kooperativ'], ['moderator']))).toBe(false);
+  });
+
+  it('Lernweg von der Lehrkraft und lehrergeleitetes Plenum: gebunden', () => {
+    expect(lehrkraftGebunden(b('lehrkraft', ['plenum-lehrergeleitet', 'einzel'], ['moderator']))).toBe(true);
+  });
+
+  it('Instruktion bindet immer, geteilter Lernweg ohne Instruktion nie', () => {
+    expect(lehrkraftGebunden(b('geteilt', ['partner'], ['instrukteur']))).toBe(true);
+    expect(lehrkraftGebunden(b('geteilt', ['plenum-lehrergeleitet'], ['coach']))).toBe(false);
   });
 });

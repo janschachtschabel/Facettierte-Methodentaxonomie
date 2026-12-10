@@ -39,8 +39,8 @@
     "organisation": "lehrkraft",
     "lernweg": "lehrkraft",
     "inhalt": "lehrkraft",
-    "sozial": "lernende",
-    "bewertung": "lehrkraft"
+    "bewertung": "lehrkraft",
+    "sozial": "lehrkraft"
   },
   "adaptivitaet": [
     "uniform"

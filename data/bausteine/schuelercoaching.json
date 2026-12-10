@@ -36,11 +36,11 @@
     "geleitet"
   ],
   "steuerung": {
-    "organisation": "geteilt",
-    "lernweg": "lernende",
-    "inhalt": "geteilt",
-    "sozial": "geteilt",
-    "bewertung": "geteilt"
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lernende",
+    "sozial": "lehrkraft",
+    "bewertung": "lernende"
   },
   "adaptivitaet": [
     "mikro",

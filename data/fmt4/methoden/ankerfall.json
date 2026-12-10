@@ -440,43 +440,6 @@
       }
     },
     {
-      "facette": "decision.authority",
-      "wert": {
-        "bereich": "decision.social",
-        "modus": "authority.sole",
-        "halter": [
-          "lehrkraft"
-        ]
-      },
-      "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
-      "fmt3": {
-        "merkmal": "F17",
-        "status": "ki_geprueft"
-      }
-    },
-    {
-      "facette": "decision.authority",
-      "wert": {
-        "bereich": "decision.assessment",
-        "modus": "authority.joint",
-        "halter": [
-          "lehrkraft",
-          "lernende"
-        ]
-      },
-      "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
-      "fmt3": {
-        "merkmal": "F17",
-        "status": "ki_geprueft"
-      }
-    },
-    {
       "facette": "task.reference_practice",
       "wert": {
         "kind": "context.simulated",
@@ -897,6 +860,75 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-DA007",
+        "facette": "decision.authority",
+        "vorher": [
+          {
+            "bereich": "organisation",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "lernweg",
+            "traeger": "geteilt"
+          },
+          {
+            "bereich": "inhalt",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "sozial",
+            "traeger": "geteilt"
+          },
+          {
+            "bereich": "bewertung",
+            "traeger": "lehrkraft"
+          }
+        ],
+        "nachher": [
+          {
+            "bereich": "organisation",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "lernweg",
+            "traeger": "geteilt"
+          },
+          {
+            "bereich": "inhalt",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "sozial",
+            "traeger": "geteilt"
+          },
+          {
+            "bereich": "bewertung",
+            "traeger": "lehrkraft"
+          }
+        ],
+        "vorschlaege_erledigt": [
+          {
+            "bereich": "decision.social",
+            "modus": "authority.sole",
+            "halter": [
+              "lehrkraft"
+            ]
+          },
+          {
+            "bereich": "decision.assessment",
+            "modus": "authority.joint",
+            "halter": [
+              "lehrkraft",
+              "lernende"
+            ]
+          }
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Sozialform bleibt geteilt (Vorschlag Lehrkraft verworfen, kuratierter Wert). Bewertung bleibt Lehrkraft (Vorschlag geteilt verworfen, kuratierter Wert). Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
       }
     ]
   }

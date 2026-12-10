@@ -38,11 +38,11 @@
     "offen"
   ],
   "steuerung": {
-    "organisation": "geteilt",
     "lernweg": "geteilt",
     "inhalt": "lehrkraft",
-    "sozial": "geteilt",
-    "bewertung": "geteilt"
+    "bewertung": "geteilt",
+    "organisation": "lehrkraft",
+    "sozial": "lehrkraft"
   },
   "adaptivitaet": [
     "diff-prozess",

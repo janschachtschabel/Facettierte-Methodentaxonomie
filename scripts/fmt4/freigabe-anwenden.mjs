@@ -3,7 +3,9 @@
  * FMT 4.0 – Freigegebene Korrekturen in die Methodenprofile übernehmen.
  *
  * Quellen:
- *  - data/fmt4/freigabe/datenkorrekturen.json   Korrekturen an aktiven Aussagen (hinzufügen/entfernen je Facette)
+ *  - data/fmt4/freigabe/datenkorrekturen.json   Korrekturen an aktiven Aussagen (hinzufügen/entfernen je Facette);
+ *                                               optional `vorschlaege_erledigt`: entschiedene FMT-3-Vorschläge, die
+ *                                               aus Profil und fmt3-vorschlaege.json gestrichen werden
  *  - data/fmt4/freigabe/fmt3-freigaben.json     optional: Liste freigegebener FMT-3-Vorschläge
  *                                               [{ "kennung", "facette", "wert", "freigegeben": "YYYY-MM-DD" }]
  *
@@ -30,6 +32,7 @@ const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let geaendert = 0;
 
 const protokoll = [];
+const erledigteVorschlaege = [];
 
 const korrekturen = readJson(path.join(DIR, 'freigabe', 'datenkorrekturen.json')).korrekturen.filter((k) => k.freigegeben);
 for (const k of korrekturen) {
@@ -47,10 +50,25 @@ for (const k of korrekturen) {
     p.aussagen.splice(letzte >= 0 ? letzte + 1 : p.aussagen.length, 0, neu);
   }
   const nachher = p.aussagen.filter((a) => a.facette === k.facette && a.stand === 'aktiv' && a.eignung !== 'not_recommended').map((a) => a.wert);
-  (p.provenienz.korrekturen_4_0 ||= []).push({ id: k.id, facette: k.facette, vorher, nachher, freigegeben: k.freigegeben, begruendung: k.begruendung });
+  // Entschiedene FMT-3-Vorschläge derselben Facette fallen weg (übernommen über hinzufuegen oder verworfen)
+  const erledigt = (k.vorschlaege_erledigt || []).filter((w) => p.aussagen.some((a) => a.facette === k.facette && a.stand === 'vorschlag' && gleich(a.wert, w)));
+  p.aussagen = p.aussagen.filter((a) => !(a.facette === k.facette && a.stand === 'vorschlag' && erledigt.some((w) => gleich(w, a.wert))));
+  for (const w of erledigt) erledigteVorschlaege.push({ kennung: k.kennung, facette: k.facette, wert: w });
+  (p.provenienz.korrekturen_4_0 ||= []).push({ id: k.id, facette: k.facette, vorher, nachher, ...(erledigt.length ? { vorschlaege_erledigt: erledigt } : {}), freigegeben: k.freigegeben, begruendung: k.begruendung });
   protokoll.push(`${k.id} ${k.kennung} ${k.facette}: ${JSON.stringify(vorher)} → ${JSON.stringify(nachher)}`);
   if (!trocken) fs.writeFileSync(profilPfad(k.kennung), JSON.stringify(p, null, 2) + '\n');
   geaendert++;
+}
+
+// Erledigte Vorschläge auch aus dem Freigaberegister streichen
+if (erledigteVorschlaege.length) {
+  const regPfad = path.join(DIR, 'freigabe', 'fmt3-vorschlaege.json');
+  const reg = readJson(regPfad);
+  const vorher = reg.eintraege.length;
+  reg.eintraege = reg.eintraege.filter((e) => !erledigteVorschlaege.some((x) => x.kennung === e.kennung && x.facette === e.facette && gleich(x.wert, e.wert)));
+  reg.anzahl = reg.eintraege.length;
+  protokoll.push(`Freigaberegister: ${vorher - reg.eintraege.length} erledigte Vorschläge gestrichen`);
+  if (!trocken) fs.writeFileSync(regPfad, JSON.stringify(reg, null, 2) + '\n');
 }
 
 const fmt3Datei = path.join(DIR, 'freigabe', 'fmt3-freigaben.json');

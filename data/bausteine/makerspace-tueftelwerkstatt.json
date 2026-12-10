@@ -42,9 +42,9 @@
   "steuerung": {
     "organisation": "lernende",
     "lernweg": "lernende",
-    "inhalt": "lernende",
     "sozial": "lernende",
-    "bewertung": "lernende"
+    "inhalt": "geteilt",
+    "bewertung": "geteilt"
   },
   "adaptivitaet": [
     "diff-inhalt",
