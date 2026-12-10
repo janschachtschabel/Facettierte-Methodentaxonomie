@@ -39,8 +39,11 @@ export function profilBestand(b: fmt4.ProfilBuendel): ProfilBestand {
   return { methoden: b.methoden.length, mitAussagen, aussagen, vorschlaege, rollen, arten, facettenMitAussagen: benutzt.size, jeWFeld };
 }
 
-/** Frühere Sprungmarken der Systematik und ihr heutiges Ziel (alte Links bleiben gültig). */
-export const ALTE_SPRUNGMARKEN: Record<string, string> = { sichten: 'w-felder', merkmale: 'facetten' };
+/** Frühere Sprungmarken der Systematik und ihr heutiges Ziel auf der Seite (alte Links bleiben gültig). */
+export const ALTE_SPRUNGMARKEN: Record<string, string> = { sichten: 'w-felder', einstieg: 'gesamtbild' };
+
+/** Frühere Sprungmarken, deren Inhalt die Seite verlassen hat, und die Seite, auf der er heute steht. */
+export const ALTE_SEITEN: Record<string, string> = { facetten: '/katalog/facetten', merkmale: '/katalog/facetten' };
 
 /** Heutige Sprungmarke zu einem Hash wie „#sichten“; undefined, wenn er nicht umgeleitet wird. */
 export function neueSprungmarke(hash: string): string | undefined {
@@ -49,6 +52,8 @@ export function neueSprungmarke(hash: string): string | undefined {
 
 /** Eine echte Aussage aus den Profilen für die Anatomie-Grafik der Systematik. */
 export interface AussageBeispiel {
+  /** Kennung der Methode (für den Abruf ihres vollständigen Profils). */
+  kennung: string;
   methode: string;
   facetteId: string;
   facetteLabel: string;
@@ -91,6 +96,7 @@ export function aussageBeispiel(b: fmt4.ProfilBuendel, bevorzugt = 'gruppenpuzzl
   const roh = a[1];
   const wert = typeof roh === 'string' ? (f.werte?.[roh] ?? roh) : typeof roh === 'boolean' ? (roh ? 'ja' : 'nein') : JSON.stringify(roh);
   return {
+    kennung: m.kennung,
     methode: m.name,
     facetteId: f.id,
     facetteLabel: f.label,
@@ -103,4 +109,16 @@ export function aussageBeispiel(b: fmt4.ProfilBuendel, bevorzugt = 'gruppenpuzzl
     ...(f.werttyp ? { werttyp: f.werttyp } : {}),
     vorschlag: Boolean(a[2]?.v)
   };
+}
+
+/**
+ * Prüfstand und Quelle der Beispielaussage im vollständigen Methodenprofil (GET /api/profiles/<kennung>?herkunft=1): die
+ * Aussage mit derselben Facette und demselben gespeicherten Wert. null ohne Profil oder ohne Treffer.
+ */
+export function aussageHerkunft(profil: fmt4.Profil | null, x: AussageBeispiel): { review?: string; quelle?: string } | null {
+  if (!profil) return null;
+  const roh = JSON.stringify(x.roh);
+  const a = (profil.aussagen ?? []).find((y) => y.facette === x.facetteId && JSON.stringify(y.wert) === roh);
+  if (!a) return null;
+  return { review: a.review, quelle: a.quelle };
 }

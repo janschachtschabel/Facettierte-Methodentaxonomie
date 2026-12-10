@@ -52,7 +52,8 @@ describe('W-Raster in der Oberfläche', () => {
     expect(screen.queryByRole('table', { name: 'W-Raster' })).toBeNull();
     expect(screen.queryByRole('table', { name: 'Raumtypen' })).toBeNull();
     const wFelder = screen.getByRole('heading', { name: 'Neun W-Felder' }).closest('section') as HTMLElement;
-    expect(within(wFelder).getAllByRole('button', { name: /Facetten?$/ }).length).toBe(9);
+    // Jedes W-Feld führt zu seinen Facetten im Katalog.
+    expect(within(wFelder).getAllByRole('link').filter((a) => (a.getAttribute('href') ?? '').startsWith('/katalog/facetten?wfeld=')).length).toBe(9);
 
     const sec = sectionOf('Ablaufplanung: wie der Baukasten Methoden zu einem Ablauf zusammensetzt');
     const ziele = within(sec).getByRole('table', { name: 'Zielarten' });

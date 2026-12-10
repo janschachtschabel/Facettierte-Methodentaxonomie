@@ -189,6 +189,15 @@ describe('Katalog-Arten als eigene Seiten', () => {
     expect(screen.getAllByText(PROFILE.wFelder[0].name).length).toBeGreaterThan(0);
   });
 
+  it('Facetten: ?wfeld= wählt das W-Feld; ein unbekannter Wert wählt „Lernende“', () => {
+    zeige('/katalog/facetten?wfeld=zeit');
+    const gruppe = screen.getByRole('group', { name: 'W-Felder' });
+    expect(within(gruppe).getByRole('button', { name: /^Zeit/ }).getAttribute('aria-pressed')).toBe('true');
+    cleanup();
+    zeige('/katalog/facetten?wfeld=gibtesnicht');
+    expect(within(screen.getByRole('group', { name: 'W-Felder' })).getByRole('button', { name: /^Lernende/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+
   it.each(['methoden', 'grossformen', 'hilfen', 'ablaufmuster', 'ansaetze', 'teilgruppen', 'facetten'] as ArtId[])(
     'Kopf der Art %s: Titel, Satz, Zahl aus katalogArten und Brotkrume',
     async (id) => {

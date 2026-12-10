@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import { suchkern } from '@fmt/core';
 import { useSuchdaten } from '../data/SuchdatenContext.js';
 import { useProfile } from '../data/ProfileContext.js';
@@ -9,16 +9,28 @@ import { DifferenzierungGrafik, type DifferenzierungDaten } from '../components/
 import { SuchfaehigkeitBalken } from '../components/suchkern/grafik/BestandGrafik.js';
 import { GesamtbildGrafik } from '../components/suchkern/grafik/GesamtbildGrafik.js';
 import { AussageGrafik, type AussageGrafikDaten, type AussageTeil } from '../components/suchkern/grafik/AussageGrafik.js';
+import { AufbauGrafik, type AufbauKasten } from '../components/suchkern/grafik/AufbauGrafik.js';
+import { EvidenzGrafik } from '../components/suchkern/grafik/EvidenzGrafik.js';
 import { TaxonomieUebersicht, type WFeldPlanung } from '../components/profil/TaxonomieUebersicht.js';
 import { AUSSAGEART_KLARTEXT, ROLLE_KLARTEXT, WERTTYP_KLARTEXT } from '../components/profil/klartext.js';
-import { WFelderUebersicht } from '../components/profil/WFelderUebersicht.js';
-import { FacettenTabelle } from '../components/profil/FacettenTabelle.js';
-import { aussageBeispiel, profilBestand, neueSprungmarke, type ProfilBestand } from '../components/profil/systematikDaten.js';
+import {
+  ALTE_SEITEN,
+  aussageBeispiel,
+  aussageHerkunft,
+  profilBestand,
+  neueSprungmarke,
+  type AussageBeispiel,
+  type ProfilBestand
+} from '../components/profil/systematikDaten.js';
 import { Vokabulare } from '../components/suchkern/systematik/Vokabulare.js';
 import { Ablaufplanung } from '../components/suchkern/systematik/Ablaufplanung.js';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { InfoKnopf } from '../components/InfoKnopf.js';
-import { katalogArten } from '../data/katalogArten.js';
+import { EVIDENZGRAD_TEXT } from '../components/EvidenceBadge.js';
+import { useKatalogArten } from '../data/useKatalogArten.js';
+import { belegZahlen } from '../data/belege.js';
+import { useMethodenProfil } from '../data/methodenProfil.js';
+import { HERKUNFT_TEXT, herkunftArt, reviewText } from '../data/eintragPruefstand.js';
 import { PLAN_STATUS_KLARTEXT, bestand, planStatus, verbindlichkeiten } from '../components/suchkern/systematik/daten.js';
 
 export { zuordnungsStufen, GRUNDLAGE_TEXT } from '../components/suchkern/systematik/Ablaufplanung.js';
@@ -28,22 +40,19 @@ type suchkernProfil = NonNullable<ReturnType<typeof useProfile>['buendel']>;
 
 const zahl = (n: number) => n.toLocaleString('de-DE');
 
-/** Namen und Adressen der Katalog-Arten (ohne Zahlen) für die Verweise der Seite. */
-const KATALOG_ARTEN = katalogArten({ bundle: null, muster: null, profile: null, istGeruest: null });
-
 /**
- * Sprungziele der Seite in ihrer Reihenfolge: erst was man zum Verstehen braucht, dann Nachschlagen, am Ende Stand
- * und Grenzen.
+ * Sprungziele der Seite in ihrer Reihenfolge: zuerst die vier Schaubilder, dann die Vertiefung, am Ende Stand und
+ * Grenzen.
  */
 export const ABSCHNITTE: Array<[string, string]> = [
-  ['einstieg', 'Worum es geht'],
+  ['gesamtbild', 'Das Gesamtbild'],
   ['w-felder', 'Neun W-Felder'],
-  ['aussage', 'Rolle und Aussageart'],
+  ['aussage', 'Anatomie einer Aussage'],
+  ['evidenz', 'Evidenzgrade'],
   ['vertraege', 'Drei Verträge'],
   ['zusageklasse', 'Zusageklassen'],
   ['differenzierung', 'Binnendifferenzierung'],
   ['ablaufplanung', 'Ablaufplanung'],
-  ['facetten', 'Alle Facetten'],
   ['vokabulare', 'Vokabulare'],
   ['bestand', 'Stand der Datenbank'],
   ['grenzen', 'Grenzen und offene Punkte']
@@ -86,10 +95,16 @@ const ACHSWERT: Record<string, string> = {
 
 /* ---------- Daten der Grafiken ---------- */
 
+/** Prüfstand und Herkunft der Beispielaussage: „…“ beim Laden, „nicht verfügbar“, wenn der Abruf scheitert. */
+type HerkunftStand = { laedt: true } | { fehler: true } | { review?: string; quelle?: string } | null;
+
 /** Anatomie einer Aussage: eine echte Aussage aus den Profilen mit ihren Bestandteilen im Klartext. */
-function aussageDaten(pb: suchkernProfil, arten: Array<{ id: string; aussage: string }>, geprueft: number): AussageGrafikDaten | null {
-  const x = aussageBeispiel(pb);
+function aussageDaten(pb: suchkernProfil, x: AussageBeispiel | undefined, arten: Array<{ id: string; aussage: string }>, herkunft: HerkunftStand): AussageGrafikDaten | null {
   if (!x) return null;
+  const pruefstand =
+    herkunft && 'laedt' in herkunft ? '…' : herkunft && 'fehler' in herkunft ? 'nicht verfügbar' : reviewText(herkunft?.review);
+  const quelle =
+    herkunft && 'laedt' in herkunft ? '…' : herkunft && 'fehler' in herkunft ? 'nicht verfügbar' : HERKUNFT_TEXT[herkunftArt(herkunft?.quelle)];
   const wName = new Map(pb.wFelder.map((w) => [w.id, w.name]));
   const rolleText: Record<string, string> = {
     bedingung: 'Muss gegeben sein, damit die Methode durchführbar ist.',
@@ -127,8 +142,13 @@ function aussageDaten(pb: suchkernProfil, arten: Array<{ id: string; aussage: st
     },
     {
       feld: 'Prüfstand',
-      wert: geprueft === 0 ? 'ungeprüft' : 'ungeprüft (wie fast alle Aussagen)',
-      erklaerung: 'Nur eine fachlich geprüfte Aussage kann eine Zusage tragen.'
+      wert: pruefstand,
+      erklaerung: 'Wie weit die Aussage durchgesehen ist. Nur eine fachlich geprüfte Aussage kann eine Zusage tragen.'
+    },
+    {
+      feld: 'Herkunft',
+      wert: quelle,
+      erklaerung: 'Woher der Wert stammt, etwa aus dem bisherigen Katalog, einer KI-Kuration oder einer fachlichen Freigabe.'
     }
   ];
   return { methode: x.methode, facetteId: x.facetteId, facetteLabel: x.facetteLabel, wFeld: teile[4].wert, wert: x.wert, teile };
@@ -263,22 +283,43 @@ export function SystematikPage() {
   const profile = useProfile();
   const pb = profile.buendel;
   const { bundle: katalog, valuesOf } = useCatalog();
-  const [wFeld, setWFeld] = useState('lernende');
+  const katalogArten = useKatalogArten();
+  const ort = useLocation();
+  const navigate = useNavigate();
 
   const abgeleitet = useMemo(() => {
     if (!b || !pb) return null;
     const best = profilBestand(pb);
     return { best, such: bestand(b), vertraege: vertraegeDaten(b, best), zusage: zusageDaten(b), diff: differenzierungDaten(b) };
   }, [b, pb]);
+  const beleg = useMemo(() => belegZahlen(katalog), [katalog]);
 
-  // Frühere Sprungmarken (#sichten, #merkmale) führen zu den heutigen Abschnitten.
+  // Prüfstand und Herkunft der Beispielaussage stehen nur im vollständigen Profil der Methode.
+  const beispiel = useMemo(() => (pb ? aussageBeispiel(pb) : undefined), [pb]);
+  const beispielProfil = useMethodenProfil(beispiel?.kennung);
+  const herkunft: HerkunftStand = beispielProfil.fehler
+    ? { fehler: true }
+    : beispielProfil.laedt
+      ? { laedt: true }
+      : beispiel
+        ? aussageHerkunft(beispielProfil.profil, beispiel)
+        : null;
+
+  // Frühere Sprungmarken: Facetten und Merkmale stehen heute im Katalog; #sichten und #einstieg führen zu Abschnitten.
+  const seite = ALTE_SEITEN[ort.hash.replace(/^#/, '')];
   useEffect(() => {
-    if (!abgeleitet || typeof window === 'undefined') return;
-    const neu = neueSprungmarke(window.location.hash);
+    if (seite) navigate(seite, { replace: true });
+  }, [seite, navigate]);
+  useEffect(() => {
+    if (!abgeleitet) return;
+    const neu = neueSprungmarke(ort.hash);
     if (!neu) return;
-    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${neu}`);
-    document.getElementById(neu)?.scrollIntoView?.();
-  }, [abgeleitet]);
+    navigate({ pathname: ort.pathname, search: ort.search, hash: `#${neu}` }, { replace: true });
+  }, [abgeleitet, ort.hash, ort.pathname, ort.search, navigate]);
+  useEffect(() => {
+    if (!abgeleitet || !ort.hash) return;
+    document.getElementById(ort.hash.slice(1))?.scrollIntoView?.();
+  }, [abgeleitet, ort.hash]);
 
   if (error || profile.error) return <div className="page-section">{error || profile.error}</div>;
   if (!b || !pb || !abgeleitet) return <div className="page-section">{loading || profile.loading ? 'Lade Systematik …' : 'Die Daten der Systematik fehlen.'}</div>;
@@ -290,21 +331,17 @@ export function SystematikPage() {
   const begriffe = b.vokabulare.reduce((n, v) => n + v.terms.length, 0);
   const klassenZahl = abgeleitet.zusage.klassen.length;
   const arten = katalog?.arten ?? [];
-  const aussage = aussageDaten(pb, arten, such.geprueft);
+  const aussage = aussageDaten(pb, beispiel, arten, herkunft);
   const nF = pb.facetten.length;
   const nW = pb.wFelder.length;
 
-  /** Die Bausteine der Systematik in einem Satz je Baustein, mit Sprung zum Abschnitt. */
-  const bausteine: Array<{ ziel: string; titel: string; text: ReactNode }> = [
-    { ziel: 'facetten', titel: `${nF} Facetten`, text: 'Jede Facette beschreibt eine Seite einer Methode, etwa die Lernhandlung, die Gruppengröße oder die Mindestdauer.' },
-    { ziel: 'w-felder', titel: `${nW} W-Felder`, text: `Sie ordnen die Facetten nach den didaktischen W-Fragen: ${pb.wFelder.map((w) => w.frage).join(' ')}` },
-    {
-      ziel: 'aussage',
-      titel: 'Aussagen',
-      text: 'Jede Angabe an einer Methode ist eine einzelne Aussage mit Rolle und Aussageart; eine Bedingung hat zudem eine Kraft.'
-    },
-    { ziel: 'vertraege', titel: 'Drei Verträge', text: 'Anfrage, Katalog und Plan verwenden dieselben Facetten und lassen sich deshalb gegeneinander prüfen.' },
-    { ziel: 'zusageklasse', titel: `${klassenZahl} Zusageklassen`, text: 'Die Suche nennt je Methode eine Klasse mit Gründen und die nächste Rückfrage.' }
+  const anzahl = (id: string) => katalogArten.find((a) => a.id === id)?.anzahl ?? null;
+  const kaesten: AufbauKasten[] = [
+    { id: 'szenario', titel: 'Szenario', text: 'Was die Lehrkraft vorhat: Ziel, Lerngruppe, Zeit, Raum', to: '/' },
+    { id: 'ablaufmuster', titel: 'Ablaufmuster', zahl: anzahl('ablaufmuster'), text: 'Welche Schritte ein Ablauf braucht', to: '/katalog/ablaufmuster' },
+    { id: 'methoden', titel: 'Methoden', zahl: anzahl('methoden'), text: 'Was in einem Schritt geschieht', to: '/katalog/methoden' },
+    { id: 'hilfen', titel: 'Hilfen', zahl: anzahl('hilfen'), text: 'Begleiten eine Methode', to: '/katalog/hilfen' },
+    { id: 'teilgruppen', titel: 'Teilgruppen', zahl: anzahl('teilgruppen'), text: 'Tausch oder Hilfe für einen Teil der Klasse', to: '/katalog/teilgruppen' }
   ];
 
   const ungeprueft = such.geprueft === 0 ? 'ungeprüft' : `bis auf ${zahl(such.geprueft)} ungeprüft`;
@@ -322,15 +359,6 @@ export function SystematikPage() {
             Die Taxonomie beschreibt jede Methode in Facetten. Jede Facette gehört zu einem oder mehreren der neun W-Felder, die
             den didaktischen W-Fragen folgen. Dieselben W-Felder ordnen die Anfrage einer Lehrkraft und die Methoden im Katalog.
           </p>
-          <p className="suchkern-kopf-lede">
-            Im Katalog nachschlagen:{' '}
-            {KATALOG_ARTEN.map((a, i) => (
-              <span key={a.id}>
-                {i > 0 && ' · '}
-                <Link to={a.pfad}>{a.titel}</Link>
-              </span>
-            ))}
-          </p>
           <nav aria-label="Abschnitte der Seite" className="card suchkern-kopf-nav" style={{ padding: '12px 14px' }}>
             <ol>
               {ABSCHNITTE.map(([id, t]) => (
@@ -341,82 +369,74 @@ export function SystematikPage() {
             </ol>
           </nav>
         </div>
-        <TaxonomieUebersicht
-          buendel={pb}
-          planung={planung}
-          vokabulare={b.vokabulare.length}
-          begriffe={begriffe}
-          onWaehle={setWFeld}
-        />
       </header>
 
-      {/* 1 Einstieg */}
-      <section id="einstieg" aria-labelledby="einstieg-h" style={{ marginTop: 26 }}>
-        <h2 id="einstieg-h">Worum es geht</h2>
-        <div className="suchkern-einstieg">
-          <div>
-            <p className="suchkern-text">
-              Die Systematik beschreibt Unterricht so, dass sich Anfrage und Methode Angabe für Angabe vergleichen lassen. Sie
-              besteht aus fünf Bausteinen:
-            </p>
-            <dl className="suchkern-bausteine" aria-label="Bausteine der Systematik">
-              {bausteine.map((x) => (
-                <div key={x.titel}>
-                  <dt>
-                    <a href={`#${x.ziel}`}>{x.titel}</a>
-                  </dt>
-                  <dd>{x.text}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="suchkern-text">So bleibt sichtbar, was eine Methode für eine Anfrage stützt und was dafür noch fehlt.</p>
+      {/* 1 Gesamtbild */}
+      <Abschnitt id="gesamtbild" titel="Das Gesamtbild">
+        <p className="suchkern-text">
+          Die Datenbank beschreibt Unterricht in drei Ebenen: Aus dem Szenario der Lehrkraft wählt der Baukasten ein Ablaufmuster
+          und füllt dessen Schritte mit Methoden. Hilfen begleiten eine Methode, Teilgruppen-Regeln sagen, was sich für einen Teil
+          der Klasse ändert.
+        </p>
+        <AufbauGrafik kaesten={kaesten} />
+        <p className="suchkern-text">
+          Im Katalog nachschlagen:{' '}
+          {katalogArten.map((a, i) => (
+            <span key={a.id}>
+              {i > 0 && ' · '}
+              <Link to={a.pfad}>{a.titel}</Link>
+            </span>
+          ))}
+        </p>
+        <div className="suchkern-zusagen-reihe">
+          <div className="card" style={{ padding: 16 }}>
+            <h3 style={{ marginTop: 0 }}>Was die Taxonomie kann</h3>
+            <ul className="suchkern-kartenliste">
+              <li>Methoden nach einem geschlossenen Eingabevertrag suchen und je Methode eine Zusageklasse mit Gründen nennen.</li>
+              <li>Offene Punkte, Vorbehalte mit ihrer Ursache und die eine nächste Rückfrage benennen.</li>
+              <li>Anpassungen für Teilgruppen in fester Reihenfolge prüfen, mit drei getrennten Befunden.</li>
+              <li>Jede Angabe an einer Methode mit Rolle, Aussageart und W-Feld ausweisen.</li>
+            </ul>
           </div>
-          <div className="suchkern-einstieg-karten">
-            <div className="card" style={{ padding: 16 }}>
-              <h3 style={{ marginTop: 0 }}>Was die Taxonomie kann</h3>
-              <ul className="suchkern-kartenliste">
-                <li>Methoden nach einem geschlossenen Eingabevertrag suchen und je Methode eine Zusageklasse mit Gründen nennen.</li>
-                <li>Offene Punkte, Vorbehalte mit ihrer Ursache und die eine nächste Rückfrage benennen.</li>
-                <li>Anpassungen für Teilgruppen in fester Reihenfolge prüfen, mit drei getrennten Befunden.</li>
-                <li>Jede Angabe an einer Methode mit Rolle, Aussageart und W-Feld ausweisen.</li>
-              </ul>
-            </div>
-            <div className="card" style={{ padding: 16 }}>
-              <h3 style={{ marginTop: 0 }}>Was die Taxonomie nicht zusagt</h3>
-              <ul aria-label="Zusagegrenzen" className="suchkern-kartenliste">
-                {Object.entries(uiT.zusagegrenzen).map(([k, v]) => (
-                  <li key={k}>{k === 'profil' ? `Profil: ${v}.` : v}</li>
-                ))}
-                <li>
-                  Alle {zahl(best.aussagen)} Aussagen der Methodenprofile sind {ungeprueft}.
-                </li>
-              </ul>
-            </div>
+          <div className="card" style={{ padding: 16 }}>
+            <h3 style={{ marginTop: 0 }}>Was die Taxonomie nicht zusagt</h3>
+            <ul aria-label="Zusagegrenzen" className="suchkern-kartenliste">
+              {Object.entries(uiT.zusagegrenzen).map(([k, v]) => (
+                <li key={k}>{k === 'profil' ? `Profil: ${v}.` : v}</li>
+              ))}
+              <li>
+                Alle {zahl(best.aussagen)} Aussagen der Methodenprofile sind {ungeprueft}.
+              </li>
+            </ul>
           </div>
         </div>
-      </section>
+      </Abschnitt>
 
       {/* 2 W-Felder */}
       <Abschnitt id="w-felder" titel={`${nW === 9 ? 'Neun' : nW} W-Felder`}>
         <p className="suchkern-text">
           Die W-Felder ordnen die Facetten nach den Fragen der Unterrichtsplanung. Eine Facette steht in dem W-Feld, zu dessen
-          Frage sie etwas sagt, manche in zweien. Ein Klick auf ein W-Feld zeigt seine Facetten.{' '}
+          Frage sie etwas sagt, manche in zweien. Ein Klick auf ein W-Feld zeigt seine Facetten im Katalog.{' '}
           <InfoKnopf thema="W-Felder">
             Eine Aussage gibt es nur einmal: Sie steht an der Methode. Das W-Feld ändert nur, wo sie gezeigt wird, nicht was sie
             sagt. Für Lernziele, Lerninhalte und Zeit sagt vor allem die Anfrage etwas, die Methode nur wenig.
           </InfoKnopf>
         </p>
-        <WFelderUebersicht buendel={pb} ausgewaehlt={wFeld} onWaehle={setWFeld} />
+        <TaxonomieUebersicht buendel={pb} planung={planung} vokabulare={b.vokabulare.length} begriffe={begriffe} />
       </Abschnitt>
-
-      {/* 3 Rolle und Aussageart */}
-      <Abschnitt id="aussage" titel="Aussagen: Rolle und Aussageart">
+      {/* 3 Anatomie einer Aussage */}
+      <Abschnitt id="aussage" titel="Anatomie einer Aussage">
         <p className="suchkern-text">
           Eine Aussage ist mehr als ein Wert. Ihre Aussageart sagt, was für eine Angabe sie ist, ihre Rolle, wie sie in der Suche
           wirkt. Eine Bedingung hat zudem eine Kraft: hart bindet, weich ergibt höchstens einen Vorbehalt. Das Beispiel stammt
           unverändert aus den Methodenprofilen.
         </p>
         {aussage && <AussageGrafik daten={aussage} />}
+        <p className="suchkern-text">
+          Alle Facetten mit ihren Definitionen stehen im Katalog unter <Link to="/katalog/facetten">Facetten</Link>, alle Methoden
+          unter <Link to="/katalog/methoden">Methoden</Link>. Den Prüfstand jeder Methode zeigt ihre Seite unter „Prüfstand dieses
+          Eintrags“.
+        </p>
         <div className="suchkern-nebeneinander">
           <div>
             <h3>Die {arten.length === 5 ? 'fünf' : arten.length} Aussagearten</h3>
@@ -468,7 +488,20 @@ export function SystematikPage() {
         </div>
       </Abschnitt>
 
-      {/* 4 Verträge */}
+      {/* 4 Evidenzgrade */}
+      <Abschnitt id="evidenz" titel="Evidenzgrade">
+        <p className="suchkern-text">
+          Zu jeder Methode nennt der Katalog Befunde mit einem Grad. Der Bezug sagt, ob der Befund der Methode selbst, ihrem
+          Wirkprinzip oder ganzen Programmen gilt.
+        </p>
+        <EvidenzGrafik daten={{ aussagen: beleg.aussagen, jeGrad: beleg.jeGrad, gradBezug: beleg.gradBezug, gradText: EVIDENZGRAD_TEXT }} />
+        <p className="suchkern-text">
+          Die Grade A, B und C sind die heutige Einstufung. Vorgeschlagen sind vier Vertrauensstufen; sie stehen noch nicht in den
+          Daten. <Link to="/katalog/belege">Alle Quellen &amp; Belege</Link>
+        </p>
+      </Abschnitt>
+
+      {/* 5 Verträge */}
       <Abschnitt id="vertraege" titel="Drei Verträge: Anfrage, Katalog, Plan">
         <div className="suchkern-einstieg">
           <p className="suchkern-text">
@@ -497,7 +530,7 @@ export function SystematikPage() {
         <VertraegeGrafik daten={abgeleitet.vertraege} />
       </Abschnitt>
 
-      {/* 5 Zusageklasse */}
+      {/* 6 Zusageklasse */}
       <Abschnitt id="zusageklasse" titel="Von der Angabe zur Zusageklasse">
         <p className="suchkern-text">
           Die Methodensuche läuft in festen Schritten. Am Ende steht für jede Methode eine von {klassenZahl} Zusageklassen. Nur
@@ -523,7 +556,7 @@ export function SystematikPage() {
         </p>
       </Abschnitt>
 
-      {/* 6 Binnendifferenzierung */}
+      {/* 7 Binnendifferenzierung */}
       <Abschnitt id="differenzierung" titel="Binnendifferenzierung: Reihenfolge der Anpassungen und Zielwirkung">
         <div className="suchkern-nebeneinander">
           <p className="suchkern-text" style={{ marginTop: 0 }}>
@@ -554,7 +587,7 @@ export function SystematikPage() {
         </details>
       </Abschnitt>
 
-      {/* 7 Ablaufplanung */}
+      {/* 8 Ablaufplanung */}
       <Abschnitt id="ablaufplanung" titel="Ablaufplanung: wie der Baukasten Methoden zu einem Ablauf zusammensetzt">
         <p className="suchkern-text">
           Der Baukasten setzt Methoden entlang einer Funktionskette zu einem Ablauf zusammen. Dafür nutzt er Operatoren,
@@ -566,19 +599,10 @@ export function SystematikPage() {
         </p>
         <p className="suchkern-text">
           Alle Ablaufmuster mit ihren Schritten, Zeitanteilen und Varianten stehen im Katalog unter{' '}
-          <Link to="/katalog/ablaufmuster">Ablaufmuster</Link>, die didaktischen Ansätze unter <Link to="/katalog/ansaetze">Ansätze</Link>.
+          <Link to="/katalog/ablaufmuster">Ablaufmuster</Link>, die didaktischen Ansätze unter <Link to="/katalog/ansaetze">Ansätze</Link>,
+          die Planungsregeln und Ablaufprüfungen unter <Link to="/katalog/regeln">Regeln</Link>.
         </p>
         <Ablaufplanung />
-      </Abschnitt>
-
-      {/* 8 Facetten */}
-      <Abschnitt id="facetten" titel={`Alle ${nF} Methodenfacetten und ${pb.szenarioFacetten.length} Szenariofacetten`}>
-        <p className="suchkern-text">
-          Die Tabelle nennt jede Facette eines Methodenprofils mit W-Feldern, Aussageart, Rolle, Werttyp und Definition.{' '}
-          {best.facettenMitAussagen} der {nF} Facetten tragen heute Aussagen an Methoden. Zum Nachschlagen stehen sie auch{' '}
-          <Link to="/katalog/facetten">im Katalog</Link>.
-        </p>
-        <FacettenTabelle buendel={pb} />
       </Abschnitt>
 
       {/* 9 Vokabulare */}
