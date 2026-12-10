@@ -246,6 +246,20 @@ describe('Layout mit Seitenleiste', () => {
     expect(document.activeElement).toBe(menue);
   });
 
+  it('breit: war der Öffner nicht fokussiert (Safari), geht der Fokus nach Esc an den KI-Knopf', () => {
+    setzeBreite(1280);
+    zeigeLayout('/katalog/methoden');
+    const ki = leiste().querySelector<HTMLElement>('.lt-fuss [data-ki-knopf]')!;
+    (document.activeElement as HTMLElement | null)?.blur();
+    expect(document.activeElement).toBe(document.body);
+    fireEvent.click(ki);
+    const dialog = screen.getByRole('dialog');
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(ki);
+  });
+
   it('wirft localStorage, rendert die Leiste trotzdem', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('kein Speicher');

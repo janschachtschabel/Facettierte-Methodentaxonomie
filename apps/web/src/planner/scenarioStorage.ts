@@ -115,6 +115,21 @@ export function clearActivePlannerDraft(): void {
   }
 }
 
+/** Entscheidungen je Phase und Gruppe: nur Objekte mit Text-Werten; gefährliche Schlüssel fallen weg. */
+export function bereinigeSubgroupMethods(raw: unknown): SubgroupMethodMap {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const aus: Record<string, Record<string, string>> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (GEFAEHRLICHE_SCHLUESSEL.has(k) || !v || typeof v !== 'object' || Array.isArray(v)) continue;
+    const je: Record<string, string> = {};
+    for (const [g, w] of Object.entries(v as Record<string, unknown>)) {
+      if (!GEFAEHRLICHE_SCHLUESSEL.has(g) && typeof w === 'string') je[g] = w;
+    }
+    aus[k] = je;
+  }
+  return aus as SubgroupMethodMap;
+}
+
 export function loadActivePlannerDraft(): ActivePlannerDraft | null {
   try {
     if (typeof window === 'undefined' || !window.sessionStorage) return null;
@@ -158,18 +173,7 @@ export function loadActivePlannerDraft(): ActivePlannerDraft | null {
       ...(typeof elaboration === 'string' ? { elaboration } : {}),
       ...(istObjekt(aiDiffByStep) ? { aiDiffByStep } : {}),
       ...(kiAusgelassen === true ? { kiAusgelassen } : {}),
-      ...(istObjekt(subgroupMethods)
-        ? {
-            subgroupMethods: Object.fromEntries(
-              Object.entries(subgroupMethods)
-                .filter(([k, v]) => !GEFAEHRLICHE_SCHLUESSEL.has(k) && istObjekt(v))
-                .map(([k, v]) => [
-                  k,
-                  Object.fromEntries(Object.entries(v as Record<string, unknown>).filter(([g, w]) => !GEFAEHRLICHE_SCHLUESSEL.has(g) && typeof w === 'string'))
-                ])
-            ) as SubgroupMethodMap
-          }
-        : {})
+      ...(istObjekt(subgroupMethods) ? { subgroupMethods: bereinigeSubgroupMethods(subgroupMethods) } : {})
     };
   } catch {
     return null;
@@ -668,7 +672,7 @@ export function importScenarioProjectJson(
         oerByStep,
         subgroupMethods:
           parsed.subgroupMethods && typeof parsed.subgroupMethods === 'object' && !Array.isArray(parsed.subgroupMethods)
-            ? (parsed.subgroupMethods as SubgroupMethodMap)
+            ? bereinigeSubgroupMethods(parsed.subgroupMethods)
             : undefined,
         generatedMaterials: Array.isArray(parsed.generatedMaterials)
           ? (parsed.generatedMaterials as GeneratedMaterialItem[])

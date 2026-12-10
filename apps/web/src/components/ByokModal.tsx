@@ -76,9 +76,15 @@ export function ByokModal({ open, onClose, value, onSave, meta }: Props) {
     document.addEventListener('keydown', taste);
     return () => {
       document.removeEventListener('keydown', taste);
-      if (davor && davor.isConnected && !inGeschlossenerSchublade(davor)) davor.focus();
-      if (!davor || document.activeElement !== davor) {
-        document.querySelector<HTMLElement>('.lt-kopf button[aria-controls="leiste"]')?.focus();
+      const brauchbar = !!davor && davor !== document.body && davor.isConnected && !inGeschlossenerSchublade(davor);
+      if (brauchbar) davor?.focus();
+      if (!brauchbar || document.activeElement !== davor) {
+        // Der Öffner war nicht fokussiert (Safari/macOS: Klick fokussiert Knöpfe nicht) oder ist weg: der sichtbare
+        // KI-Knopf (Fuß oder Schiene), unter 1100 px „Menü“.
+        const schmal = typeof window.matchMedia === 'function' && !window.matchMedia('(min-width: 1100px)').matches;
+        const ki = document.querySelector<HTMLElement>('.lt-schiene-fuss [data-ki-knopf]') ?? document.querySelector<HTMLElement>('.lt-fuss [data-ki-knopf]');
+        const menue = document.querySelector<HTMLElement>('.lt-kopf button[aria-controls="leiste"]');
+        (schmal ? menue : (ki ?? menue))?.focus();
       }
     };
   }, [open]);

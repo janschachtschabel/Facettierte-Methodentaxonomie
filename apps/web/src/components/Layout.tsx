@@ -76,6 +76,7 @@ function Rahmen({ children }: { children: React.ReactNode }) {
       <button
         type="button"
         className="btn btn-sm"
+        data-ki-knopf="fuss"
         onClick={() => setLlmSettingsOpen(true)}
         title={
           ki.art === 'eigene'
@@ -101,7 +102,7 @@ function Rahmen({ children }: { children: React.ReactNode }) {
   const kiName = `KI-Einstellungen: ${ki.kurz}${ki.modell ? ` (${ki.modell})` : ''}`;
   const schienenFuss = (
     <>
-      <button type="button" className="lt-symbol" onClick={() => setLlmSettingsOpen(true)} aria-label={kiName} title={kiName} data-ki={ki.art}>
+      <button type="button" className="lt-symbol" onClick={() => setLlmSettingsOpen(true)} aria-label={kiName} title={kiName} data-ki={ki.art} data-ki-knopf="schiene">
         <span aria-hidden="true">⚙</span>
         {ki.art !== 'aus' && <span className="lt-ki-punkt" aria-hidden="true" />}
       </button>

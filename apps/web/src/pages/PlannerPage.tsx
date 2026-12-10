@@ -122,6 +122,7 @@ import {
   DIFF_HANDOFF_KEY,
   exportScenarioProjectJson,
   importScenarioProjectJson,
+  bereinigeSubgroupMethods,
   clearActivePlannerDraft,
   GEFAEHRLICHE_SCHLUESSEL,
   loadActivePlannerDraft,
@@ -1529,7 +1530,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     }
     if (p.aiDiffByStep) setAiDiffByStep(p.aiDiffByStep);
     if (p.oerByStep) setOerByStep(p.oerByStep);
-    setSubgroupMethods(p.subgroupMethods || {});
+    setSubgroupMethods(bereinigeSubgroupMethods(p.subgroupMethods));
     setAutoAdjustments([]);
     setAdjustedFor(null);
     setPruefung(null);
