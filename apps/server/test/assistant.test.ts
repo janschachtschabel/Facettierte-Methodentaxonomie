@@ -413,7 +413,7 @@ describe('FMT Hybrid LLM Assistant (OpenAI-compatible, Cache, Fallback, BYOK SSR
     expect(lastMockBody?.max_completion_tokens).toBeGreaterThanOrEqual(1000);
     expect(lastMockBody?.max_tokens).toBeUndefined();
     expect(lastMockBody?.temperature).toBeUndefined();
-    expect(lastMockBody?.reasoning_effort).toBe('low');
+    expect(lastMockBody?.reasoning_effort).toBe('none');
   });
 
   it('supports AI differentiation, classroom material generation, and WLO OER input validation', async () => {

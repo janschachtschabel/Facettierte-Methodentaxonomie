@@ -107,7 +107,7 @@ export function buildChatCompletionBody(
     const requested = opts.maxTokens ?? 2000;
     body.max_completion_tokens = Math.min(16000, Math.max(requested * 2, opts.jsonMode ? 4000 : 8000));
     if (supportsReasoningEffort(target.model)) {
-      body.reasoning_effort = opts.reasoningEffort || 'low';
+      body.reasoning_effort = opts.reasoningEffort || 'none';
     }
   } else {
     body.temperature = 0.2;
