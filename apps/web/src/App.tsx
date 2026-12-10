@@ -11,6 +11,7 @@ import { StartWeiche, Weiterleitung } from './components/StartWeiche.js';
 import { DifferentiationPage } from './pages/DifferentiationPage.js';
 import { SystematikPage } from './pages/SystematikPage.js';
 import { AblaufmusterPage } from './pages/AblaufmusterPage.js';
+import { BelegePage } from './pages/BelegePage.js';
 import { FacettenPage } from './pages/FacettenPage.js';
 import { KLASSE_GERUEST } from './data/katalogArten.js';
 import { ApiMcpPage } from './pages/ApiMcpPage.js';
@@ -28,6 +29,7 @@ export function AppRoutes() {
             <Route path="/" element={<StartWeiche />} />
             <Route path="/katalog" element={<KatalogUebersicht />} />
             <Route path="/katalog/methoden" element={<CatalogPage />} />
+            <Route path="/katalog/belege" element={<BelegePage />} />
             {/* Großformen und Hilfen: der Katalog mit fester Voreinstellung */}
             <Route path="/katalog/grossformen" element={<CatalogPage art="grossformen" voreinstellung={GROSSFORMEN} />} />
             <Route path="/katalog/hilfen" element={<CatalogPage art="hilfen" voreinstellung={HILFEN} />} />
