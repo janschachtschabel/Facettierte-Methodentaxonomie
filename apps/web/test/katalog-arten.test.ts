@@ -17,7 +17,7 @@ const methoden = BUNDLE.bausteine.filter((b) => !istHilfe(b));
 
 describe('katalogArten', () => {
   it('hat die feste Reihenfolge und Pfade', () => {
-    expect(arten.map((a) => a.id)).toEqual(['methoden', 'grossformen', 'hilfen', 'ablaufmuster', 'ansaetze', 'teilgruppen', 'merkmale']);
+    expect(arten.map((a) => a.id)).toEqual(['methoden', 'grossformen', 'hilfen', 'ablaufmuster', 'ansaetze', 'teilgruppen', 'facetten']);
     for (const a of arten) expect(a.pfad).toBe(`/katalog/${a.id}`);
   });
 
@@ -42,14 +42,14 @@ describe('katalogArten', () => {
     expect(art('grossformen').anzahl!).toBeLessThan(art('methoden').anzahl!);
   });
 
-  it('zählt Muster, Ansätze, Teilgruppen und Merkmale aus den Daten', () => {
+  it('zählt Muster, Ansätze, Teilgruppen und Facetten aus den Daten', () => {
     expect(art('ablaufmuster').anzahl).toBe(MUSTER.muster.length);
     expect(art('ablaufmuster').zusatz).toMatch(/^\d+ aktiv, \d+ Entwurf$/);
     expect(art('ansaetze').anzahl).toBe(MUSTER.ansaetze.length);
     expect(art('ansaetze').zusatz).toBe(`${MUSTER.arten.length} Arten`);
     expect(art('teilgruppen').anzahl).toBe(BUNDLE.teilgruppen.merkmale.length);
-    expect(art('merkmale').anzahl).toBe(PROFILE.facetten.length);
-    expect(art('merkmale').zusatz).toBe(`in ${PROFILE.wFelder.length} W-Feldern`);
+    expect(art('facetten').anzahl).toBe(PROFILE.facetten.length);
+    expect(art('facetten').zusatz).toBe(`in ${PROFILE.wFelder.length} W-Feldern`);
   });
 
   it('ohne Bündel ist jede Zahl null', () => {

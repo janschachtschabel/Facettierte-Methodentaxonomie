@@ -28,13 +28,13 @@ type suchkernProfil = NonNullable<ReturnType<typeof useProfile>['buendel']>;
 
 const zahl = (n: number) => n.toLocaleString('de-DE');
 
+/** Namen und Adressen der Katalog-Arten (ohne Zahlen) für die Verweise der Seite. */
+const KATALOG_ARTEN = katalogArten({ bundle: null, muster: null, profile: null, istGeruest: null });
+
 /**
  * Sprungziele der Seite in ihrer Reihenfolge: erst was man zum Verstehen braucht, dann Nachschlagen, am Ende Stand
  * und Grenzen.
  */
-/** Namen und Adressen der Katalog-Arten (ohne Zahlen) für die Verweise der Seite. */
-const KATALOG_ARTEN = katalogArten({ bundle: null, muster: null, profile: null, istGeruest: null });
-
 export const ABSCHNITTE: Array<[string, string]> = [
   ['einstieg', 'Worum es geht'],
   ['w-felder', 'Neun W-Felder'],
@@ -576,7 +576,7 @@ export function SystematikPage() {
         <p className="suchkern-text">
           Die Tabelle nennt jede Facette eines Methodenprofils mit W-Feldern, Aussageart, Rolle, Werttyp und Definition.{' '}
           {best.facettenMitAussagen} der {nF} Facetten tragen heute Aussagen an Methoden. Zum Nachschlagen stehen sie auch{' '}
-          <Link to="/katalog/merkmale">im Katalog</Link>.
+          <Link to="/katalog/facetten">im Katalog</Link>.
         </p>
         <FacettenTabelle buendel={pb} />
       </Abschnitt>

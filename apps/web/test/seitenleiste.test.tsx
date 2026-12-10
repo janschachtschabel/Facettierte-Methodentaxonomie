@@ -76,7 +76,7 @@ describe('Seitenleiste', () => {
     const namen = within(hauptnav())
       .getAllByRole('link')
       .map((a) => a.querySelector('.lt-name')?.textContent ?? a.textContent);
-    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Merkmale', 'Systematik', 'API & MCP']);
+    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten', 'Systematik', 'API & MCP']);
   });
 
   it('Methoden zeigt die Zahl aus dem Bündel und den Prüfstand im Titel', () => {
@@ -269,7 +269,7 @@ describe('Layout mit Seitenleiste', () => {
     expect(leiste().getAttribute('data-schiene')).toBe('true');
   });
 
-  it('Zahlen bleiben „…“, solange ihre Quelle fehlt (Muster, Merkmale, Großformen)', async () => {
+  it('Zahlen bleiben „…“, solange ihre Quelle fehlt (Muster, Facetten, Großformen)', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 503, json: async () => ({}) })));
     zeigeLayout('/katalog/methoden');
     await act(async () => {});
@@ -278,6 +278,6 @@ describe('Layout mit Seitenleiste', () => {
     // Ohne Suchdaten, Profile und Muster (kein Provider, kein Server im Test):
     expect(link(/^Großformen/)).toBe('…');
     expect(link(/^Ablaufmuster/)).toBe('…');
-    expect(link(/^Merkmale/)).toBe('…');
+    expect(link(/^Facetten/)).toBe('…');
   });
 });

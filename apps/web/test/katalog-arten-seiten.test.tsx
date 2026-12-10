@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router-dom';
@@ -97,6 +98,23 @@ describe('Katalog-Arten als eigene Seiten', () => {
     expect(document.getElementById('kat-klasse')).toBeTruthy();
   });
 
+  it('Hilfen: Schlüssel der Voreinstellung in der Adresse werden beim Öffnen entfernt, andere Filter bleiben', () => {
+    zeige('/katalog/hilfen?eintragsart=methode&text=projekt');
+    expect(ort()).toBe('/katalog/hilfen?text=projekt');
+  });
+
+  it('Methodenkarte: Die Kachel-Absatzregel trifft ihre Beschreibung nicht', () => {
+    const { container } = zeige('/katalog/hilfen');
+    const karte = container.querySelector('.method-card')!;
+    expect(karte.classList.contains('kachel')).toBe(true);
+    const beschreibung = karte.querySelector('.method-card-desc');
+    expect(beschreibung).toBeTruthy();
+    // Dieselbe Auswahl wie in kacheln.css: Die Kachel-Regeln gelten nur für den Link der Übersicht.
+    expect(beschreibung!.matches('a.kachel p')).toBe(false);
+    expect(karte.matches('a.kachel')).toBe(false);
+    expect(readFileSync(path.join(__dirname, '../src/styles/kacheln.css'), 'utf8')).toContain('a.kachel p {');
+  });
+
   it('Methodenkarten tragen den Rahmen der Kachel', () => {
     const { container } = zeige('/katalog/hilfen');
     for (const k of container.querySelectorAll('.method-card')) expect(k.classList.contains('kachel')).toBe(true);
@@ -139,14 +157,24 @@ describe('Katalog-Arten als eigene Seiten', () => {
     expect(ort()).toBe(nach);
   });
 
-  it('Merkmale: eine Zeile je Methodenfacette, dazu die W-Felder', () => {
-    zeige('/katalog/merkmale');
+  it.each([
+    ['/katalog/ablaufmuster#ansaetze', '/katalog/ansaetze'],
+    ['/katalog/ablaufmuster#muster', '/katalog/ablaufmuster'],
+    ['/katalog/ansaetze#ansaetze', '/katalog/ansaetze'],
+    ['/katalog/ansaetze#muster', '/katalog/ablaufmuster']
+  ])('alte Sprungmarke der Abschnitte %s führt auf %s', async (von, nach) => {
+    zeige(von);
+    await vi.waitFor(() => expect(ort()).toBe(nach));
+  });
+
+  it('Facetten: eine Zeile je Methodenfacette, dazu die W-Felder', () => {
+    zeige('/katalog/facetten');
     const tabelle = screen.getByRole('table', { name: 'Alle Facetten' });
     expect(within(tabelle).getAllByTestId(/^facette-/).length).toBe(PROFILE.facetten.length);
     expect(screen.getAllByText(PROFILE.wFelder[0].name).length).toBeGreaterThan(0);
   });
 
-  it.each(['methoden', 'grossformen', 'hilfen', 'ablaufmuster', 'ansaetze', 'teilgruppen', 'merkmale'] as ArtId[])(
+  it.each(['methoden', 'grossformen', 'hilfen', 'ablaufmuster', 'ansaetze', 'teilgruppen', 'facetten'] as ArtId[])(
     'Kopf der Art %s: Titel, Satz, Zahl aus katalogArten und Brotkrume',
     async (id) => {
       const a = art(id);
@@ -171,6 +199,6 @@ describe('Katalog-Arten als eigene Seiten', () => {
   it('Systematik verlinkt die Katalog-Arten', () => {
     zeige('/systematik');
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-    for (const p of ['/katalog/merkmale', '/katalog/teilgruppen', '/katalog/ablaufmuster', '/katalog/ansaetze', '/katalog/methoden']) expect(hrefs).toContain(p);
+    for (const p of ['/katalog/facetten', '/katalog/teilgruppen', '/katalog/ablaufmuster', '/katalog/ansaetze', '/katalog/methoden']) expect(hrefs).toContain(p);
   });
 });

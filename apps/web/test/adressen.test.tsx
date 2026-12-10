@@ -9,7 +9,7 @@ vi.mock('../src/pages/CatalogPage.js', () => ({ CatalogPage: seite('Katalogseite
 vi.mock('../src/pages/DifferentiationPage.js', () => ({ DifferentiationPage: seite('Teilgruppenseite') }));
 vi.mock('../src/pages/AblaufmusterPage.js', () => ({ AblaufmusterPage: seite('Ablaufmusterseite') }));
 vi.mock('../src/pages/SystematikPage.js', () => ({ SystematikPage: seite('Systematikseite') }));
-vi.mock('../src/pages/MerkmalePage.js', () => ({ MerkmalePage: seite('Merkmaleseite') }));
+vi.mock('../src/pages/FacettenPage.js', () => ({ FacettenPage: seite('Facettenseite') }));
 vi.mock('../src/pages/KatalogUebersicht.js', () => ({
   KatalogUebersicht: () => (
     <>
@@ -52,6 +52,7 @@ describe('Adressen und Weiterleitungen', () => {
     ['/differenzierung?source=planner', '/katalog/teilgruppen?source=planner'],
     ['/matrix', '/katalog/teilgruppen'],
     ['/ablaufmuster', '/katalog/ablaufmuster'],
+    ['/katalog/merkmale', '/katalog/facetten'],
     ['/ablaufmuster?kette=a#m1', '/katalog/ablaufmuster?kette=a#m1'],
     ['/?text=puzzle&eintragsart=methode', '/katalog/methoden?text=puzzle&eintragsart=methode'],
     ['/?lernhandlung=x', '/katalog/methoden?lernhandlung=x']
@@ -84,7 +85,7 @@ describe('Adressen und Weiterleitungen', () => {
     ['/katalog/ansaetze', 'Ablaufmusterseite'],
     ['/katalog/ansaetze/approach.genetisch', 'Ablaufmusterseite'],
     ['/katalog/teilgruppen', 'Teilgruppenseite'],
-    ['/katalog/merkmale', 'Merkmaleseite'],
+    ['/katalog/facetten', 'Facettenseite'],
     ['/methoden/x', 'Methodenseite'],
     ['/vergleich', 'Vergleichsseite'],
     ['/systematik', 'Systematikseite']

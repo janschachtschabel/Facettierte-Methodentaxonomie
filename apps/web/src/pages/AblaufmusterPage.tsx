@@ -192,6 +192,9 @@ function alterSprung(daten: fmt4.MusterAnsicht, hash: string, search: string): s
   const kette = new URLSearchParams(search).get('kette');
   const m = (marke && daten.muster.find((x) => x.id === marke)) || (kette ? daten.muster.find((x) => x.kette === kette) : undefined);
   if (m) return `${MUSTER_PFAD}/${m.id}`;
+  // Die Sprungmarken der alten Seite für die beiden Abschnitte.
+  if (marke === 'ansaetze') return ANSATZ_PFAD;
+  if (marke === 'muster') return MUSTER_PFAD;
   if (marke && daten.ansaetze.some((a) => a.id === marke)) return `${ANSATZ_PFAD}/${marke}`;
   return undefined;
 }

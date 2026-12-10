@@ -4,7 +4,7 @@ import { TEILGRUPPE_NAME } from './teilgruppenNamen.js';
 /** Wert der Typisierung „Klasse“ für Großformen (Ablaufgerüst), wie ihn der Klasse-Filter im Katalog nutzt. */
 export const KLASSE_GERUEST = 'klasse.geruest';
 
-export type ArtId = 'methoden' | 'grossformen' | 'hilfen' | 'ablaufmuster' | 'ansaetze' | 'teilgruppen' | 'merkmale';
+export type ArtId = 'methoden' | 'grossformen' | 'hilfen' | 'ablaufmuster' | 'ansaetze' | 'teilgruppen' | 'facetten';
 
 /** Eine Art des Katalogs mit Zahl, Satz und Beispielen; die Zahlen kommen nur aus dem geladenen Bündel. */
 export interface KatalogArt {
@@ -65,7 +65,7 @@ export function katalogArten(q: KatalogArtenQuelle): KatalogArt[] {
       zusatz: muster ? `${muster.arten.length} Arten` : undefined
     }),
     art('teilgruppen', 'Teilgruppen', 'Was sich für eine Teilgruppe ändert: Tausch oder Hilfe', bundle ? teilgruppen.length : null, erste(teilgruppen.map((m) => TEILGRUPPE_NAME[m.id] ?? m.id))),
-    art('merkmale', 'Merkmale', 'Die Facetten, mit denen jede Methode beschrieben ist', profile ? profile.facetten.length : null, erste((profile?.facetten ?? []).map((f) => f.label)), {
+    art('facetten', 'Facetten', 'Die Facetten, mit denen jede Methode beschrieben ist', profile ? profile.facetten.length : null, erste((profile?.facetten ?? []).map((f) => f.label)), {
       zusatz: profile ? `in ${profile.wFelder.length} W-Feldern` : undefined
     })
   ];

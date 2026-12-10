@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { suchkern, gruppenspanne, istHilfe, type EvidenceGrade, type SearchCriteria } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
@@ -71,6 +71,22 @@ const GRANULARITY_READABLE: Record<string, string> = {
 /** Filter der Typisierung (Vorschlag einer KI); sie wirken erst, wenn die Suchdaten geladen sind. */
 const TYP_SCHLUESSEL = ['klasse', 'zweck', 'ebene'];
 
+/**
+ * Die Filter aus den Suchdaten zu einer Filterauswahl: Lernhandlung und Stand, dazu die Typisierung. Von der
+ * Typisierung zählen nur bekannte Werte; solange sie nicht geladen ist oder bei einem unbekannten Wert (alter Link,
+ * Tippfehler) wirkt der Filter nicht.
+ */
+function suchdatenFilter(f: SearchCriteria, typDaten: suchkern.TypisierungDaten | undefined) {
+  const text = (k: string) => (typeof f[k] === 'string' ? (f[k] as string) : undefined);
+  const typGueltig = (feld: suchkern.TypFilterFeld) => {
+    const w = text(feld);
+    return w && suchkern.typWerte(typDaten, feld).some((b) => b.id === w) ? w : undefined;
+  };
+  const lh = { lernhandlung: text('lernhandlung'), stand3: text('stand3') };
+  const typ: suchkern.TypFilter = { klasse: typGueltig('klasse'), zweck: typGueltig('zweck'), ebene: typGueltig('ebene') };
+  return { lh, typ };
+}
+
 export interface CatalogPageProps {
   /** Feste Filter der Art (etwa nur Hilfen): Sie gelten immer, ihr Bedienelement fehlt, und sie stehen nicht in der Adresse. */
   voreinstellung?: Partial<Record<string, string>>;
@@ -118,6 +134,16 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
   }, [searchParams, vor]);
   const filters = useMemo(() => ({ ...urlFilter, ...vor }) as SearchCriteria, [urlFilter, vor]);
 
+  // Voreingestellte Schlüssel gehören nicht in die Adresse: Beim Öffnen fliegen sie mit replace heraus.
+  useEffect(() => {
+    const schluessel = Object.keys(vor);
+    if (!schluessel.some((k) => searchParams.has(k))) return;
+    const next = new URLSearchParams(searchParams);
+    for (const k of schluessel) next.delete(k);
+    setSearchParams(next, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vor]);
+
   const setFilter = (key: string, val: unknown) => {
     const next: Record<string, unknown> = { ...urlFilter };
     if (val === '' || val === false || val == null || (Array.isArray(val) && !val.length)) delete next[key];
@@ -132,33 +158,23 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
 
   // Filters on the statements of the profiles (learning action, its state); the rest goes to the core search.
   const f3 = useSuchdaten();
-  const f3Filter = { lernhandlung: typeof filters.lernhandlung === 'string' ? filters.lernhandlung : undefined, stand3: typeof filters.stand3 === 'string' ? filters.stand3 : undefined };
   // Typisierung: nur bekannte Werte filtern. Solange sie nicht geladen ist oder bei einem unbekannten Wert (alter
   // Link, Tippfehler) wirkt der Filter nicht; der Chip sagt das.
   const typDaten = f3.suchkern?.typisierung;
-  const typGueltig = (f: SearchCriteria, feld: suchkern.TypFilterFeld): string | undefined => {
-    const w = typeof f[feld] === 'string' ? (f[feld] as string) : undefined;
-    return w && suchkern.typWerte(typDaten, feld).some((b) => b.id === w) ? w : undefined;
-  };
-  const typFilter: suchkern.TypFilter = { klasse: typGueltig(filters, 'klasse'), zweck: typGueltig(filters, 'zweck'), ebene: typGueltig(filters, 'ebene') };
+  const { lh: f3Filter, typ: typFilter } = suchdatenFilter(filters, typDaten);
   /** Treffer zu einer Filterauswahl: Kernsuche, dann Lernhandlung und Typisierung aus den Suchdaten. */
-  const treffe = (f: SearchCriteria) => {
+  const treffe = useCallback((f: SearchCriteria) => {
     if (!search) return [];
     const kern: Record<string, unknown> = { ...f };
     for (const k of SUCHDATEN_FILTER_SCHLUESSEL) delete kern[k];
     const treffer = search.suche(kern as SearchCriteria);
     if (!f3.suchkern) return treffer;
-    const typ = f3.suchkern.typisierung;
-    const text = (k: string) => (typeof f[k] === 'string' ? (f[k] as string) : undefined);
-    const lh = { lernhandlung: text('lernhandlung'), stand3: text('stand3') };
-    const tf: suchkern.TypFilter = { klasse: typGueltig(f, 'klasse'), zweck: typGueltig(f, 'zweck'), ebene: typGueltig(f, 'ebene') };
-    return treffer.filter((b) => passtZuSuchkernFilter(f3.methode(b.kennung), lh) && suchkern.passtZuTypFilter(typ?.methoden[b.kennung], tf));
-  };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const hits = useMemo(() => treffe(filters), [search, filters, f3]);
+    const { lh, typ } = suchdatenFilter(f, typDaten);
+    return treffer.filter((b) => passtZuSuchkernFilter(f3.methode(b.kennung), lh) && suchkern.passtZuTypFilter(typDaten?.methoden[b.kennung], typ));
+  }, [search, f3, typDaten]);
+  const hits = useMemo(() => treffe(filters), [treffe, filters]);
   // Bestand der Art: alle Einträge, bei einer Voreinstellung nur die voreingestellten.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const basis = useMemo(() => (Object.keys(vor).length ? treffe(vor as SearchCriteria).length : bundle?.bausteine.length ?? 0), [search, vor, f3, bundle]);
+  const basis = useMemo(() => (Object.keys(vor).length ? treffe(vor as SearchCriteria).length : bundle?.bausteine.length ?? 0), [treffe, vor, bundle]);
   // Eine voreingestellte Typisierung wirkt erst mit den Suchdaten; bis dahin zeigt die Seite keine Treffer.
   const wartetAufTyp = TYP_SCHLUESSEL.some(istVor) && !typDaten;
   // Typisierung (Vorschlag einer KI): Werte der drei Filter mit Anzahl der Methoden.

@@ -11,7 +11,7 @@ import { StartWeiche, Weiterleitung } from './components/StartWeiche.js';
 import { DifferentiationPage } from './pages/DifferentiationPage.js';
 import { SystematikPage } from './pages/SystematikPage.js';
 import { AblaufmusterPage } from './pages/AblaufmusterPage.js';
-import { MerkmalePage } from './pages/MerkmalePage.js';
+import { FacettenPage } from './pages/FacettenPage.js';
 import { KLASSE_GERUEST } from './data/katalogArten.js';
 import { ApiMcpPage } from './pages/ApiMcpPage.js';
 import { ImpressumPage } from './pages/ImpressumPage.js';
@@ -34,13 +34,14 @@ export function AppRoutes() {
             <Route path="/katalog/ablaufmuster/:id?" element={<AblaufmusterPage teil="muster" />} />
             <Route path="/katalog/ansaetze/:id?" element={<AblaufmusterPage teil="ansaetze" />} />
             <Route path="/katalog/teilgruppen" element={<DifferentiationPage />} />
-            <Route path="/katalog/merkmale" element={<MerkmalePage />} />
+            <Route path="/katalog/facetten" element={<FacettenPage />} />
             <Route path="/methoden/:kennung" element={<MethodDetailPage />} />
             <Route path="/vergleich" element={<ComparePage />} />
             {/* Alte Adressen */}
             <Route path="/planer" element={<Weiterleitung nach="/" />} />
             <Route path="/differenzierung" element={<Weiterleitung nach="/katalog/teilgruppen" />} />
             <Route path="/matrix" element={<Weiterleitung nach="/katalog/teilgruppen" />} />
+            <Route path="/katalog/merkmale" element={<Weiterleitung nach="/katalog/facetten" />} />
             <Route path="/ablaufmuster" element={<Weiterleitung nach="/katalog/ablaufmuster" />} />
             <Route path="/systematik" element={<SystematikPage />} />
             <Route path="/api-mcp" element={<ApiMcpPage />} />

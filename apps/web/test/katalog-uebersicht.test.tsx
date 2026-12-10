@@ -36,7 +36,7 @@ describe('Katalog-Übersicht', () => {
     zeige();
     const methoden = screen.getByRole('link', { name: /Methoden/ });
     expect(methoden.getAttribute('href')).toBe('/katalog/methoden');
-    for (const titel of ['Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Merkmale']) {
+    for (const titel of ['Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten']) {
       expect(screen.getByRole('link', { name: new RegExp(titel) })).toBeTruthy();
     }
     expect(within(methoden).getByText(/^\d+$/)).toBeTruthy();
