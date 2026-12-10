@@ -5,6 +5,7 @@ import {
   FMT_GUARDRAILS,
   hasAdjustmentProfile,
   migrateKennungen,
+  resolveKennung,
   proposeAdditionalPhases,
   regelmeldungenNeuPruefen,
   type AdditionalPhaseProposal,
@@ -500,6 +501,18 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     if (draft.thematicRows !== undefined) setThematicRows(draft.thematicRows);
     if (draft.elaboration !== undefined) setElaboration(draft.elaboration);
     if (draft.aiDiffByStep) setAiDiffByStep(draft.aiDiffByStep);
+    // Entscheidungen aus Schritt 3: frühere Kennungen werden aufgelöst, unbekannte Methoden fallen weg.
+    const entscheidungen: SubgroupMethodMap = {};
+    for (const [stepKey, je] of Object.entries(draft.subgroupMethods ?? {})) {
+      for (const [groupId, kennung] of Object.entries(je)) {
+        const b = blocksById.get(kennung) ?? blocksById.get(resolveKennung(kennung, bundle?.weiterleitungen));
+        if (b) (entscheidungen[stepKey] ??= {})[groupId] = b.kennung;
+      }
+    }
+    setSubgroupMethods(entscheidungen);
+    setAutoAdjustments([]);
+    setAdjustedFor(null);
+    setPruefung(null);
     setKiNichtGespeichert(draft.kiAusgelassen === true);
     const mitAblauf = collectUsedBlocks(ablauf, blocksById).length > 0;
     const schritt = draft.schritt;
@@ -629,9 +642,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       generatedMaterials,
       thematicRows,
       elaboration,
-      aiDiffByStep
+      aiDiffByStep,
+      subgroupMethods
     });
-  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step, oerByStep, generatedMaterials, thematicRows, elaboration, aiDiffByStep]);
+  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step, oerByStep, generatedMaterials, thematicRows, elaboration, aiDiffByStep, subgroupMethods]);
 
   useEffect(() => {
     if (matchAuftrag) runMatchRef.current?.(matchAuftrag);

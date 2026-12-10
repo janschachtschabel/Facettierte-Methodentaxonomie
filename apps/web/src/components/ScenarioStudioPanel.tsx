@@ -560,7 +560,8 @@ export function ScenarioStudioPanel({
       title: draftMaterial.title,
       materialType: draftMaterial.materialType,
       content: draftMaterial.content,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
+      herkunft: 'ki'
     };
     onGeneratedMaterialsChange([...generatedMaterials, item]);
   };

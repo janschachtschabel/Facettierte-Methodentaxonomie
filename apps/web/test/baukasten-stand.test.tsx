@@ -11,6 +11,8 @@ import {
   ACTIVE_PLANNER_DRAFT_KEY,
   DIFF_HANDOFF_KEY,
   SAVED_SCENARIOS_KEY,
+  entwurfOhneKi,
+  istKiMaterial,
   loadActivePlannerDraft,
   saveActivePlannerDraft,
   type ActivePlannerDraft
@@ -321,5 +323,79 @@ describe('Neu beginnen', () => {
     expect(screen.getByRole('button', { name: 'Neu beginnen' })).toBeTruthy();
     expect(station(2).getAttribute('aria-current')).toBe('step');
     expect(JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!).scenarioText).toBe('Physik Dichte');
+  });
+});
+
+describe('Entscheidungen aus Schritt 3', () => {
+  const gespeichert = () => JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!);
+
+  it('Rückkehr: die Zuordnung der Teilgruppen wird hergestellt und wieder gespeichert', () => {
+    entwurf({ schritt: 3, subgroupMethods: { 'step-0': { g1: 'gruppenpuzzle' } } });
+    const erst = zeige();
+    erst.unmount();
+    expect(loadActivePlannerDraft()!.subgroupMethods).toEqual({ 'step-0': { g1: 'gruppenpuzzle' } });
+  });
+
+  it('Alte Kennung: die heutige Kennung steht im Entwurf', () => {
+    const [alt, neu] = Object.entries(BUNDLE.weiterleitungen!)[0];
+    entwurf({ schritt: 2, subgroupMethods: { 'step-0': { g1: alt } } });
+    zeige();
+    expect(gespeichert().subgroupMethods).toEqual({ 'step-0': { g1: neu } });
+  });
+
+  it('Unbekannte Methode und kaputte Form fallen still weg; Schritt 2 öffnet', () => {
+    entwurf({ schritt: 2, subgroupMethods: { s1: { g1: 'gibt-es-nicht' } } });
+    zeige();
+    expect(station(2).getAttribute('aria-current')).toBe('step');
+    expect(JSON.stringify(gespeichert().subgroupMethods ?? {})).not.toContain('gibt-es-nicht');
+    cleanup();
+    for (const kaputt of [[], { s1: { g1: 5 } }]) {
+      window.sessionStorage.clear();
+      entwurf({ schritt: 2, subgroupMethods: kaputt });
+      zeige();
+      expect(station(2).getAttribute('aria-current')).toBe('step');
+      const m = loadActivePlannerDraft()!.subgroupMethods;
+      expect(Object.values(m ?? {}).flatMap((x) => Object.values(x))).toEqual([]);
+      cleanup();
+    }
+  });
+
+  it('Neu beginnen leert auch die Zuordnung', () => {
+    entwurf({ schritt: 3, subgroupMethods: { 'step-0': { g1: 'gruppenpuzzle' } } });
+    zeige();
+    fireEvent.click(screen.getByText('Mehr', { selector: 'summary' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Neu beginnen' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ja, alles leeren' }));
+    const neu = gespeichert();
+    expect(Object.keys(neu.subgroupMethods ?? {})).toEqual([]);
+  });
+});
+
+describe('Kennzeichen für KI-Material', () => {
+  const m = (extra: Record<string, unknown>) => ({ id: 'a', stepKey: 'step-0', title: 't', content: 'c', createdAt: '', ...extra }) as never;
+  it('istKiMaterial', () => {
+    expect(istKiMaterial(m({ materialType: 'arbeitsblatt' }))).toBe(true);
+    expect(istKiMaterial(m({ materialType: 'hilfe' }))).toBe(false);
+    expect(istKiMaterial(m({ materialType: 'arbeitsblatt', herkunft: 'zuordnung' }))).toBe(false);
+    expect(istKiMaterial(m({ materialType: 'hilfe', herkunft: 'ki' }))).toBe(true);
+  });
+
+  it('entwurfOhneKi behält Zuordnungen, entfernt KI-Material', () => {
+    const basis = { updatedAt: '', title: 't', fach: '', thema: '', scenarioText: '', maxTechnik: '', ohneInternet: false, ohneKI: false, arrangement: createChainPreset('konzeptaufbau', BUNDLE), groups: [] };
+    const z = m({ id: 'z', materialType: 'arbeitsblatt', herkunft: 'zuordnung' });
+    const k = m({ id: 'k', materialType: 'hilfe', herkunft: 'ki' });
+    const r = entwurfOhneKi({ ...basis, generatedMaterials: [z, k], subgroupMethods: { 'step-0': { g1: 'gruppenpuzzle' } } } as unknown as ActivePlannerDraft);
+    expect(r.generatedMaterials).toEqual([z]);
+    expect(r.kiAusgelassen).toBe(true);
+    expect(r.subgroupMethods).toEqual({ 'step-0': { g1: 'gruppenpuzzle' } });
+    expect(entwurfOhneKi({ ...basis, generatedMaterials: [z] } as unknown as ActivePlannerDraft).kiAusgelassen).toBeUndefined();
+  });
+
+  it('Laden entfernt eine unbekannte Herkunft, das Material bleibt', () => {
+    entwurf({ generatedMaterials: [{ ...HILFE, herkunft: 'x' }, { ...KI_MATERIAL, herkunft: 'ki' }] });
+    const g = loadActivePlannerDraft()!.generatedMaterials!;
+    expect(g).toHaveLength(2);
+    expect(g[0]).not.toHaveProperty('herkunft');
+    expect(g[1].herkunft).toBe('ki');
   });
 });

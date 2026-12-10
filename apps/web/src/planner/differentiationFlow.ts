@@ -229,7 +229,8 @@ export function hilfeAlsMaterial(a: PhasenAntwort, phaseLabel: string, now = new
     title: `Hilfe für ${a.groupLabel}: ${namen}`,
     materialType: 'hilfe',
     content,
-    createdAt: now.toISOString()
+    createdAt: now.toISOString(),
+    herkunft: 'zuordnung'
   };
 }
 
