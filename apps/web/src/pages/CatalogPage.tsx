@@ -4,7 +4,6 @@ import { suchkern, gruppenspanne, istHilfe, type EvidenceGrade, type SearchCrite
 import { useCatalog } from '../data/CatalogContext.js';
 import { MethodPictogram } from '../components/MethodPictogram.js';
 import { MethodCardDiagram } from '../components/MethodCardDiagram.js';
-import { ProfileRadarSvg } from '../components/ProfileRadarSvg.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
 import { AnsatzLeiste } from '../components/AnsatzLeiste.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
@@ -655,6 +654,9 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
               <span style={{ color: 'var(--dD)', fontWeight: 600 }}>■ offen → explizit</span>
             </span>
             <span>
+              <strong>Kreise:</strong> Schritte der Methode, umrandet in der Lenkungsfarbe; gestrichelt: Rahmenmethode mit Plätzen für andere Methoden
+            </span>
+            <span>
               <strong>Balken rechts:</strong> Aktivitätsgrad (ICAP: passiv → aktiv → konstruktiv → interaktiv)
             </span>
           </div>
@@ -693,7 +695,6 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
                       </div>
                     </div>
                   </div>
-                  <ProfileRadarSvg baustein={b} facetten={bundle.facetten} mode="mini" />
                 </div>
 
                 {/* Fixed line counts keep diagram, text and tags at the same height in every card */}

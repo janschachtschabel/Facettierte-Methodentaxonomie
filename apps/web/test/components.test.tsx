@@ -166,12 +166,19 @@ describe('React UI Components (PartiturView & TimelineBandSvg)', () => {
   it('renders MethodCardDiagram for both regular and container methods and VerlaufsplanView with per-actor columns', () => {
     const pf = BLOCKS.get('productive-failure')!;
     const { container: c1 } = render(<MethodCardDiagram baustein={pf} labelOf={labelOf} />);
-    expect(c1.querySelector('svg')).toBeTruthy();
-    expect(c1.textContent).toContain('▣');
+    // Rahmenmethode: Plätze statt Schritte, Namen ungekürzt
+    expect(c1.textContent).toMatch(/\d+ (Platz|Plätze)/);
+    for (const sl of pf.slot ?? []) expect(c1.textContent).toContain(sl.name);
+    expect(c1.textContent).not.toContain('▣');
 
-    const vbe = BLOCKS.get('vbe')!;
+    const vbe = BUNDLE.bausteine.find((b) => !b.slot?.length && (b.durchfuehrung?.length ?? 0) >= 3)!;
     const { container: c2 } = render(<MethodCardDiagram baustein={vbe} labelOf={labelOf} />);
-    expect(c2.querySelector('svg')).toBeTruthy();
+    // Ablauf: so viele nummerierte Kreise wie Schritte, keine abgeschnittenen Wörter
+    const n = (vbe.durchfuehrung ?? []).length;
+    expect(c2.querySelectorAll('.mkd-schritt')).toHaveLength(Math.min(n, 8));
+    expect(c2.textContent).toContain(`${n} Schritte`);
+    expect(c2.textContent).not.toContain('…');
+    expect(c2.querySelector('[role="img"]')?.getAttribute('aria-label')).toContain('Aktivität');
 
     const preset = createChainPreset('konzeptaufbau', BUNDLE);
     const subMethods = { 'step-0': { basis: 'loesungsbeispiele' } };

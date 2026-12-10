@@ -631,3 +631,95 @@
     white-space: nowrap;
   }
 }
+
+/* Ablaufgrafik der Methodenkarte (MethodCardDiagram) */
+.mkd {
+  display: grid;
+  gap: 4px;
+  padding: 8px 12px;
+  margin: 4px 0 2px;
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  background: var(--paper);
+}
+.mkd-zeile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+}
+.mkd-ablauf,
+.mkd-plaetze {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.mkd-kreise {
+  display: flex;
+  align-items: center;
+}
+.mkd-schritt {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--mkd-farbe);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 11px/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.mkd-schritt + .mkd-schritt {
+  margin-left: 6px;
+  position: relative;
+}
+.mkd-schritt + .mkd-schritt::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 7px;
+  border-top: 1.5px solid var(--mkd-farbe);
+}
+.mkd-zahl {
+  font: 500 12px var(--display);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.mkd-platznamen {
+  font: 400 12px var(--display);
+  color: var(--ink);
+}
+.mkd-plaetze .mkd-zahl {
+  padding: 2px 8px;
+  border: 1.5px dashed var(--mkd-farbe);
+  border-radius: 6px;
+}
+.mkd-icap {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  font: 400 12px var(--display);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.mkd-icap-balken {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+.mkd-icap-balken > span {
+  width: 5px;
+  border-radius: 1px;
+  background: var(--grid);
+}
+.mkd-icap-balken > span.an {
+  background: var(--ink-2);
+}
+.mkd-meta {
+  font: 400 12px var(--display);
+  color: var(--ink-2);
+}
