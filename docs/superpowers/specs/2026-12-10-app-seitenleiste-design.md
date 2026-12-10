@@ -84,7 +84,7 @@ Jan wählte C. A und B entfallen.
   Eintrag. Die Zahlen stehen rechtsbündig in Tabellenziffern. Der aktive Eintrag ist farbig hinterlegt, wie heute der
   aktive Menüpunkt.
 - **Prüfstand:** Unter jeder Zahl zeigt ein feiner Balken den kuratierten Anteil, als Text im Titel und für
-  Screenreader („279 von 345 mit geprüften Aussagen“). Fehlt ein Prüfstand für eine Art, bleibt der Balken weg. Es gibt
+  Screenreader (etwa „22 von 340 kuratiert“). Fehlt ein Prüfstand für eine Art, bleibt der Balken weg. Es gibt
   keine Null-Balken.
 - **Kopfzeile entfällt** auf Desktop. Marke, KI-Einstellungen, Farbschema und der Status (Live/Cache) wandern in die
   Leiste (Kopf beziehungsweise Fuß).
@@ -126,9 +126,10 @@ bleiben geteilte Katalog-Links gültig.
   lebt in `localStorage`.
 - **Zahlen und Prüfstand:** Alle Zahlen kommen aus dem geladenen Bündel. Methoden zählt alle Einträge der Art Methode
   (heute 340); Großformen (heute 43) sind eine Teilmenge davon und stehen als „davon“ unter Methoden, mit eigener
-  Kachelliste (`/katalog/grossformen` = Methoden mit Klasse Gerüst). Hilfen (5) zählen getrennt. Prüfstand heißt „mit
-  mindestens einer geprüften Aussage“ (Prüfstand kuratiert oder freigegeben), immer auf dieselbe Menge bezogen wie die
-  Zahl davor.
+  Kachelliste (`/katalog/grossformen` = Methoden mit Klasse Gerüst). Hilfen (5) zählen getrennt. Prüfstand heißt in Etappe 1
+  „kuratiert“ (Feld `status` des Bausteins, wie das Kennzeichen „Kuratiert“ im Katalog heute; Stand 2026-12-10: 22),
+  immer auf dieselbe Menge bezogen wie die Zahl davor. Arten ohne solches Feld zeigen keinen Balken; Ablaufmuster zeigen
+  „aktiv / Entwurf“ als Text. Der feinere Prüfstand je Aussage folgt in Etappe 2.
 - **Übersicht `/katalog`:** Für jede Art eine große Kachel mit Zahl, Satz und Beispielnamen. Darunter steht ein Satz, wie
   die Arten zusammenhängen, mit Verweis auf die Systematik.
 
@@ -218,5 +219,5 @@ bleiben geteilte Katalog-Links gültig.
 8. Der Vergleich bleibt ein Paarvergleich, teilbar über die Adresse.
 9. Großformen werden als Teilmenge der Methoden gezählt.
 
-Offen für Jan: Variante 1 (kompakt, Zahl und Prüfbalken) oder Variante 2 (erklärend, Untertitel und Hinweis „Als
-Nächstes“) der Leiste. Der Entwurf zeigt beide: https://claude.ai/artifact/L2HMTLEhVn95Aj4dUCwVCD
+Jan (2026-12-10) wählte die Mischung: kompakte Leiste (Name, Zahl, feiner Prüfbalken, keine Untertitel) und unter
+den Baukasten-Schritten der Hinweis „Als Nächstes: ‹Schritt› – ‹Ziel›“. Entwurf: https://claude.ai/artifact/L2HMTLEhVn95Aj4dUCwVCD
