@@ -16,9 +16,15 @@ const MUSTER = lies<fmt4.MusterAnsicht>('muster.data.json');
 const istGeruest = (k: string) => SUCHKERN.typisierung?.methoden[k]?.klasse === 'klasse.geruest';
 const ARTEN = katalogArten({ bundle: BUNDLE, muster: MUSTER, profile: PROFILE, istGeruest });
 
-vi.mock('../src/data/CatalogContext.js', () => ({
-  useCatalog: () => ({ bundle: BUNDLE, meta: null, byok: { enabled: false }, setLlmSettingsOpen: () => {}, setByok: () => {} })
-}));
+vi.mock('../src/data/CatalogContext.js', async () => {
+  const R = await import('react');
+  return {
+    useCatalog: () => {
+      const [llmSettingsOpen, setLlmSettingsOpen] = R.useState(false);
+      return { bundle: BUNDLE, meta: null, byok: { enabled: false }, llmSettingsOpen, setLlmSettingsOpen, setByok: () => {} };
+    }
+  };
+});
 
 const breite0 = window.innerWidth;
 afterEach(() => {
@@ -31,6 +37,26 @@ afterEach(() => {
 
 const setzeBreite = (px: number) => Object.defineProperty(window, 'innerWidth', { configurable: true, value: px });
 
+/** Schmales Fenster: matchMedia(min-width: 1100px) meldet „nein“; die Hörer lassen sich später auslösen. */
+function schmalesFenster() {
+  setzeBreite(800);
+  const hoerer = new Set<() => void>();
+  const mq = {
+    matches: false,
+    media: '(min-width: 1100px)',
+    addEventListener: (_: string, f: () => void) => hoerer.add(f),
+    removeEventListener: (_: string, f: () => void) => hoerer.delete(f)
+  };
+  vi.stubGlobal('matchMedia', () => mq);
+  return {
+    wirdBreit() {
+      mq.matches = true;
+      setzeBreite(1280);
+      act(() => hoerer.forEach((f) => f()));
+    }
+  };
+}
+
 function zeige(url = '/katalog/methoden', p: Partial<Parameters<typeof Seitenleiste>[0]> = {}) {
   return render(
     <MemoryRouter initialEntries={[url]}>
@@ -39,6 +65,7 @@ function zeige(url = '/katalog/methoden', p: Partial<Parameters<typeof Seitenlei
   );
 }
 
+const leiste = () => document.querySelector('.leiste')!;
 const hauptnav = () => screen.getByRole('navigation', { name: 'Hauptnavigation' });
 const methodenLink = () => within(hauptnav()).getByRole('link', { name: /^Methoden/ });
 
@@ -79,6 +106,7 @@ describe('Seitenleiste', () => {
   });
 
   it('die Schublade öffnet mit „Menü“ und schließt mit Esc', () => {
+    schmalesFenster();
     zeige();
     const menue = screen.getByRole('button', { name: 'Menü' });
     expect(menue.getAttribute('aria-expanded')).toBe('false');
@@ -95,6 +123,17 @@ describe('Seitenleiste', () => {
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(menue.getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(menue);
+  });
+
+  it('wird das Fenster breit (≥ 1100 px), schließt sich die Schublade', () => {
+    const fenster = schmalesFenster();
+    zeige();
+    const menue = screen.getByRole('button', { name: 'Menü' });
+    fireEvent.click(menue);
+    expect(menue.getAttribute('aria-expanded')).toBe('true');
+    fenster.wirdBreit();
+    expect(menue.getAttribute('aria-expanded')).toBe('false');
+    expect(leiste().getAttribute('data-offen')).toBe('false');
   });
 
   it('zeigt die Baukasten-Schritte und „Als Nächstes“ aus dem gemeldeten Stand', () => {
@@ -143,7 +182,6 @@ function zeigeLayout(url = '/') {
     </MemoryRouter>
   );
 }
-const leiste = () => document.querySelector('.leiste')!;
 
 describe('Layout mit Seitenleiste', () => {
   it('Sprunglink „Zum Inhalt“ zeigt auf #inhalt; main behält .wrap', () => {
@@ -158,6 +196,29 @@ describe('Layout mit Seitenleiste', () => {
     const fuss = leiste().querySelector('.lt-fuss')!;
     expect(within(fuss as HTMLElement).getByRole('button', { name: /KI/ })).toBeTruthy();
     expect(within(fuss as HTMLElement).getByRole('button', { name: /Auto|Dunkel|Hell/ })).toBeTruthy();
+  });
+
+  it('schmal: der KI-Knopf in der Schublade öffnet den Dialog; Tab und Esc gehören dann dem Dialog', () => {
+    schmalesFenster();
+    zeigeLayout('/katalog/methoden');
+    const menue = screen.getByRole('button', { name: 'Menü' });
+    fireEvent.click(menue);
+    expect(leiste().getAttribute('data-offen')).toBe('true');
+    fireEvent.click(within(leiste().querySelector('.lt-fuss') as HTMLElement).getByRole('button', { name: /KI/ }));
+    const dialog = screen.getByRole('dialog');
+    expect(dialog.closest('[aria-modal="true"]')).not.toBeNull();
+    // Die Schublade hat dem Dialog Platz gemacht.
+    expect(menue.getAttribute('aria-expanded')).toBe('false');
+    const feld = dialog.querySelector<HTMLElement>('input, select, button')!;
+    feld.focus();
+    // Tab wird nicht abgefangen und holt den Fokus nicht in die Schublade zurück.
+    expect(fireEvent.keyDown(feld, { key: 'Tab' })).toBe(true);
+    expect(leiste().contains(document.activeElement)).toBe(false);
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    // Esc schiebt den Fokus nicht auf den Menüknopf.
+    expect(fireEvent.keyDown(feld, { key: 'Escape' })).toBe(true);
+    expect(document.activeElement).not.toBe(menue);
+    expect(dialog.contains(document.activeElement)).toBe(true);
   });
 
   it('wirft localStorage, rendert die Leiste trotzdem', () => {

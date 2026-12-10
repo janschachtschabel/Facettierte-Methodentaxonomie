@@ -106,7 +106,7 @@ function Rahmen({ children }: { children: React.ReactNode }) {
         Zum Inhalt
       </a>
       <div className="lt-app" data-schiene={String(schiene)}>
-        <Seitenleiste arten={arten} baukasten={stand} schiene={schiene} onSchiene={setSchiene} fuss={fuss} />
+        <Seitenleiste arten={arten} baukasten={stand} schiene={schiene} onSchiene={setSchiene} fuss={fuss} dialogOffen={llmSettingsOpen} />
         <div className="lt-inhalt">
           {refreshNotice && (
             <div

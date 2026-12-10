@@ -7,6 +7,8 @@ import type { fmt4 } from '@fmt/core';
  */
 let geladen: fmt4.MusterAnsicht | null = null;
 let laufend: Promise<fmt4.MusterAnsicht> | null = null;
+/** Hooks, die noch auf Daten warten: ein späterer erfolgreicher Abruf erreicht alle, auch nach einem früheren Fehler. */
+const wartende = new Set<(d: fmt4.MusterAnsicht) => void>();
 
 async function hole(url: string) {
   const r = await fetch(url);
@@ -17,7 +19,11 @@ async function hole(url: string) {
 export function ladeMuster(): Promise<fmt4.MusterAnsicht> {
   if (geladen) return Promise.resolve(geladen);
   laufend ??= Promise.all([hole('/api/ablaufmuster'), hole('/api/ansaetze')]).then(
-    ([m, a]) => (geladen = { regeln: m.regeln ?? [], muster: m.muster, ansaetze: a.ansaetze, arten: a.arten }),
+    ([m, a]) => {
+      geladen = { regeln: m.regeln ?? [], muster: m.muster, ansaetze: a.ansaetze, arten: a.arten };
+      for (const melde of [...wartende]) melde(geladen);
+      return geladen;
+    },
     (e: unknown) => {
       laufend = null;
       throw e;
@@ -38,15 +44,18 @@ export function useMusterDaten(): { daten: fmt4.MusterAnsicht | null; fehler: st
   useEffect(() => {
     if (daten) return;
     let aktiv = true;
-    ladeMuster()
-      .then((d) => {
-        if (aktiv) setDaten(d);
-      })
-      .catch((e: unknown) => {
-        if (aktiv) setFehler(e instanceof Error ? e.message : String(e));
-      });
+    const melde = (d: fmt4.MusterAnsicht) => {
+      if (!aktiv) return;
+      setDaten(d);
+      setFehler(null);
+    };
+    wartende.add(melde);
+    ladeMuster().catch((e: unknown) => {
+      if (aktiv) setFehler(e instanceof Error ? e.message : String(e));
+    });
     return () => {
       aktiv = false;
+      wartende.delete(melde);
     };
   }, [daten]);
   return { daten, fehler };

@@ -125,8 +125,10 @@ export function Seitenleiste(p: {
   onSchiene: (s: boolean) => void;
   /** Status, KI-Einstellungen und Farbschema. */
   fuss?: React.ReactNode;
+  /** Ein Dialog (etwa die KI-Einstellungen) ist offen: die Schublade gibt ihm den Fokus und schließt. */
+  dialogOffen?: boolean;
 }): React.JSX.Element {
-  const { arten, baukasten, schiene, onSchiene, fuss } = p;
+  const { arten, baukasten, schiene, onSchiene, fuss, dialogOffen } = p;
   const ort = useLocation();
   const imBaukasten = istBaukastenPfad(ort.pathname);
   const [schublade, setSchublade] = useState(false);
@@ -135,6 +137,11 @@ export function Seitenleiste(p: {
 
   // Ein Seitenwechsel schließt die Schublade.
   useEffect(() => setSchublade(false), [ort.pathname]);
+
+  // Öffnet ein Eintrag aus dem Fuß einen Dialog, räumt die Schublade den Platz, ohne den Fokus zurückzuholen.
+  useEffect(() => {
+    if (dialogOffen) setSchublade(false);
+  }, [dialogOffen]);
 
   const schliessen = useCallback(() => {
     setSchublade(false);
@@ -147,6 +154,8 @@ export function Seitenleiste(p: {
     const ziele = () => Array.from(leiste.querySelectorAll<HTMLElement>(FOKUSSIERBAR));
     ziele()[0]?.focus();
     const taste = (e: KeyboardEvent) => {
+      // Tasten aus einem modalen Dialog gehören dem Dialog, nicht der Schublade.
+      if (e.target instanceof Element && e.target.closest('[aria-modal="true"]')) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         schliessen();
