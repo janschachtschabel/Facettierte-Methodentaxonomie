@@ -2418,7 +2418,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
         />
         {kiNichtGespeichert && (
           <p className="bk-meldung no-print" role="status">
-            Die KI-Ausgestaltung war zu groß zum Zwischenspeichern und muss neu erzeugt werden.{' '}
+            Die Ergebnisse der KI (Ausgestaltung, Materialien, Vorschläge) waren zu groß zum Zwischenspeichern und müssen neu erzeugt werden.{' '}
             <button type="button" className="bk-btn bk-btn--klein" onClick={() => setKiNichtGespeichert(false)}>
               Ausblenden
             </button>

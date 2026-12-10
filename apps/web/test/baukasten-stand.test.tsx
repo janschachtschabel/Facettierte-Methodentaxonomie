@@ -264,7 +264,7 @@ describe('Entwurf mit Material und KI-Ergebnissen', () => {
     }
     zeige();
     expect(station(5).getAttribute('aria-current')).toBe('step');
-    expect(screen.getByText('Die KI-Ausgestaltung war zu groß zum Zwischenspeichern und muss neu erzeugt werden.')).toBeTruthy();
+    expect(screen.getByText('Die Ergebnisse der KI (Ausgestaltung, Materialien, Vorschläge) waren zu groß zum Zwischenspeichern und müssen neu erzeugt werden.')).toBeTruthy();
     // Der neu geschriebene Entwurf trägt den Hinweis nicht weiter.
     expect(JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!).kiAusgelassen).toBeUndefined();
   });

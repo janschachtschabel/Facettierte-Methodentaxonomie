@@ -128,6 +128,19 @@ describe('Seitenleiste', () => {
     expect(document.activeElement).toBe(menue);
   });
 
+  it('in der offenen Schublade auf / zählen die versteckten Schienen-Knöpfe nicht zur Fokusfalle', () => {
+    schmalesFenster();
+    zeige('/', { schiene: true, schienenFuss: <button type="button">Schienenknopf</button> });
+    fireEvent.click(screen.getByRole('button', { name: 'Menü' }));
+    const l = leiste() as HTMLElement;
+    expect(l.querySelector('.lt-schiene-nav')).toBeNull();
+    expect(l.querySelector('.lt-schiene-fuss')).toBeNull();
+    const f = l.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+    f[f.length - 1].focus();
+    fireEvent.keyDown(document, { key: 'Tab' });
+    expect(document.activeElement).toBe(f[0]);
+  });
+
   it('wird das Fenster breit (≥ 1100 px), schließt sich die Schublade', () => {
     const fenster = schmalesFenster();
     zeige();

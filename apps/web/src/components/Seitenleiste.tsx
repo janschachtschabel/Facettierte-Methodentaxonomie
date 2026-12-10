@@ -263,7 +263,8 @@ export function Seitenleiste(p: {
 
         {/* Schiene: je Gruppe ein Symbol-Link. Die volle Navigation darunter blendet das CSS in der Schiene aus; in der
             Schublade (unter 1100 px) ist es umgekehrt. */}
-        {schiene && (
+        {/* In der offenen Schublade (unter 1100 px) ist die Schiene versteckt; ihre Knöpfe dürfen nicht in die Fokusfalle. */}
+        {schiene && !schublade && (
           <nav className="lt-schiene-nav" aria-label="Bereiche">
             <ul>
               <li>
@@ -329,7 +330,7 @@ export function Seitenleiste(p: {
         </nav>
 
         {fuss && <div className="lt-fuss">{fuss}</div>}
-        {schiene && schienenFuss && <div className="lt-schiene-fuss">{schienenFuss}</div>}
+        {schiene && !schublade && schienenFuss && <div className="lt-schiene-fuss">{schienenFuss}</div>}
       </aside>
     </>
   );
