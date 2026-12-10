@@ -196,3 +196,100 @@ export function extractJsonObject(raw: string): Record<string, unknown> | null {
     return null;
   }
 }
+
+/**
+ * Reads an OpenAI-style server-sent event stream (chat completions with stream: true).
+ * Calls onDelta for each piece of text; returns the whole text and whether it stopped at the token limit.
+ */
+export async function leseSseDeltas(
+  stream: ReadableStream<Uint8Array>,
+  onDelta: (text: string) => void
+): Promise<{ content: string; abgeschnitten: boolean }> {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  let puffer = '';
+  let content = '';
+  let finish = '';
+  const zeile = (z: string) => {
+    const t = z.trim();
+    if (!t.startsWith('data:')) return;
+    const daten = t.slice(5).trim();
+    if (!daten || daten === '[DONE]') return;
+    try {
+      const j = JSON.parse(daten) as { choices?: Array<{ delta?: { content?: string }; finish_reason?: string | null }> };
+      const c = j.choices?.[0];
+      const stueck = c?.delta?.content;
+      if (typeof stueck === 'string' && stueck) {
+        content += stueck;
+        onDelta(stueck);
+      }
+      if (c?.finish_reason) finish = c.finish_reason;
+    } catch {
+      // ignore a malformed event line
+    }
+  };
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    puffer += decoder.decode(value, { stream: true });
+    let i: number;
+    while ((i = puffer.indexOf('\n')) >= 0) {
+      zeile(puffer.slice(0, i));
+      puffer = puffer.slice(i + 1);
+    }
+  }
+  puffer += decoder.decode();
+  if (puffer) zeile(puffer);
+  return { content, abgeschnitten: finish === 'length' };
+}
+
+/** As callChatCompletionMitEnde, but streams: onDelta gets each piece of text as it arrives. */
+export async function callChatCompletionStream(
+  target: ResolvedLlmTarget,
+  messages: ChatMessage[],
+  opts: ChatCompletionOptions,
+  onDelta: (text: string) => void
+): Promise<{ content: string; abgeschnitten: boolean }> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), opts.timeoutMs);
+  try {
+    const body = { ...buildChatCompletionBody(target, messages, opts), stream: true };
+    const res = await fetch(`${target.baseUrl}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${target.apiKey}`
+      },
+      body: JSON.stringify(body),
+      signal: controller.signal
+    });
+    if (!res.ok || !res.body) {
+      let detail = '';
+      try {
+        const errJson = (await res.json()) as { error?: { message?: string } };
+        if (errJson?.error?.message) detail = `: ${errJson.error.message.slice(0, 240)}`;
+      } catch {
+        // ignore non-json upstream error body
+      }
+      throw new Error(`LLM-Anfrage fehlgeschlagen (HTTP ${res.status})${detail}`);
+    }
+    const ende = await leseSseDeltas(res.body, onDelta);
+    if (!ende.content) {
+      throw new Error(
+        ende.abgeschnitten
+          ? 'LLM-Ausgabe wurde wegen Token-Limit abgeschnitten (bitte kürzeren Umfang wählen).'
+          : 'Leere LLM-Antwort.'
+      );
+    }
+    return ende;
+  } catch (err) {
+    if (err instanceof Error && (err.name === 'AbortError' || /aborted/i.test(err.message))) {
+      throw new Error(
+        `Zeitüberschreitung bei der KI-Antwort (${Math.round(opts.timeoutMs / 1000)} s). Bitte erneut versuchen.`
+      );
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}

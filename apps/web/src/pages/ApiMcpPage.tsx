@@ -581,6 +581,7 @@ function planEndpunkte(meta: ReturnType<typeof useCatalog>['meta']): Array<[stri
     ],
     ['POST /api/assistant/differentiate', 'KI-Verfeinerung der Binnendifferenzierungsmatrix für alle Phasen'],
     ['POST /api/assistant/material', 'KI-Materialgenerator (Arbeitsblatt, Quiz, Checkliste, Karten)'],
+    ['POST /api/assistant/material/stream', 'Wie /api/assistant/material, der Text kommt schon während des Schreibens (NDJSON: text …, dann ende oder fehler)'],
     [
       'POST /api/oer/wlo-search',
       <>

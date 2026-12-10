@@ -34,6 +34,7 @@ import { exportScenarioToImscc, exportScenarioToMoodleXml } from '../planner/lms
 import { printHtmlDocument } from '../planner/scenarioStorage.js';
 import type { ByokSettings } from '../data/CatalogContext.js';
 import { runDirectDifferentiate, runDirectElaborate, runDirectMaterial } from '../lib/directLlm.js';
+import { leseMaterialAntwort } from '../lib/materialStream.js';
 
 export type StudioTab = 'oer' | 'diff' | 'material';
 
@@ -524,23 +525,27 @@ export function ScenarioStudioPanel({
         }),
         hinweise: matNotes.trim() || hinweise.trim() || undefined
       };
+      const title = `${row.methodName} – ${MATERIAL_TYPES.find((t) => t.id === effType)?.label || effType}`;
       let json: { fehler?: string; material?: string };
       if (mode === 'ki' && byok?.enabled && byok.directBrowser) {
         json = await runDirectMaterial(byok, matRequestPayload);
       } else {
-        const res = await fetch('/api/assistant/material', {
+        // Streaming: the text shows while the model writes it (one long call, often 10–17 s).
+        const res = await fetch('/api/assistant/material/stream', {
           method: 'POST',
           headers: byokHeaders(),
           body: JSON.stringify(matRequestPayload)
         });
-        json = await res.json();
-        if (!res.ok) {
-          setMatError(json.fehler || 'Materialgenerierung fehlgeschlagen.');
+        setEditingDraftMat(false);
+        json = await leseMaterialAntwort(res, (bisher) => setDraftMaterial({ title, materialType: effType, content: bisher }));
+        if (json.fehler) {
+          setDraftMaterial(null);
+          setMatError(json.fehler);
           return;
         }
       }
       setDraftMaterial({
-        title: `${row.methodName} – ${MATERIAL_TYPES.find((t) => t.id === effType)?.label || effType}`,
+        title,
         materialType: effType,
         content: String(json.material)
       });
@@ -789,19 +794,21 @@ export function ScenarioStudioPanel({
                   borderRadius: 8,
                   border: '1px solid var(--dA)'
                 }}
+                aria-busy={busyMat}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
                   <strong style={{ fontFamily: 'var(--display)', fontSize: 16 }}>{draftMaterial.title}</strong>
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                    <button type="button" className="btn btn-sm btn-primary" onClick={attachDraftMaterialToPhase}>
+                    <button type="button" className="btn btn-sm btn-primary" onClick={attachDraftMaterialToPhase} disabled={busyMat}>
                       ✓ An gewählte Phase anhängen
                     </button>
-                    <button type="button" className="btn btn-sm" onClick={() => setEditingDraftMat((s) => !s)}>
+                    <button type="button" className="btn btn-sm" onClick={() => setEditingDraftMat((s) => !s)} disabled={busyMat}>
                       {editingDraftMat ? 'Vorschau' : 'Bearbeiten'}
                     </button>
                     <button
                       type="button"
                       className="btn btn-sm"
+                      disabled={busyMat}
                       onClick={() =>
                         printHtmlDocument(exportMarkdownToPrintableHtml(draftMaterial.title, draftMaterial.content))
                       }
@@ -811,6 +818,7 @@ export function ScenarioStudioPanel({
                     <button
                       type="button"
                       className="btn btn-sm"
+                      disabled={busyMat}
                       onClick={() => downloadFile('fmt-material.md', draftMaterial.content, 'text/markdown;charset=utf-8')}
                     >
                       ⬇ .md
