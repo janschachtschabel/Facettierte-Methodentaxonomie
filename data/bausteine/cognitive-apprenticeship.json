@@ -46,7 +46,8 @@
   },
   "adaptivitaet": [
     "diff-prozess",
-    "diff-tempo"
+    "diff-tempo",
+    "mikro"
   ],
   "interaktion": [
     "plenum-lehrergeleitet",
@@ -70,12 +71,15 @@
   "feedback": [
     "formativ",
     "unmittelbar",
-    "bn-kriterial"
+    "bn-kriterial",
+    "fb-lehrkraft"
   ],
   "aufgabe": [
     "prozeduren",
     "konzepte",
-    "schlecht-strukturiert"
+    "schlecht-strukturiert",
+    "afb2",
+    "afb3"
   ],
   "sequenz": [
     "geblockt"

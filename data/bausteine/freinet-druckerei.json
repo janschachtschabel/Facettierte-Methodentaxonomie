@@ -47,7 +47,8 @@
   },
   "adaptivitaet": [
     "udl",
-    "diff-inhalt"
+    "diff-inhalt",
+    "uniform"
   ],
   "interaktion": [
     "einzel",

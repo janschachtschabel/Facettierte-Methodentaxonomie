@@ -1,0 +1,44 @@
+[
+  {
+    "kennung": "amerikanische-debatte",
+    "facette": "performance.action",
+    "wert": "act.justify",
+    "freigegeben": "2026-12-10",
+    "begruendung": "Nachtrag Teil A: Vorhandener Vorschlag passt zur Beschreibung; ohne aktive Lernhandlung findet die Suche die Methode nicht. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+  },
+  {
+    "kennung": "kreatives-schreiben",
+    "facette": "performance.action",
+    "wert": "act.create",
+    "freigegeben": "2026-12-10",
+    "begruendung": "Nachtrag Teil A: Vorhandener Vorschlag passt zur Beschreibung; ohne aktive Lernhandlung findet die Suche die Methode nicht. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+  },
+  {
+    "kennung": "methodische-uebungsreihe",
+    "facette": "performance.action",
+    "wert": "act.perform_movement",
+    "freigegeben": "2026-12-10",
+    "begruendung": "Nachtrag Teil A: Vorhandener Vorschlag passt zur Beschreibung; ohne aktive Lernhandlung findet die Suche die Methode nicht. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+  },
+  {
+    "kennung": "spielform-zielspiel",
+    "facette": "performance.action",
+    "wert": "act.perform_movement",
+    "freigegeben": "2026-12-10",
+    "begruendung": "Nachtrag Teil A: Vorhandener Vorschlag passt zur Beschreibung; ohne aktive Lernhandlung findet die Suche die Methode nicht. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+  },
+  {
+    "kennung": "multiple-choice-test",
+    "facette": "performance.action",
+    "wert": "act.recall",
+    "freigegeben": "2026-12-10",
+    "begruendung": "Nachtrag Teil A: Vorhandener Vorschlag passt zur Beschreibung; ohne aktive Lernhandlung findet die Suche die Methode nicht. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+  },
+  {
+    "kennung": "vokabeltest-kurzkontrolle",
+    "facette": "performance.action",
+    "wert": "act.recall",
+    "freigegeben": "2026-12-10",
+    "begruendung": "Nachtrag Teil A: Vorhandener Vorschlag passt zur Beschreibung; ohne aktive Lernhandlung findet die Suche die Methode nicht. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+  }
+]

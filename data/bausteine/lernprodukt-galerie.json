@@ -41,7 +41,8 @@
     "sozial": "lehrkraft"
   },
   "adaptivitaet": [
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-kooperativ",
@@ -53,7 +54,8 @@
     "enaktiv"
   ],
   "raumzeit": [
-    "praesenz"
+    "praesenz",
+    "synchron"
   ],
   "rolle": [
     "moderator",
@@ -62,7 +64,9 @@
   "feedback": [
     "peer",
     "bn-kriterial",
-    "formativ"
+    "formativ",
+    "unmittelbar",
+    "fb-elaboriert"
   ],
   "aufgabe": [
     "konzepte",

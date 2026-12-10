@@ -601,6 +601,22 @@
       "stand": "vorschlag",
       "review": "unreviewed",
       "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN226"
+    },
+    {
+      "facette": "feedback.information",
+      "wert": "fb-elaboriert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN227"
     }
   ],
   "komposition": {
@@ -1082,6 +1098,26 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg geteilt → Lernende; Bewertung Lehrkraft → Lernende. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "K41-FN226",
+        "facette": "feedback.level",
+        "vorher": [],
+        "nachher": [
+          "aufgabenebene"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „selbst kontrollieren“"
+      },
+      {
+        "id": "K41-FN227",
+        "facette": "feedback.information",
+        "vorher": [],
+        "nachher": [
+          "fb-elaboriert"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „berät“"
       }
     ]
   }

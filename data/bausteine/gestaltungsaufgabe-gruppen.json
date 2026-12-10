@@ -37,7 +37,8 @@
     "sozial": "lehrkraft"
   },
   "adaptivitaet": [
-    "diff-produkt"
+    "diff-produkt",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-kooperativ"
@@ -60,7 +61,8 @@
     "verzoegert",
     "aufgabenebene",
     "formativ",
-    "bn-kriterial"
+    "bn-kriterial",
+    "fb-elaboriert"
   ],
   "aufgabe": [
     "prozeduren",

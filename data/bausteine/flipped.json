@@ -66,11 +66,15 @@
   "feedback": [
     "system",
     "fb-lehrkraft",
-    "formativ"
+    "formativ",
+    "unmittelbar",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "fakten",
-    "konzepte"
+    "konzepte",
+    "afb1",
+    "afb2"
   ],
   "sequenz": [
     "instruktion-vor-problem"

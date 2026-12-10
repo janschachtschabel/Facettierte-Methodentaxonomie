@@ -43,7 +43,8 @@
   },
   "adaptivitaet": [
     "diff-inhalt",
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "einzel"

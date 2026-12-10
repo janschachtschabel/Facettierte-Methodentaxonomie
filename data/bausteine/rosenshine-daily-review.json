@@ -41,7 +41,8 @@
     "bewertung": "lehrkraft"
   },
   "adaptivitaet": [
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "einzel",
@@ -52,7 +53,8 @@
   ],
   "raumzeit": [
     "praesenz",
-    "distanz"
+    "distanz",
+    "synchron"
   ],
   "rolle": [
     "instrukteur",
@@ -60,12 +62,15 @@
   ],
   "feedback": [
     "unmittelbar",
-    "formativ"
+    "formativ",
+    "fb-lehrkraft",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "fakten",
     "prozeduren",
-    "konzepte"
+    "konzepte",
+    "afb1"
   ],
   "sequenz": [
     "instruktion-vor-problem",

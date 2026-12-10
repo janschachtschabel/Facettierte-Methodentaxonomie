@@ -48,7 +48,9 @@
   "adaptivitaet": [
     "diff-tempo",
     "diff-prozess",
-    "diff-inhalt"
+    "diff-inhalt",
+    "makro",
+    "mikro"
   ],
   "interaktion": [
     "kleingruppe-kooperativ",
@@ -71,11 +73,15 @@
   "feedback": [
     "system",
     "formativ",
-    "peer"
+    "peer",
+    "unmittelbar",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "konzepte",
-    "prozeduren"
+    "prozeduren",
+    "afb1",
+    "afb2"
   ],
   "sequenz": [
     "geblockt"

@@ -42,7 +42,8 @@
   },
   "adaptivitaet": [
     "diff-inhalt",
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-kooperativ",
@@ -65,7 +66,8 @@
     "fb-lehrkraft",
     "peer",
     "formativ",
-    "bn-kriterial"
+    "bn-kriterial",
+    "unmittelbar"
   ],
   "aufgabe": [
     "konzepte",

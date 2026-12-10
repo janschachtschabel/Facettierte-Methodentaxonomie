@@ -611,6 +611,22 @@
       "stand": "vorschlag",
       "review": "unreviewed",
       "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN136"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN137"
     }
   ],
   "komposition": {
@@ -976,6 +992,28 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-FN136",
+        "facette": "differentiation.mode",
+        "vorher": [],
+        "nachher": [
+          "uniform"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt"
+      },
+      {
+        "id": "K41-FN137",
+        "facette": "assessment.norm",
+        "vorher": [],
+        "nachher": [
+          "bn-kriterial"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium"
       }
     ]
   }

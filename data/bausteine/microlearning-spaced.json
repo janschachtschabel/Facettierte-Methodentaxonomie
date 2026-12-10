@@ -39,7 +39,8 @@
     "bewertung": "lehrkraft"
   },
   "adaptivitaet": [
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "einzel"
@@ -65,7 +66,8 @@
   "aufgabe": [
     "fakten",
     "konzepte",
-    "prozeduren"
+    "prozeduren",
+    "afb1"
   ],
   "sequenz": [
     "geblockt",

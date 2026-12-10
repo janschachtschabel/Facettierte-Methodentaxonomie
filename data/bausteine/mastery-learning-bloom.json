@@ -49,7 +49,8 @@
   "adaptivitaet": [
     "diff-tempo",
     "diff-prozess",
-    "diff-inhalt"
+    "diff-inhalt",
+    "makro"
   ],
   "interaktion": [
     "einzel",
@@ -73,12 +74,16 @@
   "feedback": [
     "formativ",
     "bn-kriterial",
-    "selbstkontrolle"
+    "selbstkontrolle",
+    "unmittelbar",
+    "aufgabenebene"
   ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
-    "fakten"
+    "fakten",
+    "afb1",
+    "afb2"
   ],
   "sequenz": [
     "geblockt",

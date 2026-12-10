@@ -48,7 +48,8 @@
   },
   "adaptivitaet": [
     "diff-inhalt",
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-unstrukturiert",
@@ -73,7 +74,8 @@
     "selbstkontrolle",
     "unmittelbar",
     "formativ",
-    "bn-individuell"
+    "bn-individuell",
+    "selbstregulationsebene"
   ],
   "aufgabe": [
     "prozeduren",

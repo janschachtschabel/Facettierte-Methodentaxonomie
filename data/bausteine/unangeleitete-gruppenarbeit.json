@@ -41,7 +41,8 @@
     "bewertung": "geteilt"
   },
   "adaptivitaet": [
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-unstrukturiert"
@@ -58,7 +59,8 @@
     "ki-keine"
   ],
   "feedback": [
-    "peer"
+    "peer",
+    "unmittelbar"
   ],
   "aufgabe": [
     "konzepte",

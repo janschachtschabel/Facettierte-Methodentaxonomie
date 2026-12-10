@@ -79,9 +79,15 @@ describe('FMT 2.0: Daten nach Durchsicht 1', () => {
     // The other values of D1 (AFB, structure, authenticity) stay untouched. The fixture predates the eleven entries
     // adopted after Tor D3 (Task D7); exactly those have no row and are left out of the comparison.
     expect(D.bausteine.filter((b) => !ALT[b.kennung] && !ERGAENZUNGEN.has(b.kennung)).map((b) => b.kennung).sort()).toEqual([...NEU_D3].sort());
+    // Nachtrag 2026-12-10 (K41-FN…, freigegeben): Anforderungsbereiche an Methoden, die keinen hatten
+    const nachtragAfb = new Set(
+      (JSON.parse(fs.readFileSync(path.resolve(HERE, '..', '..', '..', 'data', 'fmt4', 'freigabe', 'datenkorrekturen.json'), 'utf8')).korrekturen as { id: string; kennung: string; facette: string }[])
+        .filter((k) => k.id.startsWith('K41-FN') && k.facette === 'task.demand_level')
+        .map((k) => k.kennung)
+    );
     for (const b of D.bausteine) {
       if (NEU_D3.includes(b.kennung) || ERGAENZUNGEN.has(b.kennung)) continue;
-      const rest = (x: string[]) => x.filter((y) => !WISSENSARTEN.includes(y));
+      const rest = (x: string[]) => x.filter((y) => !WISSENSARTEN.includes(y) && !(nachtragAfb.has(b.kennung) && /^afb[123]$/.test(y)));
       expect(rest(b.aufgabe || []), b.kennung).toEqual(rest(ALT[b.kennung].aufgabe));
     }
   });
@@ -201,7 +207,8 @@ describe('FMT 2.0: Daten nach Durchsicht 2 (Tor D2)', () => {
       quelle: 'Kalyuga et al. 2003; Tetzlaff et al. 2025'
     });
     expect(b('flipped').nachbedingung).toEqual(['konzept-gesichert']);
-    expect(b('freinet-druckerei').adaptivitaet).toEqual(['udl', 'diff-inhalt']);
+    // 'uniform' aus dem Nachtrag 2026-12-10 (K41-FN…, Differenzierungsmodus fehlte)
+    expect(b('freinet-druckerei').adaptivitaet).toEqual(['udl', 'diff-inhalt', 'uniform']);
     expect(b('makerspace-tueftelwerkstatt')).toMatchObject({ raumbedarf: ['fachausstattung'], fachausstattungArt: 'werkstatt' });
     expect(b('world-cafe').raumbedarf).toEqual(['stellflaeche']);
     expect(b('vier-stufen-methode').fachbereich).toContain('nawi-technik');

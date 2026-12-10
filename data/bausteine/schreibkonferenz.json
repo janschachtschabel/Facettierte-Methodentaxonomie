@@ -43,7 +43,8 @@
   },
   "adaptivitaet": [
     "diff-produkt",
-    "diff-prozess"
+    "diff-prozess",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-kooperativ"
@@ -65,7 +66,8 @@
     "prozessebene",
     "fb-elaboriert",
     "formativ",
-    "bn-kriterial"
+    "bn-kriterial",
+    "unmittelbar"
   ],
   "aufgabe": [
     "prozeduren",

@@ -44,7 +44,8 @@
   "adaptivitaet": [
     "diff-produkt",
     "diff-tempo",
-    "udl"
+    "udl",
+    "uniform"
   ],
   "interaktion": [
     "einzel",
@@ -66,7 +67,9 @@
   "feedback": [
     "selbstkontrolle",
     "peer",
-    "formativ"
+    "formativ",
+    "unmittelbar",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "fakten",

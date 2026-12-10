@@ -43,7 +43,8 @@
   },
   "adaptivitaet": [
     "diff-prozess",
-    "diff-tempo"
+    "diff-tempo",
+    "mikro"
   ],
   "interaktion": [
     "plenum-lehrergeleitet",
@@ -55,7 +56,8 @@
     "ikonisch"
   ],
   "raumzeit": [
-    "praesenz"
+    "praesenz",
+    "synchron"
   ],
   "rolle": [
     "instrukteur",
@@ -64,11 +66,15 @@
   ],
   "feedback": [
     "formativ",
-    "unmittelbar"
+    "unmittelbar",
+    "fb-lehrkraft",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "prozeduren",
-    "konzepte"
+    "konzepte",
+    "afb1",
+    "afb2"
   ],
   "sequenz": [
     "geblockt"

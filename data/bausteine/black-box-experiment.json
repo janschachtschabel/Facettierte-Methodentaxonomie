@@ -43,7 +43,8 @@
     "bewertung": "geteilt"
   },
   "adaptivitaet": [
-    "diff-prozess"
+    "diff-prozess",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-unstrukturiert",

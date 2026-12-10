@@ -44,7 +44,8 @@
   },
   "adaptivitaet": [
     "diff-inhalt",
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-unstrukturiert",
@@ -68,7 +69,8 @@
     "peer",
     "selbstkontrolle",
     "unmittelbar",
-    "formativ"
+    "formativ",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "einstellungen",
