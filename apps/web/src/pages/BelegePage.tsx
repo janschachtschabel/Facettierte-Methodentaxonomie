@@ -54,6 +54,8 @@ export function BelegePage() {
 
   const ansicht: Ansicht = params.get('ansicht') === 'quellen' ? 'quellen' : 'aussagen';
   const text = params.get('text') ?? '';
+  // Genau eine Methode (Kennung), etwa aus dem Prüfstand der Methodenseite; anders als die Suche ohne Treffer bei Namensgleichheit.
+  const methode = params.get('methode') ?? '';
   const grad = waehle<Grad>(GRADE, params.get('grad'));
   const bezug = waehle<Bezug>(BEZUEGE, params.get('bezug'));
   const quelltyp = waehle<Quelltyp>(QUELLTYPEN, params.get('quelltyp'));
@@ -80,11 +82,12 @@ export function BelegePage() {
   const alleAussagen = belegAussagen(bundle);
   const alleQuellen = belegQuellen(bundle);
   const aussagen = alleAussagen.filter(
-    (a) => (!grad || a.grad === grad) && (!bezug || a.bezug === bezug) && trifftSuche(text, a.methode, a.befund, a.quelle, a.geltung)
+    (a) => (!methode || a.kennung === methode) && (!grad || a.grad === grad) && (!bezug || a.bezug === bezug) && trifftSuche(text, a.methode, a.befund, a.quelle, a.geltung)
   );
   const quellen = alleQuellen.filter(
-    (q) => (!quelltyp || q.quelltyp === quelltyp) && trifftSuche(text, q.titel, q.methoden.map((m) => m.name).join(' '))
+    (q) => (!methode || q.methoden.some((m) => m.kennung === methode)) && (!quelltyp || q.quelltyp === quelltyp) && trifftSuche(text, q.titel, q.methoden.map((m) => m.name).join(' '))
   );
+  const methodenName = methode ? (alleAussagen.find((a) => a.kennung === methode)?.methode ?? alleQuellen.flatMap((q) => q.methoden).find((m) => m.kennung === methode)?.name ?? methode) : '';
   const aussageAnsicht = ansicht === 'aussagen';
   const treffer = aussageAnsicht ? aussagen.length : quellen.length;
   const anteil = z.nennungen ? Math.round((z.jeQuelltyp.wikipedia / z.nennungen) * 100) : 0;
@@ -117,6 +120,14 @@ export function BelegePage() {
         {knopf('aussagen', `Evidenzaussagen (${z.aussagen})`)}
         {knopf('quellen', `Quellen (${z.quellen})`)}
       </fieldset>
+      {methode && (
+        <p className="belege-methodenfilter">
+          Nur Methode „{methodenName}“.{' '}
+          <button type="button" onClick={() => setze({ methode: '' })} aria-label={`Filter „${methodenName}“ aufheben`}>
+            Alle Methoden zeigen
+          </button>
+        </p>
+      )}
       <ArtSuche
         wert={text}
         onWert={(s) => setze({ text: s })}
@@ -167,7 +178,7 @@ export function BelegePage() {
             return (
               <Kachel key={q.id} ebene={2} titel={q.titel} kennzeichen={[QUELLTYP_TEXT[q.quelltyp], ...(q.lizenz ? [q.lizenz] : [])]}>
                 {url && (
-                  <a href={url} target="_blank" rel="noopener noreferrer">
+                  <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Quelle öffnen: ${q.titel} (öffnet in neuem Fenster)`}>
                     Quelle öffnen
                   </a>
                 )}

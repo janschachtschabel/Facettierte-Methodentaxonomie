@@ -240,7 +240,7 @@ describe("Prüfstand je Eintrag: Karte", () => {
     expect(
       ev.closest("a")?.getAttribute("href") ??
         ev.querySelector("a")?.getAttribute("href"),
-    ).toBe(`/katalog/belege?text=${encodeURIComponent(b.name)}`);
+    ).toBe(`/katalog/belege?methode=${encodeURIComponent(b.kennung)}`);
     const m = ANSICHT.muster.find((x) =>
       x.schritte.some((s) => s.beispielmethoden.some((e) => e.kennung === k)),
     )!;
