@@ -39,11 +39,25 @@ const CATALOG = {
 
 vi.mock('../src/data/CatalogContext.js', () => ({ useCatalog: () => CATALOG }));
 
+// jsdom kennt kein scrollIntoView: ein Stub, den vi.spyOn beobachten kann, und der nach jedem Test wieder verschwindet.
+let rollStub = false;
+function rollen() {
+  if (!('scrollIntoView' in Element.prototype)) {
+    Object.defineProperty(Element.prototype, 'scrollIntoView', { value: () => {}, configurable: true, writable: true });
+    rollStub = true;
+  }
+  return vi.spyOn(Element.prototype, 'scrollIntoView');
+}
+
 afterEach(() => {
   cleanup();
   window.sessionStorage.clear();
   window.localStorage.clear();
   vi.restoreAllMocks();
+  if (rollStub) {
+    delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+    rollStub = false;
+  }
 });
 
 /** Die Leiste, wie Layout sie zeigt: sie liest den Stand, den der Baukasten meldet. */
@@ -144,8 +158,7 @@ describe('Baukasten-Führung: Standort, offene Punkte, nächster Schritt', () =>
       SAVED_SCENARIOS_KEY,
       JSON.stringify([{ id: 'sc_f', savedAt: '2026-01-01T00:00:00Z', title: 'Fehler', fach: 'Physik', thema: 'Dichte', hinweise: '', arrangement, groups: [], aiDiffByStep: {}, oerByStep: {}, elaboration: null }])
     );
-    const rollen = vi.fn();
-    Element.prototype.scrollIntoView = rollen;
+    const roll = rollen();
     zeigeBaukasten();
     fireEvent.click(screen.getByRole('button', { name: /Gespeichert \(1\)/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
@@ -158,12 +171,53 @@ describe('Baukasten-Führung: Standort, offene Punkte, nächster Schritt', () =>
     expect(leistenSchritte()[1].textContent).toContain(String(n));
     // Auch bei zugeklappter Prüfung findet der Sprung den Fehler.
     fireEvent.click(screen.getByRole('button', { name: /✕ \d+ zu prüfen/ }));
-    rollen.mockClear();
+    roll.mockClear();
     fireEvent.click(pille);
     const ziel = document.getElementById('bk-erster-fehler');
     expect(ziel).toBeTruthy();
-    expect(rollen.mock.contexts).toContain(ziel);
-    delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+    expect(roll.mock.contexts).toContain(ziel);
+  });
+
+  it('Schritt 2 mit sauberem Ablauf: keine Pille, die Leiste zählt nichts', () => {
+    zeigeBaukasten();
+    propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
+    expect(station(2).getAttribute('aria-current')).toBe('step');
+    expect(within(weiterLeisten()[0] as HTMLElement).queryByRole('button', { name: /offen/ })).toBeNull();
+    expect(leistenSchritte()[1].querySelector('.lt-offen')).toBeNull();
+  });
+
+  it('Schritt 3: die Pille springt zum ersten offenen Vorschlag', () => {
+    const roll = rollen();
+    zeigeBaukasten();
+    propose('Mathematik Klasse 6, Brüche, Klassenarbeit, 90 Minuten, 26 Lernende');
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter zu Teilgruppen' }));
+    fireEvent.click(screen.getByRole('button', { name: /DaZ \/ Sprachförderung/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Leistungsstark \/ Vertiefung/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^(Vorschläge holen|Erneut prüfen)$/ }));
+    const pille = within(weiterLeisten()[0] as HTMLElement).getByRole('button', { name: /^\d+ (offener Punkt|offene Punkte)$/ });
+    roll.mockClear();
+    fireEvent.click(pille);
+    const ziel = document.querySelector('.bk-bahn-zelle[data-zustand="offen"]') ?? document.getElementById('bk-offene-vorschlaege');
+    expect(ziel).toBeTruthy();
+    expect(roll.mock.contexts).toEqual([ziel]);
+  });
+
+  it('Du bist hier: über dem Titel stehen Nummer, Name und Ziel des Schritts', () => {
+    zeigeBaukasten();
+    expect(screen.getByText('Schritt 1 von 5 · Vorhaben: Was du unterrichten willst')).toBeTruthy();
+    fireEvent.click(station(2));
+    expect(screen.getByText('Schritt 2 von 5 · Methoden: Ablauf für die ganze Klasse')).toBeTruthy();
+    expect(screen.queryByText(/^Schritt 1 von 5/)).toBeNull();
+  });
+
+  it('Schublade: ein Schritt aus der Leiste schließt sie', () => {
+    zeigeBaukasten();
+    const menue = screen.getByRole('button', { name: 'Menü' });
+    fireEvent.click(menue);
+    expect(menue.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(leistenSchritte()[1]);
+    expect(menue.getAttribute('aria-expanded')).toBe('false');
+    expect(station(2).getAttribute('aria-current')).toBe('step');
   });
 
   it('ohne offene Punkte steht in der Mitte nichts', () => {

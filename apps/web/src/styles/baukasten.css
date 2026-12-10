@@ -387,22 +387,42 @@ textarea.bk-feld {
   align-items: center;
 }
 
+/* Klebende Teile des Baukastens: Kopfzeile (nur unter 1100 px, Höhe in --lt-kopf-h), Schrittleiste (--bk-schritte-h)
+   und Weiter-Leiste (--bk-weiter-h). Gemessen werden sie per ResizeObserver; die Zahlen hier sind Ersatzwerte. */
+:root {
+  --bk-kopf-versatz: 0px;
+}
+@media (max-width: 1099.98px) {
+  :root {
+    --bk-kopf-versatz: var(--lt-kopf-h, 44px);
+  }
+}
+/* Sprungziele (Überschrift, Angaben, erster Fehler) landen unter der Schrittleiste und über der Weiter-Leiste. */
+html.bk-aktiv {
+  /* 12px = --s3; die Abstands-Tokens gelten erst ab .bk, nicht auf <html>. */
+  scroll-padding-top: calc(var(--bk-kopf-versatz) + var(--bk-schritte-h, 56px) + 12px);
+  scroll-padding-bottom: var(--bk-weiter-h, 64px);
+}
+
 .bk-schritte {
   margin: var(--s4) 0 var(--s5);
   display: flex;
   align-items: stretch;
   gap: var(--s4);
   border-bottom: 1px solid var(--rule);
-  /* Klebt oben; ihre Höhe misst die Schrittleiste nach --bk-schritte-h (Detailseite und Materialspalte kleben darunter). */
+  /* Klebt auf allen Breiten oben, unter 1100 px direkt unter der Kopfzeile; ihre Höhe misst die Schrittleiste nach
+     --bk-schritte-h (Detailseite und Materialspalte kleben darunter). */
   position: sticky;
-  top: 0;
+  top: var(--bk-kopf-versatz);
   z-index: 30;
   background: color-mix(in srgb, var(--paper) 94%, transparent);
 }
-/* Unter 1100 px klebt dort schon die Kopfzeile mit dem Menü; die Schrittleiste läuft mit. */
+/* Schmal: Die Schritte bleiben in einer Zeile und die Leiste rollt waagerecht; der aktuelle Schritt wird sichtbar gehalten. */
 @media (max-width: 1099.98px) {
   .bk-schritte {
-    position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
   }
 }
 .bk-schritt--erledigt .bk-schritt-nr {
@@ -463,10 +483,13 @@ textarea.bk-feld {
 .bk-schritt > span:nth-child(2) {
   flex: none;
 }
-@media (max-width: 760px) {
-  .bk-schritte {
-    overflow-x: auto;
+/* Schmal behält jeder Schritt seine volle Breite (nach der Grundregel, damit sie gilt); die Leiste rollt. */
+@media (max-width: 1099.98px) {
+  .bk-schritt {
+    flex: none;
   }
+}
+@media (max-width: 760px) {
   .bk-schritt {
     padding-right: var(--s1);
   }
@@ -489,7 +512,8 @@ textarea.bk-feld {
   position: absolute;
   right: 0;
   top: calc(100% + 6px);
-  z-index: 30;
+  /* Über Schrittleiste (30) und Weiter-Leiste (20), unter der Kopfzeile (40). */
+  z-index: 35;
   min-width: 260px;
   display: grid;
   gap: var(--s1);
@@ -1014,8 +1038,9 @@ textarea.bk-feld {
 /* Seitenleiste */
 .bk-seite {
   position: sticky;
-  top: calc(var(--bk-schritte-h, 56px) + var(--s4));
-  max-height: calc(100vh - var(--bk-schritte-h, 56px) - 2 * var(--s4));
+  top: calc(var(--bk-kopf-versatz) + var(--bk-schritte-h, 56px) + var(--s4));
+  /* Unten bleibt die klebende Weiter-Leiste frei. */
+  max-height: calc(100vh - var(--bk-kopf-versatz) - var(--bk-schritte-h, 56px) - var(--bk-weiter-h, 64px) - 2 * var(--s4));
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--s5);
@@ -1540,6 +1565,12 @@ textarea.bk-feld {
 .bk-schrittkopf {
   margin-bottom: var(--s5);
 }
+/* „Du bist hier“ über dem Schritttitel */
+.bk-hier {
+  margin: 0 0 var(--s1);
+  font: 600 12.5px/1.35 var(--display);
+  color: var(--ink-2);
+}
 .bk-schrittkopf p {
   margin-top: var(--s2);
 }
@@ -1697,8 +1728,9 @@ textarea.bk-feld {
 }
 .bk-mat-seite {
   position: sticky;
-  top: calc(var(--bk-schritte-h, 56px) + var(--s4));
-  max-height: calc(100vh - var(--bk-schritte-h, 56px) - 2 * var(--s4));
+  top: calc(var(--bk-kopf-versatz) + var(--bk-schritte-h, 56px) + var(--s4));
+  /* Unten bleibt die klebende Weiter-Leiste frei. */
+  max-height: calc(100vh - var(--bk-kopf-versatz) - var(--bk-schritte-h, 56px) - var(--bk-weiter-h, 64px) - 2 * var(--s4));
   overflow: auto;
   overscroll-behavior: contain;
   padding: var(--s4);

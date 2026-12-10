@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
+import { useHoeheAlsVariable } from '../hoeheAlsVariable.js';
 import type { StationId } from './Schrittleiste.js';
 
 /**
@@ -14,8 +15,11 @@ export function WeiterLeiste(p: {
   neben?: ReactNode;
 }) {
   const { zurueck, weiter, offen, onOffen, onWahl, neben } = p;
+  // Ihre Höhe (`--bk-weiter-h`) halten die klebenden Seitenspalten und Sprungziele unten frei.
+  const ref = useRef<HTMLDivElement>(null);
+  useHoeheAlsVariable(ref, '--bk-weiter-h');
   return (
-    <div className="bk-weiter no-print">
+    <div ref={ref} className="bk-weiter no-print">
       {zurueck ? (
         <button type="button" className="bk-btn" onClick={() => onWahl(zurueck)}>
           <span aria-hidden="true">← </span>Zurück

@@ -1232,7 +1232,8 @@ code {
   position: absolute;
   right: 0;
   top: calc(100% + 4px);
-  z-index: 20;
+  /* Über der klebenden Weiter-Leiste (20) und Schrittleiste (30) des Baukastens. */
+  z-index: 35;
   min-width: 230px;
   padding: 8px;
   display: flex;

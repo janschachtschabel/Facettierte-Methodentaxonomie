@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import type { KatalogArt } from '../data/katalogArten.js';
 import type { BaukastenStand } from '../planner/BaukastenStand.js';
+import { useHoeheAlsVariable } from './hoeheAlsVariable.js';
 
 /** Speicherschlüssel: ob die Leiste im Baukasten auf- oder zugeklappt ist. */
 export const LEISTE_SCHLUESSEL = 'fmt_leiste';
@@ -57,7 +58,7 @@ function Marke() {
 
 const FOKUSSIERBAR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-function BaukastenSchritte({ stand }: { stand: BaukastenStand }) {
+function BaukastenSchritte({ stand, onGewaehlt }: { stand: BaukastenStand; onGewaehlt(): void }) {
   return (
     <>
       <nav className="lt-schritte" aria-label="Planungsschritte">
@@ -70,7 +71,11 @@ function BaukastenSchritte({ stand }: { stand: BaukastenStand }) {
                 aria-current={s.id === stand.aktuell ? 'step' : undefined}
                 disabled={s.zustand === 'gesperrt'}
                 title={s.grund ?? s.label}
-                onClick={() => stand.zuStation(s.id)}
+                onClick={() => {
+                  // In der Schublade: erst schließen, dann springen; der Fokus geht an die Überschrift des Schritts.
+                  onGewaehlt();
+                  stand.zuStation(s.id);
+                }}
               >
                 <span className="lt-punkt" aria-hidden="true">
                   {s.zustand === 'erledigt' ? '✓' : s.id}
@@ -134,6 +139,9 @@ export function Seitenleiste(p: {
   const [schublade, setSchublade] = useState(false);
   const menueRef = useRef<HTMLButtonElement>(null);
   const leisteRef = useRef<HTMLElement>(null);
+  // Höhe der klebenden Kopfzeile (unter 1100 px): Schrittleiste und Sprungziele des Baukastens rücken darunter.
+  const kopfRef = useRef<HTMLDivElement>(null);
+  useHoeheAlsVariable(kopfRef, '--lt-kopf-h');
 
   // Ein Seitenwechsel schließt die Schublade.
   useEffect(() => setSchublade(false), [ort.pathname]);
@@ -189,7 +197,7 @@ export function Seitenleiste(p: {
 
   return (
     <>
-      <div className="lt-kopf">
+      <div ref={kopfRef} className="lt-kopf">
         <button
           ref={menueRef}
           type="button"
@@ -229,7 +237,7 @@ export function Seitenleiste(p: {
                 <Link to="/" className="lt-eintrag" aria-current={imBaukasten ? 'page' : undefined}>
                   <span className="lt-name">Szenario-Baukasten</span>
                 </Link>
-                {baukasten && <BaukastenSchritte stand={baukasten} />}
+                {baukasten && <BaukastenSchritte stand={baukasten} onGewaehlt={() => setSchublade(false)} />}
               </li>
             </ul>
           </div>
