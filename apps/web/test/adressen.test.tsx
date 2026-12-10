@@ -9,6 +9,7 @@ vi.mock('../src/pages/CatalogPage.js', () => ({ CatalogPage: seite('Katalogseite
 vi.mock('../src/pages/DifferentiationPage.js', () => ({ DifferentiationPage: seite('Teilgruppenseite') }));
 vi.mock('../src/pages/AblaufmusterPage.js', () => ({ AblaufmusterPage: seite('Ablaufmusterseite') }));
 vi.mock('../src/pages/SystematikPage.js', () => ({ SystematikPage: seite('Systematikseite') }));
+vi.mock('../src/pages/MerkmalePage.js', () => ({ MerkmalePage: seite('Merkmaleseite') }));
 vi.mock('../src/pages/KatalogUebersicht.js', () => ({
   KatalogUebersicht: () => (
     <>
@@ -79,9 +80,11 @@ describe('Adressen und Weiterleitungen', () => {
     ['/katalog/grossformen', 'Katalogseite'],
     ['/katalog/hilfen', 'Katalogseite'],
     ['/katalog/ablaufmuster', 'Ablaufmusterseite'],
+    ['/katalog/ablaufmuster/sequence.inquiry_5e', 'Ablaufmusterseite'],
     ['/katalog/ansaetze', 'Ablaufmusterseite'],
+    ['/katalog/ansaetze/approach.genetisch', 'Ablaufmusterseite'],
     ['/katalog/teilgruppen', 'Teilgruppenseite'],
-    ['/katalog/merkmale', 'Systematikseite'],
+    ['/katalog/merkmale', 'Merkmaleseite'],
     ['/methoden/x', 'Methodenseite'],
     ['/vergleich', 'Vergleichsseite'],
     ['/systematik', 'Systematikseite']

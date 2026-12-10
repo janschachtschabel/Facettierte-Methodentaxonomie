@@ -1,6 +1,8 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { InfoKnopf } from '../components/InfoKnopf.js';
+import { ArtKopf } from '../components/ArtKopf.js';
+import { useKatalogArt } from '../data/useKatalogArten.js';
 import { SzenarioPruefung } from '../components/matrix/SzenarioPruefung.js';
 import { MatrixAuswahlPanel } from '../components/matrix/MatrixAuswahlPanel.js';
 import { MatrixTabelle } from '../components/matrix/MatrixTabelle.js';
@@ -48,6 +50,7 @@ export function DifferentiationPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const ausBaukasten = searchParams.get('source') === 'planner';
+  const art = useKatalogArt('teilgruppen');
 
   const [auswahl, setAuswahl] = useState<MatrixAuswahl>({});
   const [vorlageId, setVorlageId] = useState<string | null>(null);
@@ -177,9 +180,9 @@ export function DifferentiationPage() {
   return (
     <div className="page-section mx">
       <header className="mx-kopf">
-        <h1>Binnendifferenzierungsmatrix</h1>
+        <ArtKopf art={art} />
         <p className="mx-lead">
-          Wähle Lernvoraussetzungen oder eine Teilgruppen-Vorlage und sieh, welche Differenzierungsmaßnahmen die Matrix dazu führt.
+          Die Binnendifferenzierungsmatrix: Wähle Lernvoraussetzungen oder eine Teilgruppen-Vorlage und sieh, welche Differenzierungsmaßnahmen die Matrix dazu führt.
         </p>
         <p className="mx-verweis">
           Eine konkrete Stunde planst du im <Link to="/">Baukasten (Schritt Teilgruppen)</Link>.

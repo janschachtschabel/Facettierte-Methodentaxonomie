@@ -21,7 +21,7 @@ export function KatalogUebersicht() {
           />
         ))}
         <div className="kachel kachel-leer">
-          <h3>Quellen &amp; Belege</h3>
+          <h2>Quellen &amp; Belege</h2>
           <p>Folgt: Quellen, Evidenzaussagen und Vertrauensstufen</p>
         </div>
       </div>

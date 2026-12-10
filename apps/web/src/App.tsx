@@ -11,10 +11,15 @@ import { StartWeiche, Weiterleitung } from './components/StartWeiche.js';
 import { DifferentiationPage } from './pages/DifferentiationPage.js';
 import { SystematikPage } from './pages/SystematikPage.js';
 import { AblaufmusterPage } from './pages/AblaufmusterPage.js';
+import { MerkmalePage } from './pages/MerkmalePage.js';
+import { KLASSE_GERUEST } from './data/katalogArten.js';
 import { ApiMcpPage } from './pages/ApiMcpPage.js';
 import { ImpressumPage } from './pages/ImpressumPage.js';
 import { DatenschutzPage } from './pages/DatenschutzPage.js';
 import { NutzungsbedingungenPage } from './pages/NutzungsbedingungenPage.js';
+
+const GROSSFORMEN = { klasse: KLASSE_GERUEST };
+const HILFEN = { eintragsart: 'hilfe' };
 
 /** Alle Adressen der Oberfläche; getrennt vom Router, damit sich die Adresstabelle testen lässt. */
 export function AppRoutes() {
@@ -23,13 +28,13 @@ export function AppRoutes() {
             <Route path="/" element={<StartWeiche />} />
             <Route path="/katalog" element={<KatalogUebersicht />} />
             <Route path="/katalog/methoden" element={<CatalogPage />} />
-            {/* Großformen und Hilfen: vorerst der Katalog; eigene Voreinstellungen folgen */}
-            <Route path="/katalog/grossformen" element={<CatalogPage />} />
-            <Route path="/katalog/hilfen" element={<CatalogPage />} />
-            <Route path="/katalog/ablaufmuster" element={<AblaufmusterPage />} />
-            <Route path="/katalog/ansaetze" element={<AblaufmusterPage />} />
+            {/* Großformen und Hilfen: der Katalog mit fester Voreinstellung */}
+            <Route path="/katalog/grossformen" element={<CatalogPage art="grossformen" voreinstellung={GROSSFORMEN} />} />
+            <Route path="/katalog/hilfen" element={<CatalogPage art="hilfen" voreinstellung={HILFEN} />} />
+            <Route path="/katalog/ablaufmuster/:id?" element={<AblaufmusterPage teil="muster" />} />
+            <Route path="/katalog/ansaetze/:id?" element={<AblaufmusterPage teil="ansaetze" />} />
             <Route path="/katalog/teilgruppen" element={<DifferentiationPage />} />
-            <Route path="/katalog/merkmale" element={<SystematikPage />} />
+            <Route path="/katalog/merkmale" element={<MerkmalePage />} />
             <Route path="/methoden/:kennung" element={<MethodDetailPage />} />
             <Route path="/vergleich" element={<ComparePage />} />
             {/* Alte Adressen */}

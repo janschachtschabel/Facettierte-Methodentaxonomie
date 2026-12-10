@@ -28,7 +28,7 @@ a.kachel:focus-visible {
   font: 700 34px/1 var(--display);
   font-variant-numeric: tabular-nums;
 }
-.kachel h3 {
+.kachel h2 {
   font: 600 18px var(--display);
   margin: 0;
 }
@@ -56,4 +56,39 @@ a.kachel:focus-visible {
   font: 400 13px var(--text);
   color: var(--ink-2);
   margin: 0 0 24px;
+}
+
+/* Methodenkarte im Rahmen der Kachel: Rahmen, Abstände, Hover und Fokus wie bei den anderen Arten */
+.method-card.kachel {
+  padding: 16px 16px 14px;
+  transition: none;
+}
+.method-card.kachel:hover,
+.method-card.kachel:focus-within {
+  transform: none;
+  border-color: var(--ink-2);
+}
+
+/* Kopf einer Katalog-Art */
+.art-kopf {
+  margin-bottom: 18px;
+}
+.art-kopf h1 {
+  margin: 4px 0 6px;
+}
+.art-krume {
+  font: 500 13px var(--display);
+  color: var(--ink-2);
+}
+.art-krume a {
+  color: inherit;
+}
+.art-satz {
+  margin: 0;
+  color: var(--ink-2);
+}
+.art-kennzahlen {
+  margin: 6px 0 0;
+  font: 600 15px var(--display);
+  font-variant-numeric: tabular-nums;
 }

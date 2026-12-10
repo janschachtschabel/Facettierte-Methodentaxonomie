@@ -38,11 +38,12 @@ export function vergissMuster(): void {
   laufend = null;
 }
 
-export function useMusterDaten(): { daten: fmt4.MusterAnsicht | null; fehler: string | null } {
+/** `laden = false`: nur schon geladene Daten lesen, nichts abrufen. */
+export function useMusterDaten(laden = true): { daten: fmt4.MusterAnsicht | null; fehler: string | null } {
   const [daten, setDaten] = useState<fmt4.MusterAnsicht | null>(geladen);
   const [fehler, setFehler] = useState<string | null>(null);
   useEffect(() => {
-    if (daten) return;
+    if (daten || !laden) return;
     let aktiv = true;
     const melde = (d: fmt4.MusterAnsicht) => {
       if (!aktiv) return;
@@ -57,6 +58,6 @@ export function useMusterDaten(): { daten: fmt4.MusterAnsicht | null; fehler: st
       aktiv = false;
       wartende.delete(melde);
     };
-  }, [daten]);
+  }, [daten, laden]);
   return { daten, fehler };
 }

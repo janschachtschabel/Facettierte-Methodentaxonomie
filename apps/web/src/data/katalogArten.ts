@@ -1,6 +1,9 @@
 import { istHilfe, type Baustein, type CatalogBundle, type fmt4 } from '@fmt/core';
 import { TEILGRUPPE_NAME } from './teilgruppenNamen.js';
 
+/** Wert der Typisierung „Klasse“ für Großformen (Ablaufgerüst), wie ihn der Klasse-Filter im Katalog nutzt. */
+export const KLASSE_GERUEST = 'klasse.geruest';
+
 export type ArtId = 'methoden' | 'grossformen' | 'hilfen' | 'ablaufmuster' | 'ansaetze' | 'teilgruppen' | 'merkmale';
 
 /** Eine Art des Katalogs mit Zahl, Satz und Beispielen; die Zahlen kommen nur aus dem geladenen Bündel. */

@@ -18,7 +18,7 @@ export function Kachel({ titel, zahl, satz, kennzeichen, pruef, fuss, to, childr
   return (
     <Link to={to} className="kachel">
       {zahl !== undefined && <span className="kachel-zahl">{zahl === null ? '…' : zahl}</span>}
-      <h3>{titel}</h3>
+      <h2>{titel}</h2>
       <p>{satz}</p>
       {kennzeichen?.map((k) => (
         <span key={k} className="kachel-pruef">

@@ -94,7 +94,7 @@ describe('Rechnung der Binnendifferenzierungsmatrix', () => {
 describe('Seite „Binnendifferenzierungsmatrix“', () => {
   it('leerer Zustand: Anleitung und drei Vorlagen zum Anklicken, Herkunft der Werte', () => {
     zeige();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Binnendifferenzierungsmatrix');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Teilgruppen');
     expect(screen.getByText(/Wähle Lernvoraussetzungen oder eine Teilgruppen-Vorlage/)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Baukasten (Schritt Teilgruppen)' }).getAttribute('href')).toBe('/');
     expect(screen.getByRole('heading', { name: 'So gehst du vor' })).toBeTruthy();

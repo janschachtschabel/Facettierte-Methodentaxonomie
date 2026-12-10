@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useEffect, useMemo, useRef } from 'react';
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import type { fmt4 } from '@fmt/core';
 import { InfoKnopf } from '../components/InfoKnopf.js';
+import { ArtKopf } from '../components/ArtKopf.js';
 import { useMusterDaten } from '../data/musterDaten.js';
+import { useKatalogArt } from '../data/useKatalogArten.js';
 import '../styles/ablaufmuster.css';
 
 type Muster = fmt4.AblaufmusterAnsicht;
@@ -10,6 +12,11 @@ type Ansatz = fmt4.AnsatzAnsicht;
 
 /** Farbe eines Schritts in der Schrittleiste nach seiner Rolle (Farbe ist nie die einzige Angabe: Liste und Text nennen sie). */
 const ROLLE_KLASSE: Record<string, string> = { Hauptschritt: 'haupt', Randschritt: 'rand', Sicherung: 'sicherung' };
+
+const MUSTER_PFAD = '/katalog/ablaufmuster';
+const ANSATZ_PFAD = '/katalog/ansaetze';
+/** Ein Link aus den Details springt zu den Details des Ziels. */
+const SPRINGEN = { springen: true };
 
 const ART_TEXT: Record<string, string> = {
   approach_family: 'bestimmt oder variiert ein Ablaufmuster',
@@ -44,7 +51,7 @@ function MusterKachel({ m, offen, onWaehle }: { m: Muster; offen: boolean; onWae
   );
 }
 
-function MusterDetails({ m, ansatzName, onAnsatz }: { m: Muster; ansatzName: Map<string, string>; onAnsatz: (id: string) => void }) {
+function MusterDetails({ m, ansatzName }: { m: Muster; ansatzName: Map<string, string> }) {
   return (
     <section id="am-muster-details" className="card am-details" role="region" aria-label={m.label} aria-live="polite">
       <h3 style={{ marginTop: 0 }}>{m.label}</h3>
@@ -103,15 +110,9 @@ function MusterDetails({ m, ansatzName, onAnsatz }: { m: Muster; ansatzName: Map
             <ul>
               {m.ansaetze.map((a) => (
                 <li key={a.id}>
-                  <a
-                    href={`#${a.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onAnsatz(a.id);
-                    }}
-                  >
+                  <Link to={`${ANSATZ_PFAD}/${a.id}`} state={SPRINGEN}>
                     {ansatzName.get(a.id) ?? a.label}
-                  </a>{' '}
+                  </Link>{' '}
                   <span className="muted">({a.art})</span>
                 </li>
               ))}
@@ -138,7 +139,7 @@ function MusterDetails({ m, ansatzName, onAnsatz }: { m: Muster; ansatzName: Map
   );
 }
 
-function AnsatzDetails({ a, onMuster }: { a: Ansatz; onMuster: (id: string) => void }) {
+function AnsatzDetails({ a }: { a: Ansatz }) {
   return (
     <section id="am-ansatz-details" className="card am-details" role="region" aria-label={a.name} aria-live="polite">
       <h3 style={{ marginTop: 0 }}>{a.name}</h3>
@@ -152,15 +153,9 @@ function AnsatzDetails({ a, onMuster }: { a: Ansatz; onMuster: (id: string) => v
             <ul>
               {a.muster.map((m) => (
                 <li key={m.id}>
-                  <a
-                    href={`#${m.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onMuster(m.id);
-                    }}
-                  >
+                  <Link to={`${MUSTER_PFAD}/${m.id}`} state={SPRINGEN}>
                     {m.label}
-                  </a>
+                  </Link>
                   {!m.imBaukasten && <span className="muted"> (Entwurf)</span>}
                 </li>
               ))}
@@ -189,53 +184,98 @@ function AnsatzDetails({ a, onMuster }: { a: Ansatz; onMuster: (id: string) => v
 }
 
 /**
- * Seite „Ablaufmuster und Ansätze“: zeigt die Ablaufmuster (Pflichtschritte, Zeitanteile, Nachweis) und die didaktischen
- * Ansätze aus den Registern als Kacheln mit Details. Nur Anzeige: Die Seite sagt nichts über die Passung zu einer Anfrage.
- * Sprungmarke `#<Kennung>` oder `?kette=<Kette des Baukastens>` öffnet ein Muster oder einen Ansatz.
+ * Alte Adresse mit Sprungmarke `#<Kennung>` oder `?kette=<Kette des Baukastens>` → Pfad des Musters oder Ansatzes;
+ * undefined, wenn nichts weiterzuleiten ist.
  */
-export function AblaufmusterPage() {
+function alterSprung(daten: fmt4.MusterAnsicht, hash: string, search: string): string | undefined {
+  const marke = decodeURIComponent(hash.replace(/^#/, ''));
+  const kette = new URLSearchParams(search).get('kette');
+  const m = (marke && daten.muster.find((x) => x.id === marke)) || (kette ? daten.muster.find((x) => x.kette === kette) : undefined);
+  if (m) return `${MUSTER_PFAD}/${m.id}`;
+  if (marke && daten.ansaetze.some((a) => a.id === marke)) return `${ANSATZ_PFAD}/${marke}`;
+  return undefined;
+}
+
+/**
+ * Katalog-Arten „Ablaufmuster“ und „Ansätze“: die Ablaufmuster (Pflichtschritte, Zeitanteile, Nachweis) oder die
+ * didaktischen Ansätze aus den Registern als Kacheln mit Details. Nur Anzeige: Die Seite sagt nichts über die Passung zu
+ * einer Anfrage. Die Details eines Eintrags stehen unter `/katalog/ablaufmuster/:id` bzw. `/katalog/ansaetze/:id`; alte
+ * Links mit `#<Kennung>` oder `?kette=` leiten dorthin weiter.
+ */
+export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
   const { daten, fehler } = useMusterDaten();
+  const art = useKatalogArt(teil === 'muster' ? 'ablaufmuster' : 'ansaetze');
+  const { id } = useParams();
   const ort = useLocation();
-  const [musterId, setMusterId] = useState<string | null>(null);
-  const [ansatzId, setAnsatzId] = useState<string | null>(null);
+  const navigate = useNavigate();
+  const basis = teil === 'muster' ? MUSTER_PFAD : ANSATZ_PFAD;
+  const detailsId = teil === 'muster' ? 'am-muster-details' : 'am-ansatz-details';
 
-  const setzeHash = (id: string) => {
-    if (typeof window !== 'undefined') window.history.replaceState(null, '', `${window.location.pathname}#${id}`);
-  };
-  const waehleMuster = (id: string, springen = false) => {
-    const neu = musterId === id && !springen ? null : id;
-    setMusterId(neu);
-    if (neu) setzeHash(neu);
-    if (springen) setTimeout(() => document.getElementById('am-muster-details')?.scrollIntoView?.({ block: 'start' }), 0);
-  };
-  const waehleAnsatz = (id: string, springen = false) => {
-    const neu = ansatzId === id && !springen ? null : id;
-    setAnsatzId(neu);
-    if (neu) setzeHash(neu);
-    if (springen) setTimeout(() => document.getElementById('am-ansatz-details')?.scrollIntoView?.({ block: 'start' }), 0);
-  };
+  // Kachel öffnet ihre Details, ein zweiter Klick schließt sie wieder.
+  const waehle = (neu: string) => navigate(neu === id ? basis : `${basis}/${neu}`, { replace: true });
 
-  // Beim Laden: Sprungmarke oder ?kette= öffnet das Muster oder den Ansatz.
+  // Beim ersten Aufruf mit Kennung und nach einem Link aus den Details: zu den Details springen.
+  const erster = useRef(true);
   useEffect(() => {
     if (!daten) return;
-    const hash = decodeURIComponent((typeof window !== 'undefined' ? window.location.hash : ort.hash).replace(/^#/, ''));
-    const kette = new URLSearchParams(ort.search || (typeof window !== 'undefined' ? window.location.search : '')).get('kette');
-    const m = daten.muster.find((x) => x.id === hash) ?? (kette ? daten.muster.find((x) => x.kette === kette) : undefined);
-    if (m) waehleMuster(m.id, true);
-    else if (daten.ansaetze.some((a) => a.id === hash)) waehleAnsatz(hash, true);
+    const springen = erster.current || (ort.state as { springen?: boolean } | null)?.springen;
+    erster.current = false;
+    if (id && springen) setTimeout(() => document.getElementById(detailsId)?.scrollIntoView?.({ block: 'start' }), 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [daten]);
+  }, [daten, id]);
 
   const ansatzName = useMemo(() => new Map((daten?.ansaetze ?? []).map((a) => [a.id, a.name])), [daten]);
 
   if (fehler)
     return (
       <div className="page-section">
+        <ArtKopf art={art} />
         <p role="alert">Die Ablaufmuster und Ansätze konnten nicht geladen werden ({fehler}).</p>
       </div>
     );
-  if (!daten) return <div className="page-section">Lade Ablaufmuster und Ansätze …</div>;
+  if (!daten)
+    return (
+      <div className="page-section">
+        <ArtKopf art={art} />
+        <p>Lade Ablaufmuster und Ansätze …</p>
+      </div>
+    );
 
+  const sprung = !id ? alterSprung(daten, ort.hash, ort.search) : undefined;
+  if (sprung) return <Navigate to={sprung} replace state={SPRINGEN} />;
+
+  const gewaehlt = teil === 'muster' ? daten.muster.find((m) => m.id === id) : undefined;
+  const ansatz = teil === 'ansaetze' ? daten.ansaetze.find((a) => a.id === id) : undefined;
+  const unbekannt = id && !gewaehlt && !ansatz;
+
+  return (
+    <div className="page-section am-seite">
+      <ArtKopf art={art} />
+      {unbekannt && (
+        <p role="status" className="am-hinweis">
+          Diesen Eintrag gibt es nicht. <Link to={basis}>Alle anzeigen</Link>
+        </p>
+      )}
+      {teil === 'muster' ? (
+        <MusterTeil daten={daten} gewaehlt={gewaehlt} ansatzName={ansatzName} onWaehle={waehle} />
+      ) : (
+        <AnsatzTeil daten={daten} gewaehlt={ansatz} onWaehle={waehle} />
+      )}
+    </div>
+  );
+}
+
+function MusterTeil({
+  daten,
+  gewaehlt,
+  ansatzName,
+  onWaehle
+}: {
+  daten: fmt4.MusterAnsicht;
+  gewaehlt: Muster | undefined;
+  ansatzName: Map<string, string>;
+  onWaehle: (id: string) => void;
+}) {
   const gruppen: Array<{ titel: string; liste: string; text: string; muster: Muster[] }> = [
     {
       titel: 'Im Baukasten',
@@ -250,28 +290,18 @@ export function AblaufmusterPage() {
       muster: daten.muster.filter((m) => !m.imBaukasten)
     }
   ];
-  const gewaehlt = daten.muster.find((m) => m.id === musterId);
-  const ansatz = daten.ansaetze.find((a) => a.id === ansatzId);
-
   return (
-    <div className="page-section am-seite">
-      <h1>Ablaufmuster und didaktische Ansätze</h1>
+    <>
       <p className="am-lede">
         Ein Ablaufmuster legt fest, welche Schritte ein Ablauf in welcher Reihenfolge braucht und wie viel Zeit jeder Schritt
-        ungefähr bekommt. Ein didaktischer Ansatz beschreibt eine Grundausrichtung des Unterrichts; manche Ansätze bestimmen ein
-        Muster, andere wirken auf alle.{' '}
+        ungefähr bekommt. Die didaktischen Ansätze dazu stehen unter <Link to={ANSATZ_PFAD}>Ansätze</Link>.{' '}
         <InfoKnopf thema="Was die Seite zeigt">
           Die Seite zeigt die Register, nach denen der Baukasten arbeitet. Sie sagt nichts darüber, ob ein Muster zu einer
           bestimmten Anfrage gehört; das prüft der Baukasten. Pflichtschritte werden bei Zeitmangel zusammengelegt, nie
           gestrichen. Ein Plan soll mindestens 90 % der Zeit verplanen; der Rest wird als Puffer ausgewiesen.
         </InfoKnopf>
       </p>
-      <nav aria-label="Abschnitte der Seite" className="am-nav">
-        <a href="#muster">{daten.muster.length} Ablaufmuster</a> · <a href="#ansaetze">{daten.ansaetze.length} Ansätze</a>
-      </nav>
-
-      <section id="muster" aria-labelledby="muster-h" className="am-abschnitt">
-        <h2 id="muster-h">Ablaufmuster</h2>
+      <section id="muster" aria-label="Ablaufmuster" className="am-abschnitt">
         <p className="am-legende">
           Die Leiste zeigt die Schritte mit ihrem Zeitanteil:{' '}
           <span className="am-legende-feld am-haupt" aria-hidden="true" /> Hauptschritt{' '}
@@ -281,22 +311,31 @@ export function AblaufmusterPage() {
         </p>
         {gruppen.map((g) => (
           <section key={g.titel} aria-label={g.titel} className="am-gruppe">
-            <h3>
+            <h2>
               {g.titel} <span className="muted">({g.muster.length})</span>
-            </h3>
+            </h2>
             <p className="muted am-gruppe-text">{g.text}</p>
             <ul className="am-kacheln" aria-label={g.liste}>
               {g.muster.map((m) => (
-                <MusterKachel key={m.id} m={m} offen={m.id === musterId} onWaehle={() => waehleMuster(m.id)} />
+                <MusterKachel key={m.id} m={m} offen={m.id === gewaehlt?.id} onWaehle={() => onWaehle(m.id)} />
               ))}
             </ul>
-            {gewaehlt && g.muster.includes(gewaehlt) && <MusterDetails m={gewaehlt} ansatzName={ansatzName} onAnsatz={(id) => waehleAnsatz(id, true)} />}
+            {gewaehlt && g.muster.includes(gewaehlt) && <MusterDetails m={gewaehlt} ansatzName={ansatzName} />}
           </section>
         ))}
       </section>
+    </>
+  );
+}
 
-      <section id="ansaetze" aria-labelledby="ansaetze-h" className="am-abschnitt">
-        <h2 id="ansaetze-h">Didaktische Ansätze</h2>
+function AnsatzTeil({ daten, gewaehlt, onWaehle }: { daten: fmt4.MusterAnsicht; gewaehlt: Ansatz | undefined; onWaehle: (id: string) => void }) {
+  return (
+    <>
+      <p className="am-lede">
+        Ein didaktischer Ansatz beschreibt eine Grundausrichtung des Unterrichts; manche Ansätze bestimmen ein{' '}
+        <Link to={MUSTER_PFAD}>Ablaufmuster</Link>, andere wirken auf alle.
+      </p>
+      <section id="ansaetze" aria-label="Didaktische Ansätze" className="am-abschnitt">
         <p className="am-gruppe-text">
           Die Ansätze ordnen ein und sind keine Suchbedingung. Der Methodenkatalog filtert nach einer gröberen Liste von Ansätzen;
           beide Listen stehen hier nebeneinander, bis sie zusammengeführt sind.
@@ -306,9 +345,9 @@ export function AblaufmusterPage() {
           if (!liste.length) return null;
           return (
             <section key={art.id} aria-label={art.label} className="am-gruppe">
-              <h3>
+              <h2>
                 {art.label} <span className="muted">({liste.length})</span>
-              </h3>
+              </h2>
               <p className="muted am-gruppe-text">Ein Ansatz dieser Art {ART_TEXT[art.id] ?? ''}.</p>
               <ul className="am-kacheln am-kacheln--klein" aria-label={`Ansätze: ${art.label}`}>
                 {liste.map((a) => (
@@ -316,10 +355,10 @@ export function AblaufmusterPage() {
                     <button
                       type="button"
                       className="am-kachel"
-                      aria-expanded={a.id === ansatzId}
+                      aria-expanded={a.id === gewaehlt?.id}
                       aria-controls="am-ansatz-details"
                       aria-label={`${a.name}, ${a.bereich}, ${a.muster.length} Muster, ${a.methoden.length} ${a.methoden.length === 1 ? 'Methode' : 'Methoden'}`}
-                      onClick={() => waehleAnsatz(a.id)}
+                      onClick={() => onWaehle(a.id)}
                     >
                       <span className="am-kachel-titel">{a.name}</span>
                       <span className="am-kachel-unter">{a.bereich}</span>
@@ -330,11 +369,11 @@ export function AblaufmusterPage() {
                   </li>
                 ))}
               </ul>
-              {ansatz && ansatz.art === art.id && <AnsatzDetails a={ansatz} onMuster={(id) => waehleMuster(id, true)} />}
+              {gewaehlt && gewaehlt.art === art.id && <AnsatzDetails a={gewaehlt} />}
             </section>
           );
         })}
       </section>
-    </div>
+    </>
   );
 }
