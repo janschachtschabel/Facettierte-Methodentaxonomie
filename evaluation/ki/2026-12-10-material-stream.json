@@ -1,0 +1,113 @@
+{
+  "modell": "gpt-6-luna",
+  "reasoning": "none",
+  "runden": 3,
+  "zusammenfassung": {
+    "ohne": {
+      "ersterTextMs": 9536,
+      "gesamtMs": 9536
+    },
+    "mit": {
+      "ersterTextMs": 797,
+      "gesamtMs": 8520
+    }
+  },
+  "roh": [
+    {
+      "runde": 1,
+      "fall": "Fotosynthese",
+      "weg": "ohne",
+      "ersterTextMs": 4686,
+      "gesamtMs": 4686,
+      "zeichen": 1505
+    },
+    {
+      "runde": 1,
+      "fall": "Fotosynthese",
+      "weg": "mit",
+      "ersterTextMs": 537,
+      "gesamtMs": 3415,
+      "zeichen": 1634
+    },
+    {
+      "runde": 1,
+      "fall": "Weimarer Republik",
+      "weg": "ohne",
+      "ersterTextMs": 15500,
+      "gesamtMs": 15500,
+      "zeichen": 9234
+    },
+    {
+      "runde": 1,
+      "fall": "Weimarer Republik",
+      "weg": "mit",
+      "ersterTextMs": 897,
+      "gesamtMs": 12717,
+      "zeichen": 8086
+    },
+    {
+      "runde": 2,
+      "fall": "Fotosynthese",
+      "weg": "ohne",
+      "ersterTextMs": 3766,
+      "gesamtMs": 3766,
+      "zeichen": 1735
+    },
+    {
+      "runde": 2,
+      "fall": "Fotosynthese",
+      "weg": "mit",
+      "ersterTextMs": 606,
+      "gesamtMs": 3183,
+      "zeichen": 1593
+    },
+    {
+      "runde": 2,
+      "fall": "Weimarer Republik",
+      "weg": "ohne",
+      "ersterTextMs": 14667,
+      "gesamtMs": 14667,
+      "zeichen": 8628
+    },
+    {
+      "runde": 2,
+      "fall": "Weimarer Republik",
+      "weg": "mit",
+      "ersterTextMs": 544,
+      "gesamtMs": 15987,
+      "zeichen": 9471
+    },
+    {
+      "runde": 3,
+      "fall": "Fotosynthese",
+      "weg": "ohne",
+      "ersterTextMs": 4105,
+      "gesamtMs": 4105,
+      "zeichen": 1843
+    },
+    {
+      "runde": 3,
+      "fall": "Fotosynthese",
+      "weg": "mit",
+      "ersterTextMs": 1030,
+      "gesamtMs": 4768,
+      "zeichen": 2189
+    },
+    {
+      "runde": 3,
+      "fall": "Weimarer Republik",
+      "weg": "ohne",
+      "ersterTextMs": 14492,
+      "gesamtMs": 14492,
+      "zeichen": 9370
+    },
+    {
+      "runde": 3,
+      "fall": "Weimarer Republik",
+      "weg": "mit",
+      "ersterTextMs": 1165,
+      "gesamtMs": 11048,
+      "zeichen": 8143
+    }
+  ]
+}

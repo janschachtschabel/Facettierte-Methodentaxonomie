@@ -9,6 +9,7 @@ import {
   ByokValidationError,
   callChatCompletion,
   callChatCompletionMitEnde,
+  callChatCompletionStream,
   extractJsonObject,
   resolveLlmTarget,
   type LlmOverride
@@ -550,7 +551,9 @@ export async function generateMaterialCore(
   store: CatalogStore,
   config: ServerConfig,
   override: LlmOverride,
-  body: MaterialPayload
+  body: MaterialPayload,
+  /** When given, the language model answer is streamed and each piece of text goes here. */
+  onDelta?: (text: string) => void
 ): Promise<{
   quelle: 'llm' | 'deterministisch';
   gecacht: boolean;
@@ -767,19 +770,19 @@ export async function generateMaterialCore(
       2
     )}`;
 
-  const material = await callChatCompletion(
-    target,
-    [
-      { role: 'system', content: systemPrompt },
-      { role: 'user', content: userPrompt }
-    ],
-    {
-      jsonMode: false,
-      maxTokens: 5000,
-      timeoutMs: Math.max(config.llmTimeoutMs, 60000),
-      reasoningEffort: config.llmReasoningEffort
-    }
-  );
+  const nachrichten = [
+    { role: 'system' as const, content: systemPrompt },
+    { role: 'user' as const, content: userPrompt }
+  ];
+  const optionen = {
+    jsonMode: false,
+    maxTokens: 5000,
+    timeoutMs: Math.max(config.llmTimeoutMs, 60000),
+    reasoningEffort: config.llmReasoningEffort
+  };
+  const material = onDelta
+    ? (await callChatCompletionStream(target, nachrichten, optionen, onDelta)).content
+    : await callChatCompletion(target, nachrichten, optionen);
   if (!target.isByok) sharedMaterialCache.set(cacheKey, material);
   return { quelle: 'llm', gecacht: false, material, baustein: block.name };
 }
@@ -1202,5 +1205,48 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
         fehler: e instanceof Error ? e.message : 'Materialgenerierung fehlgeschlagen.'
       });
     }
+  });
+
+  // Same as /api/assistant/material, but the text arrives while the model writes it (NDJSON lines:
+  // {typ:'text',text} …, then {typ:'ende', …result} or {typ:'fehler',fehler}). Input errors stay a 400 JSON answer.
+  app.post('/api/assistant/material/stream', { config: rateLimitConfig }, async (req, reply) => {
+    const body = req.body as Partial<MaterialPayload> | null;
+    const methodId = typeof body?.baustein === 'string' ? body.baustein.trim() : '';
+    if (!store.blocksById.has(methodId)) {
+      return reply.code(400).send({ fehler: 'Bitte einen gültigen FMT-Methodenbaustein auswählen.' });
+    }
+    const badField = entwurfFelderFehler(store, body as Record<string, unknown>);
+    if (badField) return reply.code(400).send(badField);
+    if (body?.gruppen != null && !isMaterialGroupList(body.gruppen)) {
+      return reply.code(400).send({ fehler: 'Feld „gruppen“: erwartet wird eine Liste von Objekten mit label.' });
+    }
+    const override = readByokHeaders(req, body as Record<string, unknown> | null);
+    try {
+      resolveLlmTarget(config, override);
+    } catch (e) {
+      if (e instanceof ByokValidationError) return reply.code(400).send({ fehler: e.message });
+      throw e;
+    }
+
+    // Headers set so far (CORS, rate limit) go along; hijack would drop them otherwise.
+    const schonGesetzt = reply.getHeaders() as Record<string, string | number | string[]>;
+    reply.hijack();
+    const raw = reply.raw;
+    raw.writeHead(200, {
+      ...schonGesetzt,
+      'Content-Type': 'application/x-ndjson; charset=utf-8',
+      'Cache-Control': 'no-cache, no-transform',
+      'X-Accel-Buffering': 'no'
+    });
+    const schreibe = (o: Record<string, unknown>) => raw.write(`${JSON.stringify(o)}\n`);
+    try {
+      const res = await generateMaterialCore(store, config, override, body as MaterialPayload, (text) =>
+        schreibe({ typ: 'text', text })
+      );
+      schreibe({ typ: 'ende', ...res, leitplanken: FMT_GUARDRAILS });
+    } catch (e) {
+      schreibe({ typ: 'fehler', fehler: e instanceof Error ? e.message : 'Materialgenerierung fehlgeschlagen.' });
+    }
+    raw.end();
   });
 }
