@@ -97,7 +97,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     llmBaseUrl,
     llmModel: (env.LLM_MODEL || DEFAULT_LLM_MODEL).trim(),
     llmApiKey,
-    llmReasoningEffort: (env.LLM_REASONING_EFFORT || 'low').trim() || 'low',
+    llmReasoningEffort: (env.LLM_REASONING_EFFORT || 'none').trim() || 'none',
     llmAllowByok: env.LLM_ALLOW_BYOK !== 'false',
     llmRateLimitPerMin: Number(env.LLM_RATE_LIMIT_PER_MIN) || 20,
     llmTimeoutMs: Number(env.LLM_TIMEOUT_MS) || 90000,
