@@ -9,6 +9,14 @@ vi.mock('../src/pages/CatalogPage.js', () => ({ CatalogPage: seite('Katalogseite
 vi.mock('../src/pages/DifferentiationPage.js', () => ({ DifferentiationPage: seite('Teilgruppenseite') }));
 vi.mock('../src/pages/AblaufmusterPage.js', () => ({ AblaufmusterPage: seite('Ablaufmusterseite') }));
 vi.mock('../src/pages/SystematikPage.js', () => ({ SystematikPage: seite('Systematikseite') }));
+vi.mock('../src/pages/KatalogUebersicht.js', () => ({
+  KatalogUebersicht: () => (
+    <>
+      <h1>Katalog</h1>
+      <a href="/katalog/methoden">Methoden</a>
+    </>
+  )
+}));
 vi.mock('../src/pages/MethodDetailPage.js', () => ({ MethodDetailPage: seite('Methodenseite') }));
 vi.mock('../src/pages/ComparePage.js', () => ({ ComparePage: seite('Vergleichsseite') }));
 vi.mock('../src/pages/ApiMcpPage.js', () => ({ ApiMcpPage: seite('API') }));

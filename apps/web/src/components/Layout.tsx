@@ -1,10 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { useCatalog } from '../data/CatalogContext.js';
-import { useProfile } from '../data/ProfileContext.js';
-import { useSuchdaten } from '../data/SuchdatenContext.js';
-import { useMusterDaten } from '../data/musterDaten.js';
-import { katalogArten } from '../data/katalogArten.js';
+import { useKatalogArten } from '../data/useKatalogArten.js';
 import { BaukastenStandProvider, useBaukastenStand } from '../planner/BaukastenStand.js';
 import { ByokModal } from './ByokModal.js';
 import { Seitenleiste, useLeistenZustand } from './Seitenleiste.js';
@@ -23,15 +20,7 @@ function Rahmen({ children }: { children: React.ReactNode }) {
   const { bundle, meta, error, fromCache, refreshNotice, byok, setByok, llmSettingsOpen, setLlmSettingsOpen } =
     useCatalog();
   const { stand } = useBaukastenStand();
-  const profile = useProfile().buendel;
-  const suchkern = useSuchdaten().suchkern;
-  const muster = useMusterDaten().daten;
-  // Großform = Typisierung „Gerüst“, wie der Klasse-Filter im Katalog; solange die Suchdaten laden, keine Zahl.
-  const arten = useMemo(() => {
-    const typ = suchkern?.typisierung;
-    const istGeruest = suchkern ? (k: string) => typ?.methoden[k]?.klasse === 'klasse.geruest' : null;
-    return katalogArten({ bundle, muster, profile, istGeruest });
-  }, [bundle, muster, profile, suchkern]);
+  const arten = useKatalogArten();
   const { schiene, setSchiene } = useLeistenZustand();
   const userLlmActive = isUserLlmConfigured(byok);
   const ort = useLocation();

@@ -1,19 +1,33 @@
 import { Link } from 'react-router-dom';
-import { katalogArten } from '../data/katalogArten.js';
+import { Kachel } from '../components/Kachel.js';
+import { useKatalogArten } from '../data/useKatalogArten.js';
 
-/** Platzhalter der Katalog-Übersicht; der Inhalt kommt in einem späteren Schritt. */
+/** Übersicht des Katalogs: je Art eine Kachel mit Zahl, Satz, Prüfstand und Beispielen. */
 export function KatalogUebersicht() {
-  const arten = katalogArten({ bundle: null, muster: null, profile: null, istGeruest: null });
+  const arten = useKatalogArten();
   return (
     <div className="page-section">
       <h1>Katalog</h1>
-      <ul>
+      <div className="kacheln">
         {arten.map((a) => (
-          <li key={a.id}>
-            <Link to={a.pfad}>{a.titel}</Link>
-          </li>
+          <Kachel
+            key={a.id}
+            to={a.pfad}
+            titel={a.titel}
+            zahl={a.anzahl}
+            satz={a.satz}
+            pruef={a.geprueft?.text ?? a.zusatz}
+            fuss={a.beispiele.length ? `z. B. ${a.beispiele.join(', ')}` : undefined}
+          />
         ))}
-      </ul>
+        <div className="kachel kachel-leer">
+          <h3>Quellen &amp; Belege</h3>
+          <p>Folgt: Quellen, Evidenzaussagen und Vertrauensstufen</p>
+        </div>
+      </div>
+      <p className="kacheln-hinweis">
+        Wie die Einträge geordnet sind, steht in der <Link to="/systematik">Systematik</Link>.
+      </p>
     </div>
   );
 }
