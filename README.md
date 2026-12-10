@@ -26,6 +26,31 @@ Eine offene, maschinenlesbare **Datenbank für 307 Unterrichtsmethoden und 4 Hil
 
 ---
 
+## Oberfläche
+
+Links steht eine Seitenleiste mit drei Gruppen: Planen, Katalog, Verstehen. Sie ist 248 px breit ab 1100 px Fensterbreite;
+darunter gibt es eine Kopfzeile mit Menüknopf und eine Schublade. Im Baukasten startet sie unter 1440 px als Schiene von
+64 px; ob sie auf- oder zugeklappt ist, merkt sich der Browser unter `fmt_leiste` (`localStorage`). Die Zahlen in der
+Leiste kommen aus dem geladenen Bündel. Der Prüfstand zählt die kuratierten Methoden (derzeit 22 von 340).
+
+| Adresse | Inhalt |
+|---|---|
+| `/` | Szenario-Baukasten in fünf Schritten mit Schrittleiste und Weiter-Leiste; der Stand bleibt als Entwurf erhalten, „Neu beginnen“ steht im Menü „Mehr“. Früher `/planer` (leitet weiter) |
+| `/?<Katalogfilter>` | alte Katalog-Links; leiten nach `/katalog/methoden?…` weiter |
+| `/katalog` | Kachelübersicht aller Arten mit Zahl und Beispielen |
+| `/katalog/methoden` | alle Methoden mit Filtern nach W-Feldern |
+| `/katalog/grossformen` | Großformen (Gerüste), eine Teilmenge der Methoden (`klasse.geruest`) |
+| `/katalog/hilfen` | Hilfen, die eine Methode begleiten |
+| `/katalog/ablaufmuster` (`/:id`) | Phasenfolgen, nach denen der Baukasten plant; früher `/ablaufmuster` (leitet weiter) |
+| `/katalog/ansaetze` (`/:id`) | didaktische Ansätze, Prinzipien und Rahmen |
+| `/katalog/teilgruppen` | Tausch und Hilfe je Teilgruppe; früher `/differenzierung` und `/matrix` (leiten weiter) |
+| `/katalog/facetten` | Methodenfacetten nach W-Feldern; früher `/katalog/merkmale` (leitet weiter) |
+| `/methoden/:kennung` | Methodenseite |
+| `/vergleich?a=&b=` | Vergleich zweier Methoden, aus der Merkliste erreichbar |
+| `/systematik`, `/api-mcp` | Systematik der Daten; Schnittstellen |
+
+---
+
 ## Installation & Nutzung mit Docker
 
 ### 1. Hostinger Docker Manager (VPS · „Compose from URL“)

@@ -429,3 +429,24 @@ genau einmal, Korrekturen protokolliert, Register stimmig), drei Tests zu `lehrk
 Engine-Vergleich (F17, fünf Wahlmöglichkeiten) sind in `fixtures/abloesung/gruende.json` begründet. Die Messung auf den
 300 Szenarien (`evaluation/fmt4/entscheidungsrecht.json`) ist in allen Kennzahlen gleich wie vorher (u. a. Fehlbesetzungen
 120/469, Fach 279/293).
+
+## 19. Oberfläche mit Seitenleiste (2026-12-10)
+
+Die Web-App ordnet sich um eine Seitenleiste. Daten, Engine, REST-API und MCP bleiben unverändert; die Messung auf den
+300 Szenarien (`evaluation/fmt4/app-seitenleiste.json`) ist in allen Kennzahlen gleich wie `entscheidungsrecht.json`.
+
+| Bereich | Jetzt |
+|---|---|
+| Seitenleiste | Gruppen Planen, Katalog, Verstehen; 248 px ab 1100 px, darunter Kopfzeile mit Menüknopf und Schublade (Bewegung höchstens 200 ms, nicht unter `prefers-reduced-motion`). Im Baukasten unter 1440 px eine Schiene von 64 px, Zustand in `localStorage` unter `fmt_leiste`. Je Eintrag Name, Zahl rechtsbündig und feiner Prüfbalken; die Zahlen stammen nur aus dem geladenen Bündel, bis dahin steht „…“ |
+| Start | `/` ist der Szenario-Baukasten; `/planer` leitet weiter. `/?<Katalogfilter>` leitet nach `/katalog/methoden?…` weiter |
+| Katalog | `/katalog` zeigt Kacheln je Art; die Arten liegen unter `/katalog/<id>`: `methoden`, `grossformen` (Gerüste, Teilmenge der Methoden, `klasse.geruest`), `hilfen`, `ablaufmuster` (+ `/:id`), `ansaetze` (+ `/:id`), `teilgruppen`, `facetten` |
+| Alte Adressen | `/differenzierung` und `/matrix` → `/katalog/teilgruppen`; `/katalog/merkmale` → `/katalog/facetten`; `/ablaufmuster` → `/katalog/ablaufmuster` |
+| Prüfstand | zählt Methoden mit Status `kuratiert` (22 von 340) |
+| Merkliste | gemerkte Methoden; `/vergleich?a=&b=` vergleicht zwei davon |
+| Baukasten | klebende Schrittleiste mit fünf Stationen (erreichte bleiben anklickbar, gesperrte nennen den Grund), Weiter-Leiste mit „Zurück“/„Weiter“ und offenen Punkten, darunter in der Leiste „Als Nächstes: …“. Der Stand bleibt als Entwurf, auch beim Wechsel in den Katalog; „Neu beginnen“ steht im Menü „Mehr“ |
+| Styling | neue Regeln nur in `apps/web/src/styles/leiste.css`, mit den Tokens aus `tokens.css` |
+
+Prüfung: `scripts/web/bildschirmfotos.mjs` startet den gebauten Server auf Port 8787 und nimmt Bildschirmfotos auf 1440,
+1280 und 390 px auf (`evaluation/oberflaeche/2026-12-10/`). Es prüft dabei: der Plan in Schritt 2 ist auf 1280 px
+mindestens 1100 px breit, Schrittleiste und Weiter-Leiste sind nach dem Scrollen sichtbar, und auf 390 px gibt es keinen
+waagerechten Bildlauf. Der Wächter `apps/web/test/ohne-versionen.test.ts` bleibt grün.
