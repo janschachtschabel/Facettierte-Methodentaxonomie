@@ -224,3 +224,85 @@ bleiben geteilte Katalog-Links gültig.
 
 Jan (2026-12-10) wählte die Mischung: kompakte Leiste (Name, Zahl, feiner Prüfbalken, keine Untertitel) und unter
 den Baukasten-Schritten der Hinweis „Als Nächstes: ‹Schritt› – ‹Ziel›“. Entwurf: https://claude.ai/artifact/L2HMTLEhVn95Aj4dUCwVCD
+
+## 13 Etappe 2 – Umsetzungsentscheidungen
+
+Stand: 2026-12-10. Jan hat das Design freigegeben und Etappe 2 samt der zurückgestellten Punkte aus Etappe 1 in Auftrag
+gegeben. Plan: `docs/superpowers/plans/2026-12-10-app-etappe2.md`. Es gilt weiter: keine Änderung an Daten, Taxonomie,
+Engine, REST-API und MCP; nur Oberfläche und lesende Ansichten. Sichtbare Texte auf Deutsch, „Facetten“ statt „Merkmale“,
+kein „geeignet“ in Prüfbereichen („nicht für“).
+
+**A · Art „Quellen & Belege“** (`/katalog/belege`)
+- Steht direkt nach den Methoden: in `katalogArten()`, in der Leiste und in der Übersicht. Die gestrichelte
+  Platzhalter-Kachel entfällt.
+- Zwei Ansichten: Evidenzaussagen (je Eintrag: Grad A/B/C, Bezug, Befund, Quelle, Geltung, Gegenposition) und Quellen
+  (je Quelle: Typ, Lizenz, Link, nennende Einträge). Suche, Filter nach Grad, Bezug (Methode, Wirkprinzip, Programm,
+  „ohne Angabe“) und Quelltyp; jede Aussage führt zur Methode.
+- Zahl der Kachel = Zahl der Evidenzaussagen; Prüfstand-Zeile aus den Daten (heute „36 A · 90 B · 233 C“). Der Anteil der
+  Wikipedia-Nennungen steht als Satz auf der Seite (heute 303 von 525 Quellenangaben).
+- Wortlaut: Die Grade A, B und C sind die heutige Einstufung. Die vier Vertrauensstufen aus dem Prüfbericht sind ein
+  Vorschlag und stehen noch nicht in den Daten. Das sagt die Seite so.
+- Abweichung von Abschnitt 6 („höchstens ein Filter“): Diese Art hat drei Filter, weil Grad, Bezug und Quelltyp
+  getrennte Fragen sind.
+
+**B · Art „Regeln“** (`/katalog/regeln`)
+- Steht am Ende der Katalog-Gruppe, nach den Facetten (kleine Entscheidung: Regeln sind Nachschlagewerk, keine
+  Eintragsart, die man durchstöbert).
+- Zwei Abschnitte mit gemeinsamer Suche: 16 Planungsregeln (Name, Text, W-Felder, Wirkung, Grundlage, Quelle) und 13
+  Ablaufprüfungen (was geprüft wird, Schwere, Grundlage, Begründung). Zahlen aus dem Bündel.
+- Platzhalter im Regeltext werden lesbar: `{methode}` → „die Methode“ (am Satzanfang groß), `{Begleitziel}` → „das
+  Begleitziel“.
+- Kleine Entscheidungen: Die technische Angabe „eingebaut/deklarativ“ wird nicht gezeigt. Die Kennung der Ablaufprüfung
+  (etwa „R-06“) steht im Fuß der Kachel, weil die Meldungen des Baukastens sie nennen.
+
+**C · Prüfstand je Eintrag** (Methodenseite)
+- Eine Karte „Prüfstand dieses Eintrags“ direkt über „Angaben zur Kuration“: Redaktionsstatus, Aussagen (aktiv,
+  Vorschlag; je Prüfstand), Herkunft der Aussagen, Evidenzaussagen mit bestem Grad, Quellen je Typ, Verwendung (Ablaufmuster
+  und Ansätze, die den Eintrag nennen).
+- Datenweg (kleine Entscheidung): Prüfstand und Herkunft je Aussage fehlen im Profilbündel der Web-App. Die Methodenseite
+  lädt dafür das vorhandene `GET /api/profiles/:kennung?herkunft=1` (rund 20 KB, je Kennung einmal). Kein neues Feld im
+  Bündel, keine Änderung am Server.
+- Die Herkunft wird in Klassen ohne Versionsnamen zusammengefasst: aus dem bisherigen Katalog übernommen, Typisierung,
+  KI-Kuration, Vorschlag, Setzung, fachliche Freigabe, aus einer Regel abgeleitet.
+- Wortlaut (kleine Entscheidung): `kuratiert` heißt „redaktionell kuratiert“, `entwurf` „Ersterfassung“, `unreviewed`
+  „ungeprüft“. Die Karte sagt, dass keine dieser Stufen eine unabhängige fachliche Prüfung ist. So widerspricht sie der
+  Systematik („alle Aussagen ungeprüft“) nicht.
+- „Verwendung“ zählt nur, was die Register ausdrücklich nennen (Beispielmethode eines Musterschritts, Methode eines
+  Ansatzes). Nennt kein Register den Eintrag, steht das da.
+- Schlägt der Abruf fehl, bleiben die übrigen Zeilen stehen.
+
+**D · Systematik**
+- Die Seite beginnt mit vier Schaubildern, jedes mit Titel, Textalternative und Link in den Katalog:
+  1. Gesamtbild (neu): Szenario → Ablaufmuster → Methoden, begleitet von Hilfen und Teilgruppen, mit Zahlen.
+  2. Neun W-Felder: die vorhandene Übersicht; jedes W-Feld führt nach `/katalog/facetten?wfeld=…`.
+  3. Anatomie einer Aussage: die vorhandene Grafik, ergänzt um Prüfstand und Herkunft der echten Beispielaussage.
+  4. Evidenzgrade (neu): A, B, C mal Bezug, mit Zahlen; jede Zeile führt nach `/katalog/belege?grad=…`. Darunter der
+     Hinweis auf die vorgeschlagenen vier Vertrauensstufen.
+- Die Facettenliste und die Facetten je W-Feld verlassen die Seite; sie stehen unter `/katalog/facetten`. Alte
+  Sprungmarken `#facetten` und `#merkmale` leiten dorthin.
+- Kleine Entscheidung: Die Abschnitte Verträge, Zusageklassen, Binnendifferenzierung, Ablaufplanung, Vokabulare, Stand
+  und Grenzen bleiben unverändert als Vertiefung unter den Schaubildern. Der Abschnitt „Worum es geht“ geht im
+  Gesamtbild auf; die beiden Karten „kann“ und „sagt nicht zu“ bleiben.
+
+**E · Kachel auf Listenseiten**
+- `Kachel` bekommt drei Formen: Link (wie bisher), Knopf (öffnet Details an Ort und Stelle) und ohne Ziel.
+- Ablaufmuster, Ansätze, Regeln und Belege nutzen sie. Die Methodenkarte auf `/katalog/methoden` bleibt, wie sie ist.
+
+**F · Zurückgestellte Punkte aus Etappe 1**
+1. Die Entscheidungen aus Schritt 3 (`subgroupMethods`) liegen im Entwurf des Baukastens.
+2. Der KI-Knopf der Schiene sagt, ob eine KI aktiv ist (eigene, Server, keine).
+3. Die Matrix behält nach dem Leeren der Suche die Gruppen offen, die man selbst geöffnet hatte.
+4. Der Dialog der KI-Einstellungen schließt mit Esc, nimmt den Fokus und gibt ihn zurück.
+5. Teilgruppen: Kachel, Leiste und Seite sagen dasselbe: „10 Teilgruppen-Regeln · 35 Lernvoraussetzungen“ (beide Zahlen
+   aus den Daten; geprüft am 2026-12-10).
+6. Je ein Filter: Ablaufmuster nach Stand (aktiv, Entwurf), Ansätze nach Art. Kleine Entscheidung: Die Filter stehen
+   nicht in der Adresse.
+7. Die Seite springt bei einer ersetzenden Navigation nur dann nicht nach oben, wenn der Pfad gleich bleibt oder die
+   Seite selbst rollt (Kachel öffnen bei Mustern und Ansätzen).
+8. KI-Material im Entwurf: Jedes Material trägt `herkunft` („ki“ oder „zuordnung“). Ältere Einträge ohne Angabe werden
+   wie bisher über die Liste der Zuordnungsarten (Hilfe, Begleitstrang) erkannt.
+
+**G · Abschluss**
+- Bildschirmfotos zusätzlich für `/katalog/belege`, `/katalog/regeln`, `/systematik` und eine Methodenseite; auf 390 px
+  ohne waagerechten Bildlauf, auf 1440 px nutzt der Inhalt die Breite.
+- Kontrollmessung `app-etappe2` muss in allen Kennzahlen gleich sein wie `evaluation/fmt4/app-seitenleiste.json`.
