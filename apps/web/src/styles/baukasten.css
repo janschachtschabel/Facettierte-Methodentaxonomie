@@ -415,7 +415,8 @@ html.bk-aktiv {
   position: sticky;
   top: var(--bk-kopf-versatz);
   z-index: 30;
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  /* Deckend: Text darunter scheint auf schmalen Schirmen sonst durch. */
+  background: var(--paper);
 }
 /* Schmal: Die Schritte bleiben in einer Zeile und die Leiste rollt waagerecht; der aktuelle Schritt wird sichtbar gehalten. */
 @media (max-width: 1099.98px) {
@@ -1534,7 +1535,7 @@ html.bk-aktiv {
   margin-top: var(--s7);
   padding: var(--s3) 0;
   border-top: 1px solid var(--rule);
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  background: var(--paper);
 }
 .bk-weiter-mitte {
   flex: 1 1 auto;
@@ -1560,6 +1561,17 @@ html.bk-aktiv {
     text-align: left;
     flex-basis: 100%;
     order: -1;
+  }
+}
+/* Auf dem Handy trägt die Weiter-Leiste nur Pille und Knöpfe; der Erklärsatz bleibt für Vorleseprogramme. */
+@media (max-width: 599.98px) {
+  .bk-weiter .bk-fuss-satz {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 .bk-schrittkopf {

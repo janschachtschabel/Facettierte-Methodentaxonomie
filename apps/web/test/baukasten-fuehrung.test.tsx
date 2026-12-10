@@ -245,3 +245,24 @@ describe('Baukasten-Führung: Standort, offene Punkte, nächster Schritt', () =>
     }
   });
 });
+
+describe('Klebende Leisten: deckend, auf dem Handy nur Knöpfe', () => {
+  const css = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'styles', 'baukasten.css'), 'utf8');
+  const regel = (sel: string) => new RegExp(`(^|\\n)${sel.replace(/\./g, '\\.')} \\{([^}]*)\\}`).exec(css)?.[2] ?? '';
+
+  it('Schrittleiste und Weiter-Leiste haben einen deckenden Hintergrund', () => {
+    expect(regel('.bk-schritte')).toMatch(/background: var\(--paper\);/);
+    expect(regel('.bk-weiter')).toMatch(/background: var\(--paper\);/);
+  });
+
+  it('unter 600 px bleibt der Erklärsatz der Weiter-Leiste nur für Vorleseprogramme', () => {
+    const block = /@media \(max-width: 599\.98px\) \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? '';
+    expect(block).toMatch(/\.bk-weiter \.bk-fuss-satz \{[^}]*clip-path: inset\(50%\);[^}]*\}/);
+    expect(block).not.toMatch(/display: none/);
+    // Der Satz steht weiter im Dokument; Pille und Knöpfe bleiben unberührt.
+    zeigeBaukasten();
+    fireEvent.click(screen.getByRole('button', { name: 'Mathe · Bruchrechnen (90 min)' }));
+    fireEvent.click(station(2));
+    expect(within(weiterLeisten()[0] as HTMLElement).getByText(/Braucht ein Teil der Klasse etwas anderes/)).toBeTruthy();
+  });
+});
