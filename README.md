@@ -223,7 +223,7 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 | `LLM_MODEL` | `gpt-6-luna` | Modellname beim Server-LLM. OpenAI-Reasoning-Modelle (`gpt-5*`, `gpt-6*`, `o1`/`o3`/`o4`) nutzen automatisch `max_completion_tokens` und `reasoning_effort`. |
 | `LLM_USE_OPENAI_ENV` | `false` | Nur auf `true` setzen, wenn explizit ein bereits im Betriebssystem gesetzter `OPENAI_API_KEY` übernommen werden soll. |
 | `OPENAI_API_KEY` | *(leer)* | Wird **nur** verwendet, wenn `LLM_USE_OPENAI_ENV=true`, `LLM_API_KEY` leer und `LLM_BASE_URL` auf `*.openai.com` zeigt. |
-| `LLM_REASONING_EFFORT` | `low` | Reasoning-Stufe für OpenAI-Reasoning-Modelle (`none`, `minimal`, `low`, `medium`, `high`; was erlaubt ist, hängt vom Modell ab). |
+| `LLM_REASONING_EFFORT` | `none` | Reasoning-Stufe für OpenAI-Reasoning-Modelle (`none`, `minimal`, `low`, `medium`, `high`; was erlaubt ist, hängt vom Modell ab). `none` ist laut Messung vom 10.12.2026 8–20 % schneller als `low` (docs/qualitaet/2026-12-10-ki-reasoning-messung.md). |
 | `LLM_ALLOW_BYOK` | `true` | Erlaubt Nutzern den Server-Proxy für freigegebene Provider (`openai`, `gemini`, `mistral`, `openrouter`, `groq`, `academiccloud`, `deepseek`, `together`). Eigene/lokale URLs (Ollama, LM Studio, LiteLLM) verbinden sich sicherheitshalber direkt aus dem Browser (SSRF-Schutz). |
 | `LLM_RATE_LIMIT_PER_MIN` | `20` | Maximale KI-Anfragen pro Minute und Client-IP auf `/api/assistant/*`. |
 | `API_RATE_LIMIT_PER_MIN` | `300` | Maximale Anfragen pro Minute und Client-IP auf die Rechen-Endpunkte ohne LLM (match, plan, adapt, classify, validate …). |
