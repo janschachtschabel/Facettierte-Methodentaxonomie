@@ -44,6 +44,15 @@ describe('Katalog-Übersicht', () => {
     expect(within(methoden).getByText(/^\d+$/)).toBeTruthy();
   });
 
+  it('Belege und Facetten zeigen einen beschrifteten Anteilsbalken', () => {
+    zeige();
+    const belege = within(kachel('Quellen & Belege')).getByRole('img');
+    expect(belege.getAttribute('aria-label')).toMatch(/^\d+ A, \d+ B, \d+ C$/);
+    const facetten = within(kachel('Facetten')).getByRole('img');
+    expect(facetten.getAttribute('aria-label')).toMatch(/an allen Methoden/);
+    expect(within(kachel('Methoden')).queryByRole('img')).toBeNull();
+  });
+
   it('Regeln-Kachel wiederholt den Titel nicht als Einheit', () => {
     zeige();
     expect(kachel('Regeln').textContent).toMatch(/Planungsregeln, \d+ Ablaufprüfungen/);
