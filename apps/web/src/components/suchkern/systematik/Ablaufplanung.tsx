@@ -21,7 +21,7 @@ const LESART_SPALTEN = [
 ] as const;
 
 /** Readable names of the subgroup rows in data/teilgruppen.json (table "Tausch oder Hilfe"). */
-const TEILGRUPPE_NAME: Record<string, string> = {
+export const TEILGRUPPE_NAME: Record<string, string> = {
   'vorwissen-gering': 'Geringes Vorwissen oder Leistungsniveau',
   'vorwissen-hoch': 'Hohes Vorwissen oder Leistungsniveau',
   lernschwierigkeiten: 'Förderbedarf Lernen',
