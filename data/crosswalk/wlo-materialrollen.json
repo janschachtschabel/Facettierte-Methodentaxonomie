@@ -1,7 +1,7 @@
 {
   "titel": "Materialrollen der Methoden als WLO-Inhaltstypen",
   "beschreibung": "Welche Arten von Lernmaterial eine Methode braucht, ausgedrückt in den Inhaltstypen von WirLernenOnline (OEH-Vokabular new_lrt_aggregated). Die WLO-Suche sortiert Treffer dieser Typen nach vorn, schließt andere aber nicht aus. Nur Methoden mit inhaltlich vorzubereitendem Lernmaterial; Methoden ohne Eintrag suchen ohne Vorrang. Reihenfolge = Gewicht, höchstens vier Typen.",
-  "status": "vorschlag",
+  "status": "freigegeben",
   "stand": "2026-12-10",
   "quelle": "Abgeleitet aus Materialangabe, Name und Durchführung der Methode; Test mit 15 Szenarien gegen WLO am 2026-12-10.",
   "vokabular": "http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/",
