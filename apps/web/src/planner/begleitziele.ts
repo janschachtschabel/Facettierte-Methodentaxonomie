@@ -32,7 +32,8 @@ export function begleitstrangAlsMaterial(s: Begleitstrang, zielLabel: string, st
     title: `Begleitstrang (${zielLabel}): ${s.name}`,
     materialType: 'begleitstrang',
     content,
-    createdAt: now.toISOString()
+    createdAt: now.toISOString(),
+    herkunft: 'zuordnung'
   };
 }
 

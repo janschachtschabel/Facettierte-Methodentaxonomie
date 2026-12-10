@@ -16,6 +16,9 @@ export const SAVED_SCENARIOS_KEY = 'fmt_saved_scenarios_v1';
 export const ACTIVE_PLANNER_DRAFT_KEY = 'fmt_active_planner_draft_v1';
 export const DIFF_HANDOFF_KEY = 'fmt_diff_handoff_v1';
 
+/** Schlüssel, die in einer Zuordnung aus dem Speicher nichts zu suchen haben (Prototyp-Verschmutzung). */
+export const GEFAEHRLICHE_SCHLUESSEL: ReadonlySet<string> = new Set(['__proto__', 'constructor', 'prototype']);
+
 export interface ActivePlannerDraft {
   updatedAt: string;
   title: string;
@@ -46,10 +49,19 @@ export interface ActivePlannerDraft {
   aiDiffByStep?: Record<string, StepDiffSuggestion[]>;
   /** Der KI-Teil passte nicht in den Speicher und fehlt; der Baukasten sagt es nach dem Laden. */
   kiAusgelassen?: true;
+  /** Entscheidungen aus Schritt 3: je Phase und Teilgruppe die gewählte Methode. */
+  subgroupMethods?: SubgroupMethodMap;
 }
 
-/** Übernommene Hilfen und Begleitstränge sind Zuordnungen der Lehrkraft; alle anderen Materialien erzeugt die KI. */
-const istKiMaterial = (m: GeneratedMaterialItem) => m.materialType !== 'hilfe' && m.materialType !== 'begleitstrang';
+/** Material-Arten, die eine Zuordnung der Lehrkraft sind, wenn `herkunft` fehlt (ältere Entwürfe). */
+export const ZUORDNUNGS_ARTEN: ReadonlySet<string> = new Set(['hilfe', 'begleitstrang']);
+
+/** KI-Material: ausdrücklich gekennzeichnet; ohne Kennzeichen entscheidet die Art. */
+export function istKiMaterial(m: GeneratedMaterialItem): boolean {
+  if (m.herkunft === 'ki') return true;
+  if (m.herkunft === 'zuordnung') return false;
+  return !ZUORDNUNGS_ARTEN.has(m.materialType);
+}
 
 /** Der Entwurf ohne die Ergebnisse der KI; `kiAusgelassen` steht nur, wenn wirklich etwas wegfiel. */
 export function entwurfOhneKi(draft: ActivePlannerDraft): ActivePlannerDraft {
@@ -103,6 +115,21 @@ export function clearActivePlannerDraft(): void {
   }
 }
 
+/** Entscheidungen je Phase und Gruppe: nur Objekte mit Text-Werten; gefährliche Schlüssel fallen weg. */
+export function bereinigeSubgroupMethods(raw: unknown): SubgroupMethodMap {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const aus: Record<string, Record<string, string>> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (GEFAEHRLICHE_SCHLUESSEL.has(k) || !v || typeof v !== 'object' || Array.isArray(v)) continue;
+    const je: Record<string, string> = {};
+    for (const [g, w] of Object.entries(v as Record<string, unknown>)) {
+      if (!GEFAEHRLICHE_SCHLUESSEL.has(g) && typeof w === 'string') je[g] = w;
+    }
+    aus[k] = je;
+  }
+  return aus as SubgroupMethodMap;
+}
+
 export function loadActivePlannerDraft(): ActivePlannerDraft | null {
   try {
     if (typeof window === 'undefined' || !window.sessionStorage) return null;
@@ -121,6 +148,7 @@ export function loadActivePlannerDraft(): ActivePlannerDraft | null {
       elaboration,
       aiDiffByStep,
       kiAusgelassen,
+      subgroupMethods,
       ...rest
     } = parsed;
     return {
@@ -130,16 +158,22 @@ export function loadActivePlannerDraft(): ActivePlannerDraft | null {
         : {}),
       ...(Array.isArray(generatedMaterials)
         ? {
-            generatedMaterials: generatedMaterials.filter(
-              (m): m is GeneratedMaterialItem =>
-                istObjekt(m) && typeof m.id === 'string' && typeof m.stepKey === 'string' && typeof m.content === 'string' && typeof m.materialType === 'string'
-            )
+            generatedMaterials: generatedMaterials
+              .filter(
+                (m): m is GeneratedMaterialItem =>
+                  istObjekt(m) && typeof m.id === 'string' && typeof m.stepKey === 'string' && typeof m.content === 'string' && typeof m.materialType === 'string'
+              )
+              .map((m) => {
+                const { herkunft, ...ohne } = m;
+                return herkunft === 'ki' || herkunft === 'zuordnung' ? { ...ohne, herkunft } : ohne;
+              })
           }
         : {}),
       ...(Array.isArray(thematicRows) ? { thematicRows: thematicRows.filter((z) => istObjekt(z) && typeof z.key === 'string') } : {}),
       ...(typeof elaboration === 'string' ? { elaboration } : {}),
       ...(istObjekt(aiDiffByStep) ? { aiDiffByStep } : {}),
-      ...(kiAusgelassen === true ? { kiAusgelassen } : {})
+      ...(kiAusgelassen === true ? { kiAusgelassen } : {}),
+      ...(istObjekt(subgroupMethods) ? { subgroupMethods: bereinigeSubgroupMethods(subgroupMethods) } : {})
     };
   } catch {
     return null;
@@ -638,7 +672,7 @@ export function importScenarioProjectJson(
         oerByStep,
         subgroupMethods:
           parsed.subgroupMethods && typeof parsed.subgroupMethods === 'object' && !Array.isArray(parsed.subgroupMethods)
-            ? (parsed.subgroupMethods as SubgroupMethodMap)
+            ? bereinigeSubgroupMethods(parsed.subgroupMethods)
             : undefined,
         generatedMaterials: Array.isArray(parsed.generatedMaterials)
           ? (parsed.generatedMaterials as GeneratedMaterialItem[])

@@ -258,6 +258,20 @@
   background: var(--dA-soft);
   color: var(--dA);
 }
+.lt-symbol {
+  position: relative;
+}
+/* KI-Status: ein Punkt, wenn eine KI aktiv ist (eigene oder die des Servers) */
+.lt-ki-punkt {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dC);
+  border: 1.5px solid var(--surface);
+}
 .lt-symbol-bild {
   width: 22px;
   height: 22px;

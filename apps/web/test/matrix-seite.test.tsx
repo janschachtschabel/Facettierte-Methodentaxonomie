@@ -218,7 +218,7 @@ describe('Menü', () => {
     const namen = within(nav)
       .getAllByRole('link')
       .map((a) => a.querySelector('.lt-name')?.textContent ?? a.textContent);
-    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten', 'Systematik', 'API & MCP']);
+    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
     const matrix = within(nav).getByRole('link', { name: /^Teilgruppen/ });
     expect(matrix.getAttribute('href')).toBe('/katalog/teilgruppen');
     expect(matrix.getAttribute('aria-current')).toBe('page');

@@ -39,10 +39,17 @@ kommen aus dem geladenen Bündel. Der Prüfstand zählt die kuratierten Methoden
 - **Entwurf des Baukastens:** liegt in `sessionStorage` (je Tab, bis der Tab schließt) unter
   `fmt_active_planner_draft_v1`, mit Material und KI-Ergebnissen. Ist er zu groß, fehlen nach der Rückkehr die
   KI-Ergebnisse, und ein Hinweis sagt das.
-- **Suche je Art:** Ablaufmuster, Ansätze, Teilgruppen und Facetten haben ein Feld „Suchen“ mit Trefferzahl „n von m“;
+- **Suche je Art:** Ablaufmuster, Ansätze, Teilgruppen, Facetten, Belege und Regeln haben ein Feld „Suchen“ mit Trefferzahl „n von m“;
   die Methoden behalten ihre Suche mit Filtern.
-- **Stylesheets:** `leiste.css`, `kacheln.css` und `merkliste.css` sind neu; `baukasten.css`, `global.css`,
-  `ablaufmuster.css` und `katalog.css` wurden angepasst.
+- **Prüfstand je Eintrag:** Die Methodenseite hat eine Karte „Prüfstand dieses Eintrags“ (Redaktionsstatus, Aussagen mit
+  Prüfstand und Herkunft, Evidenz, Quellen, Verwendung). Die Aussagen kommen aus `GET /api/profiles/:kennung?herkunft=1`;
+  schlägt der Abruf fehl, bleiben die übrigen Zeilen stehen. Keine Stufe ist eine unabhängige fachliche Prüfung.
+- **Systematik mit vier Schaubildern:** Gesamtbild, neun W-Felder, Anatomie einer Aussage, Evidenzgrade; jedes führt in
+  die passende Katalog-Art. Die Facetten tragen den Filter `?wfeld=` (etwa `/katalog/facetten?wfeld=…`).
+- **Filter:** Ablaufmuster nach Stand, Ansätze nach Art; Quellen & Belege nach Grad, Bezug und Quelltyp.
+- **Entwurf:** enthält auch die Entscheidungen aus Schritt 3 (`subgroupMethods`).
+- **Stylesheets:** `leiste.css`, `kacheln.css`, `merkliste.css` und `belege.css` sind neu; `baukasten.css`, `global.css`,
+  `ablaufmuster.css`, `katalog.css` und `suchkern-anzeige.css` wurden angepasst.
 
 | Adresse | Inhalt |
 |---|---|
@@ -51,11 +58,13 @@ kommen aus dem geladenen Bündel. Der Prüfstand zählt die kuratierten Methoden
 | `/katalog` | Kachelübersicht aller Arten mit Zahl und Beispielen |
 | `/katalog/methoden` | alle Methoden mit Filtern nach W-Feldern |
 | `/katalog/grossformen` | Großformen (Gerüste), eine Teilmenge der Methoden (`klasse.geruest`) |
+| `/katalog/belege` | Quellen & Belege: Evidenzaussagen (Grad A/B/C) und Quellen, mit Suche und Filtern; die Grade sind die heutige Einstufung, die vier vorgeschlagenen Vertrauensstufen stehen nicht in den Daten |
 | `/katalog/hilfen` | Hilfen, die eine Methode begleiten |
 | `/katalog/ablaufmuster` (`/:id`) | Phasenfolgen, nach denen der Baukasten plant; früher `/ablaufmuster` (leitet weiter) |
 | `/katalog/ansaetze` (`/:id`) | didaktische Ansätze, Prinzipien und Rahmen |
 | `/katalog/teilgruppen` | Tausch und Hilfe je Teilgruppe; früher `/differenzierung` und `/matrix` (leiten weiter) |
-| `/katalog/facetten` | Methodenfacetten nach W-Feldern; früher `/katalog/merkmale` (leitet weiter) |
+| `/katalog/facetten` | Methodenfacetten nach W-Feldern (Filter `?wfeld=`); früher `/katalog/merkmale` (leitet weiter) |
+| `/katalog/regeln` | Planungsregeln und Ablaufprüfungen, nach denen der Baukasten Methoden zuordnet und Abläufe prüft |
 | `/methoden/:kennung` | Methodenseite |
 | `/vergleich?a=&b=` | Vergleich zweier Methoden, aus der Merkliste erreichbar |
 | `/systematik`, `/api-mcp` | Systematik der Daten; Schnittstellen |

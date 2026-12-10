@@ -72,6 +72,20 @@ describe('Audit 2026-11: exports only link http(s) and mailto URLs', () => {
     expect(all.map((o) => o.wwwurl)).toEqual(['https://wirlernenonline.de/x']);
   });
 
+  it('drops prototype keys and non-string leaves from imported subgroupMethods', () => {
+    const arr = createChainPreset(BUNDLE.ketten[0].id, BUNDLE);
+    const res = importScenarioProjectJson(
+      `{"arrangement": ${JSON.stringify(arr)}, "subgroupMethods": {"__proto__": {"g1": "x"}, "step-0": {"g1": "gruppenpuzzle", "constructor": "y", "g2": 5, "__proto__": "z"}, "step-1": "kaputt", "step-2": ["a"]}}`
+    );
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    const m = res.project.subgroupMethods as Record<string, Record<string, string>>;
+    expect(Object.keys(m)).toEqual(['step-0']);
+    expect(Object.keys(m['step-0'])).toEqual(['g1']);
+    expect(m['step-0'].g1).toBe('gruppenpuzzle');
+    expect(({} as Record<string, unknown>).g1).toBeUndefined();
+  });
+
   it('drops script URLs from imported oerByStep maps', () => {
     const arr = createChainPreset(BUNDLE.ketten[0].id, BUNDLE);
     const res = importScenarioProjectJson(

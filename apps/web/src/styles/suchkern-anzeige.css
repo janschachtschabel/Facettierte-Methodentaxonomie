@@ -395,27 +395,12 @@
   }
 }
 
-/* Systematik: Seitenkopf mit Gesamtbild (Titel und Lead links, Grafik rechts; schmal darunter) */
+/* Systematik: Seitenkopf (Titel, Zahlenzeile, Einleitung, Sprungnavigation) */
 .suchkern-kopf {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 8px 48px;
   align-items: start;
-}
-
-.suchkern-kopf .suchkern-grafik {
-  margin: 16px 0 0;
-  max-width: 520px;
-}
-
-@media (min-width: 1000px) {
-  .suchkern-kopf {
-    grid-template-columns: minmax(0, 1fr) minmax(400px, 500px);
-  }
-
-  .suchkern-kopf .suchkern-grafik {
-    margin-top: 4px;
-  }
 }
 
 .suchkern-gesamtbild .kasten {
@@ -528,11 +513,6 @@
   font-size: 15px;
   margin-top: 12px;
 }
-@media (min-width: 1000px) {
-  .suchkern-kopf .suchkern-taxo {
-    margin-top: 4px;
-  }
-}
 @media (max-width: 420px) {
   .suchkern-taxo-sichten {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -567,28 +547,10 @@
   }
 }
 
-/* Systematik: Bausteine im Einstieg, Zusagen-Reihe, Text neben Kasten, Definitionslisten */
+/* Systematik: Zusagen-Reihe, Text neben Kasten, Definitionslisten */
 .suchkern-einstieg .suchkern-vorgehen-bild {
   margin: 0;
   max-width: 600px;
-}
-.suchkern-bausteine {
-  margin: 4px 0 14px;
-  display: grid;
-  gap: 10px;
-  max-width: 76ch;
-}
-.suchkern-bausteine > div {
-  border-left: 3px solid var(--rule);
-  padding-left: 12px;
-}
-.suchkern-bausteine dt {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 15px;
-}
-.suchkern-bausteine dd {
-  margin: 2px 0 0;
 }
 .suchkern-zusagen-reihe {
   display: grid;
@@ -655,6 +617,15 @@
 @media (min-width: 1100px) {
   .suchkern-sicht-merkmale {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Sprungziele der Systematik landen unter der klebenden Kopfzeile (nur unter 1100 px, gemessen in --lt-kopf-h). */
+.suchkern-systematik > section[id] {
+  scroll-margin-top: 16px;
+}
+@media (max-width: 1099.98px) {
+  .suchkern-systematik > section[id] {
+    scroll-margin-top: calc(var(--lt-kopf-h, 44px) + 16px);
   }
 }
 .suchkern-systematik .suchkern-kacheln {
@@ -749,6 +720,25 @@
   margin-top: 16px;
   padding: 16px 18px;
 }
+.methode-pruefstand {
+  margin-top: 28px;
+  padding: 16px;
+}
+.methode-pruefstand dl {
+  margin: 0 0 12px;
+}
+.methode-pruefstand dt {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.methode-pruefstand dd {
+  margin: 0;
+}
+.methode-pruefstand > p:last-child {
+  margin-bottom: 0;
+}
 .methode-kuration {
   margin-top: 32px;
   border-top: 1px solid var(--rule);
@@ -823,4 +813,23 @@
 .suchkern-taxo-sichten .suchkern-taxo-kopf {
   align-items: flex-start;
   gap: 6px;
+}
+
+/* Schaubilder der Systematik (Gesamtbild, Evidenzgrade): Kästen und Zeilen sind Links in den Katalog */
+.suchkern-schaubild .kasten {
+  fill: var(--surface);
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.suchkern-schaubild-link {
+  outline: none;
+  cursor: pointer;
+}
+.suchkern-schaubild-link:hover .kasten {
+  fill: var(--surface-2);
+  stroke: var(--ink-2);
+}
+.suchkern-schaubild-link:focus-visible .fokus {
+  stroke: var(--focus);
+  stroke-width: 2.5;
 }

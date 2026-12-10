@@ -116,12 +116,12 @@ describe('Katalog-Arten als eigene Seiten', () => {
     expect(readFileSync(path.join(__dirname, '../src/styles/kacheln.css'), 'utf8')).toContain('.kacheln > .kachel p {');
   });
 
-  it('Übersicht: Die Platzhalter-Kachel „Quellen & Belege“ bekommt dieselben Maße wie die Kacheln der Arten', () => {
+  it('Übersicht: Die Kachel „Quellen & Belege“ bekommt dieselben Maße wie die Kacheln der Arten', () => {
     const { container } = zeige('/katalog');
     const kacheln = [...container.querySelectorAll('.kacheln > .kachel')];
-    const platzhalter = kacheln.find((k) => k.classList.contains('kachel-leer'))!;
-    expect(platzhalter.tagName).toBe('DIV');
-    expect(kacheln.filter((k) => k.tagName === 'A').length).toBe(7);
+    const platzhalter = kacheln.find((k) => k.querySelector('h2')?.textContent === 'Quellen & Belege')!;
+    expect(platzhalter.tagName).toBe('A');
+    expect(kacheln.filter((k) => k.tagName === 'A').length).toBe(9);
     const css = readFileSync(path.join(__dirname, '../src/styles/kacheln.css'), 'utf8');
     // Polster und Abstände hängen an .kacheln > .kachel, nicht nur am Link.
     expect(css).toMatch(/\.kacheln > \.kachel \{\s*padding: 16px 16px 14px;/);
@@ -189,6 +189,15 @@ describe('Katalog-Arten als eigene Seiten', () => {
     expect(screen.getAllByText(PROFILE.wFelder[0].name).length).toBeGreaterThan(0);
   });
 
+  it('Facetten: ?wfeld= wählt das W-Feld; ein unbekannter Wert wählt „Lernende“', () => {
+    zeige('/katalog/facetten?wfeld=zeit');
+    const gruppe = screen.getByRole('group', { name: 'W-Felder' });
+    expect(within(gruppe).getByRole('button', { name: /^Zeit/ }).getAttribute('aria-pressed')).toBe('true');
+    cleanup();
+    zeige('/katalog/facetten?wfeld=gibtesnicht');
+    expect(within(screen.getByRole('group', { name: 'W-Felder' })).getByRole('button', { name: /^Lernende/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+
   it.each(['methoden', 'grossformen', 'hilfen', 'ablaufmuster', 'ansaetze', 'teilgruppen', 'facetten'] as ArtId[])(
     'Kopf der Art %s: Titel, Satz, Zahl aus katalogArten und Brotkrume',
     async (id) => {
@@ -217,7 +226,7 @@ describe('Katalog-Arten als eigene Seiten', () => {
     ],
     ['Facetten', '/katalog/facetten', PROFILE.facetten.map((f) => ({ name: f.label, text: JSON.stringify(f), da: () => screen.queryByTestId(`facette-${f.id}`) !== null }))]
   ];
-  const kachelDa = (name: string) => screen.queryAllByRole('button').some((b) => b.querySelector('.am-kachel-titel')?.textContent === name);
+  const kachelDa = (name: string) => screen.queryAllByRole('button').some((b) => b.querySelector('.kachel-titel')?.textContent === name);
 
   it.each(SUCHFAELLE)('%s: „Suchen“ filtert nach dem Namen und zählt „n von m“', async (_titel, url, eintraege) => {
     zeige(url);

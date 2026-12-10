@@ -16,14 +16,10 @@ export function KatalogUebersicht() {
             titel={a.titel}
             zahl={a.anzahl}
             satz={a.satz}
-            pruef={a.geprueft?.text ?? a.zusatz}
+            pruef={a.geprueft?.text ?? ([a.einheit !== a.titel ? a.einheit : undefined, a.zusatz].filter(Boolean).join(' · ') || undefined)}
             fuss={a.beispiele.length ? `z. B. ${a.beispiele.join(', ')}` : undefined}
           />
         ))}
-        <div className="kachel kachel-leer">
-          <h2>Quellen &amp; Belege</h2>
-          <p>Folgt: Quellen, Evidenzaussagen und Vertrauensstufen</p>
-        </div>
       </div>
       <p className="kacheln-hinweis">
         Wie die Einträge geordnet sind, steht in der <Link to="/systematik">Systematik</Link>.

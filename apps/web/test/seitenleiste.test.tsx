@@ -5,6 +5,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { fmt4, type CatalogBundle } from '@fmt/core';
 import { ladeMusterRegister } from '@fmt/core/fmt4-laden';
+import { kennzahlen } from '../src/components/ArtKopf.js';
 import { katalogArten } from '../src/data/katalogArten.js';
 import { Seitenleiste, istBaukastenPfad } from '../src/components/Seitenleiste.js';
 import { Layout } from '../src/components/Layout.js';
@@ -79,7 +80,7 @@ describe('Seitenleiste', () => {
     const namen = within(hauptnav())
       .getAllByRole('link')
       .map((a) => a.querySelector('.lt-name')?.textContent ?? a.textContent);
-    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten', 'Systematik', 'API & MCP']);
+    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
   });
 
   it('Methoden zeigt die Zahl aus dem Bündel und den Prüfstand im Titel', () => {
@@ -92,6 +93,14 @@ describe('Seitenleiste', () => {
     // Feiner Balken nur dort, wo es einen Prüfstand gibt.
     expect(methodenLink().querySelector('.lt-balken')).not.toBeNull();
     expect(within(hauptnav()).getByRole('link', { name: /^Hilfen/ }).querySelector('.lt-balken')).toBeNull();
+  });
+
+  it('Teilgruppen trägt die Kennzahlen im Titel, Quellen & Belege steht nach Methoden', () => {
+    zeige();
+    const t = ARTEN.find((a) => a.id === 'teilgruppen')!;
+    expect(within(hauptnav()).getByRole('link', { name: /^Teilgruppen/ }).getAttribute('title')).toBe(kennzahlen(t));
+    const namen = within(hauptnav()).getAllByRole('link').map((a) => a.querySelector('.lt-name')?.textContent);
+    expect(namen[namen.indexOf('Methoden') + 1]).toBe('Quellen & Belege');
   });
 
   it('die aktive Seite trägt aria-current="page"', () => {
@@ -214,7 +223,7 @@ describe('Layout mit Seitenleiste', () => {
     expect(within(fuss as HTMLElement).getByRole('button', { name: /Auto|Dunkel|Hell/ })).toBeTruthy();
   });
 
-  it('schmal: der KI-Knopf in der Schublade öffnet den Dialog; Tab und Esc gehören dann dem Dialog', () => {
+  it('schmal: der KI-Knopf in der Schublade öffnet den Dialog; Tab gehört dann dem Dialog, Esc schließt ihn und der Fokus geht an „Menü“', () => {
     schmalesFenster();
     zeigeLayout('/katalog/methoden');
     const menue = screen.getByRole('button', { name: 'Menü' });
@@ -231,10 +240,24 @@ describe('Layout mit Seitenleiste', () => {
     expect(fireEvent.keyDown(feld, { key: 'Tab' })).toBe(true);
     expect(leiste().contains(document.activeElement)).toBe(false);
     expect(dialog.contains(document.activeElement)).toBe(true);
-    // Esc schiebt den Fokus nicht auf den Menüknopf.
-    expect(fireEvent.keyDown(feld, { key: 'Escape' })).toBe(true);
-    expect(document.activeElement).not.toBe(menue);
+    // Esc gehört dem Dialog: Er schließt, und der Fokus geht an „Menü“ (die Schublade ist zu).
+    fireEvent.keyDown(feld, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(menue);
+  });
+
+  it('breit: war der Öffner nicht fokussiert (Safari), geht der Fokus nach Esc an den KI-Knopf', () => {
+    setzeBreite(1280);
+    zeigeLayout('/katalog/methoden');
+    const ki = leiste().querySelector<HTMLElement>('.lt-fuss [data-ki-knopf]')!;
+    (document.activeElement as HTMLElement | null)?.blur();
+    expect(document.activeElement).toBe(document.body);
+    fireEvent.click(ki);
+    const dialog = screen.getByRole('dialog');
     expect(dialog.contains(document.activeElement)).toBe(true);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(ki);
   });
 
   it('wirft localStorage, rendert die Leiste trotzdem', () => {
@@ -291,7 +314,7 @@ describe('Layout mit Seitenleiste', () => {
     const thema = within(fuss).getByRole('button', { name: /^Farbschema: Auto/ });
     fireEvent.click(thema);
     expect(thema.getAttribute('aria-label')).toMatch(/^Farbschema: Dunkel/);
-    fireEvent.click(within(fuss).getByRole('button', { name: 'KI-Einstellungen' }));
+    fireEvent.click(within(fuss).getByRole('button', { name: 'KI-Einstellungen: keine KI aktiv' }));
     expect(screen.getByRole('dialog')).toBeTruthy();
     cleanup();
     // Aufgeklappt gibt es die Schienen-Links nicht: dort steht die volle Navigation.

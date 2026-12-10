@@ -31,28 +31,37 @@ const zeige = () =>
     </MitSuchdaten>
   );
 
+const kachel = (titel: string) => screen.getByRole('heading', { name: titel }).closest('a')!;
+
 describe('Katalog-Übersicht', () => {
   it('zeigt je Art eine Kachel als Link mit Zahl', () => {
     zeige();
-    const methoden = screen.getByRole('link', { name: /Methoden/ });
+    const methoden = kachel('Methoden');
     expect(methoden.getAttribute('href')).toBe('/katalog/methoden');
     for (const titel of ['Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten']) {
-      expect(screen.getByRole('link', { name: new RegExp(titel) })).toBeTruthy();
+      expect(kachel(titel)).toBeTruthy();
     }
     expect(within(methoden).getByText(/^\d+$/)).toBeTruthy();
+  });
+
+  it('Regeln-Kachel wiederholt den Titel nicht als Einheit', () => {
+    zeige();
+    expect(kachel('Regeln').textContent).toMatch(/Planungsregeln, \d+ Ablaufprüfungen/);
+    expect(kachel('Regeln').textContent).not.toContain('Regeln · ');
   });
 
   it('zeigt „…“, solange die Daten laden', () => {
     zustand.geladen = false;
     zeige();
-    expect(within(screen.getByRole('link', { name: /Methoden/ })).getByText('…')).toBeTruthy();
+    expect(within(kachel('Methoden')).getByText('…')).toBeTruthy();
   });
 
-  it('hat eine nicht verlinkte Kachel „Quellen & Belege“', () => {
-    zeige();
-    expect(screen.getByText('Quellen & Belege')).toBeTruthy();
-    expect(screen.getByText(/Folgt: Quellen, Evidenzaussagen und Vertrauensstufen/)).toBeTruthy();
-    expect(screen.queryByRole('link', { name: /Quellen & Belege/ })).toBeNull();
+  it('verlinkt Quellen & Belege und Regeln; kein Platzhalter mehr', () => {
+    const { container } = zeige();
+    expect(screen.getByRole('link', { name: /Quellen & Belege/ }).getAttribute('href')).toBe('/katalog/belege');
+    expect(screen.getByRole('heading', { name: 'Regeln' }).closest('a')!.getAttribute('href')).toBe('/katalog/regeln');
+    expect(container.querySelector('.kachel-leer')).toBeNull();
+    expect(screen.queryByText(/Folgt:/)).toBeNull();
   });
 
   it('verlinkt unter den Kacheln die Systematik', () => {

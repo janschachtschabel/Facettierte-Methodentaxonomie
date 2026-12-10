@@ -1,0 +1,71 @@
+/* Seiten „Quellen & Belege“ und „Regeln“ (gemeinsame Klasse belege-seite); die Abstände entsprechen denen von .kat und .bk */
+.belege-seite {
+  --s2: 8px;
+  --s4: 16px;
+  --s5: 24px;
+}
+.belege-seite .belege-hinweis {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--s4);
+  margin: var(--s4) 0;
+}
+.belege-seite .belege-hinweis p {
+  margin: 0 0 var(--s2);
+  max-width: var(--prosa);
+}
+.belege-seite .belege-hinweis ul {
+  margin: var(--s2) 0 0;
+  padding-left: var(--s5);
+  max-width: var(--prosa);
+}
+.belege-ansicht {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s4) 0;
+  border: 0;
+  padding: 0;
+}
+.belege-ansicht legend {
+  font: 600 14px/1.2 var(--display);
+  color: var(--ink-2);
+  padding: 0 0 var(--s2);
+}
+.belege-ansicht button {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: var(--s2) var(--s4);
+  font: inherit;
+  cursor: pointer;
+}
+.belege-ansicht button[aria-pressed='true'] {
+  border-color: var(--ink);
+  font-weight: 700;
+}
+.belege-ansicht button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.belege-genannt {
+  display: block;
+  margin-top: var(--s2);
+  font-size: 14px;
+}
+.belege-genannt a {
+  margin-right: var(--s2);
+}
+.belege-umstritten {
+  display: block;
+  margin-top: var(--s2);
+}
+.regeln-einleitung {
+  max-width: var(--prosa);
+  margin: var(--s4) 0;
+}
+.belege-seite section[id] h2 {
+  margin: var(--s5) 0 var(--s4);
+}

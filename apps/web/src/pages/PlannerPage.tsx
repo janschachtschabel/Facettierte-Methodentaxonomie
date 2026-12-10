@@ -5,6 +5,7 @@ import {
   FMT_GUARDRAILS,
   hasAdjustmentProfile,
   migrateKennungen,
+  resolveKennung,
   proposeAdditionalPhases,
   regelmeldungenNeuPruefen,
   type AdditionalPhaseProposal,
@@ -121,7 +122,9 @@ import {
   DIFF_HANDOFF_KEY,
   exportScenarioProjectJson,
   importScenarioProjectJson,
+  bereinigeSubgroupMethods,
   clearActivePlannerDraft,
+  GEFAEHRLICHE_SCHLUESSEL,
   loadActivePlannerDraft,
   loadSavedScenarios,
   ohneGesperrteMerkmale,
@@ -500,6 +503,21 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     if (draft.thematicRows !== undefined) setThematicRows(draft.thematicRows);
     if (draft.elaboration !== undefined) setElaboration(draft.elaboration);
     if (draft.aiDiffByStep) setAiDiffByStep(draft.aiDiffByStep);
+    // Entscheidungen aus Schritt 3: frühere Kennungen werden aufgelöst, unbekannte Methoden fallen weg.
+    const entscheidungen: SubgroupMethodMap = {};
+    for (const [stepKey, je] of Object.entries(draft.subgroupMethods ?? {})) {
+      if (GEFAEHRLICHE_SCHLUESSEL.has(stepKey)) continue;
+      for (const [groupId, kennung] of Object.entries(je)) {
+        if (GEFAEHRLICHE_SCHLUESSEL.has(groupId)) continue;
+        // Der Entwurf kann eine frühere Kennung tragen; resolveKennung folgt den Weiterleitungen des Bündels.
+        const b = blocksById.get(kennung) ?? blocksById.get(resolveKennung(kennung, bundle?.weiterleitungen));
+        if (b) (entscheidungen[stepKey] ??= {})[groupId] = b.kennung;
+      }
+    }
+    setSubgroupMethods(entscheidungen);
+    setAutoAdjustments([]);
+    setAdjustedFor(null);
+    setPruefung(null);
     setKiNichtGespeichert(draft.kiAusgelassen === true);
     const mitAblauf = collectUsedBlocks(ablauf, blocksById).length > 0;
     const schritt = draft.schritt;
@@ -629,9 +647,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       generatedMaterials,
       thematicRows,
       elaboration,
-      aiDiffByStep
+      aiDiffByStep,
+      subgroupMethods
     });
-  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step, oerByStep, generatedMaterials, thematicRows, elaboration, aiDiffByStep]);
+  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step, oerByStep, generatedMaterials, thematicRows, elaboration, aiDiffByStep, subgroupMethods]);
 
   useEffect(() => {
     if (matchAuftrag) runMatchRef.current?.(matchAuftrag);
@@ -1511,7 +1530,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     }
     if (p.aiDiffByStep) setAiDiffByStep(p.aiDiffByStep);
     if (p.oerByStep) setOerByStep(p.oerByStep);
-    setSubgroupMethods(p.subgroupMethods || {});
+    setSubgroupMethods(bereinigeSubgroupMethods(p.subgroupMethods));
     setAutoAdjustments([]);
     setAdjustedFor(null);
     setPruefung(null);

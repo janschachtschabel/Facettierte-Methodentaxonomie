@@ -2,11 +2,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { createSearch, createValidator, fmt4, type CatalogBundle, type FmtData } from '@fmt/core';
+import { loadFmt4Data, ladeMusterRegister } from '@fmt/core/fmt4-laden';
 import { SystematikPage } from '../src/pages/SystematikPage.js';
 import { bestand, verboteneWendungen } from '../src/components/suchkern/systematik/daten.js';
-import { profilBestand, neueSprungmarke } from '../src/components/profil/systematikDaten.js';
-import { SUCHKERN, MitSuchdaten, PROFILE, ROOT } from './suchkern-hilfe.js';
+import { profilBestand, neueSprungmarke, aussageBeispiel, aussageHerkunft, ALTE_SEITEN } from '../src/components/profil/systematikDaten.js';
+import { HERKUNFT_TEXT, herkunftArt, reviewText } from '../src/data/eintragPruefstand.js';
+import { EvidenzGrafik } from '../src/components/suchkern/grafik/EvidenzGrafik.js';
+import { belegZahlen } from '../src/data/belege.js';
+import { KLASSE_GERUEST, katalogArten, type ArtId } from '../src/data/katalogArten.js';
+import { vergissMethodenProfile } from '../src/data/methodenProfil.js';
+import { vergissMuster } from '../src/data/musterDaten.js';
+import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
+import { ProfileProvider } from '../src/data/ProfileContext.js';
+import { SUCHKERN, PROFILE, ROOT } from './suchkern-hilfe.js';
 
 /** Öffnet den Info-Knopf „Info: <thema>“ und gibt den Text seiner Karte zurück. */
 function infoText(thema: string, wurzel: HTMLElement = document.body): string {
@@ -35,14 +45,68 @@ const CATALOG = {
 };
 vi.mock('../src/data/CatalogContext.js', () => ({ useCatalog: () => CATALOG }));
 
-afterEach(() => cleanup());
+/** Vollständige Methodenprofile (wie GET /api/profiles/<kennung>?herkunft=1) und die Ablaufmuster (wie /api/ablaufmuster). */
+const PROFILE_VOLL = loadFmt4Data(path.join(ROOT, 'data')).methoden;
+const ANSICHT = fmt4.musterAnsicht(ladeMusterRegister(path.join(ROOT, 'data')), {
+  label: (schema, code) => {
+    const s = BUNDLE.schemes.find((x) => x.id === schema);
+    return (s?.werte || []).find((w) => w.id === code)?.label;
+  },
+  methodeName: (k) => BUNDLE.bausteine.find((b) => b.kennung === k)?.name
+});
+const ARTEN = katalogArten({
+  bundle: BUNDLE,
+  muster: ANSICHT,
+  profile: PROFILE,
+  istGeruest: (k) => SUCHKERN.typisierung?.methoden[k]?.klasse === KLASSE_GERUEST
+});
+const art = (id: ArtId) => ARTEN.find((a) => a.id === id)!;
 
-const zeige = () =>
-  render(
-    <MitSuchdaten>
-      <SystematikPage />
-    </MitSuchdaten>
+/** fetch für Methodenprofil und Ablaufmuster; `profilOk: false` lässt den Abruf des Profils scheitern. */
+function stub(opts: { profilOk?: boolean } = {}) {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string) => {
+      if (url.startsWith('/api/profiles/')) {
+        if (opts.profilOk === false) throw new Error('offline');
+        const k = decodeURIComponent(url.slice('/api/profiles/'.length).split('?')[0]);
+        return { ok: true, status: 200, json: async () => PROFILE_VOLL.find((p) => p.kennung === k) } as Response;
+      }
+      const body = url.startsWith('/api/ansaetze') ? { arten: ANSICHT.arten, ansaetze: ANSICHT.ansaetze } : { regeln: ANSICHT.regeln, muster: ANSICHT.muster };
+      return { ok: true, status: 200, json: async () => body } as Response;
+    })
   );
+}
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  vergissMethodenProfile();
+  vergissMuster();
+});
+
+function Ort() {
+  const o = useLocation();
+  return <output data-testid="ort">{o.pathname + o.search + o.hash}</output>;
+}
+const ort = () => screen.getByTestId('ort').textContent;
+
+const zeige = (url = '/systematik', opts: { profilOk?: boolean } = {}) => {
+  stub(opts);
+  return render(
+    <MemoryRouter initialEntries={[url]}>
+      <SuchdatenProvider initial={SUCHKERN}>
+        <ProfileProvider initial={PROFILE}>
+          <Routes>
+            <Route path="/systematik" element={<SystematikPage />} />
+            <Route path="/katalog/facetten" element={<p>Facettenseite</p>} />
+          </Routes>
+          <Ort />
+        </ProfileProvider>
+      </SuchdatenProvider>
+    </MemoryRouter>
+  );
+};
 
 /** Sichtbarer Text eines Bereichs, Textknoten mit Leerzeichen getrennt; wörtliche Daten und Zitate ausgenommen. */
 function oberflaechentext(wurzel: Element, ohne: string[] = []): string {
@@ -71,10 +135,10 @@ function umgebung(roh: string, treffer: string[]): string {
 }
 
 // Erst Verstehen, dann Nachschlagen, am Ende Stand und Grenzen.
-const ABSCHNITT_IDS = ['einstieg', 'w-felder', 'aussage', 'vertraege', 'zusageklasse', 'differenzierung', 'ablaufplanung', 'facetten', 'vokabulare', 'bestand', 'grenzen'];
+const ABSCHNITT_IDS = ['gesamtbild', 'w-felder', 'aussage', 'evidenz', 'vertraege', 'zusageklasse', 'differenzierung', 'ablaufplanung', 'vokabulare', 'bestand', 'grenzen'];
 const de = (n: number) => n.toLocaleString('de-DE');
 
-describe('Systematik nach Facetten und W-Feldern', () => {
+describe('Systematik mit vier Schaubildern', () => {
   it('Kopf und Abschnitte: Zahlen aus den Daten, 11 Abschnitte mit Sprungnavigation in der Reihenfolge der Seite', () => {
     zeige();
     expect(PROFILE.facetten.length).toBe(65);
@@ -91,29 +155,51 @@ describe('Systematik nach Facetten und W-Feldern', () => {
     expect(reihenfolge).toEqual(ABSCHNITT_IDS);
     expect(document.getElementById('sichten')).toBeNull();
     expect(document.getElementById('merkmale')).toBeNull();
+    expect(document.getElementById('facetten')).toBeNull();
+    expect(document.getElementById('einstieg')).toBeNull();
   });
 
-  it('Seitenkopf: Übersicht der Taxonomie mit neun W-Feldern, Facetten je W-Feld, Sprung und Auswahl', () => {
+  it('Schaubild 1: Gesamtbild vom Szenario zur Methode, jeder Kasten führt in den Katalog, Zahlen aus den Arten', async () => {
     zeige();
-    const kopf = document.querySelector('header.suchkern-kopf') as HTMLElement;
-    const fig = within(kopf).getByRole('figure', { name: 'Übersicht der Taxonomie' });
-    expect(fig.textContent).toContain('65 Methodenfacetten in 9 W-Feldern');
-    const links = within(fig).getAllByRole('link').filter((a) => a.getAttribute('href') === '#w-felder');
-    expect(links.length).toBe(9);
+    const fig = document.querySelector('figure[aria-label="Gesamtbild: vom Szenario zur Methode"]') as HTMLElement;
+    expect(fig).toBeTruthy();
+    expect(fig.closest('section')?.id).toBe('gesamtbild');
+    const ziele = within(fig)
+      .getAllByRole('link')
+      .map((a) => a.getAttribute('href'));
+    expect(ziele).toEqual(['/', '/katalog/ablaufmuster', '/katalog/methoden', '/katalog/hilfen', '/katalog/teilgruppen']);
+    const svg = fig.querySelector('svg')!;
+    await vi.waitFor(() => expect(svg.textContent).toContain(String(art('ablaufmuster').anzahl)));
+    expect(svg.textContent).toContain(String(art('methoden').anzahl));
+    expect(svg.textContent).toContain(String(art('hilfen').anzahl));
+    const alt = svg.querySelector('desc')?.textContent ?? '';
+    for (const t of ['Szenario', 'Ablaufmuster', 'Methoden', 'Hilfen', 'Teilgruppen']) expect(alt, t).toContain(t);
+    // Darunter: alle Arten des Katalogs zum Nachschlagen.
+    const sec = document.getElementById('gesamtbild')!;
+    for (const a of ARTEN) expect(within(sec).getAllByRole('link').some((l) => l.getAttribute('href') === a.pfad), a.id).toBe(true);
+  });
+
+  it('Schaubild 2: neun W-Felder führen zu ihren Facetten im Katalog; keine Facettentabelle mehr auf der Seite', () => {
+    zeige();
+    const sec = document.getElementById('w-felder')!;
+    const fig = within(sec).getByRole('figure', { name: 'Übersicht der Taxonomie' });
+    const links = within(fig)
+      .getAllByRole('link')
+      .filter((a) => (a.getAttribute('href') ?? '').startsWith('/katalog/facetten?wfeld='));
+    expect(links.length).toBe(PROFILE.wFelder.length);
+    expect(new Set(links.map((a) => a.getAttribute('href')))).toEqual(new Set(PROFILE.wFelder.map((w) => `/katalog/facetten?wfeld=${w.id}`)));
+    expect(within(fig).getAllByRole('link')[0].getAttribute('href')).toMatch(/^\/katalog\/facetten\?wfeld=/);
     for (const w of PROFILE.wFelder) {
-      const a = links.find((l) => (l.textContent ?? '').includes(w.name))!;
-      expect(a, w.id).toBeTruthy();
+      const a = links.find((l) => l.getAttribute('href') === `/katalog/facetten?wfeld=${w.id}`)!;
+      expect(a.textContent).toContain(w.name);
       expect(a.textContent).toContain(String(PROFILE.facetten.filter((f) => f.w_felder.includes(w.id)).length));
     }
-    // Gruppen nach dem Planungsstatus der W-Felder (Anfrage gibt vor, Planung schlägt vor).
+    expect(within(fig).getByRole('link', { name: /Szenariofacetten/ }).getAttribute('href')).toBe('/katalog/facetten');
     const gegeben = BUNDLE.wfelder.filter((w) => w.planung === 'gegeben').length;
     expect(within(fig).getByRole('list', { name: 'W-Felder, die die Anfrage vorgibt' }).children.length).toBe(gegeben);
-    expect(within(fig).getByRole('list', { name: 'W-Felder, für die die Planung Vorschläge macht' }).children.length).toBe(9 - gegeben);
-    expect(fig.textContent).toContain(`${SUCHKERN.vokabulare.length} Vokabulare`);
-    expect(fig.textContent).toContain('9 Szenariofacetten');
-    // Ein Klick wählt das W-Feld im Abschnitt darunter.
-    fireEvent.click(links.find((l) => (l.textContent ?? '').includes('Zeit'))!);
-    expect(within(document.getElementById('w-felder')!).getByRole('button', { name: /^Zeit/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.queryByRole('table', { name: 'Alle Facetten' })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'W-Felder' })).toBeNull();
+    expect(document.querySelector('header.suchkern-kopf figure')).toBeNull();
   });
 
   it('Gesamtbild bei den Verträgen: jeder Kasten führt zu einem Abschnitt der Seite', () => {
@@ -128,24 +214,106 @@ describe('Systematik nach Facetten und W-Feldern', () => {
     for (const z of ziele) expect(document.getElementById(z.slice(1)), z).not.toBeNull();
   });
 
-  it('Anatomie einer Aussage: eine echte Aussage aus den Profilen mit ihren Bestandteilen', () => {
+  it('Anatomie einer Aussage: eine echte Aussage aus den Profilen mit Stand, Rolle, Prüfstand und Herkunft', async () => {
     zeige();
     const sec = document.getElementById('aussage')!;
     const fig = within(sec).getByRole('figure', { name: 'Grafik: Anatomie einer Aussage' });
     const titel = fig.querySelector('svg title')!.textContent ?? '';
     const m = PROFILE.methoden.find((x) => titel.includes(x.name));
     expect(m, titel).toBeTruthy();
-    for (const teil of ['Rolle', 'Kraft', 'Aussageart', 'W-Feld', 'Prüfstand']) expect(fig.textContent, teil).toContain(teil);
+    for (const teil of ['Stand', 'Rolle', 'Kraft', 'Aussageart', 'W-Feld', 'Prüfstand', 'Herkunft']) expect(fig.textContent, teil).toContain(teil);
+    const x = aussageBeispiel(PROFILE)!;
+    const h = aussageHerkunft(PROFILE_VOLL.find((p) => p.kennung === x.kennung)!, x)!;
+    expect(h).toBeTruthy();
+    const alt = () => fig.querySelector('.sr-alt')!.textContent ?? '';
+    await vi.waitFor(() => expect(alt()).toContain(`Prüfstand${reviewText(h.review)}`));
+    expect(alt()).toContain(`Herkunft${HERKUNFT_TEXT[herkunftArt(h.quelle)]}`);
+    expect(alt()).toContain('Redaktionell kuratiert heißt: durchgesehen, aber noch nicht fachlich geprüft.');
+    expect(within(sec).getByRole('link', { name: /Facetten/ }).getAttribute('href')).toBe('/katalog/facetten');
+    expect(within(sec).getAllByRole('link').some((a) => a.getAttribute('href') === '/katalog/methoden')).toBe(true);
+    expect(sec.textContent).toContain('Prüfstand dieses Eintrags');
   });
 
-  it('frühere Sprungmarken #sichten und #merkmale führen zu #w-felder und #facetten', () => {
-    expect(neueSprungmarke('#sichten')).toBe('w-felder');
-    expect(neueSprungmarke('#merkmale')).toBe('facetten');
-    expect(neueSprungmarke('#bestand')).toBeUndefined();
-    window.history.replaceState(null, '', '/systematik#merkmale');
+  it('Anatomie einer Aussage: scheitert der Abruf des Profils, steht „nicht verfügbar“ und die Grafik bleibt', async () => {
+    zeige('/systematik', { profilOk: false });
+    const fig = within(document.getElementById('aussage')!).getByRole('figure', { name: 'Grafik: Anatomie einer Aussage' });
+    const alt = () => fig.querySelector('.sr-alt')!.textContent ?? '';
+    await vi.waitFor(() => expect(alt()).toContain('Prüfstandnicht verfügbar'));
+    expect(alt()).toContain('Herkunftnicht verfügbar');
+    expect(fig.querySelector('svg')).toBeTruthy();
+  });
+
+  it('aussageHerkunft findet die Aussage über Facette und Wert; ohne Profil null', () => {
+    const x = aussageBeispiel(PROFILE)!;
+    expect(x.kennung).toBeTruthy();
+    const voll = PROFILE_VOLL.find((p) => p.kennung === x.kennung)!;
+    const a = voll.aussagen.find((y) => y.facette === x.facetteId && JSON.stringify(y.wert) === JSON.stringify(x.roh))!;
+    expect(aussageHerkunft(voll, x)).toEqual({ review: a.review, quelle: a.quelle });
+    expect(aussageHerkunft(null, x)).toBeNull();
+    expect(aussageHerkunft({ ...voll, aussagen: [] }, x)).toBeNull();
+  });
+
+  it('Gesamtbild und Anatomie: alle Aussagen heißen „fachlich ungeprüft“', () => {
     zeige();
-    expect(window.location.hash).toBe('#facetten');
-    window.history.replaceState(null, '', '/');
+    const n = de(profilBestand(PROFILE).aussagen);
+    expect(document.getElementById('gesamtbild')!.textContent).toContain(`Alle ${n} Aussagen der Methodenprofile sind fachlich ungeprüft`);
+    expect(document.getElementById('aussage')!.textContent).toContain('alle Aussagen fachlich ungeprüft sind');
+  });
+
+  it('Evidenz-Zahlen im richtigen Plural: „24 Befunde zur Methode“, „1 Befund zum Wirkprinzip“', () => {
+    const jeGrad = { A: 25, B: 0, C: 0 };
+    const leer = { methode: 0, prinzip: 0, programm: 0, ohne: 0 };
+    render(
+      <MemoryRouter>
+        <EvidenzGrafik
+          daten={{
+            aussagen: 25,
+            jeGrad,
+            gradBezug: { A: { ...leer, methode: 24, prinzip: 1 }, B: leer, C: leer },
+            gradText: { A: 'Evidenzgrad A: x', B: 'Evidenzgrad B: y', C: 'Evidenzgrad C: z' }
+          }}
+        />
+      </MemoryRouter>
+    );
+    const t = document.querySelector('svg')!.textContent ?? '';
+    expect(t).toContain('24 Befunde zur Methode, 1 Befund zum Wirkprinzip');
+  });
+
+  it('Schaubild 4: Evidenzgrade A, B und C mit Zahlen aus dem Bündel; jede Zeile führt zu den Belegen', () => {
+    zeige();
+    const z = belegZahlen(BUNDLE);
+    const sec = document.getElementById('evidenz')!;
+    const fig = sec.querySelector('figure[aria-label="Evidenzgrade A, B und C"]') as HTMLElement;
+    expect(fig).toBeTruthy();
+    expect(
+      within(fig)
+        .getAllByRole('link')
+        .map((a) => a.getAttribute('href'))
+    ).toEqual(['/katalog/belege?grad=A', '/katalog/belege?grad=B', '/katalog/belege?grad=C']);
+    const t = fig.querySelector('svg')!.textContent ?? '';
+    for (const g of ['A', 'B', 'C'] as const) {
+      const zeile = within(fig).getAllByRole('link')[['A', 'B', 'C'].indexOf(g)];
+      expect(zeile.textContent, g).toContain(`${de(z.jeGrad[g])} Evidenzaussagen`);
+    }
+    expect(t).toContain(`${de(z.gradBezug.A.methode)} ${z.gradBezug.A.methode === 1 ? 'Befund' : 'Befunde'} zur Methode`);
+    expect(sec.textContent).toContain('vier Vertrauensstufen');
+    expect(sec.textContent).toContain('noch nicht in den Daten');
+    expect(within(sec).getByRole('link', { name: 'Alle Quellen & Belege' }).getAttribute('href')).toBe('/katalog/belege');
+  });
+
+  it('frühere Sprungmarken: #sichten und #einstieg führen zu Abschnitten, #merkmale und #facetten in den Katalog', async () => {
+    expect(neueSprungmarke('#sichten')).toBe('w-felder');
+    expect(neueSprungmarke('#einstieg')).toBe('gesamtbild');
+    expect(neueSprungmarke('#bestand')).toBeUndefined();
+    expect(ALTE_SEITEN).toEqual({ facetten: '/katalog/facetten', merkmale: '/katalog/facetten' });
+    zeige('/systematik#merkmale');
+    await vi.waitFor(() => expect(ort()).toBe('/katalog/facetten'));
+    cleanup();
+    zeige('/systematik#facetten');
+    await vi.waitFor(() => expect(ort()).toBe('/katalog/facetten'));
+    cleanup();
+    zeige('/systematik#sichten');
+    await vi.waitFor(() => expect(ort()).toBe('/systematik#w-felder'));
   });
 
   it('keine Versionsnummern, keine Merkmalscodes, keine Sichten im sichtbaren Text und in den Info-Karten', () => {
@@ -167,36 +335,12 @@ describe('Systematik nach Facetten und W-Feldern', () => {
     }
   }, 60_000);
 
-  it('Worum es geht: fünf Bausteine mit Sprung zum Abschnitt, Zusagegrenzen wörtlich', () => {
+  it('Das Gesamtbild: Zusagegrenzen wörtlich', () => {
     zeige();
-    const sec = document.getElementById('einstieg')!;
-    const bausteine = sec.querySelector('dl[aria-label="Bausteine der Systematik"]') as HTMLElement;
-    const links = within(bausteine).getAllByRole('link');
-    expect(links.map((a) => a.textContent)).toEqual(['65 Facetten', '9 W-Felder', 'Aussagen', 'Drei Verträge', `${Object.keys(SUCHKERN.uiTexte.klassen).length} Zusageklassen`]);
-    for (const a of links) expect(document.getElementById(a.getAttribute('href')!.slice(1)), a.textContent ?? '').not.toBeNull();
+    const sec = document.getElementById('gesamtbild')!;
     const grenzen = within(sec).getByRole('list', { name: 'Zusagegrenzen' });
     for (const [k, v] of Object.entries(SUCHKERN.uiTexte.zusagegrenzen)) expect(grenzen.textContent, k).toContain(v);
-    expect(grenzen.textContent).toContain(`Alle ${de(profilBestand(PROFILE).aussagen)} Aussagen der Methodenprofile sind ungeprüft.`);
-  });
-
-  it('Klick auf ein W-Feld zeigt seine Facetten; ein W-Feld ohne Facetten sagt das', () => {
-    zeige();
-    const sec = document.getElementById('w-felder')!;
-    const knoepfe = within(sec).getAllByRole('button', { name: /Facetten?$/ });
-    expect(knoepfe.length).toBe(9);
-    const zeit = PROFILE.facetten.filter((f) => f.w_felder.includes('zeit'));
-    const knopf = within(sec).getByRole('button', { name: /^Zeit/ });
-    fireEvent.click(knopf);
-    expect(knopf.getAttribute('aria-pressed')).toBe('true');
-    if (zeit.length) {
-      const liste = within(sec).getByRole('list', { name: 'Facetten im W-Feld Zeit' });
-      expect(within(liste).getAllByRole('listitem').length).toBe(zeit.length);
-    }
-    const leer = PROFILE.wFelder.find((w) => !PROFILE.facetten.some((f) => f.w_felder.includes(w.id)));
-    if (leer) {
-      fireEvent.click(within(sec).getByRole('button', { name: new RegExp(`^${leer.name}`) }));
-      expect(sec.textContent).toContain('Zu diesem W-Feld beschreibt das Methodenprofil nichts');
-    }
+    expect(grenzen.textContent).toContain(`Alle ${de(profilBestand(PROFILE).aussagen)} Aussagen der Methodenprofile sind fachlich ungeprüft.`);
   });
 
   it('Rolle und Aussageart: fünf Aussagearten und drei Rollen mit Zahlen aus den Profilen', () => {
@@ -222,22 +366,6 @@ describe('Systematik nach Facetten und W-Feldern', () => {
     }
   });
 
-  it('Facettentabelle: 65 Zeilen, Suche und Filter nach W-Feld; Szenariofacetten darunter', () => {
-    zeige();
-    const sec = document.getElementById('facetten')!;
-    const tabelle = within(sec).getByRole('table', { name: 'Alle Facetten' });
-    const zeilen = () => within(tabelle).getAllByRole('row').slice(1);
-    expect(zeilen().length).toBe(65);
-    expect(sec.textContent).toContain('65 von 65 Facetten');
-    fireEvent.change(within(sec).getByLabelText('Suchen'), { target: { value: 'method.approach' } });
-    expect(zeilen().length).toBe(1);
-    fireEvent.change(within(sec).getByLabelText('Suchen'), { target: { value: '' } });
-    fireEvent.change(within(sec).getByLabelText('W-Feld'), { target: { value: 'lernende' } });
-    expect(zeilen().length).toBe(PROFILE.facetten.filter((f) => f.w_felder.includes('lernende')).length);
-    const szenario = within(sec).getByRole('list', { name: 'Szenariofacetten' });
-    expect(within(szenario).getAllByRole('listitem').length).toBe(9);
-  });
-
   it('Stand der Methodenprofile: Einträge, Aussagen, Vorschläge und Facetten mit Aussagen aus den Daten', () => {
     zeige();
     const best = profilBestand(PROFILE);
@@ -246,7 +374,7 @@ describe('Systematik nach Facetten und W-Feldern', () => {
     expect(sec.textContent).toContain(de(best.aussagen));
     expect(sec.textContent).toContain(`${de(best.vorschlaege)} davon Vorschläge (ungeprüft)`);
     expect(sec.textContent).toContain(`${best.facettenMitAussagen} von 65`);
-    expect(sec.textContent).toContain('Alle Aussagen sind ungeprüft.');
+    expect(sec.textContent).toContain('Alle Aussagen sind fachlich ungeprüft.');
     expect(within(sec).getByRole('table', { name: 'Aussagen je W-Feld' })).toBeTruthy();
   });
 
@@ -291,7 +419,7 @@ describe('Systematik nach Facetten und W-Feldern', () => {
   it('jede Grafik hat einen Titel und eine Textalternative', () => {
     zeige();
     const figuren = document.querySelectorAll('figure.suchkern-grafik');
-    expect(figuren.length).toBeGreaterThanOrEqual(6);
+    expect(figuren.length).toBeGreaterThanOrEqual(7);
     figuren.forEach((f) => {
       const svg = f.querySelector('svg')!;
       expect(svg.querySelector('title')?.textContent, f.getAttribute('aria-label') ?? '').toBeTruthy();

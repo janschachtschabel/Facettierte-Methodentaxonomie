@@ -52,7 +52,8 @@ describe('W-Raster in der Oberfläche', () => {
     expect(screen.queryByRole('table', { name: 'W-Raster' })).toBeNull();
     expect(screen.queryByRole('table', { name: 'Raumtypen' })).toBeNull();
     const wFelder = screen.getByRole('heading', { name: 'Neun W-Felder' }).closest('section') as HTMLElement;
-    expect(within(wFelder).getAllByRole('button', { name: /Facetten?$/ }).length).toBe(9);
+    // Jedes W-Feld führt zu seinen Facetten im Katalog.
+    expect(within(wFelder).getAllByRole('link').filter((a) => (a.getAttribute('href') ?? '').startsWith('/katalog/facetten?wfeld=')).length).toBe(9);
 
     const sec = sectionOf('Ablaufplanung: wie der Baukasten Methoden zu einem Ablauf zusammensetzt');
     const ziele = within(sec).getByRole('table', { name: 'Zielarten' });
@@ -344,7 +345,7 @@ describe('Systematik nach FMT 2.0 (Paket D, D7)', () => {
     zeige();
     const sec = sectionOf('Grenzen und offene Punkte');
     const liste = within(sec).getByRole('list', { name: 'Grenzen' });
-    for (const t of [/Aussagen der Methodenprofile sind ungeprüft/, /Kuration steht aus/, /unabhängige Validierung/, /Komposition \(Stufe 2, Regeln K1–K9\)/, /Lernwirksamkeit/])
+    for (const t of [/Aussagen der Methodenprofile sind fachlich ungeprüft/, /Kuration steht aus/, /unabhängige Validierung/, /Komposition \(Stufe 2, Regeln K1–K9\)/, /Lernwirksamkeit/])
       expect(within(liste).getAllByText(t).length, String(t)).toBeGreaterThan(0);
   });
 });

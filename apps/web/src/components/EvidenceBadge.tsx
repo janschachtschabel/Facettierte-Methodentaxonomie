@@ -1,6 +1,6 @@
 import type { EvidenceGrade } from '@fmt/core';
 
-const TITLES: Record<EvidenceGrade, string> = {
+export const EVIDENZGRAD_TEXT: Record<EvidenceGrade, string> = {
   A: 'Evidenzgrad A: Mindestens zwei unabhängige Synthesen mit gleichgerichtetem Befund',
   B: 'Evidenzgrad B: Eine Meta-Analyse, Forschungsprogramm oder stark heterogene Befunde',
   C: 'Evidenzgrad C: Einzelstudien, Theorie oder Praxistradition (vorläufig)'
@@ -15,7 +15,7 @@ export function EvidenceBadge({ grade }: { grade: EvidenceGrade | null }) {
     );
   }
   return (
-    <span className={`grade g${grade}`} title={TITLES[grade]} aria-label={TITLES[grade]}>
+    <span className={`grade g${grade}`} title={EVIDENZGRAD_TEXT[grade]} aria-label={EVIDENZGRAD_TEXT[grade]}>
       {grade}
     </span>
   );

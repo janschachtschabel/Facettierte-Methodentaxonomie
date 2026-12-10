@@ -80,6 +80,8 @@ export interface GeneratedMaterialItem {
   createdAt: string;
   /** Subgroup a help taken over in step 3 belongs to (materialType 'hilfe'). */
   groupId?: string;
+  /** Woher das Material stammt: von der KI erzeugt oder von der Lehrkraft zugeordnet; fehlt bei älteren Entwürfen. */
+  herkunft?: 'ki' | 'zuordnung';
 }
 
 /** Maps stepKey -> groupId -> alternative FMT method kennung */
