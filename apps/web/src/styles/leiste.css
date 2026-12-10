@@ -225,6 +225,44 @@
   border-top: 1px solid var(--rule);
 }
 
+/* Schiene: Symbol-Links der drei Gruppen, KI-Einstellungen und Farbschema; nur in der Schiene ab 1100 px sichtbar */
+.lt-schiene-nav,
+.lt-schiene-fuss {
+  display: none;
+}
+.lt-schiene-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.lt-symbol {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-2);
+  font: 500 17px/1 var(--display);
+  text-decoration: none;
+  cursor: pointer;
+}
+.lt-symbol:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.lt-symbol[aria-current='page'] {
+  background: var(--dA-soft);
+  color: var(--dA);
+}
+.lt-symbol-bild {
+  width: 22px;
+  height: 22px;
+}
+
 /* Kopfzeile und Schublade nur auf schmalen Fenstern */
 .lt-kopf {
   display: none;
@@ -234,7 +272,8 @@
   .lt-abdeckung {
     display: none;
   }
-  /* Schiene: nur Marke, Aufklappen und die Punkte der Baukasten-Schritte */
+  /* Schiene: Marke, Aufklappen, je Gruppe ein Symbol, unten KI-Einstellungen und Farbschema. Die Schritte stehen in der
+     klebenden Schrittleiste daneben und fehlen hier. */
   .leiste[data-schiene='true'] {
     padding: 18px 8px 14px;
     align-items: center;
@@ -246,24 +285,19 @@
     padding: 0;
   }
   .leiste[data-schiene='true'] .lt-text,
-  .leiste[data-schiene='true'] .lt-titel,
-  .leiste[data-schiene='true'] .lt-gruppe:not(.lt-planen),
-  .leiste[data-schiene='true'] .lt-planen > .lt-liste > li > .lt-eintrag,
-  .leiste[data-schiene='true'] .lt-schritt .lt-name,
-  .leiste[data-schiene='true'] .lt-offen,
-  .leiste[data-schiene='true'] .lt-hinweis,
+  .leiste[data-schiene='true'] .lt-nav,
   .leiste[data-schiene='true'] .lt-fuss {
     display: none;
   }
-  .leiste[data-schiene='true'] .lt-schritte ol {
-    margin: 0;
-    padding: 0;
-    border-left: 0;
-    gap: 4px;
+  .leiste[data-schiene='true'] .lt-schiene-nav {
+    display: block;
   }
-  .leiste[data-schiene='true'] .lt-schritt {
-    justify-content: center;
-    padding: 6px;
+  .leiste[data-schiene='true'] .lt-schiene-fuss {
+    margin-top: auto;
+    display: grid;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
   }
 }
 

@@ -255,6 +255,33 @@ describe('Layout mit Seitenleiste', () => {
     expect(screen.queryByRole('button', { name: /Leiste (auf|ein)klappen/ })).toBeNull();
   });
 
+  it('die Schiene bietet je Gruppe einen Link sowie KI-Einstellungen und Farbschema', () => {
+    setzeBreite(1280);
+    zeigeLayout('/');
+    expect(leiste().getAttribute('data-schiene')).toBe('true');
+    const bereiche = within(leiste() as HTMLElement).getByRole('navigation', { name: 'Bereiche' });
+    const links = within(bereiche).getAllByRole('link');
+    expect(links.map((a) => [a.getAttribute('aria-label'), a.getAttribute('href')])).toEqual([
+      ['Planen: Szenario-Baukasten', '/'],
+      ['Katalog: Übersicht aller Arten', '/katalog'],
+      ['Verstehen: Systematik', '/systematik']
+    ]);
+    for (const a of links) expect(a.getAttribute('title')).toBeTruthy();
+    expect(links[0].getAttribute('aria-current')).toBe('page');
+    const fuss = leiste().querySelector('.lt-schiene-fuss') as HTMLElement;
+    const thema = within(fuss).getByRole('button', { name: /^Farbschema: Auto/ });
+    fireEvent.click(thema);
+    expect(thema.getAttribute('aria-label')).toMatch(/^Farbschema: Dunkel/);
+    fireEvent.click(within(fuss).getByRole('button', { name: 'KI-Einstellungen' }));
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    cleanup();
+    // Aufgeklappt gibt es die Schienen-Links nicht: dort steht die volle Navigation.
+    setzeBreite(1440);
+    zeigeLayout('/');
+    expect(within(leiste() as HTMLElement).queryByRole('navigation', { name: 'Bereiche' })).toBeNull();
+    expect(leiste().querySelector('.lt-schiene-fuss')).toBeNull();
+  });
+
   it('nach dem Aufklappen gilt der gespeicherte Wert', () => {
     setzeBreite(1280);
     zeigeLayout('/');

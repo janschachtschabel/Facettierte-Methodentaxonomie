@@ -91,13 +91,31 @@ function Rahmen({ children }: { children: React.ReactNode }) {
     </>
   );
 
+  const themaName = theme === 'auto' ? 'Auto' : theme === 'dark' ? 'Dunkel' : 'Hell';
+  const schienenFuss = (
+    <>
+      <button type="button" className="lt-symbol" onClick={() => setLlmSettingsOpen(true)} aria-label="KI-Einstellungen" title="KI-Einstellungen">
+        <span aria-hidden="true">⚙</span>
+      </button>
+      <button
+        type="button"
+        className="lt-symbol"
+        onClick={cycleTheme}
+        aria-label={`Farbschema: ${themaName} (umschalten)`}
+        title={`Farbschema: ${themaName} (umschalten)`}
+      >
+        <span aria-hidden="true">{theme === 'auto' ? '◐' : theme === 'dark' ? '☾' : '☀'}</span>
+      </button>
+    </>
+  );
+
   return (
     <>
       <a className="lt-sprung" href="#inhalt">
         Zum Inhalt
       </a>
       <div className="lt-app" data-schiene={String(schiene)}>
-        <Seitenleiste arten={arten} baukasten={stand} schiene={schiene} onSchiene={setSchiene} fuss={fuss} dialogOffen={llmSettingsOpen} />
+        <Seitenleiste arten={arten} baukasten={stand} schiene={schiene} onSchiene={setSchiene} fuss={fuss} schienenFuss={schienenFuss} dialogOffen={llmSettingsOpen} />
         <div className="lt-inhalt">
           {refreshNotice && (
             <div

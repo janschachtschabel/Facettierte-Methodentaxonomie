@@ -56,6 +56,36 @@ function Marke() {
   );
 }
 
+/** Einfache Strich-Symbole für die Schiene; der Name steht in aria-label und title des Links. */
+function Symbol({ art }: { art: 'planen' | 'katalog' | 'verstehen' }) {
+  return (
+    <svg className="lt-symbol-bild" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      {art === 'planen' && (
+        <>
+          <rect x="3" y="4" width="18" height="4" rx="1" />
+          <rect x="3" y="10" width="11" height="4" rx="1" />
+          <rect x="3" y="16" width="15" height="4" rx="1" />
+        </>
+      )}
+      {art === 'katalog' && (
+        <>
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="1" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="1" />
+          <rect x="13.5" y="13.5" width="7" height="7" rx="1" />
+        </>
+      )}
+      {art === 'verstehen' && (
+        <>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M9.6 9.6a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.7" />
+          <circle cx="12" cy="16.9" r=".4" fill="currentColor" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 const FOKUSSIERBAR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 function BaukastenSchritte({ stand, onGewaehlt }: { stand: BaukastenStand; onGewaehlt(): void }) {
@@ -130,10 +160,12 @@ export function Seitenleiste(p: {
   onSchiene: (s: boolean) => void;
   /** Status, KI-Einstellungen und Farbschema. */
   fuss?: React.ReactNode;
+  /** KI-Einstellungen und Farbschema als Symbolknöpfe für die Schiene. */
+  schienenFuss?: React.ReactNode;
   /** Ein Dialog (etwa die KI-Einstellungen) ist offen: die Schublade gibt ihm den Fokus und schließt. */
   dialogOffen?: boolean;
 }): React.JSX.Element {
-  const { arten, baukasten, schiene, onSchiene, fuss, dialogOffen } = p;
+  const { arten, baukasten, schiene, onSchiene, fuss, schienenFuss, dialogOffen } = p;
   const ort = useLocation();
   const imBaukasten = istBaukastenPfad(ort.pathname);
   const [schublade, setSchublade] = useState(false);
@@ -229,6 +261,30 @@ export function Seitenleiste(p: {
           )}
         </div>
 
+        {/* Schiene: je Gruppe ein Symbol-Link. Die volle Navigation darunter blendet das CSS in der Schiene aus; in der
+            Schublade (unter 1100 px) ist es umgekehrt. */}
+        {schiene && (
+          <nav className="lt-schiene-nav" aria-label="Bereiche">
+            <ul>
+              <li>
+                <Link to="/" className="lt-symbol" aria-label="Planen: Szenario-Baukasten" title="Szenario-Baukasten" aria-current={imBaukasten ? 'page' : undefined}>
+                  <Symbol art="planen" />
+                </Link>
+              </li>
+              <li>
+                <NavLink to="/katalog" className="lt-symbol" aria-label="Katalog: Übersicht aller Arten" title="Katalog">
+                  <Symbol art="katalog" />
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/systematik" className="lt-symbol" aria-label="Verstehen: Systematik" title="Systematik">
+                  <Symbol art="verstehen" />
+                </NavLink>
+              </li>
+            </ul>
+          </nav>
+        )}
+
         <nav className="lt-nav" aria-label="Hauptnavigation">
           <div className="lt-gruppe lt-planen">
             <h2 className="lt-titel">Planen</h2>
@@ -273,6 +329,7 @@ export function Seitenleiste(p: {
         </nav>
 
         {fuss && <div className="lt-fuss">{fuss}</div>}
+        {schiene && schienenFuss && <div className="lt-schiene-fuss">{schienenFuss}</div>}
       </aside>
     </>
   );
