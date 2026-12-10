@@ -111,8 +111,16 @@ export interface Fmt4Data {
   facetten: Facette[];
   szenarioFacetten: Facette[];
   anfragevertrag: Anfragefeld[];
+  /** Vorgesehene Szenariofacetten (`szenario_vorgesehen`): noch nicht im Anfragevertrag, als `kontext` im Planungsauftrag nennbar. */
+  szenarioVorgesehen?: Array<{ id: string; label: string }>;
   methoden: Profil[];
   vokabulare: Record<string, Vokabular>;
   /** Vokabular-ID je Facetten-ID (Methoden- und Szenariofacetten mit Vokabular). */
   vokabularVon: Record<string, string>;
+}
+
+/** Alle IDs des Facettenregisters: Methoden- und Szenariofacetten, Facetten des Anfragevertrags und vorgesehene Szenariofacetten. */
+export function facettenIds(d: Pick<Fmt4Data, 'facetten' | 'szenarioFacetten' | 'anfragevertrag' | 'szenarioVorgesehen'>): string[] {
+  return [...new Set([...d.facetten, ...d.szenarioFacetten].map((f) => f.id)
+    .concat(d.anfragevertrag.map((f) => f.facette), (d.szenarioVorgesehen ?? []).map((f) => f.id)))].sort();
 }

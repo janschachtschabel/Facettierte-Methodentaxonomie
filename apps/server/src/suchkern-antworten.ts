@@ -234,7 +234,8 @@ export function suchkernVertrag(f3: SuchkernStore) {
           ...(c.max !== undefined ? { max: c.max } : {}),
           ...(c.einheit !== undefined ? { einheit: c.einheit } : {}),
           ...(c.muster !== undefined ? { muster: c.muster } : {}),
-          ...(c.hinweis ? { hinweis: c.hinweis } : {})
+          ...(c.hinweis ? { hinweis: c.hinweis } : {}),
+          facetten: c.facetten ?? []
         }
       ])
     ),

@@ -27,7 +27,10 @@
    "typ": "aufzaehlung",
    "werte": "vokabular:actions",
    "rolle": "lernhandlung",
-   "merkmal": "F03+F04+F05",
+   "facetten": [
+    "objective.action",
+    "performance.action"
+   ],
    "schluessel": "actions",
    "akteur": "learners"
   },
@@ -35,7 +38,10 @@
    "typ": "aufzaehlung",
    "werte": "vokabular:actions",
    "rolle": "lernhandlung",
-   "merkmal": "F03+F04+F05",
+   "facetten": [
+    "objective.action",
+    "performance.action"
+   ],
    "schluessel": "actions",
    "akteur": "learners",
    "hinweis": "zweite verlangte Lernhandlung in derselben Phase; erzeugt keine Phase"
@@ -44,7 +50,11 @@
    "typ": "aufzaehlung",
    "werte": "vokabular:actions",
    "rolle": "lernhandlung",
-   "merkmal": "F03+F04+F05+F38",
+   "facetten": [
+    "objective.action",
+    "performance.action",
+    "scenario.sessions"
+   ],
    "schluessel": "actions",
    "akteur": "learners",
    "geltung": "phase:zuhause",
@@ -57,7 +67,10 @@
    "min": 1,
    "max": 1000,
    "einheit": "Minuten",
-   "merkmal": "F37+F38",
+   "facetten": [
+    "scenario.duration_minutes",
+    "scenario.sessions"
+   ],
    "schluessel": "available_time_seconds",
    "geltung": "phase:zuhause",
    "benoetigt": [
@@ -70,7 +83,9 @@
     "vormachen"
    ],
    "rolle": "lehrkrafthandlung",
-   "merkmal": "F03+F05",
+   "facetten": [
+    "teacher.action"
+   ],
    "schluessel": "actions",
    "akteur": "instructor"
   },
@@ -78,7 +93,9 @@
    "typ": "ganzzahl",
    "min": 1,
    "max": 100000,
-   "merkmal": "F14",
+   "facetten": [
+    "scenario.group_size"
+   ],
    "schluessel": "participants"
   },
   "zeit": {
@@ -86,14 +103,18 @@
    "min": 1,
    "max": 100000,
    "einheit": "Minuten",
-   "merkmal": "F37",
+   "facetten": [
+    "scenario.duration_minutes"
+   ],
    "schluessel": "available_time_seconds"
   },
   "termine": {
    "typ": "ganzzahl",
    "min": 1,
    "max": 1000,
-   "merkmal": "F39",
+   "facetten": [
+    "scenario.sessions"
+   ],
    "schluessel": null,
    "hinweis": "nur für den Größenhinweis"
   },
@@ -101,7 +122,9 @@
    "typ": "ganzzahl",
    "min": 0,
    "max": 1000,
-   "merkmal": "F14+F16",
+   "facetten": [
+    "scenario.staff"
+   ],
    "schluessel": "supervisors"
   },
   "geraete": {
@@ -111,7 +134,10 @@
    "werte": [
     "je_person"
    ],
-   "merkmal": "F41",
+   "facetten": [
+    "scenario.technology",
+    "requirements.technology"
+   ],
    "schluessel": "devices",
    "hinweis": "je_person = Teilnehmerzahl; ohne Teilnehmerzahl unbekannt"
   },
@@ -120,7 +146,9 @@
    "werte": [
     "pflicht"
    ],
-   "merkmal": "F40",
+   "facetten": [
+    "requirements.learner_devices"
+   ],
    "schluessel": "material_types",
    "hinweis": "Anforderung an die Variante; erzeugt keine Lernhandlung"
   },
@@ -132,7 +160,10 @@
     "fachausstattung"
    ],
    "min_elemente": 1,
-   "merkmal": "F41",
+   "facetten": [
+    "scenario.room_features",
+    "requirements.space"
+   ],
    "schluessel": "resource_capabilities",
    "fmt_begriffe": {
     "schreibplatz": "cap.work_surface",
@@ -142,7 +173,10 @@
   },
   "netz": {
    "typ": "wahrheitswert",
-   "merkmal": "F40",
+   "facetten": [
+    "scenario.internet",
+    "requirements.internet"
+   ],
    "schluessel": "network"
   },
   "netz_zuhause": {
@@ -152,7 +186,10 @@
     "nein",
     "teilweise"
    ],
-   "merkmal": "F40",
+   "facetten": [
+    "scenario.internet",
+    "requirements.internet"
+   ],
    "schluessel": "network",
    "geltung": "phase:zuhause",
    "hinweis": "teilweise = unbekannt für die Gruppe"
@@ -162,7 +199,9 @@
    "werte": [
     "exchange"
    ],
-   "merkmal": "F19",
+   "facetten": [
+    "activity.grouping"
+   ],
    "schluessel": "grouping"
   },
   "wahl": {
@@ -171,7 +210,9 @@
     "reihenfolge",
     "thema"
    ],
-   "merkmal": "F17",
+   "facetten": [
+    "decision.authority"
+   ],
    "schluessel": "choice_options"
   },
   "ausschluss": {
@@ -179,24 +220,34 @@
    "werte": [
     "gruppenarbeit"
    ],
-   "merkmal": "F18",
+   "facetten": [
+    "activity.grouping"
+   ],
    "schluessel": "grouping"
   },
   "faehigkeit_lesen": {
    "typ": "wahrheitswert",
-   "merkmal": "F15",
+   "facetten": [
+    "scenario.literacy_limits",
+    "requirements.literacy"
+   ],
    "schluessel": "supports_reading"
   },
   "faehigkeit_schreiben": {
    "typ": "wahrheitswert",
-   "merkmal": "F15",
+   "facetten": [
+    "scenario.literacy_limits",
+    "requirements.literacy"
+   ],
    "schluessel": "supports_writing"
   },
   "teilgruppe_bewegung": {
    "typ": "ganzzahl",
    "min": 1,
    "max": 100000,
-   "merkmal": "F13+F15",
+   "facetten": [
+    "subgroup.needs"
+   ],
    "schluessel": "supports_movement",
    "geltung": "teilgruppe:bewegung",
    "hinweis": "nicht größer als anzahl, wenn anzahl genannt ist; ohne anzahl bleibt die Gesamtzahl offen (Rückfrage)"
@@ -205,7 +256,9 @@
    "typ": "ganzzahl",
    "min": 1,
    "max": 100000,
-   "merkmal": "F13+F15",
+   "facetten": [
+    "subgroup.needs"
+   ],
    "schluessel": "supports_hearing",
    "geltung": "teilgruppe:hoeren",
    "hinweis": "nicht größer als anzahl, wenn anzahl genannt ist; ohne anzahl bleibt die Gesamtzahl offen (Rückfrage)"
@@ -215,7 +268,10 @@
    "werte": [
     "unabhaengig"
    ],
-   "merkmal": "F27",
+   "facetten": [
+    "scenario.delivery",
+    "delivery.time"
+   ],
    "schluessel": "allowed_contexts"
   },
   "teilnahme_ort": {
@@ -223,12 +279,18 @@
    "werte": [
     "verteilt"
    ],
-   "merkmal": "F26",
+   "facetten": [
+    "scenario.delivery",
+    "delivery.place"
+   ],
    "schluessel": "allowed_contexts"
   },
   "ki": {
    "typ": "wahrheitswert",
-   "merkmal": "F44",
+   "facetten": [
+    "scenario.ai",
+    "requirements.ai"
+   ],
    "schluessel": "ai_use"
   },
   "risiko": {
@@ -237,7 +299,9 @@
     "gefahrstoff",
     "offene_flamme"
    ],
-   "merkmal": "F44",
+   "facetten": [
+    "risk.exclusion"
+   ],
    "schluessel": "safety_cleared"
   },
   "nachweis": {
@@ -245,7 +309,10 @@
    "werte": [
     "evidence.response"
    ],
-   "merkmal": "F30",
+   "facetten": [
+    "assessment.form",
+    "evidence.method"
+   ],
    "schluessel": "evidence_channels"
   },
   "nachweis_zweck": {
@@ -253,7 +320,9 @@
    "werte": [
     "diagnose"
    ],
-   "merkmal": "F28",
+   "facetten": [
+    "evidence.purpose"
+   ],
    "schluessel": "methods",
    "kraft": "weich"
   },
@@ -263,7 +332,9 @@
     "einzeln",
     "gruppe"
    ],
-   "merkmal": "F29",
+   "facetten": [
+    "evidence.purpose"
+   ],
    "schluessel": "ext:nachweis_bezug",
    "kraft": "kontext"
   },
@@ -272,7 +343,9 @@
    "werte": [
     "simuliert"
    ],
-   "merkmal": "F49",
+   "facetten": [
+    "task.reference_practice"
+   ],
    "schluessel": "methods",
    "kraft": "hart",
    "hinweis": "Teil der Aufgabe"
@@ -282,7 +355,9 @@
    "werte": [
     "expertengruppen"
    ],
-   "merkmal": "F20",
+   "facetten": [
+    "cooperation.condition"
+   ],
    "schluessel": "methods",
    "kraft": "hart"
   },
@@ -298,7 +373,9 @@
     "reflexion",
     "diagnose"
    ],
-   "merkmal": "F47 (Suchlabel, nicht F08)",
+   "facetten": [
+    "method.function"
+   ],
    "schluessel": "methods",
    "kraft": "weich"
   },
@@ -309,7 +386,9 @@
     "ikonisch",
     "symbolisch"
    ],
-   "merkmal": "F24",
+   "facetten": [
+    "representation.form"
+   ],
    "schluessel": "methods",
    "kraft": "weich"
   },
@@ -319,7 +398,9 @@
     "keins",
     "solide"
    ],
-   "merkmal": "F53",
+   "facetten": [
+    "scenario.prior_knowledge"
+   ],
    "schluessel": "prior_knowledge",
    "fmt_begriffe": {
     "keins": "prior.none",
@@ -347,7 +428,10 @@
     "erwachsene",
     "elementar"
    ],
-   "merkmal": "F51",
+   "facetten": [
+    "scenario.sector",
+    "education.sector"
+   ],
    "schluessel": "education_context"
   },
   "angebotsgroesse": {
@@ -356,7 +440,9 @@
     "block",
     "reihe"
    ],
-   "merkmal": "F35",
+   "facetten": [
+    "method.granularity"
+   ],
    "schluessel": "granularity",
    "kraft": "hart",
    "hinweis": "genannt bindet; erschlossen ist Hinweis"
@@ -364,14 +450,19 @@
   "fach": {
    "typ": "kennung",
    "muster": "^[a-z][a-z0-9_-]{1,40}$",
-   "merkmal": "F52",
+   "facetten": [
+    "scenario.subject_area",
+    "subject.area"
+   ],
    "schluessel": "ext:fach",
    "kraft": "kontext"
   },
   "sprache_unterricht": {
    "typ": "kennung",
    "muster": "^[a-z]{2,3}(-[A-Z]{2})?$",
-   "merkmal": "F54",
+   "facetten": [
+    "scenario.language_level"
+   ],
    "schluessel": "ext:sprache_unterricht",
    "kraft": "kontext"
   },
@@ -385,7 +476,9 @@
     "C1",
     "C2"
    ],
-   "merkmal": "F54",
+   "facetten": [
+    "scenario.language_level"
+   ],
    "schluessel": "ext:sprachniveau",
    "kraft": "kontext"
   },
@@ -395,7 +488,7 @@
     "offen",
     "intern"
    ],
-   "merkmal": "F55",
+   "facetten": [],
    "schluessel": "ext:lizenz",
    "kraft": "hart"
   },
@@ -405,21 +498,23 @@
     "keine",
     "anonymisiert"
    ],
-   "merkmal": "F55",
+   "facetten": [],
    "schluessel": "ext:offenlegung",
    "kraft": "hart"
   },
   "rechtsraum": {
    "typ": "kennung",
    "muster": "^[A-Z]{2}$",
-   "merkmal": "F44",
+   "facetten": [],
    "schluessel": "ext:rechtsraum",
    "kraft": "kontext"
   },
   "ziel_haltung": {
    "typ": "kennung",
    "muster": "^[a-z][a-z0-9_-]{1,40}$",
-   "merkmal": "F01",
+   "facetten": [
+    "scenario.text"
+   ],
    "schluessel": "ext:ziel_haltung",
    "kraft": "kontext"
   }

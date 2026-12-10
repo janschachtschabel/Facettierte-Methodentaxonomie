@@ -312,6 +312,16 @@ describe('REST: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     expect(r.statusCode).toBe(422);
   });
 
+  it('POST /api/checks/order: kontext mit Facetten-ID aus dem Register (auch vorgesehene Szenariofacetten), unbekannte ID 422', async () => {
+    const d = fix('szenarien.json') as { bausteine: unknown[] };
+    const auftrag = (wert: unknown) => ({ text: 'Test mit Note', angaben: [{ feld: 'kontext', wert, stand: 'genannt', beleg: 'Note' }] });
+    const ok = await post('/api/checks/order', { auftrag: auftrag({ facette: 'assessment.mandate', wert: 'benotet' }), bausteine: d.bausteine });
+    expect(ok.statusCode).toBe(200);
+    expect(ok.json().angaben.nicht_geprueft).toContain('assessment.mandate: benotet');
+    const nein = await post('/api/checks/order', { auftrag: auftrag({ facette: 'scenario.gibtsnicht', wert: 1 }), bausteine: d.bausteine });
+    expect(nein.statusCode).toBe(422);
+  });
+
   it('GET /api/search/examples: die sieben Beispielanfragen mit Referenzantwort aus data/fmt4/suche/beispiele', async () => {
     const r = await app.inject({ method: 'GET', url: '/api/search/examples' });
     expect(r.statusCode).toBe(200);

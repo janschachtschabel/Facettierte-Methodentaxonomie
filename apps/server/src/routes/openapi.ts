@@ -367,7 +367,7 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
       },
       '/api/checks/differentiation': {
         post: {
-          summary: 'Binnendifferenzierung prüfen (E50/F50)',
+          summary: 'Anpassungen für Teilgruppen prüfen (Binnendifferenzierung)',
           requestBody: {
             required: true,
             content: json({
@@ -411,7 +411,9 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
         post: {
           summary: 'Planungsauftrag prüfen (Auftrag 3.2, Regeln K17–K19)',
           description:
-            'auftrag nach planungsauftrag_3.2.schema.json, bausteine wie bei /api/checks/plan. Antwort nach auftrag_antwort_3.2.schema.json.',
+            'auftrag nach planungsauftrag_3.2.schema.json, bausteine wie bei /api/checks/plan. Antwort nach auftrag_antwort_3.2.schema.json. ' +
+            'Eine Angabe kontext nennt { facette, wert } mit einer ID aus dem Facettenregister (GET /api/facets, auch vorgesehene Szenariofacetten); ' +
+            'die frühere Form { merkmal: F01–F55, wert } gilt weiter.',
           requestBody: {
             required: true,
             content: json({
