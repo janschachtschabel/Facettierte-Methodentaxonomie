@@ -450,3 +450,25 @@ Prüfung: `scripts/web/bildschirmfotos.mjs` startet den gebauten Server auf Port
 1280 und 390 px auf (`evaluation/oberflaeche/2026-12-10/`). Es prüft dabei: der Plan in Schritt 2 ist auf 1280 px
 mindestens 1100 px breit, Schrittleiste und Weiter-Leiste sind nach dem Scrollen sichtbar, und auf 390 px gibt es keinen
 waagerechten Bildlauf. Der Wächter `apps/web/test/ohne-versionen.test.ts` bleibt grün.
+
+## 20. Oberfläche Etappe 2 (2026-12-10)
+
+Die Oberfläche bekommt Belege, Regeln, einen Prüfstand je Eintrag und eine neue Systematik. Daten, Engine, REST-API und
+MCP bleiben unverändert; die vier Vertrauensstufen aus dem Prüfbericht stehen nicht in den Daten und sind nur ein
+Vorschlag. Die Messung auf den 300 Szenarien (`evaluation/fmt4/app-etappe2.json`) ist in allen Kennzahlen und
+Rohwerten gleich wie `app-seitenleiste.json`.
+
+| Bereich | Jetzt |
+|---|---|
+| Quellen & Belege | `/katalog/belege` direkt nach den Methoden. Ansichten Evidenzaussagen (Grad A/B/C, Bezug, Befund, Quelle) und Quellen (Typ, Lizenz, Link); Suche und Filter nach Grad, Bezug und Quelltyp; unbekannte Filterwerte zeigen alles; unsichere Adressen erscheinen ohne Link. Die Grade sind die heutige Einstufung |
+| Regeln | `/katalog/regeln` am Ende der Katalog-Gruppe: Planungsregeln und Ablaufprüfungen mit Wirkung, Grundlage, W-Feldern und Quelle, gemeinsame Suche |
+| Prüfstand je Eintrag | Karte „Prüfstand dieses Eintrags“ auf der Methodenseite: Redaktionsstatus (`kuratiert` = „redaktionell kuratiert“, `entwurf` = „Ersterfassung“, `unreviewed` = „ungeprüft“), Aussagen mit Prüfstand und Herkunft (Abruf `GET /api/profiles/:kennung?herkunft=1`, bei Fehlschlag „gerade nicht verfügbar“), Evidenz, Quellen, Verwendung |
+| Systematik | vier Schaubilder mit Titel, Bildunterschrift und Textalternative: Gesamtbild, neun W-Felder (Links nach `/katalog/facetten?wfeld=`), Anatomie einer Aussage, Evidenzgrade (Links nach `/katalog/belege?grad=`); die Vertiefungen bleiben darunter |
+| Kachel | eine Komponente für alle Listen (Link, Knopf oder ohne Ziel, sichtbarer Fokus); Filter bei Ablaufmustern (Stand) und Ansätzen (Art) |
+| Baukasten-Entwurf | enthält die Entscheidungen aus Schritt 3 (`subgroupMethods`); beim Laden aus Entwurf, Datei oder gespeichertem Szenario werden gefährliche Schlüssel und Nicht-Text-Werte verworfen, unbekannte Methoden fallen still weg |
+| Bedienung | KI-Knopf der Schiene zeigt den Status; der Dialog der KI-Einstellungen schließt mit Esc und gibt den Fokus zurück (ohne fokussierten Öffner an den KI-Knopf, unter 1100 px an „Menü“); die Matrix behält selbst geöffnete Gruppen; ersetzende Navigation springt nicht nach oben |
+
+Prüfung: `scripts/web/bildschirmfotos.mjs` nimmt zusätzlich `katalog-belege`, `katalog-regeln`, `systematik` und
+`methode` auf 1440, 1280 und 390 px auf. Es prüft: kein waagerechter Bildlauf auf 390 px auf den neuen Seiten, auf
+1440 px Kachelliste und Schaubild 1 mindestens 1000 px breit und mindestens drei Kacheln nebeneinander bei den Belegen,
+und die Prüfstand-Karte nennt die Zahl der Aussagen.

@@ -183,6 +183,7 @@ bleiben geteilte Katalog-Links gültig.
 - Neue Arten „Quellen & Belege“ (als zweite oder dritte Art, wegen des Stellenwerts der Evidenz) und „Regeln“.
 - Prüfstand je Eintrag (Stand, geprüft, Herkunft, Verwendung).
 - Neue Systematik mit Schaubildern.
+- Nachtrag: Umgesetzt am 2026-12-10; Entscheidungen in Abschnitt 13.
 
 ## 10 Barrierefreiheit und Technik
 

@@ -724,6 +724,18 @@
   margin-top: 28px;
   padding: 16px;
 }
+.methode-pruefstand dl {
+  margin: 0 0 12px;
+}
+.methode-pruefstand dt {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.methode-pruefstand dd {
+  margin: 0;
+}
 .methode-pruefstand > p:last-child {
   margin-bottom: 0;
 }

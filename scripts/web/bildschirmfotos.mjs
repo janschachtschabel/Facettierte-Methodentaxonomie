@@ -1,5 +1,5 @@
 /**
- * Bildschirmfotos der Oberfläche mit Seitenleiste und vier Prüfungen (Plan auf 1280 px, Leisten sichtbar, kein
+ * Bildschirmfotos der Oberfläche mit Seitenleiste und Prüfungen (Plan auf 1280 px, Leisten sichtbar, kein
  * waagerechter Bildlauf auf 390 px, Kachel-Klick bei den Ablaufmustern ohne Sprung nach oben).
  *
  * Aufruf (nach `npm run build`):
@@ -68,6 +68,50 @@ try {
     await seite.waitForLoadState('networkidle');
     await foto('katalog-methoden');
 
+    // Etappe 2: Quellen & Belege, Regeln, Systematik, Methodenseite mit Prüfstand
+    await seite.goto(`${BASIS}/katalog/belege`);
+    await seite.locator('ul.kacheln--liste li').first().waitFor();
+    await seite.waitForLoadState('networkidle');
+    await foto('katalog-belege');
+    if (breite === 1440) {
+      const liste = await seite.locator('ul.kacheln--liste').first().boundingBox();
+      pruefung('Kachelliste auf /katalog/belege (1440 px) mindestens 1000 px breit', !!liste && liste.width >= 1000, liste ? `${liste.width} px` : 'nicht gefunden');
+      const ys = [];
+      for (let i = 0; i < 3; i++) ys.push((await seite.locator('ul.kacheln--liste li').nth(i).boundingBox())?.y);
+      pruefung('Auf /katalog/belege (1440 px) stehen mindestens drei Kacheln nebeneinander', ys.every((y) => y !== undefined && y === ys[0]), JSON.stringify(ys));
+    }
+
+    await seite.goto(`${BASIS}/katalog/regeln`);
+    await seite.locator('ul.kacheln--liste li').first().waitFor();
+    await seite.waitForLoadState('networkidle');
+    await foto('katalog-regeln');
+    if (breite === 1440) {
+      const liste = await seite.locator('ul.kacheln--liste').first().boundingBox();
+      pruefung('Kachelliste auf /katalog/regeln (1440 px) mindestens 1000 px breit', !!liste && liste.width >= 1000, liste ? `${liste.width} px` : 'nicht gefunden');
+    }
+
+    await seite.goto(`${BASIS}/systematik`);
+    await seite.locator('figure.suchkern-grafik').first().waitFor();
+    await seite.waitForLoadState('networkidle');
+    // Foto: Schaubild 1 liegt im Bild (oben am Rand des Fensters), nicht nur die Einleitung.
+    await seite.locator('figure.suchkern-grafik').first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await warte(300);
+    await foto('systematik');
+    if (breite === 1440) {
+      const bild = await seite.locator('figure.suchkern-grafik').first().boundingBox();
+      pruefung('Schaubild 1 der Systematik (1440 px) mindestens 1000 px breit', !!bild && bild.width >= 1000, bild ? `${bild.width} px` : 'nicht gefunden');
+    }
+
+    await seite.goto(`${BASIS}/methoden/gruppenpuzzle`);
+    const karte = seite.locator('section.methode-pruefstand');
+    await karte.waitFor();
+    await seite.waitForLoadState('networkidle');
+    await karte.scrollIntoViewIfNeeded();
+    await warte(300);
+    await foto('methode');
+    const aussagen = (await karte.innerText()).match(/Aussagen:?\s*(\d+)/);
+    pruefung(`Karte „Prüfstand dieses Eintrags“ zeigt Aussagen mit Zahl (${breite} px)`, !!aussagen, aussagen ? aussagen[0] : 'keine Zahl');
+
     // Baukasten Schritt 2: Szenario eintippen und den Ablauf vorschlagen lassen
     await seite.goto(`${BASIS}/`);
     await seite.getByLabel('Unterrichtsvorhaben beschreiben').fill(SZENARIO);
@@ -97,7 +141,7 @@ try {
       pruefung('Weiter-Leiste nach dem Scrollen sichtbar (390 px)', sichtbar(weiter), JSON.stringify(weiter));
       const schritt2 = await seite.evaluate(() => document.documentElement.scrollWidth);
       pruefung('Kein waagerechter Bildlauf auf 390 px (Baukasten Schritt 2)', schritt2 <= 390, `scrollWidth ${schritt2}`);
-      for (const adresse of ['/', '/katalog', '/katalog/methoden']) {
+      for (const adresse of ['/', '/katalog', '/katalog/methoden', '/katalog/belege', '/katalog/regeln', '/systematik', '/methoden/gruppenpuzzle']) {
         await seite.goto(`${BASIS}${adresse}`);
         await seite.waitForLoadState('networkidle');
         const breiteGesamt = await seite.evaluate(() => document.documentElement.scrollWidth);
