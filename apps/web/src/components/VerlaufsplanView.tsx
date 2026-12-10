@@ -147,7 +147,7 @@ export function VerlaufsplanView({
             setEditingRowKey(null);
           }}
         >
-          {editMode ? '✓ Bearbeitung beenden' : editLabel || '✏ Hinweise bearbeiten'}
+          {editMode ? '✓ Bearbeitung beenden' : editLabel || 'Hinweise bearbeiten'}
         </button>
       </div>
 
@@ -159,7 +159,7 @@ export function VerlaufsplanView({
               <th style={{ width: '21%' }}>Phase &amp; FMT-Methode</th>
               <th style={{ width: 78 }}>Zeit</th>
               <th style={{ width: '20%', background: 'color-mix(in srgb, var(--dA-soft) 55%, var(--surface))' }}>
-                👩‍🏫 {spalteLehrende}
+                {spalteLehrende}
                 {lehrkraefteInfo ? (
                   <span className="muted" style={{ display: 'block', fontWeight: 500, fontSize: 12 }}>
                     {lehrkraefteInfo}
@@ -180,16 +180,16 @@ export function VerlaufsplanView({
                     }}
                   >
                     {g.focus === 'basis' || g.focus === 'sprachsensibel'
-                      ? '⭐ '
+                      ? ''
                       : g.focus === 'vertiefung'
-                        ? '🚀 '
-                        : '👥 '}
+                        ? ''
+                        : ''}
                     {g.label}
                     {g.count ? <span className="muted" style={{ fontWeight: 500 }}> ({g.count} Pers.)</span> : null}
                   </th>
                 ))
               ) : (
-                <th>👥 {spalteLernende}</th>
+                <th>{spalteLernende}</th>
               )}
             </tr>
           </thead>
@@ -267,7 +267,7 @@ export function VerlaufsplanView({
                         title="In Schritt 3: WLO-OER für diese Phase suchen oder zuordnen"
                         onClick={() => onOpenResourcesForStep('oer', r.key)}
                       >
-                        🌐 {r.oerResources.length > 0 ? `${r.oerResources.length} OER` : 'OER'}
+                        {r.oerResources.length > 0 ? `${r.oerResources.length} OER` : 'OER'}
                       </button>
                       <button
                         type="button"
@@ -276,7 +276,7 @@ export function VerlaufsplanView({
                         title="In Schritt 3: Materialauftrag per KI erstellen"
                         onClick={() => onOpenResourcesForStep('material', r.key)}
                       >
-                        📝 {r.generatedMaterials.length > 0 ? `${r.generatedMaterials.length} Mat.` : 'Material'}
+                        {r.generatedMaterials.length > 0 ? `${r.generatedMaterials.length} Mat.` : 'Material'}
                       </button>
                       {!editMode && (
                         <button
@@ -286,7 +286,7 @@ export function VerlaufsplanView({
                           title="Diese Phase direkt anpassen oder parallele Teilgruppen-Methode wählen"
                           onClick={() => setEditingRowKey((k) => (k === r.key ? null : r.key))}
                         >
-                          {editingRowKey === r.key ? '✓ Fertig' : '✏'}
+                          {editingRowKey === r.key ? '✓ Fertig' : ''}
                         </button>
                       )}
                     </div>
@@ -339,7 +339,7 @@ export function VerlaufsplanView({
                                 fontSize: 12
                               }}
                             >
-                              🔀 <strong>Eigene Methode für diese Gruppe:</strong>{' '}
+                              <strong>Eigene Methode für diese Gruppe:</strong>{' '}
                               <Link to={`/methoden/${altMethod.methodId}`}>{altMethod.methodName}</Link>
                             </div>
                           )}
@@ -385,7 +385,7 @@ export function VerlaufsplanView({
                                     <optgroup label={`✓ Gleicher Zweck${kandidaten ? ', Bedarf gedeckt' : ''} (${OHNE_GLEICHWERTIGKEITSPRUEFUNG})`}>
                                       {otherCompat.map((b) => (
                                         <option key={b.kennung} value={b.kennung}>
-                                          🔀 {b.name} ({b.reichweite.toUpperCase()}, {b.dauerMin}–{b.dauerMax}m)
+                                          {b.name} ({b.reichweite.toUpperCase()}, {b.dauerMin}–{b.dauerMax}m)
                                         </option>
                                       ))}
                                     </optgroup>

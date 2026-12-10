@@ -16,6 +16,7 @@ import { FELD, SPRUNGZIEL, STUFEN_3, UNSICHER_MOEGLICH, VORWISSEN_3, ZWECK_3, st
 import { eintragTexte, klassenSchluessel, methodeVon, type SucheZustand } from './baukastenSuche.js';
 import { InfoKnopf } from '../InfoKnopf.js';
 import '../../styles/suchkern-baukasten.css';
+import { Lock } from 'lucide-react';
 
 type Ui = suchkern.UiTexte;
 
@@ -39,7 +40,7 @@ export function SuchkernDatenschutz() {
   if (typeof text !== 'string') return null;
   return (
     <p className="suchkern-bk-datenschutz" data-suchkern-bereich="datenschutz">
-      <span aria-hidden="true">🔒 </span>
+      <Lock className="ikon" size={16} strokeWidth={1.5} />
       {text}
     </p>
   );

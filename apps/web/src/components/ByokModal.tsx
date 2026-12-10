@@ -265,7 +265,7 @@ export function ByokModal({ open, onClose, value, onSave, meta }: Props) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', gap: 8 }}>
             <button type="button" className="btn btn-sm" onClick={handleTest} disabled={testing}>
-              {testing ? 'Teste…' : '🔌 Verbindung testen'}
+              {testing ? 'Teste…' : 'Verbindung testen'}
             </button>
             {value.enabled && (
               <button

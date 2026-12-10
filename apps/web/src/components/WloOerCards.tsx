@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useCatalog } from '../data/CatalogContext.js';
 import { getOerWwwUrl, type OerResource, type ScenarioPhaseRow } from '../planner/scenarioModel.js';
+import { Search } from 'lucide-react';
 
 const WLO_ORIGIN = 'https://redaktion.openeduhub.net';
 /** Preview images come through our own server, so the browser does not contact WLO (see the privacy page). */
@@ -278,16 +279,15 @@ export function WloOerCards({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
         <div>
           <strong style={{ fontFamily: 'var(--display)', fontSize: 16 }}>
-            🌐 Offene Bildungsmaterialien (OER) in WirLernenOnline suchen &amp; Phasen zuordnen
+            Freies Material aus WirLernenOnline
           </strong>
           <p className="muted" style={{ fontSize: 13.5, margin: '2px 0 0' }}>
-            Live-Suche auf der <strong>WLO-Produktionsinstanz</strong> mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs.
-            Treffer mit dem Thema im Titel und in der Materialart, die die Methode der Ziel-Phase braucht, stehen vorn.
-            Jede zugeordnete Ressource wird mit ihrer <strong>wwwurl</strong> als Anlage in den Plan und alle Exporte übernommen.
+            Sucht offene Bildungsmaterialien zum Thema, passend zu Fach, Bildungsstufe und der Materialart, die die Methode der Phase braucht.
+            Was du zuordnest, kommt mit Link als Anlage in den Plan und in alle Exporte.
           </p>
         </div>
-        <span className="status-badge" style={{ borderColor: 'var(--dA)', color: 'var(--dA)' }}>
-          WLO Prod · {instanz.replace(/^https?:\/\//, '')}
+        <span className="muted" style={{ fontSize: 12, fontFamily: 'var(--display)' }} title={instanz}>
+          Quelle: WirLernenOnline
         </span>
       </div>
 
@@ -340,7 +340,8 @@ export function WloOerCards({
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
         <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void runSearch()}>
-          🔍 {busy ? 'Suche in WLO Prod…' : 'In WirLernenOnline suchen'}
+          <Search className="ikon" size={16} strokeWidth={1.5} />
+          {busy ? 'Suche läuft…' : 'In WirLernenOnline suchen'}
         </button>
         <button
           type="button"
@@ -349,7 +350,7 @@ export function WloOerCards({
           title="Sucht WLO-OER-Inhalte zum Thema und schlägt je Phase eine Ressource vor (danach frei anpassbar)"
           onClick={() => void runAutoSuggestAllPhases()}
         >
-          ✨ {busyAutoAll ? 'Ordne Phasen zu…' : 'OER automatisch für alle Phasen vorschlagen'}
+          {busyAutoAll ? 'Ordne Phasen zu…' : 'OER automatisch für alle Phasen vorschlagen'}
         </button>
         <button type="button" className="btn btn-sm btn-ghost" onClick={() => setShowCustomForm((s) => !s)}>
           + Eigenen OER-Link ergänzen
@@ -456,7 +457,7 @@ export function WloOerCards({
                         color: 'var(--dA)'
                       }}
                     >
-                      🌐 {item.resourceType || 'OER-Ressource (WLO)'}
+                      {item.resourceType || 'OER-Ressource (WLO)'}
                     </div>
                   )}
                   <div style={{ padding: 10 }}>
@@ -480,7 +481,7 @@ export function WloOerCards({
                       }}
                       title={`wwwurl: ${href}`}
                     >
-                      🔗 {href}
+                      {href}
                     </div>
                     {item.description && (
                       <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 0', lineHeight: 1.4 }}>

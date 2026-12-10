@@ -1490,3 +1490,36 @@ code {
 .diff-gruppen-einstellungen .diff-anzahl {
   width: 4.2em;
 }
+
+/* Symbole: eine Linie (lucide), 16 px, Farbe der Schrift; nie eigene Farben */
+.ikon {
+  flex: none;
+  vertical-align: -3px;
+}
+:not(.btn) > .ikon:first-child {
+  margin-right: 4px;
+}
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.status-punkt {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-3, var(--ink-2));
+}
+.status-punkt[data-stand='live'] {
+  background: var(--dC);
+}
+.suchkern-bk-datenschutz {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.meta-row > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

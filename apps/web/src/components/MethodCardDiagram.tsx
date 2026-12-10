@@ -32,10 +32,10 @@ function shortStepLabel(step: string): string {
 }
 
 function socialIcon(interaktion: string[]): string {
-  if (interaktion.some((x) => x.startsWith('kleingruppe'))) return '⬡ Gruppe';
-  if (interaktion.includes('partner')) return '👥 Partner';
-  if (interaktion.some((x) => x.startsWith('plenum'))) return '◎ Plenum';
-  return '👤 Einzel';
+  if (interaktion.some((x) => x.startsWith('kleingruppe'))) return 'Gruppe';
+  if (interaktion.includes('partner')) return 'Partner';
+  if (interaktion.some((x) => x.startsWith('plenum'))) return 'Plenum';
+  return 'Einzel';
 }
 
 /**

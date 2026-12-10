@@ -7,6 +7,13 @@ import { MerklistenLeiste } from './MerklistenLeiste.js';
 import { ByokModal } from './ByokModal.js';
 import { Seitenleiste, useLeistenZustand } from './Seitenleiste.js';
 import { kiStatus } from '../lib/kiStatus.js';
+import { KeyRound, Moon, Plug, Settings, Sun, SunMoon } from 'lucide-react';
+
+/** Symbol des Farbschemas (Auto, Dunkel, Hell), eine Linie, Farbe der Schrift. */
+function ThemaIkon({ theme, groesse = 16 }: { theme: string; groesse?: number }) {
+  const I = theme === 'auto' ? SunMoon : theme === 'dark' ? Moon : Sun;
+  return <I className="ikon" size={groesse} strokeWidth={1.5} />;
+}
 
 /** Rahmen jeder Seite: Seitenleiste plus Inhalt. Der Baukasten meldet seinen Stand über den Context an die Leiste. */
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -70,7 +77,8 @@ function Rahmen({ children }: { children: React.ReactNode }) {
           className="status-badge"
           title={`Katalog v${bundle.version} · Hash ${bundle.versionHash.slice(0, 8)} · ${fromCache ? 'aus Browser-Cache (abgeglichen)' : 'frisch geladen'}`}
         >
-          {fromCache ? '⚡ Cache' : '✓ Live'}
+          <span className="status-punkt" data-stand={fromCache ? 'cache' : 'live'} aria-hidden="true" />
+          {fromCache ? 'Cache' : 'Live'}
         </span>
       )}
       <button
@@ -87,13 +95,14 @@ function Rahmen({ children }: { children: React.ReactNode }) {
         }
       >
         {ki.art === 'eigene'
-          ? `🔑 KI: ${ki.modell ? ki.modell.slice(0, 16) : byok.provider}`
+          ? <><KeyRound className="ikon" size={16} strokeWidth={1.5} />KI: {ki.modell ? ki.modell.slice(0, 16) : byok.provider}</>
           : ki.art === 'server'
-            ? `✨ KI: ${ki.modell ? ki.modell.slice(0, 14) : 'Server'}`
-            : '⚙ KI-Einstellungen'}
+            ? <><Plug className="ikon" size={16} strokeWidth={1.5} />KI: {ki.modell ? ki.modell.slice(0, 14) : 'Server'}</>
+            : <><Settings className="ikon" size={16} strokeWidth={1.5} />KI-Einstellungen</>}
       </button>
       <button type="button" className="btn btn-sm" onClick={cycleTheme} title="Farbschema umschalten">
-        {theme === 'auto' ? '◐ Auto' : theme === 'dark' ? '☾ Dunkel' : '☀ Hell'}
+        <ThemaIkon theme={theme} />
+        {theme === 'auto' ? 'Auto' : theme === 'dark' ? 'Dunkel' : 'Hell'}
       </button>
     </>
   );
@@ -103,7 +112,7 @@ function Rahmen({ children }: { children: React.ReactNode }) {
   const schienenFuss = (
     <>
       <button type="button" className="lt-symbol" onClick={() => setLlmSettingsOpen(true)} aria-label={kiName} title={kiName} data-ki={ki.art} data-ki-knopf="schiene">
-        <span aria-hidden="true">⚙</span>
+        <Settings size={18} strokeWidth={1.5} />
         {ki.art !== 'aus' && <span className="lt-ki-punkt" aria-hidden="true" />}
       </button>
       <button
@@ -113,7 +122,7 @@ function Rahmen({ children }: { children: React.ReactNode }) {
         aria-label={`Farbschema: ${themaName} (umschalten)`}
         title={`Farbschema: ${themaName} (umschalten)`}
       >
-        <span aria-hidden="true">{theme === 'auto' ? '◐' : theme === 'dark' ? '☾' : '☀'}</span>
+        <ThemaIkon theme={theme} groesse={18} />
       </button>
     </>
   );
