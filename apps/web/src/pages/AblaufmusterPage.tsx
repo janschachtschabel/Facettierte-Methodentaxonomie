@@ -250,6 +250,12 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
   const ansatzName = useMemo(() => new Map((daten?.ansaetze ?? []).map((a) => [a.id, a.name])), [daten]);
   const [suche, setSuche] = useState('');
   const [filter, setFilter] = useState('');
+  // Die Route wechselt zwischen Muster und Ansätzen mit derselben Komponente: Der Filter gilt nur für seinen Teil.
+  const [filterTeil, setFilterTeil] = useState(teil);
+  if (filterTeil !== teil) {
+    setFilterTeil(teil);
+    setFilter('');
+  }
   const filterId = useId();
 
   if (fehler)
@@ -346,7 +352,7 @@ function MusterTeil({
       titel: 'Im Entwurf',
       liste: 'Ablaufmuster im Entwurf',
       text: 'Beschrieben, aber noch nicht im Baukasten: Sie werden erst nach einer Erprobung aufgenommen.',
-      muster: daten.muster.filter((m) => !m.imBaukasten && passtMuster(suche, m) && passtStand(filter, m) && passtStand(filter, m))
+      muster: daten.muster.filter((m) => !m.imBaukasten && passtMuster(suche, m) && passtStand(filter, m))
     }
   ].filter((g) => g.muster.length > 0 || (!suche.trim() && !filter));
   return (

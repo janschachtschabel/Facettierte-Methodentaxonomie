@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Children, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 export interface KachelProps {
@@ -65,11 +65,10 @@ export function Kachel({ titel, zahl, satz, kennzeichen, pruef, fuss, children, 
 
 /** Liste von Kacheln; jedes Kind steht in einem Listenelement. */
 export function KachelListe({ label, klein, children }: { label: string; klein?: boolean; children: ReactNode }) {
-  const kinder = Array.isArray(children) ? children : [children];
   return (
     <ul className={`kacheln kacheln--liste${klein ? ' kacheln--klein' : ''}`} aria-label={label}>
-      {kinder.map((k, i) => (
-        <li key={(k as { key?: string } | null)?.key ?? i}>{k}</li>
+      {Children.toArray(children).map((k, i) => (
+        <li key={(k as { key?: string }).key ?? i}>{k}</li>
       ))}
     </ul>
   );

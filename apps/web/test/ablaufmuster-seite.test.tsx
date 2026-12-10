@@ -193,6 +193,16 @@ describe('Katalog-Arten Ablaufmuster und Ansätze', () => {
     expect(t).not.toMatch(/\b(geeignet|empfohlen|passend)\b/i);
   });
 
+  it('Wechsel von Muster zu Ansätzen setzt den Filter zurück', async () => {
+    zeige();
+    await screen.findByRole('list', { name: 'Ablaufmuster im Baukasten' });
+    fireEvent.change(screen.getByLabelText('Stand'), { target: { value: 'entwurf' } });
+    fireEvent.click(screen.getByRole('link', { name: 'Ansätze' }));
+    await screen.findAllByRole('list', { name: /^Ansätze: / });
+    expect((screen.getByLabelText('Art') as HTMLSelectElement).value).toBe('');
+    expect(screen.getAllByRole('button').length).toBe(ANSICHT.ansaetze.length);
+  });
+
   it('Ladefehler wird genannt', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 500, json: async () => ({}) }) as Response));
     render(<MemoryRouter initialEntries={['/katalog/ablaufmuster']}>{seiten}</MemoryRouter>);
