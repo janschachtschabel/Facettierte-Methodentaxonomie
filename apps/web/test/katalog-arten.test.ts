@@ -64,6 +64,31 @@ describe('katalogArten', () => {
     expect(kennzahlen(b)).toBe(`${b.anzahl} Evidenzaussagen · ${b.zusatz}`);
   });
 
+  it('Quellen & Belege: Anteilsbalken A/B/C summiert sich zu den Evidenzaussagen mit Grad', () => {
+    const z = belegZahlen(BUNDLE);
+    const balken = art('belege').balken!;
+    expect(balken.teile.map((t) => t.label)).toEqual(['A', 'B', 'C']);
+    expect(balken.teile.map((t) => t.anzahl)).toEqual([z.jeGrad.A, z.jeGrad.B, z.jeGrad.C]);
+  });
+
+  it('Facetten: Anteilsbalken teilt alle Facetten nach Belegung an den Methoden', () => {
+    const balken = art('facetten').balken!;
+    expect(balken.teile.map((t) => t.label)).toEqual(['an allen Methoden', 'an einem Teil', 'noch ohne Aussage']);
+    expect(balken.teile.reduce((s, t) => s + t.anzahl, 0)).toBe(PROFILE.facetten.length);
+    // Facetten mit Pflichtangabe an jeder Methode, etwa die Lernfunktion, stehen bei „an allen Methoden“
+    const i = PROFILE.facetten.findIndex((f) => f.id === 'method.function');
+    const kennungen = new Set(methoden.map((b) => b.kennung));
+    const nurMethoden = PROFILE.methoden.filter((m) => kennungen.has(m.kennung));
+    const belegt = nurMethoden.filter((m) => m.a.some((x) => x[0] === i && !(x[2] && 'v' in x[2]))).length;
+    expect(belegt).toBe(methoden.length);
+    // Hilfen zählen nicht mit: unabhängig nachgezählt (Stand 2026-12-10 laut docs/datenpflege/facetten-abdeckung.md: 15)
+    const anAllen = PROFILE.facetten.filter((_, fi) =>
+      nurMethoden.every((m) => m.a.some((x) => x[0] === fi && !(x[2] && 'v' in x[2])))
+    ).length;
+    expect(balken.teile[0].anzahl).toBe(anAllen);
+    expect(anAllen).toBeGreaterThan(0);
+  });
+
   it('Regeln: Planungsregeln und Ablaufprüfungen', () => {
     const r = art('regeln');
     expect(r.anzahl).toBe(BUNDLE.regeln.length + BUNDLE.rules.length);

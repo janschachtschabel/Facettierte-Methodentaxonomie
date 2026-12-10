@@ -157,3 +157,58 @@ button.kachel[aria-expanded='true'] {
 .page-section > h1:first-child {
   margin-bottom: 24px;
 }
+
+/* Anteilsbalken auf Kacheln (Belege nach Grad, Facetten nach Belegung) */
+.anteil {
+  display: grid;
+  gap: 8px;
+}
+.anteil-balken {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.anteil-teil {
+  min-width: 4px;
+}
+.anteil-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font: 400 12px var(--display);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.anteil-legende > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.anteil-punkt {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+/* Evidenzgrade wie die Grad-Plaketten */
+.anteil-grad-A {
+  background: var(--dC);
+}
+.anteil-grad-B {
+  background: var(--dB);
+}
+.anteil-grad-C {
+  background: var(--dD);
+}
+/* Belegung: Tinte, gedämpft, leer */
+.anteil-voll {
+  background: var(--ink-2);
+}
+.anteil-teilweise {
+  background: var(--rule);
+}
+.anteil-leer {
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}

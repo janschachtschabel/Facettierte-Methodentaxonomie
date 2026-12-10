@@ -30,6 +30,26 @@ export interface KatalogArt {
   geprueft?: { anzahl: number; von: number; text: string };
   zusatz?: string;
   beispiele: string[];
+  /** Anteilsbalken auf der Kachel: Teile mit Zahl; `klasse` wählt die Farbe. */
+  balken?: { titel: string; teile: Array<{ label: string; anzahl: number; klasse: string }> };
+}
+
+/**
+ * Wie viele Facetten an allen, an einem Teil und an keiner Methode eine aktive Aussage tragen (Vorschläge zählen nicht).
+ * Hilfen (`ohne`) zählen nicht mit, sonst fiele jede Methodenfacette, die Hilfen nicht tragen, unter „an einem Teil“.
+ */
+export function facettenBelegung(profile: fmt4.ProfilBuendel, ohne: ReadonlySet<string> = new Set()): [number, number, number] {
+  const je = new Array<number>(profile.facetten.length).fill(0);
+  const methoden = profile.methoden.filter((m) => !ohne.has(m.kennung));
+  for (const m of methoden) {
+    const belegt = new Set<number>();
+    for (const x of m.a) if (!(x[2] && x[2].v)) belegt.add(x[0]);
+    for (const i of belegt) je[i] += 1;
+  }
+  const n = methoden.length;
+  const alle = je.filter((x) => x === n).length;
+  const keine = je.filter((x) => x === 0).length;
+  return [alle, je.length - alle - keine, keine];
 }
 
 export interface KatalogArtenQuelle {
@@ -76,7 +96,13 @@ export function katalogArten(q: KatalogArtenQuelle): KatalogArt[] {
     }),
     art('belege', 'Quellen & Belege', 'Evidenzaussagen und Quellen, auf die sich die Einträge stützen', bundle ? beleg.aussagen : null, [], {
       einheit: 'Evidenzaussagen',
-      zusatz: bundle ? gradZeile(beleg) : undefined
+      zusatz: bundle ? gradZeile(beleg) : undefined,
+      balken: bundle
+        ? {
+            titel: 'Evidenzaussagen nach Evidenzgrad',
+            teile: (['A', 'B', 'C'] as const).map((g) => ({ label: g, anzahl: beleg.jeGrad[g], klasse: `grad-${g}` }))
+          }
+        : undefined
     }),
     art('grossformen', 'Großformen', 'Formen über mehrere Termine, etwa Projekt oder Flipped Classroom', bundle && istGeruest ? grossformen.length : null, erste(grossformen.map((b) => b.name))),
     art('hilfen', 'Hilfen', 'Begleiten eine Methode, etwa für Lernende mit Förderbedarf', bundle ? hilfen.length : null, erste(hilfen.map((b) => b.name))),
@@ -91,7 +117,20 @@ export function katalogArten(q: KatalogArtenQuelle): KatalogArt[] {
       zusatz: bundle && lernvoraussetzungen !== undefined ? `${lernvoraussetzungen} Lernvoraussetzungen` : undefined
     }),
     art('facetten', 'Facetten', 'Die Facetten, mit denen jede Methode beschrieben ist', profile ? profile.facetten.length : null, erste((profile?.facetten ?? []).map((f) => f.label)), {
-      zusatz: profile ? `in ${profile.wFelder.length} W-Feldern` : undefined
+      zusatz: profile ? `in ${profile.wFelder.length} W-Feldern` : undefined,
+      balken: profile
+        ? (() => {
+            const [alle, teil, keine] = facettenBelegung(profile, new Set(hilfen.map((h) => h.kennung)));
+            return {
+              titel: 'Facetten nach Belegung an den Methoden',
+              teile: [
+                { label: 'an allen Methoden', anzahl: alle, klasse: 'voll' },
+                { label: 'an einem Teil', anzahl: teil, klasse: 'teilweise' },
+                { label: 'noch ohne Aussage', anzahl: keine, klasse: 'leer' }
+              ]
+            };
+          })()
+        : undefined
     }),
     art('regeln', 'Regeln', 'Regeln, nach denen der Baukasten Methoden zuordnet und Abläufe prüft', bundle ? planungsregeln.length + pruefungen.length : null, erste(planungsregeln.map((r) => r.name)), {
       einheit: 'Regeln',
