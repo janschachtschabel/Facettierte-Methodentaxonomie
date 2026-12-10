@@ -44,6 +44,12 @@ describe('Katalog-Übersicht', () => {
     expect(within(methoden).getByText(/^\d+$/)).toBeTruthy();
   });
 
+  it('Regeln-Kachel wiederholt den Titel nicht als Einheit', () => {
+    zeige();
+    expect(kachel('Regeln').textContent).toMatch(/Planungsregeln, \d+ Ablaufprüfungen/);
+    expect(kachel('Regeln').textContent).not.toContain('Regeln · ');
+  });
+
   it('zeigt „…“, solange die Daten laden', () => {
     zustand.geladen = false;
     zeige();

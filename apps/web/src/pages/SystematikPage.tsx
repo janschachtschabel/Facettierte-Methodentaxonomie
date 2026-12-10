@@ -149,7 +149,7 @@ function aussageDaten(pb: suchkernProfil, x: AussageBeispiel | undefined, arten:
     {
       feld: 'Herkunft',
       wert: quelle,
-      erklaerung: 'Woher der Wert stammt, etwa aus dem bisherigen Katalog, einer KI-Kuration oder einer fachlichen Freigabe.'
+      erklaerung: 'Woher der Wert stammt, etwa aus dem bisherigen Katalog, einer KI-Kuration oder einer Freigabe nach Durchsicht.'
     }
   ];
   return { methode: x.methode, facetteId: x.facetteId, facetteLabel: x.facetteLabel, wFeld: teile[4].wert, wert: x.wert, teile };

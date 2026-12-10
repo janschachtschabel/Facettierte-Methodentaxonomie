@@ -9,14 +9,14 @@ export const HERKUNFT_TEXT: Record<HerkunftArt, string> = {
   ki: 'KI-Kuration',
   vorschlag: 'Vorschlag aus der Durchsicht',
   setzung: 'Setzung',
-  freigabe: 'fachliche Freigabe',
+  freigabe: 'Freigabe nach Durchsicht',
   regel: 'aus einer Regel abgeleitet',
   sonst: 'ohne Angabe'
 };
 
 export const REVIEW_TEXT: Record<string, string> = {
   kuratiert: 'redaktionell kuratiert',
-  freigegeben: 'freigegeben',
+  freigegeben: 'Freigabe nach Durchsicht',
   entwurf: 'Ersterfassung',
   unreviewed: 'ungeprüft',
   aus_code_uebernommen: 'aus dem Programm übernommen'

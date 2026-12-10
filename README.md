@@ -39,7 +39,7 @@ kommen aus dem geladenen Bündel. Der Prüfstand zählt die kuratierten Methoden
 - **Entwurf des Baukastens:** liegt in `sessionStorage` (je Tab, bis der Tab schließt) unter
   `fmt_active_planner_draft_v1`, mit Material und KI-Ergebnissen. Ist er zu groß, fehlen nach der Rückkehr die
   KI-Ergebnisse, und ein Hinweis sagt das.
-- **Suche je Art:** Ablaufmuster, Ansätze, Teilgruppen und Facetten haben ein Feld „Suchen“ mit Trefferzahl „n von m“;
+- **Suche je Art:** Ablaufmuster, Ansätze, Teilgruppen, Facetten, Belege und Regeln haben ein Feld „Suchen“ mit Trefferzahl „n von m“;
   die Methoden behalten ihre Suche mit Filtern.
 - **Prüfstand je Eintrag:** Die Methodenseite hat eine Karte „Prüfstand dieses Eintrags“ (Redaktionsstatus, Aussagen mit
   Prüfstand und Herkunft, Evidenz, Quellen, Verwendung). Die Aussagen kommen aus `GET /api/profiles/:kennung?herkunft=1`;

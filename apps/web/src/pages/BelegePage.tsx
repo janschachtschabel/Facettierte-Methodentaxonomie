@@ -101,7 +101,7 @@ export function BelegePage() {
       <section className="belege-hinweis" aria-label="Hinweis zum Prüfstand">
         <p>
           Die Grade A, B und C sind die heutige Einstufung im Katalog. Ein Prüfbericht schlägt vier Vertrauensstufen vor; sie stehen noch nicht in den
-          Daten. Die Angaben sind ungeprüft und sagen nichts über die Wirkung im einzelnen Unterricht.
+          Daten. Die Angaben sind fachlich ungeprüft und sagen nichts über die Wirkung im einzelnen Unterricht.
         </p>
         <ul>
           {GRADE.map((g) => (
@@ -140,7 +140,7 @@ export function BelegePage() {
           {aussagen.map((a) => (
             <Kachel
               key={a.id}
-              ebene={3}
+              ebene={2}
               to={`/methoden/${a.kennung}`}
               titel={a.methode}
               kennzeichen={[`Grad ${a.grad}`, BEZUG_TEXT[a.bezug]]}
@@ -165,7 +165,7 @@ export function BelegePage() {
             const url = safeExternalUrl(q.url);
             const rest = q.methoden.length - MAX_METHODEN;
             return (
-              <Kachel key={q.id} ebene={3} titel={q.titel} kennzeichen={[QUELLTYP_TEXT[q.quelltyp], ...(q.lizenz ? [q.lizenz] : [])]}>
+              <Kachel key={q.id} ebene={2} titel={q.titel} kennzeichen={[QUELLTYP_TEXT[q.quelltyp], ...(q.lizenz ? [q.lizenz] : [])]}>
                 {url && (
                   <a href={url} target="_blank" rel="noopener noreferrer">
                     Quelle öffnen

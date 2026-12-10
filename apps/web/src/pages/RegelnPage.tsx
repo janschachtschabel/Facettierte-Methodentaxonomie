@@ -9,8 +9,6 @@ import { useKatalogArt } from '../data/useKatalogArten.js';
 import { regelText } from '../data/regelText.js';
 import '../styles/belege.css';
 
-export { regelText };
-
 /** Katalog-Art „Regeln“: Planungsregeln des Baukastens und Ablaufprüfungen; die Suche steht in der Adresse. */
 export function RegelnPage() {
   const art = useKatalogArt('regeln');
@@ -75,7 +73,7 @@ export function RegelnPage() {
                   {regelText(r.text)}
                 </span>
                 {r.quelle && (
-                  <span className="kachel-fuss">
+                  <span className="kachel-satz">
                     Quelle: <span data-daten>{r.quelle}</span>
                   </span>
                 )}

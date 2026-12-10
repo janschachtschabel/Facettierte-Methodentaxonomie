@@ -16,7 +16,7 @@ export function KatalogUebersicht() {
             titel={a.titel}
             zahl={a.anzahl}
             satz={a.satz}
-            pruef={a.geprueft?.text ?? ([a.einheit, a.zusatz].filter(Boolean).join(' · ') || undefined)}
+            pruef={a.geprueft?.text ?? ([a.einheit !== a.titel ? a.einheit : undefined, a.zusatz].filter(Boolean).join(' · ') || undefined)}
             fuss={a.beispiele.length ? `z. B. ${a.beispiele.join(', ')}` : undefined}
           />
         ))}

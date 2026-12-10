@@ -120,9 +120,16 @@ describe('Seite Quellen & Belege', () => {
     kopie.querySelectorAll('[data-daten]').forEach((n) => n.remove());
     const text = kopie.textContent ?? '';
     expect(text).toContain('heutige Einstufung');
+    expect(text).toContain('fachlich ungeprüft');
     expect(text).toContain('vier Vertrauensstufen');
     expect(text).toContain('noch nicht in den Daten');
     expect(text).not.toMatch(/geeignet|empfohlen/i);
+  });
+
+  it('Überschriften springen nicht: h1, dann h2 für die Kacheln', () => {
+    const { container } = zeige('/katalog/belege');
+    expect(container.querySelector('h3')).toBeNull();
+    expect(container.querySelectorAll('.kachel h2').length).toBe(z.aussagen);
   });
 
   it('Unbekannte Filterwerte zeigen alles in der Ansicht Aussagen', () => {

@@ -42,7 +42,7 @@ export function EintragPruefstandKarte({ baustein }: { baustein: Baustein }) {
       <h2 id={id}>Prüfstand dieses Eintrags</h2>
       <dl>
         <Zeile titel="Redaktionsstatus">
-          {p.status === "kuratiert" ? "Kuratiert" : "Ersterfassung"}
+          {p.status === "kuratiert" ? "Redaktionell kuratiert" : "Ersterfassung"}
         </Zeile>
         {a ? (
           <>
@@ -55,7 +55,7 @@ export function EintragPruefstandKarte({ baustein }: { baustein: Baustein }) {
           </>
         ) : (
           <Zeile titel="Aussagen">
-            {laedt && !fehler ? "…" : "Aussagen: gerade nicht verfügbar"}
+            {laedt && !fehler ? "…" : "gerade nicht verfügbar"}
           </Zeile>
         )}
         <Zeile titel="Evidenz">

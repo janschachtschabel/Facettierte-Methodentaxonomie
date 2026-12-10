@@ -166,7 +166,7 @@ bleiben geteilte Katalog-Links gültig.
   3. Anatomie einer Aussage (Stand, Rolle, Quelle).
   4. Vertrauensstufen der Evidenz.
 
-  Jedes Schaubild führt in die passende Katalog-Art. Die Facettenliste wandert nach `/katalog/merkmale`.
+  Jedes Schaubild führt in die passende Katalog-Art. Die Facettenliste wandert nach `/katalog/merkmale` (heute `/katalog/facetten`).
 
 ## 9 Etappen
 
@@ -258,13 +258,13 @@ kein „geeignet“ in Prüfbereichen („nicht für“).
 
 **C · Prüfstand je Eintrag** (Methodenseite)
 - Eine Karte „Prüfstand dieses Eintrags“ direkt über „Angaben zur Kuration“: Redaktionsstatus, Aussagen (aktiv,
-  Vorschlag; je Prüfstand), Herkunft der Aussagen, Evidenzaussagen mit bestem Grad, Quellen je Typ, Verwendung (Ablaufmuster
+  Vorschlag; je Prüfstand), Herkunft der Aussagen, Evidenzaussagen mit höchstem Grad, Quellen je Typ, Verwendung (Ablaufmuster
   und Ansätze, die den Eintrag nennen).
 - Datenweg (kleine Entscheidung): Prüfstand und Herkunft je Aussage fehlen im Profilbündel der Web-App. Die Methodenseite
   lädt dafür das vorhandene `GET /api/profiles/:kennung?herkunft=1` (rund 20 KB, je Kennung einmal). Kein neues Feld im
   Bündel, keine Änderung am Server.
 - Die Herkunft wird in Klassen ohne Versionsnamen zusammengefasst: aus dem bisherigen Katalog übernommen, Typisierung,
-  KI-Kuration, Vorschlag, Setzung, fachliche Freigabe, aus einer Regel abgeleitet.
+  KI-Kuration, Vorschlag, Setzung, Freigabe nach Durchsicht, aus einer Regel abgeleitet.
 - Wortlaut (kleine Entscheidung): `kuratiert` heißt „redaktionell kuratiert“, `entwurf` „Ersterfassung“, `unreviewed`
   „ungeprüft“. Die Karte sagt, dass keine dieser Stufen eine unabhängige fachliche Prüfung ist. So widerspricht sie der
   Systematik („alle Aussagen ungeprüft“) nicht.

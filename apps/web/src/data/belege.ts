@@ -100,15 +100,18 @@ export function belegZahlen(bundle: Quelle): BelegZahlen {
   const jeBezug = zaehler(BEZUEGE);
   const gradBezug = zaehler(GRADE, () => zaehler(BEZUEGE));
   for (const a of aussagen) {
+    if (!(a.grad in jeGrad)) continue;
     jeGrad[a.grad] += 1;
-    jeBezug[a.bezug] += 1;
-    gradBezug[a.grad][a.bezug] += 1;
+    if (a.bezug in jeBezug) {
+      jeBezug[a.bezug] += 1;
+      gradBezug[a.grad][a.bezug] += 1;
+    }
   }
   const jeQuelltyp = zaehler(QUELLTYPEN);
   let nennungen = 0;
   for (const b of bundle?.bausteine ?? []) {
     for (const q of b.quellen ?? []) {
-      jeQuelltyp[q.quelltyp] += 1;
+      if (q.quelltyp in jeQuelltyp) jeQuelltyp[q.quelltyp] += 1;
       nennungen += 1;
     }
   }

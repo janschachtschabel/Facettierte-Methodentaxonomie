@@ -26,6 +26,15 @@ describe('Belege aus dem Bündel', () => {
     expect(z.jeBezug.ohne).toBe(alle.filter((e) => !e.evidenzBezug).length);
   });
 
+  it('ein Grad außerhalb A, B, C wirft nicht und wird nicht gezählt', () => {
+    const b = JSON.parse(JSON.stringify(BUNDLE)) as CatalogBundle;
+    (b.bausteine[0]!.evidenz ??= []).push({ ...(alle[0] as object), grad: 'Z' } as never);
+    const zz = belegZahlen(b);
+    expect(summe(zz.jeGrad)).toBe(z.aussagen);
+    expect(zz.aussagen).toBe(z.aussagen + 1);
+    for (const g of GRADE) expect(Number.isNaN(zz.jeGrad[g])).toBe(false);
+  });
+
   it('gradZeile nennt die drei Grade', () => {
     expect(gradZeile(z)).toBe(`${z.jeGrad.A} A · ${z.jeGrad.B} B · ${z.jeGrad.C} C`);
   });

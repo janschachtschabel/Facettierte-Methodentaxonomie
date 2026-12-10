@@ -95,6 +95,11 @@ describe("Prüfstand je Eintrag: Rechnung", () => {
     expect(herkunftArt("etwas")).toBe("sonst");
   });
 
+  it("Freigabe liest sich nicht als fachliche Prüfung", () => {
+    expect(HERKUNFT_TEXT.freigabe).toBe("Freigabe nach Durchsicht");
+    expect(REVIEW_TEXT.freigegeben).toBe("Freigabe nach Durchsicht");
+  });
+
   it("in den Daten ist keine Quelle einer Aussage „sonst“", () => {
     for (const p of PROFILE)
       for (const a of p.aussagen)
@@ -224,6 +229,9 @@ describe("Prüfstand je Eintrag: Karte", () => {
       "Keine dieser Stufen ist eine unabhängige fachliche Prüfung.",
     );
     expect(region.textContent).not.toMatch(/fmt\d|FMT/);
+    expect(region.textContent).not.toMatch(/fachliche Freigabe|freigegeben/);
+    expect(region.textContent).toMatch(/redaktionell kuratiert|Ersterfassung/);
+    expect(region.textContent).not.toContain("Kuratiert");
     const ev = within(region).getByText(
       new RegExp(
         `${einzahl(b.evidenz.length, "Evidenzaussage", "Evidenzaussagen")}, höchster Grad B`,
@@ -263,7 +271,7 @@ describe("Prüfstand je Eintrag: Karte", () => {
     const k = verwendete[0];
     render(karte(k));
     expect(
-      await screen.findByText("Aussagen: gerade nicht verfügbar"),
+      (await screen.findAllByText("gerade nicht verfügbar"))[0],
     ).toBeTruthy();
     const region = screen.getByRole("region", {
       name: "Prüfstand dieses Eintrags",
@@ -285,7 +293,7 @@ describe("Prüfstand je Eintrag: Karte", () => {
     vi.stubGlobal("fetch", undefined);
     render(karte("gruppenpuzzle"));
     expect(
-      await screen.findByText("Aussagen: gerade nicht verfügbar"),
+      (await screen.findAllByText("gerade nicht verfügbar"))[0],
     ).toBeTruthy();
   });
 
@@ -378,7 +386,7 @@ describe("Prüfstand je Eintrag: Karte", () => {
     stub({ status: 404 });
     render(karte("gruppenpuzzle"));
     expect(
-      await screen.findByText("Aussagen: gerade nicht verfügbar"),
+      (await screen.findAllByText("gerade nicht verfügbar"))[0],
     ).toBeTruthy();
     expect(
       screen.getByRole("region", { name: "Prüfstand dieses Eintrags" })

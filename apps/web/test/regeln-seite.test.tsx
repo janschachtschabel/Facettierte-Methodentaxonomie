@@ -69,6 +69,18 @@ describe('Seite Regeln', () => {
     for (const id of r.wfelder) expect(k.textContent).toContain(BUNDLE.wfelder.find((w) => w.id === id)!.name);
   });
 
+  it('Planungsregel hat höchstens eine Fußzeile; die Quelle steht als Satz', () => {
+    zeige();
+    for (const k of kacheln(screen.getByRole('region', { name: /Planungsregeln/ }))) {
+      expect(k.querySelectorAll('.kachel-fuss').length).toBeLessThanOrEqual(1);
+    }
+    const mitQuelle = BUNDLE.regeln.findIndex((r) => r.quelle);
+    if (mitQuelle >= 0) {
+      const k = kacheln(screen.getByRole('region', { name: /Planungsregeln/ }))[mitQuelle]!;
+      expect(k.querySelector('.kachel-fuss')!.textContent).not.toContain('Quelle:');
+    }
+  });
+
   it('Ablaufprüfung nennt prueft, Schwere, Grundlage und Kennung', () => {
     zeige();
     const r = BUNDLE.rules[0]!;
