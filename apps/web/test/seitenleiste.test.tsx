@@ -6,7 +6,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { fmt4, type CatalogBundle } from '@fmt/core';
 import { ladeMusterRegister } from '@fmt/core/fmt4-laden';
 import { katalogArten } from '../src/data/katalogArten.js';
-import { Seitenleiste } from '../src/components/Seitenleiste.js';
+import { Seitenleiste, istBaukastenPfad } from '../src/components/Seitenleiste.js';
 import { Layout } from '../src/components/Layout.js';
 import { AblaufmusterPage } from '../src/pages/AblaufmusterPage.js';
 import { vergissMuster } from '../src/data/musterDaten.js';
@@ -255,6 +255,12 @@ describe('Layout mit Seitenleiste', () => {
     expect(screen.queryByRole('button', { name: /Leiste (auf|ein)klappen/ })).toBeNull();
   });
 
+  it('Baukasten ist nur „/“; die alte Adresse /planer leitet weiter und zählt nicht', () => {
+    expect(istBaukastenPfad('/')).toBe(true);
+    expect(istBaukastenPfad('/planer')).toBe(false);
+    expect(istBaukastenPfad('/katalog')).toBe(false);
+  });
+
   it('die Schiene bietet je Gruppe einen Link sowie KI-Einstellungen und Farbschema', () => {
     setzeBreite(1280);
     zeigeLayout('/');
@@ -289,7 +295,7 @@ describe('Layout mit Seitenleiste', () => {
     expect(leiste().getAttribute('data-schiene')).toBe('false');
     expect(window.localStorage.getItem('fmt_leiste')).toBe('offen');
     cleanup();
-    zeigeLayout('/planer');
+    zeigeLayout('/');
     expect(leiste().getAttribute('data-schiene')).toBe('false');
     fireEvent.click(screen.getByRole('button', { name: 'Leiste einklappen' }));
     expect(window.localStorage.getItem('fmt_leiste')).toBe('schiene');

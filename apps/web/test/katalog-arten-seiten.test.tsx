@@ -110,10 +110,24 @@ describe('Katalog-Arten als eigene Seiten', () => {
     expect(karte.classList.contains('kachel')).toBe(true);
     const beschreibung = karte.querySelector('.method-card-desc');
     expect(beschreibung).toBeTruthy();
-    // Dieselbe Auswahl wie in kacheln.css: Die Kachel-Regeln gelten nur für den Link der Übersicht.
-    expect(beschreibung!.matches('a.kachel p')).toBe(false);
-    expect(karte.matches('a.kachel')).toBe(false);
-    expect(readFileSync(path.join(__dirname, '../src/styles/kacheln.css'), 'utf8')).toContain('a.kachel p {');
+    // Dieselbe Auswahl wie in kacheln.css: Die Kachel-Regeln gelten nur für die Kacheln der Übersicht.
+    expect(beschreibung!.matches('.kacheln > .kachel p')).toBe(false);
+    expect(karte.matches('.kacheln > .kachel')).toBe(false);
+    expect(readFileSync(path.join(__dirname, '../src/styles/kacheln.css'), 'utf8')).toContain('.kacheln > .kachel p {');
+  });
+
+  it('Übersicht: Die Platzhalter-Kachel „Quellen & Belege“ bekommt dieselben Maße wie die Kacheln der Arten', () => {
+    const { container } = zeige('/katalog');
+    const kacheln = [...container.querySelectorAll('.kacheln > .kachel')];
+    const platzhalter = kacheln.find((k) => k.classList.contains('kachel-leer'))!;
+    expect(platzhalter.tagName).toBe('DIV');
+    expect(kacheln.filter((k) => k.tagName === 'A').length).toBe(7);
+    const css = readFileSync(path.join(__dirname, '../src/styles/kacheln.css'), 'utf8');
+    // Polster und Abstände hängen an .kacheln > .kachel, nicht nur am Link.
+    expect(css).toMatch(/\.kacheln > \.kachel \{\s*padding: 16px 16px 14px;/);
+    expect(css).not.toMatch(/(^|\n)a\.kachel( h2| p)? \{/);
+    expect(platzhalter.matches('.kacheln > .kachel')).toBe(true);
+    expect(platzhalter.querySelector('h2')!.matches('.kacheln > .kachel h2')).toBe(true);
   });
 
   it('Methodenkarten tragen den Rahmen der Kachel', () => {

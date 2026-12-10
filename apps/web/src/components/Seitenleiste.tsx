@@ -10,8 +10,8 @@ export const LEISTE_SCHLUESSEL = 'fmt_leiste';
 /** Breite, ab der die Leiste im Baukasten offen startet; darunter als Schiene. */
 const SCHIENE_UNTER = 1440;
 
-/** Liegt die Adresse im Baukasten? `/planer` ist die bisherige Adresse. */
-export const istBaukastenPfad = (pfad: string) => pfad === '/' || pfad === '/planer';
+/** Liegt die Adresse im Baukasten? Die bisherige Adresse `/planer` leitet auf `/` weiter. */
+export const istBaukastenPfad = (pfad: string) => pfad === '/';
 
 function liesGespeichert(): 'schiene' | 'offen' | null {
   try {

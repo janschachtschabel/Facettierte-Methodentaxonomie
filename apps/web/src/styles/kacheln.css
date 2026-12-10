@@ -26,16 +26,17 @@ a.kachel:focus-visible {
   font: 700 34px/1 var(--display);
   font-variant-numeric: tabular-nums;
 }
-/* Maße und Texte nur für den Link der Übersicht: Die Methodenkarte trägt nur den Rahmen und behält ihre eigenen Maße. */
-a.kachel {
+/* Maße und Texte nur für die Kacheln der Übersicht (Links und Platzhalter): Die Methodenkarte trägt nur den Rahmen und
+   behält ihre eigenen Maße. */
+.kacheln > .kachel {
   padding: 16px 16px 14px;
   gap: 8px;
 }
-a.kachel h2 {
+.kacheln > .kachel h2 {
   font: 600 18px var(--display);
   margin: 0;
 }
-a.kachel p {
+.kacheln > .kachel p {
   margin: 0;
   font-size: 14px;
   color: var(--ink-2);
