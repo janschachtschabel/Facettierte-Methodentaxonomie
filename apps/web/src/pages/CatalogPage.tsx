@@ -9,6 +9,7 @@ import { EvidenceBadge } from '../components/EvidenceBadge.js';
 import { AnsatzLeiste } from '../components/AnsatzLeiste.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { SUCHDATEN_FILTER_SCHLUESSEL, filterAusUrl, filterInUrl } from '../data/katalogFilter.js';
+import { useMerkliste } from '../data/merkliste.js';
 import { useSuchdaten } from '../data/SuchdatenContext.js';
 import { SuchkernBestand } from '../components/suchkern/SuchkernBestand.js';
 import { STAND3_LABEL, lernhandlungText, passtZuSuchkernFilter } from '../components/suchkern/suchkernAnsicht.js';
@@ -103,11 +104,10 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
     error,
     labelOf,
     valuesOf,
-    comparePair,
-    setComparePair,
     queueBlockForPlanner
   } = useCatalog();
   const navigate = useNavigate();
+  const merkliste = useMerkliste();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
@@ -334,11 +334,6 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
   const entferne = (i: number, weg: () => void) => {
     fokusNach.current = i;
     weg();
-  };
-
-  const pickForCompare = (kennung: string) => {
-    setComparePair([kennung, comparePair[0] === kennung ? comparePair[1] : comparePair[0]]);
-    navigate('/vergleich');
   };
 
   const addToPlanner = (kennung: string) => {
@@ -741,8 +736,13 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
                     <EvidenceBadge grade={grade} />
                   </div>
                   <div style={{ display: 'flex', gap: 6 }}>
-                    <button type="button" className="btn btn-sm" onClick={() => pickForCompare(b.kennung)}>
-                      Vergleich
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      aria-pressed={merkliste.kennungen.includes(b.kennung)}
+                      onClick={() => merkliste.umschalten(b.kennung)}
+                    >
+                      Merken
                     </button>
                     {!istHilfe(b) && (
                       <button type="button" className="btn btn-sm" onClick={() => addToPlanner(b.kennung)}>

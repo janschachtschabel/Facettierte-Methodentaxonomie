@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { useCatalog } from '../data/CatalogContext.js';
 import { useKatalogArten } from '../data/useKatalogArten.js';
 import { BaukastenStandProvider, useBaukastenStand } from '../planner/BaukastenStand.js';
+import { MerklistenLeiste } from './MerklistenLeiste.js';
 import { ByokModal } from './ByokModal.js';
 import { Seitenleiste, useLeistenZustand } from './Seitenleiste.js';
 import { isUserLlmConfigured } from '../lib/directLlm.js';
@@ -119,7 +120,10 @@ function Rahmen({ children }: { children: React.ReactNode }) {
                 <strong>Katalog konnte nicht geladen werden:</strong> {error}
               </div>
             ) : (
-              children
+              <>
+                {children}
+                <MerklistenLeiste />
+              </>
             )}
           </main>
 
