@@ -104,7 +104,7 @@ describe('Seite Quellen & Belege', () => {
     const { container, unmount } = zeige(`/katalog/belege?methode=${k}`);
     expect(kacheln(container).length).toBe(eigene);
     expect(screen.getByTestId('art-treffer').textContent).toBe(`${eigene} von ${z.aussagen}`);
-    fireEvent.click(screen.getByRole('button', { name: `Filter „${aussagen[0]!.methode}“ aufheben` }));
+    fireEvent.click(screen.getByRole('button', { name: 'Alle Methoden zeigen' }));
     expect(ort()).not.toContain('methode=');
     unmount();
     const mitQuelle = quellen.filter((q) => q.methoden.some((m) => m.kennung === k)).length;

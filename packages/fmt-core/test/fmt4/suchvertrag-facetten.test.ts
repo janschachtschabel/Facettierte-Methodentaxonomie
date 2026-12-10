@@ -26,4 +26,13 @@ describe('Suchvertrag: Facetten-IDs statt F-Codes', () => {
       }
     });
   }
+
+  it('jede vorgesehene Szenariofacette steht bei den Kategorien, die ihre Anmerkung nennt („Prüfung 4. 12.: …“)', () => {
+    const k = lies('suche/vertrag.json').kategorien as Record<string, { facetten?: string[] }>;
+    for (const f of reg.szenario_vorgesehen as Array<{ id: string; anmerkung?: string }>) {
+      const m = /Prüfung 4\. 12\.: ([^)]+?)\)?\.?$/.exec(f.anmerkung ?? '');
+      if (!m) continue;
+      for (const kat of m[1]!.split(',').map((x) => x.trim())) expect(k[kat]?.facetten ?? [], `${kat} → ${f.id}`).toContain(f.id);
+    }
+  });
 });

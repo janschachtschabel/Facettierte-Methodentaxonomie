@@ -52,8 +52,7 @@
    "rolle": "lernhandlung",
    "facetten": [
     "objective.action",
-    "performance.action",
-    "scenario.sessions"
+    "performance.action"
    ],
    "schluessel": "actions",
    "akteur": "learners",
@@ -68,8 +67,7 @@
    "max": 1000,
    "einheit": "Minuten",
    "facetten": [
-    "scenario.duration_minutes",
-    "scenario.sessions"
+    "scenario.duration_minutes"
    ],
    "schluessel": "available_time_seconds",
    "geltung": "phase:zuhause",
@@ -211,6 +209,7 @@
     "thema"
    ],
    "facetten": [
+    "learner.choice",
     "decision.authority"
    ],
    "schluessel": "choice_options"
@@ -221,7 +220,8 @@
     "gruppenarbeit"
    ],
    "facetten": [
-    "activity.grouping"
+    "activity.grouping",
+    "risk.exclusion"
    ],
    "schluessel": "grouping"
   },
@@ -356,7 +356,8 @@
     "expertengruppen"
    ],
    "facetten": [
-    "cooperation.condition"
+    "cooperation.condition",
+    "plan.intent"
    ],
    "schluessel": "methods",
    "kraft": "hart"
@@ -460,9 +461,7 @@
   "sprache_unterricht": {
    "typ": "kennung",
    "muster": "^[a-z]{2,3}(-[A-Z]{2})?$",
-   "facetten": [
-    "scenario.language_level"
-   ],
+   "facetten": [],
    "schluessel": "ext:sprache_unterricht",
    "kraft": "kontext"
   },
@@ -498,7 +497,9 @@
     "keine",
     "anonymisiert"
    ],
-   "facetten": [],
+   "facetten": [
+    "participation.exposure_limit"
+   ],
    "schluessel": "ext:offenlegung",
    "kraft": "hart"
   },
@@ -512,9 +513,7 @@
   "ziel_haltung": {
    "typ": "kennung",
    "muster": "^[a-z][a-z0-9_-]{1,40}$",
-   "facetten": [
-    "scenario.text"
-   ],
+   "facetten": [],
    "schluessel": "ext:ziel_haltung",
    "kraft": "kontext"
   }

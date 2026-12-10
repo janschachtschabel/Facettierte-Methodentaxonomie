@@ -330,7 +330,7 @@ export interface EingabeKategorie {
   einheit?: string;
   muster?: string;
   /** Facetten des Registers (data/fmt4/facetten.json), die die Kategorie füllt; früher F-Codes unter `merkmal`. */
-  facetten: string[];
+  facetten?: string[];
   schluessel: string;
   rolle?: string;
   akteur?: string;

@@ -266,6 +266,8 @@ describe('MCP FMT 3.0', () => {
       expect(ansatz).toMatchObject({ id: 'method.approach', label: expect.any(String), traeger: expect.any(String) });
       expect(facets.facetten.some((f: { w_felder?: unknown[] }) => Array.isArray(f.w_felder) && f.w_felder.length)).toBe(true);
       expect(facets.facetten.some((f: { definition?: string }) => f.definition)).toBe(true);
+      // Vorgesehene Szenariofacetten: im Suchvertrag genannt, als kontext im Planungsauftrag nennbar, also auch hier nachschlagbar.
+      expect(facets.szenarioVorgesehen).toContainEqual({ id: 'learner.choice', label: expect.any(String) });
     });
     it('describe_vocabulary mit Facetten-ID liefert ihr Vokabular', async () => {
       const v = (await rufe('describe_vocabulary', { feld: 'performance.action' })).json;

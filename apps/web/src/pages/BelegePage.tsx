@@ -123,7 +123,7 @@ export function BelegePage() {
       {methode && (
         <p className="belege-methodenfilter">
           Nur Methode „{methodenName}“.{' '}
-          <button type="button" onClick={() => setze({ methode: '' })} aria-label={`Filter „${methodenName}“ aufheben`}>
+          <button type="button" onClick={() => setze({ methode: '' })}>
             Alle Methoden zeigen
           </button>
         </p>
