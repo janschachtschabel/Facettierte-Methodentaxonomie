@@ -2692,7 +2692,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
             )}
             {matchResult && matchResult.modus === 'phase' && matchResult.vorschlaege.length > 0 && (
               <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--grid)' }}>
-                <div style={{ fontFamily: 'var(--display)', fontSize: 14, fontWeight: 700, marginBottom: 6 }}>
+                <div style={{ fontFamily: 'var(--display)', fontSize: 14, fontWeight: 600, marginBottom: 6 }}>
                   Methoden für diese Phase (Klick übernimmt sie in den Ablauf):
                 </div>
                 {annahmenListe.length > 0 && (
@@ -3480,7 +3480,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                       )}
                       {!adjustmentStale && extraProposals.length > 0 && (
                         <>
-                          <p style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14, margin: '12px 0 6px' }}>
+                          <p style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14, margin: '12px 0 6px' }}>
                             {extraProposals.length === 1
                               ? 'Vorschlag: 1 zusätzliche Phase für alle'
                               : `Vorschlag: ${extraProposals.length} zusätzliche Phasen für alle`}
@@ -3514,7 +3514,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                       )}
                       {addedPhasesNow.length > 0 && (
                         <>
-                          <p style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14, margin: '12px 0 6px' }}>
+                          <p style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14, margin: '12px 0 6px' }}>
                             {addedPhasesNow.length === 1 ? '1 Phase hinzugefügt:' : `${addedPhasesNow.length} Phasen hinzugefügt:`}
                           </p>
                           <ul className="planner-adjust-list">

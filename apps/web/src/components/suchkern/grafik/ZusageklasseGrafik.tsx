@@ -48,7 +48,7 @@ function KlassenZeichen({ id, x, y }: { id: string; x: number; y: number }) {
       break;
     case 'zu klären':
       inhalt = (
-        <text x={x} y={y + 5} fontSize={15} fontWeight={700} textAnchor="middle">
+        <text x={x} y={y + 5} fontSize={15} fontWeight={600} textAnchor="middle">
           ?
         </text>
       );

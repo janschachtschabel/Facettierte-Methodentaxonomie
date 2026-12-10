@@ -1151,10 +1151,10 @@ export function ScenarioStudioPanel({
                 const scRow = scenarioRows.find((r) => r.key === tr.key);
                 return (
                   <tr key={tr.key}>
-                    <td style={{ fontFamily: 'var(--display)', fontWeight: 700 }}>{tr.orderLabel}</td>
+                    <td style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>{tr.orderLabel}</td>
                     <td>
                       <div className="muted" style={{ fontSize: 12 }}>{tr.phaseLabel}</div>
-                      <Link to={`/methoden/${tr.methodId}`} style={{ fontFamily: 'var(--display)', fontWeight: 700 }}>
+                      <Link to={`/methoden/${tr.methodId}`} style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>
                         {tr.methodName}
                       </Link>
                       {scRow && Object.keys(scRow.subgroupMethods).length > 0 && (
@@ -1171,7 +1171,7 @@ export function ScenarioStudioPanel({
                         </div>
                       )}
                     </td>
-                    <td style={{ whiteSpace: 'nowrap', fontFamily: 'var(--display)', fontWeight: 700 }}>{tr.durationMin} min</td>
+                    <td style={{ whiteSpace: 'nowrap', fontFamily: 'var(--display)', fontWeight: 600 }}>{tr.durationMin} min</td>
                     <td style={{ background: 'color-mix(in srgb, var(--dC-soft) 16%, transparent)', fontSize: 12.5 }}>
                       {editingTable ? (
                         <textarea
@@ -1263,7 +1263,7 @@ export function ScenarioStudioPanel({
                                 fontSize: 11.5
                               }}
                             >
-                              <div style={{ fontWeight: 700, fontFamily: 'var(--display)' }}>{m.title}</div>
+                              <div style={{ fontWeight: 600, fontFamily: 'var(--display)' }}>{m.title}</div>
                               <div className="no-print" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
                                 <button
                                   type="button"
@@ -1301,7 +1301,7 @@ export function ScenarioStudioPanel({
                                   fontSize: 11.5
                                 }}
                               >
-                                <a href={href} target="_blank" rel="noreferrer" style={{ fontWeight: 700 }}>
+                                <a href={href} target="_blank" rel="noreferrer" style={{ fontWeight: 600 }}>
                                   {o.title} ↗
                                 </a>
                                 <div style={{ fontFamily: 'var(--mono)', fontSize: 10.5, wordBreak: 'break-all', color: 'var(--ink-2)' }}>
@@ -1485,7 +1485,7 @@ export function ScenarioStudioPanel({
             <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
               {usedBlocks.map((b) => (
                 <li key={b.kennung}>
-                  <Link to={`/methoden/${b.kennung}`} style={{ fontWeight: 700 }}>
+                  <Link to={`/methoden/${b.kennung}`} style={{ fontWeight: 600 }}>
                     {b.name}
                   </Link>
                   {b.quellen?.length ? (
@@ -1513,7 +1513,7 @@ export function ScenarioStudioPanel({
 
         {/* SECTION C: MASCHINENLESBARE REPRÄSENTATION */}
         <details className="no-print" style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
-          <summary style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 15, cursor: 'pointer', color: 'var(--dA)' }}>
+          <summary style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 15, cursor: 'pointer', color: 'var(--dA)' }}>
             {'{}'} Maschinenlesbare Repräsentation (IMS-LD NeutralLearningScenario &amp; FMT JSON-LD)
           </summary>
           <p className="muted" style={{ fontSize: 13, margin: '6px 0 8px' }}>

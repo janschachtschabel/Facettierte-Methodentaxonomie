@@ -158,7 +158,7 @@ export function DifferenzierungGrafik({ daten }: { daten: DifferenzierungDaten }
   const zw = (W - zg * (zs - 1)) / zs;
   const zL = daten.zielwirkung.map((z) => ({ z, textZ: umbrechen(z.text, zeichenJeZeile(zw - 2 * pad, 12.5)) }));
   el.push(
-    <text key="f50" x={0} y={H + 4} fontSize={15} fontWeight={700}>
+    <text key="f50" x={0} y={H + 4} fontSize={15} fontWeight={600}>
       Zielwirkung einer Anpassung
     </text>
   );
@@ -173,7 +173,7 @@ export function DifferenzierungGrafik({ daten }: { daten: DifferenzierungDaten }
     el.push(
       <g key={`z${i}`}>
         <rect x={x + 1} y={yy} width={zw - 2} height={zH[r]} rx={6} fill="var(--surface)" stroke="var(--rule)" />
-        <text x={x + pad} y={yy + pad + 14} fontSize={14.5} fontWeight={700}>
+        <text x={x + pad} y={yy + pad + 14} fontSize={14.5} fontWeight={600}>
           {l.z.titel}
         </text>
         <TextZeilen zeilen={l.textZ} x={x + pad} y={yy + pad + 18 + 4 + 11} schrift={12.5} zeilenhoehe={16} />

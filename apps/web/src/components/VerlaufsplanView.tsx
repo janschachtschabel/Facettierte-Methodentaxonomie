@@ -204,11 +204,11 @@ export function VerlaufsplanView({
                     background: r.isNestedSlot ? 'color-mix(in srgb, var(--dD-soft) 35%, var(--surface))' : undefined
                   }}
                 >
-                  <td style={{ fontFamily: 'var(--display)', fontWeight: 700, whiteSpace: 'nowrap' }}>{r.orderLabel}</td>
+                  <td style={{ fontFamily: 'var(--display)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.orderLabel}</td>
                   <td>
                     <div style={{ fontFamily: 'var(--display)', fontSize: 12, color: 'var(--ink-2)' }}>{r.phaseLabel}</div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginTop: 2 }}>
-                      <Link to={`/methoden/${r.methodId}`} style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14.5 }}>
+                      <Link to={`/methoden/${r.methodId}`} style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14.5 }}>
                         {r.methodName}
                       </Link>
                       {r.evidenceGrade && <EvidenceBadge grade={r.evidenceGrade as 'A' | 'B' | 'C'} />}

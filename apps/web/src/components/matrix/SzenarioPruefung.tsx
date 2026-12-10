@@ -695,7 +695,7 @@ export function SzenarioPruefung() {
         <div style={{ marginBottom: 18 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
             <span className="diff-section-num" aria-hidden="true">1</span>
-            <label htmlFor="diff-scenario-input" style={{ fontSize: 15.5, fontWeight: 700, fontFamily: 'var(--display)' }}>
+            <label htmlFor="diff-scenario-input" style={{ fontSize: 15.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
               Unterrichtsszenario
             </label>
           </div>
@@ -760,7 +760,7 @@ export function SzenarioPruefung() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
             <span className="diff-section-num" aria-hidden="true">2</span>
-            <label htmlFor="diff-groups-input" style={{ fontSize: 15.5, fontWeight: 700, fontFamily: 'var(--display)' }}>
+            <label htmlFor="diff-groups-input" style={{ fontSize: 15.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
               Lerngruppe &amp; Voraussetzungen
             </label>
             <span className="muted" style={{ fontSize: 13 }}>

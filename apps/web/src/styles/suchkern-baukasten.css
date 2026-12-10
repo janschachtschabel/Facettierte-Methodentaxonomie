@@ -24,7 +24,7 @@
 
 .suchkern-bk-schritt1 legend {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13.5px;
   padding: 0 6px;
 }
@@ -217,7 +217,7 @@ details[open] > summary.suchkern-bk-eintrag-kopf::before {
 }
 
 .suchkern-bk-name {
-  font-weight: 700;
+  font-weight: 600;
   min-width: 0;
   overflow-wrap: anywhere;
 }

@@ -649,10 +649,10 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
               <strong>Granularität:</strong> Interaktion (R1, 2–15 min) → Szenario (R2, 15–60 min) → Reihe / Ensemble (R3, Stunden–Wochen) → Modul / Kurs (R4)
             </span>
             <span>
-              <strong>Lenkungsfarbe:</strong> <span style={{ color: 'var(--dA)', fontWeight: 700 }}>■ explizit</span> ·{' '}
-              <span style={{ color: 'var(--dC)', fontWeight: 700 }}>■ geleitet</span> ·{' '}
-              <span style={{ color: 'var(--dB)', fontWeight: 700 }}>■ offen</span> ·{' '}
-              <span style={{ color: 'var(--dD)', fontWeight: 700 }}>■ offen → explizit</span>
+              <strong>Lenkungsfarbe:</strong> <span style={{ color: 'var(--dA)', fontWeight: 600 }}>■ explizit</span> ·{' '}
+              <span style={{ color: 'var(--dC)', fontWeight: 600 }}>■ geleitet</span> ·{' '}
+              <span style={{ color: 'var(--dB)', fontWeight: 600 }}>■ offen</span> ·{' '}
+              <span style={{ color: 'var(--dD)', fontWeight: 600 }}>■ offen → explizit</span>
             </span>
             <span>
               <strong>Balken rechts:</strong> Aktivitätsgrad (ICAP: passiv → aktiv → konstruktiv → interaktiv)
@@ -780,7 +780,7 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
               {hits.map((b) => (
                 <tr key={b.kennung}>
                   <td>
-                    <Link to={`/methoden/${b.kennung}`} style={{ fontWeight: 700 }} data-katalogtext>
+                    <Link to={`/methoden/${b.kennung}`} style={{ fontWeight: 600 }} data-katalogtext>
                       {b.name}
                     </Link>
                     <div className="muted" style={{ fontSize: 13 }}>

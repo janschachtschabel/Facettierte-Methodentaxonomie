@@ -133,10 +133,10 @@ export function EvidenzGrafik({ daten }: { daten: EvidenzGrafikDaten }) {
               <rect className="fokus" x={-3} y={z.y - 3} width={W + 6} height={z.h + 6} rx={11} fill="none" />
               <rect className="kasten" x={0.5} y={z.y + 0.5} width={W - 1} height={z.h - 1} rx={8} />
               {/* Grad und Satz */}
-              <text x={14} y={z.y + 12 + 22} fontSize={26} fontWeight={700}>
+              <text x={14} y={z.y + 12 + 22} fontSize={26} fontWeight={600}>
                 {z.g}
               </text>
-              <text x={44} y={z.y + 12 + 14} fontSize={14} fontWeight={700}>
+              <text x={44} y={z.y + 12 + 14} fontSize={14} fontWeight={600}>
                 Grad {z.g}
               </text>
               <TextZeilen zeilen={z.satzZ} x={44} y={z.y + 12 + 14 + SATZ_LH} schrift={SATZ} zeilenhoehe={SATZ_LH} className="t2" />
@@ -151,7 +151,7 @@ export function EvidenzGrafik({ daten }: { daten: EvidenzGrafikDaten }) {
                     <rect key={b} x={x0} y={by} width={w} height={BALKEN} fill={FARBE[b]} fillOpacity={DECKKRAFT[b]} stroke="var(--surface)" strokeWidth={1.5} />
                   ) : null;
                 })}
-                <text x={bx} y={by + BALKEN + 8 + 13} fontSize={ZAHL_SCHRIFT} fontWeight={700}>
+                <text x={bx} y={by + BALKEN + 8 + 13} fontSize={ZAHL_SCHRIFT} fontWeight={600}>
                   {z.kopf}
                 </text>
                 <TextZeilen zeilen={z.teileZ} x={bx} y={by + BALKEN + 8 + 13 + ZAHL_LH} schrift={ZAHL_SCHRIFT} zeilenhoehe={ZAHL_LH} className="t2" />

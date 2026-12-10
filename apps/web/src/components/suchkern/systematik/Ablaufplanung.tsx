@@ -292,7 +292,7 @@ export function Ablaufplanung() {
                 const ketten = bundle.ketten.filter((k) => (k.zielart || []).includes(z.id));
                 return (
                   <tr key={z.id}>
-                    <td style={{ fontFamily: 'var(--display)', fontWeight: 700 }}>{z.label}</td>
+                    <td style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>{z.label}</td>
                     <td style={{ fontSize: 13.5 }}>{(z.wissensart || []).map((x) => labelOf('aufgabenstruktur', x)).join(', ')}</td>
                     <td style={{ fontSize: 13.5 }}>{(z.nachweis || []).map((x) => labelOf('nachweisform', x)).join(', ') || 'offen'}</td>
                     <td style={{ fontSize: 13.5 }}>
@@ -346,7 +346,7 @@ export function Ablaufplanung() {
                 return (
                   <tr key={k.id}>
                     <td>
-                      <span style={{ fontFamily: 'var(--display)', fontWeight: 700 }}>{k.label}</span>
+                      <span style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>{k.label}</span>
                       {k.grundlage ? (
                         <div className="muted" style={{ fontSize: 13, marginTop: 4 }}>
                           Grundlage: {GRUNDLAGE_TEXT[k.grundlage] || k.grundlage}
@@ -404,7 +404,7 @@ export function Ablaufplanung() {
             <tbody>
               {zuordnungsStufen(bundle.regeln).map(([s, q, m, w, g]) => (
                 <tr key={s}>
-                  <td style={{ fontFamily: 'var(--display)', fontWeight: 700, whiteSpace: 'nowrap' }}>{s}</td>
+                  <td style={{ fontFamily: 'var(--display)', fontWeight: 600, whiteSpace: 'nowrap' }}>{s}</td>
                   <td>{q}</td>
                   <td>{m}</td>
                   <td><strong>{w}</strong></td>
@@ -460,7 +460,7 @@ export function Ablaufplanung() {
             <tbody>
               {FMT_RULES.map((r) => (
                 <tr key={r.id}>
-                  <td style={{ fontFamily: 'var(--display)', fontWeight: 700, whiteSpace: 'nowrap' }}>{r.id}</td>
+                  <td style={{ fontFamily: 'var(--display)', fontWeight: 600, whiteSpace: 'nowrap' }}>{r.id}</td>
                   <td>{r.prueft}</td>
                   <td>{r.schwere}</td>
                   <td>
@@ -508,7 +508,7 @@ export function Ablaufplanung() {
                 const regeln = (bundle.regeln || []).filter((r) => r.wirkung === w);
                 return (
                   <tr key={w}>
-                    <th scope="row" style={{ fontFamily: 'var(--display)', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                    <th scope="row" style={{ fontFamily: 'var(--display)', fontWeight: 600, whiteSpace: 'nowrap' }}>
                       {text}
                     </th>
                     <td>{tut}</td>
@@ -534,7 +534,7 @@ export function Ablaufplanung() {
             <tbody>
               {(bundle.regeln || []).map((r) => (
                 <tr key={r.id}>
-                  <td style={{ fontFamily: 'var(--display)', fontWeight: 700 }}>
+                  <td style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>
                     {r.name}
                     <div className="muted" style={{ fontFamily: 'var(--mono)', fontWeight: 400, fontSize: 11.5 }}>
                       {r.id}
