@@ -47,7 +47,9 @@ nicht „nichts gefunden“ melden. In der Cloud-Umgebung sind diese Hosts gespe
   `/mnt/project-files/fmt41-pruefung/literatur/2026-12-10-abgleich-recherchen-mit-bericht.md` (Abschnitt 5),
   dazu die Recherchen zu Taxonomien und Szenario-Facetten im selben Ordner.
 - Bekannte Fehlzuordnungen aus früheren KI-Recherchen (nicht wiederholen): Die Typologie approach/strategy/tactics/
-  tasks stammt von Nind & Lewthwaite 2019, nicht von Feo 2018.
+  tasks stammt von Nind & Lewthwaite 2019 (Research Papers in Education, DOI 10.1080/02671522.2019.1601756, Heft
+  2020), nicht von Feo 2018. Baumgartner, Taxonomie von Unterrichtsmethoden, Waxmann 2011 (ISBN 978-3-8309-2546-0),
+  2. Aufl. 2014 (ISBN 978-3-8309-3186-7): ohne DOI, ref-verify meldet ihn daher als UNVERIFIED, Nachweis über `dnb`.
 - Im Repo: `docs/datenpflege/2026-12-10-aufnahmekriterium-belegte-verwendung.md`.
 
 ## Zusammenspiel

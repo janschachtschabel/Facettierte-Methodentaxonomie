@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import html
 import json
 import os
 import sys
@@ -56,7 +57,7 @@ def parse_openalex(text: str) -> list[dict]:
         doi = (w.get("doi") or "").replace("https://doi.org/", "")
         out.append({
             "quelle": "openalex",
-            "titel": w.get("title") or "",
+            "titel": html.unescape(w.get("title") or ""),
             "autoren": [a.get("author", {}).get("display_name", "") for a in w.get("authorships", [])],
             "jahr": w.get("publication_year"),
             "ort": loc.get("display_name") or "",
@@ -87,11 +88,11 @@ def parse_crossref(text: str) -> list[dict]:
         parts = ((it.get("issued") or {}).get("date-parts") or [[None]])[0]
         out.append({
             "quelle": "crossref",
-            "titel": " ".join(it.get("title") or []),
+            "titel": html.unescape(" ".join(it.get("title") or [])),
             "autoren": [" ".join(x for x in (a.get("given"), a.get("family")) if x) or a.get("name", "")
                         for a in it.get("author", [])],
             "jahr": parts[0] if parts else None,
-            "ort": " ".join(it.get("container-title") or []),
+            "ort": html.unescape(" ".join(it.get("container-title") or [])),
             "typ": it.get("type") or "",
             "doi": it.get("DOI") or "",
             "isbn": ", ".join(it.get("ISBN") or []),
@@ -213,6 +214,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--protokoll", help="Markdown-Datei, an die Suche und Treffer angehängt werden")
     a = ap.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):  # Windows-Konsole (cp1252) bricht sonst bei Zeichen wie č ab
+        sys.stdout.reconfigure(encoding="utf-8")
     quellen = [s.strip() for s in a.quellen.split(",") if s.strip()]
     falsch = [s for s in quellen if s not in QUELLEN]
     if falsch:

@@ -15,7 +15,7 @@ OPENALEX = json.dumps({"results": [{
 CROSSREF = json.dumps({"message": {"items": [{
     "DOI": "10.1080/1743727X.2018.1427057", "title": ["A conceptual-empirical typology of social science research methods pedagogy"],
     "author": [{"given": "Melanie", "family": "Nind"}, {"given": "Sarah", "family": "Lewthwaite"}],
-    "issued": {"date-parts": [[2019, 1]]}, "container-title": ["Research Papers in Education"], "type": "journal-article"}]}})
+    "issued": {"date-parts": [[2019, 1]]}, "container-title": ["Research &amp; Papers in Education"], "type": "journal-article"}]}})
 
 DNB = """<?xml version="1.0"?>
 <searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/"><records><record><recordData>
@@ -36,7 +36,7 @@ class Parser(unittest.TestCase):
 
     def test_crossref(self):
         t = suche.parse_crossref(CROSSREF)[0]
-        self.assertEqual((t["jahr"], t["ort"]), (2019, "Research Papers in Education"))
+        self.assertEqual((t["jahr"], t["ort"]), (2019, "Research & Papers in Education"))
         self.assertEqual(t["autoren"][0], "Melanie Nind")
 
     def test_dnb(self):
