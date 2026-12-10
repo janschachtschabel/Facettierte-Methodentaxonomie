@@ -1,12 +1,7 @@
-/* Seite „Ablaufmuster und Ansätze“: Kacheln mit Schrittleiste, Details als Karte unter den Kacheln */
+/* Katalog-Arten „Ablaufmuster“ und „Ansätze“: Kacheln mit Schrittleiste, Details als Karte unter den Kacheln */
 .am-lede {
   max-width: var(--prosa);
   font-size: 15px;
-}
-.am-nav {
-  font-family: var(--display);
-  font-size: 14px;
-  margin: 8px 0 0;
 }
 .am-abschnitt {
   margin-top: 36px;
@@ -16,7 +11,8 @@
 .am-gruppe {
   margin-top: 18px;
 }
-.am-gruppe h3 {
+.am-gruppe > h2 {
+  font-size: 17.5px;
   margin-bottom: 2px;
 }
 .am-gruppe-text {

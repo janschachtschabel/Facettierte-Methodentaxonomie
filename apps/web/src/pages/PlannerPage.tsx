@@ -45,6 +45,8 @@ import { MehrAngabenFelder } from '../components/baukasten/MehrAngabenFelder.js'
 import { KlassenMarke } from '../components/baukasten/KlassenMarke.js';
 import { MethodenPruefung3 } from '../components/baukasten/MethodenPruefung3.js';
 import { Schrittleiste, type Station, type StationId } from '../components/baukasten/Schrittleiste.js';
+import { WeiterLeiste } from '../components/baukasten/WeiterLeiste.js';
+import { StandMelden, type BaukastenStand } from '../planner/BaukastenStand.js';
 import { MaterialSchritt, type MaterialPhase } from '../components/baukasten/MaterialSchritt.js';
 import { AnlagenListe, PlanTabelle } from '../components/baukasten/PlanTabelle.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
@@ -119,6 +121,7 @@ import {
   DIFF_HANDOFF_KEY,
   exportScenarioProjectJson,
   importScenarioProjectJson,
+  clearActivePlannerDraft,
   loadActivePlannerDraft,
   loadSavedScenarios,
   ohneGesperrteMerkmale,
@@ -127,6 +130,7 @@ import {
   saveActivePlannerDraft,
   saveScenarioToStorage,
   entwurfAngabenAus,
+  type ActivePlannerDraft,
   type EntwurfAngaben,
   REGEL_MEHR_FELDER,
   type GewaehltesFeld,
@@ -141,6 +145,16 @@ import { situationsAnfrage, type KandidatenRahmen } from '../planner/kandidaten.
 
 /** Fünf Stationen, je eine Aufgabe: 1 Vorhaben, 2 Methoden, 3 Teilgruppen, 4 Material, 5 Szenario. */
 type PlannerStep = StationId;
+/** Überschrift je Schritt; sie bekommt nach einem Schrittwechsel den Fokus. */
+const SCHRITT_TITEL: Record<StationId, string> = { 1: 'bk-einstieg-titel', 2: 'bk-ablauf-titel', 3: 'bk-tg-titel', 4: 'bk-mat-titel', 5: 'bk-ki-titel' };
+/** Ziel jedes Schritts für „Du bist hier“ (die Schrittleiste zeigt dort, solange nichts gezählt ist, denselben Text). */
+const SCHRITT_ZIEL: Record<StationId, string> = {
+  1: 'Was du unterrichten willst',
+  2: 'Ablauf für die ganze Klasse',
+  3: 'Anpassen, wo es nötig ist (freiwillig)',
+  4: 'Je Phase zuordnen',
+  5: 'Plan, Anlagen, Druck'
+};
 
 interface DidacticApproachOption {
   id: string;
@@ -203,7 +217,25 @@ function mitKontext<K extends keyof NonNullable<Arrangement['kontext']>>(
   return next;
 }
 
+/**
+ * Der Baukasten. „Neu beginnen“ löscht den Entwurf dieser Sitzung und baut den Baukasten neu auf: So steht jeder
+ * Wert wieder auf seinem Anfang, ohne dass eine Liste von Rücksetzern vollständig sein muss.
+ */
 export function PlannerPage() {
+  const [lauf, setLauf] = useState(0);
+  return (
+    <PlannerBaukasten
+      key={lauf}
+      neuBegonnen={lauf > 0}
+      onNeuBeginnen={() => {
+        clearActivePlannerDraft();
+        setLauf((n) => n + 1);
+      }}
+    />
+  );
+}
+
+function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean; onNeuBeginnen: () => void }) {
   const {
     bundle,
     meta,
@@ -221,6 +253,28 @@ export function PlannerPage() {
   } = useCatalog();
 
   const [step, setStep] = useState<PlannerStep>(1);
+  // Besuchte Schritte: nur sie können als erledigt gelten.
+  const [besucht, setBesucht] = useState<Set<StationId>>(() => new Set([1]));
+  useEffect(() => setBesucht((b) => (b.has(step) ? b : new Set(b).add(step))), [step]);
+  // Nach einem Schrittwechsel über Leiste oder Weiter-Leiste: Fokus auf die Überschrift des neuen Schritts.
+  const [fokusAuf, setFokusAuf] = useState<StationId | null>(null);
+  useEffect(() => {
+    if (fokusAuf === null || fokusAuf !== step) return;
+    setFokusAuf(null);
+    // Die Seite steht schon am Anfang des Schritts (zuStation); der Fokus soll sie nicht noch einmal verschieben.
+    document.getElementById(SCHRITT_TITEL[step])?.focus({ preventScroll: true });
+  }, [fokusAuf, step]);
+  // Sprung zum ersten offenen Punkt des Schritts, sobald er gezeichnet ist (die Prüfung klappt dafür erst auf).
+  const [offenerSprung, setOffenerSprung] = useState<'fehler' | 'vorschlag' | null>(null);
+  useEffect(() => {
+    if (!offenerSprung) return;
+    setOffenerSprung(null);
+    const el =
+      offenerSprung === 'fehler'
+        ? document.getElementById('bk-erster-fehler')
+        : (document.querySelector<HTMLElement>('.bk-bahn-zelle[data-zustand="offen"]') ?? document.getElementById('bk-offene-vorschlaege'));
+    el?.scrollIntoView?.({ block: 'center' });
+  }, [offenerSprung]);
   const [arrangement, setArrangement] = useState<Arrangement | null>(null);
   // Details der Live-Prüfung: null heißt „von selbst“ (offen, solange es Fehler gibt); ein Klick legt es fest.
   const [showValidationDetails, setShowValidationDetails] = useState<boolean | null>(null);
@@ -327,7 +381,16 @@ export function PlannerPage() {
   const [showSavedDrawer, setShowSavedDrawer] = useState(false);
   const [showJsonImport, setShowJsonImport] = useState(false);
   const [jsonImportDraft, setJsonImportDraft] = useState('');
-  const [saveNotice, setSaveNotice] = useState<string | null>(null);
+  const [saveNotice, setSaveNotice] = useState<string | null>(() =>
+    neuBegonnen ? 'Neu begonnen. Deine gespeicherten Szenarien bleiben erhalten.' : null
+  );
+  useEffect(() => {
+    if (!neuBegonnen) return;
+    const t = setTimeout(() => setSaveNotice(null), 4000);
+    return () => clearTimeout(t);
+  }, []);
+  // „Neu beginnen“ fragt im Menü nach, bevor der Entwurf gelöscht wird.
+  const [neuFrage, setNeuFrage] = useState(false);
   // FMT 3.0 in step 1: nothing preselected; a jump from a question of step 2 targets one field.
   const [suchkernWerte, setSuchkernWerte] = useState<SuchkernSchritt1Werte>({ handlung: '', handlung2: '', pruef: {} });
   // M1 (Musterszenarien 2026-12-03): methods whose learning action fits (FMT 3.0) come first in each step of the flow.
@@ -396,10 +459,58 @@ export function PlannerPage() {
     (() => { planHtml: string; anlagenHtml: string; rollenAblauf: Array<{ titel: string; zeilen: string[] }>; teilgruppenAnpassungen: string[] }) | null
   >(null);
 
+  // Der Entwurf dieser Sitzung, wie er beim Öffnen vorlag: Wer den Baukasten verlässt (Katalog, Matrix) und
+  // wiederkommt, findet seinen Stand. Liegt eine Übergabe aus der Matrix vor, bringt diese den Stand zurück.
+  const [entwurfBeimStart] = useState<ActivePlannerDraft | null>(() => {
+    try {
+      return window.sessionStorage.getItem(DIFF_HANDOFF_KEY) ? null : loadActivePlannerDraft();
+    } catch {
+      return null;
+    }
+  });
+  // Der wiederhergestellte Entwurf kam ohne seinen KI-Teil (zu groß für den Speicher).
+  const [kiNichtGespeichert, setKiNichtGespeichert] = useState(false);
+  // Die Anfrage aus einem wiederhergestellten Entwurf: Sie bleibt im Entwurf, bis ein neuer Vorschlag eine eigene bringt.
+  const [entwurfAnfrage, setEntwurfAnfrage] = useState<MatchRequest | undefined>(undefined);
+
+  /** Stellt den gespeicherten Stand her (Ablauf, Angaben, Teilgruppen, Schritt); gibt den Ablauf zurück. */
+  const entwurfHerstellen = (draft: ActivePlannerDraft): Arrangement => {
+    const ablauf = migrateKennungen(draft.arrangement, bundle?.weiterleitungen);
+    setArrangement(ablauf);
+    setFachVonHand(draft.fach || '');
+    setThema(draft.thema || '');
+    setScenarioText(draft.scenarioText || '');
+    clearErgaenzungen();
+    setMaxTechnik(draft.maxTechnik || '');
+    setOhneInternet(Boolean(draft.ohneInternet));
+    setOhneKI(Boolean(draft.ohneKI));
+    if (Array.isArray(draft.groups) && draft.groups.length > 0) setGroups(draft.groups);
+    setEntwurfAnfrage(draft.anfrage);
+    const kern = draft.suchkern;
+    if (kern) {
+      const [handlung = '', handlung2 = ''] = Array.isArray(kern.handlungen) ? kern.handlungen : [];
+      setSuchkernWerte((w) => ({ ...w, handlung, handlung2 }));
+      setGruppeSize(kern.anzahl ? String(kern.anzahl) : '');
+      if (kern.lehrende) setMehr((m) => ({ ...m, lehrende: kern.lehrende }));
+    }
+    // Ältere Entwürfe kennen keinen Schritt: mit Ablauf geht es bei den Methoden weiter, sonst beim Vorhaben.
+    // Material und KI-Ergebnisse; war der KI-Teil zu groß für den Speicher, sagt ein Hinweis, dass er fehlt.
+    if (draft.oerByStep) setOerByStep(draft.oerByStep);
+    if (draft.generatedMaterials) setGeneratedMaterials(draft.generatedMaterials);
+    if (draft.thematicRows !== undefined) setThematicRows(draft.thematicRows);
+    if (draft.elaboration !== undefined) setElaboration(draft.elaboration);
+    if (draft.aiDiffByStep) setAiDiffByStep(draft.aiDiffByStep);
+    setKiNichtGespeichert(draft.kiAusgelassen === true);
+    const mitAblauf = collectUsedBlocks(ablauf, blocksById).length > 0;
+    const schritt = draft.schritt;
+    setStep(mitAblauf && typeof schritt === 'number' && schritt >= 1 && schritt <= 5 ? schritt : mitAblauf ? 2 : 1);
+    return ablauf;
+  };
+
   useEffect(() => {
     if (!bundle) return;
     if (!arrangement) {
-      let initial = createEmptyArrangement(bundle);
+      let initial = entwurfBeimStart ? entwurfHerstellen(entwurfBeimStart) : createEmptyArrangement(bundle);
       if (pendingPlannerBlock) {
         const queued = consumePendingPlannerBlock();
         const b = queued ? blocksById.get(queued) : null;
@@ -444,6 +555,9 @@ export function PlannerPage() {
           ohneBewegung?: boolean;
         }>;
       };
+      // Rückkehr: erst der Stand aus dem Entwurf, dann gilt, was die Matrix mitbringt.
+      const draft = h.returnToStep3 ? loadActivePlannerDraft() : null;
+      if (draft) entwurfHerstellen(draft);
       if (h.scenarioText && !h.returnToStep3) setScenarioText(h.scenarioText);
       if (typeof h.maxTechnik === 'string') setMaxTechnik(h.maxTechnik);
       if (typeof h.ohneInternet === 'boolean') setOhneInternet(h.ohneInternet);
@@ -469,14 +583,8 @@ export function PlannerPage() {
         if (geprueft.entfernt) setGesperrtHinweis('offen');
       }
       if (h.returnToStep3) {
-        // The page was left for /differenzierung and mounts anew: bring the flow back from the live draft.
-        const draft = loadActivePlannerDraft();
+        // The page was left for /differenzierung and mounts anew: the flow came back from the live draft above.
         if (draft) {
-          setArrangement(migrateKennungen(draft.arrangement, bundle?.weiterleitungen));
-          setFachVonHand(draft.fach || '');
-          setThema(draft.thema || '');
-          setScenarioText(draft.scenarioText || '');
-          clearErgaenzungen();
           setStep(3);
           setResourceTab('diff');
           setMatchNotice('Aktualisierte Teilgruppen & Rahmenbedingungen aus „Differenzierung“ übernommen; du findest sie im Schritt „Teilgruppen“.');
@@ -509,15 +617,21 @@ export function PlannerPage() {
       ohneKI,
       arrangement,
       groups,
-      ...(matchResult?.kriterien ? { anfrage: matchResult.kriterien as MatchRequest } : {}),
+      ...(matchResult?.kriterien ? { anfrage: matchResult.kriterien as MatchRequest } : entwurfAnfrage ? { anfrage: entwurfAnfrage } : {}),
       // FMT 3.0: only what step 1 states explicitly (learning action, class size, teachers) for the subgroup check.
       suchkern: {
         handlungen: [suchkernWerte.handlung, suchkernWerte.handlung2].filter(Boolean),
         ...(Number(gruppeSize) > 0 && Number.isInteger(Number(gruppeSize)) ? { anzahl: Number(gruppeSize) } : {}),
         ...(mehr.lehrende ? { lehrende: mehr.lehrende } : {})
-      }
+      },
+      schritt: step,
+      oerByStep,
+      generatedMaterials,
+      thematicRows,
+      elaboration,
+      aiDiffByStep
     });
-  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, suchkernWerte, gruppeSize, mehr.lehrende]);
+  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step, oerByStep, generatedMaterials, thematicRows, elaboration, aiDiffByStep]);
 
   useEffect(() => {
     if (matchAuftrag) runMatchRef.current?.(matchAuftrag);
@@ -557,6 +671,7 @@ export function PlannerPage() {
       explainValidationMessage(m, arrangement, blocksById, bundle, validation.dauerMin)
     );
   }, [validation, arrangement, blocksById, bundle]);
+  const ersterFehler = explainedMessages.find((x) => x.raw.schwere === 'Fehler');
 
   const usedBlocks = useMemo(() => {
     if (!arrangement) return [];
@@ -735,6 +850,7 @@ export function PlannerPage() {
   /** Everything that is keyed by the steps of the current flow; a new flow starts without it. */
   const resetFlowDerived = () => {
     setThematicRows(null);
+    setEntwurfAnfrage(undefined);
     setElaboration(null);
     setOerByStep({});
     setGeneratedMaterials([]);
@@ -1409,6 +1525,8 @@ export function PlannerPage() {
     if (p.thematicRows !== undefined) setThematicRows(p.thematicRows);
     if (p.elaboration !== undefined) setElaboration(p.elaboration);
     setMatchResult(null);
+    // Die Anfrage eines früheren Entwurfs gehört nicht zum geladenen Szenario.
+    setEntwurfAnfrage(undefined);
     clearErgaenzungen();
     setActiveSavedId(savedId);
     setShowSavedDrawer(false);
@@ -1953,11 +2071,11 @@ export function PlannerPage() {
   const gesperrt = hasFlow ? {} : { gesperrt: 'Erst im Schritt Vorhaben einen Ablauf vorschlagen lassen' };
   const materialGesamt = totalAttachedOer + generatedMaterials.length;
   const stationen: Station[] = [
-    { id: 1, label: 'Vorhaben', sub: 'Was du unterrichten willst' },
+    { id: 1, label: 'Vorhaben', sub: SCHRITT_ZIEL[1] },
     {
       id: 2,
       label: 'Methoden',
-      sub: hasFlow ? `${zeitModell.haupt.length} ${zeitModell.haupt.length === 1 ? 'Phase' : 'Phasen'} für die ganze Klasse` : 'Ablauf für die ganze Klasse'
+      sub: hasFlow ? `${zeitModell.haupt.length} ${zeitModell.haupt.length === 1 ? 'Phase' : 'Phasen'} für die ganze Klasse` : SCHRITT_ZIEL[2]
     },
     {
       id: 3,
@@ -1969,31 +2087,46 @@ export function PlannerPage() {
         : 'Freiwillig',
       ...gesperrt
     },
-    { id: 4, label: 'Material', sub: materialGesamt ? `${materialGesamt} zugeordnet` : 'Je Phase zuordnen', ...gesperrt },
-    { id: 5, label: 'Szenario', sub: 'Plan, Anlagen, Druck', ...gesperrt }
+    { id: 4, label: 'Material', sub: materialGesamt ? `${materialGesamt} zugeordnet` : SCHRITT_ZIEL[4], ...gesperrt },
+    { id: 5, label: 'Szenario', sub: SCHRITT_ZIEL[5], ...gesperrt }
   ];
   const zuStation = (id: StationId) => {
     setDetailBlatt(false);
     setStep(id);
+    setFokusAuf(id);
     // Ein neuer Schritt beginnt oben (nicht in jsdom, das scrollTo nicht kennt).
     if (typeof window !== 'undefined' && !/jsdom/.test(navigator.userAgent)) window.scrollTo({ top: 0 });
   };
-  /** Fuß jedes Schritts: rechts genau ein Hauptknopf zum nächsten Schritt, davor ein ruhiges „Zurück“. */
+  /** Offene Punkte je Schritt: Fehler und offene Schritte im Ablauf, offene Vorschläge für Teilgruppen. */
+  const offenIn = (id: StationId) => (id === 2 ? offenePunkte : id === 3 ? offeneGruppenVorschlaege : 0);
+  const zuOffenemPunkt = () => {
+    if (step === 2 && nErr > 0) {
+      setShowValidationDetails(true);
+      setOffenerSprung('fehler');
+    } else if (step === 2 && offeneSchritte.length > 0) zeigeAngaben();
+    else if (step === 3 && offeneGruppenVorschlaege > 0) setOffenerSprung('vorschlag');
+  };
+  const standStationen: BaukastenStand['stationen'] = stationen.map((s) => {
+    const offen = offenIn(s.id);
+    const zustand = s.gesperrt
+      ? 'gesperrt'
+      : (s.id === 1 && hasFlow) || (s.id !== step && besucht.has(s.id) && offen === 0)
+        ? 'erledigt'
+        : s.id === step
+          ? 'aktuell'
+          : 'offen';
+    return { id: s.id, label: s.label, sub: s.sub, zustand, offen, ...(s.gesperrt ? { grund: s.gesperrt } : {}) };
+  });
+  /** „Du bist hier“ über dem Schritttitel: Nummer, Name und Ziel des Schritts. */
+  const duBistHier = (id: StationId) => (
+    <p className="bk-hier">
+      Schritt {id} von {stationen.length} · {stationen[id - 1].label}: {SCHRITT_ZIEL[id]}
+    </p>
+  );
+  const naechsteStation = hasFlow ? stationen.find((s) => s.id === step + 1 && !s.gesperrt) : undefined;
+  /** Fuß jedes Schritts: rechts genau ein Hauptknopf zum nächsten Schritt, davor ein ruhiges „Zurück“, dazwischen die offenen Punkte. */
   const schrittFuss = (opts: { zurueck?: StationId; weiter?: { zu: StationId; text: string; gesperrt?: boolean }; neben?: ReactNode }) => (
-    <div className="bk-fuss no-print">
-      {opts.zurueck ? (
-        <button type="button" className="bk-btn" onClick={() => zuStation(opts.zurueck!)}>
-          Zurück
-        </button>
-      ) : null}
-      <span className="bk-fuss-luecke" />
-      {opts.neben}
-      {opts.weiter ? (
-        <button type="button" className="bk-btn bk-btn--haupt" disabled={opts.weiter.gesperrt} onClick={() => zuStation(opts.weiter!.zu)}>
-          {opts.weiter.text}
-        </button>
-      ) : null}
-    </div>
+    <WeiterLeiste {...opts} offen={offenIn(step)} onOffen={zuOffenemPunkt} onWahl={zuStation} />
   );
   const blattOffen = detailBlatt;
 
@@ -2149,6 +2282,21 @@ export function PlannerPage() {
                 <button type="button" className="bk-btn bk-btn--klein" onClick={() => setLlmSettingsOpen(true)}>
                   {userLlmActive ? `KI (${byok.model || byok.provider})` : 'KI verbinden'}
                 </button>
+                {neuFrage ? (
+                  <div className="bk-mehr-frage" role="group" aria-label="Neu beginnen bestätigen">
+                    <p>Wirklich neu beginnen? Text, Ablauf und Teilgruppen werden geleert. Gespeicherte Szenarien bleiben.</p>
+                    <button type="button" className="bk-btn bk-btn--klein" onClick={onNeuBeginnen}>
+                      Ja, alles leeren
+                    </button>
+                    <button type="button" className="bk-btn bk-btn--klein" autoFocus onClick={() => setNeuFrage(false)}>
+                      Abbrechen
+                    </button>
+                  </div>
+                ) : (
+                  <button type="button" className="bk-btn bk-btn--klein" onClick={() => setNeuFrage(true)}>
+                    Neu beginnen
+                  </button>
+                )}
               </div>
             </details>
             <input
@@ -2256,7 +2404,26 @@ export function PlannerPage() {
           </section>
         )}
 
-        <Schrittleiste stationen={stationen} aktuell={step} onWahl={zuStation} />
+        <Schrittleiste
+          stationen={stationen.map((s, i) => (standStationen[i].zustand === 'erledigt' ? { ...s, erledigt: true } : s))}
+          aktuell={step}
+          onWahl={zuStation}
+        />
+        <StandMelden
+          stationen={standStationen}
+          aktuell={step}
+          naechster={naechsteStation ? { label: naechsteStation.label, sub: naechsteStation.sub } : undefined}
+          zuStation={zuStation}
+          zuOffenemPunkt={zuOffenemPunkt}
+        />
+        {kiNichtGespeichert && (
+          <p className="bk-meldung no-print" role="status">
+            Die Ergebnisse der KI (Ausgestaltung, Materialien, Vorschläge) waren zu groß zum Zwischenspeichern und müssen neu erzeugt werden.{' '}
+            <button type="button" className="bk-btn bk-btn--klein" onClick={() => setKiNichtGespeichert(false)}>
+              Ausblenden
+            </button>
+          </p>
+        )}
 
         {hasFlow && (
           <div style={{ position: 'absolute', left: -9999, top: -9999, width: 1000, pointerEvents: 'none' }} aria-hidden="true">
@@ -2269,7 +2436,8 @@ export function PlannerPage() {
           <section className="bk-einstieg" aria-labelledby="bk-einstieg-titel">
             <div className="bk-einstieg-raster">
             <div className="bk-einstieg-haupt">
-            <h2 id="bk-einstieg-titel">Was möchtest du unterrichten?</h2>
+            {duBistHier(1)}
+            <h2 id="bk-einstieg-titel" tabIndex={-1}>Was möchtest du unterrichten?</h2>
             <p className="muted bk-measure" style={{ margin: 'var(--s2) 0 var(--s4)' }}>
               Ein bis zwei Sätze mit Fach, Thema, Klasse und Zeit reichen. Daraus schlägt dir der Baukasten einen Ablauf mit Methoden vor.
             </p>
@@ -2726,7 +2894,8 @@ export function PlannerPage() {
           <section aria-labelledby="bk-ablauf-titel">
             <div className="bk-arbeitskopf">
               <div className="bk-arbeitskopf-titel">
-                <h2 id="bk-ablauf-titel">{hasFlow ? planTitel : 'Noch kein Ablauf'}</h2>
+                {duBistHier(2)}
+                <h2 id="bk-ablauf-titel" tabIndex={-1}>{hasFlow ? planTitel : 'Noch kein Ablauf'}</h2>
                 <div className="bk-kernzeile">
                   {verstanden && (
                     <section aria-label="Verstanden">
@@ -2896,7 +3065,11 @@ export function PlannerPage() {
                     </strong>
                     <ul className="msgs" style={{ margin: 'var(--s2) 0 0' }}>
                       {explainedMessages.map((em, i) => (
-                        <li key={i} className={em.raw.schwere === 'Fehler' ? 'err' : ''}>
+                        <li
+                          key={i}
+                          className={em.raw.schwere === 'Fehler' ? 'err' : ''}
+                          id={em === ersterFehler ? 'bk-erster-fehler' : undefined}
+                        >
                           <div className="bk-kopfzeile">
                             <div>
                               <span className="basis-tag">
@@ -3190,7 +3363,8 @@ export function PlannerPage() {
           <section className="bk-teilgruppen" aria-labelledby="bk-tg-titel">
             <div className="bk-teilgruppen-kopf">
               <div>
-                <h2 id="bk-tg-titel">Teilgruppen</h2>
+                {duBistHier(3)}
+                <h2 id="bk-tg-titel" tabIndex={-1}>Teilgruppen</h2>
                 <p>
                   Braucht ein Teil deiner Lerngruppe etwas anderes? Wähle unten die Teilgruppen. Der Baukasten schlägt dann je Phase vor, ob die
                   Gruppe wie alle arbeitet, eine Hilfe in derselben Methode bekommt oder eine andere Methode parallel zur Klasse. In jeder Bahn
@@ -3219,7 +3393,7 @@ export function PlannerPage() {
                       Methode schlägt er nur vor, wenn die Methode der Klasse etwas verlangt, das keine Hilfe ausgleicht. In jeder Zelle nimmst du den
                       Vorschlag an oder wählst selbst eine andere Methode (★ heißt: für diese Gruppe gleichwertig geprüft).
                     </p>
-                    <div className="bk-bahnen-leiste no-print">
+                    <div className="bk-bahnen-leiste no-print" id="bk-offene-vorschlaege">
                       <button type="button" className="bk-btn bk-btn--klein" onClick={runMethodAdjustment}>
                         {adjustedFor === null ? 'Vorschläge holen' : 'Erneut prüfen'}
                       </button>
@@ -3436,7 +3610,8 @@ export function PlannerPage() {
         {step === 4 && (
           <section className="bk-material" aria-labelledby="bk-mat-titel">
             <div className="bk-schrittkopf">
-              <h2 id="bk-mat-titel">Material</h2>
+              {duBistHier(4)}
+              <h2 id="bk-mat-titel" tabIndex={-1}>Material</h2>
               <p className="muted bk-measure">
                 Ordne jeder Phase freies Material von WirLernenOnline oder eigenes Material zu. Es erscheint im Szenario als Anlage des Plans.
               </p>
@@ -3533,9 +3708,10 @@ export function PlannerPage() {
         {/* ================================================================ 5 · SZENARIO (Plan, Anlagen, Druck, Export) */}
         {step === 5 && (
           <section>
+            {duBistHier(5)}
             <section className="bk-ki-karte no-print" aria-labelledby="bk-ki-titel">
               <div>
-                <h2 id="bk-ki-titel">Feinschliff mit KI</h2>
+                <h2 id="bk-ki-titel" tabIndex={-1}>Feinschliff mit KI</h2>
                 <p>
                   Die KI schneidet jede Phase inhaltlich auf dein Thema zu: Aufgaben, Impulse und Beispiele für {thema ? `„${thema}“` : 'dein Thema'}, die
                   Hinweise für deine Teilgruppen eingeschlossen. Dazu erstellt sie Materialien je Phase. Sie läuft erst auf Klick; die Methoden des

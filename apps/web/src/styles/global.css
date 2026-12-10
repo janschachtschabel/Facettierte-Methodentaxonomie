@@ -70,26 +70,7 @@ p {
   padding: 0 24px;
 }
 
-/* Header & Navigation */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--rule);
-}
-
-.topbar-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 62px;
-  flex-wrap: wrap;
-  padding: 8px 22px;
-}
-
+/* Marke */
 .brand {
   display: flex;
   align-items: center;
@@ -106,40 +87,6 @@ p {
   width: 30px;
   height: 30px;
   flex-shrink: 0;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-wrap: wrap;
-}
-
-.nav a {
-  text-decoration: none;
-  color: var(--ink-2);
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 13.5px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  transition: background 0.14s, color 0.14s;
-}
-
-.nav a:hover {
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.nav a.active {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.nav-tools {
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 /* Buttons & Form Controls */
@@ -1169,7 +1116,6 @@ code {
 }
 
 @media print {
-  .topbar,
   .no-print,
   .footer {
     display: none !important;
@@ -1286,7 +1232,8 @@ code {
   position: absolute;
   right: 0;
   top: calc(100% + 4px);
-  z-index: 20;
+  /* Über der klebenden Weiter-Leiste (20) und Schrittleiste (30) des Baukastens. */
+  z-index: 35;
   min-width: 230px;
   padding: 8px;
   display: flex;

@@ -1,10 +1,11 @@
+import { useSearchParams } from 'react-router-dom';
 import { useCatalog } from '../data/CatalogContext.js';
 import { useSuchdaten } from '../data/SuchdatenContext.js';
 import { ProfileRadarSvg } from '../components/ProfileRadarSvg.js';
 import { ControlBars } from '../components/ControlBars.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
 import { lernhandlungText } from '../components/suchkern/suchkernAnsicht.js';
-import { suchkern, istHilfe, type Baustein, type FacetMeta } from '@fmt/core';
+import { suchkern, istHilfe, resolveKennung, type Baustein, type FacetMeta } from '@fmt/core';
 import { eignungNachWFeld } from '../planner/methodeRaster.js';
 import { EVIDENZBEZUG_KURZ } from '../planner/evidenz.js';
 import '../styles/suchkern-anzeige.css';
@@ -32,13 +33,21 @@ export const RADAR_INFO =
 
 export function ComparePage() {
   const { bundle, blocksById, search, labelOf, comparePair, setComparePair } = useCatalog();
+  const [query, setQuery] = useSearchParams();
   const f3 = useSuchdaten();
   const profile = useProfile();
   if (!bundle || !search) return <div className="page-section">Lade…</div>;
 
   const sorted = [...bundle.bausteine].sort((a, b) => a.name.localeCompare(b.name, 'de'));
-  const a = blocksById.get(comparePair[0]) || sorted[0];
-  const b = blocksById.get(comparePair[1]) || sorted[1];
+  // Das Paar kommt aus der Adresse (teilbar), sonst aus dem Context; unbekannte Kennungen fallen auf den Context zurück.
+  const finde = (k: string | null, ersatz: string, vorgabe: Baustein) =>
+    (k && (blocksById.get(k) || blocksById.get(resolveKennung(k, bundle.weiterleitungen)))) || blocksById.get(ersatz) || vorgabe;
+  const a = finde(query.get('a'), comparePair[0], sorted[0]);
+  const b = finde(query.get('b'), comparePair[1], sorted[1]);
+  const waehle = (neuA: string, neuB: string) => {
+    setComparePair([neuA, neuB]);
+    setQuery({ a: neuA, b: neuB }, { replace: true });
+  };
   const a3 = f3.methode(a.kennung);
   const b3 = f3.methode(b.kennung);
 
@@ -127,7 +136,7 @@ export function ComparePage() {
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', margin: '18px 0' }}>
         <label style={{ fontFamily: 'var(--display)', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: 4, maxWidth: '100%' }}>
           Methode A
-          <select value={a.kennung} onChange={(e) => setComparePair([e.target.value, b.kennung])} style={{ maxWidth: '100%' }}>
+          <select value={a.kennung} onChange={(e) => waehle(e.target.value, b.kennung)} style={{ maxWidth: '100%' }}>
             {sorted.map((x) => (
               <option key={x.kennung} value={x.kennung} data-katalogtext>
                 {istHilfe(x) ? `${x.name} (Hilfe)` : x.name}
@@ -137,7 +146,7 @@ export function ComparePage() {
         </label>
         <label style={{ fontFamily: 'var(--display)', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: 4, maxWidth: '100%' }}>
           Methode B
-          <select value={b.kennung} onChange={(e) => setComparePair([a.kennung, e.target.value])} style={{ maxWidth: '100%' }}>
+          <select value={b.kennung} onChange={(e) => waehle(a.kennung, e.target.value)} style={{ maxWidth: '100%' }}>
             {sorted.map((x) => (
               <option key={x.kennung} value={x.kennung} data-katalogtext>
                 {istHilfe(x) ? `${x.name} (Hilfe)` : x.name}

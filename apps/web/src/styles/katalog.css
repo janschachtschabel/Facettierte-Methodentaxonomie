@@ -130,6 +130,22 @@
   opacity: 1;
 }
 
+/* Suche der übrigen Katalog-Arten (ArtSuche): Feld und höchstens ein Filter nebeneinander, darunter umbrechend */
+.art-suche-felder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s3) var(--s4);
+  min-width: 0;
+}
+.art-suche-felder .kat-suchfeld {
+  flex: 1 1 260px;
+}
+.art-suche-filter {
+  flex: 0 1 220px;
+  min-width: 0;
+}
+
 .kat-treffer {
   display: flex;
   flex-wrap: wrap;

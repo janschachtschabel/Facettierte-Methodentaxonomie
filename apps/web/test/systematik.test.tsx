@@ -229,9 +229,9 @@ describe('Systematik nach Facetten und W-Feldern', () => {
     const zeilen = () => within(tabelle).getAllByRole('row').slice(1);
     expect(zeilen().length).toBe(65);
     expect(sec.textContent).toContain('65 von 65 Facetten');
-    fireEvent.change(within(sec).getByLabelText('Facetten durchsuchen'), { target: { value: 'method.approach' } });
+    fireEvent.change(within(sec).getByLabelText('Suchen'), { target: { value: 'method.approach' } });
     expect(zeilen().length).toBe(1);
-    fireEvent.change(within(sec).getByLabelText('Facetten durchsuchen'), { target: { value: '' } });
+    fireEvent.change(within(sec).getByLabelText('Suchen'), { target: { value: '' } });
     fireEvent.change(within(sec).getByLabelText('W-Feld'), { target: { value: 'lernende' } });
     expect(zeilen().length).toBe(PROFILE.facetten.filter((f) => f.w_felder.includes('lernende')).length);
     const szenario = within(sec).getByRole('list', { name: 'Szenariofacetten' });

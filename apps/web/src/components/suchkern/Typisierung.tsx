@@ -10,7 +10,7 @@ export function Typisierung({ daten, kennung }: { daten: suchkern.TypisierungDat
   const t = daten.methoden[kennung];
   if (!t) return <p className="muted">Für diesen Eintrag liegt keine Typisierung vor.</p>;
   const label = (id: string) => suchkern.typLabel(daten, id);
-  const link = (feld: string, id: string) => <Link to={`/?${feld}=${encodeURIComponent(id)}`}>{label(id)}</Link>;
+  const link = (feld: string, id: string) => <Link to={`/katalog/methoden?${feld}=${encodeURIComponent(id)}`}>{label(id)}</Link>;
   const zweckGrund = t.zweck_quelle === 'nachgeprueft' ? t.nachpruefung?.grund : t.korrektur_grund;
   return (
     <div className="typisierung" data-testid="typisierung">

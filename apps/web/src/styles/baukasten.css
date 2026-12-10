@@ -387,13 +387,49 @@ textarea.bk-feld {
   align-items: center;
 }
 
+/* Klebende Teile des Baukastens: Kopfzeile (nur unter 1100 px, Höhe in --lt-kopf-h), Schrittleiste (--bk-schritte-h)
+   und Weiter-Leiste (--bk-weiter-h). Gemessen werden sie per ResizeObserver; die Zahlen hier sind Ersatzwerte. */
+:root {
+  --bk-kopf-versatz: 0px;
+}
+@media (max-width: 1099.98px) {
+  :root {
+    --bk-kopf-versatz: var(--lt-kopf-h, 44px);
+  }
+}
+/* Sprungziele (Überschrift, Angaben, erster Fehler) landen unter der Schrittleiste und über der Weiter-Leiste. */
+html.bk-aktiv {
+  /* 12px = --s3; die Abstands-Tokens gelten erst ab .bk, nicht auf <html>. */
+  scroll-padding-top: calc(var(--bk-kopf-versatz) + var(--bk-schritte-h, 56px) + 12px);
+  scroll-padding-bottom: var(--bk-weiter-h, 64px);
+}
+
 .bk-schritte {
   margin: var(--s4) 0 var(--s5);
   display: flex;
   align-items: stretch;
   gap: var(--s4);
   border-bottom: 1px solid var(--rule);
-  position: relative;
+  /* Klebt auf allen Breiten oben, unter 1100 px direkt unter der Kopfzeile; ihre Höhe misst die Schrittleiste nach
+     --bk-schritte-h (Detailseite und Materialspalte kleben darunter). */
+  position: sticky;
+  top: var(--bk-kopf-versatz);
+  z-index: 30;
+  /* Deckend: Text darunter scheint auf schmalen Schirmen sonst durch. */
+  background: var(--paper);
+}
+/* Schmal: Die Schritte bleiben in einer Zeile und die Leiste rollt waagerecht; der aktuelle Schritt wird sichtbar gehalten. */
+@media (max-width: 1099.98px) {
+  .bk-schritte {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+  }
+}
+.bk-schritt--erledigt .bk-schritt-nr {
+  background: var(--dC);
+  border-color: var(--dC);
+  color: var(--on-domain);
 }
 .bk-schritt {
   display: flex;
@@ -448,10 +484,13 @@ textarea.bk-feld {
 .bk-schritt > span:nth-child(2) {
   flex: none;
 }
-@media (max-width: 760px) {
-  .bk-schritte {
-    overflow-x: auto;
+/* Schmal behält jeder Schritt seine volle Breite (nach der Grundregel, damit sie gilt); die Leiste rollt. */
+@media (max-width: 1099.98px) {
+  .bk-schritt {
+    flex: none;
   }
+}
+@media (max-width: 760px) {
   .bk-schritt {
     padding-right: var(--s1);
   }
@@ -474,7 +513,8 @@ textarea.bk-feld {
   position: absolute;
   right: 0;
   top: calc(100% + 6px);
-  z-index: 30;
+  /* Über Schrittleiste (30) und Weiter-Leiste (20), unter der Kopfzeile (40). */
+  z-index: 35;
   min-width: 260px;
   display: grid;
   gap: var(--s1);
@@ -498,6 +538,19 @@ textarea.bk-feld {
   justify-content: flex-start;
   width: 100%;
   border-color: transparent;
+}
+/* Rückfrage zu „Neu beginnen“: im Menü selbst, ohne Dialogfenster. */
+.bk-mehr-frage {
+  display: grid;
+  gap: var(--s1);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--rule);
+}
+.bk-mehr-frage p {
+  margin: 0;
+  max-width: 260px;
+  font-size: 13.5px;
+  line-height: 1.4;
 }
 
 .bk-meldung {
@@ -999,8 +1052,9 @@ textarea.bk-feld {
 /* Seitenleiste */
 .bk-seite {
   position: sticky;
-  top: 84px;
-  max-height: calc(100vh - 100px);
+  top: calc(var(--bk-kopf-versatz) + var(--bk-schritte-h, 56px) + var(--s4));
+  /* Unten bleibt die klebende Weiter-Leiste frei. */
+  max-height: calc(100vh - var(--bk-kopf-versatz) - var(--bk-schritte-h, 56px) - var(--bk-weiter-h, 64px) - 2 * var(--s4));
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--s5);
@@ -1482,18 +1536,33 @@ textarea.bk-feld {
 
 /* ------------------------------------------------------------------ Runde 3: fünf Schritte */
 
-/* Fuß jedes Schritts: rechts genau ein Hauptknopf, davor ein ruhiges „Zurück“. */
-.bk-fuss {
+/* Weiter-Leiste jedes Schritts, klebt unten: „Zurück“, offene Punkte, genau ein Hauptknopf. */
+.bk-weiter {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s3);
   margin-top: var(--s7);
-  padding-top: var(--s5);
+  padding: var(--s3) 0;
   border-top: 1px solid var(--rule);
+  background: var(--paper);
 }
-.bk-fuss-luecke {
+.bk-weiter-mitte {
   flex: 1 1 auto;
+}
+.bk-weiter-offen {
+  white-space: nowrap;
+  border: 0;
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: var(--dB-soft);
+  color: var(--dB);
+  font: 600 13.5px var(--display);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
 }
 .bk-fuss-satz {
   max-width: 52ch;
@@ -1507,8 +1576,25 @@ textarea.bk-feld {
     order: -1;
   }
 }
+/* Auf dem Handy trägt die Weiter-Leiste nur Pille und Knöpfe; der Erklärsatz bleibt für Vorleseprogramme. */
+@media (max-width: 599.98px) {
+  .bk-weiter .bk-fuss-satz {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 .bk-schrittkopf {
   margin-bottom: var(--s5);
+}
+/* „Du bist hier“ über dem Schritttitel */
+.bk-hier {
+  margin: 0 0 var(--s1);
+  font: 600 12.5px/1.35 var(--display);
+  color: var(--ink-2);
 }
 .bk-schrittkopf p {
   margin-top: var(--s2);
@@ -1667,8 +1753,9 @@ textarea.bk-feld {
 }
 .bk-mat-seite {
   position: sticky;
-  top: var(--s4);
-  max-height: calc(100vh - 2 * var(--s4));
+  top: calc(var(--bk-kopf-versatz) + var(--bk-schritte-h, 56px) + var(--s4));
+  /* Unten bleibt die klebende Weiter-Leiste frei. */
+  max-height: calc(100vh - var(--bk-kopf-versatz) - var(--bk-schritte-h, 56px) - var(--bk-weiter-h, 64px) - 2 * var(--s4));
   overflow: auto;
   overscroll-behavior: contain;
   padding: var(--s4);
@@ -1969,7 +2056,7 @@ textarea.bk-feld {
   }
 }
 @media print {
-  .bk-fuss,
+  .bk-weiter,
   .bk-mat-knoepfe {
     display: none;
   }

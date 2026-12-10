@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { suchkern, gruppenspanne, istHilfe, type EvidenceGrade, type SearchCriteria } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
@@ -9,10 +9,15 @@ import { EvidenceBadge } from '../components/EvidenceBadge.js';
 import { AnsatzLeiste } from '../components/AnsatzLeiste.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { SUCHDATEN_FILTER_SCHLUESSEL, filterAusUrl, filterInUrl } from '../data/katalogFilter.js';
+import { useMerkliste } from '../data/merkliste.js';
 import { useSuchdaten } from '../data/SuchdatenContext.js';
 import { SuchkernBestand } from '../components/suchkern/SuchkernBestand.js';
 import { STAND3_LABEL, lernhandlungText, passtZuSuchkernFilter } from '../components/suchkern/suchkernAnsicht.js';
+import { ArtKopf } from '../components/ArtKopf.js';
+import { useKatalogArt } from '../data/useKatalogArten.js';
+import type { ArtId } from '../data/katalogArten.js';
 import '../styles/katalog.css';
+import '../styles/kacheln.css';
 
 /** Filter groups by W-field: label and question of the W-field (data/vocab.json → wfelder). */
 const FILTER_GRUPPEN: Record<string, { label: string; frage: string }> = {
@@ -64,7 +69,34 @@ const GRANULARITY_READABLE: Record<string, string> = {
   r5: 'Curriculum (R5)'
 };
 
-export function CatalogPage() {
+/** Filter der Typisierung (Vorschlag einer KI); sie wirken erst, wenn die Suchdaten geladen sind. */
+const TYP_SCHLUESSEL = ['klasse', 'zweck', 'ebene'];
+
+/**
+ * Die Filter aus den Suchdaten zu einer Filterauswahl: Lernhandlung und Stand, dazu die Typisierung. Von der
+ * Typisierung zählen nur bekannte Werte; solange sie nicht geladen ist oder bei einem unbekannten Wert (alter Link,
+ * Tippfehler) wirkt der Filter nicht.
+ */
+function suchdatenFilter(f: SearchCriteria, typDaten: suchkern.TypisierungDaten | undefined) {
+  const text = (k: string) => (typeof f[k] === 'string' ? (f[k] as string) : undefined);
+  const typGueltig = (feld: suchkern.TypFilterFeld) => {
+    const w = text(feld);
+    return w && suchkern.typWerte(typDaten, feld).some((b) => b.id === w) ? w : undefined;
+  };
+  const lh = { lernhandlung: text('lernhandlung'), stand3: text('stand3') };
+  const typ: suchkern.TypFilter = { klasse: typGueltig('klasse'), zweck: typGueltig('zweck'), ebene: typGueltig('ebene') };
+  return { lh, typ };
+}
+
+export interface CatalogPageProps {
+  /** Feste Filter der Art (etwa nur Hilfen): Sie gelten immer, ihr Bedienelement fehlt, und sie stehen nicht in der Adresse. */
+  voreinstellung?: Partial<Record<string, string>>;
+  /** Die Katalog-Art, deren Kopf die Seite zeigt. */
+  art?: ArtId;
+}
+
+export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPageProps = {}) {
+  const artDaten = useKatalogArt(art);
   const {
     bundle,
     search,
@@ -72,11 +104,10 @@ export function CatalogPage() {
     error,
     labelOf,
     valuesOf,
-    comparePair,
-    setComparePair,
     queueBlockForPlanner
   } = useCatalog();
   const navigate = useNavigate();
+  const merkliste = useMerkliste();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
@@ -92,11 +123,29 @@ export function CatalogPage() {
     const knoepfe = aktivRef.current?.querySelectorAll('button');
     (knoepfe?.length ? knoepfe[Math.min(i, knoepfe.length - 1)] : suchRef.current)?.focus();
   }, [searchParams]);
-  // Every filter lives in the URL, so a shared link shows the same hits (criteria of the core search).
-  const filters = useMemo(() => filterAusUrl(searchParams), [searchParams]);
+  // Every filter lives in the URL, so a shared link shows the same hits (criteria of the core search). Preset filters
+  // of the art stay out of the URL and win over the same key in it.
+  const vor = useMemo(() => Object.fromEntries(Object.entries(voreinstellung ?? {}).filter(([, v]) => v)) as Record<string, string>, [voreinstellung]);
+  const istVor = (key: string) => key in vor;
+  const urlFilter = useMemo(() => {
+    const f = filterAusUrl(searchParams);
+    for (const k of Object.keys(vor)) delete f[k];
+    return f;
+  }, [searchParams, vor]);
+  const filters = useMemo(() => ({ ...urlFilter, ...vor }) as SearchCriteria, [urlFilter, vor]);
+
+  // Voreingestellte Schlüssel gehören nicht in die Adresse: Beim Öffnen fliegen sie mit replace heraus.
+  useEffect(() => {
+    const schluessel = Object.keys(vor);
+    if (!schluessel.some((k) => searchParams.has(k))) return;
+    const next = new URLSearchParams(searchParams);
+    for (const k of schluessel) next.delete(k);
+    setSearchParams(next, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vor]);
 
   const setFilter = (key: string, val: unknown) => {
-    const next: Record<string, unknown> = { ...filters };
+    const next: Record<string, unknown> = { ...urlFilter };
     if (val === '' || val === false || val == null || (Array.isArray(val) && !val.length)) delete next[key];
     else next[key] = val;
     setSearchParams(filterInUrl(next as SearchCriteria), { replace: true });
@@ -109,25 +158,25 @@ export function CatalogPage() {
 
   // Filters on the statements of the profiles (learning action, its state); the rest goes to the core search.
   const f3 = useSuchdaten();
-  const f3Filter = { lernhandlung: typeof filters.lernhandlung === 'string' ? filters.lernhandlung : undefined, stand3: typeof filters.stand3 === 'string' ? filters.stand3 : undefined };
-  const textFilter = (k: string) => (typeof filters[k] === 'string' ? (filters[k] as string) : undefined);
   // Typisierung: nur bekannte Werte filtern. Solange sie nicht geladen ist oder bei einem unbekannten Wert (alter
   // Link, Tippfehler) wirkt der Filter nicht; der Chip sagt das.
   const typDaten = f3.suchkern?.typisierung;
-  const typGueltig = (feld: suchkern.TypFilterFeld): string | undefined => {
-    const w = textFilter(feld);
-    return w && suchkern.typWerte(typDaten, feld).some((b) => b.id === w) ? w : undefined;
-  };
-  const typFilter: suchkern.TypFilter = { klasse: typGueltig('klasse'), zweck: typGueltig('zweck'), ebene: typGueltig('ebene') };
-  const hits = useMemo(() => {
+  const { lh: f3Filter, typ: typFilter } = suchdatenFilter(filters, typDaten);
+  /** Treffer zu einer Filterauswahl: Kernsuche, dann Lernhandlung und Typisierung aus den Suchdaten. */
+  const treffe = useCallback((f: SearchCriteria) => {
     if (!search) return [];
-    const kern: Record<string, unknown> = { ...filters };
+    const kern: Record<string, unknown> = { ...f };
     for (const k of SUCHDATEN_FILTER_SCHLUESSEL) delete kern[k];
     const treffer = search.suche(kern as SearchCriteria);
     if (!f3.suchkern) return treffer;
-    const typ = f3.suchkern.typisierung;
-    return treffer.filter((b) => passtZuSuchkernFilter(f3.methode(b.kennung), f3Filter) && suchkern.passtZuTypFilter(typ?.methoden[b.kennung], typFilter));
-  }, [search, filters, f3]);
+    const { lh, typ } = suchdatenFilter(f, typDaten);
+    return treffer.filter((b) => passtZuSuchkernFilter(f3.methode(b.kennung), lh) && suchkern.passtZuTypFilter(typDaten?.methoden[b.kennung], typ));
+  }, [search, f3, typDaten]);
+  const hits = useMemo(() => treffe(filters), [treffe, filters]);
+  // Bestand der Art: alle Einträge, bei einer Voreinstellung nur die voreingestellten.
+  const basis = useMemo(() => (Object.keys(vor).length ? treffe(vor as SearchCriteria).length : bundle?.bausteine.length ?? 0), [treffe, vor, bundle]);
+  // Eine voreingestellte Typisierung wirkt erst mit den Suchdaten; bis dahin zeigt die Seite keine Treffer.
+  const wartetAufTyp = TYP_SCHLUESSEL.some(istVor) && !typDaten;
   // Typisierung (Vorschlag einer KI): Werte der drei Filter mit Anzahl der Methoden.
   const typ = f3.suchkern?.typisierung;
   const typWerte = (feld: suchkern.TypFilterFeld): Wert[] => {
@@ -173,6 +222,7 @@ export function CatalogPage() {
     </span>
   );
   const auswahl = (o: { key: string; label: string; werte: Wert[]; leer?: string; kennz?: [string, string]; info?: string; disabled?: boolean }) => {
+    if (istVor(o.key)) return null;
     const id = `kat-${o.key}`;
     return (
       <div className="kat-feld">
@@ -196,6 +246,7 @@ export function CatalogPage() {
     );
   };
   const zahlFeld = (o: { key: string; label: string; min: number; placeholder: string; info?: string }) => {
+    if (istVor(o.key)) return null;
     const id = `kat-${o.key}`;
     const v = filters[o.key];
     return (
@@ -217,6 +268,13 @@ export function CatalogPage() {
 
   if (loading) return <div className="page-section">Lade FMT-Methodenkatalog…</div>;
   if (error || !bundle || !search) return <div className="page-section">Fehler: {error}</div>;
+  if (wartetAufTyp)
+    return (
+      <div className="page-section">
+        <ArtKopf art={artDaten} />
+        <p role={f3.error ? 'alert' : 'status'}>{f3.error ? 'Diese Auswahl ist gerade nicht verfügbar.' : 'Lade die Einträge …'}</p>
+      </div>
+    );
 
   const ansatzValues = valuesOf('ansatz');
   const activeAnsatz = typeof filters.ansatz === 'string' ? filters.ansatz : '';
@@ -226,7 +284,9 @@ export function CatalogPage() {
 
   // Active filters as removable chips above the hits (the search text stands in its own field).
   const aktiv: Array<{ key: string; text: string; weg: () => void }> = [];
-  const nimm = (key: string, text: string, weg = () => setFilter(key, '')) => aktiv.push({ key: `${key}:${text}`, text, weg });
+  const nimm = (key: string, text: string, weg = () => setFilter(key, '')) => {
+    if (!istVor(key)) aktiv.push({ key: `${key}:${text}`, text, weg });
+  };
   const wahl = (key: string, name: string, schema: string) => {
     const v = filters[key];
     if (typeof v === 'string' && v) nimm(key, `${name}: ${labelOf(schema, v)}`);
@@ -268,37 +328,36 @@ export function CatalogPage() {
   if (typeof filters.minEvidenz === 'string') nimm('minEvidenz', filters.minEvidenz === 'A' ? 'Evidenz: Grad A' : `Evidenz: Grad ${filters.minEvidenz} oder besser`);
   if (typeof filters.status === 'string') nimm('status', filters.status === 'kuratiert' ? 'Kuratiert' : 'Ersterfassung');
 
-  const filterAnzahl = Object.keys(filters).length;
-  const weitereAktiv = Object.keys(filters).filter((k) => !HAUPTFILTER.has(k)).length;
+  const filterAnzahl = Object.keys(urlFilter).length;
+  const weitereAktiv = Object.keys(urlFilter).filter((k) => !HAUPTFILTER.has(k)).length;
 
   const entferne = (i: number, weg: () => void) => {
     fokusNach.current = i;
     weg();
   };
 
-  const pickForCompare = (kennung: string) => {
-    setComparePair([kennung, comparePair[0] === kennung ? comparePair[1] : comparePair[0]]);
-    navigate('/vergleich');
-  };
-
   const addToPlanner = (kennung: string) => {
     queueBlockForPlanner(kennung);
-    navigate('/planer');
+    navigate('/');
   };
 
   return (
     <div className="page-section kat">
       <div className="kat-kopf">
         <div>
-          <h1>Methodenkatalog</h1>
-          <p className="muted kat-lead">
-            {bundle.bausteine.length - hilfenAnzahl} Unterrichtsmethoden und {hilfenAnzahl} Hilfen für Bildung im deutschsprachigen Raum – beschrieben
-            in Facetten nach W-Feldern, verknüpfbar über Lernzustände und maschinenlesbar unter CC BY 4.0 (Jan Schachtschabel).
-          </p>
-          {f3.suchkern && <SuchkernBestand data={f3.suchkern} />}
+          <ArtKopf art={artDaten} />
+          {!Object.keys(vor).length && (
+            <>
+              <p className="muted kat-lead">
+                {bundle.bausteine.length - hilfenAnzahl} Unterrichtsmethoden und {hilfenAnzahl} Hilfen für Bildung im deutschsprachigen Raum – beschrieben
+                in Facetten nach W-Feldern, verknüpfbar über Lernzustände und maschinenlesbar unter CC BY 4.0 (Jan Schachtschabel).
+              </p>
+              {f3.suchkern && <SuchkernBestand data={f3.suchkern} />}
+            </>
+          )}
         </div>
         <div className="kat-kopf-aktionen">
-          <Link to="/planer" className="btn btn-primary">
+          <Link to="/" className="btn btn-primary">
             ✦ Szenario im Baukasten planen
           </Link>
           <Link to="/systematik" className="btn">
@@ -333,7 +392,7 @@ export function CatalogPage() {
           </div>
           <div className="kat-treffer">
             <p className="kat-trefferzahl" data-testid="trefferzahl" aria-live="polite">
-              <strong className="bk-num">{hits.length}</strong> von {bundle.bausteine.length} Einträgen
+              <strong className="bk-num">{hits.length}</strong> von {basis} Einträgen
             </p>
             <button type="button" className="bk-btn bk-btn--klein" onClick={resetFilters} disabled={!filterAnzahl}>
               Filter zurücksetzen
@@ -343,28 +402,30 @@ export function CatalogPage() {
 
         {/* Methods carry a phase, helps support learners inside a method */}
         <div className="kat-artzeile">
-          <div className="kat-artkopf">
-            <ul className="kat-segment" role="group" aria-label="Methoden / Hilfen">
-              <li>
-                <button type="button" aria-pressed={!activeArt} onClick={() => setFilter('eintragsart', '')}>
-                  Methoden und Hilfen <span className="kat-anzahl">({bundle.bausteine.length})</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" aria-pressed={activeArt === 'methode'} onClick={() => setFilter('eintragsart', activeArt === 'methode' ? '' : 'methode')}>
-                  Methoden <span className="kat-anzahl">({bundle.bausteine.length - hilfenAnzahl})</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" aria-pressed={activeArt === 'hilfe'} onClick={() => setFilter('eintragsart', activeArt === 'hilfe' ? '' : 'hilfe')}>
-                  Hilfen <span className="kat-anzahl">({hilfenAnzahl})</span>
-                </button>
-              </li>
-            </ul>
-            <InfoKnopf thema="Hilfen" rechts>
-              {HILFE_TITEL}
-            </InfoKnopf>
-          </div>
+          {!istVor('eintragsart') && (
+            <div className="kat-artkopf">
+              <ul className="kat-segment" role="group" aria-label="Methoden / Hilfen">
+                <li>
+                  <button type="button" aria-pressed={!activeArt} onClick={() => setFilter('eintragsart', '')}>
+                    Methoden und Hilfen <span className="kat-anzahl">({bundle.bausteine.length})</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" aria-pressed={activeArt === 'methode'} onClick={() => setFilter('eintragsart', activeArt === 'methode' ? '' : 'methode')}>
+                    Methoden <span className="kat-anzahl">({bundle.bausteine.length - hilfenAnzahl})</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" aria-pressed={activeArt === 'hilfe'} onClick={() => setFilter('eintragsart', activeArt === 'hilfe' ? '' : 'hilfe')}>
+                    Hilfen <span className="kat-anzahl">({hilfenAnzahl})</span>
+                  </button>
+                </li>
+              </ul>
+              <InfoKnopf thema="Hilfen" rechts>
+                {HILFE_TITEL}
+              </InfoKnopf>
+            </div>
+          )}
           <div className="kat-ansatzzeile">
             <span className="kat-ansatz-titel" aria-hidden="true">
               Ansatz
@@ -611,7 +672,7 @@ export function CatalogPage() {
           {hits.map((b) => {
             const grade = search.bestGrade(b);
             return (
-              <article key={b.kennung} className="card method-card">
+              <article key={b.kennung} className="card method-card kachel">
                 <div className="method-card-head">
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <MethodPictogram type={b.piktogramm} />
@@ -675,8 +736,13 @@ export function CatalogPage() {
                     <EvidenceBadge grade={grade} />
                   </div>
                   <div style={{ display: 'flex', gap: 6 }}>
-                    <button type="button" className="btn btn-sm" onClick={() => pickForCompare(b.kennung)}>
-                      Vergleich
+                    <button
+                      type="button"
+                      className="btn btn-sm merken"
+                      aria-pressed={merkliste.kennungen.includes(b.kennung)}
+                      onClick={() => merkliste.umschalten(b.kennung)}
+                    >
+                      {merkliste.kennungen.includes(b.kennung) ? 'Gemerkt' : 'Merken'}
                     </button>
                     {!istHilfe(b) && (
                       <button type="button" className="btn btn-sm" onClick={() => addToPlanner(b.kennung)}>
@@ -728,13 +794,23 @@ export function CatalogPage() {
                     <EvidenceBadge grade={search.bestGrade(b)} />
                   </td>
                   <td style={{ whiteSpace: 'nowrap' }}>
-                    {istHilfe(b) ? (
-                      <span className="muted">Hilfe</span>
-                    ) : (
-                      <button type="button" className="btn btn-sm" onClick={() => addToPlanner(b.kennung)}>
-                        + Baukasten
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <button
+                        type="button"
+                        className="btn btn-sm merken"
+                        aria-pressed={merkliste.kennungen.includes(b.kennung)}
+                        onClick={() => merkliste.umschalten(b.kennung)}
+                      >
+                        {merkliste.kennungen.includes(b.kennung) ? 'Gemerkt' : 'Merken'}
                       </button>
-                    )}
+                      {istHilfe(b) ? (
+                        <span className="muted">Hilfe</span>
+                      ) : (
+                        <button type="button" className="btn btn-sm" onClick={() => addToPlanner(b.kennung)}>
+                          + Baukasten
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}

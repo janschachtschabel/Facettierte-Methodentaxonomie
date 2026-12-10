@@ -1,3 +1,4 @@
+import { trifftSuche } from '../../data/trifftSuche.js';
 import {
   DIFF_MATRIX_MEASURES,
   DIFF_MATRIX_PERSONAS,
@@ -44,6 +45,10 @@ export const MERKMAL_GRUPPEN: Array<{ id: string; name: string; merkmale: Matrix
       .map((k) => ({ id: k.id, name: k.name, oberId: ok.id, oberName: ok.name, auspraegungen: k.auspraegungen.map((a) => ({ id: a.id, name: a.name })) }))
   }))
   .filter((g) => g.merkmale.length > 0);
+
+/** Findet die Suche diese Lernvoraussetzung? Name, Oberkategorie und Ausprägungen zählen. */
+export const passtMerkmal = (suche: string, m: MatrixMerkmal): boolean =>
+  trifftSuche(suche, m.name, m.oberName, m.auspraegungen.map((a) => a.name).join(' '));
 
 const MERKMAL_JE_ID = new Map(MERKMAL_GRUPPEN.flatMap((g) => g.merkmale.map((m) => [m.id, m] as const)));
 const AUSPRAEGUNG_JE_ID = new Map(

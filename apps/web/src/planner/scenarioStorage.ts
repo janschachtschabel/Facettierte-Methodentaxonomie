@@ -33,12 +33,70 @@ export interface ActivePlannerDraft {
   anfrage?: MatchRequest;
   /** What step 1 states explicitly for the check of the subgroups (learning actions, class size, teachers). */
   suchkern?: { handlungen: string[]; anzahl?: number; lehrende?: number };
+  /** Offener Schritt des Baukastens (1 bis 5); fehlt bei älteren Entwürfen. */
+  schritt?: 1 | 2 | 3 | 4 | 5;
+  /** Material je Phase (Schritt 4): zugeordnete OER. */
+  oerByStep?: Record<string, OerResource[]>;
+  /** Materialien: übernommene Hilfen und Begleitstränge, dazu von der KI erzeugte Materialien. */
+  generatedMaterials?: GeneratedMaterialItem[];
+  /** KI-Ausgestaltung (Schritt 5): thematische Tabelle und Ausarbeitung. */
+  thematicRows?: ThematicPhaseRow[] | null;
+  elaboration?: string | null;
+  /** KI-Vorschläge zur Differenzierung je Phase. */
+  aiDiffByStep?: Record<string, StepDiffSuggestion[]>;
+  /** Der KI-Teil passte nicht in den Speicher und fehlt; der Baukasten sagt es nach dem Laden. */
+  kiAusgelassen?: true;
 }
 
-export function saveActivePlannerDraft(draft: ActivePlannerDraft): void {
+/** Übernommene Hilfen und Begleitstränge sind Zuordnungen der Lehrkraft; alle anderen Materialien erzeugt die KI. */
+const istKiMaterial = (m: GeneratedMaterialItem) => m.materialType !== 'hilfe' && m.materialType !== 'begleitstrang';
+
+/** Der Entwurf ohne die Ergebnisse der KI; `kiAusgelassen` steht nur, wenn wirklich etwas wegfiel. */
+export function entwurfOhneKi(draft: ActivePlannerDraft): ActivePlannerDraft {
+  const { thematicRows, elaboration, aiDiffByStep, generatedMaterials, ...rest } = draft;
+  const fiel =
+    Boolean(thematicRows?.length) ||
+    Boolean(elaboration) ||
+    Object.values(aiDiffByStep ?? {}).some((l) => l?.length) ||
+    Boolean(generatedMaterials?.some(istKiMaterial));
+  return {
+    ...rest,
+    ...(generatedMaterials ? { generatedMaterials: generatedMaterials.filter((m) => !istKiMaterial(m)) } : {}),
+    ...(fiel ? { kiAusgelassen: true as const } : {})
+  };
+}
+
+/**
+ * Schreibt den laufenden Entwurf in `sessionStorage` (je Tab). Passt er nicht, folgt ein zweiter Versuch ohne die
+ * Ergebnisse der KI. Gibt zurück, was gespeichert wurde.
+ */
+export function saveActivePlannerDraft(draft: ActivePlannerDraft): 'voll' | 'ohneKi' | 'nicht' {
+  let speicher: Storage;
+  try {
+    if (typeof window === 'undefined' || !window.sessionStorage) return 'nicht';
+    speicher = window.sessionStorage;
+  } catch {
+    return 'nicht';
+  }
+  try {
+    speicher.setItem(ACTIVE_PLANNER_DRAFT_KEY, JSON.stringify(draft));
+    return 'voll';
+  } catch {
+    // meist: Speicher voll
+  }
+  try {
+    speicher.setItem(ACTIVE_PLANNER_DRAFT_KEY, JSON.stringify(entwurfOhneKi(draft)));
+    return 'ohneKi';
+  } catch {
+    return 'nicht';
+  }
+}
+
+/** Löscht den laufenden Entwurf dieser Sitzung („Neu beginnen“); gespeicherte Szenarien bleiben. */
+export function clearActivePlannerDraft(): void {
   try {
     if (typeof window !== 'undefined' && window.sessionStorage) {
-      window.sessionStorage.setItem(ACTIVE_PLANNER_DRAFT_KEY, JSON.stringify(draft));
+      window.sessionStorage.removeItem(ACTIVE_PLANNER_DRAFT_KEY);
     }
   } catch {
     // ignore storage errors
@@ -54,7 +112,35 @@ export function loadActivePlannerDraft(): ActivePlannerDraft | null {
     if (!parsed || typeof parsed !== 'object' || !parsed.arrangement || parsed.arrangement.typ !== 'Arrangement') {
       return null;
     }
-    return parsed as ActivePlannerDraft;
+    // Material und KI-Teil: nur wohlgeformte Werte; Links nur mit http(s)/mailto.
+    const istObjekt = (v: unknown): v is Record<string, unknown> => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+    const {
+      oerByStep,
+      generatedMaterials,
+      thematicRows,
+      elaboration,
+      aiDiffByStep,
+      kiAusgelassen,
+      ...rest
+    } = parsed;
+    return {
+      ...(rest as ActivePlannerDraft),
+      ...(istObjekt(oerByStep)
+        ? { oerByStep: Object.fromEntries(Object.entries(oerByStep).map(([k, v]) => [k, safeOerList(v as OerResource[])])) }
+        : {}),
+      ...(Array.isArray(generatedMaterials)
+        ? {
+            generatedMaterials: generatedMaterials.filter(
+              (m): m is GeneratedMaterialItem =>
+                istObjekt(m) && typeof m.id === 'string' && typeof m.stepKey === 'string' && typeof m.content === 'string' && typeof m.materialType === 'string'
+            )
+          }
+        : {}),
+      ...(Array.isArray(thematicRows) ? { thematicRows: thematicRows.filter((z) => istObjekt(z) && typeof z.key === 'string') } : {}),
+      ...(typeof elaboration === 'string' ? { elaboration } : {}),
+      ...(istObjekt(aiDiffByStep) ? { aiDiffByStep } : {}),
+      ...(kiAusgelassen === true ? { kiAusgelassen } : {})
+    };
   } catch {
     return null;
   }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { gruppenspanne, istHilfe, type FacetMeta } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
+import { useMerkliste } from '../data/merkliste.js';
 import { useSuchdaten } from '../data/SuchdatenContext.js';
 import { useProfile } from '../data/ProfileContext.js';
 import { EigenschaftenNachWFeldern } from '../components/profil/EigenschaftenNachWFeldern.js';
@@ -71,7 +72,8 @@ export const MARKEN_INFO = 'Lila: didaktischer Ansatz. Blau: Lernfunktion. Grau 
 export function MethodDetailPage() {
   const { kennung } = useParams();
   const navigate = useNavigate();
-  const { bundle, blocksById, search, labelOf, setComparePair, comparePair, queueBlockForPlanner } = useCatalog();
+  const { bundle, blocksById, search, labelOf, queueBlockForPlanner } = useCatalog();
+  const merkliste = useMerkliste();
   const f3 = useSuchdaten();
   const profile = useProfile();
   const [copied, setCopied] = useState(false);
@@ -85,7 +87,7 @@ export function MethodDetailPage() {
       <div className="page-section">
         <h1>Methode nicht gefunden</h1>
         <p>Der Baustein „{kennung}“ existiert nicht im Katalog.</p>
-        <Link to="/" className="btn">
+        <Link to="/katalog/methoden" className="btn">
           ← Zurück zum Katalog
         </Link>
       </div>
@@ -139,7 +141,7 @@ export function MethodDetailPage() {
   return (
     <div className="page-section">
       <div style={{ marginBottom: 14 }}>
-        <Link to="/" className="btn btn-sm">
+        <Link to="/katalog/methoden" className="btn btn-sm">
           ← Alle Methoden
         </Link>
       </div>
@@ -205,21 +207,20 @@ export function MethodDetailPage() {
                 className="btn btn-primary"
                 onClick={() => {
                   queueBlockForPlanner(b.kennung);
-                  navigate('/planer');
+                  navigate('/');
                 }}
               >
                 + In Szenario-Baukasten übernehmen
               </button>
             )}
+            {/* Vergleichen geht über die Merkliste, wie bei den Kacheln im Katalog. */}
             <button
               type="button"
-              className="btn"
-              onClick={() => {
-                setComparePair([b.kennung, comparePair[0] === b.kennung ? comparePair[1] : comparePair[0]]);
-                navigate('/vergleich');
-              }}
+              className="btn merken"
+              aria-pressed={merkliste.kennungen.includes(b.kennung)}
+              onClick={() => merkliste.umschalten(b.kennung)}
             >
-              Mit anderer Methode vergleichen
+              {merkliste.kennungen.includes(b.kennung) ? 'Gemerkt' : 'Merken'}
             </button>
             <a className="btn" href={`/bausteine/${b.kennung}.jsonld`} target="_blank" rel="noreferrer">
               JSON-LD öffnen
@@ -385,7 +386,7 @@ export function MethodDetailPage() {
                       <td>
                         <strong>{k.label}</strong>
                         <div>
-                          <Link to={`/ablaufmuster?kette=${encodeURIComponent(k.kette)}`} style={{ fontSize: 12 }}>
+                          <Link to={`/katalog/ablaufmuster?kette=${encodeURIComponent(k.kette)}`} style={{ fontSize: 12 }}>
                             Ablaufmuster ansehen
                           </Link>
                         </div>

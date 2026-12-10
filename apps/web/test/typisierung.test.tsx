@@ -54,7 +54,7 @@ describe('Web: Typisierung 3.2.9', () => {
     expect(t.textContent).toMatch(/Ansatz: Zeitlich und örtlich flexibel/);
     expect(t.textContent).toMatch(/Hauptzweck/);
     expect(t.textContent).toMatch(/Vorschlag einer KI, von keiner Fachperson geprüft/);
-    expect(within(t).getByText('Ablaufgerüst').closest('a')?.getAttribute('href')).toBe('/?klasse=klasse.geruest');
+    expect(within(t).getByText('Ablaufgerüst').closest('a')?.getAttribute('href')).toBe('/katalog/methoden?klasse=klasse.geruest');
   });
 
   it('Katalog filtert nach Art: nur die sechs Ablaufgerüste', () => {

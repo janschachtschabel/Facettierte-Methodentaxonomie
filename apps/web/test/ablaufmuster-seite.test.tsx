@@ -2,11 +2,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { fmt4 } from '@fmt/core';
 import { ladeMusterRegister } from '@fmt/core/fmt4-laden';
 import { AblaufmusterPage } from '../src/pages/AblaufmusterPage.js';
+import { vergissMuster } from '../src/data/musterDaten.js';
 import { ROOT } from './suchkern-hilfe.js';
+
+// Der Kopf der Art liest die Zahlen aus dem Katalog.
+vi.mock('../src/data/CatalogContext.js', () => ({ useCatalog: () => ({ bundle: null }) }));
 
 const DATA = path.join(ROOT, 'data');
 const BUNDLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8'));
@@ -29,22 +33,34 @@ function mitDaten() {
   return fetchMock;
 }
 
-const zeige = (url = '/ablaufmuster') => {
+function Ort() {
+  const o = useLocation();
+  return <output data-testid="ort">{o.pathname + o.search + o.hash}</output>;
+}
+const seiten = (
+  <Routes>
+    <Route path="/katalog/ablaufmuster/:id?" element={<AblaufmusterPage teil="muster" />} />
+    <Route path="/katalog/ansaetze/:id?" element={<AblaufmusterPage teil="ansaetze" />} />
+  </Routes>
+);
+const zeige = (url = '/katalog/ablaufmuster') => {
   mitDaten();
   return render(
     <MemoryRouter initialEntries={[url]}>
-      <AblaufmusterPage />
+      {seiten}
+      <Ort />
     </MemoryRouter>
   );
 };
+const ort = () => screen.getByTestId('ort').textContent;
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
-  window.history.replaceState(null, '', '/');
+  vergissMuster();
 });
 
-describe('Seite Ablaufmuster und Ansätze', () => {
+describe('Katalog-Arten Ablaufmuster und Ansätze', () => {
   it('Kacheln der Muster in zwei Gruppen: 16 im Baukasten, 8 Entwurf', async () => {
     zeige();
     const imBk = await screen.findByRole('list', { name: 'Ablaufmuster im Baukasten' });
@@ -67,7 +83,7 @@ describe('Seite Ablaufmuster und Ansätze', () => {
     expect(schritte.textContent).toContain(`${m.schritte[0].zeitanteil} %`);
     expect(schritte.textContent).toContain(m.schritte[0].funktionen[0].label);
     expect(schritte.textContent).toContain('Hier zeigt sich der Lernerfolg');
-    expect(window.location.hash).toBe('#sequence.inquiry_5e');
+    expect(ort()).toBe('/katalog/ablaufmuster/sequence.inquiry_5e');
   });
 
   it('Muster ohne Nachweisschritt nennt die Lücke; Beispielmethoden verlinken die Methode', async () => {
@@ -80,7 +96,7 @@ describe('Seite Ablaufmuster und Ansätze', () => {
   });
 
   it('Ansätze als Kacheln nach Art; Klick zeigt Muster und Methoden', async () => {
-    zeige();
+    zeige('/katalog/ansaetze');
     for (const art of ANSICHT.arten) {
       const liste = await screen.findByRole('list', { name: `Ansätze: ${art.label}` });
       expect(within(liste).getAllByRole('button').length, art.id).toBe(ANSICHT.ansaetze.filter((a) => a.art === art.id).length);
@@ -89,34 +105,52 @@ describe('Seite Ablaufmuster und Ansätze', () => {
     const r = screen.getByRole('region', { name: 'Spielbasiert' });
     expect(r.textContent).toContain('Spielbasiert lernen');
     expect(within(r).getAllByRole('link').map((a) => a.getAttribute('href'))).toContain('/methoden/rollenspiel');
+    expect(ort()).toBe('/katalog/ansaetze/approach.spielbasiert');
   });
 
-  it('Sprungmarke und ?kette= öffnen das Muster beim Laden', async () => {
-    window.history.replaceState(null, '', '/ablaufmuster#approach.genetisch');
-    zeige();
+  it('Links zwischen Muster und Ansatz führen auf den Pfad des Ziels', async () => {
+    zeige('/katalog/ansaetze/approach.genetisch');
+    const r = await screen.findByRole('region', { name: 'Genetisch' });
+    const zumMuster = within(r).getAllByRole('link').find((a) => a.getAttribute('href')?.startsWith('/katalog/ablaufmuster/'))!;
+    fireEvent.click(zumMuster);
+    expect(ort()).toBe(zumMuster.getAttribute('href'));
+    const m = ANSICHT.muster.find((x) => `/katalog/ablaufmuster/${x.id}` === ort())!;
+    const details = screen.getByRole('region', { name: m.label });
+    expect(within(details).getAllByRole('link').map((a) => a.getAttribute('href'))).toContain('/katalog/ansaetze/approach.genetisch');
+  });
+
+  it('alte Sprungmarke und ?kette= öffnen das Muster beim Laden über seinen Pfad', async () => {
+    zeige('/katalog/ablaufmuster#approach.genetisch');
     expect(await screen.findByRole('region', { name: 'Genetisch' })).toBeTruthy();
+    expect(ort()).toBe('/katalog/ansaetze/approach.genetisch');
     cleanup();
-    window.history.replaceState(null, '', '/ablaufmuster?kette=fuenf-e');
-    zeige('/ablaufmuster?kette=fuenf-e');
+    vergissMuster();
+    zeige('/katalog/ablaufmuster?kette=fuenf-e');
     expect(await screen.findByRole('region', { name: 'Forschend-entdeckend (5E)' })).toBeTruthy();
+    expect(ort()).toBe('/katalog/ablaufmuster/sequence.inquiry_5e');
   });
 
-  it('keine Versionsnummern, keine internen Merkmalscodes, keine Eignungswörter im sichtbaren Text', async () => {
-    zeige();
-    await screen.findByRole('list', { name: 'Ablaufmuster im Baukasten' });
-    for (const k of screen.getAllByRole('button', { name: /\(/ }).slice(0, 3)) fireEvent.click(k);
-    const t = document.body.textContent ?? '';
+  it('unbekannte Kennung im Pfad: Hinweis statt Details', async () => {
+    zeige('/katalog/ablaufmuster/gibt-es-nicht');
+    const hinweis = await screen.findByText(/Diesen Eintrag gibt es nicht/);
+    expect(hinweis.getAttribute('role')).toBe('status');
+    expect(within(hinweis).getByRole('link', { name: 'Alle anzeigen' }).getAttribute('href')).toBe('/katalog/ablaufmuster');
+    expect(screen.queryByRole('button', { expanded: true })).toBeNull();
+  });
+
+  it.each(['/katalog/ablaufmuster', '/katalog/ansaetze'])('%s: keine Versionsnummern, keine internen Merkmalscodes, keine Eignungswörter im sichtbaren Text', async (url) => {
+    zeige(url);
+    await screen.findAllByRole('list');
+    for (const k of screen.getAllByRole('button', { name: /\(|,/ }).slice(0, 3)) fireEvent.click(k);
+    // Ohne die Adresszeile des Tests: Die Kennung steht nur im Pfad, nicht im sichtbaren Text.
+    const t = (document.body.textContent ?? '').replace(ort() ?? '', '');
     expect(t).not.toMatch(/FMT|\b[234]\.\d\b|\bF\d\d\b|kette_2_1|soll_4_0|sequence\.|approach\./);
     expect(t).not.toMatch(/\b(geeignet|empfohlen|passend)\b/i);
   });
 
   it('Ladefehler wird genannt', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 500, json: async () => ({}) }) as Response));
-    render(
-      <MemoryRouter>
-        <AblaufmusterPage />
-      </MemoryRouter>
-    );
+    render(<MemoryRouter initialEntries={['/katalog/ablaufmuster']}>{seiten}</MemoryRouter>);
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('konnten nicht geladen werden'));
   });
 });

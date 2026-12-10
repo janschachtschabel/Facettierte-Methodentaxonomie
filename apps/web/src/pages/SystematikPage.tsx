@@ -18,6 +18,7 @@ import { Vokabulare } from '../components/suchkern/systematik/Vokabulare.js';
 import { Ablaufplanung } from '../components/suchkern/systematik/Ablaufplanung.js';
 import { Link } from 'react-router-dom';
 import { InfoKnopf } from '../components/InfoKnopf.js';
+import { katalogArten } from '../data/katalogArten.js';
 import { PLAN_STATUS_KLARTEXT, bestand, planStatus, verbindlichkeiten } from '../components/suchkern/systematik/daten.js';
 
 export { zuordnungsStufen, GRUNDLAGE_TEXT } from '../components/suchkern/systematik/Ablaufplanung.js';
@@ -26,6 +27,9 @@ type Bundle = suchkern.SuchkernBundle;
 type suchkernProfil = NonNullable<ReturnType<typeof useProfile>['buendel']>;
 
 const zahl = (n: number) => n.toLocaleString('de-DE');
+
+/** Namen und Adressen der Katalog-Arten (ohne Zahlen) für die Verweise der Seite. */
+const KATALOG_ARTEN = katalogArten({ bundle: null, muster: null, profile: null, istGeruest: null });
 
 /**
  * Sprungziele der Seite in ihrer Reihenfolge: erst was man zum Verstehen braucht, dann Nachschlagen, am Ende Stand
@@ -318,6 +322,15 @@ export function SystematikPage() {
             Die Taxonomie beschreibt jede Methode in Facetten. Jede Facette gehört zu einem oder mehreren der neun W-Felder, die
             den didaktischen W-Fragen folgen. Dieselben W-Felder ordnen die Anfrage einer Lehrkraft und die Methoden im Katalog.
           </p>
+          <p className="suchkern-kopf-lede">
+            Im Katalog nachschlagen:{' '}
+            {KATALOG_ARTEN.map((a, i) => (
+              <span key={a.id}>
+                {i > 0 && ' · '}
+                <Link to={a.pfad}>{a.titel}</Link>
+              </span>
+            ))}
+          </p>
           <nav aria-label="Abschnitte der Seite" className="card suchkern-kopf-nav" style={{ padding: '12px 14px' }}>
             <ol>
               {ABSCHNITTE.map(([id, t]) => (
@@ -517,7 +530,7 @@ export function SystematikPage() {
             Braucht eine Teilgruppe etwas anderes, gilt eine feste Reihenfolge: zuerst ein anderer Zugang, dann eine Hilfe, dann
             eine Rolle, die weiter zur verlangten Handlung beiträgt, und erst zuletzt eine andere Methode. Eine Anpassung darf den
             Lernanspruch nicht still absenken. Teilgruppen gibt es nur als Anzahl mit Bedarf, nie als Angaben über einzelne
-            Lernende.
+            Lernende. Die Maßnahmen je Lernvoraussetzung stehen im Katalog unter <Link to="/katalog/teilgruppen">Teilgruppen</Link>.
           </p>
           <div className="card suchkern-merke">
             <h3 style={{ marginTop: 0 }}>Was die Anzeige je Teilgruppe sagt</h3>
@@ -552,8 +565,8 @@ export function SystematikPage() {
           noch nicht abgenommen. Abläufe des Baukastens sind Vorlagen, keine Zusage: {uiT.zusagegrenzen.plan}
         </p>
         <p className="suchkern-text">
-          Alle Ablaufmuster mit ihren Schritten, Zeitanteilen und Varianten und die didaktischen Ansätze stehen auf der Seite{' '}
-          <Link to="/ablaufmuster">Ablaufmuster und Ansätze</Link>.
+          Alle Ablaufmuster mit ihren Schritten, Zeitanteilen und Varianten stehen im Katalog unter{' '}
+          <Link to="/katalog/ablaufmuster">Ablaufmuster</Link>, die didaktischen Ansätze unter <Link to="/katalog/ansaetze">Ansätze</Link>.
         </p>
         <Ablaufplanung />
       </Abschnitt>
@@ -562,7 +575,8 @@ export function SystematikPage() {
       <Abschnitt id="facetten" titel={`Alle ${nF} Methodenfacetten und ${pb.szenarioFacetten.length} Szenariofacetten`}>
         <p className="suchkern-text">
           Die Tabelle nennt jede Facette eines Methodenprofils mit W-Feldern, Aussageart, Rolle, Werttyp und Definition.{' '}
-          {best.facettenMitAussagen} der {nF} Facetten tragen heute Aussagen an Methoden.
+          {best.facettenMitAussagen} der {nF} Facetten tragen heute Aussagen an Methoden. Zum Nachschlagen stehen sie auch{' '}
+          <Link to="/katalog/facetten">im Katalog</Link>.
         </p>
         <FacettenTabelle buendel={pb} />
       </Abschnitt>

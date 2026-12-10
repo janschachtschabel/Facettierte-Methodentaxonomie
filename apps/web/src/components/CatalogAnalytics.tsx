@@ -477,7 +477,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
                       >
                         {cnt > 0 ? (
                           <Link
-                            to={`/?reichweite=${r.id}&lernfunktion=${lf.id}`}
+                            to={`/katalog/methoden?reichweite=${r.id}&lernfunktion=${lf.id}`}
                             style={{ color: 'inherit', textDecoration: 'none', display: 'block' }}
                             title={`${cnt} Methoden (${r.id.toUpperCase()} · ${lf.label}) im Katalog anzeigen`}
                           >
@@ -507,7 +507,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
             {ansatzStats.rows.map((r) => (
               <Link
                 key={r.id}
-                to={`/?ansatz=${r.id}`}
+                to={`/katalog/methoden?ansatz=${r.id}`}
                 style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
                 title={`${r.label} im Katalog filtern`}
               >
@@ -545,7 +545,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
             {stateStats.rows.map((s) => (
               <Link
                 key={s.id}
-                to={`/?liefert=${s.id}`}
+                to={`/katalog/methoden?liefert=${s.id}`}
                 style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
                 title={`Bausteine anzeigen, die „${s.label}“ liefern`}
               >
@@ -576,7 +576,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
           {durationBuckets.map((b) => (
             <Link
               key={b.id}
-              to={b.max ? `/?maxDauer=${b.max}` : '/'}
+              to={b.max ? `/katalog/methoden?maxDauer=${b.max}` : '/katalog/methoden'}
               className="card"
               style={{ padding: 12, textDecoration: 'none', color: 'inherit', background: 'var(--paper)' }}
             >

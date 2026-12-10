@@ -150,7 +150,7 @@ export function MehrAngabenFelder({
             </Feld>
             <a
               className="bk-feld-link"
-              href={`/ablaufmuster${w.kette && w.kette !== freierAblauf ? `?kette=${encodeURIComponent(w.kette)}` : ''}`}
+              href={`/katalog/ablaufmuster${w.kette && w.kette !== freierAblauf ? `?kette=${encodeURIComponent(w.kette)}` : ''}`}
               target="_blank"
               rel="noopener"
             >
