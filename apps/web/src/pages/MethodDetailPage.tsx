@@ -85,7 +85,7 @@ export function MethodDetailPage() {
       <div className="page-section">
         <h1>Methode nicht gefunden</h1>
         <p>Der Baustein „{kennung}“ existiert nicht im Katalog.</p>
-        <Link to="/" className="btn">
+        <Link to="/katalog/methoden" className="btn">
           ← Zurück zum Katalog
         </Link>
       </div>
@@ -139,7 +139,7 @@ export function MethodDetailPage() {
   return (
     <div className="page-section">
       <div style={{ marginBottom: 14 }}>
-        <Link to="/" className="btn btn-sm">
+        <Link to="/katalog/methoden" className="btn btn-sm">
           ← Alle Methoden
         </Link>
       </div>
@@ -205,7 +205,7 @@ export function MethodDetailPage() {
                 className="btn btn-primary"
                 onClick={() => {
                   queueBlockForPlanner(b.kennung);
-                  navigate('/planer');
+                  navigate('/');
                 }}
               >
                 + In Szenario-Baukasten übernehmen
@@ -385,7 +385,7 @@ export function MethodDetailPage() {
                       <td>
                         <strong>{k.label}</strong>
                         <div>
-                          <Link to={`/ablaufmuster?kette=${encodeURIComponent(k.kette)}`} style={{ fontSize: 12 }}>
+                          <Link to={`/katalog/ablaufmuster?kette=${encodeURIComponent(k.kette)}`} style={{ fontSize: 12 }}>
                             Ablaufmuster ansehen
                           </Link>
                         </div>

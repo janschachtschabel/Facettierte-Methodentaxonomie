@@ -283,7 +283,7 @@ export function CatalogPage() {
 
   const addToPlanner = (kennung: string) => {
     queueBlockForPlanner(kennung);
-    navigate('/planer');
+    navigate('/');
   };
 
   return (
@@ -298,7 +298,7 @@ export function CatalogPage() {
           {f3.suchkern && <SuchkernBestand data={f3.suchkern} />}
         </div>
         <div className="kat-kopf-aktionen">
-          <Link to="/planer" className="btn btn-primary">
+          <Link to="/" className="btn btn-primary">
             ✦ Szenario im Baukasten planen
           </Link>
           <Link to="/systematik" className="btn">

@@ -263,7 +263,7 @@ export function Ablaufplanung() {
             </table>
           </div>
           <div style={{ marginTop: 12 }}>
-            <Link to="/planer" className="btn btn-primary btn-sm">
+            <Link to="/" className="btn btn-primary btn-sm">
               Im Szenario-Baukasten ausprobieren →
             </Link>
           </div>

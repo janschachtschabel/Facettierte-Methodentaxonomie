@@ -625,7 +625,7 @@ export function SzenarioPruefung() {
     } catch {
       // ignore storage errors
     }
-    navigate('/planer?from=diff');
+    navigate('/?from=diff');
   };
 
   const showSection = (tab: Exclude<ResultTab, 'alle'>) => activeTab === 'alle' || activeTab === tab;
@@ -685,7 +685,7 @@ export function SzenarioPruefung() {
             </InfoKnopf>
           </div>
           {!livePlannerDraft && (
-            <Link to="/planer" className="muted" style={{ fontSize: 13.5 }}>
+            <Link to="/" className="muted" style={{ fontSize: 13.5 }}>
               Oder direkt im Szenario-Baukasten planen →
             </Link>
           )}
@@ -709,7 +709,7 @@ export function SzenarioPruefung() {
                   {livePlannerDraft.groups.filter((g) => g.active).length} Teilgruppen voreingestellt
                 </div>
               </div>
-              <Link to="/planer" className="btn btn-sm">
+              <Link to="/" className="btn btn-sm">
                 Im Baukasten bearbeiten →
               </Link>
             </div>

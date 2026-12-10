@@ -148,7 +148,7 @@ export function DifferentiationPage() {
     } catch {
       // Ohne Speicher öffnet der Baukasten ohne Übergabe.
     }
-    navigate('/planer?from=diff');
+    navigate('/?from=diff');
   };
 
   const reiterTaste = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -182,7 +182,7 @@ export function DifferentiationPage() {
           Wähle Lernvoraussetzungen oder eine Teilgruppen-Vorlage und sieh, welche Differenzierungsmaßnahmen die Matrix dazu führt.
         </p>
         <p className="mx-verweis">
-          Eine konkrete Stunde planst du im <Link to="/planer">Baukasten (Schritt Teilgruppen)</Link>.
+          Eine konkrete Stunde planst du im <Link to="/">Baukasten (Schritt Teilgruppen)</Link>.
           {!leer && (
             <>
               {' '}

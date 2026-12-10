@@ -117,7 +117,7 @@ function MusterDetails({ m, ansatzName, onAnsatz }: { m: Muster; ansatzName: Map
               ))}
               {m.katalogAnsaetze.map((a) => (
                 <li key={a.id}>
-                  <Link to={`/?ansatz=${a.id}`}>{a.label}</Link> <span className="muted">(Filter im Katalog)</span>
+                  <Link to={`/katalog/methoden?ansatz=${a.id}`}>{a.label}</Link> <span className="muted">(Filter im Katalog)</span>
                 </li>
               ))}
             </ul>

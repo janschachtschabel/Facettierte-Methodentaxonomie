@@ -553,7 +553,7 @@ export function SystematikPage() {
         </p>
         <p className="suchkern-text">
           Alle Ablaufmuster mit ihren Schritten, Zeitanteilen und Varianten und die didaktischen Ansätze stehen auf der Seite{' '}
-          <Link to="/ablaufmuster">Ablaufmuster und Ansätze</Link>.
+          <Link to="/katalog/ablaufmuster">Ablaufmuster und Ansätze</Link>.
         </p>
         <Ablaufplanung />
       </Abschnitt>

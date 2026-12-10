@@ -312,7 +312,7 @@ export function DifferentiationMatrixPanel({
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <Link
-            to="/differenzierung?source=planner"
+            to="/katalog/teilgruppen?source=planner"
             className="btn btn-sm"
             title="Aktuelles Baukasten-Szenario in der Vollansicht öffnen & als Checkliste/PDF exportieren"
           >

@@ -32,7 +32,7 @@ const zeige = (url = '/differenzierung') =>
       <Routes>
         <Route path="/differenzierung" element={<DifferentiationPage />} />
         <Route path="/matrix" element={<DifferentiationPage />} />
-        <Route path="/planer" element={<Ort />} />
+        <Route path="/" element={<Ort />} />
       </Routes>
     </MemoryRouter>
   );
@@ -96,7 +96,7 @@ describe('Seite „Binnendifferenzierungsmatrix“', () => {
     zeige();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Binnendifferenzierungsmatrix');
     expect(screen.getByText(/Wähle Lernvoraussetzungen oder eine Teilgruppen-Vorlage/)).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Baukasten (Schritt Teilgruppen)' }).getAttribute('href')).toBe('/planer');
+    expect(screen.getByRole('link', { name: 'Baukasten (Schritt Teilgruppen)' }).getAttribute('href')).toBe('/');
     expect(screen.getByRole('heading', { name: 'So gehst du vor' })).toBeTruthy();
     const ergebnis = screen.getByRole('region', { name: 'Ergebnis' });
     expect(within(ergebnis).getAllByRole('button').length).toBe(3);
@@ -185,7 +185,7 @@ describe('Seite „Binnendifferenzierungsmatrix“', () => {
     zeige();
     fireEvent.click(screen.getByRole('button', { name: 'Förderbedarf Lernen & Strukturbedarf' }));
     fireEvent.click(screen.getByRole('button', { name: 'In den Baukasten übernehmen' }));
-    expect(screen.getByTestId('ort').textContent).toBe('/planer?from=diff');
+    expect(screen.getByTestId('ort').textContent).toBe('/?from=diff');
     const h = JSON.parse(window.sessionStorage.getItem(DIFF_HANDOFF_KEY)!);
     expect(h.returnToStep3).toBe(false);
     const g = h.groups.find((x: { personaId?: string }) => x.personaId === 'foerderLernen');
