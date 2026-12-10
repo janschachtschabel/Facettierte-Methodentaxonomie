@@ -140,30 +140,8 @@
     {
       "facette": "decision.authority",
       "wert": {
-        "bereich": "lernweg",
-        "traeger": "lehrkraft"
-      },
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
-      "facette": "decision.authority",
-      "wert": {
         "bereich": "inhalt",
         "traeger": "lehrkraft"
-      },
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
-      "facette": "decision.authority",
-      "wert": {
-        "bereich": "sozial",
-        "traeger": "geteilt"
       },
       "rolle": "angebot",
       "stand": "aktiv",
@@ -525,39 +503,24 @@
     {
       "facette": "decision.authority",
       "wert": {
-        "bereich": "decision.path",
-        "modus": "authority.joint",
-        "halter": [
-          "lehrkraft",
-          "lernende"
-        ]
+        "bereich": "lernweg",
+        "traeger": "geteilt"
       },
       "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
-      "fmt3": {
-        "merkmal": "F17",
-        "status": "ki_geprueft"
-      }
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-DA067"
     },
     {
       "facette": "decision.authority",
       "wert": {
-        "bereich": "decision.social",
-        "modus": "authority.sole",
-        "halter": [
-          "lehrkraft"
-        ]
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
       },
       "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
-      "fmt3": {
-        "merkmal": "F17",
-        "status": "ki_geprueft"
-      }
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-DA067"
     },
     {
       "facette": "evidence.method",
@@ -986,6 +949,75 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-DA067",
+        "facette": "decision.authority",
+        "vorher": [
+          {
+            "bereich": "organisation",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "lernweg",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "inhalt",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "sozial",
+            "traeger": "geteilt"
+          },
+          {
+            "bereich": "bewertung",
+            "traeger": "lehrkraft"
+          }
+        ],
+        "nachher": [
+          {
+            "bereich": "organisation",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "inhalt",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "bewertung",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "lernweg",
+            "traeger": "geteilt"
+          },
+          {
+            "bereich": "sozial",
+            "traeger": "lehrkraft"
+          }
+        ],
+        "vorschlaege_erledigt": [
+          {
+            "bereich": "decision.path",
+            "modus": "authority.joint",
+            "halter": [
+              "lehrkraft",
+              "lernende"
+            ]
+          },
+          {
+            "bereich": "decision.social",
+            "modus": "authority.sole",
+            "halter": [
+              "lehrkraft"
+            ]
+          }
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg Lehrkraft → geteilt; Sozialform geteilt → Lehrkraft. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
       }
     ]
   }

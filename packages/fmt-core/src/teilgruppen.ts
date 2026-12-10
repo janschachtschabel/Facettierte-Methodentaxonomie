@@ -280,8 +280,14 @@ function huelle(data: Pick<FmtData, 'schemes'>, zustaende: string[]): Set<string
   return set;
 }
 
-/** The teacher is bound throughout: she leads the learning path or instructs (organising alone does not bind her). */
-export const lehrkraftGebunden = (b: Pick<Baustein, 'steuerung' | 'rolle'>) => b.steuerung?.lernweg === 'lehrkraft' || (b.rolle || []).includes('instrukteur');
+/**
+ * The teacher is bound throughout: she instructs, or she sets the learning path and leads it in a teacher-led plenum.
+ * A path the teacher fixes in advance (structured partner or group work) does not bind her while learners carry it out;
+ * organising alone does not bind her either. A block without interaction data counts as teacher-led.
+ */
+export const lehrkraftGebunden = (b: Pick<Baustein, 'steuerung' | 'rolle' | 'interaktion'>) =>
+  (b.rolle || []).includes('instrukteur') ||
+  (b.steuerung?.lernweg === 'lehrkraft' && (!(b.interaktion || []).length || (b.interaktion || []).includes('plenum-lehrergeleitet')));
 const RAHMEN_TEXT = { technik: 'mehr Technik', internet: 'Internet', ki: 'KI' } as const;
 
 /** Situation the fit rules read for the subgroup: the request, with the prior knowledge from the profile. */

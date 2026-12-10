@@ -35,11 +35,11 @@
     "offen"
   ],
   "steuerung": {
-    "organisation": "lernende",
     "lernweg": "lernende",
     "inhalt": "lernende",
-    "sozial": "lernende",
-    "bewertung": "lernende"
+    "bewertung": "lernende",
+    "organisation": "lehrkraft",
+    "sozial": "lehrkraft"
   },
   "adaptivitaet": [
     "diff-inhalt",

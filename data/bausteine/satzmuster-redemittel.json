@@ -34,8 +34,8 @@
     "organisation": "lehrkraft",
     "lernweg": "lernende",
     "inhalt": "lehrkraft",
-    "sozial": "geteilt",
-    "bewertung": "lehrkraft"
+    "bewertung": "lehrkraft",
+    "sozial": "lehrkraft"
   },
   "adaptivitaet": [
     "makro",

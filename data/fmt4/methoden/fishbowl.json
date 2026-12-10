@@ -198,28 +198,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "decision.authority",
-      "wert": {
-        "bereich": "sozial",
-        "traeger": "geteilt"
-      },
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
-      "facette": "decision.authority",
-      "wert": {
-        "bereich": "bewertung",
-        "traeger": "lehrkraft"
-      },
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
       "facette": "differentiation.mode",
       "wert": "uniform",
       "rolle": "angebot",
@@ -483,39 +461,24 @@
     {
       "facette": "decision.authority",
       "wert": {
-        "bereich": "decision.social",
-        "modus": "authority.sole",
-        "halter": [
-          "lernende"
-        ]
+        "bereich": "sozial",
+        "traeger": "lernende"
       },
       "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
-      "fmt3": {
-        "merkmal": "F17",
-        "status": "ki_geprueft"
-      }
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-DA069"
     },
     {
       "facette": "decision.authority",
       "wert": {
-        "bereich": "decision.assessment",
-        "modus": "authority.joint",
-        "halter": [
-          "lehrkraft",
-          "lernende"
-        ]
+        "bereich": "bewertung",
+        "traeger": "geteilt"
       },
       "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
-      "fmt3": {
-        "merkmal": "F17",
-        "status": "ki_geprueft"
-      }
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-DA069"
     },
     {
       "facette": "feedback.participants",
@@ -962,6 +925,73 @@
         ],
         "freigegeben": "2026-12-07",
         "begruendung": "Zwei Stuhlkreise brauchen freie Stellfläche, aber keine Bewegungsfläche. Mit Bewegungsfläche meldet jeder Klassenraum eine Raumlücke, obwohl die Fishbowl dort üblich ist. Die FMT-3-Referenz führt ebenfalls nur Stellfläche; die Bewegungsfläche kam erst mit der Vollauszeichnung im Branch taxonomie-vollausnutzung hinzu."
+      },
+      {
+        "id": "K41-DA069",
+        "facette": "decision.authority",
+        "vorher": [
+          {
+            "bereich": "organisation",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "lernweg",
+            "traeger": "geteilt"
+          },
+          {
+            "bereich": "inhalt",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "sozial",
+            "traeger": "geteilt"
+          },
+          {
+            "bereich": "bewertung",
+            "traeger": "lehrkraft"
+          }
+        ],
+        "nachher": [
+          {
+            "bereich": "organisation",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "lernweg",
+            "traeger": "geteilt"
+          },
+          {
+            "bereich": "inhalt",
+            "traeger": "lehrkraft"
+          },
+          {
+            "bereich": "sozial",
+            "traeger": "lernende"
+          },
+          {
+            "bereich": "bewertung",
+            "traeger": "geteilt"
+          }
+        ],
+        "vorschlaege_erledigt": [
+          {
+            "bereich": "decision.social",
+            "modus": "authority.sole",
+            "halter": [
+              "lernende"
+            ]
+          },
+          {
+            "bereich": "decision.assessment",
+            "modus": "authority.joint",
+            "halter": [
+              "lehrkraft",
+              "lernende"
+            ]
+          }
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Sozialform geteilt → Lernende; Bewertung Lehrkraft → geteilt. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
       }
     ]
   }

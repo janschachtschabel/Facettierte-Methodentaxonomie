@@ -35,11 +35,11 @@
     "geleitet"
   ],
   "steuerung": {
-    "organisation": "geteilt",
     "lernweg": "geteilt",
     "inhalt": "geteilt",
-    "sozial": "geteilt",
-    "bewertung": "geteilt"
+    "bewertung": "geteilt",
+    "organisation": "lehrkraft",
+    "sozial": "lehrkraft"
   },
   "adaptivitaet": [
     "makro",

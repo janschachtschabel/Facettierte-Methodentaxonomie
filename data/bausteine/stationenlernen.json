@@ -41,9 +41,9 @@
   "steuerung": {
     "organisation": "lernende",
     "lernweg": "geteilt",
-    "inhalt": "lehrkraft",
     "sozial": "lernende",
-    "bewertung": "lehrkraft"
+    "inhalt": "geteilt",
+    "bewertung": "lernende"
   },
   "adaptivitaet": [
     "makro",

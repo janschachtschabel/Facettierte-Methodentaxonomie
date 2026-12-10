@@ -38,8 +38,8 @@
     "organisation": "lehrkraft",
     "lernweg": "lernende",
     "inhalt": "lernende",
-    "sozial": "lernende",
-    "bewertung": "lernende"
+    "bewertung": "lernende",
+    "sozial": "lehrkraft"
   },
   "adaptivitaet": [
     "udl",

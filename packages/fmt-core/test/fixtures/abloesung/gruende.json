@@ -1849,5 +1849,695 @@
   "gruppe": "teilgruppen",
   "grund": "a",
   "beleg": "tps verlangt heute Schreiben (F15 cap.create_text aus dem Baustein); die Variante braucht daher auch cap.create_text"
+ },
+ {
+  "id": "abrufquiz",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA002, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "aktives-zuhoeren",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA003, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "amerikanische-debatte",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA004, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "ampelspiel",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA006, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "aufwaermen",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA008, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "belehrbarer-ki-agent",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA010, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "blended-learning",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA014, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "blitz-anwendung",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA015, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "blitzlicht",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA016, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "brain-dump",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA017, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "brainstorming",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA018, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "brainwriting-635",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA019, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "case-based-learning",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA022, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "chorsprechen",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA024, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "clustering-schreiben",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA025, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "cognitive-apprenticeship",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA027, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "collective-notebook",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA028, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "computerunterstuetztes-lernen",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA029, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "concept-cartoon",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA030, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "concept-mapping",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA031, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "cool-down-auswertung",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA032, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "cornell-methode",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA033, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "darstellungswechsel",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA034, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "dauer-intervallmethode",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA035, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "deduktives-erlaeutern",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA036, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "design-thinking",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA039, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "dialogisches-lernen",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA040, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "drei-stufen-lektion",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA044, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "dual-praxismodul",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA045, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "ecriture-automatique",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA048, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "eduscrum",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA049, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "egg-race",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA050, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "einzelarbeit-uebung",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA051, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "elevator-pitch",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA052, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "epochenunterricht",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA055, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "erfindungsaufgabe",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA056, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "erklaervideo",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA057, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "eselsbruecken-mnemonik",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA060, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "fallstudie",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA065, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "fehleranalyse",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA067, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "fishbowl",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA069, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "freewriting",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA073, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "freie-internetrecherche",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA074, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "freies-stoebern-leseecke",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA075, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "freinet-druckerei",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA076, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "galeriemethode",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA078, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "gestaltungsaufgabe-gruppen",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA082, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "godly-play",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA083, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "gradual-release",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA084, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "gruppenrallye",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA089, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "gruppenturnier",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA090, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "induktives-entdecken",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA092, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "jeux-dramatiques",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA095, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "karikatur-bildanalyse",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA098, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "ki-chat",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA100, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "ki-lernbegleiter-adaptiv",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA101, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "ki-simulationsdialog",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA103, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "ki-textfeedback",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA104, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "ki-tutor",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA105, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
+ },
+ {
+  "id": "kooperatives-skript",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA115, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "kreatives-schreiben",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA117, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "kriteriales-rubric",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA118, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "lehrfilm-rezeption",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA123, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "leittextmethode",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA125, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "lernen-am-modell",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA128, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "lernen-durch-lehren",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA129, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "lernfeld-curriculum",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA131, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "lernprodukt-galerie",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA135, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "lerntheke",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA138, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
+ },
+ {
+  "id": "lernvertrag",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA139, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "loci-methode",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA141, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "makerspace-tueftelwerkstatt",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA142, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "mastery-learning-bloom",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA145, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "methode-66",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA146, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "methodische-uebungsreihe",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA147, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "microlearning-impuls",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA148, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "mind-mapping",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA151, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "murmelgruppe",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA155, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "museumsgang",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA156, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "mystery-methode",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA157, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "netzplantechnik-projekt",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA158, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "nominal-group-technique",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA159, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "numbered-heads-together",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA160, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "osborn-checkliste",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA162, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "partnerarbeit",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA166, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "partnerpuzzle",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA167, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "pinnwandmoderation",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA172, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "placemat",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA173, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "planspiel-simulation-computer",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA174, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "podiumsdiskussion",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA177, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "pomodoro-lernzyklus",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA178, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "positionslinie",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA179, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "praxisauftrag-arbeitsplatz",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA181, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "pro-contra-debatte",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA182, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "programmierte-unterweisung",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA185, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "redestabrunde",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA188, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "referat",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA189, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "reflexionsprompt",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA190, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
+ },
+ {
+  "id": "reziprokes-lesen",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA193, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "rollenspiel",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA194, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "satzmuster-redemittel",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA195, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "scaffolding-hilfen",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA196, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "schneeball-verfahren",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA198, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "schreiben-mit-schreibrahmen",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA200, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "schreibgespraech",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA201, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "schreibkonferenz",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA202, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "sechs-denkhuete",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA205, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "selbstevaluation-bogen",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA206, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "selbstorganisiertes-lernen",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA207, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "service-learning",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA208, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "siebensprung-pbl",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA209, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "sketchnotes",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA211, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "sokratisches-gespraech",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA212, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "soziometrie-aufstellung",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA214, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "spiral-wiederholung",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA216, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "sportmotorischer-test",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA217, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "sprachvergleich",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA218, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "sq3r-lesemethode",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA219, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "standbild",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA220, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "station-rotation-blended",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA221, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "strukturierte-gruppenreflexion",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA228, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "strukturierte-kontroverse",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA229, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "strukturlegetechnik",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA230, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "stummer-impuls",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA231, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "switch-rollentausch",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA234, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "team-based-learning",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA240, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "text-exzerpieren",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA242, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "thinking-at-the-edge",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA244, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "transferauftrag-variation",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA247, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "uebung-variation",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA248, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "vbe",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA251, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
+ },
+ {
+  "id": "vier-ecken-methode",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA252, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "vorhersage-aufgabe",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA255, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "walt-disney-methode",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA259, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "webquest",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA261, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "world-cafe",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA267, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+ },
+ {
+  "id": "zielsetzung-planungsbogen",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA270, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
+ },
+ {
+  "id": "zukunftswerkstatt",
+  "grund": "a",
+  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA272, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
  }
 ]
