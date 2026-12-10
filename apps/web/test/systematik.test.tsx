@@ -135,11 +135,11 @@ function umgebung(roh: string, treffer: string[]): string {
 }
 
 // Erst Verstehen, dann Nachschlagen, am Ende Stand und Grenzen.
-const ABSCHNITT_IDS = ['gesamtbild', 'w-felder', 'aussage', 'evidenz', 'vertraege', 'zusageklasse', 'differenzierung', 'ablaufplanung', 'vokabulare', 'bestand', 'grenzen'];
+const ABSCHNITT_IDS = ['gesamtbild', 'w-felder', 'aussage', 'evidenz', 'vertraege', 'zusageklasse', 'differenzierung', 'ablaufplanung', 'vokabulare', 'forschung', 'bestand', 'grenzen'];
 const de = (n: number) => n.toLocaleString('de-DE');
 
 describe('Systematik mit vier Schaubildern', () => {
-  it('Kopf und Abschnitte: Zahlen aus den Daten, 11 Abschnitte mit Sprungnavigation in der Reihenfolge der Seite', () => {
+  it('Kopf und Abschnitte: Zahlen aus den Daten, 12 Abschnitte mit Sprungnavigation in der Reihenfolge der Seite', () => {
     zeige();
     expect(PROFILE.facetten.length).toBe(65);
     expect(PROFILE.szenarioFacetten.length).toBe(9);
@@ -157,6 +157,24 @@ describe('Systematik mit vier Schaubildern', () => {
     expect(document.getElementById('merkmale')).toBeNull();
     expect(document.getElementById('facetten')).toBeNull();
     expect(document.getElementById('einstieg')).toBeNull();
+  });
+
+  it('Forschungsbezug: vier geprüfte Bezüge mit Fundstelle, jede Quelle als DOI-Link, offene Grenze benannt', () => {
+    zeige();
+    const sec = document.getElementById('forschung')!;
+    expect(within(sec).getByRole('heading', { level: 2 }).textContent).toBe('Wie die Taxonomie zur Forschung steht');
+    const punkte = within(sec).getByRole('list', { name: 'Bezüge zur Forschung' });
+    expect(within(punkte).getAllByRole('listitem')).toHaveLength(4);
+    const t = sec.textContent ?? '';
+    for (const name of ['Pizard', 'Miller-Young', 'Nind', 'Lewthwaite', 'Emin', 'Tremblay-Wragg', 'Sundstrom']) expect(t, name).toContain(name);
+    expect(t).toContain('14 untersuchten Klassifikationen');
+    expect(t).toContain('noch nicht geprüft');
+    const quellen = within(sec).getByRole('list', { name: 'Quellen' });
+    const links = within(quellen).getAllByRole('link');
+    expect(links.length).toBeGreaterThanOrEqual(5);
+    for (const a of links) expect(a.getAttribute('href')).toMatch(/^https:\/\/doi\.org\/10\./);
+    expect(links.map((a) => a.getAttribute('href'))).toContain('https://doi.org/10.1080/02671522.2019.1601756');
+    expect(links.map((a) => a.getAttribute('href'))).toContain('https://doi.org/10.1103/ylsr-968q');
   });
 
   it('Schaubild 1: Gesamtbild vom Szenario zur Methode, jeder Kasten führt in den Katalog, Zahlen aus den Arten', async () => {

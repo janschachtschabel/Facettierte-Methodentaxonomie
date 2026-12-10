@@ -472,3 +472,13 @@ Prüfung: `scripts/web/bildschirmfotos.mjs` nimmt zusätzlich `katalog-belege`, 
 `methode` auf 1440, 1280 und 390 px auf. Es prüft: kein waagerechter Bildlauf auf 390 px auf den neuen Seiten, auf
 1440 px Kachelliste und Schaubild 1 mindestens 1000 px breit und mindestens drei Kacheln nebeneinander bei den Belegen,
 und die Prüfstand-Karte nennt die Zahl der Aussagen.
+
+## 21. Forschungsbezug und Aufnahmekriterium (2026-12-10)
+
+Zwei Literaturrecherchen zu Taxonomien von Lehrmethoden und zu Szenario-Facetten sind an den Originalen geprüft
+(Prüfprotokoll bei den Projektdateien). Übernommen ist nur, was sich dort bestätigt hat. Keine Datenänderung.
+
+| Bereich | Änderung |
+|---|---|
+| Systematik | neuer Abschnitt „Wie die Taxonomie zur Forschung steht“ vor dem Stand der Datenbank: W-Fragen als Ordnung, Ebenen von der Ausrichtung bis zur Aufgabe, Lernergebnis als Dimension, Name vs. Vorgehen; offene Grenze (Übereinstimmung der Kodierung ungeprüft); Quellen mit DOI |
+| Datenpflege | Aufnahmekriterium „belegte Verwendung“ für Neuaufnahmen (`docs/datenpflege/2026-12-10-aufnahmekriterium-belegte-verwendung.md`) |
