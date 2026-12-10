@@ -39,7 +39,7 @@ export const GRUNDLAGE_TEXT: Record<string, string> = {
   Recht: 'Recht'
 };
 
-const WIRKUNG_TEXT: Record<string, string> = {
+export const WIRKUNG_TEXT: Record<string, string> = {
   'schliesst-aus': 'schließt aus',
   warnt: 'warnt',
   ordnet: 'ordnet',
