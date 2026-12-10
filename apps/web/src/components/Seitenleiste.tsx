@@ -66,7 +66,7 @@ function BaukastenSchritte({ stand }: { stand: BaukastenStand }) {
             <li key={s.id}>
               <button
                 type="button"
-                className={`lt-schritt lt-${s.zustand}`}
+                className={`lt-schritt lt-schritt--${s.zustand}`}
                 aria-current={s.id === stand.aktuell ? 'step' : undefined}
                 disabled={s.zustand === 'gesperrt'}
                 title={s.grund ?? s.label}

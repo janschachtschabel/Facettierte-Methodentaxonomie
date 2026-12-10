@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { StationId } from '../components/baukasten/Schrittleiste.js';
 
 /**
@@ -30,4 +30,28 @@ export function BaukastenStandProvider({ children }: { children: React.ReactNode
 
 export function useBaukastenStand(): BaukastenStandWert {
   return useContext(BaukastenStandContext);
+}
+
+/**
+ * Meldet den Stand des Baukastens an die Seitenleiste und beim Verlassen `null`. Gemeldet wird nur, wenn sich Stationen,
+ * aktueller Schritt oder Hinweis wirklich ändern; die Sprünge bleiben stabil und rufen immer die jüngste Fassung auf.
+ */
+export function StandMelden(p: BaukastenStand): null {
+  const { melden } = useBaukastenStand();
+  const wege = useRef({ zuStation: p.zuStation, zuOffenemPunkt: p.zuOffenemPunkt });
+  useLayoutEffect(() => {
+    wege.current = { zuStation: p.zuStation, zuOffenemPunkt: p.zuOffenemPunkt };
+  });
+  const schluessel = JSON.stringify({ stationen: p.stationen, aktuell: p.aktuell, naechster: p.naechster });
+  const stand = useMemo<BaukastenStand>(
+    () => ({
+      ...(JSON.parse(schluessel) as Pick<BaukastenStand, 'stationen' | 'aktuell' | 'naechster'>),
+      zuStation: (id) => wege.current.zuStation(id),
+      zuOffenemPunkt: () => wege.current.zuOffenemPunkt()
+    }),
+    [schluessel]
+  );
+  useEffect(() => melden(stand), [stand, melden]);
+  useEffect(() => () => melden(null), [melden]);
+  return null;
 }

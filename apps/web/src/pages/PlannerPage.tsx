@@ -45,6 +45,8 @@ import { MehrAngabenFelder } from '../components/baukasten/MehrAngabenFelder.js'
 import { KlassenMarke } from '../components/baukasten/KlassenMarke.js';
 import { MethodenPruefung3 } from '../components/baukasten/MethodenPruefung3.js';
 import { Schrittleiste, type Station, type StationId } from '../components/baukasten/Schrittleiste.js';
+import { WeiterLeiste } from '../components/baukasten/WeiterLeiste.js';
+import { StandMelden, type BaukastenStand } from '../planner/BaukastenStand.js';
 import { MaterialSchritt, type MaterialPhase } from '../components/baukasten/MaterialSchritt.js';
 import { AnlagenListe, PlanTabelle } from '../components/baukasten/PlanTabelle.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
@@ -141,6 +143,8 @@ import { situationsAnfrage, type KandidatenRahmen } from '../planner/kandidaten.
 
 /** Fünf Stationen, je eine Aufgabe: 1 Vorhaben, 2 Methoden, 3 Teilgruppen, 4 Material, 5 Szenario. */
 type PlannerStep = StationId;
+/** Überschrift je Schritt; sie bekommt nach einem Schrittwechsel den Fokus. */
+const SCHRITT_TITEL: Record<StationId, string> = { 1: 'bk-einstieg-titel', 2: 'bk-ablauf-titel', 3: 'bk-tg-titel', 4: 'bk-mat-titel', 5: 'bk-ki-titel' };
 
 interface DidacticApproachOption {
   id: string;
@@ -221,6 +225,27 @@ export function PlannerPage() {
   } = useCatalog();
 
   const [step, setStep] = useState<PlannerStep>(1);
+  // Besuchte Schritte: nur sie können als erledigt gelten.
+  const [besucht, setBesucht] = useState<Set<StationId>>(() => new Set([1]));
+  useEffect(() => setBesucht((b) => (b.has(step) ? b : new Set(b).add(step))), [step]);
+  // Nach einem Schrittwechsel über Leiste oder Weiter-Leiste: Fokus auf die Überschrift des neuen Schritts.
+  const [fokusAuf, setFokusAuf] = useState<StationId | null>(null);
+  useEffect(() => {
+    if (fokusAuf === null || fokusAuf !== step) return;
+    setFokusAuf(null);
+    document.getElementById(SCHRITT_TITEL[step])?.focus();
+  }, [fokusAuf, step]);
+  // Sprung zum ersten offenen Punkt des Schritts, sobald er gezeichnet ist (die Prüfung klappt dafür erst auf).
+  const [offenerSprung, setOffenerSprung] = useState<'fehler' | 'vorschlag' | null>(null);
+  useEffect(() => {
+    if (!offenerSprung) return;
+    setOffenerSprung(null);
+    const el =
+      offenerSprung === 'fehler'
+        ? document.getElementById('bk-erster-fehler')
+        : (document.querySelector<HTMLElement>('.bk-bahn-zelle[data-zustand="offen"]') ?? document.getElementById('bk-offene-vorschlaege'));
+    el?.scrollIntoView?.({ block: 'center' });
+  }, [offenerSprung]);
   const [arrangement, setArrangement] = useState<Arrangement | null>(null);
   // Details der Live-Prüfung: null heißt „von selbst“ (offen, solange es Fehler gibt); ein Klick legt es fest.
   const [showValidationDetails, setShowValidationDetails] = useState<boolean | null>(null);
@@ -1975,25 +2000,34 @@ export function PlannerPage() {
   const zuStation = (id: StationId) => {
     setDetailBlatt(false);
     setStep(id);
+    setFokusAuf(id);
     // Ein neuer Schritt beginnt oben (nicht in jsdom, das scrollTo nicht kennt).
     if (typeof window !== 'undefined' && !/jsdom/.test(navigator.userAgent)) window.scrollTo({ top: 0 });
   };
-  /** Fuß jedes Schritts: rechts genau ein Hauptknopf zum nächsten Schritt, davor ein ruhiges „Zurück“. */
+  /** Offene Punkte je Schritt: Fehler und offene Schritte im Ablauf, offene Vorschläge für Teilgruppen. */
+  const offenIn = (id: StationId) => (id === 2 ? offenePunkte : id === 3 ? offeneGruppenVorschlaege : 0);
+  const zuOffenemPunkt = () => {
+    if (step === 2 && nErr > 0) {
+      setShowValidationDetails(true);
+      setOffenerSprung('fehler');
+    } else if (step === 2 && offeneSchritte.length > 0) zeigeAngaben();
+    else if (step === 3 && offeneGruppenVorschlaege > 0) setOffenerSprung('vorschlag');
+  };
+  const standStationen: BaukastenStand['stationen'] = stationen.map((s) => {
+    const offen = offenIn(s.id);
+    const zustand = s.gesperrt
+      ? 'gesperrt'
+      : (s.id === 1 && hasFlow) || (s.id !== step && besucht.has(s.id) && offen === 0)
+        ? 'erledigt'
+        : s.id === step
+          ? 'aktuell'
+          : 'offen';
+    return { id: s.id, label: s.label, sub: s.sub, zustand, offen, ...(s.gesperrt ? { grund: s.gesperrt } : {}) };
+  });
+  const naechsteStation = hasFlow ? stationen.find((s) => s.id === step + 1 && !s.gesperrt) : undefined;
+  /** Fuß jedes Schritts: rechts genau ein Hauptknopf zum nächsten Schritt, davor ein ruhiges „Zurück“, dazwischen die offenen Punkte. */
   const schrittFuss = (opts: { zurueck?: StationId; weiter?: { zu: StationId; text: string; gesperrt?: boolean }; neben?: ReactNode }) => (
-    <div className="bk-fuss no-print">
-      {opts.zurueck ? (
-        <button type="button" className="bk-btn" onClick={() => zuStation(opts.zurueck!)}>
-          Zurück
-        </button>
-      ) : null}
-      <span className="bk-fuss-luecke" />
-      {opts.neben}
-      {opts.weiter ? (
-        <button type="button" className="bk-btn bk-btn--haupt" disabled={opts.weiter.gesperrt} onClick={() => zuStation(opts.weiter!.zu)}>
-          {opts.weiter.text}
-        </button>
-      ) : null}
-    </div>
+    <WeiterLeiste {...opts} offen={offenIn(step)} onOffen={zuOffenemPunkt} onWahl={zuStation} />
   );
   const blattOffen = detailBlatt;
 
@@ -2256,7 +2290,18 @@ export function PlannerPage() {
           </section>
         )}
 
-        <Schrittleiste stationen={stationen} aktuell={step} onWahl={zuStation} />
+        <Schrittleiste
+          stationen={stationen.map((s, i) => (standStationen[i].zustand === 'erledigt' ? { ...s, erledigt: true } : s))}
+          aktuell={step}
+          onWahl={zuStation}
+        />
+        <StandMelden
+          stationen={standStationen}
+          aktuell={step}
+          naechster={naechsteStation ? { label: naechsteStation.label, sub: naechsteStation.sub } : undefined}
+          zuStation={zuStation}
+          zuOffenemPunkt={zuOffenemPunkt}
+        />
 
         {hasFlow && (
           <div style={{ position: 'absolute', left: -9999, top: -9999, width: 1000, pointerEvents: 'none' }} aria-hidden="true">
@@ -2269,7 +2314,7 @@ export function PlannerPage() {
           <section className="bk-einstieg" aria-labelledby="bk-einstieg-titel">
             <div className="bk-einstieg-raster">
             <div className="bk-einstieg-haupt">
-            <h2 id="bk-einstieg-titel">Was möchtest du unterrichten?</h2>
+            <h2 id="bk-einstieg-titel" tabIndex={-1}>Was möchtest du unterrichten?</h2>
             <p className="muted bk-measure" style={{ margin: 'var(--s2) 0 var(--s4)' }}>
               Ein bis zwei Sätze mit Fach, Thema, Klasse und Zeit reichen. Daraus schlägt dir der Baukasten einen Ablauf mit Methoden vor.
             </p>
@@ -2726,7 +2771,7 @@ export function PlannerPage() {
           <section aria-labelledby="bk-ablauf-titel">
             <div className="bk-arbeitskopf">
               <div className="bk-arbeitskopf-titel">
-                <h2 id="bk-ablauf-titel">{hasFlow ? planTitel : 'Noch kein Ablauf'}</h2>
+                <h2 id="bk-ablauf-titel" tabIndex={-1}>{hasFlow ? planTitel : 'Noch kein Ablauf'}</h2>
                 <div className="bk-kernzeile">
                   {verstanden && (
                     <section aria-label="Verstanden">
@@ -2896,7 +2941,11 @@ export function PlannerPage() {
                     </strong>
                     <ul className="msgs" style={{ margin: 'var(--s2) 0 0' }}>
                       {explainedMessages.map((em, i) => (
-                        <li key={i} className={em.raw.schwere === 'Fehler' ? 'err' : ''}>
+                        <li
+                          key={i}
+                          className={em.raw.schwere === 'Fehler' ? 'err' : ''}
+                          id={em === explainedMessages.find((x) => x.raw.schwere === 'Fehler') ? 'bk-erster-fehler' : undefined}
+                        >
                           <div className="bk-kopfzeile">
                             <div>
                               <span className="basis-tag">
@@ -3190,7 +3239,7 @@ export function PlannerPage() {
           <section className="bk-teilgruppen" aria-labelledby="bk-tg-titel">
             <div className="bk-teilgruppen-kopf">
               <div>
-                <h2 id="bk-tg-titel">Teilgruppen</h2>
+                <h2 id="bk-tg-titel" tabIndex={-1}>Teilgruppen</h2>
                 <p>
                   Braucht ein Teil deiner Lerngruppe etwas anderes? Wähle unten die Teilgruppen. Der Baukasten schlägt dann je Phase vor, ob die
                   Gruppe wie alle arbeitet, eine Hilfe in derselben Methode bekommt oder eine andere Methode parallel zur Klasse. In jeder Bahn
@@ -3219,7 +3268,7 @@ export function PlannerPage() {
                       Methode schlägt er nur vor, wenn die Methode der Klasse etwas verlangt, das keine Hilfe ausgleicht. In jeder Zelle nimmst du den
                       Vorschlag an oder wählst selbst eine andere Methode (★ heißt: für diese Gruppe gleichwertig geprüft).
                     </p>
-                    <div className="bk-bahnen-leiste no-print">
+                    <div className="bk-bahnen-leiste no-print" id="bk-offene-vorschlaege">
                       <button type="button" className="bk-btn bk-btn--klein" onClick={runMethodAdjustment}>
                         {adjustedFor === null ? 'Vorschläge holen' : 'Erneut prüfen'}
                       </button>
@@ -3436,7 +3485,7 @@ export function PlannerPage() {
         {step === 4 && (
           <section className="bk-material" aria-labelledby="bk-mat-titel">
             <div className="bk-schrittkopf">
-              <h2 id="bk-mat-titel">Material</h2>
+              <h2 id="bk-mat-titel" tabIndex={-1}>Material</h2>
               <p className="muted bk-measure">
                 Ordne jeder Phase freies Material von WirLernenOnline oder eigenes Material zu. Es erscheint im Szenario als Anlage des Plans.
               </p>
@@ -3535,7 +3584,7 @@ export function PlannerPage() {
           <section>
             <section className="bk-ki-karte no-print" aria-labelledby="bk-ki-titel">
               <div>
-                <h2 id="bk-ki-titel">Feinschliff mit KI</h2>
+                <h2 id="bk-ki-titel" tabIndex={-1}>Feinschliff mit KI</h2>
                 <p>
                   Die KI schneidet jede Phase inhaltlich auf dein Thema zu: Aufgaben, Impulse und Beispiele für {thema ? `„${thema}“` : 'dein Thema'}, die
                   Hinweise für deine Teilgruppen eingeschlossen. Dazu erstellt sie Materialien je Phase. Sie läuft erst auf Klick; die Methoden des

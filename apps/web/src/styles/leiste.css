@@ -190,7 +190,7 @@
   background: var(--paper);
   font: 700 11px var(--display);
 }
-.lt-erledigt .lt-punkt {
+.lt-schritt--erledigt .lt-punkt {
   background: var(--dC);
   border-color: var(--dC);
   color: var(--on-domain);

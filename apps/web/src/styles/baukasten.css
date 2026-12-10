@@ -393,7 +393,22 @@ textarea.bk-feld {
   align-items: stretch;
   gap: var(--s4);
   border-bottom: 1px solid var(--rule);
-  position: relative;
+  /* Klebt oben; ihre Höhe misst die Schrittleiste nach --bk-schritte-h (Detailseite und Materialspalte kleben darunter). */
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+}
+/* Unter 1100 px klebt dort schon die Kopfzeile mit dem Menü; die Schrittleiste läuft mit. */
+@media (max-width: 1099.98px) {
+  .bk-schritte {
+    position: relative;
+  }
+}
+.bk-schritt--erledigt .bk-schritt-nr {
+  background: var(--dC);
+  border-color: var(--dC);
+  color: var(--on-domain);
 }
 .bk-schritt {
   display: flex;
@@ -999,8 +1014,8 @@ textarea.bk-feld {
 /* Seitenleiste */
 .bk-seite {
   position: sticky;
-  top: 84px;
-  max-height: calc(100vh - 100px);
+  top: calc(var(--bk-schritte-h, 56px) + var(--s4));
+  max-height: calc(100vh - var(--bk-schritte-h, 56px) - 2 * var(--s4));
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--s5);
@@ -1482,18 +1497,33 @@ textarea.bk-feld {
 
 /* ------------------------------------------------------------------ Runde 3: fünf Schritte */
 
-/* Fuß jedes Schritts: rechts genau ein Hauptknopf, davor ein ruhiges „Zurück“. */
-.bk-fuss {
+/* Weiter-Leiste jedes Schritts, klebt unten: „Zurück“, offene Punkte, genau ein Hauptknopf. */
+.bk-weiter {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s3);
   margin-top: var(--s7);
-  padding-top: var(--s5);
+  padding: var(--s3) 0;
   border-top: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
 }
-.bk-fuss-luecke {
+.bk-weiter-mitte {
   flex: 1 1 auto;
+}
+.bk-weiter-offen {
+  white-space: nowrap;
+  border: 0;
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: var(--dB-soft);
+  color: var(--dB);
+  font: 600 13.5px var(--display);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
 }
 .bk-fuss-satz {
   max-width: 52ch;
@@ -1667,8 +1697,8 @@ textarea.bk-feld {
 }
 .bk-mat-seite {
   position: sticky;
-  top: var(--s4);
-  max-height: calc(100vh - 2 * var(--s4));
+  top: calc(var(--bk-schritte-h, 56px) + var(--s4));
+  max-height: calc(100vh - var(--bk-schritte-h, 56px) - 2 * var(--s4));
   overflow: auto;
   overscroll-behavior: contain;
   padding: var(--s4);
@@ -1969,7 +1999,7 @@ textarea.bk-feld {
   }
 }
 @media print {
-  .bk-fuss,
+  .bk-weiter,
   .bk-mat-knoepfe {
     display: none;
   }
