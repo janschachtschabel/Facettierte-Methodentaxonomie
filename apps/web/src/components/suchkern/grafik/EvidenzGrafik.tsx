@@ -1,6 +1,6 @@
+import { useId } from 'react';
 import { BEZUEGE, BEZUG_TEXT, GRADE, type Bezug, type Grad } from '../../../data/belege.js';
-import { GrafikRahmen, TextZeilen, umbrechen, useBreite, zeichenJeZeile } from './gemeinsam.js';
-import { SchaubildLink } from './AufbauGrafik.js';
+import { GrafikRahmen, SchaubildLink, TextZeilen, umbrechen, useBreite, zeichenJeZeile } from './gemeinsam.js';
 import '../../../styles/suchkern-anzeige.css';
 
 export interface EvidenzGrafikDaten {
@@ -27,10 +27,13 @@ const prozent = (n: number, von: number) => (von ? Math.round((n / von) * 100) :
 /** Der Satz ohne das vorangestellte „Evidenzgrad A:“. */
 const satzVon = (t: string) => t.replace(/^Evidenzgrad [ABC]:\s*/, '');
 
-/** „24 Befund zur Methode, 12 Befund zum Wirkprinzip“ (nur Bezüge mit Aussagen, in fester Reihenfolge). */
+/** „24 Befunde zur Methode“, aber „1 Befund zum Wirkprinzip“ (Mehrzahl ab 2). */
+const bezugMitZahl = (b: Bezug, n: number) => `${zahl(n)} ${n === 1 ? BEZUG_TEXT[b] : BEZUG_TEXT[b].replace(/^Befund /, 'Befunde ')}`;
+
+/** „24 Befunde zur Methode, 12 Befunde zum Wirkprinzip“ (nur Bezüge mit Aussagen, in fester Reihenfolge). */
 const teileText = (z: Record<Bezug, number>) =>
   BEZUEGE.filter((b) => z[b] > 0)
-    .map((b) => `${zahl(z[b])} ${BEZUG_TEXT[b]}`)
+    .map((b) => bezugMitZahl(b, z[b]))
     .join(', ');
 
 const BALKEN = 22;
@@ -46,6 +49,7 @@ const ZAHL_LH = 18;
  */
 export function EvidenzGrafik({ daten }: { daten: EvidenzGrafikDaten }) {
   const [ref, W] = useBreite();
+  const id = useId();
   const breit = W >= 640;
   const d = daten;
 
@@ -104,9 +108,9 @@ export function EvidenzGrafik({ daten }: { daten: EvidenzGrafikDaten }) {
         </>
       }
     >
-      <svg className="suchkern-schaubild" viewBox={`-4 -4 ${W + 8} ${H + 8}`} role="group" aria-labelledby="evidenz-titel" aria-describedby="evidenz-desc">
-        <title id="evidenz-titel">Evidenzgrade A, B und C</title>
-        <desc id="evidenz-desc">{beschreibung}</desc>
+      <svg className="suchkern-schaubild" viewBox={`-4 -4 ${W + 8} ${H + 8}`} role="group" aria-labelledby={`${id}-titel`} aria-describedby={`${id}-desc`}>
+        <title id={`${id}-titel`}>Evidenzgrade A, B und C</title>
+        <desc id={`${id}-desc`}>{beschreibung}</desc>
         <g aria-hidden="true">
           {legende.map(({ b, x, y: ly }) => (
             <g key={b}>

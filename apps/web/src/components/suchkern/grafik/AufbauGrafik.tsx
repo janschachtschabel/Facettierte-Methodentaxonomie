@@ -1,6 +1,5 @@
-import type { ReactNode } from 'react';
-import { useHref, useLinkClickHandler } from 'react-router-dom';
-import { GrafikRahmen, PfeilMarker, TextZeilen, umbrechen, useBreite, zeichenJeZeile } from './gemeinsam.js';
+import { useId } from 'react';
+import { GrafikRahmen, PfeilMarker, SchaubildLink, TextZeilen, umbrechen, useBreite, zeichenJeZeile } from './gemeinsam.js';
 import '../../../styles/suchkern-anzeige.css';
 
 export interface AufbauKasten {
@@ -11,17 +10,6 @@ export interface AufbauKasten {
   text: string;
   /** Adresse in der App. */
   to: string;
-}
-
-/** Link in einer SVG-Grafik, der in der App bleibt (wie Link von React Router). */
-export function SchaubildLink({ to, label, children }: { to: string; label: string; children: ReactNode }) {
-  const href = useHref(to);
-  const onClick = useLinkClickHandler(to);
-  return (
-    <a href={href} onClick={onClick} aria-label={label} className="suchkern-schaubild-link">
-      {children}
-    </a>
-  );
 }
 
 const zahlText = (z: number | null | undefined) => (z === undefined ? '' : z === null ? '…' : z.toLocaleString('de-DE'));
@@ -89,6 +77,7 @@ function Kasten({ g }: { g: Gesetzt }) {
  */
 export function AufbauGrafik({ kaesten }: { kaesten: AufbauKasten[] }) {
   const [ref, W] = useBreite();
+  const id = useId();
   const k = (id: AufbauKasten['id']) => kaesten.find((x) => x.id === id);
   const oben = (['szenario', 'ablaufmuster', 'methoden'] as const).map(k).filter((x): x is AufbauKasten => !!x);
   const band = (['hilfen', 'teilgruppen'] as const).map(k).filter((x): x is AufbauKasten => !!x);
@@ -157,16 +146,16 @@ export function AufbauGrafik({ kaesten }: { kaesten: AufbauKasten[] }) {
       beschriftung={
         <>
           Vom Szenario der Lehrkraft über das Ablaufmuster zu den Methoden; Hilfen und Teilgruppen begleiten. Die Zahlen
-          stammen aus dem Katalog; jeder Kasten führt dorthin.
+          stammen aus dem Katalog. Jeder Kasten ist ein Link: Das Szenario führt zum Start, die anderen in den Katalog.
         </>
       }
     >
-      <svg className="suchkern-schaubild" viewBox={`-4 -4 ${W + 8} ${H + 8}`} role="group" aria-labelledby="aufbau-titel" aria-describedby="aufbau-desc">
-        <title id="aufbau-titel">Gesamtbild: vom Szenario zur Methode</title>
-        <desc id="aufbau-desc">{beschreibung}</desc>
-        <PfeilMarker id="aufbau-pfeil" />
+      <svg className="suchkern-schaubild" viewBox={`-4 -4 ${W + 8} ${H + 8}`} role="group" aria-labelledby={`${id}-titel`} aria-describedby={`${id}-desc`}>
+        <title id={`${id}-titel`}>Gesamtbild: vom Szenario zur Methode</title>
+        <desc id={`${id}-desc`}>{beschreibung}</desc>
+        <PfeilMarker id={`${id}-pfeil`} />
         {pfeile.map(([x1, y1, x2, y2], i) => (
-          <path key={`p${i}`} d={`M${x1} ${y1}L${x2} ${y2}`} stroke="var(--ink-2)" strokeWidth={1.6} fill="none" markerEnd="url(#aufbau-pfeil)" />
+          <path key={`p${i}`} d={`M${x1} ${y1}L${x2} ${y2}`} stroke="var(--ink-2)" strokeWidth={1.6} fill="none" markerEnd={`url(#${id}-pfeil)`} />
         ))}
         {begleit.map(([x1, y1, x2, y2], i) => (
           <path key={`b${i}`} d={`M${x1} ${y1}L${x2} ${y2}`} stroke="var(--ink-2)" strokeWidth={1.2} strokeDasharray="3 3" fill="none" />

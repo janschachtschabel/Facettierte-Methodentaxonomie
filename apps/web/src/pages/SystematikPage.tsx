@@ -143,7 +143,8 @@ function aussageDaten(pb: suchkernProfil, x: AussageBeispiel | undefined, arten:
     {
       feld: 'Prüfstand',
       wert: pruefstand,
-      erklaerung: 'Wie weit die Aussage durchgesehen ist. Nur eine fachlich geprüfte Aussage kann eine Zusage tragen.'
+      erklaerung:
+        'Wie weit die Aussage durchgesehen ist. Redaktionell kuratiert heißt: durchgesehen, aber noch nicht fachlich geprüft. Nur eine fachlich geprüfte Aussage kann eine Zusage tragen.'
     },
     {
       feld: 'Herkunft',
@@ -344,7 +345,7 @@ export function SystematikPage() {
     { id: 'teilgruppen', titel: 'Teilgruppen', zahl: anzahl('teilgruppen'), text: 'Tausch oder Hilfe für einen Teil der Klasse', to: '/katalog/teilgruppen' }
   ];
 
-  const ungeprueft = such.geprueft === 0 ? 'ungeprüft' : `bis auf ${zahl(such.geprueft)} ungeprüft`;
+  const ungeprueft = such.geprueft === 0 ? 'fachlich ungeprüft' : `fachlich ungeprüft, bis auf ${zahl(such.geprueft)}`;
   const wName = new Map(pb.wFelder.map((w) => [w.id, w.name]));
 
   return (
@@ -477,7 +478,7 @@ export function SystematikPage() {
           <h3 style={{ marginTop: 0 }}>Warum ungeprüfte Angaben nie eine Zusage tragen</h3>
           <p>
             Eine Angabe aus dem Katalog bestätigt eine Bedingung nur, wenn sie fachlich geprüft ist. Weil heute{' '}
-            {such.geprueft === 0 ? 'alle Aussagen ungeprüft sind' : 'fast alle Aussagen ungeprüft sind'}, gibt die Suche keiner
+            {such.geprueft === 0 ? 'alle Aussagen fachlich ungeprüft sind' : 'fast alle Aussagen fachlich ungeprüft sind'}, gibt die Suche keiner
             Methode die Klasse „gestützt“.{' '}
             <InfoKnopf thema="Symmetrisches Vertrauen" rechts>
               Umgekehrt schließt eine ungeprüfte harte Bedingung des Katalogs eine Methode nicht aus: Sie bleibt offen statt
@@ -635,7 +636,7 @@ export function SystematikPage() {
           ))}
         </div>
         <p className="card" style={{ padding: '10px 14px', borderLeft: '4px solid var(--ink)', maxWidth: 'none' }}>
-          <strong>Alle Aussagen sind ungeprüft.</strong> Die Suche braucht die Lernhandlung: Nur Einträge mit gesetzter
+          <strong>Alle Aussagen sind fachlich ungeprüft.</strong> Die Suche braucht die Lernhandlung: Nur Einträge mit gesetzter
           Lernhandlung kommen über eine „Idee“ hinaus, eine Lernhandlung als Vorschlag filtert nie.{' '}
           <InfoKnopf thema="Prüfstand">
             Geprüft ist eine Aussage erst mit registrierten, voneinander unabhängigen Prüfpersonen und Datum; für die
@@ -669,7 +670,7 @@ export function SystematikPage() {
       <Abschnitt id="grenzen" titel="Grenzen und offene Punkte">
         <ul aria-label="Grenzen" style={{ ...text, fontSize: 15, display: 'flex', flexDirection: 'column', gap: 8 }}>
           <li>
-            Alle {zahl(best.aussagen)} Aussagen der Methodenprofile sind ungeprüft. Deshalb gibt die Suche heute keiner Methode die
+            Alle {zahl(best.aussagen)} Aussagen der Methodenprofile sind fachlich ungeprüft. Deshalb gibt die Suche heute keiner Methode die
             Klasse „gestützt“.
           </li>
           <li>

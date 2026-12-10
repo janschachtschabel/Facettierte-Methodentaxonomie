@@ -345,7 +345,7 @@ describe('Systematik nach FMT 2.0 (Paket D, D7)', () => {
     zeige();
     const sec = sectionOf('Grenzen und offene Punkte');
     const liste = within(sec).getByRole('list', { name: 'Grenzen' });
-    for (const t of [/Aussagen der Methodenprofile sind ungeprüft/, /Kuration steht aus/, /unabhängige Validierung/, /Komposition \(Stufe 2, Regeln K1–K9\)/, /Lernwirksamkeit/])
+    for (const t of [/Aussagen der Methodenprofile sind fachlich ungeprüft/, /Kuration steht aus/, /unabhängige Validierung/, /Komposition \(Stufe 2, Regeln K1–K9\)/, /Lernwirksamkeit/])
       expect(within(liste).getAllByText(t).length, String(t)).toBeGreaterThan(0);
   });
 });

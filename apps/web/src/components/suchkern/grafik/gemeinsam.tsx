@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useHref, useLinkClickHandler } from 'react-router-dom';
 import { suchkern } from '@fmt/core';
 
 type SichtId = suchkern.SichtId;
@@ -237,5 +238,16 @@ export function GrafikRahmen({
       {alternative ? <div className="sr-alt">{alternative}</div> : null}
       <figcaption>{beschriftung}</figcaption>
     </figure>
+  );
+}
+
+/** Link in einer SVG-Grafik, der in der App bleibt (wie Link von React Router). */
+export function SchaubildLink({ to, label, children }: { to: string; label: string; children: ReactNode }) {
+  const href = useHref(to);
+  const onClick = useLinkClickHandler(to);
+  return (
+    <a href={href} onClick={onClick} aria-label={label} className="suchkern-schaubild-link">
+      {children}
+    </a>
   );
 }

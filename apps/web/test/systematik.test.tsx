@@ -9,6 +9,7 @@ import { SystematikPage } from '../src/pages/SystematikPage.js';
 import { bestand, verboteneWendungen } from '../src/components/suchkern/systematik/daten.js';
 import { profilBestand, neueSprungmarke, aussageBeispiel, aussageHerkunft, ALTE_SEITEN } from '../src/components/profil/systematikDaten.js';
 import { HERKUNFT_TEXT, herkunftArt, reviewText } from '../src/data/eintragPruefstand.js';
+import { EvidenzGrafik } from '../src/components/suchkern/grafik/EvidenzGrafik.js';
 import { belegZahlen } from '../src/data/belege.js';
 import { KLASSE_GERUEST, katalogArten, type ArtId } from '../src/data/katalogArten.js';
 import { vergissMethodenProfile } from '../src/data/methodenProfil.js';
@@ -227,6 +228,7 @@ describe('Systematik mit vier Schaubildern', () => {
     const alt = () => fig.querySelector('.sr-alt')!.textContent ?? '';
     await vi.waitFor(() => expect(alt()).toContain(`Prüfstand${reviewText(h.review)}`));
     expect(alt()).toContain(`Herkunft${HERKUNFT_TEXT[herkunftArt(h.quelle)]}`);
+    expect(alt()).toContain('Redaktionell kuratiert heißt: durchgesehen, aber noch nicht fachlich geprüft.');
     expect(within(sec).getByRole('link', { name: /Facetten/ }).getAttribute('href')).toBe('/katalog/facetten');
     expect(within(sec).getAllByRole('link').some((a) => a.getAttribute('href') === '/katalog/methoden')).toBe(true);
     expect(sec.textContent).toContain('Prüfstand dieses Eintrags');
@@ -251,6 +253,32 @@ describe('Systematik mit vier Schaubildern', () => {
     expect(aussageHerkunft({ ...voll, aussagen: [] }, x)).toBeNull();
   });
 
+  it('Gesamtbild und Anatomie: alle Aussagen heißen „fachlich ungeprüft“', () => {
+    zeige();
+    const n = de(profilBestand(PROFILE).aussagen);
+    expect(document.getElementById('gesamtbild')!.textContent).toContain(`Alle ${n} Aussagen der Methodenprofile sind fachlich ungeprüft`);
+    expect(document.getElementById('aussage')!.textContent).toContain('alle Aussagen fachlich ungeprüft sind');
+  });
+
+  it('Evidenz-Zahlen im richtigen Plural: „24 Befunde zur Methode“, „1 Befund zum Wirkprinzip“', () => {
+    const jeGrad = { A: 25, B: 0, C: 0 };
+    const leer = { methode: 0, prinzip: 0, programm: 0, ohne: 0 };
+    render(
+      <MemoryRouter>
+        <EvidenzGrafik
+          daten={{
+            aussagen: 25,
+            jeGrad,
+            gradBezug: { A: { ...leer, methode: 24, prinzip: 1 }, B: leer, C: leer },
+            gradText: { A: 'Evidenzgrad A: x', B: 'Evidenzgrad B: y', C: 'Evidenzgrad C: z' }
+          }}
+        />
+      </MemoryRouter>
+    );
+    const t = document.querySelector('svg')!.textContent ?? '';
+    expect(t).toContain('24 Befunde zur Methode, 1 Befund zum Wirkprinzip');
+  });
+
   it('Schaubild 4: Evidenzgrade A, B und C mit Zahlen aus dem Bündel; jede Zeile führt zu den Belegen', () => {
     zeige();
     const z = belegZahlen(BUNDLE);
@@ -263,8 +291,11 @@ describe('Systematik mit vier Schaubildern', () => {
         .map((a) => a.getAttribute('href'))
     ).toEqual(['/katalog/belege?grad=A', '/katalog/belege?grad=B', '/katalog/belege?grad=C']);
     const t = fig.querySelector('svg')!.textContent ?? '';
-    for (const g of ['A', 'B', 'C'] as const) expect(t, g).toContain(String(z.jeGrad[g]));
-    expect(t).toContain(String(z.gradBezug.A.methode));
+    for (const g of ['A', 'B', 'C'] as const) {
+      const zeile = within(fig).getAllByRole('link')[['A', 'B', 'C'].indexOf(g)];
+      expect(zeile.textContent, g).toContain(`${de(z.jeGrad[g])} Evidenzaussagen`);
+    }
+    expect(t).toContain(`${de(z.gradBezug.A.methode)} ${z.gradBezug.A.methode === 1 ? 'Befund' : 'Befunde'} zur Methode`);
     expect(sec.textContent).toContain('vier Vertrauensstufen');
     expect(sec.textContent).toContain('noch nicht in den Daten');
     expect(within(sec).getByRole('link', { name: 'Alle Quellen & Belege' }).getAttribute('href')).toBe('/katalog/belege');
@@ -309,7 +340,7 @@ describe('Systematik mit vier Schaubildern', () => {
     const sec = document.getElementById('gesamtbild')!;
     const grenzen = within(sec).getByRole('list', { name: 'Zusagegrenzen' });
     for (const [k, v] of Object.entries(SUCHKERN.uiTexte.zusagegrenzen)) expect(grenzen.textContent, k).toContain(v);
-    expect(grenzen.textContent).toContain(`Alle ${de(profilBestand(PROFILE).aussagen)} Aussagen der Methodenprofile sind ungeprüft.`);
+    expect(grenzen.textContent).toContain(`Alle ${de(profilBestand(PROFILE).aussagen)} Aussagen der Methodenprofile sind fachlich ungeprüft.`);
   });
 
   it('Rolle und Aussageart: fünf Aussagearten und drei Rollen mit Zahlen aus den Profilen', () => {
@@ -343,7 +374,7 @@ describe('Systematik mit vier Schaubildern', () => {
     expect(sec.textContent).toContain(de(best.aussagen));
     expect(sec.textContent).toContain(`${de(best.vorschlaege)} davon Vorschläge (ungeprüft)`);
     expect(sec.textContent).toContain(`${best.facettenMitAussagen} von 65`);
-    expect(sec.textContent).toContain('Alle Aussagen sind ungeprüft.');
+    expect(sec.textContent).toContain('Alle Aussagen sind fachlich ungeprüft.');
     expect(within(sec).getByRole('table', { name: 'Aussagen je W-Feld' })).toBeTruthy();
   });
 
