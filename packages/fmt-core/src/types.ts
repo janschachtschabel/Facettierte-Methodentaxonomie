@@ -1,3 +1,4 @@
+import type { MaterialEntwurf } from './materialentwurf.js';
 import type { AblaufBefund } from './ablaufpruefung.js';
 import type { DetectedSubject, OehSubjectCrosswalk } from './fach.js';
 import type { Situation } from './situation.js';
@@ -607,6 +608,8 @@ export interface FmtData {
   weiterleitungen?: Record<string, string>;
   /** Learning material a method needs, as WLO content types (data/crosswalk/wlo-materialrollen.json, optional). */
   wloMaterialrollen?: WloMaterialrollen;
+  /** Material vocabularies and method annotation, draft (data/entwurf, optional); not read by search or planning. */
+  materialEntwurf?: MaterialEntwurf;
 }
 
 /**
@@ -951,4 +954,8 @@ export interface CatalogBundle {
   faecher?: OehSubjectCrosswalk;
   weiterleitungen?: Record<string, string>;
   wloMaterialrollen?: WloMaterialrollen;
+  /** Materialanbindung im Entwurf (data/entwurf): Vokabulare und Auszeichnung der Methoden; wirkt nicht auf die Planung. */
+  materialEntwurf?: MaterialEntwurf;
+  /** Ausgelieferte SKOS-Dateien unter /vocabs/ ohne Endung, Entwürfe als `entwurf/<id>`. */
+  skosDateien?: string[];
 }

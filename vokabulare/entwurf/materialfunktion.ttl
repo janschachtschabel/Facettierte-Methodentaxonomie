@@ -1,0 +1,128 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/> a skos:ConceptScheme ;
+  dct:title "Funktion des Materials im Lernschritt"@de ;
+  dct:description "Wozu ein Material in einem Schritt einer Methode dient. Unabhängig von Format und Inhaltstyp (vgl. Ullrich 2005: instruktionale Rolle getrennt vom Ressourcentyp). Abbildung auf OEH new_lrt nur als relatedMatch, weil Funktion und Typ verschiedene Dinge beschreiben. Status: Entwurf, ungeprüft; nicht festgeschrieben."@de ;
+  dct:creator "Jan Schachtschabel" ;
+  dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+  owl:versionInfo "0.1.0-vorschlag" ;
+  vann:preferredNamespaceUri "https://w3id.org/fmt/vocab/materialfunktion/" ;
+  skos:hasTopConcept <https://w3id.org/fmt/vocab/materialfunktion/impuls>, <https://w3id.org/fmt/vocab/materialfunktion/information>, <https://w3id.org/fmt/vocab/materialfunktion/beispiel>, <https://w3id.org/fmt/vocab/materialfunktion/aufgabe>, <https://w3id.org/fmt/vocab/materialfunktion/uebung>, <https://w3id.org/fmt/vocab/materialfunktion/gegenstand>, <https://w3id.org/fmt/vocab/materialfunktion/fall-rolle>, <https://w3id.org/fmt/vocab/materialfunktion/struktur>, <https://w3id.org/fmt/vocab/materialfunktion/kriterien>, <https://w3id.org/fmt/vocab/materialfunktion/pruefung>, <https://w3id.org/fmt/vocab/materialfunktion/werkzeug> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/impuls> a skos:Concept ;
+  skos:prefLabel "Impuls"@de ;
+  skos:notation "impuls" ;
+  skos:definition "Gibt einen Anlass, ein Problem oder eine Frage vor und weckt Interesse."@de ;
+  skos:example "Bild, kurzer Film, Schlagzeile, Cartoon"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/f9630e1c-2247-42ed-87b0-b1e18e4ec02b> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/dc5763ab-6f47-4aa3-9ff3-1303efbeef6e> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/information> a skos:Concept ;
+  skos:prefLabel "Information"@de ;
+  skos:notation "information" ;
+  skos:definition "Stellt Sachinformation dar, die erschlossen oder aufgenommen wird."@de ;
+  skos:example "Sachtext, Erklärvideo, Handout"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/b98c0c8c-5696-4537-82fa-dded7236081e> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/a0218a48-a008-4975-a62a-27b1a83d454f> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/6a15628c-0e59-43e3-9fc5-9a7f7fa261c4> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/6a360309-969b-46ce-a7a2-566051587ce8> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/6eb493be-e072-4afc-a5b4-aea34beeca70> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/beispiel> a skos:Concept ;
+  skos:prefLabel "Ausgearbeitetes Beispiel"@de ;
+  skos:notation "beispiel" ;
+  skos:definition "Zeigt eine Lösung, ein Vorgehen oder ein Produkt als Modell zum Nachvollziehen."@de ;
+  skos:example "Lösungsbeispiel, Musterlösung, Modelltext"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/e6ae7ead-4379-4b6d-b1c4-e30b57e69f3d> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/7c236821-bfae-4eeb-bc79-590bf8ea1d96> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/aufgabe> a skos:Concept ;
+  skos:prefLabel "Aufgabe"@de ;
+  skos:notation "aufgabe" ;
+  skos:definition "Enthält den Arbeitsauftrag, mit dem Lernende selbst tätig werden."@de ;
+  skos:example "Arbeitsblatt, Recherche- oder Lernauftrag"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/36e68792-6159-481d-a97b-2c00901f4f78> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/1cac68e6-dafe-4ce4-a52f-f33cde26da59> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/uebung> a skos:Concept ;
+  skos:prefLabel "Übung"@de ;
+  skos:notation "uebung" ;
+  skos:definition "Dient dem wiederholten Abrufen und Üben, möglichst mit Rückmeldung."@de ;
+  skos:example "Übungsblatt, interaktive Übung, Lernspiel"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/a33ef73d-9210-4305-97f9-7357bbf43486> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/29f0d682-38c6-4a64-a1fa-04e673c28128> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/gegenstand> a skos:Concept ;
+  skos:prefLabel "Untersuchungsgegenstand"@de ;
+  skos:notation "gegenstand" ;
+  skos:definition "Ist selbst Gegenstand der Untersuchung: Quelle, Daten, Objekt oder Phänomen. Darf nicht erfunden werden."@de ;
+  skos:example "Primärquelle, Messdaten, Karte, Simulation"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/ab5b99ea-551c-42f3-995b-e4b5f469ad7e> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/345cba59-9fa0-4ec8-ba93-2c75f4a40003> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/2e4157ad-e29a-4f10-b4e6-370e0fd59d26> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/4735c61a-429b-4909-9f3c-cbf975e2aa0e> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/fall-rolle> a skos:Concept ;
+  skos:prefLabel "Fall- und Rollenmaterial"@de ;
+  skos:notation "fall-rolle" ;
+  skos:definition "Beschreibt einen Fall, ein Dilemma oder Rollen, in die sich Lernende hineinversetzen."@de ;
+  skos:example "Fallbeschreibung, Rollenkarten, Dilemmageschichte"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/88da6c0d-e0f9-4f37-a382-5ed7e609de8d> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/ac82dc13-3be1-464d-9cdc-88e608d99c39> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/struktur> a skos:Concept ;
+  skos:prefLabel "Strukturhilfe"@de ;
+  skos:notation "struktur" ;
+  skos:definition "Gibt dem Denken, Schreiben oder Sprechen eine Form vor, ohne Inhalt zu liefern."@de ;
+  skos:example "Raster, Organizer, Satzstarter, Leitfragen"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/44868358-7b1f-42e4-a6b9-c3889d9d2623> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/kriterien> a skos:Concept ;
+  skos:prefLabel "Kriterien"@de ;
+  skos:notation "kriterien" ;
+  skos:definition "Legt Maßstäbe für Rückmeldung, Beobachtung oder Bewertung fest."@de ;
+  skos:example "Rubric, Beobachtungsbogen, Erwartungshorizont"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/7c236821-bfae-4eeb-bc79-590bf8ea1d96> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/44868358-7b1f-42e4-a6b9-c3889d9d2623> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/pruefung> a skos:Concept ;
+  skos:prefLabel "Prüfung und Diagnose"@de ;
+  skos:notation "pruefung" ;
+  skos:definition "Erhebt, was Lernende können oder wissen."@de ;
+  skos:example "Kurztest, Diagnoseaufgabe, Selbsttest"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/9cf3c183-f37c-4b6b-8beb-65f530595dff> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/29f0d682-38c6-4a64-a1fa-04e673c28128> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/d31a5b68-611f-4015-8be9-56bd5eb44c64> .
+
+<https://w3id.org/fmt/vocab/materialfunktion/werkzeug> a skos:Concept ;
+  skos:prefLabel "Werkzeug"@de ;
+  skos:notation "werkzeug" ;
+  skos:definition "Digitales Werkzeug, mit dem gearbeitet wird; trägt selbst keinen Lerninhalt."@de ;
+  skos:example "Live-Umfrage, Mindmap-Werkzeug, kollaborativer Editor"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialfunktion/> ;
+  skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/cefccf75-cba3-427d-9a0f-35b4fedcbba1> .
+

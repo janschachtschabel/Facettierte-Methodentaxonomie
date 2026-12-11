@@ -25,6 +25,7 @@ import {
 import { bedarfNachWFeld } from '../planner/bedarfAnzeige.js';
 import { beitragNachWFeld, eignungNachWFeld, einordnungNachWFeld, kettenPlaetze, type RasterZeile } from '../planner/methodeRaster.js';
 import { EVIDENZBEZUG_TEXT } from '../planner/evidenz.js';
+import { MaterialEntwurfMethode } from '../components/systematik/MaterialEntwurf.js';
 
 export { EVIDENZBEZUG_TEXT };
 
@@ -290,6 +291,7 @@ export function MethodDetailPage() {
             )}
           </div>
         </div>
+        <MaterialEntwurfMethode bundle={bundle} kennung={b.kennung} material={b.material} />
       </section>
       {istHilfe(b) && (
         <div className="card methode-hilfe" role="region" aria-label="Was die Hilfe stützt">

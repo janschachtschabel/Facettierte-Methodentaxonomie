@@ -15,6 +15,7 @@
   ],
   "scripts": {
     "build:data": "npm -w @fmt/core run build && npm -w @fmt/core run build:artefacts",
+    "build:vokabulare": "tsx scripts/vokabulare/verzeichnis.mts",
     "download:m2v": "node scripts/download-m2v.mjs",
     "download:e5": "node scripts/download-e5.mjs",
     "build:e5": "tsx apps/server/scripts/e5-vektoren.ts",

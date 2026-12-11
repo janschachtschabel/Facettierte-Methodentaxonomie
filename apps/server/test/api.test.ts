@@ -387,6 +387,15 @@ describe('FMT Unified Server: REST API, Caching, Linked Data & Content Negotiati
     expect(ttl.headers['content-type']).toContain('text/turtle');
     expect(ttl.body).toContain('skos:ConceptScheme');
 
+    // Vokabular-Entwürfe (Materialanbindung): eigener Pfad, kanonische IRI löst ebenfalls auf
+    const entwurf = await app.inject({ method: 'GET', url: '/vocabs/entwurf/materialfunktion.ttl' });
+    expect(entwurf.statusCode).toBe(200);
+    expect(entwurf.headers['content-type']).toContain('text/turtle');
+    expect(entwurf.body).toContain('Status: Entwurf');
+    const kanon = await app.inject({ method: 'GET', url: '/vocab/materialfunktion/impuls', headers: { accept: 'text/turtle' } });
+    expect(kanon.statusCode).toBe(200);
+    expect((await app.inject({ method: 'GET', url: '/vocabs/entwurf/gibtsnicht.ttl' })).statusCode).toBe(404);
+
     const ctx = await app.inject({ method: 'GET', url: '/context.jsonld' });
     expect(ctx.statusCode).toBe(200);
     expect(ctx.headers['content-type']).toContain('application/ld+json');

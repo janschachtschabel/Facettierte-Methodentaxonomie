@@ -1,0 +1,78 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+
+<https://w3id.org/fmt/vocab/materialanforderung/> a skos:ConceptScheme ;
+  dct:title "Anforderung an das Material"@de ;
+  dct:description "Was ein Material können muss, damit die Methode funktioniert. Höchstens zwei je Materialplatz; wirkt als Hinweis, nicht als Filter. Status: Entwurf, ungeprüft; nicht festgeschrieben."@de ;
+  dct:creator "Jan Schachtschabel" ;
+  dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+  owl:versionInfo "0.1.0-vorschlag" ;
+  vann:preferredNamespaceUri "https://w3id.org/fmt/vocab/materialanforderung/" ;
+  skos:hasTopConcept <https://w3id.org/fmt/vocab/materialanforderung/teilbar-gleichwertig>, <https://w3id.org/fmt/vocab/materialanforderung/gestuft>, <https://w3id.org/fmt/vocab/materialanforderung/mit-loesung>, <https://w3id.org/fmt/vocab/materialanforderung/mehrperspektivisch>, <https://w3id.org/fmt/vocab/materialanforderung/original>, <https://w3id.org/fmt/vocab/materialanforderung/kurz>, <https://w3id.org/fmt/vocab/materialanforderung/sprachlich-zugaenglich>, <https://w3id.org/fmt/vocab/materialanforderung/bearbeitbar> .
+
+<https://w3id.org/fmt/vocab/materialanforderung/teilbar-gleichwertig> a skos:Concept ;
+  skos:prefLabel "In gleichwertige Teile teilbar"@de ;
+  skos:notation "teilbar-gleichwertig" ;
+  skos:definition "Lässt sich in Teile gleichen Umfangs und Anspruchs zerlegen."@de ;
+  skos:example "Gruppenpuzzle, Stationenlernen"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialanforderung/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialanforderung/> .
+
+<https://w3id.org/fmt/vocab/materialanforderung/gestuft> a skos:Concept ;
+  skos:prefLabel "In Niveaustufen"@de ;
+  skos:notation "gestuft" ;
+  skos:definition "Liegt in mehreren Anspruchsniveaus vor."@de ;
+  skos:example "Lerntheke, Differenzierung"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialanforderung/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialanforderung/> .
+
+<https://w3id.org/fmt/vocab/materialanforderung/mit-loesung> a skos:Concept ;
+  skos:prefLabel "Mit Lösung"@de ;
+  skos:notation "mit-loesung" ;
+  skos:definition "Lösung oder Erwartungshorizont liegt bei und erlaubt Selbstkontrolle."@de ;
+  skos:example "Freiarbeit, Selbsttest"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialanforderung/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialanforderung/> .
+
+<https://w3id.org/fmt/vocab/materialanforderung/mehrperspektivisch> a skos:Concept ;
+  skos:prefLabel "Mehrperspektivisch"@de ;
+  skos:notation "mehrperspektivisch" ;
+  skos:definition "Stellt mehrere, auch gegensätzliche Positionen dar."@de ;
+  skos:example "Debatte, Pro-Contra, Positionslinie"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialanforderung/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialanforderung/> .
+
+<https://w3id.org/fmt/vocab/materialanforderung/original> a skos:Concept ;
+  skos:prefLabel "Originalgetreu"@de ;
+  skos:notation "original" ;
+  skos:definition "Gibt Originalform und Herkunft nachvollziehbar wieder; unterteilt nach dem Vokabular Materialeigenschaften."@de ;
+  skos:example "Quellenarbeit, Textanalyse, Messauswertung"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialanforderung/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialanforderung/> .
+
+<https://w3id.org/fmt/vocab/materialanforderung/kurz> a skos:Concept ;
+  skos:prefLabel "Kurz bearbeitbar"@de ;
+  skos:notation "kurz" ;
+  skos:definition "In wenigen Minuten aufzunehmen oder zu bearbeiten."@de ;
+  skos:example "Einstiegsimpuls, Peer Instruction, Exit-Ticket"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialanforderung/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialanforderung/> .
+
+<https://w3id.org/fmt/vocab/materialanforderung/sprachlich-zugaenglich> a skos:Concept ;
+  skos:prefLabel "Sprachlich zugänglich"@de ;
+  skos:notation "sprachlich-zugaenglich" ;
+  skos:definition "Liegt in einfacher Sprache vor oder lässt sich auf ein Sprachniveau einstellen."@de ;
+  skos:example "DaZ, Lese-Rechtschreib-Schwierigkeiten"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialanforderung/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialanforderung/> .
+
+<https://w3id.org/fmt/vocab/materialanforderung/bearbeitbar> a skos:Concept ;
+  skos:prefLabel "Bearbeitbar"@de ;
+  skos:notation "bearbeitbar" ;
+  skos:definition "Darf und kann angepasst werden (Lizenz und Format)."@de ;
+  skos:example "Vorlagen, differenzierte Fassungen"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialanforderung/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialanforderung/> .
+

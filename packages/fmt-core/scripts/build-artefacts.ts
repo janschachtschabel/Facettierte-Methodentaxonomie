@@ -11,6 +11,7 @@ import { FMT_RULES } from '../src/rules.js';
 import { oehDisciplinesForFachbereich } from '../src/fach.js';
 import { vokabularDatei } from '../src/fmt4/vokabular.js';
 import type { Fmt4Data, Vokabular, VerweisArt } from '../src/fmt4/typen.js';
+import type { MaterialVokabular, MaterialVokabulare } from '../src/materialentwurf.js';
 import type { Arrangement, Baustein, CatalogBundle, FmtData, Scheme, VocabValue } from '../src/types.js';
 
 export const VOCAB_PROPS: Array<[string, string, boolean]> = [
@@ -58,7 +59,13 @@ export const VOCAB_PROPS: Array<[string, string, boolean]> = [
 const STEUERUNG_DIMS = ['organisation', 'lernweg', 'inhalt', 'sozial', 'bewertung'];
 const MATCHES = ['closeMatch', 'relatedMatch', 'broadMatch'] as const;
 
-const lit = (s: string) => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"';
+/** Turtle-Literal mit maskiertem Backslash, Anführungszeichen und Zeilenumbruch. */
+export const turtleLiteral = (s: string) => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t') + '"';
+const lit = turtleLiteral;
+/** Ersatzbeschreibung, wenn ein Vokabular keine eigene hat (SKOHub verlangt dct:description). */
+const beschreibungOder = (text: string | undefined, titel: string) =>
+  text && text.trim() ? text : `Vokabular „${titel}“ der Facettierten Methodentaxonomie.`;
+const namensraum = (iri: string) => `  vann:preferredNamespaceUri ${lit(iri)} ;\n`;
 const allValues = (s: Scheme): VocabValue[] => s.werte || (s.gruppen || []).flatMap((g) => g.werte);
 const json = (o: unknown) => JSON.stringify(o, null, 2) + '\n';
 
@@ -67,6 +74,7 @@ function prefixes(NS: string) {
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 @prefix fmt: <${NS}ns#> .
 `;
 }
@@ -106,10 +114,11 @@ export function schemeTtl(D: FmtData, s: Scheme): string {
     prefixes(NS) +
     `\n${schemeIri(s.id)} a skos:ConceptScheme ;\n` +
     `  dct:title ${lit(s.titel)}@de ;\n` +
-    `  dct:description ${lit(s.beschreibung)}@de ;\n` +
+    `  dct:description ${lit(beschreibungOder(s.beschreibung, s.titel))}@de ;\n` +
     `  dct:creator ${lit(D.creator)} ;\n` +
     `  dct:license <${D.license}> ;\n` +
     `  owl:versionInfo ${lit(D.VERSION)} ;\n` +
+    namensraum(`${NS}vocab/${s.id}/`) +
     `  skos:hasTopConcept ${tops.map((t) => conceptIri(s.id, t)).join(', ')} .\n\n`;
 
   if (s.werte) {
@@ -156,9 +165,10 @@ export function fmt4VokabularTtl(D: FmtData, v: Vokabular): string {
     prefixes(NS) +
     `\n${schemeIri} a skos:ConceptScheme ;\n` +
     `  dct:title ${lit(v.label)}@de ;\n` +
-    (v.definition ? `  dct:description ${lit(v.definition)}@de ;\n` : '') +
+    `  dct:description ${lit(beschreibungOder(v.definition, v.label))}@de ;\n` +
     `  dct:creator ${lit(D.creator)} ;\n` +
     `  dct:license <${D.license}> ;\n` +
+    namensraum(`${NS}vocab/${gruppe ?? datei}/`) +
     `  owl:versionInfo ${lit(D.VERSION)}` +
     (v.werte.length ? ` ;\n  skos:hasTopConcept ${v.werte.map((w) => conceptIri(w.code)).join(', ')}` : '') +
     ' .\n\n';
@@ -189,6 +199,39 @@ export function fmt4VokabularDateien(D: FmtData, F4: Fmt4Data): Map<string, stri
   return out;
 }
 
+/** SKOS eines Materialvokabulars im Entwurf (data/entwurf/materialvokabulare.json); Status steht in der Beschreibung. */
+export function materialVokabularTtl(v: MaterialVokabular, meta: MaterialVokabulare): string {
+  const schema = `${meta.ns}${v.id}/`;
+  const iri = (id: string) => `<${schema}${encodeURIComponent(id)}>`;
+  let out =
+    '@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n' +
+    '@prefix dct: <http://purl.org/dc/terms/> .\n' +
+    '@prefix owl: <http://www.w3.org/2002/07/owl#> .\n' +
+    '@prefix vann: <http://purl.org/vocab/vann/> .\n\n' +
+    `<${schema}> a skos:ConceptScheme ;\n` +
+    `  dct:title ${lit(v.titel)}@de ;\n` +
+    `  dct:description ${lit(`${v.beschreibung} Status: Entwurf, ungeprüft; nicht festgeschrieben.`)}@de ;\n` +
+    `  dct:creator ${lit(meta.creator)} ;\n` +
+    `  dct:license <${meta.license}> ;\n` +
+    `  owl:versionInfo ${lit(meta.version)} ;\n` +
+    namensraum(schema) +
+    `  skos:hasTopConcept ${v.werte.map((w) => iri(w.id)).join(', ')} .\n\n`;
+  for (const w of v.werte) {
+    const zeilen = [
+      `${iri(w.id)} a skos:Concept`,
+      `  skos:prefLabel ${lit(w.label)}@de`,
+      `  skos:notation ${lit(w.id)}`,
+      `  skos:definition ${lit(w.definition)}@de`,
+      `  skos:example ${lit(w.beispiel)}@de`,
+      `  skos:inScheme <${schema}>`,
+      `  skos:topConceptOf <${schema}>`,
+      ...(w.oeh || []).map((u) => `  skos:relatedMatch <${meta.oeh}${u}>`)
+    ];
+    out += zeilen.join(' ;\n') + ' .\n\n';
+  }
+  return out;
+}
+
 export function chainTtl(D: FmtData): string {
   const NS = D.NS;
   const schemeIri = (id: string) => `<${NS}vocab/${id}/>`;
@@ -199,6 +242,7 @@ export function chainTtl(D: FmtData): string {
     `\n${schemeIri('funktionskette')} a skos:ConceptScheme ;\n` +
     `  dct:title "Funktionskette"@de ;\n` +
     `  dct:description "Zieltypen mit geordneten Lernfunktionen und Zielzuständen (nach Oser & Baeriswyl)."@de ;\n` +
+    namensraum(`${NS}vocab/funktionskette/`) +
     `  dct:creator ${lit(D.creator)} ;\n` +
     `  dct:license <${D.license}> ;\n` +
     `  owl:versionInfo ${lit(D.VERSION)} ;\n` +
@@ -788,6 +832,10 @@ export function buildAllArtefacts(rootDir: string) {
   const F4 = loadFmt4Data(dataDir);
   const fmt4Vokabulare = fmt4VokabularDateien(D, F4);
   fmt4Vokabulare.forEach((ttl, datei) => write(`vocabs/${datei}.ttl`, ttl));
+  if (D.materialEntwurf) {
+    const meta = D.materialEntwurf.vokabulare;
+    meta.vokabulare.forEach((v) => write(`vocabs/entwurf/${v.id}.ttl`, materialVokabularTtl(v, meta)));
+  }
   write('ontologie.ttl', ontologyTtl(D));
   write('context.jsonld', json(buildContext(D)));
   write('fmt.schema.json', json(buildSchema(D)));
@@ -808,6 +856,12 @@ export function buildAllArtefacts(rootDir: string) {
     write(`beispiele/${id}.jsonld`, json(exportArrangement(D, a)));
   });
 
+  const skosDateien = [
+    ...D.schemes.map((s) => s.id),
+    'funktionskette',
+    ...fmt4Vokabulare.keys(),
+    ...(D.materialEntwurf?.vokabulare.vokabulare ?? []).map((v) => `entwurf/${v.id}`)
+  ].sort();
   const hashPayload = JSON.stringify({
     version: D.VERSION,
     schemes: D.schemes,
@@ -824,7 +878,9 @@ export function buildAllArtefacts(rootDir: string) {
     oeh,
     faecher: D.faecher,
     weiterleitungen: D.weiterleitungen,
-    wloMaterialrollen: D.wloMaterialrollen
+    wloMaterialrollen: D.wloMaterialrollen,
+    materialEntwurf: D.materialEntwurf,
+    skosDateien
   });
   const versionHash = crypto.createHash('sha256').update(hashPayload).digest('hex');
 
@@ -852,7 +908,9 @@ export function buildAllArtefacts(rootDir: string) {
     rules: FMT_RULES,
     faecher: D.faecher,
     weiterleitungen: D.weiterleitungen,
-    wloMaterialrollen: D.wloMaterialrollen
+    wloMaterialrollen: D.wloMaterialrollen,
+    materialEntwurf: D.materialEntwurf,
+    skosDateien
   };
   write('catalog.bundle.json', json(bundle));
   // Engine-Daten der FMT-3-Schicht für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.

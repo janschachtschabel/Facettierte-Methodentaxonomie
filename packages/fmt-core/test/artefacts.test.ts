@@ -9,7 +9,7 @@ import jsonld from 'jsonld';
 import { loadFmtData } from '../src/load-data.js';
 import { loadSuchkernData } from '../src/suchkern/laden.js';
 import { loadFmt4Data } from '../src/fmt4/laden.js';
-import { VOCAB_PROPS } from '../scripts/build-artefacts.js';
+import { VOCAB_PROPS, turtleLiteral } from '../scripts/build-artefacts.js';
 import type { CatalogBundle } from '../src/types.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -52,7 +52,10 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
   });
 
   it('parses all SKOS vocabularies and ontology as valid Turtle with creator & CC-BY 4.0 license', () => {
-    const vocabFiles = fs.readdirSync(path.join(DIST, 'vocabs')).map((f) => 'vocabs/' + f);
+    const vocabFiles = fs
+      .readdirSync(path.join(DIST, 'vocabs'))
+      .filter((f) => f.endsWith('.ttl'))
+      .map((f) => 'vocabs/' + f);
     // Schemata aus vocab.json + funktionskette.ttl + die übrigen FMT-4.1-Vokabulare (Gruppen, Crosswalks, suchkern, Typisierung …)
     const fmt4Extra = Object.keys(loadFmt4Data(DATA_DIR).vokabulare).filter((id) => !D.schemes.some((s) => s.id === id)).length;
     expect(vocabFiles.length).toBe(D.schemes.length + 1 + fmt4Extra);
@@ -182,7 +185,9 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
       oeh: bundle.oeh,
       faecher: bundle.faecher,
       weiterleitungen: bundle.weiterleitungen,
-      wloMaterialrollen: bundle.wloMaterialrollen
+      wloMaterialrollen: bundle.wloMaterialrollen,
+      materialEntwurf: bundle.materialEntwurf,
+      skosDateien: bundle.skosDateien
     });
     const expectedHash = crypto.createHash('sha256').update(hashPayload).digest('hex');
     expect(bundle.versionHash).toBe(expectedHash);
@@ -248,5 +253,45 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
 
   it('dist-data/suchkern.data.json enthält die Engine-Daten wie loadSuchkernData (für den Server, der data/ nicht mitbringt)', () => {
     expect(readJson('suchkern.data.json')).toEqual(JSON.parse(JSON.stringify(loadSuchkernData(DATA_DIR))));
+  });
+});
+
+describe('SKOS-Export für SKOHub vollständig (U1)', () => {
+  const alleTtl = (dir: string): string[] =>
+    fs.readdirSync(path.join(DIST, dir), { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? alleTtl(dir + '/' + e.name) : e.name.endsWith('.ttl') ? [dir + '/' + e.name] : []
+    );
+
+  it('jedes Schema nennt Beschreibung und bevorzugten Namensraum', () => {
+    const dateien = alleTtl('vocabs');
+    expect(dateien.length).toBeGreaterThan(70);
+    for (const f of dateien) {
+      const quads = new Parser().parse(read(f));
+      const schemata = quads.filter(
+        (q) => q.predicate.value.endsWith('22-rdf-syntax-ns#type') && q.object.value.endsWith('core#ConceptScheme')
+      );
+      expect(schemata.length, f).toBe(1);
+      const s = schemata[0].subject.value;
+      const hat = (p: string) => quads.some((q) => q.subject.value === s && q.predicate.value === p);
+      expect(hat('http://purl.org/dc/terms/description'), `${f}: dct:description fehlt`).toBe(true);
+      expect(hat('http://purl.org/vocab/vann/preferredNamespaceUri'), `${f}: vann:preferredNamespaceUri fehlt`).toBe(true);
+    }
+  });
+
+  it('liefert die vier Materialvokabulare als Entwurf aus', () => {
+    for (const id of ['materialbedarf', 'materialfunktion', 'materialherkunft', 'materialanforderung']) {
+      const text = read(`vocabs/entwurf/${id}.ttl`);
+      expect(text).toContain('Status: Entwurf');
+      expect(text).toContain(`<https://w3id.org/fmt/vocab/${id}/> a skos:ConceptScheme`);
+    }
+    expect(read('vocabs/entwurf/materialfunktion.ttl')).toContain(
+      'skos:relatedMatch <http://w3id.org/openeduhub/vocabs/new_lrt/'
+    );
+  });
+
+  it('maskiert Anführungszeichen, Backslash und Zeilenumbruch in Literalen', () => {
+    const roh = 'a "b" \\ c\nd\re\tf';
+    const q = new Parser().parse(`<urn:x> <urn:p> ${turtleLiteral(roh)} .`);
+    expect(q[0].object.value).toBe(roh);
   });
 });

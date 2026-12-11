@@ -29,6 +29,12 @@ export function registerLinkedDataRoutes(app: FastifyInstance, store: CatalogSto
     return sendCached(req, reply, 'text/turtle; charset=utf-8', ttl);
   });
 
+  app.get('/vocabs/entwurf/:file', async (req: FastifyRequest<{ Params: { file: string } }>, reply) => {
+    const ttl = store.vocabsEntwurfTtl.get(req.params.file.replace(/\.ttl$/, ''));
+    if (!ttl) return reply.code(404).send({ fehler: 'Unbekannter Vokabular-Entwurf.' });
+    return sendCached(req, reply, 'text/turtle; charset=utf-8', ttl);
+  });
+
   app.get('/ontologie.ttl', async (req, reply) => sendCached(req, reply, 'text/turtle; charset=utf-8', store.ontologieTtl));
   app.get('/context.jsonld', async (req, reply) => sendCached(req, reply, 'application/ld+json; charset=utf-8', store.contextJsonld));
   app.get('/schema/fmt.schema.json', async (req, reply) =>
@@ -77,7 +83,7 @@ export function registerLinkedDataRoutes(app: FastifyInstance, store: CatalogSto
 
   const handleVocabCanon = (req: FastifyRequest<{ Params: { scheme: string } }>, reply: FastifyReply) => {
     const scheme = req.params.scheme.replace(/\.ttl$/, '');
-    const ttl = store.vocabsTtl.get(scheme);
+    const ttl = store.vocabsTtl.get(scheme) ?? store.vocabsEntwurfTtl.get(scheme);
     if (!ttl) return reply.code(404).send({ fehler: 'Unbekanntes Vokabular.' });
     reply.header('Vary', 'Accept');
     if (prefersHtml(req.headers.accept)) {

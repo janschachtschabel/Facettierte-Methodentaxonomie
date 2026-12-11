@@ -69,6 +69,8 @@ export interface CatalogStore {
   blocksById: Map<string, Baustein>;
   exampleRegistry: Map<string, Arrangement>;
   vocabsTtl: Map<string, string>;
+  /** Vokabular-Entwürfe (dist-data/vocabs/entwurf), nicht in Gebrauch. */
+  vocabsEntwurfTtl: Map<string, string>;
   ontologieTtl: string;
   contextJsonld: string;
   fmtSchemaJson: string;
@@ -399,6 +401,13 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   for (const f of fs.readdirSync(path.join(distDataDir, 'vocabs'))) {
     if (f.endsWith('.ttl')) vocabsTtl.set(f.slice(0, -4), read(path.join('vocabs', f)));
   }
+  const vocabsEntwurfTtl = new Map<string, string>();
+  const entwurfDir = path.join(distDataDir, 'vocabs', 'entwurf');
+  if (fs.existsSync(entwurfDir)) {
+    for (const f of fs.readdirSync(entwurfDir)) {
+      if (f.endsWith('.ttl')) vocabsEntwurfTtl.set(f.slice(0, -4), read(path.join('vocabs', 'entwurf', f)));
+    }
+  }
 
   const bausteineJsonld = new Map<string, string>();
   for (const f of fs.readdirSync(path.join(distDataDir, 'bausteine'))) {
@@ -435,6 +444,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     blocksById,
     exampleRegistry,
     vocabsTtl,
+    vocabsEntwurfTtl,
     ontologieTtl: read('ontologie.ttl'),
     contextJsonld: read('context.jsonld'),
     fmtSchemaJson: read('fmt.schema.json'),
