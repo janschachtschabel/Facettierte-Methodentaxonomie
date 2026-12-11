@@ -34,6 +34,23 @@
       "herkunft": [
         "vorlage",
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "impuls",
+          "herkunft": "vorlage",
+          "je": "gruppe"
+        },
+        {
+          "schritt": 2,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "person",
+          "anforderung": [
+            "sprachlich-zugaenglich"
+          ]
+        }
       ]
     },
     "aktuelle-stunde": {
@@ -62,6 +79,14 @@
       "herkunft": [
         "allgemein",
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 2,
+          "funktion": "pruefung",
+          "herkunft": "thema",
+          "je": "plan"
+        }
       ]
     },
     "analogiebildung": {
@@ -89,7 +114,15 @@
       "bedarf": "speziell",
       "herkunft": [
         "ausstattung",
-        "thema"
+        "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "gegenstand",
+          "herkunft": "ausstattung",
+          "je": "plan"
+        }
       ]
     },
     "autogrammjagd": {
@@ -161,6 +194,18 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "aufgabe",
+          "herkunft": "thema",
+          "je": "person",
+          "anforderung": [
+            "kurz",
+            "mit-loesung"
+          ]
+        }
       ]
     },
     "blitzlicht": {
@@ -260,6 +305,17 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "impuls",
+          "herkunft": "thema",
+          "je": "plan",
+          "anforderung": [
+            "mehrperspektivisch"
+          ]
+        }
       ]
     },
     "concept-mapping": {
@@ -300,6 +356,23 @@
       "herkunft": [
         "vorlage",
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "aufgabe",
+          "herkunft": "thema",
+          "je": "gruppe"
+        },
+        {
+          "schritt": 2,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "gruppe",
+          "anforderung": [
+            "bearbeitbar"
+          ]
+        }
       ]
     },
     "dauer-intervallmethode": {
@@ -390,6 +463,14 @@
       "herkunft": [
         "vorlage",
         "allgemein"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "gruppe"
+        }
       ]
     },
     "drei-stufen-lektion": {
@@ -443,10 +524,21 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "aufgabe",
+          "herkunft": "thema",
+          "je": "person",
+          "anforderung": [
+            "mit-loesung"
+          ]
+        }
       ]
     },
     "elevator-pitch": {
-      "bedarf": "speziell",
+      "bedarf": "standardausstattung",
       "herkunft": [
         "allgemein",
         "ausstattung"
@@ -457,12 +549,43 @@
       "herkunft": [
         "thema",
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "gegenstand",
+          "herkunft": "thema",
+          "je": "gruppe",
+          "anforderung": [
+            "original"
+          ]
+        },
+        {
+          "schritt": 2,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "gruppe",
+          "anforderung": [
+            "gestuft"
+          ]
+        }
       ]
     },
     "entry-ticket": {
       "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "pruefung",
+          "herkunft": "thema",
+          "je": "person",
+          "anforderung": [
+            "kurz"
+          ]
+        }
       ]
     },
     "epochenunterricht": {
@@ -503,9 +626,20 @@
       ]
     },
     "exit-ticket": {
-      "bedarf": "speziell",
+      "bedarf": "vorzubereiten",
       "herkunft": [
-        "werkzeug"
+        "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "pruefung",
+          "herkunft": "thema",
+          "je": "person",
+          "anforderung": [
+            "kurz"
+          ]
+        }
       ]
     },
     "exkursion": {
@@ -526,6 +660,20 @@
       "herkunft": [
         "thema",
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 3,
+          "funktion": "gegenstand",
+          "herkunft": "thema",
+          "je": "gruppe"
+        },
+        {
+          "schritt": 4,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "gruppe"
+        }
       ]
     },
     "experteninterview": {
@@ -643,9 +791,17 @@
       ]
     },
     "freihandexperiment": {
-      "bedarf": "speziell",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "gegenstand",
+          "herkunft": "ausstattung",
+          "je": "plan"
+        }
       ]
     },
     "freinet-druckerei": {
@@ -671,6 +827,14 @@
       "herkunft": [
         "vorlage",
         "allgemein"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "person"
+        }
       ]
     },
     "galeriemethode": {
@@ -819,6 +983,17 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "beispiel",
+          "herkunft": "thema",
+          "je": "gruppe",
+          "anforderung": [
+            "gestuft"
+          ]
+        }
       ]
     },
     "interaktives-whiteboard": {
@@ -1007,13 +1182,42 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "pruefung",
+          "herkunft": "thema",
+          "je": "person",
+          "anforderung": [
+            "gestuft",
+            "mit-loesung"
+          ]
+        }
       ]
     },
     "kooperatives-skript": {
       "bedarf": "vorzubereiten",
       "herkunft": [
-        "werkzeug",
+        "thema",
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "information",
+          "herkunft": "thema",
+          "je": "gruppe",
+          "anforderung": [
+            "kurz"
+          ]
+        },
+        {
+          "schritt": 1,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "gruppe"
+        }
       ]
     },
     "kraftfeldanalyse": {
@@ -1054,6 +1258,17 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "person",
+          "anforderung": [
+            "bearbeitbar"
+          ]
+        }
       ]
     },
     "laborfuehrerschein": {
@@ -1074,9 +1289,9 @@
       ]
     },
     "lautes-denken": {
-      "bedarf": "speziell",
+      "bedarf": "standardausstattung",
       "herkunft": [
-        "werkzeug"
+        "ausstattung"
       ]
     },
     "lautleseverfahren": {
@@ -1129,6 +1344,23 @@
       "herkunft": [
         "vorlage",
         "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 2,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "person",
+          "anforderung": [
+            "bearbeitbar"
+          ]
+        },
+        {
+          "schritt": 3,
+          "funktion": "uebung",
+          "herkunft": "thema",
+          "je": "plan"
+        }
       ]
     },
     "lernbuero": {
@@ -1269,6 +1501,18 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "beispiel",
+          "herkunft": "thema",
+          "je": "person",
+          "anforderung": [
+            "gestuft",
+            "mit-loesung"
+          ]
+        }
       ]
     },
     "makerspace-tueftelwerkstatt": {
@@ -1448,7 +1692,15 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema",
-        "thema"
+        "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "aufgabe",
+          "herkunft": "thema",
+          "je": "plan"
+        }
       ]
     },
     "one-minute-paper": {
@@ -1497,6 +1749,17 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "aufgabe",
+          "herkunft": "thema",
+          "je": "gruppe",
+          "anforderung": [
+            "mit-loesung"
+          ]
+        }
       ]
     },
     "partnerpuzzle": {
@@ -1539,7 +1802,24 @@
       "herkunft": [
         "thema",
         "vorlage",
-        "allgemein"
+        "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 2,
+          "funktion": "uebung",
+          "herkunft": "thema",
+          "je": "gruppe",
+          "anforderung": [
+            "mit-loesung"
+          ]
+        },
+        {
+          "schritt": 1,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "gruppe"
+        }
       ]
     },
     "pinnwandmoderation": {
@@ -1689,6 +1969,14 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "impuls",
+          "herkunft": "vorlage",
+          "je": "plan"
+        }
       ]
     },
     "relevanzbaum": {
@@ -1715,7 +2003,24 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage",
-        "thema"
+        "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "fall-rolle",
+          "herkunft": "thema",
+          "je": "person",
+          "anforderung": [
+            "mehrperspektivisch"
+          ]
+        },
+        {
+          "schritt": 1,
+          "funktion": "kriterien",
+          "herkunft": "vorlage",
+          "je": "person"
+        }
       ]
     },
     "rosenshine-daily-review": {
@@ -1866,7 +2171,7 @@
       ]
     },
     "soziometrie-aufstellung": {
-      "bedarf": "speziell",
+      "bedarf": "standardausstattung",
       "herkunft": [
         "ausstattung",
         "allgemein"
@@ -1878,12 +2183,31 @@
         "ausstattung",
         "ausstattung",
         "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "gegenstand",
+          "herkunft": "ausstattung",
+          "je": "plan"
+        }
       ]
     },
     "spiral-wiederholung": {
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "pruefung",
+          "herkunft": "thema",
+          "je": "plan",
+          "anforderung": [
+            "kurz"
+          ]
+        }
       ]
     },
     "sportmotorischer-test": {
@@ -1974,6 +2298,14 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "impuls",
+          "herkunft": "vorlage",
+          "je": "plan"
+        }
       ]
     },
     "strukturierte-kontroverse": {
@@ -1992,6 +2324,17 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "impuls",
+          "herkunft": "thema",
+          "je": "plan",
+          "anforderung": [
+            "original"
+          ]
+        }
       ]
     },
     "supervision-gruppe": {
@@ -2073,14 +2416,46 @@
       "herkunft": [
         "thema",
         "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "struktur",
+          "herkunft": "thema",
+          "je": "plan"
+        },
+        {
+          "schritt": 2,
+          "funktion": "gegenstand",
+          "herkunft": "ausstattung",
+          "je": "plan",
+          "pflicht": false
+        }
       ]
     },
     "text-exzerpieren": {
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema",
-        "thema",
+        "ausstattung",
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "information",
+          "herkunft": "thema",
+          "je": "person",
+          "anforderung": [
+            "bearbeitbar"
+          ]
+        },
+        {
+          "schritt": 3,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "person"
+        }
       ]
     },
     "textlupe": {
@@ -2100,6 +2475,14 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "impuls",
+          "herkunft": "thema",
+          "je": "plan"
+        }
       ]
     },
     "training-sozialer-fertigkeiten": {
@@ -2158,6 +2541,17 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 2,
+          "funktion": "uebung",
+          "herkunft": "thema",
+          "je": "person",
+          "anforderung": [
+            "mit-loesung"
+          ]
+        }
       ]
     },
     "versuchsplanung": {
@@ -2207,6 +2601,21 @@
       "herkunft": [
         "vorlage",
         "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "kriterien",
+          "herkunft": "vorlage",
+          "je": "plan"
+        },
+        {
+          "schritt": 2,
+          "funktion": "gegenstand",
+          "herkunft": "ausstattung",
+          "je": "gruppe",
+          "pflicht": false
+        }
       ]
     },
     "vorhersage-aufgabe": {
@@ -2233,7 +2642,21 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage",
-        "allgemein"
+        "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 2,
+          "funktion": "information",
+          "herkunft": "thema",
+          "je": "plan"
+        },
+        {
+          "schritt": 3,
+          "funktion": "impuls",
+          "herkunft": "vorlage",
+          "je": "plan"
+        }
       ]
     },
     "votum-ei": {
