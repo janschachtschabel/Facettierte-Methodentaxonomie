@@ -69,9 +69,11 @@ describe('Jans Szenarien: der Ablaufvorschlag nach der Korrektur', () => {
     expect(zeigtLernstand(blocks.get(e5.baustein)!)).toBe(true);
   });
 
-  it('Deutsch: der Kurztransfer bleibt bei der Dauer, die seine Schritte nennen', () => {
+  it('Deutsch: der Kurztransfer bleibt in seiner Höchstdauer', () => {
+    // Seit eine kurze Stunde die Schlussreflexion auslässt (2026-12-11), bekommt der Kurztransfer freie Minuten bis zu
+    // seiner Höchstdauer (12), nicht darüber.
     const k4 = einsaetze(deutsch).find((n) => n.baustein === 'blitz-anwendung');
-    expect(k4?.dauerMin ?? 0).toBeLessThanOrEqual(9);
+    expect(k4?.dauerMin ?? 0).toBeLessThanOrEqual(blocks.get('blitz-anwendung')!.dauerMax);
   });
 
   it('nicht verplante Zeit sagt die Antwort, statt Methoden zu strecken', () => {

@@ -101,3 +101,20 @@ erst danach gemessen, damit die Verbesserungen nicht auf ihn zugeschnitten sind.
 - 31 von 100 Plänen ändern sich. Blindvergleich alt gegen neu (Fable, nur geänderte Fälle): **29:2 für neu**,
   Noten 4,06 → 3,34. Am häufigsten unpassend im alten Stand: Kurztransfer (14); im neuen: Aktives Zuhören (4),
   Zielscheiben-Feedback (3), Transferaufgabe (2).
+
+## Vorschläge V1 und V2 (von Jan am 2026-12-11 freigegeben)
+
+- **V1 Kürzere Stunden ohne eigene Schlussreflexion:** Kettenschritte können `entfaelltBisMin` tragen. Bei Stunden bis
+  50 Minuten entfällt die Schlussreflexion in fünf Ketten (Konzeptaufbau, PBL-Siebensprung, Projektlernen, Fertigkeit
+  Bewegung, vollständige Handlung); R-04 verlangt sie dann nicht. Ob ein Zeitfenster für einen ganzen Ablauf reicht,
+  zählt weiter alle Schritte der Kette. Bleibt ein Schritt nur deshalb offen, weil jede Methode mehr Minuten braucht,
+  als das Fenster hat, antwortet `/api/plan` mit Methoden für eine Phase. Blindvergleich: WLO 27:16, Prüfsatz 19:10,
+  300er 27:15 für neu; Phasen im Mittel 5,1 → 4,9 (Lehrkräfte 4,4).
+- **V2 Spezialformate auch in Sicherung und Schluss nur mit Anlass:** Aktives Zuhören, Zielscheiben- und
+  Fünf-Finger-Feedback sind als spezialisiert markiert (Entscheidung durch Claude); die Anlassregel gilt jetzt auch für
+  Sicherungs- und spätere Randschritte. Blindvergleich: WLO 32:5, Prüfsatz 14:1, 300er 31:7 für neu.
+- Gemeinsam: im Gutachten unpassend genannte Methoden 335 → 276 von 389; 300er 117 → 112. Zeit gedeckt 101 → 100/109
+  (ein 90-Minuten-Plan kommt auf 81 Minuten, siehe Test).
+- **Verworfen (V3):** dieselbe Regel für Einstiege und vier weitere Formate; auf dem Prüfsatz nur 15:13, überangepasst.
+- Der Prüfsatz ist damit zweimal für Entscheidungen genutzt und nicht mehr unabhängig; die Schlusskontrolle läuft auf
+  einem frisch gezogenen Satz.

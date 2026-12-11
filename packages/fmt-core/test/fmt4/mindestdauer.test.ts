@@ -79,8 +79,9 @@ describe('Entscheidung 3: keine Methode unter ihrer Mindestdauer', () => {
   });
 
   it('der Zeitgrund eines offenen Schritts nennt keine Restminuten und behauptet nicht „jede Methode“', () => {
-    // Konzeptaufbau in 30 min: the opening k1 stays open because the time is taken by the minimum durations of the rest.
-    const r = M.zuordnen({ zieltyp: 'konzeptaufbau', zeitMin: 30 });
+    // Konzeptaufbau in 25 min: the opening k1 stays open because the time is taken by the minimum durations of the rest.
+    // (30 min fit since a short lesson leaves out the closing reflection, 2026-12-11.)
+    const r = M.zuordnen({ zieltyp: 'konzeptaufbau', zeitMin: 25 });
     const grund = (r.offenGruende || []).find((o) => o.schritt === 'k1')?.grund ?? '';
     expect(grund).toMatch(/^Zeit reicht nicht/);
     expect(grund).toMatch(/Mindestdauer/);

@@ -3592,7 +3592,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
       setzeSituation(a, bewegungsKette(ketten[0]));
       // Too little time for the chain's phases (at least five minutes each): offer methods for one phase instead.
-      const phasen = planSteps(ketten[0], a).length;
+      // Counted with all steps of the chain: a step a short lesson may leave out (entfaelltBisMin) does not make a
+      // 20-minute slot a full sequence.
+      const phasen = planSteps(ketten[0], { ...a, zeitMin: undefined }).length;
       if (!given(a.modus) && given(a.zeitMin) && phasen * 5 > Number(a.zeitMin)) {
         return Object.assign(head, phase(a, { zielart: Boolean(fromText('zielart')), lernfunktion: guessedFn }), {
           hinweis: `${Number(a.zeitMin)} Minuten reichen nicht für einen Ablauf „${ketten[0].label}“ mit ${phasen} Phasen. Vorschläge für eine einzelne Phase; für einen verkürzten Ablauf modus „ablauf“ angeben.`,
