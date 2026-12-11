@@ -34,7 +34,7 @@ Modell); der Stand ist unten festgehalten.
 | `academic-paper` | https://github.com/Imbad0202/academic-research-skills (ARS v3.24.5, Commit c9b13b7, Skill-Version 3.3.1), von Cheng-I Wu | **CC BY-NC 4.0**, siehe `LICENSE-academic-research-skills` | Gliederung (`plan`, `outline-only`), Literaturreview (`lit-review`), Abstract, Zitierprüfung (`citation-check`), KI-Offenlegung (`disclosure`), Umgang mit Gutachten (`revision-coach`, `rebuttal-audit`) |
 | `academic-paper-reviewer` | wie oben, Skill-Version 1.11.1 | **CC BY-NC 4.0** | simulierte Begutachtung des eigenen Entwurfs (Herausgeber, Methodik, Fach, Perspektive, Devil's Advocate) |
 | `ref-verify` | https://github.com/Moonweave-Research/ref-verify (v1.3.3, Commit e713815) | MIT, siehe `LICENSE-ref-verify` | deterministische Prüfung von DOIs, Literaturlisten (BibTeX, RIS, Text) und Aussagen gegen Abstracts über Crossref, OpenAlex, Semantic Scholar, PubMed; erkennt in Crossref markierte Rückzüge |
-| `literatur-suche` | Eigenbau des Projekts | Apache-2.0 wie das Repo | Suche in OpenAlex, Crossref und DNB (Bücher mit ISBN/URN), Suchprotokoll |
+| `literatur-suche` | Eigenbau des Projekts (erweitert 2026-12-11) | Apache-2.0 wie das Repo | Suche in OpenAlex, Crossref, DNB (Bücher mit ISBN/URN), ERIC, Semantic Scholar, arXiv, DOAJ, CORE; Suchprotokoll; legale Open-Access-Volltexte zu einer DOI (`volltext.py`) |
 
 Abweichungen von den Quellen:
 
@@ -56,3 +56,24 @@ Bewusst nicht übernommen (siehe Bericht im Projekt): `paper-search-mcp` (Sci-Hu
 eingebaut, rund 14 000 Zeilen Code, Schwerpunkt Biomedizin und Informatik), Zotero-MCP (lohnt nur mit Jans
 Zotero-Bibliothek), K-Dense-Sammlung (biomedizinisch, verlangt KI-Abbildungen), Skills mit „de-AI“-Umschreiben oder
 Ghostwriting-Modus.
+
+### Erweiterung `literatur-suche` (2026-12-11)
+
+Geprüft wurden zwei Skills (vollständig gelesen) und als Wissensquelle zwei MCP-Pakete (Code nach Quellen,
+Netzadressen und Schattenbibliotheken durchsucht, die Schnittstellen-Module gelesen):
+
+| Quelle | Stand | Lizenz | Befund |
+| --- | --- | --- | --- |
+| https://github.com/openags/paper-search-mcp, Skill `claude-code/SKILL.md` und Code | Commit cab1b5c | MIT | Skill ruft nur die CLI `paper-search` auf, die das ganze Paket (über 20 Quellen) installiert. Sci-Hub ist als Quelle (`academic_platforms/sci_hub.py`) und als Rückfall beim Download (`--use-scihub`) eingebaut. Nicht übernommen, weder Skill noch Code. |
+| https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills, `skills/68-research-productivity-skills/academic-paper-search/SKILL.md` | Commit 200169d | CC BY-SA 4.0 | Reine Anleitung mit `curl`-Beispielen, keine Schattenbibliotheken. Schwerpunkt Wirtschaft (SSRN, NBER, Zeitschriftenkennungen) und Zotero; passt nur in Teilen. Text nicht übernommen (sonst Share-Alike für den Skill). |
+| PyPI `uniarticles-mcp` 3.2.0 (Quellpaket) | 3.2.0 | MIT | Gelesen als Wissensquelle: 14 Quellen über offizielle Schnittstellen, keine Schattenbibliotheken. Bestätigt die Schnittstellen von DOAJ und CORE (CORE ohne Schlüssel nach wenigen Anfragen gesperrt). Kein Code übernommen. |
+
+Übernommen sind nur Fakten über öffentliche Schnittstellen (Adressen, Parameter, Felder von arXiv, Semantic Scholar,
+CORE, DOAJ, Unpaywall, ERIC), neu geschrieben in Python ohne Abhängigkeiten. Dazu kommt ERIC als Bildungsdatenbank, die
+keine der beiden Vorlagen hat. Was schon da war (OpenAlex, Crossref, DNB, Prüfung über `ref-verify`) bleibt, wie es ist.
+
+Sperre für Schattenbibliotheken: `scripts/volltext.py` fragt nur Dienste mit legalen Fundorten an und verwirft
+Adressen von Sci-Hub, LibGen, Anna's Archive, Z-Library und deren Spiegeln, auch nach einer Weiterleitung. Zusätzlich
+verbietet `.claude/settings.json` (`permissions.deny`) WebFetch auf diese Domains und Bash-Befehle, die sie oder die
+das Paket `paper-search-mcp` enthalten. Ein Offline-Test prüft, dass diese Regeln da sind.
+

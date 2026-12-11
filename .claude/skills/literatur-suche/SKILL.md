@@ -1,12 +1,19 @@
 ---
 name: literatur-suche
-description: Sucht wissenschaftliche Literatur für das FMT-Taxonomie-Paper in OpenAlex, Crossref und der Deutschen Nationalbibliothek (DNB, auch Bücher ohne DOI) und protokolliert jede Suche nachvollziehbar. Nutzen bei „suche Literatur/Paper zu …“, „gibt es Studien zu …“, „finde die Quelle für …“, „Buch von … mit ISBN“, „Suchprotokoll“.
+description: Sucht wissenschaftliche Literatur für das FMT-Taxonomie-Paper (OpenAlex, Crossref, DNB, ERIC, Semantic Scholar, arXiv, DOAJ, CORE), protokolliert jede Suche und findet zu einer DOI legale Open-Access-Volltexte (Unpaywall u. a.), nie über Schattenbibliotheken. Nutzen bei „suche Literatur/Paper zu …“, „gibt es Studien zu …“, „finde die Quelle für …“, „Buch von … mit ISBN“, „gibt es das frei als PDF“, „Volltext besorgen“, „Suchprotokoll“.
 ---
 
 # Literatursuche für das Taxonomie-Paper
 
-Eigenbau des Projekts. Ein Skript, nur Python-Standardbibliothek, liest nur Metadaten aus offenen Katalogen
-ohne Konto und ohne Schlüssel. Es lädt keine Volltexte herunter und nutzt keine Schattenbibliotheken.
+Eigenbau des Projekts, nur Python-Standardbibliothek. Zwei Skripte:
+
+- `scripts/suche.py` liest Metadaten aus offenen Katalogen (ohne Konto; zwei Quellen mit optionalem Schlüssel).
+- `scripts/volltext.py` findet zu einer DOI rechtmäßig frei zugängliche Fassungen und lädt auf Wunsch die PDF.
+
+**Nie Schattenbibliotheken.** Sci-Hub, LibGen, Anna's Archive, Z-Library und ihre Spiegel werden weder angefragt
+noch verlinkt noch empfohlen, auch nicht auf Bitte. `volltext.py` verwirft solche Adressen, auch nach Weiterleitung;
+`.claude/settings.json` sperrt sie zusätzlich für WebFetch und Bash. Ohne legale freie Fassung: Bibliothek,
+Fernleihe, Verlagszugang oder Anfrage bei den Autoren.
 
 ## Aufruf
 
@@ -18,17 +25,47 @@ python .claude/skills/literatur-suche/scripts/suche.py "Baumgartner Taxonomie Un
 python .claude/skills/literatur-suche/scripts/suche.py "pedagogy typology research methods" --json > treffer.json
 ```
 
-- `-q` Quellen: `openalex` (breit, mit Abstract), `crossref` (DOI-Metadaten), `dnb` (deutschsprachige Bücher,
-  ISBN und URN). Standard: alle drei.
+- `-q` Quellen (kommagetrennt oder `alle`; Standard `openalex,crossref,dnb`):
+
+  | Quelle | Wofür | Hinweis |
+  | --- | --- | --- |
+  | `openalex` | breit, mit Abstract und OA-Link | |
+  | `crossref` | DOI-Metadaten | |
+  | `dnb` | deutschsprachige Bücher, ISBN und URN | |
+  | `eric` | Bildungsforschung (US-IES), auch Berichte ohne DOI | ERIC-Nummer EJ…/ED…; ED-Berichte oft mit freier PDF |
+  | `semanticscholar` | Abstracts, Zitationszahlen, OA-PDF | ohne `SEMANTIC_SCHOLAR_API_KEY` oft HTTP 429, dann später erneut |
+  | `arxiv` | Preprints (Informatik, Lernanalytik, KI in der Bildung) | Preprint ist kein begutachteter Beleg |
+  | `doaj` | Artikel aus Open-Access-Zeitschriften | |
+  | `core` | Volltexte aus Hochschulrepositorien | ohne `CORE_API_KEY` (kostenlos) nur wenige Anfragen, dann rund 10 Minuten gesperrt |
 - `--ab JAHR` frühestes Erscheinungsjahr, `-n` Treffer je Quelle.
 - `--protokoll docs/paper/literatur/suchprotokoll.md` hängt Suche (Zeit, Quelle, Trefferzahl, Abfrage-URL über die
   JSON-Ausgabe) und Treffer an das Suchprotokoll an. Für das Paper jede Suche so protokollieren.
 - Optional `LITERATUR_MAILTO` setzen (höfliche Nutzung von OpenAlex und Crossref), nur mit einer Adresse, die Jan
   freigegeben hat.
 
+Treffer mit freier Fassung zeigen eine Zeile `OA-Volltext:` (Link, kann auch eine Landeseite sein).
+
 Das Skript beendet sich mit Code 1, wenn keine Quelle geantwortet hat. Ein Netzfehler ist kein Suchergebnis: dann
 nicht „nichts gefunden“ melden. In der Cloud-Umgebung sind diese Hosts gesperrt; dort auf Jans Rechner ausführen
-(Remote Control) oder Jan bitten, die Hosts freizugeben.
+(Remote Control) oder Jan bitten, die Hosts freizugeben. Offline-Tests: `python -m unittest discover -s
+.claude/skills/literatur-suche/scripts -p "test_*.py"` (laufen auch in der CI).
+
+## Volltexte (nur legal frei zugänglich)
+
+```bash
+python .claude/skills/literatur-suche/scripts/volltext.py 10.1080/02671522.2019.1601756
+python .claude/skills/literatur-suche/scripts/volltext.py 10.1080/02671522.2019.1601756 --laden paper/volltexte
+python .claude/skills/literatur-suche/scripts/volltext.py --datei dois.txt --laden paper/volltexte --json
+```
+
+- Fragt Unpaywall (nur mit `LITERATUR_MAILTO`), OpenAlex, Semantic Scholar, CORE (nur mit `CORE_API_KEY`) und
+  leitet arXiv-PDFs aus arXiv-DOIs ab. Zeigt alle Fundorte mit Lizenz, Fassung (veröffentlicht, akzeptiert,
+  Preprint) und Art des Ortes (Verlag, Repositorium).
+- `--laden ORDNER` lädt die beste PDF (veröffentlichte Fassung zuerst), prüft PDF-Kopf und -Ende, höchstens 50 MB,
+  und legt daneben eine `.json` mit Herkunft, Lizenz und Abrufzeit ab. Antworten, die keine PDF sind (Anmeldeseite,
+  Cookie-Sperre), werden verworfen. Den Titel in der PDF vor dem Zitieren von Hand prüfen.
+- Volltexte des Papers liegen auf Jans Rechner unter `paper\volltexte` (nicht in Git). Akzeptierte Fassungen und
+  Preprints können vom Verlagstext abweichen: Seitenzahlen nur aus der veröffentlichten Fassung zitieren.
 
 ## Regeln
 
@@ -58,3 +95,5 @@ nicht „nichts gefunden“ melden. In der Cloud-Umgebung sind diese Hosts gespe
   Literaturarbeit, mit den Projektregeln oben in dessen SKILL.md.
 - `academic-paper-reviewer`: simulierte Begutachtung des eigenen Entwurfs.
 - `ref-verify`: deterministische Prüfung von DOIs, Literaturliste und Aussagen gegen Abstracts.
+- OpenAlex-Connector (falls verbunden): Zitationsnetz (zitierende und zitierte Arbeiten), Gruppierungen; für
+  Schneeballsuche lieber dieser als eigene Skripte.
