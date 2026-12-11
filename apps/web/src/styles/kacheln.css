@@ -77,12 +77,17 @@ button.kachel[aria-expanded='true'] {
   padding: 16px 16px 14px;
   gap: 8px;
 }
-.kacheln--liste > li > .kachel h2,
-.kacheln--liste > li > .kachel h3,
-.kacheln--liste > li > .kachel .kachel-titel,
 .kacheln > .kachel h2 {
   font: 500 18px var(--display);
   margin: 0;
+}
+/* Kacheln in Listen (Ablaufmuster, Ansätze, Regeln, Belege): Titel, Text, Marken und Fuß wie die Methodenkarte */
+.kacheln--liste > li > .kachel h2,
+.kacheln--liste > li > .kachel h3,
+.kacheln--liste > li > .kachel .kachel-titel {
+  font: 600 17.5px/1.18 var(--display);
+  margin: 0;
+  color: var(--ink);
 }
 .kacheln--klein > li > .kachel h2,
 .kacheln--klein > li > .kachel h3,
@@ -90,21 +95,49 @@ button.kachel[aria-expanded='true'] {
   font-size: 15px;
 }
 .kacheln--liste > li > .kachel .kachel-satz,
-.kacheln--liste > li > .kachel p,
+.kacheln--liste > li > .kachel p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
 .kacheln > .kachel p {
   margin: 0;
   font-size: 14px;
   color: var(--ink-2);
 }
-.kachel-pruef {
-  font: 400 12px var(--mono);
+/* Marken über dem Titel: dieselben Plaketten wie an der Methodenkarte (range-badge, status-badge) */
+.kachel-marken {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.kachel-marke-hinweis {
+  border-style: dashed;
+}
+/* Heller Kasten für eine Grafik oder Kennzahl, wie die Ablaufzeile der Methodenkarte (.mkd) */
+.kachel-kasten {
+  display: grid;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--grid);
+  border-radius: 8px;
+  background: var(--paper);
+  font: 500 12px var(--display);
   color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.kachel-pruef {
+  font: 400 12.5px var(--display);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
 }
 .kachel-fuss {
-  font: 500 13px var(--display);
+  font: 500 12.5px var(--display);
   color: var(--ink-2);
-  border-top: 1px solid var(--rule);
-  padding-top: 8px;
+  border-top: 1px solid var(--grid);
+  padding-top: 10px;
   margin-top: auto;
 }
 .kacheln-hinweis {

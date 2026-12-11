@@ -37,7 +37,7 @@
   display: flex;
   gap: 2px;
   height: 10px;
-  margin-top: 4px;
+  margin: 2px 0;
 }
 .am-leiste-teil {
   border-radius: 2px;
@@ -55,14 +55,6 @@
 .am-nachweis {
   outline: 2px solid var(--ink);
   outline-offset: 1px;
-}
-.am-marke {
-  align-self: flex-start;
-  font-size: 11.5px;
-  padding: 1px 6px;
-  border: 1px dashed var(--ink-2);
-  border-radius: 999px;
-  color: var(--ink-2);
 }
 .am-details {
   margin-top: 14px;

@@ -53,7 +53,7 @@
 .belege-genannt {
   display: block;
   margin-top: var(--s2);
-  font-size: 14px;
+  font-size: 13px;
 }
 .belege-genannt a {
   margin-right: var(--s2);
@@ -61,6 +61,8 @@
 .belege-umstritten {
   display: block;
   margin-top: var(--s2);
+  font-size: 13px;
+  line-height: 1.5;
 }
 .regeln-einleitung {
   max-width: var(--prosa);

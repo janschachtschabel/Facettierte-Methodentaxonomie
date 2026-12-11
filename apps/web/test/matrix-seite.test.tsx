@@ -94,7 +94,7 @@ describe('Rechnung der Binnendifferenzierungsmatrix', () => {
 describe('Seite „Binnendifferenzierungsmatrix“', () => {
   it('leerer Zustand: Anleitung und drei Vorlagen zum Anklicken, Herkunft der Werte', () => {
     zeige();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Teilgruppen');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Differenzierung');
     expect(screen.getByText(/Wähle Lernvoraussetzungen oder eine Teilgruppen-Vorlage/)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Baukasten (Schritt Teilgruppen)' }).getAttribute('href')).toBe('/');
     expect(screen.getByRole('heading', { name: 'So gehst du vor' })).toBeTruthy();
@@ -208,7 +208,7 @@ describe('Seite „Binnendifferenzierungsmatrix“', () => {
 describe('Menü', () => {
   it('Reihenfolge der Leiste: Planen · Katalog (mit Teilgruppen) · Verstehen', () => {
     render(
-      <MemoryRouter initialEntries={['/katalog/teilgruppen']}>
+      <MemoryRouter initialEntries={['/katalog/differenzierung']}>
         <Layout>
           <div />
         </Layout>
@@ -218,9 +218,9 @@ describe('Menü', () => {
     const namen = within(nav)
       .getAllByRole('link')
       .map((a) => a.querySelector('.lt-name')?.textContent ?? a.textContent);
-    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
-    const matrix = within(nav).getByRole('link', { name: /^Teilgruppen/ });
-    expect(matrix.getAttribute('href')).toBe('/katalog/teilgruppen');
+    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Differenzierung', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
+    const matrix = within(nav).getByRole('link', { name: /^Differenzierung/ });
+    expect(matrix.getAttribute('href')).toBe('/katalog/differenzierung');
     expect(matrix.getAttribute('aria-current')).toBe('page');
   });
 });

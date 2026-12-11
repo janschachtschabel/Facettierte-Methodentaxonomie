@@ -3,8 +3,11 @@ import type { fmt4 } from '@fmt/core';
 import { ArtSuche, KeineTreffer, trifftSuche } from '../ArtSuche.js';
 import { AUSSAGEART_KLARTEXT, ROLLE_KLARTEXT, WERTTYP_KLARTEXT } from './klartext.js';
 
-/** Tabelle aller Methodenfacetten mit Suche und Filter nach W-Feld; darunter die Szenariofacetten. */
-export function FacettenTabelle({ buendel }: { buendel: fmt4.ProfilBuendel }) {
+/**
+ * Tabelle aller Methodenfacetten mit Suche und Filter nach W-Feld; darunter die Szenariofacetten. Mit `onFacette` ist der
+ * Name ein Knopf, der die Facette oben in ihrem W-Feld mit ihren Werten öffnet.
+ */
+export function FacettenTabelle({ buendel, onFacette }: { buendel: fmt4.ProfilBuendel; onFacette?: (id: string) => void }) {
   const [suche, setSuche] = useState('');
   const [wFeld, setWFeld] = useState('');
   const wName = new Map(buendel.wFelder.map((w) => [w.id, w.name]));
@@ -44,7 +47,13 @@ export function FacettenTabelle({ buendel }: { buendel: fmt4.ProfilBuendel }) {
             {zeilen.map((f) => (
               <tr key={f.id} data-testid={`facette-${f.id}`}>
                 <td>
-                  <strong data-daten>{f.label}</strong>
+                  {onFacette ? (
+                    <button type="button" className="link-knopf" onClick={() => onFacette(f.id)} title="Werte und W-Feld oben zeigen">
+                      <strong data-daten>{f.label}</strong>
+                    </button>
+                  ) : (
+                    <strong data-daten>{f.label}</strong>
+                  )}
                   <div>
                     <code style={{ fontSize: 12.5 }}>{f.id}</code>
                   </div>

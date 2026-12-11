@@ -66,7 +66,7 @@ export function RegelnPage() {
                 key={r.id}
                 ebene={3}
                 titel={r.name}
-                kennzeichen={[WIRKUNG_TEXT[r.wirkung] ?? r.wirkung, GRUNDLAGE_TEXT[r.grundlage] ?? r.grundlage]}
+                marken={[{ text: WIRKUNG_TEXT[r.wirkung] ?? r.wirkung, art: 'dunkel' }, GRUNDLAGE_TEXT[r.grundlage] ?? r.grundlage]}
                 fuss={`W-Felder: ${r.wfelder.map(wfeldName).join(', ')}`}
               >
                 <span className="kachel-satz" data-daten>
@@ -91,7 +91,7 @@ export function RegelnPage() {
                 key={r.id}
                 ebene={3}
                 titel={r.prueft}
-                kennzeichen={[r.schwere, GRUNDLAGE_TEXT[r.grundlage] ?? r.grundlage]}
+                marken={[{ text: r.schwere, art: 'dunkel' }, GRUNDLAGE_TEXT[r.grundlage] ?? r.grundlage]}
                 fuss={`Kennung ${r.id}`}
               >
                 <span className="kachel-satz" data-daten>

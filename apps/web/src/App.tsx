@@ -37,14 +37,15 @@ export function AppRoutes() {
             <Route path="/katalog/hilfen" element={<CatalogPage art="hilfen" voreinstellung={HILFEN} />} />
             <Route path="/katalog/ablaufmuster/:id?" element={<AblaufmusterPage teil="muster" />} />
             <Route path="/katalog/ansaetze/:id?" element={<AblaufmusterPage teil="ansaetze" />} />
-            <Route path="/katalog/teilgruppen" element={<DifferentiationPage />} />
+            <Route path="/katalog/differenzierung" element={<DifferentiationPage />} />
             <Route path="/katalog/facetten" element={<FacettenPage />} />
             <Route path="/methoden/:kennung" element={<MethodDetailPage />} />
             <Route path="/vergleich" element={<ComparePage />} />
             {/* Alte Adressen */}
             <Route path="/planer" element={<Weiterleitung nach="/" />} />
-            <Route path="/differenzierung" element={<Weiterleitung nach="/katalog/teilgruppen" />} />
-            <Route path="/matrix" element={<Weiterleitung nach="/katalog/teilgruppen" />} />
+            <Route path="/differenzierung" element={<Weiterleitung nach="/katalog/differenzierung" />} />
+            <Route path="/katalog/teilgruppen" element={<Weiterleitung nach="/katalog/differenzierung" />} />
+            <Route path="/matrix" element={<Weiterleitung nach="/katalog/differenzierung" />} />
             <Route path="/katalog/merkmale" element={<Weiterleitung nach="/katalog/facetten" />} />
             <Route path="/ablaufmuster" element={<Weiterleitung nach="/katalog/ablaufmuster" />} />
             <Route path="/systematik" element={<SystematikPage />} />

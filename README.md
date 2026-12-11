@@ -62,7 +62,7 @@ kommen aus dem geladenen Bündel. Der Prüfstand zählt die kuratierten Methoden
 | `/katalog/hilfen` | Hilfen, die eine Methode begleiten |
 | `/katalog/ablaufmuster` (`/:id`) | Phasenfolgen, nach denen der Baukasten plant; früher `/ablaufmuster` (leitet weiter) |
 | `/katalog/ansaetze` (`/:id`) | didaktische Ansätze, Prinzipien und Rahmen |
-| `/katalog/teilgruppen` | Tausch und Hilfe je Teilgruppe; früher `/differenzierung` und `/matrix` (leiten weiter) |
+| `/katalog/differenzierung` | Differenzierung: Tausch und Hilfe je Teilgruppe; früher `/katalog/teilgruppen`, `/differenzierung` und `/matrix` (leiten weiter) |
 | `/katalog/facetten` | Methodenfacetten nach W-Feldern (Filter `?wfeld=`); früher `/katalog/merkmale` (leitet weiter) |
 | `/katalog/regeln` | Planungsregeln und Ablaufprüfungen, nach denen der Baukasten Methoden zuordnet und Abläufe prüft |
 | `/methoden/:kennung` | Methodenseite |

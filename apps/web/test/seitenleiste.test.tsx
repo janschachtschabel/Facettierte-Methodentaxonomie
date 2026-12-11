@@ -80,7 +80,7 @@ describe('Seitenleiste', () => {
     const namen = within(hauptnav())
       .getAllByRole('link')
       .map((a) => a.querySelector('.lt-name')?.textContent ?? a.textContent);
-    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
+    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Differenzierung', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
   });
 
   it('Methoden zeigt die Zahl aus dem Bündel und den Prüfstand im Titel', () => {
@@ -98,7 +98,7 @@ describe('Seitenleiste', () => {
   it('Teilgruppen trägt die Kennzahlen im Titel, Quellen & Belege steht nach Methoden', () => {
     zeige();
     const t = ARTEN.find((a) => a.id === 'teilgruppen')!;
-    expect(within(hauptnav()).getByRole('link', { name: /^Teilgruppen/ }).getAttribute('title')).toBe(kennzahlen(t));
+    expect(within(hauptnav()).getByRole('link', { name: /^Differenzierung/ }).getAttribute('title')).toBe(kennzahlen(t));
     const namen = within(hauptnav()).getAllByRole('link').map((a) => a.querySelector('.lt-name')?.textContent);
     expect(namen[namen.indexOf('Methoden') + 1]).toBe('Quellen & Belege');
   });

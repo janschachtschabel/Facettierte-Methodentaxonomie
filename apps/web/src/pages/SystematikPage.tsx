@@ -355,7 +355,7 @@ export function SystematikPage() {
     { id: 'ablaufmuster', titel: 'Ablaufmuster', zahl: anzahl('ablaufmuster'), text: 'Welche Schritte ein Ablauf braucht', to: '/katalog/ablaufmuster' },
     { id: 'methoden', titel: 'Methoden', zahl: anzahl('methoden'), text: 'Was in einem Schritt geschieht', to: '/katalog/methoden' },
     { id: 'hilfen', titel: 'Hilfen', zahl: anzahl('hilfen'), text: 'Begleiten eine Methode', to: '/katalog/hilfen' },
-    { id: 'teilgruppen', titel: 'Teilgruppen', zahl: anzahl('teilgruppen'), text: 'Tausch oder Hilfe für einen Teil der Klasse', to: '/katalog/teilgruppen' }
+    { id: 'teilgruppen', titel: 'Differenzierung', zahl: anzahl('teilgruppen'), text: 'Tausch oder Hilfe für einen Teil der Klasse', to: '/katalog/differenzierung' }
   ];
 
   const ungeprueft = such.geprueft === 0 ? 'fachlich ungeprüft' : `fachlich ungeprüft, bis auf ${zahl(such.geprueft)}`;
@@ -577,7 +577,7 @@ export function SystematikPage() {
             Braucht eine Teilgruppe etwas anderes, gilt eine feste Reihenfolge: zuerst ein anderer Zugang, dann eine Hilfe, dann
             eine Rolle, die weiter zur verlangten Handlung beiträgt, und erst zuletzt eine andere Methode. Eine Anpassung darf den
             Lernanspruch nicht still absenken. Teilgruppen gibt es nur als Anzahl mit Bedarf, nie als Angaben über einzelne
-            Lernende. Die Maßnahmen je Lernvoraussetzung stehen im Katalog unter <Link to="/katalog/teilgruppen">Teilgruppen</Link>.
+            Lernende. Die Maßnahmen je Lernvoraussetzung stehen im Katalog unter <Link to="/katalog/differenzierung">Differenzierung</Link>.
           </p>
           <div className="card suchkern-merke">
             <h3 style={{ marginTop: 0 }}>Was die Anzeige je Teilgruppe sagt</h3>
