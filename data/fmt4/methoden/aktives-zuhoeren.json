@@ -555,6 +555,18 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude",
+      "begruendung": "Zurückhaltung: Gesprächstraining; passt, wenn Zuhören, Gesprächsführung oder Kommunikation Thema ist, nicht als Reflexions- oder Erarbeitungsphase",
+      "begruendung_von": "claude",
+      "begruendung_datum": "2026-12-11"
     }
   ],
   "komposition": {
