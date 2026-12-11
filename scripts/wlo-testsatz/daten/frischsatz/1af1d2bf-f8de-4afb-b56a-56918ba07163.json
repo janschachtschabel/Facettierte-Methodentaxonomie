@@ -1,0 +1,49 @@
+{
+  "wlo_id": "1af1d2bf-f8de-4afb-b56a-56918ba07163",
+  "titel": "Die Beziehungen weiter vertiefen",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": null,
+  "url": "https://www.bpb.de/lernen/angebote/vorbild/152010/uebungsfolge-2-die-beziehungen-weiter-vertiefen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Übungsfolge 2 des Moduls „Die Basiskompetenzen des sozialen Lernens“",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "foerder",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Soziales Lernen: sich gegenseitig besser kennenlernen",
+    "ziele": [
+      "Weitere Eigenschaften und Interessen der Mitschülerinnen und Mitschüler erfahren",
+      "Sich selbst anderen gegenüber vorstellen und bewusst entscheiden, was man von sich preisgibt",
+      "Die Bedeutung des Kennenlernens für die Klassengemeinschaft reflektieren"
+    ],
+    "vorwissen": "Die Lernenden kennen sich bereits etwas",
+    "lerngruppe": "Förderschulen und inklusive Klassen",
+    "ausstattung": ["Arbeitsblatt Kennenlernbogen", "DIN-A3-Papier", "Filzstifte", "Klebeband"],
+    "besonderheiten": "Hinweise zu Achtsamkeit, z. B. beim Thema Urlaub und bei langen Namen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Warming up", "minuten": null, "sozialform": "Plenum",
+       "methode": "Energizer: Sprechvers mit Bewegungen im Kreis", "lernhandlung": "Einen Vers gemeinsam sprechen und mit Körperbewegungen begleiten, Tempo steigern",
+       "material": null},
+      {"name": "Personensuche", "minuten": null, "sozialform": "Plenum",
+       "methode": "Personensuche mit Kennenlernbogen", "lernhandlung": "Im Raum Mitschülerinnen und Mitschüler suchen, auf die bestimmte Merkmale zutreffen, und Namen eintragen",
+       "material": "AB 1 Kennenlernbogen"},
+      {"name": "Namenkreuzworträtsel", "minuten": null, "sozialform": "gemischt",
+       "methode": "Namenkreuzworträtsel mit Marktsituation", "lernhandlung": "Buchstaben des eigenen Vornamens mit persönlichen Begriffen verbinden und sich in wechselnden Kleingruppen austauschen",
+       "material": "DIN-A3-Blatt, Filzstift"},
+      {"name": "Das Lügenwappen", "minuten": null, "sozialform": "gemischt",
+       "methode": "Lügenwappen (Partnerarbeit, dann Plenum)", "lernhandlung": "Ein Wappen mit vier Angaben, davon einer unwahren, gestalten; Partner und später die Gruppe raten die Unwahrheit",
+       "material": "DIN-A3-Blatt, Filzstift"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Reflexionsfragen", "lernhandlung": "Über Neues zu den Mitschülern und die Bedeutung für die Klassengemeinschaft sprechen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Arbeitsblatt kürzen oder erweitern; bei langen Namen nur vier Buchstaben verbinden; große Klassen in kleinere Gruppen teilen", "pruefung_leistung": false},
+  "unsicher": ["Grenzfall: Übungsfolge ohne Zeitangaben; Abschlussfragen beziehen sich auf „diese Stunde“, Hinweis zum Lügenwappen deutet bei großen Klassen auf Verteilung über mehrere Stunden", "Stufe aus Projektkontext (Förderschulen) erschlossen, keine Klassenstufe", "Lizenzfeld in den Metadaten leer"]
+}

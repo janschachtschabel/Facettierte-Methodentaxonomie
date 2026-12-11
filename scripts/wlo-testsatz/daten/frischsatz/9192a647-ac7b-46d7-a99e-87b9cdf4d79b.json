@@ -1,0 +1,37 @@
+{
+  "wlo_id": "9192a647-ac7b-46d7-a99e-87b9cdf4d79b",
+  "titel": "Ein eigenes Logo erstellen",
+  "anbieter": "digileg-macht-schule.de",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.digileg-macht-schule.de/lernumgebung/ein-eigenes-logo-erstellen-147/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit (Doppelstunde) von 2",
+  "eingabe": {
+    "fach": "Kunst",
+    "stufe": "primar",
+    "klasse": "3/4",
+    "dauer_min": 90,
+    "thema": "Werbung und Logos; Gestaltung der Bildmarke eines eigenen Logos am Tablet",
+    "ziele": [
+      "Funktion von Werbung und Aufbau eines Logos kennenlernen und Bestandteile benennen",
+      "Eigene Persönlichkeitsmerkmale sammeln und in eine Bildmarke übersetzen",
+      "Grenzen automatischer Logo-Generatoren erkennen",
+      "Bilder aus dem Netz unter Beachtung des Urheberrechts verwenden"
+    ],
+    "vorwissen": "Erfahrung mit Tablet und Stift vorteilhaft, aber nicht nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Tablets mit Stift für jedes Kind", "App Sketchbook", "interaktive Tafel", "Internetzugang", "ggf. Cloud/QR-Codes zum Speichern"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Bildimpuls und Lehrerdemonstration eines Online-Logo-Generators", "lernhandlung": "Werbung im Alltag deuten, Aufbau und Funktion von Logos klären, Grenzen generierter Logos diskutieren, Ziel der Sequenz erfahren", "material": "Bild einer Innenstadt, bekannte Logos, interaktive Tafel"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Ideensammlung und digitales Gestalten", "lernhandlung": "Persönliche Merkmale sammeln, Zeichen-App kennenlernen und Bildmarke mit Zeichnung oder lizenzfreien Bildern gestalten, Ergebnis speichern", "material": "Tablet, Sketchbook, lizenzfreie Bildplattformen"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Gesamtdauer 4 × 45 Minuten auf zwei Einheiten verteilt; je Einheit 90 Minuten erschlossen", "keine Minuten je Phase"]
+}

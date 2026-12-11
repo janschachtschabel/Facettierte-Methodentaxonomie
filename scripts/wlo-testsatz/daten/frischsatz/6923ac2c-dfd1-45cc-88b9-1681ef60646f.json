@@ -1,0 +1,59 @@
+{
+  "wlo_id": "6923ac2c-dfd1-45cc-88b9-1681ef60646f",
+  "titel": "Generation Corona? – Die Schulzeit während der Pandemie reflektieren",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/unterrichtseinheit/ue/generation-corona-die-schulzeit-waehrend-der-pandemie-reflektieren/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Einheit 5 von 5 der Themenreihe)",
+  "eingabe": {
+    "fach": "Ethik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Schulzeit, Distanzunterricht und soziale Kontakte während der Pandemie reflektieren",
+    "ziele": [
+      "Persönliche Erfahrungen aus der Pandemiezeit reflektieren und in Worte fassen",
+      "Statistiken zur Veränderung des Unterrichts auswerten",
+      "Zuhören, Ergebnisse präsentieren und gezielte Fragen formulieren"
+    ],
+    "vorwissen": "keine Vorkenntnisse nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Audiowiedergabe", "Podcast-Ausschnitte", "Arbeitsblätter 1–3"],
+    "besonderheiten": "Lehrkraft berichtet ggf. über eigene Erlebnisse; Offenheit für subjektive Ansichten nötig"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Audioimpuls", "lernhandlung": "Podcastausschnitt zum Beginn der Pandemie hören",
+       "material": "Audio 1"},
+      {"name": "Erfahrungen zum Pandemiebeginn", "minuten": null, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Arbeitsblatt zu eigenen Erfahrungen bearbeiten und im Plenum diskutieren",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Distanzunterricht", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Audioimpuls mit Gruppengespräch", "lernhandlung": "Erlebnisse austauschen und je drei Punkte zu Gelungenem und Misslungenem präsentieren",
+       "material": "Audio 2"},
+      {"name": "Statistik zum Unterricht", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Zahlen zur Veränderung des Unterrichts auswerten",
+       "material": "Arbeitsblatt 2"},
+      {"name": "Sicht der Lehrkraft", "minuten": null, "sozialform": "gemischt",
+       "methode": "Fragen an die Lehrkraft", "lernhandlung": "Fragen notieren; Lehrkraft beantwortet gezogene Fragen und berichtet",
+       "material": "Arbeitsblatt 3"},
+      {"name": "Zeitmanagement", "minuten": null, "sozialform": "Plenum",
+       "methode": "Audioimpuls, Abfrage per Handzeichen", "lernhandlung": "Sich mit Beispielen identifizieren und gutes Zeitmanagement diskutieren",
+       "material": "Audio 3"},
+      {"name": "Soziale Kontakte", "minuten": null, "sozialform": "Plenum",
+       "methode": "Audioimpuls mit Diskussion", "lernhandlung": "Erleben von Freundschaften in den Lockdowns besprechen",
+       "material": "Audio 4"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Zwei Unterrichtsstunden ohne Stundengrenze im Ablauf, daher als Doppelstunde erfasst",
+    "Seitentitel lautet anders (positive Lernatmosphäre), Inhalt passt aber zur fünften Einheit der Reihe",
+    "Fächerübergreifend; Fach Ethik gewählt, Stufe Sek I/II und berufliche Bildung laut Metadaten"
+  ]
+}

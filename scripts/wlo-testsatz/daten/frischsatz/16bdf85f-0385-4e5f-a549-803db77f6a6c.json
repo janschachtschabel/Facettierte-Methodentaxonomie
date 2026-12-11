@@ -1,0 +1,46 @@
+{
+  "wlo_id": "16bdf85f-0385-4e5f-a549-803db77f6a6c",
+  "titel": "Handwerk macht Schule: Projektplanung und -umsetzung am Beispiel einer Baustelle",
+  "anbieter": "Deutscher Handwerkskammertag (DHKT) e. V.",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.handwerk-macht-schule.de/faecherwelt/mint-mathematik-informatik-naturwissenschaften-technik/unterrichtseinheit/ue/projektplanung-und-umsetzung-am-beispiel-einer-baustelle/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3 bis 4",
+  "eingabe": {
+    "fach": "Technik/Arbeitslehre",
+    "stufe": "sek1",
+    "klasse": "8/9",
+    "dauer_min": 45,
+    "thema": "Vorschriften zur Unfall- und Gefahrenvermeidung auf der Baustelle",
+    "ziele": [
+      "Vorwissen zu Sicherheit am Arbeitsplatz und Baustellenberufen austauschen",
+      "Sicherheitsmaßnahmen auf einer Baustelle anhand eines Videos erkennen",
+      "Maßnahmen zur Unfallvermeidung auf einem Arbeitsblatt erarbeiten und präsentieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Haupt-, Real- und Gesamtschule; auch Klasse 10 Gymnasium",
+    "ausstattung": ["Bild/Video-Wiedergabe", "Tafel"],
+    "besonderheiten": "Einheit mit Bezug zur Berufsorientierung (Gerüstbau)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einleitendes Unterrichtsgespräch", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Gelenktes Unterrichtsgespräch mit Bildimpuls", "lernhandlung": "Über Schülerjobs und Sicherheit sprechen, Assoziationen zu einem Baustellenbild sammeln",
+       "material": "Bild einer Baustelle"},
+      {"name": "Einführung", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Gelenktes Unterrichtsgespräch", "lernhandlung": "Videoausschnitt ansehen und Sicherheitsmaßnahmen benennen und ergänzen",
+       "material": "Video"},
+      {"name": "Erarbeitung/Übung", "minuten": 15, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Aufgaben zum Arbeitsschutz bearbeiten, Schnelle besprechen sich zu zweit und lösen Zusatzaufgaben",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Präsentation/Sicherung und Abschluss", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Lernendenvortrag", "lernhandlung": "Ergebnisse an der Tafel vorstellen, besprechen und Stunde rückblickend zusammenfassen",
+       "material": "Tafel"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Sprint-Aufgaben und Partnerbesprechung für schnelle Lernende", "pruefung_leistung": false},
+  "unsicher": ["Klassenangabe uneinheitlich (Text nennt 8./9. und 9–10)"]
+}

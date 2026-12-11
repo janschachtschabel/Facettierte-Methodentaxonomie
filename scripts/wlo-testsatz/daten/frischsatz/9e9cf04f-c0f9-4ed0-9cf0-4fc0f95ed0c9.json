@@ -1,0 +1,49 @@
+{
+  "wlo_id": "9e9cf04f-c0f9-4ed0-9cf0-4fc0f95ed0c9",
+  "titel": "MLLdigital A3: Digital-kollaboratives Lernen mit Videos im Gestalten, Tanzen, Darstellen",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Lerneinheit 1 von 3 (90-Minuten-Block)",
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Kollaborative Lernprozesse im Bewegungsfeld Gestalten, Tanzen, Darstellen anstoßen und steuern",
+    "ziele": [
+      "Wege kennenlernen, kollaborative Lernprozesse beim Gestalten, Tanzen, Darstellen anzustoßen und zu steuern",
+      "Methoden kollaborativen Lernens selbst praktisch erproben",
+      "Praxiserfahrungen theoretisch reflektieren und einordnen"
+    ],
+    "vorwissen": "Online-Basismodule zu Videografie im Sportunterricht und digital-kollaborativem Lernen",
+    "lerngruppe": "Sportlehrkräfte in Fortbildung bzw. Vorbereitungsdienst, ca. 15–25 Personen",
+    "ausstattung": ["Sporthalle/Gymnastikraum", "Beamer oder Smartboard", "Tablets mit Kamera (1 je 4 Personen)", "Musikanlage", "Whiteboard, Moderationskarten", "Präsentation"],
+    "besonderheiten": "Lehrkräftefortbildung; Teil eines 5-stündigen Präsenzworkshops"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung", "minuten": 20, "sozialform": "Plenum",
+       "methode": "Vortrag mit Kennenlernpraxis", "lernhandlung": "Ablauf kennenlernen und sich gegenseitig vorstellen",
+       "material": "Präsentation"},
+      {"name": "Einstieg", "minuten": 15, "sozialform": "gemischt",
+       "methode": "Erfahrungsaustausch in Partnerarbeit mit Plenumsgespräch", "lernhandlung": "Eigene Erfahrungen mit kollaborativem Lernen austauschen",
+       "material": "Präsentation, Whiteboard"},
+      {"name": "Theoretischer Input", "minuten": 10, "sozialform": "Lehrervortrag",
+       "methode": "Vortrag", "lernhandlung": "Grundlagen zu Gestaltungsprozessen im Sportunterricht aufnehmen",
+       "material": "Präsentation"},
+      {"name": "Praxisphase", "minuten": 15, "sozialform": "Gruppenarbeit",
+       "methode": null, "lernhandlung": "In Gruppen Tanzschritte aus Videos selbstständig lernen und eine Choreografie entwickeln",
+       "material": "Tablets, Videos"},
+      {"name": "Reflektierte Praxis", "minuten": 30, "sozialform": "gemischt",
+       "methode": "Gruppenarbeit mit Plenumsgespräch", "lernhandlung": "Herausarbeiten, wie sich kollaboratives Lernen in Gestaltungsprozessen anstoßen und steuern lässt",
+       "material": "Präsentation, Whiteboard, Moderationskarten"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Bewegungsaufgaben für Teilnehmende mit motorischen Einschränkungen anpassbar", "pruefung_leistung": false},
+  "unsicher": ["Begrüßung (20 min) im Plan vor der Lerneinheit 1 aufgeführt, hier dem ersten 90-Minuten-Block zugerechnet", "Fortbildungskontext, keine Schulstunde"]
+}

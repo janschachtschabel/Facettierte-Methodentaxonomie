@@ -1,0 +1,43 @@
+{
+  "wlo_id": "e626fa1c-7c41-4418-a6fa-1c7c410418f4",
+  "titel": "Mit dem Bluebot auf Spurensuche – Lanker Detektive auf heißer Spur",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/mit-dem-bluebot-auf-spurensuche/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 4",
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "primar",
+    "klasse": "ab 3",
+    "dauer_min": 45,
+    "thema": "Detektivgeschichte zum verschwundenen Klassentier: Einstieg und Leserätsel",
+    "ziele": [
+      "Sinnentnehmend lesen und Leserätsel lösen",
+      "Im Bereich Sprechen und Lesen mit Texten umgehen",
+      "Zielorientiert in Kleingruppen arbeiten"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": null,
+    "ausstattung": ["Bluebot", "Briefumschläge mit Leserätseln", "Brief mit Geschichte", "Puzzleteile", "Klassentier"],
+    "besonderheiten": "Fächerverbindend Deutsch/Sachunterricht; Rätsellösungen führen zu Orten im Schulhaus (z. B. Sekretariat)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 20, "sozialform": "Plenum",
+       "methode": "Geschichteneinstieg mit inszeniertem Tatort", "lernhandlung": "Hinterlassene Gegenstände deuten, Brief lesen, Ablauf kennenlernen und Proberätsel lösen",
+       "material": "Bluebot, Brief, Umschläge, Proberätsel"},
+      {"name": "Leserätsel lösen", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": "Rätselrallye", "lernhandlung": "Leserätsel lösen und dafür Puzzleteile sammeln",
+       "material": "Leserätsel, Puzzleteile"},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Erfahren, dass die Teile in der nächsten Stunde zur Karte zusammengesetzt werden",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Sozialform der Rätselphase nicht explizit; Kleingruppen laut Kompetenzliste", "Fach Deutsch/Sachunterricht, Schwerpunkt dieser Stunde Lesen"]
+}

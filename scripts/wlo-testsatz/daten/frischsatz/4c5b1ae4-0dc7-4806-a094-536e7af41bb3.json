@@ -1,0 +1,60 @@
+{
+  "wlo_id": "4c5b1ae4-0dc7-4806-a094-536e7af41bb3",
+  "titel": "Star Wars: Leitmotivik am Beispiel des \"Imperial Marches\"",
+  "anbieter": null,
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://uol.de/f/1/inst/paedagogik/personen/hilbert.meyer/judith_schrader_musik_gym_kl.10_filmmusik.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "8. Stunde der Einheit Filmmusik",
+  "eingabe": {
+    "fach": "Musik",
+    "stufe": "sek1",
+    "klasse": "10",
+    "dauer_min": 45,
+    "thema": "Leitmotivik in der Filmmusik am Beispiel des Imperial March aus Star Wars",
+    "ziele": [
+      "erkennen, wie der Marsch die Figur Darth Vader kennzeichnet",
+      "das Leitmotiv nach Melodik, Rhythmik und Instrumentierung untersuchen",
+      "verstehen, wie ein musikalisches Motiv den Charakter einer Figur vermittelt",
+      "zu zwei kritischen Zitaten von Adorno und Eisler begründet Stellung nehmen"
+    ],
+    "vorwissen": "Funktionen von Filmmusik (Paraphrasierung, Polarisierung, Kontrapunktierung), Stummfilmmusik, eigene Kompositionsversuche zu Stimmungen",
+    "lerngruppe": "Gymnasium, Klasse 10",
+    "ausstattung": ["CD-Player", "DVD/Beamer", "Overheadprojektor", "Tafel"],
+    "besonderheiten": "Lehrprobe im Referendariat; Hausaufgabe am Ende ohne Zeitangabe"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Höreindruck mit Wirkungsbeschreibung", "lernhandlung": "Marsch zweimal hören und seine Wirkung beschreiben",
+       "material": "CD, Tafel"},
+      {"name": "Erarbeitung I", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Filmausschnitt mit Leitfrage", "lernhandlung": "Funktion der Musik im Filmausschnitt erkennen und erste Definition von Leitmotiv festhalten",
+       "material": "DVD, Beamer"},
+      {"name": "Erarbeitung II", "minuten": 7, "sozialform": "Gruppenarbeit",
+       "methode": "arbeitsteilige Gruppenarbeit", "lernhandlung": "Thema je Gruppe nach Melodik, Rhythmik oder Instrumentierung analysieren",
+       "material": "Notenbild mit Arbeitsauftrag"},
+      {"name": "Präsentation der Ergebnisse", "minuten": 8, "sozialform": "Plenum",
+       "methode": "Schülervortrag", "lernhandlung": "Ergebnisse vorstellen und im Notenbild markieren",
+       "material": "OHP-Folie"},
+      {"name": "Vertiefung/Ergebnissicherung", "minuten": 7, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Analyse auf den Charakter der Figur zurückbeziehen und Definition ergänzen",
+       "material": "OHP-Folie, Tafel"},
+      {"name": "Problematisierung", "minuten": 8, "sozialform": "Unterrichtsgespräch",
+       "methode": "Zitatdiskussion", "lernhandlung": "Zitate erklären, diskutieren und Stellung beziehen",
+       "material": "Zitate"},
+      {"name": "Hausaufgabe", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Auftrag notieren: Motiv für die Figur als Kind entwerfen",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundendauer nicht ausdrücklich genannt, aus Phasensumme 45 Min. erschlossen",
+    "Stufe: Klasse 10 Gymnasium als sek1 gewertet (WLO: Sek I und II)",
+    "Sozialform SSG (Schüler-Schüler-Gespräch) als Unterrichtsgespräch eingeordnet"
+  ]
+}

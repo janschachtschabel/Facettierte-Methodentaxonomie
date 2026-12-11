@@ -1,0 +1,54 @@
+{
+  "wlo_id": "cf6508cf-da13-4b19-9107-a54b5b24d3fe",
+  "titel": "Modul 7: Kollaborative Dokumentenerstellung – Clouds, Pads und Versionierung",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Kollaborative Dokumentenerstellung mit Clouds, Pads und Versionierung",
+    "ziele": [
+      "Arten der Zusammenarbeit an Dokumenten anhand von Kriterien unterscheiden",
+      "Für einen Zweck kriteriengeleitet eine Kollaborationsform auswählen oder ablehnen"
+    ],
+    "vorwissen": "Aufbau des Internets und Kommunikation im Netz (Bezug zu einem Vormodul)",
+    "lerngruppe": "(angehende) Lehrkräfte in Fortbildung oder Studium",
+    "ausstattung": ["Beamer/Folien"],
+    "besonderheiten": "Ausgang von einem Szenario gemeinsamer Konzeptarbeit im Kollegium; optionale Erweiterungen verlängern die Einheit"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 15, "sozialform": "gemischt",
+       "methode": "Vortrag und Plenumsdiskussion zu einem Alltagsszenario", "lernhandlung": "Beschreiben, wie man im Szenario gemeinsam an Dokumenten arbeiten und Ergebnisse zusammenführen würde",
+       "material": "Folien 1-8"},
+      {"name": "Vermittlung von Hintergrundwissen", "minuten": 15, "sozialform": "gemischt",
+       "methode": "Einzel-, Partner- oder Kleingruppenarbeit mit anschließender Diskussion", "lernhandlung": "Merkmale kollaborativer Szenarien, etwa Zugriffsrechte beim Teilen, betrachten",
+       "material": "Folien 10-19"},
+      {"name": "Vermittlung von Hintergrundwissen", "minuten": 15, "sozialform": "Lehrervortrag",
+       "methode": "Vortrag", "lernhandlung": "Kriterien zur Einschätzung kollaborativer Werkzeuge kennenlernen",
+       "material": "Folien 21-29"},
+      {"name": "Anwendung", "minuten": 30, "sozialform": null,
+       "methode": null, "lernhandlung": "Gelernte Merkmale auf konkrete Kollaborationswerkzeuge anwenden",
+       "material": "Folien 31-42"},
+      {"name": "Querbezug", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": "Vortrag", "lernhandlung": "Bezug zur Funktionsweise des Internets herstellen: wer die gemeinsame Arbeit einsehen kann",
+       "material": "Folien 43-47"},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": "Vortrag", "lernhandlung": "Versionierungssoftware am Beispiel Git kennenlernen",
+       "material": "Folien 49-52"},
+      {"name": "Sicherung, Abschluss", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Diskussion", "lernhandlung": "Auf das Eingangsszenario zurückgreifen und Ergebnisse bündeln",
+       "material": "Folien 54-56"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Tabellenspalten durch PDF-Extraktion verschoben; Zuordnung von Methode und Folien zu Phasen teils erschlossen", "Fortbildungsmodul für Lehrkräfte, kein Schulunterricht; WLO nennt Hochschule und Fortbildung"]
+}

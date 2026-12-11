@@ -1,0 +1,56 @@
+{
+  "wlo_id": "e0df8b47-bea8-453f-846b-5b6deda6c24c",
+  "titel": "Miteinander gerecht leben",
+  "anbieter": "RPI-Virtuell",
+  "lizenz": "CC_BY_NC_SA 3.0",
+  "url": "https://material.rpi-virtuell.de/material/miteinander-gerecht-leben/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "3. Doppelstunde von 8",
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "sek1",
+    "klasse": "5/6",
+    "dauer_min": 90,
+    "thema": "Gerechtigkeit durch Einvernehmen: das alevitische Prinzip an einer Geschichte",
+    "ziele": [
+      "das alevitische Prinzip des Einvernehmens als Grundbedingung des Zusammenlebens erläutern",
+      "an einem Verteilungsexperiment Gerechtigkeit erfahren und auswerten",
+      "eine Geschichte zum Einvernehmen fortschreiben und mit dem Gleichnis von den Arbeitern im Weinberg vergleichen"
+    ],
+    "vorwissen": "vorherige Doppelstunden zur Definition von Gerechtigkeit und zu Gerechtigkeit und Barmherzigkeit (Arbeiter im Weinberg)",
+    "lerngruppe": "Religionsunterricht für alle (RUfa), religiös gemischte Lerngruppe",
+    "ausstattung": ["Süßigkeiten oder Brot", "Geschichte M1", "Symbolkreis im Klassenraum"],
+    "besonderheiten": "Informationsblatt für Lehrkräfte zu Einvernehmen und Lokma (M2)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "soziales Experiment (Verteilung)", "lernhandlung": "ungleiche Verteilung bemerken und das Experiment auswerten",
+       "material": "Süßigkeiten oder Brot"},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "Plenum",
+       "methode": "Vorlesen mit Austausch erster Eindrücke", "lernhandlung": "Geschichte hören und erste Eindrücke austauschen",
+       "material": "M1"},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": null,
+       "methode": "Geschichte weiterschreiben", "lernhandlung": "überlegen und schreiben, wie die Hauptfigur wieder in die Stadt zurückkehren kann",
+       "material": "M1 mit Arbeitsauftrag"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Texte vorstellen und auswerten",
+       "material": null},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Diskussion", "lernhandlung": "diskutieren, ob Einvernehmen Gerechtigkeit herstellt, und mit dem Weinberg-Gleichnis vergleichen",
+       "material": null},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Symbolkreis", "lernhandlung": "Begriff Einvernehmen der Religion im Symbolkreis zuordnen",
+       "material": "Symbolkreis"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "erste ausgearbeitete Doppelstunde ist die 3.; Doppelstunden 1 und 2 nur in Kurzbeschreibung",
+    "Dauer 90 Min. aus 'Doppelstunde' angenommen, keine Minutenangaben",
+    "Sozialform der Schreibphase nicht genannt"
+  ]
+}

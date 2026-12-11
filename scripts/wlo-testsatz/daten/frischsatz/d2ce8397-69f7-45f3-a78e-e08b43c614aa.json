@@ -1,0 +1,52 @@
+{
+  "wlo_id": "d2ce8397-69f7-45f3-a78e-e08b43c614aa",
+  "titel": "Verlaufsplan",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": null,
+  "url": "https://www.bpb.de/lernen/digitale-bildung/unterricht-am-whiteboard/135518/verlaufsplan/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": null,
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Facebook-Profile: Chancen und Risiken im Umgang mit persönlichen Daten",
+    "ziele": [
+      "Gründe für und Risiken der Facebook-Nutzung benennen",
+      "Ein erfundenes Profil daraufhin bewerten, welche Angaben unbedenklich und welche problematisch sind",
+      "Gemeinsam Empfehlungen für die Gestaltung eines eigenen Profils formulieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Tafel/Whiteboard", "Arbeitsblatt", "Placemat-Bögen"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg/Problematisierung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Lehrer-Schüler-Gespräch", "lernhandlung": "Eigene Facebook-Nutzung, Gründe und Risiken nennen",
+       "material": null},
+      {"name": "Erarbeitung 1", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Für eine erfundene Person ein Profil auf dem Arbeitsblatt anlegen",
+       "material": "Arbeitsblatt 1 (Fake-Profil)"},
+      {"name": "Erarbeitung 2", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": null, "lernhandlung": "Ein zufällig gezogenes fremdes Profil anhand von Leitfragen analysieren und bewerten",
+       "material": "Arbeitsblatt 1, Leitfragen an Tafel/Whiteboard"},
+      {"name": "Auswertung/Sicherung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Schülervorträge", "lernhandlung": "Analyseergebnisse vorstellen",
+       "material": null},
+      {"name": "Erarbeitung 3", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Placemat (Think-Pair-Share)", "lernhandlung": "Erst allein, dann in Vierergruppen Empfehlungen zur Profilgestaltung formulieren und einigen",
+       "material": "Placemat-Bögen"},
+      {"name": "Auswertung/Sicherung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Schülerpräsentationen mit moderierter Diskussion", "lernhandlung": "Gruppenergebnisse präsentieren, ergänzen und gemeinsames Ergebnis festhalten",
+       "material": "Tafel/Whiteboard"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasenzuordnung in der PDF-Tabelle durch Textextraktion verschoben, Reihenfolge erschlossen", "Dauer der Stunde nicht angegeben", "Stufe weder im Text noch in Metadaten"]
+}

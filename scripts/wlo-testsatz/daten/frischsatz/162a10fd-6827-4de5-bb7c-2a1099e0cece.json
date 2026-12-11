@@ -1,0 +1,38 @@
+{
+  "wlo_id": "162a10fd-6827-4de5-bb7c-2a1099e0cece",
+  "titel": "Verantwortung der Wissenschaft gegenüber der Gesellschaft",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/unterrichtseinheit/ue/verantwortung-der-wissenschaft-gegenueber-der-gesellschaft/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Einheit von 2 Stunden)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Freiheit und ethische Grenzen der Wissenschaft",
+    "ziele": [
+      "Notwendigkeit freier Wissenschaft darstellen und begründen",
+      "Notwendigkeit ethischer Grenzen der Forschung an Beispielen wie Atombombe und Klonen erläutern",
+      "Eckpunkte einer ethischen Selbstverpflichtung für Forschende formulieren"
+    ],
+    "vorwissen": "keine speziellen Kenntnisse; Grundwissen zum Zweiten Weltkrieg und zur Gentechnik hilfreich",
+    "lerngruppe": null,
+    "ausstattung": ["Erklärvideo", "Arbeitsblätter 1–4", "Internetzugang"],
+    "besonderheiten": "fächerübergreifend; Material auch auf Englisch"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum", "methode": "stummer Impuls", "lernhandlung": "Foto zu den Folgen des ersten Atomwaffeneinsatzes betrachten und Gedanken äußern", "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung I", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "Internetrecherche", "lernhandlung": "Folgen des Atombombenabwurfs, öffentliche Meinung und Bedenken eines beteiligten Physikers erarbeiten", "material": "Erklärvideo, Arbeitsblatt 2"},
+      {"name": "Erarbeitung II", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Pro-Contra-Vortrag und Sketch", "lernhandlung": "Freiheit der Wissenschaft am Beispiel Klonen erörtern, Positionen frei vortragen und einen wertfreien Forscher karikieren", "material": "Erklärvideo, Arbeitsblatt 3"},
+      {"name": "Erarbeitung III/Sicherung", "minuten": 35, "sozialform": "Gruppenarbeit", "methode": "Museumsrundgang", "lernhandlung": "Gute und schlechte Folgen an Beispielen gegenüberstellen und einen Verhaltenskodex für Forschende entwerfen", "material": "Arbeitsblatt 4"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen erschlossen; Fach fächerübergreifend (Politik/Ethik)"]
+}

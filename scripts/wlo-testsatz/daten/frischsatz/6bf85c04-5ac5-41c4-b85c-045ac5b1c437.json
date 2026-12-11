@@ -1,0 +1,57 @@
+{
+  "wlo_id": "6bf85c04-5ac5-41c4-b85c-045ac5b1c437",
+  "titel": "Fake News Bibliothekspädagogischeskonzept",
+  "anbieter": "WirLernenOnline",
+  "lizenz": "CC_BY 4.0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "primar",
+    "klasse": "4",
+    "dauer_min": 90,
+    "thema": "Fake News erkennen (bibliothekspädagogische Veranstaltung)",
+    "ziele": [
+      "Den Begriff Fake News benennen und einordnen",
+      "Erkennen, wo im eigenen Medienalltag Falschmeldungen auftreten können",
+      "Nachrichten auf ihren Wahrheitsgehalt prüfen und Wissen in einem Quiz anwenden",
+      "Verhaltensregeln zum Umgang mit Fake News ableiten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "ca. 30 Kinder einer 4. Klasse beim Bibliotheksbesuch",
+    "ausstattung": ["Präsentation", "iPads/Tablets", "Actionbound oder SWR Fakefinder Kids", "Video", "Bibliotheksbestand"],
+    "besonderheiten": "Außerschulischer Lernort Bibliothek; Durchführung durch Bibliothekspersonal"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung", "minuten": 5, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Ankommen und Thema Nachrichten kennenlernen", "material": "Präsentation"},
+      {"name": "Thema benennen", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Impulsfragen", "lernhandlung": "Bekannte Nachrichtenformen nennen und Vorwissen zu Fake News äußern", "material": "Präsentation"},
+      {"name": "Thema einordnen", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Beispielgeschichte mit W-Fragen", "lernhandlung": "Über Lügen und Schwindelgeschichten sprechen, Gründe und Orte des Lügens auch im Netz sammeln", "material": "Präsentation"},
+      {"name": "Thema vertiefen", "minuten": 7, "sozialform": "Plenum",
+       "methode": "Video", "lernhandlung": "Erklärvideo zu Fake News ansehen", "material": "Video"},
+      {"name": "Alltagsbezug", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Aufstehabfrage", "lernhandlung": "Eigene Handynutzung beschreiben und Erfahrungen mit Falschmeldungen auf Videoplattformen austauschen", "material": "Präsentation"},
+      {"name": "Wissen anwenden", "minuten": 10, "sozialform": "Gruppenarbeit",
+       "methode": "Actionbound-Quiz in Dreiergruppen", "lernhandlung": "Wissen testen und entscheiden, was geteilt werden sollte", "material": "Tablets, Actionbound"},
+      {"name": "Nachrichten analysieren", "minuten": 10, "sozialform": "Gruppenarbeit",
+       "methode": "Quizspiel (alternativ Fakefinder Kids)", "lernhandlung": "Nachrichten als wahr oder falsch einschätzen", "material": "Tablets"},
+      {"name": "Ableitung und Abschluss", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Gemeinsame Recherche und Abschlussgespräch", "lernhandlung": "Gemeinsam Meldungen über eine Kindersuchmaschine prüfen und Regeln gegen das Verbreiten von Fake News sammeln", "material": "Präsentation, Actionbound"},
+      {"name": "Stöberzeit", "minuten": 15, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "In der Bibliothek stöbern und Medien ausleihen", "material": "Bibliotheksbestand"}
+    ],
+    "summe_min": 77,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Minutenspannen (10–15 Min. Einordnung, 15–20 Min. Stöberzeit): Untergrenzen eingetragen",
+    "Zuordnung der drei Zeilen 10/10/5 Min. zu Inhalten in der Tabelle nicht eindeutig",
+    "Phasensumme (77 Min.) liegt unter der angegebenen Dauer von ca. 90 Min."
+  ]
+}

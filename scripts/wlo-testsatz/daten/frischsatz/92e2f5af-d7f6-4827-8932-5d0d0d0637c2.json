@@ -1,0 +1,40 @@
+{
+  "wlo_id": "92e2f5af-d7f6-4827-8932-5d0d0d0637c2",
+  "titel": "Antisemitische Verschwörungsfantasien",
+  "anbieter": "KIgA e.V.",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.anders-denken.info/agieren/antisemitische-verschw%C3%B6rungsfantasien",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek2",
+    "klasse": "ab 16 Jahren",
+    "dauer_min": 90,
+    "thema": "Merkmale und Funktionen antisemitischer Verschwörungsfantasien",
+    "ziele": [
+      "Struktur, Merkmale und Funktionen von Verschwörungstheorien kennen",
+      "Anknüpfung antisemitischer Verschwörungsfantasien an alte judenfeindliche Vorurteile verstehen",
+      "Zentrale Motive und Zusammenhänge antisemitischer Verschwörungserzählungen erkennen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Beamer/Smartboard", "Moderationskarten", "Filzmarker", "Textmaterial"],
+    "besonderheiten": "Begleitung der Textarbeit erfordert sichere Sachkenntnis der Lehrenden; Gefahr der Reproduktion antisemitischer Bilder beachten"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Kurzvortrag", "minuten": 10, "sozialform": "Lehrervortrag", "methode": "Kurzreferat mit Präsentation", "lernhandlung": "Merkmale, Sinnstruktur und Funktion von Verschwörungstheorien kennenlernen", "material": "Präsentation"},
+      {"name": "Bildanalyse", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": "Karikaturanalyse (Beschreiben, Deuten, Einordnen)", "lernhandlung": "Antisemitische Karikatur beschreiben, Symbolik deuten und als Verschwörungsbild einordnen", "material": "Karikatur"},
+      {"name": "Zusammenführung", "minuten": 5, "sozialform": "Lehrervortrag", "methode": null, "lernhandlung": "Ergebnisse der Bildanalyse und Herkunft der Karikatur zusammengefasst bekommen", "material": null},
+      {"name": "Gruppenarbeit", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "arbeitsteilige Textarbeit mit Moderationskarten", "lernhandlung": "Historische Verschwörungserzählung lesen, Vorwürfe und Nutznießer auf Karten festhalten", "material": "Texte, Moderationskarten, Filzmarker"},
+      {"name": "Präsentation", "minuten": 25, "sozialform": "Plenum", "methode": "Präsentation im Stuhlkreis mit Kartenzuordnung", "lernhandlung": "Verschwörungserzählung vorstellen und Karten den Kategorien Vorwurf und Nutzen zuordnen", "material": "Moderationskarten"},
+      {"name": "Zusammenführung", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Gemeinsame Muster antisemitischer Verschwörungsfantasien rekapitulieren", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "bei großen Gruppen Arbeitsaufträge doppelt vergeben; max. fünf Personen je Gruppe", "pruefung_leistung": false},
+  "unsicher": ["Workshopformat (Teamende/TN), außerschulisch wie schulisch einsetzbar", "Fach aus WLO-Metadaten (Geschichte/Politik/Medienbildung), Politik gewählt", "Angabe 45-90 Min.; Ablauf auf 90 Min. ausgelegt"]
+}

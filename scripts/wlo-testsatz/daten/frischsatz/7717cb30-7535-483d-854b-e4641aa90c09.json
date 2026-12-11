@@ -1,0 +1,50 @@
+{
+  "wlo_id": "7717cb30-7535-483d-854b-e4641aa90c09",
+  "titel": "Mittelwertfunktion in der Tabellenkalkulation",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/wirtschaftsinformatik/unterrichtseinheit/ue/mittelwertfunktion-in-der-tabellenkalkulation/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Wirtschaftsinformatik",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Die Mittelwertfunktion in der Tabellenkalkulation",
+    "ziele": [
+      "Syntax der Mittelwertfunktion erarbeiten und Einsatzmöglichkeiten erkennen",
+      "Die Mittelwertfunktion auf neue Problemstellungen wie eine Bestellmenge übertragen",
+      "Präsentationsfähigkeit weiterentwickeln",
+      "Computerkenntnisse beim Erstellen einer Tabelle verbessern"
+    ],
+    "vorwissen": "Grundlagen der Tabellenkalkulation: Menüaufbau, Formatierung, Addition, Multiplikation, Summenfunktion",
+    "lerngruppe": "kaufmännische Berufsschule, Berufsvorbereitung, Höhere Handelsschule oder Wirtschaftsgymnasium",
+    "ausstattung": ["ein Computer je zwei Lernende", "Tabellenkalkulationsprogramm", "Beamer", "Tafel", "Informationsblatt und Aufgabenblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Folienimpuls", "lernhandlung": "Die auf einer Einstiegsfolie dargestellte Situation beschreiben",
+       "material": "Einstiegsfolie"},
+      {"name": "Information", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Sich mithilfe eines Informationsblatts über die Mittelwertfunktion informieren",
+       "material": "Informationsblatt"},
+      {"name": "Erarbeitung der Syntax", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Aufbau der Mittelwertfunktion gemeinsam erarbeiten und an der Tafel festhalten",
+       "material": "Tafel"},
+      {"name": "Anwendung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Die Funktion auf die Berechnung einer Bestellmenge übertragen und in Excel umsetzen",
+       "material": "Computer, Aufgabenblatt"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": "Schülervortrag", "lernhandlung": "Eine Lösung vorstellen und auf dem Aufgabenblatt sichern",
+       "material": "Beamer, Aufgabenblatt"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen im Text nicht genannt, aus den Schritten des Unterrichtsablaufs erschlossen", "Anwendung laut Text Einzelarbeit, Ausstattung nennt einen Computer je zwei Lernende"]
+}

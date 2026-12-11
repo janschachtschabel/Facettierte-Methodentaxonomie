@@ -1,0 +1,51 @@
+{
+  "wlo_id": "f6b9d406-14c6-469c-bd0d-046c0d199ff9",
+  "titel": "Soziale Ungleichheit",
+  "anbieter": "ZUM-Unterrichten",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://unterrichten.zum.de/wiki/Soziale%20Ungleichheit",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sozialwissenschaften",
+    "stufe": "sek2",
+    "klasse": "11",
+    "dauer_min": null,
+    "thema": "Gleichberechtigung von Frauen und Männern am Beispiel fehlender Chefärztinnen: staatliche Lösungsansätze",
+    "ziele": [
+      "Ungleiche Berufspositionen von Ärztinnen und Ärzten anhand von Daten kennenlernen",
+      "Ein Ursachenmodell analysieren und ergänzen",
+      "Den Verfassungsauftrag zur Gleichberechtigung (GG Art. 3.2) kennenlernen",
+      "Lösungsansätze für ein politisches Problem aus einer Rolle heraus entwickeln",
+      "Lösungsansätze präsentieren und nach Wirksamkeit und Umsetzbarkeit beurteilen"
+    ],
+    "vorwissen": "Hausaufgabe zu Beruf nach Geschlecht: Frauen seltener in Führungspositionen; Modelle von Gesellschaftsstrukturen",
+    "lerngruppe": "Grundkurs Sozialwissenschaften Jahrgang 11, großer Kurs mit konträren Meinungen und lebhaften Diskussionen",
+    "ausstattung": ["Folien/Overheadprojektor", "Tafel", "Arbeitsblatt"],
+    "besonderheiten": "Maximalplanung mit zweiter Präsentation; Hausaufgabe als Zusatzaufgabe auf dem Arbeitsblatt"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg/Problematisierung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Stummer Impuls mit Daten, Modellanalyse", "lernhandlung": "Daten zur Lage von Ärztinnen beschreiben, Ursachenmodell analysieren und Tabelle ausfüllen",
+       "material": "Folienserie Daten, Folie Modell"},
+      {"name": "Ergänzung/Problematisierung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Textinput", "lernhandlung": "Grundgesetzartikel zur Gleichberechtigung zur Kenntnis nehmen",
+       "material": "Folie GG Art. 3.2"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Rollenarbeit als Kongressteilnehmende", "lernhandlung": "Bedeutung des Artikels für das Modell klären, Stundenthema festhalten, konkrete Forderung an die Bundesregierung ausarbeiten",
+       "material": "Arbeitsblatt, Tafel"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Schülervortrag mit Diskussion, ggf. Blitzabstimmung", "lernhandlung": "Ansatz vorstellen, Wirksamkeit und Realisierbarkeit diskutieren",
+       "material": null},
+      {"name": "Stellen der Hausaufgabe", "minuten": null, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Zusatzaufgabe zur Beurteilung der Forderung als Hausaufgabe aufnehmen",
+       "material": "Arbeitsblatt"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Zusatzaufgabe für schnelle Paare; Maximalplanung", "pruefung_leistung": false},
+  "unsicher": ["Fach in WLO Politik, Text nennt Sozialwissenschaften", "Stundendauer nicht angegeben", "Tabellenspalten im Text teils verschoben"]
+}

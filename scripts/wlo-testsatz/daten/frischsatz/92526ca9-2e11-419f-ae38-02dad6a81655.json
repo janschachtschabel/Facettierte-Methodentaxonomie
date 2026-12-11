@@ -1,0 +1,43 @@
+{
+  "wlo_id": "92526ca9-2e11-419f-ae38-02dad6a81655",
+  "titel": "2020/4 Starke Gefühle: Neugier",
+  "anbieter": "RPI-Virtuell",
+  "lizenz": null,
+  "url": "https://material.rpi-virtuell.de/material/2020-4-starke-gefuehle-neugier/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Baustein 1 (Doppelstunde) von 4 Bausteinen",
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "sek1",
+    "klasse": "7-9",
+    "dauer_min": 90,
+    "thema": "Symbole der Weihnachtsgeschichte und ihre Bedeutung in einer diakonischen Weihnachtsfeier",
+    "ziele": [
+      "Soziale und sozialkritische Bedeutung der Weihnachtsbotschaft erkennen",
+      "Echte Aussage der Weihnachtsgeschichte von Verkitschung unterscheiden",
+      "Bedeutung der Symbole Kind, Engel, Stall, Hirten für Gäste einer diakonischen Feier deuten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Schülerinnen und Schüler bzw. Konfirmandinnen und Konfirmanden",
+    "ausstattung": ["Heft schatten und licht 4/2020", "Bibeltext", "Bastelmaterial (Papier, Schere, Kleber)"],
+    "besonderheiten": "auch für Konfirmandenunterricht gedacht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Texterschließung Bibeltext", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Textlektüre mit Unterrichtsgespräch", "lernhandlung": "Weihnachtsgeschichte lesen und die Bedeutung der vier hervorgehobenen Symbole besprechen; Lehrkraft ergänzt Hintergrundwissen",
+       "material": "M 1 (Lk 2)"},
+      {"name": "Erarbeitung Bericht", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Textlektüre mit Diskussion", "lernhandlung": "Bericht über die diakonische Weihnachtsfeier lesen und herausarbeiten, welche neue Bedeutung die Symbole dort erhalten",
+       "material": "Heft-Artikel, M 1 Aufgaben"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Bastelarbeit (Türen-Faltblatt)", "lernhandlung": "Bedeutung der Symbole schriftlich in ein gebasteltes Türenblatt eintragen",
+       "material": "M 2"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasen nur als Abfolge von Unterrichtsschritten beschrieben, Phasennamen erschlossen", "Keine Minuten je Schritt; Baustein 1 insgesamt 2 x 45 Min.", "Sozialform Sicherung nicht genannt (Einzelarbeit erschlossen aus Schüleranweisung)"]
+}

@@ -1,0 +1,51 @@
+{
+  "wlo_id": "edd813dd-0c91-4909-b47f-efcd684f9a62",
+  "titel": "2021/1:  Hunger",
+  "anbieter": "RPI-Virtuell",
+  "lizenz": null,
+  "url": "https://material.rpi-virtuell.de/material/2021-1-hunger/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "sek1",
+    "klasse": "7-9",
+    "dauer_min": 90,
+    "thema": "Dimensionen von Hunger: körperlicher Hunger und Hunger nach Anerkennung und Gemeinschaft",
+    "ziele": [
+      "körperliche und seelische Dimensionen von Hunger unterscheiden",
+      "an der Zachäus-Erzählung erkennen, welchen Hunger Jesus stillt",
+      "diakonische Einrichtungen und ihre Antworten auf verschiedene Formen von Hunger kennenlernen",
+      "eigene Ideen entwickeln, wie Hunger in seinen Dimensionen gestillt werden kann"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Schülerinnen und Schüler oder Konfirmandengruppe",
+    "ausstattung": ["Heft Schatten und Licht 1/2021", "Internet/Endgeräte (Mentimeter, Padlet) oder Tafel/Flipchart", "M1 bis M5"],
+    "besonderheiten": "online oder in Präsenz umsetzbar; Hinweis auf mögliche Essstörungen in der Lerngruppe"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg ins Thema", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "digitale Wortwolke (Mentimeter)", "lernhandlung": "Assoziationen zu Hunger eingeben und physischen von anderem Hunger unterscheiden",
+       "material": "Mentimeter oder Zettel an der Tafel"},
+      {"name": "Hunger und Sattwerden in der Bibel", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Textarbeit mit kreativem Schreibauftrag", "lernhandlung": "Zachäus-Erzählung erschließen und eine Kurznachricht aus seiner Sicht verfassen; im Plenum teilen",
+       "material": "M1 (Lk 19,1-10)"},
+      {"name": "Hunger und die Angebote der eva", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "arbeitsteilige Gruppenarbeit mit gegenseitiger Präsentation", "lernhandlung": "je eine Einrichtung untersuchen, Ergebnisse in Grafik eintragen und vorstellen",
+       "material": "M2 bis M4, Heftartikel, ggf. Padlet"},
+      {"name": "Präsentation, Austausch und Abschluss", "minuten": null, "sozialform": "gemischt",
+       "methode": "Unterrichtsgespräch", "lernhandlung": "für jede Hungerdimension eine Hilfe überlegen und in eine Grafik eintragen",
+       "material": "M5"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Zeitbedarf ca. 2 Schulstunden bzw. 90 Minuten, als Doppelstunde gewertet; keine Minuten je Baustein",
+    "Sozialform der Bausteine 2 und 4 nicht eindeutig genannt",
+    "Lizenz im WLO-Kopf leer"
+  ]
+}

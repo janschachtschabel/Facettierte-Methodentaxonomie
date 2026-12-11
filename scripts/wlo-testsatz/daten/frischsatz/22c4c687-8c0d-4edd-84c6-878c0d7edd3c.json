@@ -1,0 +1,41 @@
+{
+  "wlo_id": "22c4c687-8c0d-4edd-84c6-878c0d7edd3c",
+  "titel": "Paläogenetik – Vom Frühmenschen zum Homo sapiens",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/palaeogenetik-vom-fruehmenschen-zum-homo-sapiens/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2–3",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Paläogenetik und die Verwandtschaft von Homo sapiens, Neandertaler und Denisova-Mensch",
+    "ziele": [
+      "Gegenstand und Inhalte der Paläogenetik beschreiben",
+      "Forschungsleistung von Svante Pääbo zur DNA ausgestorbener Menschenformen darstellen",
+      "Unterschied zwischen Kern-DNA und mitochondrialer DNA erklären",
+      "Genfluss von Neandertaler und Denisova-Mensch zum Homo sapiens anhand eines Stammbaums erkennen"
+    ],
+    "vorwissen": "Begriff Genetik, Aufbau der DNA, grobe Vorstellung von Evolution",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel/Whiteboard", "digitale Endgeräte mit Internetzugang", "digitales Plakat", "Arbeitsblätter"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Begriffsimpuls an der Tafel", "lernhandlung": "Vermutungen zum Begriff Paläogenetik äußern; Zielfrage klären", "material": "Tafel/Whiteboard"},
+      {"name": "Erarbeitung I", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "Internetrecherche", "lernhandlung": "Fragen zur Paläogenetik recherchieren und beantworten", "material": "Arbeitsblatt 1, Internet"},
+      {"name": "Sicherung I", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Ergebnisse vergleichen und korrigieren", "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung II", "minuten": 10, "sozialform": "gemischt", "methode": "Think-Pair-Share", "lernhandlung": "Text zum Neandertaler- und Denisova-Genom lesen, Fragen beantworten, Kern- und mitochondriale DNA unterscheiden", "material": "Arbeitsblatt 2, digitales Plakat"},
+      {"name": "Sicherung II", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Präsentation mit kurzer Diskussion", "lernhandlung": "Antworten vorstellen und Forschungsergebnisse diskutieren", "material": null},
+      {"name": "Erarbeitung III", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Lückentext zu einer Grafik", "lernhandlung": "Stammbaum auswerten und Genflüsse zum Homo sapiens erkennen", "material": "Arbeitsblatt 2, Grafik"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze erschlossen: Ablauf umfasst 100 Minuten für 2–3 Stunden ohne Stundenmarkierung; Schnitt nach 45 Minuten gesetzt"]
+}

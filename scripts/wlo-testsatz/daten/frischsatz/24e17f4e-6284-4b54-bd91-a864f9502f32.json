@@ -1,0 +1,46 @@
+{
+  "wlo_id": "24e17f4e-6284-4b54-bd91-a864f9502f32",
+  "titel": "Unterrichtseinheit 4.3.2: Meine Grundrechte, mein Grundgesetz: Die Suche nach der Schatztruhe…",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": null,
+  "url": "https://www.bpb.de/lernen/angebote/vorbild/506857/unterrichtseinheit-4-3-2-meine-grundrechte-mein-grundgesetz-die-suche-nach-der-schatztruhe/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1 Unterrichtsstunde (UE 4.3.2)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "foerder",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Grundrechte im Grundgesetz, ausgehend von Artikel 1",
+    "ziele": [
+      "Einzelne Grundgesetzartikel kennenlernen",
+      "Verstehen, dass im Grundgesetz persönliche Rechte gesichert und vor Gericht einklagbar sind",
+      "Die Bedeutung der Artikel für Schutz und Freiheit der eigenen Person erkennen"
+    ],
+    "vorwissen": "Selbst formulierte Rechte auf drei Plakaten aus vorherigen Bausteinen, Kinderrechte",
+    "lerngruppe": "Förderschulen und inklusive Klassen",
+    "ausstattung": ["Arbeitsblätter AB 1-3", "Kreppband", "Schuhkarton als Schatztruhe", "verpackte Grundgesetz-Ausgaben mit Schülerfotos", "Rechteplakate"],
+    "besonderheiten": "Raum muss vorab mit einem Laufweg und sechs Stationen vorbereitet werden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Rückbezug auf Plakate", "lernhandlung": "Bisher kennengelernte Rechte in eigenen Worten wiedergeben und Ziel der Stunde aufnehmen",
+       "material": "Plakate aus Baustein 2 und 3"},
+      {"name": "Durchführung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Schatzsuche mit Memory-Spiel", "lernhandlung": "In zwei Gruppen Fragen zu Grundrechten stellen, passende Artikel aufdecken, Stationen freischalten und den Satz aus Artikel 1 zusammensetzen",
+       "material": "AB 1-3, Schatztruhe, Grundgesetz-Ausgaben"},
+      {"name": "Diskussion", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Bedeutung des Grundgesetzes besprechen und Artikel den eigenen Rechteplakaten zuordnen",
+       "material": "Rechteplakate"},
+      {"name": "Ergebnissicherung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Ausgewählte Artikel lesen und klären, was gesetzlich festgeschriebene Rechte bedeuten",
+       "material": "Grundgesetz"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Hilfestellung beim Memory bei Bedarf; unbekannte Begriffe werden geklärt", "pruefung_leistung": false},
+  "unsicher": ["Dauer nicht angegeben; Text spricht von „der nun folgenden Unterrichtsstunde“", "Stufe aus Projektkontext (Förderschulen) erschlossen", "Lizenzfeld in den Metadaten leer"]
+}

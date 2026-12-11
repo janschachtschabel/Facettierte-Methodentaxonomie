@@ -1,0 +1,41 @@
+{
+  "wlo_id": "8d5a9d16-875c-49d9-a4a3-ecf3ae0d8472",
+  "titel": "Abfallvermeidung und Abfalltrennung",
+  "anbieter": "GRÜNE LIGA Berlin e.V.",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.grueneliga-berlin.de/wp-content/uploads/2018/03/Modul_3_2015_02_27.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. und 2. Stunde (Doppelstunde) von 6",
+  "eingabe": {
+    "fach": "Geografie",
+    "stufe": "sek1",
+    "klasse": "7-10",
+    "dauer_min": 90,
+    "thema": "Geschichte des Mülls: Abfall und Abfallbeseitigung von der Steinzeit bis heute",
+    "ziele": [
+      "Erkennen, dass menschliche Siedlungen stets Abfall erzeugen",
+      "Natürlichen Stoffkreislauf von menschlicher Produktion unterscheiden",
+      "Historische Methoden der Abfallbeseitigung beschreiben",
+      "Problematische und unproblematische Abfälle unterscheiden und heutige Abfallmengen historisch einordnen"
+    ],
+    "vorwissen": "Umgang mit Abfall in der näheren Umgebung (Module 1 und 2)",
+    "lerngruppe": null,
+    "ausstattung": ["Laptop", "Beamer", "Internetzugang", "Arbeitsblätter"],
+    "besonderheiten": "Fächerverbindend angelegt (Geografie, Wirtschaft-Arbeit-Technik, Bezüge zu Deutsch, Physik, Chemie)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Abfall im Wandel der Zeiten", "minuten": null, "sozialform": "gemischt",
+       "methode": "Lehrer-Schüler-Gespräch, Gruppenarbeit mit gegenseitigem Interview, Diskussionsrunde", "lernhandlung": "Sich in frühere Epochen hineinversetzen, Texte zu Abfall in Steinzeit, Rom, Frühneuzeit und Berlin um 1900 auswerten und andere Gruppe befragen",
+       "material": "Arbeitsblätter 1-4"},
+      {"name": "Abfall gestern und heute", "minuten": null, "sozialform": "gemischt",
+       "methode": "Lehrereinführung, Arbeitsblatt, Auswertung", "lernhandlung": "Alltagsgegenstände nach Alter, Giftstoffen und Entsorgung einschätzen und Antworten vergleichen",
+       "material": "Arbeitsblätter 5.1-5.4"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Fach: WLO nennt Nachhaltigkeit/Biologie, Text verortet das Thema in Geografie und WAT", "Minuten je Teil nicht angegeben, nur 90 Minuten gesamt"]
+}

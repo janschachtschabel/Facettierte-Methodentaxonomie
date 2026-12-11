@@ -1,0 +1,51 @@
+{
+  "wlo_id": "8e544cbf-2666-4285-851a-2bc2f1a7fefb",
+  "titel": "Der Orientierungsrahmen in Zeiten gesellschaftlicher Transformation – Lernen zwischen Migration und Populismus | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.globaleslernen.de/de/bildungsangebote/bildungsmaterialien/der-orientierungsrahmen-zeiten-gesellschaftlicher-transformation-lernen-zwischen-migration-und-populismus",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Modul M (1), Doppelstunde (1. von 9 Modulen im Heft)",
+  "eingabe": {
+    "fach": "Politik und Wirtschaft",
+    "stufe": "sek2",
+    "klasse": "E-Phase (Gymnasium)",
+    "dauer_min": 90,
+    "thema": "Rechtspopulismus als globales Phänomen am Beispiel der PSL in Brasilien",
+    "ziele": [
+      "Rechtspopulismus als globales und nicht nur deutsches oder europäisches Phänomen erkennen",
+      "Faktoren erkennen und analysieren, die den Erfolg rechtspopulistischer Akteure und Parteien begünstigen"
+    ],
+    "vorwissen": "Idealerweise bereits Unterricht zum Thema Rechtspopulismus; sonst als Einstieg nutzbar",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "Laptop", "Beamer", "Plakate und Stifte"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg/Vorwissen aktivieren", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Brainstorming", "lernhandlung": "Merkmale rechtspopulistischer Parteien an der Tafel sammeln",
+       "material": "Tafel"},
+      {"name": "Thematischer Input/Impuls", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Videoimpuls", "lernhandlung": "Einführung in das Stundenthema und Video zur Lage in Brasilien ansehen",
+       "material": "Laptop, Beamer, Video"},
+      {"name": "Arbeitsphase", "minuten": 15, "sozialform": "Unterrichtsgespräch",
+       "methode": "Unterrichtsgespräch", "lernhandlung": "Verständnisfragen klären und Gründe für Bolsonaros Aufstieg zu vier Oberthemen bündeln",
+       "material": "Tafel"},
+      {"name": "Gruppenarbeitsphase", "minuten": 45, "sozialform": "Gruppenarbeit",
+       "methode": "Textarbeit mit Plakaterstellung", "lernhandlung": "Texte zu Korruption, Rassismus, Wirtschaftskrise bzw. Kriminalität und Armut auswerten und Plakat gestalten",
+       "material": "Materialpool je Gruppe, Plakate, Stifte"},
+      {"name": "Präsentationsphase", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": "Gallery Walk", "lernhandlung": "Gruppenergebnisse auf Plakaten vorstellen und betrachten",
+       "material": "Plakate, Kreppband"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Lehrkraft kann Texte des Materialpools passend zur Lerngruppe auswählen; Einführungstext als gemeinsame Basis", "pruefung_leistung": false},
+  "unsicher": [
+    "Materialheft mit neun Modulen; erstes Modul (Doppelstunde) gewählt",
+    "Tabellenspalten im PDF-Extrakt teils verschoben"
+  ]
+}

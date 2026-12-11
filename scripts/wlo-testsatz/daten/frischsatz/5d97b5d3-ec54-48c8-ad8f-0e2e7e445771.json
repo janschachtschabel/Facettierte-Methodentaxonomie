@@ -1,0 +1,40 @@
+{
+  "wlo_id": "5d97b5d3-ec54-48c8-ad8f-0e2e7e445771",
+  "titel": "Azorfarbstoffe in Limonaden – Konzentrationsbestimmung im digitalen Low-Cost-Format",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/chemie/unterrichtseinheit/ue/azorfarbstoffe-in-limonaden-konzentrationsbestimmung-im-digitalen-low-cost-format/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Einheit von 2 Stunden)",
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Kolorimetrische Konzentrationsbestimmung von Azorubin in einer Limonade mit dem Smartphone",
+    "ziele": [
+      "Prinzip kolorimetrischer und photometrischer Konzentrationsbestimmung über Kalibrierlösungen erklären",
+      "Quantitative Messungen zur Bestimmung einer unbekannten Konzentration durchführen",
+      "Je-desto-Zusammenhang zwischen Farbstoffkonzentration und Absorption der Komplementärfarbe formulieren",
+      "Gehalt gesundheitlich bedenklicher Farbstoffe in Lebensmitteln kritisch bewerten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Smartphones oder Tablets (zwei je Team)", "RGB-Mess-App und Licht-App", "transparente Wellplatte", "Kalibrierlösungen", "Limonaden", "Arbeitsblätter 1–2"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Realobjekt-Impuls (Limonaden, Etikett)", "lernhandlung": "Farbigkeit der Getränke wahrnehmen, Farbstoff am Etikett identifizieren und Leitfrage zur Konzentration entwickeln", "material": "Limonaden"},
+      {"name": "Planung", "minuten": null, "sozialform": "gemischt", "methode": "Think-Pair-Share (Murmelphase)", "lernhandlung": "Vorgehen zur Konzentrationsermittlung erörtern, Grenzen des bloßen Farbvergleichs erkennen, Messaufbau und Apps kennenlernen", "material": "Kalibrierlösungen, Versuchsaufbau"},
+      {"name": "Durchführung", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Schülerexperiment", "lernhandlung": "RGB-Werte von Kalibrierlösungen und Probe messen und grafisch auswerten", "material": "Arbeitsblatt 1, Smartphones"},
+      {"name": "Auswertung", "minuten": null, "sozialform": "Plenum", "methode": "Ergebnisvergleich", "lernhandlung": "Kalibriergeraden und Konzentrationen vergleichen und Je-desto-Zusammenhang formulieren", "material": null},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Analogievergleich mit Optimierungsexperiment", "lernhandlung": "Lambert-Beer-Gesetz und Spektralphotometer mit eigenem Aufbau vergleichen und Messung mit grünem Licht optimieren", "material": "Arbeitsblatt 2"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Dauer 2 Unterrichtsstunden als Doppelstunde (90 Min.) angenommen; keine Minuten je Phase"]
+}

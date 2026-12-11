@@ -1,0 +1,49 @@
+{
+  "wlo_id": "2d279c0a-5790-4a60-a79c-0a5790ba607a",
+  "titel": "Jugend präsentiert | Kompakt | 2020",
+  "anbieter": "Jugend präsentiert",
+  "lizenz": "CC_BY_NC_SA 4.0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Übung „Der Geschichtenerzähler“ (Modul 1, 45 Minuten)",
+  "eingabe": {
+    "fach": null,
+    "stufe": "sek1",
+    "klasse": "7-9",
+    "dauer_min": 45,
+    "thema": "Rhetorische Situationsanalyse: adressatengerecht präsentieren",
+    "ziele": [
+      "Erkennen, dass ein Vortrag an die Bedürfnisse der jeweiligen Zuhörer angepasst werden muss",
+      "Sich in Adressaten hineinversetzen und das eigene Sprechen danach ausrichten",
+      "Kriterien für adressatengerechtes Sprechen festhalten"
+    ],
+    "vorwissen": "Erfahrung mit eigenen Präsentationen",
+    "lerngruppe": "15-30 Schülerinnen und Schüler",
+    "ausstattung": ["Fachtext (Kopien)", "Zielgruppenkarten"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Kurze Einführung", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Gesprächsrunde", "lernhandlung": "Erfahrungen aus der letzten Präsentation sammeln und Bereiche der Situationsanalyse ableiten",
+       "material": null},
+      {"name": "Gruppenbildung und Lesen des Texts", "minuten": 10, "sozialform": "Partnerarbeit",
+       "methode": "Stillarbeit in Zweiergruppen", "lernhandlung": "Paare bilden und einen Fachtext still lesen",
+       "material": "Fachtext"},
+      {"name": "Kleingruppenphase", "minuten": 5, "sozialform": "Partnerarbeit",
+       "methode": "Rollenwechsel mit Zielgruppenkarten", "lernhandlung": "Den Text einer gezogenen Zielgruppe erklären, Partner rät die Zielgruppe, danach Wechsel und gegenseitiges Feedback",
+       "material": "Zielgruppenkarten"},
+      {"name": "Sammeln der Ergebnisse", "minuten": 5, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Zusammentragen, welche Zielgruppen erraten wurden",
+       "material": null},
+      {"name": "Zusammenfassung und Reflexion", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Ergebnissicherung im Plenum", "lernhandlung": "Kriterien für adressatengerechtes Sprechen erarbeiten und notieren",
+       "material": null}
+    ],
+    "summe_min": 40,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Schwierigkeit steigerbar durch zusätzliche Situationskarten; für Klasse 10/11 eine eigene, anspruchsvollere Übung vorgesehen", "pruefung_leistung": false},
+  "unsicher": ["Grenzfall: Übung aus einem Lehrkräfte-Kompendium, als 45-Minuten-Einheit mit Einführung und Reflexion angelegt", "Minutenspannen (5–10, 15–20) mit Untergrenze eingetragen; Summe daher 40 statt 45", "Fach nicht angegeben (fächerübergreifend, Präsentationskompetenz)", "Text abgeschnitten vor Teil 3 (Unterrichtsmodelle)", "Metadatenkopf ohne URL"]
+}

@@ -1,0 +1,40 @@
+{
+  "wlo_id": "d44e494e-aa13-4943-8328-c8340535d7ef",
+  "titel": "Simulation: Ostsee der Zukunft",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/simulation-ostsee-der-zukunft/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Einheit von 2–3 Stunden)",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Anthropogene Veränderungen der Ostsee (Erwärmung, Eutrophierung, Versauerung, Entsalzung) und ihre Folgen, untersucht mit einer Simulation",
+    "ziele": [
+      "Anthropogene Einflüsse auf das Ökosystem Ostsee beschreiben",
+      "Direkte und indirekte Auswirkungen auf Flohkrebse, Blasentang und Epiphyten mit Simulationsdaten erklären",
+      "Folgen für Wasserqualität, Fischerei und Tourismus abschätzen",
+      "Handlungsoptionen zum Schutz der Ostsee entwickeln und bewerten"
+    ],
+    "vorwissen": "abiotische und biotische Faktoren im Ökosystem Ostsee empfohlen, aber nicht zwingend",
+    "lerngruppe": null,
+    "ausstattung": ["Endgeräte mit Browser und Internetzugang", "Online-Simulation", "Skript/Aufgabenblatt (digital oder analog)"],
+    "besonderheiten": "auch in Geografie am Ende der Sek I einsetzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Lehrervortrag", "methode": null, "lernhandlung": "Ostsee als Ökosystem mit messbaren menschlichen Einflüssen kennenlernen", "material": "Hintergrundinformationen der Website"},
+      {"name": "Vorwissensaktivierung und Forschungsfrage", "minuten": null, "sozialform": "Plenum", "methode": "Sammlung von Vorwissen", "lernhandlung": "Bekannte Veränderungen der Ostsee sammeln und Leitfrage zur Zukunft der Ostsee aufnehmen", "material": null},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Simulationsgestütztes entdeckendes Lernen", "lernhandlung": "Parameter in der Simulation variieren, Auswirkungen auf Organismen und Gesellschaft beobachten und im Skript festhalten", "material": "Simulation, Skript"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": "Gruppenaustausch und Ergebnisbesprechung", "lernhandlung": "Antworten und Erfahrungen mit der Simulation austauschen und gemeinsam besprechen", "material": null},
+      {"name": "Transfer", "minuten": null, "sozialform": "gemischt", "methode": "Entwicklung von Handlungsoptionen, ggf. mit Recherche", "lernhandlung": "Maßnahmen gegen das Worst-Case-Szenario entwickeln", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Aufgaben nach steigender Komplexität geordnet; Anleitung zur selbstständigen Bearbeitung vorhanden", "pruefung_leistung": false},
+  "unsicher": ["Dauer als Spanne 2–3 Stunden; Untergrenze (90 Min.) eingetragen", "keine Minuten je Phase"]
+}

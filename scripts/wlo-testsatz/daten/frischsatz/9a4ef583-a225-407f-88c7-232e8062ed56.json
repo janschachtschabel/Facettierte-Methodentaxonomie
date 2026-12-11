@@ -1,0 +1,37 @@
+{
+  "wlo_id": "9a4ef583-a225-407f-88c7-232e8062ed56",
+  "titel": "Der Krieg in der Ukraine und die globale Ernährungssicherheit | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.globaleslernen.de/de/bildungsangebote/bildungsmaterialien/der-krieg-der-ukraine-und-die-globale-ernaehrungssicherheit",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "ab 7",
+    "dauer_min": 90,
+    "thema": "Globale Folgen des Ukrainekriegs für die Ernährungssicherheit",
+    "ziele": [
+      "Vielfältige globale Auswirkungen des Krieges auf Bereiche der Entwicklung erkennen",
+      "Faktoren steigender Lebensmittelpreise kennen und den Krieg dazu in Beziehung setzen",
+      "Eigene Haltungen und Handlungsmöglichkeiten im Alltag reflektieren"
+    ],
+    "vorwissen": "Optional Kenntnis der Nachhaltigkeitsziele (SDGs), sonst Variante ohne Vorkenntnisse",
+    "lerngruppe": "Rücksicht auf Schüler:innen mit Fluchtgeschichte, Rückzugsmöglichkeit vorsehen",
+    "ausstattung": ["Flipchart/DIN-A3-Papier", "gedruckte SDGs", "Abspielgerät für Video", "freier Raum für Positionierung"],
+    "besonderheiten": "Alle Bestandteile an Vorkenntnisse, Stufe und Schwerpunkte anpassbar; Kriegsbilder möglichst vermeiden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Übung „Globale Folgen des Krieges“", "minuten": 30, "sozialform": "gemischt", "methode": "Gruppen-Mindmap (mit SDG-Karten oder gesammelten Bereichen)", "lernhandlung": "Nach kurzer Einführung in Gruppen betroffene Ziele bzw. Bereiche mit dem Krieg verknüpfen und Ergebnisse vergleichen", "material": "SDG-Vorlage, Flipchart, Video"},
+      {"name": "Übung „Ein Baustein von vielen“", "minuten": 35, "sozialform": "Unterrichtsgespräch", "methode": "Reportage mit erfragendem Gespräch", "lernhandlung": "Reportage zum Getreidepreis ansehen und Preistreiber herausarbeiten", "material": "Video-Reportage"},
+      {"name": "Übung „Krieg, Ernährung und ich“", "minuten": 20, "sozialform": "Plenum", "methode": "Positionierungsübung", "lernhandlung": "Sich zu Aussagen im Raum positionieren und Position begründen", "material": null}
+    ],
+    "summe_min": 85,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Varianten mit und ohne SDG-Vorkenntnisse; Zusatzübung für schnelle Gruppen; einige Teilübungen eher für Ältere", "pruefung_leistung": false},
+  "unsicher": ["Minutenspannen (30–45, 35–45, 20–30 Min.): Untergrenzen eingetragen", "Vierte Übung „Pointierte Welternährung“ (20–35 Min., Karikatur/Meme) als Hausaufgabe oder Ausklang optional, nicht aufgenommen", "Fach aus WLO-Metadaten gewählt (mehrere Fächer)"]
+}

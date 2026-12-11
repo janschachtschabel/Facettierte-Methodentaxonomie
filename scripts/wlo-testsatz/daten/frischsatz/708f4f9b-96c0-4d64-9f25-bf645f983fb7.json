@@ -1,0 +1,40 @@
+{
+  "wlo_id": "708f4f9b-96c0-4d64-9f25-bf645f983fb7",
+  "titel": "Wir \"programmieren\" Klassenkameraden für eine Mission auf dem Mond",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/informatik/unterrichtseinheit/ue/wir-programmieren-klassenkameraden-fuer-eine-mission-auf-dem-mond/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 1",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Schrittweise Programmierung am Beispiel einer Rover-Navigation auf dem Mond",
+    "ziele": [
+      "Einfache Konzepte logischen Denkens und schrittweisen Programmierens kennenlernen",
+      "Manöver planen, testen und eindeutige Navigationsanweisungen mit Planquadraten geben",
+      "Bedeutung präziser Kommunikation und Teamarbeit erfahren"
+    ],
+    "vorwissen": "keine besonderen Vorkenntnisse nötig",
+    "lerngruppe": "Altersgruppe 8 bis 12 Jahre",
+    "ausstattung": ["Arbeitsblätter"],
+    "besonderheiten": "Ältere Lernende können direkt mit der zweiten Übung beginnen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Planung", "minuten": 15, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Manöverfolgen für den Rover vorab planen und testen",
+       "material": "Arbeitsblatt"},
+      {"name": "Rover-Mission", "minuten": 30, "sozialform": "Partnerarbeit",
+       "methode": "Rollenspiel", "lernhandlung": "Als Missionsleitung den blinden Partner mit präzisen Befehlen um Hindernisse steuern",
+       "material": "Arbeitsblatt"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Ältere Lernende beginnen erst mit der zweiten Übung", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nicht im Text benannt, aus Tätigkeit erschlossen", "Stufe: Primar- und Sekundarstufe I laut Metadaten"]
+}

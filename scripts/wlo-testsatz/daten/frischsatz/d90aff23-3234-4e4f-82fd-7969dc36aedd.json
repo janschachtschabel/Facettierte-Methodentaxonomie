@@ -1,0 +1,38 @@
+{
+  "wlo_id": "d90aff23-3234-4e4f-82fd-7969dc36aedd",
+  "titel": "Martin Luther und die Reformation",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY 3.0",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/religion-ethik/unterrichtseinheit/ue/martin-luther-und-die-reformation/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde von 2",
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Martin Luther und die Reformation in offener Lernform (Lerntheke)",
+    "ziele": [
+      "Wichtige Stationen in Luthers Leben und den Ablauf der Reformation wiedergeben",
+      "Luthers Neuerungen wie die Abschaffung des Ablasshandels beurteilen",
+      "Texte aus der Lutherzeit verstehen und in eigene Sprache übertragen",
+      "Lernfortschritt selbstständig im Lerntagebuch dokumentieren"
+    ],
+    "vorwissen": "vermutlich Vorwissen zum Thema vorhanden",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "Lerntheke mit Aufgabenmaterial", "Lerntagebuch", "ggf. Internet und Literatur"],
+    "besonderheiten": "auch als Einzeleinheit zum Reformationstag einsetzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": "Brainstorming mit Mindmap", "lernhandlung": "Vorwissen zu Luther und Reformation sammeln und ordnen; Arbeitsform Lerntheke kennenlernen", "material": "Tafel"},
+      {"name": "Erarbeitung", "minuten": 60, "sozialform": "gemischt", "methode": "Lerntheke", "lernhandlung": "Aufgaben an der Lerntheke in selbst gewählter Reihenfolge allein oder zu zweit bearbeiten", "material": "Lerntheke-Material"},
+      {"name": "Sicherung/Reflexion", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Lerntagebuch", "lernhandlung": "Eigenen Lernfortschritt im Lerntagebuch festhalten", "material": "Lerntagebuch"}
+    ],
+    "summe_min": 85,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "freie Aufgabenwahl und Bearbeitungsdauer an der Lerntheke; Lehrkraft kann Pflichtaufgaben festlegen", "pruefung_leistung": false},
+  "unsicher": ["Minutenspannen (15–20, 10–15): Untergrenzen eingetragen", "Grenze der ersten Doppelstunde aus 'Abschluss der ersten Einheiten' erschlossen"]
+}

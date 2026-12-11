@@ -1,0 +1,45 @@
+{
+  "wlo_id": "a9a91a7d-8224-488e-a340-b76cb29a8d7c",
+  "titel": "Teil 1: Wie Apps & Social Media Geld verdienen",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.bpb.de/lernen/digitale-bildung/politische-bildung-in-einer-digitalen-welt/unterrichtsmaterialien/506074/teil-1-wie-apps-social-media-geld-verdienen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Teil 1",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "ab 6/7",
+    "dauer_min": null,
+    "thema": "Geschäftsmodelle von Apps und sozialen Medien: Werbung, Freemium, Abo, öffentliche Finanzierung, Open Source",
+    "ziele": [
+      "Eigene Erfahrungen mit Kosten und Werbung in Apps austauschen",
+      "Mit einer Checkliste untersuchen, wie eine App Geld verdient, und einen Testbericht erstellen",
+      "Apps Bezahlmodellen zuordnen und Vor- und Nachteile aus Nutzersicht abwägen",
+      "Szenarien zur App-Finanzierung bewerten und Lösungsansätze diskutieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Mobile Geräte (BYOD)", "Beamer", "Whiteboard/Pinnwand", "Internetzugang"],
+    "besonderheiten": "Arbeitsphase alternativ als Hausaufgabe; optionale Veröffentlichung der Ergebnisse"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Brainstorming/Mindmap", "lernhandlung": "Leitfrage aufnehmen, Erfahrungen mit App-Kosten und Werbung berichten", "material": "Beamer, Whiteboard"},
+      {"name": "Arbeitsphase", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Recherche/Testbericht mit Checkliste", "lernhandlung": "App-Store-Angaben, Rezensionen und App selbst auf Kosten und Werbung prüfen, Notizen und Screenshots sammeln", "material": "Checkliste, Endgeräte"},
+      {"name": "Vorstellung der Ergebnisse", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation", "lernhandlung": "Bezahlmodelle vorstellen, Apps zuordnen, Vor- und Nachteile sammeln", "material": null},
+      {"name": "Bewertung/Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Szenariodiskussion", "lernhandlung": "Apps bewerten, zwei Extremszenarien diskutieren, Lösungsansätze entwickeln", "material": "Arbeitsblatt Teil B"},
+      {"name": "Veröffentlichung", "minuten": null, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Ergebnisse optional ergänzen und veröffentlichen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Lehrkraft gibt ggf. ergänzend Apps vor; Interessen der Lernenden fließen in App-Auswahl ein", "pruefung_leistung": false},
+  "unsicher": ["Dauer nicht angegeben", "Arbeitsphase kann zu Hause stattfinden, Stundengrenze unklar"]
+}

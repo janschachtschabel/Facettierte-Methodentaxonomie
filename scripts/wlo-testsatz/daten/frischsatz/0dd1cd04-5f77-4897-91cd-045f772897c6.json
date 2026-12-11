@@ -1,0 +1,11 @@
+{
+  "wlo_id": "0dd1cd04-5f77-4897-91cd-045f772897c6",
+  "titel": "Bau eines interaktiven Plakats mit dem Calliope mini",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/interaktives-plakat-mit-dem-calliope-mini/",
+  "verlaufsplan": false,
+  "grund_kein_plan": "kein Ablauf: Programmier- und Bauaufgabe (90–120 min) mit Aufgabenblatt und Bauanleitung; Durchführung nur als Prototyp-Vorführung plus Teamarbeit am Aufgabenblatt, keine Phasengliederung",
+  "stunde": null,
+  "unsicher": ["Grenzfall: Aufgabenblatt nennt Reihenfolge Programmieren, Bauen, Präsentieren"]
+}

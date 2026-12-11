@@ -1,0 +1,41 @@
+{
+  "wlo_id": "39178efe-4f2a-4e02-978e-fe4f2a2e023a",
+  "titel": "MLLdigital K2: Bewegungslernen mediengestützt inszenieren im Bewegungsfeld Bewegen an Geräten",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Implizites, mediengestütztes Lernen von Dreh- und Rollbewegungen an Turngeräten (Lehrkräfte-Workshop)",
+    "ziele": [
+      "Implizites und explizites Lernen sowie norm- und normungebundenes Turnen unterscheiden",
+      "Einen impliziten, videogestützten Zugang zu Dreh- und Rollbewegungen selbst erproben",
+      "Chancen und Grenzen normungebundenen Bewegens an Geräten kritisch reflektieren"
+    ],
+    "vorwissen": "Asynchrone Basismodule zu Videografie im Sportunterricht, Bewegungsanalyse und Bewegungslernen",
+    "lerngruppe": "Sportlehrkräfte (Primar- und Sekundarstufe I) in der Fortbildung",
+    "ausstattung": ["Präsentationsfolien", "Tablets", "Turngeräte (Bänke, Matten, Kästen)", "Bild-, Memory- und Stationskarten", "Hütchen"],
+    "besonderheiten": "Kurzfortbildung im Präsenz-Workshop, Teil einer modularen Fortbildungsreihe"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Vorhaben kennenlernen, Input zu implizitem/explizitem Lernen und norm(un)gebundenem Turnen aufnehmen", "material": "Präsentationsfolien"},
+      {"name": "Erwärmung", "minuten": 3, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Sich eigenständig aufwärmen", "material": null},
+      {"name": "Kognitive & motorische Aktivierung", "minuten": 5, "sozialform": "Gruppenarbeit", "methode": "Memory-Staffel", "lernhandlung": "Expertengruppen per Bildkarten bilden, Gerätekarten in einer Staffel zuordnen", "material": "Bildkarten, Memory-Karten, Hütchen"},
+      {"name": "Gruppenpuzzle: Erprobung (Expertengruppen)", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Gruppenpuzzle mit Videoimpuls", "lernhandlung": "Nach Videoimpuls einen Geräteaufbau wählen und Rollbewegungen entdeckend erproben", "material": "Stationskarten, Tablets, Arbeitsaufträge, Geräte"},
+      {"name": "Gruppenpuzzle: Erweiterung", "minuten": 10, "sozialform": "Gruppenarbeit", "methode": "Gruppenpuzzle", "lernhandlung": "Verschiedene Ausführungen erproben und sich gegenseitig vorstellen", "material": "Arbeitsaufträge, Geräte"},
+      {"name": "Reflexion / Ergebnissicherung", "minuten": 10, "sozialform": "Plenum", "methode": "Reflexionsgespräch", "lernhandlung": "Erfahrungen verbalisieren und Prinzipien des Rollens und Drehens formulieren", "material": "Präsentationsfolien"},
+      {"name": "Abschluss", "minuten": 5, "sozialform": "Plenum", "methode": null, "lernhandlung": "Hinweise zu Datenschutz und Technik, Reflexion und Evaluation der Einheit", "material": "Evaluation"}
+    ],
+    "summe_min": 58,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Minutenspannen (15–20, 10–15, 5–10 Min.): Untergrenzen eingetragen", "Gesamtdauer im Text nicht genannt", "Tabellenspalten im PDF verschoben, Zuordnung Inhalt–Phase teils erschlossen", "Text nennt im Fließtext Modul A2, Titel K2"]
+}

@@ -1,0 +1,38 @@
+{
+  "wlo_id": "318ca9dd-d79f-4441-8aec-85a1996344db",
+  "titel": "Vulkane auf Mars und Erde",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/vulkane-auf-mars-und-erde/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1 Unterrichtsstunde",
+  "eingabe": {
+    "fach": "Geografie",
+    "stufe": "sek1",
+    "klasse": "7/8",
+    "dauer_min": 45,
+    "thema": "Vergleich von Schildvulkanen auf Mars und Erde (Mauna Kea und Olympus Mons)",
+    "ziele": [
+      "Eigenschaften von Vulkanen auf Erde und Mars vergleichen",
+      "Größen von Vulkanen maßstabsgetreu berechnen und zeichnen",
+      "Vulkanbauten und ihre Merkmale unterscheiden",
+      "Über Georisiken und Forschungsfragen zum Mars austauschen"
+    ],
+    "vorwissen": "Rechnen mit Maßstäben aus Klasse 5/6",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "Arbeitsblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg und Textarbeit", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Lehrerimpuls, Textarbeit, Vergleich an der Tafel", "lernhandlung": "Text über zwei Vulkane lesen, Eigenschaften vergleichen und Unterschiede zu anderen Vulkanen festhalten", "material": "Arbeitsblatt, Tafel"},
+      {"name": "Maßstabsübung", "minuten": 15, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Maßstäbe berechnen, Vulkane maßstabsgetreu in ein Diagramm zeichnen und vergleichen", "material": "Arbeitsblatt"},
+      {"name": "Gruppenarbeit zu Fragestellungen", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": null, "lernhandlung": "Fragen des Arbeitsblatts gemeinsam beantworten und Lösungen finden", "material": "Arbeitsblatt"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen erschlossen, im Text nicht benannt"]
+}

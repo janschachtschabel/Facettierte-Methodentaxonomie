@@ -1,0 +1,49 @@
+{
+  "wlo_id": "4c6f048c-1a0f-44a7-98c4-742ec02f924d",
+  "titel": "DNA: Baupläne, Vervielfältigung und Veränderungen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/dna-bauplaene-vervielfaeltigung-und-veraenderungen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Forschungsgeschichte der DNA anhand von Nobelpreisträgern und Einstieg in molekulargenetische Werkzeuge",
+    "ziele": [
+      "Molekulargenetische Werkzeuge beschreiben und ihre Bedeutung für gentechnische Grundoperationen erklären",
+      "Aktuelle Entwicklungen der Biotechnologie in ihren Folgen beschreiben und bewerten",
+      "Informationen aus Videos und Quellen entnehmen und Ergebnisse präsentieren"
+    ],
+    "vorwissen": "Aufbau der DNA, Proteinbiosynthese, genetischer Code, Gen-, Chromosomen- und Genommutationen",
+    "lerngruppe": null,
+    "ausstattung": ["Lehrvideos der Lindauer Mediathek", "Arbeitsblätter 1–4", "Geräte zum Ansehen der Videos"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Bildimpuls", "lernhandlung": "Vermutungen zu den abgebildeten Forschenden und ihrem Bezug zur Biologie äußern",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung I", "minuten": 15, "sozialform": "Partnerarbeit",
+       "methode": "Videoanalyse mit Notizauftrag", "lernhandlung": "Drei kurze Videos ansehen und Angaben zu den Forschenden notieren",
+       "material": "Arbeitsblatt 2, Videos"},
+      {"name": "Besprechung I", "minuten": 5, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Notierte Informationen gemeinsam besprechen",
+       "material": null},
+      {"name": "Erarbeitung II", "minuten": 15, "sozialform": "Partnerarbeit",
+       "methode": null, "lernhandlung": "Drittes Video erneut auswerten und aktuelle Entwicklungen der Gentechnik herausarbeiten",
+       "material": "Arbeitsblatt 3, Video"},
+      {"name": "Besprechung II", "minuten": 5, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Ergebnisse zur modernen Gentechnik gemeinsam sichern",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "eigenes Tempo bei der Videoarbeit; optional vertiefende arbeitsteilige Gruppenarbeit", "pruefung_leistung": false},
+  "unsicher": ["Zeiten als Spannen angegeben (z. B. 5–10, 15–20 min); jeweils Untergrenze übernommen", "Einheit umfasst 1–2 Stunden; optionale Recherchephase zur Genom-Editierung (Arbeitsblatt 4, ohne Zeitangabe) nicht aufgenommen", "Sozialform Partner- oder Einzelarbeit"]
+}

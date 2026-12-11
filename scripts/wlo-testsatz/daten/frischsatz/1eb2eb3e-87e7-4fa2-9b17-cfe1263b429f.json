@@ -1,0 +1,55 @@
+{
+  "wlo_id": "1eb2eb3e-87e7-4fa2-9b17-cfe1263b429f",
+  "titel": "Die Erde geht online – Forum Umweltbildung",
+  "anbieter": "Forum Umweltbildung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.umweltbildung.at/praxismaterial/die-erde-geht-online/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 60,
+    "thema": "Klimawandel und internationale Klimaabkommen",
+    "ziele": [
+      "Ursachen des Klimawandels kennen",
+      "Zwei Klimakonferenzen und deren Beschlüsse benennen",
+      "Selbstständig Fakten im Internet recherchieren",
+      "Eigene Empfindungen zum Thema mit anderen teilen",
+      "Gemeinsam Lösungen zur Eindämmung des Klimawandels suchen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Lernende ab 15 Jahren",
+    "ausstattung": ["PCs mit Internetzugang", "Beamer", "Stifte und Papier"],
+    "besonderheiten": "Österreichischer Lehrplanbezug (Biologie und Umweltkunde, Geografie und Wirtschaftskunde)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Videoeinstieg", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Videoimpuls", "lernhandlung": "Kurzfilm über die Beziehung zwischen Mensch und Erde ansehen",
+       "material": "Video Earthbook"},
+      {"name": "Zusammenfassung", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Reflexionsgespräch mit Leitfragen", "lernhandlung": "Eindrücke und Gefühle zum Video austauschen",
+       "material": null},
+      {"name": "Internetrecherche", "minuten": 20, "sozialform": "Partnerarbeit",
+       "methode": "Internetrecherche", "lernhandlung": "Zu zwei zugeteilten Fragen über Klimawandel, Meeresversauerung und Klimakonferenzen recherchieren und Notizen anfertigen",
+       "material": "PCs mit Internet"},
+      {"name": "Gruppendiskussion", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Gruppendiskussion", "lernhandlung": "Fragen anhand der Notizen beantworten und Lösungsideen auf mehreren Ebenen sammeln",
+       "material": "M01 Hintergrundinformationen"},
+      {"name": "Kugellagerreflexion", "minuten": 10, "sozialform": "Partnerarbeit",
+       "methode": "Kugellager", "lernhandlung": "Im Innen- und Außenkreis wechselnden Partnern Gedanken zu Reflexionsfragen mitteilen",
+       "material": null}
+    ],
+    "summe_min": 50,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Phasen 2 und 4 mit Spannen (5-10 bzw. 10-20 Min.); jeweils Untergrenze eingetragen",
+    "Dauer im Text als unter 60 Minuten angegeben",
+    "Stufe: Altersangabe 15+, WLO nennt Sek I und Sek II"
+  ]
+}

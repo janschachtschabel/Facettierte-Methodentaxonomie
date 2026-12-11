@@ -1,0 +1,44 @@
+{
+  "wlo_id": "c645ca9c-b4a0-4154-89fa-011f8f36bf14",
+  "titel": "Was ist Korruption?",
+  "anbieter": "Transparency International Deutschland e.V.",
+  "lizenz": "CC_BY_NC_ND 4.0",
+  "url": "https://www.transparency.de/fileadmin/Redaktion/Publikationen/2021/Was-ist-Korruption-04_0121_web.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Einheit 4 der Unterrichtsreihe)",
+  "eingabe": {
+    "fach": "Wirtschaft/Politik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Arbeitsplatzsicherung durch Bestechung? Problemerörterung am Korruptionsfall Siemens",
+    "ziele": [
+      "Das Rechtfertigungsargument der Arbeitsplatzsicherung für Schmiergeldzahlungen kritisch prüfen",
+      "Schäden von Korruption verschiedenen Geschädigten zuordnen (Wettbewerb, Volkswirtschaft, Unternehmen)",
+      "Begründet zur Leitfrage Stellung nehmen"
+    ],
+    "vorwissen": "ggf. Begriff Korruption aus Unterrichtsreihe 1",
+    "lerngruppe": null,
+    "ausstattung": ["Folien", "Klebezettel", "Smartphones oder Tablets (LearningApps)", "Infotexte und Arbeitsblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg und Problematisierung", "minuten": 15, "sozialform": "gemischt", "methode": "Zitat als stummer Impuls, Lehrervortrag, Meinungsbild auf Skala", "lernhandlung": "Rechtfertigendes Managerzitat betrachten, Korruptionsfälle weltweit verorten, sich erstmals zur Leitfrage positionieren", "material": "M1, Folie, Klebezettel, LearningApps"},
+      {"name": "Überleitung und Erwartungen", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Klären, was Korruption am Fall Siemens bedeutet", "material": "Arbeitsblatt (Schaubild), ggf. Definition im Anhang"},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "arbeitsteilige Gruppenarbeit mit Sachtexten", "lernhandlung": "Sachtexte analysieren und beschriebene Schäden den Geschädigten in einer Tabelle zuordnen", "material": "M2, M3, Arbeitsblatt"},
+      {"name": "Präsentation", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Gruppenvortrag", "lernhandlung": "Analyseergebnisse vortragen und Fragen beantworten", "material": "Folie"},
+      {"name": "Abschlussdiskussion", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Meinungsbild auf Skala", "lernhandlung": "Sich erneut positionieren und Haltung mit überzeugenden Argumenten begründen", "material": "Folie, Klebezettel"}
+    ],
+    "summe_min": 80,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Minutenspannen (15–30, 5–15, 20–30) mit Untergrenze eingetragen; Summe daher unter 90",
+    "Verlaufstabelle im Text verrutscht; Zuordnung von Phasen, Methoden und Zeiten teils erschlossen",
+    "Dauer aus '2 Unterrichtsstunden' als 90 Minuten angenommen",
+    "Fach laut WLO Wirtschaftskunde, Thema politisch-ökonomisch"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "wlo_id": "0453a75c-58b5-49e4-b8a0-7993715fddb3",
+  "titel": "Das Internet auf meinem Handy braucht Lithium im Akku",
+  "anbieter": "F3_kollektiv #digital_global",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.digital-global.net/uebung/lithium-im-akku/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Nachhaltigkeit / Globales Lernen",
+    "stufe": "sek2",
+    "klasse": "ab 10",
+    "dauer_min": 90,
+    "thema": "Sozial-ökologische Folgen des Lithiumabbaus in Lateinamerika am Beispiel Handyakku",
+    "ziele": [
+      "Erkennen, dass Herstellung, Nutzung und Entsorgung von Handys mit sozial-ökologischen Ungleichheiten verbunden sind",
+      "Am Beispiel Bolivien Machtverhältnisse und Proteste rund um Lithiumprojekte analysieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "12 bis 30 Teilnehmende, zwei Teamende",
+    "ausstattung": ["Beamer mit WLAN", "H5P-Präsentation", "Hintergrundtexte mit Bildern", "Flipcharts/Moderationsmaterial oder Computer für kollaborative Präsentation"],
+    "besonderheiten": "auch als Online-Format mit Break-Out-Sessions beschrieben; Texte für jüngere Gruppen kürzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Lehrervortrag",
+       "methode": "Kontexteinführung mit Satellitenkarte",
+       "lernhandlung": "Salzsee auf der Karte verfolgen und Vorwissen zu Bolivien einbringen",
+       "material": "Beamer, Online-Karte, Präsentation"},
+      {"name": "Kleingruppenphase", "minuten": 40, "sozialform": "Gruppenarbeit",
+       "methode": "Stationen-Methode",
+       "lernhandlung": "Hintergrundtext zu einer Facette (Abbau, Technologie, Produktion, Nutzung, Verschrottung, Protest) lesen und Kernpunkte für andere aufbereiten",
+       "material": "sechs Hintergrundtexte"},
+      {"name": "Präsentation", "minuten": 20, "sozialform": "Plenum",
+       "methode": "kollaborative Präsentation oder Galerierundgang mit Flipcharts",
+       "lernhandlung": "Facetten zu einer Gesamtpräsentation zusammensetzen und vorstellen",
+       "material": "Flipcharts oder Online-Präsentationsvorlage"},
+      {"name": "Austauschphase", "minuten": 20, "sozialform": "Partnerarbeit",
+       "methode": "Kugellager",
+       "lernhandlung": "In wechselnden Paaren über Zusammenhänge, Ungerechtigkeiten und Handlungsmöglichkeiten sprechen",
+       "material": "Leitfragen, eigene Handyakkus"},
+      {"name": "Diskussion und Reflexion", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Blitzlicht",
+       "lernhandlung": "Überraschendes und veränderten Blick aufs Handy rückmelden",
+       "material": null}
+    ],
+    "summe_min": 100,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Texte je nach Zielgruppe kürzbar oder in leichtere Sprache umformulierbar", "pruefung_leistung": false},
+  "unsicher": ["Präsentation mit 20-30 Minuten angegeben, unterer Wert genommen", "Reflexion (ca. 10 Min) kommt zur angegebenen Gesamtzeit von 90 Minuten hinzu", "außerschulisches Übungsformat mit Teamenden"]
+}

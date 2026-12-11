@@ -1,0 +1,37 @@
+{
+  "wlo_id": "32fb0df1-1e6b-4887-bb0d-f11e6b9887ab",
+  "titel": "Welttoilettentag – Hygienische Toilettengewohnheiten für Grundschulkinder",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_NC_ND 4.0",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/ernaehrung-und-gesundheit/unterrichtseinheit/ue/welttoilettentag-hygienische-toilettengewohnheiten-fuer-grundschulkinder/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Hygieneregeln beim Toilettengang (Welttoilettentag)",
+    "ziele": [
+      "Bedeutung hygienischer Gewohnheiten auf der Toilette erkennen, besonders das Händewaschen",
+      "Verstehen, wie sich Keime ausbreiten",
+      "Verantwortung für Sauberkeit übernehmen und Hygieneverhalten reflektieren und weitergeben"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Präsentation mit Voice-over/Schulungsvideo", "Beamer", "Malbögen"],
+    "besonderheiten": "Lehrkraft liest Fragen vor; Antworten werden im Plenum erörtert"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "Plenum", "methode": null, "lernhandlung": "Thema Hygienehelden kennenlernen und über die Bedeutung von Toilettenhygiene sprechen", "material": null},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "Plenum", "methode": "Präsentation/Schulungsvideo mit integrierten Fragen", "lernhandlung": "Hygienehelden kennenlernen, Fragen gemeinsam erörtern und beantworten", "material": "Präsentation mit Voice-over"},
+      {"name": "Sicherung", "minuten": 10, "sozialform": "gemischt", "methode": "Wiederholungsfragen und Malbogen", "lernhandlung": "Hygieneregeln zusammenfassen, wiederholen und Malbogen gestalten", "material": "Malbögen"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Fach in WLO als Gesundheit geführt, Seite ordnet Sachunterricht zu"]
+}

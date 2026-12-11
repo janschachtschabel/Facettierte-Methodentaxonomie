@@ -1,0 +1,129 @@
+{
+ "wlo_id": "5c9817a9-5d02-4ef4-9817-a95d02eef491",
+ "titel": "Modul 1 - Digital-gestütztes Unterrichten im Übergang vom Sach- zum Fachunterricht: Fachliche Grundlagen",
+ "anbieter": "ComeIn",
+ "lizenz": "CC_BY_SA 4.0",
+ "url": "",
+ "verlaufsplan": false,
+ "grund_kein_plan": "nur Reihenablauf: Block über 180 Min. (210 Min.) ohne Stundengrenze",
+ "stunde": null,
+ "eingabe": {
+  "fach": "Lehrkräftefortbildung Sachunterricht/digitale Medien",
+  "stufe": "erwachsenenbildung",
+  "klasse": null,
+  "dauer_min": 210,
+  "thema": "Grundlagen zu digitalen Medien im Sach- und Fachunterricht",
+  "ziele": [
+   "Ablauf und Inhalte des Fortbildungsmoduls kennenlernen",
+   "Eigene Erfahrungen mit (digitalen) Medien reflektieren und austauschen",
+   "Theoretische Grundlagen zu digitalen Medien verstehen und auf den Unterricht übertragen",
+   "Potenziale und Grenzen digitaler Medien anhand eines Videos analysieren"
+  ],
+  "vorwissen": null,
+  "lerngruppe": "Lehrkräfte, Fortbildner:innen und Multiplikator:innen",
+  "ausstattung": [
+   "Beamer/Präsentation",
+   "Laptop/PC",
+   "Flipchart",
+   "Lernroboter, Mikrocontroller u. a. als Anschauungsmedien",
+   "bei Online-Durchführung: Videokonferenz, Breakout-Räume, Online-Whiteboard"
+  ],
+  "besonderheiten": "Plan in zwei Varianten: Präsenz- und Online-Durchführung; auch als Selbstlernmodul nutzbar"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Begrüßung & Vorstellung",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Plenumsgespräch",
+    "lernhandlung": "Fortbildner:innen und Tagesablauf kennenlernen",
+    "material": "Präsentation mit Tagesablauf"
+   },
+   {
+    "name": "Gemeinsames Kennenlernen der Teilnehmenden",
+    "minuten": 20,
+    "sozialform": "Plenum",
+    "methode": "Moderierte Vorstellungsrunde mit Medienwahl",
+    "lernhandlung": "Ein (digitales) Medium wählen, sich vorstellen und die Wahl begründen",
+    "material": "verschiedene (digitale) Medien bzw. Bilder davon"
+   },
+   {
+    "name": "Vorstellung der Inhalte",
+    "minuten": 10,
+    "sozialform": "Lehrervortrag",
+    "methode": "Moderierte Präsentation",
+    "lernhandlung": "Themen des Moduls kennenlernen",
+    "material": "Präsentation"
+   },
+   {
+    "name": "Erfassung der Vorerfahrungen",
+    "minuten": 20,
+    "sozialform": "gemischt",
+    "methode": null,
+    "lernhandlung": "Erfahrungen zur Frage, was Medien sind, in Partner- oder Gruppenarbeit reflektieren und im Plenum vorstellen",
+    "material": "Flipchart bzw. Online-Whiteboard"
+   },
+   {
+    "name": "Kaffeepause",
+    "minuten": 20,
+    "sozialform": "gemischt",
+    "methode": "Pause",
+    "lernhandlung": "Informeller Austausch",
+    "material": null
+   },
+   {
+    "name": "Theoretischer Input",
+    "minuten": 15,
+    "sozialform": "Lehrervortrag",
+    "methode": "Moderierte Präsentation",
+    "lernhandlung": "Theoretische Grundlagen zu digitalen Medien aufnehmen",
+    "material": "Präsentation"
+   },
+   {
+    "name": "Erarbeitungsphase",
+    "minuten": 45,
+    "sozialform": "Gruppenarbeit",
+    "methode": null,
+    "lernhandlung": "Potenziale und Grenzen digitaler Medien anhand eines Videos in Gruppen oder Paaren analysieren",
+    "material": "Video, Laptop/PC, Flipchart"
+   },
+   {
+    "name": "Mittagspause",
+    "minuten": 30,
+    "sozialform": "gemischt",
+    "methode": "Pause",
+    "lernhandlung": "Erholung und sozialer Austausch",
+    "material": null
+   },
+   {
+    "name": "Ergebnissicherung",
+    "minuten": 25,
+    "sozialform": "Plenum",
+    "methode": "Plenumsgespräch",
+    "lernhandlung": "Ergebnisse der Arbeitsphase präsentieren und sichern",
+    "material": "Ergebnisse der Arbeitsphase"
+   },
+   {
+    "name": "Abschluss und Ausblick",
+    "minuten": 15,
+    "sozialform": "Lehrervortrag",
+    "methode": "Moderierte Präsentation",
+    "lernhandlung": "Zusammenfassung verfolgen, Feedback geben, Ausblick auf nächstes Modul erhalten",
+    "material": "Präsentation"
+   }
+  ],
+  "summe_min": 210,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Fortbildungsveranstaltung (halber Tag), keine Schulstunde",
+  "Tabellenspalten verschoben; Zuordnung der Zeiten ab der Kaffeepause erschlossen (Präsenz- und Onlinezeiten gemischt)",
+  "Pausen als Phasen mitgezählt"
+ ]
+}

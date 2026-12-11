@@ -1,0 +1,46 @@
+{
+  "wlo_id": "6ab048f3-c74f-4dd9-b048-f3c74f6dd985",
+  "titel": "Einführung & erste Unterrichtsstunde mit Delightex",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/einfuehrung-in-delightex/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "primar",
+    "klasse": "4-6",
+    "dauer_min": 45,
+    "thema": "Erste Schritte beim Gestalten und Programmieren virtueller Welten mit Delightex",
+    "ziele": [
+      "Grundbegriffe des Programmierens kennen",
+      "Algorithmen erkennen und nachvollziehen",
+      "Oberfläche und wichtigste Funktionen von Delightex kennen"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": null,
+    "ausstattung": ["Computer oder Tablet mit Internet je Zweierteam", "Beamer oder interaktives Whiteboard", "Stift und Papier", "Delightex-Lernkarten", "Delightex-Basisaccount mit Klassencode"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Warm-up Algorithmisches Zeichnen und Demonstration", "lernhandlung": "Ziel erfahren, Algorithmusbegriff im Zeichenspiel erleben und Oberfläche erklärt bekommen",
+       "material": "Stift und Papier, Videos"},
+      {"name": "Erarbeitung", "minuten": 25, "sozialform": "Partnerarbeit",
+       "methode": "Pair Programming", "lernhandlung": "Mit Lernkarten die Oberfläche erkunden und erste Programmierungen ausprobieren",
+       "material": "Lernkarten, Computer oder Tablet"},
+      {"name": "Rückfragen", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Zentrale Funktionen wie Figuren einfügen, Sprechblasen und Bewegung absichern",
+       "material": null},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Weitere Projektideen mit Delightex kennenlernen",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Arbeitsauftrag nennt 30 Minuten, Phasenangabe 25 Minuten", "Klasse 4-6 liegt an der Grenze Primar/Sek I; WLO nennt beide, Fach Sachunterricht/Informatik"]
+}

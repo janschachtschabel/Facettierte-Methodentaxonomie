@@ -1,0 +1,78 @@
+{
+  "wlo_id": "73ff003b-70db-4794-ad65-559627821add",
+  "titel": "Flucht und Migration: Ursachen – politische Maßnahmen – gesellschaftliche Herausforderungen | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.globaleslernen.de/de/bildungsmaterialien/alle/flucht-und-migration-ursachen-politische-massnahmen-gesellschaftliche-herausforderungen",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "sek1",
+    "klasse": "7-9",
+    "dauer_min": 90,
+    "thema": "Flucht und Migration: Ursachen, politische Maßnahmen, gesellschaftliche Herausforderungen",
+    "ziele": [
+      "Biblische Grundlagen der Ethik darstellen und Folgen für menschliches Handeln aufzeigen",
+      "Die besondere Würde menschlichen Lebens angesichts ethischer Herausforderungen erläutern",
+      "Bedeutung religiöser Lebensregeln für das Zusammenleben in der Gesellschaft beurteilen",
+      "Pro- und Contra-Argumente zu Flucht und Migration beurteilen und eigenen Standpunkt begründen"
+    ],
+    "vorwissen": "Persönliches Vorwissen und Einstellungen zum Thema Flucht",
+    "lerngruppe": null,
+    "ausstattung": [
+      "Beamer oder Overheadprojektor",
+      "Tafel",
+      "Kopien der Arbeitsblätter"
+    ],
+    "besonderheiten": "Fünf Arbeitsgruppen mit unterschiedlichem Schwierigkeitsgrad; optionale Internetrecherche als Hausaufgabe"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Einstieg",
+        "minuten": 10,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": "Stummer Impuls mit Bildern, Mindmap",
+        "lernhandlung": "Bilder still betrachten, sich äußern, Äußerungen in Mindmap sammeln",
+        "material": "M1, M2"
+      },
+      {
+        "name": "Problematisierung",
+        "minuten": 20,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": "Zitatimpuls",
+        "lernhandlung": "Zu einem Papstzitat Stellung nehmen, Mindmap erweitern, Grafiken zu Flucht und Asyl auswerten",
+        "material": "M3, M4"
+      },
+      {
+        "name": "Erarbeitung",
+        "minuten": 35,
+        "sozialform": "Gruppenarbeit",
+        "methode": "Arbeitsteilige Gruppenarbeit nach Einführung im Plenum",
+        "lernhandlung": "Gruppen bearbeiten Fluchtursachen, Tagebucheintrag, Syrien-Konflikt, UN-Migrationspakt bzw. theologische Perspektive",
+        "material": "M5–M9"
+      },
+      {
+        "name": "Sicherung",
+        "minuten": 25,
+        "sozialform": "gemischt",
+        "methode": "Schülervortrag, Partnerarbeit, Unterrichtsgespräch",
+        "lernhandlung": "Gruppenergebnisse präsentieren, Papstzitat erneut diskutieren",
+        "material": "Gruppenergebnisse, M3"
+      }
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": false,
+    "differenzierung": "Binnendifferenzierung durch Gruppenaufgaben unterschiedlicher Schwierigkeit",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Einstieg ca. 10–15 Min.: Untergrenze eingetragen",
+    "Inhaltsgleicher Text auch unter 2eb8b1eb-1704-4017-adcc-fe1db3d32eff (RPI-Virtuell), gleiche Einheit"
+  ]
+}

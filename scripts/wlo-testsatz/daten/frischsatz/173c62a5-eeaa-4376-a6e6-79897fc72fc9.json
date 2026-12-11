@@ -1,0 +1,37 @@
+{
+  "wlo_id": "173c62a5-eeaa-4376-a6e6-79897fc72fc9",
+  "titel": "Unterrichtsentwurf zum Thema Fake News im Fach Englisch ",
+  "anbieter": "WirLernenOnline",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Englisch",
+    "stufe": "sek2",
+    "klasse": "Einführungsphase",
+    "dauer_min": 90,
+    "thema": "Fake News erkennen und ihre Verbreitung verstehen",
+    "ziele": [
+      "Erklären, was Fake News sind",
+      "Fake News anhand von Kategorien wie Emotion, Polarisierung oder Verschwörung erkennen",
+      "Begründen, warum kritisches Hinterfragen von Nachrichten wichtig ist"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Beamer", "Tafel", "digitale Endgeräte", "Online-Spiele zu Desinformation", "Lesetext"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg/Impuls", "minuten": 20, "sozialform": "gemischt", "methode": "Videoimpuls, Think-Pair-Share zur Begriffsdefinition", "lernhandlung": "Video beurteilen, eigene Definition von Fake News entwickeln, mit Partner abgleichen und gemeinsam festhalten, Vermutungen zu Ursachen sammeln", "material": "Video, Tafel"},
+      {"name": "Anwendung", "minuten": 35, "sozialform": "gemischt", "methode": "Serious Games, anschließender Austausch in Paaren", "lernhandlung": "Ein Simulationsspiel zur Verbreitung von Fake News spielen, Notizen machen und mit jemandem aus dem anderen Spiel vergleichen", "material": "digitale Endgeräte, Online-Spiele"},
+      {"name": "Sicherung", "minuten": 35, "sozialform": "gemischt", "methode": "Unterrichtsgespräch und arbeitsteilige Textarbeit in Kleingruppen", "lernhandlung": "Erkenntnisse aus den Spielen bündeln, Gefahren von Fake News diskutieren, Textabschnitte zusammenfassen und vorstellen, Gründe für kritisches Denken festhalten", "material": "Notizen, Tafel, Lesetext"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Endgeräte dürfen zum Übersetzen unbekannter Wörter genutzt werden", "pruefung_leistung": false},
+  "unsicher": ["Dauer aus Summe der Phasen (90 Min.) erschlossen"]
+}

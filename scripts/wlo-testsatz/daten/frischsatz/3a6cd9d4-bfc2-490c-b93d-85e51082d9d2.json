@@ -1,0 +1,44 @@
+{
+  "wlo_id": "3a6cd9d4-bfc2-490c-b93d-85e51082d9d2",
+  "titel": "Alles, was Menschen Recht ist | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.globaleslernen.de/de/node/17406",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde von 3 Unterrichtsstunden",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "ab 9",
+    "dauer_min": 90,
+    "thema": "Grundidee der Menschenrechte und Allgemeine Erklärung der Menschenrechte",
+    "ziele": [
+      "Erkennen, dass Lebenschancen trotz gleicher Ausgangslage vom Lebensort abhängen",
+      "Die Grundidee der Menschenrechte selbst herleiten und eigene Rechte für alle Menschen formulieren",
+      "Die Allgemeine Erklärung der Menschenrechte kennenlernen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Rollenkarten", "Arbeitsblätter M I-V", "Zettel und Klebefilm/Pinnwand", "Kopien der Menschenrechtserklärung", "Platz für Aufstellung (Schulhof/Halle/Klassenraum)"],
+    "besonderheiten": "Rollenrecherche als vorbereitende Hausaufgabe (5 Min. in der Vorstunde); Thema wird zu Beginn nicht genannt; auch für Religion/Ethik nutzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum", "methode": "Rollenübung „Gleiches Recht für alle?!“ (Schritt nach vorn)", "lernhandlung": "In eine Rolle schlüpfen, Fragen still beantworten und bei Ja einen Schritt vortreten", "material": "Rollenkarten M I, Übungsbeschreibung M III, Fragen M IV"},
+      {"name": "Auswertung I", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Eigene Rolle, Eindrücke und Gefühle schildern und Position im Raum begründen", "material": "M III"},
+      {"name": "Erarbeitung I", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": null, "lernhandlung": "Gemeinsamkeiten und Unterschiede der Rollen besprechen und mindestens zehn Rechte für alle Menschen formulieren", "material": "M V, Zettel"},
+      {"name": "Sicherung", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": "Präsentation und Clustern an der Pinnwand", "lernhandlung": "Ergebnisse vorstellen, Rechte anheften und ordnen; Thema Menschenrechte benennen", "material": "Tafel/Pinnwand"},
+      {"name": "Überleitung", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag", "lernhandlung": "Informationen zur Entstehung der UN-Menschenrechtserklärung aufnehmen", "material": null},
+      {"name": "Erarbeitung II & Hausaufgabe", "minuten": 10, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Menschenrechtserklärung lesen, unbekannte Begriffe markieren; zu Hause Verletzungen für die eigene Rolle markieren", "material": "Kopien der Menschenrechtserklärung (Original oder vereinfacht)"}
+    ],
+    "summe_min": 85,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": false,
+    "differenzierung": "Menschenrechtserklärung im Original oder in vereinfachter Fassung; heterogene Gruppenbildung",
+    "pruefung_leistung": false
+  },
+  "unsicher": ["Sozialform-Spalte im Text verschoben; Zuordnung erschlossen", "Phasensumme 85 Min.; Vorbereitung (5 Min.) liegt in der Vorstunde"]
+}

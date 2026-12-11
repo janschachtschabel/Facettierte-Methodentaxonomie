@@ -1,0 +1,50 @@
+{
+  "wlo_id": "0a36fa40-41a0-4459-856c-ddfc44b7f97b",
+  "titel": "Ermittlung von Anschaffungskosten",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/rechnungswesen/unterrichtseinheit/ue/ermittlung-von-anschaffungskosten/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Rechnungswesen",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Ermittlungsschema für Anschaffungskosten nach § 255 HGB mit Tabellenkalkulation",
+    "ziele": [
+      "Anschaffungskosten von Waren unter Einbezug aller wesentlichen Bestandteile bestimmen",
+      "Einen Gesetzestext lesen und auf einen Fall anwenden",
+      "Mit einer Tabellenkalkulation eine Übersicht zur Ermittlung der Anschaffungskosten erstellen",
+      "Ergebnisse vor der Klasse vorstellen"
+    ],
+    "vorwissen": "Kenntnisse aus der Datenverarbeitung (Excel)",
+    "lerngruppe": "kaufmännisch orientierte Bildungsgänge",
+    "ausstattung": ["ein Computer pro Schülergruppe", "MS-Excel", "Gesetzestext HGB", "Arbeitsblätter"],
+    "besonderheiten": "Einstiegsstunde in den Themenbereich Beschaffung; Buchung folgt in den Folgestunden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Eingangssituation mit Problemfrage (Lehrer-Schüler-Gespräch)", "lernhandlung": "Rechnung prüfen und klären, welche Posten zu den Anschaffungskosten zählen",
+       "material": "Rechnung/Eingangssituation"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "arbeitsgleiche Partnerarbeit", "lernhandlung": "Mit Hilfe des Gesetzestextes ein Excel-Schema zur Ermittlung der Anschaffungskosten erstellen",
+       "material": "Gesetzestext, Computer mit Excel"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": "Schülervortrag", "lernhandlung": "Eine Gruppe stellt vor, die anderen ergänzen und korrigieren",
+       "material": "Excel-Übersicht"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Eigene Ergebnisse auf Arbeitsblatt und in der Tabelle ergänzen und berichtigen",
+       "material": "Arbeitsblätter, Excel-Übersicht"},
+      {"name": "Anwendung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Anschaffungskosten in einem weiteren Beispielfall ermitteln",
+       "material": "Beispielfall"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen aus dem Ablauf erschlossen", "Dauer aus 'eine Unterrichtsstunde' als 45 min angenommen"]
+}

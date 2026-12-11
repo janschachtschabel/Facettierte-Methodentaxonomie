@@ -1,0 +1,53 @@
+{
+  "wlo_id": "802b0540-2c02-439c-913b-379838bd0d2d",
+  "titel": "Digibits: Berufsalltag - Kompetenzen - Job 4.0",
+  "anbieter": "DigiBitS – Digitale Bildung trifft Schule",
+  "lizenz": "CC_BY_SA 3.0",
+  "url": "https://www.digibits.de/materialien/digibits-unterrichtseinheit-berufsalltag-in-der-digitalen-welt-was-ist-klischee-was-ist-realitaet/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1.-2. Stunde (Doppelstunde 1 von 3)",
+  "eingabe": {
+    "fach": "Ethik/Sozialkunde",
+    "stufe": "sek1",
+    "klasse": "7-9",
+    "dauer_min": 90,
+    "thema": "Berufsbilder beschreiben und Klischees über Berufe hinterfragen",
+    "ziele": [
+      "Eigene Vorstellungen von Berufen und deren Herkunft (Familie, Medien) reflektieren",
+      "Stereotype Vorstellungen von Personen in bestimmten Berufen sichtbar machen und vergleichen"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": null,
+    "ausstattung": ["PC oder Tablet je Schüler:in", "Internetzugang", "digitales Collagen-Tool oder Papier"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Überblick", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": null,
+       "lernhandlung": "Überblick über Einheit und Thema erhalten",
+       "material": null},
+      {"name": "Einstiegsspiel", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Spiel nach Art von Stadt-Land-Fluss",
+       "lernhandlung": "In Zeitrunden möglichst viele Berufe zu vorgegebenen Anfangsbuchstaben notieren",
+       "material": null},
+      {"name": "Klassengespräch", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Leitfragengestütztes Gespräch",
+       "lernhandlung": "Über attraktive Berufe und Quellen des eigenen Berufswissens sprechen",
+       "material": "Leitfragen"},
+      {"name": "Collage in Kleingruppen", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Collage (analog oder digital)",
+       "lernhandlung": "Eine typische Person eines Berufs mit Aussehen, Wohnung, Hobbys usw. gestalten",
+       "material": "digitale Pinnwand-Tools oder Papier"},
+      {"name": "Austausch", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Gruppenpuzzle",
+       "lernhandlung": "Collagen gegenseitig vorstellen und das jeweils Typische benennen",
+       "material": "Collagen"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasen innerhalb der Doppelstunde nur als Aktivitätsfolge ohne eigene Phasenbezeichnungen", "Dauer 90 min aus Doppelstunde erschlossen"]
+}

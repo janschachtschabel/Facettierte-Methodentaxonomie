@@ -1,0 +1,44 @@
+{
+  "wlo_id": "e3625826-bba6-408e-84f0-f4a5cbfdcd6e",
+  "titel": "Baustein 2: Kinderrechte für uns!  Die Bedeutung der UN-Kinderrechtskonvention",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": null,
+  "url": "https://www.bpb.de/lernen/grafstat/partizipation-vor-ort/139972/kinderrechte-fuer-uns-b2",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 4 (erschlossen)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": null,
+    "klasse": null,
+    "dauer_min": 60,
+    "thema": "Grundbedürfnisse von Kindern und Jugendlichen",
+    "ziele": [
+      "Eine Sammlung zentraler Bedürfnisse von Kindern und Jugendlichen entwickeln",
+      "Bedürfnisse begründet gewichten und persönliche Wünsche von allgemeinen Bedürfnissen unterscheiden"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Bildkarten", "Tafel", "Folie/OHP", "Arbeitsblatt"],
+    "besonderheiten": "Teil des Projekts 'Partizipation vor Ort'; Stunden laut Text in der Regel auf eine Zeitstunde ausgelegt"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Bildimpuls mit wechselnden Partnern (alternativ Meldekette)", "lernhandlung": "Bilder von Kindern einander beschreiben und mit dem eigenen Leben vergleichen; Bilder an die Tafel heften", "material": "M 02.01 Bilder"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": null, "lernhandlung": "Zu jedem Bild erfüllte oder fehlende Bedürfnisse formulieren und an der Tafel sammeln", "material": "M 02.02, Tafel"},
+      {"name": "Erweiterung", "minuten": null, "sozialform": "gemischt", "methode": "Think-Pair-Share", "lernhandlung": "Überlegen, welche Bedürfnisse alle Kinder haben sollten; zu zweit begründen, in Vierergruppen drei zentrale auswählen", "material": "M 02.02"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum", "methode": "Bedürfnis-Bazar (Museumsgang mit Punktabfrage)", "lernhandlung": "Gruppenergebnisse ansehen und mit Punkten bewerten", "material": null},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": null, "lernhandlung": "Wahl begründen; Rangfolge der Bedürfnisse auf Folie festhalten", "material": "Folie/OHP"},
+      {"name": "Reflexion", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Besprechen, welche Entscheidungen leicht oder schwer fielen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundengrenze erschlossen: folgender Einstieg greift die Ergebnisse der letzten Stunde auf",
+    "Dauer aus der Angabe 'in der Regel eine Zeitstunde' abgeleitet",
+    "Phasenspalte der Tabelle verrutscht; Zuordnung von Phasennamen zu Tätigkeiten teils erschlossen",
+    "Lizenz in den Metadaten leer; Stufe weder im Text noch in Metadaten"
+  ]
+}

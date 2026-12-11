@@ -1,0 +1,38 @@
+{
+  "wlo_id": "eae4e845-e1a9-47b4-a705-2e6d083e2fd0",
+  "titel": "Bilanzkennziffern als Instrument der Unternehmensanalyse",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA 3.0",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/rechnungswesen/unterrichtseinheit/ue/bilanzkennziffern-als-instrument-der-unternehmensanalyse/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Rechnungswesen (Bankkaufleute)",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Bilanzkennziffern zur Beurteilung der Kreditwürdigkeit von Unternehmen",
+    "ziele": [
+      "Werte aus Bilanz und GuV einer AG zusammenfassen",
+      "Vorgegebene Bilanzkennziffern berechnen und deuten",
+      "Excel als Hilfsmittel zur Berechnung kennenlernen",
+      "Folgen der Ergebnisse für eine Kreditentscheidung erörtern"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Auszubildende Bankkaufleute",
+    "ausstattung": ["Computer mit Tabellenkalkulation", "Einstiegsgrafik", "Arbeitsblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag", "lernhandlung": "Problembehafteten Kreditfall kennenlernen", "material": "Einstiegsgrafik"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit", "methode": null, "lernhandlung": "Bilanz und GuV analysieren, Kennziffern berechnen und interpretieren", "material": "Arbeitsblatt"},
+      {"name": "Ergebnissicherung", "minuten": null, "sozialform": "Plenum", "methode": "Schülervortrag", "lernhandlung": "Ergebnisse präsentieren, vergleichen und mit Excel überprüfen", "material": "Excel-Datei"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen aus Ablauf erschlossen", "Dauer nur als 'eine Unterrichtsstunde' angegeben"]
+}

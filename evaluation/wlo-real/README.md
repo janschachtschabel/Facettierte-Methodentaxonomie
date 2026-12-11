@@ -118,3 +118,18 @@ erst danach gemessen, damit die Verbesserungen nicht auf ihn zugeschnitten sind.
 - **Verworfen (V3):** dieselbe Regel für Einstiege und vier weitere Formate; auf dem Prüfsatz nur 15:13, überangepasst.
 - Der Prüfsatz ist damit zweimal für Entscheidungen genutzt und nicht mehr unabhängig; die Schlusskontrolle läuft auf
   einem frisch gezogenen Satz.
+
+## Frischer Testsatz (192 Pläne, Schlusskontrolle)
+
+Nach V1/V2 neu aus WLO gezogen (`apps/server/test/wlo-real/frischsatz.json`, Herkunft `scripts/wlo-testsatz/AUFTRAG-FRISCHSATZ.md`,
+`daten/LIESMICH.md`), dünne Fächer, Stufen und Dauern zuerst; vor der Messung von niemandem mit dem Planer angesehen.
+Ziel waren 250 Pläne, der Pool war nach 605 gelesenen Kandidaten erschöpft. `frisch-alt.json` ist main 0b943e7
+(vor allen Verbesserungen dieses Tages), `frisch-neu.json` main 1a3f9a0.
+
+- Zeit gedeckt 129/150 → 137/150; Stufe 163/180 in beiden Ständen; Phasen im Mittel 5,0 → 4,9 (Lehrkräfte 4,8).
+- 130 von 192 Plänen ändern sich. Blindvergleich (Fable, 6 Gutachten, nur geänderte Fälle): **95:30 für neu**, 5 gleich,
+  Noten 3,79 → 3,36. Unpassend genannte Methoden 194 → 114. Am häufigsten unpassend im alten Stand: Zielscheiben-Feedback
+  und Aktives Zuhören (je 20), Kurztransfer (19); im neuen: Abrufquiz (10), Daily Review (9), Kooperatives Skript (8),
+  Freihandexperiment (8).
+- Befund Stufenerkennung: von 17 Abweichungen sind mehrere ausdrückliche Angaben, die überstimmt werden
+  („Erwachsenenbildung“, „Grundschule“, „Sekundarstufe II“ → sek1; „1. Ausbildungsjahr“ → primar).

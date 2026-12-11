@@ -1,0 +1,131 @@
+{
+  "wlo_id": "6ac4ca3a-4f97-4c3c-84ca-3a4f97fc3c12",
+  "titel": "Blick unter die Haut - digital:bewegt im Sportunterricht",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY 4.0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Fortbildungseinheit (eine Einheit, 120 Minuten)",
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 120,
+    "thema": "Gymnastische Positionen mit Aufgabenkarten und Motion Capture vermitteln und zu einer Präsentation gestalten",
+    "ziele": [
+      "Gymnastische Positionen altersgerecht einführen und spielerisch festigen",
+      "Aufgabenkarten zur Strukturierung von Unterrichtsreihen einsetzen",
+      "Präsentationsarbeit von Lernenden methodisch anleiten",
+      "Gestaltungselemente wie Raumwege, Dynamik, Rhythmus und Aufstellungen umsetzen",
+      "Einsatz von Motion Capture im Unterricht reflektieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Sportlehrkräfte der Sekundarstufen I und II",
+    "ausstattung": [
+      "Sporthalle",
+      "Laptop, Beamer",
+      "Kartensets (Aufgaben-, Positions-, Informationskarten)",
+      "Musik",
+      "optional Motion-Capture-System",
+      "ggf. Tablets",
+      "Flipchart/Whiteboard"
+    ],
+    "besonderheiten": "Durchführung mit oder ohne Motion-Capture-System möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Begrüßung und Überblick",
+        "minuten": null,
+        "sozialform": "Plenum",
+        "methode": null,
+        "lernhandlung": "Organisatorisches klären und Überblick über das Konzept erhalten",
+        "material": "Überblickskarten, Kartensets"
+      },
+      {
+        "name": "Theorie-Input Motion Capture",
+        "minuten": null,
+        "sozialform": "Lehrervortrag",
+        "methode": "Kurzvortrag mit Folien/Video",
+        "lernhandlung": "Funktionsweise und Nutzen von Motion Capture kennenlernen",
+        "material": "Laptop, Beamer, Folien"
+      },
+      {
+        "name": "Einstimmung und Erwärmung",
+        "minuten": null,
+        "sozialform": "gemischt",
+        "methode": "Spiegelspiel und Stationsarbeit",
+        "lernhandlung": "Buchstaben mit dem Körper legen, Bewegungen nachahmen und Grenzen visueller Einschätzung reflektieren",
+        "material": "Buchstabenkarten, Aufgabenkarte 1, Musik"
+      },
+      {
+        "name": "Theorie-Input zu den Grundlagen",
+        "minuten": null,
+        "sozialform": "Gruppenarbeit",
+        "methode": null,
+        "lernhandlung": "Zu Verkürzung und Abschwächung neigende Muskeln im Team erarbeiten",
+        "material": "Übersichtskarten"
+      },
+      {
+        "name": "Terminologie und Positionen erproben",
+        "minuten": null,
+        "sozialform": "Stationen",
+        "methode": "Stopplauf und Stationsarbeit",
+        "lernhandlung": "Gymnastische Positionen mit Namen kennenlernen und sich gegenseitig abfragen",
+        "material": "Positionskarten, Fragekarte, Musik"
+      },
+      {
+        "name": "Kombinieren von Positionen",
+        "minuten": null,
+        "sozialform": "Partnerarbeit",
+        "methode": "Aufgabenkarte 1",
+        "lernhandlung": "Positionen aus Stand, Sitz, Lage und Stütz wählen, Muskelwirkung nachspüren und aneinanderreihen",
+        "material": "Aufgabenkarte 1, Übersicht Positionen"
+      },
+      {
+        "name": "Übergänge gestalten",
+        "minuten": null,
+        "sozialform": "gemischt",
+        "methode": "Input und Aufgabenkarte 2",
+        "lernhandlung": "Beispiele für Übergänge sammeln und eigene Abfolge mit Übergängen üben",
+        "material": "Übergänge-Karte, Aufgabenkarte 2"
+      },
+      {
+        "name": "Kombinieren und Lernen von Abfolgen",
+        "minuten": null,
+        "sozialform": "Gruppenarbeit",
+        "methode": "Aufgabenkarte 3",
+        "lernhandlung": "Abfolge eines anderen Paares lernen und mit der eigenen verbinden",
+        "material": "Aufgabenkarte 3"
+      },
+      {
+        "name": "Raumgestaltung und Variieren",
+        "minuten": null,
+        "sozialform": "gemischt",
+        "methode": "Input und Aufgabenkarte 4",
+        "lernhandlung": "Aufstellungsformen einbauen und Bewegungen in einem Kriterium variieren",
+        "material": "Aufgabenkarte 4, Informationskarten"
+      },
+      {
+        "name": "Üben, Präsentieren, Reflexion und Abschluss",
+        "minuten": null,
+        "sozialform": "gemischt",
+        "methode": "Gruppenpräsentation, moderiertes Gespräch, Feedbackrunde",
+        "lernhandlung": "Präsentation gestalten und zeigen, Bewertungskriterien anwenden, Einsatzfelder und Grenzen diskutieren",
+        "material": "Aufgabenkarte 5, Bewertungskriterien, Flipchart"
+      }
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "Durchführung mit oder ohne MoCap-System; Zusatzaufgabe beim Buchstabenlegen",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Fortbildung für Lehrkräfte, keine Schulstunde; Plan spricht teils von SuS",
+    "Einige Phasen zusammengefasst; Unterrichtsreihen A/B im Text abgeschnitten"
+  ]
+}

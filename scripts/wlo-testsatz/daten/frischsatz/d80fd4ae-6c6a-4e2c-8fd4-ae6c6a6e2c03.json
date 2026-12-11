@@ -1,0 +1,37 @@
+{
+  "wlo_id": "d80fd4ae-6c6a-4e2c-8fd4-ae6c6a6e2c03",
+  "titel": "Rohstoffe – Woraus besteht eigentlich unser Müll?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/natur-und-umwelt/unterrichtseinheit/ue/rohstoffe-woraus-besteht-eigentlich-unser-muell/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Wertvolle Rohstoffe in Elektrogeräten",
+    "ziele": [
+      "Bedeutung des Begriffs Rohstoff klären und bekannte von unbekannten Rohstoffen unterscheiden",
+      "Erkennen, dass in Smartphones wertvolle Metalle wie Gold stecken",
+      "Über den Umgang mit defekten Geräten und Akkus in der Familie nachdenken"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Wertgegenstände und Altgeräte für den Sitzkreis", "Tafel", "Arbeitsblätter", "Smartphones/Tablets oder Lexika zur Recherche"],
+    "besonderheiten": "Kinder bringen eigene oder ausrangierte Smartphones mit"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum", "methode": "Stummer Impuls im Sitzkreis", "lernhandlung": "Wertvolle Gegenstände und Geräte betrachten, von Wertvollem in der Familie erzählen", "material": "Schmuck, Münzen, Altgeräte"},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "Recherche in Dreiergruppen", "lernhandlung": "Rohstoffbegriff klären, Rohstoffe sammeln und mit Arbeitsblatt recherchieren", "material": "Tafelbild, Arbeitsblatt 01, Smartphones/Tablets/Lexika"},
+      {"name": "Sicherung und Reflexion", "minuten": 10, "sozialform": "Plenum", "methode": "Vorlesegeschichte mit Reflexionsfragen", "lernhandlung": "Ergebnisse berichten, Geschichte hören und über Gerätenutzung und Entsorgung sprechen", "material": "Arbeitsblatt 02 (Geschichte)"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Leistungsheterogene Dreiergruppen", "pruefung_leistung": false},
+  "unsicher": ["Phasen 2 und 3 im Text als Spanne (20-25, 10-15 Min); Untergrenzen übernommen", "Stundengrenze aus Rückbezug 'letzte Stunde' erschlossen"]
+}

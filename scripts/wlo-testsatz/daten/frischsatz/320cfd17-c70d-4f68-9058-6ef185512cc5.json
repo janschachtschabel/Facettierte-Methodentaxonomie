@@ -1,0 +1,46 @@
+{
+  "wlo_id": "320cfd17-c70d-4f68-9058-6ef185512cc5",
+  "titel": "1989. Auch ein Wendejahr für Chile? | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.globaleslernen.de/de/bildungsangebote/bildungsmaterialien/1989-auch-ein-wendejahr-fuer-chile",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1 Doppelstunde",
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek2",
+    "klasse": "10-13",
+    "dauer_min": 90,
+    "thema": "Das Jahr 1989 aus chilenischer Perspektive: Diktatur, Übergang zur Demokratie und Nachwirkungen",
+    "ziele": [
+      "Anhand von Quellen und Kontextinformationen beurteilen, ob 1989 einen Wendepunkt für Chile markiert",
+      "Die Standortgebundenheit historischer Erzählungen und Sprecherpositionen erkennen",
+      "Einen bekannten historischen Wendepunkt aus einer außereuropäischen Perspektive betrachten"
+    ],
+    "vorwissen": "Einbettung in eine Unterrichtseinheit zum Epochenjahr 1989 (Mauerfall, Ende des Kalten Krieges)",
+    "lerngruppe": "Grund- und Leistungskurs",
+    "ausstattung": ["Weltkarte (Peters-Projektion)", "Ereigniskarten", "Materialpakete", "Tafel"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 15, "sozialform": "Lehrervortrag",
+       "methode": "Lehrervortrag mit Ereigniskarten an der Weltkarte", "lernhandlung": "Leitfrage aufnehmen, Ereigniskarten zu Umbrüchen in Lateinamerika vorlesen und an der Weltkarte verorten",
+       "material": "M1.1 - M1.3"},
+      {"name": "Erarbeitungsphase I", "minuten": 30, "sozialform": "Gruppenarbeit",
+       "methode": "Arbeitsteilige Gruppenarbeit in Dreiergruppen", "lernhandlung": "Je ein Materialpaket zu einer Zäsur der chilenischen Geschichte allein bearbeiten und Notizen für die Vorstellung anfertigen",
+       "material": "M2.1 - M2.3"},
+      {"name": "Erarbeitungsphase II", "minuten": 30, "sozialform": "Gruppenarbeit",
+       "methode": "Austausch in der Expertengruppe", "lernhandlung": "Materialien in der Dreiergruppe vorstellen und gemeinsam die Leitfrage diskutieren",
+       "material": "M2.1 - M2.3"},
+      {"name": "Sicherung", "minuten": 15, "sozialform": "Unterrichtsgespräch",
+       "methode": "Unterrichtsgespräch mit Tafelsicherung", "lernhandlung": "Gruppendiskussionen zusammentragen, kontrollieren und an der Tafel sichern",
+       "material": "Tafel"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Minutenangaben als ca.-Werte", "Erarbeitungsphase I kombiniert Gruppen- und Einzelarbeit"]
+}

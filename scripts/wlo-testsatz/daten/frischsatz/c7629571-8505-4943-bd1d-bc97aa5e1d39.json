@@ -1,0 +1,47 @@
+{
+  "wlo_id": "c7629571-8505-4943-bd1d-bc97aa5e1d39",
+  "titel": "Unterrichtseinheit: Akustik",
+  "anbieter": "Landesbildungsserver Baden-Württemberg",
+  "lizenz": "CC_BY_SA 3.0",
+  "url": "https://lehrerfortbildung-bw.de/u_matnatech/physik/gym/bp2016/fb4/4_inhaltsbezogen/2_akustik/1_akustik/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stundenskizze (Schallentstehung, 2-3 Stunden) von 5 Stundenskizzen",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": "7",
+    "dauer_min": 90,
+    "thema": "Schallentstehung: Lautstärke, Tonhöhe, Amplitude und Frequenz",
+    "ziele": [
+      "Experimentell untersuchen, dass Schall durch Schwingungen entsteht",
+      "Lautstärke mit der Amplitude einer Schwingung in Beziehung setzen",
+      "Tonhöhe mit der Frequenz einer Schwingung in Beziehung setzen",
+      "Wahrnehmung und physikalische Beschreibung von Schall unterscheiden"
+    ],
+    "vorwissen": "ggf. Einführungseinheit Physik mit Fachmethoden",
+    "lerngruppe": null,
+    "ausstattung": ["Experimentierwagen mit Schallquellen (Stimmgabeln, Blattfedern, Monochord, Klangstäbe u. a.)", "Schreibstimmgabel", "Arbeitsblatt A1 mit gestuften Hilfen", "Tafel"],
+    "besonderheiten": "Mit Schülerpräsentationen 3 Stunden, mit Plenumsgespräch 2 Stunden; optional 10 Minuten Check-in-Wiederholung"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Klangimpuls", "lernhandlung": "Sich anhand von Instrumenten oder aufgenommenen Klängen auf das Thema Schall einstimmen",
+       "material": "Musikinstrumente oder Tonaufnahmen"},
+      {"name": "Experimentierphase", "minuten": 60, "sozialform": "Gruppenarbeit",
+       "methode": "Schülerexperiment mit gestuften Hilfen", "lernhandlung": "Mit verschiedenen Schallquellen untersuchen, wie Schall entsteht, und Durchführung, Beobachtung und Deutung einzeln im Heft festhalten",
+       "material": "Arbeitsblatt A1, Hilfekarten, Experimentiermaterial"},
+      {"name": "Ergebnissicherung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Gelenktes Unterrichtsgespräch oder Schülerpräsentationen", "lernhandlung": "Ergebnisse sammeln, Amplitude definieren und Je-desto-Zusammenhänge zu Lautstärke und Tonhöhe an der Tafel sichern",
+       "material": "Tafel, Blattfeder"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "gestufte Hilfen und Hilfekärtchen beim Experimentieren", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundenskizze umfasst 2-3 Stunden; Doppelstunde (Variante Plenumsgespräch) angenommen",
+    "Nur die Experimentierphase hat eine Minutenangabe (ca. 60 Min. Materialverfügbarkeit)"
+  ]
+}

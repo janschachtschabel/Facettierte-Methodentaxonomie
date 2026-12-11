@@ -1,0 +1,113 @@
+{
+ "wlo_id": "c672b243-a527-4c62-8c55-92ab1814f9e5",
+ "titel": "Mit Vielfalt lernen",
+ "anbieter": "RPI-Virtuell",
+ "lizenz": null,
+ "url": "https://material.rpi-virtuell.de/material/mit-vielfalt-lernen/",
+ "verlaufsplan": false,
+ "grund_kein_plan": "nur Reihenablauf: Block über 180 Min. (210 Min.) ohne Stundengrenze",
+ "stunde": "Beispielablauf Projekttag Familie",
+ "eingabe": {
+  "fach": "Religion",
+  "stufe": "primar",
+  "klasse": "ab 1",
+  "dauer_min": 210,
+  "thema": "Vielfalt von Familien",
+  "ziele": [
+   "Erkennen, dass Familien unterschiedlich sind",
+   "Gemeinsamkeiten und Unterschiede in der Kindergruppe wahrnehmen und Neues voneinander erfahren",
+   "Bedeutung von Halt und Herkunft für die eigene Entwicklung erkennen"
+  ],
+  "vorwissen": null,
+  "lerngruppe": "Klassengröße oder kleiner; Kinder sollten ggf. schreiben können",
+  "ausstattung": [
+   "Flipchart",
+   "Papier und Stifte",
+   "Spielfiguren",
+   "Digitalkamera (optional)",
+   "mindestens zwei Räume für Kleingruppen"
+  ],
+  "besonderheiten": "Projekttag 9 bis 12.30 Uhr statt Einzelstunde"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Morgenkreis und Begrüßung",
+    "minuten": 5,
+    "sozialform": "Plenum",
+    "methode": "Stuhlkreis mit Ablaufplan",
+    "lernhandlung": "Ziele und Ablauf des Tages kennenlernen",
+    "material": "Ablaufplan"
+   },
+   {
+    "name": "Wie-geht's-Runde",
+    "minuten": 5,
+    "sozialform": "Plenum",
+    "methode": "Redeball-Runde",
+    "lernhandlung": "Eigenes Befinden mitteilen",
+    "material": "Redeball"
+   },
+   {
+    "name": "Familien sind unterschiedlich",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Kreiseintreten zu Fragen",
+    "lernhandlung": "Bei zutreffenden Familienfragen in den Kreis treten, kurz auswerten",
+    "material": "Vorlage mit Fragen"
+   },
+   {
+    "name": "Familiennamen",
+    "minuten": 5,
+    "sozialform": "Plenum",
+    "methode": "Gruppenbildungsspiel",
+    "lernhandlung": "Durch Rufen ähnlich klingender Namen die eigene Kleingruppe finden",
+    "material": "Namenszettel"
+   },
+   {
+    "name": "Familienaufstellung",
+    "minuten": 45,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Aufstellung mit Figuren",
+    "lernhandlung": "Eigene Familie und Wohnsituation mit Figuren darstellen oder alternativ malen",
+    "material": "Figuren, Papier, Stifte, Kamera"
+   },
+   {
+    "name": "Oben, Unten, Rechts, Links",
+    "minuten": 5,
+    "sozialform": "Plenum",
+    "methode": null,
+    "lernhandlung": null,
+    "material": null
+   },
+   {
+    "name": "Auswertung Familienaufstellung",
+    "minuten": 20,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Auswertungsgespräch im Stuhlkreis",
+    "lernhandlung": "Erfahrungen mit der Aufstellung und Neues über andere Familien besprechen",
+    "material": null
+   },
+   {
+    "name": "Wurzeln und Flügel",
+    "minuten": 30,
+    "sozialform": "Einzelarbeit",
+    "methode": "Brainstorming und Bildgestaltung",
+    "lernhandlung": "Bild zu Geborgenheit in der Familie und erhaltenen Stärken malen oder schreiben",
+    "material": "Papier, Stifte"
+   }
+  ],
+  "summe_min": 125,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": false,
+  "differenzierung": "Alternative für Kinder, denen der Einstieg in die Gruppenarbeit schwerfällt: Bild malen statt Aufstellung",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Dokument ist überwiegend Übungssammlung; Plan ist ein Projekttag (3,5 h), keine Einzelstunde",
+  "Zeitspalte und Inhalte im Text verschoben; Zeitraum 10.10-11.10 (Pause) unklar",
+  "letztes Blatt nach 12.05 Uhr fehlt im Text",
+  "Minuten aus Uhrzeiten erschlossen"
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "wlo_id": "3e290bef-afb3-4529-b164-14412a0c875b",
+  "titel": "Kümmern um den Kummer",
+  "anbieter": "RPI-Virtuell",
+  "lizenz": null,
+  "url": "https://material.rpi-virtuell.de/material/kuemmern-um-den-kummer/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (gesamter Entwurf)",
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "sek1",
+    "klasse": "7-9",
+    "dauer_min": 90,
+    "thema": "Kummer und Kümmern: diakonische Hilfsangebote kennenlernen",
+    "ziele": [
+      "Drei diakonische Einrichtungen und ihre Angebote für Menschen in Notlagen kennenlernen",
+      "Belastungen und Kummer, die das Leben erschweren, erkennen",
+      "Helfende Strategien der Diakonie kennenlernen",
+      "Eigene Ideen entwickeln, was in konkreten Situationen gegen Kummer hilft"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Schülerinnen und Schüler bzw. Konfirmandinnen und Konfirmanden",
+    "ausstattung": ["Heft Schatten und Licht 1/2023", "Kästen bzw. Ausdruck M1", "Tafel/Flipchart oder Padlet"],
+    "besonderheiten": "auch digital durchführbar, wenn Gruppenräume verfügbar sind; auch für Konfirmandenunterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Stummer Impuls (Kummerkasten, dann Kümmerkasten)", "lernhandlung": "Assoziationen zu Kummer und Kummerkasten sammeln und notieren",
+       "material": "Kasten bzw. M1, Tafel/Padlet"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Textarbeit mit Unterrichtsgespräch", "lernhandlung": "Text zur Telefonbotschaft lesen, Kummer und Kümmern darin herausarbeiten",
+       "material": "Heft-Artikel"},
+      {"name": "Erarbeitung II und Vertiefung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "arbeitsteilige Textarbeit", "lernhandlung": "Probleme und Bewältigungsstrategien aus einem weiteren Text sammeln, eigene Strategien ergänzen",
+       "material": "M2, M3, Heft-Artikel"},
+      {"name": "Präsentation und Austausch", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation, Diskussion, Blitzlicht", "lernhandlung": "Ergebnisse vorstellen, Übertragbarkeit von Strategien diskutieren, im Blitzlicht reflektieren",
+       "material": "Kummer- und Kümmerkasten"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Keine Minuten je Baustein; Gesamtdauer ca. 2 Schulstunden bzw. 90 Min."]
+}

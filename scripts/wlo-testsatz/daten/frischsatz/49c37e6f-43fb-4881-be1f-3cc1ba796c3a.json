@@ -1,0 +1,38 @@
+{
+  "wlo_id": "49c37e6f-43fb-4881-be1f-3cc1ba796c3a",
+  "titel": "Kita-Andacht im Februar | Kamishibai",
+  "anbieter": null,
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.mein-kamishibai.de/kita-andacht-im-februar",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Darstellung des Herrn (Maria Lichtmess): Jesus begegnet Simeon und Hanna",
+    "ziele": [
+      "Erfahren, wie die Geschichte von Jesus nach Weihnachten weitergeht",
+      "Lichtsymbolik des Festes im Ritual erleben",
+      "Zuversicht gewinnen, von Gott begleitet zu sein"
+    ],
+    "vorwissen": "Weihnachtsgeschichte",
+    "lerngruppe": "Kinder von 3 bis 7 Jahren",
+    "ausstattung": ["Kamishibai-Erzähltheater mit Bildkarten", "Krippe mit Jesusfigur", "Bibel", "große Kerze und Teelichter", "Bauklötze", "Tücher, Schnur, Moos/Steine"],
+    "besonderheiten": "Andacht mit offenem Feuer; Wassereimer bereitstellen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Beginnen", "minuten": null, "sozialform": "Plenum", "methode": "Lied, Gespräch über Krippenfigur, Kerzenritual", "lernhandlung": "Weihnachtslied singen, Gedanken zum Jesuskind äußern, Kerzenlicht wahrnehmen", "material": "Krippenfigur, Kerze, Bibel"},
+      {"name": "Erzählen und gestalten", "minuten": null, "sozialform": "Plenum", "methode": "Kamishibai-Erzählung mit Bodenbild", "lernhandlung": "Bildkarten betrachten und beschreiben, Geschichte hören, gemeinsam Tempel und Weg aus Bauklötzen bauen", "material": "Kamishibai, Bildkarten, Bauklötze, Tücher"},
+      {"name": "Lichtritual und Lichtertanz", "minuten": null, "sozialform": "Plenum", "methode": "Lied mit Bewegungstanz", "lernhandlung": "Teelichter entzünden, Lichterkranz still betrachten, mit Teelicht zum Lied tanzen", "material": "Teelichter, Liedblatt"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Stille, Segenswort, Lied", "lernhandlung": "Im Kreis innehalten, Zuspruch hören, Lied singen, Teelicht mitnehmen", "material": "Teelichter"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Ältere Kinder geben die Kerze selbst weiter", "pruefung_leistung": false},
+  "unsicher": ["Kita-Andacht (Elementarbereich), Stufe aus WLO-Metadaten", "Dauer nicht angegeben"]
+}

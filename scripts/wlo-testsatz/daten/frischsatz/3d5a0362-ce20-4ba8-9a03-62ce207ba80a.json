@@ -1,0 +1,52 @@
+{
+  "wlo_id": "3d5a0362-ce20-4ba8-9a03-62ce207ba80a",
+  "titel": "Robotik Club – Mit dem Dash das Interesse für Robotik entwickeln",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/robotik-club/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Termin von 4",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Den Roboter Dash kennenlernen und blockbasiert durch ein Labyrinth steuern",
+    "ziele": [
+      "Klären, was einen Roboter ausmacht und wie Dash funktioniert",
+      "Mit Programmierbausteinen einen Weg durch ein Labyrinth programmieren",
+      "Eigene Lösungen vorstellen und frei mit dem Roboter experimentieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Offener Bibliotheksworkshop für Teilnehmende ab 9 Jahren",
+    "ausstattung": ["Dash-Roboter", "Tablets mit Blockly-App", "Bausteine und Bastelmaterial", "ggf. ActivPanel"],
+    "besonderheiten": "Außerschulisches, offenes Format; Pausen einplanen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Eröffnung und Einstieg", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Begrüßung, Vorstellungsrunde, ggf. Einstiegsspiel", "lernhandlung": "Ablauf kennenlernen, über Roboter sprechen und Dash vorgestellt bekommen",
+       "material": "Dash"},
+      {"name": "Aufgabe vorstellen", "minuten": 10, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Aufgabe „Monster im Labyrinth besiegen“ verstehen",
+       "material": "Labyrinth aus Bausteinen, Monsterfiguren"},
+      {"name": "Aufgabe in Teams lösen", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": null, "lernhandlung": "In Zwei- bis Dreierteams Dash per Programmierbausteinen zum Monster steuern",
+       "material": "Tablet und Roboter je Team, Lernkarten, Videotutorials"},
+      {"name": "Lösungen präsentieren", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Moderierte Präsentation", "lernhandlung": "Lösungen der Gruppen vorstellen",
+       "material": null},
+      {"name": "Freies Ausprobieren", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": "Freie Exploration", "lernhandlung": "Frei mit den Robotern spielen und eigene Aufgaben ausdenken",
+       "material": "Roboter, Tablets"},
+      {"name": "Abschluss", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Ergebnisvorstellung und Feedbackrunde (Daumen, Fünf-Finger)", "lernhandlung": "Ergebnisse der freien Phase zeigen und Rückmeldung geben",
+       "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Zuordnung der Minutenwerte zu den Phasen in der PDF-Tabelle verschoben, nach Reihenfolge erschlossen", "Außerschulischer Bibliotheksworkshop, keine Schulstunde", "Stufe aus Altersangabe ab 9 erschlossen"]
+}

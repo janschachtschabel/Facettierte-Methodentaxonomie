@@ -1,0 +1,47 @@
+{
+  "wlo_id": "e7edda7e-6e76-4916-8224-994f4d1fede1",
+  "titel": "Selbstwertgefühl bei jungen Menschen stärken — der Einfluss von Medien",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "COPYRIGHT_LICENSE",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/unterrichtseinheit/ue/selbstwertgefuehl-bei-jungen-menschen-staerken-der-einfluss-von-medien/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Kurzworkshop (1 Unterrichtsstunde); alternativ 6-teilige Reihe",
+  "eingabe": {
+    "fach": "fächerübergreifend",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Schönheitsideale, Medienbilder und ein positives Körpergefühl",
+    "ziele": [
+      "Verstehen, was Schönheitsideale sind und woher der Druck kommt, ihnen zu entsprechen",
+      "Erkennen, dass Bilder in Medien und Werbung oft bearbeitet sind und ein verfälschtes Bild zeigen",
+      "Strategien entwickeln, um Vergleichen und Schönheitsdruck zu widerstehen",
+      "Sich zu einer eigenen Maßnahme für ein positives Körpergefühl verpflichten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Beamer/Präsentation", "Internetzugang zum Abspielen von Videos", "ausgedruckte Arbeitsblätter"],
+    "besonderheiten": "Material einer Markeninitiative, auch ungebrandet verfügbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung Schönheitsideale", "minuten": 10, "sozialform": "Lehrervortrag",
+       "methode": "Lehrervortrag mit Präsentation", "lernhandlung": "erfahren, was Schönheitsideale sind und woher der Druck kommt",
+       "material": "Präsentation"},
+      {"name": "Medienbilder hinterfragen", "minuten": 20, "sozialform": "Unterrichtsgespräch",
+       "methode": "Klassengespräch mit Video und Rollenspiel-Arbeitsblatt", "lernhandlung": "Beispiele bearbeiteter Bilder besprechen, Vergleiche und Ideale hinterfragen",
+       "material": "Video, Arbeitsblatt 1"},
+      {"name": "Strategien entwickeln", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Lehrervortrag und Plenumsgespräch", "lernhandlung": "Strategien gegen Schönheitsdruck entwickeln, Darstellungen in sozialen Medien einordnen",
+       "material": "Arbeitsblatt 2"},
+      {"name": "Abschluss", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Reflexion mit Selbstverpflichtung", "lernhandlung": "Gelerntes reflektieren und eine eigene Maßnahme festlegen",
+       "material": "Arbeitsblatt 3"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl zwischen Kurzworkshop und 6-teiliger Workshopreihe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen im Text nicht genannt, aus Inhalt erschlossen", "Seite heißt inzwischen 'Workshops zur Entwicklung eines positiven Körpergefühls', inhaltlich passend zum WLO-Titel", "Kein konkretes Fach (fächerübergreifend)", "Zuordnung der Arbeitsblätter zu Phasen erschlossen"]
+}

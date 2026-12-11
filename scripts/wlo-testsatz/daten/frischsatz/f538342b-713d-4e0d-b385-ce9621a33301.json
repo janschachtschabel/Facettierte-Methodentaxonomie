@@ -1,0 +1,111 @@
+{
+  "wlo_id": "f538342b-713d-4e0d-b385-ce9621a33301",
+  "titel": "Stolz – ICH zu sein: Workshopmaterial zum Thema Diversität im Klassenzimmer",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/arbeitsmaterial/am/stolz-ich-zu-sein-workshopmaterial-zum-thema-diversitaet-im-klassenzimmer/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "fächerübergreifend (Diversität/Körperbild)",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 120,
+    "thema": "Körperbild und Schönheitsideale aus Sicht queerer Jugendlicher",
+    "ziele": [
+      "Gesellschaftliche Schönheitsideale und ihre Herkunft kritisch untersuchen",
+      "Folgen des Strebens nach Idealen erkennen",
+      "Strategien üben, normierenden Botschaften zu widersprechen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "LGBTQIA+-Jugendliche und Verbündete, 6-8 Personen, 11-14 bzw. 13-16 Jahre",
+    "ausstattung": [
+      "Großes Papier/Whiteboard",
+      "Stifte",
+      "Handouts"
+    ],
+    "besonderheiten": "Leitung durch 1-2 erfahrene Personen; Vertraulichkeit und Freiwilligkeit"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Einleitung",
+        "minuten": 5,
+        "sozialform": "Plenum",
+        "methode": "Vorstellungsrunde",
+        "lernhandlung": "Sich mit Namen und ggf. Pronomen vorstellen, Ideen zum Körperbild äußern",
+        "material": null
+      },
+      {
+        "name": "Gruppenvereinbarung",
+        "minuten": 5,
+        "sozialform": "Plenum",
+        "methode": "Selbstverpflichtung, Regelsammlung",
+        "lernhandlung": "Bereitschaft ausdrücken und gemeinsame Gesprächsregeln aufstellen",
+        "material": "Tafel"
+      },
+      {
+        "name": "Schönheitsideale definieren",
+        "minuten": 30,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": "Brainstorming",
+        "lernhandlung": "Merkmale der 'idealen' Frau und des 'idealen' Mannes sammeln, Geschlechterbinarität und Herkunft der Ideale reflektieren",
+        "material": "Großes Papier/Whiteboard, Stifte"
+      },
+      {
+        "name": "Preis der Schönheit",
+        "minuten": 20,
+        "sozialform": "gemischt",
+        "methode": null,
+        "lernhandlung": "Nachteile des Strebens nach Idealen für Gesundheit, Freundschaften, Finanzen auflisten",
+        "material": "Handout"
+      },
+      {
+        "name": "Pause",
+        "minuten": 10,
+        "sozialform": null,
+        "methode": null,
+        "lernhandlung": "Pause",
+        "material": null
+      },
+      {
+        "name": "Rollenspiel",
+        "minuten": 20,
+        "sozialform": null,
+        "methode": "Rollenspiel",
+        "lernhandlung": null,
+        "material": null
+      },
+      {
+        "name": "Aktivismus",
+        "minuten": 15,
+        "sozialform": null,
+        "methode": null,
+        "lernhandlung": null,
+        "material": null
+      },
+      {
+        "name": "Abschlussrunde",
+        "minuten": 15,
+        "sozialform": "Plenum",
+        "methode": null,
+        "lernhandlung": null,
+        "material": null
+      }
+    ],
+    "summe_min": 120,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": false,
+    "differenzierung": "keine Angabe",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Text nach dem Block 'Preis der Schönheit' abgeschnitten; Rollenspiel, Aktivismus, Abschlussrunde nur aus dem Zeitplan",
+    "Altersangabe widersprüchlich (13-16 in Beschreibung, 11-14 im Leitfaden)",
+    "Außerschulischer Workshop, kein konkretes Schulfach",
+    "Pause als Phase mitgezählt"
+  ]
+}

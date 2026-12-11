@@ -1,0 +1,39 @@
+{
+  "wlo_id": "1c918c28-c335-422f-9277-d10cf9bb3dda",
+  "titel": "Lernumgebungen zu Evakuierungsprozessen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/mathematik/unterrichtseinheit/ue/lernumgebungen-zu-evakuierungsprozessen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 5–6",
+  "eingabe": {
+    "fach": "Mathematik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Evakuierungsprozesse mathematisch modellieren: Einführung und Grundlagen des Zellularautomaten",
+    "ziele": [
+      "Bedeutung von Evakuierungssimulationen und mathematischen Modellen erkennen",
+      "Grundprinzip des Zellularautomaten als Modell für Personenbewegungen verstehen",
+      "Reale Evakuierungssituationen in ein vereinfachtes Modell übertragen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Endgeräte mit Internetzugang", "Online-Lernumgebung", "Excel", "Impulsvideo"],
+    "besonderheiten": "zwei Durchführungsvarianten mit unterschiedlichem Zeitaufwand"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Plenum", "methode": "Videoimpuls mit Vorwissensaustausch", "lernhandlung": "Nach einem kurzen Impuls Vorwissen zu Evakuierungen austauschen", "material": "Impulsvideo"},
+      {"name": "Arbeitsphase 1", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Online-Lernumgebung", "lernhandlung": "Einführungsteil der Lernumgebung bearbeiten", "material": "Webseite Einführung"},
+      {"name": "Sicherung 1", "minuten": null, "sozialform": "Plenum", "methode": null, "lernhandlung": "Lösungen zum Einführungsteil diskutieren", "material": null},
+      {"name": "Arbeitsphase 2", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Online-Lernumgebung", "lernhandlung": "Teil zum Zellularautomaten bearbeiten", "material": "Webseite Zellularautomat"},
+      {"name": "Sicherung 2", "minuten": null, "sozialform": "Plenum", "methode": null, "lernhandlung": "Lösungen zum Zellularautomaten diskutieren", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "zwei Varianten (eigenen Automaten in Excel bauen oder vorgegebene bewerten); Aufgaben mit Tipps; Forschungsfragen selbst oder aus Beispielen", "pruefung_leistung": false},
+  "unsicher": ["keine Minuten je Phase; Stundendauer 45 Minuten angenommen"]
+}

@@ -1,0 +1,43 @@
+{
+  "wlo_id": "246877a2-a0ce-4142-b058-63de63da9844",
+  "titel": "Unterrichtsmaterial zu Proteinen in der Zellmembran",
+  "anbieter": "BiLinked",
+  "lizenz": "CC_BY 4.0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Transportproteine in der Zellmembran (Kanal- und Carrierproteine)",
+    "ziele": [
+      "Erklären, warum größere oder geladene Teilchen nicht einfach durch die Membran diffundieren",
+      "Funktionsweise verschiedener Transportproteine in einem Stop-Motion-Video darstellen",
+      "Gemeinsamkeiten und Unterschiede von Kanal- und Carrierproteinen herausarbeiten"
+    ],
+    "vorwissen": "Aufbau der Zellmembran und Diffusion aus der vorigen Stunde",
+    "lerngruppe": null,
+    "ausstattung": ["Tablets", "Beamer/PowerPoint", "TaskCard"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Wiederholung und Videoimpuls mit Problemfrage", "lernhandlung": "Vorwissen zur Diffusion auffrischen, Video ansehen und Problem erkennen, wie größere Moleküle die Membran passieren",
+       "material": "PowerPoint, Erklärvideo"},
+      {"name": "Arbeitsphase", "minuten": 45, "sozialform": "Gruppenarbeit",
+       "methode": "Stop-Motion-Video erstellen", "lernhandlung": "Informationen auf der TaskCard lesen und zu einem zugeteilten Transportprotein ein Stop-Motion-Video produzieren",
+       "material": "Tablets, TaskCard, vorbereitete Abbildungen"},
+      {"name": "Sicherung", "minuten": 30, "sozialform": "Unterrichtsgespräch",
+       "methode": "Präsentation mit Peer-Rückmeldung", "lernhandlung": "Videos vorstellen und beurteilen, Fragen klären, Proteintypen vergleichen, Feedback geben",
+       "material": "Schülervideos, Rest des Einstiegsvideos"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Zuordnung der Inhalte zu den Phasen durch PDF-Extraktion verschoben, inhaltlich erschlossen", "Minuten aus Uhrzeiten (10:00-11:30) berechnet"]
+}

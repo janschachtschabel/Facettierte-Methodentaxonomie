@@ -1,0 +1,44 @@
+{
+  "wlo_id": "81c2936e-61a6-426c-9df8-23aa5e1b13c4",
+  "titel": "Bunte Vielfalt – Extraktion und Quantifizierung von Photopigmenten aus Mikro-/Makroalgen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/bunte-vielfalt-extraktion-und-quantifizierung-von-photopigmenten-aus-mikro-makroalgen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Block (Doppelstunde) von 4",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Photopigmente in Mikroalgen und Einstieg in eine Forschungsfrage zu ihrer Gewinnung",
+    "ziele": [
+      "Besonderheiten der Pigmentzusammensetzung verschiedener Mikroalgen aus Absorptionsspektren ableiten",
+      "Abhängigkeit der Pigmentzusammensetzung von Umweltfaktoren beschreiben und chromatische Adaption erklären",
+      "Eine Forschungsfrage zur Gewinnung von Photopigmenten entwickeln und Hypothesen aufstellen"
+    ],
+    "vorwissen": "Photosynthese, Lichtsammelkomplexe und Photopigmente höherer Pflanzen; Absorption, Wellenlänge; Polarität und Löslichkeit",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel"],
+    "besonderheiten": "Unterrichtsreihe mit Experimenten (Fest-Flüssig-Extraktion, Photometrie) in den Folgeblöcken"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Absorptionsspektren gemeinsam auswerten, dann fiktive Versuchsergebnisse allein beschreiben und Grundlagen zu Phycobiliproteinen erarbeiten",
+       "material": "Absorptionsspektren, fiktive Versuchsergebnisse"},
+      {"name": "Forschungsfrage und Hypothesen", "minuten": null, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Anwendungen der Pigmente kennenlernen, Forschungsfrage ableiten und Hypothesen formulieren und festhalten",
+       "material": "Tafel"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Experimente lassen sich auf verschiedene Bildungsniveaus zuschneiden (allgemein für die Reihe)", "pruefung_leistung": false},
+  "unsicher": [
+    "nur Blockdauer (90 Min.) angegeben, keine Phasenminuten",
+    "Stufe uneinheitlich: Text nennt einmal Sekundarstufe II, Metadaten Sekundarstufe I",
+    "Fach Biologie/Chemie fächerübergreifend"
+  ]
+}

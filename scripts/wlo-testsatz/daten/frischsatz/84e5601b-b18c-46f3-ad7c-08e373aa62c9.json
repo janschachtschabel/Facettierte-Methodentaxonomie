@@ -1,0 +1,37 @@
+{
+  "wlo_id": "84e5601b-b18c-46f3-ad7c-08e373aa62c9",
+  "titel": "Teil 2: Werbefinanzierte Plattformen",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.bpb.de/lernen/digitale-bildung/politische-bildung-in-einer-digitalen-welt/unterrichtsmaterialien/506211/teil-2-werbefinanzierte-plattformen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "ab 9/10",
+    "dauer_min": null,
+    "thema": "Geschäftsmodell, Funktionen und Nutzerinteressen bei werbefinanzierten Plattformen",
+    "ziele": [
+      "Funktionen sozialer Netzwerke und Suchmaschinen aus verschiedenen Perspektiven beschreiben",
+      "Zusammenhang zwischen Werbefinanzierung, Gestaltung und Nutzerinteressen in einer Konzeptskizze darstellen",
+      "Gesellschaftliche Folgen werbefinanzierter Plattformen und alternative Geschäftsmodelle bewerten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Beamer", "mobile Endgeräte je Gruppe (auch BYOD)", "Internetzugang", "Whiteboard/Pinnwand"],
+    "besonderheiten": "Zweiter Teil einer zweiteiligen Folge, auch einzeln einsetzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Brainstorming mit Mindmap, Zitate-Diskussion", "lernhandlung": "Funktionen von Plattformen sammeln und Zitate verschiedenen Perspektiven zuordnen", "material": "Zitate, Beamer, Whiteboard"},
+      {"name": "Arbeitsphase / Versuch", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Plattformanalyse mit Konzeptskizze", "lernhandlung": "Werbung auf Plattformen dokumentieren, Interessen verschiedener Gruppen darstellen, Konzeptskizze erstellen", "material": "Arbeitsblatt, Endgeräte"},
+      {"name": "Bewertung / Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Präsentation, Gedankenexperiment, Diskussion", "lernhandlung": "Ergebnisse vorstellen, Widersprüche zwischen Anbieter- und Nutzerinteressen herausarbeiten, Alternativen bewerten", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Keine Dauer angegeben; Umfang einer Stunde nicht gesichert", "Optionales Projekt (ideale Plattform entwerfen) nicht als Phase übernommen"]
+}

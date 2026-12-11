@@ -1,0 +1,55 @@
+{
+  "wlo_id": "e91855ba-9fad-49a8-8a10-a655fed82edb",
+  "titel": "Wärmere Welt – auch in meiner Region?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM ",
+  "url": "https://www.lehrer-online.de/unterrichtseinheit/ue/waermere-welt-auch-in-meiner-region/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Geografie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Entwicklung der Mitteltemperatur in einer deutschen Region von 1901 bis 2100",
+    "ziele": [
+      "Die Temperaturentwicklung einer Region mit Daten aus einem Onlineportal nachvollziehen",
+      "Differenzen berechnen, Daten in einer Tabellenkalkulation erfassen und grafisch darstellen",
+      "In der Gruppe einen Standpunkt finden und ihn in einem Schreiben an einen Politiker darlegen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Internetzugang", "Tabellenkalkulation (Excel)", "Arbeitsblatt", "Video/Beamer"],
+    "besonderheiten": "Fächerverbindend mit Mathematik; optionales Tutorial zur Portalnutzung"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Unterrichtsgespräch oder Video", "lernhandlung": "Sich dem Thema Klimawandel und Temperaturanstieg nähern",
+       "material": "Video"},
+      {"name": "Vorstellung der Plattform", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Das Onlineportal zu Klimafolgen kennenlernen",
+       "material": "Onlineportal"},
+      {"name": "Erarbeitung der ersten Aufgabe", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Unterrichtsgespräch oder Video-Tutorial, dann Partnerarbeit", "lernhandlung": "Mitteltemperaturen für drei Dekaden ermitteln, Veränderungen berechnen und in einer Tabelle grafisch darstellen",
+       "material": "Arbeitsblatt Teil 1, Onlineportal, Excel"},
+      {"name": "Vergleich der Ergebnisse", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Unterrichtsgespräch", "lernhandlung": "Ergebnisse der Paare vergleichen",
+       "material": null},
+      {"name": "Motivierung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Kurzer Impuls", "lernhandlung": "Über die Frage nachdenken, wie Demokratie funktioniert",
+       "material": null},
+      {"name": "Erarbeitung der zweiten Aufgabe", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Unterrichtsgespräch, dann Gruppenarbeit", "lernhandlung": "Diskutieren, einen Standpunkt ermitteln und ein Schreiben an einen Politiker verfassen",
+       "material": "Arbeitsblatt Teil 2"},
+      {"name": "Vortrag ausgewählter Gruppenarbeiten", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Schülervortrag mit Unterrichtsgespräch", "lernhandlung": "Ausgewählte Schreiben vortragen und besprechen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Dauer laut Text 'circa 2 Unterrichtsstunden'"]
+}

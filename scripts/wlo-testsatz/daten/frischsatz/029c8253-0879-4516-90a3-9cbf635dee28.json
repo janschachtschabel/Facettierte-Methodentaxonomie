@@ -1,0 +1,39 @@
+{
+  "wlo_id": "029c8253-0879-4516-90a3-9cbf635dee28",
+  "titel": "Moderne Sprache - Chancen und Grenzen von Emojis",
+  "anbieter": "WirLernenOnline",
+  "lizenz": "CC_0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Chancen und Grenzen von Emojis in der digitalen Kommunikation",
+    "ziele": [
+      "Rolle von Emojis in der digitalen Kommunikation erkennen",
+      "Unterschiedliche Emojinutzung verschiedener Generationen und Gruppen vergleichen",
+      "Chancen und Grenzen von Emojis, etwa Mehrdeutigkeit, diskutieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Smartboard/Beamer", "Präsentation", "Mentimeter", "Arbeitsblatt mit Chat-Screenshots", "Tafel"],
+    "besonderheiten": "Möglichst authentische Chatverläufe verwenden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum", "methode": "Kurzinput und Online-Umfrage (Wortwolke)", "lernhandlung": "Herkunft von Emojis kennenlernen, häufig genutzte und unverstandene Emojis nennen und begründen", "material": "Smartboard/Beamer, Mentimeter"},
+      {"name": "Hinführung", "minuten": 15, "sozialform": "Plenum", "methode": null, "lernhandlung": "Einen Emoji-Text in Sprache übersetzen und Mehrdeutigkeiten besprechen", "material": "Präsentation"},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Zuordnungsaufgabe", "lernhandlung": "Chatverläufe anhand von Merkmalen Generationen zuordnen und vergleichen", "material": "Arbeitsblatt mit Chat-Screenshots"},
+      {"name": "Zusammentragen und Diskussion", "minuten": 20, "sozialform": "Plenum", "methode": "Ergebnispräsentation und Diskussion", "lernhandlung": "Zuordnungen begründen, Merkmale sammeln, eigene Erfahrungen zu Gruppenunterschieden einbringen", "material": "Smartboard/Beamer"},
+      {"name": "Reflexion und Sicherung", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Diskussion mit Tafelsicherung", "lernhandlung": "Chancen und Grenzen von Emojis im Alltag diskutieren", "material": "Tafel"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stufe nicht im Text; aus WLO-Metadaten (Sek I/II) sek1 gewählt"]
+}

@@ -1,0 +1,49 @@
+{
+  "wlo_id": "ab193976-c1ac-4a99-9470-355bc9a04038",
+  "titel": "Teil 2: Was Datenspuren möglich machen – Chancen und Risiken",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.bpb.de/lernen/digitale-bildung/politische-bildung-in-einer-digitalen-welt/unterrichtsmaterialien/506313/teil-2-was-datenspuren-moeglich-machen-chancen-und-risiken/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "7/8",
+    "dauer_min": null,
+    "thema": "Chancen und Risiken datenbasierter Anwendungen am Beispiel von Standortdaten",
+    "ziele": [
+      "Nachvollziehen, wie aus Standortdaten Rückschlüsse auf Personen gezogen werden können",
+      "Vor- und Nachteile datenbasierter Apps aus Anbieter- und Nutzersicht abwägen",
+      "Die Bereitstellung eines Dienstes begründet bewerten und Lösungsansätze verschiedenen Akteuren zuordnen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["mobile Endgeräte für Gruppen/Paare (ggf. BYOD)", "Beamer", "Internet", "GPS-Tracker-App", "Mockup-Software"],
+    "besonderheiten": "Optionales Anschlussprojekt zu App-Store-Angaben und Privatsphäre-Einstellungen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Selbstversuch mit GPS-Tracker, Präsentation, Diskussion", "lernhandlung": "Aufgezeichnete Wege auf einer Karte Personen zuordnen, Beispiele datenbasierter Anwendungen besprechen und erste Pro- und Contra-Ideen sammeln",
+       "material": "Endgeräte, GPS-Tracker-App, Beamer"},
+      {"name": "Arbeitsphase / Versuch", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Perspektivwechsel (Anbieter vs. kritische Nutzer)", "lernhandlung": "Als App-Anbieter Argumente und App-Store-Beschreibung erstellen, dann Anwendung einer anderen Gruppe kritisch prüfen und Rollen tauschen",
+       "material": "Endgeräte, Mockup-Software"},
+      {"name": "Vorstellung der Ergebnisse", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation", "lernhandlung": "Ergebnisse vorstellen und Argumente für und gegen die Anwendungen sammeln",
+       "material": null},
+      {"name": "Bewertung / Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Diskussion", "lernhandlung": "Begründet bewerten, ob der Dienst angeboten werden sollte; Datenschutzgrundsätze kennenlernen und Lösungsansätze Akteuren zuordnen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "keine Zeit- oder Stundenangabe; als eine Einheit behandelt",
+    "Teil 2 einer Materialreihe"
+  ]
+}

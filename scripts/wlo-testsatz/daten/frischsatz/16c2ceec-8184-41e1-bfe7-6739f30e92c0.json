@@ -1,0 +1,47 @@
+{
+  "wlo_id": "16c2ceec-8184-41e1-bfe7-6739f30e92c0",
+  "titel": "Ablauf der Unterrichtseinheit",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": null,
+  "url": "https://www.bpb.de/lernen/digitale-bildung/unterricht-am-whiteboard/71258/ablauf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3",
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Fluchtbewegung aus der DDR vor dem Mauerbau 1961 in Diagrammen darstellen",
+    "ziele": [
+      "Aussagekräftige Daten zur Fluchtbewegung aus der DDR 1949-1961 auswählen",
+      "Daten mit einem Office-Programm in ein geeignetes Diagramm übertragen",
+      "Diagrammformen vergleichen und ihre Angemessenheit beurteilen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Interaktives Whiteboard", "Computer mit Office-Programm", "Internetzugang"],
+    "besonderheiten": "Teil einer dreistündigen Whiteboard-Sequenz zum Mauerbau aus drei Perspektiven"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": null,
+       "methode": "Online-Infoseite als Überblick", "lernhandlung": "Ersten Überblick über die Fluchtbewegung 1961 gewinnen",
+       "material": "Info-Seite hanisauland.de"},
+      {"name": "Erarbeitung und Sicherung", "minuten": null, "sozialform": null,
+       "methode": "Diagrammerstellung mit Präsentation am Whiteboard", "lernhandlung": "Statistikdaten auswählen, als Diagramm darstellen, passende Diagrammform überlegen und präsentieren",
+       "material": "Statistiken chronik-der-mauer.de, Office-Programm, Whiteboard"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Diskussion", "lernhandlung": "Diagrammformen vergleichen und Angemessenheit der Umsetzung diskutieren",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Fach und Stufe fehlen in WLO-Metadaten; Geschichte aus Inhalt, Sek I erschlossen (Arbeitsblätter für Sek I und II, Oberstufe nur als Alternative)",
+    "Sozialformen der ersten beiden Phasen nicht genannt",
+    "Stundendauer nicht angegeben"
+  ]
+}

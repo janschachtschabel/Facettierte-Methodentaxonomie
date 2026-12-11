@@ -1,0 +1,13 @@
+{
+  "wlo_id": "4f931966-0261-44b6-8494-3ddf73fff375",
+  "titel": "MINT-Town – spielbasierte Förderung von kritischem Denken in der Chemie",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/chemie/unterrichtseinheit/ue/mint-town-spielbasierte-foerderung-von-kritischem-denken-in-der-chemie/",
+  "verlaufsplan": false,
+  "grund_kein_plan": "nur Reihenablauf: Ablauf über 3 bis 4 Stunden (Einweisung 1 Min., drei Spielszenarien mit 45-60/30-45/25-40 Min., Sicherung 35 Min.), Stundengrenzen nicht erkennbar",
+  "stunde": null,
+  "unsicher": [
+    "Grenzfall: Minutenangaben vorhanden, aber variable Spannen ohne 45- oder 90-Minuten-Grenze; Sicherung wahlweise nach jedem Szenario"
+  ]
+}

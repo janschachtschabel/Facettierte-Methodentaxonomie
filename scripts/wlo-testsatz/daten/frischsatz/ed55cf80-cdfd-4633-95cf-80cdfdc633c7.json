@@ -1,0 +1,44 @@
+{
+  "wlo_id": "ed55cf80-cdfd-4633-95cf-80cdfdc633c7",
+  "titel": "Smarte Gesundheit: KI in der Medizintechnik",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/smarte-gesundheit-ki-in-der-medizin/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "sek1",
+    "klasse": "ab 7",
+    "dauer_min": 45,
+    "thema": "KI-gestützte Symptom-Checker-Apps im Gesundheitswesen",
+    "ziele": [
+      "Einsatzfelder von Künstlicher Intelligenz in der Medizin kennenlernen",
+      "Funktionsweise KI-gestützter Symptom-Checker nachvollziehen",
+      "Erkennen, welche Gesundheitsdaten solche Apps erfassen",
+      "Nutzen und eigenes Vertrauen in medizinische KI-Apps reflektieren"
+    ],
+    "vorwissen": "Grundkenntnisse zu Chatbots und Daten",
+    "lerngruppe": null,
+    "ausstattung": ["Digitales Whiteboard oder Beamer", "optional Tablets oder Laptops", "Symptom-Checker-Webseite"],
+    "besonderheiten": "Dauer 45 bis 60 Minuten; optionale Erweiterung von 15 Minuten"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 15, "sozialform": "Unterrichtsgespräch",
+       "methode": "Bildimpuls und Live-Demo", "lernhandlung": "Bilder zu KI-Anwendungen in der Medizin beschreiben, Vorstellungen zu Symptom-Checkern äußern und Vorführung verfolgen",
+       "material": "Bilder, Symptom-Checker"},
+      {"name": "Fallbeispiel: Eine App für alle Fälle", "minuten": 25, "sozialform": "Partnerarbeit",
+       "methode": "Fallstudie mit Quizfragen", "lernhandlung": "Fallbeispiel durcharbeiten, Vor- und Nachteile abwägen und kurze Übungen lösen",
+       "material": "Fallstudie digital oder gedruckt"},
+      {"name": "Abschluss", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Reflexionsgespräch", "lernhandlung": "Vertrauen in Symptom-Checker und Datenweitergabe diskutieren",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Fallbeispiel wahlweise einzeln oder zu zweit; optionale Erweiterung", "pruefung_leistung": false},
+  "unsicher": ["Fallbeispiel einzeln oder in Partnerarbeit möglich; Partnerarbeit gewählt", "Optionale Erweiterung (15 Min., Symptom-Checker selbst testen) nicht in die Summe aufgenommen"]
+}

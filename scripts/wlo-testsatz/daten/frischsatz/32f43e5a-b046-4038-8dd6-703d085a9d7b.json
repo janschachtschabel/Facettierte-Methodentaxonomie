@@ -1,0 +1,43 @@
+{
+  "wlo_id": "32f43e5a-b046-4038-8dd6-703d085a9d7b",
+  "titel": "Strom aus Sonnenlicht: Mit Solarenergie das Weltall erkunden",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/strom-aus-sonnenlicht-mit-solarenergie-das-weltall-erkunden/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Einheit von 2–3 Stunden, erschlossen)",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Solarzellen: Abstandsgesetz und Einfallswinkel bei Raumfahrtmissionen",
+    "ziele": [
+      "Abstandsgesetz experimentell ermitteln und seinen Einfluss auf die Leistung von Solarzellen verstehen",
+      "Einfluss des Einfallswinkels auf die Leistung einer Solarzelle untersuchen",
+      "Abstandsgesetz auf reale ESA-Missionen anwenden und Vor- und Nachteile der Solarenergie im All abwägen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Altersgruppe 14–18 Jahre",
+    "ausstattung": ["Photovoltaikzellen", "Lichtquelle", "Messgeräte für Stromkreise"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Experiment 1: Abstandsgesetz", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Schülerexperiment", "lernhandlung": "Leistung der Solarzelle in Abhängigkeit vom Abstand zur Lichtquelle messen und Gesetz ableiten", "material": "Arbeitsblatt, Solarzelle, Lichtquelle"},
+      {"name": "Experiment 2: Einfallswinkel", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Schülerexperiment", "lernhandlung": "Leistung der Solarzelle in Abhängigkeit vom Einfallswinkel untersuchen", "material": "Arbeitsblatt, Solarzelle, Lichtquelle"},
+      {"name": "Anwendung: ESA-Missionen", "minuten": 30, "sozialform": "gemischt", "methode": null, "lernhandlung": "Abstandsgesetz auf echte Raumfahrtmissionen anwenden, Vor- und Nachteile der Solarenergie im All klären", "material": "Arbeitsblatt"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Erste Phase als Spanne 30–40 Minuten angegeben, Untergrenze eingetragen",
+    "Einheit laut Text 2–3 Unterrichtsstunden ohne Stundengrenzen; als Doppelstunde gewertet",
+    "Phasennamen nicht im Text, aus den Aktivitäten gebildet",
+    "Stufe laut WLO Sek I und II; Altersangabe 14–18 Jahre",
+    "Ausstattung aus der Experimentbeschreibung erschlossen"
+  ]
+}

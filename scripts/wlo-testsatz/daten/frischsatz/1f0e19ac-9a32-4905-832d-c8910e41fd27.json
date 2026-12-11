@@ -1,0 +1,41 @@
+{
+  "wlo_id": "1f0e19ac-9a32-4905-832d-c8910e41fd27",
+  "titel": "Dem Klimawandel begegnen",
+  "anbieter": "Heinrich-Böll-Stiftung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.boell.de/sites/default/files/assets/boell.de/images/download_de/Thema7_Dem_Klimawandel_aktiv_begegnen.pdf?dimension1=division_klima",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Handlungsmöglichkeiten gegen den Klimawandel auf persönlicher, nationaler und globaler Ebene",
+    "ziele": [
+      "Handlungsnotwendigkeiten und -möglichkeiten auf persönlicher, nationaler und globaler Ebene erkennen",
+      "Umgang mit Klimafolgen und Begrenzung des Klimawandels unterscheiden",
+      "Für jede Ebene einen Aktionsplan entwickeln"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Audiobeitrag mit Abspielgerät", "Arbeitsblätter", "Papiertischdecken/Plakate", "Stifte"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Stimmen aus dem Süden", "minuten": null, "sozialform": "gemischt", "methode": "Hörauftrag mit Arbeitsblatt", "lernhandlung": "Audiobeitrag hören, Notizen zu drei Fragen machen und im Plenum besprechen", "material": "Audiobeitrag, Arbeitsblatt A7.1"},
+      {"name": "Erarbeitung: World Café", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "World Café", "lernhandlung": "In Tischrunden Ideen zu drei Handlungsebenen notieren, diskutieren und gewichten, dann Aktionspläne erstellen", "material": "Tischdecken, Arbeitsblatt A7.3"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum", "methode": "Präsentation mit Ergänzung", "lernhandlung": "Aktionspläne vorstellen, vergleichen und ergänzen", "material": "Hintergrundinformationen A7.4"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum", "methode": null, "lernhandlung": "Überlegen, was die Klasse gemeinsam unternehmen möchte", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Option: Ebenen auf Tische aufteilen statt drei Pläne je Gruppe; Diskussionszeit je nach Bedarf variierbar", "pruefung_leistung": false},
+  "unsicher": [
+    "Keine Gesamtdauer angegeben; nur Teilzeiten innerhalb des World Cafés (5 und 10 Min. je Runde), Umfang vermutlich mehr als eine Einzelstunde",
+    "Stufe aus WLO-Metadaten (sek1/sek2/berufliche Bildung), sek1 gewählt"
+  ]
+}

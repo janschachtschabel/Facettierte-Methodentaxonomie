@@ -1,0 +1,46 @@
+{
+  "wlo_id": "846c4c22-5212-4cb9-980f-eb786ced858e",
+  "titel": "Märchen-Quiz",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sprache/lesen-und-schreiben/unterrichtseinheit/ue/maerchen-quiz/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde von 4",
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Einstieg in die Märchenarbeit: Vorerfahrungen und zentrale Handlungsmomente von Märchen",
+    "ziele": [
+      "Eigene Vorerfahrungen mit Märchen austauschen und Vorwissen aktivieren",
+      "Zentrale Handlungsmomente bekannter Märchen zusammentragen und darstellen"
+    ],
+    "vorwissen": "Märchen aus dem privaten Umfeld",
+    "lerngruppe": "Kinder im Grundschulalter bis Klasse 6",
+    "ausstattung": null,
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Umfrage im Stuhlkreis", "lernhandlung": "Sich über Vorerfahrungen mit Märchen austauschen und eine Umfrage bearbeiten",
+       "material": "Arbeitsblatt 01"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt",
+       "methode": "Think-Pair-Share", "lernhandlung": "Zentrale Handlungsmomente in Märchen sammeln, austauschen und bündeln",
+       "material": null},
+      {"name": "Auswertung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Ausstellung", "lernhandlung": "Ergebnisse ausstellen und exemplarisch besprechen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Ältere Lernende können alternativ direkt mit Arbeitsblatt 1 beginnen", "pruefung_leistung": false},
+  "unsicher": [
+    "nur Blockdauer (90 Min.) angegeben",
+    "Stufe aus Text (Grundschule bis Kl. 6), WLO-Metadaten nennen Sek I/II",
+    "Kommentar beschreibt die 1. Doppelstunde etwas anders (Lieblingsmärchen bildlich darstellen)"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+ "wlo_id": "98b3f4d8-f400-4bec-b3f4-d8f4009bec68",
+ "titel": "Ein Schnuppercamp mit dem App Inventor",
+ "anbieter": "Coding for Tomorrow",
+ "lizenz": "CC_BY_SA 4.0",
+ "url": "https://coding-for-tomorrow.de/konzepte/app-inventor-schnuppercamp/",
+ "verlaufsplan": false,
+ "grund_kein_plan": "nur Reihenablauf: Block über 180 Min. (220 Min.) ohne Stundengrenze",
+ "stunde": null,
+ "eingabe": {
+  "fach": "Informatik",
+  "stufe": "sek1",
+  "klasse": "8/9",
+  "dauer_min": 220,
+  "thema": "Einstieg in die App-Programmierung mit dem MIT App Inventor",
+  "ziele": [
+   "App Inventor und seine Möglichkeiten kennenlernen",
+   "Erste Grundkenntnisse in der Bedienung des Programms erwerben",
+   "Eine eigene App systematisch planen und umsetzen"
+  ],
+  "vorwissen": "Scratch",
+  "lerngruppe": null,
+  "ausstattung": [
+   "Computer mit Internetzugang",
+   "Tablet oder Smartphone mit App Inventor Companion",
+   "Taskcards"
+  ],
+  "besonderheiten": "Als Schnuppercamp/Projekttag angelegt; Teilnehmende sollen danach als Multiplikatoren wirken"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einführung",
+    "minuten": 40,
+    "sozialform": "Lehrervortrag",
+    "methode": "Live-Demonstration mit Erklärvideo",
+    "lernhandlung": "Ziel und Webseite kennenlernen, Anmeldung ohne Google-Konto nachvollziehen, Grundfunktionen gezeigt bekommen",
+    "material": "Erklärvideo, Taskcard Lehrkraft"
+   },
+   {
+    "name": "Arbeitsphase",
+    "minuten": 165,
+    "sozialform": "Einzelarbeit",
+    "methode": "angeleitete Projektarbeit",
+    "lernhandlung": "Einstiegs-App programmieren, eigene App anhand von Leitfragen planen und dann gestalten und programmieren",
+    "material": "Taskcards Schülerversion, Handouts"
+   },
+   {
+    "name": "Abschluss",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Präsentation und Reflexion",
+    "lernhandlung": "Ergebnisse vorstellen, reflektieren und Ausblick geben",
+    "material": null
+   }
+  ],
+  "summe_min": 220,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Ablauf beschreibt einen Projekttag (ca. 220 Min.), keine 45/90-Minuten-Stunde; Gesamtdauer laut Seite 1-6 Stunden",
+  "Sozialform der Arbeitsphase nicht genannt"
+ ]
+}

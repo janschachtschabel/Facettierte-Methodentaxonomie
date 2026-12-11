@@ -1,0 +1,41 @@
+{
+  "wlo_id": "d3619ee0-5ff1-47a2-ae3a-5609677b4214",
+  "titel": "4. Rollenspiel",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "",
+  "url": "https://www.bpb.de/lernen/formate/methoden/46890/rollenspiel",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "ab 10",
+    "dauer_min": 90,
+    "thema": "Angeleitetes Rollenspiel zum Wahlverhalten verschiedener Bevölkerungsgruppen",
+    "ziele": [
+      "Aus der Sicht einer Rolle eine sachlich begründete Wahlentscheidung treffen",
+      "Faktoren ableiten, die eine Wahlentscheidung beeinflussen",
+      "Wahlentscheidungen und Begründungen gemeinsam auswerten"
+    ],
+    "vorwissen": "Wahlverhalten bestimmter Bevölkerungsgruppen",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblatt", "Rollenkarten", "ggf. Videokamera"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorbereitungsphase", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Rollenspiel (Vorbereitung mit Rollenkarten)", "lernhandlung": "Ausgangslage erfassen, Wahlentscheidung aus Rollensicht begründen, Spieler bestimmen", "material": "Arbeitsblatt, Rolleninformationen, ggf. Parteiprogramme"},
+      {"name": "Spielphase", "minuten": null, "sozialform": "Plenum", "methode": "Rollenspiel", "lernhandlung": "Rollen spielen bzw. Spiel beobachten und Entscheidungen samt Begründungen notieren", "material": "ggf. Videoaufzeichnung"},
+      {"name": "Auswertungsphase", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Auswertungsgespräch", "lernhandlung": "Erleben der Spieler und Beobachtungen austauschen, Entscheidungen diskutieren und festhalten", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Methodenbeschreibung mit konkretem Anwendungsbeispiel; Ablauf als Plan gewertet",
+    "Dauer 'zwei Stunden' als Doppelstunde (90 Min.) gedeutet",
+    "Stufe aus Jahrgangsangabe 'ab 10' erschlossen, könnte auch sek2 betreffen"
+  ]
+}

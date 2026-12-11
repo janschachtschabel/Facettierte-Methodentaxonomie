@@ -1,0 +1,51 @@
+{
+  "wlo_id": "8a17e807-7e5e-49bd-aabe-08c39f3d0dda",
+  "titel": "Modul 3: Der »sichere« Kollegiums-Chat – Kommunikation im Internet",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Kommunikation im Internet und Auswahl eines sicheren Messengers für den Schulalltag",
+    "ziele": [
+      "Server, Router und Client als Komponenten des Internets benennen",
+      "Kommunikation im Internet an einem Beispiel erläutern",
+      "Transportverschlüsselung und Ende-zu-Ende-Verschlüsselung unterscheiden",
+      "Daten und Metadaten unterscheiden und Folgen gesammelter Metadaten erläutern",
+      "Messenger anhand von Kriterien für private oder berufliche Kommunikation auswählen oder ablehnen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "(angehende) Lehrkräfte in einer Fortbildungsveranstaltung",
+    "ausstattung": ["Beamer/Folien", "Filius oder vergleichbare Netzwerksimulation", "Whiteboard"],
+    "besonderheiten": "Optionale Erweiterungen verlängern die Einheit; 90 Minuten gelten bei frontalem Vortrag"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Vortrag mit Plenumsdiskussion", "lernhandlung": "Zukunftsszenario zum Kollegiums-Chat aufnehmen und eigene Messenger-Nutzung austauschen",
+       "material": "Folien 1-8"},
+      {"name": "Vermittlung von Hintergrundwissen", "minuten": 30, "sozialform": "Lehrervortrag",
+       "methode": "Präsentation", "lernhandlung": "Aufbau des Internets und Datenfluss über Server nachvollziehen, z. B. anhand von Log-Dateien",
+       "material": "Folien 11-23, Filius"},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "gemischt",
+       "methode": "Wechsel von Vortrag, Einzel- und Kleingruppenarbeit", "lernhandlung": "Erkenntnisse auf Messenger übertragen und Eigenschaften sowie Auswahlkriterien erarbeiten",
+       "material": "Folien 24-46"},
+      {"name": "Sicherung, Abschluss", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Diskussion im Plenum", "lernhandlung": "Kriterien auf reale Messenger und erweiterte Szenarien anwenden",
+       "material": "Folien 47-56"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Fortbildungsmodul für Lehrkräfte, nicht Schulunterricht; Stufe aus WLO-Metadaten (Hochschule/Fortbildung) als erwachsenenbildung gedeutet",
+    "Tabellenspalten im PDF-Extrakt verschoben; Zuordnung von Lehr-Lern-Arrangement und Folien zu den Phasen erschlossen"
+  ]
+}

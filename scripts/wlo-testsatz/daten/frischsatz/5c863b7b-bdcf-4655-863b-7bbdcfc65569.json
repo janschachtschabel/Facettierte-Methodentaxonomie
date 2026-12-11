@@ -1,0 +1,45 @@
+{
+  "wlo_id": "5c863b7b-bdcf-4655-863b-7bbdcfc65569",
+  "titel": "Planspiel Güterverkehr",
+  "anbieter": "Heinrich-Böll-Stiftung e.V.",
+  "lizenz": "CC_BY_SA 3.0",
+  "url": "https://www.boell.de/de/2020/11/23/planspiel-gueterverkehr",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 2 (analoge Durchführung)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Planspiel zur umweltfreundlichen Gestaltung des Güterverkehrs: Vorbereitung der Verhandlungen",
+    "ziele": [
+      "Eigene politische Ziele, Argumente und Forderungen aus einer Rolle heraus formulieren",
+      "Mit Akteuren anderer Interessen verhandeln und Gemeinsamkeiten sowie Unterschiede erkennen",
+      "Über Kompromisse zwischen Einzel- und Gesamtinteressen nachdenken"
+    ],
+    "vorwissen": "Begriffe wie Mobilität, Logistik, Verkehrsträger und Verkehrsleitsystem sollen vorentlastet sein",
+    "lerngruppe": "14 bis 28 Teilnehmende, gymnasiale Oberstufe oder kaufmännische Ausbildung",
+    "ausstattung": ["Handreichungen für Schüler/innen", "Rollenprofile", "Tischschilder", "großer Raum und Gruppenräume"],
+    "besonderheiten": "Planspiel über zwei Einheiten zu 90 Minuten, auch digital durchführbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung und Einlesen", "minuten": 40, "sozialform": "gemischt",
+       "methode": "Planspiel-Einführung, Rollenlektüre", "lernhandlung": "Spielvorstellung anhören, in Gruppen finden, Szenario und Rollenprofile lesen",
+       "material": "Handreichungen I und II, Rollenprofile"},
+      {"name": "Pause", "minuten": 5, "sozialform": null,
+       "methode": null, "lernhandlung": null, "material": null},
+      {"name": "Strategiebesprechung", "minuten": 25, "sozialform": "Gruppenarbeit",
+       "methode": "Planspiel", "lernhandlung": "Ziele und Forderungen in der Gruppe aushandeln, Aufgaben verteilen, Entwurf zur Geldverteilung erstellen",
+       "material": "Rollenprofile"},
+      {"name": "Informelle Vorverhandlungen", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": "Planspiel (Verhandlung)", "lernhandlung": "Zwischen Gruppen Positionen austauschen und mit Ministerien verhandeln",
+       "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Einführung und Einlesen im Plan gemeinsam mit 40 Minuten angegeben", "Fach aus mehreren möglichen Fächern gewählt (Deutsch, Sozialkunde, Wirtschaft, Politik)"]
+}

@@ -1,0 +1,41 @@
+{
+  "wlo_id": "04b390b0-3d94-4744-8f1e-01f56e6dee80",
+  "titel": "Wissenschaftsverständnis (Scientific Literacy) am Beispiel der Corona-Pandemie",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/wissenschaftsverstaendnis-scientific-literacy-am-beispiel-der-corona-pandemie/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde von 2 (erschlossen)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Rolle der Wissenschaft in der Corona-Pandemie",
+    "ziele": [
+      "Bedeutung von Wissenschaftsverständnis für persönliche und gesellschaftliche Entscheidungen erkennen",
+      "Arbeitsweise der Wissenschaft in der Corona-Pandemie erklären",
+      "Rolle der Wissenschaft gegenüber der Politik beschreiben"
+    ],
+    "vorwissen": "kein spezielles biologisches Vorwissen nötig; ggf. Fachbegriffe wie Pandemie klären",
+    "lerngruppe": null,
+    "ausstattung": ["digitale Endgeräte", "Videos (Mini Lectures)", "Arbeitsblätter"],
+    "besonderheiten": "auch im Fernunterricht einsetzbar; Arbeitsblätter auch auf Englisch vorhanden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 30, "sozialform": "gemischt", "methode": "Recherche und Schlagzeilenimpuls", "lernhandlung": "Begriff Scientific Literacy recherchieren, Beispielthemen wählen, Schlagzeilen zur Pandemie sichten; Zielangabe", "material": "Arbeitsblatt 01"},
+      {"name": "Erarbeitung", "minuten": 35, "sozialform": "gemischt", "methode": "Videoarbeit mit anschließendem Partnervergleich", "lernhandlung": "Mit Mini Lectures 1 und 3 das Arbeitsblatt allein bearbeiten und Ergebnisse zu zweit vergleichen", "material": "Mini Lecture 1 und 3, Arbeitsblatt 02"},
+      {"name": "Sicherung", "minuten": 25, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Ergebnisse vergleichen, korrigieren und die Rolle der Wissenschaft formulieren", "material": "Arbeitsblatt 02"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundengrenze erschlossen: die ersten drei Schritte ergeben genau 90 Minuten; Einheit insgesamt 4 Stunden ohne markierte Grenzen",
+    "Phasennamen nicht im Text, aus den Schritten gebildet",
+    "Stufe laut WLO Sek I und II; Autor unterrichtet an einer Realschule"
+  ]
+}

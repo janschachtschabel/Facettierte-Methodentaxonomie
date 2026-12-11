@@ -1,0 +1,120 @@
+{
+  "wlo_id": "305e941c-bea2-4879-9e94-1cbea2a87945",
+  "titel": "VR Move - Leiblich-immersive 3D-Raumerfahrung für Bewegungsgestaltung im Bereich „Gestalten, Tanzen, Darstellen“ im Sportunterricht",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY 4.0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Fortbildungseinheit 1 von 2 (120 Minuten)",
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 120,
+    "thema": "Einführung in Virtual Reality und das Gestaltungskriterium Raum",
+    "ziele": [
+      "Raum- und Bewegungserfahrungen in virtueller Realität sammeln",
+      "Grundlagen des Gestaltungskriteriums Raum kennenlernen",
+      "VR-Brille und die App Open Brush bedienen lernen",
+      "Den Einsatz von VR im Sportunterricht reflektieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Sportlehrkräfte Sek I/II, 20–26 Teilnehmende",
+    "ausstattung": [
+      "Sporthalle/Bewegungsraum",
+      "VR-Brillen (1 je 2 Personen) mit App Open Brush",
+      "Lern- und Lehrkartensets",
+      "Digitale Tafel, Laptop mit Präsentation",
+      "Musikanlage",
+      "Kreppband, Papier, Stifte, Post-its"
+    ],
+    "besonderheiten": "Lehrkräftefortbildung; Arbeit zu zweit wegen möglicher Motion Sickness, Pausen einplanen"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Beginn",
+        "minuten": 10,
+        "sozialform": "Plenum",
+        "methode": "Einführung an der digitalen Tafel",
+        "lernhandlung": "Überblick über Reihe, Einheit und Kartensets erhalten",
+        "material": "Digitale Tafel, Präsentation, Technikkarten"
+      },
+      {
+        "name": "Warm-up",
+        "minuten": 10,
+        "sozialform": "Plenum",
+        "methode": "angeleitete Bewegungsimpulse mit Musik",
+        "lernhandlung": "Ohne Brille Raumwege und Formen in der Halle erkunden",
+        "material": "Musik, Lehrkarten"
+      },
+      {
+        "name": "Intro VR",
+        "minuten": 20,
+        "sozialform": "Partnerarbeit",
+        "methode": null,
+        "lernhandlung": "VR-Brille und Grundfunktionen von Open Brush selbstständig kennenlernen",
+        "material": "VR-Brillen, Technikkarten, Lernkarte 1"
+      },
+      {
+        "name": "Hauptteil 1",
+        "minuten": 20,
+        "sozialform": "Partnerarbeit",
+        "methode": null,
+        "lernhandlung": "In VR Bewegungsparcours für die Partnerperson zeichnen, die ihn körperlich nachläuft (eckige und runde Raumwege)",
+        "material": "VR-Brillen, Lernkarten, Musik"
+      },
+      {
+        "name": "Reflexion 1",
+        "minuten": 10,
+        "sozialform": "Partnerarbeit",
+        "methode": "Murmelgespräch",
+        "lernhandlung": "Erste VR-Erfahrungen besprechen und Stichpunkte auf Post-its notieren",
+        "material": "Lernkarten, Post-its"
+      },
+      {
+        "name": "Hauptteil 2",
+        "minuten": 20,
+        "sozialform": "Partnerarbeit",
+        "methode": null,
+        "lernhandlung": "Variationen und Kombinationen von Raumwegen und Formen erproben",
+        "material": "VR-Brillen, Lernkarten, Musik"
+      },
+      {
+        "name": "Reflexion 2",
+        "minuten": 10,
+        "sozialform": "Partnerarbeit",
+        "methode": "Murmelgespräch",
+        "lernhandlung": "Bearbeitung der Aufgaben bewerten und Anpassungen für eigenen Unterricht überlegen",
+        "material": "Lernkarten, Post-its"
+      },
+      {
+        "name": "Abschluss",
+        "minuten": 15,
+        "sozialform": "Plenum",
+        "methode": "Sitzkreis mit Clustern der Post-its",
+        "lernhandlung": "Reflexionen zusammentragen, gruppieren und Ausblick geben",
+        "material": "Whiteboard"
+      },
+      {
+        "name": "Abbau",
+        "minuten": 5,
+        "sozialform": "Partnerarbeit",
+        "methode": null,
+        "lernhandlung": "Zeichnungen sichern oder löschen, Brillen einsammeln und verpacken",
+        "material": "Materialboxen"
+      }
+    ],
+    "summe_min": 120,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "individuelle Eingewöhnungszeit an die VR-Brille, Pausen nach Bedarf",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Fortbildung für Lehrkräfte, erprobt dabei Unterrichtseinheiten 1–2 der Schulreihe"
+  ]
+}

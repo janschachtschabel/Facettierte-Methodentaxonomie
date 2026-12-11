@@ -1,0 +1,43 @@
+{
+  "wlo_id": "e806e4d5-8a52-4dfa-86e4-d58a529dfadd",
+  "titel": "MLLdigital A2: Bewegungslernen mediengestützt inszenieren im Bewegungsfeld Bewegen an Geräten",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Implizite und explizite mediengestützte Zugänge zu Dreh- und Rollbewegungen an Turngeräten (Lehrkräfte-Workshop)",
+    "ziele": [
+      "Implizites und explizites motorisches Lernen sowie norm- und normungebundenes Turnen unterscheiden",
+      "Verschiedene mediengestützte Zugänge zu Dreh- und Rollbewegungen selbst erproben",
+      "Chancen und Herausforderungen der Inszenierungsformen kritisch reflektieren"
+    ],
+    "vorwissen": "Asynchrone Basismodule zu Videografie im Sportunterricht, Bewegungsanalyse und Bewegungslernen",
+    "lerngruppe": "Sportlehrkräfte in der Fortbildung",
+    "ausstattung": ["Präsentationsfolien", "Tablets/Endgeräte", "Turngeräte (Bänke, Matten, Kästen)", "Bild-, Memory- und Stationskarten", "Feedbackbögen"],
+    "besonderheiten": "Langfortbildung im Präsenz-Workshop mit Sollbruchstelle und zwei Fortsetzungsoptionen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Vorhaben kennenlernen, Input zu implizitem/explizitem Lernen und norm(un)gebundenem Turnen aufnehmen", "material": "Präsentationsfolien"},
+      {"name": "Erwärmung", "minuten": 3, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Sich eigenständig aufwärmen", "material": null},
+      {"name": "Kognitive & motorische Aktivierung", "minuten": 5, "sozialform": "Gruppenarbeit", "methode": "Memory-Staffel", "lernhandlung": "Expertengruppen bilden, Gerätekarten in einer Staffel zuordnen", "material": "Bildkarten, Memory-Karten, Hütchen"},
+      {"name": "Gruppenpuzzle: Erprobung (Expertengruppen)", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Gruppenpuzzle mit Videoimpuls", "lernhandlung": "Geräteaufbau wählen und Ausführungen entdeckend erproben", "material": "Stationskarten, Tablets, Arbeitsaufträge, Geräte"},
+      {"name": "Gruppenpuzzle: Erweiterung", "minuten": 10, "sozialform": "Gruppenarbeit", "methode": "Gruppenpuzzle", "lernhandlung": "Ausführungen gegenseitig vorstellen und weitere erproben", "material": "Arbeitsaufträge, Geräte"},
+      {"name": "Sollbruchstelle", "minuten": 5, "sozialform": "Plenum", "methode": "Reflexionsgespräch", "lernhandlung": "Erprobung reflektieren, Ausblick auf das weitere Vorgehen", "material": "Präsentationsfolien"},
+      {"name": "Option a) Vertiefung", "minuten": 10, "sozialform": "gemischt", "methode": null, "lernhandlung": "Allein oder in Gruppen eine Kür aus Ausführungen verschiedener Expertengruppen gestalten", "material": "Arbeitsaufträge, Geräte"},
+      {"name": "Option a) Ergebnissicherung", "minuten": 5, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Küren freiwillig präsentieren", "material": null},
+      {"name": "Abschluss", "minuten": 5, "sozialform": "Plenum", "methode": null, "lernhandlung": "Hinweise zu Datenschutz und Technik, Reflexion und Evaluation", "material": "Evaluation"}
+    ],
+    "summe_min": 68,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl zwischen Fortsetzungsoptionen; Kür allein oder in der Gruppe", "pruefung_leistung": false},
+  "unsicher": ["Minutenspannen (15–20, 10–15, 5–7, 5–10 Min.): Untergrenzen eingetragen", "Zwei alternative Fortsetzungen; Option a) übernommen, Option b) (Reflexion ~10 Min., Show-Room-Prinzip mit Videofeedback ~10 Min.) ausgelassen", "Gesamtdauer im Text nicht genannt", "Tabellenspalten im PDF verschoben"]
+}

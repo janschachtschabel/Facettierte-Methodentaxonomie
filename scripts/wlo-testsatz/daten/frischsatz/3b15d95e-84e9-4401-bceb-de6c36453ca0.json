@@ -1,0 +1,48 @@
+{
+  "wlo_id": "3b15d95e-84e9-4401-bceb-de6c36453ca0",
+  "titel": "Einfache technische Zeichnungen lesen und verstehen",
+  "anbieter": "Handwerk macht Schule",
+  "lizenz": "CC_BY_NC 4.0",
+  "url": "https://www.handwerk-macht-schule.de/faecherwelt/geistes-und-gesellschaftswissenschaften/unterrichtseinheit/ue/einfache-technische-zeichnungen-lesen-und-verstehen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2 bis 4",
+  "eingabe": {
+    "fach": "Kunst/Werken",
+    "stufe": "sek1",
+    "klasse": "9/10",
+    "dauer_min": 45,
+    "thema": "Einführung in technische Zeichnungen: Ansichten eines Werkstücks und Berufe im technischen Zeichnen",
+    "ziele": [
+      "klären, was eine technische Zeichnung ist",
+      "ein Werkstück von Hand in Vorder-, Seiten- und Draufsicht bemaßt zeichnen",
+      "Berufe recherchieren, die mit technischen Zeichnungen arbeiten, und ihre Neuordnung kennen"
+    ],
+    "vorwissen": "keine Vorkenntnisse nötig; Erfahrung mit dreidimensionalen Zeichnungen hilfreich",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "Zeichenblätter, Bleistift, Geodreieck, Lineal", "Internetzugang"],
+    "besonderheiten": "Einsatz auch in der Berufsorientierung; fächerübergreifend mit Wirtschaft möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Mindmap", "lernhandlung": "Vermutungen zur Frage nach dem Wesen technischer Zeichnungen sammeln und festhalten",
+       "material": "Tafel"},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "gemischt",
+       "methode": "Zeichenauftrag und Internetrecherche", "lernhandlung": "Werkstück aus drei Ansichten zeichnen und zu Berufen recherchieren",
+       "material": "Arbeitsblatt 1, Zeichenmaterial"},
+      {"name": "Ergebnissicherung I", "minuten": null, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Ergebnisse besprechen und korrigieren",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Sprint-Aufgaben für schnelle Lernende (in späteren Phasen)", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundengrenze erschlossen: Text nennt erste Stunde als Einblick; Zuordnung Einstieg bis Ergebnissicherung I (Arbeitsblatt 1) angenommen",
+    "Umfang widersprüchlich: 2 bis 3 bzw. 3 bis 4 Einzelstunden",
+    "Dauer 45 Min. aus 'Einzelstunde' angenommen, keine Minutenangaben",
+    "Klasse 9-10 laut Einleitung, Einsatz ab Klasse 8 möglich"
+  ]
+}

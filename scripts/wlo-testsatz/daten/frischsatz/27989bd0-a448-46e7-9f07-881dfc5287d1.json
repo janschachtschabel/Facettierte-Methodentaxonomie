@@ -1,0 +1,38 @@
+{
+  "wlo_id": "27989bd0-a448-46e7-9f07-881dfc5287d1",
+  "titel": "Planspiel: Malaria mit dem Gene Drive bekämpfen?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "COPYRIGHT_LICENSE",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/arbeitsmaterial/am/planspiel-malaria-mit-dem-gene-drive-bekaempfen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Planspiel)",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Malariabekämpfung mit CRISPR-Cas und Gene Drive – Planspiel",
+    "ziele": [
+      "Lebenszyklus des Malaria-Erregers und Vererbung unter Gene Drive erläutern",
+      "Chancen und Risiken des Gene Drive gegen Malariamücken aus verschiedenen Rollen diskutieren und bewerten",
+      "Werte als Handlungsgrundlagen benennen und eigene Position vertreten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Beamer/PowerPoint", "Video", "Rollen- und Argumentationskarten", "Arbeitsblätter"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einleitung", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Präsentation und Video", "lernhandlung": "Funktionsweise der Genomchirurgie kennenlernen, Fallvideo zur Gene-Drive-Debatte ansehen", "material": "PowerPoint-Präsentation, Video"},
+      {"name": "Arbeitsphase", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Planspiel (Rollenarbeit)", "lernhandlung": "In Rollen naturwissenschaftliche und ethische Argumente erarbeiten", "material": "Rollen- und Argumentationskarten, Arbeitsblätter"},
+      {"name": "Verhandlung", "minuten": null, "sozialform": "Plenum", "methode": "Planspiel-Verhandlung", "lernhandlung": "Argumente vorstellen und den Fall aus Sicht der Rollen verhandeln", "material": null},
+      {"name": "Reflexion", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Diskussion", "lernhandlung": "Rollen ablegen und den Fall aus persönlicher Sicht diskutieren", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Hilfsblatt zu Argumentation und Ethik, Glossar", "pruefung_leistung": false},
+  "unsicher": ["Phasen aus Fließtext erschlossen; Zeitangaben nur in nicht abgerufener PowerPoint"]
+}

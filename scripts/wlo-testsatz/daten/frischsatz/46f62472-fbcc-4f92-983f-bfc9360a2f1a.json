@@ -1,0 +1,54 @@
+{
+  "wlo_id": "46f62472-fbcc-4f92-983f-bfc9360a2f1a",
+  "titel": "Generation Corona? – Anzeichen von psychischen Belastungen bei sich und anderen erkennen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/unterrichtseinheit/ue/generation-corona-anzeichen-von-psychischen-belastungen-bei-sich-und-anderen-erkennen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Fächerübergreifend (Biologie/Gesundheit, Ethik, Religion, Politik)",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Traurigkeit von psychischer Belastung und Depression unterscheiden und anderen helfen",
+    "ziele": [
+      "den Unterschied zwischen vorübergehender Traurigkeit und anhaltender psychischer Belastung erklären",
+      "Anzeichen für psychische Belastungen und Depressionen benennen",
+      "Statistiken zu Depressionen bei Jugendlichen auswerten",
+      "Möglichkeiten einer einfühlsamen Unterstützung von Freunden und Hilfsangebote kennen"
+    ],
+    "vorwissen": "keine Vorkenntnisse nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Audiowiedergabe (Podcast-Ausschnitte)", "Arbeitsblätter 1 bis 3", "Internetzugang für Recherche"],
+    "besonderheiten": "dritte von fünf Einheiten zur mentalen Gesundheit; auch Sek II und Berufliche Bildung"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Audioimpuls mit Gespräch", "lernhandlung": "Expertenaussage zu Traurigkeit hören und über eigene Erfahrungen sprechen",
+       "material": "Audio 1"},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "gemischt",
+       "methode": "Hörauftrag mit Notizen", "lernhandlung": "Kriterien für behandlungsbedürftige Belastung notieren und austauschen",
+       "material": "Audio 2, Arbeitsblatt 1"},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": null, "lernhandlung": "Zahlen und Fakten zu Depressionen bearbeiten und im Plenum diskutieren",
+       "material": "Arbeitsblatt 2"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Audioimpuls mit Diskussion", "lernhandlung": "diskutieren, wie sensible Hilfe für andere aussehen kann",
+       "material": "Audio 3"},
+      {"name": "Vertiefung/Hausaufgabe", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Recherche", "lernhandlung": "eigene Hilfe für eine Freundin oder einen Freund planen und Hilfsangebote begründet auswählen",
+       "material": "Arbeitsblatt 3"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Einheit mit 2 Unterrichtsstunden als Doppelstunde gewertet; keine Minutenangaben",
+    "Phasennamen aus dem Ablauf erschlossen",
+    "Stufe laut WLO Sek I, Sek II und Berufliche Bildung; sek1 gewählt"
+  ]
+}

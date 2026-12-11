@@ -1,0 +1,86 @@
+{
+  "wlo_id": "68340501-b107-4516-8c33-50fd719ad0a6",
+  "titel": "Die Raketengleichung: Wie schnell fliegen Raketen?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/die-raketengleichung-wie-schnell-fliegen-raketen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek2",
+    "klasse": "10–13",
+    "dauer_min": null,
+    "thema": "Raketengleichung und Impulserhaltung: Geschwindigkeit von Raketen berechnen",
+    "ziele": [
+      "Berechnungen mit dem natürlichen Logarithmus durchführen",
+      "Geschwindigkeitsänderung einer Rakete untersuchen",
+      "Eine vorgegebene Gleichung für Berechnungen nutzen",
+      "Herleitung der Raketengleichung aus der Impulserhaltung verstehen"
+    ],
+    "vorwissen": "Grundlagen des Rechnens mit Logarithmen",
+    "lerngruppe": null,
+    "ausstattung": [
+      "Schülermaterial mit Einführung und Aufgaben",
+      "Tafel",
+      "Informationsblatt zur Herleitung"
+    ],
+    "besonderheiten": "Material von ESERO; auch im Rahmen von Moon Camp Challenge oder CanSat nutzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Einstieg",
+        "minuten": 5,
+        "sozialform": "Plenum",
+        "methode": null,
+        "lernhandlung": "Einführung und Aufgaben lesen, erste Fragen klären",
+        "material": "Schülermaterial"
+      },
+      {
+        "name": "Erarbeitung Aufgabe 1",
+        "minuten": 15,
+        "sozialform": "Einzelarbeit",
+        "methode": null,
+        "lernhandlung": "Aufgabe 1 rechnerisch bearbeiten, bei Bedarf mit Hilfe der Lehrkraft",
+        "material": "Arbeitsblatt"
+      },
+      {
+        "name": "Zwischensicherung",
+        "minuten": 10,
+        "sozialform": "Plenum",
+        "methode": null,
+        "lernhandlung": "Ergebnisse an der Tafel vergleichen und Tipps für Aufgabe 2 erhalten",
+        "material": "Tafel"
+      },
+      {
+        "name": "Erarbeitung Aufgabe 2",
+        "minuten": 20,
+        "sozialform": "Gruppenarbeit",
+        "methode": null,
+        "lernhandlung": "In Zweier- oder Dreiergruppen Verständnisfragen gemeinsam lösen",
+        "material": "Arbeitsblatt"
+      },
+      {
+        "name": "Vertiefung",
+        "minuten": 10,
+        "sozialform": "Lehrervortrag",
+        "methode": "Lehrervortrag",
+        "lernhandlung": "Prinzip der Stufentanks am Beispiel der Saturn 5 nachvollziehen",
+        "material": null
+      }
+    ],
+    "summe_min": 60,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": false,
+    "differenzierung": "Lehrkraft hilft Lernenden mit Schwierigkeiten; Informationsblatt optional zur eigenständigen Erarbeitung",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Zeitbedarf laut Text 1–2 Schulstunden; Phasen summieren sich auf 60 min",
+    "Stufe laut Text Kl. 10–13, Sek I/II"
+  ]
+}

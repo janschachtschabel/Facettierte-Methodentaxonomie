@@ -1,0 +1,64 @@
+{
+  "wlo_id": "6f53d5d6-bb92-49c0-973f-a84bab5d647c",
+  "titel": "Twittern wie Luther",
+  "anbieter": "RPI-Virtuell",
+  "lizenz": null,
+  "url": "https://material.rpi-virtuell.de/material/twittern-wie-luther/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "sek1",
+    "klasse": "8-10",
+    "dauer_min": null,
+    "thema": "Luthers 95 Thesen und seine Kritik am Ablass, übertragen in Kurznachrichten",
+    "ziele": [
+      "Luthers Thesen historisch einordnen und ihr theologisches Programm in Schlagworten bestimmen",
+      "Luthers Botschaft in einer kurzen Nachricht im Twitter-Stil präzise formulieren",
+      "Luthers Position zum Ablasshandel zusammenfassen und erläutern",
+      "eigene Vorschläge zur Reform der Kirche heute entwickeln"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Bild (Fotomontage)", "Arbeitsblätter mit Thesenauswahl und Lutherbrief"],
+    "besonderheiten": "Material unter CC0 in mehreren bearbeitbaren Formaten"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Bildimpuls (Fotomontage)", "lernhandlung": "Luther erkennen, zeitlich einordnen und über seine damaligen Medien sprechen",
+       "material": "Fotomontage Luther mit Smartphone"},
+      {"name": "Überleitung", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Information zur Veröffentlichung der 95 Thesen aufnehmen",
+       "material": null},
+      {"name": "Erarbeitung 1", "minuten": null, "sozialform": null,
+       "methode": "Schreibauftrag", "lernhandlung": "aus Vorwissen einen Luther-Tweet mit Hashtags verfassen; Ergebnisse im Plenum prüfen",
+       "material": "Arbeitsblatt Luther twittert"},
+      {"name": "Erarbeitung 2", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "eigene Tweets mit ausgewählten Thesen vergleichen und das Thema Ablass erkennen",
+       "material": "Thesenauswahl"},
+      {"name": "Überleitung Ablass", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Assoziationen sammeln", "lernhandlung": "Vorwissen zum Ablass nennen",
+       "material": null},
+      {"name": "Erarbeitung 3", "minuten": null, "sozialform": null,
+       "methode": "Textarbeit", "lernhandlung": "Luthers Kritik am Ablass anhand von Thesen und Brief herausarbeiten",
+       "material": "Thesen, Brief an den Erzbischof von Mainz"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": null,
+       "methode": null, "lernhandlung": "ggf. einen weiteren Tweet als 96. These zum Ablass formulieren",
+       "material": null},
+      {"name": "Aktualisierung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Diskussion", "lernhandlung": "über heutigen Reformbedarf der Kirche diskutieren und Vorschläge machen",
+       "material": "Zitat zur ständigen Reform der Kirche"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Keine Dauer angegeben; ob der Entwurf eine Stunde umfasst, ist nicht gesichert",
+    "Sozialformen meist nicht genannt; 'EA' vermutlich Erarbeitung, nicht Einzelarbeit",
+    "Lizenz im WLO-Kopf leer, Text nennt CC0",
+    "Stufe: Klasse 8-10 als sek1 gewertet (WLO: Sek I und II)"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "wlo_id": "f6bff805-27c2-4d78-ab57-dbb849c7f974",
+  "titel": "DAS IMMUNSYSTEM DES KÖRPERS: ERREGER KENNEN (K)EINE GRENZE(N)?!",
+  "anbieter": "Pädagogisches Landesinstitut Rheinland-Pfalz",
+  "lizenz": "CC_BY 4.0",
+  "url": "https://ges.engagement-global.de/files/2_Mediathek/Mediathek_Microsites/GES/L%C3%A4nderinitiativen/Rheinland-Pfalz/2021/HR_Immunsystem_2021_bf.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde (5.1.1 Einführung in die Unterrichtsreihe) von ca. 20",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": "9/10",
+    "dauer_min": null,
+    "thema": "Einführung: Zusammenhang von Gesundheit, Wohlstand und Lebensbedingungen im Globalen Norden und Süden",
+    "ziele": [
+      "Zusammenhang zwischen Gesundheit und wirtschaftlicher Lage erkennen und Benachteiligungen benennen",
+      "Durch Rollenübernahme unterschiedliche Lebensrealitäten und Privilegien reflektieren",
+      "Einen Überblick über die Themen der Reihe mit einem Advance Organizer gewinnen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Pinnwand/Moderationskarten", "Beamer", "Rollenkarten", "Zeitungsartikel"],
+    "besonderheiten": "Alternativ zum Rollenspiel kann M1 (Nachhaltigkeitsziele und Handlungsdimensionen) eingesetzt werden; fächerverbindend mit Chemie, Erdkunde, Sozialkunde"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Klassengespräch", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Über Zusammenhang von Gesundheit und wirtschaftlicher Situation sprechen", "material": null},
+      {"name": "Perspektivwechsel", "minuten": null, "sozialform": "Plenum",
+       "methode": "Ein Schritt nach vorn", "lernhandlung": "Rolle übernehmen, auf Aussagen mit Schritten reagieren, Positionen und Privilegien auswerten", "material": "Rollenkarten und Aussagen (M2)"},
+      {"name": "Aktivierung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Aktuelle Zeitungsartikel zu Krankheiten und deren Verbreitung lesen", "material": "Zeitungsartikel (M3)"},
+      {"name": "Advance Organizer", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Advance Organizer", "lernhandlung": "Themen der Reihe gemeinsam an der Pinnwand ordnen und Fragen entwickeln", "material": "Pinnwand (M4)"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "sprachsensibler Unterricht, Wortkarten zur Vorentlastung; Themenwahl je nach Interesse", "pruefung_leistung": false},
+  "unsicher": ["Stundenablauf nur als Materialtabelle mit Kurzbeschreibungen; Phasennamen erschlossen", "Reihenfolge und Sozialformen aus der Tabelle teils verschoben", "WLO nennt Sekundarstufe II, Text Klassenstufe 9/10"]
+}

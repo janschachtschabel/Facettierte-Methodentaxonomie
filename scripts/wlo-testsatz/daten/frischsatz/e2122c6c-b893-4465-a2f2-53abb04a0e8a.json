@@ -1,0 +1,43 @@
+{
+  "wlo_id": "e2122c6c-b893-4465-a2f2-53abb04a0e8a",
+  "titel": "Gentest - ja oder nein?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA 3.0",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/gentest-ja-oder-nein/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Entscheidung über einen Gentest am Fall der Sichelzellanämie",
+    "ziele": [
+      "Kenntnisse der Vererbungslehre anwenden, um Erbgänge und Familienstammbäume zu deuten",
+      "Relevante Argumente ermitteln und eine begründete Entscheidung für oder gegen einen Gentest treffen"
+    ],
+    "vorwissen": "Grundlagen der Vererbung (Chromosomen, DNA, Gene)",
+    "lerngruppe": null,
+    "ausstattung": ["Beamer", "PowerPoint-Präsentation mit Schülerinformationsblättern", "Videos"],
+    "besonderheiten": "Für Sek I und Sek II ausgewiesen; Material aus dem EU-Projekt ENGAGE"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Fallvorstellung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Fallgeschichte mit Video", "lernhandlung": "Das Dilemma des jungen Mannes und die Sichelzellkrankheit kennenlernen", "material": "Präsentation, Video"},
+      {"name": "Problemfindung", "minuten": null, "sozialform": "gemischt", "methode": "Gruppenarbeit und Diskussion", "lernhandlung": "Offene Fragen sammeln, die für eine begründete Entscheidung zu klären sind", "material": null},
+      {"name": "Angeleitete Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": null, "lernhandlung": "Mit Anleitung der Lehrkraft beginnen, die Fragen mithilfe von Expertenaussagen zu beantworten", "material": "Schülerinformationsblätter"},
+      {"name": "Selbstständige Erarbeitung", "minuten": null, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Die verbliebenen Fragen eigenständig beantworten", "material": "Schülerinformationsblätter"},
+      {"name": "Besprechung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Ergebnisse in der Klasse besprechen", "material": null},
+      {"name": "Entscheidung", "minuten": null, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "Sich begründet für oder gegen den Gentest entscheiden", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "keine Angabe",
+    "pruefung_leistung": false
+  },
+  "unsicher": ["Phasennamen im Text nicht benannt, aus den Schrittbeschreibungen abgeleitet", "Dauer nur als 'circa 2 Schulstunden' angegeben", "Stufe Sek I und Sek II; sek1 gewählt"]
+}

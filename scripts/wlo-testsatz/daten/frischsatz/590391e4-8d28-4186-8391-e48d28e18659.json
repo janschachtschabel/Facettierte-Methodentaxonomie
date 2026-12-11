@@ -1,0 +1,43 @@
+{
+  "wlo_id": "590391e4-8d28-4186-8391-e48d28e18659",
+  "titel": "Interaktives Begleitmaterial: Zusammensetzung von Luft",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/chemie/arbeitsmaterial/am/interaktives-begleitmaterial-zusammensetzung-von-luft/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Einheit von 2 Unterrichtsstunden (Doppelstunde)",
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek1",
+    "klasse": "9",
+    "dauer_min": 90,
+    "thema": "Zusammensetzung der Luft",
+    "ziele": [
+      "Den Kolbenproberversuch beschreiben und erklären",
+      "Die Zusammensetzung der Luft aus mehreren Stoffen beschreiben",
+      "Eigenschaften der Luftbestandteile nennen und in der Gruppe präsentieren",
+      "Den Schwimmkerzenversuch erklären"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["digitale Endgeräte", "H5P-Übungen", "Beamer/Dokumentenkamera", "Arbeitsblätter"],
+    "besonderheiten": "Ggf. Unterstützung bei H5P-Formaten nötig; Kolbenproberversuch alternativ im Original zeigbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Bildimpuls mit Abstimmung", "lernhandlung": "Zum Streit, ob Luft ein Stoff oder Stoffgemisch ist, abstimmen", "material": "Bild"},
+      {"name": "Interaktiver Versuch", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Interaktives Versuchsvideo", "lernhandlung": "Kolbenproberversuch digital durchlaufen", "material": "H5P-Video, digitale Endgeräte"},
+      {"name": "Sicherung Versuch", "minuten": 10, "sozialform": "gemischt", "methode": "Lückentext mit Besprechung im Plenum", "lernhandlung": "Lückentext zum Versuch ausfüllen und verbessern", "material": "Arbeitsblatt"},
+      {"name": "Quiz Zusammensetzung", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Drag-the-words-Quiz", "lernhandlung": "Zusammensetzung der Luft im Quiz erarbeiten", "material": "H5P-Quiz"},
+      {"name": "Kreisdiagramm", "minuten": 5, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Zusammensetzung in ein Kreisdiagramm übertragen", "material": "Arbeitsblatt"},
+      {"name": "Gruppenarbeit Steckbriefe", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Steckbrief mit Kurzpräsentation", "lernhandlung": "Infotext zu einem Luftbestandteil lesen, Steckbrief erstellen und vorstellen; Klasse notiert", "material": "Infotexte, Steckbrief-Arbeitsblatt"},
+      {"name": "Transfer", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Videoimpuls", "lernhandlung": "Schwimmkerzenversuch ansehen und Erklärung abgrenzen", "material": "Video"},
+      {"name": "Gesamtzusammenfassung", "minuten": 5, "sozialform": "Einzelarbeit", "methode": "Quiz", "lernhandlung": "Abschlussquiz selbstständig lösen", "material": "H5P-Quiz"}
+    ],
+    "summe_min": 80,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Zeit der Gruppenarbeit je nach Gruppenarbeitserfahrung anpassen", "pruefung_leistung": false},
+  "unsicher": ["Gruppenarbeit 30–40 Min.: Untergrenze eingetragen", "dauer_min aus Angabe „2 Unterrichtsstunden“ als 90 Min. erschlossen", "Klasse aus Seitentitel"]
+}

@@ -1,0 +1,46 @@
+{
+  "wlo_id": "e2a055ae-256d-4157-a055-ae256db15748",
+  "titel": "Einführung & erste Unterrichtsstunde mit Scratch",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/einfuehrung-in-scratch/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": "4-8",
+    "dauer_min": 45,
+    "thema": "Einstieg in die Programmierung mit Scratch",
+    "ziele": [
+      "Grundbegriffe des Programmierens kennen",
+      "Algorithmen erkennen und nachvollziehen",
+      "Oberfläche und wichtigste Funktionen von Scratch kennen"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": null,
+    "ausstattung": ["Computer oder Tablet mit Internet je Zweierteam", "Beamer oder interaktives Whiteboard", "Stift und Papier", "Scratch-Lernkarten"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Warm-up Algorithmisches Zeichnen und Demonstration", "lernhandlung": "Ziel erfahren, Algorithmusbegriff im Zeichenspiel erleben, Oberfläche erklärt bekommen und Auftrag erhalten",
+       "material": "Stift und Papier, Einführungsvideos, Lernkarten"},
+      {"name": "Erarbeitung", "minuten": 25, "sozialform": "Partnerarbeit",
+       "methode": "Pair Programming", "lernhandlung": "Mit Lernkarten die Scratch-Oberfläche erkunden und eine erste Animation programmieren",
+       "material": "Computer, Scratch-Lernkarten"},
+      {"name": "Rückfragen", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Wichtige Funktionsbereiche wie Bewegung, Aussehen, Ereignisse und Steuerung absichern",
+       "material": null},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Weitere Projektideen mit Scratch kennenlernen",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Klasse 4-8 umfasst Primar- und Sekundarstufe; sek1 und Informatik gewählt (WLO nennt auch Sachunterricht/Primarstufe)"]
+}

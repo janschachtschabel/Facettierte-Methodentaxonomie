@@ -1,0 +1,54 @@
+{
+  "wlo_id": "fa94b437-32da-48c3-8ef9-97779765e2da",
+  "titel": "Internationale Arbeitsteilung: Gezeigt am Beispiel der Medikamentenherstellung",
+  "anbieter": "schule.at",
+  "lizenz": "CC_BY_NC_SA 4.0",
+  "url": "https://insert.schule.at/unterrichtsmaterial/arbeitswelt/internationale-arbeitsteilung-gezeigt-am-beispiel-der-medikamentenherstellung",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (2 x 50 Minuten)",
+  "eingabe": {
+    "fach": "Wirtschaftskunde",
+    "stufe": "sek1",
+    "klasse": "8",
+    "dauer_min": 100,
+    "thema": "Internationale Arbeitsteilung am Beispiel der Herstellung von Medikamenten",
+    "ziele": [
+      "Vor- und Nachteile internationaler Arbeitsteilung für Staaten, Unternehmen und Konsumierende nennen",
+      "Den Ablauf internationaler Arbeitsteilung bei der Medikamentenproduktion erklären",
+      "Begründen, warum Generika vor allem in China und Indien produziert werden",
+      "Folgen der ausgelagerten Produktion bewerten",
+      "Auswirkungen der Corona-Pandemie auf die Medikamentenproduktion darlegen und Lösungsversuche beurteilen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arzneimittelverpackungen und Beipackzettel", "Arbeitsblätter M1-M5", "Tafel"],
+    "besonderheiten": "Österreichischer Kontext (8. Schulstufe, Mittelschule/AHS-Unterstufe); Unterrichtsstunden zu 50 Minuten"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Suche nach Gemeinsamkeiten", "lernhandlung": "In Gruppen Hersteller und Herstellungsort auf Beipackzetteln bestimmen, Gemeinsamkeiten finden und im Plenum sammeln",
+       "material": "Arzneimittelverpackungen, Beipackzettel"},
+      {"name": "Vorbereitung Gruppenpuzzle", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": "Gruppenpuzzle", "lernhandlung": "Leitfrage und Arbeitsaufträge aufnehmen, Ablauf des Gruppenpuzzles verstehen",
+       "material": "Tafel"},
+      {"name": "Erarbeitung: Phase 1 Stammgruppe", "minuten": 25, "sozialform": "Einzelarbeit",
+       "methode": "Gruppenpuzzle", "lernhandlung": "Sich in ein Teilgebiet einlesen und mindestens zwei Aufträge des Arbeitsblatts bearbeiten",
+       "material": "M1-M5"},
+      {"name": "Erarbeitung: Phase 2 Expertengruppen", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": "Gruppenpuzzle", "lernhandlung": "Ergebnisse mit Gleichthemigen vergleichen, Fragen klären und Weitergabe vorbereiten",
+       "material": "M1-M5"},
+      {"name": "Erarbeitung: Phase 3 Stammgruppe", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": "Gruppenpuzzle", "lernhandlung": "Als Expertin oder Experte die Stammgruppe über das eigene Teilgebiet informieren",
+       "material": null},
+      {"name": "Sicherung", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": "Graf-iz oder Mindmap", "lernhandlung": "Gemeinsames Endprodukt erstellen, das beide Leitaufgaben beantwortet, und in der Klasse ausstellen",
+       "material": "Plakat"}
+    ],
+    "summe_min": 100,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Wahl von mindestens zwei aus drei Aufträgen je Arbeitsblatt", "pruefung_leistung": false},
+  "unsicher": ["Quiz als Sicherung ist als Folgeeinheit ausgewiesen und nicht aufgenommen"]
+}

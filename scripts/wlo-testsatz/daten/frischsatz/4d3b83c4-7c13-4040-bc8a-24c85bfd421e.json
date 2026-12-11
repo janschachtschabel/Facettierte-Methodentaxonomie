@@ -1,0 +1,62 @@
+{
+  "wlo_id": "4d3b83c4-7c13-4040-bc8a-24c85bfd421e",
+  "titel": "Olympische Spiele im Schulsport - KNSU",
+  "anbieter": "KNSU - Universität Koblenz Landau",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.knsu.de/spielsportarten/kleine-spiele/olympische-spiele-im-schulsport",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Olympische Sommer- und Winterdisziplinen im Stationsbetrieb",
+    "ziele": [
+      "Olympische Werte und ihre Aktualität kennenlernen",
+      "Sich mit einem Spiel selbstständig aufwärmen",
+      "Stationen selbstständig aufbauen und zugehörige olympische Disziplinen erschließen",
+      "Ein Stationstraining zielgerichtet mit Partner absolvieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Sporthalle mit Großgeräten (Weichböden, Bänke, Matten)", "Whiteboard/Präsentation", "Stoppuhren"],
+    "besonderheiten": "Einsatz auch in Themen- oder Projektwoche denkbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung/Besprechung", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": "Kurzes Lehrer-Schüler-Gespräch", "lernhandlung": "Kurzen Abriss zur Geschichte und zu Werten der Olympischen Spiele verfolgen und Stundenaufbau kennenlernen",
+       "material": "Whiteboard, Präsentation"},
+      {"name": "Aufwärmphase", "minuten": 10, "sozialform": "Gruppenarbeit",
+       "methode": "Spiel (Völkerball)", "lernhandlung": "Sich in einem Mannschaftsspiel aufwärmen",
+       "material": "Pylonen, Softbälle"},
+      {"name": "Aufbauphase", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": null, "lernhandlung": "Stationen nach Aufbaukarten in Gruppen aufbauen; Medaillenspiegel als Laufzettel erhalten",
+       "material": "Aufbau- und Stationskarten, Medaillenspiegel, Großgeräte"},
+      {"name": "Hauptphase I: Demonstration", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": null, "lernhandlung": "An der eigenen Station herausfinden, welche olympische Disziplin dargestellt wird",
+       "material": "aufgebaute Stationen"},
+      {"name": "Hauptphase II: Durchführung", "minuten": null, "sozialform": "Stationen",
+       "methode": "Stationstraining", "lernhandlung": "Stationen in Partnerarbeit selbstständig durchlaufen und wechseln",
+       "material": "aufgebaute Stationen"},
+      {"name": "Abschlussspiel", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": null, "lernhandlung": "Curling und Blindenhockey mit verbundenen Augen spielen",
+       "material": "Augenbinden, Ball, Tore"},
+      {"name": "Abschlussrunde", "minuten": null, "sozialform": "Plenum",
+       "methode": "Siegerehrung", "lernhandlung": "Medaillenspiegel auswerten",
+       "material": "Medaillenspiegel"},
+      {"name": "Abbau", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": null, "lernhandlung": "Stationen in den Aufbaugruppen abbauen",
+       "material": null}
+    ],
+    "summe_min": 15,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Minuten nur für die ersten beiden Phasen angegeben; Stundendauer nicht genannt",
+    "Stufe nicht im Text; WLO nennt Primar- bis Sekundarstufe II"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "wlo_id": "53704a33-0b3c-46fd-920a-ade27ac5b7a0",
+  "titel": "Modul 8: Digitale Selbstverteidigung (Skript, Präsentation)",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Block (Authentifizierung) von 2",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "hochschule",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Digitale Selbstverteidigung: sichere Authentifizierung (PIN, Passwort, Passwortmanager, Biometrie, 2FA) und Schutz der eigenen Systeme",
+    "ziele": [
+      "Angriffe auf PINs und Passwörter nachvollziehen",
+      "Einen Passwortmanager erproben",
+      "Biometrie und Zwei-Faktor-Authentifizierung einordnen",
+      "Die eigene Sicherheit überprüfen und sich Verbesserungen vornehmen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Folien/Beamer", "Rechner mit Passwortmanager", "Internetzugang"],
+    "besonderheiten": "Gesamtmodul ca. 180 Minuten, mit optionalen Erweiterungen bis 360 Minuten; alternativ als Stationenlernen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Vortrag mit Szenario", "lernhandlung": "Kompetenzen und Szenario als Motivation aufnehmen", "material": "Folien"},
+      {"name": "Hintergrundwissen Authentifizierung (PIN, Passwort)", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Vortrag", "lernhandlung": "Funktionsweise und Angriffe auf PIN und Passwort kennenlernen", "material": "Folien, optional Video"},
+      {"name": "Erprobung eines Passwortmanagers", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Simulation", "lernhandlung": "Passwortmanager einrichten und ausprobieren", "material": "Passwortmanager"},
+      {"name": "Hintergrundwissen Authentifizierung (Passwort, Biometrie, 2FA)", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Vortrag", "lernhandlung": "Weitere Authentifizierungsverfahren kennenlernen", "material": "Folien"},
+      {"name": "Überprüfung der eigenen Sicherheit", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Eigene Zugänge auf Sicherheit prüfen", "material": "Anwendungen"},
+      {"name": "Hintergrundwissen Verknüpfung von Accounts, Sicherheitslücken, Systemschutz", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Vortrag", "lernhandlung": "Risiken verknüpfter Konten und Schutz der Systeme kennenlernen", "material": "Folien"},
+      {"name": "Exkurs Schutz der eigenen Gesundheit (optional)", "minuten": 15, "sozialform": "Lehrervortrag",
+       "methode": "Vortrag", "lernhandlung": "Gesundheitsaspekte der Mediennutzung aufnehmen", "material": "Folien"},
+      {"name": "Reflexion", "minuten": null, "sozialform": "gemischt",
+       "methode": "Feedbackrunde oder Think-Pair-Share", "lernhandlung": "Eigene Vorsätze zur Sicherheit formulieren", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "optionale Erweiterungen und Exkurse; alternativ Stationenlernen", "pruefung_leistung": false},
+  "unsicher": ["Zeiten nur als Spannen angegeben (z. B. 30-45 Minuten), daher keine Minutenwerte übernommen", "Blockgrenze an der ersten Reflexion erschlossen; Block entspricht keiner festen Schulstunde", "Hochschul-/Fortbildungsmodul, Zielgruppe nicht genau benannt"]
+}

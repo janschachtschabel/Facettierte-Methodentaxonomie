@@ -1,0 +1,46 @@
+{
+  "wlo_id": "52c123da-65af-4339-8123-da65afc339b1",
+  "titel": "Interaktives Begleitmaterial: 3D-Moleküle verstehen und ihre räumliche Struktur entschlüsseln",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/chemie/arbeitsmaterial/am/interaktives-begleitmaterial-3d-molekuele-verstehen-und-ihre-raeumliche-struktur-entschluesseln/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2 bis 3 (erschlossen)",
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek1",
+    "klasse": "9",
+    "dauer_min": 45,
+    "thema": "Räumliche Struktur von Molekülen: Einstieg über Contergan, Wiederholung chemischer Bindungen und Oktettregel",
+    "ziele": [
+      "Arten chemischer Bindungen aufzählen",
+      "Die Entstehung von Molekülen begründen",
+      "Die Oktettregel erklären"
+    ],
+    "vorwissen": "Atombindungen und ihre Entstehung, Valenzstrichschreibweise",
+    "lerngruppe": null,
+    "ausstattung": ["Digitale Endgeräte, z. B. Smartphone", "Präsentation", "H5P-Übungen", "Arbeitsblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Contergan-Skandal", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Website und Präsentation als Impuls", "lernhandlung": "Den Contergan-Fall besprechen und erkennen, dass die räumliche Struktur eines Moleküls seine Eigenschaften bestimmt",
+       "material": "Website, Präsentation"},
+      {"name": "Wiederholung chemische Bindungen", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": "H5P-Lückentext", "lernhandlung": "Interaktiven Lückentext zu Bindungsarten bearbeiten",
+       "material": "H5P-Lückentext"},
+      {"name": "Sicherung Bindungen", "minuten": 15, "sozialform": "Partnerarbeit",
+       "methode": "Paararbeit mit anschließendem Unterrichtsgespräch", "lernhandlung": "Ergebnisse des Lückentexts auf dem Arbeitsblatt festhalten und kurz besprechen",
+       "material": "Arbeitsblatt"},
+      {"name": "Erarbeitung Grundlagen Moleküle", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": "H5P-Infografik", "lernhandlung": "Grundlagen zu Molekülen, Elektronenpaarbindung und Oktettregel aus einer Infografik erarbeiten",
+       "material": "H5P-Infografik"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Bei geübten Lernenden kann der Film entfallen; beim VSEPR-Teil können zusätzliche Moleküle je nach Leistungsbereitschaft vorgegeben werden", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze erschlossen: die ersten vier Phasen ergeben genau 45 Minuten; Gesamtablauf 115 Minuten für 2 bis 3 Stunden ohne angegebene Grenzen", "Die zugehörige Fragenphase zur Infografik folgt erst nach der erschlossenen Grenze"]
+}

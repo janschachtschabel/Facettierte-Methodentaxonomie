@@ -1,0 +1,46 @@
+{
+  "wlo_id": "bc09a954-7722-4942-bca3-26377f300d7f",
+  "titel": "Sinnfluencer:innen - digital und nachhaltig?",
+  "anbieter": "moreBNE",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://blog.dilab.uni-passau.de/unterrichtsbausteine/sinnfluencerinnen-digital-und-nachhaltig/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Baustein von 2 Unterrichtsstunden)",
+  "eingabe": {
+    "fach": "Katholische Religionslehre",
+    "stufe": "sek1",
+    "klasse": "4-13",
+    "dauer_min": 90,
+    "thema": "Sinnfluencer:innen in sozialen Netzwerken und nachhaltige Lebensstile",
+    "ziele": [
+      "Eine Person kennenlernen, die sich in sozialen Netzwerken für Nachhaltigkeit einsetzt, und ihr Engagement erläutern",
+      "Dargestellte Inhalte auf Glaubwürdigkeit hinterfragen",
+      "Handlungsoptionen für einen nachhaltigen Alltag auch aus Schöpfungsverantwortung diskutieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Porträttexte (analog oder digital)", "Tablets oder Smartphones für Recherche", "Plakate oder Präsentationsfolien"],
+    "besonderheiten": "Formales Muster, auf verschiedene Personen anwendbar; außerhalb des Religionsunterrichts Bibelbezug weglassbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": null,
+       "methode": null, "lernhandlung": "Anknüpfen an Vorstunde, eigene Klimabilanz berechnen oder Videoeinblick",
+       "material": "CO2-Rechner oder Video (optional)"},
+      {"name": "Phase 1", "minuten": null, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Porträt lesen, Anliegen erfassen und eigene Gedanken äußern",
+       "material": "Porträttext, M2"},
+      {"name": "Phase 2", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Gruppenarbeit mit Präsentation", "lernhandlung": "Standpunkte und Thema kritisch hinterfragen, Ergebnisse festhalten und präsentieren",
+       "material": "Impulse M2, Plakate oder Folien"},
+      {"name": "Phase 3", "minuten": null, "sozialform": "gemischt",
+       "methode": "Partner- oder Gruppenarbeit mit Reflexionsgespräch", "lernhandlung": "Bezug zu Schöpfungstexten herstellen und Handlungsoptionen für den Alltag sammeln",
+       "material": "Bibeltext oder Enzyklika-Auszug"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Binnendifferenzierung nach Sozialform; Impulse in Umfang und Niveau anpassbar", "pruefung_leistung": false},
+  "unsicher": ["Keine Stundengrenze im Ablauf, Baustein als Doppelstunde erfasst", "Einstieg nur als offene Auswahl beschrieben", "Klassenstufen 4 bis 13; Stufe Sek I gewählt"]
+}

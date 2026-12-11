@@ -1,0 +1,46 @@
+{
+  "wlo_id": "628e76fd-b712-4662-b4c3-ade2e133f977",
+  "titel": "Tabellarische Übersicht über den Unterrichtsverlauf",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": null,
+  "url": "https://www.bpb.de/lernen/digitale-bildung/unterricht-am-whiteboard/71260/verlaufsplan",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3",
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": null,
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Fluchtbewegung aus der DDR vor dem Mauerbau: Ursachen und Darstellung in Diagrammen",
+    "ziele": [
+      "Ursachen der Fluchtbewegung aus der DDR benennen",
+      "Statistiken zur Fluchtbewegung in Diagramme umsetzen",
+      "Verschiedene Diagrammformen vergleichen und ihre Angemessenheit beurteilen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Interaktives Whiteboard", "Computer mit Office-Programm", "Video", "Online-Statistiken"],
+    "besonderheiten": "Teil des Projekts Mauerbau: Drei Perspektiven mit Einsatz des interaktiven Whiteboards"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Videoimpuls", "lernhandlung": "Ursachen der Fluchtbewegung anhand eines Videos besprechen",
+       "material": "Video zur Fluchtbewegung"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Diagrammerstellung am Computer", "lernhandlung": "Statistiken in Diagramme umsetzen",
+       "material": "Zwei Online-Statistiken, Computer mit Office-Programm"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation", "lernhandlung": "Eigene Diagramme vorstellen",
+       "material": "Selbst erstellte Diagramme, interaktives Whiteboard"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Vergleich und Diskussion", "lernhandlung": "Diagrammformen vergleichen und Angemessenheit der Umsetzung diskutieren",
+       "material": "Selbst erstellte Diagramme, interaktives Whiteboard"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Ziele nicht ausdrücklich genannt, aus Phaseninhalten erschlossen", "Fach und Stufe weder im Text noch in WLO-Metadaten; Fach aus Thema erschlossen", "Stundendauer nicht angegeben"]
+}

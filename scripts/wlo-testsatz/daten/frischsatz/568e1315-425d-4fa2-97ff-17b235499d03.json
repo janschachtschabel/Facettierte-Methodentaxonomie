@@ -1,0 +1,52 @@
+{
+  "wlo_id": "568e1315-425d-4fa2-97ff-17b235499d03",
+  "titel": "Unterrichtseinheit Fernsehsendung - FINNreporter",
+  "anbieter": "fragFINN e.V.",
+  "lizenz": "CC_BY 4.0",
+  "url": "https://reporter.fragfinn.de/unterrichtseinheit-Fernsehsendung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Block von 3 („Wir gucken Fernsehen“)",
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "primar",
+    "klasse": "4-6",
+    "dauer_min": 90,
+    "thema": "Fernsehnachrichten kennenlernen und ihren Aufbau untersuchen",
+    "ziele": [
+      "Aufbau einer klassischen Fernsehnachrichtensendung kennenlernen",
+      "Bestandteile einer Nachrichtensendung benennen",
+      "Eigene Nachrichtenerfahrungen austauschen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Kleingruppen bis 5 Kinder oder ganze Klasse",
+    "ausstattung": ["Beamer", "Tafel oder Flipchart", "Arbeitsblätter 01 und 02", "Nachrichtenvideo der FINNreporter"],
+    "besonderheiten": "Auch für außerschulische Gruppen geeignet"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Blitzlicht", "minuten": 10, "sozialform": "Gruppenarbeit",
+       "methode": "Blitzlicht", "lernhandlung": "Kurz von einem Erlebnis der letzten Woche erzählen",
+       "material": null},
+      {"name": "Gruppengespräch zu Nachrichten", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Gruppengespräch", "lernhandlung": "Zuletzt gesehene Nachrichten erinnern und sammeln",
+       "material": "Tafel oder Flipchart"},
+      {"name": "Nachrichtensendung ansehen", "minuten": 20, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Kindernachrichtensendung ansehen und Arbeitsblatt ausfüllen",
+       "material": "Beamer, Arbeitsblatt 01"},
+      {"name": "Besprechung", "minuten": 10, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Ergebnisse besprechen",
+       "material": null},
+      {"name": "Video erneut ansehen", "minuten": 20, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Video mit Blick auf den Aufbau erneut ansehen und Arbeitsblatt ausfüllen",
+       "material": "Beamer, Arbeitsblatt 02"},
+      {"name": "Gruppengespräch zum Aufbau", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Gruppengespräch", "lernhandlung": "Bestandteile der Sendung benennen und ordnen",
+       "material": "Tafel oder Flipchart"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Blitzlicht in Kleingruppen von 5–10 Kindern; Sozialform als Gruppenarbeit eingetragen", "Fach laut Metadaten Deutsch, Ethik, Sachunterricht"]
+}

@@ -1,0 +1,11 @@
+{
+  "wlo_id": "09df8409-fb5e-4d8f-a770-97eeeb02254b",
+  "titel": "Educating Rita",
+  "anbieter": "ZUM-Unterrichten",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://unterrichten.zum.de/wiki/Educating%20Rita",
+  "verlaufsplan": false,
+  "grund_kein_plan": "nur Reihenablauf: Stundenübersicht für eine 15-stündige Lektürereihe; je Stunde nur Inhalt, Medien und Lernziel ohne Phasengliederung",
+  "stunde": null,
+  "unsicher": ["Grenzfall: Stunden abgrenzbar, aber keine Stunde mit mindestens zwei benannten Phasen"]
+}

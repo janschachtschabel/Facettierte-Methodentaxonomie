@@ -1,0 +1,97 @@
+{
+ "wlo_id": "d94179d0-c011-4ddd-8179-d0c011cddd22",
+ "titel": "PowerPoint-Präsentation",
+ "anbieter": "ComeIn",
+ "lizenz": null,
+ "url": null,
+ "verlaufsplan": false,
+ "grund_kein_plan": "nur Reihenablauf: Block über 180 Min. (210 Min.) ohne Stundengrenze",
+ "stunde": null,
+ "eingabe": {
+  "fach": "Sport",
+  "stufe": "erwachsenenbildung",
+  "klasse": null,
+  "dauer_min": 210,
+  "thema": "Videoanalyse und Videofeedback beim Bewegungslernen am Beispiel Weitsprung (Lehrkräftefortbildung)",
+  "ziele": [
+   "Verschiedene Formen der Videoanalyse und des Videofeedbacks kennenlernen",
+   "Videoanalysewerkzeuge praktisch erproben und Chancen sowie Grenzen reflektieren",
+   "Eigene Unterrichtsentwürfe mit Videoeinsatz im Sportunterricht entwickeln"
+  ],
+  "vorwissen": "Asynchrone Theoriemodule zu Videografie, Bewegungsanalyse und Bewegungslernen (empfohlen)",
+  "lerngruppe": "Sportlehrkräfte aller Schulformen, bis 30 Teilnehmende",
+  "ausstattung": [
+   "Laptop",
+   "Beamer",
+   "Tablets mit Kamera (1 je 2-3 TN)",
+   "Stativ (optional)",
+   "Video-Delay-App",
+   "SchulsportApp Baden-Württemberg"
+  ],
+  "besonderheiten": "Präsenzfortbildung; Einverständniserklärung für Videoaufnahmen nötig; keine aktive sportliche Teilnahme zwingend"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Begrüßung & Kennenlernen",
+    "minuten": 5,
+    "sozialform": "Plenum",
+    "methode": "Präsentation",
+    "lernhandlung": "Überblick über Studienlage zu digitalen Medien im Bewegungslernen erhalten",
+    "material": "PowerPoint-Präsentation"
+   },
+   {
+    "name": "Grundlagen der Videoanalyse/des Videofeedbacks",
+    "minuten": 15,
+    "sozialform": "gemischt",
+    "methode": "Zweierteams und Plenumsgespräch",
+    "lernhandlung": "Chancen und Grenzen gewichten, eigene Erfahrungen austauschen und sammeln",
+    "material": null
+   },
+   {
+    "name": "Arten der Videoanalyse/des Videofeedbacks",
+    "minuten": 15,
+    "sozialform": "gemischt",
+    "methode": "Vortrag, Zweierteams und Plenumsgespräch",
+    "lernhandlung": "Datenschutzvorgaben und Analysearten kennenlernen, Eignung für Unterrichtsszenarien diskutieren",
+    "material": "PowerPoint-Präsentation"
+   },
+   {
+    "name": "Praxisbeispiel",
+    "minuten": 60,
+    "sozialform": "gemischt",
+    "methode": "Stationenbetrieb mit Video Delay; Videoanalyse in Kleingruppen",
+    "lernhandlung": "Weitsprung ausführen, eigene Bewegung per Video beobachten, mit Beobachtungsbogen analysieren und Rückmeldungen ableiten, anschließend reflektieren",
+    "material": "Tablets, Beobachtungsbögen, Lerntheke"
+   },
+   {
+    "name": "Didaktik & Konzeption eigener Unterrichtsideen",
+    "minuten": 100,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Plenumsdiskussion, dann Gruppenarbeit",
+    "lernhandlung": "Differenzierungsmöglichkeiten diskutieren und eigene Unterrichtsentwürfe mit Videoeinsatz entwickeln",
+    "material": "Tablets"
+   },
+   {
+    "name": "Abschluss & Ausblick",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Präsentation und Reflexionsgespräch",
+    "lernhandlung": "Entwürfe vorstellen, Feedback geben, Einsatzgrenzen reflektieren",
+    "material": "digitales Feedbacktool (Oncoo)"
+   }
+  ],
+  "summe_min": 205,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "Binnendifferenzierung durch Videoanalyse wird in der Konzeptionsphase thematisiert",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Lehrkräftefortbildung (3,5 h) statt Schulstunde",
+  "Phasenminuten summieren sich auf 205 statt 210",
+  "WLO-Objekt ist die Präsentation; Text ist das Nutzungskonzept derselben Langfortbildung (inhaltsgleich mit cce1b8a2-ba72-4c37-a1b8-a2ba72bc3751)"
+ ]
+}

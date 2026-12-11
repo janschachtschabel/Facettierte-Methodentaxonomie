@@ -1,0 +1,39 @@
+{
+  "wlo_id": "13fb2f60-9a92-42d5-bb2f-609a92e2d510",
+  "titel": "Kontextualisierung von Chemieunterricht",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 70,
+    "thema": "Kontextualisierung des Chemieunterrichts (Lehrkräftefortbildung)",
+    "ziele": [
+      "Mehrwert kontextorientierten Chemieunterrichts für Wissenszuwachs und Interesse erkennen",
+      "Merkmale für die Auswahl geeigneter, interessanter Kontexte herausarbeiten",
+      "Forschungsbefunde zur Kontextualisierung einordnen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Chemielehrkräfte in der Fortbildung",
+    "ausstattung": ["Präsentation", "digitale Endgeräte"],
+    "besonderheiten": "Fortbildungsbaustein, präsent oder online, mit weiteren Bausteinen kombinierbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung & Vorstellung", "minuten": 15, "sozialform": "Plenum", "methode": null, "lernhandlung": "Teilnehmende stellen sich vor", "material": "Präsentation"},
+      {"name": "Erfahrungsaustausch", "minuten": 15, "sozialform": "gemischt", "methode": "Kleingruppendiskussion mit Rückführung ins Plenum", "lernhandlung": "Eigenes Kontextverständnis austauschen, Beispiele den Inhaltsfeldern zuordnen", "material": "Präsentation"},
+      {"name": "Theoretischer Input Kontexte", "minuten": 15, "sozialform": "Plenum", "methode": "Vortrag", "lernhandlung": "Definition, Merkmale und interessante Kontexte entlang von Herausforderungen des Chemieunterrichts aufnehmen", "material": "Präsentation"},
+      {"name": "Theoretischer Input Forschungsstand", "minuten": 15, "sozialform": "Plenum", "methode": "Vortrag", "lernhandlung": "Unterrichtsrelevante Forschungsergebnisse zur Kontextualisierung kennenlernen", "material": "Präsentation"},
+      {"name": "Abschluss/Gelenkstelle zum nächsten Baustein", "minuten": 10, "sozialform": "Plenum", "methode": null, "lernhandlung": "Abschluss und Überleitung zu weiteren Bausteinen", "material": null}
+    ],
+    "summe_min": 70,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Fortbildung, Dauer aus Phasensumme erschlossen", "Detailtabelle im PDF verschoben; Zuordnung nach Tabelle 1"]
+}

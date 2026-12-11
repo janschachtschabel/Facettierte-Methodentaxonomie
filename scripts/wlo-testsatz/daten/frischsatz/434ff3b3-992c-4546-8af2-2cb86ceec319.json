@@ -1,0 +1,33 @@
+{
+  "wlo_id": "434ff3b3-992c-4546-8af2-2cb86ceec319",
+  "titel": "Ballsportaufgabe",
+  "anbieter": "Bianca Klein",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Koordinationsförderung im Feuerwehr-Rollenspiel mit Tischtennisbällen",
+    "ziele": ["Koordination durch Pusten, Transportieren und Werfen kleiner Bälle fördern"],
+    "vorwissen": null,
+    "lerngruppe": "Kinder von 4 bis 6 Jahren, etwa 10 Kinder",
+    "ausstattung": ["Sporthalle", "Hütchen", "Tischtennisbälle", "Löffel", "kleine Kästen", "Bänke", "Matten", "Karton"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einleitung/Hinführung/Motivation", "minuten": 10, "sozialform": "Plenum", "methode": "Sitzkreis mit Rahmengeschichte", "lernhandlung": "Geschichte hören, Bälle in ein Ziel pusten üben", "material": "Hütchen, Tischtennisbälle"},
+      {"name": "Hauptteil", "minuten": 40, "sozialform": "Einzelarbeit", "methode": "Parcours", "lernhandlung": "Bälle mit Löffel durch Parcours transportieren und in unterschiedlich hohe Kästen werfen", "material": "Hütchen, Löffel, Kästen, Bänke, Matten, Tischtennisbälle"},
+      {"name": "Ausklang/Reflexion", "minuten": 10, "sozialform": "Plenum", "methode": null, "lernhandlung": "Bälle einsammeln und aufräumen", "material": "Karton"}
+    ],
+    "summe_min": 60,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Zwei Parcours zur Wahl: Hütchenslalom oder Balancieren auf Bänken", "pruefung_leistung": false},
+  "unsicher": ["Zielgruppe Elementarbereich (4-6 Jahre), Stufe aus WLO-Metadaten", "Hauptteil im Text 30-40 min; Obergrenze übernommen", "Gesamtdauer nicht genannt"]
+}

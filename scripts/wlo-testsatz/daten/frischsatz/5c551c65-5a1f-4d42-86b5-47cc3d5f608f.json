@@ -1,0 +1,111 @@
+{
+  "wlo_id": "5c551c65-5a1f-4d42-86b5-47cc3d5f608f",
+  "titel": "02 - Thomas Eckert - Projektskizze \"Hände hoch fürs Handwerk\"",
+  "anbieter": "Tutory",
+  "lizenz": null,
+  "url": "https://www.tutory.de/entdecken/dokument/02-thomas-eckert-projektskizze-hande-hoch-furs-handwerk-2",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Stunde 1 & 2 (Doppelstunde) von 10",
+  "eingabe": {
+    "fach": "Arbeitslehre",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Projektstart: Analyse und Planung eines Cajons aus Holz",
+    "ziele": [
+      "Bisherige Erfahrungen mit Holz und Werkzeugen benennen und reflektieren",
+      "Sicherheitsvorschriften kennen und beachten",
+      "Ein Instrument messend analysieren und Preisfaktoren recherchieren",
+      "Nachhaltigkeitsaspekte bei der Planung des eigenen Werkstücks berücksichtigen"
+    ],
+    "vorwissen": "Handwerkliche Fertigkeiten aus dem AL-Unterricht der Klassen 5-9",
+    "lerngruppe": null,
+    "ausstattung": [
+      "Beamer/PC",
+      "internetfähige PCs",
+      "Cajons, Werkzeuge, Waage, Maßstab"
+    ],
+    "besonderheiten": "Wahlpflichtprojekt mit Einbindung eines Handwerksbetriebs"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Ausgangssituation",
+        "minuten": 21,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": "Lehrervortrag, Präsentationstisch",
+        "lernhandlung": "Bisherige Erfahrungen mit Holz und Werkzeugen beschreiben",
+        "material": "Präsentationstisch mit Werkzeugen"
+      },
+      {
+        "name": "Informationsphase",
+        "minuten": 23,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": "Video/Präsentation des Instruments",
+        "lernhandlung": "Arbeitsschutz wiederholen, Projektgegenstand Cajon kennenlernen",
+        "material": "Schutzausrüstung, Cajons, Beamer, YouTube-Video"
+      },
+      {
+        "name": "Erarbeitung",
+        "minuten": 10,
+        "sozialform": "Gruppenarbeit",
+        "methode": null,
+        "lernhandlung": "Instrument nach Maßen, Gewicht, Material und Optik analysieren und protokollieren",
+        "material": "Cajons, Maßstab, Waage, Analyseprotokoll"
+      },
+      {
+        "name": "Sicherung der Zwischenergebnisse",
+        "minuten": 7,
+        "sozialform": "Einzelarbeit",
+        "methode": null,
+        "lernhandlung": "Fachbegriffe der Bauteile übernehmen und im Protokoll dokumentieren",
+        "material": "AB 1 Analyseprotokoll"
+      },
+      {
+        "name": "Problemstellung",
+        "minuten": 7,
+        "sozialform": "Einzelarbeit",
+        "methode": "Internetrecherche",
+        "lernhandlung": "Faktoren für Preisunterschiede recherchieren",
+        "material": "PC, Analyseprotokoll"
+      },
+      {
+        "name": "Problemstellung & Selbsteinschätzung",
+        "minuten": 10,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": null,
+        "lernhandlung": "Veränderungsvorschläge für ein eigenes Cajon unter Nachhaltigkeitsaspekten machen",
+        "material": null
+      },
+      {
+        "name": "Problemlösung & Anbahnung",
+        "minuten": 6,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": null,
+        "lernhandlung": "Beschließen, eine Fachperson aus der Holzverarbeitung hinzuzuziehen",
+        "material": null
+      },
+      {
+        "name": "Abschluss und Sicherung",
+        "minuten": 5,
+        "sozialform": "Lehrervortrag",
+        "methode": null,
+        "lernhandlung": "Hausaufgabe erhalten: eigenen Entwurf und Liste regionaler Betriebe erstellen",
+        "material": "AB 2 Hausaufgabenblatt"
+      }
+    ],
+    "summe_min": 89,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "keine Angabe",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Weiterer Abschnitt '9 Abschluss & Sicherung (38 Min.)' mit Einzelarbeit am Hausaufgabenblatt nicht aufgenommen, da Summe sonst über 90 Min.",
+    "Phase 1 und 2 nennen FU und UG; als Unterrichtsgespräch gesetzt",
+    "Klasse nicht angegeben (Rückgriff auf Klassen 5-9)"
+  ]
+}

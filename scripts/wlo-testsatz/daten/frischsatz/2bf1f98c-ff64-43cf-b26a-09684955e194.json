@@ -1,0 +1,40 @@
+{
+  "wlo_id": "2bf1f98c-ff64-43cf-b26a-09684955e194",
+  "titel": "Lokale und globale Perspektiven auf Saatgutpolitik und bäuerliche Saatgutsysteme: Projektdoppelstunde „Saatgut als Gemeingut“ | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.globaleslernen.de/de/lokale-und-globale-perspektiven-auf-saatgutpolitik-und-baeuerliche-saatgutsysteme-projektdoppelstunde-saatgut-als-gemeingut",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Projektdoppelstunde",
+  "eingabe": {
+    "fach": "Landwirtschaft",
+    "stufe": "berufsbildung",
+    "klasse": "alle Lehrjahre",
+    "dauer_min": 90,
+    "thema": "Saatgut als Gemeingut – lokale und globale Perspektiven auf Saatgutpolitik und bäuerliche Saatgutsysteme",
+    "ziele": [
+      "Eigene Saatgutpraxis reflektieren und einen Standpunkt entwickeln",
+      "Saatgutmarkt, Marktkonzentration und Gesetzgebung hier und im Globalen Süden verstehen",
+      "Alternativen und politische Rahmenbedingungen für Sortenvielfalt und Saatgutsouveränität erkennen"
+    ],
+    "vorwissen": "Eigene Praxiserfahrungen aus Ausbildungsbetrieben",
+    "lerngruppe": "Berufsschulklassen Landwirt*in und Gemüsegärtner*in, 10–30 Lernende",
+    "ausstattung": ["PowerPoint-Präsentation", "Rollenkarten und Fotos", "Moderationskarten, Tafel/Pinnwand"],
+    "besonderheiten": "Projektdoppelstunde einer externen Initiative"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Kurzvorstellung", "minuten": 5, "sozialform": "Plenum", "methode": null, "lernhandlung": "Sich gegenseitig kurz vorstellen", "material": null},
+      {"name": "Abfrage", "minuten": 5, "sozialform": "Plenum", "methode": "Abfragerunde mit Wurfgegenstand", "lernhandlung": "Fragen zu Herkunft, Betrieb und Saatgutbezug beantworten", "material": null},
+      {"name": "Schlaglichter / Quiz", "minuten": 15, "sozialform": "Lehrervortrag", "methode": "Interaktiver Vortrag mit Quizfragen", "lernhandlung": "Input zu Sortenverlust, Marktkonzentration und Saatgutrecht verfolgen und Quizfragen beantworten", "material": "PowerPoint-Präsentation"},
+      {"name": "Murmelrunde", "minuten": 10, "sozialform": "gemischt", "methode": "Murmelrunde mit Auswertung", "lernhandlung": "Sich über eigene Saatgutpraxis austauschen, Ergebnisse in der Klasse auswerten", "material": "Leitfragen"},
+      {"name": "Rollenspiel", "minuten": 45, "sozialform": "gemischt", "methode": "Rollenspiel „Anhörung vor dem EU-Parlament“", "lernhandlung": "In Kleingruppen Interessen einer Rolle erarbeiten und in einer Anhörung eine Rede halten", "material": "Rollenkarten, Fotos, Anleitung"},
+      {"name": "Abschlussdiskussion", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Moderierte Diskussion mit Kartenabfrage", "lernhandlung": "Rollenspiel auswerten, Rahmenbedingungen und eigene Handlungsmöglichkeiten festhalten", "material": "Moderationskarten, Tafel"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Abschlussdiskussion 10–15 Min.: Untergrenze eingetragen", "Schlaglichter mit 15 Min. überschrieben, im Detail 10 Min. angegeben", "Zeitangaben im Rollenspiel widersprüchlich (25 bzw. 15 Min. Vorbereitung)", "Fach aus Zielgruppe erschlossen (WLO: Nachhaltigkeit)"]
+}

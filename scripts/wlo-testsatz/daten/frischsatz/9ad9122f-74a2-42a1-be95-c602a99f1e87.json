@@ -1,0 +1,43 @@
+{
+  "wlo_id": "9ad9122f-74a2-42a1-be95-c602a99f1e87",
+  "titel": "Ablauf Unterricht am Whiteboard",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.bpb.de/lernen/digitale-bildung/unterricht-am-whiteboard/135507/ablauf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Umgang mit eigenen und fremden Daten in sozialen Netzwerken am Beispiel Facebook",
+    "ziele": [
+      "Bewusstsein für heikle persönliche Daten in sozialen Netzwerken entwickeln",
+      "Fiktive Profile auf problematische Selbstdarstellung hin analysieren und bewerten",
+      "Aus der Analyse eigene Handlungsempfehlungen zum Datenschutz ableiten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Tafel oder Metaplanwand", "Arbeitsblatt Fake-Profil", "Placemat-Vorlage"],
+    "besonderheiten": "Alternativ Profile von Prominenten statt fiktiver Profile; keine echten Schülerprofile vorführen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorphase: Welche Daten können heikel sein?", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Stichwortsammlung an Tafel/Metaplanwand", "lernhandlung": "Beispiele sensibler Daten sammeln und Gefahren gegenüberstellen",
+       "material": "Tafel oder Metaplanwand"},
+      {"name": "Phase 1: Induktiver, spielerisch-kreativer Zugang", "minuten": null, "sozialform": "gemischt",
+       "methode": "Fake-Profil erstellen, Tausch nach Zufallsprinzip, offene Gesprächsrunde", "lernhandlung": "Fiktives Profil entwerfen, getauschtes Profil analysieren und bewerten, Auffälligkeiten im Plenum besprechen",
+       "material": "Arbeitsblatt 1: Fake-Profil"},
+      {"name": "Phase 2: Handlungsempfehlungen selbst formulieren", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Placemat (Think-Pair-Share)", "lernhandlung": "Erst allein Ideen notieren, dann in der Gruppe zu gemeinsamen Empfehlungen verdichten",
+       "material": "Placemat-Vorlage"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Gruppenarbeit und konkrete Profilanalyse sollen heterogene Ausgangslagen ausgleichen", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze erschlossen: Phase 3 gehört laut Text in die zweite Stunde", "Stundendauer nicht angegeben", "Fach aus WLO-Metadaten gewählt (Politik/Informatik)"]
+}

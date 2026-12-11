@@ -1,0 +1,37 @@
+{
+  "wlo_id": "300de814-094a-43fd-8db2-425c0b0c0223",
+  "titel": "Zika",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY 3.0",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/zika/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Zika-Virus: Teilnahme an einem Impfstofftest abwägen",
+    "ziele": [
+      "Aus Wissen über Zellen, Gewebe und Organe die Wirkweise eines Impfstoffs ableiten",
+      "Risiken und Nutzen wissenschaftlicher Anwendungen abwägen und eine begründete Entscheidung treffen"
+    ],
+    "vorwissen": "Zellen, Gewebe, Organe und Organsysteme",
+    "lerngruppe": null,
+    "ausstattung": ["Präsentation", "Schüler-Informationsblätter", "Internetquellen/Videos"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Einladung zum Impfstofftest", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag", "lernhandlung": "Fiktive Anfrage zur Testteilnahme kennenlernen", "material": "Präsentation"},
+      {"name": "Erarbeitung Wirkweise", "minuten": null, "sozialform": "Gruppenarbeit", "methode": null, "lernhandlung": "Mit Wissen über Zellen und Organe erschließen, wie der Impfstoff wirkt", "material": "Präsentation"},
+      {"name": "Recherche und Abwägung", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Recherche", "lernhandlung": "Informationen sammeln und Risiken gegen Vorteile abwägen", "material": "Schüler-Informationsblätter"},
+      {"name": "Entscheidung dokumentieren", "minuten": null, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Getroffene Entscheidung und deren Begründungsweg aufschreiben", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Dauer als 'variabel' angegeben; unklar, ob eine Stunde", "Phasennamen erschlossen"]
+}

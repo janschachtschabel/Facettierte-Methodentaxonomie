@@ -1,0 +1,53 @@
+{
+  "wlo_id": "d632df8f-3882-4b29-83ca-c94f366686ca",
+  "titel": "Drehung von Vektoren mit GeoGebra",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/mathematik/unterrichtseinheit/ue/drehung-von-vektoren-mit-geogebra/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2 bis 3",
+  "eingabe": {
+    "fach": "Mathematik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Drehung von Vektoren um +90° mit interaktiven Übungen",
+    "ziele": [
+      "den Zusammenhang zwischen Koordinaten von Ur- und Bildvektor bei Drehung um 90° entdecken",
+      "die gefundene Regel auf verschiedene Aufgaben anwenden",
+      "Ergebnisse mündlich präsentieren und begründen"
+    ],
+    "vorwissen": "Koordinatendarstellung von Vektoren; Abbildung durch Drehung grundlegend behandelt",
+    "lerngruppe": null,
+    "ausstattung": ["digitale Endgeräte mit Internet", "Beamer", "Arbeitsblätter mit QR-Codes"],
+    "besonderheiten": "Wettbewerb mit Highscore-Liste in der Übungsphase"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Demonstration der interaktiven Übung (alternativ Video)", "lernhandlung": "Funktionsweise der Übung und Arbeitsauftrag kennenlernen",
+       "material": "interaktive Übung, Video 1, Arbeitsblatt 1"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Experimentieren mit dynamischer Veranschaulichung", "lernhandlung": "Aufgaben online lösen, Ergebnisse notieren und eine Regel für die Koordinaten formulieren und prüfen",
+       "material": "interaktive Übung, Arbeitsblatt 1"},
+      {"name": "Präsentation und Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Expertenvortrag", "lernhandlung": "Regel vorstellen, bewerten, korrigieren und als Hefteintrag übernehmen",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "gemischt",
+       "methode": "interaktive Übung", "lernhandlung": "nach gemeinsamer erster Aufgabe weitere Drehaufgaben selbstständig bearbeiten",
+       "material": "Arbeitsblatt 3, interaktive Übung 1"},
+      {"name": "Hausaufgabe", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "schriftliche Aufgaben zur Drehung um +90° erhalten",
+       "material": "Hausaufgabenblatt Teil 1"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Lehrkraft fördert schwächere Lernende individuell in der Übungsphase; Profi-Aufgaben für Leistungsstarke in der Folgestunde", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundengrenze erschlossen: Hausaufgabe beendet laut Text den Teil zur Drehung um +90°, Folgestunde ausdrücklich genannt",
+    "Dauer 45 Min. aus 'Unterrichtsstunden' angenommen, keine Minutenangaben",
+    "Klasse nicht angegeben"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "wlo_id": "4c5a43f1-0d04-4660-9a43-f10d04b6601d",
+  "titel": "Auktionen – eine sinnvolle Art der Preisfindung?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/auktionen-eine-sinnvolle-art-der-preisfindung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde der Einheit (Lernrunden 1 und 2)",
+  "eingabe": {
+    "fach": "Wirtschaft/Politik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Auktionen: Motive von Bietenden, Auktionsformen und der Fluch des Gewinners",
+    "ziele": [
+      "Beweggründe von Bietenden bei spektakulären Versteigerungen erarbeiten",
+      "Verschiedene Formen und Einsatzbereiche von Auktionen kennen",
+      "Den Fluch des Gewinners erklären und hinterfragen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter 1 und 2"],
+    "besonderheiten": "Teil einer Einheit zur Auktionstheorie der Nobelpreisträger Wilson und Milgrom"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Motive der Bietenden", "minuten": 25, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "An Beispielen hoher Versteigerungserlöse für Kleidung Prominenter Gründe der Bietenden herausarbeiten (Einzelarbeit, dann Plenum)", "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung: Formen von Auktionen", "minuten": 65, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Vielfältige Auktionsformen und -inhalte erkunden und den Fluch des Gewinners hinterfragen (Gruppenarbeit, dann Plenum)", "material": "Arbeitsblatt 2"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundengrenze erschlossen: Lernrunden 1 und 2 ergeben zusammen 90 Minuten",
+    "Phasennamen erschlossen; Text nennt nur Lernrunden mit Kurzbeschreibung",
+    "Fach nach WLO-Metadaten (Politik/Wirtschaftskunde) zusammengefasst"
+  ]
+}

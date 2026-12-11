@@ -1,0 +1,49 @@
+{
+  "wlo_id": "74ee5e4c-b750-4a6a-9690-c8576117e684",
+  "titel": "! Planet-N in Vertretungsstunden",
+  "anbieter": "Planet-N",
+  "lizenz": "CUSTOM",
+  "url": "https://www.planet-n.de/module/planet-n-in-vertretungsstunden/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Vertretungsstunde 1 von 4 (Meer und Gesellschaft)",
+  "eingabe": {
+    "fach": "Nachhaltigkeit (BNE, fachunabhängige Vertretungsstunde)",
+    "stufe": "sek1",
+    "klasse": "9/10",
+    "dauer_min": 45,
+    "thema": "Beziehung zwischen Gesellschaft und Meer: Überfischung, Plastikmüll, Konsumfolgen",
+    "ziele": [
+      "Probleme im Verhältnis von Mensch und Meer aus einer interaktiven Story herausarbeiten",
+      "Verantwortung für Meeresprobleme und eigene Handlungsmöglichkeiten diskutieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "mobile Endgeräte", "Beamer"],
+    "besonderheiten": "als Vertretungsstunde konzipiert"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Think-Pair-Share mit Bildimpuls, anschließend Mindmap an der Tafel",
+       "lernhandlung": "Gedanken zu einem Meeresbild erst allein, dann zu zweit sammeln und gemeinsam in einer Mindmap ordnen",
+       "material": "Bild B1, Tafel"},
+      {"name": "Erarbeitung: Erkunden", "minuten": 15, "sozialform": "gemischt",
+       "methode": "interaktive Entscheidungs-Story",
+       "lernhandlung": "Story einzeln oder als Klasse durchspielen, Entscheidungen treffen und alternative Pfade ausprobieren",
+       "material": "Planet-N-Story, mobile Endgeräte"},
+      {"name": "Erarbeitung/Ergebnissicherung: Probleme", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Ergänzen der Mindmap",
+       "lernhandlung": "In der Story vorkommende Probleme benennen und die Mindmap abgleichen und erweitern",
+       "material": "Tafel"},
+      {"name": "Anwendung in Diskussion", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Diskussion zu Leitfragen",
+       "lernhandlung": "Über Verantwortung für die Folgen von Fischkonsum oder den eigenen Umgang mit Müll diskutieren",
+       "material": "Fragestellungen A1/A2 am Beamer"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl zwischen zwei Diskussionsfragen; alternativ Lösungsideen zu einem selbst gewählten Problem", "pruefung_leistung": false},
+  "unsicher": ["Zeitangabe der Diskussionsphase im Tabellenlayout verschoben, aus Gesamtdauer 45 min erschlossen", "Fach nur BNE/Nachhaltigkeit, kein Einzelfach"]
+}

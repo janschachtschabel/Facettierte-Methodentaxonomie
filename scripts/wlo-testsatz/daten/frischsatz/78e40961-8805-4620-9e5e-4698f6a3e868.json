@@ -1,0 +1,47 @@
+{
+  "wlo_id": "78e40961-8805-4620-9e5e-4698f6a3e868",
+  "titel": "Baustein 3: Mitmachen! Aber wie? Formen der Partizipation",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "",
+  "url": "https://www.bpb.de/lernen/grafstat/partizipation-vor-ort/139973/mitmachen-aber-wie-b3",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Baustein 3",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Formen politischer Beteiligung für Kinder und Jugendliche vor Ort",
+    "ziele": [
+      "Verschiedene Beteiligungsformen für junge Menschen arbeitsteilig aus Sachtexten erarbeiten und auf Plakaten festhalten",
+      "Ergebnisse einer Gruppe von Mitschülern strukturiert präsentieren",
+      "Beteiligungsformen vergleichen und auf eigene Anliegen vor Ort anwenden"
+    ],
+    "vorwissen": "Ergebnisse der eigenen Befragung zu Themen, für die sich die Jugendlichen engagieren möchten",
+    "lerngruppe": null,
+    "ausstattung": ["Overheadprojektor/Folie", "Tafel", "Internetzugang", "Plakate und Stifte"],
+    "besonderheiten": "Teil eines Projekts mit Befragung (Baustein 1) und anschließender Aktion vor Ort (Baustein 4)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Folienimpuls mit Befragungsergebnissen", "lernhandlung": "Handlungsvorschläge zu gewünschten Veränderungen vor Ort sammeln", "material": "Folie mit Befragungsergebnissen, Tafel"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Arbeitsteilige Gruppenarbeit mit Internetrecherche", "lernhandlung": "Je eine Beteiligungsform aus Sachtexten und Recherche erschließen und auf einem Plakat darstellen", "material": "M 03.01–M 03.05, Rechercheraster, Plakate"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Museumsgang mit Expertengruppen", "lernhandlung": "Eigenes Plakat vorstellen und die übrigen Formen in einer Übersichtstabelle notieren", "material": "Plakate, tabellarische Übersicht M 03.06"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Ausgefüllte Übersicht vergleichen und ergänzen", "material": "Lösungsskizze Info 03.01"},
+      {"name": "Anwendung/Reflexion", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Prüfen, welche Beteiligungsformen sich für die eingangs genannten Anliegen eignen", "material": "Plakate, Befragungsergebnisse, Tafelbild"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Baustein als Stunde gedeutet, Dauer nicht angegeben (vermutlich Doppelstunde)",
+    "Stufe aus Lehrplanhinweis (Sekundarstufe I) erschlossen, Fach nicht in WLO-Metadaten"
+  ]
+}

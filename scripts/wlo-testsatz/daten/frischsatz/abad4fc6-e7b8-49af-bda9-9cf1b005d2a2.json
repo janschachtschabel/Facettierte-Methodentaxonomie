@@ -1,0 +1,43 @@
+{
+  "wlo_id": "abad4fc6-e7b8-49af-bda9-9cf1b005d2a2",
+  "titel": "Mit der Nase im Wind: Beobachtung und Messung von Wetterverhältnissen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/natur-und-umwelt/unterrichtseinheit/ue/mit-der-nase-im-wind-beobachtung-und-messung-von-wetterverhaeltnissen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Einheit von ca. 90 Minuten)",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Wetter mit den Sinnen beobachten und mit einer selbst gebauten Wetterstation messen",
+    "ziele": [
+      "Wetterelemente Wind, Temperatur und Niederschlag ermitteln",
+      "Wetterverhältnisse beobachten, beschreiben und aufzeichnen",
+      "Mit einfachen Instrumenten Wettermessungen durchführen und Daten darstellen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Altersgruppe 8 bis 10 Jahre",
+    "ausstattung": ["Arbeitsblätter", "Bastelmaterial", "Thermometer", "Arbeit drinnen und draußen"],
+    "besonderheiten": "Messungen werden an fünf Tagen fortgeführt"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Wettersprichwörter", "minuten": 30, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Wetterbezogene Sprichwörter untersuchen und ihre Grundlage diskutieren",
+       "material": "Arbeitsblatt Aufgabe 1"},
+      {"name": "Wetterbeobachtung mit den Sinnen", "minuten": 30, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Wetter mit den Sinnen beobachten und Beschreibungsmerkmale ableiten",
+       "material": "Arbeitsblatt Aufgabe 2"},
+      {"name": "Bau einer Wetterstation", "minuten": 30, "sozialform": "Gruppenarbeit",
+       "methode": "Praktisches Arbeiten", "lernhandlung": "Windmesser und Regensammler bauen und Messungen durchführen",
+       "material": "Bastelmaterial, Thermometer, Arbeitsblatt Aufgabe 3"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Sozialform der ersten beiden Phasen: Einzel- oder Gruppenarbeit", "Phasennamen aus den Aufgaben erschlossen", "Fach laut Metadaten Geografie, laut Text Sachkunde u. a."]
+}

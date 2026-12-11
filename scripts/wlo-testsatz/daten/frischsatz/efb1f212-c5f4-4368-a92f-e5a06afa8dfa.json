@@ -1,0 +1,45 @@
+{
+  "wlo_id": "efb1f212-c5f4-4368-a92f-e5a06afa8dfa",
+  "titel": "Selbstbau einer Farbstoffsolarzelle",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/chemie/unterrichtseinheit/ue/selbstbau-einer-farbstoffsolarzelle/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3–6",
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Aufbau und Funktion der Farbstoffsolarzelle (Grätzel-Zelle)",
+    "ziele": [
+      "Aufbau und Funktion einer Grätzel-Zelle kennenlernen",
+      "Chemische Vorgänge in der Zelle beschreiben"
+    ],
+    "vorwissen": "Redoxchemie",
+    "lerngruppe": null,
+    "ausstattung": ["Bild einer Solarzelle", "Arbeitsblatt 1"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Gelenktes Unterrichtsgespräch mit Bildimpuls", "lernhandlung": "Mögliche Zusammenhänge zwischen Solarzelle und Photosynthese überlegen",
+       "material": "Bild einer Solarzelle"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Aufbau und Funktion der Zelle mit Arbeitsblatt erarbeiten und Aufgaben bearbeiten",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Lernenden-Lehrkraft-Gespräch", "lernhandlung": "Ergebnisse präsentieren und besprechen",
+       "material": null},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum",
+       "methode": "Abschlussgespräch", "lernhandlung": "Gemeinsam auf die Stunde zurückblicken",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Experimente selbst geplant oder nach Vorgabe; Unterstützung je nach Gruppenstärke und Vorwissen (betrifft Folgestunden)", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze aus dem Rückblick auf die Unterrichtsstunde erschlossen", "Dauer 45 Minuten nicht ausdrücklich genannt (Einheit 3–6 Stunden)", "Phasennamen aus Tätigkeiten erschlossen"]
+}

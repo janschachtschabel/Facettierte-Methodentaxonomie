@@ -1,0 +1,95 @@
+{
+  "wlo_id": "5ae9338f-3bbe-4d37-bdd4-e7e50df74e83",
+  "titel": "Werkstättenfertigung bei einer Snowboard-Fabrik",
+  "anbieter": "http://culik.ibwhh.de",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "http://culik.ibwhh.de/ergebnisse/culik2-1-03-st-13.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Wirtschaft (Industriekaufleute)",
+    "stufe": "berufsbildung",
+    "klasse": "Fachstufe 1",
+    "dauer_min": 90,
+    "thema": "Organisationstypen der Fertigung am Beispiel einer Snowboard-Fabrik",
+    "ziele": [
+      "Organisationsaufbau bei Fließ- und Gruppenfertigung darstellen",
+      "Aufbau der Organisationsstrukturen den anderen Gruppen erklären",
+      "Vor- und Nachteile der Organisationstypen benennen",
+      "Entscheidung für einen Organisationstyp begründen"
+    ],
+    "vorwissen": "Kostentheorie; Werkstättenfertigung",
+    "lerngruppe": "22 Auszubildende Industriekaufleute",
+    "ausstattung": [
+      "OHP",
+      "Tafel",
+      "Metaplankarten",
+      "Stellwände"
+    ],
+    "besonderheiten": "Unterrichtsskizze für einen Fachleiterbesuch im Referendariat"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Einstieg",
+        "minuten": 5,
+        "sozialform": "Plenum",
+        "methode": null,
+        "lernhandlung": "Ausgangssituation und Dialog zweier Geschäftsführer gemeinsam lesen",
+        "material": "Arbeitsblatt, Folie"
+      },
+      {
+        "name": "Erarbeitung I",
+        "minuten": 15,
+        "sozialform": "Partnerarbeit",
+        "methode": null,
+        "lernhandlung": "Arbeitsgänge und Maschinen der Snowboardfertigung bestimmen und Ablauf skizzieren",
+        "material": "Arbeitsblätter, Lernbuch"
+      },
+      {
+        "name": "Ergebnissicherung I",
+        "minuten": 15,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": "Metaplan",
+        "lernhandlung": "Werkstättenfertigung an der Tafel ordnen und Vor- und Nachteile sammeln",
+        "material": "Tafel, Metaplankarten"
+      },
+      {
+        "name": "Erarbeitung II",
+        "minuten": 20,
+        "sozialform": "Gruppenarbeit",
+        "methode": "Arbeitsteilige Gruppenarbeit",
+        "lernhandlung": "Fließ- bzw. Gruppenfertigung erarbeiten, Vor- und Nachteile bestimmen",
+        "material": "Informationsblätter, Lernbuch, Metaplankarten"
+      },
+      {
+        "name": "Ergebnissicherung II",
+        "minuten": 28,
+        "sozialform": "gemischt",
+        "methode": "Schülervortrag an Stellwänden",
+        "lernhandlung": "Gruppenergebnisse präsentieren, ergänzen und korrigieren",
+        "material": "Stellwände, Metaplankarten"
+      },
+      {
+        "name": "Vertiefung",
+        "minuten": 7,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": null,
+        "lernhandlung": "Begründet für einen Organisationstyp entscheiden und Ergebnisse übernehmen",
+        "material": null
+      }
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": false,
+    "differenzierung": "Didaktische Reserve (Text zur Baustellenfertigung)",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "WLO-Titel nennt Werkstättenfertigung, Text ist die Folgestunde zu alternativen Organisationstypen (Werkstättenfertigung als Ist-Analyse enthalten)",
+    "Erarbeitung II im Text zweigeteilt (10 + 10 Min., Fachleiterbesuch beginnt dazwischen)"
+  ]
+}
