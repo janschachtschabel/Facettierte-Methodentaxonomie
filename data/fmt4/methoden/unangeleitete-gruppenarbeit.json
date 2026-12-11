@@ -204,14 +204,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "ai.role",
-      "wert": "ki-keine",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
       "facette": "task.knowledge_type",
       "wert": "konzepte",
       "rolle": "angebot",
@@ -427,6 +419,14 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN210"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "regel:handlungsebene-2026-12-11"
     }
   ],
   "komposition": {

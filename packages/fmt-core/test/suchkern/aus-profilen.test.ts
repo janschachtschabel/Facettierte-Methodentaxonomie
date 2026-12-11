@@ -205,8 +205,9 @@ describe('suchkernDatenAusProfilen: echter Bestand gegen den Ausgang', () => {
   it('Lernhandlungen (F03): alle Aussagen der Profile außer denen aus zusammengeführten Methoden', () => {
     const f03 = D4.methoden.flatMap((p) => p.aussagen.filter((a) => (a.fmt3 as { merkmal?: string } | undefined)?.merkmal === 'F03'));
     const ausZusammenfuehrung = f03.filter((a) => (a.fmt3 as { aus?: string }).aus).length;
-    expect(f03).toHaveLength(840);
-    expect(F3.methoden.flatMap((x) => x.merkmale.filter((a) => a.merkmal === 'F03'))).toHaveLength(840 - ausZusammenfuehrung);
+    // 11.12.2026: eine doppelte Aussage (quellenkritik-faktencheck, act.analyse) entfernt.
+    expect(f03).toHaveLength(839);
+    expect(F3.methoden.flatMap((x) => x.merkmale.filter((a) => a.merkmal === 'F03'))).toHaveLength(839 - ausZusammenfuehrung);
   });
 
   it('kein Profil, das in weiterleitungen.json steht; fehlender Baustein ist ein Fehler', () => {

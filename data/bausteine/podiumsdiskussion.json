@@ -61,8 +61,7 @@
   ],
   "rolle": [
     "coach",
-    "moderator",
-    "ki-keine"
+    "moderator"
   ],
   "feedback": [
     "peer",
@@ -74,7 +73,7 @@
     "einstellungen",
     "afb2",
     "afb3",
-    "authentisch"
+    "simulation"
   ],
   "lernzielniveau": [
     "verstehen",

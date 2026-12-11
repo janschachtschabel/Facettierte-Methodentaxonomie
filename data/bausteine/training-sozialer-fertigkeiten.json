@@ -58,8 +58,7 @@
   ],
   "rolle": [
     "instrukteur",
-    "coach",
-    "ki-keine"
+    "coach"
   ],
   "feedback": [
     "fb-lehrkraft",
@@ -73,7 +72,7 @@
     "einstellungen",
     "afb1",
     "afb2",
-    "authentisch"
+    "simulation"
   ],
   "sequenz": [
     "instruktion-vor-problem",

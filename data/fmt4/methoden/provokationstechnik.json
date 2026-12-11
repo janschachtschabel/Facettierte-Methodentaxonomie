@@ -286,14 +286,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "ai.role",
-      "wert": "ki-keine",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
       "facette": "learning_state.requires",
       "wert": "vorwissen-aktiviert",
       "rolle": "bedingung",

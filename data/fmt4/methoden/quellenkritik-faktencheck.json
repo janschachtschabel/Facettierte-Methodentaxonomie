@@ -303,14 +303,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "ai.role",
-      "wert": "ki-keine",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
       "facette": "task.knowledge_type",
       "wert": "prozeduren",
       "rolle": "angebot",
@@ -496,18 +488,6 @@
         "merkmal": "F49",
         "status": "ki_geprueft",
         "aus": "quellenkritik-check"
-      }
-    },
-    {
-      "facette": "performance.action",
-      "wert": "act.analyse",
-      "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:vorschlag:2.3-handlungsart",
-      "fmt3": {
-        "merkmal": "F03",
-        "status": "vorschlag"
       }
     },
     {

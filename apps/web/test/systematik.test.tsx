@@ -135,7 +135,7 @@ function umgebung(roh: string, treffer: string[]): string {
 }
 
 // Erst Verstehen, dann Nachschlagen, am Ende Stand und Grenzen.
-const ABSCHNITT_IDS = ['gesamtbild', 'w-felder', 'aussage', 'evidenz', 'vertraege', 'zusageklasse', 'differenzierung', 'ablaufplanung', 'vokabulare', 'forschung', 'bestand', 'grenzen'];
+const ABSCHNITT_IDS = ['gesamtbild', 'w-felder', 'aussage', 'pflege', 'evidenz', 'vertraege', 'zusageklasse', 'differenzierung', 'ablaufplanung', 'vokabulare', 'forschung', 'bestand', 'grenzen'];
 const de = (n: number) => n.toLocaleString('de-DE');
 
 describe('Systematik mit vier Schaubildern', () => {
@@ -157,6 +157,10 @@ describe('Systematik mit vier Schaubildern', () => {
     expect(document.getElementById('merkmale')).toBeNull();
     expect(document.getElementById('facetten')).toBeNull();
     expect(document.getElementById('einstieg')).toBeNull();
+    // Pflege und Prüfung (Literaturprüfung 11.12.2026)
+    const pflege = document.getElementById('pflege')!;
+    expect(pflege.textContent).toContain('51 gepflegt, 3 abgeleitet, 7 zusammengelegt und 4 Kennzeichen');
+    expect(within(pflege).getByRole('table', { name: 'Facetten, die nicht frei gepflegt werden' }).querySelectorAll('tbody tr')).toHaveLength(14);
   });
 
   it('Forschungsbezug: vier geprüfte Bezüge mit Fundstelle, jede Quelle als DOI-Link, offene Grenze benannt', () => {

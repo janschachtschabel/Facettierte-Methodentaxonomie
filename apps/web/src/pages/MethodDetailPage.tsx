@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { gruppenspanne, istHilfe, type FacetMeta } from '@fmt/core';
+import { fmt4, gruppenspanne, istHilfe, type FacetMeta } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { useMerkliste } from '../data/merkliste.js';
 import { useSuchdaten } from '../data/SuchdatenContext.js';
@@ -26,6 +26,7 @@ import { bedarfNachWFeld } from '../planner/bedarfAnzeige.js';
 import { beitragNachWFeld, eignungNachWFeld, einordnungNachWFeld, kettenPlaetze, type RasterZeile } from '../planner/methodeRaster.js';
 import { EVIDENZBEZUG_TEXT } from '../planner/evidenz.js';
 import { MaterialEntwurfMethode } from '../components/systematik/MaterialEntwurf.js';
+import { SchrittAuszeichnung } from '../components/SchrittAuszeichnung.js';
 
 export { EVIDENZBEZUG_TEXT };
 
@@ -292,6 +293,7 @@ export function MethodDetailPage() {
           </div>
         </div>
         <MaterialEntwurfMethode bundle={bundle} kennung={b.kennung} material={b.material} />
+        <SchrittAuszeichnung kennung={b.kennung} labelFunktion={(c) => labelOf('lernfunktion', c)} />
       </section>
       {istHilfe(b) && (
         <div className="card methode-hilfe" role="region" aria-label="Was die Hilfe stützt">
@@ -614,9 +616,17 @@ export function MethodDetailPage() {
               {b.kernkomponente.length ? <span data-katalogtext>{b.kernkomponente.map((k) => k.name).join(' · ')}</span> : 'Keine (Kontrast-Baustein)'}
             </p>
             {b.qualitaetsrisiko && b.qualitaetsrisiko.length > 0 && (
-              <p style={{ fontSize: 15, marginBottom: 0 }}>
-                <strong>Q3 Qualitätsrisiken:</strong> <span data-katalogtext>{b.qualitaetsrisiko.join(' · ')}</span>
-              </p>
+              <div style={{ fontSize: 15 }}>
+                <strong>Q3 Qualitätsrisiken</strong>{' '}
+                <span className="muted">(nach Basisdimensionen der Unterrichtsqualität, Zuordnung ungeprüft)</span>
+                <ul aria-label="Qualitätsrisiken nach Dimension" style={{ marginBottom: 0 }}>
+                  {fmt4.qualitaetsHinweise(b.qualitaetsrisiko, bundle.qualitaetEntwurf?.zuordnung).map((g) => (
+                    <li key={g.dimension}>
+                      {fmt4.DIMENSION_TEXT[g.dimension]}: <span data-katalogtext>{g.texte.join(' · ')}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
         </section>

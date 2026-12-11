@@ -105,6 +105,9 @@ export interface BuendelFacette {
   werttyp?: string;
   w_felder: string[];
   werte?: Record<string, string>;
+  /** Pflege der Facette (Literaturprüfung 11.12.2026): gepflegt, abgeleitet, zusammengelegt oder Kennzeichen. */
+  pflege?: string;
+  pflege_regel?: string;
 }
 
 /** Szenariofacette im Bündel: beschreibt die Anfrage, nicht die Methode (Systematik). */
@@ -132,7 +135,9 @@ export function profilBuendel(data: Pick<Fmt4Data, 'facetten' | 'szenarioFacette
     ...(f.aussageart ? { aussageart: f.aussageart } : {}),
     ...(f.rolle ? { rolle: f.rolle } : {}),
     ...(f.werttyp ? { werttyp: f.werttyp } : {}),
-    w_felder: f.w_felder ?? []
+    w_felder: f.w_felder ?? [],
+    ...(typeof f.pflege === 'string' ? { pflege: f.pflege } : {}),
+    ...(typeof f.pflege_regel === 'string' ? { pflege_regel: f.pflege_regel } : {})
   }));
   const szenarioFacetten: BuendelSzenarioFacette[] = data.szenarioFacetten.map((f) => ({ id: f.id, label: f.label, ...(f.definition ? { definition: f.definition } : {}) }));
   const codes = (w: unknown): string[] => (typeof w === 'string' ? [w] : Array.isArray(w) ? w.flatMap(codes) : w && typeof w === 'object' ? Object.values(w).flatMap(codes) : []);

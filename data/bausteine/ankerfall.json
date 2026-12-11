@@ -59,8 +59,7 @@
     "synchron"
   ],
   "rolle": [
-    "moderator",
-    "ki-keine"
+    "moderator"
   ],
   "feedback": [
     "fb-lehrkraft",
@@ -71,7 +70,7 @@
     "afb2",
     "afb3",
     "schlecht-strukturiert",
-    "authentisch"
+    "simulation"
   ],
   "sequenz": [
     "problem-vor-instruktion"

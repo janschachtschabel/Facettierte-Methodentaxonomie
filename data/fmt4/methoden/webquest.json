@@ -359,11 +359,11 @@
     },
     {
       "facette": "task.context",
-      "wert": "authentisch",
+      "wert": "simulation",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
+      "review": "unreviewed",
+      "quelle": "regel:kontext-bezugspraxis-2026-12-11"
     },
     {
       "facette": "sequencing.order",

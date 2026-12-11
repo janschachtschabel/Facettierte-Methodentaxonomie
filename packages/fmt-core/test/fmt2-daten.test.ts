@@ -85,9 +85,18 @@ describe('FMT 2.0: Daten nach Durchsicht 1', () => {
         .filter((k) => k.id.startsWith('K41-FN') && k.facette === 'task.demand_level')
         .map((k) => k.kennung)
     );
+    // Literaturprüfung 2026-12-11: Aufgabenkontext an die Bezugspraxis angeglichen (Regel kontext-bezugspraxis, K7)
+    const kontextAngeglichen = new Set(
+      fs.readdirSync(path.resolve(HERE, '..', '..', '..', 'data', 'fmt4', 'methoden'))
+        .map((f) => JSON.parse(fs.readFileSync(path.resolve(HERE, '..', '..', '..', 'data', 'fmt4', 'methoden', f), 'utf8')))
+        .filter((p: { aussagen: { quelle?: string }[] }) => p.aussagen.some((a) => a.quelle === 'regel:kontext-bezugspraxis-2026-12-11'))
+        .map((p: { kennung: string }) => p.kennung)
+    );
+    const KONTEXT = ['authentisch', 'simulation', 'abstrakt', 'fall'];
     for (const b of D.bausteine) {
       if (NEU_D3.includes(b.kennung) || ERGAENZUNGEN.has(b.kennung)) continue;
-      const rest = (x: string[]) => x.filter((y) => !WISSENSARTEN.includes(y) && !(nachtragAfb.has(b.kennung) && /^afb[123]$/.test(y)));
+      const rest = (x: string[]) =>
+        x.filter((y) => !WISSENSARTEN.includes(y) && !(nachtragAfb.has(b.kennung) && /^afb[123]$/.test(y)) && !(kontextAngeglichen.has(b.kennung) && KONTEXT.includes(y)));
       expect(rest(b.aufgabe || []), b.kennung).toEqual(rest(ALT[b.kennung].aufgabe));
     }
   });

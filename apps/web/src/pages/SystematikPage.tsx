@@ -24,6 +24,7 @@ import {
 } from '../components/profil/systematikDaten.js';
 import { Vokabulare } from '../components/suchkern/systematik/Vokabulare.js';
 import { MaterialEntwurfAbschnitt, SkosVerzeichnis } from '../components/systematik/MaterialEntwurf.js';
+import { PflegeAbschnitt } from '../components/systematik/PflegeAbschnitt.js';
 import { Ablaufplanung } from '../components/suchkern/systematik/Ablaufplanung.js';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { InfoKnopf } from '../components/InfoKnopf.js';
@@ -49,6 +50,7 @@ export const ABSCHNITTE: Array<[string, string]> = [
   ['gesamtbild', 'Das Gesamtbild'],
   ['w-felder', 'Neun W-Felder'],
   ['aussage', 'Anatomie einer Aussage'],
+  ['pflege', 'Pflege und Prüfung'],
   ['evidenz', 'Evidenzgrade'],
   ['vertraege', 'Drei Verträge'],
   ['zusageklasse', 'Zusageklassen'],
@@ -501,6 +503,11 @@ export function SystematikPage() {
             </InfoKnopf>
           </p>
         </div>
+      </Abschnitt>
+
+      {/* 3a Pflege und Prüfung (Literaturprüfung 11.12.2026) */}
+      <Abschnitt id="pflege" titel="Wie Facetten gepflegt und geprüft werden">
+        <PflegeAbschnitt facetten={pb.facetten} />
       </Abschnitt>
 
       {/* 4 Evidenzgrade */}

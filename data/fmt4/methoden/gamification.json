@@ -330,14 +330,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "ai.role",
-      "wert": "ki-keine",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
       "facette": "learning_state.requires",
       "wert": "vorwissen-aktiviert",
       "rolle": "bedingung",
@@ -516,6 +508,14 @@
       "stand": "vorschlag",
       "review": "unreviewed",
       "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.block",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "regel:handlungsebene-2026-12-11"
     }
   ],
   "komposition": {
