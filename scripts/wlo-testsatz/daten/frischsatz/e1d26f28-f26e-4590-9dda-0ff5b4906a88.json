@@ -1,0 +1,49 @@
+{
+  "wlo_id": "e1d26f28-f26e-4590-9dda-0ff5b4906a88",
+  "titel": "Anzeigenschaltung in Print- und Online-Medien",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA 3.0",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/orga-und-buerowirtschaft/unterrichtseinheit/ue/anzeigenschaltung-in-print-und-online-medien/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Groß- und Außenhandel (Organisation/Bürowirtschaft)",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Entscheidung, ob eine Stellenanzeige in der Zeitung oder im Internet geschaltet wird",
+    "ziele": [
+      "Jobportale als Medium für Stellenanzeigen kennenlernen",
+      "Kriterien für die Wahl des passenden Mediums (Zeitung oder Internet) nennen",
+      "Kriterien abwägen und für ein Unternehmen eine begründete Entscheidung treffen"
+    ],
+    "vorwissen": "Inhalte von Stellenbeschreibungen erarbeitet und eine Stellenbeschreibung verfasst",
+    "lerngruppe": "Auszubildende im Groß- und Außenhandel",
+    "ausstattung": ["PowerPoint/Beamer", "Arbeitsblatt"],
+    "besonderheiten": "Orientiert am Modellunternehmen Maxischraub GmbH, auch ohne dieses einsetzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Problematisierung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Impuls über eine Handlungssituation", "lernhandlung": "Problem erfassen, ob eine Stelle in der Zeitung oder im Internet ausgeschrieben werden soll",
+       "material": "Einstiegsfolie"},
+      {"name": "Entwicklung der Fragestellung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Fragend-entwickelndes Unterrichtsgespräch", "lernhandlung": "Erkennen, dass das knappe Budget nur ein Medium zulässt",
+       "material": null},
+      {"name": "Sammlung von Vergleichskriterien", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Unterrichtsgespräch", "lernhandlung": "Entscheidungskriterien wie Preis, Zielgruppe und Reichweite zusammentragen",
+       "material": null},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Kleingruppenarbeit mit Arbeitsaufträgen", "lernhandlung": "Anzeigen in Zeitung und Internet anhand der Kriterien vergleichen",
+       "material": "Arbeitsauftrag, Arbeitsblatt"},
+      {"name": "Entscheidung und Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": "Schülerpräsentation", "lernhandlung": "Auf Grundlage der Ergebnisse eine Entscheidung treffen und vorstellen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen außer 'Problematisierung' aus den Tabellenzeilen erschlossen", "Dauer aus Angabe 'zwei Unterrichtsstunden' abgeleitet"]
+}

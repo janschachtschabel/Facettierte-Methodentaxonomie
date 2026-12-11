@@ -1,0 +1,48 @@
+{
+  "wlo_id": "64543c00-245a-414e-8b8c-3fbc54c657af",
+  "titel": "Modul 6: Daten von Schüler*innen verwalten – Dateiverwaltung, Verschlüsselung und Backups",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "hochschule",
+    "klasse": null,
+    "dauer_min": 180,
+    "thema": "Sicherer Umgang mit Schülerdaten: Dateiverwaltung, Verschlüsselung und Backups",
+    "ziele": [
+      "Dateien auf dem eigenen Rechner geordnet ablegen",
+      "Einzelne Dateien, Verzeichnisse und Laufwerke verschlüsseln",
+      "Dateien vertraulich zwischen Geräten austauschen",
+      "Regelmäßig verschlüsselte Sicherungskopien anlegen",
+      "Beurteilen, welche Apps im Schulalltag eingesetzt werden dürfen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "(angehende) Lehrkräfte bzw. Lehramtsstudierende",
+    "ausstattung": ["Folien/Beamer", "eigene Endgeräte mit vorinstallierter freier Software"],
+    "besonderheiten": "Veranstaltungsmodul der Lehrkräftebildung; Software vorab auf Teilnehmergeräten installieren"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Lehrervortrag", "methode": "Vortrag", "lernhandlung": "Überblick über Inhalte erhalten", "material": "Folien"},
+      {"name": "Dateien anlegen", "minuten": 20, "sozialform": "Lehrervortrag", "methode": "Vortrag", "lernhandlung": "Szenario besprechen und Dateiverwaltung auf Informatiksystemen kennenlernen", "material": "Folien"},
+      {"name": "Datensparsamkeit, Datenschutz und Datensicherheit, DSGVO", "minuten": 20, "sozialform": "Lehrervortrag", "methode": "Vortrag", "lernhandlung": "Grundprinzipien und ihren Bezug zur DSGVO kennenlernen", "material": "Folien"},
+      {"name": "Datenaustausch im Schulalltag", "minuten": 20, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "Wege des Datenaustauschs mit Vor- und Nachteilen diskutieren", "material": "Folien"},
+      {"name": "Verschlüsselung", "minuten": 50, "sozialform": "gemischt", "methode": "Vortrag mit praktischer Übung", "lernhandlung": "Verschlüsselungsverfahren verstehen und Dateien, Verzeichnisse und Laufwerke selbst verschlüsseln", "material": "Folien, Software"},
+      {"name": "Der Weg einer Datei", "minuten": 10, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "Rückblick auf Schulalltag: Erhebung und sicheren Austausch von Daten besprechen", "material": "Folien"},
+      {"name": "Backups", "minuten": 40, "sozialform": "Lehrervortrag", "methode": "Vortrag mit praktischer Übung", "lernhandlung": "Backup-Strategien kennenlernen und ein verschlüsseltes Backup anlegen", "material": "Folien, Software"},
+      {"name": "Apps und ihre Dateien", "minuten": 10, "sozialform": "Lehrervortrag", "methode": "Vortrag", "lernhandlung": "Gelerntes auf die Nutzung einer neuen App übertragen", "material": "Folien"}
+    ],
+    "summe_min": 180,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "optionale Erweiterungen für längere Einheiten", "pruefung_leistung": false},
+  "unsicher": [
+    "Veranstaltung der Lehrkräftebildung (ca. 180 Min.), keine Schulstunde",
+    "Tabelle im Text zerschossen; Zuordnung der Lehr-Lern-Arrangements zu den Phasen erschlossen",
+    "Stufe zwischen Hochschule und Fortbildung unklar"
+  ]
+}

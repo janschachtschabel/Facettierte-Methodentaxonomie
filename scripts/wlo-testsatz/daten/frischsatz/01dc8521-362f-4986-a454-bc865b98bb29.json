@@ -1,0 +1,47 @@
+{
+  "wlo_id": "01dc8521-362f-4986-a454-bc865b98bb29",
+  "titel": "Praxis-Ideen | Pixelbilder und algorithmisches Denken",
+  "anbieter": null,
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://lehrerweb.wien/praxis/praxis-ideen/idea/74?cHash=f9355beee9b995216c51a53ac38b4de3",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Pixel, Bit und Byte: wie aus Codes digitale Bilder entstehen",
+    "ziele": [
+      "Verstehen, dass digitale Bilder aus Pixeln bestehen",
+      "Pixelcodes entschlüsseln und eigene Bilder codieren",
+      "Binäre Darstellung mit 0 und 1 als Prinzip der Datenspeicherung nachvollziehen",
+      "Denken des Computers mit menschlichem Denken vergleichen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter", "Stifte", "optional Video, Bauklötze/Legosteine"],
+    "besonderheiten": "Arbeitsblätter auch laminiert im Stationenbetrieb nutzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Gespräch mit Alltagsbeispiel", "lernhandlung": "Vorwissen zur Entstehung digitaler Bilder äußern, Pixel an Alltagsbeispielen entdecken",
+       "material": "optional Erklärvideo, Beispielbild"},
+      {"name": "Modul A: Pixelbilder", "minuten": null, "sozialform": "gemischt",
+       "methode": "Arbeitsblatt, Partnerdiktat-Variante", "lernhandlung": "Codes in Pixelbilder übersetzen, umgekehrt eigene Bilder codieren oder eigenen Code erfinden",
+       "material": "Arbeitsblätter Pixelbild"},
+      {"name": "Modul B: Bit und Byte", "minuten": null, "sozialform": "gemischt",
+       "methode": "Arbeitsblatt", "lernhandlung": "8x8-Raster mit Binärcode entschlüsseln bzw. Bilder in 0/1 übertragen",
+       "material": "Arbeitsblätter Bits & Bytes"},
+      {"name": "Reflexion", "minuten": null, "sozialform": "Plenum",
+       "methode": "Reflexionsgespräch", "lernhandlung": "Inhalte wiederholen, Erfahrungen austauschen, Computer- und Menschendenken vergleichen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Varianten: Einzel- oder Teamarbeit, umgekehrtes Pixelbild, eigene Codes, Erweiterung um Farben", "pruefung_leistung": false},
+  "unsicher": ["Keine Dauer angegeben (als 'Stundenbild' bezeichnet)", "Fach laut WLO Kunst, inhaltlich Informatik/digitale Grundbildung", "Stufe Primar/Sek I laut Metadaten, Primar gewählt", "Anbieter in Metadaten leer"]
+}

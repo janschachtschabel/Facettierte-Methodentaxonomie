@@ -1,0 +1,52 @@
+{
+  "wlo_id": "6db5a30c-6d8a-4399-ae5d-da4863647c84",
+  "titel": "Modul 3: Der sichere Kollegiums-Chat (Skript, Präsentation)",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Sichere Kommunikation im Internet am Beispiel von Messengern für den Kollegiumschat",
+    "ziele": [
+      "Server, Router und Client korrekt benennen",
+      "Kommunikation im Internet an einem Beispiel erläutern",
+      "Transport- und Ende-zu-Ende-Verschlüsselung unterscheiden",
+      "Daten und Metadaten unterscheiden und Folgen gesammelter Metadaten erläutern",
+      "Einen Messenger kriteriengeleitet für private oder berufliche Kommunikation auswählen oder ablehnen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Lehrkräfte in der Fortbildung",
+    "ausstattung": ["Präsentationsfolien", "Whiteboard", "Simulationssoftware Filius"],
+    "besonderheiten": "Zeitangabe gilt für frontalen Vortrag; mit optionalen Erweiterungen länger"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 15, "sozialform": "Unterrichtsgespräch",
+       "methode": "Szenario als Impuls", "lernhandlung": "Ein fiktives Chat-Szenario aufnehmen und eigene Messenger-Nutzung austauschen",
+       "material": "Folien 1-10, Whiteboard"},
+      {"name": "Vermittlung von Hintergrundwissen", "minuten": 30, "sozialform": "Lehrervortrag",
+       "methode": "Lehrervortrag", "lernhandlung": "Aufbau des Internets und Weg einer Nachricht nachvollziehen",
+       "material": "Folien 11-23"},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": null,
+       "methode": null, "lernhandlung": "Eigenschaften von Messengern wie Verschlüsselung und Metadaten anhand eigener Anforderungen erarbeiten",
+       "material": "Folien 24-46"},
+      {"name": "Sicherung, Abschluss", "minuten": 15, "sozialform": null,
+       "methode": null, "lernhandlung": "Szenario erweitern und gesammelte Messenger reflektieren",
+       "material": "Folien 47-56"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "optionale Erweiterungen für längere Einheiten", "pruefung_leistung": false},
+  "unsicher": [
+    "Tabelle des Verlaufsplans im PDF-Text verschoben: Zuordnung der Minuten 30/15 zu Erarbeitung und Sicherung erschlossen",
+    "Spalten Lehr-Lern-Arrangement und Hinweise im Plan leer; Lernhandlungen aus Folieninhalten erschlossen",
+    "Fortbildungsmodul für Lehrkräfte, keine Schulstunde"
+  ]
+}

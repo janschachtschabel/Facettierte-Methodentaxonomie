@@ -1,0 +1,36 @@
+{
+  "wlo_id": "a5cb6188-4cfc-4bf7-8b61-884cfcbbf7e6",
+  "titel": "Verkehrswegeplanung mit dem Ozobot",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/verkehrswegeplanung-mit-dem-ozobot/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 4",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": "2/3",
+    "dauer_min": 45,
+    "thema": "Schrittweise Wegbeschreibungen als Grundlage des Programmierens",
+    "ziele": [
+      "Schrittweise Wegbeschreibungen erstellen und nachvollziehen",
+      "Begründen, warum Roboter eindeutige Anweisungen benötigen, und Regeln dafür ableiten"
+    ],
+    "vorwissen": "Erste Unterrichtsstunde mit dem Ozobot; Thema Verkehrswegeplanung bekannt",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblatt Schatzkarte", "Beamer/interaktives Whiteboard"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Plenum", "methode": "Brainstorming", "lernhandlung": "Merkmale guter Wegbeschreibungen sammeln, Stundenziel kennenlernen, Teams bilden", "material": "Arbeitsblatt Schatzkarte"},
+      {"name": "Arbeitsphase", "minuten": 30, "sozialform": "gemischt", "methode": "Partnerarbeit mit Rollenwechsel, anschließend Diskussion", "lernhandlung": "Partner einen Weg auf der Schatzkarte beschreiben, dann Regeln für Roboteranweisungen ableiten", "material": "Arbeitsblatt Schatzkarte"},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Plenum", "methode": "Präsentation Beispielprojekt", "lernhandlung": "Beispielprojekt der Folgestunde ansehen", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Wegbeschreibung kann erst aufgeschrieben und dann vorgelesen werden; eigene Karten (z. B. Schulweg) als Alternative", "pruefung_leistung": false},
+  "unsicher": []
+}

@@ -1,0 +1,42 @@
+{
+  "wlo_id": "a5ef8bb0-627c-47ec-b47d-60be7b4b1c84",
+  "titel": "La Belgique et la colonisation",
+  "anbieter": "Belgienzentrum der Universität Paderborn",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://belgien.net/ub-belgique-et-colonisation/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit (Doppelstunde) von 5",
+  "eingabe": {
+    "fach": "Französisch",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Belgische Kolonialgeschichte im Kongo und König Leopold II.",
+    "ziele": [
+      "Zeitgenössische Bildquellen zur Kolonialisierung kritisch analysieren",
+      "Beweggründe imperialistischer Kolonialmächte problematisieren",
+      "Bezüge zwischen kolonialer Vergangenheit und heutigen Folgen herstellen",
+      "Belgiens Kongo-Kolonie als Beispiel einer europäischen Entwicklung erkennen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "Arbeitsblätter mit Karikatur und Bildern"],
+    "besonderheiten": "Unterricht in der Zielsprache Französisch"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "gemischt", "methode": "Assoziationssammlung zu einer Leitfrage", "lernhandlung": "Vorwissen zur europäischen Kolonialisierung Afrikas austauschen", "material": "Tafel"},
+      {"name": "Sammelphase", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Tafelbild", "lernhandlung": "Ergebnisse bündeln", "material": "Tafel"},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Karikaturanalyse mit Leitfragen", "lernhandlung": "Karikatur schriftlich nach Kontext, Symbolik und fehlenden Akteuren untersuchen", "material": "AB 1A"},
+      {"name": "Ergebnissicherung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Analyseergebnisse im Plenum diskutieren", "material": null},
+      {"name": "Gelenkstelle", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Bildbeschreibung", "lernhandlung": "Zweite Abbildung beschreiben und Bezug zu heutigen Grenzziehungen herstellen", "material": "AB 1B, AB 2"},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": "gemischt", "methode": "Bildbeschreibung in Partnerarbeit, dann Gruppenarbeit", "lernhandlung": "Bilder zum Kautschukhandel beschreiben und in Gruppen eine Kausalkette von Ausbeutung bis Industrialisierung erarbeiten", "material": "AB 2"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Gruppenergebnisse im Plenum festhalten", "material": "ggf. Tafel"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Tabellenlayout im Text verschoben; Zuordnung von Phasen zu Inhalten teils erschlossen"]
+}

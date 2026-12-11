@@ -1,0 +1,43 @@
+{
+  "wlo_id": "5627c394-9218-4ae9-8c2e-010efd844d92",
+  "titel": "Das internationale Einheitensystem (SI): Vereinheitlichung durch Naturkonstanten",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/das-internationale-einheitensystem-si-vereinheitlichung-durch-naturkonstanten/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Neues SI-Einheitensystem: Ausgangslage, Sekunde und Meter über Naturkonstanten, Sonderstellung des Kilogramms",
+    "ziele": [
+      "Historische Ausgangslage und Schwächen des alten SI-Systems kennen",
+      "Definition von Sekunde und Meter über Naturkonstanten nachvollziehen und verknüpfen",
+      "Folgen der Ungenauigkeit des Urkilogramms für andere Einheiten erkennen"
+    ],
+    "vorwissen": "Naturkonstanten wie Lichtgeschwindigkeit, Avogadro- und Boltzmann-Konstante; Grundlagen der Quantenphysik",
+    "lerngruppe": null,
+    "ausstattung": ["Videos (Mini Lectures)", "Arbeitsblätter 1 und 2", "Beamer"],
+    "besonderheiten": "Material auch auf Englisch"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Ausgangssituation", "minuten": 15, "sozialform": "Lehrervortrag",
+       "methode": "Lehrervortrag mit Video", "lernhandlung": "Historische Entwicklung und Anlass der Neuordnung kennenlernen",
+       "material": "Video 1, Arbeitsblatt 1"},
+      {"name": "Zeit und Länge", "minuten": 15, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Definitionen von Sekunde und Meter besprechen und ihren Zusammenhang erarbeiten",
+       "material": "Video 2, Arbeitsblatt 2"},
+      {"name": "Sonderstellung des Kilogramms", "minuten": 15, "sozialform": "Lehrervortrag",
+       "methode": "Lehrervortrag", "lernhandlung": "Auswirkungen der Ungenauigkeit des Urkilogramms auf Ampere und Mol besprechen",
+       "material": "Video 2, Arbeitsblatt 2"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Candela und Gesamtgrafik freiwillig für Interessierte (in späterer Stunde)", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze aus Minutensumme und folgender Hausaufgabenbesprechung erschlossen", "Fach laut Metadaten Mathematik, Text ist Physik", "Stufe Sek I/II; wegen Quantenphysik-Vorwissen Sek II gewählt"]
+}

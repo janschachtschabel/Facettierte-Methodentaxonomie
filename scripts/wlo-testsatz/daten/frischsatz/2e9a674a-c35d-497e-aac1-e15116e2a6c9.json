@@ -1,0 +1,50 @@
+{
+  "wlo_id": "2e9a674a-c35d-497e-aac1-e15116e2a6c9",
+  "titel": "Kaiserreich - Umgang mit Reichsfeinden - tutory.de",
+  "anbieter": "Tutory",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.tutory.de/bereitstellung/dokument/ea6b158a-bf3e-47c5-a10c-eda359d42b55",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 17+18 des Lernbereichs",
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek1",
+    "klasse": "8",
+    "dauer_min": 90,
+    "thema": "Innenpolitik Bismarcks: Kulturkampf, Sozialistengesetz und Sozialgesetze (\"Zuckerbrot und Peitsche\")",
+    "ziele": [
+      "Kulturkampf und Sozialistengesetz als repressive Seite der Innenpolitik Bismarcks kennen",
+      "Sozialgesetzgebung als Zugeständnis an die Arbeiterschaft kennen",
+      "Eine historische Textquelle analysieren und interpretieren sowie einer Bildquelle Informationen entnehmen",
+      "Bismarcktürme als geschichtskulturelles Gut in einem Online-Kommentar beurteilen"
+    ],
+    "vorwissen": "Reichsgründung, Reichsverfassung und Parteien (vorangehende Stunden)",
+    "lerngruppe": "Gymnasium",
+    "ausstattung": ["digitale Endgeräte mit Internetzugang", "Erklärvideo", "digitales Quiz", "Arbeitsmaterial mit Quellen"],
+    "besonderheiten": "für Fernunterricht in Einzelarbeit konzipiert; im Präsenzunterricht auch Partner- oder Gruppenarbeit möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg/Wiederholung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "digitales Quiz", "lernhandlung": "Wissen zum Kaiserreich wiederholen und erste Fragen entwickeln",
+       "material": "Online-Quiz"},
+      {"name": "Sachanalyse I", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Erklärvideo als Lehrerinput", "lernhandlung": "Ziele, Maßnahmen und Folgen des Kulturkampfs herausarbeiten",
+       "material": "Erklärvideo"},
+      {"name": "Sachanalyse II", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Quellenanalyse", "lernhandlung": "Digitale Quellensammlung erkunden, Sozialistengesetz analysieren und interpretieren, kurze Wissensüberprüfung",
+       "material": "Q1 Sozialistengesetz, Dokumentenarchiv online"},
+      {"name": "Sachurteil", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Perspektivübernahme (Sprechblasen)", "lernhandlung": "Plakat zu den Sozialgesetzen auswerten und aus Sicht von Zeitgenossen in Sprechblasen bewerten",
+       "material": "Q2 Plakat Sozialversicherung"},
+      {"name": "Werturteil", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Internetrecherche und Online-Kommentar", "lernhandlung": "einen Bismarckturm recherchieren und seine Errichtung in einem fiktiven Online-Kommentar beurteilen; im Präsenzunterricht Austausch",
+       "material": "Internet, Formulierungshilfen"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "leichtere Variante B mit kleinschrittigeren Aufgaben, Hilfekästen und Formulierungshilfen", "pruefung_leistung": true},
+  "unsicher": ["Ablauf als Aufgabenfolge eines Selbstlernmaterials beschrieben; Phasen über Sachanalyse/Sachurteil/Werturteil erschlossen", "Keine Minutenangaben", "Leistungskontrolle als Anhang, nicht Teil der Doppelstunde", "Text lang, nur die didaktischen Teile gelesen"]
+}

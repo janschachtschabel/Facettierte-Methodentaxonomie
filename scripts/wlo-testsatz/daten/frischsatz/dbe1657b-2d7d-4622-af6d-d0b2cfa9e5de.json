@@ -1,0 +1,45 @@
+{
+  "wlo_id": "dbe1657b-2d7d-4622-af6d-d0b2cfa9e5de",
+  "titel": "Teil 2: Mitmischen im Netz – Was kann ich mit Apps & Social Media bewegen?",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.bpb.de/lernen/digitale-bildung/politische-bildung-in-einer-digitalen-welt/unterrichtsmaterialien/506338/teil-2-mitmischen-im-netz-was-kann-ich-mit-apps-social-media-bewegen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Teil 2",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "ab 7/8",
+    "dauer_min": null,
+    "thema": "Politische Beteiligung über Apps und soziale Medien für eigene Anliegen",
+    "ziele": [
+      "Beispiele für Online-Beteiligung nach Thema, Ziel und Umgang mit Gegenmeinungen untersuchen",
+      "Ein gemeinsames Anliegen formulieren und Entscheidungswege dazu klären",
+      "Beteiligungsformate auf ihre Eignung für das eigene Anliegen prüfen und als Skizze darstellen",
+      "Voraussetzungen und Erfolgschancen digitaler Beteiligung bewerten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Mobile Geräte (BYOD)", "Beamer", "Whiteboard/Pinnwand", "Internetzugang", "optional Abstimmungstool"],
+    "besonderheiten": "Optionales Anschlussprojekt: Konzept für digitale Jugendbeteiligung"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Präsentation von Beispielen, Diskussion", "lernhandlung": "Beispiele für Engagement im Netz betrachten, eigene ergänzen, analysieren und in Liste/Mindmap sammeln", "material": "Screenshots, Beamer, Whiteboard"},
+      {"name": "Arbeitsphase 1", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Online-Recherche mit Fragebogen", "lernhandlung": "Beispiele für Online-Beteiligung untersuchen, bewerten und mit Screenshots dokumentieren", "material": "Recherchetipps, Fragebogen, Endgeräte"},
+      {"name": "Austausch", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation", "lernhandlung": "Rechercheergebnisse vorstellen", "material": null},
+      {"name": "Arbeitsphase 2", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Brainstorming, Abstimmung, Mockup-Erstellung", "lernhandlung": "Gemeinsames Anliegen finden, Entscheidungsträger klären, Beteiligungsformate für das Anliegen prüfen und skizzieren", "material": "Endgeräte, ggf. Abstimmungstool"},
+      {"name": "Bewertung/Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Präsentation und Diskussion", "lernhandlung": "Ergebnisse vorstellen, Voraussetzungen und Erfolgsfaktoren erörtern, Formate bewerten", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Lehrkraft kann Anliegen oder Auswahl vorgeben und Akteure nennen", "pruefung_leistung": false},
+  "unsicher": ["Dauer nicht angegeben; Umfang spricht für mehr als eine Stunde"]
+}

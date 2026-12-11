@@ -1,0 +1,46 @@
+{
+  "wlo_id": "57ca1b8b-6adb-4ea8-a494-dd2735150911",
+  "titel": "G+ Kita, Hort und Co. – Globales Lernen für zukünftige Erzieher*innen | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE ",
+  "url": "https://www.globaleslernen.de/de/bildungsmaterialien/alle/g-kita-hort-und-co-globales-lernen-fuer-zukuenftige-erzieherinnen",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde von 3 (Modul 1)",
+  "eingabe": {
+    "fach": "Sozialpädagogik (Erzieherausbildung)",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Was Globales Lernen ist und welche Fallstricke es birgt, am Beispiel von 'Indianer'-Projekten in Kita und Hort",
+    "ziele": [
+      "Ziele des pädagogischen Konzepts Globales Lernen benennen",
+      "Bedeutung globaler Themen für die Kinder- und Jugendarbeit reflektieren und Beispiele nennen",
+      "Fallstricke des Globalen Lernens benennen und Ideen entwickeln, wie man sie vermeidet"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "angehende Erzieherinnen und Erzieher",
+    "ausstattung": ["Tafel", "Comic zum Globalen Lernen", "Handout", "Arbeitsblätter", "Flipchart-Papier"],
+    "besonderheiten": "Statt des Comics kann ein Kurzfilm als Einstieg dienen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Was Globales Lernen ist", "minuten": 30, "sozialform": "gemischt",
+       "methode": "Selbstständige Lektüre, Diskussion und Kurzvortrag", "lernhandlung": "Comic lesen, Stichpunkte zu Leitfragen notieren, im Plenum besprechen und eigene Erfahrungen mit 'Indianer'-Projekten sammeln",
+       "material": "Comic, Tafel, Handout"},
+      {"name": "Erarbeitungsphase (Expertengruppen)", "minuten": 15, "sozialform": "Gruppenarbeit",
+       "methode": "Gruppenpuzzle", "lernhandlung": "Textabschnitt zu einem Fallstrick lesen, Fragen diskutieren und Stichpunkte festhalten",
+       "material": "Arbeitsblätter mit Textabschnitten"},
+      {"name": "Vermittlungsphase (Stammgruppen)", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": "Gruppenpuzzle", "lernhandlung": "Erarbeitete Inhalte einander erklären und gemeinsam eine Mind-Map zu den Fallstricken erstellen",
+       "material": "Flipchart-Papier"},
+      {"name": "Zusammenschau/Präsentation", "minuten": 25, "sozialform": "Plenum",
+       "methode": "Präsentation mit Ergänzungsrunde", "lernhandlung": "Eine Mind-Map vorstellen, ergänzen und offene Fragen klären",
+       "material": "Mind-Maps"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Doppelstunde aus zwei Bausteinen (30 + 60 Min.) laut Überblick zusammengesetzt", "Stufe aus Text erschlossen (Ausbildung zur Erzieherin/zum Erzieher), WLO nennt Erwachsenenbildung"]
+}

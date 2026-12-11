@@ -1,0 +1,43 @@
+{
+  "wlo_id": "d876aca3-a80a-4d36-a2b6-1e10fe4ff946",
+  "titel": "Impuls und Bewegung einer Rakete",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterrichtseinheit/ue/impuls-und-bewegung-einer-rakete/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Impulserhaltung und Geschwindigkeitsänderung einer Rakete",
+    "ziele": [
+      "Impulserhaltung und Aufbau einer Rakete kennenlernen",
+      "Geschwindigkeitsänderung am Beispiel einer Rakete untersuchen",
+      "Sich über Schwierigkeiten von Weltraummissionen austauschen"
+    ],
+    "vorwissen": "Grundlagen der Mechanik (Geschwindigkeit, Strecke, Zeit, Beschleunigung)",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblatt"],
+    "besonderheiten": "auch als Hausaufgabe oder Vorbereitung auf ESA-Wettbewerbe nutzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Lesen und Rückfragen klären", "lernhandlung": "Einleitung und Aufgaben lesen, Fragen im Plenum klären",
+       "material": "Schülermaterial"},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "Einzelarbeit",
+       "methode": "Aufgabenbearbeitung mit Lehrkraftunterstützung", "lernhandlung": "Rechen- und Überlegungsaufgaben zur Rakete bearbeiten",
+       "material": "Arbeitsblatt"},
+      {"name": "Sicherung", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Ergebnisbesprechung und Austausch", "lernhandlung": "Ergebnisse besprechen und Erkenntnisse austauschen",
+       "material": "Lehrermaterial mit Lösungen"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Lehrkraft hilft Lernenden mit Schwierigkeiten individuell", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen erschlossen", "Stufe Sek I/II laut Metadaten, Sek I gewählt"]
+}

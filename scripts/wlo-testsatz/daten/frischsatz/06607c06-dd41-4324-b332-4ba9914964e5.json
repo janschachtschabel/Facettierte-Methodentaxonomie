@@ -1,0 +1,51 @@
+{
+  "wlo_id": "06607c06-dd41-4324-b332-4ba9914964e5",
+  "titel": "Baustein 4: Aktion vor Ort",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": null,
+  "url": "https://www.bpb.de/lernen/grafstat/partizipation-vor-ort/142515/aktion-vor-ort-b4",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Themenwahl- und Planungsstunde zu Beginn von Baustein 4",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": null,
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Eigene Beteiligungsaktion vor Ort: Thema auswählen, Projekt planen und Aufgaben verteilen",
+    "ziele": [
+      "Befragungsthemen nach Ziel, Umsetzbarkeit und Bedeutung prüfen",
+      "Begründet über ein Projektthema abstimmen",
+      "Zentrale Aspekte der Projektumsetzung (Zeit, Beteiligte, Hilfsmittel) durchdenken",
+      "Arbeitsgruppen bilden und Teilaufgaben festlegen"
+    ],
+    "vorwissen": "Befragungsergebnisse zu Interessen der Lernenden (Baustein 1) und Wissen über Beteiligungsformen (Bausteine 2 und 3)",
+    "lerngruppe": null,
+    "ausstattung": ["Overheadprojektor/Folie", "Arbeitsblätter"],
+    "besonderheiten": "Gruppenbildung nach Neigung oder durch Lehrkraft; Projekt danach über zwei bis drei Wochen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg/Überleitung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Folienimpuls", "lernhandlung": "Themen aus der Befragung ansehen und deren Bedeutung erläutern", "material": "Folie mit Befragungsergebnissen"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Kugellager", "lernhandlung": "Themen nach Ziel, Umsetzbarkeit und Bedeutung prüfen, sich in wechselnden Paaren austauschen, Ergebnisse notieren", "material": "Arbeitsblatt M 04.01"},
+      {"name": "Sicherung/Abstimmung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Abstimmung per Handzeichen", "lernhandlung": "Aktionen vorschlagen, begründen und über das Projektthema abstimmen", "material": "Folie"},
+      {"name": "Überleitung/Vertiefung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Placemat", "lernhandlung": "Zeitplan aufnehmen und anhand von Leitfragen Aspekte der Projektumsetzung notieren und austauschen", "material": "Agenda M 04.02, Leitfragen M 04.03"},
+      {"name": "Sammlung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Ideen nach Aspekten geordnet auf Folie sammeln", "material": "Übersicht M 04.04"},
+      {"name": "Überleitung/Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": null, "lernhandlung": "Gruppen bilden, Teilaufgaben, mögliche Probleme und benötigte Hilfen festhalten", "material": "M 04.06"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": "Schülervortrag", "lernhandlung": "Gruppensprecher stellen Aufgabenstand vor, Ergänzungen im Plenum", "material": null},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Advance Organizer", "lernhandlung": "Agenda um Termine und Inhalte ergänzen", "material": "M 04.02"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze nicht angegeben; der erste Block reicht vermutlich über mehr als eine Stunde", "Zusätzlich enthält der Text eine beispielhafte Projektstunde (Einstieg, Gruppenarbeit, Resümee, Reflexionsbogen)", "Stufe nicht angegeben"]
+}

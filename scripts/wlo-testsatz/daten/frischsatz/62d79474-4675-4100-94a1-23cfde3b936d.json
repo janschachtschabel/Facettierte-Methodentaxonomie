@@ -1,0 +1,69 @@
+{
+  "wlo_id": "62d79474-4675-4100-94a1-23cfde3b936d",
+  "titel": "Spiele- und Übungssammlung (PDF-Download)",
+  "anbieter": "Österreichischer Handball Bund",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.oehb.at/de/infos-service/downloads/docdown-trainingsmaterialien-und-uebungssammlungen-CX5zdfA9dshU",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Stundenbild Nr. 1 einer Reihe von Stundenbildern",
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Minihandball: Ich und der Ball – Bälle tragen, prellen, rollen, werfen, übergeben",
+    "ziele": [
+      "Grundlegende Ballfertigkeiten wie Tragen, Rollen und Übergeben spielerisch erproben",
+      "Grundmotorik und Koordination schulen",
+      "Teamgeist und Fair Play im Miteinander und Gegeneinander erleben"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Kinder etwa 6–10 Jahre, möglichst gemischte Gruppen, Schule oder Verein",
+    "ausstattung": [
+      "Turnhalle",
+      "Bälle",
+      "Kästen"
+    ],
+    "besonderheiten": "Anteile der Stundenteile nur in Prozent angegeben"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Einleitung (Aufwärmen)",
+        "minuten": null,
+        "sozialform": "Plenum",
+        "methode": "Lauf- und Fangspiele",
+        "lernhandlung": "Auf Zuruf Farben berühren und ein Fangspiel mit Erlösen spielen",
+        "material": null
+      },
+      {
+        "name": "Hauptteil (Lernen)",
+        "minuten": null,
+        "sozialform": "Gruppenarbeit",
+        "methode": "Staffel- und Wettspiele",
+        "lernhandlung": "Paarweise Bälle holen und in Vierergruppen mit Ball um die Gruppe laufen",
+        "material": "Bälle"
+      },
+      {
+        "name": "Schluss (Anwenden)",
+        "minuten": null,
+        "sozialform": "Gruppenarbeit",
+        "methode": "Mannschaftswettspiel",
+        "lernhandlung": "In zwei Mannschaften möglichst viele Bälle in den gegnerischen Kasten transportieren",
+        "material": "Bälle, Kästen"
+      }
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {
+    "medien_digital": false,
+    "differenzierung": "Varianten der Schlussspiele (Wetttransport 1 oder 2)",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Zeitanteile nur in Prozent (20/40/40), keine Minuten und keine Stundendauer",
+    "Ziele aus der Einleitung der Broschüre erschlossen"
+  ]
+}

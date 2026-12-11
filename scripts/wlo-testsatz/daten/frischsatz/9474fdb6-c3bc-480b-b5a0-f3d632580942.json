@@ -1,0 +1,45 @@
+{
+  "wlo_id": "9474fdb6-c3bc-480b-b5a0-f3d632580942",
+  "titel": "Der Wirklichkeit ins Auge schauen",
+  "anbieter": "RPI-Virtuell",
+  "lizenz": "",
+  "url": "https://material.rpi-virtuell.de/material/der-wirklichkeit-ins-auge-schauen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1.-2. Stunde von 13 (Schöpfung wahrnehmen)",
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Schöpfung wahrnehmen: persönliche Bilder zum Begriff Schöpfung",
+    "ziele": [
+      "Eigene Gedanken zum Begriff Schöpfung anhand selbst gesammelter Bilder formulieren",
+      "Erkennen, selbst Teil der Schöpfung zu sein und Mitverantwortung für ihren Schutz zu tragen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["von Schüler*innen gesammelte Bilder/Fotos", "Plakate"],
+    "besonderheiten": "vorbereitende Hausaufgabe: Bilder zum Begriff Schöpfung sammeln (M1)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Austausch in Kleingruppen", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Bildarbeit in Kleingruppen (4-5 Personen)",
+       "lernhandlung": "Gesammelte Bilder vorstellen, Gedanken zu Schöpfung formulieren und auf einem Plakat festhalten",
+       "material": "M2, Bilder, Plakat (Beispiel M3)"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": "Plakatpräsentation",
+       "lernhandlung": "Gruppenplakate der Klasse vorstellen",
+       "material": "Plakate"},
+      {"name": "Gegenüberstellung und Diskussion", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Diskussion",
+       "lernhandlung": "Ergebnisse vergleichen und Mitverantwortung für Welt und Mitgeschöpfe erörtern",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Doppelstunde nur als Fließtext beschrieben, Phasennamen aus dem Text erschlossen", "Dauer 90 min aus Angabe 1.-2. Stunde erschlossen"]
+}

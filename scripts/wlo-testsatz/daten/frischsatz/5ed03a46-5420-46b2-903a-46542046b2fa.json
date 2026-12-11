@@ -1,0 +1,129 @@
+{
+ "wlo_id": "5ed03a46-5420-46b2-903a-46542046b2fa",
+ "titel": "Modul 4 - Digital-gestütztes Unterrichten im Übergang vom Sach- zum Fachunterricht: Escaperooms",
+ "anbieter": "ComeIn",
+ "lizenz": "CC_BY_SA 4.0",
+ "url": null,
+ "verlaufsplan": false,
+ "grund_kein_plan": "nur Reihenablauf: Block über 180 Min. (300 Min.) ohne Stundengrenze",
+ "stunde": "Modul 4 von 4 (Fortbildungsreihe)",
+ "eingabe": {
+  "fach": "Lehrkräftefortbildung Sachunterricht/Technik/Informatik",
+  "stufe": "erwachsenenbildung",
+  "klasse": null,
+  "dauer_min": 300,
+  "thema": "Escape Rooms im Sach- und Fachunterricht der Klassen 5/6: Erprobung und Bewertung",
+  "ziele": [
+   "Einsatzmöglichkeiten von Escape Rooms im Unterricht kennen sowie Potenziale, Grenzen und Bewertungskriterien verstehen",
+   "Einen vorbereiteten Escape Room aus Lernendensicht durchspielen und Problemlösestrategien anwenden",
+   "Den erprobten Escape Room kriteriengeleitet bewerten und Verbesserungsmöglichkeiten benennen",
+   "Eignung für den eigenen Unterricht reflektieren und erste Umsetzungsideen entwickeln"
+  ],
+  "vorwissen": "Inhalte der vorangegangenen Module der Fortbildungsreihe",
+  "lerngruppe": "Lehrkräfte, Fortbildner:innen und Multiplikator:innen (Sachunterricht, Technik, Informatik)",
+  "ausstattung": [
+   "Beamer/Präsentation",
+   "vorbereiteter (Online-)Escape Room",
+   "Flipchart",
+   "Moderationskarten"
+  ],
+  "besonderheiten": "Plan für Präsenz- oder Onlineformat; enthält Kaffee- und Mittagspause; auch als Selbstlernmodul nutzbar"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Begrüßung & Vorstellung Tagesablauf",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Plenumsgespräch mit Agenda",
+    "lernhandlung": "Ablauf, Ziele und Organisatorisches des Tages zur Kenntnis nehmen",
+    "material": "Agenda-Folie, Beamer"
+   },
+   {
+    "name": "Erinnerung an vergangenes Modul",
+    "minuten": 20,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Dialogische Wiederholung in Gesprächsrunde",
+    "lernhandlung": "Kernthemen des vorigen Moduls wiederholen",
+    "material": "Moderationskarten"
+   },
+   {
+    "name": "Abfrage Vorerfahrungen",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Blitzlicht",
+    "lernhandlung": "Eigene Vorerfahrungen reflektieren und Beispiele teilen",
+    "material": "Stift und Papier"
+   },
+   {
+    "name": "Theoretischer Input: Escape Rooms im Unterricht",
+    "minuten": 45,
+    "sozialform": "Lehrervortrag",
+    "methode": "Vortrag mit Praxisbeispielen",
+    "lernhandlung": "Einsatzmöglichkeiten, Potenziale, Grenzen und Bewertungskriterien aufnehmen",
+    "material": "Präsentation, Handout mit Kriterien, Beispielmaterialien"
+   },
+   {
+    "name": "Kaffeepause",
+    "minuten": 20,
+    "sozialform": null,
+    "methode": null,
+    "lernhandlung": "Informeller Austausch",
+    "material": null
+   },
+   {
+    "name": "Erprobung eines Escape Rooms",
+    "minuten": 60,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Escape Room (Gruppenspiel)",
+    "lernhandlung": "Rätsel eines vorbereiteten Escape Rooms aus Lernendenperspektive lösen",
+    "material": "vorbereiteter Escape Room, Rätselmaterialien"
+   },
+   {
+    "name": "Bewertung des Escape Rooms",
+    "minuten": 30,
+    "sozialform": "Plenum",
+    "methode": "Plenumsdiskussion mit Bewertungsbogen",
+    "lernhandlung": "Erlebten Escape Room anhand der Kriterien bewerten, Stärken und Optimierungsbedarf benennen",
+    "material": "Bewertungsbogen, Kriterienliste, Flipchart"
+   },
+   {
+    "name": "Mittagspause",
+    "minuten": 40,
+    "sozialform": null,
+    "methode": null,
+    "lernhandlung": "Erholung, sozialer Austausch",
+    "material": null
+   },
+   {
+    "name": "Reflexion: Eignung für den Unterricht",
+    "minuten": 45,
+    "sozialform": "gemischt",
+    "methode": "Kleingruppenarbeit mit Vorstellung im Plenum",
+    "lernhandlung": "Eignung für den eigenen Unterricht reflektieren und Umsetzungsideen entwickeln",
+    "material": "Arbeitsblatt mit Leitfragen"
+   },
+   {
+    "name": "Abschluss & Ausblick",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Moderierte Abschlussrunde",
+    "lernhandlung": "Modul und Gesamtfortbildung reflektieren, Folgetreffen verabreden",
+    "material": "Präsentationsfolie mit Ausblick, Materialliste, Terminabfrage-Tool"
+   }
+  ],
+  "summe_min": 300,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "Praxisanregungen zur Anpassung an unterschiedliche Lernniveaus erwähnt",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Fortbildungsveranstaltung (halber Tag, 08:30-13:30) für Lehrkräfte, keine Schulstunde; Pausen als Phasen mitgezählt",
+  "Präsenzvariante gewählt; Onlinevariante weicht in Methoden/Medien ab",
+  "Phase Vorerfahrungen nennt im Text Erklärvideos statt Escape Rooms (vermutlich Übernahmefehler)",
+  "Tabellenspalten im PDF-Extrakt verschoben, Zuordnung erschlossen"
+ ]
+}

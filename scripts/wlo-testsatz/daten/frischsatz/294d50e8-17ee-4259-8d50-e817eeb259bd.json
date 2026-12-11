@@ -1,0 +1,43 @@
+{
+  "wlo_id": "294d50e8-17ee-4259-8d50-e817eeb259bd",
+  "titel": "Ein eigenes Labyrinth mit dem Ozobot",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/labyrinth-mit-dem-ozobot/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit (Doppelstunde) von 4",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": "6",
+    "dauer_min": 90,
+    "thema": "Einstieg: Funktionsweise des Ozobot-Roboters und Steuerung über Farben",
+    "ziele": [
+      "Programmieren als Abfolge von Anweisungen an einer analogen Übung erfahren",
+      "Grundfunktionen des Ozobots wie Linienfolgen und Farbsensor kennenlernen",
+      "Verhalten des Roboters bei Farben und Farbcodes beobachten, beschreiben und erklären"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": null,
+    "ausstattung": ["Ozobot-Roboter", "Lernkarten Ozobot Coden (farbig)", "farbige Marker und Blätter", "Reflexionsblatt"],
+    "besonderheiten": "Gesamtprojekt 5 x 90 Minuten"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 20, "sozialform": "Unterrichtsgespräch",
+       "methode": "Analoges Programmieren (Warm-up)", "lernhandlung": "Anweisungen an eine Mitschülerin oder einen Mitschüler beobachten, Bezug zum Programmieren herstellen und den Ozobot kennenlernen",
+       "material": "Warm-up Analoges Programmieren, Ozobot"},
+      {"name": "Erarbeitung", "minuten": 45, "sozialform": "Stationen",
+       "methode": "Stationenarbeit mit Lernkarten", "lernhandlung": "Ozobot kalibrieren, drei Stationen zu Zufallsverhalten, Farben und Farbcodes durchlaufen und Beobachtungen notieren",
+       "material": "Lernkarten, Ozobots, Farbstifte"},
+      {"name": "Abschluss", "minuten": 25, "sozialform": "Plenum",
+       "methode": "Ergebnisvergleich und Reflexionsblatt", "lernhandlung": "Ergebnisse der Pflichtstationen vorstellen, Verhalten erklären und Beobachtungen und Probleme schriftlich festhalten",
+       "material": "Reflexionsblatt"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Sozialform der Stationenarbeit (einzeln oder in Gruppen) nicht genannt"]
+}

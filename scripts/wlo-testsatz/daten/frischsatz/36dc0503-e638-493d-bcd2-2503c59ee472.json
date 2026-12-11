@@ -1,0 +1,77 @@
+{
+  "wlo_id": "36dc0503-e638-493d-bcd2-2503c59ee472",
+  "titel": "Was uns trägt. Geschichten von Anfang und Zukunft aus aller Welt | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.globaleslernen.de/de/bildungsangebote/bildungsmaterialien/was-uns-traegt-geschichten-von-anfang-und-zukunft-aus-aller-welt",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Baustein 1 von 4",
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "sek1",
+    "klasse": "5/6",
+    "dauer_min": null,
+    "thema": "Mythen der Bauern von Apalín: andine Vorstellungen von Anfang und Zukunft der Welt",
+    "ziele": [
+      "Mythen der Bauern von Apalín kennenlernen",
+      "Sich mit Kultur, Traditionen und Vorstellungen von Anfang und Zukunft der Welt auseinandersetzen",
+      "Ein Bild genau beschreiben und dahinterliegende Erzählungen vermuten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": [
+      "Bilder und Texte der Ausstellung (z. B. als A3-Ausdrucke)",
+      "Tafel",
+      "Anforderungssituation M1"
+    ],
+    "besonderheiten": "Bilder wurden von gleichaltrigen Kindern aus den Anden gestaltet"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Einstieg mit Anforderungssituation",
+        "minuten": null,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": "Anforderungssituation",
+        "lernhandlung": "Erste Vermutungen und Gedanken zu den Bildern und zum Leben in Apalín sammeln",
+        "material": "M1"
+      },
+      {
+        "name": "Museumsrundgang",
+        "minuten": null,
+        "sozialform": "Einzelarbeit",
+        "methode": "Galeriegang in Stille",
+        "lernhandlung": "Alle Bilder mit Hilfe von Impulsfragen betrachten und ein ansprechendes Bild wählen",
+        "material": "Ausstellungsbilder"
+      },
+      {
+        "name": "Erarbeitung eines Bildes",
+        "minuten": null,
+        "sozialform": "Gruppenarbeit",
+        "methode": null,
+        "lernhandlung": "Bild gegenseitig beschreiben, Erzählungen vermuten, Rückseitentext lesen und Vorstellung aus Sicht eines Kindes aus Apalín vorbereiten",
+        "material": "Bild mit Informationstext"
+      },
+      {
+        "name": "Austausch",
+        "minuten": null,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": null,
+        "lernhandlung": "Bilder vorstellen, Überschriften an der Tafel zuordnen und Erfahrungen hinter den Mythen besprechen",
+        "material": "Tafel"
+      }
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {
+    "medien_digital": false,
+    "differenzierung": "keine Angabe",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Baustein als Stunde gedeutet, Dauer nicht angegeben",
+    "Fach aus Text (Religionsunterricht) statt WLO-Fächerliste"
+  ]
+}

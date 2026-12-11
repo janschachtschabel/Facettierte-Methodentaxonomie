@@ -1,0 +1,39 @@
+{
+  "wlo_id": "c9b132a5-617a-40b9-88d2-3bd17ab82359",
+  "titel": "Das geheimnisvolle Tagebuch Die Bedeutung und der Umgang mit Privatheit am Beispiel eines Tagebuchs",
+  "anbieter": "digileg-macht-schule.de",
+  "lizenz": "CC_BY_NC_SA 4.0",
+  "url": "https://www.digileg-macht-schule.de/lernumgebung/das-geheimnisvolle-tagebuch-21/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Ethik",
+    "stufe": "primar",
+    "klasse": "4",
+    "dauer_min": 90,
+    "thema": "Bedeutung von Privatheit und Umgang mit der Privatsphäre anderer am Beispiel eines gefundenen Tagebuchs",
+    "ziele": [
+      "Inhalte aus der eigenen Lebenswelt dem Privaten zuordnen",
+      "Eigene und fremde Positionen zum Umgang mit der Privatheit anderer kritisch reflektieren",
+      "Gesprächsregeln einhalten und gegensätzliche Positionen aushalten",
+      "Digitale Werkzeuge auf dem Tablet sachgerecht nutzen und Ergebnisse präsentieren"
+    ],
+    "vorwissen": "Erste Vorstellung von privaten Situationen und vom Begriff Privatheit; Umgang mit Tablet und ONCOO-Kartenabfrage",
+    "lerngruppe": null,
+    "ausstattung": ["Interaktive Tafel oder Laptop mit Beamer", "halber Klassensatz Tablets", "Internetzugang", "ONCOO-Kartenabfrage", "Etherpad", "Moderationskarten"],
+    "besonderheiten": "analoge Alternativen (Moderationskarten, Papierprotokoll) beschrieben"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Problemorientierung", "minuten": null, "sozialform": "gemischt", "methode": "Gedankenspiel mit Verständnisquiz und digitaler Kartenabfrage", "lernhandlung": "Gedankenspiel hören, Verständnisfragen beantworten, eigene Handlungsentscheidung digital einreichen, Antworten im Sitzkreis sortieren und benennen", "material": "M1 Gedankenspiel, ONCOO-Kartenabfrage, Farbkarten"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Kreisgespräch", "lernhandlung": "Gründe für und gegen verschiedene Umgangsweisen mit dem Tagebuch sammeln und klären, was privat bedeutet", "material": "sortierte Antworten an der Tafel"},
+      {"name": "Transfer", "minuten": null, "sozialform": "Stationen", "methode": "Stationsarbeit in Gruppen", "lernhandlung": "Szenarien auf Privatheit prüfen und angemessenes Handeln festlegen, Ergebnisse protokollieren", "material": "M2 Szenarien, Etherpad bzw. M3 Protokoll"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": "Gruppenpräsentation mit Ergebnisvergleich", "lernhandlung": "Stationsergebnisse vorstellen, vergleichen, ergänzen und Widersprüche diskutieren", "material": "Protokoll an der Tafel"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Varianten: Gedankenspiel selbst erarbeiten, Antworten erst in Partnerarbeit besprechen, Szenarien auf Gruppen verteilen, Sicherung als Gruppenvergleich", "pruefung_leistung": false},
+  "unsicher": ["Dauer als Spanne 90–135 Minuten angegeben; Untergrenze eingetragen", "keine Minuten je Phase"]
+}

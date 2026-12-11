@@ -1,0 +1,49 @@
+{
+  "wlo_id": "e960564b-7ca0-41fb-a612-55e640e5a5dc",
+  "titel": "Die schnelle Sportstunde - Basketball",
+  "anbieter": "Die schnelle Sportstunde.de",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "http://www.die-schnelle-sportstunde.de/modul1.htm#Ankerzwei",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3 (Ballführen/Dribbeln)",
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Basketball: Ballführen und Dribbeln",
+    "ziele": [
+      "Dribbeln mit rechter und linker Hand in Spiel- und Übungsformen festigen",
+      "Dribbeln in einem Basketball-Abschlussspiel anwenden"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["ein Ball je Schüler", "Markierungshütchen", "kleiner Kasten", "Basketballkörbe"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Erwärmung/Einstimmung", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Fangspiel (Dribbelfänger)",
+       "lernhandlung": "Dribbelnd andere abschlagen bzw. ausweichen, Abgeschlagene werden Fänger",
+       "material": "Bälle"},
+      {"name": "Erwärmung/Einstimmung", "minuten": 5, "sozialform": "Gruppenarbeit",
+       "methode": "Mannschaftsfangspiel (Mannschaftsjägerball)",
+       "lernhandlung": "In zwei Teams dribbelnd fangen und ausweichen, auf Zeit spielen",
+       "material": "Bälle"},
+      {"name": "Hauptteil/Übungsphase", "minuten": 15, "sozialform": "Gruppenarbeit",
+       "methode": "Reihenübung (Prellampel)",
+       "lernhandlung": "Auf Nummernzuruf in Reihen um Hütchen dribbeln, mit Handwechsel und Slalomvarianten",
+       "material": "Bälle, Hütchen"},
+      {"name": "Ausklang/Anwendung", "minuten": 15, "sozialform": "Gruppenarbeit",
+       "methode": "Zielspiel (Torwartbasketball)",
+       "lernhandlung": "In zwei Mannschaften durch Dribbeln und Passen einen Mitspieler auf dem Kasten anspielen und werfen",
+       "material": "kleiner Kasten, Basketballfeld"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Variationen (rechte/linke Hand, Slalom; Korbleger-Variante im Schlussspiel)", "pruefung_leistung": false},
+  "unsicher": ["Zeitangaben teils als Spannen (5-10, 10-15 Min.), jeweils Obergrenze genommen", "unklar, ob die zwei Erwärmungsspiele nacheinander oder alternativ gedacht sind", "Stundendauer nicht genannt", "Stufe aus WLO-Metadaten (mehrere Stufen), sek1 gewählt"]
+}

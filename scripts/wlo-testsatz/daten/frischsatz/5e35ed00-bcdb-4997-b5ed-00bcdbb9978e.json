@@ -1,0 +1,41 @@
+{
+  "wlo_id": "5e35ed00-bcdb-4997-b5ed-00bcdbb9978e",
+  "titel": "DiDiIn: Modul B - Sensibilisierung für Inklusion im digitalgestützten Sportunterricht ",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY 4.0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Fortbildungseinheit 1 von 2",
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Anerkennungs- und Missachtungsprozesse im digitalgestützten Sportunterricht (Lehrkräftefortbildung)",
+    "ziele": [
+      "Die drei Anerkennungsformen nach Honneth kennen",
+      "Eine Fallvignette aus dem Sportunterricht auf Anerkennung und Missachtung hin beschreiben und deuten",
+      "Die Rolle der Lehrperson für ein wertschätzendes Lernklima reflektieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Sportlehrkräfte, 5 bis 15 Teilnehmende",
+    "ausstattung": ["Videokonferenz (Zoom) mit Whiteboard", "Präsentation", "Textvignette", "Arbeitsblatt", "eigene Endgeräte"],
+    "besonderheiten": "Online-Fortbildung empfohlen, auch in Präsenz möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung/Themeneinstieg", "minuten": null, "sozialform": "Plenum", "methode": "Impuls durch Zeitungsartikel", "lernhandlung": "Sich vorstellen, Relevanz von Anerkennung im Sportunterricht erfassen", "material": "Präsentation, Zeitungsartikel"},
+      {"name": "Textvignette in Unterrichtskontext einbetten", "minuten": null, "sozialform": "Lehrervortrag", "methode": null, "lernhandlung": "Unterrichtskontext der Fallvignette kennenlernen", "material": "Textvignette"},
+      {"name": "Textvignette 1. Szene", "minuten": null, "sozialform": "gemischt", "methode": "Fallvignette, Beschreibung in Einzelarbeit", "lernhandlung": "Szene lesen, beschreiben und im Plenum zusammentragen", "material": "Textvignette, digitales Whiteboard"},
+      {"name": "Theoretischer Input", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Informierender Input mit Impulsfragen", "lernhandlung": "Anerkennungstheorie kennenlernen und eigene Beispiele ergänzen", "material": "Präsentation, Arbeitsblatt"},
+      {"name": "Erarbeitung und Sicherung 1. Szene", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Theoriegeleitete Fallanalyse", "lernhandlung": "Szene als Anerkennungs- oder Missachtungsprozess deuten und begründen", "material": "Textvignette, Whiteboard"},
+      {"name": "Erarbeitung 2. Szene", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Fallanalyse in Kleingruppen", "lernhandlung": "Fortsetzung der Szene beschreiben und Anerkennungs- bzw. Missachtungsmerkmale bestimmen", "material": "Textvignette"},
+      {"name": "Sicherung, Reflexion und Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Plenumsdiskussion, Beobachtungsauftrag", "lernhandlung": "Gruppenergebnisse zusammentragen, Bezug zum Einstieg herstellen, Lehrerrolle reflektieren, Beobachtungsauftrag erhalten", "material": "Whiteboard, Präsentation"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Differenzierungsfragen zur Moderation; Gruppen- oder Partnerarbeit je nach Gruppengröße", "pruefung_leistung": false},
+  "unsicher": ["Lehrkräftefortbildung statt Schulstunde", "Kurzbeschreibung ordnet Anerkennung der zweiten Einheit zu, Verlaufsplan I behandelt sie jedoch zuerst"]
+}

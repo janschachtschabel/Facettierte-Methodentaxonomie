@@ -1,0 +1,39 @@
+{
+  "wlo_id": "e680f7ac-fc4d-43bd-93f5-1e65efc94b04",
+  "titel": "Exoplaneten",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/exoplaneten/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 4 bis 6",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Entfernungen von Exoplaneten und astronomische Entfernungseinheiten (Einstieg Exoplaneten)",
+    "ziele": [
+      "Astronomische Entfernungseinheiten Lichtjahr und Parsec kennen und anwenden",
+      "Die enormen Entfernungen von Exoplaneten zur Erde rechnerisch erfassen"
+    ],
+    "vorwissen": "Wellencharakter des Lichts, Aufnahme und Auswertung von Lichtspektren",
+    "lerngruppe": null,
+    "ausstattung": ["Poster zum Physik-Nobelpreis 2019", "Arbeitsblatt 1"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Posterpräsentation mit Lehrervortrag", "lernhandlung": "Poster zum Nobelpreis betrachten und in das Thema eingeführt werden", "material": "Nobelpreis-Poster"},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "gemischt", "methode": "Einzel- oder Partnerarbeit", "lernhandlung": "Rechenaufgaben zu Entfernungen und Einheiten bearbeiten", "material": "Arbeitsblatt 1"},
+      {"name": "Besprechung", "minuten": 10, "sozialform": "Plenum", "methode": null, "lernhandlung": "Rechenergebnisse vergleichen, besprechen und korrigieren", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundengrenze erschlossen: die ersten drei Phasen ergeben genau 45 Minuten",
+    "Thema und Ziele der ersten Stunde aus der Arbeitsblattbeschreibung erschlossen"
+  ]
+}

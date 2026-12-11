@@ -1,0 +1,42 @@
+{
+  "wlo_id": "3c146a5a-6b53-4a08-a947-5c350cd128fa",
+  "titel": "\"Du stellst meine Füße auf weiten Raum“. Unterrichtsanregungen zum Hungertuch | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.globaleslernen.de/de/bildungsangebote/bildungsmaterialien/du-stellst-meine-fuesse-auf-weiten-raum-unterrichtsanregungen-zum-hungertuch",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Variante 1, Stunde 1 (Doppelstunde) von 2",
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "sek1",
+    "klasse": "5-7",
+    "dauer_min": 90,
+    "thema": "Bedeutung der Füße und die Fußwaschung Jesu als Vision des Dienens",
+    "ziele": [
+      "Die Bedeutung eines sicheren Standes und von Verletzlichkeit am eigenen Körper erfahren und benennen",
+      "Die Erzählung der Fußwaschung zusammenfassen und Jesu Handeln erläutern",
+      "Zum Dienst am Nächsten begründet Stellung nehmen und ein aktuelles Beispiel deuten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["möglichst unbestuhlter Raum", "A3-Plakat mit Fußsymbol", "Bibeltext Joh 13,1-17", "Bild mit Kurzinformation"],
+    "besonderheiten": "Bibeltexte in der Bibel in gerechter Sprache empfohlen; Hinweise im Verlauf an Lerngruppe anpassbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "gemischt", "methode": "Wahrnehmungsübung „Gang durch den Raum“ mit anschließender Reflexion", "lernhandlung": "Stimmungen körperlich darstellen und danach gemeinsam über die Erfahrung sprechen", "material": "M1"},
+      {"name": "Hinführung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Wortsammlung im Plenum", "lernhandlung": "Gedanken zur Bedeutung der Füße und eines sicheren Standes sammeln und auf Verletzte übertragen", "material": "A3-Plakat mit Fußsymbol"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit", "methode": null, "lernhandlung": "Bibeltext zur Fußwaschung hören, Fragen äußern, Handlung und Jesu Aufruf erschließen", "material": "M2"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "gemischt", "methode": "Ergebnisbesprechung und Bildbetrachtung", "lernhandlung": "Bedeutung der Fußwaschung erläutern, Stellung nehmen und ein aktuelles Beispiel der Fußwaschung deuten und nachspielen", "material": "M3"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {
+    "medien_digital": false,
+    "differenzierung": "Verlauf individuell an Lerngruppe anpassbar; Bibelübersetzung nach Lerngruppe wählbar",
+    "pruefung_leistung": false
+  },
+  "unsicher": ["Text sagt, die Anregungen beziehen sich auf Doppelstunden; Dauer 90 min daraus erschlossen", "Keine Phasenminuten"]
+}

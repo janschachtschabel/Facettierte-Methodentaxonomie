@@ -1,0 +1,41 @@
+{
+  "wlo_id": "0077b1dc-c2ba-46d1-b7b1-dcc2ba16d171",
+  "titel": "Warum Fake News verbreitet werden",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/warum-fake-news-verbreitet-werden/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "sek1",
+    "klasse": "5-8",
+    "dauer_min": 90,
+    "thema": "Motive und Verbreitungsdynamik von Fake News",
+    "ziele": [
+      "Die Beweggründe hinter Fake News erläutern",
+      "Erklären, wie sich Fake News im Internet verbreiten"
+    ],
+    "vorwissen": "Grundwissen zu Fake News",
+    "lerngruppe": null,
+    "ausstattung": ["Tablet/Computer je Schüler oder Tandem", "Internetzugang", "Beamer/interaktives Whiteboard"],
+    "besonderheiten": "Bei zu wenigen Geräten Arbeit in Tandems; Fachbezug Sozialwissenschaften/Deutsch"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 20, "sozialform": "Unterrichtsgespräch", "methode": "Zielangabe, Wiederholung, Erklärvideo, Sammlung", "lernhandlung": "Begriff Fake News wiederholen, Video ansehen, Ziele von Fake News sammeln und Spielauftrag erhalten", "material": "Video, Tafel/Whiteboard"},
+      {"name": "Erarbeitung: Spiel", "minuten": 30, "sozialform": "Einzelarbeit", "methode": "Serious Game (Rollenspiel als Fake-News-Verbreiter)", "lernhandlung": "Im Online-Spiel Inhalte posten und notieren, welche Entscheidungen Follower und Glaubwürdigkeit verändern", "material": "Online-Spiel Bad News, Tablet/Computer"},
+      {"name": "Erarbeitung: Auswertung", "minuten": 30, "sozialform": "gemischt", "methode": "Think-Pair-Share", "lernhandlung": "Spielerfahrungen allein reflektieren, mit Partner austauschen und im Plenum auswerten", "material": "Notizen aus dem Spiel"},
+      {"name": "Ausblick", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Ergebnisse zusammenfassen und Ausblick auf die Folgestunde erhalten", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "Komplexeres Alternativspiel (Fake it to make it) als Hinweis genannt",
+    "pruefung_leistung": false
+  },
+  "unsicher": ["Erarbeitung (ca. 60 Min.) in Spielphase (30 Min.) und Think-Pair-Share (5+10+15 Min.) aufgeteilt"]
+}

@@ -1,0 +1,38 @@
+{
+  "wlo_id": "0e7c8949-84cb-4987-9edd-da35766b938d",
+  "titel": "Teil 1: Mein Internet ≠ dein Internet. Warum wir verschiedene Nachrichten sehen",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.bpb.de/lernen/digitale-bildung/politische-bildung-in-einer-digitalen-welt/unterrichtsmaterialien/506328/teil-1-mein-internet-dein-internet-warum-wir-verschiedene-nachrichten-sehen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "ab 7/8",
+    "dauer_min": null,
+    "thema": "Warum verschiedene Nutzer im Netz unterschiedliche Nachrichten sehen",
+    "ziele": [
+      "Informationsquellen im Netz untersuchen und kritisch bewerten",
+      "Rolle digitaler Plattformen bei Auswahl und Übermittlung von Informationen erkennen",
+      "Vor- und Nachteile gefilterter Informationen für die Meinungsbildung abwägen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Beamer", "mobile Endgeräte je Gruppe (auch BYOD)", "Internetzugang", "Whiteboard/Pinnwand"],
+    "besonderheiten": "Nachrichtenthema für die Suchanfrage frei wählbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Brainstorming/Umfrage mit Lehrerimpuls", "lernhandlung": "Genutzte Informationskanäle sammeln und unterschiedliche Suchergebnisse betrachten", "material": "Beamer, Whiteboard"},
+      {"name": "Arbeitsphase / Versuch", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Recherche-Versuch", "lernhandlung": "Gleiche Suchanfrage auf verschiedenen Plattformen ausführen, Absender prüfen, mit anderer Gruppe vergleichen", "material": "Arbeitsblatt, Endgeräte"},
+      {"name": "Vorstellung der Ergebnisse", "minuten": null, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Rechercheergebnisse und Vergleiche vorstellen", "material": null},
+      {"name": "Bewertung / Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Diskussion am Ablaufdiagramm", "lernhandlung": "Wege von Informationen zur Plattform nachvollziehen und Nutzerverhalten bewerten", "material": "Ablaufdiagramm"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Keine Dauer angegeben; Umfang einer Stunde nicht gesichert", "Optionale Erweiterung (Entwurf einer idealen Website) nicht als Phase übernommen"]
+}

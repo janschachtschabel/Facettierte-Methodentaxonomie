@@ -1,0 +1,44 @@
+{
+  "wlo_id": "79d58bf5-faf0-4ba7-8c3b-6ff566496b9f",
+  "titel": "Röntgenkristallographie: Aufbau und Funktionsweise komplexer biochemischer Moleküle",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/chemie/unterrichtseinheit/ue/roentgenkristallographie-aufbau-und-funktionsweise-komplexer-biochemischer-molekuele/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Nutzen und Prinzip der Röntgenkristallographie",
+    "ziele": [
+      "Nutzen und Prinzip der Röntgenkristallographie erarbeiten",
+      "Ergebnisse schlüssig und fachsprachlich darstellen",
+      "Einblick in naturwissenschaftliche Arbeitsweisen gewinnen und deren Ergebnisse reflektieren",
+      "Wesentliche Inhalte aus Video und Internetquellen filtern und strukturiert wiedergeben"
+    ],
+    "vorwissen": "kein spezielles Vorwissen; sicherer Umgang mit dem Internet",
+    "lerngruppe": null,
+    "ausstattung": ["Folie/Projektion", "Video", "Internetzugang", "Arbeitsblatt"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht; fächerübergreifend in Biologie, Chemie, Physik einsetzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Folienimpuls", "lernhandlung": "Molekülstrukturen betrachten, Funktionen sammeln, Frage nach Strukturaufklärung als Stundenziel festhalten",
+       "material": "Folie mit Molekülstrukturen"},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "gemischt",
+       "methode": "Video und Internetrecherche", "lernhandlung": "Nutzen und Prinzip der Methode anhand von Video und Recherche erarbeiten",
+       "material": "Lehrvideo, Arbeitsblatt 1, Internetquellen"},
+      {"name": "Sicherung", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Ergebnisvergleich", "lernhandlung": "Ergebnisse vergleichen und als Hefteintrag festhalten",
+       "material": null}
+    ],
+    "summe_min": 40,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Recherche nach individuellem Leistungsstand; Einzel- oder Partnerarbeit wählbar", "pruefung_leistung": false},
+  "unsicher": ["Minutenspannen (20-25, 15-20) mit Untergrenze eingetragen", "Fach aus URL-Rubrik (Chemie), Material fächerübergreifend", "Sozialform Erarbeitung Partner- oder Einzelarbeit"]
+}

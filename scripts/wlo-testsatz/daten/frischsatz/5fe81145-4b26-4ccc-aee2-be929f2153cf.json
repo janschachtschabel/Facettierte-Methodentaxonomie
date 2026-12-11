@@ -1,0 +1,77 @@
+{
+  "wlo_id": "5fe81145-4b26-4ccc-aee2-be929f2153cf",
+  "titel": "Baustein 1: Demoskopie und Wahlumfragen",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_NC_ND 3.0",
+  "url": "https://www.bpb.de/lernen/angebote/grafstat/wahlen-nach-zahlen/336388/baustein-1-demoskopie-und-wahlumfragen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Lerneinheit 1 von 4 (Doppelstunde)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": null,
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Rolle von Wahlumfragen für die Demokratie",
+    "ziele": [
+      "Einsatz und Funktionsweise von Wahlumfragen erklären",
+      "Wahlumfrage, Sonntagsfrage, Hochrechnung und Prognose unterscheiden",
+      "Einfluss von Umfragen auf die politische Meinungsbildung einschätzen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": [
+      "Podcast",
+      "Tafel/Flipchart/Whiteboard oder digitales Brainstorming-Tool"
+    ],
+    "besonderheiten": "Baustein aus vier Lerneinheiten, modular kombinierbar"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Einstieg",
+        "minuten": null,
+        "sozialform": "gemischt",
+        "methode": "Angeleitetes Brainstorming",
+        "lernhandlung": "Anhand der Auswahl eines DJs für eine Feier Kriterien der Entscheidungsfindung überlegen und auf Umfragen übertragen",
+        "material": "M 01.01.01, Info 01.01.01"
+      },
+      {
+        "name": "Erarbeitung I",
+        "minuten": null,
+        "sozialform": "Gruppenarbeit",
+        "methode": "Gruppenpuzzle",
+        "lernhandlung": "Mit Podcasts Teilaspekte zur Rolle von Wahlumfragen erarbeiten und als Expertenwissen zusammentragen",
+        "material": "Podcast M 01.01.02, Transkript Info 01.01.02"
+      },
+      {
+        "name": "Erarbeitung II",
+        "minuten": null,
+        "sozialform": "Einzelarbeit",
+        "methode": null,
+        "lernhandlung": "Arbeitsblatt zu verschiedenen Umfragetypen bearbeiten",
+        "material": "M 01.01.03"
+      },
+      {
+        "name": "Sicherung",
+        "minuten": null,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": "Mind-Map",
+        "lernhandlung": "Diskutieren, welche Rolle Meinungsumfragen im Wahlkampf spielen, und Ergebnisse festhalten",
+        "material": "Tafel/Flipchart oder digitales Tool"
+      }
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "keine Angabe",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Stufe weder im Text noch in WLO angegeben",
+    "Einstieg als UG + PA angegeben, daher gemischt",
+    "Ziele beziehen sich teils auf den ganzen Baustein"
+  ]
+}

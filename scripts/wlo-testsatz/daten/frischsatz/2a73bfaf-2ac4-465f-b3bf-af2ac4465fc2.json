@@ -1,0 +1,41 @@
+{
+  "wlo_id": "2a73bfaf-2ac4-465f-b3bf-af2ac4465fc2",
+  "titel": "Plastikfreie Ozeane – Suchbild mit Scratch programmieren",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/plastikfreie-ozeane-mit-scratch/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 4",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": "6-9",
+    "dauer_min": 45,
+    "thema": "Müll im Meer – Einstieg in ein Scratch-Suchbildprojekt",
+    "ziele": [
+      "Grundfunktionen von Scratch anhand eines Beispielprojekts wiederholen",
+      "Wissen über die Verschmutzung der Meere durch Plastik erwerben",
+      "Ziel des eigenen Suchbildprojekts verstehen"
+    ],
+    "vorwissen": "Erste Unterrichtsstunde mit Scratch",
+    "lerngruppe": null,
+    "ausstattung": ["Beamer/interaktives Whiteboard", "1 Tablet je 2er-Team mit Kopfhörern", "Internetzugang", "Scratch-App", "Arbeitsblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "Plenum", "methode": "Lehrervortrag mit Beispielvideo", "lernhandlung": "Überblick über die Einheit erhalten und Beispiel-Suchbild ansehen", "material": "Beispielvideo, Beamer"},
+      {"name": "Einführung (Scratch-Funktionen)", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Fragen zur Umsetzung eines Suchbilds in Scratch klären", "material": "Beispielvideo, ggf. Einführungsvideos"},
+      {"name": "Arbeitsphase", "minuten": 20, "sozialform": "gemischt", "methode": "Videoanalyse mit Arbeitsblatt", "lernhandlung": "Video zu Plastik im Meer ansehen, Fragen beantworten und Fakten besprechen", "material": "Video, Arbeitsblatt, ggf. Tablets"},
+      {"name": "Abschluss", "minuten": 5, "sozialform": "Plenum", "methode": "Feedback und Ausblick", "lernhandlung": "Rückmeldung geben und Ausblick auf die nächste Einheit erhalten", "material": null}
+    ],
+    "summe_min": 35,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Bearbeitung des Videos an Lerngruppe anpassbar (Stoppen, zweimal zeigen oder selbstgesteuert im 2er-Team auf Tablets)", "pruefung_leistung": false},
+  "unsicher": [
+    "Phasenminuten ergeben nur 35 von 45 Minuten; Überschrift 'Einführung' doppelt im Text",
+    "Fach mehrdeutig (Informatik mit Bezug zu Biologie/Geografie)"
+  ]
+}

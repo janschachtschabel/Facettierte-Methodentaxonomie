@@ -1,0 +1,52 @@
+{
+  "wlo_id": "fac2dec1-c075-4470-81de-1e703720fee2",
+  "titel": "Die Physik der (Menschen-) Massen",
+  "anbieter": "Science in School",
+  "lizenz": "CC_BY_NC_SA 4.0",
+  "url": "https://www.scienceinschool.org/de/article/2013/crowding-de/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Physik von Menschenmassen: Entstehung und Auflösung von Massenbildung",
+    "ziele": [
+      "Beispiele und Ursachen für Massenbildung sammeln und zu allgemeinen Konzepten ordnen",
+      "Massen als dynamische, flüssigkeitsähnliche Systeme mit Wechselwirkungen beschreiben",
+      "Im Versuch erfahren, wie Hindernisse und Engstellen den Fluss einer Menge beeinflussen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Schülerinnen und Schüler ab 14 Jahren, Klasse mit etwa 20-25 Personen",
+    "ausstattung": ["Freifläche vor einer Tür", "Stuhl", "Stoppuhr", "ggf. Videos"],
+    "besonderheiten": "Versuche setzen umsichtiges Verhalten voraus, Gefahren vermeiden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einleitung", "minuten": 2, "sozialform": "Plenum",
+       "methode": "Stundenüberblick", "lernhandlung": "Erfahren, dass Massen nicht nur aus Menschen bestehen",
+       "material": null},
+      {"name": "Beispiele für Massen und zugrundeliegende Konzepte", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Gruppenarbeit mit anschließender Klassendiskussion", "lernhandlung": "In Kleingruppen Beispiele und Gründe für Massenbildung auflisten, im Plenum zu allgemeinen Konzepten bündeln",
+       "material": null},
+      {"name": "Die Physik von (Menschen-)Massen", "minuten": 15, "sozialform": "Unterrichtsgespräch",
+       "methode": "Lehrerinput mit Rückgriff auf Schülerbeispiele", "lernhandlung": "Physikalische Grundkonzepte von Massen kennenlernen und diskutieren",
+       "material": "ggf. Videos"},
+      {"name": "Versuch 1", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Klassenversuch (Raum evakuieren)", "lernhandlung": "Räumungszeiten mit und ohne Hindernis messen und vergleichen",
+       "material": "Stuhl, Stoppuhr"},
+      {"name": "Versuch 2", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Klassenversuch (Gehen auf engem Raum)", "lernhandlung": "Erleben, wie räumliche Einschränkungen Staus auslösen",
+       "material": null},
+      {"name": "Schlussfolgerungen", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Hauptergebnisse zusammenfassen; optional Hausaufgabe",
+       "material": null}
+    ],
+    "summe_min": 57,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Gesamtdauer der Stunde nicht genannt; Phasensumme 57 Minuten", "Stufe aus Altersangabe ab 14 erschlossen; WLO nennt Sek I und Sek II"]
+}

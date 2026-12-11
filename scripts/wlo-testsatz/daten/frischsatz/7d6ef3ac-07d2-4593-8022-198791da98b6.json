@@ -1,0 +1,52 @@
+{
+  "wlo_id": "7d6ef3ac-07d2-4593-8022-198791da98b6",
+  "titel": "Subtraktion ganzer Zahlen mit GeoGebra",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/mathematik/unterrichtseinheit/ue/subtraktion-ganzer-zahlen-mit-geogebra/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Mathematik",
+    "stufe": "sek1",
+    "klasse": "7/8",
+    "dauer_min": 45,
+    "thema": "Subtraktion ganzer Zahlen als Addition der Gegenzahl",
+    "ziele": [
+      "Regel für die Subtraktion ganzer Zahlen durch Experimentieren selbst finden",
+      "Regel in Worten beschreiben",
+      "Erworbene Kenntnisse auf unterschiedliche Aufgaben anwenden"
+    ],
+    "vorwissen": "Zahlenpfeildarstellung ganzer Zahlen, Subtraktion natürlicher Zahlen am Zahlenpfeil, Begriff der Gegenzahl",
+    "lerngruppe": null,
+    "ausstattung": ["digitale Endgeräte mit Browser", "interaktive GeoGebra-Arbeitsblätter", "Anleitungsvideo", "Notizblatt", "Arbeitsblätter"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Ausgangsniveau sichern", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": null, "lernhandlung": "Vorkenntnisse zu Zahlenpfeilen und Gegenzahl mit Arbeitsblatt und interaktiven Übungen wiederholen",
+       "material": "Arbeitsblatt Ausgangsniveau, interaktive Übungen"},
+      {"name": "Einführung des interaktiven Arbeitsblatts", "minuten": null, "sozialform": "Plenum",
+       "methode": "Lehrerdemonstration oder Anleitungsvideo", "lernhandlung": "Bedienung und Aufgabenstellung des digitalen Arbeitsblatts kennenlernen",
+       "material": "interaktives Arbeitsblatt, Anleitungsvideo"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "angeleitetes systematisches Probieren", "lernhandlung": "Subtraktionsaufgaben am Zahlenpfeilmodell lösen und Ergebnisse notieren",
+       "material": "interaktives Arbeitsblatt, Notizblatt"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation und Besprechung", "lernhandlung": "Ergebnisse vorstellen, Regel formulieren und ins Heft übernehmen",
+       "material": "Hefteintrag"},
+      {"name": "Erste Überprüfung", "minuten": null, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Sechs Aufgaben zum Hefteintrag zur Selbstkontrolle lösen",
+       "material": "Hefteintrag-Arbeitsblatt"},
+      {"name": "Anwendung und Festigung", "minuten": null, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Aufgaben und interaktive Übungen auf Arbeitsblatt 1 bearbeiten",
+       "material": "Arbeitsblatt 1, interaktive Übungen"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Eigenes Lerntempo und Grad der Veranschaulichung; anspruchsvolle Übung 1.3 zur Differenzierung, Unterstützung Schwächerer durch Wiederholung", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze erschlossen: Arbeitsblatt 1 laut Text zum Abschluss oder in Folgestunde, Arbeitsblatt 2 in Folgestunde", "Phasennamen nicht im Text, aus Tätigkeit erschlossen", "Dauer 45 Minuten aus Angabe 2 Unterrichtsstunden erschlossen"]
+}

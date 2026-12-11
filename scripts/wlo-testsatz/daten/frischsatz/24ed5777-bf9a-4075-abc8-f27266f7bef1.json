@@ -1,0 +1,47 @@
+{
+  "wlo_id": "24ed5777-bf9a-4075-abc8-f27266f7bef1",
+  "titel": "Baustein 4: Gewinner und Verlierer der WM in Brasilien",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": null,
+  "url": "https://www.bpb.de/lernen/grafstat/fussball-und-nationalbewusstsein/130789/gewinner-und-verlierer-der-wm-b4",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Baustein 4",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": null,
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Gewinner und Verlierer der Fußball-WM 2014 in Brasilien: soziale, wirtschaftliche und organisatorische Folgen",
+    "ziele": [
+      "Hoffnungen und Kritik rund um die WM 2014 in Brasilien sammeln",
+      "Positive und negative Aspekte eines Teilthemas (Austragungsland, FIFA, Sponsoren/Medien) aus Materialien erarbeiten",
+      "Gegensätzliche Positionen in einer Talkshow sachlich vertreten",
+      "Beurteilen, wer Gewinner und Verlierer der WM sind"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Tafel/Folie oder Whiteboard", "Audio für Protestsong", "Materialsätze je Arbeitsgruppe"],
+    "besonderheiten": "Zusatzgruppe für Einspielungen (fiktive Interviews) möglich; Moderation durch Lehrkraft oder Lernende"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg/Problemstellung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Lehrerimpuls mit Protestsong", "lernhandlung": "Erwartungen und Kritik zur WM sammeln und gegenüberstellen", "material": "Protestsong-Text, Tafel/Folie"},
+      {"name": "Überleitung und Planungsgespräch", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Planungsgespräch", "lernhandlung": "Vorgehen klären, Themen für Arbeitsgruppen auswählen und anpassen", "material": "Moderator-Leitfragen"},
+      {"name": "Vorbereitung der Gruppenarbeitsphase", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": null, "lernhandlung": "Gruppen bilden, Materialien sichten, Rollen und Zeitplan festlegen", "material": "Arbeitsmaterialien je AG"},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Fünf-Schritt-Lesemethode", "lernhandlung": "Pro- und Contra-Aspekte zum Gruppenthema zusammentragen und Talkshow-Rollen vorbereiten", "material": "Gruppenmaterialien"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Spickzettel, Rollenprobe", "lernhandlung": "Ergebnisse auf Spickzetteln festhalten und Rollen proben", "material": "Spickzettel"},
+      {"name": "Anwendung und Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Talkshow (Rollenspiel)", "lernhandlung": "Talkshow durchführen, Rückfragen stellen, Positionen bewerten und Verlauf auswerten", "material": "Leitfragen der Moderation"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Themenwahl nach Vorwissen und Interessen; Zusatzgruppe für Einspielungen", "pruefung_leistung": false},
+  "unsicher": ["Hinweis auf zeitlichen Rahmen von ca. einer Doppelstunde bezieht sich möglicherweise nur auf die Talkshow; Baustein wohl länger als eine Stunde", "Stufe nicht angegeben"]
+}

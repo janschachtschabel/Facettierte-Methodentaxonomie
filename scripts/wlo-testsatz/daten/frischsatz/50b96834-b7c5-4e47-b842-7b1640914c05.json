@@ -1,0 +1,51 @@
+{
+  "wlo_id": "50b96834-b7c5-4e47-b842-7b1640914c05",
+  "titel": "Diabetes - Hilfen zum Helfen",
+  "anbieter": "Unfallkasse Hessen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.hilfen-zum-helfen.ukh.de/pdf-unterricht/20_Diabetes.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Diabetes mellitus und Erste Hilfe bei Unterzuckerung",
+    "ziele": [
+      "Grundwissen über Ursachen und Anzeichen von Diabetes erwerben",
+      "Erste-Hilfe-Maßnahmen bei Unterzuckerung kennen und praktisch anwenden"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Overheadprojektor/Folie", "Arbeitsblätter 1-3", "Plakate und Folienstifte", "Traubenzucker oder Saft"],
+    "besonderheiten": "Material aus einer Reihe zum Erste-Hilfe-Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Stiller Impuls", "lernhandlung": "Sich spontan zu einer gezeigten Folie äußern",
+       "material": "Folie 1"},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "Gruppenarbeit",
+       "methode": "Gruppenarbeit", "lernhandlung": "Arbeitsteilig einen Informationstext zu Diabetes oder zum Diabetes-Notfall auswerten und Plakat vorbereiten",
+       "material": "Arbeitsblatt 1, Arbeitsblatt 2"},
+      {"name": "Präsentation", "minuten": 20, "sozialform": "Plenum",
+       "methode": "Schülervortrag", "lernhandlung": "Gruppenergebnisse der Klasse vorstellen",
+       "material": "Plakate, Folienstifte oder Tafel"},
+      {"name": "Ergebnissicherung", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Unterrichtsgespräch und Einzelarbeit", "lernhandlung": "Vorgestellte Inhalte auf ein Arbeitsblatt übertragen",
+       "material": "Arbeitsblatt 3"},
+      {"name": "Festigung", "minuten": 20, "sozialform": "Partnerarbeit",
+       "methode": "Rollenspiel", "lernhandlung": "Abwechselnd Anzeichen einer Unterzuckerung darstellen und Hilfsmaßnahmen durchführen",
+       "material": "Traubenzucker, Saft"}
+    ],
+    "summe_min": 85,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Gesamtdauer nicht genannt; Phasensumme 85 Min. entspricht etwa einer Doppelstunde",
+    "Zuordnung der Phasennamen zu den Zeilen in der Tabelle leicht verschoben; Sozialform im Rollenspiel erschlossen"
+  ]
+}

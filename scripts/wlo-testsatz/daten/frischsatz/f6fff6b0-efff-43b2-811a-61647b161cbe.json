@@ -1,0 +1,43 @@
+{
+  "wlo_id": "f6fff6b0-efff-43b2-811a-61647b161cbe",
+  "titel": "Teil 1: Am Leben teilhaben – nur mit Handy und Internet? Der Zugang zu digitalen Diensten",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.bpb.de/lernen/digitale-bildung/politische-bildung-in-einer-digitalen-welt/unterrichtsmaterialien/506337/teil-1-am-leben-teilhaben-nur-mit-handy-und-internet-der-zugang-zu-digitalen-diensten/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "ab 7/8",
+    "dauer_min": null,
+    "thema": "Bedeutung des Zugangs zu Online-Diensten für Teilhabe und barrierefreie Gestaltung",
+    "ziele": [
+      "Bedeutung von Smartphone und Internet für Alltagsanliegen einschätzen",
+      "Hindernisse bei eingeschränkter Internetnutzung erproben und dokumentieren",
+      "Ideen für einen möglichst barrierefreien Zugang zu digitalen Diensten entwickeln und bewerten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Mobile Geräte oder eigene Geräte (BYOD)", "Internetzugang", "Beamer", "optional Grafik- oder Präsentationssoftware"],
+    "besonderheiten": "Optionale Erweiterung mit Usability-Test und Wireframes"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Gedankenexperiment und Diskussion mit Tabellensammlung", "lernhandlung": "Überlegen, wie man ohne Handy und Internet zurechtkäme, und benachteiligte Gruppen benennen",
+       "material": "Tabelle an Tafel/Beamer"},
+      {"name": "Arbeitsphase 1", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Internetrecherche mit Selbsterprobung", "lernhandlung": "Online-Angebote zu einem Anliegen unter eingeschränkten Bedingungen testen, Hindernisse und Hilfen mit Screenshots dokumentieren",
+       "material": "Mobile Geräte, Internet"},
+      {"name": "Bewertung / Abschluss", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation und Diskussion", "lernhandlung": "Ergebnisse vorstellen, Barrierefreiheitspflicht bewerten und Zugang für alle begründen",
+       "material": "Ergebnisliste"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Anliegen je nach Interesse und Altersgruppe wählbar; optionale Vertiefung je nach Vorkenntnissen", "pruefung_leistung": false},
+  "unsicher": ["Dauer nicht angegeben; unklar, ob eine Stunde oder mehrere"]
+}

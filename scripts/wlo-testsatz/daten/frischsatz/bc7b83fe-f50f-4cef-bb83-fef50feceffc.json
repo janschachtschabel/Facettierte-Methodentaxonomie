@@ -1,0 +1,43 @@
+{
+  "wlo_id": "bc7b83fe-f50f-4cef-bb83-fef50feceffc",
+  "titel": "Verkehrsflusskontrolle mit Künstlicher Intelligenz",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/verkehrsflusskontrolle-mit-ki/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "2. Einheit von 4",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": "ab 7",
+    "dauer_min": 110,
+    "thema": "Ampelsteuerung mit Objekterkennung in PictoBlox programmieren",
+    "ziele": [
+      "Bildklassifikation bzw. Objekterkennung in PictoBlox anwenden und ein Grundverständnis KI-gestützter Bildverarbeitung entwickeln",
+      "Eine Ampelsteuerung mit Sequenzen, Verzweigungen und Schleifen selbstständig programmieren"
+    ],
+    "vorwissen": "Scratch, Algorithmen; Einführung in die Bildklassifikation (1. Einheit)",
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Internetzugang und PictoBlox", "Schülerkonten für PictoBlox", "Bilder mit unterschiedlich vielen Autos"],
+    "besonderheiten": "Teil eines Projekts von 8-10 Stunden; Fachbezug Informatik und Physik"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Ziel erfahren: Ampel, die per Objekterkennung die Zahl der Autos erkennt und Phasen schaltet",
+       "material": null},
+      {"name": "Arbeitsphase", "minuten": 100, "sozialform": "Einzelarbeit",
+       "methode": "angeleitete Programmierarbeit", "lernhandlung": "Bilder als Bühnenhintergründe einfügen, Ampelfigur mit drei Zuständen erstellen, Farbwechsel programmieren und Objekterkennung mit Nachrichten an die Ampel koppeln",
+       "material": "PictoBlox, Bilder"}
+    ],
+    "summe_min": 110,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "1. Einheit ist im Text nicht beschrieben; erste vollständig beschriebene Einheit ist die 2.",
+    "Nur zwei Phasen, Arbeitsphase ist eine Schrittfolge für Lernende; keine Sicherung",
+    "Sozialform nicht genannt"
+  ]
+}

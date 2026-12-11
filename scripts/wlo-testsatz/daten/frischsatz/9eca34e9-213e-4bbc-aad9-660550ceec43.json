@@ -1,0 +1,47 @@
+{
+  "wlo_id": "9eca34e9-213e-4bbc-aad9-660550ceec43",
+  "titel": "Literarischen Helden auf Augenhöhe begegnen – \"Tschick\"",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA 3.0",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/deutsch/unterrichtseinheit/ue/literarischen-helden-auf-augenhoehe-begegnen-tschick/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "gesamte Veranstaltung (4 Unterrichtsstunden als ein Block)",
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 180,
+    "thema": "Inszenierte literarische Reise zum Jugendroman \"Tschick\" als Einstieg in die Lektüre",
+    "ziele": [
+      "Probleme der Romanfiguren szenisch und mit fachübergreifendem Wissen lösen",
+      "Symbole als Anlass zum Als-ob-Spiel nutzen und sich in die Figuren hineinversetzen",
+      "Motive der Figuren deuten und mit der eigenen Lebenswelt vergleichen",
+      "Perspektive der Figuren einnehmen und ihre Entwicklung beschreiben"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Roman, Hörbuch, Spielfilm-DVD", "Abspielgeräte für Film und Audio", "zahlreiche Requisiten (Europakarte, Holzkreuz, Verkleidungen, Schlauch, Kanister u. a.)", "mehrere Räume oder Platz für Bewegung", "Handykamera"],
+    "besonderheiten": "zwei Lehrpersonen erforderlich; Wettbewerbscharakter der Aufgaben; entwickelt im Programm Kunstlabore"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Stuhlkreis mit inszeniertem Raum und Vorlesen", "lernhandlung": "Initialen aufs Kreuz schreiben, Lage der Walachei vermuten, Hauptfiguren anhand vorgelesener Zitate charakterisieren, Reiseidee und Gepäck besprechen",
+       "material": "Europakarte, Gegenstände, Musik, Textkärtchen, Vorlesetexte"},
+      {"name": "Überleitung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Filmausschnitt mit Abgleich", "lernhandlung": "eigene Gepäckvorschläge mit dem Film vergleichen, selbst Reisegruppen bilden",
+       "material": "Filmausschnitt"},
+      {"name": "Arbeitsgruppenphase", "minuten": null, "sozialform": "Stationen",
+       "methode": "Stationenlauf mit szenischen Aufgaben", "lernhandlung": "Reiseprobleme der Figuren an Stationen lösen: Orientierung und Essen (Film, Text, Quiz), Tarnung mit Polizeikontrolle, Benzinbeschaffung als Wassertransport-Parcours",
+       "material": "Filmausschnitte, Textausschnitte, Fotos, Requisiten, Hörbuch"},
+      {"name": "Auswertung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Stuhlkreis-Reflexion", "lernhandlung": "Erlebnisse und Ergebnisse vergleichen, Figuren und ihre Veränderung charakterisieren, mögliches Ende diskutieren; Vorlesen zur Bedeutung des Kreuzes",
+       "material": "Holzkreuz, Fotos, Vorlesetext"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Einheit als einmalige Veranstaltung über 4 Unterrichtsstunden konzipiert, keine Stundengrenzen; dauer_min 180 aus 4 x 45 erschlossen", "Nur eine Teilaufgabe mit Zeitangabe (15 Min. Tarnung), sonst keine Minuten", "Stufe Sek I erschlossen (Sek I/II laut Metadaten)"]
+}

@@ -1,0 +1,50 @@
+{
+  "wlo_id": "11c496b9-13b9-4a7b-92f5-bd2c50e3e5bd",
+  "titel": "Workshopkonzept: Woher kommt Judenfeindschaft?",
+  "anbieter": "KIgA e.V.",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.anders-denken.info/agieren/woher-kommt-judenfeindschaft",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 75,
+    "thema": "Geschichte und Funktionen von Judenfeindschaft",
+    "ziele": [
+      "Historische Wurzeln des heutigen Antisemitismus kennen",
+      "Kontinuitäten und Wandel antijüdischer Vorurteile erkennen und historisch einordnen",
+      "Funktionen von Antisemitismus für die nichtjüdische Mehrheitsgesellschaft erfassen",
+      "Verstehen, dass Antisemitismus nichts mit dem Verhalten von Jüdinnen und Juden zu tun hat"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Teilnehmende ab 14 Jahren",
+    "ausstattung": ["Beamer/Smartboard", "Internetverbindung", "Tafel/Pinnwand", "Moderationskarten"],
+    "besonderheiten": "Achten auf Formulierungen, damit antisemitische Behauptungen nicht als Tatsachen erscheinen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Begriffsklärung im Stuhlkreis", "lernhandlung": "Begriff Antisemitismus erklären, über jüdische Identität und erste Assoziationen sprechen",
+       "material": "Tafel"},
+      {"name": "Film", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": "Film mit Beobachtungsauftrag", "lernhandlung": "Comic-Kurzfilm ansehen und erfundene Vorwürfe je Epoche notieren",
+       "material": "Comic-Film, Notizzettel"},
+      {"name": "Schaubild", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Gemeinsames Zuordnen von Karten zu einem Zeitstrahl", "lernhandlung": "Karten den Epochen zuordnen und notierte Vorwürfe einordnen",
+       "material": "Kartenset, Pinnwand/Tafel"},
+      {"name": "Übung", "minuten": 40, "sozialform": "Gruppenarbeit",
+       "methode": "Gruppenarbeit mit Funktionskarten und Präsentation", "lernhandlung": "Am Epochenbeispiel Funktionen der Judenfeindschaft sammeln, mit Funktionskarten abgleichen und im Plenum begründet vorstellen",
+       "material": "Arbeitsblätter je Epoche, Funktionskarten, Beamer"},
+      {"name": "Zusammenführung", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Zentrale Ergebnisse rekapitulieren und auf heutigen Antisemitismus übertragen",
+       "material": "Schaubild"}
+    ],
+    "summe_min": 75,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Gruppenzahl bei großer Teilnehmerzahl durch doppelt vergebene Themen erhöhen", "pruefung_leistung": false},
+  "unsicher": ["Workshop für außerschulische Bildungsarbeit, nicht Schulstunde", "Stufe aus Altersangabe ab 14 erschlossen; WLO nennt Sek I, Sek II und berufliche Bildung"]
+}

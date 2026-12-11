@@ -1,0 +1,50 @@
+{
+  "wlo_id": "1ae3bdb9-5f2d-4f40-87e8-32c2f6ab4e99",
+  "titel": "Kupfer, Alu, Stahl, Global - EPIZ-Berlin",
+  "anbieter": "EPIZ e.V.",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://epiz-berlin.de/wp-content/uploads/Kupfer_Alu-Stahl_global_Online.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Modul 1 (Agentur Goldfinger), Einsatz als Einzelbaustein",
+  "eingabe": {
+    "fach": "Metalltechnik",
+    "stufe": "berufsbildung",
+    "klasse": "1. Ausbildungsjahr",
+    "dauer_min": 80,
+    "thema": "Eigenschaften und Gewinnung von Stahl, Aluminium und Kupfer unter Nachhaltigkeitsaspekten",
+    "ziele": [
+      "Informationen zur Herstellung von Aluminium, Stahl und Kupfer erfassen",
+      "In einer Rolle als Werbe- oder Gegenwerbeteam die Perspektive wechseln",
+      "Eigenschaften der Werkstoffe sowie ökologische und menschenrechtliche Probleme ihrer Gewinnung darstellen",
+      "Eine kreative Präsentation erstellen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Auszubildende in Metallberufen (z. B. Anlagenmechaniker*innen, Lernfeld 1)",
+    "ausstattung": ["Arbeitsblätter", "Flipchartpapier und Moderationsmaterial", "Computer mit Internet", "Beamer", "Fachbuch"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Einführung in globale Zusammenhänge der Metallgewinnung und Ablauf des Rollenspiels; Gruppenbildung",
+       "material": "Arbeitsblätter"},
+      {"name": "Einarbeitung", "minuten": 30, "sozialform": "Gruppenarbeit",
+       "methode": "Simulationsspiel (Werbeagentur)", "lernhandlung": "Arbeitsauftrag erschließen und sich mit Arbeitsbögen, Fachbuch und Internet über den eigenen Werkstoff informieren",
+       "material": "Arbeitsbögen, Fachbuch, Internet"},
+      {"name": "Erarbeitung der Präsentationen", "minuten": 25, "sozialform": "Gruppenarbeit",
+       "methode": "Simulationsspiel (Werbeagentur)", "lernhandlung": "Zugespitzte Werbe- oder Gegenwerbepräsentation zum Werkstoff gestalten (Plakat, Flyer, Szene, Film o. Ä.)",
+       "material": "Flipchart, Bastelmaterial, Handys/Computer"},
+      {"name": "Präsentation", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Messerundgang", "lernhandlung": "Ergebnisse auf der fiktiven Messe vorstellen und Fragen der Besucher beantworten",
+       "material": "Gruppenprodukte"},
+      {"name": "Rollenausstieg und persönliche Positionierung", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Stuhlkreis-Runde", "lernhandlung": "Rolle verlassen und persönlich Vor- und Nachteile der Werkstoffe abwägen",
+       "material": null}
+    ],
+    "summe_min": 80,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Arbeitsbögen unterschiedlich umfangreich, binnendifferenziert einsetzbar", "pruefung_leistung": false},
+  "unsicher": ["Text nennt Zeitspannen (Einarbeitung 30-45, Erarbeitung 25-45, Präsentation 10-20; gesamt 80-120 Minuten); jeweils Untergrenze übernommen", "Dokument enthält weitere Module und einen Gesamtablauf über mehrere Wochen; erstes Modul als abgrenzbare Doppelstunde genommen"]
+}

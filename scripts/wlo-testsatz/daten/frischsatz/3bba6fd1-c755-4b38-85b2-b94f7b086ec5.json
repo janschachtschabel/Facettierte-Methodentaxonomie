@@ -1,0 +1,37 @@
+{
+  "wlo_id": "3bba6fd1-c755-4b38-85b2-b94f7b086ec5",
+  "titel": "Arbeiten 4.0 – wie sieht die zukünftige Arbeitswelt aus?",
+  "anbieter": "Joachim Herz Stiftung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/arbeiten-4-0/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Veränderung der Arbeitswelt durch Digitalisierung und KI",
+    "ziele": [
+      "Bedeutung der Digitalisierung für die Arbeitswelt erklären",
+      "Dimensionen der Digitalisierung erarbeiten",
+      "Veränderungen von Berufen durch Digitalisierung und KI aus Film und Text herausarbeiten"
+    ],
+    "vorwissen": "Strukturwandel, Drei-Sektoren-Modell",
+    "lerngruppe": null,
+    "ausstattung": ["Karikatur", "Texte", "Film", "Abspielmöglichkeit für Video"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg I", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Karikaturanalyse", "lernhandlung": "Karikatur deuten und Vorwissen zu Herausforderungen der Digitalisierung aktivieren", "material": "M1 Karikatur"},
+      {"name": "Erarbeitung I", "minuten": 15, "sozialform": "gemischt", "methode": "Textarbeit", "lernhandlung": "Dimensionen der Digitalisierung im Alltag und Beruf erarbeiten", "material": "M2, M3"},
+      {"name": "Erarbeitung II", "minuten": 20, "sozialform": "gemischt", "methode": "Film- und Textanalyse", "lernhandlung": "Veränderungen von Arbeitswelt und Berufen durch Digitalisierung und KI herausarbeiten", "material": "Film, Text M3"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Für eine Aufgabe können Hilfsaspekte bereitgestellt werden", "pruefung_leistung": false},
+  "unsicher": []
+}

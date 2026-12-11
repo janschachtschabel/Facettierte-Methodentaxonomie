@@ -1,0 +1,38 @@
+{
+  "wlo_id": "e1624b9e-42c5-4d3f-a24b-9e42c51d3f19",
+  "titel": "Didaktische Anleitung für Lehrkräfte",
+  "anbieter": "Herrmann-Scheer-Schule Berlin",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde von 20",
+  "eingabe": {
+    "fach": "Berufsbezogene Projekte (Sozialversicherungsfachangestellte)",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Nachhaltigkeit im eigenen Ausbildungsbetrieb und Gemeinwohlorientierung am Beispiel einer Krankenkasse",
+    "ziele": [
+      "Sammeln, was der eigene Ausbildungsbetrieb bereits für Nachhaltigkeit tut",
+      "An einem Praxistext die Motivation einer Krankenkasse für Gemeinwohlorientierung erläutern",
+      "Beispiele der Umsetzung den betroffenen Unternehmensbereichen zuordnen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Auszubildende zu Sozialversicherungsfachangestellten in der Berufsschule",
+    "ausstattung": ["Whiteboard", "optional Mentimeter und digitale Endgeräte", "Projektheft"],
+    "besonderheiten": "Auftakt eines Projekts über 40 Unterrichtsstunden; Betriebe sollen vorab informiert werden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Beitrag des Betriebs zur Nachhaltigkeit", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Brainstorming (Whiteboard, Karten oder Wortwolke)", "lernhandlung": "Nachhaltigkeitsaktivitäten der eigenen Ausbildungsbetriebe sammeln", "material": "Whiteboard, ggf. Mentimeter"},
+      {"name": "Gemeinwohl in einer Krankenversicherung", "minuten": 80, "sozialform": "Einzelarbeit",
+       "methode": "Textarbeit mit Impulsfragen", "lernhandlung": "Text zur Gemeinwohlorientierung einer Krankenkasse lesen, Fragen beantworten, Parallelen zum eigenen Betrieb ziehen", "material": "Projektheft S. 6-9"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze aus Wochenplan (1. Doppelstunde) und den Einzeldauern erschlossen", "Sozialform der Textarbeit nicht genannt", "Fach in WLO als Projektmanagement geführt"]
+}

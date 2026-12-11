@@ -1,0 +1,43 @@
+{
+  "wlo_id": "7dbd0df8-6cdc-45a6-ae24-2f158a0f8fa4",
+  "titel": "#Digital_Global in Action! Medienbeitrag erstellen",
+  "anbieter": "F3_kollektiv #digital_global",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.digital-global.net/uebung/medienbeitrag-erstellen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "sek2",
+    "klasse": "ab 10",
+    "dauer_min": 90,
+    "thema": "Planung eines eigenen Medienbeitrags zu digitalem, sozial-ökologisch und global gerechtem Handeln",
+    "ziele": [
+      "Eigene Handlungsmöglichkeiten für nachhaltigen und gerechten Umgang mit Digitalisierung reflektieren",
+      "Ein passendes Medienformat für ein selbst gewähltes Thema auswählen",
+      "In Kleingruppen einen realistischen Plan für einen Medienbeitrag erstellen"
+    ],
+    "vorwissen": "vorangegangene Workshop-Übungen zum Thema Digitalisierung",
+    "lerngruppe": "8-30 Teilnehmende, Schulklassen ab Klasse 10, außerschulische Jugendgruppen, junge Erwachsene; 2 Teamer",
+    "ausstattung": ["Computer/Beamer", "Internet", "Flipchart", "Moderationsmaterial", "h5p-Präsentation und Medien-Steckbriefe"],
+    "besonderheiten": "Abschlussübung eines Workshops; Umsetzung des Beitrags erfolgt danach; auch online mit Breakout-Räumen durchführbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung und Präsentation der Medienformate", "minuten": null, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Ziel und Ablauf erfahren, Medienformate gemeinsam ansehen", "material": "h5p-Präsentation, Beamer"},
+      {"name": "Themen-Brainstorming", "minuten": null, "sozialform": "gemischt", "methode": "Leitfragen mit Stillarbeit oder Murmelrunde", "lernhandlung": "Eigene Rolle digitaler Medien und eigenes Engagement reflektieren und Themen finden", "material": null},
+      {"name": "Kleingruppenbildung", "minuten": null, "sozialform": "Plenum", "methode": "Interessensbörse im Stehkreis", "lernhandlung": "Themen- oder Formatvorschläge machen und Gruppen bilden", "material": null},
+      {"name": "Planung des Medienbeitrags", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Projektplanung mit Steckbriefen", "lernhandlung": "Thema, Format, Umfang, Zeitplan und Zuständigkeiten auf Flipchart festhalten", "material": "Medien-Steckbriefe, Flipchart-Vorlage"},
+      {"name": "Diskussion und Reflexion", "minuten": 10, "sozialform": "Plenum", "methode": "Reflexionsrunde", "lernhandlung": "Planungsprozess und mögliche Reaktionen im Netz reflektieren", "material": null}
+    ],
+    "summe_min": 10,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Gruppen ggf. nach Erfahrung und Selbstvertrauen einteilen; Hinweis auf alternative, weniger komplexe Abschlussübung", "pruefung_leistung": false},
+  "unsicher": [
+    "Workshop-Übung (Methodenbeschreibung) mit erkennbarer Phasenfolge, als Plan gewertet",
+    "Dauer im Text 60-90 Min. oder länger; 90 gewählt",
+    "Nur für die Reflexionsphase Minuten angegeben"
+  ]
+}

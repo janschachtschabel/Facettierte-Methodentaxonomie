@@ -1,0 +1,52 @@
+{
+  "wlo_id": "bc7083f2-b783-4705-b083-f2b783f705a4",
+  "titel": "Proteste und Protestbewegungen im geteilten Deutschland und der Tschechoslowakei – Unterrichtsmaterial zur multimedialen Webseite",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/geschichte/arbeitsmaterial/am/proteste-und-protestbewegungen-im-geteilten-deutschland-und-der-tschechoslowakei-unterrichtsmaterial-zur-multimedialen-webseite/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Stunden 1–2 von 6–8 (Modul 1)",
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek1",
+    "klasse": "9-13",
+    "dauer_min": 90,
+    "thema": "Volksaufstand in der DDR 1953: Ursachen, Auslöser und Verlauf",
+    "ziele": [
+      "Ursachen und Auslöser des Volksaufstands 1953 herausarbeiten",
+      "Verlauf des Aufstands und die Mittel der Beteiligten beschreiben",
+      "Folgen des Aufstands für die Beteiligten und die DDR diskutieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Multimediale Website", "Comic", "Videos (Zeitzeugen, RIAS)", "Quellen- und Informationstexte", "Tafel"],
+    "besonderheiten": "Entdeckendes Lernen mit einer multimedialen Website; Ablaufpläne ausdrücklich als Vorschlag"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Stummer Impuls", "lernhandlung": "Anhand eines Comics bzw. Bildmaterials Unzufriedenheit in der DDR erkennen",
+       "material": "Comic, ggf. historische Einführung"},
+      {"name": "Erarbeitung I", "minuten": 15, "sozialform": "Gruppenarbeit",
+       "methode": "Quellenarbeit", "lernhandlung": "In Kleingruppen Ursachen und Auslöser des Aufstands aus Video, Fluchtdokumenten und Texten erschließen",
+       "material": "Zeitzeugenvideo, Fluchtdokumente, Texte zu Arbeitsbedingungen und Stalins Tod"},
+      {"name": "Sicherung I", "minuten": 7, "sozialform": "Plenum",
+       "methode": "Tafelsicherung", "lernhandlung": "Ursachen und Auslöser schriftlich festhalten",
+       "material": "Tafel"},
+      {"name": "Einführung Erarbeitung II", "minuten": 5, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Die Leitfrage zum Verlauf und zu den Mitteln des Aufstands aufnehmen",
+       "material": "Einstiegstext zur Leitfrage 2"},
+      {"name": "Erarbeitung II", "minuten": 30, "sozialform": "Gruppenarbeit",
+       "methode": "Quellenarbeit in Stammgruppen", "lernhandlung": "Verlauf, Mittel und Konsequenzen des Aufstands erarbeiten",
+       "material": "RIAS-Kommentar, Informationstext, Datenblätter, Flüchtlingszahlen"},
+      {"name": "Sicherung", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Präsentation der Gruppenergebnisse", "lernhandlung": "Ergebnisse vorstellen und besprechen; Hausaufgabe zur Erinnerung an den Aufstand",
+       "material": "Tafel"}
+    ],
+    "summe_min": 77,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasenminuten ergeben 77 statt 90 Minuten", "Tabellenlayout verschoben; Zuordnung von Inhalten zu Phasen aus Reihenfolge erschlossen", "Stufe Sek I–II, Klassen 9–13; sek1 gewählt"]
+}

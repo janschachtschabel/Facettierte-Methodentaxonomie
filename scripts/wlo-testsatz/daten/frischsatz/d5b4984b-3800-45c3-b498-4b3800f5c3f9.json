@@ -1,0 +1,58 @@
+{
+  "wlo_id": "d5b4984b-3800-45c3-b498-4b3800f5c3f9",
+  "titel": "Nutzungskonzept_BNE.pdf",
+  "anbieter": null,
+  "lizenz": null,
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 150,
+    "thema": "Bildung für nachhaltige Entwicklung im Chemieunterricht (Lehrkräftefortbildung)",
+    "ziele": [
+      "Ansatzpunkte für BNE im Chemieunterricht herausarbeiten",
+      "Beispielhafte BNE-bezogene Chemielernaufgaben konstruieren und reflektieren",
+      "Das eigene Verständnis nachhaltiger Entwicklung reflektieren und erweitern"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Chemielehrkräfte der Sekundarstufen I und II sowie beruflicher Schulen (Fortbildung)",
+    "ausstattung": ["Präsentation", "Classroom-Response-System (z. B. TaskCards, Padlet)", "digitale Endgeräte"],
+    "besonderheiten": "Fortbildungsbaustein, als Präsenz- oder Onlineseminar nutzbar; kombinierbar mit weiteren Bausteinen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung & Vorstellung", "minuten": 15, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Ankommen, sich gegenseitig vorstellen",
+       "material": "Präsentation"},
+      {"name": "Sammlung von Assoziationen zu BNE", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": "Digitale Assoziationssammlung", "lernhandlung": "Eigene Vorstellungen zu BNE digital festhalten",
+       "material": "Classroom-Response-System, digitales Endgerät"},
+      {"name": "Input zu nachhaltiger Entwicklung und BNE", "minuten": 25, "sozialform": "Lehrervortrag",
+       "methode": "Input", "lernhandlung": "Konzepte von nachhaltiger Entwicklung und BNE mit Chemiebezug aufnehmen und mit eigenen Assoziationen abgleichen",
+       "material": "Präsentation"},
+      {"name": "Erarbeitung von BNE-bezogenen Chemielernaufgaben", "minuten": 30, "sozialform": "Partnerarbeit",
+       "methode": null, "lernhandlung": "In schulformgleichen Paaren eine BNE-bezogene Lernaufgabe mit Zielkonflikten und Nachhaltigkeitsdimensionen planen",
+       "material": "Digitale Endgeräte"},
+      {"name": "Pause", "minuten": 15, "sozialform": null,
+       "methode": null, "lernhandlung": null,
+       "material": null},
+      {"name": "Gegenseitige Vorstellung und Reflexion der erstellten Aufgaben", "minuten": 30, "sozialform": "Gruppenarbeit",
+       "methode": null, "lernhandlung": "In themenheterogenen Vierergruppen Aufgaben präsentieren und diskutieren",
+       "material": "Arbeitsergebnisse"},
+      {"name": "Übergreifende Diskussion von Chancen und Herausforderungen", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Plenumsdiskussion", "lernhandlung": "Chancen und Schwierigkeiten bei der Aufgabenerstellung diskutieren und Ressourcen austauschen",
+       "material": "Präsentation"},
+      {"name": "Abschluss/Gelenkstelle zum nächsten Baustein", "minuten": 10, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Abschluss und Überleitung zu weiteren Bausteinen",
+       "material": null}
+    ],
+    "summe_min": 150,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Fortbildungsbaustein für Lehrkräfte (150 Min. inkl. 15 Min. Pause), unter der 180-Minuten-Grenze aufgenommen", "Metadatenkopf ohne Anbieter, Lizenz und URL (Text nennt CC BY 4.0, Universität Paderborn)", "Sozialformspalte der Detailtabelle verschoben; Sozialformen aus Tabelle 1 übernommen"]
+}

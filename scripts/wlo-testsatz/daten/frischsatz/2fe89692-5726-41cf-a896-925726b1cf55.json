@@ -1,0 +1,122 @@
+{
+ "wlo_id": "2fe89692-5726-41cf-a896-925726b1cf55",
+ "titel": "Modul 3 - Digital-gestütztes Unterrichten im Übergang vom Sach- zum Fachunterricht: Lernvideos",
+ "anbieter": "ComeIn",
+ "lizenz": "CC_BY_SA 4.0",
+ "url": null,
+ "verlaufsplan": false,
+ "grund_kein_plan": "nur Reihenablauf: Block über 180 Min. (225 Min.) ohne Stundengrenze",
+ "stunde": "Modul 3 von 4 (Fortbildungsnachmittag)",
+ "eingabe": {
+  "fach": "Sachunterricht/Technik (Lehrkräftefortbildung)",
+  "stufe": "erwachsenenbildung",
+  "klasse": null,
+  "dauer_min": 225,
+  "thema": "Lernvideos von und für Kinder im technikbezogenen Sach- und Fachunterricht",
+  "ziele": [
+   "Merkmale und Einsatzmöglichkeiten von Lern- und Erklärvideos kennen",
+   "Qualitätskriterien, Potenziale und Grenzen von Erklärvideos für Kinder einschätzen",
+   "Ein eigenes Erklärvideo nach erarbeiteten Kriterien planen und produzieren"
+  ],
+  "vorwissen": "vorangegangenes Fortbildungsmodul der Reihe",
+  "lerngruppe": "Lehrkräfte für Sachunterricht, Technik und Informatik (Klassen 5/6), Fortbildner:innen und Multiplikator:innen",
+  "ausstattung": [
+   "Beamer",
+   "Laptop/Tablet",
+   "Kameras/Smartphones und Stativ",
+   "Schnittsoftware",
+   "Online-Umfragetool",
+   "Storyboard-Vorlage"
+  ],
+  "besonderheiten": "Ablauf jeweils für Präsenz- und Onlineformat beschrieben; Transkripte für Barrierefreiheit"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Begrüßung und Vorstellung Tagesablauf",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Plenumsgespräch, Vorstellen der Agenda",
+    "lernhandlung": "Ablauf und Ziele zur Kenntnis nehmen",
+    "material": "Agenda-Folie, Beamer"
+   },
+   {
+    "name": "Erinnerung an vergangenes Modul",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Dialogische Wiederholung, Blitzlicht",
+    "lernhandlung": "Kernthemen des Vormoduls wiederholen",
+    "material": "Moderationskarten"
+   },
+   {
+    "name": "Abfrage Vorerfahrungen",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Umfrage mit anschließendem Austausch",
+    "lernhandlung": "Eigene Erfahrungen mit Erklärvideos reflektieren und Beispiele teilen",
+    "material": "Online-Umfragetool"
+   },
+   {
+    "name": "Kaffeepause",
+    "minuten": 20,
+    "sozialform": null,
+    "methode": null,
+    "lernhandlung": "Informeller Austausch",
+    "material": null
+   },
+   {
+    "name": "Theoretischer Input: Lernvideos",
+    "minuten": 40,
+    "sozialform": "Lehrervortrag",
+    "methode": "Vortrag mit Praxisbeispielen",
+    "lernhandlung": "Merkmale, Einsatz und Qualitätskriterien von Lernvideos aufnehmen",
+    "material": "Präsentation, Handout mit Kriterien"
+   },
+   {
+    "name": "Analyse von Erklärvideos von Kindern",
+    "minuten": 30,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Kriteriengeleitete Videoanalyse",
+    "lernhandlung": "Ein Kinder-Erklärvideo anhand von Kriterien analysieren",
+    "material": "Beispielvideo, Analysebogen"
+   },
+   {
+    "name": "Erstellung von Erklärvideos für Kinder",
+    "minuten": 60,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Videoproduktion",
+    "lernhandlung": "Eigenes Erklärvideo planen und drehen",
+    "material": "Kameras/Smartphones, Schnittsoftware, Storyboard-Vorlage"
+   },
+   {
+    "name": "Präsentation und Reflexion der erstellten Videos",
+    "minuten": 30,
+    "sozialform": "Plenum",
+    "methode": "Präsentation mit Feedbackbögen",
+    "lernhandlung": "Videos zeigen, Feedback geben und Produktion reflektieren",
+    "material": "Beamer, Feedbackbögen"
+   },
+   {
+    "name": "Abschluss und Ausblick",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Moderierte Abschlussrunde",
+    "lernhandlung": "Erkenntnisse zusammenfassen und Ausblick auf das nächste Modul erhalten",
+    "material": "Präsentationsfolie"
+   }
+  ],
+  "summe_min": 225,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Lehrkräftefortbildung statt Schulstunde; Veranstaltung von 225 Minuten",
+  "Präsenzvariante gewählt",
+  "Tabellenspalten im Text verschoben, Zuordnung Phase-Inhalt erschlossen",
+  "URL in WLO-Metadaten leer"
+ ]
+}

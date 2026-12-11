@@ -1,0 +1,45 @@
+{
+  "wlo_id": "5a899374-c197-4edb-8993-74c1979edbef",
+  "titel": "Automatisches Bewässerungssystem mit micro:bit",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/automatisches-bewaesserungssystem-mit-microbit/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 3",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": "5-8",
+    "dauer_min": null,
+    "thema": "Bedeutung von Pflanzen für Ökosysteme und Klima (Auftakt eines micro:bit-Bewässerungsprojekts)",
+    "ziele": [
+      "Die Bedeutung von Pflanzen für die Umwelt erläutern",
+      "Überlegen, was sich ohne Pflanzen ändern würde"
+    ],
+    "vorwissen": "Erste Unterrichtsstunde mit dem micro:bit",
+    "lerngruppe": null,
+    "ausstattung": ["Computer/Tablet mit Internet", "Beamer/interaktives Whiteboard", "Plakate", "Informationsblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Lehrervortrag",
+       "methode": "Projektüberblick mit Video oder Prototyp-Vorführung", "lernhandlung": "Ablauf des Gesamtprojekts kennenlernen",
+       "material": "Projektvideo oder Prototyp"},
+      {"name": "Arbeitsphase", "minuten": 60, "sozialform": "Gruppenarbeit",
+       "methode": "Placemat", "lernhandlung": "Erst allein, dann in Vierergruppen Gedanken zur Wichtigkeit von Pflanzen notieren und austauschen",
+       "material": "Plakate, alternativ digitales Brainstormingtool"},
+      {"name": "Arbeitsphase", "minuten": 35, "sozialform": "gemischt",
+       "methode": "Ergebnissammlung mit Lehrererklärung", "lernhandlung": "Gruppenergebnisse im Plenum zusammentragen und Rolle von Pflanzen im Ökosystem erklärt bekommen, ggf. selbst recherchieren",
+       "material": "Informationsblatt, Webseite"},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Ausblick auf die nächste Einheit erhalten, Hausaufgabe notieren",
+       "material": null}
+    ],
+    "summe_min": 110,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Minutenangaben der 1. Einheit summieren sich auf 110 Minuten, obwohl das Projekt 4 x 45 Minuten umfasst; Einheitendauer nicht angegeben", "Placemat-Auftrag nennt selbst nur 15 Minuten"]
+}

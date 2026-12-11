@@ -1,0 +1,46 @@
+{
+  "wlo_id": "5106e2b7-4ab0-4f64-ab05-7c07271db238",
+  "titel": "Im Praxistest: Forschen mit GrafStat – Umweltbewusstsein und Klimaschutz",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": null,
+  "url": "https://www.bpb.de/lernen/angebote/rezensionen/510915/im-praxistest-forschen-mit-grafstat-umweltbewusstsein-und-klimaschutz/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "ein Unterrichtsschritt (Baustein 4)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Klimaschutz im Alltag: individuelle Maßnahmen und politische Verantwortung",
+    "ziele": [
+      "Strategien für ein klimafreundlicheres Alltagsleben kennen und diskutieren",
+      "Chancen und Grenzen politischen Handelns beim Klimaschutz beurteilen",
+      "Eigenes Verhalten kritisch reflektieren und alternative Handlungskonzepte bewerten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Karikatur bzw. Online-Quiz", "Text- und Bildmaterialien", "Recherchemöglichkeit"],
+    "besonderheiten": "Rezension; Material von 2007, Aktualisierung über Dossier empfohlen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Karikatur im gelenkten Unterrichtsgespräch (alternativ Quiz)", "lernhandlung": "Betroffenheit erkennen, Maßnahmen zur CO2-Reduktion sammeln und nach Zuständigkeit clustern",
+       "material": "Karikatur oder Quiz zur Energiewende"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Gruppenpuzzle", "lernhandlung": "in Expertengruppen Maßnahmen zu Mobilität, Ernährung, Strom oder Heizen erarbeiten und in Stammgruppen weitergeben",
+       "material": "Materialien Baustein 4, Dossier Energiepolitik"},
+      {"name": "Diskussion", "minuten": null, "sozialform": "Plenum",
+       "methode": "Plenumsdiskussion", "lernhandlung": "Anteil der Bereiche an den Emissionen diskutieren",
+       "material": null},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum",
+       "methode": "Reflexion", "lernhandlung": "Maßnahmensammlung prüfen, ergänzen und Verantwortung von Bürgern und Politik reflektieren",
+       "material": "Sammlung aus dem Einstieg"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Materialzuweisung nach Anforderungsniveau, eigene Recherche, Zusatzschreibauftrag für Leistungsstarke", "pruefung_leistung": false},
+  "unsicher": ["Keine Dauer angegeben, ob Einzelstunde unklar", "Stufe nicht angegeben, Sek I angenommen", "Text ist eine Rezension mit Umsetzungsvorschlag"]
+}

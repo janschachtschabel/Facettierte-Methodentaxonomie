@@ -1,0 +1,40 @@
+{
+  "wlo_id": "e70d9c90-f953-4d7c-8d9c-90f9530d7cbc",
+  "titel": "MLLdigital K1: Bewegungslernen durch Videoanalyse und -feedback im Bewegungsfeld Laufen, Springen, Werfen (ComeNet2) - Kurzfortbildung",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Videofeedback und Videoanalyse beim Weitsprung (Kurzfortbildung für Sportlehrkräfte)",
+    "ziele": [
+      "Möglichkeiten von Videoanalyse und Videofeedback im Sportunterricht kennenlernen",
+      "Zwei Formen der Videonutzung praktisch erproben",
+      "Chancen, Voraussetzungen und Grenzen für den eigenen Unterricht reflektieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Sportlehrkräfte aller Schulformen",
+    "ausstattung": ["Laptop", "Beamer", "Tablets mit Video-Delay-App", "Stativ", "Weichbodenmatten", "Bloxx", "Beobachtungsbögen", "Lerntheke"],
+    "besonderheiten": "Präsenzfortbildung in der Sporthalle"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Theoretischer Einstieg", "minuten": 20, "sozialform": "Lehrervortrag", "methode": "Impulsvortrag mit Präsentation", "lernhandlung": "Grundlagen, Chancen, Grenzen und Datenschutz der Videoanalyse kennenlernen", "material": "PowerPoint-Präsentation"},
+      {"name": "Gemeinsame Erwärmung", "minuten": 10, "sozialform": "Plenum", "methode": "Sprunggarten", "lernhandlung": "Sich mit Sprungformen über Hindernisse sportartspezifisch aufwärmen", "material": "Bloxx"},
+      {"name": "Erläuterung der Leitfragen", "minuten": 1, "sozialform": "Lehrervortrag", "methode": null, "lernhandlung": "Leitfragen für die Erprobung zur Kenntnis nehmen", "material": null},
+      {"name": "Video-Delay", "minuten": 15, "sozialform": "Stationen", "methode": "Stationsarbeit mit verzögerter Videowiedergabe", "lernhandlung": "Weitsprung ausführen und eigene Bewegung direkt danach am Tablet unter Beobachtungsschwerpunkt prüfen", "material": "Tablets mit Delay-App, Matten, Stativ"},
+      {"name": "Videoanalyse mit der Tablet-Kamera", "minuten": 25, "sozialform": "Gruppenarbeit", "methode": "Videoanalyse mit Beobachtungsbogen und Peer-Feedback", "lernhandlung": "Sprünge gegenseitig filmen, analysieren, üben und Aufnahmen vergleichen", "material": "Tablets, Beobachtungsbögen, Lerntheke, SchulsportApp"},
+      {"name": "Abschlussrunde und Ausblick", "minuten": 15, "sozialform": "Plenum", "methode": "Reflexionsgespräch anhand von Leitfragen", "lernhandlung": "Möglichkeiten und Grenzen diskutieren, offene Fragen klären", "material": null}
+    ],
+    "summe_min": 86,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Beobachtungsschwerpunkte je nach Vorkenntnissen der Teilnehmenden", "pruefung_leistung": false},
+  "unsicher": ["Lehrkräftefortbildung statt Schulstunde", "Praxisphasen im Plan summieren auf 51 statt der angegebenen 55 Minuten"]
+}

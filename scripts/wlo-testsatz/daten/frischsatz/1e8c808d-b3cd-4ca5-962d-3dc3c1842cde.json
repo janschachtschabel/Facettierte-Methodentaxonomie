@@ -1,0 +1,57 @@
+{
+  "wlo_id": "1e8c808d-b3cd-4ca5-962d-3dc3c1842cde",
+  "titel": "Unterrichtsmaterialien Anne ici - Sélima là-bas.pdf",
+  "anbieter": "Ernst Klett Sprachen GmbH",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.klett-sprachen.de/downloads/6566/Unterrichtsmaterialien/pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Erste Doppelstunde zum ersten Teil der Lektüre",
+  "eingabe": {
+    "fach": "Französisch",
+    "stufe": "sek1",
+    "klasse": "ab 4. Lernjahr",
+    "dauer_min": 90,
+    "thema": "Einstieg in die Jugendlektüre „Anne ici – Sélima là-bas“: Kapitel 1 und französisches Schulsystem",
+    "ziele": [
+      "Sich dem Romanthema annähern und Erwartungen äußern",
+      "Kapitel 1 lesen und mit den eigenen Erwartungen vergleichen",
+      "Landeskundliche Grundbegriffe wie Schulsystem und HLM kennen"
+    ],
+    "vorwissen": "mindestens drei bis vier Lernjahre Französisch",
+    "lerngruppe": null,
+    "ausstattung": ["Lektüre", "Kopiervorlage 4", "Tafel oder Folie", "Overheadprojektor", "ggf. Internet"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Annäherung an Kapitel 1: Gedanken notieren", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Stichworte zu Leitfragen der Kopiervorlage notieren",
+       "material": "Kopiervorlage 4"},
+      {"name": "Annäherung an Kapitel 1: Austausch", "minuten": 15, "sozialform": "Partnerarbeit",
+       "methode": "Gespräch zu zweit oder in Kleingruppen", "lernhandlung": "Erwartungen und Gedanken austauschen",
+       "material": null},
+      {"name": "Lektüre des Kapitels 1", "minuten": 15, "sozialform": "Einzelarbeit",
+       "methode": "Stillarbeit", "lernhandlung": "Kapitel 1 still lesen",
+       "material": "Lektüre Kapitel 1"},
+      {"name": "Vergleich mit den Erwartungen", "minuten": 15, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Eigene Stichworte mit dem Text vergleichen, ggf. im Plenum",
+       "material": "Lektüre Kapitel 1"},
+      {"name": "Landeskundliche Informationen", "minuten": null, "sozialform": "gemischt",
+       "methode": "Lehrer- oder Schülervortrag bzw. Internetrecherche", "lernhandlung": "Informationen zum französischen Schulsystem und zu Sozialwohnungen aufnehmen",
+       "material": "Tafel oder Folie"},
+      {"name": "Eindrücke festhalten", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Einen Satz zum eigenen Leseeindruck auf eine gemeinsame Folie schreiben",
+       "material": "Folie, OHP"}
+    ],
+    "summe_min": 55,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Dauer des Vergleichs je nach Vorwissen; Vergleich in kleinen Gruppen auch im Plenum", "pruefung_leistung": false},
+  "unsicher": [
+    "Zuordnung der Minutenangaben in der Tabellenspalte zu den Teilschritten aus der Reihenfolge erschlossen",
+    "Für Landeskunde und Abschluss keine Minuten angegeben, daher Summe unter 90",
+    "Vorgeschaltete Alternativ-Aktivitäten vor der Lektüre (je eine Stunde) ohne benannte Phasen nicht gewählt",
+    "Hausaufgabe (Schreibauftrag) nicht als Phase aufgenommen; Stufe Sek I oder II je nach Lernjahr"
+  ]
+}

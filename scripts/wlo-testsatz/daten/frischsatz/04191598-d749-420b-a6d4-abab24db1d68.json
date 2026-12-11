@@ -1,0 +1,47 @@
+{
+  "wlo_id": "04191598-d749-420b-a6d4-abab24db1d68",
+  "titel": "Verbraucherrecht beim Online-Shopping",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA 3.0",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/wirtschaftslehre/unterrichtseinheit/ue/verbraucherrecht-beim-online-shopping/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Widerruf von Fernabsatzverträgen beim Online-Kauf",
+    "ziele": [
+      "Begriffe Fernabsatzvertrag und Widerruf kennen, einordnen und auf Fälle anwenden",
+      "Die Verbraucherzentrale als Beratungsstelle kennenlernen",
+      "Rechtstexte erschließen und fallbezogen anwenden",
+      "Verbraucherrechtliches Wissen auf berufliche Fragen übertragen"
+    ],
+    "vorwissen": "Zustandekommen und Inhalte von Kaufverträgen",
+    "lerngruppe": "Berufsschulklasse mit Auszubildenden verschiedener Branchen",
+    "ausstattung": ["Overheadprojektor/Folien", "Einstiegsfolie", "Arbeitsblatt", "Gesetzestext (BGB)", "Lösungsblatt"],
+    "besonderheiten": "Didaktisch reduziert auf § 312 b–d und §§ 355–357 BGB"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Fallbeispiel auf Folie, fragend-entwickelndes Unterrichtsgespräch", "lernhandlung": "Widerrufsbrief einer Kundin lesen und das Problem erschließen",
+       "material": "Einstiegsfolie"},
+      {"name": "Problematisierung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "fragend-entwickelndes Unterrichtsgespräch", "lernhandlung": "Auf Basis des Vorwissens Vermutungen äußern und mögliche Informationsquellen vorschlagen",
+       "material": null},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "offene Partnerarbeit", "lernhandlung": "Aufgaben mit Hilfe des Gesetzestextes lösen, einzelne Paare halten Ergebnisse auf Folie fest",
+       "material": "Arbeitsblatt, Gesetzestext"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Schülerpräsentation", "lernhandlung": "Ergebnisse vorstellen, vergleichen, korrigieren und Widerrufsrecht aus Unternehmenssicht problematisieren",
+       "material": "Folien, Lösungsblatt"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "schwächere Gruppen erhalten statt Gesetzestext einen Informationstext der Verbraucherzentrale", "pruefung_leistung": false},
+  "unsicher": ["Dauer aus '1 Unterrichtsstunde' als 45 min angenommen", "Phasennamen teils aus dem Kommentar erschlossen"]
+}

@@ -1,0 +1,49 @@
+{
+  "wlo_id": "13820b18-d59d-4034-9989-6e9344c164fd",
+  "titel": "Fluchtursachen verstehen – Geflüchtete willkommen heißen | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.globaleslernen.de/de/bildungsmaterialien/alle/fluchtursachen-verstehen-gefluechtete-willkommen-heissen",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde von 3 (plus optionale 4. Einheit)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Fluchtgründe und übergeordnete Fluchtursachen",
+    "ziele": [
+      "Verschiedene Fluchtgründe und Fluchtursachen unterscheiden",
+      "Globale Zusammenhänge zwischen Fluchtursachen und der Politik sowie dem Verhalten von Industrieländern erkennen",
+      "Bezüge zwischen Fluchtursachen und dem eigenen Alltag und Lebensstil herstellen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["4 Plakate", "dicke Filzstifte", "Klebeband oder Magnete für die Tafel", "ausgedruckte Quiz-Antworten"],
+    "besonderheiten": "Optionaler Exkurs (15 Min.) zu Asyl und Aufenthaltserlaubnis in Deutschland, geeignet ab Klasse 9"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Gründe für Flucht und Migration", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Plakatgestaltung / Sammeln", "lernhandlung": "Gründe für freiwilliges und erzwungenes Verlassen der Heimat sammeln und Migration von Flucht unterscheiden",
+       "material": "Plakate"},
+      {"name": "Übung „Stell dir vor, dass …“", "minuten": 25, "sozialform": "Plenum",
+       "methode": "Positionierung im Raum", "lernhandlung": "Sich zu vorgelesenen Fluchtszenarien positionieren und die eigene Entscheidung begründen",
+       "material": "Liste mit Fluchtgründen"},
+      {"name": "Reflexion: Fluchtursachen", "minuten": 15, "sozialform": "Unterrichtsgespräch",
+       "methode": "Klassengespräch mit Plakat", "lernhandlung": "Konkrete Fluchtgründe übergeordneten Ursachen zuordnen und Verbindungslinien ziehen",
+       "material": "Plakat „Übergeordnete Fluchtursachen“"},
+      {"name": "Übung: Drei-Ecken-Spiel", "minuten": 25, "sozialform": "Plenum",
+       "methode": "Drei-Ecken-Spiel (Quiz)", "lernhandlung": "Quizfragen durch Wahl einer Raumecke beantworten und Antworten begründen und diskutieren",
+       "material": "Quizfragen, ausgedruckte Antworten"},
+      {"name": "Abschlussdiskussion", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Klassengespräch", "lernhandlung": "Globale Abhängigkeiten zwischen Fluchtursachen, Politik und eigenem Alltagshandeln diskutieren",
+       "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Exkurs zu Asyl erst ab Klasse 9 empfohlen", "pruefung_leistung": false},
+  "unsicher": ["Fach und Klassenstufe im Text nicht festgelegt; Fach aus WLO-Metadaten gewählt", "Optionaler Exkurs (15 Min.) nicht in die Phasen aufgenommen"]
+}

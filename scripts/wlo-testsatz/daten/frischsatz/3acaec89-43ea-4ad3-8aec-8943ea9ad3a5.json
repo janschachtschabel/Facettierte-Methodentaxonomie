@@ -1,0 +1,42 @@
+{
+  "wlo_id": "3acaec89-43ea-4ad3-8aec-8943ea9ad3a5",
+  "titel": "Einsatz künstlicher Intelligenz im Chemieunterricht",
+  "anbieter": "",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 160,
+    "thema": "Künstliche Intelligenz im Chemieunterricht und in der Unterrichtsplanung (Lehrkräftefortbildung)",
+    "ziele": [
+      "Grundlegende Funktionsweise von KI und Sprachmodellen verstehen",
+      "Nutzen von KI für Chemieunterricht und dessen Planung diskutieren",
+      "KI-Werkzeuge eigenständig erproben und Chancen wie Herausforderungen reflektieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Chemielehrkräfte in der Fortbildung",
+    "ausstattung": ["Präsentation", "digitale Endgeräte", "Zugang zu ChatGPT", "Soekia GPT (Online-Tool)"],
+    "besonderheiten": "Fortbildungsbaustein, präsent oder online, mit weiteren Bausteinen kombinierbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung & Vorstellung", "minuten": 15, "sozialform": "Plenum", "methode": null, "lernhandlung": "Teilnehmende stellen sich vor", "material": "Präsentation"},
+      {"name": "Erfahrungsaustausch", "minuten": 15, "sozialform": "gemischt", "methode": "Kleingruppenaustausch mit Bündelung im Plenum", "lernhandlung": "Erfahrungen mit KI in Planung und Unterricht austauschen, Chancen und Herausforderungen sammeln", "material": "Präsentation"},
+      {"name": "Theoretischer Input zur Funktion von KI", "minuten": 30, "sozialform": "gemischt", "methode": "Input und Erprobung eines didaktisierten Sprachmodells", "lernhandlung": "Funktionsweise von Sprachmodellen mit Soekia GPT erkunden", "material": "Präsentation, Soekia GPT"},
+      {"name": "Anwendungsbeispiele von KI im Chemieunterricht und zur Unterrichtsplanung", "minuten": 30, "sozialform": "gemischt", "methode": null, "lernhandlung": "Vorbereiteten Chatbot zur Experimentauswertung nutzen, dessen Prompt im Plenum analysieren", "material": "ChatGPT, Präsentation"},
+      {"name": "Pause", "minuten": 15, "sozialform": null, "methode": null, "lernhandlung": null, "material": null},
+      {"name": "Individuelle Erprobung von KI", "minuten": 30, "sozialform": "Partnerarbeit", "methode": null, "lernhandlung": "Verschiedene KI-Tools für eigene Vorhaben erproben (Bilder, Chatbots)", "material": "ChatGPT"},
+      {"name": "Übergreifende Reflexion", "minuten": 15, "sozialform": "Plenum", "methode": "Reflexionsgespräch", "lernhandlung": "Chancen und Herausforderungen auf Basis der Erprobung diskutieren", "material": "Präsentation"},
+      {"name": "Abschluss/Gelenkstelle zum nächsten Baustein", "minuten": 10, "sozialform": "Plenum", "methode": null, "lernhandlung": "Abschluss und Überleitung", "material": null}
+    ],
+    "summe_min": 160,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Arbeitsauftrag der Erprobung richtet sich nach individuellen Bedürfnissen", "pruefung_leistung": false},
+  "unsicher": ["Fortbildung; Summe enthält 15 Min. Pause", "Anbieter in Metadaten leer", "Individuelle Erprobung als Einzel-/Partnerarbeit, hier Partnerarbeit eingetragen"]
+}

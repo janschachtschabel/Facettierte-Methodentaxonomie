@@ -1,0 +1,43 @@
+{
+  "wlo_id": "c473393a-3b5b-458f-b339-3a3b5b458f50",
+  "titel": "Identitätsdarstellung in Augmented Reality mit Delightex",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/identitaetsdarstellung-in-augmented-reality-mit-delightex/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde (Projekteinführung) von 6",
+  "eingabe": {
+    "fach": "Philosophie",
+    "stufe": "sek1",
+    "klasse": "5",
+    "dauer_min": 60,
+    "thema": "Einführung in ein AR-Projekt zur eigenen Identität (Ich-Box mit Delightex)",
+    "ziele": [
+      "Ideen sammeln, wie das eigene Ich als Box dargestellt werden kann",
+      "Grundfunktionen und Navigation des Online-Editors Delightex kennenlernen",
+      "Umsetzbarkeit der eigenen Ideen in Delightex einschätzen"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": null,
+    "ausstattung": ["Tablets oder Computer mit Internet", "Beamer oder interaktives Whiteboard", "Kopfhörer", "Papier und Stift"],
+    "besonderheiten": "Delightex-Lizenzen und Merge Cubes nötig"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorstellung des Projektes", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Brainstorming", "lernhandlung": "Zu einem Zitatimpuls Ideen zum eigenen Ich als Box sammeln, Editor-Vorstellung verfolgen und in Kleingruppen weiter sammeln",
+       "material": "Beamer/Whiteboard, Zitat"},
+      {"name": "Erarbeitung", "minuten": 40, "sozialform": "Gruppenarbeit",
+       "methode": null, "lernhandlung": "Ideen zur Gestaltung des Würfels planen und die Plattform mit Erklärvideos und Lernkarten erkunden",
+       "material": "Tablets/Computer, Erklärvideos, Lernkarten"},
+      {"name": "Abschluss", "minuten": 10, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Offene Fragen klären und Planungsstand reflektieren; Ausblick erhalten",
+       "material": null}
+    ],
+    "summe_min": 60,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": []
+}

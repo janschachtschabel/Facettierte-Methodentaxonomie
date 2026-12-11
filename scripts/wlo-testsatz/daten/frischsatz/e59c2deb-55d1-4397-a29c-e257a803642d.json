@@ -1,0 +1,47 @@
+{
+  "wlo_id": "e59c2deb-55d1-4397-a29c-e257a803642d",
+  "titel": "Was ist der Klimawandel? Die Klimakonferenz und ich",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/was-ist-der-klimawandel-die-klimakonferenz-und-ich/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "7-10",
+    "dauer_min": 45,
+    "thema": "Natürliche und menschengemachte Ursachen des Klimawandels",
+    "ziele": [
+      "Hintergründe des menschengemachten Klimawandels kennenlernen",
+      "Eigene Rolle im Klimawandel reflektieren",
+      "Sachinformationen aus einem Erklärfilm und Sachtexten entnehmen und notieren",
+      "Gelerntes für jüngere Lernende verständlich erklären"
+    ],
+    "vorwissen": "Grundbegriffe wie Treibhauseffekt und Kohlenstoffdioxid",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter", "Erklärvideo (Beamer/Internet)"],
+    "besonderheiten": "Auszug aus einem Materialpaket einer Tropenwaldstiftung"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Vorwissensaktivierung mit Sachtext", "lernhandlung": "Vorwissen austauschen, wichtige Punkte im Sachtext markieren und besprechen",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung I", "minuten": 5, "sozialform": "Einzelarbeit",
+       "methode": "Erklärfilm mit Notizen", "lernhandlung": "Erklärfilm ansehen und Notizen machen",
+       "material": "Erklärvideo"},
+      {"name": "Erarbeitung II", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": "Lückentext", "lernhandlung": "Gesehenes ordnen und Wissen mit Lückentext und Fragen prüfen",
+       "material": "Arbeitsblatt 2"},
+      {"name": "Sicherung", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Ergebnisvergleich und adressatengerechtes Erklären", "lernhandlung": "Ergebnisse vergleichen und Thema für Jüngere vereinfacht erklären",
+       "material": "Lösungen"}
+    ],
+    "summe_min": 40,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen erschlossen", "Stufe Sek I/II laut Metadaten, Klasse 7-10 laut Text"]
+}

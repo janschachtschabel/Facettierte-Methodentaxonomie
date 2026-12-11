@@ -1,0 +1,47 @@
+{
+  "wlo_id": "3ac40947-0f72-48f1-8409-470f7218f175",
+  "titel": "Named Entity Recognition mit Stanford NER lehren",
+  "anbieter": "forTEXT",
+  "lizenz": "CC_BY_SA 3.0",
+  "url": "https://portal.fortext.org/routinen/lehrmodule/named-entity-recognition-mit-stanford-ner-lehren",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Sitzung von 2",
+  "eingabe": {
+    "fach": "Germanistik",
+    "stufe": "hochschule",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Automatische Erkennung von Figurenreferenzen in Erzähltexten von 1899 mit Named Entity Recognition (StanfordNER)",
+    "ziele": [
+      "Grundprinzip der Named Entity Recognition verstehen und eigene Einsatzideen formulieren",
+      "Das Werkzeug StanfordNER sicher bedienen und ein vortrainiertes Modell auf einen Text anwenden",
+      "Stärken und Grenzen der automatischen Annotation kritisch einschätzen",
+      "Figurenbezeichnungen in Prosa des fin de siècle als Trainingsdaten annotieren"
+    ],
+    "vorwissen": "Methodeneintrag und Tooleintrag vorab gelesen, Videofallstudie gesehen, StanfordNER heruntergeladen und ausprobiert",
+    "lerngruppe": "Studierende, bis zu 30 Lernende",
+    "ausstattung": ["Laptops für alle Lernenden", "Laptop und Beamer für Lehrende", "StanfordNER", "Textkorpus und Trainingsdaten"],
+    "besonderheiten": "Auch virtuell durchführbar; dann Pausen ohne Kamera für individuelle Hilfe einplanen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorab und Einstieg", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Impulsvortrag mit Plenumsdiskussion", "lernhandlung": "Fragen zur vorbereitenden Lektüre klären und erste Ideen für den Einsatz der Methode äußern",
+       "material": "Beamer, Laptop, Einführungsfolien"},
+      {"name": "Problematisierung", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Diskussion im Plenum", "lernhandlung": "Erkannte Kategorien und ihre literaturwissenschaftliche Relevanz sowie das Verhältnis von Text und Daten diskutieren",
+       "material": "Beamer, Laptop"},
+      {"name": "Erarbeitung", "minuten": 70, "sozialform": "gemischt",
+       "methode": "Tool-Demonstration mit angeleiteter Hands-on-Übung", "lernhandlung": "Tool starten, Sprachmodell und Text laden, automatische Annotation auswerten und mit dem Annotieren eigener Trainingsdaten beginnen",
+       "material": "Laptops, StanfordNER, Korpus, Trainingsdaten-Tabellen"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Verlaufsraster gilt für beide Sitzungen (2 x 90 Min.); Grenze der ersten Sitzung nach Einstieg, Problematisierung und erstem Teil der Erarbeitung erschlossen (10+10+70 Min.)",
+    "Erarbeitungsphase setzt sich in Sitzung 2 fort (Training, Sicherung, Reflexion)"
+  ]
+}

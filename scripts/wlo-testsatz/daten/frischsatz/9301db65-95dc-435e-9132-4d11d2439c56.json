@@ -1,0 +1,39 @@
+{
+  "wlo_id": "9301db65-95dc-435e-9132-4d11d2439c56",
+  "titel": "Teil 2: Wie hängen die Mechanismen von digitalen Plattformen mit der Meinungsbildung zusammen?",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.bpb.de/lernen/digitale-bildung/politische-bildung-in-einer-digitalen-welt/unterrichtsmaterialien/506330/teil-2-wie-haengen-die-mechanismen-von-digitalen-plattformen-mit-der-meinungsbildung-zusammen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "ab 9/10",
+    "dauer_min": null,
+    "thema": "Dynamiken von Diskussionen in sozialen Netzwerken und ihre Wirkung auf Meinungsbildung",
+    "ziele": [
+      "Verlauf einer Online-Diskussion untersuchen und als Ablaufdiagramm darstellen",
+      "Beiträge und Reaktionen charakterisieren, die Diskussionsverläufe prägen",
+      "Auswirkungen solcher Mechanismen auf Nutzer und Gesellschaft bewerten",
+      "Ansätze für konstruktiven Austausch im Netz entwickeln"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Beamer", "mobile Endgeräte je Gruppe (auch BYOD)", "Internetzugang", "Whiteboard/Pinnwand"],
+    "besonderheiten": "Hinweis: aufkommende Klassenkonflikte zunächst klären"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Brainstorming mit Mindmap, Fallbeispiel-Impuls", "lernhandlung": "Eigene Erfahrungen mit Online-Diskussionen schildern und an Fallbeispielen Verläufe beschreiben", "material": "Beamer, Whiteboard, Fallbeispiele"},
+      {"name": "Arbeitsphase / Versuch", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Analyse mit Checkliste", "lernhandlung": "Ausgewählte Diskussion auf einer Plattform untersuchen und als Ablaufdiagramm darstellen", "material": "Arbeitsblatt mit Checkliste, Endgeräte"},
+      {"name": "Vorstellung der Ergebnisse", "minuten": null, "sozialform": "Plenum", "methode": "Präsentation mit Diskussion", "lernhandlung": "Diagramme vorstellen, Verläufe vergleichen, typische Mechanismen herausarbeiten", "material": "Ablaufdiagramme, Mindmap"},
+      {"name": "Bewertung / Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Diskussion", "lernhandlung": "Folgen bewerten und Ideen für konstruktive Online-Diskussionen sammeln", "material": "Mindmap"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Keine Dauer angegeben; Umfang einer Stunde nicht gesichert", "Klassenstufe 9/10 kann sek1 oder sek2 sein"]
+}

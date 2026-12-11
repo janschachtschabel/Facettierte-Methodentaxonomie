@@ -1,0 +1,59 @@
+{
+  "wlo_id": "41a8e5dc-5dd2-45c4-8211-b50c7f040cde",
+  "titel": "Unterrichtsmaterial „Plötzlich schwanger?! Und deine Welt steht Kopf“",
+  "anbieter": "Bundesministerium für Familie, Senioren, Frauen und Jugend",
+  "lizenz": "COPYRIGHT_FREE ",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (1. und 2. Unterrichtsstunde)",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Frühe und ungeplante Schwangerschaften und das Hilfetelefon „Schwangere in Not“",
+    "ziele": [
+      "Für Lebenslagen von Frauen sensibilisiert werden, die früh oder unter schwierigen Umständen schwanger werden",
+      "Das Hilfetelefon „Schwangere in Not“ als Unterstützungsangebot kennenlernen",
+      "Das Thema frühe und ungeplante Schwangerschaft entstigmatisieren",
+      "Sich kreativ mit dem Thema auseinandersetzen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Videokonferenz-Anwendung mit Breakout-Räumen", "Online-Whiteboard", "Endgeräte mit Internetzugang", "Videoclips"],
+    "besonderheiten": "Als digitale Doppelstunde (Distanzunterricht) konzipiert; Alternativvorschlag für eine Einzelstunde vorhanden; kreative Hausaufgabe (Plakat oder Sharepic)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Eröffnung in der Videokonferenz", "minuten": 5, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Sich in der Videokonferenz einfinden",
+       "material": "Videokonferenz-Anwendung"},
+      {"name": "Einführung", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": "Kurzvortrag", "lernhandlung": "Kurze Einführung ins Thema und in das Hilfetelefon aufnehmen",
+       "material": "Hintergrundinformationen"},
+      {"name": "Rezeption der Videoclips in Gruppen", "minuten": 15, "sozialform": "Gruppenarbeit",
+       "methode": "Arbeitsteilige Videoanalyse", "lernhandlung": "In Gruppen je einen Videoclip über eine junge Schwangere ansehen",
+       "material": "Videoclips"},
+      {"name": "Gruppendiskussion in Breakout-Sessions", "minuten": 15, "sozialform": "Gruppenarbeit",
+       "methode": "Gruppendiskussion mit Leitfragen", "lernhandlung": "Gefühle, Probleme und Hilfebedarf der Person besprechen und Ergebnisse auf einem Whiteboard sammeln",
+       "material": "Leitfragen, Online-Whiteboard"},
+      {"name": "Abschluss der Gruppendiskussion", "minuten": 5, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Arbeitsphase abschließen, Ausblick auf die Ergebnisvorstellung",
+       "material": null},
+      {"name": "Zusammenfassung der Gruppendiskussionen", "minuten": 20, "sozialform": "Plenum",
+       "methode": "Gruppenpräsentation", "lernhandlung": "Konfliktlage des eigenen Clips schildern und Whiteboard-Ergebnisse vorstellen",
+       "material": "Online-Whiteboard"},
+      {"name": "Diskussion mit der gesamten Klasse", "minuten": 15, "sozialform": "Unterrichtsgespräch",
+       "methode": "Klassendiskussion", "lernhandlung": "Weitere mögliche Schwangerschaftskonflikte sammeln, Rückfragen klären und auf das Hilfetelefon verwiesen werden",
+       "material": "Online-Whiteboard"},
+      {"name": "Erklärung der Hausaufgabe", "minuten": 10, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Zusammenfassung hören und Auftrag für Plakat oder Sharepic zum Hilfetelefon aufnehmen",
+       "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stufe nicht im Text; aus WLO-Metadaten (Sek I/II) gewählt", "Fach aus WLO-Metadaten (Gesundheit/Biologie)"]
+}

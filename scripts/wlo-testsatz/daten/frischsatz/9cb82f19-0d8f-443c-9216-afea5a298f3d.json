@@ -1,0 +1,45 @@
+{
+  "wlo_id": "9cb82f19-0d8f-443c-9216-afea5a298f3d",
+  "titel": "Bedingungsloses Grundeinkommen",
+  "anbieter": "Joachim Herz Stiftung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.teacheconomy.de/unterrichtsmaterial/soziale-marktwirtschaft/bedingungsloses-grundeinkommen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Politik/Wirtschaft",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Idee, Merkmale und Finanzierung eines bedingungslosen Grundeinkommens",
+    "ziele": [
+      "Zentrale Merkmale eines bedingungslosen Grundeinkommens benennen",
+      "Die Finanzierung eines Grundeinkommens kritisch untersuchen",
+      "Argumente für und gegen das Grundeinkommen analysieren"
+    ],
+    "vorwissen": "Grundkenntnisse der sozialen Sicherung (gesetzliche Sozialversicherung, Fürsorgesystem)",
+    "lerngruppe": null,
+    "ausstattung": ["digitales Umfragetool"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Positionslinie (digitale Umfrage)", "lernhandlung": "Sich begründet zur Einführung eines Grundeinkommens in Deutschland positionieren und Positionen im Gespräch klären",
+       "material": "M1, digitale Umfrage"},
+      {"name": "Erarbeitung I", "minuten": 15, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Merkmale des Grundeinkommens erläutern, seine Finanzierung kritisch prüfen und eigene Begründungen ergänzen",
+       "material": "M2, M3"},
+      {"name": "Erarbeitung II", "minuten": 20, "sozialform": "Partnerarbeit",
+       "methode": null, "lernhandlung": "Positionen für und gegen das Grundeinkommen analysieren",
+       "material": "Material mit Positionen pro/contra Grundeinkommen"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Tabellenspalten im Text verschoben; Zuordnung von Inhalten und Materialien zu Erarbeitung I/II erschlossen",
+    "Erarbeitung II als Einzel- oder Partnerarbeit angegeben"  ]
+}

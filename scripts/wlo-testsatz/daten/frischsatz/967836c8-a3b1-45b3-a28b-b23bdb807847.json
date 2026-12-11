@@ -1,0 +1,38 @@
+{
+  "wlo_id": "967836c8-a3b1-45b3-a28b-b23bdb807847",
+  "titel": "Bevölkerungswachstum und Klimawandel – Zukunftsfragen der Menschheit",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/bevoelkerungswachstum-und-klimawandel-zukunftsfragen-der-menschheit/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Einheit von 2 Stunden)",
+  "eingabe": {
+    "fach": "Geografie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Bevölkerungswachstum, Energieversorgung und Klimawandel als Zukunftsfragen",
+    "ziele": [
+      "Bevölkerungstheorie von Malthus darstellen und kritisch prüfen",
+      "Entwicklung der Weltbevölkerung und Folgen für die Welternährung erörtern",
+      "Ressourcenverbrauch und klimapolitische Folgen erläutern und Lösungsstrategien begründet vertreten"
+    ],
+    "vorwissen": "Vorkenntnisse zum Klimawandel (z. B. Treibhausgase) hilfreich, aber nicht nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Einstiegsfolie", "Erklärvideo", "Arbeitsblätter 1–4", "Internetzugang"],
+    "besonderheiten": "Material auch auf Englisch verfügbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum", "methode": "Grafikimpuls (Einstiegsfolie)", "lernhandlung": "Kurve deuten und das dargestellte Zukunftsproblem benennen", "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung I", "minuten": 40, "sozialform": "Gruppenarbeit", "methode": "Museumsrundgang", "lernhandlung": "Malthus' Theorie mithilfe des Videos erklären und über drohende Hungersnöte und Gegenmaßnahmen diskutieren", "material": "Erklärvideo, Arbeitsblatt 2"},
+      {"name": "Erarbeitung II", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "Schülervortrag mit Diskussion", "lernhandlung": "Erörtern, ob Supraleiter das Energieproblem lösen und ob der Klimawandel menschengemacht ist", "material": "Erklärvideo, Arbeitsblatt 3"},
+      {"name": "Anwendung/Transfer", "minuten": 25, "sozialform": "Gruppenarbeit", "methode": "Interview und Reportage", "lernhandlung": "Personen zu Zukunftsfragen befragen, Aussagen bewerten und als Reportage vortragen", "material": "Arbeitsblatt 4"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen erschlossen; Text nennt nur Tätigkeiten, Minuten und Sozialformen"]
+}

@@ -1,0 +1,46 @@
+{
+  "wlo_id": "6c474197-a50c-45bc-8741-97a50c65bcf6",
+  "titel": "Einführung & erste Unterrichtsstunde mit Scratch Jr",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/einfuehrung-in-scratch-jr/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": "1-4",
+    "dauer_min": 45,
+    "thema": "Erste Schritte in der Programmierung mit Scratch Jr",
+    "ziele": [
+      "Grundbegriffe des Programmierens kennen",
+      "Algorithmen erkennen und nachvollziehen",
+      "Oberfläche und wichtigste Funktionen von Scratch Jr kennen"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": null,
+    "ausstattung": ["Tablet oder Computer je Zweierteam", "Scratch Jr App", "Beamer oder interaktives Whiteboard", "Lernkarten"],
+    "besonderheiten": "Geeignet als Vertretungsstunde"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Analoges Programmierspiel (Zahnputzspiel) und Demonstration", "lernhandlung": "Begriffe wie Befehl und Algorithmus spielerisch erfahren, Oberfläche von Scratch Jr gezeigt bekommen und Arbeitsauftrag erhalten",
+       "material": "Zahnputzspiel, Befehlskarten oder Videos, Lernkarten"},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "Partnerarbeit",
+       "methode": "Pair Programming", "lernhandlung": "Mit Lernkarten Funktionen der App erkunden und eine erste Animation programmieren",
+       "material": "Tablets, Lernkarten"},
+      {"name": "Rückfragen", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Offene Fragen klären und Grundfunktionen wiederholen",
+       "material": null},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Weitere Projektideen mit Scratch Jr kennenlernen",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Webseite nennt 20 Min. Erarbeitung, Ablauf-PDF 15 Min.; Webseite übernommen"]
+}

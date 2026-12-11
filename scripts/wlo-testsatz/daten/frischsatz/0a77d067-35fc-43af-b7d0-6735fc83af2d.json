@@ -1,0 +1,47 @@
+{
+  "wlo_id": "0a77d067-35fc-43af-b7d0-6735fc83af2d",
+  "titel": "KI-Ethik: Ethische Dilemmata in KI City erleben",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/ki-ethik-ethische-dilemmata-in-ki-city-erleben/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": "ab 7",
+    "dauer_min": 45,
+    "thema": "Ethische Dilemmata beim Einsatz Künstlicher Intelligenz in einer virtuellen 3D-Stadt",
+    "ziele": [
+      "Erklären, was ein ethisches Dilemma ausmacht",
+      "KI-Anwendungen unter ethischen Gesichtspunkten kritisch betrachten und abwägen",
+      "Mögliche gesellschaftliche Auswirkungen von KI-Technologien beschreiben",
+      "Sich in einer digitalen, interaktiven Umgebung zurechtfinden"
+    ],
+    "vorwissen": "Grundverständnis von KI, Fähigkeiten im kritischen Denken",
+    "lerngruppe": null,
+    "ausstattung": ["Computer oder Tablets mit Internetzugang", "CoSpaces-App", "VR-Brille (optional)"],
+    "besonderheiten": "Als Selbstlerneinheit für Schülerinnen und Schüler formuliert"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": "Dilemma-Beispiele mit Entscheidungsauftrag", "lernhandlung": "Begriff des ethischen Dilemmas kennenlernen und eigene Entscheidungen zu Beispielsituationen treffen",
+       "material": "Beispiele zu Dilemmata"},
+      {"name": "Theoretischer Hintergrund", "minuten": 5, "sozialform": "Einzelarbeit",
+       "methode": "Informationstext", "lernhandlung": "Lesen, warum ethische Fragen bei KI besonders wichtig sind",
+       "material": "Infotext"},
+      {"name": "Künstliche Intelligenz erleben in KI-City", "minuten": 20, "sozialform": "Einzelarbeit",
+       "methode": "Erkundung einer virtuellen 3D-Welt mit Leitfragen", "lernhandlung": "Szenarien in der virtuellen Stadt beobachten und widerstreitende Werte und Konflikte herausarbeiten",
+       "material": "CoSpaces-Welt, Leitfragen"},
+      {"name": "Quiz", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": "Quiz", "lernhandlung": "Fragen zu den erkannten Dilemmata beantworten",
+       "material": "Quiz"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Erweiterung: bei übriger Zeit schriftliche Reflexion über die eigenen Eindrücke", "pruefung_leistung": false},
+  "unsicher": ["Sozialform aus Charakter als Selbstlerneinheit erschlossen"]
+}

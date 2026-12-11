@@ -1,0 +1,42 @@
+{
+  "wlo_id": "c26b7398-6c2b-4e1d-ab7a-3fb3daec1546",
+  "titel": "Individuelle Förderung im Matheunterricht",
+  "anbieter": "ZUM-Unterrichten",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://unterrichten.zum.de/wiki/Individuelle%20F%C3%B6rderung%20im%20Matheunterricht",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 7",
+  "eingabe": {
+    "fach": "Mathematik",
+    "stufe": "sek1",
+    "klasse": "8",
+    "dauer_min": 60,
+    "thema": "Lernstandserhebung zu Prismen, linearen Funktionen, Termen und binomischen Formeln",
+    "ziele": [
+      "Eigenen Wissensstand einschätzen und mit Testaufgaben überprüfen",
+      "Ergebnisse mit anderen abgleichen"
+    ],
+    "vorwissen": "Grundbegriffe zu Prismen (Kanten, Flächen, Netze, Volumen) bzw. zu Termen, Gleichungen und Zuordnungen; Umgang mit digitalem Endgerät",
+    "lerngruppe": "Lernende mit fachlichem Förderbedarf in Kleingruppen, betreut von Studierenden",
+    "ausstattung": ["Laptop/iPad", "Lehrbuch", "Testaufgaben"],
+    "besonderheiten": "Förderprojekt außerhalb des regulären Klassenunterrichts"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Anamnese: Selbsteinschätzung", "minuten": 25, "sozialform": "Unterrichtsgespräch",
+       "methode": "Gruppengespräch", "lernhandlung": "Eigenes Können einschätzen und Lehrbuchwissen reaktivieren",
+       "material": "Lehrbuch"},
+      {"name": "Anamnese: Testaufgaben", "minuten": 25, "sozialform": "Einzelarbeit",
+       "methode": "Think-Pair-Share", "lernhandlung": "Testaufgaben zum Ist-Stand bearbeiten",
+       "material": "Testaufgaben"},
+      {"name": "Abgleich", "minuten": 10, "sozialform": "Partnerarbeit",
+       "methode": "Austauschverfahren", "lernhandlung": "Ergebnisse vergleichen",
+       "material": null}
+    ],
+    "summe_min": 60,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Individuelle Förderung in Kleingruppen; im weiteren Projektverlauf teil-digitaler Tandemunterricht", "pruefung_leistung": false},
+  "unsicher": ["Zuordnung der Minuten, Methoden und Sozialformen innerhalb der Tabellenzeile aus Reihenfolge erschlossen", "Förderprojekt mit Studierenden statt regulärer Unterrichtsstunde"]
+}

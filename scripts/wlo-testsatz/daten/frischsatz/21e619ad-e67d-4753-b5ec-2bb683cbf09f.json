@@ -1,0 +1,47 @@
+{
+  "wlo_id": "21e619ad-e67d-4753-b5ec-2bb683cbf09f",
+  "titel": "Social Media in der Demokratie",
+  "anbieter": "ZUM-Unterrichten",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://unterrichten.zum.de/wiki/Social%20Media%20in%20der%20Demokratie",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Umgang von Social-Media-Plattformen mit problematischen Inhalten in der Demokratie (Beispiel Facebook, Film „The Cleaners“)",
+    "ziele": [
+      "Das Prinzip des ausgelagerten Content-Managements bei Facebook verstehen",
+      "Fallbeispiele problematischer Inhalte kritisch untersuchen und den Prüfprozess visualisieren",
+      "Lösungsansätze an demokratischen und rechtsstaatlichen Grundsätzen messen",
+      "Eigene Handlungsmöglichkeiten im Umgang mit problematischen Inhalten erkennen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "mindestens 16 Jahre (FSK des Films)",
+    "ausstattung": ["Beamer/Smartboard", "Gruppenarbeitsplätze mit Videowiedergabe", "WLAN/Internet", "ggf. Software für Schaubilder"],
+    "besonderheiten": "Triggerwarnung: Filmausschnitte zeigen teils explizite Gewalt"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Soziometrische Aufstellung und Brainstorming mit Mindmap", "lernhandlung": "Eigene Plattformnutzung zeigen und Erfahrungen mit problematischen Inhalten sammeln; Leitfragen kennenlernen",
+       "material": "Tafel/Mindmap"},
+      {"name": "Erarbeitung (Plenum)", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Filmanalyse mit Leitfragen", "lernhandlung": "Filmausschnitt 1 sichten und die Arbeit der Content-Moderatoren aus verschiedenen Perspektiven beschreiben",
+       "material": "Filmausschnitt 1"},
+      {"name": "Erarbeitung (Gruppenarbeit)", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Concept Map", "lernhandlung": "Fallbeispiele aus Filmausschnitt 2 oder 3 untersuchen und den Prüfprozess mit eigenen Lösungsideen als Schaubild darstellen",
+       "material": "Filmausschnitte 2 und 3, ggf. digitales Tool"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Präsentation und Diskussion", "lernhandlung": "Schaubilder präsentieren und Ergebnisse vor dem Hintergrund demokratischer Grundsätze diskutieren und festhalten",
+       "material": "Schaubilder"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Keine Dauer angegeben; als einzelne Lerneinheit/Projektidee beschrieben, Umfang einer Stunde nicht gesichert", "Auch für außerschulische Jugend- und Erwachsenenbildung gedacht"]
+}

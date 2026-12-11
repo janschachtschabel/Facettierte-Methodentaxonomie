@@ -1,0 +1,46 @@
+{
+  "wlo_id": "98434280-3146-4f24-bf43-5d8c686b3677",
+  "titel": "2022/1: Scham",
+  "anbieter": "RPI-Virtuell",
+  "lizenz": null,
+  "url": "https://material.rpi-virtuell.de/material/2022-1-scham/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (ca. 2 Schulstunden bzw. 90 Minuten)",
+  "eingabe": {
+    "fach": "Evangelische Religion",
+    "stufe": "sek1",
+    "klasse": "7-9",
+    "dauer_min": 90,
+    "thema": "Scham und Peinlichkeit unterscheiden und Scham als Konfliktursache erkennen",
+    "ziele": [
+      "Die Begriffe Peinlichkeit und Scham unterscheiden",
+      "Ursachen von Konflikten analysieren und konstruktive Lösungen aufzeigen",
+      "Sich in Lebenslagen von Menschen aus diakonischen Angeboten einfühlen und empathisch reagieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Schülerinnen und Schüler oder Konfirmandinnen und Konfirmanden",
+    "ausstattung": ["Videoclip", "Heft mit Beispieltexten", "Materialien M1–M6", "Tafel mit Magneten"],
+    "besonderheiten": "Auch online durchführbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg ins Thema – Video", "minuten": null, "sozialform": "gemischt",
+       "methode": "Think-Pair-Share", "lernhandlung": "Casting-Video ansehen, Leitfragen zur eigenen Wirkung und zu Gefühlen bearbeiten und austauschen",
+       "material": "Video, M1"},
+      {"name": "Erarbeitung – Kurzvortrag und Problematisierung", "minuten": null, "sozialform": "gemischt",
+       "methode": "Lehrervortrag und Zuordnungsübung", "lernhandlung": "Begriffsunterscheidung aufnehmen und Beispielsätze den Begriffen zuordnen",
+       "material": "M2, M3, Tafel"},
+      {"name": "Textarbeit", "minuten": null, "sozialform": "gemischt",
+       "methode": "Arbeitsteilige Einzel- und Partnerarbeit", "lernhandlung": "Fallbeispiele erschließen und einen unterstützenden Social-Media-Beitrag an die Person verfassen",
+       "material": "M4–M6"},
+      {"name": "Präsentation der Ergebnisse", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Präsentation mit abschließendem Unterrichtsgespräch", "lernhandlung": "Personen und Beiträge vorstellen und Umgang mit Scham besprechen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Keine Minuten je Baustein; Gesamtdauer ca. 90 Minuten", "Lizenzfeld in den Metadaten leer"]
+}

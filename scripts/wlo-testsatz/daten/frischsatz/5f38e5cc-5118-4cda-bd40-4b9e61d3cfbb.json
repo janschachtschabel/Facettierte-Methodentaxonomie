@@ -1,0 +1,47 @@
+{
+  "wlo_id": "5f38e5cc-5118-4cda-bd40-4b9e61d3cfbb",
+  "titel": "Teil 1: Was sind \"Datenspuren\"?",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.bpb.de/lernen/digitale-bildung/politische-bildung-in-einer-digitalen-welt/unterrichtsmaterialien/506293/teil-1-was-sind-datenspuren/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Teil 1",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "ab 6/7",
+    "dauer_min": null,
+    "thema": "Datenspuren: wie Apps Daten an Server übertragen und wie mit persönlichen Daten umgegangen werden soll",
+    "ziele": [
+      "App-Berechtigungen und Datenschutzangaben einer eigenen App untersuchen",
+      "Datenaustausch zwischen App und Server in einer Infografik darstellen",
+      "Szenarien zum Umgang mit persönlichen Daten aus Nutzer- und Anbietersicht bewerten",
+      "Datenschutz-Grundsätze der DSGVO auf untersuchte Apps beziehen und persönliche Folgerungen ziehen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Mobile Geräte für Gruppen/Paare (BYOD)", "Beamer", "Internetzugang"],
+    "besonderheiten": "Vereinfachte Variante: Infografik-Vorlage beschriften"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Demonstration durch Lehrkraft, Austausch", "lernhandlung": "Leitfrage aufnehmen, Standortübertragung an Beispielen nachvollziehen, Erfahrungen zu App-Daten austauschen",
+       "material": "Fallbeispiele, Grafik, Endgerät der Lehrkraft, Beamer"},
+      {"name": "Arbeitsphase", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Recherche und Infografik-Erstellung", "lernhandlung": "Berechtigungen einer eigenen App prüfen und Datenfluss als Infografik entwerfen",
+       "material": "Anleitung Infografik, Endgeräte"},
+      {"name": "Vorstellung der Ergebnisse", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation", "lernhandlung": "Infografiken vorstellen, Berechtigungen sammeln und an der Grafik ergänzen",
+       "material": "Grafik aus dem Einstieg"},
+      {"name": "Bewertung/Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Szenariodiskussion, Blitzlicht", "lernhandlung": "Zwei Extremszenarien diskutieren, DSGVO-Grundsätze auf Apps anwenden, persönliche Schlussfolgerung nennen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "vereinfachte Variante mit Vorlage zum Beschriften", "pruefung_leistung": false},
+  "unsicher": ["Dauer der Einheit nicht angegeben", "Arbeitsphase als Partner- oder Gruppenarbeit"]
+}

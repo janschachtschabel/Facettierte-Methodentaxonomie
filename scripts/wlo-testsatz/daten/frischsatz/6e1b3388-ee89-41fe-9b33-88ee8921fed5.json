@@ -1,0 +1,46 @@
+{
+  "wlo_id": "6e1b3388-ee89-41fe-9b33-88ee8921fed5",
+  "titel": "Einführung & erste Unterrichtsstunde mit dem Ozobot",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/einfuehrung-in-den-ozobot/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "2. Einheit (erste Unterrichtsstunde; Einheit 1 sind Video-Tutorials für Lehrkräfte)",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "primar",
+    "klasse": "1-6",
+    "dauer_min": 45,
+    "thema": "Den Ozobot kennenlernen und mit Farbcodes auf Papier programmieren",
+    "ziele": [
+      "Eigenschaften und Einsatzorte von Robotern benennen",
+      "Funktionsweise des Ozobots verstehen und ihn kalibrieren",
+      "Den Ozobot mit Farblinien und Farbcodes steuern"
+    ],
+    "vorwissen": "keines",
+    "lerngruppe": null,
+    "ausstattung": ["Ozobots (je Zweierteam)", "Farbige Marker und Klebepunkte", "Papier", "Lernkarten"],
+    "besonderheiten": "Auch als Vertretungsstunde geeignet"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Analoges Warm-up-Spiel (Roboterfreunde) und Vorstellung des Roboters", "lernhandlung": "Merkmale und Einsatzbereiche von Robotern sammeln, Funktionen des Ozobots kennenlernen",
+       "material": "Ozobot, optional kurze Videos"},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "Partnerarbeit",
+       "methode": "Pair Programming mit Lernkarten", "lernhandlung": "Ozobot kalibrieren und seine Funktionen mit Lernkarten erkunden",
+       "material": "Ozobot-Lernkarten, Marker, Klebepunkte"},
+      {"name": "Rückfragen", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Offene Fragen klären und Grundfunktionen sowie Farbcodes erklären",
+       "material": null},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Plan für die nächste Einheit kennenlernen",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stunde je Einheit nicht ausdrücklich als 45 Minuten benannt; aus Phasensumme und Gesamtdauer 1-2 x 45 Minuten erschlossen", "Fach laut WLO Sachunterricht/Informatik"]
+}

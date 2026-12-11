@@ -1,0 +1,49 @@
+{
+  "wlo_id": "d16bd636-6fab-4111-a678-dbdb1f27dbb0",
+  "titel": "Bildung für nachhaltige Entwicklung (BNE) in der Ausbildungs- und Berufsvorbereitung | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.globaleslernen.de/de/bildung-fuer-nachhaltige-entwicklung-bne-der-ausbildungs-und-berufsvorbereitung",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Unterrichtsentwurf „Nachhaltiger Konsum“ (Englisch), einzelne Stunde",
+  "eingabe": {
+    "fach": "Englisch",
+    "stufe": "berufsbildung",
+    "klasse": "Ausbildungsvorbereitung (AVSH)",
+    "dauer_min": null,
+    "thema": "Einkaufs- und Verkaufsgespräche auf Englisch mit Wortschatz zu nachhaltigem Konsum",
+    "ziele": [
+      "Grundwortschatz zu Einkauf und nachhaltigem Konsum erwerben",
+      "Einfache Kauf- und Verkaufsdialoge auf Englisch im Rollenspiel führen"
+    ],
+    "vorwissen": "Kenntnisse zu Fair Trade und Bioprodukten aus dem Fachpraxisunterricht",
+    "lerngruppe": "Lernende mit Migrations- und Fluchthintergrund, Deutsch A2–B1, Englisch etwa A1",
+    "ausstattung": ["Vokabelliste", "Arbeitsblatt", "Gegenstände für das Rollenspiel", "Schulcafeteria", "Memory-Karten"],
+    "besonderheiten": "Doppelter Fremdsprachenunterricht, kleinschrittiges Vorgehen nötig; Rollenspiel in der Schulcafeteria"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Lehrer-Schüler-Gespräch mit Vorspielen", "lernhandlung": "Ablauf eines Verkaufsgesprächs auf Deutsch überlegen und von zwei Lernenden nachspielen lassen",
+       "material": null},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Mit der Vokabelliste gemeinsam einen englischen Verkaufsdialog für die Cafeteria formulieren",
+       "material": "Vokabelliste, Arbeitsblatt Aufgabe 1"},
+      {"name": "Anwendung", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Rollenspiel", "lernhandlung": "Einkaufsliste schreiben und Einkaufssituation mit neuen Phrasen nachspielen",
+       "material": "Arbeitsblatt Aufgaben 2 und 3, Gegenstände"},
+      {"name": "Wiederholung", "minuten": null, "sozialform": null,
+       "methode": "Memory", "lernhandlung": "Englische Phrasen ihrer deutschen Übersetzung zuordnen",
+       "material": "Memory-Karten"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Kleinschrittiges Vorgehen mit Rücksicht auf das Lerntempo; Vokabelliste wird um erfragte Wörter erweitert", "pruefung_leistung": false},
+  "unsicher": [
+    "Dokument enthält mehrere Unterrichtsprojekte; erstes Projekt „Hier kaufe ich ein“ ist eine Einheit (Moodle-Kurs) ohne abgrenzbare Stunde, daher zweiter Entwurf gewählt",
+    "Phasennamen aus Reihenfolge erschlossen; Sozialform der Wiederholung nicht genannt",
+    "Dauer der Stunde nicht angegeben"
+  ]
+}

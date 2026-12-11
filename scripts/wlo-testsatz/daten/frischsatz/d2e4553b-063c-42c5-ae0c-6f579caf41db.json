@@ -1,0 +1,38 @@
+{
+  "wlo_id": "d2e4553b-063c-42c5-ae0c-6f579caf41db",
+  "titel": "Biotechnologische Verfahren: PCR und Antigen-Schnelltests",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/biotechnologische-verfahren-pcr-und-antigen-schnelltests/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Einheit von 1–2 Stunden)",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek2",
+    "klasse": "11–13",
+    "dauer_min": 90,
+    "thema": "Prinzip und Einsatz von PCR und Antigen-Schnelltests",
+    "ziele": [
+      "Grundprinzipien von PCR und Antigen-Schnelltests sowie weitere Einsatzfelder beschreiben",
+      "Ablauf der Polymerase-Kettenreaktion und eines Antigen-Schnelltests erläutern",
+      "Fehlerquellen von Schnelltests analysieren und ihre Zuverlässigkeit anhand von Prozentwerten bewerten"
+    ],
+    "vorwissen": "Genetik, Aufbau und Replikation der DNA inkl. beteiligter Enzyme; Prozentrechnung",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter 1–2", "Smartphone oder PC zur Recherche", "ggf. Lösungskarten"],
+    "besonderheiten": "Teil eines Materialpakets zum Thema Impfen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum", "methode": "Szenario/Problemimpuls", "lernhandlung": "Über Testverfahren für einen sicheren Konzertbesuch diskutieren", "material": null},
+      {"name": "Erarbeitung I", "minuten": 30, "sozialform": "gemischt", "methode": "Recherchegestützte Arbeitsblattarbeit mit Selbstkontrolle", "lernhandlung": "Ablauf und Prinzip der PCR erarbeiten und Aufgaben selbst kontrollieren", "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung II", "minuten": 30, "sozialform": "gemischt", "methode": "Recherchegestützte Arbeitsblattarbeit", "lernhandlung": "Antigen-Schnelltest beschriften, erklären und Fehlerraten berechnen", "material": "Arbeitsblatt 2"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": "Ergebnisbesprechung mit Diskussion (alternativ Lösungskarten)", "lernhandlung": "Ergebnisse besprechen und Zuverlässigkeit von Selbsttests diskutieren", "material": "ggf. Lösungskarten"}
+    ],
+    "summe_min": 65,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Begriffe für die Abbildung auf Arbeitsblatt 2 können vorab genannt werden (für Leistungsschwächere); Selbstkontrolle mit Lösungskarten als Alternative", "pruefung_leistung": false},
+  "unsicher": ["Dauer 1–2 Stunden; 90 Minuten angenommen", "Sicherungsphase ohne Minutenangabe, daher Summe nur 65 Minuten"]
+}

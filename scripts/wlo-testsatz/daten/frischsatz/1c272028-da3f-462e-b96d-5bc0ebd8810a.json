@@ -1,0 +1,67 @@
+{
+  "wlo_id": "1c272028-da3f-462e-b96d-5bc0ebd8810a",
+  "titel": "Entdecke E-Partizipation! (B1)",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": null,
+  "url": "https://www.bpb.de/lernen/angebote/grafstat/partizipation-20/163684/entdecke-e-partizipation-b1/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde des Bausteins",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": null,
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Instrumente der Meinungsäußerung im Internet",
+    "ziele": [
+      "Instrumente der Partizipation im Netz kennenlernen und in einem eigenen Lexikon festhalten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": [
+      "OHP/Beamer oder Whiteboard",
+      "Heft"
+    ],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Einstieg",
+        "minuten": null,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": "Karikatur als stummer Impuls",
+        "lernhandlung": "Karikatur beschreiben und deuten, bekannte Instrumente der Meinungsäußerung sammeln",
+        "material": "Karikatur M 01.01, Folie"
+      },
+      {
+        "name": "Erarbeitung/Zwischensicherung",
+        "minuten": null,
+        "sozialform": "gemischt",
+        "methode": null,
+        "lernhandlung": "Text zu Mitmach-Instrumenten lesen und Sammlung im Gespräch ergänzen",
+        "material": "M 01.02, Folie"
+      },
+      {
+        "name": "Erarbeitung/Sicherung",
+        "minuten": null,
+        "sozialform": "gemischt",
+        "methode": null,
+        "lernhandlung": "Arbeitsblatt schriftlich bearbeiten, Lösungen mit Partner prüfen und im Plenum besprechen",
+        "material": "Arbeitsblatt, Heft"
+      }
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {
+    "medien_digital": false,
+    "differenzierung": "keine Angabe",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Stundengrenze erschlossen: folgende Überleitung verweist auf die letzte Stunde",
+    "dauer_min 45 angenommen, nicht explizit genannt",
+    "Stufe weder im Text noch in WLO angegeben"
+  ]
+}

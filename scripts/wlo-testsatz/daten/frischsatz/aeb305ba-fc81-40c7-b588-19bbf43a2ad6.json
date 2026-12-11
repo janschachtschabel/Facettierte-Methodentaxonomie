@@ -1,0 +1,42 @@
+{
+  "wlo_id": "aeb305ba-fc81-40c7-b588-19bbf43a2ad6",
+  "titel": "Unterrichtseinheit Poetry-Slam",
+  "anbieter": "WirLernenOnline",
+  "lizenz": "CC_0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Sequenz 1 von 2",
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Einführung in Poetry Slam: Merkmale, Regeln und Besonderheiten",
+    "ziele": [
+      "Poetry Slams und ihre zentralen Merkmale kennenlernen",
+      "Merkmale, Regeln und Besonderheiten der Dichtungsform an einem Beispiel erarbeiten",
+      "Poetry Slam von klassischen Gedichten abgrenzen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Beamer/Internet für YouTube-Video", "Endgeräte für Mentimeter und Kahoot", "Tafel", "Slamtext als Ausdruck", "Handout"],
+    "besonderheiten": "Entwurf aus einem Seminar zu sprachsensiblem Fachunterricht in der digitalen Welt"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Plenum", "methode": "Digitale Umfrage mit Wortwolke", "lernhandlung": "Anonym Assoziationen und Vorwissen zu Poetry Slam eingeben und besprechen", "material": "Mentimeter"},
+      {"name": "Hauptteil – Einführung in Poetry Slams", "minuten": 25, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag mit Tafelanschrieb", "lernhandlung": "Grundfragen zu Begriff, Regeln, Abgrenzung und Themen klären und Tafelanschrieb übernehmen", "material": "Tafel"},
+      {"name": "Hauptteil – Vorstellung eines Beispiels", "minuten": 40, "sozialform": "gemischt", "methode": "Videobeispiel mit Textarbeit und offenem Unterrichtsgespräch", "lernhandlung": "Slam-Performance mitverfolgen, Textausschnitt lesen, markieren, Fragen notieren und im Plenum Merkmale herausarbeiten", "material": "YouTube-Video, Slamtext"},
+      {"name": "Schluss", "minuten": 15, "sozialform": "Plenum", "methode": "Online-Quiz und Rückbezug auf Wortwolke", "lernhandlung": "Wissen im Quiz prüfen, Wortwolke überarbeiten, Handout lesen, Stimmungsbild abgeben", "material": "Kahoot, Wortwolke, Handout"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "keine Angabe",
+    "pruefung_leistung": false
+  },
+  "unsicher": ["Klassenstufe nicht angegeben; Stufe aus WLO-Metadaten (Sek I/II)"]
+}

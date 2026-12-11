@@ -1,0 +1,45 @@
+{
+  "wlo_id": "58f782b0-b47d-49e9-928b-45291a41b02d",
+  "titel": "Wie Ausgrenzung funktioniert",
+  "anbieter": "KIgA e.V.",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.anders-denken.info/agieren/wie-ausgrenzung-funktioniert",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Block von 3 (Schritt 1)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 55,
+    "thema": "Gruppenbildung und Ausgrenzung als Grundlage für das Verständnis von Antisemitismus",
+    "ziele": [
+      "Gruppenbildungsprozesse sowie Ein- und Ausschlussmechanismen erkennen und hinterfragen",
+      "Vorurteile und Zuschreibungen als soziale Konstruktionen mit Funktionen begreifen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Teilnehmende ab 16 Jahren",
+    "ausstattung": ["Aufkleber in verschiedenen Formen/Farben", "Stifte und Papier", "Moderationskarten", "Flipchartpapier"],
+    "besonderheiten": "Workshopformat mit Teamenden; Gesamtkonzept 200 Minuten in drei Blöcken (55/55/90)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Punkte-Übung", "minuten": 20, "sozialform": "gemischt",
+       "methode": "Simulationsübung (wortlose Gruppenbildung mit Stirnaufklebern)",
+       "lernhandlung": "Ohne Sprechen Gruppen bilden, danach allein notieren, welche Merkmale die Gruppe ausmachten",
+       "material": "Klebepunkte, Stifte, Papier"},
+      {"name": "Auswertung", "minuten": 30, "sozialform": "Unterrichtsgespräch",
+       "methode": "Reflexionsgespräch im Stuhlkreis",
+       "lernhandlung": "Gruppenbildungsprozess analysieren und auf Alltagsbeispiele von Zugehörigkeit und Ausschluss übertragen",
+       "material": "Leitfragen"},
+      {"name": "Visualisierung", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": "Zusammenführendes Schaubild durch Teamende",
+       "lernhandlung": "Ergebnisse im Schaubild zusammengefasst nachvollziehen",
+       "material": "Schaubild A"}
+    ],
+    "summe_min": 55,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Blockgrenze aus Zeitangabe 55/55/90 und Schritt 1 erschlossen", "außerschulisches Workshopkonzept (Teamende/TN)"]
+}

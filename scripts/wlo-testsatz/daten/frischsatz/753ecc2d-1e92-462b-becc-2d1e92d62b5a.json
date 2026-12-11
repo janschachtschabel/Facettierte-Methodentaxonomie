@@ -1,0 +1,42 @@
+{
+  "wlo_id": "753ecc2d-1e92-462b-becc-2d1e92d62b5a",
+  "titel": "MLLdigital K3: Digital-kollaboratives Lernen mit Videos im Gestalten, Tanzen, Darstellen",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Digital-kollaboratives Lernen mit Videos im Bewegungsfeld Gestalten, Tanzen, Darstellen (Lehrkräftefortbildung)",
+    "ziele": [
+      "Grundlagen und Lernformen digital-kollaborativen Lernens kennen",
+      "Kollaborative Gestaltungsaufgaben mit Videoeinsatz praktisch erproben",
+      "Erprobte Sequenzen theoriebezogen reflektieren sowie Chancen und Herausforderungen diskutieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Sportlehrkräfte, etwa 15-25 Personen",
+    "ausstattung": ["Sporthalle oder Gymnastikraum", "iPads", "Bälle", "Präsentation", "Ideenkarten", "Plakat Nutzungsregeln", "Musik"],
+    "besonderheiten": "Videoaufnahmen nur mit Zustimmung der Teilnehmenden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung und theoretische Einführung", "minuten": 10, "sozialform": "Lehrervortrag", "methode": "Vortrag", "lernhandlung": "Ablauf sowie Grundlagen digital-kollaborativen Lernens kennenlernen", "material": "Präsentation"},
+      {"name": "Einführung in das Unterrichtsvorhaben", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Vortrag", "lernhandlung": "Exemplarisches Unterrichtsvorhaben und erste Einheit kennenlernen", "material": "Präsentation"},
+      {"name": "Praxisphase Erkunden & Austauschen", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "Erkunden-Austauschen-Vorstellen", "lernhandlung": "Lieblingsbewegungen mit Ball erkunden und gegenseitig filmen", "material": "iPads, Bälle, Ideenkarten, Musik"},
+      {"name": "Praxisphase Austauschen", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Erkunden-Austauschen-Vorstellen", "lernhandlung": "Videos austauschen, gemeinsame Choreografie entwickeln und filmen", "material": "iPads, Bälle, Ideenkarten, Musik"},
+      {"name": "Praxisphase Vorstellen", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Erkunden-Austauschen-Vorstellen", "lernhandlung": "Gruppenvideos präsentieren und analysieren", "material": "iPads"},
+      {"name": "Praxisphase Körperspannung", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Videovergleich", "lernhandlung": "Choreografie mit unterschiedlicher Körperspannung filmen und Videos vergleichen", "material": "iPads, Bälle"},
+      {"name": "Theoretische Einordnung", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Plenumsgespräch", "lernhandlung": "Unterrichtsvorhaben theoretisch einordnen, Praxisempfehlungen erhalten", "material": "Präsentation"},
+      {"name": "Abschlussrunde", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": "Plenumsdiskussion", "lernhandlung": "Chancen und Herausforderungen diskutieren", "material": "Präsentation"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Ideenkarten zur Weiterarbeit für Gruppen", "pruefung_leistung": false},
+  "unsicher": ["Lehrkräftefortbildung statt Schulstunde"]
+}

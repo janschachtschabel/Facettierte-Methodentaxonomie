@@ -1,0 +1,42 @@
+{
+  "wlo_id": "b0756074-4e19-4ccc-8c80-fa501ec0cd9c",
+  "titel": "Nachhaltige Geldanlagen",
+  "anbieter": "Bankfachklasse BK12F der Berufsschule 4 Nürnberg",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://projekt-nachhaltige-geldanlagen.jimdofree.com/nachhaltigkeits-check/lehrerinfo/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Bankwirtschaft",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Nachhaltigkeits-Check von Geldanlagen in ökonomischer, ökologischer und sozialer Dimension",
+    "ziele": [
+      "Bedeutung von Nachhaltigkeit bei Geldanlagen klären",
+      "Eine Geldanlage recherchieren und anhand eines Kriterienkatalogs in drei Nachhaltigkeitsdimensionen einstufen",
+      "Einen verständlichen Nachhaltigkeitssteckbrief mit Nachhaltigkeitswürfel erstellen und präsentieren"
+    ],
+    "vorwissen": "Grundlegende Überlegungen zur Geldanlage (Voraussetzung für Variante a)",
+    "lerngruppe": "Berufsschule, Bankfachklasse",
+    "ausstattung": ["EDV-Raum mit Internet und Intranet", "Liste der Geldanlagen", "Projektwebsite mit Kriterienkatalog", "PowerPoint/Word", "Videoclips"],
+    "besonderheiten": "Zwei Varianten des Einstiegs; hier Variante a mit Lehrervortrag"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 30, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag anhand der Projektwebsite", "lernhandlung": "Nachhaltigkeitsbegriff, Beurteilungsraster, Nachhaltigkeitswürfel, Musterprodukt und Arbeitsschritte kennenlernen", "material": "Projektwebsite, Beamer"},
+      {"name": "Recherche und Steckbrief", "minuten": 60, "sozialform": "Gruppenarbeit", "methode": "Internetrecherche in Vierergruppen", "lernhandlung": "Gewählte Geldanlage recherchieren, nach Kriterienkatalog einstufen und Steckbrief mit Würfel erstellen und speichern", "material": "Arbeitsauftrag, Kriterienkatalog, Anlegertypen-Tool, PC"},
+      {"name": "Präsentation", "minuten": 20, "sozialform": "Plenum", "methode": "Gruppenpräsentation mit Diskussion", "lernhandlung": "Drei bis vier Gruppen stellen Steckbriefe vor und stellen sie zur Diskussion", "material": "Steckbriefe (PDF)"},
+      {"name": "Abschluss", "minuten": 20, "sozialform": "Plenum", "methode": "Videoclips und Meinungsbild", "lernhandlung": "Interviews mit Anlageberatern ansehen und öffentliche Meinungen zum Thema betrachten", "material": "Videoclips, Website"}
+    ],
+    "summe_min": 130,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "Variante a für Klassen mit Vorwissen zur Geldanlage (Lehrervortrag), Variante b mit ausführlicherer schüleraktiver Hinleitung über Arbeitsaufträge",
+    "pruefung_leistung": false
+  },
+  "unsicher": ["Keine Stundendauer angegeben; Lernsequenz von etwa 130 Min. über mehr als eine Doppelstunde", "Stufe berufsbildung aus Anbieter (Berufsschule, Bankfachklasse) erschlossen"]
+}

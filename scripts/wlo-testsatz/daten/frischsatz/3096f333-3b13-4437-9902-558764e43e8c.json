@@ -1,0 +1,43 @@
+{
+  "wlo_id": "3096f333-3b13-4437-9902-558764e43e8c",
+  "titel": "B2: How to ... Umfrage",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_NC_ND 3.0",
+  "url": "https://www.bpb.de/lernen/angebote/grafstat/wahlen-nach-zahlen/336389/baustein-2-how-to-umfrage/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde von 3 (Lerneinheit B 02.01)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": null,
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Planung einer Meinungsumfrage zur Frage, ob Menschen in der eigenen Region die Wahrheit sagen",
+    "ziele": [
+      "Die Schritte zur Konzeption einer Befragung (wer, was, wie) kennen",
+      "Eine eigene Umfrage zu einem Themenfeld planen",
+      "Wissen aus einem Erklärfilm erschließen und in einer Mindmap strukturieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Erklärfilm", "Mindmap-Vorlage", "Handreichungen für Lehrkräfte"],
+    "besonderheiten": "Teil eines Bausteins zur Bundestagswahl 2025; Durchführung der Umfrage später als Hausaufgabe"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Positionslinie", "lernhandlung": "Sich im Raum zu Aussagen über Ehrlichkeit in der eigenen Region positionieren",
+       "material": "Info 02.01.01"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Erklärfilm und Mindmap", "lernhandlung": "Mit einem Erklärfilm die Planungsschritte einer Befragung erarbeiten und die eigene Umfrage in einer Mindmap planen",
+       "material": "M 02.01.01, M 02.01.02"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Präsentation im Plenum", "lernhandlung": "Mindmaps vorstellen und diskutieren",
+       "material": "Mindmaps"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Keine Minuten je Phase, nur Gesamtdauer 90 Min.", "Stufe weder im Text noch in den Metadaten angegeben", "Text nennt drei Lerneinheiten, verweist aber auch auf eine vierte"]
+}

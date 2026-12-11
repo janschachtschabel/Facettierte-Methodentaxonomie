@@ -1,0 +1,43 @@
+{
+  "wlo_id": "5f2c1ae9-cc3a-4eda-bad8-7e263ee05778",
+  "titel": "Das Wassermolekül",
+  "anbieter": "Berliner Wasserbetriebe",
+  "lizenz": "CC_BY_NC_SA 4.0",
+  "url": "https://schule.klassewasser.de/571.php",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 4",
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek1",
+    "klasse": "7-10",
+    "dauer_min": null,
+    "thema": "Aufbau des Wassermoleküls: Elektronenpaarbindung, Elektronegativität, Dipol und Wasserstoffbrücken",
+    "ziele": [
+      "Chemische Formel von Wasser erklären und Atome von Molekülen unterscheiden",
+      "Den Begriff Elektronegativität erklären und das Wassermolekül als Dipol beschreiben",
+      "Besondere Eigenschaften von Wasser auf Wasserstoffbrückenbindungen zurückführen"
+    ],
+    "vorwissen": "Stoff-Teilchen-Konzept; Aggregatzustände von Wasser",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "Arbeitsblatt 1 und 2", "PC/Laptop oder Beamer für Erklärvideo"],
+    "besonderheiten": "Sozialformen als Vorschlag; Gesamteinheit als Projekttag ausgewiesen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Stummer Impuls an der Tafel", "lernhandlung": "Vorwissen zur Formel H2O äußern und Bedeutung der Bezeichnung klären", "material": "Tafel"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": "Einzel- oder Partnerarbeit mit Arbeitsblatt", "lernhandlung": "Aufbau des Wassermoleküls und Fachbegriffe Elektronenpaarbindung, Elektronegativität, Dipol erarbeiten", "material": "AB 1"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": "Tafelbild und Heftaufschrieb, optional Bewegungsspiel (Atome finden sich zu H2O)", "lernhandlung": "Zentrale Begriffe festhalten; spielerisch Moleküle bilden", "material": "Tafel, Heft"},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": "gemischt", "methode": "Erklärvideo mit Arbeitsauftrag", "lernhandlung": "Wasserstoffbrückenbindung anhand eines Videos erschließen und Aufgabe bearbeiten", "material": "Erklärvideo, AB 2"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": null, "lernhandlung": "Tafelbild und Heftaufschrieb ergänzen", "material": "Tafel, Heft"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "Phasen je nach Vorwissen kürzbar; zweite Stunde kann je nach Leistungsstand schon nach der ersten Sicherung beginnen; Molekülbaukasten zur Binnendifferenzierung",
+    "pruefung_leistung": false
+  },
+  "unsicher": ["Stundendauer nicht angegeben (Einheit als 'Projekttag')", "Erarbeitung II laut Kommentar ggf. in die zweite Stunde verschoben"]
+}

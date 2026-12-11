@@ -1,0 +1,45 @@
+{
+  "wlo_id": "7bd3f5d2-37fc-4030-8ea3-7d98e47f27d3",
+  "titel": "Mobilitäts-Captacha: Globale Perspektiven auf E-Autos und autonomes Fahren",
+  "anbieter": "F3_kollektiv #digital_global",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.digital-global.net/uebung/e-autos/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Nachhaltigkeit",
+    "stufe": "sek2",
+    "klasse": "ab 9",
+    "dauer_min": 120,
+    "thema": "Soziale und ökologische Folgen von E-Autos und autonomem Fahren aus globaler Perspektive",
+    "ziele": [
+      "Auswirkungen der Produktion automatisierter E-Autos auf Mensch und Umwelt kennenlernen",
+      "Erörtern, ob E-Mobilität eine Antwort auf den Klimawandel ist",
+      "Perspektiven aus dem Globalen Süden und globale Machtstrukturen in Lieferketten reflektieren",
+      "Verkehrskonzepte auf soziale und ökologische Folgen hin hinterfragen"
+    ],
+    "vorwissen": "Kein besonderes Vorwissen erforderlich",
+    "lerngruppe": "Jugendliche ab Klasse 9 und junge Erwachsene, beliebige Gruppengröße",
+    "ausstattung": ["großer Raum mit WLAN", "Computer/Tablet/Smartphone je Kleingruppe mit Lautsprecher", "Beamer", "Moderationskarten in vier Farben", "Handout", "Google Maps"],
+    "besonderheiten": "Auch online mit Breakout-Rooms und kollaborativer Mindmap durchführbar; Stationen kürzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Gesprächsimpuls zu Captchas und Kartenerkundung mit Satellitenbild", "lernhandlung": "Erfahrungen mit Captchas schildern, Click-Arbeit kennenlernen, auf der Karte Lithiumabbau in Chile beobachten", "material": "Google Maps, Beamer"},
+      {"name": "Stationenarbeit", "minuten": 55, "sozialform": "Gruppenarbeit", "methode": "Such- und Stationenmethode mit Videos", "lernhandlung": "In Dreiergruppen sieben Stationen im Suchbild nacheinander öffnen, Videos/Texte erschließen und Notizen zu Arbeitsaufträgen machen", "material": "h5p-Suchbild, Videos, Handout"},
+      {"name": "Zwischenreflexion", "minuten": null, "sozialform": "Plenum", "methode": null, "lernhandlung": "Eindrücke schildern und Verständnisfragen klären", "material": null},
+      {"name": "Sammlung", "minuten": 10, "sozialform": "Gruppenarbeit", "methode": "Kartenabfrage nach vier Kategorien", "lernhandlung": "Stichpunkte zu Auswirkungen auf Natur und Menschen, Forderungen und Lösungen auf Karten notieren", "material": "Moderationskarten, Handout"},
+      {"name": "Gemeinsame Mindmap", "minuten": null, "sozialform": "Plenum", "methode": "Kollaborative Mindmap mit Clustern", "lernhandlung": "Karten kategorienweise anpinnen, clustern und ergänzen", "material": "Pinnwand, Moderationskarten"},
+      {"name": "Diskussion und Reflexion", "minuten": 20, "sozialform": "Plenum", "methode": "Moderierte Reflexion mit Blitzlicht", "lernhandlung": "Eindrücke, Bewertung der E-Mobilität, globale Ungleichheiten und Handlungsmöglichkeiten diskutieren", "material": "Mindmap"}
+    ],
+    "summe_min": 85,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "Alternative mit gemeinsamer Bearbeitung am Beamer für Gruppen, denen lange Selbstarbeit schwerfällt; überwiegend Videos mit Untertiteln für Gruppen mit Schwierigkeiten bei deutschen Texten; Stationen kürzbar",
+    "pruefung_leistung": false
+  },
+  "unsicher": ["Außerschulische Übung (Teamer*innen) statt Schulstunde", "Nur teilweise Minutenangaben; summe_min ist Summe der angegebenen Phasen (Gesamt etwa 120 Min.)"]
+}

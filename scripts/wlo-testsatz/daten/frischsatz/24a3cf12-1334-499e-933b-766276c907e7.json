@@ -1,0 +1,53 @@
+{
+  "wlo_id": "24a3cf12-1334-499e-933b-766276c907e7",
+  "titel": "Einführung in die Quantenmechanik: Werner Heisenberg",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/einfuehrung-in-die-quantenmechanik-werner-heisenberg/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Einstieg in die Quantenmechanik über Leben und Werk Werner Heisenbergs und die Unschärferelation",
+    "ziele": [
+      "Das Gedankenexperiment Schrödingers Katze erläutern",
+      "Zentrale Stationen aus Heisenbergs Leben und Wirken kennen",
+      "Die Begriffe Messen und Präparation erklären und anwenden",
+      "Heisenbergs Leben als Gleichnis zur Unschärferelation erkennen"
+    ],
+    "vorwissen": "keine speziellen Vorkenntnisse nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Erklärvideo", "Arbeitsblätter", "Internetzugang", "geometrische Formen zum Messen"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Vorlesen eines Biografieauszugs mit Kurzdiskussion", "lernhandlung": "Biografieauszug hören und über Gegensätze wie Kopf und Herz sprechen",
+       "material": "Biografieauszug"},
+      {"name": "Erarbeitung I", "minuten": 25, "sozialform": "Partnerarbeit",
+       "methode": "Erklärvideo mit Zuordnungsaufgabe", "lernhandlung": "Video schauen und Gegensätze in Heisenbergs Leben zuordnen",
+       "material": "Erklärvideo, Arbeitsblatt 1"},
+      {"name": "Sicherung I", "minuten": 10, "sozialform": "Gruppenarbeit",
+       "methode": "Ergebnisvorstellung und Diskussion", "lernhandlung": "Ergebnisse vorstellen und zum Unterschied klassische Physik/Quantenphysik überleiten",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung II", "minuten": 20, "sozialform": "gemischt",
+       "methode": "Gedankenexperiment und Messexperiment, Internetrecherche", "lernhandlung": "Schrödingers Katze bearbeiten und geometrische Formen messen",
+       "material": "Arbeitsblatt 2"},
+      {"name": "Sicherung II", "minuten": 15, "sozialform": "Gruppenarbeit",
+       "methode": "Präsentation und Diskussion", "lernhandlung": "Ergebnisse vorstellen und mit der Unschärferelation verknüpfen",
+       "material": null},
+      {"name": "Vertiefung", "minuten": 10, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Orts- und Impulsbestimmung besprechen, Überleitung zum Doppelspalt",
+       "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nicht im Text, aus Tätigkeiten erschlossen", "Einheit mit 2 Unterrichtsstunden als Doppelstunde gewertet", "Stufe laut WLO Sek I und II; sek2 gewählt"]
+}

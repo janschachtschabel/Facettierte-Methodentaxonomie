@@ -1,0 +1,43 @@
+{
+  "wlo_id": "bec6a746-cce6-45c6-8e72-ba3b27a87fae",
+  "titel": "Arbeitszeitregelung",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/allgemeinbildung/wiso-politik/unterrichtseinheit/ue/arbeitszeitregelung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Bürowirtschaft",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Gleitzeit als flexible Gestaltungsform der Arbeitszeit",
+    "ziele": [
+      "Gleitzeit begrifflich fassen und ihre grundlegenden Formen und Gestaltungsmöglichkeiten kennen",
+      "Informationen aus dem Internet erfassen und an andere weitergeben",
+      "Ergebnisse gemeinsam erarbeiten und präsentieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Kaufmännische Berufsschule (Bürokaufleute)",
+    "ausstattung": ["vier Computer mit Internetzugang (einer je Gruppe)", "vier farbig markierte Gruppentische", "Arbeitsblätter"],
+    "besonderheiten": "Gruppeneinteilung nach Farben liegt zu Stundenbeginn bereit; Fach auch WiSo"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Problemsituation", "minuten": null, "sozialform": "gemischt", "methode": "Szenische Darstellung mit anschließendem Gespräch", "lernhandlung": "Szene zweier Azubis über Stau und feste Arbeitszeiten spielen bzw. verfolgen und besprechen", "material": null},
+      {"name": "Erarbeitung in Expertengruppen", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Arbeitsteilige Gruppenarbeit mit gelenkter Internetrecherche", "lernhandlung": "Je Gruppe einen Teilaspekt der Gleitzeit (Begriff, einfache, qualifizierte Gleitzeit, Ursprung/Einsatz) recherchieren", "material": "Arbeitsblätter, Computer mit Internet"},
+      {"name": "Austausch im Gruppenmix", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Gruppenmix (Gruppenpuzzle)", "lernhandlung": "Sich gegenseitig über die vier Teilbereiche informieren und weiterführende Fragen beantworten", "material": "Arbeitsblätter"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum", "methode": "Schülerpräsentation", "lernhandlung": "Ergebnisse vorstellen", "material": null},
+      {"name": "Transfer", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Auf die Ausgangsszene zurückbeziehen, welche Möglichkeiten Gleitzeit den Azubis bietet", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "keine Angabe",
+    "pruefung_leistung": false
+  },
+  "unsicher": ["Phasennamen nicht explizit, aus Ablaufschritten abgeleitet", "Dauer '1 Unterrichtsstunde' als 45 Min. angenommen"]
+}

@@ -1,0 +1,43 @@
+{
+  "wlo_id": "8c7a04a2-9df2-405c-98da-fb56972998eb",
+  "titel": "Verbot von Solarien?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA 3.0",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/verbot-von-solarien/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "UV-Strahlung und Hautkrebs: Belege für die Behauptung, Solarien verursachten Hautkrebs",
+    "ziele": [
+      "Wissen über UV-Strahlung nutzen, um Sonnenbänke mit Hautkrebs in Verbindung zu bringen",
+      "Verstehen, wie wissenschaftliche Belege eine Behauptung stützen können"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Präsentation", "Internetzugang für Recherche"],
+    "besonderheiten": "Rahmung als Recherche für einen Fernsehbericht; Einheit für 1-2 Schulstunden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Grafikanalyse", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Grafik zum Zusammenhang Solarium und Hautkrebs auswerten", "material": "Präsentation mit Grafik"},
+      {"name": "Recherche", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Recherche", "lernhandlung": "Fakten zu UV-Licht sammeln und Einleitung für einen TV-Bericht verfassen", "material": "Schülerinformation, Weblinks"},
+      {"name": "Diskussion wissenschaftlicher Gründe", "minuten": null, "sozialform": "Plenum",
+       "methode": "Diskussion im Plenum", "lernhandlung": "Mögliche wissenschaftliche Ursachen besprechen", "material": null},
+      {"name": "Belegauswertung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": null, "lernhandlung": "Belege aus Grafiken vergleichen und den stärksten Beleg bestimmen", "material": "Grafiken"},
+      {"name": "Abschlussdiskussion", "minuten": null, "sozialform": "Plenum",
+       "methode": "Diskussion im Plenum", "lernhandlung": "Beurteilen, ob die Belege für die Behauptung ausreichen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nicht im Text, aus den Ablaufschritten erschlossen", "Einheit umfasst 1-2 Schulstunden, Stundengrenze nicht angegeben"]
+}

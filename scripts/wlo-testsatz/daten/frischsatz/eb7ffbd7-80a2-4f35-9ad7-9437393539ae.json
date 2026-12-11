@@ -1,0 +1,44 @@
+{
+  "wlo_id": "eb7ffbd7-80a2-4f35-9ad7-9437393539ae",
+  "titel": "Haarshampoo selbst herstellen und vermarkten",
+  "anbieter": "Handwerk macht Schule",
+  "lizenz": "CC_BY_NC 4.0",
+  "url": "https://www.handwerk-macht-schule.de/faecherwelt/mint-mathematik-informatik-naturwissenschaften-technik/unterrichtseinheit/ue/haarshampoo-selbst-herstellen-und-vermarkten/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde von 4",
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek1",
+    "klasse": "10",
+    "dauer_min": 90,
+    "thema": "Tenside: Aufbau, Einteilung und Herabsetzung der Grenzflächenspannung",
+    "ziele": [
+      "Wissen über Aufbau und Waschwirkung von Tensiden erarbeiten",
+      "Von der Molekülstruktur auf Stoffeigenschaften schließen (Struktur-Eigenschafts-Konzept)",
+      "Informationen aus einem Sachtext entnehmen und wiedergeben"
+    ],
+    "vorwissen": "Säuren und Laugen; chemisches Basiswissen; Grundfähigkeit zur Quellenrecherche",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "Shampoo-Flaschen", "Arbeitsblatt 1", "Experimentiermaterial", "Video"],
+    "besonderheiten": "Experiment zur Grenzflächenspannung optional; ggf. Wiederholung aus Klasse 7/8"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung / Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Gelenktes Unterrichtsgespräch mit Gegenstandsimpuls und Mindmap", "lernhandlung": "Assoziationen zu mitgebrachten Shampoos äußern, Vorwissen zu Tensiden sammeln", "material": "Shampoo-Flaschen, Tafel"},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "gemischt", "methode": "Einzel- oder Partnerarbeit mit Arbeitsblatt", "lernhandlung": "Grundlagen der Tenside aus dem Arbeitsblatt erarbeiten und Aufgaben lösen", "material": "Arbeitsblatt 1"},
+      {"name": "Präsentation / Sicherung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Ergebnisse vorstellen und besprechen", "material": null},
+      {"name": "Versuchsdurchführung und Erarbeitung II", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Schülerexperiment", "lernhandlung": "Herabsetzung der Grenzflächenspannung durch Tenside experimentell untersuchen", "material": "Experimentierkurs Grenzflächenspannung"},
+      {"name": "Sicherung II", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Versuchsprotokoll gemeinsam auswerten", "material": "Versuchsprotokoll"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Abschlussgespräch", "lernhandlung": "Stunde rückblickend reflektieren; optionale Hausaufgabe erhalten", "material": "Arbeitsblatt 1, Video"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "Arbeitsaufträge flexibel auswählbar; Aufgaben mit Sternen nach Schwierigkeit gestuft",
+    "pruefung_leistung": false
+  },
+  "unsicher": ["Nur Gesamtdauer 90 min angegeben, keine Phasenminuten", "Video optional erst nach Hausaufgabenbesprechung"]
+}

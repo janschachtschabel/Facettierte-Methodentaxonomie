@@ -1,0 +1,46 @@
+{
+  "wlo_id": "e2521db8-2534-4893-b4ae-756427191af8",
+  "titel": "Fluchtursachen und -wege. Hoffnung auf eine bessere Zukunft | Portal Globales Lernen",
+  "anbieter": "Portal Globales Lernen",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.globaleslernen.de/de/bildungsmaterialien/alle/fluchtursachen-und-wege-hoffnung-auf-eine-bessere-zukunft",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek2",
+    "klasse": "ab 9, v. a. Sek II",
+    "dauer_min": 90,
+    "thema": "Fluchtursachen, Fluchtwege und Lage von Geflüchteten im Nordirak",
+    "ziele": [
+      "Vielfalt von Fluchtursachen erkennen und in Kategorien ordnen",
+      "Sich im Rollenspiel mit emotionalen Folgen einer Flucht auseinandersetzen",
+      "Hoffnungen Geflüchteter den Gefahren auf Fluchtwegen gegenüberstellen",
+      "Versorgungsprobleme und Ansätze zur Bekämpfung von Fluchtursachen aus einem Interview erarbeiten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Rücksicht auf Jugendliche mit eigener Fluchterfahrung nötig",
+    "ausstattung": ["Abspielgerät für Musik", "2 Stellwände", "Klebefilm", "OHP oder Tafel", "Kopien der Materialien", "freie Raumfläche"],
+    "besonderheiten": "Pause zwischen beiden Stundenhälften mit Raumumbau"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "gemischt", "methode": "Musikalischer Impuls", "lernhandlung": "Lied hören, Gedanken der Menschen darin notieren und Assoziationen nennen", "material": "Lied, Papier, Tafel"},
+      {"name": "Problematisierung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Aus den Assoziationen eine Leitfrage entwickeln", "material": "Tafel"},
+      {"name": "Übergang", "minuten": null, "sozialform": "Lehrervortrag", "methode": null, "lernhandlung": "Fragestellungen der Stunde kennenlernen", "material": null},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "Plenum", "methode": "Rollenspiel mit Raumteilung", "lernhandlung": "Auf vorgelesene Ereignisse durch Bleiben oder Wechsel auf die Fluchtseite reagieren", "material": "Stellwände, Karten, Rollenspieltexte"},
+      {"name": "Reflexion und Sicherung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Schülermoderierte Auswertung", "lernhandlung": "Gefühle im Rollenspiel reflektieren, Fluchtgründe sammeln und kategorisieren", "material": "Folie/Tafel"},
+      {"name": "Überleitung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Hoffnungen und erwartbare Situationen auf der Flucht benennen", "material": "Karten"},
+      {"name": "Einstieg II", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag", "lernhandlung": "Zahlen zur weltweiten Fluchtsituation aufnehmen", "material": "Folie/Tafel"},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Textarbeit", "lernhandlung": "Interviewauszug lesen, Unklares markieren und klären", "material": "Interviewauszug"},
+      {"name": "Sicherung II", "minuten": null, "sozialform": "gemischt", "methode": null, "lernhandlung": "Arbeitsaufträge bearbeiten und Probleme sowie Lösungsansätze präsentieren", "material": "Arbeitsaufträge, Tafel"},
+      {"name": "Reflexion", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Diskussion", "lernhandlung": "Drängendste Probleme gewichten und eigene Lösungsstrategien entwickeln", "material": null},
+      {"name": "Hausaufgaben", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Wahlaufgaben", "lernhandlung": "Themenfeld für vertiefende Hausaufgabe wählen", "material": "Arbeitsaufträge"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Wahl zwischen Einzel- und Partnerarbeit; Hausaufgaben nach Interesse wählbar", "pruefung_leistung": false},
+  "unsicher": ["Fach lt. Text v. a. Politik/Sozialwissenschaften, auch Religion/Ethik"]
+}

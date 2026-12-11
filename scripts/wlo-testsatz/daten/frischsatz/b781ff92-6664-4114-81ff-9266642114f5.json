@@ -1,0 +1,43 @@
+{
+  "wlo_id": "b781ff92-6664-4114-81ff-9266642114f5",
+  "titel": "Interaktive Europaplakate mit dem Makey Makey",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://coding-for-tomorrow.de/konzepte/interaktives-plakat-mit-dem-makey-makey/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit (Doppelstunde) von 3",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": "3/4",
+    "dauer_min": 90,
+    "thema": "Internetrecherche zu einem europäischen Land und Gestaltung eines Plakats",
+    "ziele": [
+      "Benötigte Informationen online finden und eigene Suchstrategien entwickeln",
+      "Bildmaterial unter Creative-Commons-Lizenz finden und das Urheberrecht beachten",
+      "Ein Plakat als Grundlage für ein interaktives Projekt gestalten"
+    ],
+    "vorwissen": "Grundlagen Makey Makey und Scratch",
+    "lerngruppe": null,
+    "ausstattung": ["Tablet oder Computer je Zweierteam", "Internetzugang", "Beamer oder interaktives Whiteboard", "Plakate, Stifte, Klebestifte", "Arbeitsblatt Europaplakat"],
+    "besonderheiten": "Gesamtprojekt 5 x 45 Minuten; ggf. vorher Surfschein zur Internetrecherche"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 20, "sozialform": "Lehrervortrag",
+       "methode": "Beispielvideo und Demonstration", "lernhandlung": "Ziel und Beispielplakat kennenlernen, Grundzüge des Urheberrechts und die Suche nach freien Bildern gezeigt bekommen",
+       "material": "Beispielvideo, Beamer"},
+      {"name": "Erarbeitung", "minuten": 60, "sozialform": "Partnerarbeit",
+       "methode": "Internetrecherche", "lernhandlung": "Mit einer Kindersuchmaschine Informationen zum zugeteilten Land sammeln, freie Bilder speichern und Plakat gestalten",
+       "material": "Arbeitsblatt, Computer, Plakat"},
+      {"name": "Ausblick", "minuten": 10, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Ausblick auf die nächste Einheit erhalten",
+       "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Dauer der 1. Einheit nicht explizit, aus Phasensumme (90 Min.) erschlossen"]
+}

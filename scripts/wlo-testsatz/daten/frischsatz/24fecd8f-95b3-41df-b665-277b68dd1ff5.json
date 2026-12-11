@@ -1,0 +1,102 @@
+{
+ "wlo_id": "24fecd8f-95b3-41df-b665-277b68dd1ff5",
+ "titel": "Modul 4: Intelligente Hilfe im Unterrichtsalltag? – Künstliche Intelligenz",
+ "anbieter": "ComeIn",
+ "lizenz": "CC_BY_SA 4.0",
+ "url": null,
+ "verlaufsplan": false,
+ "grund_kein_plan": "nur Reihenablauf: Block über 180 Min. (195 Min.) ohne Stundengrenze",
+ "stunde": null,
+ "eingabe": {
+  "fach": "Informatik (Lehrkräftebildung)",
+  "stufe": "hochschule",
+  "klasse": null,
+  "dauer_min": 180,
+  "thema": "Grundlagen künstlicher Intelligenz und maschinellen Lernens für (angehende) Lehrkräfte",
+  "ziele": [
+   "Die historische Entwicklung von KI-Systemen erläutern",
+   "Überwachtes, unüberwachtes und verstärkendes Lernen an Beispielen erklären",
+   "Den gesellschaftlichen Einsatz von KI vor dem Hintergrund ihrer Funktionsweise reflektieren"
+  ],
+  "vorwissen": null,
+  "lerngruppe": "(angehende) Lehrkräfte aller Fächer",
+  "ausstattung": [
+   "Foliensatz",
+   "Rechner mit freier Software"
+  ],
+  "besonderheiten": "Mit Übungen, Diskussionen und Pausen werden 4-5 Stunden empfohlen"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einführung & historischer Hintergrund",
+    "minuten": 45,
+    "sozialform": "gemischt",
+    "methode": "Vortrag, Interessenabfrage, Gruppendiskussion zu einem Fallszenario",
+    "lernhandlung": "Fallbeispiel zur automatisierten Notenvergabe in Kleingruppen diskutieren und Geschichte der KI aufnehmen",
+    "material": "Folien 1-31"
+   },
+   {
+    "name": "Vertiefung (überwachtes Lernen)",
+    "minuten": 45,
+    "sozialform": "gemischt",
+    "methode": "Präsentation und selbstständiges Erkunden",
+    "lernhandlung": "Entscheidungsbäume erstellen und ein neuronales Netz trainieren und untersuchen",
+    "material": "Folien 34-49"
+   },
+   {
+    "name": "Vertiefung (unüberwachtes Lernen)",
+    "minuten": 30,
+    "sozialform": "Lehrervortrag",
+    "methode": "Präsentation",
+    "lernhandlung": "Verfahren des unüberwachten Lernens nachvollziehen",
+    "material": "Folien 52-65"
+   },
+   {
+    "name": "Vertiefung (verstärkendes Lernen)",
+    "minuten": 30,
+    "sozialform": "gemischt",
+    "methode": "Präsentation und Übungsaufgaben",
+    "lernhandlung": "Ein Spiel selbst durchführen und das Lernverfahren analysieren",
+    "material": "Folien 68-73"
+   },
+   {
+    "name": "Transfer",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Diskussion",
+    "lernhandlung": "Vorgestellte Algorithmen und ihren gesellschaftlichen Einsatz rekapitulieren",
+    "material": "Folien 75-77"
+   },
+   {
+    "name": "Vertiefung (generative Systeme)",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Präsentation und Plenumsdiskussion",
+    "lernhandlung": "Überlegen, wie ein generatives System aufgebaut sein könnte",
+    "material": "Folien 80-84"
+   },
+   {
+    "name": "Sicherung, Abschluss",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Abschlussdiskussion",
+    "lernhandlung": "Eingangsszenario erneut aufgreifen und Zugänge für verschiedene Fächer diskutieren",
+    "material": "Folien 85-90"
+   }
+  ],
+  "summe_min": 195,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "Gruppenaufteilung und Diskussionszeit je nach Zahl und Vorerfahrung der Teilnehmenden anpassbar",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Lehrkräftebildung statt Schulstunde",
+  "Zeitumfang im Text ca. 180 Minuten, Phasensumme 195 Minuten",
+  "Tabellenspalten im Text verschoben, Zuordnung Medien/Phasen erschlossen",
+  "URL in WLO-Metadaten leer"
+ ]
+}

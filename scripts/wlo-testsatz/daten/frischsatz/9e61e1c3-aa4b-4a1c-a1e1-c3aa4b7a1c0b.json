@@ -1,0 +1,118 @@
+{
+  "wlo_id": "9e61e1c3-aa4b-4a1c-a1e1-c3aa4b7a1c0b",
+  "titel": "01 MLLdigital A2 Bewegungslernen mediengestutzt inszenieren im Bewegungsfeld BAG.pdf",
+  "anbieter": null,
+  "lizenz": null,
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Mediengestützte Inszenierung von Dreh- und Rollbewegungen an Geräten (Lehrkräftefortbildung)",
+    "ziele": [
+      "Implizites und explizites motorisches Lernen praktisch erproben",
+      "Normgebundenes und normungebundenes Turnen mit digitalen Medien kritisch reflektieren"
+    ],
+    "vorwissen": "Asynchrone Basismodule zu Videografie, Bewegungsanalyse und Bewegungslernen",
+    "lerngruppe": "Lehrkräfte und Fortbildner (Primar- und Sek-I-Lehrämter)",
+    "ausstattung": [
+      "Tablets/Smartphones",
+      "Turngeräte",
+      "Präsentationsfolien"
+    ],
+    "besonderheiten": "Präsenz-Workshop als Teil einer modularen Fortbildungsreihe"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Einstieg",
+        "minuten": 10,
+        "sozialform": "Plenum",
+        "methode": "Präsentation",
+        "lernhandlung": "Vorhaben kennenlernen, Input zu implizitem/explizitem Lernen und normgebundenem Turnen",
+        "material": "Präsentationsfolien"
+      },
+      {
+        "name": "Erwärmung",
+        "minuten": 3,
+        "sozialform": "Einzelarbeit",
+        "methode": null,
+        "lernhandlung": "Sich eigenständig erwärmen",
+        "material": null
+      },
+      {
+        "name": "Kognitive und motorische Aktivierung",
+        "minuten": 5,
+        "sozialform": "Gruppenarbeit",
+        "methode": "Memory-Staffel",
+        "lernhandlung": "In Expertengruppen eingeteilt eine Memory-Staffel mit Gerätekarten laufen",
+        "material": "Bildkarten, Memory-Karten, Hütchen"
+      },
+      {
+        "name": "Gruppenpuzzle Phase 1: Erprobung",
+        "minuten": 15,
+        "sozialform": "Gruppenarbeit",
+        "methode": "Gruppenpuzzle (Expertengruppen), Videoimpuls",
+        "lernhandlung": "Gerätaufbau wählen und verschiedene Dreh- und Rollausführungen erproben",
+        "material": "Stationskarten, Tablets, Geräte"
+      },
+      {
+        "name": "Gruppenpuzzle Phase 2: Erweiterung",
+        "minuten": 10,
+        "sozialform": "Gruppenarbeit",
+        "methode": "Gruppenpuzzle",
+        "lernhandlung": "Ausführungen gegenseitig vorstellen und weitere erproben",
+        "material": "Arbeitsaufträge, Geräte"
+      },
+      {
+        "name": "Sollbruchstelle",
+        "minuten": 5,
+        "sozialform": "Plenum",
+        "methode": "Reflexionsgespräch",
+        "lernhandlung": "Erprobung reflektieren, Ausblick erhalten",
+        "material": "Präsentationsfolien"
+      },
+      {
+        "name": "Option a: Vertiefung",
+        "minuten": 10,
+        "sozialform": "gemischt",
+        "methode": null,
+        "lernhandlung": "Aus den Ausführungen eine Kür gestalten",
+        "material": "Arbeitsaufträge, Geräte"
+      },
+      {
+        "name": "Option a: Ergebnissicherung",
+        "minuten": 5,
+        "sozialform": "Plenum",
+        "methode": "Präsentation",
+        "lernhandlung": "Küren freiwillig präsentieren",
+        "material": null
+      },
+      {
+        "name": "Abschluss",
+        "minuten": 5,
+        "sozialform": "Plenum",
+        "methode": "Evaluation",
+        "lernhandlung": "Hinweise zu Datenschutz und Technik, Reflexion und Evaluation",
+        "material": "Evaluation"
+      }
+    ],
+    "summe_min": 68,
+    "zeit_im_text": true
+  },
+  "merkmale": {
+    "medien_digital": true,
+    "differenzierung": "Wahlmöglichkeit zwischen Optionen; Kür allein oder in der Gruppe",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Minutenspannen (15-20, 10-15, 5-7, 5-10) mit Untergrenze eingetragen",
+    "Option a gewählt; Option b (Reflexion ~10 Min., Show-Room-Prinzip mit Videofeedback ~10 Min.) alternativ",
+    "Gesamtdauer nicht angegeben",
+    "Anbieter, Lizenz, URL in WLO leer; Dokument nennt CC BY 4.0"
+  ]
+}

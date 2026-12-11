@@ -1,0 +1,11 @@
+{
+  "wlo_id": "1159f599-6f5d-414a-965b-016eb4d9e01b",
+  "titel": "Kompetenz 3",
+  "anbieter": "Tutory",
+  "lizenz": null,
+  "url": "https://www.tutory.de/entdecken/dokument/f9047ea5",
+  "verlaufsplan": false,
+  "grund_kein_plan": "kein Ablauf: Arbeitsauftrag für Lehrkräfte (Recherche zur KMK-Strategie, Toolliste, Kurzentwurf, Präsentation), keine Phasengliederung einer Stunde",
+  "stunde": null,
+  "unsicher": ["Text behandelt Kompetenzbereich 1 trotz Titel 'Kompetenz 3'; identisch mit 53d761ea (Kompetenz 5)"]
+}

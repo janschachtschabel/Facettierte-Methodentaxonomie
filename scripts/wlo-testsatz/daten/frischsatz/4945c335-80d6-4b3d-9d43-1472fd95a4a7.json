@@ -1,0 +1,57 @@
+{
+  "wlo_id": "4945c335-80d6-4b3d-9d43-1472fd95a4a7",
+  "titel": "Generation Corona? – Mentale Gesundheit von Jugendlichen: Hilfe suchen und annehmen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/unterrichtseinheit/ue/generation-corona-mentale-gesundheit-von-jugendlichen-hilfe-suchen-und-annehmen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Fächerübergreifend (Biologie/Gesundheit, Ethik, Religion, Politik)",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Hilfsangebote bei psychischer Belastung finden, nutzen und anderen helfen",
+    "ziele": [
+      "seriöse psychologische Hilfsangebote an Beispielen erkennen",
+      "Vor- und Nachteile eines Chat-Hilfsangebots abwägen",
+      "Gründe für das Nicht-Suchen von Hilfe und Folgen von Stigmatisierung verstehen",
+      "Möglichkeiten entwickeln, belasteten Mitmenschen beizustehen"
+    ],
+    "vorwissen": "vorangehende Einheiten der Reihe zu Pandemieerfahrungen, Resilienz und Anzeichen psychischer Belastung",
+    "lerngruppe": null,
+    "ausstattung": ["Audiowiedergabe (Podcast-Ausschnitte)", "Arbeitsblätter", "Internetzugang für Recherche"],
+    "besonderheiten": "vierte von fünf Einheiten zur mentalen Gesundheit; auch Sek II und Berufliche Bildung"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Audioimpuls (Podcast)", "lernhandlung": "Bericht über ein Chat-Hilfsangebot hören und diskutieren",
+       "material": "Audio 1"},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Vor- und Nachteile des Angebots notieren und im Plenum besprechen",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Recherche und Kurzpräsentation", "lernhandlung": "nach Audioimpuls Hilfsangebote erschließen und einzelne vorstellen",
+       "material": "Audio 2, Arbeitsblatt"},
+      {"name": "Erarbeitung III", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Unterrichtsgespräch mit anschließender Gruppenarbeit", "lernhandlung": "Gründe diskutieren, warum Jugendliche keine Hilfe suchen",
+       "material": "Arbeitsblatt 2"},
+      {"name": "Erarbeitung IV", "minuten": null, "sozialform": "gemischt",
+       "methode": "Audioimpuls mit Gespräch", "lernhandlung": "überlegen, wie man anderen helfen kann und was man sich selbst wünscht",
+       "material": "Audio 3"},
+      {"name": "Vertiefung/Hausaufgabe", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Aufgabe zur Unterstützung anderer bearbeiten",
+       "material": "Arbeitsblatt 4"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Einheit mit 2 Unterrichtsstunden als Doppelstunde gewertet; keine Minutenangaben",
+    "Phasennamen aus dem Ablauf erschlossen",
+    "Stufe laut WLO Sek I, Sek II und Berufliche Bildung; sek1 gewählt"
+  ]
+}

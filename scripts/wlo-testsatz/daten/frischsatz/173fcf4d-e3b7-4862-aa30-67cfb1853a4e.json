@@ -1,0 +1,48 @@
+{
+  "wlo_id": "173fcf4d-e3b7-4862-aa30-67cfb1853a4e",
+  "titel": "B4: Wie regulieren? Über die Zukunft der Datenökonomie",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_ND 3.0",
+  "url": "https://www.bpb.de/lernen/angebote/grafstat/digitalisierung-grafstat/308908/baustein-4-wie-regulieren-ueber-die-zukunft-der-datenoekonomie/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Baustein 4 von 5",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": null,
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Regulierung der Datenökonomie: wem gehören Daten?",
+    "ziele": [
+      "Sich mit der Frage auseinandersetzen, wer über erzeugte Daten verfügen darf",
+      "Den gegenwärtigen Zustand der Datenökonomie beschreiben und als gestaltbar erkennen",
+      "Wissenschaftliche Modelle zur Regulierung der Datenökonomie vergleichen und bewerten",
+      "Eigene Ideen zur Steuerung der digitalen Welt entwickeln"
+    ],
+    "vorwissen": "Datensammlung und Data Mining sowie digitalisierte Lebensbereiche aus den Bausteinen 2 und 3",
+    "lerngruppe": "eher für lernstarke Klassen geeignet",
+    "ausstattung": ["Tafel oder digitale Pinnwand"],
+    "besonderheiten": "Vereinfachte Variante: nur Einstieg und Ist-Zustand bearbeiten, Modelle von der Lehrkraft kurz vorstellen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Zitatimpuls", "lernhandlung": "Zwei kontroverse Zitate zu Daten als Eigentum diskutieren: Urheber, Kernaussage, Argumentation", "material": "M 04.01 Zitate"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": null, "lernhandlung": "Ergebnisse festhalten", "material": "Tafel oder digitale Pinnwand"},
+      {"name": "Überleitung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Einschätzen, wie es um Datenschutz und Datenökonomie derzeit steht", "material": null},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Textarbeit", "lernhandlung": "Text zum Ist-Zustand der Datenökonomie lesen und Merkmale herausarbeiten; anschließend besprechen", "material": "M 04.02"},
+      {"name": "Überleitung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Diskutieren, welche Lösungen denkbar sind", "material": null},
+      {"name": "Erarbeitung/Vertiefung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Gruppenpuzzle (Expertengruppen)", "lernhandlung": "Arbeitsteilig je ein Regulierungsmodell erarbeiten und in die Matrix eintragen", "material": "M 04.03–M 04.06, M 04.07 Matrix"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Gruppenpuzzle (Stammgruppen)", "lernhandlung": "Modelle einander vorstellen und Auswertungsmatrix vervollständigen", "material": "M 04.07 Matrix, Info 04.01"},
+      {"name": "Diskussion", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Diskussion", "lernhandlung": "Praktikabilität der Modelle beurteilen und eigene Lösungsideen einbringen", "material": null},
+      {"name": "Überleitung zu B5", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Impulsfrage", "lernhandlung": "Überlegen, was man selbst zum Schutz der eigenen Daten tun kann", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Vereinfachung für schwächere Gruppen: nur Einstieg und Ist-Zustand, Modelle durch Lehrkraft vermittelt", "pruefung_leistung": false},
+  "unsicher": [
+    "Baustein eines Projekts ohne Angabe der Stundenzahl; Umfang vermutlich mehr als 45 Minuten",
+    "Stufe weder im Text noch in WLO-Metadaten angegeben",
+    "Sozialform der ersten Sicherung erschlossen"
+  ]
+}

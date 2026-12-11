@@ -1,0 +1,46 @@
+{
+  "wlo_id": "d9063400-bdfb-4644-8634-00bdfb164441",
+  "titel": "Interaktives Begleitmaterial: Zusammensetzung und Aufgaben des menschlichen Blutes",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/arbeitsmaterial/am/interaktives-begleitmaterial-zusammensetzung-und-aufgaben-des-menschlichen-blutes/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Zusammensetzung und Aufgaben des menschlichen Blutes",
+    "ziele": [
+      "Die Zusammensetzung des Blutes erklären",
+      "Feste Blutbestandteile benennen und ihre Eigenschaften aufzählen",
+      "Weitere Aufgaben des Blutes nennen",
+      "Informationen recherchieren und mit einem Online-Quiz selbst kontrollieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["digitale Endgeräte (z. B. Smartphones)", "Mikroskope und Mikroskopiermaterial", "gerührtes Schweineblut", "Arbeitsblatt", "Anleitungsvideo"],
+    "besonderheiten": "Blutausstrich optional; auf blutempfindliche Lernende Rücksicht nehmen; Leukämie als Pufferthema"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Zeitungsartikel als Impuls", "lernhandlung": "Echtheit eines Artikels über künstliches Blut diskutieren, Leitfrage festhalten", "material": "Zeitungsartikel"},
+      {"name": "Erarbeitung Zusammensetzung", "minuten": 5, "sozialform": "Einzelarbeit", "methode": "H5P-Lückentext", "lernhandlung": "Lückentext zur Zusammensetzung des Blutes bearbeiten", "material": "H5P, digitale Endgeräte"},
+      {"name": "Sicherung Schaubild", "minuten": 15, "sozialform": "gemischt", "methode": "Partnerarbeit mit Unterrichtsgespräch", "lernhandlung": "Informationen in ein Schaubild übertragen und besprechen", "material": "Arbeitsblatt"},
+      {"name": "Blutausstrich", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Mikroskopieren nach Anleitungsvideo", "lernhandlung": "Blutausstrich anfertigen und rote Blutkörperchen beobachten", "material": "Schweineblut, Mikroskope, Video"},
+      {"name": "Recherche Blutzellen", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Internetrecherche", "lernhandlung": "Details zu Blutzellen recherchieren und in Tabelle eintragen", "material": "Arbeitsblatt, digitale Endgeräte"},
+      {"name": "Selbstkontrolle", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "H5P-Drag-and-Drop-Quiz", "lernhandlung": "Recherche per Quiz prüfen und Notizen verbessern", "material": "H5P"},
+      {"name": "Erarbeitung Aufgaben des Blutes", "minuten": 10, "sozialform": "gemischt", "methode": "Think-Pair-Share", "lernhandlung": "Infotext lesen und Aufgaben des Blutes stichpunktartig notieren", "material": "Arbeitsblatt"},
+      {"name": "Besprechung", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Notizen vorstellen und ergänzen", "material": null},
+      {"name": "Puffer Blutkrankheiten", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Diskussion", "lernhandlung": "Kurz über Blutkrankheiten wie Leukämie sprechen", "material": null},
+      {"name": "Rückbezug Einstieg", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Leitfrage zu künstlichem Blut auflösen, Überleitung zur Blutspende", "material": null},
+      {"name": "Gesamtzusammenfassung", "minuten": 5, "sozialform": "Einzelarbeit", "methode": "H5P-Zusammenfassung", "lernhandlung": "Interaktive Zusammenfassung bearbeiten", "material": "H5P"}
+    ],
+    "summe_min": 120,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Individuelle Unterstützung beim Schaubild; Pufferthema Leukämie", "pruefung_leistung": false},
+  "unsicher": ["Phasensumme 120 Min. übersteigt die angegebenen 2 Unterrichtsstunden (90 Min.)"]
+}

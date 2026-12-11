@@ -1,0 +1,41 @@
+{
+  "wlo_id": "4abff22d-08b7-4ec6-bff2-2d08b75ec612",
+  "titel": "Bildung für nachhaltige Entwicklung im Chemieunterricht",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": null,
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 150,
+    "thema": "Bildung für nachhaltige Entwicklung im Chemieunterricht (Lehrkräftefortbildung)",
+    "ziele": [
+      "Eigenes Verständnis nachhaltiger Entwicklung reflektieren und erweitern",
+      "Ansatzpunkte für BNE im Chemieunterricht herausarbeiten",
+      "BNE-bezogene Chemielernaufgaben mit Zielkonflikten konstruieren und reflektieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Chemielehrkräfte",
+    "ausstattung": ["Präsentation", "digitale Endgeräte", "Classroom-Response-System (z. B. Padlet)"],
+    "besonderheiten": "Fortbildungsbaustein, kombinierbar mit weiteren Bausteinen; enthält 15 Minuten Pause"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung & Vorstellung", "minuten": 15, "sozialform": "Plenum", "methode": null, "lernhandlung": "Sich vorstellen und Ablauf kennenlernen", "material": "Präsentation"},
+      {"name": "Sammlung von Assoziationen zu BNE", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Digitale Assoziationssammlung", "lernhandlung": "Eigene Vorstellungen zu BNE digital festhalten", "material": "Classroom-Response-System, Endgerät"},
+      {"name": "Input zu nachhaltiger Entwicklung und BNE", "minuten": 25, "sozialform": "Lehrervortrag", "methode": "Input mit Rückbezug auf Assoziationen", "lernhandlung": "Konzepte von nachhaltiger Entwicklung und BNE mit Chemiebezug kennenlernen", "material": "Präsentation"},
+      {"name": "Erarbeitung von BNE-bezogenen Chemielernaufgaben", "minuten": 30, "sozialform": "Partnerarbeit", "methode": null, "lernhandlung": "In schulformgleichen Paaren eine Lernaufgabe mit Zielkonflikt und Nachhaltigkeitsdimensionen planen", "material": "digitale Endgeräte"},
+      {"name": "Gegenseitige Vorstellung und Reflexion", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Präsentation in Vierergruppen", "lernhandlung": "Aufgaben vorstellen und gemeinsam diskutieren", "material": "Arbeitsergebnisse"},
+      {"name": "Übergreifende Diskussion", "minuten": 15, "sozialform": "Plenum", "methode": "Plenumsdiskussion", "lernhandlung": "Chancen und Herausforderungen besprechen, Erfahrungen und Ressourcen austauschen", "material": "Präsentation"},
+      {"name": "Abschluss/Gelenkstelle", "minuten": 10, "sozialform": "Plenum", "methode": null, "lernhandlung": "Überleitung zum nächsten Baustein", "material": null}
+    ],
+    "summe_min": 135,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Lehrkräftefortbildung statt Schulstunde", "Pause (15 Min.) nicht als Phase aufgenommen"]
+}

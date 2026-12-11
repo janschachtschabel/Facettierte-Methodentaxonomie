@@ -1,0 +1,43 @@
+{
+  "wlo_id": "63e14898-d24e-4376-89d3-ef9e879fefb5",
+  "titel": "Konsum: Regenwald im Einkaufswagen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM ",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/konsum-regenwald-im-einkaufswagen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde",
+  "eingabe": {
+    "fach": "Geografie",
+    "stufe": "sek1",
+    "klasse": "7–12",
+    "dauer_min": 90,
+    "thema": "Zusammenhang zwischen unserem Konsum und der Zerstörung des tropischen Regenwalds (Palmöl, Soja, Tropenholz, Papier)",
+    "ziele": [
+      "Zusammenhänge zwischen Konsumgütern in Deutschland und der Regenwaldzerstörung in den Anbaugebieten erkennen",
+      "Das eigene Konsumverhalten kritisch betrachten und die eigene Verantwortung als Verbraucher einschätzen",
+      "Handlungsmöglichkeiten zum Schutz des Regenwalds im Alltag entwickeln"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Präsentation (Beamer)", "Kurzbriefings als Arbeitsblätter", "Plakatmaterial", "Filmclips"],
+    "besonderheiten": "Als interaktiver Workshop mit Präsentation, Filmclips und Spielen angelegt; Abschluss mit Handlungsempfehlungen empfohlen, um Resignation vorzubeugen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Gruppenarbeit zu den Rohstoffen", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Arbeitsteilige Gruppenarbeit mit Plakatgestaltung und Präsentation", "lernhandlung": "Je ein Briefing zu Palmöl, Soja, Tropenholz oder Papier bearbeiten, Plakat gestalten und in der Klasse vorstellen",
+       "material": "Kurzbriefings (Arbeitsblätter 3 bis 6), Plakate"},
+      {"name": "Präsentation: Konsum und Folgen in den Tropen", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation mit Grafiken", "lernhandlung": "Anhand von Grafiken nachvollziehen, wie Konsum hier mit Auswirkungen in den Tropen zusammenhängt",
+       "material": "Präsentation (Arbeitsblatt 1)"},
+      {"name": "Handlungsmöglichkeiten im Alltag", "minuten": null, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Überlegen, was man im eigenen Alltag zum Schutz des Regenwalds ändern kann",
+       "material": "Arbeitsblatt 7"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Handout bietet zusätzliche Arbeitsaufträge und Spiele für Jahrgangsstufen 7 bis 12", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nicht im Text, aus den Ablaufzeilen gebildet", "Reihenfolge wie im Text (Gruppenarbeit vor Präsentation), Abfolge wirkt teils unlogisch", "Stufe: WLO Sek I und II, Klassen 7 bis 12"]
+}

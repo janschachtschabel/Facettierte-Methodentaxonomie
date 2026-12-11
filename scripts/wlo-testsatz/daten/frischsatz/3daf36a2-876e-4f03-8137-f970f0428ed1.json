@@ -1,0 +1,49 @@
+{
+  "wlo_id": "3daf36a2-876e-4f03-8137-f970f0428ed1",
+  "titel": "#digital_global Wer programmiet für wen?",
+  "anbieter": "F3_kollektiv #digital_global",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.digital-global.net/uebung/wer-programmiert-fur-wen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Medienbildung/Politische Bildung",
+    "stufe": "sek2",
+    "klasse": "ab 10",
+    "dauer_min": 75,
+    "thema": "Fehlende Neutralität digitaler Technologien: wer programmiert Apps und Plattformen für wen",
+    "ziele": [
+      "Verstehen, wie alltägliche digitale Technologien funktionieren und dass sie nicht neutral sind",
+      "Beispiele kennen, in denen Geschlechternormen und Stereotype die Gestaltung digitaler Angebote prägen",
+      "Die eigene Nutzung digitaler Angebote kritisch reflektieren"
+    ],
+    "vorwissen": "Einstiegsmethode zur Begriffsklärung vorab; Vertrautheit mit Apps und Social Media vorteilhaft",
+    "lerngruppe": "8 bis 30 Teilnehmende, auch außerschulische Jugendgruppen und junge Erwachsene",
+    "ausstattung": ["mind. vier Tablets/Laptops mit Internet", "Lautsprecher", "Flipcharts und Stifte", "H5P-Präsentation"],
+    "besonderheiten": "Auch online mit Breakout-Räumen und Etherpad durchführbar; zwei Teamer*innen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Erklärung des Ablaufs", "lernhandlung": "Ablauf und Stationen kennenlernen, Station wählen",
+       "material": null},
+      {"name": "1. Phase: Station 1", "minuten": 20, "sozialform": "Stationen",
+       "methode": "Stationenarbeit", "lernhandlung": "Materialien einer Station in Kleingruppe bearbeiten und Stichpunkte auf Flipchart notieren",
+       "material": "H5P-Galerie, Flipchart"},
+      {"name": "2. Phase: Station 2", "minuten": 20, "sozialform": "Stationen",
+       "methode": "Stationenarbeit", "lernhandlung": "Zweite Station gemeinsam bearbeiten und Notizen ergänzen",
+       "material": "H5P-Galerie, Flipchart"},
+      {"name": "3. Phase: Stationen diskutieren", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": "Leitfragengestützte Diskussion", "lernhandlung": "Beide Beispiele vergleichen, Gerechtigkeit und Gestaltung diskutieren, Ergebnisse notieren",
+       "material": "Arbeitsblatt mit Leitfragen, Flipchart"},
+      {"name": "Diskussion und Reflexion", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Stuhlkreis, ggf. Blitzlicht", "lernhandlung": "Überraschungen, bekannte Probleme und erkannte Ungleichheiten benennen",
+       "material": null}
+    ],
+    "summe_min": 70,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Texte je nach Zielgruppe kürzen bzw. in einfachere Sprache umformulieren; Gruppen ggf. nach Geschlecht trennen", "pruefung_leistung": false},
+  "unsicher": ["Einführung und kurze Pause ohne Minuten; Summe 70 von 75 Minuten", "Stufe ab Klasse 10 und außerschulisch; sek2 gewählt", "Fach im Text nicht genannt"]
+}

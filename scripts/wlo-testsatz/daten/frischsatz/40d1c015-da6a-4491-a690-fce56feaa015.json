@@ -1,0 +1,43 @@
+{
+  "wlo_id": "40d1c015-da6a-4491-a690-fce56feaa015",
+  "titel": "Gender - Unterrichtsmaterial",
+  "anbieter": "Sächsische Landeszentrale für politische Bildung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.slpb.de/themen/gesellschaft/politische-kultur/wtf-bring-dich-ein/wtf-gender-was",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Modul 1 (Warm-up) + Modul 2, Erarbeitung 1 = 1 UE",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "9",
+    "dauer_min": 45,
+    "thema": "Geschlechterrollen und Rollenklischees im eigenen Erleben",
+    "ziele": [
+      "Assoziationen zu Geschlechterrollen in Berufen, bei Persönlichkeiten und Erfindungen sammeln und hinterfragen",
+      "Unterschiede und Gemeinsamkeiten mit Mitschülerinnen und Mitschülern reflektieren",
+      "Möglichkeiten zur Überwindung von Rollenklischees benennen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "BVJ, Mittelschule und Gymnasium Klasse 9–11",
+    "ausstattung": ["Tafel/Smartboard", "Bilder", "Moderationskarten", "A3-Blätter"],
+    "besonderheiten": "Module beliebig kombinierbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg (Warm-up)", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Assoziationen sammeln, Bilder- und Erfindungsrätsel", "lernhandlung": "Ideen in einer Tabelle sammeln, Assoziationen zu Berufsbildern nennen, Persönlichkeiten und Erfinder erraten und das Geschlechterverhältnis diskutieren",
+       "material": "Tafel, Bilder, Liste von Erfindungen"},
+      {"name": "Erarbeitung", "minuten": 35, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Kurzen Text zu Fragen über sich und das andere Geschlecht schreiben, in gleichgeschlechtlichen Gruppen vorstellen und sichern, gemischt vergleichen, reflektieren und einen Text zu Vorurteilen auswerten",
+       "material": "Hefter, A3-Blatt, Moderationskarten, Text aus WTF 2/2018"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Alternative Erarbeitung mit Moderationskarten; drei wählbare Erarbeitungsvarianten", "pruefung_leistung": false},
+  "unsicher": [
+    "Modulares Material; Zusammensetzung der Stunde aus Warm-up (10 Min.) und erster Erarbeitungsvariante (35 Min.) erschlossen",
+    "Stufe/Klasse aus Lehrplantabelle (BVJ, MS 9, Gym 9–11)"
+  ]
+}

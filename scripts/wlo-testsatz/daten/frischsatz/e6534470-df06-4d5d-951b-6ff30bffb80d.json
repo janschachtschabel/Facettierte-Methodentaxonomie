@@ -1,0 +1,37 @@
+{
+  "wlo_id": "e6534470-df06-4d5d-951b-6ff30bffb80d",
+  "titel": "Kunst begegnen mit ChatterPix Kids: Sprechen mit und über Kunstwerke(n)",
+  "anbieter": "digileg-macht-schule.de",
+  "lizenz": "CC_BY_SA 4.0",
+  "url": "https://www.digileg-macht-schule.de/lernumgebung/kunst-begegnen-mit-chatterpix-kids-215/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Kunst",
+    "stufe": "primar",
+    "klasse": "2-4",
+    "dauer_min": 90,
+    "thema": "Beschreibung einer Tierplastik aus Alltagsmaterialien mit einer Sprechbild-App",
+    "ziele": [
+      "Ein Kunstwerk in seinen Grundzügen beschreiben",
+      "Ein Bild auf dem Tablet speichern und mit einer App ein eigenes sprechendes Kunstwerk-Video erstellen",
+      "Eigene Gedanken im Plenum verständlich äußern und auf andere eingehen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["digitale Tafel mit Ton", "Tablets (1 je 2 Kinder)", "App ChatterPix Kids", "QR-Code zur Künstlerwebseite"],
+    "besonderheiten": "Teil 2 für Klasse 3 und 4 vorgesehen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg Teil 1: Der Grünspecht", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Sprechendes Kunstwerk als Video mit Stopps", "lernhandlung": "Fragen des sprechenden Kunstwerks zu Eindruck, Material, Größe und Wirkung beantworten; anschließend Künstlerporträt ansehen", "material": "Lehr-Lern-Video, Künstlerporträt-Video"},
+      {"name": "Einstieg Teil 2: Weitere Tiere", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Medienproduktion, Galeriegang", "lernhandlung": "Weitere Kunstwerke auswählen, speichern und als sprechendes Video gestalten, Ergebnisse ansehen", "material": "Tablets, QR-Code, ChatterPix Kids"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Bildbetrachtung", "lernhandlung": "Foto des Künstlers mit Vögeln betrachten und über Materialien und den Begriff Plastik sprechen", "material": "Foto"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl zwischen Selbstvorstellung des Tieres oder eigener Geschichte; Teil 2 nur für Klasse 3/4", "pruefung_leistung": false},
+  "unsicher": []
+}

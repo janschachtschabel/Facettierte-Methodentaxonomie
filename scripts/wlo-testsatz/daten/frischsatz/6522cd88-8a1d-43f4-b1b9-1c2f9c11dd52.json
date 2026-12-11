@@ -1,0 +1,92 @@
+{
+ "wlo_id": "6522cd88-8a1d-43f4-b1b9-1c2f9c11dd52",
+ "titel": "Weltweite soziale Gerechtigkeit",
+ "anbieter": "RPI-Virtuell",
+ "lizenz": "",
+ "url": "https://material.rpi-virtuell.de/material/weltweite-soziale-gerechtigkeit/",
+ "verlaufsplan": false,
+ "grund_kein_plan": "anderer Text: inhaltsgleich mit ea436261-1792-4844-b841-b8bb7acfc000 (früher in der Lesereihenfolge)",
+ "stunde": "Unterrichtsentwurf 1 (1 Doppelstunde) von 4 Entwürfen",
+ "eingabe": {
+  "fach": "Religion",
+  "stufe": "sek2",
+  "klasse": null,
+  "dauer_min": 90,
+  "thema": "Der Begriff Gerechtigkeit in der Sozialphilosophie",
+  "ziele": [
+   "Eigene Regeln für eine gerechte Gemeinschaft entwickeln und begründen",
+   "Rawls' Konzept der Gerechtigkeit als Fairness erschließen",
+   "Gerechtigkeitsvorstellungen von Rousseau und Hobbes erarbeiten und mit Rawls vergleichen"
+  ],
+  "vorwissen": null,
+  "lerngruppe": null,
+  "ausstattung": [
+   "Overheadprojektor oder Plakate/Flipcharts",
+   "Tafel"
+  ],
+  "besonderheiten": "Fakultative Einstiegsdoppelstunde, auch fächerverbindend (Religion/Philosophie/Sozialwissenschaft); Texte können als vorbereitende Hausaufgabe vergeben werden"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": 10,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Überlebensspiel (Inselszenario)",
+    "lernhandlung": "In Gruppen Regeln für eine gestrandete Gemeinschaft festlegen",
+    "material": "M1, Folien oder Plakate"
+   },
+   {
+    "name": "Auswertung",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Präsentation der Gruppenergebnisse",
+    "lernhandlung": "Regeln vorstellen und die Auswahl begründen",
+    "material": "Folien/Plakate"
+   },
+   {
+    "name": "Erarbeitung",
+    "minuten": 15,
+    "sozialform": "Einzelarbeit",
+    "methode": "Textarbeit",
+    "lernhandlung": "Text zu Gerechtigkeit als Fairness lesen und Aufgaben stichwortartig bearbeiten",
+    "material": "M2"
+   },
+   {
+    "name": "Auswertung und Ergebnissicherung",
+    "minuten": 15,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Lehrer-Schüler-Gespräch mit Tafelprotokoll",
+    "lernhandlung": "Ergebnisse zum Text besprechen und festhalten",
+    "material": "Tafel"
+   },
+   {
+    "name": "Vertiefung",
+    "minuten": 15,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Gruppenpuzzle",
+    "lernhandlung": "Texte zu Rousseau bzw. Hobbes lesen und in der Gruppe für die Vorstellung aufbereiten",
+    "material": "M3, M4"
+   },
+   {
+    "name": "Auswertung und Ergebnissicherung",
+    "minuten": 20,
+    "sozialform": "Plenum",
+    "methode": "Präsentation und Diskussion im Plenum",
+    "lernhandlung": "Expertengruppen stellen Texte vor, leiten Diskussion und beziehen sie auf Rawls",
+    "material": "Tafel"
+   }
+  ],
+  "summe_min": 90,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": false,
+  "differenzierung": "Gruppenzahl je nach Kursgröße (zwei oder vier Gruppen, ggf. Kontrollgruppen)",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Ziele aus dem Ablauf erschlossen, nicht ausdrücklich genannt",
+  "Inhaltsgleicher Text auch unter ea436261-1792-4844-b841-b8bb7acfc000 (Portal Globales Lernen), gleiche Einheit"
+ ]
+}

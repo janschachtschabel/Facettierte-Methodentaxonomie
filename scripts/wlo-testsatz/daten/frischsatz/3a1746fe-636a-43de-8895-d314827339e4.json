@@ -1,0 +1,82 @@
+{
+  "wlo_id": "3a1746fe-636a-43de-8895-d314827339e4",
+  "titel": "Baustein 3: Der Datendetektiv",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_NC_ND 3.0",
+  "url": "https://www.bpb.de/lernen/angebote/grafstat/wahlen-nach-zahlen/336390/baustein-3-der-datendetektiv/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": null,
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Gründe für Nichtwählen anhand empirischer Daten (Datendetektiv)",
+    "ziele": [
+      "Faktoren benennen, die die Wahlabsicht beeinflussen",
+      "Typen von Nichtwählenden aus Daten erschließen",
+      "Verfahren sozialwissenschaftlicher Datenanalyse kennen und anwenden"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": null,
+    "besonderheiten": "Alternativ auf zwei bis drei Einzelstunden verteilbar"
+  },
+  "referenz": {
+    "phasen": [
+      {
+        "name": "Einstieg und Hinführung",
+        "minuten": null,
+        "sozialform": "Unterrichtsgespräch",
+        "methode": "Schlagzeilen-Collage als Impuls",
+        "lernhandlung": "Aus Schlagzeilen die Problemstellung hoher Nichtwahl erfassen",
+        "material": "M 03.01 Schlagzeilen-Collage"
+      },
+      {
+        "name": "Erarbeitung: Daten sichten und dekodieren",
+        "minuten": null,
+        "sozialform": "Einzelarbeit",
+        "methode": "Detektivarbeit mit Kodierschema",
+        "lernhandlung": "Einen Fall wählen, Datentabelle lesen, Werte dekodieren und Veränderungen über drei Zeitpunkte analysieren",
+        "material": "M 03.02-M 03.04"
+      },
+      {
+        "name": "Interpretation",
+        "minuten": null,
+        "sozialform": "Partnerarbeit",
+        "methode": null,
+        "lernhandlung": "Personen im Zweierteam vorstellen, vergleichen und Vermutungen zu Gründen der Nichtwahl anstellen",
+        "material": "optional M 03.05 Interviewfetzen"
+      },
+      {
+        "name": "Einordnung und Präsentation",
+        "minuten": null,
+        "sozialform": "Plenum",
+        "methode": null,
+        "lernhandlung": "Fälle wissenschaftlich definierten Nichtwählertypen zuordnen, begründen und im Plenum diskutieren",
+        "material": "M 03.06"
+      },
+      {
+        "name": "Vertiefung (optional)",
+        "minuten": null,
+        "sozialform": "gemischt",
+        "methode": null,
+        "lernhandlung": "Typisierung und Stereotypisierung arbeitsteilig vergleichen und diskutieren",
+        "material": "M 03.07"
+      }
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {
+    "medien_digital": false,
+    "differenzierung": "Optionale Vertiefung zu Typisierung/Stereotypen für lernstarke Gruppen",
+    "pruefung_leistung": false
+  },
+  "unsicher": [
+    "Stufe weder im Text noch in WLO angegeben",
+    "Phasen aus Fließtext erschlossen, keine Minuten",
+    "Einordnung an Einzelarbeit/Partnerarbeit geknüpft, Präsentation im Plenum"
+  ]
+}

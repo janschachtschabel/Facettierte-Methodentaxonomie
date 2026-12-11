@@ -1,0 +1,53 @@
+{
+  "wlo_id": "10d85c53-6bb0-4758-8230-03a8429b88a1",
+  "titel": "Katzencroquis | Naturstudien mit YouTube",
+  "anbieter": "",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "http://myow.org/katzenvideo-croquis-naturstudien-mit-youtube/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Kunst",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Zeichnen nach Beobachtung (Croquis) anhand von Katzenvideos",
+    "ziele": [
+      "Beobachtungsfähigkeit und Auge-Hand-Koordination beim schnellen Zeichnen schulen",
+      "Proportionen mit dem Bleistift messen und negative Räume beim Zeichnen nutzen"
+    ],
+    "vorwissen": "Erfahrung im Zeichnen nach Beobachtung",
+    "lerngruppe": "bis 25 Schüler*innen, erprobt mit 13- bis 15-Jährigen",
+    "ausstattung": ["Beamer", "Laptop", "Katzenvideo-Compilation", "Zeichenpapier A3", "Bleistift 2B", "Timer"],
+    "besonderheiten": "Dauer mit 75-90 min angegeben"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Demonstration und Übung des Messens mit dem Bleistift",
+       "lernhandlung": "Thema und Aufgaben kennenlernen, Proportionen an Gesichtern der Mitschüler*innen üben",
+       "material": "Bleistift"},
+      {"name": "Beobachten und Standbild wählen", "minuten": null, "sozialform": "Plenum",
+       "methode": "Videobeobachtung mit Stopp-Ruf",
+       "lernhandlung": "Katzenvideo ansehen und interessante Posen zum Anhalten bestimmen",
+       "material": "Katzenvideo, Beamer"},
+      {"name": "Zeichenphasen", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Croquis (Schnellzeichnen nach Beobachtung)",
+       "lernhandlung": "Wiederholt in kurzen Zeitfenstern Katzen zeichnen, dabei jeweils neue Beobachtungsaspekte wie negativen Raum anwenden",
+       "material": "Zeichenpapier, Bleistift, Timer"},
+      {"name": "Abschluss der Zeichnungen", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null,
+       "lernhandlung": "Den gezeichneten Katzen Namen geben",
+       "material": null},
+      {"name": "Gemeinsame Betrachtung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Werkbetrachtung",
+       "lernhandlung": "Zeichnungen vergleichen und begründen, welche lebendig wirken",
+       "material": "Zeichnungen"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Bonusaufgabe: auf dem Kopf stehendes Standbild zeichnen", "pruefung_leistung": false},
+  "unsicher": ["Ablauf als nummerierte Schritte statt benannter Phasen; nur Einzelzeichnungen mit 3-5 Minuten angegeben", "dauer_min als Obergrenze von 75-90 min gesetzt"]
+}

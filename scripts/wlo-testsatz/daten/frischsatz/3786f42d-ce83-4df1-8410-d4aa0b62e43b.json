@@ -1,0 +1,43 @@
+{
+  "wlo_id": "3786f42d-ce83-4df1-8410-d4aa0b62e43b",
+  "titel": "Terrorismus (Unterrichtende, Sekundarstufe, Oberstufe)",
+  "anbieter": "RPI-Virtuell",
+  "lizenz": "",
+  "url": "https://material.rpi-virtuell.de/material/terrorismus-unterrichtende-sekundarstufe-oberstufe/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Übung 1 von 5 (je 45 Minuten)",
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Assoziationen zu Terrorismus und die Rolle der Medien",
+    "ziele": [
+      "Eigene Begriffe und Bilder zum Thema Terrorismus sichtbar machen",
+      "Herkunft dieser Vorstellungen und den Einfluss von Medien hinterfragen",
+      "Prüfen, ob Menschen anderer Regionen ähnliche Bilder verbinden"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["große Papierbögen", "Stifte"],
+    "besonderheiten": "Material des Deutschen Instituts für Menschenrechte; Übungssammlung zu Terrorismus und Menschenrechten"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Stilles Sammeln in Gruppen", "minuten": 15, "sozialform": "Gruppenarbeit",
+       "methode": "stummes Schreibgespräch auf Plakat", "lernhandlung": "Ohne zu sprechen Begriffe und Bilder zu Terrorismus aufschreiben oder zeichnen",
+       "material": "Papierbögen"},
+      {"name": "Plakate betrachten", "minuten": null, "sozialform": "Plenum",
+       "methode": "Galeriegang", "lernhandlung": "Plakate der anderen Gruppen ansehen",
+       "material": "Plakate"},
+      {"name": "Auswertungsgespräch", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Klassendiskussion", "lernhandlung": "Über Herkunft der Vorstellungen, Rolle der Medien und andere Länderperspektiven diskutieren",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Übungsanleitung, Phasennamen erschlossen", "nur Gruppenphase mit Minuten (15 von 45)", "Stufe Sek I/II laut WLO; Fach laut WLO Religion, Material eher Politik/Menschenrechtsbildung"]
+}
