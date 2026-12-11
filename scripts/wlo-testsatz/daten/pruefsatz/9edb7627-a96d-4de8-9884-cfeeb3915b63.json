@@ -1,0 +1,14 @@
+{"wlo_id": "9edb7627-a96d-4de8-9884-cfeeb3915b63", "titel": "Elektromobilität: Zukunft schreibt man mit E", "anbieter": "Lehrer-Online", "lizenz": "CC_BY_NC_ND", "url": "https://www.lehrer-online.de/unterrichtseinheit/ue/elektromobilitaet-zukunft-schreibt-man-mit-e/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 3 bis 4",
+ "eingabe": {"fach": "Physik", "stufe": "sek2", "klasse": null, "dauer_min": null,
+   "thema": "Geschichte der Elektromobilität und eigene Haltung zum Elektroauto",
+   "ziele": ["Meilensteine der Elektromobilität in einem Zeitstrahl ordnen", "Eigene Einstellung zu Elektrofahrzeugen austauschen und prüfen", "Eine Zukunftsvorstellung zur Elektromobilität erzählerisch ausgestalten"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Video (Interview mit Auszubildenden)", "Informationstext", "weiterführende Literatur"], "besonderheiten": "fächerübergreifend (Physik, Technik, Sozialkunde)"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Videoimpuls mit anschließendem Meinungsaustausch", "lernhandlung": "Interview ansehen und eigene Einstellungen zur Elektromobilität austauschen", "material": "Videointerview mit Azubis aus dem Elektrohandwerk"},
+   {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": "Zeitstrahl erstellen", "lernhandlung": "Meilensteine der Elektromobilität aus Text und Literatur in einen Zeitstrahl bringen", "material": "Informationstext, weiterführende Literatur"},
+   {"name": "Reflexion", "minuten": null, "sozialform": "Plenum", "methode": null, "lernhandlung": "Überlegen, ob ein Elektroauto für einen selbst infrage kommt", "material": null},
+   {"name": "Abschluss", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Kurzgeschichte schreiben", "lernhandlung": "Kurzgeschichte über Elektrofahrzeuge im Jahr 2045 verfassen (ggf. als Hausaufgabe)", "material": null}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Sozialformen nur gesammelt für die Doppelstunde genannt ('Einzel- oder Partnerarbeit, Plenum, Einzelarbeit oder Hausaufgabe'), Zuordnung zu Phasen erschlossen", "Phasennamen nach Inhalt benannt", "Ablauf nur knapp in Fließtext beschrieben", "Fach aus Metadaten und Einsatzhinweis gewählt", "Dauer der Doppelstunde nicht in Minuten genannt"]}

@@ -1,0 +1,71 @@
+{
+ "wlo_id": "87ae8e0b-3352-49d0-ae8e-0b3352a9d001",
+ "titel": "Dein Feed – Wie Algorithmen entscheiden",
+ "anbieter": "Coding for Tomorrow",
+ "lizenz": "CC_BY_SA",
+ "url": "https://coding-for-tomorrow.de/konzepte/dein-feed-wie-algorithmen-entscheiden/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "Einzelstunde",
+ "eingabe": {
+  "fach": "Medienbildung",
+  "stufe": "sek1",
+  "klasse": "ab 7",
+  "dauer_min": 45,
+  "thema": "Empfehlungsalgorithmen in sozialen Medien",
+  "ziele": [
+   "Verstehen, wie Plattformen aus persönlichen Daten Inhalte vorhersagen",
+   "Folgen personalisierter Feeds für Selbstbild und Gefühle erkennen",
+   "Eigene Nutzungsgewohnheiten prüfen und Strategien für bewussten Umgang entwickeln"
+  ],
+  "vorwissen": "Grundkenntnisse soziale Netzwerke und Datenschutz",
+  "lerngruppe": null,
+  "ausstattung": [
+   "Beamer oder Display",
+   "Whiteboard/Flipchart",
+   "Feed-Karten",
+   "optional Tablets/PCs"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einführung",
+    "minuten": 10,
+    "sozialform": "gemischt",
+    "methode": "Impulsfrage mit Sammlung an der Tafel",
+    "lernhandlung": "Vermutungen notieren, woher Plattformen die eigenen Interessen kennen, und im Plenum sammeln",
+    "material": "Whiteboard"
+   },
+   {
+    "name": "Praxisteil",
+    "minuten": 30,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Simulation 'menschlicher Algorithmus' mit Karten-Sortierung und Klassendiskussion",
+    "lernhandlung": "Feed-Karten nach Aufmerksamkeitswirkung einordnen, Muster diskutieren und Umgangsstrategien sammeln",
+    "material": "Feed-Karten, Arbeitsblatt mit drei Spalten"
+   },
+   {
+    "name": "Abschluss",
+    "minuten": 5,
+    "sozialform": "Einzelarbeit",
+    "methode": "Stille Reflexion mit Satzanfängen",
+    "lernhandlung": "Zentrale Erkenntnisse zusammenfassen und einen persönlichen Vorsatz notieren",
+    "material": null
+   }
+  ],
+  "summe_min": 45,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "Unterstützung durch farblich codierte Karten, Vertiefungsaufgabe für Leistungsstarke",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Erweiterung (15 Minuten) als optional nicht aufgenommen",
+  "Fach aus Metadaten (Medienbildung) gewählt",
+  "Abschluss: Zusammenfassung im Plenum, Notiz in Einzelarbeit"
+ ]
+}

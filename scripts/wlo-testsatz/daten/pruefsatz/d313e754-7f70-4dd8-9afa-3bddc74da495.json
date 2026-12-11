@@ -1,0 +1,14 @@
+{"wlo_id": "d313e754-7f70-4dd8-9afa-3bddc74da495", "titel": "Atmosphärische Zirkulation – Globale Windsysteme", "anbieter": "Lehrer-Online", "lizenz": "CC_BY_SA", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/atmosphaerische-zirkulation-globale-windsysteme/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 3",
+ "eingabe": {"fach": "Geografie", "stufe": "sek2", "klasse": null, "dauer_min": null,
+   "thema": "Wolkentypen auf Wettersatellitenbildern als Zugang zur atmosphärischen Zirkulation",
+   "ziele": ["Wettersatellitenbilder interpretieren", "Wolkentypen unterscheiden und Regionen der Erde zuordnen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Computer/Beamer für Satellitenfilm"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": null, "sozialform": "Plenum", "methode": "Filmvorführung", "lernhandlung": "Eintägigen Satellitenfilm aus Meteosat-Bildern ansehen", "material": "Meteosat-Film"},
+   {"name": "Problematisierung", "minuten": null, "sozialform": "Plenum", "methode": null, "lernhandlung": "Phänomene der Zirkulation im Film deuten", "material": "Meteosat-Film"},
+   {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": null, "lernhandlung": "Wolkentypen unterscheiden und Erdregionen zuordnen", "material": "Arbeitsblätter"},
+   {"name": "Bündelung", "minuten": null, "sozialform": "Plenum", "methode": "Schülervortrag und Diskussion", "lernhandlung": "Beobachtungen vergleichen und über Wolkenbildungsprozesse diskutieren", "material": null}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Sozialformen nur für die Stunde gesamt angegeben (Plenum, Partner-/Gruppenarbeit, Schülervortrag); Zuordnung zu Phasen erschlossen", "Stufe aus Metadaten (sek2); Material laut Anbieter für Sek I und II"]}

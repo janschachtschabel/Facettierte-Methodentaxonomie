@@ -1,0 +1,17 @@
+{"wlo_id": "b143773c-7cff-4d93-ae74-fb483447185d", "titel": "Respekt oder nicht: Gangsta-Rap", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/kunst/unterrichtseinheit/ue/respekt-oder-nicht-gangsta-rap/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde",
+ "eingabe": {"fach": "Deutsch", "stufe": "sek1", "klasse": "7-10", "dauer_min": null,
+   "thema": "Battle-Rap kritisch betrachten: verbale Gewalt und diskriminierende Sprache",
+   "ziele": ["Merkmale des Battle-Rap herausarbeiten", "begründen, warum verbale Schläge im Alltag keinen Platz haben", "einen Songtext analysieren und seine Wirkung kritisch hinterfragen", "Anziehungskraft des Genres auf Jugendliche reflektieren"],
+   "vorwissen": null, "lerngruppe": "Haupt- und Realschule", "ausstattung": ["Tafel", "Folie/Arbeitsfolien", "Klangbeispiele", "Songtextkopie"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Brainstorming an der Tafel", "lernhandlung": "Assoziationen zu Hip-Hop nennen", "material": "Tafel"},
+   {"name": "Information", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag mit Hörauftrag", "lernhandlung": "Geschichte des Hip-Hop verfolgen, Besonderheiten des Battle-Rap notieren und sichern", "material": "Klangbeispiele, Tafel/Folie"},
+   {"name": "Erarbeitung I", "minuten": null, "sozialform": "gemischt", "methode": "Bildimpuls und Vergleich Battle-Rap und Boxkampf", "lernhandlung": "Bild beschreiben, Gemeinsamkeiten und Unterschiede zum Boxkampf herausarbeiten", "material": "Folie ML1, Tafelbild"},
+   {"name": "Vertiefung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Gelenktes Unterrichtsgespräch", "lernhandlung": "Übertragung auf Alltagsverhalten und Formulierung eines Lehrsatzes gegen verbale Schläge", "material": "Tafel"},
+   {"name": "Erarbeitung II", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Arbeitsteilige Textinterpretation mit Präsentation", "lernhandlung": "Abschnitte einer Songstrophe interpretieren und Ergebnisse vorstellen", "material": "Songtext MS1, Arbeitsfolie"},
+   {"name": "Erarbeitung III", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Partnerarbeit mit Leitfragen", "lernhandlung": "Battle-Rap-Merkmale im Text wiederfinden und Aussageabsicht bestimmen", "material": "Songtext"},
+   {"name": "Vertiefung und Schluss", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch mit Reflexion", "lernhandlung": "Wirkung des Battle-Rap auf Jugendliche erklären und Stunde reflektieren", "material": null}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": false, "differenzierung": "schnelle Lernende notieren Lösungen auf Arbeitsfolie; optionale vertiefende Fragen", "pruefung_leistung": false},
+ "unsicher": ["Fach Deutsch gewählt, auch Musik/Religion/Werte und Normen", "Klasse 7-10 aus Kerncurriculumsbezug erschlossen", "Phasennamen teils nach Abschnitt 'Ablauf der Unterrichtseinheit' zugeordnet", "Erarbeitung I mit Unterrichtsgespräch und Gruppenarbeit, daher gemischt"]}

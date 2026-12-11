@@ -1,0 +1,81 @@
+{
+ "wlo_id": "aba46656-9037-4f43-92eb-df938f535180",
+ "titel": "Masthuhnhaltung in Deutschland",
+ "anbieter": "Deutscher Tierschutzbund e.V.",
+ "lizenz": "CC_BY_SA",
+ "url": null,
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "Doppelstunde",
+ "eingabe": {
+  "fach": "Ethik/Philosophie",
+  "stufe": "sek1",
+  "klasse": "5/6",
+  "dauer_min": 90,
+  "thema": "Haltungsbedingungen von Masthühnern in Deutschland",
+  "ziele": [
+   "Haltungsbedingungen von Masthühnern beschreiben",
+   "Natürliches Hühnerverhalten mit realer Haltung vergleichen",
+   "Lösungen für tiergerechtere Haltung finden",
+   "Eigenes Konsumverhalten kritisch bewerten",
+   "Gedanken und Gefühle künstlerisch ausdrücken"
+  ],
+  "vorwissen": null,
+  "lerngruppe": null,
+  "ausstattung": [
+   "Digitale Tafel/Beamer",
+   "Präsentation mit Bildern und Tonaufnahmen",
+   "Arbeitsmaterialien",
+   "Farbige Stifte oder Klebepunkte"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Diashow mit Geräuschen",
+    "lernhandlung": "Bilder und Tierlaute auf sich wirken lassen, Eindrücke und Gefühle äußern",
+    "material": "Präsentation E2-AM1"
+   },
+   {
+    "name": "Erarbeitung 1",
+    "minuten": 20,
+    "sozialform": "Einzelarbeit",
+    "methode": "Textarbeit",
+    "lernhandlung": "Informationen zu natürlichem Verhalten und Mast herausarbeiten, Antworten im Plenum sammeln",
+    "material": "E2-AM2, E2-AM3"
+   },
+   {
+    "name": "Erarbeitung 2",
+    "minuten": 40,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Comic-Tagebucheintrag",
+    "lernhandlung": "Aus Sicht eines Masthuhns einen Comic-Tagebucheintrag gestalten",
+    "material": "E2-AM4"
+   },
+   {
+    "name": "Ausstieg",
+    "minuten": 20,
+    "sozialform": "Plenum",
+    "methode": "Ausstellung mit Punktbewertung und Diskussion",
+    "lernhandlung": "Comics betrachten, nach Kategorien bewerten und Bewertungen begründen",
+    "material": "Farbige Stifte/Klebepunkte"
+   }
+  ],
+  "summe_min": 90,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Ausstieg: Kurzübersicht nennt 20 Minuten, Detailbeschreibung 40 Minuten; 20 übernommen (passt zu 90 Min.)",
+  "Einstieg: Kurzübersicht nennt mehrere Sozialformen (P/EA/GA), Detailbeschreibung Plenum",
+  "URL fehlt in den Metadaten"
+ ]
+}

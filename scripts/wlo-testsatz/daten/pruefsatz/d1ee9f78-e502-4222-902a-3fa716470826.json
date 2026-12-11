@@ -1,0 +1,58 @@
+{
+ "wlo_id": "d1ee9f78-e502-4222-902a-3fa716470826",
+ "titel": "Unternehmertum und Unternehmergeist",
+ "anbieter": "Lehrer-Online",
+ "lizenz": "CUSTOM",
+ "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/wirtschaftslehre/unterrichtseinheit/ue/unternehmertum-und-unternehmergeist/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "1. Stunde von 9 bis 11",
+ "eingabe": {
+  "fach": "Wirtschaft",
+  "stufe": "berufsbildung",
+  "klasse": null,
+  "dauer_min": null,
+  "thema": "Bedeutung von Unternehmen und Mittelstand für die Volkswirtschaft",
+  "ziele": [
+   "Kleine und mittlere Unternehmen von Großunternehmen unterscheiden",
+   "Volkswirtschaftliche Bedeutung des Mittelstands kennen"
+  ],
+  "vorwissen": null,
+  "lerngruppe": "Berufsschülerinnen und Berufsschüler aller Ausbildungsberufe",
+  "ausstattung": ["Videobeitrag", "Bildstrecke", "Infoblatt"],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": null,
+    "sozialform": "Plenum",
+    "methode": "Videoimpuls",
+    "lernhandlung": "Gemeinsam ein Video zum deutschen Mittelstand ansehen (alternativ Bildstrecke in Einzel- oder Partnerarbeit)",
+    "material": "Video 'Initiative German Mittelstand' bzw. Bildstrecke"
+   },
+   {
+    "name": "Erarbeitung",
+    "minuten": null,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Arbeit mit Infoblatt",
+    "lernhandlung": "Rolle und Bedeutung von Unternehmen für eine Volkswirtschaft anhand eines Infoblatts erschließen",
+    "material": "Infoblatt 'Unternehmen in Deutschland'"
+   }
+  ],
+  "summe_min": null,
+  "zeit_im_text": false
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Sozialformen nur gesammelt für die Stunde angegeben (Plenum, Gruppenarbeit); Zuordnung zu Phasen erschlossen",
+  "Stufe berufsbildung aus Hinweis Berufsschule; Seite nennt Sekundarstufe II",
+  "Ziele aus den Zielen der Gesamteinheit für die erste Stunde ausgewählt",
+  "Phasenname Erarbeitung erschlossen"
+ ]
+}

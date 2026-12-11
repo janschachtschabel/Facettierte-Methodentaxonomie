@@ -1,0 +1,15 @@
+{"wlo_id": "e03394a8-355a-432a-9137-8fb935830a10", "titel": "Junge Menschen und Arbeitslosigkeit", "anbieter": "WS \\ Wirtschaft und Schule", "lizenz": "COPYRIGHT_LICENSE", "url": "https://www.wirtschaftundschule.de/unterrichtsmaterialien/berufsorientierung-und-arbeitsmarkt/unterrichtsentwuerfe/junge-menschen-und-arbeitslosigkeit",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde",
+ "eingabe": {"fach": "Arbeitslehre", "stufe": "sek1", "klasse": "Abschlussklassen", "dauer_min": 90,
+   "thema": "Jugendarbeitslosigkeit und eigene berufliche Ziele",
+   "ziele": ["Berufsorientierungs- und Beratungsangebote der Arbeitsagentur kennen", "verstehen, dass gute Ausbildung vor Arbeitslosigkeit schützt", "unterschiedliche Bewerbungschancen je nach Beruf erkennen", "Vor- und Nachteile beruflicher Auslandsaufenthalte abwägen"],
+   "vorwissen": "erste Auseinandersetzung mit Berufswahl und Bewerbung", "lerngruppe": "Schülerinnen und Schüler im Bewerbungsprozess", "ausstattung": ["Tafel", "Informationstext", "Arbeitsblatt Arbeitsaufträge", "Arbeitsblatt Meine beruflichen Ziele"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Brainstorming an der Tafel zu einer Leitfrage", "lernhandlung": "bekannte Angebote der Berufsorientierung sammeln und von eigenen Erfahrungen berichten", "material": "Tafel"},
+   {"name": "Erarbeitung I", "minuten": 25, "sozialform": "Partnerarbeit", "methode": "Textarbeit und Diagrammanalyse mit Arbeitsauftrag", "lernhandlung": "Informationstext lesen, Diagramme zur Jugendarbeitslosigkeit auswerten und Aufgaben lösen", "material": "Informationstext, Arbeitsblatt Arbeitsaufträge"},
+   {"name": "Präsentation I", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": "Präsentation mit Lehrer-Schüler-Gespräch", "lernhandlung": "Ergebnisse der Partnerarbeit im Plenum vorstellen", "material": "Arbeitsblatt Arbeitsaufträge"},
+   {"name": "Erarbeitung II", "minuten": 25, "sozialform": "Einzelarbeit", "methode": "Arbeitsblatt zur Selbstreflexion", "lernhandlung": "eigene berufliche Ziele formulieren", "material": "Arbeitsblatt Meine beruflichen Ziele"},
+   {"name": "Präsentation II", "minuten": 15, "sozialform": "gemischt", "methode": "Einzelgespräch oder Präsentation", "lernhandlung": "individuelle Ergebnisse vorstellen und Rückmeldung erhalten", "material": "Arbeitsblatt Meine beruflichen Ziele"}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": false, "differenzierung": "Unterstützung durch die Lehrkraft in der Einzelarbeit", "pruefung_leistung": false},
+ "unsicher": ["Zielgruppe widersprüchlich: Tabelle Sek I, Text Oberstufe und Abschlussklassen; Stufe aus Tabelle/Metadaten", "Fach Arbeitslehre aus Metadaten", "Hausaufgabe (Recherche, Beratungstermin) nicht als Phase gezählt"]}

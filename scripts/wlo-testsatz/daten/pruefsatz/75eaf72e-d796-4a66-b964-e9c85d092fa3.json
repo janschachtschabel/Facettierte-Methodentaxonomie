@@ -1,0 +1,16 @@
+{"wlo_id": "75eaf72e-d796-4a66-b964-e9c85d092fa3", "titel": "Veränderliche Sterne - Lichtkurven selbst gemacht", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/astronomie/unterrichtseinheit/ue/veraenderliche-sterne-lichtkurven-selbst-gemacht/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 12",
+ "eingabe": {"fach": "Astronomie", "stufe": "sek2", "klasse": null, "dauer_min": null,
+   "thema": "Einführung in veränderliche Sterne",
+   "ziele": ["Klären, wann ein Stern als veränderlich gilt", "Eine Definition veränderlicher Sterne erarbeiten", "Bekannte Veränderliche auf einer Sternkarte auffinden und markieren"],
+   "vorwissen": null, "lerngruppe": null,
+   "ausstattung": ["Printmedien und Internetzugang", "Tafel oder Folie", "Arbeitsblatt mit Sternkarte"], "besonderheiten": "optionale Himmelsbeobachtung nach der Stunde oder zu Hause"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Rätselfrage als Impuls mit Kurzrecherche", "lernhandlung": "Herausfinden, warum der Stern Mira 'die Wunderbare' heißt", "material": "Printmedien, Internet, Tafel/Folie"},
+   {"name": "Ergebnisvergleich und Themenvorstellung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Lehrer-Schüler-Gespräch", "lernhandlung": "Rechercheergebnisse vergleichen, Projektthema kennenlernen", "material": null},
+   {"name": "Begriffsklärung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Lehrer-Schüler-Gespräch mit Tafelanschrieb", "lernhandlung": "Definition eines Veränderlichen erarbeiten, geschichtliche Fakten festhalten", "material": "Tafel"},
+   {"name": "Übung Sternkarte", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Arbeitsblatt mit Sternkarte", "lernhandlung": "Sternbilder erkennen, fünf Veränderliche suchen, markieren und beschriften", "material": "Arbeitsblatt Sternkarte"},
+   {"name": "Himmelsbeobachtung (Ausblick)", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Beobachtung mit Sternkarte", "lernhandlung": "Veränderliche am echten Himmel aufsuchen", "material": "Sternkarte"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Ablauf auf der Seite ohne Stundenangabe; als erste Stunde gewertet wegen Hinweisen auf 'Folgestunde' und 'im Anschluss an die Stunde'", "Himmelsbeobachtung findet zu Hause oder nach der Stunde statt", "Phasennamen erschlossen", "Fach laut Metadaten auch Mathematik und Physik", "medien_digital wegen Internetrecherche"]}

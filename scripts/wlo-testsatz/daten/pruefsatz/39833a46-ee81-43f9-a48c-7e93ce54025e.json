@@ -1,0 +1,15 @@
+{"wlo_id": "39833a46-ee81-43f9-a48c-7e93ce54025e", "titel": "90 Minuten-Unterrichtseinheit zum Thema \"Romeo and Juliet - klassisch und modern \" für die 12. Klasse Englisch", "anbieter": "Leuphana Universität Lüneburg", "lizenz": "CC_BY_SA", "url": null,
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde",
+ "eingabe": {"fach": "Englisch", "stufe": "sek2", "klasse": "12", "dauer_min": 90,
+   "thema": "Romeo und Julia in klassischer und modernisierter Form",
+   "ziele": ["Ältere englische Sprache an Zitaten kennenlernen", "Handlung der Balkonszene und moderne Fassungen verstehen", "Eine eigene Modernisierung in einem Social-Media-Format kreativ gestalten", "Produkte präsentieren und Feedback geben"],
+   "vorwissen": null, "lerngruppe": "Profilkurs Englisch",
+   "ausstattung": ["Beamer", "Laptop", "eigene digitale Endgeräte der Lernenden", "Papierschnipsel mit Zitaten"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 15, "sozialform": "gemischt", "methode": "Zitatschnipsel deuten, danach Diskussion im Plenum", "lernhandlung": "Bedeutung alter englischer Zitate vermuten und besprechen", "material": "Papierschnipsel mit Zitaten"},
+   {"name": "Einführung ins Stück", "minuten": 10, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag mit Videoausschnitten", "lernhandlung": "Handlung und Hintergrund aufnehmen, Balkonszene in modernen Fassungen ansehen, nachfragen", "material": "Beamer, Laptop, Videos"},
+   {"name": "Erarbeitung", "minuten": 50, "sozialform": "Gruppenarbeit", "methode": "Kreative Umgestaltung in Gruppen mit Rollenverteilung", "lernhandlung": "Eigene moderne Fassung der Szene als Social-Media-Format erstellen", "material": "digitale Endgeräte"},
+   {"name": "Vorstellung", "minuten": 15, "sozialform": "Plenum", "methode": "Präsentation mit Peer-Feedback", "lernhandlung": "Produkte vorstellen und anderen Gruppen Rückmeldung geben", "material": "digitale Endgeräte, Beamer"}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["URL in den Metadaten leer", "Name der zweiten Phase erschlossen (im Plan ohne Bezeichnung)", "90 Minuten als Doppelstunde gewertet"]}

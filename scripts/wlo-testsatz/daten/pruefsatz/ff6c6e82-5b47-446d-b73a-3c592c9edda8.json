@@ -1,0 +1,13 @@
+{"wlo_id": "ff6c6e82-5b47-446d-b73a-3c592c9edda8", "titel": "Unterrichtsmaterial \"La COP 21\"", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/fremdsprachen/franzoesisch/unterrichtseinheit/ue/unterrichtsmaterial-la-cop-21/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzel- oder Doppelstunde (Gesamtablauf für 1 bis 2 Schulstunden)",
+ "eingabe": {"fach": "Französisch", "stufe": "sek1", "klasse": null, "dauer_min": null,
+   "thema": "Der Pariser Klimagipfel COP 21 und Umweltschutz im Alltag",
+   "ziele": ["Informationen aus französischen Videos und Texten zur COP 21 entnehmen", "Eigene Beiträge zum Umweltschutz im Alltag sammeln", "Französische und englische Begriffe vergleichen", "Wichtige Inhalte präsentieren"],
+   "vorwissen": "Französisch ab Niveau A", "lerngruppe": null, "ausstattung": ["Computer mit Internetzugang und Lautsprechern", "Arbeitsblätter"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": null, "sozialform": "gemischt", "methode": "Video mit Leitfragen, Mindmap und Gruppenpuzzle", "lernhandlung": "Fragen zum Video beantworten und Umwelttipps für den Alltag erarbeiten", "material": "Video, Arbeitsblatt 1 und 2, Zusatztext"},
+   {"name": "Vertiefung", "minuten": null, "sozialform": null, "methode": "Textarbeit mit Vrai-Faux-Übung und Videovergleich", "lernhandlung": "Lage in Paris nach den Anschlägen erfassen und zwei Videos sprachvergleichend auswerten", "material": "Arbeitsblatt 3 bis 5"},
+   {"name": "Reflexion der Ergebnisse", "minuten": null, "sozialform": "gemischt", "methode": "Lese- und Hörtext mit Vokabelraster", "lernhandlung": "Text zur OFAJ-Delegation lesen und hören, Vokabeln sichern", "material": "Webtext, Arbeitsblatt 6 und 7"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "Text bei Verständnisschwierigkeiten auch auf Deutsch; optionales Miniprojekt mit Quiz", "pruefung_leistung": false},
+ "unsicher": ["Text nennt eine bis zwei Schulstunden ohne klare Stundengrenze; Gesamtablauf als eine Stunde gewertet", "Stufe laut Text Sek I und II, sek1 aus Metadaten", "Sozialformen teils erschlossen (Plenum oder Kleingruppen)"]}

@@ -1,0 +1,15 @@
+{"wlo_id": "53d48e7d-28b7-4e2e-888a-d710f4eca08d", "titel": "Soziale Medien vs. Meinungsfreiheit - Unterrichtseinheit", "anbieter": "Bayerische Landeszentrale für politische Bildungsarbeit", "lizenz": "COPYRIGHT_FREE", "url": "https://www.blz.bayern.de/social-media-vs-meinungsfreiheit_zfp_36.html",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Politik", "stufe": "sek1", "klasse": null, "dauer_min": null,
+   "thema": "Meinungsfreiheit und die Rolle sozialer Medien am Beispiel der Sperrung von Trumps Twitter-Konto",
+   "ziele": ["Meinungen, Meinungsäußerungen und Tatsachen unterscheiden", "Grenzen der Meinungsfreiheit in Deutschland und den USA vergleichen", "Richtlinien einer Plattform analysieren und die Kontosperrung begründet beurteilen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Beamer", "Präsentation", "Arbeitsblatt"], "besonderheiten": "auch für Heimarbeit nutzbar"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch mit Abstimmung", "lernhandlung": "Meinung und Meinungsäußerung unterscheiden, Bedeutung der Meinungsfreiheit für die Demokratie einschätzen", "material": "Präsentation Folien 2-3"},
+   {"name": "Informieren: Rechtsgrundlagen", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Präsentationsgestütztes Unterrichtsgespräch", "lernhandlung": "Gesetze zur Meinungs- und Redefreiheit in Deutschland und den USA vergleichen", "material": "Präsentation Folien 4-7"},
+   {"name": "Regeln für Social Media", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch mit Textlektüre", "lernhandlung": "Twitter-Richtlinie zu Hass lesen und deren Verständnis von Meinungsfreiheit herausarbeiten", "material": "Präsentation Folien 8-9"},
+   {"name": "Analyse und Urteil", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Pro-und-Kontra-Liste und Urteilstext", "lernhandlung": "Stellungnahmen zur Sperrung auswerten und ein begründetes Urteil schreiben", "material": "Arbeitsblatt, Folien 10-12"},
+   {"name": "Diskussion (optional)", "minuten": null, "sozialform": "Plenum", "methode": "Ideensammlung im Gespräch", "lernhandlung": "Ideen zur Regulierung sozialer Medien und zur Verantwortung diskutieren", "material": null}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "optionale Diskussionsphase", "pruefung_leistung": false},
+ "unsicher": ["Zeitangaben sind ca.-Werte; Zuordnung der zweiten 15 Minuten zur Einzelarbeit aus Tabellenlayout erschlossen", "Stundendauer nicht ausdrücklich genannt", "Klassenstufe nicht genannt, Stufe aus Metadaten"]}

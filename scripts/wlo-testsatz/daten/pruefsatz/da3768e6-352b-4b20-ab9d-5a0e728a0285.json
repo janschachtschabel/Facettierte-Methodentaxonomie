@@ -1,0 +1,16 @@
+{"wlo_id": "da3768e6-352b-4b20-ab9d-5a0e728a0285", "titel": "Jüdische Gegenwart in Hessen erleben!", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/geschichte/unterrichtseinheit/ue/juedische-gegenwart-in-hessen-erleben/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 2",
+ "eingabe": {"fach": "Geschichte", "stufe": "sek2", "klasse": null, "dauer_min": null,
+   "thema": "Jüdisches Leben in Hessen heute anhand einer virtuellen Ausstellung",
+   "ziele": ["Erkennen, dass jüdisches Leben Teil der Gegenwart ist", "Vielfalt jüdischen Selbstverständnisses und jüdischer Kultur kennenlernen", "Jiddische Einflüsse auf Alltagssprache und Mundart entdecken"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Smartboard oder Beamer/Tafel", "Smartphones/Tablets (BYOD) oder PC-Pool", "Arbeitsblätter 1-5", "virtuelle Ausstellung 'Tolerant statt ignorant 2.0'"], "besonderheiten": "fächerübergreifend in Geschichte, Politik, Ethik oder Religion einsetzbar"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "gemischt", "methode": "Wortimpuls an Tafel/Smartboard, Lesen per QR-Code", "lernhandlung": "Bekannte jiddische Wörter erklären, deren Ursprung erschließen, Infotext zum Jiddischen lesen", "material": "Arbeitsblatt 1, virtuelle Ausstellung"},
+   {"name": "Erarbeitung I", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "Video mit Beobachtungsbogen, Austausch zu zweit", "lernhandlung": "Interview mit einer jüdischen Schülerin ansehen, Fragen beantworten und mit Partner besprechen", "material": "Video 'Meet a Jew', Arbeitsblatt 2"},
+   {"name": "Sicherung I", "minuten": 10, "sozialform": "Plenum", "methode": "Diskussion im Plenum", "lernhandlung": "Antworten vorstellen und herausarbeiten, dass jüdisches Leben zur Gegenwart gehört", "material": null},
+   {"name": "Erarbeitung II", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "arbeitsteilige Gruppenarbeit in virtueller Ausstellung", "lernhandlung": "Ein Exponat (Kultur, Kulinarik, Religion) erkunden und Präsentation vorbereiten", "material": "Arbeitsblatt 3 mit QR-Codes, Tablets"},
+   {"name": "Präsentation", "minuten": 25, "sozialform": "Plenum", "methode": "Gruppenpräsentation am Smartboard", "lernhandlung": "Exponate vorstellen, ergänzen und Rückfragen beantworten", "material": "Smartboard/Beamer, virtuelle Ausstellung"},
+   {"name": "Hausaufgabenvergabe", "minuten": null, "sozialform": "Einzelarbeit", "methode": "arbeitsteilige Vertiefungsaufgabe", "lernhandlung": "Arbeitsauftrag zu Dokumentation oder Podcast erhalten", "material": "Arbeitsblätter 4 und 5"}],
+   "summe_min": 65, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Phasennamen nicht im Text, nach Inhalt benannt", "Einstieg (10-15 Min.) und Hausaufgabenvergabe (10-15 Min.) mit Spanne, daher null", "Dauer der Doppelstunde nicht in Minuten genannt", "Fach aus Metadaten/Text gewählt (fächerübergreifend)", "Klassenstufe nicht genannt"]}

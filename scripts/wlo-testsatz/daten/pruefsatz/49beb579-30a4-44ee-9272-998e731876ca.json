@@ -1,0 +1,14 @@
+{"wlo_id": "49beb579-30a4-44ee-9272-998e731876ca", "titel": "Dilemma-Kompetenz vermitteln – lösungsorientiertes Denken fördern", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/dilemma-kompetenz-vermitteln-loesungsorientiertes-denken-foerdern/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde (2 Unterrichtsstunden)",
+ "eingabe": {"fach": "Geografie", "stufe": "sek1", "klasse": "ab 7", "dauer_min": null,
+   "thema": "Umgang mit Dilemmata am Beispiel der Tragik der Allmende",
+   "ziele": ["Den Begriff Dilemma verstehen und Dilemmata erkennen", "Gemeingüter unter dem Aspekt nachhaltiger Nutzung bewerten", "Vor- und Nachteile bei Umwelt-Dilemmata abwägen"],
+   "vorwissen": "keine Vorkenntnisse nötig", "lerngruppe": null,
+   "ausstattung": ["Arbeitsblätter"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 20, "sozialform": "Plenum", "methode": "Gedankenexperiment Klassentest (Fair oder Vorteil?) mit Diskussion", "lernhandlung": "In einer hypothetischen Dilemma-Situation entscheiden, Alltagsbeispiele für Dilemmata sammeln", "material": "Arbeitsblatt Fair oder Vorteil?"},
+   {"name": "Erarbeitung", "minuten": 60, "sozialform": "Gruppenarbeit", "methode": "Planspiel Jäger-Spiel zur Tragik der Allmende", "lernhandlung": "Das Allmende-Dilemma im Spiel erleben und auswerten", "material": "Spielanleitung Jäger-Spiel"},
+   {"name": "Transfer", "minuten": 30, "sozialform": "gemischt", "methode": null, "lernhandlung": "Andere Gemeingüter bewerten, Umwelt-Dilemmata erörtern", "material": "Arbeitsblätter zu Umwelt-Dilemmata"}],
+   "summe_min": 110, "zeit_im_text": true},
+ "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Einheit umfasst genau zwei Stunden, als Doppelstunde gewertet; Minutensumme 110 statt 90", "Grenze zwischen den beiden Stunden nicht markiert", "Fach aus Rubrik Geographie; Metadaten nennen Politik/Ethik u. a.", "Klasse aus PDF-Angabe 'ab Klasse 7'"]}

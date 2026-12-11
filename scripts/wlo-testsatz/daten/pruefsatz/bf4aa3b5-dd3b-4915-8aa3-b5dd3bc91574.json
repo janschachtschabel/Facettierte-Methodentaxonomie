@@ -1,0 +1,15 @@
+{"wlo_id": "bf4aa3b5-dd3b-4915-8aa3-b5dd3bc91574", "titel": "Coding Club – Einführung ins Programmieren", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/coding-club/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Termin von 3 (90 Min.)",
+ "eingabe": {"fach": "Informatik", "stufe": "primar", "klasse": "9-11 Jahre", "dauer_min": 90,
+   "thema": "Einstieg ins Programmieren: Code, Algorithmus und Roboter steuern",
+   "ziele": ["Grundbegriffe Code und Algorithmus verstehen", "Einfache Befehlsfolgen analog und mit Robotern umsetzen"],
+   "vorwissen": null, "lerngruppe": "geschlossene Workshopgruppe in einer Bibliothek, nachmittags", "ausstattung": ["Laptops oder Tablets", "Internetverbindung", "BlueBots mit Matten", "Video"], "besonderheiten": "außerschulischer Workshop im Makerspace einer Bibliothek; ggf. zweite Betreuungsperson"},
+ "referenz": {"phasen": [
+   {"name": "Eröffnung: Begrüßung und Vorstellung", "minuten": 15, "sozialform": "Plenum", "methode": "Vorstellungsrunde, ggf. Einstiegsspiel", "lernhandlung": "Sich kennenlernen, Ziele und Regeln erfahren", "material": null},
+   {"name": "Was ist eigentlich Code?", "minuten": 15, "sozialform": "Plenum", "methode": "Erklärvideo mit Begriffsklärung", "lernhandlung": "Code als Abfolge von Anweisungen und den Begriff Algorithmus verstehen", "material": "Video"},
+   {"name": "Analoges Programmieren", "minuten": 15, "sozialform": null, "methode": "Zähneputz-Spiel (Unplugged)", "lernhandlung": "Handlungsablauf als Befehlsfolge formulieren und besprechen", "material": "Arbeitsblatt Programmieren Zahnbürste"},
+   {"name": "Vorstellung BlueBots", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Roboter durch ein Labyrinth programmieren", "lernhandlung": "BlueBots mit wenigen Befehlen durch ein einfaches Labyrinth steuern", "material": "BlueBots, Matten"},
+   {"name": "Abschluss", "minuten": 15, "sozialform": "Plenum", "methode": "Ergebnisvorstellung und Feedback (Daumen/Fünf-Finger)", "lernhandlung": "Ergebnisse zeigen, Spaß und Schwierigkeiten benennen", "material": "BlueBots"}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Außerschulisches Format (Bibliothek), keine Klassenstufe; Stufe primar aus Altersangabe 9-11 erschlossen, Metadaten: sek1", "Sozialform der Arbeitsphasen nur allgemein als Kleingruppen angeregt", "Fach Informatik aus Metadaten"]}

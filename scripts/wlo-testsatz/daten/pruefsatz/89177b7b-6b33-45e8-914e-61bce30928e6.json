@@ -1,0 +1,16 @@
+{"wlo_id": "89177b7b-6b33-45e8-914e-61bce30928e6", "titel": "Manipulation mit Diagrammen", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/wirtschaftsinformatik/unterrichtseinheit/ue/manipulation-mit-diagrammen/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Wirtschaftsinformatik", "stufe": "berufsbildung", "klasse": null, "dauer_min": null,
+   "thema": "Manipulation von Diagrammen durch veränderte Achsenskalierung",
+   "ziele": ["Informationsbedarf und Informationsquellen benennen", "Umsatzdaten in Tabelle und Diagramm darstellen und Achsen skalieren", "Strategien gegen irreführende Skalierung entwickeln"],
+   "vorwissen": "Tabellen erstellen, Diagrammtypen", "lerngruppe": "kaufmännische Berufsschule, Höhere Handelsschule, Wirtschaftsgymnasium", "ausstattung": ["ein Computer je zwei Lernende", "Tabellenkalkulations- und Präsentationsprogramm", "Beamer", "OHP", "farbige Karten"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg: Vertrag mit Partnerunternehmen", "minuten": null, "sozialform": "Plenum", "methode": "Folienimpuls mit Vorlesen", "lernhandlung": "Gründe für einen externen Partner, Auswahlkriterien und Informationsquellen nennen", "material": "Folie"},
+   {"name": "Stundenverlauf", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Tafelanschrieb und Information zum Verlauf", "lernhandlung": "Thema und Ablauf der Stunde zur Kenntnis nehmen", "material": "Tafel"},
+   {"name": "Erarbeitung: Umsatzentwicklung", "minuten": null, "sozialform": "Partnerarbeit", "methode": "arbeitsteilige Partnerarbeit am PC", "lernhandlung": "Internetinformationen auswerten, Tabelle und Diagramm erstellen, Skalierung ändern", "material": "Wikipedia-Artikel, Tabellenkalkulation"},
+   {"name": "Entscheidung für ein Partnerunternehmen", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Gruppenaustausch am PC, Abstimmung mit farbigen Karten", "lernhandlung": "Ergebnisse erklären, gemeinsam einen Partner wählen und Entscheidung signalisieren", "material": "PCs, farbige Karten"},
+   {"name": "Auswertung: Auswirkung der Skalenveränderung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Vergleich aufgelegter Grafiken", "lernhandlung": "Entscheidung begründen, unterschiedliche Skalierung erkennen, Vorschläge gegen Manipulation machen", "material": "Grafiken beider Gruppen"},
+   {"name": "Überarbeitung", "minuten": null, "sozialform": "Partnerarbeit", "methode": null, "lernhandlung": "Diagrammdateien gemäß Vorschlägen anpassen", "material": "Tabellenkalkulation"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Sozialformen der Phasen 2, 5 und 6 erschlossen", "Stufe aus Zielgruppe im Text erschlossen (Metadaten: sek2)", "Stundendauer nicht in Minuten genannt"]}

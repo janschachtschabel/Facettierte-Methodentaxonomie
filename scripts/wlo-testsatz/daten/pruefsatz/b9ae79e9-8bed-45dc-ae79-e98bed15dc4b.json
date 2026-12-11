@@ -1,0 +1,13 @@
+{"wlo_id": "b9ae79e9-8bed-45dc-ae79-e98bed15dc4b", "titel": "Mit KI unsere Umwelt kennenlernen", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/mit-ki-unsere-umwelt-kennenlernen/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 6",
+ "eingabe": {"fach": "Sachunterricht", "stufe": "primar", "klasse": "ab 3", "dauer_min": 45,
+   "thema": "Tiere und Pflanzen mit KI-gestützten Bestimmungs-Apps erkennen",
+   "ziele": ["Pflanzen und Tiere mit Bestimmungs-Apps identifizieren", "Ergebnisse in Steckbriefen festhalten", "Über die Zuverlässigkeit KI-gestützter Erkennung nachdenken"],
+   "vorwissen": "keine Vorkenntnisse nötig", "lerngruppe": "Kleingruppen zu 3-5 Kindern", "ausstattung": ["Tablets mit Seek und Flora Incognita", "Bildkarten KI-Erkennung", "Arbeitsblatt Tier- und Pflanzensteckbrief", "Beamer/interaktives Whiteboard"], "besonderheiten": "Bildkarten werden vorab im Klassenraum verteilt bzw. versteckt"},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 5, "sozialform": "Plenum", "methode": "Zielangabe und kurze App-Einführung durch die Lehrkraft", "lernhandlung": "Ziel erfahren, Gruppen bilden, Apps kennenlernen", "material": "Tablets, Steckbrief-Arbeitsblätter"},
+   {"name": "Übung", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Suchspiel mit Bildkarten und App-Bestimmung", "lernhandlung": "Bildkarten im Raum suchen, Arten per App bestimmen und Steckbriefe ausfüllen", "material": "Bildkarten, Tablets mit Apps, Steckbriefe"},
+   {"name": "Abschluss", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Reflexion im Stuhlkreis", "lernhandlung": "Über Gruppenarbeit und die Frage sprechen, wie Maschinen lernen", "material": null}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Dauer 45 min aus Gesamtangabe 6 x 45 Minuten erschlossen", "Minutenangaben als ca.-Werte im Text"]}

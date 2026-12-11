@@ -1,0 +1,13 @@
+{"wlo_id": "caa3bc24-b8fc-4480-962b-37a4726b65f9", "titel": "Korallenriffe: Gefährdung eines Ökosystems und Entwicklung von Schutzmaßnahmen", "anbieter": "ENGAGEMENT GLOBAL gGmbH", "lizenz": "CC_BY_SA", "url": "https://ges.engagement-global.de/Unterrichtsbeispiele-und-materialien.html?file=files/2_Mediathek/Mediathek_Microsites/OR-Schulprogramm/Downloads/Unterrichtsmaterialien_beispiele/Korallenriffe_Gefaehrdung_eines_Oekosystems.pdf&cid=136604",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 2",
+ "eingabe": {"fach": "Biologie", "stufe": "sek1", "klasse": "8-10", "dauer_min": 90,
+   "thema": "Lokale und globale Ursachen für die Schädigung von Korallenriffen",
+   "ziele": ["Dimensionen nachhaltiger Entwicklung am Beispiel Korallenriff beschreiben", "Wechselwirkungen zwischen diesen Dimensionen erklären", "Folgen von Handlungsoptionen den Dimensionen zuordnen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Video oder Bilder", "Internetzugang", "Arbeitsblätter"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Videoimpuls (alternativ Bildvergleich) mit Entwicklung der Stundenfrage", "lernhandlung": "Artenvielfalt bestaunen, Vorwissen zu Gefährdungen nennen und Stundenfrage formulieren", "material": "Video zu Korallenriffen oder Kontrastbilder"},
+   {"name": "Erarbeitung I", "minuten": null, "sozialform": null, "methode": "Analyse nach den vier Dimensionen nachhaltiger Entwicklung", "lernhandlung": "Ursachen der Riffschädigung und ihre Wechselwirkungen analysieren", "material": "AB M1"},
+   {"name": "Erarbeitung II", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Arbeitsteilige Internetrecherche", "lernhandlung": "Handlungsoptionen recherchieren und deren Folgen den Dimensionen zuordnen", "material": "Internet"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Text nennt Sekundarstufe I (Klasse 8-10), Metadaten nennen sek2", "Sozialform im Einstieg und Erarbeitung I erschlossen bzw. offen", "Keine Minutenangaben je Phase"]}

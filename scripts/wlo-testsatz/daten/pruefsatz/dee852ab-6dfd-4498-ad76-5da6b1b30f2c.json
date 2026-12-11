@@ -1,0 +1,15 @@
+{"wlo_id": "dee852ab-6dfd-4498-ad76-5da6b1b30f2c", "titel": "Dem Plastik auf der Spur", "anbieter": "Forum Umweltbildung", "lizenz": "COPYRIGHT_FREE", "url": "https://www.umweltbildung.at/praxismaterial/dem-plastik-auf-der-spur/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzeleinheit (75 Min. plus optionale Vertiefung)",
+ "eingabe": {"fach": "Nachhaltigkeit", "stufe": "sek1", "klasse": null, "dauer_min": null,
+   "thema": "Plastik und Mikroplastik im Alltag und eigene Beiträge zur Vermeidung",
+   "ziele": ["Zentrale Begriffe zum Thema Plastik kennen und unterscheiden", "Problematik von Mikroplastik verstehen", "Gemeinsam Lösungen gegen Plastikverschmutzung entwickeln"],
+   "vorwissen": null, "lerngruppe": "Altersgruppen 11-14 und 15+", "ausstattung": ["PC", "Internetzugang", "Plakatpapier", "Plakatstifte", "Plakat \"Dem Plastik auf der Spur\""], "besonderheiten": "auch außerschulisch einsetzbar"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg mittels Online-Tool", "minuten": 20, "sozialform": null, "methode": "interaktives Online-Tool (Genially-Quiz)", "lernhandlung": "Begriffe klären und versteckten Kunststoff in Alltagsgegenständen entdecken", "material": "Genially \"Alles Plastik - oder doch nicht?\", Anwendungshilfe"},
+   {"name": "Arbeit mit dem Plakat", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Wimmelbild-Plakat erkunden", "lernhandlung": "Situationen und Gegenstände suchen, die zur Plastikverschmutzung beitragen", "material": "Plakat \"Dem Plastik auf der Spur\""},
+   {"name": "Ideenfindung", "minuten": 25, "sozialform": "Gruppenarbeit", "methode": "Austausch in Dreiergruppen mit Leitfragen", "lernhandlung": "Beobachtungen austauschen und Lösungen gegen Plastikmüll entwickeln", "material": "Leitfragen"},
+   {"name": "Reflexion im Plenum", "minuten": 20, "sozialform": "Plenum", "methode": "Präsentation der Gruppenergebnisse", "lernhandlung": "Lösungsvorschläge vorstellen und auf einem Plakat sammeln", "material": "Plakatpapier, Stifte"},
+   {"name": "Mögliche Vertiefung", "minuten": null, "sozialform": "Plenum", "methode": "gemeinsame Alltagsherausforderung", "lernhandlung": "Drei Ideen auswählen, im Alltag umsetzen und später reflektieren", "material": "Plakat"}],
+   "summe_min": 75, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Gesamtdauer nur als 1-3 Std. angegeben, daher dauer_min null", "Sozialform in Phase 1 und 2 nicht ausdrücklich genannt", "Phase 5 optional ohne Zeitangabe", "Klassenstufe nicht genannt, Stufe aus Metadaten/Altersangabe"]}

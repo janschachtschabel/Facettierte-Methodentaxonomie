@@ -1,0 +1,68 @@
+{
+ "wlo_id": "d53c1309-120c-43b8-8bf3-e8a5bed8b05a",
+ "titel": "Wirtschaft und Schule: Die Neue Arbeitswelt",
+ "anbieter": "Institut der deutschen Wirtschaft Köln JUNIOR gGmbH",
+ "lizenz": "COPYRIGHT_LICENSE",
+ "url": "https://www.wirtschaftundschule.de/unterrichtsmaterialien/berufsorientierung-und-arbeitsmarkt/unterrichtsentwuerfe/die-neue-arbeitswelt",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "1. Einzelstunde von 2",
+ "eingabe": {
+  "fach": "Wirtschaft/Berufsorientierung",
+  "stufe": "sek1",
+  "klasse": null,
+  "dauer_min": 45,
+  "thema": "Neue Arbeitsformen und New Work",
+  "ziele": [
+   "Erkennen, dass sich die Arbeitswelt wandelt",
+   "Neue Arbeitsformen kennenlernen und selbst erarbeiten",
+   "Chancen flexibler Arbeitsorte und -zeiten für Beschäftigte verstehen"
+  ],
+  "vorwissen": null,
+  "lerngruppe": null,
+  "ausstattung": [
+   "Tafel",
+   "Arbeitsblatt 'Neue Arbeitsformen'"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg/Übung",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Brainstorming an der Tafel",
+    "lernhandlung": "Spontane Ideen zum Begriff New Work und zu Merkmalen neuer Arbeitsformen sammeln",
+    "material": "Arbeitsblatt, Tafel"
+   },
+   {
+    "name": "Erarbeitung",
+    "minuten": 25,
+    "sozialform": "gemischt",
+    "methode": "Textarbeit mit Aufgaben",
+    "lernhandlung": "Text gemeinsam lesen und Aufgaben zu neuen Arbeitsformen allein bearbeiten",
+    "material": "Arbeitsblatt 'Neue Arbeitsformen'"
+   },
+   {
+    "name": "Sicherung",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Ergebnispräsentation und Besprechung",
+    "lernhandlung": "Antworten vortragen, ergänzen und diskutieren",
+    "material": "Arbeitsblatt, Notizen"
+   }
+  ],
+  "summe_min": 45,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": false,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Hausaufgabe (Recherche zu Arbeitszeitmodellen) nicht als Phase aufgenommen",
+  "Ziele 3 und 4 der Gesamtintention (Megatrends, Konsequenzen) gehören zur 2. Stunde und wurden ausgelassen"
+ ]
+}

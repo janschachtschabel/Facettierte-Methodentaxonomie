@@ -1,0 +1,12 @@
+{"wlo_id": "254ef019-9e39-4635-b149-db445a722764", "titel": "Schwarze Löcher - Massemonster im All", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/astronomie/unterrichtseinheit/ue/schwarze-loecher-massemonster-im-all/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 4",
+ "eingabe": {"fach": "Physik", "stufe": "sek2", "klasse": null, "dauer_min": 45,
+   "thema": "Dimensionen des Universums und Lebenszyklen von Sternen bis zum Schwarzen Loch",
+   "ziele": ["Entstehung Schwarzer Löcher aus dem Lebenszyklus von Sternen beschreiben", "Hintergründe des Physik-Nobelpreises 2020 kennen", "Selbstständig Fakten im Internet recherchieren"],
+   "vorwissen": "Newtonsches Gravitationsgesetz und Keplersche Gesetze", "lerngruppe": "gymnasiale Oberstufe", "ausstattung": ["Internetzugang", "Animationen/Videos", "Arbeitsblätter 1 und 2"], "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 10, "sozialform": "Plenum", "methode": "Lehrerstatement", "lernhandlung": "Dimensionen des Universums und Nobelpreis-Hintergrund aufnehmen", "material": "Arbeitsblatt 1"},
+   {"name": "Erarbeitung", "minuten": 35, "sozialform": "Gruppenarbeit", "methode": "Gruppenarbeit mit Internetrecherche, gestützt durch Animationen und Videos", "lernhandlung": "Lebenszyklen von Sternen bis zum Weißen Zwerg oder Schwarzen Loch erarbeiten; Hausaufgabe per Recherche", "material": "Animationen/Videos, Arbeitsblatt 2 (Aufgabe 1)"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Stundengrenzen nicht ausgewiesen; erste Stunde aus Minutensummen (10+35=45) und Hausaufgabe erschlossen", "Phasennamen nicht im Text, erschlossen", "Stundendauer 45 Min. erschlossen"]}

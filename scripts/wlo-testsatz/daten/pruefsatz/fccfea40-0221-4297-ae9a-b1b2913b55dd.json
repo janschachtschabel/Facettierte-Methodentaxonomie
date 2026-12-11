@@ -1,0 +1,14 @@
+{"wlo_id": "fccfea40-0221-4297-ae9a-b1b2913b55dd", "titel": "Der Treibhauseffekt - Materialpaket", "anbieter": "Berliner Wasserbetriebe", "lizenz": "CC_BY_NC_SA", "url": "https://schule.klassewasser.de/785.php",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 3",
+ "eingabe": {"fach": "Geografie", "stufe": "sek1", "klasse": "7-10", "dauer_min": null,
+   "thema": "Natürlicher und vom Menschen verstärkter Treibhauseffekt",
+   "ziele": ["Den Unterschied zwischen natürlichem und anthropogenem Treibhauseffekt erläutern", "Erkennen, dass wissenschaftliche Unsicherheiten den menschengemachten Klimawandel nicht widerlegen"],
+   "vorwissen": "keine besonderen Vorkenntnisse nötig", "lerngruppe": null,
+   "ausstattung": ["Abspielmöglichkeit für Online-Video", "Arbeitsblatt 1"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Bildimpuls mit Leitfragen (beschreiben, deuten, Stellung nehmen)", "lernhandlung": "Abbildung beschreiben, Problem deuten, eigene Haltung äußern; Schlagworte sammeln", "material": "Abbildung 1"},
+   {"name": "Erarbeitung", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Arbeitsblatt mit Erklärvideo", "lernhandlung": "Arbeitsblatt bearbeiten, beide Formen des Treibhauseffekts unterscheiden, Video auswerten", "material": "AB 1, ZDF-Erklärvideo (optional als H5P)"},
+   {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": "Ergebnissicherung mit Diskussion", "lernhandlung": "Ergebnisse vorstellen und diskutieren", "material": null}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "Hinweis auf H5P-Version des Videos für stärker geführte Bearbeitung; Sozialformen anpassbar", "pruefung_leistung": false},
+ "unsicher": ["Reihe mit 2-3 Stunden; erste Stunde aus Tabelle genommen", "Fach laut Text Geografie, WLO-Metadaten nennen Nachhaltigkeit/Biologie", "Stundendauer nicht angegeben"]}

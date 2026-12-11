@@ -1,0 +1,13 @@
+{"wlo_id": "9c9e06b8-8605-44e2-b330-36b04fc32243", "titel": "Korallenriffe", "anbieter": "Engagement Global", "lizenz": "CC_BY_SA", "url": "https://ges.engagement-global.de/Unterrichtsbeispiele-und-materialien.html?file=files/2_Mediathek/Mediathek_Microsites/OR-Schulprogramm/Downloads/Unterrichtsmaterialien_beispiele/Korallenriffe_Gefaehrdung_eines_Oekosystems.pdf&cid=136604",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 2",
+ "eingabe": {"fach": "Biologie", "stufe": "sek1", "klasse": "8-10", "dauer_min": 90,
+   "thema": "Lokale und globale Ursachen für die Schädigung von Korallenriffen",
+   "ziele": ["Dimensionen nachhaltiger Entwicklung am Beispiel Korallenriff beschreiben", "Wechselwirkungen zwischen den Dimensionen erklären", "Folgen von Handlungsoptionen den Dimensionen zuordnen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Video/Beamer", "Internetzugang"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Videoimpuls (alternativ Bildvergleich intakt/geschädigt)", "lernhandlung": "Video ansehen, Vorwissen zu Gefährdungsursachen äußern und Stundenfrage entwickeln", "material": "Video zu Korallenriffen bzw. Bilder"},
+   {"name": "Erarbeitung I", "minuten": null, "sozialform": null, "methode": null, "lernhandlung": "Ursachen der Schädigung den vier Nachhaltigkeitsdimensionen zuordnen und Wechselwirkungen darstellen", "material": "AB M1"},
+   {"name": "Erarbeitung II", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "arbeitsteilige Internetrecherche", "lernhandlung": "Handlungsoptionen recherchieren und deren Folgen den Dimensionen zuordnen", "material": "AB M2, Internetseiten"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Sozialform der Erarbeitung I nicht angegeben", "Keine Sicherungsphase in der ersten Doppelstunde beschrieben", "Fach aus WLO-Metadaten, Material auch fächerverbindend"]}

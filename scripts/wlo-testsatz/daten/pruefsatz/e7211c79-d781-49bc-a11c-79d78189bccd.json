@@ -1,0 +1,13 @@
+{"wlo_id": "e7211c79-d781-49bc-a11c-79d78189bccd", "titel": "App zur Mülltrennung: Vom Müll zum Wertstoff", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/app-zur-muelltrennung/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 3",
+ "eingabe": {"fach": "Informatik", "stufe": "sek1", "klasse": "7-10", "dauer_min": null,
+   "thema": "Mülltrennung: Mythen und Fakten als Grundlage für eine Recycling-App",
+   "ziele": ["Mythen und Fakten zur Mülltrennung unterscheiden", "lokale Unterschiede und Hürden beim Mülltrennen erkennen", "Fakten für eine spätere Müll-App sammeln"],
+   "vorwissen": "keine", "lerngruppe": null, "ausstattung": ["Arbeitsblätter Mythen und Fakten", "Tafel/Whiteboard", "Projektvideo oder Prototyp"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 10, "sozialform": "Plenum", "methode": "Projektüberblick und Stimmungsbild", "lernhandlung": "Projektziel kennenlernen und eigene Mülltrennung zu Hause schildern", "material": "Projektvideo oder Prototyp"},
+   {"name": "Arbeitsphase", "minuten": 35, "sozialform": "Partnerarbeit", "methode": "Arbeitsblattarbeit mit Leitfragen, optional Recherche", "lernhandlung": "Leitfragen zu Mythen, Fakten und lokalen Unterschieden der Mülltrennung beantworten", "material": "Arbeitsblätter Mythen und Fakten"},
+   {"name": "Präsentation", "minuten": 5, "sozialform": "Plenum", "methode": "Sammlung an der Tafel", "lernhandlung": "Fakten zusammentragen und Ausblick auf die nächste Einheit erhalten", "material": "Tafel/Whiteboard"}],
+   "summe_min": 50, "zeit_im_text": true},
+ "merkmale": {"medien_digital": false, "differenzierung": "optionale selbstständige Recherche bei genügend Zeit", "pruefung_leistung": false},
+ "unsicher": ["Gesamtdauer 2 x 90 Minuten für drei Einheiten; Dauer der ersten Einheit nicht angegeben", "Fach Informatik aus Metadaten; erste Einheit inhaltlich eher Nachhaltigkeit/Biologie"]}

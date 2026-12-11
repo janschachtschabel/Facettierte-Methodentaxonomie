@@ -1,0 +1,15 @@
+{"wlo_id": "52f676de-035f-4595-80fe-e786570ac4c4", "titel": "Optimierung von Lüftungsstrategien mithilfe von Messungen der \\(CO_{2} \\)-Konzentration", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/optimierung-von-lueftungsstrategien-mithilfe-von-messungen-der-co-2-konzentration/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Block von 100 Min. (2 bis 3 Unterrichtsstunden)",
+ "eingabe": {"fach": "Biologie", "stufe": "sek1", "klasse": "ab 7", "dauer_min": null,
+   "thema": "CO2-Messung im Klassenraum mit der senseBox und Ableitung von Lüftungsstrategien",
+   "ziele": ["Messgerät mit der senseBox bauen und blockbasiert programmieren", "CO2-Daten bei wechselnden Lüftungsbedingungen erheben und auswerten", "Geeignete Lüftungsstrategien begründet ableiten", "Messmethode kritisch bewerten"],
+   "vorwissen": "Umgang mit Tablet und Laptop; keine Programmierkenntnisse nötig", "lerngruppe": null, "ausstattung": ["senseBox mit CO2-Sensor", "Laptop mit Blockly für senseBox", "Tablet/Smartphone mit Phyphox-App", "Tafel"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum", "methode": "Tafelimpuls \"AHA+L\" mit Impulsfragen", "lernhandlung": "Bedeutung des Lüftens besprechen und Hypothesen bilden", "material": "Tafel"},
+   {"name": "Vorstellung des Messgeräts", "minuten": 20, "sozialform": "Plenum", "methode": "Lehrervortrag/Demonstration", "lernhandlung": "Überprüfungsmöglichkeit klären und senseBox samt Programmierumgebung kennenlernen", "material": "senseBox, Blockly für senseBox"},
+   {"name": "Bau, Programmierung und Experiment", "minuten": 40, "sozialform": "Gruppenarbeit", "methode": "Experiment nach Anleitung", "lernhandlung": "Messgerät bauen und programmieren, Fenster öffnen/schließen, Messwerte tabellieren und deuten", "material": "Arbeitsblatt 2, senseBox, Phyphox-App"},
+   {"name": "Ergebnisvergleich", "minuten": 10, "sozialform": "Plenum", "methode": "Ergebnisvergleich mit Rückbezug auf Hypothesen", "lernhandlung": "Daten und abgeleitete Lüftungsstrategien vergleichen", "material": null},
+   {"name": "Reflexion", "minuten": 15, "sozialform": "Plenum", "methode": "Unterrichtsgespräch", "lernhandlung": "Messmethode kritisch prüfen und Risiken schlechter Luft benennen", "material": "Arbeitsblatt 3"}],
+   "summe_min": 100, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "unterschiedlich detaillierte Anleitungen; offenere Versuchsgestaltung für starke Gruppen", "pruefung_leistung": false},
+ "unsicher": ["Dauer als 2 bis 3 Unterrichtsstunden angegeben, Ablauf ohne Stundengrenzen als ein Block übernommen", "Phasennamen erschlossen, im Text nicht benannt", "Zuordnung von Arbeitsblatt 3 zur Reflexion erschlossen", "Klasse aus Hinweis 'ab der siebten Klasse' erschlossen"]}

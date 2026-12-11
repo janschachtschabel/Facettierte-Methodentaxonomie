@@ -1,0 +1,14 @@
+{"wlo_id": "87d2ca93-3502-4ecc-854f-442d92cf785c", "titel": "Ernährung der Zukunft - Klimafreundliches Essen für alle", "anbieter": "Deutsche Welle", "lizenz": "COPYRIGHT_FREE", "url": "https://www.dw.com/de/ern%C3%A4hrung-der-zukunft-klimafreundliches-essen-f%C3%BCr-alle/a-55252219",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Handreichung 1 von 8 (Block von 30 Minuten, Modul I)",
+ "eingabe": {"fach": "Biologie", "stufe": "sek1", "klasse": null, "dauer_min": 30,
+   "thema": "Nachdenken über das eigene Essverhalten als Einstieg in Ernährung und Klima",
+   "ziele": ["Eigenes Essverhalten reflektieren", "Einen ersten Eindruck vom Essverhalten der Gruppe gewinnen", "Sich gegenseitig zum Lieblingsgericht befragen und davon berichten"],
+   "vorwissen": null, "lerngruppe": "Jugendliche von 12 bis 16 Jahren",
+   "ausstattung": ["Seil oder Klebeband", "Arbeitsblatt 1 (Fragebogen)", "Platz im Raum"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Bewegter Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Line-Up (Positionierung auf einer Ja-Nein-Linie)", "lernhandlung": "Zu Aussagen über Essen Stellung beziehen, später eigene Aussagen formulieren", "material": "Seil oder Klebeband"},
+   {"name": "Partnerinterview", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Interview mit Fragebogen", "lernhandlung": "Sich gegenseitig zum Lieblingsgericht befragen und Antworten notieren", "material": "Arbeitsblatt 1"},
+   {"name": "Vorstellung", "minuten": null, "sozialform": "Plenum", "methode": "Kurzvorstellung im Plenum", "lernhandlung": "Lieblingsgericht der befragten Person vorstellen", "material": "Arbeitsblatt 1"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Lernpaket mit acht Handreichungen; erste Handreichung (30 Minuten) als Block genommen, keine volle Schulstunde", "Phasennamen erschlossen", "Stufe aus Altersangabe 12-16 und Metadaten", "Fach laut Metadaten Biologie, im Text nicht genannt"]}

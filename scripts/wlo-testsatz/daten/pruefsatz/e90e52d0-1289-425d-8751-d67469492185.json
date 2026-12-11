@@ -1,0 +1,13 @@
+{"wlo_id": "e90e52d0-1289-425d-8751-d67469492185", "titel": "Überblick „Was ist Energie“", "anbieter": "TU Dresden", "lizenz": "CC_BY_SA", "url": "https://sensor.geo.tu-dresden.de/index.php/bildungsbausteine?view=article&id=21:energie&catid=14:bausteine",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Nachhaltigkeit", "stufe": "sek1", "klasse": "5-8", "dauer_min": 45,
+   "thema": "Energieformen und Energieträger im Überblick",
+   "ziele": ["Eigenen Energieverbrauch einschätzen und Position beziehen", "Verschiedene Energiearten kennen", "Energieformen in einer Strukturskizze ordnen"],
+   "vorwissen": null, "lerngruppe": "20-30 Schülerinnen und Schüler, jahrgangsübergreifend", "ausstattung": ["Tafel", "laminierte Abbildungen mit Magneten"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum", "methode": "4-Ecken-Methode", "lernhandlung": "Sich zu Impulsfragen über Energie im Raum positionieren", "material": "Impulsfragen"},
+   {"name": "Erarbeitung", "minuten": 15, "sozialform": "Plenum", "methode": "Partnersuche über Bildkarten", "lernhandlung": "Abbildung wählen, passende Partner finden und Zusammengehörigkeit begründen", "material": "Abbildungen zu Energie, Tafel"},
+   {"name": "Sicherung", "minuten": 15, "sozialform": "Plenum", "methode": "Strukturskizze an der Tafel", "lernhandlung": "Paare diskutieren und Bilder den Energieformen zuordnen", "material": "Tafel, Abbildungen"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Fach aus WLO-Metadaten (Nachhaltigkeit); Anbieter ist Geographiedidaktik", "Grenze zwischen Erarbeitung und Sicherung in der Tabelle verschoben, Zuordnung der Tätigkeiten erschlossen", "Partnersuche in der Erarbeitung eher Bewegung im Plenum als echte Partnerarbeit"]}

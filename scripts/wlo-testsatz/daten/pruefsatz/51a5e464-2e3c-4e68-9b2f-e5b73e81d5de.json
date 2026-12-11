@@ -1,0 +1,14 @@
+{"wlo_id": "51a5e464-2e3c-4e68-9b2f-e5b73e81d5de", "titel": "Küken in der Landwirtschaft", "anbieter": "Deutscher Tierschutzbund e.V.", "lizenz": "CC_BY_SA", "url": null,
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde",
+ "eingabe": {"fach": "Ethik/Philosophie", "stufe": "sek2", "klasse": "11-13", "dauer_min": 90,
+   "thema": "Umgang mit männlichen Küken in der Geflügelzucht als tierethisches Dilemma",
+   "ziele": ["Ein- und Zweinutzungsrassen unterscheiden", "Verfahren der Geschlechtsbestimmung im Ei und Bruderhahnaufzucht erläutern", "Verschiedene Argumentationen vorwegnehmen und vertreten", "Eigenen ethischen Standpunkt entwickeln und begründen", "Gesellschaftliche und individuelle Verantwortung gegenüber Tieren beurteilen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Tafel", "Internetzugang für Recherche", "optional interaktive Wandtafel"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg: Facts and Figures", "minuten": 10, "sozialform": "Plenum", "methode": "Zahlenassoziation", "lernhandlung": "Zahlen an der Tafel deuten und ihre Bedeutung für die Geflügelzucht besprechen", "material": "Tafel"},
+   {"name": "Erarbeitung 1: Rollenentwicklung", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Talkshow: Vorbereitung", "lernhandlung": "Rolle wählen, per Internetrecherche Profil und Argumente ausarbeiten, Talkgast bestimmen", "material": "Rollenkarten E5-AM1 bis E5-AM6"},
+   {"name": "Erarbeitung 2: Quo vadis, Küken?", "minuten": 35, "sozialform": "Plenum", "methode": "Talkshow: Durchführung", "lernhandlung": "Positionen in moderierter Diskussion vertreten, Publikum fragt nach, anschließend Eindrücke reflektieren", "material": null},
+   {"name": "Ausstieg: Dilemma Geflügelzucht", "minuten": 15, "sozialform": "Partnerarbeit", "methode": "Murmelgruppen", "lernhandlung": "Dilemma mit dem Sitznachbarn diskutieren, Konsens finden und im Plenum begründen", "material": null}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Ausstieg im Plan als Plenum geführt, Murmelgruppen jedoch mit Sitznachbar (Partnerarbeit)", "Digitale Medien: Internetrecherche; Materialien auch analog nutzbar"]}

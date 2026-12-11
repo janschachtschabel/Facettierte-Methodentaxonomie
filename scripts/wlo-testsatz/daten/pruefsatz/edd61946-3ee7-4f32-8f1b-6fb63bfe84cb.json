@@ -1,0 +1,15 @@
+{"wlo_id": "edd61946-3ee7-4f32-8f1b-6fb63bfe84cb", "titel": "Erlebnis Fischkutter  ", "anbieter": "Kompetenzzentrum Regionales Lernen / Universität Vechta", "lizenz": "COPYRIGHT_FREE", "url": "https://www.uni-vechta.de/fileadmin/user_upload/ISPA/Publikationen/ISPA_Mitteilungen/Veroeffentlichung_LO_FIschkutter_Materialien.pdf",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde (schulische Vorbereitung der Erkundung)",
+ "eingabe": {"fach": "Geografie", "stufe": "sek1", "klasse": "5/6", "dauer_min": 90,
+   "thema": "Fischprodukte, Meerestiere der Nordsee und Küsten- vs. Hochseefischerei",
+   "ziele": ["Verpackungen von Fischprodukten auswerten und Fanggebiete auf einer Karte verorten", "Typische Meerestiere der Nordsee benennen", "Küsten- und Hochseefischerei vergleichen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["leere Fischverpackungen", "Weltkarte mit FAO-Fanggebieten", "Netz- oder Reusenmodell", "Bilder und Textkarten"], "besonderheiten": "Vorbereitung einer Kutterfahrt als außerschulischer Lernort"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Brainstorming", "lernhandlung": "Eigene Erfahrungen mit Fisch äußern und Vorwissen aktivieren", "material": null},
+   {"name": "Erarbeitung I", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Produktanalyse", "lernhandlung": "Produktangaben auf Verpackungen in Tabelle eintragen und Fanggebiet auf Karte markieren", "material": "Fischverpackungen, FAO-Weltkarte, Arbeitsblatt"},
+   {"name": "Erarbeitung II", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Zuordnungsspiel", "lernhandlung": "Meerestiere aus dem Netz ziehen und als Nordseearten bestimmen", "material": "Netz/Reuse, Bilder der Meerestiere"},
+   {"name": "Erarbeitung III", "minuten": null, "sozialform": "gemischt", "methode": "Zuordnung von Merkmalskarten", "lernhandlung": "Merkmale von Fischkutter und Hochseetrawler zuordnen und vergleichen", "material": "Fotos, Textkarten, Arbeitsblatt"},
+   {"name": "Vorbereitung der Erkundung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Erwartungen äußern, Ablauf klären, Expertengruppen bilden", "material": "Elternbrief"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Erste vollständige Stunde der Reihe (Vorbereitung, Erkundung, Nachbereitung) gewählt", "Sozialformen in der Tabelle nicht eindeutig den Zeilen zugeordnet", "Dauer 90 Min. aus 'Doppelstunde' abgeleitet"]}

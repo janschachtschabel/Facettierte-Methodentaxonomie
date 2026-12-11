@@ -1,0 +1,76 @@
+{
+ "wlo_id": "be52f12a-ab3c-49a7-92f1-2aab3c09a7f9",
+ "titel": "KI-Begleiter: Umgang mit Risiken",
+ "anbieter": "Coding for Tomorrow",
+ "lizenz": "CC_BY_SA",
+ "url": "https://coding-for-tomorrow.de/konzepte/ki-begleiter-umgang-mit-risiken/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "Einzelstunde",
+ "eingabe": {
+  "fach": "Medienbildung",
+  "stufe": "sek1",
+  "klasse": "ab 7",
+  "dauer_min": 60,
+  "thema": "Risiken von KI-Begleitern",
+  "ziele": [
+   "Risiken wie emotionale Abhängigkeit, Datenmissbrauch und ungeeignete Inhalte erkennen",
+   "Ratschläge für einen verantwortungsvollen Umgang mit KI-Begleitern entwickeln"
+  ],
+  "vorwissen": "Grundkenntnisse zu Internet und sozialen Medien; vorheriges Konzept zu KI-Begleitern",
+  "lerngruppe": null,
+  "ausstattung": [
+   "Whiteboard oder Smartboard",
+   "Arbeitsblatt mit Szenarien",
+   "optional Computer/Tablets"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einführung",
+    "minuten": 10,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Brainstorming an der Tafel",
+    "lernhandlung": "Vorwissen wiederholen und mögliche Probleme mit KI-Begleitern sammeln",
+    "material": "Whiteboard/Tafel"
+   },
+   {
+    "name": "Praxisteil",
+    "minuten": 25,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Fallbeispiel-Analyse mit Kurzpräsentation",
+    "lernhandlung": "Fiktive Szenarien diskutieren, Ratschläge notieren und vorstellen",
+    "material": "Arbeitsblatt Szenarien"
+   },
+   {
+    "name": "Abschluss",
+    "minuten": 10,
+    "sozialform": "Lehrervortrag",
+    "methode": "Zusammenfassung durch die Lehrkraft",
+    "lernhandlung": "Zentrale Erkenntnisse zu Schutz und Balance aufnehmen",
+    "material": null
+   },
+   {
+    "name": "Erweiterung",
+    "minuten": 15,
+    "sozialform": null,
+    "methode": "Recherche und Debatte",
+    "lernhandlung": "Ethik und Regulierung von KI-Begleitern diskutieren",
+    "material": null
+   }
+  ],
+  "summe_min": 60,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": false,
+  "differenzierung": "Erweiterung für fortgeschrittene Lernende",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Erweiterung als optional für Fortgeschrittene gekennzeichnet; mit ihr ergibt sich die genannte Dauer von 60 Minuten",
+  "Digitale Geräte nur optional, daher medien_digital false"
+ ]
+}

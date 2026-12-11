@@ -1,0 +1,112 @@
+{
+ "wlo_id": "bb2b5357-4f84-4440-922a-02a5a7d99b7f",
+ "titel": "Unterrichtseinheit: Metallgewinnung mit Ötzi",
+ "anbieter": "Prof. Blumes Bildungsserver",
+ "lizenz": "COPYRIGHT_FREE",
+ "url": "http://www.ps-chemieunterricht.de/wp-content/uploads/2015/02/%C3%96tzi-Skript2011.pdf",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "erste ausgearbeitete Einzelstunde der Reihe (Thema 2a, Kupfergewinnung)",
+ "eingabe": {
+  "fach": "Chemie",
+  "stufe": "sek1",
+  "klasse": "7",
+  "dauer_min": null,
+  "thema": "Gewinnung von Kupfer aus Kupferoxid am Beispiel von Ötzis Kupferbeil",
+  "ziele": [
+   "Hypothesen aufstellen, wie Kupfer aus Kupferoxid gewonnen werden kann",
+   "Experimente zur Prüfung der Hypothesen planen und durchführen",
+   "Versuchsergebnisse auf die Hypothesen beziehen und Kohlenstoff als Reaktionspartner erkennen",
+   "Erkenntnisweg in einem Fließschema festhalten und kurz vortragen"
+  ],
+  "vorwissen": "Erfahrung mit dem Erhitzen von Silberoxid",
+  "lerngruppe": null,
+  "ausstattung": [
+   "Folie/OHP",
+   "Tafel",
+   "Chemikalien und Geräte für Schülerexperimente"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": null,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Lehrerdemonstration mit Fundstücken",
+    "lernhandlung": "Ötzi und seine Ausrüstung kennenlernen",
+    "material": "Folie, Kupferstück, Kupferoxid"
+   },
+   {
+    "name": "Problemfindung und Problemformulierung",
+    "minuten": null,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Problemorientiertes Unterrichtsgespräch",
+    "lernhandlung": "Erkennen, dass Kupfer aus Erz gewonnen werden muss, und die Leitfrage formulieren",
+    "material": "Tafel"
+   },
+   {
+    "name": "Überlegungen zur Problemlösung",
+    "minuten": null,
+    "sozialform": "gemischt",
+    "methode": "Think-Pair-Share",
+    "lernhandlung": "Lösungsvorschläge sammeln, diskutieren und ein Vorgehen festlegen",
+    "material": "Tafel"
+   },
+   {
+    "name": "Praktische Durchführung I",
+    "minuten": null,
+    "sozialform": "Plenum",
+    "methode": "Schüler-Demonstrationsexperiment",
+    "lernhandlung": "Erhitzen von Kupferoxid beobachten",
+    "material": "Kupferoxid, Geräte"
+   },
+   {
+    "name": "Diskussion der Ergebnisse und weiteres Vorgehen",
+    "minuten": null,
+    "sozialform": "gemischt",
+    "methode": null,
+    "lernhandlung": "Misserfolg erklären und alternativen Lösungsweg mit Zusatzstoff entwickeln",
+    "material": null
+   },
+   {
+    "name": "Praktische Durchführung II",
+    "minuten": null,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Schülerexperiment nach Anleitung",
+    "lernhandlung": "Kupferoxid mit Kohlenstoff erhitzen",
+    "material": "Kupferoxid, Kohlenstoff, Geräte"
+   },
+   {
+    "name": "Diskussion der Ergebnisse und Abstraktion",
+    "minuten": null,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": null,
+    "lernhandlung": "Entstandenen Stoff als Kupfer deuten und Reaktion formulieren",
+    "material": "Tafel"
+   },
+   {
+    "name": "Wissenssicherung",
+    "minuten": null,
+    "sozialform": "Einzelarbeit",
+    "methode": "Fließschema",
+    "lernhandlung": "Erkenntnisweg im Fließschema nachvollziehen",
+    "material": "Arbeitsblatt 3.1"
+   }
+  ],
+  "summe_min": null,
+  "zeit_im_text": false
+ },
+ "merkmale": {
+  "medien_digital": false,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Reiheneinstieg (Thema 1) nur stichpunktartig ohne Stundengrenze, daher erste Verlaufstabelle (Tab. 3.1.1) genommen",
+  "Klasse 7 aus Hinweis zur Jahrgangsstufe im Text erschlossen",
+  "Zuordnung von Sozialformen/Medien zu Phasen wegen Tabellenumbruch teilweise unsicher",
+  "Keine Minutenangaben; Stundendauer nicht genannt"
+ ]
+}

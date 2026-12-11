@@ -1,0 +1,13 @@
+{"wlo_id": "5e2975d9-6aaa-4284-a975-d96aaa428474", "titel": "Einführung in NLP (Natural Language Processing)", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/einfuehrung-nlp/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Informatik", "stufe": "sek1", "klasse": "ab 7", "dauer_min": 45,
+   "thema": "Natürliche Sprachverarbeitung am Beispiel der E-Mail-Klassifikation",
+   "ziele": ["Grundlagen von NLP als Teilgebiet der KI kennen", "Alltagsanwendungen von NLP erklären"],
+   "vorwissen": "KI-Grundkenntnisse", "lerngruppe": null, "ausstattung": ["Browser/Beamer", "ausgedruckte Arbeitsblätter"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 15, "sozialform": "Lehrervortrag", "methode": "Demonstration mit Videountertiteln und Webseitenübersetzung", "lernhandlung": "NLP-Beispiele erleben, über eigene Nutzung nachdenken, Funktion in Chatbots verstehen", "material": "Erklärvideo, fremdsprachige Website"},
+   {"name": "Arbeitsfragen", "minuten": 20, "sozialform": "Partnerarbeit", "methode": "Arbeitsblatt zur Textklassifikation", "lernhandlung": "E-Mails anhand von Stichwörtern Kategorien zuordnen", "material": "Arbeitsblatt E-Mail-Textklassifikation"},
+   {"name": "Abschluss", "minuten": 10, "sozialform": "Plenum", "methode": "Präsentation und Diskussion, Feedbackrunde", "lernhandlung": "Ergebnisse vorstellen, Nutzen der Textklassifikation erörtern, Feedback geben", "material": null}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Einführung mit 'ca. 15-20 Minuten' angegeben, untere Grenze übernommen", "Dauer laut Text 1-2 x 45 Minuten", "Sozialform der Einführung erschlossen"]}

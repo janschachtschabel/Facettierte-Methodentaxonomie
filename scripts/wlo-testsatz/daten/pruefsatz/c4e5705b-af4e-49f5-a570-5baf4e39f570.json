@@ -1,0 +1,16 @@
+{"wlo_id": "c4e5705b-af4e-49f5-a570-5baf4e39f570", "titel": "Achtung Auto 2.0 – Sicher und umweltbewusst mobil", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/unterrichtseinheit/ue/achtung-auto-20-sicher-und-umweltbewusst-mobil/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 3 (Modul 1, Unterrichtsteil nach dem Praxistraining)",
+ "eingabe": {"fach": "Fächerübergreifend (Mobilitätsbildung)", "stufe": "sek1", "klasse": "5/6", "dauer_min": 90,
+   "thema": "Sicher und selbstständig im Straßenverkehr: Gefahren, Regeln, Anhalteweg",
+   "ziele": ["Geschwindigkeiten im Straßenverkehr einschätzen", "Reaktions-, Brems- und Anhalteweg unterscheiden und verstehen", "Für Gefahren im Verkehr und richtige Sicherung im Auto sensibilisiert werden", "Eigenes Mobilitätsverhalten reflektieren"],
+   "vorwissen": "Achtung-Auto-Training bzw. Praxistraining zum Anhalteweg", "lerngruppe": "10–12 Jahre, alle Schularten",
+   "ausstattung": ["Video", "Tafel/Whiteboard oder digitale Pinnwand", "Arbeitsblätter 1–3", "optional Beamer, Tablets"], "besonderheiten": "analog oder digital durchführbar"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg (Video und Brainstorming)", "minuten": 20, "sozialform": "Plenum", "methode": "Video mit Stopps und Brainstorming zu Gefahren und Regeln", "lernhandlung": "Verkehrssituationen im Video besprechen, Antworten zu Regeln und Gefahren sammeln", "material": "Video, Tafel oder Online-Pinnwand"},
+   {"name": "Erarbeitung 1 – Comic", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Comic mit Gedanken- und Sprechblasen ergänzen", "lernhandlung": "Comic lesen, Sprechblasen füllen, Ergebnisse im Plenum austauschen", "material": "Arbeitsblatt 1"},
+   {"name": "Vertiefung 1 – Interview", "minuten": 20, "sozialform": "Partnerarbeit", "methode": "Partnerinterview (Reporter/in und Befragte)", "lernhandlung": "Sich gegenseitig zum Verkehrswissen befragen, danach Austausch im Plenum", "material": "Arbeitsblatt 2"},
+   {"name": "Erarbeitung 2 – Verkehrstagebuch", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Verkehrstagebuch", "lernhandlung": "Eigenes Mobilitätsverhalten festhalten und Ideen für sicheren Schulweg nennen", "material": "Arbeitsblatt 3 oder Online-Umfrage"},
+   {"name": "Reflexion & Nachbereitung", "minuten": 15, "sozialform": "Plenum", "methode": "Diskussion im Plenum", "lernhandlung": "Gelerntes wiederholen und zusammenfassen", "material": "optional Online-Antwortsammlung"}],
+   "summe_min": 70, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "optionale Zusatzaufgaben (Comic erstellen, Schülerredaktion) und analoge/digitale Varianten", "pruefung_leistung": false},
+ "unsicher": ["PDF-Text stark verstümmelt (überlagerte Zeilen); Zuordnung von Zeiten teils unsicher", "Zeit für Comic-Phase nicht eindeutig lesbar", "Optionale Phasen (Praxisphase Comic, Produktion Schülerredaktion) nicht aufgenommen", "Vorgeschaltetes Praxistraining (eigene Doppelstunde als Alternative zum ADAC-Training) nicht aufgenommen", "Zuordnung dieses Ablaufs zu einer der drei Doppelstunden erschlossen", "Fach erschlossen (WLO: Allgemein)"]}

@@ -1,0 +1,69 @@
+{
+ "wlo_id": "ddfa190b-95ea-4d86-ad18-4d0e892abd12",
+ "titel": "Elektromobilität: Zukunft schreibt man mit E",
+ "anbieter": "Lehrer-Online",
+ "lizenz": "CC_BY_NC_ND",
+ "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/elektromobilitaet-zukunft-schreibt-man-mit-e/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "1. Doppelstunde von 3–4",
+ "eingabe": {
+  "fach": "Physik",
+  "stufe": "sek2",
+  "klasse": null,
+  "dauer_min": null,
+  "thema": "Geschichte der Elektromobilität und eigene Haltung zu Elektrofahrzeugen",
+  "ziele": [
+   "Erkennen, dass Elektrofahrzeuge keine Erfindung des 21. Jahrhunderts sind",
+   "Eigene Einstellungen und Vor- und Nachteile von Elektrofahrzeugen reflektieren"
+  ],
+  "vorwissen": null,
+  "lerngruppe": null,
+  "ausstattung": [
+   "Videowiedergabe",
+   "Informationstext",
+   "Arbeitsblatt 1"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": null,
+    "sozialform": "Plenum",
+    "methode": "Videointerview als Impuls",
+    "lernhandlung": "Interview mit Auszubildenden ansehen und sich über eigene Einstellungen austauschen",
+    "material": "Video"
+   },
+   {
+    "name": "Erarbeitung",
+    "minuten": null,
+    "sozialform": "gemischt",
+    "methode": "Zeitstrahl erstellen",
+    "lernhandlung": "Meilensteine der Elektromobilität auf einem Zeitstrahl ordnen und eigene Nutzung erwägen",
+    "material": "Informationstext, Arbeitsblatt 1"
+   },
+   {
+    "name": "Abschluss",
+    "minuten": null,
+    "sozialform": "Einzelarbeit",
+    "methode": "Kreatives Schreiben",
+    "lernhandlung": "Kurzgeschichte über Elektrofahrzeuge im Jahr 2045 verfassen (auch als Hausaufgabe)",
+    "material": "Arbeitsblatt 1"
+   }
+  ],
+  "summe_min": null,
+  "zeit_im_text": false
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Sozialformangabe 'Einzel- oder Partnerarbeit, Plenum, Einzelarbeit oder Hausaufgabe' nicht eindeutig den Phasen zugeordnet; inhaltlich erschlossen",
+  "Dauer nur als '1 Doppelstunde' angegeben, keine Minuten",
+  "Fach aus Rubrik Physik; Einheit fächerübergreifend"
+ ]
+}

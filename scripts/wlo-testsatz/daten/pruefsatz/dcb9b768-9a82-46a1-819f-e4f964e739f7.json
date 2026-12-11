@@ -1,0 +1,13 @@
+{"wlo_id": "dcb9b768-9a82-46a1-819f-e4f964e739f7", "titel": "Fotosynthese", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/fotosynthese/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde (erster Block vor der Folgestunde, Einheit 2 bis 4 Stunden)",
+ "eingabe": {"fach": "Biologie", "stufe": "sek1", "klasse": null, "dauer_min": null,
+   "thema": "Fotosynthesegleichung, Ort der Fotosynthese und künstliche Fotosynthese",
+   "ziele": ["Fotosynthesegleichung als Wort- und Symbolgleichung aufstellen", "Ort der Fotosynthese und Grünfärbung der Blätter erklären", "Chancen und Probleme künstlicher Fotosynthese darstellen", "Ergebnisse mit Fachsprache präsentieren"],
+   "vorwissen": "Chemische Symbole und Aufbau der Zelle", "lerngruppe": null, "ausstattung": ["Beamer oder interaktives Whiteboard", "Erklärvideo", "Arbeitsblätter"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 10, "sozialform": "gemischt", "methode": "Think-Pair-Share", "lernhandlung": "Über eine provokante Aussage zur Fotosynthese diskutieren", "material": "Arbeitsblatt 1"},
+   {"name": "Erarbeitung", "minuten": 45, "sozialform": "gemischt", "methode": "Arbeit mit Erklärvideo", "lernhandlung": "Gleichung, Ort und künstliche Fotosynthese aus dem Video erarbeiten", "material": "Erklärvideo, Arbeitsblatt 2"},
+   {"name": "Sicherung", "minuten": 15, "sozialform": "Plenum", "methode": "Ergebnisvorstellung und Diskussion", "lernhandlung": "Ergebnisse vorstellen, festhalten und diskutieren", "material": null}],
+   "summe_min": 70, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Vertiefungsaufgaben (Arbeitsblatt 3) optional zur Binnendifferenzierung", "pruefung_leistung": false},
+ "unsicher": ["Sicherungsphase im Text mit 15 bis 30 Minuten angegeben, untere Grenze eingesetzt", "Block von 70 bis 85 Minuten als Doppelstunde gewertet", "Stufe laut Text Sek I und II, sek1 aus Metadaten", "Phasennamen erschlossen"]}
