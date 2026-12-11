@@ -468,7 +468,10 @@ export interface Typisierung3 {
   pattern: boolean;
   probleme: string[];
   review: string;
+  /** ki_vorschlag oder freigegeben (Klasse aktiv) */
   status: string;
+  /** Datum der Freigabe, wenn status freigegeben */
+  freigegeben?: string;
 }
 
 /** Vokabulare, Entscheidungsregel und Zuordnung der Typisierung 3.2.9. */

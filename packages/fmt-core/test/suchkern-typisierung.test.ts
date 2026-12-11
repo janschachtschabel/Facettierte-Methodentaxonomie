@@ -10,7 +10,7 @@ const F3 = loadSuchkernData(DATA);
 const T = F3.typisierung!;
 
 describe('Typisierung 3.2.9: Daten', () => {
-  it('lädt fünf Vokabulare und alle 345 Methoden der Profile, alles unreviewed', () => {
+  it('lädt fünf Vokabulare und alle 345 Methoden der Profile, ungeprüft oder freigegeben', () => {
     expect(T.version).toBe('3.2.9');
     expect(T.vokabulare.map((v) => [v.id, v.terms.length])).toEqual([
       ['instrument_classes', 3],
@@ -21,7 +21,7 @@ describe('Typisierung 3.2.9: Daten', () => {
     ]);
     expect(Object.keys(T.methoden)).toHaveLength(345);
     expect(F3.methoden.every((m) => T.methoden[m.kennung])).toBe(true);
-    expect(Object.values(T.methoden).every((t) => t.review === 'unreviewed' && t.zwecke.length >= 1 && t.zwecke.length <= 3)).toBe(true);
+    expect(Object.values(T.methoden).every((t) => (t.review === 'unreviewed' || t.review === 'freigegeben') && t.zwecke.length >= 1 && t.zwecke.length <= 3)).toBe(true);
   });
   it('Ablaufgerüste mit Ansatz (die sechs des Pakets und die der Nachprüfung), sonst Methoden ohne Ansatz', () => {
     const geruest = Object.values(T.methoden).filter((t) => t.klasse === 'klasse.geruest');

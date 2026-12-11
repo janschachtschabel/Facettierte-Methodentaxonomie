@@ -343,7 +343,7 @@ export function suchkernMethode(f3: SuchkernStore, m: suchkern.Methode3, angefra
 
 /** Hinweis zur Typisierung 3.2.9 in jeder Antwort, die sie nennt. */
 export const TYPISIERUNG_HINWEIS =
-  'Typisierung der Planungsinstrumente 3.2.9: Vorschlag einer KI, von keiner Fachperson geprüft. Sie dient Anzeige und Filter und ändert die Rangfolge der Suche nicht.';
+  'Typisierung der Planungsinstrumente 3.2.9: Vorschlag einer KI. review „freigegeben“ heißt in der Datenpflege an Entscheidungsregel und Beschreibung geprüft (2026-12-11), nicht von Fachpersonen kodiert; „unreviewed“ heißt ungeprüft. Sie dient Anzeige und Filter und ändert die Rangfolge der Suche nicht.';
 
 /** Typisierung einer Methode mit Bezeichnungen: Art, Einsatzzwecke (der erste ist der Hauptzweck), Ebene, Ansatz. */
 export function typisierungKlartext(t: suchkern.TypisierungDaten, e: suchkern.Typisierung3) {

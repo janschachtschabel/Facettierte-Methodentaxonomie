@@ -263,8 +263,10 @@ export function typisierungAusProfil(p: Profil): Typisierung3 | undefined {
     probleme: [],
     // Aus kuration.fmt3.typisierung: Ablaufansatz, Muster, Probleme, Gründe, Nachprüfung, Dauer (Nachtrag aus dem Archiv).
     ...t,
-    review: 'unreviewed',
-    status: 'ki_vorschlag',
+    // Freigegeben, sobald die Klasse aktiv ist (Typisierungsprüfung 2026-12-11); sonst KI-Vorschlag.
+    ...(klasse.stand === 'aktiv'
+      ? { review: String(klasse.review ?? 'freigegeben'), status: 'freigegeben', ...(klasse.freigegeben ? { freigegeben: String(klasse.freigegeben) } : {}) }
+      : { review: 'unreviewed', status: 'ki_vorschlag' }),
     quelle: 'ki_typisierung_3.2.9'
   } as Typisierung3;
 }

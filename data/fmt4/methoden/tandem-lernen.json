@@ -637,48 +637,53 @@
       "facette": "method.class",
       "wert": "klasse.methode",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.kooperation",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: abgeleitet"
+      "beleg": "zweck_quelle: abgeleitet",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.uebung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: abgeleitet"
+      "beleg": "zweck_quelle: abgeleitet",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.anwendung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 3,
-      "beleg": "zweck_quelle: abgeleitet"
+      "beleg": "zweck_quelle: abgeleitet",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.stunde",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "freigegeben": "2026-12-11"
     }
   ],
   "komposition": {

@@ -16217,6 +16217,62 @@
       "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
       "freigegeben": "2026-12-10",
       "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY001",
+      "kennung": "kanban-lernboard",
+      "facette": "method.action_level",
+      "hinzufuegen": [
+        "ebene.einheit"
+      ],
+      "vorschlaege_erledigt": [
+        "ebene.phase"
+      ],
+      "begruendung": "Typisierungsprüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): Die Beschreibung nennt ein prozessbegleitendes, längerfristiges Vorgehen; Handlungsebene ebene.phase → ebene.einheit.",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY002",
+      "kennung": "klassen-glossar",
+      "facette": "method.action_level",
+      "hinzufuegen": [
+        "ebene.einheit"
+      ],
+      "vorschlaege_erledigt": [
+        "ebene.phase"
+      ],
+      "begruendung": "Typisierungsprüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): Die Beschreibung nennt ein prozessbegleitendes, längerfristiges Vorgehen; Handlungsebene ebene.phase → ebene.einheit.",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY003",
+      "kennung": "lerntagebuch",
+      "facette": "method.action_level",
+      "hinzufuegen": [
+        "ebene.einheit"
+      ],
+      "vorschlaege_erledigt": [
+        "ebene.phase"
+      ],
+      "begruendung": "Typisierungsprüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): Die Beschreibung nennt ein prozessbegleitendes, längerfristiges Vorgehen; Handlungsebene ebene.phase → ebene.einheit.",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY004",
+      "kennung": "wandzeitung",
+      "facette": "method.action_level",
+      "hinzufuegen": [
+        "ebene.einheit"
+      ],
+      "vorschlaege_erledigt": [
+        "ebene.stunde"
+      ],
+      "begruendung": "Typisierungsprüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): Die Beschreibung nennt ein prozessbegleitendes, längerfristiges Vorgehen; Handlungsebene ebene.stunde → ebene.einheit.",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
     }
   ]
 }

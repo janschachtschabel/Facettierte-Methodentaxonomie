@@ -578,38 +578,42 @@
       "facette": "method.class",
       "wert": "klasse.geruest",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Nachprüfung 2026-12-04: Kurs- und Einheitenmodell aus Zielen, Checks und Korrektivschleifen; Instruktions- und Übungsphasen werden mit anderen Methoden gefüllt, also Gerüst (übend und festigend)."
+      "beleg": "Nachprüfung 2026-12-04: Kurs- und Einheitenmodell aus Zielen, Checks und Korrektivschleifen; Instruktions- und Übungsphasen werden mit anderen Methoden gefüllt, also Gerüst (übend und festigend).",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.uebung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: abgeleitet"
+      "beleg": "zweck_quelle: abgeleitet",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.lernstand",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: abgeleitet"
+      "beleg": "zweck_quelle: abgeleitet",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.einheit",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "task.demand_level",

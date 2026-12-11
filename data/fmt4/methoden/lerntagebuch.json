@@ -462,28 +462,30 @@
       "facette": "method.class",
       "wert": "klasse.methode",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.reflexion",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: abgeleitet"
+      "beleg": "zweck_quelle: abgeleitet",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.action_level",
-      "wert": "ebene.phase",
+      "wert": "ebene.einheit",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-TY003"
     },
     {
       "facette": "feedback.timing",
@@ -938,6 +940,19 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Lernplanung“"
+      },
+      {
+        "id": "K41-TY003",
+        "facette": "method.action_level",
+        "vorher": [],
+        "nachher": [
+          "ebene.einheit"
+        ],
+        "vorschlaege_erledigt": [
+          "ebene.phase"
+        ],
+        "freigegeben": "2026-12-11",
+        "begruendung": "Typisierungsprüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): Die Beschreibung nennt ein prozessbegleitendes, längerfristiges Vorgehen; Handlungsebene ebene.phase → ebene.einheit."
       }
     ]
   }

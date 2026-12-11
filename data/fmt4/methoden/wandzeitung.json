@@ -527,38 +527,41 @@
       "facette": "method.class",
       "wert": "klasse.methode",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.gestaltung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.kooperation",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.action_level",
-      "wert": "ebene.stunde",
+      "wert": "ebene.einheit",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-TY004"
     }
   ],
   "komposition": {
@@ -1009,6 +1012,19 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Inhalt Lehrkraft → geteilt; Sozialform geteilt → Lehrkraft; Bewertung Lehrkraft → geteilt. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "K41-TY004",
+        "facette": "method.action_level",
+        "vorher": [],
+        "nachher": [
+          "ebene.einheit"
+        ],
+        "vorschlaege_erledigt": [
+          "ebene.stunde"
+        ],
+        "freigegeben": "2026-12-11",
+        "begruendung": "Typisierungsprüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): Die Beschreibung nennt ein prozessbegleitendes, längerfristiges Vorgehen; Handlungsebene ebene.stunde → ebene.einheit."
       }
     ]
   }

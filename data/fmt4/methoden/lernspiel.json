@@ -553,28 +553,31 @@
       "facette": "method.class",
       "wert": "klasse.methode",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Frage 3: Das Spielprinzip ist themenneutral und legt mit Regeln und Spielzügen fest, was die Beteiligten tun; erst ein Spiel mit konkretem Kartensatz wäre ein ausgearbeiteter Plan."
+      "beleg": "Frage 3: Das Spielprinzip ist themenneutral und legt mit Regeln und Spielzügen fest, was die Beteiligten tun; erst ein Spiel mit konkretem Kartensatz wäre ein ausgearbeiteter Plan.",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.uebung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: ergaenzung"
+      "beleg": "zweck_quelle: ergaenzung",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.phase",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "assessment.norm",
