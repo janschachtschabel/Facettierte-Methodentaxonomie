@@ -195,7 +195,7 @@ describe('Systematik mit vier Schaubildern', () => {
     expect(svg.textContent).toContain(String(art('methoden').anzahl));
     expect(svg.textContent).toContain(String(art('hilfen').anzahl));
     const alt = svg.querySelector('desc')?.textContent ?? '';
-    for (const t of ['Szenario', 'Ablaufmuster', 'Methoden', 'Hilfen', 'Differenzierung']) expect(alt, t).toContain(t);
+    for (const t of ['Szenario', 'Ablaufmuster', 'Methoden', 'Hilfen', 'Binnendifferenzierung']) expect(alt, t).toContain(t);
     // Darunter: alle Arten des Katalogs zum Nachschlagen.
     const sec = document.getElementById('gesamtbild')!;
     for (const a of ARTEN) expect(within(sec).getAllByRole('link').some((l) => l.getAttribute('href') === a.pfad), a.id).toBe(true);

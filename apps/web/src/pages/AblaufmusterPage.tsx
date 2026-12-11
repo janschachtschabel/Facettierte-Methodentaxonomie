@@ -1,7 +1,7 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import type { fmt4 } from '@fmt/core';
-import { InfoKnopf } from '../components/InfoKnopf.js';
+import { Seitenpanel } from '../components/Seitenpanel.js';
 import { ArtKopf } from '../components/ArtKopf.js';
 import { ArtSuche, KeineTreffer, trifftSuche } from '../components/ArtSuche.js';
 import { Kachel, KachelListe } from '../components/Kachel.js';
@@ -85,8 +85,7 @@ function MusterKachel({ m, offen, onWaehle }: { m: Muster; offen: boolean; onWae
 
 function MusterDetails({ m, ansatzName }: { m: Muster; ansatzName: Map<string, string> }) {
   return (
-    <section id="am-muster-details" className="card am-details" role="region" aria-label={m.label} aria-live="polite">
-      <h3 style={{ marginTop: 0 }}>{m.label}</h3>
+    <>
       <p className="muted" style={{ marginTop: 0 }}>
         {m.imBaukasten ? 'Der Baukasten baut Abläufe nach diesem Muster.' : 'Entwurf: noch nicht im Baukasten.'}
         {m.zielarten.length > 0 && <> Zielart: {m.zielarten.map((z) => z.label).join(', ')}.</>}
@@ -133,7 +132,7 @@ function MusterDetails({ m, ansatzName }: { m: Muster; ansatzName: Map<string, s
       <div className="am-details-raster">
         {m.varianten.length > 0 && (
           <div>
-            <h4>Varianten</h4>
+            <h3>Varianten</h3>
             <ul data-daten>
               {m.varianten.map((v) => (
                 <li key={v}>{v}</li>
@@ -143,7 +142,7 @@ function MusterDetails({ m, ansatzName }: { m: Muster; ansatzName: Map<string, s
         )}
         {(m.ansaetze.length > 0 || m.katalogAnsaetze.length > 0) && (
           <div>
-            <h4>Ansätze</h4>
+            <h3>Ansätze</h3>
             <ul>
               {m.ansaetze.map((a) => (
                 <li key={a.id}>
@@ -172,51 +171,63 @@ function MusterDetails({ m, ansatzName }: { m: Muster; ansatzName: Map<string, s
           </ul>
         </details>
       )}
-    </section>
+    </>
   );
 }
 
 function AnsatzDetails({ a }: { a: Ansatz }) {
   return (
-    <section id="am-ansatz-details" className="card am-details" role="region" aria-label={a.name} aria-live="polite">
-      <h3 style={{ marginTop: 0 }}>{a.name}</h3>
-      <p className="muted" style={{ marginTop: 0 }}>
-        {a.artLabel}: {ART_TEXT[a.art] ?? ''}. Bereich: {a.bereich}.
+    <>
+      <p className="kachel-marken">
+        <span className="range-badge">{a.artLabel}</span>
+        <span className="status-badge">{a.bereich}</span>
       </p>
-      <div className="am-details-raster">
-        <div>
-          <h4>Ablaufmuster</h4>
-          {a.muster.length ? (
-            <ul>
-              {a.muster.map((m) => (
-                <li key={m.id}>
-                  <Link to={`${MUSTER_PFAD}/${m.id}`} state={SPRINGEN}>
-                    {m.label}
-                  </Link>
-                  {!m.imBaukasten && <span className="muted"> (Entwurf)</span>}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">Wirkt auf die Schritte aller Muster; kein eigenes Muster.</p>
-          )}
-        </div>
-        <div>
-          <h4>Beispielmethoden</h4>
-          {a.methoden.length ? (
-            <ul>
-              {a.methoden.map((x) => (
-                <li key={x.kennung}>
-                  <Link to={`/methoden/${x.kennung}`}>{x.name}</Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="muted">Noch keiner Methode zugeordnet.</p>
-          )}
-        </div>
-      </div>
-    </section>
+      {a.beschreibung && (
+        <p data-daten>
+          {a.beschreibung} <span className="status-badge kachel-marke-hinweis">Entwurf, fachlich ungeprüft</span>
+        </p>
+      )}
+      <p className="muted">
+        {a.artLabel}: {ART_TEXT[a.art] ?? ''}.
+      </p>
+      {a.kennzeichen.length > 0 && (
+        <>
+          <h3>Kennzeichen</h3>
+          <ul data-daten>
+            {a.kennzeichen.map((k) => (
+              <li key={k}>{k}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h3>Ablaufmuster</h3>
+      {a.muster.length ? (
+        <ul>
+          {a.muster.map((m) => (
+            <li key={m.id}>
+              <Link to={`${MUSTER_PFAD}/${m.id}`} state={SPRINGEN}>
+                {m.label}
+              </Link>
+              {!m.imBaukasten && <span className="muted"> (Entwurf)</span>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="muted">Wirkt auf die Schritte aller Muster; kein eigenes Muster.</p>
+      )}
+      <h3>Beispielmethoden</h3>
+      {a.methoden.length ? (
+        <ul>
+          {a.methoden.map((x) => (
+            <li key={x.kennung}>
+              <Link to={`/methoden/${x.kennung}`}>{x.name}</Link>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="muted">Noch keiner Methode zugeordnet.</p>
+      )}
+    </>
   );
 }
 
@@ -254,19 +265,17 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
   // Kachel öffnet ihre Details, ein zweiter Klick schließt sie wieder. Die Seite bleibt stehen (REPLACE, siehe Layout).
   const waehle = (neu: string) => navigate(neu === id ? basis : `${basis}/${neu}`, { replace: true, state: OEFFNEN });
 
-  // Beim ersten Aufruf mit Kennung und nach einem Link aus den Details: zu den Details springen. Nach einem
-  // Kachel-Klick nur so weit rollen, dass die Details zu sehen sind.
-  const erster = useRef(true);
-  useEffect(() => {
-    if (!daten) return;
-    const zustand = ort.state as { springen?: boolean; oeffnen?: boolean } | null;
-    const springen = erster.current || zustand?.springen;
-    erster.current = false;
-    if (!id) return;
-    const block: ScrollLogicalPosition | null = springen ? 'start' : zustand?.oeffnen ? 'nearest' : null;
-    if (block) setTimeout(() => document.getElementById(detailsId)?.scrollIntoView?.({ block, behavior: 'auto' }), 0);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [daten, id]);
+  // Die Kachel, die das Panel geöffnet hat: Nach dem Schließen geht der Fokus dorthin zurück.
+  const ausloeser = useRef<HTMLElement | null>(null);
+  const waehleKachel = (neu: string) => {
+    ausloeser.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    waehle(neu);
+  };
+  const schliessen = () => {
+    navigate(basis, { replace: true, state: OEFFNEN });
+    const ziel = ausloeser.current;
+    if (ziel) setTimeout(() => ziel.focus(), 0);
+  };
 
   const ansatzName = useMemo(() => new Map((daten?.ansaetze ?? []).map((a) => [a.id, a.name])), [daten]);
   const [suche, setSuche] = useState('');
@@ -307,9 +316,12 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
       ? daten.muster.filter((m) => passtMuster(suche, m) && passtStand(filter, m)).length
       : daten.ansaetze.filter((a) => passtAnsatz(suche, a) && passtArt(filter, a)).length;
 
+  const filterName = teil === 'muster' ? 'Stand' : 'Art';
+  const filterText = filter ? ((teil === 'muster' ? STAENDE : daten.arten).find((o) => o.id === filter)?.label ?? filter) : '';
+
   return (
     <div className="page-section am-seite">
-      <ArtKopf art={art} />
+      <ArtKopf art={art} info={teil === 'muster' ? <MusterInfo /> : <AnsatzInfo />} />
       <ArtSuche
         wert={suche}
         onWert={setSuche}
@@ -317,10 +329,15 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
         gesamt={gesamt}
         einheit={teil === 'muster' ? 'Ablaufmustern' : 'Ansätzen'}
         platzhalter={teil === 'muster' ? 'z. B. Forschend, Übung' : 'z. B. Kooperativ, Inklusion'}
+        aktiv={filter ? [{ key: 'filter', text: `${filterName}: ${filterText}`, weg: () => setFilter('') }] : []}
+        onZuruecksetzen={() => {
+          setFilter('');
+          setSuche('');
+        }}
       >
         <div className="art-suche-filter">
           <label htmlFor={filterId} className="bk-lbl">
-            {teil === 'muster' ? 'Stand' : 'Art'}
+            {filterName}
           </label>
           <select id={filterId} className="bk-feld" value={filter} onChange={(e) => setFilter(e.target.value)}>
             <option value="">alle</option>
@@ -339,11 +356,60 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
         </p>
       )}
       {teil === 'muster' ? (
-        <MusterTeil daten={daten} suche={suche} filter={filter} gewaehlt={gewaehlt} ansatzName={ansatzName} onWaehle={waehle} />
+        <MusterTeil daten={daten} suche={suche} filter={filter} gewaehlt={gewaehlt} onWaehle={waehleKachel} />
       ) : (
-        <AnsatzTeil daten={daten} suche={suche} filter={filter} gewaehlt={ansatz} onWaehle={waehle} />
+        <AnsatzTeil daten={daten} suche={suche} filter={filter} gewaehlt={ansatz} onWaehle={waehleKachel} />
+      )}
+      {gewaehlt && (
+        <Seitenpanel id={detailsId} titel={gewaehlt.label} onSchliessen={schliessen}>
+          <MusterDetails m={gewaehlt} ansatzName={ansatzName} />
+        </Seitenpanel>
+      )}
+      {ansatz && (
+        <Seitenpanel id={detailsId} titel={ansatz.name} onSchliessen={schliessen}>
+          <AnsatzDetails a={ansatz} />
+        </Seitenpanel>
       )}
     </div>
+  );
+}
+
+/** Erklärung der Seite „Ablaufmuster“ hinter dem Info-Knopf am Titel. */
+function MusterInfo() {
+  return (
+    <>
+      <p>
+        Ein Ablaufmuster legt fest, welche Schritte ein Ablauf in welcher Reihenfolge braucht und wie viel Zeit jeder Schritt ungefähr bekommt. Die
+        didaktischen Ansätze dazu stehen unter <Link to={ANSATZ_PFAD}>Ansätze</Link>.
+      </p>
+      <p>
+        Die Leiste auf jeder Kachel zeigt die Schritte mit ihrem Zeitanteil: <span className="am-legende-feld am-haupt" aria-hidden="true" /> Hauptschritt,{' '}
+        <span className="am-legende-feld am-rand" aria-hidden="true" /> Randschritt (Einstieg, Abschluss),{' '}
+        <span className="am-legende-feld am-sicherung" aria-hidden="true" /> Sicherung; ein Rahmen markiert den Schritt, in dem sich der Lernerfolg zeigt.
+      </p>
+      <p>
+        Die Seite zeigt die Register, nach denen der Baukasten arbeitet. Sie sagt nichts darüber, ob ein Muster zu einer bestimmten Anfrage gehört; das
+        prüft der Baukasten. Pflichtschritte werden bei Zeitmangel zusammengelegt, nie gestrichen. Ein Plan soll mindestens 90 % der Zeit verplanen; der
+        Rest wird als Puffer ausgewiesen.
+      </p>
+    </>
+  );
+}
+
+/** Erklärung der Seite „Ansätze“ hinter dem Info-Knopf am Titel. */
+function AnsatzInfo() {
+  return (
+    <>
+      <p>
+        Ein didaktischer Ansatz beschreibt eine Grundausrichtung des Unterrichts; manche Ansätze bestimmen ein <Link to={MUSTER_PFAD}>Ablaufmuster</Link>,
+        andere wirken auf alle.
+      </p>
+      <p>
+        Die Ansätze ordnen ein und sind keine Suchbedingung. Der Methodenkatalog filtert nach einer gröberen Liste von Ansätzen; beide Listen stehen hier
+        nebeneinander, bis sie zusammengeführt sind.
+      </p>
+      <p>Die Kurzbeschreibungen und Kennzeichen sind ein Entwurf und fachlich noch nicht geprüft.</p>
+    </>
   );
 }
 
@@ -352,14 +418,12 @@ function MusterTeil({
   suche,
   filter,
   gewaehlt,
-  ansatzName,
   onWaehle
 }: {
   daten: fmt4.MusterAnsicht;
   suche: string;
   filter: string;
   gewaehlt: Muster | undefined;
-  ansatzName: Map<string, string>;
   onWaehle: (id: string) => void;
 }) {
   const gruppen: Array<{ titel: string; liste: string; text: string; muster: Muster[] }> = [
@@ -378,23 +442,7 @@ function MusterTeil({
   ].filter((g) => g.muster.length > 0 || (!suche.trim() && !filter));
   return (
     <>
-      <p className="am-lede">
-        Ein Ablaufmuster legt fest, welche Schritte ein Ablauf in welcher Reihenfolge braucht und wie viel Zeit jeder Schritt
-        ungefähr bekommt. Die didaktischen Ansätze dazu stehen unter <Link to={ANSATZ_PFAD}>Ansätze</Link>.{' '}
-        <InfoKnopf thema="Was die Seite zeigt">
-          Die Seite zeigt die Register, nach denen der Baukasten arbeitet. Sie sagt nichts darüber, ob ein Muster zu einer
-          bestimmten Anfrage gehört; das prüft der Baukasten. Pflichtschritte werden bei Zeitmangel zusammengelegt, nie
-          gestrichen. Ein Plan soll mindestens 90 % der Zeit verplanen; der Rest wird als Puffer ausgewiesen.
-        </InfoKnopf>
-      </p>
       <section id="muster" aria-label="Ablaufmuster" className="am-abschnitt">
-        <p className="am-legende">
-          Die Leiste zeigt die Schritte mit ihrem Zeitanteil:{' '}
-          <span className="am-legende-feld am-haupt" aria-hidden="true" /> Hauptschritt{' '}
-          <span className="am-legende-feld am-rand" aria-hidden="true" /> Randschritt (Einstieg, Abschluss){' '}
-          <span className="am-legende-feld am-sicherung" aria-hidden="true" /> Sicherung; ein Rahmen markiert den Schritt, in dem
-          sich der Lernerfolg zeigt.
-        </p>
         {gruppen.map((g) => (
           <section key={g.titel} aria-label={g.titel} className="am-gruppe">
             <h2>
@@ -406,7 +454,6 @@ function MusterTeil({
                 <MusterKachel key={m.id} m={m} offen={m.id === gewaehlt?.id} onWaehle={() => onWaehle(m.id)} />
               ))}
             </KachelListe>
-            {gewaehlt && g.muster.includes(gewaehlt) && <MusterDetails m={gewaehlt} ansatzName={ansatzName} />}
           </section>
         ))}
       </section>
@@ -429,15 +476,7 @@ function AnsatzTeil({
 }) {
   return (
     <>
-      <p className="am-lede">
-        Ein didaktischer Ansatz beschreibt eine Grundausrichtung des Unterrichts; manche Ansätze bestimmen ein{' '}
-        <Link to={MUSTER_PFAD}>Ablaufmuster</Link>, andere wirken auf alle.
-      </p>
       <section id="ansaetze" aria-label="Didaktische Ansätze" className="am-abschnitt">
-        <p className="am-gruppe-text">
-          Die Ansätze ordnen ein und sind keine Suchbedingung. Der Methodenkatalog filtert nach einer gröberen Liste von Ansätzen;
-          beide Listen stehen hier nebeneinander, bis sie zusammengeführt sind.
-        </p>
         {daten.arten.map((art) => {
           const liste = daten.ansaetze.filter((a) => a.art === art.id && passtAnsatz(suche, a) && passtArt(filter, a));
           if (!liste.length) return null;
@@ -453,6 +492,7 @@ function AnsatzTeil({
                     key={a.id}
                     titel={a.name}
                     marken={[{ text: a.artLabel, art: 'dunkel' }, a.bereich]}
+                    satz={a.beschreibung}
                     fuss={`${a.muster.length} Muster · ${a.methoden.length} ${a.methoden.length === 1 ? 'Methode' : 'Methoden'}`}
                     offen={a.id === gewaehlt?.id}
                     steuert="am-ansatz-details"
@@ -461,7 +501,6 @@ function AnsatzTeil({
                   />
                 ))}
               </KachelListe>
-              {gewaehlt && liste.includes(gewaehlt) && <AnsatzDetails a={gewaehlt} />}
             </section>
           );
         })}

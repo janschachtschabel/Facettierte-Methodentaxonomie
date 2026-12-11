@@ -1,6 +1,6 @@
 {
   "schema_version": "4.0.0",
-  "hinweis": "Didaktische Ansätze, typisiert. art: approach_family (bestimmt oder variiert ein Ablaufmuster), principle (Regel, die auf Ereignisse aller Muster wirkt), education_task (Bildungsaufgabe/Zielbezug), frame (umschließt ein Kernmuster). Ein Ansatz erzeugt nur dann ein eigenes Muster, wenn er eine eigene Folge von Pflichtereignissen verlangt.",
+  "hinweis": "Didaktische Ansätze, typisiert. art: approach_family (bestimmt oder variiert ein Ablaufmuster), principle (Regel, die auf Ereignisse aller Muster wirkt), education_task (Bildungsaufgabe/Zielbezug), frame (umschließt ein Kernmuster). Ein Ansatz erzeugt nur dann ein eigenes Muster, wenn er eine eigene Folge von Pflichtereignissen verlangt. beschreibung und kennzeichen: Entwurf (Claude, 2026-12-11), fachlich ungeprüft.",
   "arten": {
     "approach_family": "Ansatzfamilie",
     "principle": "Querschnittsprinzip",
@@ -20,6 +20,12 @@
       "methoden": [
         "freispiel-primar",
         "rollenspiel"
+      ],
+      "beschreibung": "Kinder lernen im Spiel: Sie wählen frei, erproben Rollen, Regeln und Materialien und bauen dabei Wissen und Fähigkeiten auf. Die Fachkraft gestaltet die Umgebung und begleitet das Spiel.",
+      "kennzeichen": [
+        "freiwillige Beteiligung der Kinder",
+        "vorbereitete Spielumgebung",
+        "Fachkraft beobachtet, begleitet und erweitert"
       ]
     },
     {
@@ -34,7 +40,13 @@
       "methoden": [
         "exkursion"
       ],
-      "parameter": "Initiative bei den Kindern"
+      "parameter": "Initiative bei den Kindern",
+      "beschreibung": "Ausgangspunkt sind Situationen aus dem Leben der Kinder. Gemeinsam wird daraus ein Vorhaben, das an die Erfahrungen der Kinder anknüpft und sie im Alltag handlungsfähig macht.",
+      "kennzeichen": [
+        "Thema aus der Lebenswelt der Kinder",
+        "Initiative und Mitbestimmung der Kinder",
+        "Vorhaben statt Lehrgang"
+      ]
     },
     {
       "id": "approach.selbstbildungsorientiert",
@@ -51,6 +63,12 @@
       "parameter": "Zyklus der Fachkraft",
       "methoden_fehlen": [
         "Bildungs- und Lerngeschichten"
+      ],
+      "beschreibung": "Kinder bilden sich vor allem selbst, indem sie ihre Welt erkunden. Die Fachkraft beobachtet, deutet das Beobachtete und antwortet mit Anregungen und Material.",
+      "kennzeichen": [
+        "Kreislauf Beobachten, Deuten, Antworten",
+        "Interessen des Kindes als Ausgangspunkt",
+        "Dokumentation der Lernwege"
       ]
     },
     {
@@ -68,6 +86,12 @@
       "parameter": "Wahrnehmen als Pflichtereignis",
       "methoden_fehlen": [
         "Sinnesstationen"
+      ],
+      "beschreibung": "Lernen beginnt mit genauem Wahrnehmen mit allen Sinnen. Aus der Wahrnehmung entstehen eigene Gestaltungen, die ausgestellt und besprochen werden.",
+      "kennzeichen": [
+        "Wahrnehmen als eigener Schritt",
+        "eigene Gestaltung statt Nachmachen",
+        "Austausch über die Werke"
       ]
     },
     {
@@ -81,7 +105,13 @@
         "stationenlernen",
         "bewegungspause"
       ],
-      "parameter": "Bewegungsanteil als Anpassung je Ereignis"
+      "parameter": "Bewegungsanteil als Anpassung je Ereignis",
+      "beschreibung": "Bewegung wird bewusst in das Lernen eingebaut: als Teil der Aufgabe, als Wechsel der Lernorte oder als kurze Pause. Gilt für jeden Schritt eines Ablaufs.",
+      "kennzeichen": [
+        "Bewegungsanteile in Erarbeitung und Übung",
+        "Wechsel von Sitzen und Bewegen",
+        "Lernen an Stationen oder im Raum"
+      ]
     },
     {
       "id": "approach.anschaulich",
@@ -95,7 +125,13 @@
       "methoden": [
         "demonstrationsexperiment"
       ],
-      "parameter": "Reihenfolge Phänomen → Begriff"
+      "parameter": "Reihenfolge Phänomen → Begriff",
+      "beschreibung": "Vom konkreten Phänomen zum Begriff: Lernende begegnen der Sache zuerst über Wahrnehmung, Handlung oder Bild, bevor sie sie in Worte und Symbole fassen.",
+      "kennzeichen": [
+        "Reihenfolge Phänomen, dann Begriff",
+        "Wechsel der Darstellungsformen",
+        "Gegenstand, Modell oder Bild vor dem Fachwort"
+      ]
     },
     {
       "id": "approach.handlungsorientiert-werkstueck",
@@ -109,6 +145,12 @@
       "methoden": [
         "makerspace-tueftelwerkstatt",
         "design-thinking"
+      ],
+      "beschreibung": "Lernende planen, bauen und prüfen ein eigenes Werkstück. Das Produkt steuert den Lernweg; Fehler beim Bauen werden zum Anlass für die nächste Verbesserung.",
+      "kennzeichen": [
+        "greifbares Produkt als Ziel",
+        "Planen, Herstellen, Prüfen, Verbessern",
+        "Werkzeug- und Materialerfahrung"
       ]
     },
     {
@@ -122,6 +164,12 @@
       ],
       "methoden": [
         "lernwerkstatt"
+      ],
+      "beschreibung": "Lernende erschließen Zusammenhänge selbst, statt sie fertig zu erhalten. Die Lehrkraft stellt eine Ausgangssituation bereit und gibt Rückmeldung und Hilfen.",
+      "kennzeichen": [
+        "Erkunden vor dem Erklären",
+        "Vermutungen äußern und prüfen",
+        "Rückmeldung und gestufte Hilfen"
       ]
     },
     {
@@ -135,6 +183,12 @@
       ],
       "methoden": [
         "experiment"
+      ],
+      "beschreibung": "Lernende gehen einer Frage nach wie Forschende: Sie vermuten, planen eine Untersuchung, erheben Daten, werten aus und berichten.",
+      "kennzeichen": [
+        "eigene oder gemeinsame Fragestellung",
+        "Untersuchung planen und durchführen",
+        "Ergebnis begründen und darstellen"
       ]
     },
     {
@@ -146,7 +200,13 @@
       "muster": [
         "sequence.project_based"
       ],
-      "methoden": []
+      "methoden": [],
+      "beschreibung": "Eine Gruppe bearbeitet ein Vorhaben über längere Zeit von der Idee bis zum Ergebnis. Planung, Arbeitsteilung und Präsentation gehören zum Lernen dazu.",
+      "kennzeichen": [
+        "gemeinsames Vorhaben mit Ergebnis",
+        "Lernende planen mit",
+        "Präsentation und Rückschau am Ende"
+      ]
     },
     {
       "id": "approach.problemorientiert",
@@ -158,7 +218,13 @@
         "sequence.problem_based_learning"
       ],
       "methoden": [],
-      "parameter": "Einzelsitzung als Variante"
+      "parameter": "Einzelsitzung als Variante",
+      "beschreibung": "Ein offenes, bedeutsames Problem steht am Anfang. Lernende klären, was sie wissen und was ihnen fehlt, erarbeiten das Fehlende und lösen damit das Problem.",
+      "kennzeichen": [
+        "Problem vor der Instruktion",
+        "Lernfragen aus dem Problem ableiten",
+        "Rückbezug auf das Ausgangsproblem"
+      ]
     },
     {
       "id": "approach.fallbasiert",
@@ -173,7 +239,13 @@
         "fallstudie",
         "case-based-learning"
       ],
-      "parameter": "problem.structure decision/diagnostic"
+      "parameter": "problem.structure decision/diagnostic",
+      "beschreibung": "Lernende arbeiten an einem realistischen Fall, der eine Entscheidung oder Diagnose verlangt. Sie analysieren den Fall, wägen Lösungen ab und begründen ihre Wahl.",
+      "kennzeichen": [
+        "realer oder realistischer Fall",
+        "Entscheidung oder Diagnose als Ziel",
+        "Abwägen und Begründen"
+      ]
     },
     {
       "id": "approach.exemplarisch",
@@ -185,7 +257,13 @@
       "methoden": [
         "lehrkunst"
       ],
-      "parameter": "Kriterium der Inhaltsauswahl am Lernziel"
+      "parameter": "Kriterium der Inhaltsauswahl am Lernziel",
+      "beschreibung": "Statt vieles oberflächlich zu behandeln, wird an wenigen gut gewählten Beispielen gründlich gelernt. Das Beispiel steht für ein allgemeines Prinzip, das sich übertragen lässt.",
+      "kennzeichen": [
+        "Auswahl weniger, tragender Beispiele",
+        "Tiefe vor Vollständigkeit",
+        "Übertragung auf weitere Fälle"
+      ]
     },
     {
       "id": "approach.genetisch",
@@ -200,7 +278,13 @@
         "lehrkunst",
         "sokratisches-gespraech"
       ],
-      "parameter": "genetisch-sokratische Reihenfolge"
+      "parameter": "genetisch-sokratische Reihenfolge",
+      "beschreibung": "Wissen wird so entwickelt, wie es entstanden ist: Ausgehend von einer ursprünglichen Frage vollziehen Lernende den Weg zur Erkenntnis im Gespräch nach.",
+      "kennzeichen": [
+        "Ausgangsfrage aus der Entstehung des Wissens",
+        "Erkenntnis im Gespräch entwickeln",
+        "Begriff am Ende, nicht am Anfang"
+      ]
     },
     {
       "id": "approach.induktiv",
@@ -210,7 +294,13 @@
       "einordnung": "prinzip",
       "muster": [],
       "methoden": [],
-      "parameter": "sequencing.order = problem-vor-instruktion"
+      "parameter": "sequencing.order = problem-vor-instruktion",
+      "beschreibung": "Vom Einzelfall zur Regel: Lernende untersuchen Beispiele oder lösen zuerst ein Problem und leiten daraus das Allgemeine ab. Die Erklärung folgt danach.",
+      "kennzeichen": [
+        "Beispiele oder Problem zuerst",
+        "Regel selbst ableiten",
+        "Instruktion nach dem Problemlösen"
+      ]
     },
     {
       "id": "approach.deduktiv",
@@ -224,7 +314,13 @@
       "methoden": [
         "direkte-instruktion"
       ],
-      "parameter": "sequencing.order = instruktion-vor-problem"
+      "parameter": "sequencing.order = instruktion-vor-problem",
+      "beschreibung": "Von der Regel zum Einzelfall: Die Lehrkraft erklärt zuerst das Prinzip, dann wenden Lernende es auf Beispiele und Aufgaben an.",
+      "kennzeichen": [
+        "Erklärung zuerst",
+        "Anwenden an Beispielen",
+        "angeleitetes, dann selbstständiges Üben"
+      ]
     },
     {
       "id": "approach.kooperativ",
@@ -238,6 +334,12 @@
       "methoden": [
         "placemat",
         "drei-schritt-interview"
+      ],
+      "beschreibung": "Lernende arbeiten in strukturierten Gruppen auf ein gemeinsames Ziel hin. Jede Person ist für den eigenen Beitrag und für das Lernen der Gruppe verantwortlich.",
+      "kennzeichen": [
+        "gegenseitige Abhängigkeit in der Gruppe",
+        "individuelle Verantwortung",
+        "festgelegte Rollen und Schritte"
       ]
     },
     {
@@ -250,7 +352,13 @@
         "sequence.cooperative_construction"
       ],
       "methoden": [],
-      "parameter": "gemeinsames Produkt"
+      "parameter": "gemeinsames Produkt",
+      "beschreibung": "Lernende erarbeiten gemeinsam ein Produkt, das keiner allein hätte erstellen können. Anders als beim kooperativen Lernen wird die Arbeit weniger aufgeteilt, sondern zusammen ausgehandelt.",
+      "kennzeichen": [
+        "ein gemeinsames Produkt",
+        "Aushandeln statt Aufteilen",
+        "geteilte Verantwortung für das Ergebnis"
+      ]
     },
     {
       "id": "approach.peer-gestuetzt",
@@ -265,7 +373,13 @@
         "schreibkonferenz",
         "peer-tutoring"
       ],
-      "parameter": "Peer-Überarbeitung"
+      "parameter": "Peer-Überarbeitung",
+      "beschreibung": "Lernende unterstützen sich gegenseitig: Sie geben Rückmeldung zu Entwürfen, erklären einander oder üben zu zweit. Die Lehrkraft gibt dafür Kriterien und Abläufe vor.",
+      "kennzeichen": [
+        "Rückmeldung unter Lernenden",
+        "Kriterien für das Feedback",
+        "Überarbeiten nach der Rückmeldung"
+      ]
     },
     {
       "id": "approach.lernen-durch-lehren",
@@ -280,7 +394,13 @@
         "lernen-durch-lehren",
         "gruppenpuzzle"
       ],
-      "parameter": "Expertenrolle; eigenes Muster prüfen"
+      "parameter": "Expertenrolle; eigenes Muster prüfen",
+      "beschreibung": "Lernende übernehmen die Rolle der Lehrenden: Sie erarbeiten einen Teil des Stoffs und vermitteln ihn anderen. Das Erklären vertieft das eigene Verständnis.",
+      "kennzeichen": [
+        "Expertenrolle für einen Teilbereich",
+        "Vorbereitung auf das Erklären",
+        "Vermitteln an Mitlernende"
+      ]
     },
     {
       "id": "approach.differenziert",
@@ -292,7 +412,13 @@
       "methoden": [
         "scaffolding-hilfen"
       ],
-      "parameter": "Anpassungen je Ereignis (differentiation.*)"
+      "parameter": "Anpassungen je Ereignis (differentiation.*)",
+      "beschreibung": "Unterricht passt Ziele, Wege, Hilfen oder Tempo an unterschiedliche Lernvoraussetzungen an, ohne die Lerngruppe zu trennen. Gilt für jeden Schritt eines Ablaufs.",
+      "kennzeichen": [
+        "gemeinsames Ziel, verschiedene Wege",
+        "gestufte Hilfen und Materialien",
+        "Anpassung je Schritt und Teilgruppe"
+      ]
     },
     {
       "id": "approach.individualisiert",
@@ -307,6 +433,12 @@
         "lernbuero",
         "wochenplanarbeit",
         "kompetenzraster-checkliste"
+      ],
+      "beschreibung": "Jede lernende Person arbeitet an eigenen Zielen in eigenem Tempo. Lernstand, Plan und Rückmeldung werden für die einzelne Person geführt.",
+      "kennzeichen": [
+        "Lernstand als Ausgangspunkt",
+        "eigener Plan und eigenes Tempo",
+        "regelmäßige Rückmeldung zum Fortschritt"
       ]
     },
     {
@@ -317,7 +449,13 @@
       "einordnung": "prinzip",
       "muster": [],
       "methoden": [],
-      "parameter": "gemeinsamer Gegenstand mit Zugangsebenen; Accessibility-Bedarfe"
+      "parameter": "gemeinsamer Gegenstand mit Zugangsebenen; Accessibility-Bedarfe",
+      "beschreibung": "Alle lernen am gemeinsamen Gegenstand, aber auf unterschiedlichen Zugangsebenen. Barrieren in Material, Raum und Ablauf werden von vornherein mitgedacht.",
+      "kennzeichen": [
+        "gemeinsamer Lerngegenstand",
+        "mehrere Zugangsebenen",
+        "Barrieren abbauen statt Lernende aussondern"
+      ]
     },
     {
       "id": "approach.sprachsensibel",
@@ -327,7 +465,13 @@
       "einordnung": "prinzip",
       "muster": [],
       "methoden": [],
-      "parameter": "Sprachgerüst vor jedem Produktionsereignis"
+      "parameter": "Sprachgerüst vor jedem Produktionsereignis",
+      "beschreibung": "Fachlernen und Sprachlernen werden verbunden. Bevor Lernende sprechen oder schreiben sollen, bekommen sie die nötigen Wörter, Satzmuster und Beispiele.",
+      "kennzeichen": [
+        "Sprachgerüst vor dem Sprechen oder Schreiben",
+        "Fachwortschatz sichtbar machen",
+        "Wechsel zwischen Alltags- und Fachsprache"
+      ]
     },
     {
       "id": "approach.mehrsprachig",
@@ -339,6 +483,12 @@
       "methoden": [],
       "methoden_fehlen": [
         "Sprachenporträt"
+      ],
+      "beschreibung": "Die Sprachen, die Lernende mitbringen, werden als Ressource genutzt: zum Verstehen, zum Vergleichen und zum Ausdrücken von Gedanken.",
+      "kennzeichen": [
+        "Herkunftssprachen sind erlaubt und erwünscht",
+        "Sprachvergleich als Lernanlass",
+        "mehrsprachige Materialien"
       ]
     },
     {
@@ -351,7 +501,13 @@
       "methoden": [
         "experteninterview"
       ],
-      "parameter": "Muster je Ziel (Begegnung, Projekt, Urteilsbildung)"
+      "parameter": "Muster je Ziel (Begegnung, Projekt, Urteilsbildung)",
+      "beschreibung": "Lernende setzen sich mit unterschiedlichen kulturellen Perspektiven auseinander, begegnen anderen Sichtweisen und reflektieren die eigene.",
+      "kennzeichen": [
+        "Begegnung und Perspektivwechsel",
+        "Reflexion eigener Selbstverständlichkeiten",
+        "Umgang mit Vielfalt und Konflikt"
+      ]
     },
     {
       "id": "approach.global-bne",
@@ -363,7 +519,13 @@
         "sequence.argumentation_judgment"
       ],
       "methoden": [],
-      "parameter": "Ereignis „Handeln planen“ (Erkennen – Bewerten – Handeln)"
+      "parameter": "Ereignis „Handeln planen“ (Erkennen – Bewerten – Handeln)",
+      "beschreibung": "Bildung für nachhaltige Entwicklung: Lernende erkennen globale Zusammenhänge, bewerten Folgen von Entscheidungen und planen eigenes Handeln.",
+      "kennzeichen": [
+        "Erkennen, Bewerten, Handeln",
+        "ökologische, soziale und wirtschaftliche Sicht",
+        "Bezug zum eigenen Umfeld"
+      ]
     },
     {
       "id": "approach.demokratisch",
@@ -379,7 +541,13 @@
         "planspiel",
         "parlamentssimulation"
       ],
-      "parameter": "Planspiel oder Urteilsbildung"
+      "parameter": "Planspiel oder Urteilsbildung",
+      "beschreibung": "Lernende erleben und üben demokratisches Handeln: Sie bilden sich ein Urteil, vertreten Positionen, verhandeln und entscheiden gemeinsam.",
+      "kennzeichen": [
+        "Urteilsbildung zu einer strittigen Frage",
+        "Mitbestimmung und Aushandeln",
+        "Simulation politischer Abläufe"
+      ]
     },
     {
       "id": "approach.sozial",
@@ -396,6 +564,12 @@
       "parameter": "Lernziel-Domäne sozial-emotional; auch Rollenspiel",
       "methoden_fehlen": [
         "Konflikttraining/Streitschlichtung"
+      ],
+      "beschreibung": "Soziale und emotionale Fähigkeiten sind selbst das Lernziel: Lernende üben, Gefühle wahrzunehmen, Konflikte zu lösen und mit anderen umzugehen.",
+      "kennzeichen": [
+        "sozial-emotionales Lernziel",
+        "Üben in Rollen und Situationen",
+        "Rückmeldung und Reflexion des Verhaltens"
       ]
     },
     {
@@ -410,6 +584,12 @@
       "methoden": [
         "lernportfolio",
         "lerntagebuch"
+      ],
+      "beschreibung": "Lernende denken regelmäßig über ihr eigenes Lernen nach: was sie gelernt haben, wie sie vorgegangen sind und was sie als Nächstes tun.",
+      "kennzeichen": [
+        "feste Zeiten für Rückschau",
+        "eigene Lernwege dokumentieren",
+        "nächste Schritte selbst planen"
       ]
     },
     {
@@ -420,7 +600,13 @@
       "einordnung": "rahmen",
       "muster": [],
       "methoden": [],
-      "parameter": "Kompositionsoperator parallel + mehrere Fachbereiche"
+      "parameter": "Kompositionsoperator parallel + mehrere Fachbereiche",
+      "beschreibung": "Ein Thema wird aus mehreren Fächern zugleich bearbeitet. Die Fachperspektiven laufen nebeneinander und werden am Ende zusammengeführt.",
+      "kennzeichen": [
+        "mehrere Fachbereiche an einem Thema",
+        "parallele Arbeitsstränge",
+        "Zusammenführung am Ende"
+      ]
     },
     {
       "id": "approach.interdisziplinaer",
@@ -430,7 +616,13 @@
       "einordnung": "rahmen",
       "muster": [],
       "methoden": [],
-      "parameter": "parallel arbeiten → integrieren"
+      "parameter": "parallel arbeiten → integrieren",
+      "beschreibung": "Mehrere Fächer arbeiten nicht nur nebeneinander, sondern verbinden ihre Methoden und Begriffe zu einer gemeinsamen Sicht auf eine Frage.",
+      "kennzeichen": [
+        "gemeinsame Leitfrage",
+        "Methoden mehrerer Fächer verbinden",
+        "integriertes Ergebnis"
+      ]
     },
     {
       "id": "approach.dual",
@@ -442,7 +634,13 @@
         "sequence.experiential_cycle"
       ],
       "methoden": [],
-      "parameter": "Lernortrahmen: Betrieb → Schule → Betrieb"
+      "parameter": "Lernortrahmen: Betrieb → Schule → Betrieb",
+      "beschreibung": "Lernen wechselt zwischen Betrieb und Schule. Was im Betrieb erlebt wird, wird in der Schule eingeordnet und wieder in den Betrieb mitgenommen.",
+      "kennzeichen": [
+        "zwei Lernorte im Wechsel",
+        "Erfahrung aus dem Betrieb als Ausgangspunkt",
+        "Rückführung in die Praxis"
+      ]
     },
     {
       "id": "approach.arbeitsprozessorientiert",
@@ -453,7 +651,13 @@
       "muster": [
         "sequence.vocational_complete_action"
       ],
-      "methoden": []
+      "methoden": [],
+      "beschreibung": "Lernaufgaben folgen realen Arbeitsprozessen des Berufs: informieren, planen, entscheiden, ausführen, kontrollieren, bewerten.",
+      "kennzeichen": [
+        "vollständige Handlung",
+        "berufliche Arbeitsaufträge",
+        "Selbstkontrolle und Bewertung"
+      ]
     },
     {
       "id": "approach.berufsorientiert",
@@ -463,7 +667,13 @@
       "einordnung": "bildungsaufgabe",
       "muster": [],
       "methoden": [],
-      "parameter": "Berufsorientierung, Granularität programme"
+      "parameter": "Berufsorientierung, Granularität programme",
+      "beschreibung": "Lernende erkunden Berufe und Arbeitswelt, erkennen eigene Interessen und Stärken und bereiten Entscheidungen für ihren beruflichen Weg vor.",
+      "kennzeichen": [
+        "Erkundung von Berufsfeldern",
+        "Abgleich mit eigenen Interessen",
+        "Begleitung über längere Zeit"
+      ]
     },
     {
       "id": "approach.arbeitsplatzbezogen",
@@ -478,7 +688,13 @@
         "cognitive-apprenticeship",
         "vier-stufen-methode"
       ],
-      "parameter": "Vier-Stufen-Methode"
+      "parameter": "Vier-Stufen-Methode",
+      "beschreibung": "Lernen findet am oder nahe am Arbeitsplatz statt. Eine erfahrene Person macht vor, Lernende machen nach und übernehmen schrittweise mehr Verantwortung.",
+      "kennzeichen": [
+        "Vormachen und Nachmachen",
+        "schrittweise Übergabe der Verantwortung",
+        "echte Arbeitsaufgaben"
+      ]
     },
     {
       "id": "approach.simulationsbasiert",
@@ -492,7 +708,13 @@
       "methoden": [
         "planspiel-simulation-computer"
       ],
-      "parameter": "Variante Simulation"
+      "parameter": "Variante Simulation",
+      "beschreibung": "Lernende handeln in einer nachgebildeten Situation, etwa einem Planspiel oder einer Software. Fehler haben keine echten Folgen und werden in der Auswertung genutzt.",
+      "kennzeichen": [
+        "realitätsnahe, geschützte Situation",
+        "Handeln mit Folgen im Modell",
+        "Auswertung nach dem Durchlauf"
+      ]
     },
     {
       "id": "approach.service-learning",
@@ -506,7 +728,13 @@
       "methoden": [
         "service-learning"
       ],
-      "parameter": "öffentliches Ergebnis"
+      "parameter": "öffentliches Ergebnis",
+      "beschreibung": "Lernende verbinden fachliches Lernen mit einem Engagement für die Gemeinschaft. Ihr Ergebnis wird für andere sichtbar und nützlich.",
+      "kennzeichen": [
+        "Einsatz für einen realen Bedarf",
+        "Verknüpfung mit fachlichem Lernen",
+        "Reflexion des Engagements"
+      ]
     },
     {
       "id": "approach.selbstgesteuert",
@@ -519,6 +747,12 @@
       ],
       "methoden": [
         "lernvertrag"
+      ],
+      "beschreibung": "Lernende bestimmen Ziele, Wege und Zeitpunkte ihres Lernens weitgehend selbst und überprüfen ihren Fortschritt. Begleitung gibt es auf Anfrage.",
+      "kennzeichen": [
+        "eigene Lernziele",
+        "eigene Wahl der Wege und Mittel",
+        "Selbstkontrolle des Fortschritts"
       ]
     },
     {
@@ -533,7 +767,13 @@
       "methoden": [
         "eduscrum"
       ],
-      "parameter": "iterativ (Sprints, Retrospektive)"
+      "parameter": "iterativ (Sprints, Retrospektive)",
+      "beschreibung": "Ein Team organisiert seine Arbeit selbst in kurzen Zyklen mit Planung, Umsetzung und Rückschau. Die Lehrperson setzt den Rahmen und berät.",
+      "kennzeichen": [
+        "kurze Arbeitszyklen",
+        "Team plant und verteilt Aufgaben",
+        "regelmäßige Rückschau"
+      ]
     },
     {
       "id": "approach.transformativ",
@@ -547,7 +787,13 @@
       "methoden": [
         "dilemmadiskussion"
       ],
-      "parameter": "mit Handlungsplan"
+      "parameter": "mit Handlungsplan",
+      "beschreibung": "Lernende hinterfragen eigene Annahmen und Sichtweisen, etwa an einem Dilemma, und entwickeln daraus neue Haltungen und einen Plan für ihr Handeln.",
+      "kennzeichen": [
+        "Irritation eigener Annahmen",
+        "kritische Reflexion im Austausch",
+        "Handlungsplan als Ergebnis"
+      ]
     },
     {
       "id": "approach.biografieorientiert",
@@ -559,7 +805,13 @@
         "sequence.self_regulated_learning"
       ],
       "methoden": [],
-      "parameter": "persönliche Daten: Datenschutzhinweis"
+      "parameter": "persönliche Daten: Datenschutzhinweis",
+      "beschreibung": "Die eigene Lebens- und Lerngeschichte wird zum Ausgangspunkt. Lernende verknüpfen neue Inhalte mit ihren Erfahrungen. Persönliche Angaben brauchen Schutz.",
+      "kennzeichen": [
+        "eigene Erfahrungen als Material",
+        "Verknüpfung mit neuen Inhalten",
+        "Schutz persönlicher Daten"
+      ]
     },
     {
       "id": "approach.erfahrungsorientiert",
@@ -573,6 +825,12 @@
       "methoden": [
         "supervision-gruppe",
         "kollegiale-fallberatung"
+      ],
+      "beschreibung": "Lernen geht von einer konkreten Erfahrung aus, die reflektiert, verallgemeinert und in neuen Situationen erprobt wird.",
+      "kennzeichen": [
+        "konkrete Erfahrung als Anfang",
+        "Reflexion und Verallgemeinerung",
+        "Erprobung in neuen Situationen"
       ]
     },
     {
@@ -585,7 +843,13 @@
         "sequence.project_based"
       ],
       "methoden": [],
-      "parameter": "task.context = authentisch"
+      "parameter": "task.context = authentisch",
+      "beschreibung": "Lernen findet in authentischen Zusammenhängen statt, in denen das Wissen später gebraucht wird. So bleibt es nicht träge, sondern anwendbar.",
+      "kennzeichen": [
+        "authentischer Anwendungszusammenhang",
+        "mehrere Kontexte und Perspektiven",
+        "Austausch in einer Gemeinschaft"
+      ]
     },
     {
       "id": "approach.digital",
@@ -595,7 +859,13 @@
       "einordnung": "rahmen",
       "muster": [],
       "methoden": [],
-      "parameter": "delivery.place = distanz"
+      "parameter": "delivery.place = distanz",
+      "beschreibung": "Lernen findet ganz oder überwiegend in digitalen Räumen statt. Der Ablauf bleibt derselbe, Kommunikation und Material laufen über digitale Werkzeuge.",
+      "kennzeichen": [
+        "Lernen auf Distanz",
+        "digitale Werkzeuge für Austausch und Material",
+        "zeitgleiche und zeitversetzte Phasen"
+      ]
     },
     {
       "id": "approach.hybrid-blended",
@@ -609,7 +879,13 @@
         "blended-learning",
         "station-rotation-blended"
       ],
-      "parameter": "Modalitätsrahmen: Vorphase → Präsenz → Nachphase"
+      "parameter": "Modalitätsrahmen: Vorphase → Präsenz → Nachphase",
+      "beschreibung": "Präsenz- und Onlinephasen werden verzahnt: Eine Vorphase online bereitet die Präsenz vor, eine Nachphase vertieft sie.",
+      "kennzeichen": [
+        "Vorphase, Präsenz, Nachphase",
+        "klare Aufgaben je Phase",
+        "Präsenzzeit für Austausch und Anwendung"
+      ]
     },
     {
       "id": "approach.mobil",
@@ -621,7 +897,13 @@
         "sequence.retrieval_facts"
       ],
       "methoden": [],
-      "parameter": "Lieferform und Gerät"
+      "parameter": "Lieferform und Gerät",
+      "beschreibung": "Lernen mit mobilen Geräten an verschiedenen Orten und in kurzen Einheiten, etwa zum Wiederholen oder Erkunden vor Ort.",
+      "kennzeichen": [
+        "kurze Lerneinheiten",
+        "Lernen unabhängig vom Ort",
+        "Gerät als Werkzeug vor Ort"
+      ]
     },
     {
       "id": "approach.gamebasiert-escape-room",
@@ -637,6 +919,12 @@
       "parameter": "Spielrahmen (Mission, Level, Belohnung, Reflexion) über einem Kernmuster",
       "methoden_fehlen": [
         "Escape-Room"
+      ],
+      "beschreibung": "Ein Spielrahmen mit Mission, Rätseln, Leveln oder Belohnungen umschließt die Lernaufgaben. Nach dem Spiel wird das Gelernte ausgewertet.",
+      "kennzeichen": [
+        "Spielgeschichte und Mission",
+        "Rätsel und Aufgaben als Spielzüge",
+        "Auswertung nach dem Spiel"
       ]
     },
     {
@@ -652,7 +940,13 @@
         "ki-tutor",
         "ki-lernbegleiter-adaptiv"
       ],
-      "parameter": "Werkzeugfacette + KMK-KI-Kompetenzen 2026"
+      "parameter": "Werkzeugfacette + KMK-KI-Kompetenzen 2026",
+      "beschreibung": "KI-Werkzeuge unterstützen das Lernen, etwa als Tutor, Feedbackgeber oder Schreibhilfe. Der kritische Umgang mit den Ergebnissen gehört selbst zum Lernen.",
+      "kennzeichen": [
+        "KI als Werkzeug, nicht als Ersatz",
+        "Ergebnisse prüfen und hinterfragen",
+        "Regeln für Nutzung und Kennzeichnung"
+      ]
     },
     {
       "id": "approach.adaptiv",
@@ -666,7 +960,13 @@
       "methoden": [
         "computerunterstuetztes-lernen"
       ],
-      "parameter": "Pfad vom System gesteuert"
+      "parameter": "Pfad vom System gesteuert",
+      "beschreibung": "Ein System passt Aufgaben, Hilfen und Reihenfolge laufend an den Lernstand an. Lernende üben, bis ein Ziel erreicht ist, und gehen dann weiter.",
+      "kennzeichen": [
+        "Lernpfad vom System gesteuert",
+        "laufende Diagnose des Lernstands",
+        "Weiter erst nach Erreichen des Ziels"
+      ]
     }
   ]
 }

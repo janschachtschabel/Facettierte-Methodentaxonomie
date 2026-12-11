@@ -52,6 +52,24 @@
   left: auto;
   right: -8px;
 }
+/* Längere Erklärung einer Seite (ArtKopf): breitere Karte mit Absätzen und Listen */
+.info-knopf--block .info-knopf__karte {
+  width: min(480px, 86vw);
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.info-knopf--block .info-knopf__karte p {
+  margin: 0 0 8px;
+}
+.info-knopf--block .info-knopf__karte p:last-child,
+.info-knopf--block .info-knopf__karte ul:last-child {
+  margin-bottom: 0;
+}
+.info-knopf--block .info-knopf__karte ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
 @media print {
   .info-knopf {
     display: none;

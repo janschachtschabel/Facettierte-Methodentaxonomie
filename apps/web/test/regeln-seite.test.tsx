@@ -109,6 +109,7 @@ describe('Seite Regeln', () => {
   it('der Text enthält keine Klammern; Einleitung verweist auf die Systematik', () => {
     const { container } = zeige();
     expect(container.textContent).not.toMatch(/[{}]/);
+    fireEvent.click(screen.getByRole('button', { name: 'Info: Über „Regeln“' }));
     expect(screen.getByRole('link', { name: 'Wie der Baukasten plant' }).getAttribute('href')).toBe('/systematik#ablaufplanung');
   });
 
@@ -116,5 +117,27 @@ describe('Seite Regeln', () => {
     zeige('/katalog/regeln', { ...BUNDLE, rules: undefined });
     expect(within(screen.getByRole('region', { name: /Planungsregeln/ })).getAllByRole('listitem').length).toBe(n);
     expect(screen.queryByRole('region', { name: /Ablaufprüfungen/ })).toBeNull();
+  });
+  it('Umschalter „Art der Regel“ zeigt nur Planungsregeln oder nur Ablaufprüfungen', () => {
+    zeige();
+    const gruppe = screen.getByRole('group', { name: 'Art der Regel' });
+    fireEvent.click(within(gruppe).getByRole('button', { name: /^Ablaufprüfungen/ }));
+    expect(screen.queryByRole('region', { name: /Planungsregeln/ })).toBeNull();
+    expect(kacheln(screen.getByRole('region', { name: /Ablaufprüfungen/ })).length).toBe(m);
+    fireEvent.click(within(gruppe).getByRole('button', { name: /^Planungsregeln/ }));
+    expect(screen.queryByRole('region', { name: /Ablaufprüfungen/ })).toBeNull();
+    expect(kacheln(screen.getByRole('region', { name: /Planungsregeln/ })).length).toBe(n);
+  });
+
+  it('Grundlage im Filterfeld filtert und erscheint als entfernbarer Chip', () => {
+    zeige();
+    fireEvent.click(screen.getByRole('button', { name: 'Filter' }));
+    const g = BUNDLE.regeln[0].grundlage;
+    fireEvent.change(screen.getByLabelText('Grundlage'), { target: { value: g } });
+    const erwartet = BUNDLE.regeln.filter((r: { grundlage: string }) => r.grundlage === g).length;
+    expect(kacheln(screen.getByRole('region', { name: /Planungsregeln/ })).length).toBe(erwartet);
+    const chip = within(screen.getByRole('list', { name: 'Aktive Filter' })).getByRole('button', { name: /^Grundlage: .* entfernen$/ });
+    fireEvent.click(chip);
+    expect(kacheln(screen.getByRole('region', { name: /Planungsregeln/ })).length).toBe(n);
   });
 });

@@ -30,7 +30,16 @@ export interface MusterRegister {
     varianten?: string[];
   }>;
   arten: Record<string, string>;
-  ansaetze: Array<{ id: string; name: string; bereich: string; art: string; muster?: string[]; methoden?: string[] }>;
+  ansaetze: Array<{
+    id: string;
+    name: string;
+    bereich: string;
+    art: string;
+    muster?: string[];
+    methoden?: string[];
+    beschreibung?: string;
+    kennzeichen?: string[];
+  }>;
 }
 
 export interface MusterKontext {
@@ -95,6 +104,10 @@ export interface AnsatzAnsicht {
   bereich: string;
   art: string;
   artLabel: string;
+  /** Kurzbeschreibung in ein bis zwei Sätzen (Entwurf, fachlich ungeprüft); fehlt sie, gibt es keine. */
+  beschreibung?: string;
+  /** Drei Kennzeichen, an denen man den Ansatz im Unterricht erkennt (Entwurf, fachlich ungeprüft). */
+  kennzeichen: string[];
   muster: Array<{ id: string; label: string; imBaukasten: boolean }>;
   methoden: MethodeVerweis[];
 }
@@ -165,6 +178,8 @@ export function musterAnsicht(reg: MusterRegister, k: MusterKontext): MusterAnsi
     bereich: a.bereich,
     art: a.art,
     artLabel: artLabel(a.art),
+    ...(a.beschreibung ? { beschreibung: a.beschreibung } : {}),
+    kennzeichen: a.kennzeichen ?? [],
     muster: (a.muster ?? []).flatMap((id) => {
       const m = musterVon.get(id);
       return m ? [{ id, label: m.label, imBaukasten: m.imBaukasten }] : [];

@@ -31,3 +31,13 @@ export function SuchkernBestand({ data }: { data: suchkern.SuchkernBundle }) {
     </section>
   );
 }
+
+/** Derselbe Stand als ein Satz für die Info-Karte im Kopf des Katalogs. */
+export function SuchkernBestandSatz({ data }: { data: suchkern.SuchkernBundle }) {
+  const z = bestandZahlen(data.methoden);
+  return (
+    <p data-suchkern-bereich>
+      Stand des Katalogs: {zahl(z.methoden)} Methoden, {zahl(z.aussagen)} Aussagen. {UNGEPRUEFT_INFO}
+    </p>
+  );
+}

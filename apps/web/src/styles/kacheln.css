@@ -164,6 +164,14 @@ button.kachel[aria-expanded='true'] {
 .art-kopf h1 {
   margin: 4px 0 6px;
 }
+.art-titelzeile {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.art-titelzeile .info-knopf {
+  margin-top: 2px;
+}
 .art-krume {
   font: 500 13px var(--display);
   color: var(--ink-2);

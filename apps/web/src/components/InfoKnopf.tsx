@@ -6,10 +6,22 @@ import '../styles/info-knopf.css';
  * auf; Escape, ein Klick außerhalb oder ein zweiter Klick schließen sie. Einheitlich in der ganzen App für Hilfetexte,
  * die nicht dauerhaft sichtbar sein müssen. `thema` nennt, worüber informiert wird (für Screenreader: „Info: <thema>“).
  */
-export function InfoKnopf({ thema, children, rechts = false }: { thema: string; children: ReactNode; rechts?: boolean }) {
+export function InfoKnopf({
+  thema,
+  children,
+  rechts = false,
+  block = false
+}: {
+  thema: string;
+  children: ReactNode;
+  rechts?: boolean;
+  /** Für längere Erklärungen mit Absätzen oder Listen: Hülle und Karte als div, Karte breiter. */
+  block?: boolean;
+}) {
+  const Huelle = block ? 'div' : 'span';
   const [offen, setOffen] = useState(false);
   const id = useId();
-  const huelle = useRef<HTMLSpanElement>(null);
+  const huelle = useRef<HTMLDivElement & HTMLSpanElement>(null);
   const knopf = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -32,7 +44,7 @@ export function InfoKnopf({ thema, children, rechts = false }: { thema: string; 
   }, [offen]);
 
   return (
-    <span className="info-knopf" ref={huelle}>
+    <Huelle className={`info-knopf${block ? ' info-knopf--block' : ''}`} ref={huelle}>
       <button
         ref={knopf}
         type="button"
@@ -50,10 +62,10 @@ export function InfoKnopf({ thema, children, rechts = false }: { thema: string; 
         <span aria-hidden="true">i</span>
       </button>
       {offen && (
-        <span id={id} role="note" className={`info-knopf__karte${rechts ? ' info-knopf__karte--rechts' : ''}`}>
+        <Huelle id={id} role="note" className={`info-knopf__karte${rechts ? ' info-knopf__karte--rechts' : ''}`}>
           {children}
-        </span>
+        </Huelle>
       )}
-    </span>
+    </Huelle>
   );
 }

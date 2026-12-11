@@ -249,9 +249,10 @@ describe('Katalog nach Facetten', () => {
     for (const l of ['Raum', 'ohne Lesen', 'ohne Schreiben', 'Lernhandlung', 'Stand der Lernhandlung']) expect(within(panel).getByLabelText(l)).toBeTruthy();
   }, 60_000);
 
-  it('Übersicht „Stand des Katalogs“: Methoden und Aussagen aus den Daten, Marke „ungeprüft“ mit Info-Knopf', () => {
+  it('Stand des Katalogs steht in der Info am Titel: Methoden und Aussagen aus den Daten, Hinweis „nicht geprüft“', () => {
     zeigeKatalog('/?lernhandlung=act.create');
-    const box = screen.getByRole('region', { name: 'Stand des Katalogs' });
+    fireEvent.click(screen.getByRole('button', { name: 'Info: Über „Methoden“' }));
+    const box = screen.getByRole('note');
     const zahl = (n: number) => n.toLocaleString('de-DE');
     const aussagen = SUCHKERN.methoden.reduce((s, m) => s + m.merkmale.length, 0);
     const t = box.textContent!;
@@ -262,10 +263,7 @@ describe('Katalog nach Facetten', () => {
     expect(t).not.toContain('suchfähig (Pilot)');
     expect(t).not.toContain('Lernhandlung als Vorschlag');
     expect(t).not.toContain('ohne Lernhandlung');
-    expect(t).toContain(SUCHKERN.uiTexte.datengrundlage['ungeprüft']);
-    const info = within(box).getByRole('button', { name: `Info: ${SUCHKERN.uiTexte.datengrundlage['ungeprüft']}` });
-    fireEvent.click(info);
-    expect(within(box).getByRole('note').textContent).toMatch(/nicht geprüft/);
+    expect(t).toMatch(/nicht geprüft/);
   }, 60_000);
 });
 
