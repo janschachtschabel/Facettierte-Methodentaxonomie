@@ -776,7 +776,30 @@
         "stand": "vorschlag",
         "quelle": "fmt3:ki_kuration_3.2.2"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "ausgangspunkt",
+        "name": "Ausgangspunkt finden",
+        "lernfunktion": [
+          "orientierung"
+        ],
+        "reichweite": "r1",
+        "pflicht": false
+      },
+      {
+        "kennung": "praesentation",
+        "name": "Weg und Ergebnis ausstellen",
+        "lernfunktion": [
+          "anwendung",
+          "metakognition"
+        ],
+        "reichweite": "r2",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "regel:geruest-plaetze-2026-12-11 (aus Kernkomponenten und Schritten, ungeprüft)"
   },
   "evidenz": [
     {

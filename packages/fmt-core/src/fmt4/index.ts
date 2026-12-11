@@ -10,3 +10,4 @@ export * from './konsistenz.js';
 export * from './vermerk.js';
 export * from './schritte.js';
 export * from './qualitaet.js';
+export * from './ablaufstruktur.js';

@@ -746,6 +746,15 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN202"
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "theater",
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "regel:spezialisierung-anlass-2026-12-11"
     }
   ],
   "komposition": {

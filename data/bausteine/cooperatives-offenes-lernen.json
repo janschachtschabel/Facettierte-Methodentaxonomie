@@ -127,6 +127,29 @@
       "name": "Verbindliche Lehrer-Coaching- und Feedback-Kontakte"
     }
   ],
+  "slot": [
+    {
+      "kennung": "coaching",
+      "name": "Coaching-Kontakt",
+      "lernfunktion": [
+        "diagnose",
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "abschluss",
+      "name": "Bewertung und Lernreflexion",
+      "lernfunktion": [
+        "diagnose",
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Schriftliche Arbeitsaufträge (Assignments) mit Pflicht- und Wahlteilen",
     "Lernmaterial zum Thema"

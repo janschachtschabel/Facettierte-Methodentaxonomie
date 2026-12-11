@@ -793,7 +793,30 @@
         "stand": "vorschlag",
         "quelle": "fmt3:ki_kuration_3.2.2"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "standup",
+        "name": "Stand-up",
+        "lernfunktion": [
+          "metakognition"
+        ],
+        "reichweite": "r1",
+        "pflicht": true
+      },
+      {
+        "kennung": "retro",
+        "name": "Review und Retrospektive",
+        "lernfunktion": [
+          "metakognition",
+          "diagnose"
+        ],
+        "reichweite": "r1",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "regel:geruest-plaetze-2026-12-11 (aus Kernkomponenten und Schritten, ungeprüft)"
   },
   "evidenz": [
     {

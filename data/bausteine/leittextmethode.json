@@ -133,6 +133,28 @@
       "name": "Verbindliches Entscheidungs- und Auswertungsgespräch"
     }
   ],
+  "slot": [
+    {
+      "kennung": "informieren",
+      "name": "Informieren mit Leitfragen",
+      "lernfunktion": [
+        "erwerb"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "fachgespraech",
+      "name": "Entscheidungs- und Auswertungsgespräch",
+      "lernfunktion": [
+        "diagnose",
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Leittextbogen",
     "Fachquellen/Werkzeug",

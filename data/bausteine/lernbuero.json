@@ -138,6 +138,27 @@
       "name": "Regelmäßige Lernberatung und Gelingensnachweise"
     }
   ],
+  "slot": [
+    {
+      "kennung": "standort",
+      "name": "Standort im Kompetenzraster",
+      "lernfunktion": [
+        "diagnose"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "nachweis",
+      "name": "Kompetenznachweis",
+      "lernfunktion": [
+        "diagnose"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Kompetenzraster",
     "Lernbausteine",

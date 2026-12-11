@@ -740,7 +740,29 @@
         "stand": "vorschlag",
         "quelle": "fmt3:ki_kuration_3.2.2"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "einweisung",
+        "name": "Werkzeugeinweisung",
+        "lernfunktion": [
+          "erwerb"
+        ],
+        "reichweite": "r1",
+        "pflicht": true
+      },
+      {
+        "kennung": "galerie",
+        "name": "Vorstellen und Rückmeldung",
+        "lernfunktion": [
+          "metakognition"
+        ],
+        "reichweite": "r1",
+        "pflicht": false,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "regel:geruest-plaetze-2026-12-11 (aus Kernkomponenten und Schritten, ungeprüft)"
   },
   "evidenz": [
     {

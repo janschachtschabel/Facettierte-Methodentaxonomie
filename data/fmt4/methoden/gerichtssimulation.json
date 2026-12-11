@@ -734,6 +734,15 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN082"
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "kontroverse",
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "regel:spezialisierung-anlass-2026-12-11"
     }
   ],
   "komposition": {

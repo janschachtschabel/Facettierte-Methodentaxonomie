@@ -645,7 +645,20 @@
         "quelle": "ki_kuration_schritte_3.2.5",
         "stand": "vorschlag"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "sicherung",
+        "name": "Gemeinsame Schlussauswertung",
+        "lernfunktion": [
+          "konsolidierung"
+        ],
+        "reichweite": "r1",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "regel:geruest-plaetze-2026-12-11 (aus Kernkomponenten und Schritten, ungeprüft)"
   },
   "evidenz": [
     {

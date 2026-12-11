@@ -31,6 +31,22 @@ Grundlage: Bericht und Nachtrag der Literaturprüfung (Projektablage `systematik
 
 Konsistenzhinweise (Pflegebedarf, nicht Fehler): K2 64 · K3 26 · K5 65 · K6 3 · K7 34 · K8 7 · K9 61 · K10 64 · K11 15.
 
-## Offen (Ausbau, nicht in diesem Schritt)
+## Offene Punkte, zweiter Schritt (11.12.2026 nachmittags)
 
-Zuteilung bei Differenzierung (P15), Schleifen über Ablaufoperatoren (P19), braucht/erzeugt je Schritt (P17), Plätze für 26 Gerüste (K3), Begründung für 65 spezialisierte Methoden ohne Anlass oder Fach (K5), Prüfung der regelbasierten Nachweisschritte und Qualitätszuordnung durch Fachpersonen.
+| Punkt | Umsetzung | Wirkung auf die Planung (300er) |
+|---|---|---|
+| K3 Gerüste ohne Plätze | 25 Gerüste bekommen `komposition.plaetze` aus Kernkomponenten und Schritten (`plaetze_herkunft` „regel:geruest-plaetze-2026-12-11, ungeprüft“). Gradual Release bekommt bewusst eine leere Liste: Ich-, Wir-, Ihr- und Du-Phase sind Teil der Methode, Plätze verdoppelten sie im Plan (mit Plätzen 6 Pläne verändert, u. a. Demonstration in einer Kant-Stunde). K3 meldet nur noch fehlende Angabe, nicht leere Liste. | 1 von 300 Plänen anders (Fall 135, Selbstorganisiertes Lernen mit gefüllten Plätzen Überblick und Auswertung) |
+| K5 spezialisiert ohne Anlass | 10 Methoden bekommen einen Anlass (`selection.occasion`, Regel, weich, ungeprüft): Debatte, Kontroverse, Theater, Fachanker Naturwissenschaft/Technik, Rechnerraum. K5 65 → 55; die übrigen 55 brauchen eine fachliche Entscheidung. | 0 Pläne |
+| P15 Zuteilung, P19 Ablaufform | `fmt4/ablaufstruktur.ts`: wer bei unterschiedlichen Angeboten wählt (aus Modus und Entscheidungsrecht: Lehrkraft 63, Lernende 81, gemeinsam 31), Ablaufoperatoren aus Texten (Wiederholungsschleife 14, freie Reihenfolge 19, parallel 7, Auswahl 4, sonst Sequenz), Gruppenbildung nur bei klarem Wort. Methodenseite zeigt eine Zeile „Ablaufform“, gekennzeichnet als abgeleitet und ungeprüft. | keine (nur Anzeige) |
+
+Bewusst nicht umgesetzt:
+
+- **braucht/erzeugt je Schritt (P17)** kommt mit den Materialplätzen je Schritt (Materialkonzept M4), weil beide dieselbe Schrittstruktur nutzen; eine zweite, eigene Struktur jetzt würde später zusammengeführt werden müssen.
+- **Ereignisbindung der Muster** bleibt leer (siehe oben).
+- **Fachliche Prüfung** der regelbasierten Angaben (Nachweisschritte, Plätze, Anlässe, Qualitätszuordnung) braucht Fachpersonen; alle Angaben sind als Regel und ungeprüft markiert.
+
+Konsistenzhinweise danach: K2 64 · K3 0 · K5 55 · K6 3 · K7 34 · K8 7 · K9 61 · K10 64 · K11 15.
+
+## Offen (Ausbau)
+
+braucht/erzeugt je Schritt mit M4, Begründung für 55 spezialisierte Methoden ohne Anlass oder Fach (K5), Prüfung der regelbasierten Angaben durch Fachpersonen.

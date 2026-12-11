@@ -54,6 +54,14 @@ function zeige(k: string) {
 }
 
 describe('Methodenseite: Schritte, Alignment, Qualität', () => {
+  it('zeigt die Ablaufform mit Zuteilung, als abgeleitet gekennzeichnet', async () => {
+    zeige('stationenlernen');
+    await screen.findByText('Was die Schritte anregen können');
+    const zeile = await screen.findByTestId('ablaufform');
+    expect(zeile.textContent).toContain('Teile in freier Reihenfolge');
+    expect(zeile.textContent).toContain('ungeprüft');
+  });
+
   it('zeigt je Schritt, was er anregen kann, als Potenzial gekennzeichnet', async () => {
     zeige('gruppenpuzzle');
     const block = (await screen.findByText('Was die Schritte anregen können')).closest('details')!;

@@ -129,6 +129,27 @@
       "name": "Werkzeugeinweisung vor freier Nutzung"
     }
   ],
+  "slot": [
+    {
+      "kennung": "einweisung",
+      "name": "Werkzeugeinweisung",
+      "lernfunktion": [
+        "erwerb"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "galerie",
+      "name": "Vorstellen und Rückmeldung",
+      "lernfunktion": [
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": false,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Werkstattmaterial (Karton, Elektronik, Mikrocontroller, Werkzeug)"
   ],

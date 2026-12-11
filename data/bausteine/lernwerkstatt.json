@@ -123,6 +123,19 @@
       "name": "Begleitende Dokumentation und Reflexion"
     }
   ],
+  "slot": [
+    {
+      "kennung": "reflexion",
+      "name": "Werkstatt-Reflexion",
+      "lernfunktion": [
+        "metakognition",
+        "verstehen"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Vorbereitete Materialstationen",
     "Forschungsheft"

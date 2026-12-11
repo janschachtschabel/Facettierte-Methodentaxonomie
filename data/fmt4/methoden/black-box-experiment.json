@@ -620,6 +620,15 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN032"
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "fachanker-nawi-technik",
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "regel:spezialisierung-anlass-2026-12-11"
     }
   ],
   "komposition": {

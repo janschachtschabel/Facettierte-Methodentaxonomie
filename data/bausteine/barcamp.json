@@ -132,6 +132,28 @@
       "name": "Offene Ergebnisdokumentation"
     }
   ],
+  "slot": [
+    {
+      "kennung": "einstieg",
+      "name": "Vorstellungsrunde",
+      "lernfunktion": [
+        "orientierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": false
+    },
+    {
+      "kennung": "abschluss",
+      "name": "Gemeinsame Abschlussrunde",
+      "lernfunktion": [
+        "metakognition",
+        "konsolidierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Sessionplan als großes Raster an Wand oder Pinnwand",
     "Moderationskarten und Stifte"

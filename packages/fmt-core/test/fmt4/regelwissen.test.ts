@@ -82,7 +82,7 @@ describe('FMT 4.1 Regelwissen', () => {
     expect(mit('einsatzposition', 'abschluss')).toEqual(['cool-down-auswertung', 'exit-ticket', 'fuenf-finger-feedback', 'one-minute-paper', 'votum-ei']);
     expect(mit('exposition', 'positionierung')).toEqual(['ampelspiel', 'positionslinie', 'vier-ecken-methode']);
     expect(mit('familie', 'kriterienraster')).toEqual(['kompetenzraster-diagnose', 'kriteriales-rubric', 'selbstevaluation-bogen']);
-    expect(mit('anlass', 'theater')).toEqual(['forumtheater', 'standbild', 'stegreiftheater']);
+    expect(mit('anlass', 'theater')).toEqual(['forumtheater', 'jeux-dramatiques', 'standbild', 'stegreiftheater', 'switch-rollentausch', 'szenische-interpretation']);
     expect(mit('geraetearbeit', 'online-werkzeug')).toEqual(['live-abstimmung']);
     expect(D.bausteine.find((b) => b.kennung === 'poster-session')?.mindestKlasse).toBe(11);
   });

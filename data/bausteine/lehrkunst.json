@@ -118,6 +118,29 @@
       "name": "Genetischer Erkenntnisgang statt fertiger Formel"
     }
   ],
+  "slot": [
+    {
+      "kennung": "urphaenomen",
+      "name": "Begegnung mit dem Urphänomen",
+      "lernfunktion": [
+        "orientierung",
+        "problemloesen"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "transfer",
+      "name": "Transfer und Einordnung",
+      "lernfunktion": [
+        "anwendung",
+        "verstehen"
+      ],
+      "reichweite": "r2",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Schlüsselphänomen oder Originaltext des Lehrstücks"
   ],

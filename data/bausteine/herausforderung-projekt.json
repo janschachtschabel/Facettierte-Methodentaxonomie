@@ -128,6 +128,28 @@
       "name": "Auswertungs- und Transferphase nach Rückkehr"
     }
   ],
+  "slot": [
+    {
+      "kennung": "planung",
+      "name": "Eigenplanung mit Sicherheitskonzept",
+      "lernfunktion": [
+        "orientierung",
+        "problemloesen"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "auswertung",
+      "name": "Rückschau und Transfer",
+      "lernfunktion": [
+        "metakognition"
+      ],
+      "reichweite": "r2",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Planungsbogen mit Budget und Sicherheitsregeln"
   ],

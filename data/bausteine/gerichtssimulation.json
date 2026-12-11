@@ -108,6 +108,9 @@
       "grundlage": "S"
     }
   },
+  "anlass": [
+    "kontroverse"
+  ],
   "dauerMin": 90,
   "dauerMax": 180,
   "gruppeMin": 10,

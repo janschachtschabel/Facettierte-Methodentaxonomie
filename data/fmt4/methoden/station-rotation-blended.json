@@ -627,7 +627,20 @@
         "quelle": "ki_kuration_schritte_3.2.5",
         "stand": "vorschlag"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "station",
+        "name": "Station",
+        "lernfunktion": [
+          "konsolidierung",
+          "anwendung"
+        ],
+        "reichweite": "r2",
+        "pflicht": true
+      }
+    ],
+    "plaetze_herkunft": "regel:geruest-plaetze-2026-12-11 (aus Kernkomponenten und Schritten, ungeprüft)"
   },
   "evidenz": [
     {

@@ -133,6 +133,28 @@
       "name": "Verbindliche Ergebnisprotokolle je Session"
     }
   ],
+  "slot": [
+    {
+      "kennung": "einstieg",
+      "name": "Leitfrage im Kreis",
+      "lernfunktion": [
+        "orientierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "abschluss",
+      "name": "Abschlussplenum",
+      "lernfunktion": [
+        "konsolidierung",
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Themenwand",
     "Zeit-Raum-Raster",
