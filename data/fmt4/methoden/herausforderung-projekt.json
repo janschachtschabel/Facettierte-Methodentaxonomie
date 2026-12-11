@@ -690,7 +690,30 @@
         "quelle": "ki_kuration_schritte_3.2.5",
         "stand": "vorschlag"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "planung",
+        "name": "Eigenplanung mit Sicherheitskonzept",
+        "lernfunktion": [
+          "orientierung",
+          "problemloesen"
+        ],
+        "reichweite": "r2",
+        "pflicht": true
+      },
+      {
+        "kennung": "auswertung",
+        "name": "Rückschau und Transfer",
+        "lernfunktion": [
+          "metakognition"
+        ],
+        "reichweite": "r2",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "regel:geruest-plaetze-2026-12-11 (aus Kernkomponenten und Schritten, ungeprüft)"
   },
   "evidenz": [
     {

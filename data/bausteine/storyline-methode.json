@@ -127,6 +127,19 @@
       "name": "Sichtbare Entwicklung von Schauplatz und Figuren"
     }
   ],
+  "slot": [
+    {
+      "kennung": "abschluss",
+      "name": "Abschlussereignis und fachlicher Ertrag",
+      "lernfunktion": [
+        "konsolidierung",
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Wandfries",
     "Figurenmaterial",

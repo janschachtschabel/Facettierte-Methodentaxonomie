@@ -124,6 +124,27 @@
       "name": "Parallele Korrektiv-Schleifen und Enrichment-Aufgaben nach Diagnose"
     }
   ],
+  "slot": [
+    {
+      "kennung": "check",
+      "name": "Formativer Check",
+      "lernfunktion": [
+        "diagnose"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "korrektiv",
+      "name": "Korrektiv- und Vertiefungsschleife",
+      "lernfunktion": [
+        "konsolidierung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Lernzielraster",
     "Formative Diagnose-Checks A/B",

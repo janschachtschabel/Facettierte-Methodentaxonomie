@@ -758,7 +758,30 @@
         "quelle": "ki_kuration_schritte_3.2.5",
         "stand": "vorschlag"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "modellieren",
+        "name": "Modellieren mit lautem Denken",
+        "lernfunktion": [
+          "erwerb",
+          "verstehen"
+        ],
+        "reichweite": "r2",
+        "pflicht": true
+      },
+      {
+        "kennung": "artikulation",
+        "name": "Artikulation und Reflexion",
+        "lernfunktion": [
+          "metakognition"
+        ],
+        "reichweite": "r1",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "regel:geruest-plaetze-2026-12-11 (aus Kernkomponenten und Schritten, ungeprüft)"
   },
   "evidenz": [
     {

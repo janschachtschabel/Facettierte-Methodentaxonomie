@@ -124,6 +124,18 @@
       "name": "Adaptives Online-/OER-Training mit direkter Rückmeldung"
     }
   ],
+  "slot": [
+    {
+      "kennung": "station",
+      "name": "Station",
+      "lernfunktion": [
+        "konsolidierung",
+        "anwendung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    }
+  ],
   "material": [
     "Klassensatz Teil-Endgeräte (1/3 reicht!)",
     "OER-/Übungslinks",

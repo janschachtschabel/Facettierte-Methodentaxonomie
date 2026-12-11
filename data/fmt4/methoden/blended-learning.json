@@ -672,7 +672,31 @@
         "quelle": "ki_kuration_schritte_3.2.5",
         "stand": "vorschlag"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "online",
+        "name": "Online-Phase mit Rückkopplung",
+        "lernfunktion": [
+          "erwerb",
+          "diagnose"
+        ],
+        "reichweite": "r2",
+        "pflicht": true
+      },
+      {
+        "kennung": "sicherung",
+        "name": "Sicherung und Evaluation",
+        "lernfunktion": [
+          "konsolidierung",
+          "diagnose"
+        ],
+        "reichweite": "r1",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "regel:geruest-plaetze-2026-12-11 (aus Kernkomponenten und Schritten, ungeprüft)"
   },
   "evidenz": [
     {

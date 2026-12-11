@@ -122,6 +122,29 @@
       "name": "Verbindliche Online-Vorbereitungsaufgabe mit Rückkopplung"
     }
   ],
+  "slot": [
+    {
+      "kennung": "online",
+      "name": "Online-Phase mit Rückkopplung",
+      "lernfunktion": [
+        "erwerb",
+        "diagnose"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "sicherung",
+      "name": "Sicherung und Evaluation",
+      "lernfunktion": [
+        "konsolidierung",
+        "diagnose"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Online-Lernumgebung mit Selbsttests und Forum",
     "Lernmaterial zum Thema für die Online-Phase"

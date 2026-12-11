@@ -33,6 +33,9 @@ export function SchrittAuszeichnung({ kennung, labelFunktion }: { kennung: strin
   if (!marken.length) return null;
   const haupt = fmt4.hauptfunktion(profil);
   const al = fmt4.alignment(profil);
+  const ablauf = fmt4.ablaufoperatoren(profil).filter((o) => o !== 'flow.sequence');
+  const wer = fmt4.zuteilung(profil);
+  const gruppen = fmt4.gruppenbildung(profil);
   const nachweis = profil.aussagen.filter((a) => a.facette === 'evidence.method' && a.stand === 'aktiv').map((a) => NACHWEIS_TEXT[String(a.wert)] ?? String(a.wert));
   return (
     <details className="card methode-schritt-auszeichnung" style={{ padding: '10px 14px' }}>
@@ -51,6 +54,14 @@ export function SchrittAuszeichnung({ kennung, labelFunktion }: { kennung: strin
           </li>
         ))}
       </ol>
+      {(ablauf.length > 0 || wer || gruppen) && (
+        <p style={{ fontSize: 14 }} data-testid="ablaufform">
+          <strong>Ablaufform:</strong>{' '}
+          {ablauf.length > 0 ? ablauf.map((o) => fmt4.OPERATOR_TEXT[o]).join(', ') : fmt4.OPERATOR_TEXT['flow.sequence']}
+          {wer && <>; bei unterschiedlichen Angeboten: {fmt4.ZUTEILUNG_TEXT[wer]}</>}
+          {gruppen && <>; Gruppen {fmt4.GRUPPEN_TEXT[gruppen]}</>}. <span className="muted">Aus Texten und Entscheidungsrecht abgeleitet, ungeprüft.</span>
+        </p>
+      )}
       {al.ablaufStufe && (
         <p style={{ fontSize: 14, marginBottom: 0 }}>
           <strong>Ziel, Tun und Nachweis:</strong> Die Schritte reichen bis „{BLOOM_TEXT[al.ablaufStufe]}“

@@ -133,6 +133,18 @@
       "name": "Gemeinsame Schlussauswertung"
     }
   ],
+  "slot": [
+    {
+      "kennung": "sicherung",
+      "name": "Gemeinsame Schlussauswertung",
+      "lernfunktion": [
+        "konsolidierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Gestufte Aufgabenkarten",
     "Lösungsordner"

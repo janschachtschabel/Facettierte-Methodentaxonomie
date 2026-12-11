@@ -131,6 +131,28 @@
       "name": "Eingebettete Selbsttests statt reiner Videostreams"
     }
   ],
+  "slot": [
+    {
+      "kennung": "input",
+      "name": "Input mit Abrufaufgabe",
+      "lernfunktion": [
+        "erwerb",
+        "konsolidierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "abschluss",
+      "name": "Abschlussdiagnose",
+      "lernfunktion": [
+        "diagnose"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Online-Kursplattform",
     "Erklärvideos und Tests zum Thema"

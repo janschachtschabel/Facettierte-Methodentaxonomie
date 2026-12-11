@@ -96,6 +96,9 @@
       "grundlage": "S"
     }
   },
+  "anlass": [
+    "fachanker-nawi-technik"
+  ],
   "dauerMin": 25,
   "dauerMax": 60,
   "gruppeMin": 2,

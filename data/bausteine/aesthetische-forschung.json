@@ -129,6 +129,28 @@
       "name": "Präsentation von Weg und Ergebnis"
     }
   ],
+  "slot": [
+    {
+      "kennung": "ausgangspunkt",
+      "name": "Ausgangspunkt finden",
+      "lernfunktion": [
+        "orientierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": false
+    },
+    {
+      "kennung": "praesentation",
+      "name": "Weg und Ergebnis ausstellen",
+      "lernfunktion": [
+        "anwendung",
+        "metakognition"
+      ],
+      "reichweite": "r2",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Forschungsbuch (Heft oder Skizzenbuch)",
     "Gestaltungsmaterial nach Wahl"

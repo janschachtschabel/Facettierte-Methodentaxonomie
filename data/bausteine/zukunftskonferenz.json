@@ -136,6 +136,19 @@
       "name": "Verbindung von Vergangenheit, Gegenwart und Zukunft"
     }
   ],
+  "slot": [
+    {
+      "kennung": "abschluss",
+      "name": "Gemeinsame Schnittmenge und Maßnahmen",
+      "lernfunktion": [
+        "problemloesen",
+        "metakognition"
+      ],
+      "reichweite": "r2",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Große Wandflächen, Moderationskarten und Stifte"
   ],

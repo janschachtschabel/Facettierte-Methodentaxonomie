@@ -103,6 +103,9 @@
       "grundlage": "S"
     }
   },
+  "anlass": [
+    "theater"
+  ],
   "dauerMin": 90,
   "dauerMax": 360,
   "gruppeMin": 6,

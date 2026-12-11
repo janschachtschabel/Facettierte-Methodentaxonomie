@@ -124,6 +124,29 @@
       "name": "Öffentliche Präsentation und Selbstreflexion der Ergebnisse"
     }
   ],
+  "slot": [
+    {
+      "kennung": "planung",
+      "name": "Projektplan und Meilensteine",
+      "lernfunktion": [
+        "orientierung",
+        "problemloesen"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "praesentation",
+      "name": "Öffentliche Präsentation",
+      "lernfunktion": [
+        "anwendung",
+        "metakognition"
+      ],
+      "reichweite": "r2",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Projektlogbuch",
     "Präsentationsmaterial",

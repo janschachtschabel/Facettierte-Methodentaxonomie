@@ -119,6 +119,27 @@
       "name": "Explizite Planung und Reflexion des eigenen Lernwegs"
     }
   ],
+  "slot": [
+    {
+      "kennung": "ueberblick",
+      "name": "Strukturüberblick",
+      "lernfunktion": [
+        "orientierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "auswertung",
+      "name": "Auswertung von Lernertrag und Strategie",
+      "lernfunktion": [
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Lernplan mit Phasen",
     "Lernmaterial zum Thema"

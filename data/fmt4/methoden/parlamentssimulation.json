@@ -626,6 +626,15 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "debatte",
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "regel:spezialisierung-anlass-2026-12-11"
     }
   ],
   "komposition": {

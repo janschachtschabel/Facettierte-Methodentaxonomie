@@ -663,7 +663,30 @@
         "quelle": "ki_kuration_schritte_3.2.5",
         "stand": "vorschlag"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "einstieg",
+        "name": "Leitfrage im Kreis",
+        "lernfunktion": [
+          "orientierung"
+        ],
+        "reichweite": "r1",
+        "pflicht": true
+      },
+      {
+        "kennung": "abschluss",
+        "name": "Abschlussplenum",
+        "lernfunktion": [
+          "konsolidierung",
+          "metakognition"
+        ],
+        "reichweite": "r1",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "regel:geruest-plaetze-2026-12-11 (aus Kernkomponenten und Schritten, ungeprüft)"
   },
   "evidenz": [
     {

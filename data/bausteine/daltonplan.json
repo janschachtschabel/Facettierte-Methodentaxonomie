@@ -123,6 +123,19 @@
       "name": "Balance aus freier Zeit-/Raumwahl und verbindlichen Pensen"
     }
   ],
+  "slot": [
+    {
+      "kennung": "abschluss",
+      "name": "Abschlussreflexion und Leistungsnachweis",
+      "lernfunktion": [
+        "diagnose",
+        "metakognition"
+      ],
+      "reichweite": "r2",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Lernpensen (Assignments) mit Zeitrahmen",
     "Lernmaterial je Fach"

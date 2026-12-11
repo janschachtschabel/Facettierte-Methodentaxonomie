@@ -608,7 +608,31 @@
         "quelle": "ki_kuration_schritte_3.2.5",
         "stand": "vorschlag"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "urphaenomen",
+        "name": "Begegnung mit dem Urphänomen",
+        "lernfunktion": [
+          "orientierung",
+          "problemloesen"
+        ],
+        "reichweite": "r1",
+        "pflicht": true
+      },
+      {
+        "kennung": "transfer",
+        "name": "Transfer und Einordnung",
+        "lernfunktion": [
+          "anwendung",
+          "verstehen"
+        ],
+        "reichweite": "r2",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "regel:geruest-plaetze-2026-12-11 (aus Kernkomponenten und Schritten, ungeprüft)"
   },
   "evidenz": [
     {

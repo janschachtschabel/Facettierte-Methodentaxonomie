@@ -80,7 +80,8 @@ function pruefeMethode(p: Profil, out: KonsistenzBefund[]): void {
   }
 
   const komposition = (p.komposition ?? {}) as { plaetze?: unknown[] };
-  if (werte(p, 'method.class').includes('klasse.geruest') && !(komposition.plaetze ?? []).length) {
+  // Eine leere Liste heißt: bewusst ohne Plätze (Begründung in plaetze_herkunft).
+  if (werte(p, 'method.class').includes('klasse.geruest') && !komposition.plaetze) {
     b('K3', 'hinweis', 'Gerüst ohne Plätze für Methoden.');
   }
 

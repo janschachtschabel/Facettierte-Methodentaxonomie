@@ -136,6 +136,28 @@
       "name": "Kurze 5-Minuten-Stand-ups und strukturierte Sprint-Retrospektive"
     }
   ],
+  "slot": [
+    {
+      "kennung": "standup",
+      "name": "Stand-up",
+      "lernfunktion": [
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "retro",
+      "name": "Review und Retrospektive",
+      "lernfunktion": [
+        "metakognition",
+        "diagnose"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Projekt-Board / Pinnwand",
     "Klebepunkte & Aufgabenkarten",

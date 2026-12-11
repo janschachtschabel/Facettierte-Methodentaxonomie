@@ -127,6 +127,19 @@
       "name": "Auswertungs- und Reflexionsphase am Wochenschluss"
     }
   ],
+  "slot": [
+    {
+      "kennung": "bilanz",
+      "name": "Wochenbilanz",
+      "lernfunktion": [
+        "metakognition",
+        "diagnose"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Wochenplan-Übersicht",
     "Differenzierte Aufgaben mit Lösungsblättern"

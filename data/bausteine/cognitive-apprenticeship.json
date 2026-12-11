@@ -122,6 +122,28 @@
       "name": "Adaptives Ausschleichen der Hilfen (Scaffolding → Fading → Exploration)"
     }
   ],
+  "slot": [
+    {
+      "kennung": "modellieren",
+      "name": "Modellieren mit lautem Denken",
+      "lernfunktion": [
+        "erwerb",
+        "verstehen"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "artikulation",
+      "name": "Artikulation und Reflexion",
+      "lernfunktion": [
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Authentische Aufgabenreihe",
     "Strategiekarten / Leitfragen"

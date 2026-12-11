@@ -94,6 +94,9 @@
     "loesungsversuche",
     "transfer-gezeigt"
   ],
+  "anlass": [
+    "fachanker-nawi-technik"
+  ],
   "mindestKlasse": 5,
   "dauerMin": 35,
   "dauerMax": 75,
