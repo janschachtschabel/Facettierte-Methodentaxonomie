@@ -398,6 +398,17 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "selection.occasion",
+      "wert": "fachanker-nawi-technik",
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "entscheidung:claude-2026-12-11",
+      "entschieden_von": "claude",
+      "entschieden": "2026-12-11"
+    },
+    {
       "facette": "requirements.literacy",
       "wert": "schreibt",
       "rolle": "bedingung",
@@ -894,6 +905,19 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-CE012",
+        "facette": "selection.occasion",
+        "vorher": [],
+        "nachher": [
+          "fachanker-nawi-technik"
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): Anlass „fachanker-nawi-technik“ (idealisierter Versuch); die Spezialisierung bleibt; fehlt der Anlass in der Anfrage, rückt die Methode weiter nach hinten."
       }
     ]
   }

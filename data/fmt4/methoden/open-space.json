@@ -456,7 +456,10 @@
       "rolle": "hinweis",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "fmt2.1",
+      "begruendung": "Format: Großgruppen- und Konferenzformat",
+      "begruendung_von": "claude",
+      "begruendung_datum": "2026-12-11"
     },
     {
       "facette": "objective.supported_process",
@@ -955,6 +958,21 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-CE042",
+        "facette": "method.specialized",
+        "vorher": [
+          true
+        ],
+        "nachher": [
+          true
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als Format (Großgruppen- und Konferenzformat); kein Situationssignal passt."
       }
     ]
   }

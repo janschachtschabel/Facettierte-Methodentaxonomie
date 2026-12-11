@@ -104,6 +104,9 @@
       "grundlage": "S"
     }
   },
+  "anlass": [
+    "test"
+  ],
   "dauerMin": 15,
   "dauerMax": 30,
   "gruppeMin": 1,

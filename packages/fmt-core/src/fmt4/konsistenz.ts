@@ -6,7 +6,7 @@
  * K2  Hauptfunktion: erste Lernfunktion passt nicht zum ersten Zweck (Hinweis)
  * K3  Gerüst ohne Plätze (Hinweis)
  * K4  aktives Ablaufmuster ohne Zielart oder ohne bestehendes Nachweisereignis (Fehler)
- * K5  spezialisierte Methode ohne Anlass und ohne Fach (Hinweis)
+ * K5  spezialisierte Methode ohne Anlass, ohne Fach und ohne Begründung (Format oder Zurückhaltung; Hinweis)
  * K6  Handlungsebene fehlt oder passt nicht zur Reichweite (Hinweis)
  * K7  abgeleitete/zusammengelegte Facette widerspricht der führenden (Fehler; AFB/Bloom und Feedbackbeziehung: Hinweis)
  * K8  Differenzierung makro/mikro ohne Gegenstand (Hinweis); uniform mit Gegenstand ist erlaubt und heißt „selbst gewählt“
@@ -85,7 +85,9 @@ function pruefeMethode(p: Profil, out: KonsistenzBefund[]): void {
     b('K3', 'hinweis', 'Gerüst ohne Plätze für Methoden.');
   }
 
-  if (werte(p, 'method.specialized').includes(true) && !aktiv(p, 'selection.occasion').length && !aktiv(p, 'subject.discipline').length) {
+  // Ein begründetes Format oder eine begründete Zurückhaltung (Feld begruendung an der Aussage) braucht keinen Anlass.
+  const begruendet = aktiv(p, 'method.specialized').some((a) => /^(?:Format|Zurückhaltung):/.test(String(a.begruendung ?? '')));
+  if (werte(p, 'method.specialized').includes(true) && !begruendet && !aktiv(p, 'selection.occasion').length && !aktiv(p, 'subject.discipline').length) {
     b('K5', 'hinweis', 'Spezialisiert, aber weder Anlass noch Fach genannt.');
   }
 

@@ -21,6 +21,8 @@ describe('Herkunftsvermerk', () => {
     expect(v('fmt3:vorschlag:2.3-handlungsart', 'freigegeben')).toMatchObject({ herkunft: 'durchsicht', art: 'kuration' });
     expect(v('freigabe:K41-FN021', 'freigegeben')).toMatchObject({ herkunft: 'freigabeliste', art: 'kuration' });
     expect(v('regel:e3-e8', 'aus_code_uebernommen')).toMatchObject({ herkunft: 'regel', art: 'regel' });
+    expect(v('entscheidung:claude-2026-12-11', 'unreviewed')).toMatchObject({ herkunft: 'claude-entscheidung', art: 'kuration' });
+    expect(v('fmt3:typisierung_3.2.9', 'freigegeben', { entschieden_von: 'claude' })).toMatchObject({ herkunft: 'claude-entscheidung' });
     expect(v('etwas-neues', 'unreviewed')).toMatchObject({ herkunft: 'unbekannt', art: 'unbekannt' });
     expect(v(undefined)).toMatchObject({ herkunft: 'unbekannt' });
   });
@@ -44,6 +46,6 @@ describe('Herkunftsvermerk', () => {
       const ids = p.aussagen.map((a) => vermerk(p.kennung, a).id);
       expect(new Set(ids).size, p.kennung).toBe(ids.length);
     }
-    expect(Object.keys(HERKUNFT_GRUPPEN)).toHaveLength(8);
+    expect(Object.keys(HERKUNFT_GRUPPEN)).toHaveLength(9);
   });
 });

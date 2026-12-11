@@ -475,46 +475,45 @@
       "facette": "method.class",
       "wert": "klasse.methode",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+      "beleg": "Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.erarbeitung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: abgeleitet"
+      "beleg": "zweck_quelle: abgeleitet",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.uebung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: abgeleitet"
-    },
-    {
-      "facette": "method.action_level",
-      "wert": "ebene.stunde",
-      "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "beleg": "zweck_quelle: abgeleitet",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.phase",
       "rolle": "hinweis",
       "stand": "aktiv",
-      "review": "unreviewed",
-      "quelle": "regel:handlungsebene-2026-12-11"
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-TY012",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {
@@ -960,6 +959,20 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Organisation geteilt → Lehrkraft; Lernweg geteilt → Lernende; Sozialform geteilt → Lehrkraft. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "K41-TY012",
+        "facette": "method.action_level",
+        "vorher": [],
+        "nachher": [
+          "ebene.phase"
+        ],
+        "vorschlaege_erledigt": [
+          "ebene.stunde"
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Handlungsebene ebene.stunde → ebene.phase; passt zu Reichweite und Dauer (Regel Handlungsebene, Konsistenzregel K6)."
       }
     ]
   }

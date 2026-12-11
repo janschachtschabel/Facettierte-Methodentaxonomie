@@ -9224,5 +9224,572 @@
     "wert": "ebene.phase",
     "freigegeben": "2026-12-11",
     "begruendung": "Typisierungsprüfung 2026-12-11: Vorschlag passt zur Entscheidungsregel und Beschreibung (docs/datenpflege/2026-12-11-typisierung-pruefung.md)."
+  },
+  {
+    "kennung": "juniorfirma-schuelerfirma",
+    "facette": "method.purpose",
+    "wert": "zweck.anwendung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "juniorfirma-schuelerfirma",
+    "facette": "method.purpose",
+    "wert": "zweck.erfahrung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "juniorfirma-schuelerfirma",
+    "facette": "method.purpose",
+    "wert": "zweck.kooperation",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "juniorfirma-schuelerfirma",
+    "facette": "method.action_level",
+    "wert": "ebene.modul",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "simulation-globale",
+    "facette": "method.purpose",
+    "wert": "zweck.anwendung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "simulation-globale",
+    "facette": "method.purpose",
+    "wert": "zweck.erfahrung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "simulation-globale",
+    "facette": "method.purpose",
+    "wert": "zweck.gestaltung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "simulation-globale",
+    "facette": "method.action_level",
+    "wert": "ebene.einheit",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "produktives-lernen",
+    "facette": "method.purpose",
+    "wert": "zweck.anwendung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "produktives-lernen",
+    "facette": "method.purpose",
+    "wert": "zweck.erfahrung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "produktives-lernen",
+    "facette": "method.purpose",
+    "wert": "zweck.reflexion",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "produktives-lernen",
+    "facette": "method.action_level",
+    "wert": "ebene.einheit",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "dual-praxismodul",
+    "facette": "method.purpose",
+    "wert": "zweck.erfahrung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "dual-praxismodul",
+    "facette": "method.purpose",
+    "wert": "zweck.reflexion",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "dual-praxismodul",
+    "facette": "method.purpose",
+    "wert": "zweck.anwendung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "lernen-durch-lehren",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Der Kern ist ein festes Vorgehen (Stoff im Team erarbeiten, Mitlernende unterrichten); dass die Lernenden dabei Methoden wählen, macht es nicht zum Gerüst.",
+    "beleg": "Der Kern ist ein festes Vorgehen (Stoff im Team erarbeiten, Mitlernende unterrichten); dass die Lernenden dabei Methoden wählen, macht es nicht zum Gerüst."
+  },
+  {
+    "kennung": "lernen-durch-lehren",
+    "facette": "method.purpose",
+    "wert": "zweck.kooperation",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "lernen-durch-lehren",
+    "facette": "method.purpose",
+    "wert": "zweck.erarbeitung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "lernen-durch-lehren",
+    "facette": "method.action_level",
+    "wert": "ebene.block",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "gruppenarbeit-klassisch",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Die Beschreibung nennt ein Vorgehen (Teilaspekte verteilen, Rollen, Ergebnisse zusammenführen), nicht nur eine Sozialform.",
+    "beleg": "Die Beschreibung nennt ein Vorgehen (Teilaspekte verteilen, Rollen, Ergebnisse zusammenführen), nicht nur eine Sozialform."
+  },
+  {
+    "kennung": "gruppenarbeit-klassisch",
+    "facette": "method.purpose",
+    "wert": "zweck.kooperation",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "gruppenarbeit-klassisch",
+    "facette": "method.purpose",
+    "wert": "zweck.erarbeitung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "gruppenarbeit-klassisch",
+    "facette": "method.action_level",
+    "wert": "ebene.stunde",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "interaktives-whiteboard",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Grenzfall nach Frage 0 (Werkzeug, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+    "beleg": "Grenzfall nach Frage 0 (Werkzeug, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen."
+  },
+  {
+    "kennung": "interaktives-whiteboard",
+    "facette": "method.purpose",
+    "wert": "zweck.kooperation",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "interaktives-whiteboard",
+    "facette": "method.action_level",
+    "wert": "ebene.phase",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "computerunterstuetztes-lernen",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Grenzfall nach Frage 0 (Lernumgebung bzw. Medium, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+    "beleg": "Grenzfall nach Frage 0 (Lernumgebung bzw. Medium, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen."
+  },
+  {
+    "kennung": "computerunterstuetztes-lernen",
+    "facette": "method.purpose",
+    "wert": "zweck.uebung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "computerunterstuetztes-lernen",
+    "facette": "method.purpose",
+    "wert": "zweck.lernstand",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "partnerarbeit",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Grenzfall nach Frage 0 (Sozialform, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+    "beleg": "Grenzfall nach Frage 0 (Sozialform, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen."
+  },
+  {
+    "kennung": "partnerarbeit",
+    "facette": "method.purpose",
+    "wert": "zweck.kooperation",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "partnerarbeit",
+    "facette": "method.purpose",
+    "wert": "zweck.uebung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "partnerarbeit",
+    "facette": "method.action_level",
+    "wert": "ebene.phase",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "einzelarbeit-uebung",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Grenzfall nach Frage 0 (Sozialform, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+    "beleg": "Grenzfall nach Frage 0 (Sozialform, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen."
+  },
+  {
+    "kennung": "einzelarbeit-uebung",
+    "facette": "method.purpose",
+    "wert": "zweck.uebung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "einzelarbeit-uebung",
+    "facette": "method.purpose",
+    "wert": "zweck.erarbeitung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "einzelarbeit-uebung",
+    "facette": "method.action_level",
+    "wert": "ebene.phase",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "unangeleitete-gruppenarbeit",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Grenzfall nach Frage 0 (Sozialform ohne Struktur (Kontrastbaustein), kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+    "beleg": "Grenzfall nach Frage 0 (Sozialform ohne Struktur (Kontrastbaustein), kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen."
+  },
+  {
+    "kennung": "unangeleitete-gruppenarbeit",
+    "facette": "method.purpose",
+    "wert": "zweck.erarbeitung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "unangeleitete-gruppenarbeit",
+    "facette": "method.purpose",
+    "wert": "zweck.kooperation",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "waldpaedagogik",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Grenzfall nach Frage 0 (Lernort und Ansatz, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+    "beleg": "Grenzfall nach Frage 0 (Lernort und Ansatz, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog zur Planung genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen."
+  },
+  {
+    "kennung": "waldpaedagogik",
+    "facette": "method.purpose",
+    "wert": "zweck.erfahrung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "waldpaedagogik",
+    "facette": "method.purpose",
+    "wert": "zweck.erarbeitung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "waldpaedagogik",
+    "facette": "method.action_level",
+    "wert": "ebene.block",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "epochenunterricht",
+    "facette": "method.class",
+    "wert": "klasse.geruest",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Die Epoche gibt Einführung, tägliche Arbeitsphasen und Abschluss vor; die Arbeitsphasen füllen andere Methoden (Frage 2). Zugleich Grenzfall nach Frage 0 (Organisationsform); als Gerüst geführt, weil die Phasenfolge beschrieben ist.",
+    "beleg": "Die Epoche gibt Einführung, tägliche Arbeitsphasen und Abschluss vor; die Arbeitsphasen füllen andere Methoden (Frage 2). Zugleich Grenzfall nach Frage 0 (Organisationsform); als Gerüst geführt, weil die Phasenfolge beschrieben ist."
+  },
+  {
+    "kennung": "epochenunterricht",
+    "facette": "method.purpose",
+    "wert": "zweck.organisation",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "epochenunterricht",
+    "facette": "method.purpose",
+    "wert": "zweck.erarbeitung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "epochenunterricht",
+    "facette": "method.action_level",
+    "wert": "ebene.einheit",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "lernfeld-curriculum",
+    "facette": "method.class",
+    "wert": "klasse.geruest",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Die Lernsituation gibt Rahmenauftrag, Planung, Erarbeitung und Diagnose vor; die Erarbeitung füllen andere Methoden (Frage 2). Zugleich Grenzfall nach Frage 0 (Curriculumkonzept); als Gerüst geführt, weil die Phasenfolge beschrieben ist.",
+    "beleg": "Die Lernsituation gibt Rahmenauftrag, Planung, Erarbeitung und Diagnose vor; die Erarbeitung füllen andere Methoden (Frage 2). Zugleich Grenzfall nach Frage 0 (Curriculumkonzept); als Gerüst geführt, weil die Phasenfolge beschrieben ist."
+  },
+  {
+    "kennung": "lernfeld-curriculum",
+    "facette": "method.purpose",
+    "wert": "zweck.anwendung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "lernfeld-curriculum",
+    "facette": "method.purpose",
+    "wert": "zweck.organisation",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "lernfeld-curriculum",
+    "facette": "method.action_level",
+    "wert": "ebene.modul",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "scaffolding-hilfen",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+    "beleg": "Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen."
+  },
+  {
+    "kennung": "scaffolding-hilfen",
+    "facette": "method.purpose",
+    "wert": "zweck.erarbeitung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "scaffolding-hilfen",
+    "facette": "method.purpose",
+    "wert": "zweck.uebung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "zielsetzung-planungsbogen",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+    "beleg": "Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen."
+  },
+  {
+    "kennung": "zielsetzung-planungsbogen",
+    "facette": "method.purpose",
+    "wert": "zweck.organisation",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "zielsetzung-planungsbogen",
+    "facette": "method.purpose",
+    "wert": "zweck.reflexion",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "sprachvergleich",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+    "beleg": "Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen."
+  },
+  {
+    "kennung": "sprachvergleich",
+    "facette": "method.purpose",
+    "wert": "zweck.erarbeitung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "sprachvergleich",
+    "facette": "method.action_level",
+    "wert": "ebene.phase",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "gamification",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+    "beleg": "Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen."
+  },
+  {
+    "kennung": "gamification",
+    "facette": "method.purpose",
+    "wert": "zweck.uebung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "gamification",
+    "facette": "method.purpose",
+    "wert": "zweck.kooperation",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "gamification",
+    "facette": "method.purpose",
+    "wert": "zweck.einstieg",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "gamification",
+    "facette": "method.action_level",
+    "wert": "ebene.block",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "satzmuster-redemittel",
+    "facette": "method.class",
+    "wert": "klasse.methode",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+    "beleg": "Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen."
+  },
+  {
+    "kennung": "satzmuster-redemittel",
+    "facette": "method.purpose",
+    "wert": "zweck.uebung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
+  },
+  {
+    "kennung": "satzmuster-redemittel",
+    "facette": "method.purpose",
+    "wert": "zweck.orientierung",
+    "freigegeben": "2026-12-11",
+    "entschieden_von": "claude",
+    "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorschlag passt zur Beschreibung."
   }
 ]

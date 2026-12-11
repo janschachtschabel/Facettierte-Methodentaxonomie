@@ -195,9 +195,21 @@ describe('suchkernDatenAusProfilen: echter Bestand gegen den Ausgang', () => {
   it('Typisierung (Klasse, Zwecke, Ebene) je Kennung gleich dem Ausgang, bis auf die freigegebenen Ebenen-Korrekturen', () => {
     // Typisierungsprüfung 2026-12-11 (K41-TY001–004): prozessbegleitende Methoden auf Handlungsebene Einheit
     const KORREKTUR: Record<string, string> = { 'kanban-lernboard': 'ebene.einheit', 'klassen-glossar': 'ebene.einheit', lerntagebuch: 'ebene.einheit', wandzeitung: 'ebene.einheit' };
+    // Strittige Fälle, von Claude entschieden (2026-12-11, docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md)
+    const CLAUDE: Record<string, Record<string, string>> = {
+      'juniorfirma-schuelerfirma': { klasse: 'klasse.geruest' },
+      'simulation-globale': { klasse: 'klasse.geruest' },
+      'produktives-lernen': { klasse: 'klasse.geruest' },
+      'dual-praxismodul': { klasse: 'klasse.geruest', ebene: 'ebene.modul' },
+      'computerunterstuetztes-lernen': { ebene: 'ebene.phase' },
+      'unangeleitete-gruppenarbeit': { ebene: 'ebene.phase' },
+      'scaffolding-hilfen': { ebene: 'ebene.phase' },
+      'zielsetzung-planungsbogen': { ebene: 'ebene.phase' },
+      'satzmuster-redemittel': { ebene: 'ebene.phase' }
+    };
     for (const x of F3.methoden) {
       const soll = ALT.methoden[x.kennung].typisierung;
-      const erwartet = soll && KORREKTUR[x.kennung] ? { ...soll, ebene: KORREKTUR[x.kennung] } : soll;
+      const erwartet = soll && (KORREKTUR[x.kennung] || CLAUDE[x.kennung]) ? { ...soll, ...(KORREKTUR[x.kennung] ? { ebene: KORREKTUR[x.kennung] } : {}), ...CLAUDE[x.kennung] } : soll;
       expect(methodeBild(x, F3.typisierung?.methoden[x.kennung]).typisierung, x.kennung).toEqual(erwartet);
     }
   });

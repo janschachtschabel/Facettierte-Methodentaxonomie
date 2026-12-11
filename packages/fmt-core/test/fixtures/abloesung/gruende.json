@@ -1,2568 +1,2573 @@
 [
- {
-  "id": "abc-liste",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "aesthetische-forschung",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "ampelabfrage",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "ankerfall",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "autogrammjagd",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "autogrammjagd",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "barcamp",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "barcamp",
-  "grund": "a",
-  "beleg": "+Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "beobachtungsbogen",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "beobachtungsbogen",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "bestimmungsuebung",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "bestimmungsuebung",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains aussenort (aus den heutigen Daten)"
- },
- {
-  "id": "bisoziation",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "bisoziation",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "black-box-experiment",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "british-parliamentary-debate",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "buddy-book",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "catwoe-analyse",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "cocktail-party",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "cocktail-party",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "cooperatives-offenes-lernen",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "cooperatives-offenes-lernen",
-  "grund": "a",
-  "beleg": "+Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "daltonplan",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "deliberation",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "demonstration-nachmachen",
-  "grund": "a",
-  "beleg": "−F48 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "demonstrationsexperiment",
-  "grund": "a",
-  "beleg": "−F14 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F14 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "demonstrationsexperiment",
-  "grund": "a",
-  "beleg": "−Bedingung participants le 100 (nur im Archiv; heutige Angabe gilt); +Bedingung participants le 300 (aus den heutigen Daten); +Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "differenzielles-lernen",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "differenzielles-lernen",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "dilemmadiskussion",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "direkte-instruktion",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "drei-schritt-interview",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "drei-schritt-interview",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "dynamische-urteilsbildung",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "e-portfolio-kurs",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "entdeckendes-lernen",
-  "grund": "a",
-  "beleg": "−F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F18 (Baustein seit FMT 4 geändert), +F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "entdeckendes-lernen",
-  "grund": "a",
-  "beleg": "−Bedingung available_time_seconds ge 1800 (nur im Archiv; heutige Angabe gilt); +Bedingung available_time_seconds ge 900 (aus den heutigen Daten)"
- },
- {
-  "id": "entry-ticket",
-  "grund": "a",
-  "beleg": "−F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "entry-ticket",
-  "grund": "a",
-  "beleg": "−Fakt methods funktion:diagnose (nur im Archiv; heutige Angabe gilt)"
- },
- {
-  "id": "erlebnispaedagogik",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "erlebnispaedagogik",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "erotematik",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "exit-ticket",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "exit-ticket",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "exkursion",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "experiment",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "experiment",
-  "grund": "d",
-  "beleg": "Varianten experiment:labor, experiment:alltag → experiment (entfallene Pilotvarianten)"
- },
- {
-  "id": "experteninterview",
-  "grund": "b",
-  "beleg": "gleiche Werte, nur Status oder Rolle der Aussage (Quelle im Profil statt im Archiv)"
- },
- {
-  "id": "experteninterview",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "fall-simulation-osce",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "fall-simulation-osce",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "fantasiereise",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "fantasiereise",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "feynman-methode",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "feynman-methode",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "flashcard-spaced-repetition",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "flipped",
-  "grund": "a",
-  "beleg": "+Bedingung available_time_seconds ge 5400 (aus den heutigen Daten)"
- },
- {
-  "id": "forschendes-lernen",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "forschendes-lernen",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "fragenzirkel",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "freiday-genius-hour",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "freihandexperiment",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "fuenf-e-zyklus",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "fuenf-finger-feedback",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "gamification",
-  "grund": "a",
-  "beleg": "−F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "gebundene-musik-rhythmus",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "gedankenexperiment",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten)"
- },
- {
-  "id": "gemeinschaftliche-wissenskonstruktion",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "gespraechskreis",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "gruppen-karussell",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "gruppen-karussell",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "gruppenarbeit-klassisch",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "gruppenarbeit-klassisch",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "gruppenbildung-zufall",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "gruppenpuzzle",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "handlungsorientiertes-projekt",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "heimexperiment",
-  "grund": "b",
-  "beleg": "gleiche Werte, nur Status oder Rolle der Aussage (Quelle im Profil statt im Archiv)"
- },
- {
-  "id": "heimexperiment",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); −Fakt allowed_contexts praesenz (nur im Archiv; heutige Angabe gilt); −Fakt allowed_contexts synchron (nur im Archiv; heutige Angabe gilt); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "herausforderung-projekt",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "interaktives-whiteboard",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "jenaplan-kreis",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "just-in-time-teaching",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "just-in-time-teaching",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "kanban-lernboard",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "karteikarten-leitner",
-  "grund": "a",
-  "beleg": "−F48 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "ki-prompt-werkstatt",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "kj-methode",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "klanggeschichte",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "klassen-glossar",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "klassendiskussion",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "klassenmusizieren",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "klassenrat",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "klassenspaziergang",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "klassenspaziergang",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "kofferpacken",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "kollegiale-fallberatung",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "kompetenzraster-checkliste",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "kompetenzraster-checkliste",
-  "grund": "a",
-  "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten)"
- },
- {
-  "id": "kompetenzraster-diagnose",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "kompetenzraster-diagnose",
-  "grund": "a",
-  "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten)"
- },
- {
-  "id": "kraftfeldanalyse",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "kugellager",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "kugellager",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "kwl-methode",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "laufdiktat",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "laufdiktat",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "lautleseverfahren",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert), +F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "lehrkunst",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "lern-bingo",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "lernbuero",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "lernbuero",
-  "grund": "a",
-  "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten)"
- },
- {
-  "id": "lernentwicklungsgespraech",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "lernentwicklungsgespraech",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "lernplakat",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "lernplakat",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "lernpodcast-hoeren",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "lernpodcast-hoeren",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "lernportfolio",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "lerntagebuch",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "lerntempo-duett",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "lerntempo-duett",
-  "grund": "a",
-  "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten)"
- },
- {
-  "id": "lesetagebuch",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "literaturkreis",
-  "grund": "b",
-  "beleg": "gleiche Werte, nur Status oder Rolle der Aussage (Quelle im Profil statt im Archiv)"
- },
- {
-  "id": "literaturkreis",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "live-abstimmung",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert), +F41 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "live-abstimmung",
-  "grund": "a",
-  "beleg": "+Bedingung devices ge param:teilnehmende (aus den heutigen Daten); +Bedingung network eq true (aus den heutigen Daten); +Fakt material_types geraet (aus den heutigen Daten)"
- },
- {
-  "id": "loesungsbeispiele",
-  "grund": "a",
-  "beleg": "−Bedingung participants le 10000 (nur im Archiv; heutige Angabe gilt); +Bedingung participants le 35 (aus den heutigen Daten)"
- },
- {
-  "id": "markt-der-moeglichkeiten",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "markt-der-moeglichkeiten",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "marshmallow-challenge",
-  "grund": "a",
-  "beleg": "−F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "marshmallow-challenge",
-  "grund": "a",
-  "beleg": "−Fakt methods funktion:metakognition (nur im Archiv; heutige Angabe gilt)"
- },
- {
-  "id": "messreihe-auswertung",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "microlearning-spaced",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "microteaching",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "model-united-nations",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "modellbildung",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "mooc-kursformat",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "morphologischer-kasten",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "multiple-choice-test",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "multiple-choice-test",
-  "grund": "a",
-  "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten)"
- },
- {
-  "id": "one-minute-paper",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "pair-programming",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "pair-programming",
-  "grund": "a",
-  "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten)"
- },
- {
-  "id": "papiercomputer",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "parlamentssimulation",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "pecha-kucha",
-  "grund": "a",
-  "beleg": "−F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F41 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "pecha-kucha",
-  "grund": "a",
-  "beleg": "+Fakt material_types geraet (aus den heutigen Daten)"
- },
- {
-  "id": "peer-assessment",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "peer-feedback-rubric",
-  "grund": "a",
-  "beleg": "−F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "peer-feedback-rubric",
-  "grund": "a",
-  "beleg": "−Fakt methods funktion:anwendung (nur im Archiv; heutige Angabe gilt)"
- },
- {
-  "id": "peer-instruction",
-  "grund": "a",
-  "beleg": "+F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "peer-instruction",
-  "grund": "a",
-  "beleg": "+Fakt methods funktion:problemloesen (aus den heutigen Daten)"
- },
- {
-  "id": "planspiel",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "podcast-produktion",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "podcast-produktion",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "poster-session",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "problemorientiertes-lernen",
-  "grund": "a",
-  "beleg": "−F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "problemorientiertes-lernen",
-  "grund": "a",
-  "beleg": "−Bedingung available_time_seconds ge 10800 (nur im Archiv; heutige Angabe gilt); +Bedingung available_time_seconds ge 5400 (aus den heutigen Daten)"
- },
- {
-  "id": "productive-failure",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "projektmethode",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "provokationstechnik",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "punktabfrage",
-  "grund": "a",
-  "beleg": "+Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "quellenkritik-faktencheck",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "relevanzbaum",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "reverse-brainstorming",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "rosenshine-daily-review",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "scamper",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "schnitzeljagd",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "schnitzeljagd",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains aussenort (aus den heutigen Daten)"
- },
- {
-  "id": "schuelercoaching",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "schuelercoaching",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "schuelerlabor-frei",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "serious-game",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten)"
- },
- {
-  "id": "simulation-globale",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "sos-modell",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "spielform-zielspiel",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "stationenlernen",
-  "grund": "a",
-  "beleg": "+F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "stationenlernen",
-  "grund": "a",
-  "beleg": "−Bedingung resource_capabilities contains stellflaeche (nur im Archiv; heutige Angabe gilt); +Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "stationstraining-bewegung",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "stationstraining-bewegung",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "stegreiftheater",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "stop-motion-erklaerfilm",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "storyline-methode",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "storytelling",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "supervision-gruppe",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "survey-feedback",
-  "grund": "a",
-  "beleg": "+F41 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "survey-feedback",
-  "grund": "a",
-  "beleg": "+Fakt material_types geraet (aus den heutigen Daten)"
- },
- {
-  "id": "swot-analyse",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "synektik",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "szenario-technik",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert), +F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "szenario-technik",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "szenische-interpretation",
-  "grund": "b",
-  "beleg": "gleiche Werte, nur Status oder Rolle der Aussage (Quelle im Profil statt im Archiv)"
- },
- {
-  "id": "szenische-interpretation",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "tafelbild-entwicklung",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "tafelbild-entwicklung",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "tandem-lernen",
-  "grund": "a",
-  "beleg": "+F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "tandem-lernen",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "teil-ganz-ueben",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "textlupe",
-  "grund": "a",
-  "beleg": "−F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "textlupe",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "tps",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert), +F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "tps",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
- },
- {
-  "id": "training-sozialer-fertigkeiten",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "umfrage",
-  "grund": "b",
-  "beleg": "gleiche Werte, nur Status oder Rolle der Aussage (Quelle im Profil statt im Archiv)"
- },
- {
-  "id": "umfrage",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "unangeleitete-gruppenarbeit",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "ursache-wirkungs-diagramm",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "vergleichende-instruktion",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "verschachteltes-ueben",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "verschachteltes-ueben",
-  "grund": "a",
-  "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten)"
- },
- {
-  "id": "versuchsplanung",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
- },
- {
-  "id": "vier-stufen-methode",
-  "grund": "a",
-  "beleg": "−F14 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F14 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "vier-stufen-methode",
-  "grund": "a",
-  "beleg": "−Bedingung participants le 12 (nur im Archiv; heutige Angabe gilt); +Bedingung participants le 20 (aus den heutigen Daten)"
- },
- {
-  "id": "vorfuehrung-rueckmeldung",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "vorlesung-klassisch",
-  "grund": "a",
-  "beleg": "−F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "vorlesung-klassisch",
-  "grund": "a",
-  "beleg": "−Bedingung available_time_seconds ge 1800 (nur im Archiv; heutige Angabe gilt); +Bedingung available_time_seconds ge 1200 (aus den heutigen Daten)"
- },
- {
-  "id": "vortrag-prompts",
-  "grund": "a",
-  "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "vortrag-prompts",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten)"
- },
- {
-  "id": "votum-ei",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "waldpaedagogik",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "wandzeitung",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "werkstattunterricht",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "werkstattunterricht",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "wiki-kollaboration",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "wiki-kollaboration",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "wirbelgruppe",
-  "grund": "a",
-  "beleg": "+F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "wirbelgruppe",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "wochenplanarbeit",
-  "grund": "a",
-  "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
- },
- {
-  "id": "wochenplanarbeit",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "woerterwiese",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "woerterwiese",
-  "grund": "b",
-  "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
- },
- {
-  "id": "wortwolke",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "zickzack-dialog",
-  "grund": "a",
-  "beleg": "+F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "zickzack-dialog",
-  "grund": "a",
-  "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
- },
- {
-  "id": "zielscheiben-feedback",
-  "grund": "a",
-  "beleg": "+F47 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "zukunftskonferenz",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "zwei-sterne-ein-wunsch",
-  "grund": "a",
-  "beleg": "+F18 (Baustein seit FMT 4 geändert)"
- },
- {
-  "id": "suche30:001:S01",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:002:S02",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:003:S03",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:004:S04",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:005:S05",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:006:S06",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:007:S07",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:008:S08",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:009:S09",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:010:S10",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:011:S11",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:012:S12",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:013:S13",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:014:S14",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:015:B01",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:016:B02",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:017:B03",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:018:H01",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:019:H02",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:020:H03",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:021:H04",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:022:E01",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:023:E02",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:024:E03",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:025:X01",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:026:X02",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:027:X03",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:028:X04",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:029:X05",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:030:X06",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:031:X07",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:032:X08",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:033:X09",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:034:X10",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:035:X11",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:036:X12",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:037:G01",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:038:G02",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:039:G03",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:040:G04",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:041:G05",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:042:G06",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:043:G07",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:044:G08",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:045:G09",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:046:G10",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:047:G11",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:048:G12",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:049:G13",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:050:G14",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:051:Z01",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:052:Z02",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:053:Z03",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:054:Z04",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:055:Z05",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:056:Z06",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:057:Z07",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:058:Z08",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:059:Z09",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:060:Z10",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:061:Z11",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:062:Z12",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:063:W01",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:064:W02",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:065:W03",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:066:W04",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:067:W05",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:068:W06",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:069:W07",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:070:W08",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:071:W09",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:072:W10",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:073:W11",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:074:W12",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:075:W13",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:077:W15",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:078:V01",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:079:V02",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:080:V03",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:082:V05",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:083:V06",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:084:V07",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:085:V08",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:086:V09",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:087:V10",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:088:V11",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:089:V12",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:090:B01",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:092:B03",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:093:B04",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:094:B05",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:096:B07",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:114:U-leer-suche",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:115:U-tg-ohne-anzahl",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:116:U-geraete-null",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:117:U-je-person",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:118:U-kontext",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:119:U-block",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche30:120:U-viel",
-  "gruppe": "suche30",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche32:beispiel:01_suche_zielpassung",
-  "gruppe": "suche32",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche32:beispiel:03_ideensuche",
-  "gruppe": "suche32",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche32:beispiel:04_teilgruppen",
-  "gruppe": "suche32",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche32:beispiel:05_zuhausephase",
-  "gruppe": "suche32",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche32:beispiel:07_knappe_anfrage",
-  "gruppe": "suche32",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche32:suche:01_sportplatz_leistung",
-  "gruppe": "suche32",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche32:suche:02_text_schreiben",
-  "gruppe": "suche32",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche32:suche:03_online_seminar",
-  "gruppe": "suche32",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche32:suche:04_wiederholen",
-  "gruppe": "suche32",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche32:suche:05_hoeren_gleichstand",
-  "gruppe": "suche32",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "suche32:suche:06_verbindlichkeit",
-  "gruppe": "suche32",
-  "grund": "a",
-  "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
- },
- {
-  "id": "teilgruppen:hoeren-tps",
-  "gruppe": "teilgruppen",
-  "grund": "a",
-  "beleg": "tps verlangt heute Schreiben (F15 cap.create_text aus dem Baustein); die Variante braucht daher auch cap.create_text"
- },
- {
-  "id": "abrufquiz",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA002, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "aktives-zuhoeren",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA003, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "amerikanische-debatte",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA004, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "ampelspiel",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA006, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "aufwaermen",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA008, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "belehrbarer-ki-agent",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA010, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "blended-learning",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA014, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "blitz-anwendung",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA015, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "blitzlicht",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA016, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "brain-dump",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA017, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "brainstorming",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA018, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "brainwriting-635",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA019, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "case-based-learning",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA022, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "chorsprechen",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA024, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "clustering-schreiben",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA025, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "cognitive-apprenticeship",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA027, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "collective-notebook",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA028, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "computerunterstuetztes-lernen",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA029, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "concept-cartoon",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA030, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "concept-mapping",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA031, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "cool-down-auswertung",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA032, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "cornell-methode",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA033, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "darstellungswechsel",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA034, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "dauer-intervallmethode",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA035, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "deduktives-erlaeutern",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA036, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "design-thinking",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA039, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "dialogisches-lernen",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA040, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "drei-stufen-lektion",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA044, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "dual-praxismodul",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA045, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "ecriture-automatique",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA048, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "eduscrum",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA049, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "egg-race",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA050, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "einzelarbeit-uebung",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA051, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "elevator-pitch",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA052, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "epochenunterricht",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA055, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "erfindungsaufgabe",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA056, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "erklaervideo",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA057, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "eselsbruecken-mnemonik",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA060, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "fallstudie",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA065, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "fehleranalyse",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA067, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "fishbowl",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA069, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "freewriting",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA073, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "freie-internetrecherche",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA074, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "freies-stoebern-leseecke",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA075, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "freinet-druckerei",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA076, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "galeriemethode",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA078, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "gestaltungsaufgabe-gruppen",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA082, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "godly-play",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA083, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "gradual-release",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA084, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "gruppenrallye",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA089, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "gruppenturnier",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA090, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "induktives-entdecken",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA092, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "jeux-dramatiques",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA095, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "karikatur-bildanalyse",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA098, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "ki-chat",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA100, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "ki-lernbegleiter-adaptiv",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA101, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "ki-simulationsdialog",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA103, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "ki-textfeedback",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA104, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "ki-tutor",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA105, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
- },
- {
-  "id": "kooperatives-skript",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA115, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "kreatives-schreiben",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA117, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "kriteriales-rubric",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA118, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "lehrfilm-rezeption",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA123, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "leittextmethode",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA125, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "lernen-am-modell",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA128, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "lernen-durch-lehren",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA129, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "lernfeld-curriculum",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA131, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "lernprodukt-galerie",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA135, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "lerntheke",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA138, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
- },
- {
-  "id": "lernvertrag",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA139, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "loci-methode",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA141, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "makerspace-tueftelwerkstatt",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA142, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "mastery-learning-bloom",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA145, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "methode-66",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA146, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "methodische-uebungsreihe",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA147, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "microlearning-impuls",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA148, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "mind-mapping",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA151, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "murmelgruppe",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA155, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "museumsgang",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA156, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "mystery-methode",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA157, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "netzplantechnik-projekt",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA158, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "nominal-group-technique",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA159, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "numbered-heads-together",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA160, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "osborn-checkliste",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA162, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "partnerarbeit",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA166, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "partnerpuzzle",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA167, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "pinnwandmoderation",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA172, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "placemat",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA173, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "planspiel-simulation-computer",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA174, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "podiumsdiskussion",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA177, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "pomodoro-lernzyklus",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA178, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "positionslinie",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA179, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "praxisauftrag-arbeitsplatz",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA181, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "pro-contra-debatte",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA182, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "programmierte-unterweisung",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA185, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "redestabrunde",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA188, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "referat",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA189, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "reflexionsprompt",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA190, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
- },
- {
-  "id": "reziprokes-lesen",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA193, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "rollenspiel",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA194, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "satzmuster-redemittel",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA195, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "scaffolding-hilfen",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA196, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "schneeball-verfahren",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA198, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "schreiben-mit-schreibrahmen",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA200, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "schreibgespraech",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA201, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "schreibkonferenz",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA202, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "sechs-denkhuete",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA205, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "selbstevaluation-bogen",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA206, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "selbstorganisiertes-lernen",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA207, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "service-learning",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA208, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "siebensprung-pbl",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA209, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "sketchnotes",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA211, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "sokratisches-gespraech",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA212, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "soziometrie-aufstellung",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA214, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "spiral-wiederholung",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA216, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "sportmotorischer-test",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA217, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "sprachvergleich",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA218, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "sq3r-lesemethode",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA219, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "standbild",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA220, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "station-rotation-blended",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA221, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "strukturierte-gruppenreflexion",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA228, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "strukturierte-kontroverse",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA229, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "strukturlegetechnik",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA230, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "stummer-impuls",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA231, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "switch-rollentausch",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA234, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "team-based-learning",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA240, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "text-exzerpieren",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA242, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "thinking-at-the-edge",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA244, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "transferauftrag-variation",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA247, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "uebung-variation",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA248, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "vbe",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA251, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
- },
- {
-  "id": "vier-ecken-methode",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA252, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "vorhersage-aufgabe",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA255, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "walt-disney-methode",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA259, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "webquest",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA261, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "world-cafe",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA267, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "zielsetzung-planungsbogen",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA270, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
- },
- {
-  "id": "zukunftswerkstatt",
-  "grund": "a",
-  "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA272, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
- },
- {
-  "id": "freispiel-primar",
-  "grund": "a",
-  "beleg": "F47 Differenzierungsmodus nachgetragen (K41-FN…, Nachtrag 2026-12-10, Jan freigegeben): uniform, weil keine vorab zugeteilten Varianten genannt sind"
- },
- {
-  "id": "juniorfirma-schuelerfirma",
-  "grund": "a",
-  "beleg": "F47 Differenzierungsmodus nachgetragen (K41-FN…, Nachtrag 2026-12-10, Jan freigegeben): uniform, weil keine vorab zugeteilten Varianten genannt sind"
- },
- {
-  "id": "laborfuehrerschein",
-  "grund": "a",
-  "beleg": "F47 Differenzierungsmodus nachgetragen (K41-FN…, Nachtrag 2026-12-10, Jan freigegeben): uniform, weil keine vorab zugeteilten Varianten genannt sind"
- },
- {
-  "id": "mathekonferenz",
-  "grund": "a",
-  "beleg": "F47 Differenzierungsmodus nachgetragen (K41-FN…, Nachtrag 2026-12-10, Jan freigegeben): uniform, weil keine vorab zugeteilten Varianten genannt sind"
- },
- {
-  "id": "versuchsprotokoll",
-  "grund": "a",
-  "beleg": "F47 Differenzierungsmodus nachgetragen (K41-FN…, Nachtrag 2026-12-10, Jan freigegeben): uniform, weil keine vorab zugeteilten Varianten genannt sind"
- }
+  {
+    "id": "abc-liste",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "aesthetische-forschung",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "ampelabfrage",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "ankerfall",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "autogrammjagd",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "autogrammjagd",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "barcamp",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "barcamp",
+    "grund": "a",
+    "beleg": "+Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "beobachtungsbogen",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "beobachtungsbogen",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "bestimmungsuebung",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "bestimmungsuebung",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains aussenort (aus den heutigen Daten)"
+  },
+  {
+    "id": "bisoziation",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "bisoziation",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "black-box-experiment",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "british-parliamentary-debate",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "buddy-book",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "catwoe-analyse",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "cocktail-party",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "cocktail-party",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "cooperatives-offenes-lernen",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "cooperatives-offenes-lernen",
+    "grund": "a",
+    "beleg": "+Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "daltonplan",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "deliberation",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "demonstration-nachmachen",
+    "grund": "a",
+    "beleg": "−F48 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "demonstrationsexperiment",
+    "grund": "a",
+    "beleg": "−F14 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F14 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "demonstrationsexperiment",
+    "grund": "a",
+    "beleg": "−Bedingung participants le 100 (nur im Archiv; heutige Angabe gilt); +Bedingung participants le 300 (aus den heutigen Daten); +Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "differenzielles-lernen",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "differenzielles-lernen",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "dilemmadiskussion",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "direkte-instruktion",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "drei-schritt-interview",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "drei-schritt-interview",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "dynamische-urteilsbildung",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "e-portfolio-kurs",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "entdeckendes-lernen",
+    "grund": "a",
+    "beleg": "−F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F18 (Baustein seit FMT 4 geändert), +F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "entdeckendes-lernen",
+    "grund": "a",
+    "beleg": "−Bedingung available_time_seconds ge 1800 (nur im Archiv; heutige Angabe gilt); +Bedingung available_time_seconds ge 900 (aus den heutigen Daten)"
+  },
+  {
+    "id": "entry-ticket",
+    "grund": "a",
+    "beleg": "−F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "entry-ticket",
+    "grund": "a",
+    "beleg": "−Fakt methods funktion:diagnose (nur im Archiv; heutige Angabe gilt)"
+  },
+  {
+    "id": "erlebnispaedagogik",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "erlebnispaedagogik",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "erotematik",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "exit-ticket",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "exit-ticket",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "exkursion",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "experiment",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "experiment",
+    "grund": "d",
+    "beleg": "Varianten experiment:labor, experiment:alltag → experiment (entfallene Pilotvarianten)"
+  },
+  {
+    "id": "experteninterview",
+    "grund": "b",
+    "beleg": "gleiche Werte, nur Status oder Rolle der Aussage (Quelle im Profil statt im Archiv)"
+  },
+  {
+    "id": "experteninterview",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "fall-simulation-osce",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "fall-simulation-osce",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "fantasiereise",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "fantasiereise",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "feynman-methode",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "feynman-methode",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "flashcard-spaced-repetition",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "flipped",
+    "grund": "a",
+    "beleg": "+Bedingung available_time_seconds ge 5400 (aus den heutigen Daten)"
+  },
+  {
+    "id": "forschendes-lernen",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "forschendes-lernen",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "fragenzirkel",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "freiday-genius-hour",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "freihandexperiment",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "fuenf-e-zyklus",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "fuenf-finger-feedback",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "gamification",
+    "grund": "a",
+    "beleg": "−F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "gebundene-musik-rhythmus",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "gedankenexperiment",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten)"
+  },
+  {
+    "id": "gemeinschaftliche-wissenskonstruktion",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "gespraechskreis",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "gruppen-karussell",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "gruppen-karussell",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "gruppenarbeit-klassisch",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "gruppenarbeit-klassisch",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "gruppenbildung-zufall",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "gruppenpuzzle",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "handlungsorientiertes-projekt",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "heimexperiment",
+    "grund": "b",
+    "beleg": "gleiche Werte, nur Status oder Rolle der Aussage (Quelle im Profil statt im Archiv)"
+  },
+  {
+    "id": "heimexperiment",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); −Fakt allowed_contexts praesenz (nur im Archiv; heutige Angabe gilt); −Fakt allowed_contexts synchron (nur im Archiv; heutige Angabe gilt); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "herausforderung-projekt",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "interaktives-whiteboard",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "jenaplan-kreis",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "just-in-time-teaching",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "just-in-time-teaching",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "kanban-lernboard",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "karteikarten-leitner",
+    "grund": "a",
+    "beleg": "−F48 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "ki-prompt-werkstatt",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "kj-methode",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "klanggeschichte",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "klassen-glossar",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "klassendiskussion",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "klassenmusizieren",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "klassenrat",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "klassenspaziergang",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "klassenspaziergang",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "kofferpacken",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "kollegiale-fallberatung",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "kompetenzraster-checkliste",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "kompetenzraster-checkliste",
+    "grund": "a",
+    "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten)"
+  },
+  {
+    "id": "kompetenzraster-diagnose",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "kompetenzraster-diagnose",
+    "grund": "a",
+    "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten)"
+  },
+  {
+    "id": "kraftfeldanalyse",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "kugellager",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "kugellager",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "kwl-methode",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "laufdiktat",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "laufdiktat",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "lautleseverfahren",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert), +F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "lehrkunst",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "lern-bingo",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "lernbuero",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "lernbuero",
+    "grund": "a",
+    "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten)"
+  },
+  {
+    "id": "lernentwicklungsgespraech",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "lernentwicklungsgespraech",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "lernplakat",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "lernplakat",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "lernpodcast-hoeren",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "lernpodcast-hoeren",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "lernportfolio",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "lerntagebuch",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "lerntempo-duett",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "lerntempo-duett",
+    "grund": "a",
+    "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten)"
+  },
+  {
+    "id": "lesetagebuch",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "literaturkreis",
+    "grund": "b",
+    "beleg": "gleiche Werte, nur Status oder Rolle der Aussage (Quelle im Profil statt im Archiv)"
+  },
+  {
+    "id": "literaturkreis",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "live-abstimmung",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert), +F41 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "live-abstimmung",
+    "grund": "a",
+    "beleg": "+Bedingung devices ge param:teilnehmende (aus den heutigen Daten); +Bedingung network eq true (aus den heutigen Daten); +Fakt material_types geraet (aus den heutigen Daten)"
+  },
+  {
+    "id": "loesungsbeispiele",
+    "grund": "a",
+    "beleg": "−Bedingung participants le 10000 (nur im Archiv; heutige Angabe gilt); +Bedingung participants le 35 (aus den heutigen Daten)"
+  },
+  {
+    "id": "markt-der-moeglichkeiten",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "markt-der-moeglichkeiten",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "marshmallow-challenge",
+    "grund": "a",
+    "beleg": "−F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "marshmallow-challenge",
+    "grund": "a",
+    "beleg": "−Fakt methods funktion:metakognition (nur im Archiv; heutige Angabe gilt)"
+  },
+  {
+    "id": "messreihe-auswertung",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "microlearning-spaced",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "microteaching",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "model-united-nations",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "modellbildung",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "mooc-kursformat",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "morphologischer-kasten",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "multiple-choice-test",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "multiple-choice-test",
+    "grund": "a",
+    "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten)"
+  },
+  {
+    "id": "one-minute-paper",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "pair-programming",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "pair-programming",
+    "grund": "a",
+    "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten)"
+  },
+  {
+    "id": "papiercomputer",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "parlamentssimulation",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "pecha-kucha",
+    "grund": "a",
+    "beleg": "−F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F41 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "pecha-kucha",
+    "grund": "a",
+    "beleg": "+Fakt material_types geraet (aus den heutigen Daten)"
+  },
+  {
+    "id": "peer-assessment",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "peer-feedback-rubric",
+    "grund": "a",
+    "beleg": "−F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "peer-feedback-rubric",
+    "grund": "a",
+    "beleg": "−Fakt methods funktion:anwendung (nur im Archiv; heutige Angabe gilt)"
+  },
+  {
+    "id": "peer-instruction",
+    "grund": "a",
+    "beleg": "+F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "peer-instruction",
+    "grund": "a",
+    "beleg": "+Fakt methods funktion:problemloesen (aus den heutigen Daten)"
+  },
+  {
+    "id": "planspiel",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "podcast-produktion",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "podcast-produktion",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "poster-session",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "problemorientiertes-lernen",
+    "grund": "a",
+    "beleg": "−F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "problemorientiertes-lernen",
+    "grund": "a",
+    "beleg": "−Bedingung available_time_seconds ge 10800 (nur im Archiv; heutige Angabe gilt); +Bedingung available_time_seconds ge 5400 (aus den heutigen Daten)"
+  },
+  {
+    "id": "productive-failure",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "projektmethode",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "provokationstechnik",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "punktabfrage",
+    "grund": "a",
+    "beleg": "+Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "quellenkritik-faktencheck",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "relevanzbaum",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "reverse-brainstorming",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "rosenshine-daily-review",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "scamper",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "schnitzeljagd",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "schnitzeljagd",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains aussenort (aus den heutigen Daten)"
+  },
+  {
+    "id": "schuelercoaching",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "schuelercoaching",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "schuelerlabor-frei",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "serious-game",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten)"
+  },
+  {
+    "id": "simulation-globale",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "sos-modell",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "spielform-zielspiel",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "stationenlernen",
+    "grund": "a",
+    "beleg": "+F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "stationenlernen",
+    "grund": "a",
+    "beleg": "−Bedingung resource_capabilities contains stellflaeche (nur im Archiv; heutige Angabe gilt); +Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "stationstraining-bewegung",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "stationstraining-bewegung",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "stegreiftheater",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "stop-motion-erklaerfilm",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "storyline-methode",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "storytelling",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "supervision-gruppe",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "survey-feedback",
+    "grund": "a",
+    "beleg": "+F41 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "survey-feedback",
+    "grund": "a",
+    "beleg": "+Fakt material_types geraet (aus den heutigen Daten)"
+  },
+  {
+    "id": "swot-analyse",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "synektik",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "szenario-technik",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert), +F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "szenario-technik",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "szenische-interpretation",
+    "grund": "b",
+    "beleg": "gleiche Werte, nur Status oder Rolle der Aussage (Quelle im Profil statt im Archiv)"
+  },
+  {
+    "id": "szenische-interpretation",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "tafelbild-entwicklung",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "tafelbild-entwicklung",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "tandem-lernen",
+    "grund": "a",
+    "beleg": "+F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "tandem-lernen",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "teil-ganz-ueben",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "textlupe",
+    "grund": "a",
+    "beleg": "−F47 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "textlupe",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "tps",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert), +F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "tps",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten); +Fakt evidence_channels response (aus den heutigen Daten)"
+  },
+  {
+    "id": "training-sozialer-fertigkeiten",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "umfrage",
+    "grund": "b",
+    "beleg": "gleiche Werte, nur Status oder Rolle der Aussage (Quelle im Profil statt im Archiv)"
+  },
+  {
+    "id": "umfrage",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "unangeleitete-gruppenarbeit",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "ursache-wirkungs-diagramm",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "vergleichende-instruktion",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "verschachteltes-ueben",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "verschachteltes-ueben",
+    "grund": "a",
+    "beleg": "+Bedingung supports_reading eq true (aus den heutigen Daten)"
+  },
+  {
+    "id": "versuchsplanung",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten)"
+  },
+  {
+    "id": "vier-stufen-methode",
+    "grund": "a",
+    "beleg": "−F14 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F14 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "vier-stufen-methode",
+    "grund": "a",
+    "beleg": "−Bedingung participants le 12 (nur im Archiv; heutige Angabe gilt); +Bedingung participants le 20 (aus den heutigen Daten)"
+  },
+  {
+    "id": "vorfuehrung-rueckmeldung",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "vorlesung-klassisch",
+    "grund": "a",
+    "beleg": "−F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F37 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "vorlesung-klassisch",
+    "grund": "a",
+    "beleg": "−Bedingung available_time_seconds ge 1800 (nur im Archiv; heutige Angabe gilt); +Bedingung available_time_seconds ge 1200 (aus den heutigen Daten)"
+  },
+  {
+    "id": "vortrag-prompts",
+    "grund": "a",
+    "beleg": "+F15 (Baustein seit FMT 4 geändert), +F40 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "vortrag-prompts",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains schreibplatz (aus den heutigen Daten); +Bedingung supports_writing eq true (aus den heutigen Daten)"
+  },
+  {
+    "id": "votum-ei",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "waldpaedagogik",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "wandzeitung",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "werkstattunterricht",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "werkstattunterricht",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "wiki-kollaboration",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "wiki-kollaboration",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "wirbelgruppe",
+    "grund": "a",
+    "beleg": "+F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "wirbelgruppe",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "wochenplanarbeit",
+    "grund": "a",
+    "beleg": "+F39 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr)"
+  },
+  {
+    "id": "wochenplanarbeit",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "woerterwiese",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "woerterwiese",
+    "grund": "b",
+    "beleg": "gleiche Bedingungen, Handlungen und Faktwerte, nur andere Reihenfolge"
+  },
+  {
+    "id": "wortwolke",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "zickzack-dialog",
+    "grund": "a",
+    "beleg": "+F40 (Archiv führte den Lieferstand, der Baustein schon vor FMT 4 nicht mehr), +F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "zickzack-dialog",
+    "grund": "a",
+    "beleg": "+Bedingung resource_capabilities contains bewegungsflaeche (aus den heutigen Daten)"
+  },
+  {
+    "id": "zielscheiben-feedback",
+    "grund": "a",
+    "beleg": "+F47 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "zukunftskonferenz",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "zwei-sterne-ein-wunsch",
+    "grund": "a",
+    "beleg": "+F18 (Baustein seit FMT 4 geändert)"
+  },
+  {
+    "id": "suche30:001:S01",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:002:S02",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:003:S03",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:004:S04",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:005:S05",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:006:S06",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:007:S07",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:008:S08",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:009:S09",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:010:S10",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:011:S11",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:012:S12",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:013:S13",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:014:S14",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:015:B01",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:016:B02",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:017:B03",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:018:H01",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:019:H02",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:020:H03",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:021:H04",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:022:E01",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:023:E02",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:024:E03",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:025:X01",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:026:X02",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:027:X03",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:028:X04",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:029:X05",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:030:X06",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:031:X07",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:032:X08",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:033:X09",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:034:X10",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:035:X11",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:036:X12",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:037:G01",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:038:G02",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:039:G03",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:040:G04",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:041:G05",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:042:G06",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:043:G07",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:044:G08",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:045:G09",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:046:G10",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:047:G11",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:048:G12",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:049:G13",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:050:G14",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:051:Z01",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:052:Z02",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:053:Z03",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:054:Z04",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:055:Z05",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:056:Z06",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:057:Z07",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:058:Z08",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:059:Z09",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:060:Z10",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:061:Z11",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:062:Z12",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:063:W01",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:064:W02",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:065:W03",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:066:W04",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:067:W05",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:068:W06",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:069:W07",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:070:W08",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:071:W09",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:072:W10",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:073:W11",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:074:W12",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:075:W13",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:077:W15",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:078:V01",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:079:V02",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:080:V03",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:082:V05",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:083:V06",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:084:V07",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:085:V08",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:086:V09",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:087:V10",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:088:V11",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:089:V12",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:090:B01",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:092:B03",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:093:B04",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:094:B05",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:096:B07",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:114:U-leer-suche",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:115:U-tg-ohne-anzahl",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:116:U-geraete-null",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:117:U-je-person",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:118:U-kontext",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:119:U-block",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche30:120:U-viel",
+    "gruppe": "suche30",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche32:beispiel:01_suche_zielpassung",
+    "gruppe": "suche32",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche32:beispiel:03_ideensuche",
+    "gruppe": "suche32",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche32:beispiel:04_teilgruppen",
+    "gruppe": "suche32",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche32:beispiel:05_zuhausephase",
+    "gruppe": "suche32",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche32:beispiel:07_knappe_anfrage",
+    "gruppe": "suche32",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche32:suche:01_sportplatz_leistung",
+    "gruppe": "suche32",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche32:suche:02_text_schreiben",
+    "gruppe": "suche32",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche32:suche:03_online_seminar",
+    "gruppe": "suche32",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche32:suche:04_wiederholen",
+    "gruppe": "suche32",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche32:suche:05_hoeren_gleichstand",
+    "gruppe": "suche32",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "suche32:suche:06_verbindlichkeit",
+    "gruppe": "suche32",
+    "grund": "a",
+    "beleg": "Gegenprobe: mit den Katalogdaten des Archivs liefert die neue Engine die alte Antwort; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "teilgruppen:hoeren-tps",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "tps verlangt heute Schreiben (F15 cap.create_text aus dem Baustein); die Variante braucht daher auch cap.create_text"
+  },
+  {
+    "id": "abrufquiz",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA002, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "aktives-zuhoeren",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA003, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "amerikanische-debatte",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA004, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "ampelspiel",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA006, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "aufwaermen",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA008, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "belehrbarer-ki-agent",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA010, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "blended-learning",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA014, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "blitz-anwendung",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA015, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "blitzlicht",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA016, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "brain-dump",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA017, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "brainstorming",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA018, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "brainwriting-635",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA019, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "case-based-learning",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA022, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "chorsprechen",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA024, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "clustering-schreiben",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA025, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "cognitive-apprenticeship",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA027, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "collective-notebook",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA028, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "computerunterstuetztes-lernen",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA029, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "concept-cartoon",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA030, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "concept-mapping",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA031, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "cool-down-auswertung",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA032, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "cornell-methode",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA033, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "darstellungswechsel",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA034, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "dauer-intervallmethode",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA035, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "deduktives-erlaeutern",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA036, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "design-thinking",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA039, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "dialogisches-lernen",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA040, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "drei-stufen-lektion",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA044, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "dual-praxismodul",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA045, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "ecriture-automatique",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA048, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "eduscrum",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA049, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "egg-race",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA050, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "einzelarbeit-uebung",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA051, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "elevator-pitch",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA052, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "epochenunterricht",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA055, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "erfindungsaufgabe",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA056, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "erklaervideo",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA057, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "eselsbruecken-mnemonik",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA060, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "fallstudie",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA065, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "fehleranalyse",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA067, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "fishbowl",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA069, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "freewriting",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA073, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "freie-internetrecherche",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA074, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "freies-stoebern-leseecke",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA075, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "freinet-druckerei",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA076, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "galeriemethode",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA078, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "gestaltungsaufgabe-gruppen",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA082, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "godly-play",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA083, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "gradual-release",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA084, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "gruppenrallye",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA089, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "gruppenturnier",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA090, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "induktives-entdecken",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA092, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "jeux-dramatiques",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA095, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "karikatur-bildanalyse",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA098, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "ki-chat",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA100, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "ki-lernbegleiter-adaptiv",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA101, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "ki-simulationsdialog",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA103, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "ki-textfeedback",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA104, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "ki-tutor",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA105, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
+  },
+  {
+    "id": "kooperatives-skript",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA115, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "kreatives-schreiben",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA117, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "kriteriales-rubric",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA118, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "lehrfilm-rezeption",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA123, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "leittextmethode",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA125, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "lernen-am-modell",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA128, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "lernen-durch-lehren",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA129, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "lernfeld-curriculum",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA131, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "lernprodukt-galerie",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA135, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "lerntheke",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA138, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
+  },
+  {
+    "id": "lernvertrag",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA139, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "loci-methode",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA141, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "makerspace-tueftelwerkstatt",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA142, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "mastery-learning-bloom",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA145, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "methode-66",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA146, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "methodische-uebungsreihe",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA147, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "microlearning-impuls",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA148, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "mind-mapping",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA151, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "murmelgruppe",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA155, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "museumsgang",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA156, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "mystery-methode",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA157, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "netzplantechnik-projekt",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA158, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "nominal-group-technique",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA159, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "numbered-heads-together",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA160, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "osborn-checkliste",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA162, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "partnerarbeit",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA166, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "partnerpuzzle",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA167, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "pinnwandmoderation",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA172, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "placemat",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA173, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "planspiel-simulation-computer",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA174, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "podiumsdiskussion",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA177, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "pomodoro-lernzyklus",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA178, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "positionslinie",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA179, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "praxisauftrag-arbeitsplatz",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA181, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "pro-contra-debatte",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA182, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "programmierte-unterweisung",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA185, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "redestabrunde",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA188, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "referat",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA189, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "reflexionsprompt",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA190, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
+  },
+  {
+    "id": "reziprokes-lesen",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA193, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "rollenspiel",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA194, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "satzmuster-redemittel",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA195, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "scaffolding-hilfen",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA196, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "schneeball-verfahren",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA198, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "schreiben-mit-schreibrahmen",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA200, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "schreibgespraech",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA201, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "schreibkonferenz",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA202, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "sechs-denkhuete",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA205, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "selbstevaluation-bogen",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA206, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "selbstorganisiertes-lernen",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA207, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "service-learning",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA208, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "siebensprung-pbl",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA209, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "sketchnotes",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA211, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "sokratisches-gespraech",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA212, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "soziometrie-aufstellung",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA214, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "spiral-wiederholung",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA216, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "sportmotorischer-test",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA217, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "sprachvergleich",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA218, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "sq3r-lesemethode",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA219, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "standbild",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA220, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "station-rotation-blended",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA221, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "strukturierte-gruppenreflexion",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA228, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "strukturierte-kontroverse",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA229, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "strukturlegetechnik",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA230, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "stummer-impuls",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA231, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "switch-rollentausch",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA234, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "team-based-learning",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA240, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "text-exzerpieren",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA242, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "thinking-at-the-edge",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA244, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "transferauftrag-variation",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA247, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "uebung-variation",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA248, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "vbe",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA251, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
+  },
+  {
+    "id": "vier-ecken-methode",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA252, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "vorhersage-aufgabe",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA255, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "walt-disney-methode",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA259, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "webquest",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA261, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "world-cafe",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA267, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "zielsetzung-planungsbogen",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA270, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt; Wahlmöglichkeit folgt dem kuratierten Lernweg"
+  },
+  {
+    "id": "zukunftswerkstatt",
+    "grund": "a",
+    "beleg": "F17 Entscheidungsrecht bereinigt (K41-DA272, 2026-12-10): KI-Vorschlag und aktiver Wert zu einem Wert je Bereich zusammengeführt"
+  },
+  {
+    "id": "freispiel-primar",
+    "grund": "a",
+    "beleg": "F47 Differenzierungsmodus nachgetragen (K41-FN…, Nachtrag 2026-12-10, Jan freigegeben): uniform, weil keine vorab zugeteilten Varianten genannt sind"
+  },
+  {
+    "id": "juniorfirma-schuelerfirma",
+    "grund": "a",
+    "beleg": "F47 Differenzierungsmodus nachgetragen (K41-FN…, Nachtrag 2026-12-10, Jan freigegeben): uniform, weil keine vorab zugeteilten Varianten genannt sind"
+  },
+  {
+    "id": "laborfuehrerschein",
+    "grund": "a",
+    "beleg": "F47 Differenzierungsmodus nachgetragen (K41-FN…, Nachtrag 2026-12-10, Jan freigegeben): uniform, weil keine vorab zugeteilten Varianten genannt sind"
+  },
+  {
+    "id": "mathekonferenz",
+    "grund": "a",
+    "beleg": "F47 Differenzierungsmodus nachgetragen (K41-FN…, Nachtrag 2026-12-10, Jan freigegeben): uniform, weil keine vorab zugeteilten Varianten genannt sind"
+  },
+  {
+    "id": "versuchsprotokoll",
+    "grund": "a",
+    "beleg": "F47 Differenzierungsmodus nachgetragen (K41-FN…, Nachtrag 2026-12-10, Jan freigegeben): uniform, weil keine vorab zugeteilten Varianten genannt sind"
+  },
+  {
+    "id": "produktives-lernen",
+    "grund": "a",
+    "beleg": "Typisierung: strittiger Fall, von Claude als Ablaufgerüst entschieden (K41-TY…, 2026-12-11, docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md)"
+  }
 ]

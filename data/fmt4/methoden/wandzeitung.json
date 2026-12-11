@@ -395,7 +395,10 @@
       "rolle": "hinweis",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "fmt2.1",
+      "begruendung": "Format: langfristiges, prozessbegleitendes Plakat",
+      "begruendung_von": "claude",
+      "begruendung_datum": "2026-12-11"
     },
     {
       "facette": "objective.supported_process",
@@ -1017,6 +1020,19 @@
         ],
         "freigegeben": "2026-12-11",
         "begruendung": "Typisierungsprüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): Die Beschreibung nennt ein prozessbegleitendes, längerfristiges Vorgehen; Handlungsebene ebene.stunde → ebene.einheit."
+      },
+      {
+        "id": "K41-CE049",
+        "facette": "method.specialized",
+        "vorher": [
+          true
+        ],
+        "nachher": [
+          true
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als Format (langfristiges, prozessbegleitendes Plakat); kein Situationssignal passt."
       }
     ]
   }

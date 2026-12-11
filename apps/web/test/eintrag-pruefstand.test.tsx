@@ -91,6 +91,7 @@ describe("Prüfstand je Eintrag: Rechnung", () => {
     expect(herkunftArt("fmt3:setzung:fmt07-pilot")).toBe("setzung");
     expect(herkunftArt("freigabe:K41-DA070")).toBe("freigabe");
     expect(herkunftArt("regel:e3-e8")).toBe("regel");
+    expect(herkunftArt("entscheidung:claude-2026-12-11")).toBe("entscheidung");
     expect(herkunftArt(undefined)).toBe("sonst");
     expect(herkunftArt("etwas")).toBe("sonst");
   });

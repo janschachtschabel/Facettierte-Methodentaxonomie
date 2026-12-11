@@ -45,7 +45,17 @@ for (const k of korrekturen) {
   // Neue Werte direkt hinter die letzte Aussage derselben Facette, damit die Reihenfolge im Baustein lesbar bleibt
   for (const w of k.hinzufuegen || []) {
     if (p.aussagen.some((a) => a.facette === k.facette && a.stand === 'aktiv' && gleich(a.wert, w))) continue;
-    const neu = { facette: k.facette, wert: w, rolle: f.rolle, stand: 'aktiv', review: 'freigegeben', quelle: `freigabe:${k.id}`, ...(f.kraft === 'hart' ? { kraft: 'hart' } : {}) };
+    const neu = {
+      facette: k.facette,
+      wert: w,
+      rolle: f.rolle,
+      stand: 'aktiv',
+      review: 'freigegeben',
+      quelle: `freigabe:${k.id}`,
+      ...(f.kraft === 'hart' ? { kraft: 'hart' } : {}),
+      ...(k.entschieden_von ? { entschieden_von: k.entschieden_von } : {}),
+      ...(k.beleg ? { beleg: k.beleg } : {})
+    };
     const letzte = p.aussagen.map((a) => a.facette).lastIndexOf(k.facette);
     p.aussagen.splice(letzte >= 0 ? letzte + 1 : p.aussagen.length, 0, neu);
   }
@@ -54,7 +64,7 @@ for (const k of korrekturen) {
   const erledigt = (k.vorschlaege_erledigt || []).filter((w) => p.aussagen.some((a) => a.facette === k.facette && a.stand === 'vorschlag' && gleich(a.wert, w)));
   p.aussagen = p.aussagen.filter((a) => !(a.facette === k.facette && a.stand === 'vorschlag' && erledigt.some((w) => gleich(w, a.wert))));
   for (const w of erledigt) erledigteVorschlaege.push({ kennung: k.kennung, facette: k.facette, wert: w });
-  (p.provenienz.korrekturen_4_0 ||= []).push({ id: k.id, facette: k.facette, vorher, nachher, ...(erledigt.length ? { vorschlaege_erledigt: erledigt } : {}), freigegeben: k.freigegeben, begruendung: k.begruendung });
+  (p.provenienz.korrekturen_4_0 ||= []).push({ id: k.id, facette: k.facette, vorher, nachher, ...(erledigt.length ? { vorschlaege_erledigt: erledigt } : {}), freigegeben: k.freigegeben, ...(k.entschieden_von ? { entschieden_von: k.entschieden_von } : {}), begruendung: k.begruendung });
   protokoll.push(`${k.id} ${k.kennung} ${k.facette}: ${JSON.stringify(vorher)} → ${JSON.stringify(nachher)}`);
   if (!trocken) fs.writeFileSync(profilPfad(k.kennung), JSON.stringify(p, null, 2) + '\n');
   geaendert++;
@@ -80,6 +90,9 @@ if (fs.existsSync(fmt3Datei)) {
     a.stand = 'aktiv';
     a.review = 'freigegeben';
     a.freigegeben = e.freigegeben;
+    // Wer einen strittigen Fall entschieden hat (z. B. claude) und der Satz der Entscheidung stehen an der Aussage.
+    if (e.entschieden_von) a.entschieden_von = e.entschieden_von;
+    if (e.beleg) a.beleg = e.beleg;
     protokoll.push(`FMT-3-Vorschlag ${e.kennung} ${e.facette}: aktiviert`);
     if (!trocken) fs.writeFileSync(profilPfad(e.kennung), JSON.stringify(p, null, 2) + '\n');
     geaendert++;

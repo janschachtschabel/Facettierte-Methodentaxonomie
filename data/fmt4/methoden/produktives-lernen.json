@@ -601,58 +601,59 @@
     },
     {
       "facette": "method.class",
-      "wert": "klasse.methode",
+      "wert": "klasse.geruest",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-TY007",
+      "entschieden_von": "claude",
+      "beleg": "Praxisplatz und Auswertungsgruppe sind der Rahmen; was dort geschieht, füllen andere Methoden (Frage 2)."
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.anwendung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.erfahrung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.reflexion",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 3,
-      "beleg": "zweck_quelle: korrigiert"
-    },
-    {
-      "facette": "method.action_level",
-      "wert": "ebene.einheit",
-      "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.einheit",
       "rolle": "hinweis",
       "stand": "aktiv",
-      "review": "unreviewed",
-      "quelle": "regel:handlungsebene-2026-12-11"
+      "review": "freigegeben",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {
@@ -729,7 +730,30 @@
         "stand": "vorschlag",
         "quelle": "fmt3:ki_kuration_3.2.2"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "lernfragen",
+        "name": "Lernfragen vereinbaren",
+        "lernfunktion": [
+          "orientierung"
+        ],
+        "reichweite": "r1",
+        "pflicht": true
+      },
+      {
+        "kennung": "auswertung",
+        "name": "Praxis fachlich auswerten",
+        "lernfunktion": [
+          "verstehen",
+          "metakognition"
+        ],
+        "reichweite": "r1",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "Claude-Entscheidung 2026-12-11: Plätze nach der Einordnung als Ablaufgerüst, aus Kernkomponenten und Schritten abgeleitet, ungeprüft"
   },
   "evidenz": [
     {
@@ -872,10 +896,11 @@
           ]
         },
         "dauer_typisch_min": 900,
-        "ansatz": null,
+        "ansatz": "ansatz.erfahrung",
         "pattern": false,
         "probleme": [],
-        "korrektur_grund": "Lernen in der Praxis"
+        "korrektur_grund": "Lernen in der Praxis",
+        "ansatz_entschieden": "Claude-Entscheidung 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md)"
       }
     }
   },
@@ -1015,6 +1040,22 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-TY007",
+        "facette": "method.class",
+        "vorher": [],
+        "nachher": [
+          "klasse.geruest"
+        ],
+        "vorschlaege_erledigt": [
+          "klasse.methode"
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Praxisplatz und Auswertungsgruppe sind der Rahmen; was dort geschieht, füllen andere Methoden (Frage 2)."
       }
     ]
   }

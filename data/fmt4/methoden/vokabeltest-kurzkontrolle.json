@@ -384,6 +384,17 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "selection.occasion",
+      "wert": "test",
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "entscheidung:claude-2026-12-11",
+      "entschieden_von": "claude",
+      "entschieden": "2026-12-11"
+    },
+    {
       "facette": "objective.supported_process",
       "wert": "erinnern",
       "rolle": "angebot",
@@ -771,6 +782,19 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-CE003",
+        "facette": "selection.occasion",
+        "vorher": [],
+        "nachher": [
+          "test"
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): Anlass „test“ (schriftliche Kurzkontrolle); die Spezialisierung bleibt; fehlt der Anlass in der Anfrage, rückt die Methode weiter nach hinten."
       }
     ]
   }

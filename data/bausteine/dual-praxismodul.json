@@ -130,6 +130,28 @@
       "name": "Systematische Rückbindung der Praxis an fachliche Konzepte"
     }
   ],
+  "slot": [
+    {
+      "kennung": "ziele",
+      "name": "Beobachtungsziele klären",
+      "lernfunktion": [
+        "orientierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "bericht",
+      "name": "Bericht und Kolloquium",
+      "lernfunktion": [
+        "metakognition",
+        "diagnose"
+      ],
+      "reichweite": "r2",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Beobachtungs- und Reflexionsbogen für die Praxisphase"
   ],

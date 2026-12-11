@@ -87,6 +87,9 @@
   "nachbedingung": [
     "leistung-trainiert"
   ],
+  "anlass": [
+    "praxis-handwerk"
+  ],
   "dauerMin": 12,
   "dauerMax": 45,
   "gruppeMin": 1,

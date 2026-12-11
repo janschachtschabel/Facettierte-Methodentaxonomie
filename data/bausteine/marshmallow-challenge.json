@@ -89,6 +89,9 @@
     "problem-erschlossen",
     "lernen-reflektiert"
   ],
+  "anlass": [
+    "kreativ"
+  ],
   "dauerMin": 20,
   "dauerMax": 30,
   "gruppeMin": 6,

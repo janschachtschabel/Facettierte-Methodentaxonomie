@@ -150,6 +150,36 @@
       "name": "Bearbeitung fortlaufender Ereignisse, Konflikte und authentischer Text-/Fachprodukte"
     }
   ],
+  "slot": [
+    {
+      "kennung": "ort",
+      "name": "Ort und Figuren entwerfen",
+      "lernfunktion": [
+        "orientierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "ereignis",
+      "name": "Ereignis bearbeiten",
+      "lernfunktion": [
+        "anwendung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "auswertung",
+      "name": "Auswertung und Rückbindung",
+      "lernfunktion": [
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Großes Wandplakat / Ortsplan",
     "Rollensteckbriefe",

@@ -140,6 +140,29 @@
       "name": "Regelmäßige Geschäftsberichte und fachliche Reflexionsschleifen"
     }
   ],
+  "slot": [
+    {
+      "kennung": "geschaeftsplan",
+      "name": "Geschäftsidee und Geschäftsplan",
+      "lernfunktion": [
+        "orientierung",
+        "problemloesen"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "bericht",
+      "name": "Meilenstein und Geschäftsbericht",
+      "lernfunktion": [
+        "metakognition",
+        "diagnose"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Projekt- & Kalkulationsvorlagen",
     "Protokollbuch"

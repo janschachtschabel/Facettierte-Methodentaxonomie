@@ -681,50 +681,59 @@
     },
     {
       "facette": "method.class",
-      "wert": "klasse.methode",
+      "wert": "klasse.geruest",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-TY005",
+      "entschieden_von": "claude",
+      "beleg": "Produktion, Vertrieb und Buchhaltung werden über Wochen mit eigenen Methoden gefüllt; die Juniorfirma gibt Rahmen und Takt vor (Frage 2)."
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.anwendung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: nachgeprueft"
+      "beleg": "zweck_quelle: nachgeprueft",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.erfahrung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: nachgeprueft"
+      "beleg": "zweck_quelle: nachgeprueft",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.kooperation",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 3,
-      "beleg": "zweck_quelle: nachgeprueft"
+      "beleg": "zweck_quelle: nachgeprueft",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.modul",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "differentiation.mode",
@@ -741,14 +750,6 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN092"
-    },
-    {
-      "facette": "method.action_level",
-      "wert": "ebene.modul",
-      "rolle": "hinweis",
-      "stand": "aktiv",
-      "review": "unreviewed",
-      "quelle": "regel:handlungsebene-2026-12-11"
     }
   ],
   "komposition": {
@@ -811,7 +812,31 @@
         "stand": "vorschlag",
         "quelle": "fmt3:ki_kuration_3.2.2"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "geschaeftsplan",
+        "name": "Geschäftsidee und Geschäftsplan",
+        "lernfunktion": [
+          "orientierung",
+          "problemloesen"
+        ],
+        "reichweite": "r2",
+        "pflicht": true
+      },
+      {
+        "kennung": "bericht",
+        "name": "Meilenstein und Geschäftsbericht",
+        "lernfunktion": [
+          "metakognition",
+          "diagnose"
+        ],
+        "reichweite": "r1",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "Claude-Entscheidung 2026-12-11: Plätze nach der Einordnung als Ablaufgerüst, aus Kernkomponenten und Schritten abgeleitet, ungeprüft"
   },
   "evidenz": [
     {
@@ -966,7 +991,7 @@
           ]
         },
         "dauer_typisch_min": 1800,
-        "ansatz": null,
+        "ansatz": "ansatz.projekt",
         "pattern": false,
         "probleme": [],
         "nachpruefung": {
@@ -982,7 +1007,8 @@
             "ebene": "ebene.einheit",
             "ansatz": null
           }
-        }
+        },
+        "ansatz_entschieden": "Claude-Entscheidung 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md)"
       }
     }
   },
@@ -1183,6 +1209,20 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung nach Abgabe, Meilenstein oder am Ende der Einheit"
+      },
+      {
+        "id": "K41-TY005",
+        "facette": "method.class",
+        "vorher": [],
+        "nachher": [
+          "klasse.geruest"
+        ],
+        "vorschlaege_erledigt": [
+          "klasse.methode"
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Produktion, Vertrieb und Buchhaltung werden über Wochen mit eigenen Methoden gefüllt; die Juniorfirma gibt Rahmen und Takt vor (Frage 2)."
       }
     ]
   }

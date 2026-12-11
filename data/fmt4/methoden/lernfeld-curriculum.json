@@ -609,46 +609,46 @@
       "facette": "method.class",
       "wert": "klasse.geruest",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Nachprüfung 2026-12-04: Modulrahmen aus Lernsituation, Planung, bedarfsorientierter Erarbeitung und Diagnose; die Kernphasen werden mit anderen Methoden gefüllt, die Lernsituation steuert die Arbeit (problemlösend).; Abgleich: Name und Beschreibung nennen ausdrücklich ein Modul; ein Lernfeld umfasst ein ganzes Modul, nicht eine Reihe. Gleich wie die anderen Kursformate (MOOC, Schülerfirma)."
+      "beleg": "Die Lernsituation gibt Rahmenauftrag, Planung, Erarbeitung und Diagnose vor; die Erarbeitung füllen andere Methoden (Frage 2). Zugleich Grenzfall nach Frage 0 (Curriculumkonzept); als Gerüst geführt, weil die Phasenfolge beschrieben ist.",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.anwendung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.organisation",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: korrigiert"
-    },
-    {
-      "facette": "method.action_level",
-      "wert": "ebene.modul",
-      "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.modul",
       "rolle": "hinweis",
       "stand": "aktiv",
-      "review": "unreviewed",
-      "quelle": "regel:handlungsebene-2026-12-11"
+      "review": "freigegeben",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {
@@ -719,7 +719,40 @@
         "stand": "vorschlag",
         "quelle": "fmt3:ki_kuration_3.2.2"
       }
-    ]
+    ],
+    "plaetze": [
+      {
+        "kennung": "lernsituation",
+        "name": "Lernsituation einführen",
+        "lernfunktion": [
+          "orientierung"
+        ],
+        "reichweite": "r1",
+        "pflicht": true
+      },
+      {
+        "kennung": "erarbeitung",
+        "name": "Fachtheorie erarbeiten und anwenden",
+        "lernfunktion": [
+          "erwerb",
+          "anwendung"
+        ],
+        "reichweite": "r2",
+        "pflicht": true
+      },
+      {
+        "kennung": "diagnose",
+        "name": "Kompetenzstand und Reflexion",
+        "lernfunktion": [
+          "diagnose",
+          "metakognition"
+        ],
+        "reichweite": "r1",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ],
+    "plaetze_herkunft": "Claude-Entscheidung 2026-12-11: Plätze nach der Einordnung als Ablaufgerüst, aus Kernkomponenten und Schritten abgeleitet, ungeprüft"
   },
   "evidenz": [
     {
