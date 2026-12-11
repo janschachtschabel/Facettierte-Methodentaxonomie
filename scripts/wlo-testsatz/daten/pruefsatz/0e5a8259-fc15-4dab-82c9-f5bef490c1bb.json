@@ -1,0 +1,14 @@
+{"wlo_id": "0e5a8259-fc15-4dab-82c9-f5bef490c1bb", "titel": "Biokraftstoffe", "anbieter": "Handwerk macht Schule", "lizenz": "COPYRIGHT_FREE", "url": "https://www.handwerk-macht-schule.de/faecherwelt/mint-mathematik-informatik-naturwissenschaften-technik/unterrichtseinheit/ue/biokraftstoffe/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 5",
+ "eingabe": {"fach": "Chemie", "stufe": "sek2", "klasse": "12/13", "dauer_min": 45,
+   "thema": "Klassische und alternative Kraftstoffe im Vergleich",
+   "ziele": ["Unterschiede zwischen klassischen und alternativen Kraftstoffen nennen", "Problematik des CO2-Ausstoßes und Treibhauseffekt erklären", "Maßnahmen zur Senkung von CO2-Emissionen überlegen"],
+   "vorwissen": "Kohlenwasserstoffe, chemisches Grundwissen, Recherchefähigkeit", "lerngruppe": null, "ausstattung": ["Rapsölflasche", "Tafel", "Arbeitsblatt 1"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Gelenktes Unterrichtsgespräch mit Gegenstandsimpuls und Mindmap", "lernhandlung": "Assoziationen zu einer Rapsölflasche sammeln, Vorwissen zu alternativen Kraftstoffen austauschen", "material": "Rapsölflasche, Tafel"},
+   {"name": "Erarbeitung I", "minuten": null, "sozialform": "gemischt", "methode": "Arbeitsblattarbeit in Einzel- oder Paararbeit", "lernhandlung": "Grundlagen alternativer Kraftstoffe anhand ausgewählter Aufgaben erarbeiten", "material": "Arbeitsblatt 1"},
+   {"name": "Präsentation und Sicherung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Lernenden-Lehrkraft-Gespräch", "lernhandlung": "Ergebnisse vorstellen und besprechen, Treibhauseffekt wiederholen", "material": null},
+   {"name": "Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Abschlussgespräch", "lernhandlung": "Stunde rückblickend zusammenfassen, optionale Hausaufgabe erhalten", "material": "Arbeitsblatt 1, Aufgabe 3"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": false, "differenzierung": "Aufgaben mit Sternen nach Schwierigkeit gekennzeichnet; Auswahl einzelner Aufgaben möglich", "pruefung_leistung": false},
+ "unsicher": ["Gesamteinheit 5 bis 6 Stunden; Angabe 'von 5' nach gegliederten Stunden 1, 2-3, 4-5", "Sozialform Erarbeitung I wahlweise Einzel- oder Paararbeit, daher gemischt", "Ziele aus Einheitsbeschreibung und Arbeitsblatt 1 erschlossen"]}

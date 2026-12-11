@@ -1,0 +1,13 @@
+{"wlo_id": "c9b1c0c7-7210-44cd-8389-0a25cea80c9f", "titel": "Alles, was im Internet steht, stimmt, oder?", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/deutsch/unterrichtseinheit/ue/alles-was-im-internet-steht-stimmt-oder/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde",
+ "eingabe": {"fach": "Deutsch", "stufe": "sek1", "klasse": "7/8", "dauer_min": 90,
+   "thema": "Glaubwürdigkeit von Internetquellen beurteilen",
+   "ziele": ["Erkennen, dass Online-Informationen nicht automatisch stimmen", "Kriterien zur Qualität von Websites erarbeiten", "Internetangebote mit Kriterien vergleichen und bewerten"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Computer mit Internet", "Plakat"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg und Hinführung", "minuten": null, "sozialform": null, "methode": null, "lernhandlung": "Merkmale glaubwürdiger Internetinformationen erarbeiten", "material": null},
+   {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "kriteriengeleiteter Website-Vergleich", "lernhandlung": "Verschiedene Websites in Kleingruppen vergleichen und bewerten", "material": "Internetseiten, Kriterienliste"},
+   {"name": "Präsentation und Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Präsentation und Plakat", "lernhandlung": "Ergebnisse vorstellen und gute Seiten auf einem Plakat festhalten", "material": "Plakat"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Dauer 90 Min. aus Angabe 'Doppelstunde' abgeleitet", "Sozialform Einstieg nicht angegeben; Plenum der Präsentation erschlossen", "Fach Deutsch oder Politik"]}

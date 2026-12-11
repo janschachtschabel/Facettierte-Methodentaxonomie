@@ -1,0 +1,17 @@
+{"wlo_id": "b655dc6d-a4f2-4f3d-8f84-85525120087d", "titel": "Die Gewinnverteilung bei einer OHG", "anbieter": "Lehrer-Online", "lizenz": "CC_BY_SA", "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/rechnungswesen/unterrichtseinheit/ue/die-gewinnverteilung-bei-einer-ohg/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Rechnungswesen", "stufe": "berufsbildung", "klasse": null, "dauer_min": null,
+   "thema": "Gewinnverteilung einer OHG mit einer Tabellenkalkulation",
+   "ziele": ["Gesetzliche Gewinnverteilung auf ein Fallbeispiel anwenden und mit Excel berechnen", "Gründe für eine vertragliche statt gesetzliche Regelung erkennen", "Excel-Funktionen anwenden und Ergebnisse präsentieren"],
+   "vorwissen": null, "lerngruppe": "zweijährige Höhere Berufsfachschule (NRW)", "ausstattung": ["PCs mit MS Excel", "Arbeitsblätter", "Excel-Datei"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Fallimpuls mit Schüleräußerungen", "lernhandlung": "Benötigte Informationen und Grundlagen für die Gewinnverteilung nennen", "material": "Fallbeschreibung OHG"},
+   {"name": "Informationsauswertung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch, Schülervortrag", "lernhandlung": "Angaben zur Gewinnverteilung auswerten und besprechen", "material": "Arbeitsblatt"},
+   {"name": "Erarbeitung I", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Partnerarbeit am PC", "lernhandlung": "Gewinnverteilung mit Excel ermitteln", "material": "PC, Excel-Datei"},
+   {"name": "Ergebnisvergleich", "minuten": null, "sozialform": "Plenum", "methode": "Schülervortrag", "lernhandlung": "Ergebnisse vorstellen und vergleichen", "material": null},
+   {"name": "Erarbeitung II", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Partnerarbeit", "lernhandlung": "Schwächen der gesetzlichen Regelung herausfiltern und Änderungen für einen Gesellschaftsvertrag sammeln", "material": null},
+   {"name": "Anwendung", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Partnerarbeit am PC", "lernhandlung": "Gewinnverteilung mit vertraglichen Daten neu aufstellen", "material": "PC, Excel-Datei"},
+   {"name": "Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch", "lernhandlung": "Nutzen des PC-Einsatzes im BWL/ReWe-Unterricht reflektieren", "material": null}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Phasennamen nach Inhalt benannt", "Stufe aus Schulform erschlossen (Metadaten: sek2)", "Sozialform Einstieg ('Schüleräußerungen') als Unterrichtsgespräch gewertet", "Stundendauer nicht in Minuten genannt"]}

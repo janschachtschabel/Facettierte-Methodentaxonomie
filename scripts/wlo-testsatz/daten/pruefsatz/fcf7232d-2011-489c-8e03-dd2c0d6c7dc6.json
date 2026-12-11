@@ -1,0 +1,18 @@
+{"wlo_id": "fcf7232d-2011-489c-8e03-dd2c0d6c7dc6", "titel": "NDR-Unterrichtsmaterial zu Brittens \"War Requiem\"", "anbieter": "NDR", "lizenz": "", "url": "https://www.ndr.de/orchester_chor/radiophilharmonie/Unterrichtsmaterial-Brittens-War-Requiem,warrequiem100.html",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 4 bis 6",
+ "eingabe": {"fach": "Musik", "stufe": "sek1", "klasse": "ab 10", "dauer_min": 90,
+   "thema": "Einführung in Brittens War Requiem als Antikriegskomposition",
+   "ziele": ["Eigene Ideen für eine musikalische Kriegsszene entwickeln", "Hintergrund und Entstehung des War Requiem kennenlernen", "Sich für ein Gruppenthema des Projekts entscheiden"],
+   "vorwissen": "gute Englischkenntnisse für das Einführungsvideo", "lerngruppe": null, "ausstattung": ["Smartboard oder Beamer", "Infoblatt Basiswissen", "Einführungsvideo"], "besonderheiten": "optional Pause von 5 Minuten; Vorbereitung auf möglichen Konzertbesuch"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "informierender Stundeneinstieg", "lernhandlung": "Vorhaben und Relevanz des Projekts erfahren", "material": null},
+   {"name": "Erarbeitung I", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Schreibaufgabe", "lernhandlung": "Eine Kriegsszene wählen und Ideen zu ihrer Vertonung notieren", "material": "individuelle Notizen"},
+   {"name": "Diskussion", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": "Blitzlicht", "lernhandlung": "Eigene Ideen reihum kurz vorstellen", "material": "individuelle Notizen"},
+   {"name": "Lehrervortrag", "minuten": 10, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag", "lernhandlung": "Basiswissen zum War Requiem aufnehmen", "material": "Infoblatt Basiswissen"},
+   {"name": "Einführungsvideo", "minuten": 10, "sozialform": "Plenum", "methode": "Videoeinsatz", "lernhandlung": "Englischsprachiges Video zum Werk verfolgen", "material": "Video, Smartboard/Beamer"},
+   {"name": "Erarbeitung II", "minuten": 15, "sozialform": "gemischt", "methode": "Einzelarbeit, dann Partneraustausch", "lernhandlung": "Fragen zum Video beantworten und eigene Ideen mit dem Gelernten vergleichen", "material": "Aufgabenstellungen"},
+   {"name": "Projekt- und Gruppenvorstellung", "minuten": 10, "sozialform": "Lehrervortrag", "methode": "Präsentation", "lernhandlung": "Weiteres Vorgehen und Gruppenthemen kennenlernen", "material": "Präsentation"},
+   {"name": "Gruppeneinteilung und Abschluss", "minuten": 10, "sozialform": "Plenum", "methode": "Selbsteinteilung nach Interesse", "lernhandlung": "Sich einem Gruppenthema zuordnen", "material": null}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Wahl der Gruppenthemen nach Interesse", "pruefung_leistung": false},
+ "unsicher": ["Lizenz im Metadatenkopf leer", "Zuordnung der 10 Minuten zur Projektvorstellung aus verschobener Tabelle erschlossen", "Stufe sek1 aus Klasse 10 und WLO-Metadaten"]}

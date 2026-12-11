@@ -1,0 +1,16 @@
+{"wlo_id": "9ff515c0-055e-4977-b515-c0055e89770c", "titel": "Nachbereitungsstunde zum GeoBreakout Water.GPT", "anbieter": "OERLe", "lizenz": "CC_BY", "url": "https://openup.uni-potsdam.de/pluginfile.php/207770/mod_resource/content/3/Nachbereitsungsarbeitsblatt_-_Water.GPT%20%281%29.pdf",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde",
+ "eingabe": {"fach": "Geografie", "stufe": "sek2", "klasse": "11/12", "dauer_min": 90,
+   "thema": "Nachbereitung eines GeoBreakouts zu Wasserknappheit und nachhaltiger Siedlungsentwicklung",
+   "ziele": ["Spielerfahrungen mit Unsicherheit diskutieren und auf reale Situationen übertragen", "eigene Maßnahme zur Anpassung von Siedlungen an Wasserknappheit entwickeln", "Einfluss des eigenen Handelns auf den Wasserhaushalt erläutern"],
+   "vorwissen": "durchgeführter GeoBreakout Water.GPT; Hydrosphäre, projektorientierte Planung", "lerngruppe": null, "ausstattung": ["Tafel/Präsentation", "Arbeitsblätter", "Scheren, Kleber, Puzzleteile", "Moderationskarten"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum", "methode": "Bildimpuls mit Vergleichsfragen", "lernhandlung": "Abschlussfotos und Punktestände vergleichen, Spielerfahrungen rekapitulieren", "material": "Fotos aus dem GeoBreakout, Präsentation"},
+   {"name": "Erarbeitung 1", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Gruppendiskussion und Maßnahmenentwicklung mit Arbeitsblatt", "lernhandlung": "über Unsicherheit im Spiel sprechen, Übertragung auf Realität erklären und eine Maßnahme entwickeln", "material": "Arbeitsblatt 1"},
+   {"name": "Sicherung 1", "minuten": 10, "sozialform": "Gruppenarbeit", "methode": "Neue Gruppen ähnlich einem Gruppenpuzzle", "lernhandlung": "Ergebnisse in neu gemischten Gruppen vergleichen", "material": "Arbeitsblatt 1"},
+   {"name": "Erarbeitung 2", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Puzzle mit Rechenhilfe", "lernhandlung": "persönlichen Wasserverbrauch berechnen, vergleichen und Sparideen auf Karten notieren", "material": "Arbeitsblatt 2, Puzzle, Scheren, Kleber, Moderationskarten"},
+   {"name": "Sicherung 2", "minuten": 10, "sozialform": "Plenum", "methode": "Gruppenpräsentation", "lernhandlung": "berechneten Verbrauch und Maßnahmen vorstellen", "material": "Arbeitsblatt 2"},
+   {"name": "Ausstieg", "minuten": 5, "sozialform": "Plenum", "methode": "Bildimpuls zur Einordnung", "lernhandlung": "eigenen Verbrauch in deutschen und globalen Durchschnitt einordnen", "material": "Präsentation, Bilder zum Wasserverbrauch"}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Stufe sek2 aus Klassenstufe 11/12, Metadaten sek1", "Sozialform Erarbeitung 1 und 2 aus Arbeitsblättern (Gruppenarbeit) erschlossen", "Bezeichnung Doppelstunde aus 90 Minuten erschlossen"]}

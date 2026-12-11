@@ -1,0 +1,13 @@
+{"wlo_id": "1a6c15b1-f012-43a7-ac15-b1f01253a794", "titel": "Kurzfilm zum Klimawandel mit Stop Motion erstellen", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/klimafilm-mit-stop-motion/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 6",
+ "eingabe": {"fach": "Sachunterricht", "stufe": "primar", "klasse": "4-6", "dauer_min": 45,
+   "thema": "Was ist der Klimawandel? Ursachen und Folgen als Grundlage für einen Stop-Motion-Film",
+   "ziele": ["Vorwissen zum Klimawandel aktivieren", "Ursachen und Folgen des Klimawandels aus Videos zusammenfassen", "Ideen für den späteren Film sammeln"],
+   "vorwissen": "keine", "lerngruppe": null, "ausstattung": ["Beamer/interaktives Whiteboard", "Tablets (1 je 2er-Team)", "Internetzugang"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 5, "sozialform": "Plenum", "methode": "Brainstorming (alternativ Blitzlicht oder stiller Impuls)", "lernhandlung": "Gedanken zum Klimawandel nennen", "material": "Tafel oder Coggle"},
+   {"name": "Arbeitsphase", "minuten": 35, "sozialform": "gemischt", "methode": "Videosichtung mit anschließendem Partneraustausch", "lernhandlung": "Ergebnisse sammeln, Erklärvideos sehen und Ursachen und Folgen im Zweierteam zusammenfassen", "material": "Zwei Erklärvideos zum Klimawandel"},
+   {"name": "Ausblick", "minuten": 5, "sozialform": "Plenum", "methode": "Kurzes Feedback", "lernhandlung": "Rückmeldung geben und auf die Stop-Motion-Einheit vorausblicken", "material": null}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Klasse 4-6 umfasst primar und sek1; Stufe primar wegen Sachkunde-Bezug gewählt, Metadaten nennen sek1", "Fach aus mehreren Fachbezügen gewählt"]}

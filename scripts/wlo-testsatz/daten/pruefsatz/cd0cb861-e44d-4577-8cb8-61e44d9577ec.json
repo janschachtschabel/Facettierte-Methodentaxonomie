@@ -1,0 +1,13 @@
+{"wlo_id": "cd0cb861-e44d-4577-8cb8-61e44d9577ec", "titel": "Kleine Routinen erlernen mit dem BlueBot", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/routinen-erlernen-mit-dem-bluebot/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Sachunterricht", "stufe": "primar", "klasse": "1-4", "dauer_min": 45,
+   "thema": "Alltagsroutinen in die richtige Reihenfolge bringen und mit dem BlueBot abfahren",
+   "ziele": ["Routinen im Tages- und Wochenablauf kennenlernen", "Konzentration und Merkfähigkeit trainieren", "Den BlueBot gezielt zu einem Ziel steuern"],
+   "vorwissen": "keine", "lerngruppe": null, "ausstattung": ["BlueBots (halber Klassensatz)", "Matten", "Bildkarten zu Routinen"], "besonderheiten": "auch als Morgenritual einsetzbar"},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 10, "sozialform": "Plenum", "methode": "Wiederholung der Bedienung und Ideensammlung im Plenum", "lernhandlung": "BlueBot-Funktionen wiederholen, Routinen aus dem Alltag sammeln und Schritte nennen", "material": "BlueBot"},
+   {"name": "Erarbeitung", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Bildkarten deuten, dann Programmieraufgabe in Kleingruppen", "lernhandlung": "BlueBot in richtiger Reihenfolge zu Routinebildern steuern und zu jedem Bild erzählen", "material": "BlueBot, Matte, Abbildungen/Arbeitsblätter"},
+   {"name": "Abschluss", "minuten": 5, "sozialform": "Plenum", "methode": "Fünf-Finger-Feedback", "lernhandlung": "Rückmeldung zur Stunde geben", "material": null}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["BlueBot als programmierbarer Roboter als digitales Medium gewertet"]}

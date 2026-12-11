@@ -1,0 +1,15 @@
+{"wlo_id": "2d7a57a1-e4f3-420c-82eb-b3fe4b973408", "titel": "Der Dopplereffekt und die Entdeckung von Exoplaneten", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/astronomie/unterrichtseinheit/ue/der-dopplereffekt-und-die-entdeckung-von-exoplaneten/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde",
+ "eingabe": {"fach": "Physik", "stufe": "sek2", "klasse": null, "dauer_min": null,
+   "thema": "Akustischer und optischer Dopplereffekt als Methode zur Entdeckung von Exoplaneten",
+   "ziele": ["Akustischen Dopplereffekt phänomenologisch erfahren und qualitativ erklären", "Wissen per Analogie auf den optischen Dopplereffekt übertragen", "Radialgeschwindigkeitskurve eines Sterns deuten", "Grenzen der Analogie zwischen Schall und Licht benennen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Stimmgabel", "Tafel/Arbeitsblatt", "Rechner mit Internet oder Präsentationsrechner mit Beamer", "Java-Applet/Animation"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Projektionsbild als Impuls, Lehrervortrag und Lehrer-Schüler-Gespräch", "lernhandlung": "Problem aufnehmen, Vergleichstabelle anlegen, f-t-Diagramm kennenlernen", "material": "Projektionsbild, Tafel/Arbeitsblatt"},
+   {"name": "Akustischer Dopplereffekt (geradlinige Bewegung)", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Freihandexperiment mit bewegter Stimmgabel als Lehrerdemonstration", "lernhandlung": "Tonhöhenänderung hören, Alltagserfahrungen nennen, Frequenzverlauf ins Diagramm übertragen", "material": "Stimmgabel, Animation, Arbeitsblatt"},
+   {"name": "Akustischer Dopplereffekt (Kreisbewegung)", "minuten": null, "sozialform": "gemischt", "methode": "Freihandexperiment mit rotierender Stimmgabel", "lernhandlung": "Auf sinusförmigen Frequenzverlauf schließen", "material": "Stimmgabel, Arbeitsblatt"},
+   {"name": "Optischer Dopplereffekt", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Lehrerdemonstration mit Applet und Analogieschluss", "lernhandlung": "Analogie auf Lichtwellen übertragen und Radialgeschwindigkeitskurve von 51 Pegasi deuten", "material": "Java-Applet, Projektionsbilder"},
+   {"name": "Grenzen der Analogie", "minuten": null, "sozialform": "gemischt", "methode": "Lehrer-Schüler-Gespräch und Partnerarbeit", "lernhandlung": "Ausbreitungsbedingungen von Schall und Licht vergleichen", "material": "evtl. Animation"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Zeitraum nur als '2 Stunden' angegeben, als Doppelstunde gedeutet; keine Minuten", "Phasennamen aus Inhaltsabschnitten erschlossen"]}

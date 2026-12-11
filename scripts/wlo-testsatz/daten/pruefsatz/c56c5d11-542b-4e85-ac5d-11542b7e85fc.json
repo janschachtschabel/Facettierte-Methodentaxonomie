@@ -1,0 +1,69 @@
+{
+ "wlo_id": "c56c5d11-542b-4e85-ac5d-11542b7e85fc",
+ "titel": "Einführung in die Grundlagen von Chatbots",
+ "anbieter": "Coding for Tomorrow",
+ "lizenz": "CC_BY_SA",
+ "url": "https://coding-for-tomorrow.de/konzepte/einfuehrung-chatbots/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "Einzelstunde",
+ "eingabe": {
+  "fach": "Informatik",
+  "stufe": "sek1",
+  "klasse": "ab 7",
+  "dauer_min": 45,
+  "thema": "Grundlagen und Funktionsweise von Chatbots",
+  "ziele": [
+   "Grundlagen von Chatbots erklären",
+   "Verstehen, wie Chatbots auf menschliche Eingaben reagieren",
+   "Rolle von KI bei angemessenen Chatbot-Antworten verstehen"
+  ],
+  "vorwissen": null,
+  "lerngruppe": null,
+  "ausstattung": [
+   "Computer oder Tablets mit Internet",
+   "Beamer/interaktives Whiteboard",
+   "Taskcard-Board mit QR-Code"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einführung",
+    "minuten": 10,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Lehrererklärung mit Erfahrungsaustausch",
+    "lernhandlung": "Begriff Chatbot klären, eigene Erfahrungen teilen und einen einfachen Chatbot ausprobieren",
+    "material": "ELIZA o. ä."
+   },
+   {
+    "name": "Arbeitsphase",
+    "minuten": 20,
+    "sozialform": "Partnerarbeit",
+    "methode": "Erprobung und Recherche mit Leitfragen",
+    "lernhandlung": "ELIZA testen, zur Geschichte von Chatbots recherchieren und Erkenntnisse auf einem Board sammeln",
+    "material": "Tablets, Taskcard-Board"
+   },
+   {
+    "name": "Abschluss",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Ergebnispräsentation und Diskussion",
+    "lernhandlung": "Ergebnisse vorstellen, KI-Chatbots gemeinsam testen und mit ELIZA vergleichen, Feedback geben",
+    "material": "Beamer"
+   }
+  ],
+  "summe_min": 45,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Dauer laut Text 1–2 x 45 Minuten; zweite Stunde nur optional für ethische Fragen",
+  "Teil einer Unterrichtsreihe (Wetter-KI-Chatbot)"
+ ]
+}

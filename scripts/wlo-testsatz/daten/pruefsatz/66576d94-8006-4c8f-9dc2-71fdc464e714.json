@@ -1,0 +1,70 @@
+{
+ "wlo_id": "66576d94-8006-4c8f-9dc2-71fdc464e714",
+ "titel": "Handy in der Schule: Chancen und Risiken",
+ "anbieter": "Lehrer-Online",
+ "lizenz": "CC_BY_NC",
+ "url": "https://www.lehrer-online.de/fokusthemen/extremismuspraevention/medien-zwischen-information-und-manipulation/unterrichtseinheit/ue/handy-in-der-schule-chancen-und-risiken/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "Übung 7 der Broschüre, eine Unterrichtseinheit",
+ "eingabe": {
+  "fach": "fächerübergreifend",
+  "stufe": "primar",
+  "klasse": "1–6",
+  "dauer_min": null,
+  "thema": "Umgang mit Medieninhalten, die Angst machen",
+  "ziele": [
+   "Besser mit beängstigenden Inhalten umgehen können",
+   "Erwachsene benennen, denen man sich anvertrauen kann"
+  ],
+  "vorwissen": null,
+  "lerngruppe": null,
+  "ausstattung": [
+   "Plakate",
+   "Stifte"
+  ],
+  "besonderheiten": "Gespräch über Angstmacher kann Kinder verunsichern; Eltern informieren"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Phase 1",
+    "minuten": null,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Plakatgestaltung",
+    "lernhandlung": "Dinge sammeln und zeichnen, die Angst machen können",
+    "material": "Plakate"
+   },
+   {
+    "name": "Phase 2",
+    "minuten": null,
+    "sozialform": null,
+    "methode": "Diskussion",
+    "lernhandlung": "Reaktionsmöglichkeiten auf beängstigende Inhalte besprechen",
+    "material": null
+   },
+   {
+    "name": "Phase 3",
+    "minuten": null,
+    "sozialform": "Plenum",
+    "methode": "Gemeinsames Tipp-Plakat",
+    "lernhandlung": "Tipps sammeln und auf einem Klassenplakat festhalten",
+    "material": "Plakat"
+   }
+  ],
+  "summe_min": null,
+  "zeit_im_text": false
+ },
+ "merkmale": {
+  "medien_digital": false,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Broschüre mit zehn Übungen; Übungen 1–6 dauern mehrere Einheiten oder sind Projekte, daher Übung 7 als erste Einzelstunde genommen",
+  "Thema der Übung weicht vom Gesamttitel ab",
+  "Stufe aus Schulstufe 1–6 (österreichisch) erschlossen",
+  "Sozialform der Diskussionsphase unklar",
+  "Zweispaltiges Layout, Zuordnung der Textteile teilweise unsicher"
+ ]
+}

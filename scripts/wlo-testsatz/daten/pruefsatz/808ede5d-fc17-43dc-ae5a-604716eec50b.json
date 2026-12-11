@@ -1,0 +1,69 @@
+{
+ "wlo_id": "808ede5d-fc17-43dc-ae5a-604716eec50b",
+ "titel": "Augen auf bei der Berufswahl: Welche Rolle spielt Nachhaltigkeit für meinen späteren Beruf?",
+ "anbieter": "Joachim Herz Stiftung",
+ "lizenz": null,
+ "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/nachhaltigkeit-gym1/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "1. Stunde von 2",
+ "eingabe": {
+  "fach": "Berufsorientierung",
+  "stufe": "sek1",
+  "klasse": "9/10",
+  "dauer_min": null,
+  "thema": "Nachhaltigkeit und nachhaltiges Handeln im Unternehmen",
+  "ziele": [
+   "Merkmale nachhaltiger Entwicklung erarbeiten",
+   "Nachhaltigkeit in Unternehmen an einem Fallbeispiel analysieren"
+  ],
+  "vorwissen": "Berufe, Berufsfelder, Nachhaltigkeit, Globalisierung",
+  "lerngruppe": null,
+  "ausstattung": [
+   "Film/Video-Wiedergabe",
+   "Arbeitsblätter"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg I",
+    "minuten": 10,
+    "sozialform": "gemischt",
+    "methode": "Kugellager und Think-Pair-Share",
+    "lernhandlung": "Nachhaltigkeit am Dreieck erläutern, Bereiche zuordnen und Erwartungen an Arbeitgeber beurteilen",
+    "material": "M1 Nachhaltigkeitsdreieck, Arbeitsblatt"
+   },
+   {
+    "name": "Erarbeitung I",
+    "minuten": 25,
+    "sozialform": "gemischt",
+    "methode": "Film mit Beobachtungstabelle",
+    "lernhandlung": "Film ansehen, Tabelle ergänzen und spontan Stellung nehmen",
+    "material": "Film, M2, Arbeitsblatt Merkmale von Nachhaltigkeit"
+   },
+   {
+    "name": "Sicherung I",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": null,
+    "lernhandlung": "Ergebnisse vergleichen",
+    "material": "M2, Arbeitsblatt"
+   }
+  ],
+  "summe_min": 45,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "Satzbausteine für leistungsschwächere SuS",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Stundendauer nicht in Minuten genannt (Zeitbedarf 2 Unterrichtsstunden); Summe 45",
+  "Methoden-/Sozialformspalte verschoben; Zuordnung von Kugellager, Think-Pair-Share und 'Eine Rede halten' unsicher",
+  "Lizenz im Metadatenkopf leer",
+  "Fach aus Themenbereich Berufsorientierung erschlossen"
+ ]
+}

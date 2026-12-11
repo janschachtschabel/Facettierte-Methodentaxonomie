@@ -1,0 +1,18 @@
+{"wlo_id": "bab2f086-4a0d-4bf8-bffe-bdcb61cf9a18", "titel": "Einkauf: Mangelhafte Lieferung", "anbieter": "Lehrer-Online", "lizenz": "CC_BY_SA", "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/wirtschaftslehre/unterrichtseinheit/ue/einkauf-mangelhafte-lieferung/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde",
+ "eingabe": {"fach": "Wirtschaft", "stufe": "berufsbildung", "klasse": null, "dauer_min": null,
+   "thema": "Mangelhafte Lieferung als Kaufvertragsstörung und ihre Prozessdokumentation",
+   "ziele": ["Mängelarten unterscheiden", "vorrangige und nachrangige Käuferrechte nach BGB kennen", "Handlungsprozess bei mangelhafter Lieferung einordnen und dokumentieren", "MS Project zur Prozessvisualisierung kennenlernen"],
+   "vorwissen": "rechtliche Grundlagen des Einkaufsprozesses", "lerngruppe": "Auszubildende Industriekaufleute", "ausstattung": ["Computer mit MS Project", "Fallmaterial"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg Problemsituation", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrerimpuls mit Fallsituation", "lernhandlung": "Fallsituation einer mangelhaften Lieferung aufnehmen", "material": "Fallsituation"},
+   {"name": "Erarbeitung I", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Fallbearbeitung mit Gesetzestext", "lernhandlung": "Mängelarten und Rechte des Käufers herausarbeiten", "material": "Gesetzestexte, Arbeitsmaterial"},
+   {"name": "Präsentation I", "minuten": null, "sozialform": "Plenum", "methode": "Schülervortrag", "lernhandlung": "Ergebnisse zu Mängeln und Käuferrechten vorstellen", "material": null},
+   {"name": "Einordnung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch", "lernhandlung": "mangelhafte Lieferung in den Prozess der Auftragsbearbeitung einordnen", "material": null},
+   {"name": "Erarbeitung II", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Arbeitsteilige Partnerarbeit", "lernhandlung": "internen und externen Handlungsprozess bei mangelhafter Lieferung mit MS Project dokumentieren", "material": "MS Project"},
+   {"name": "Präsentation II", "minuten": null, "sozialform": "Plenum", "methode": "Schülervortrag", "lernhandlung": "Prozessdokumentationen präsentieren", "material": null},
+   {"name": "Entscheidung und Transfer", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch", "lernhandlung": "Ausgangsfall entscheiden und auf eigene Erfahrungen übertragen", "material": null},
+   {"name": "Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Blitzlicht", "lernhandlung": "Einsatzgebiete von MS Project nennen; Erkundungsauftrag für den Betrieb erhalten", "material": null}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "arbeitsteilige Partnerarbeit mit drei Mängelfällen", "pruefung_leistung": false},
+ "unsicher": ["Stufe berufsbildung aus Text (Ausbildung Industriekaufleute), Metadaten sek2", "Zuordnung der Inhalte zu Sozialformen aus Tabellenstruktur erschlossen", "Einsatz von MS Project in Erarbeitung II erschlossen", "dauer_min nicht in Minuten angegeben (zwei Unterrichtsstunden)"]}

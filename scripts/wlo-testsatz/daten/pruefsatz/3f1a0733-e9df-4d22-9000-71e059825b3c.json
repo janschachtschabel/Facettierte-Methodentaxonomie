@@ -1,0 +1,18 @@
+{"wlo_id": "3f1a0733-e9df-4d22-9000-71e059825b3c", "titel": " Kraft und Reibung", "anbieter": "Handwerk macht Schule", "lizenz": "COPYRIGHT_FREE", "url": "https://www.handwerk-macht-schule.de/faecherwelt/mint-mathematik-informatik-naturwissenschaften-technik/unterrichtseinheit/ue/kraft-und-reibung/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 3",
+ "eingabe": {"fach": "Physik", "stufe": "sek1", "klasse": "7", "dauer_min": null,
+   "thema": "Haft- und Gleitreibung am Beispiel der Autobremse",
+   "ziele": ["Reibung als Ursache für das Abbremsen eines Autos erklären", "Haft- und Gleitreibung experimentell untersuchen und unterscheiden", "Funktionsweise von Scheiben- und Trommelbremse beschreiben"],
+   "vorwissen": "Kräfte (ggf. kurzer Rückblick)", "lerngruppe": null, "ausstattung": ["Tafel/Smartboard", "Video oder Bild eines bremsenden Autos", "Experimentiermaterial", "Arbeitsblatt 1"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Visueller Impuls mit Fragestellung", "lernhandlung": "Bremsendes Auto beschreiben und physikalische Leitfrage formulieren", "material": "Video/Bild, Tafel/Smartboard"},
+   {"name": "Hinführung", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Unterrichtsgespräch bzw. kurzer Lehrervortrag", "lernhandlung": "Reibungsbegriff kennenlernen", "material": "Arbeitsblatt 1"},
+   {"name": "Erarbeitung I", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Kräfte in Skizze einzeichnen, Präsentation im Plenum", "lernhandlung": "Kräfte an einer Skizze darstellen und vorstellen", "material": "Arbeitsblatt 1, Aufgabe 1"},
+   {"name": "Erarbeitung II", "minuten": 15, "sozialform": "Partnerarbeit", "methode": "Schülerexperiment", "lernhandlung": "Experiment zu Haft- und Gleitreibung durchführen", "material": "Arbeitsblatt 1, Aufgabe 2"},
+   {"name": "Sicherung", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Lernendenpräsentation mit Tafelsicherung", "lernhandlung": "Versuchsergebnisse vorstellen, Reibungskräfte und -koeffizienten klären", "material": "Tafel/Smartboard"},
+   {"name": "Erarbeitung III", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "arbeitsteilige Partnerarbeit", "lernhandlung": "Funktionsweise von Scheiben- oder Trommelbremse erarbeiten", "material": "Arbeitsblatt 1, Aufgabe 3"},
+   {"name": "Sicherung", "minuten": 10, "sozialform": "Gruppenarbeit", "methode": "gegenseitige Präsentation in Vierergruppen aus zwei Paaren", "lernhandlung": "Sich Ergebnisse zu den Bremsarten gegenseitig erklären", "material": null},
+   {"name": "Abschluss", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Rückgriff auf Eingangsfrage", "lernhandlung": "Leitfrage beantworten und Beispiele für Haft- und Gleitreibung an Bremsen nennen", "material": "Arbeitsblatt 1, Aufgabe 4"}],
+   "summe_min": 85, "zeit_im_text": true},
+ "merkmale": {"medien_digital": false, "differenzierung": "Sprintaufgaben für sehr leistungsstarke Lernende", "pruefung_leistung": false},
+ "unsicher": ["Dauer der Doppelstunde nicht in Minuten angegeben; Phasensumme 85 Min.", "Smartboard als Alternative zur Tafel genannt, daher medien_digital false"]}

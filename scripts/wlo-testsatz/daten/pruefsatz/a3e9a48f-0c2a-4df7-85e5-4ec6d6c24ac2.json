@@ -1,0 +1,12 @@
+{"wlo_id": "a3e9a48f-0c2a-4df7-85e5-4ec6d6c24ac2", "titel": "Spannungslabor – Unterstützung des Argumentierens mit didaktischen Modellen zur E-Lehre durch Augmented Reality", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/spannungslabor-unterstuetzung-des-argumentierens-mit-didaktischen-modellen-zur-e-lehre-durch-augmented-reality/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 3",
+ "eingabe": {"fach": "Physik", "stufe": "sek1", "klasse": null, "dauer_min": null,
+   "thema": "Didaktische Modelle des Stromkreises mit einer AR-App kennenlernen",
+   "ziele": ["Stäbchen-, Rutschen- und Elektronengasmodell an einem einfachen Stromkreis verstehen", "Mit Modellen argumentieren", "AR-App sachgerecht bedienen"],
+   "vorwissen": "idealerweise Analogiemodelle der Elektrizität bekannt", "lerngruppe": null, "ausstattung": ["AR-App PUMA: Spannungslabor auf Tablets/Smartphones", "Klassensatz Experimentierset ELEKTRIK 1", "Batterie, Lampe, Schalter"], "besonderheiten": "Experimentierkästen müssen vorab nach App-Anleitung präpariert werden"},
+ "referenz": {"phasen": [
+   {"name": "Einführung der Modelle", "minuten": 30, "sozialform": "Lehrervortrag", "methode": "Demonstrationsexperiment mit AR-Überblendung", "lernhandlung": "Modelle am vorgeführten Stromkreis kennenlernen und modellbasiertes Argumentieren beobachten", "material": "einfacher Stromkreis, AR-App, ggf. Bild- und Videomaterial"},
+   {"name": "Erprobung der App", "minuten": 15, "sozialform": "Partnerarbeit", "methode": "Hands-on-Experiment", "lernhandlung": "Eigenen Stromkreis aufbauen und Darstellungsmodi der App ausprobieren", "material": "Experimentierset, Tablets mit App"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Stundengrenze aus Beschreibung erschlossen: erste Stunde = Modelleinführung und App-Erprobung", "Phasennamen nach Inhalt benannt", "Sozialform der ersten Phase als 'Plenum, Lehrkraftvortrag' angegeben, als Lehrervortrag gewertet", "Stundendauer nicht ausdrücklich genannt"]}

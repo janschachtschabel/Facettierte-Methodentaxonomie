@@ -1,0 +1,13 @@
+{"wlo_id": "a2d1dc58-d1eb-4c29-91dc-58d1eb5c29bc", "titel": "KI für den guten Zweck", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/ki-fuer-den-guten-zweck/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Informatik", "stufe": "sek1", "klasse": "ab 7", "dauer_min": 45,
+   "thema": "Positive Einsatzbereiche von Künstlicher Intelligenz",
+   "ziele": ["Bereiche mit positivem KI-Einsatz erkennen", "konkrete Beispiele für KI-Lösungen realer Probleme nennen", "Funktionsweise der KI in den Beispielen beschreiben"],
+   "vorwissen": "Grundkenntnisse maschinelles Lernen und Algorithmen", "lerngruppe": "13 bis 16 Jahre", "ausstattung": ["Computer oder Tablets", "digitales Whiteboard (optional)", "Plakate, Marker, Klebezettel bei analoger Durchführung"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 10, "sozialform": "Gruppenarbeit", "methode": "Geleitetes Brainstorming als Stationenrotation (Kategorien-Plakate, Wechsel alle 2 Minuten)", "lernhandlung": "In Gruppen Beispiele für hilfreichen KI-Einsatz in fünf Bereichen notieren und im Plenum zusammentragen", "material": "fünf Plakate oder digitale Boards"},
+   {"name": "Praxisteil: Interaktive Infografik", "minuten": 25, "sozialform": "Partnerarbeit", "methode": "Erkundung einer interaktiven Infografik mit Leitfragen, anschließende Plenumsdiskussion", "lernhandlung": "Beispiele zu Bereich, Zweck und Technik notieren und Bezug zum eigenen Alltag diskutieren", "material": "Tablet/Computer, interaktive Infografik"},
+   {"name": "Quiz und Abschluss", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Quiz (Single Choice)", "lernhandlung": "Gelerntes über positive KI-Anwendungen im Quiz überprüfen", "material": "Quiz"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "optionale Ergänzung (15 Minuten, Spiel AI for Oceans); Kürzungsvariante Blitzlicht bei wenig Zeit", "pruefung_leistung": false},
+ "unsicher": ["Fach aus Metadaten erschlossen", "Einführung enthält Gruppen- und Plenumsanteile; Sozialform Gruppenarbeit gewählt", "optionale Ergänzungsphase nicht gezählt"]}

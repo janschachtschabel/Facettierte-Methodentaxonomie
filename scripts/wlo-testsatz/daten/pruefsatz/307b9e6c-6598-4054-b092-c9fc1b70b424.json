@@ -1,0 +1,96 @@
+{
+ "wlo_id": "307b9e6c-6598-4054-b092-c9fc1b70b424",
+ "titel": "Globale Erwärmung",
+ "anbieter": "Lehrer-Online",
+ "lizenz": "CUSTOM",
+ "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/globale-erwaermung/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "Doppelstunde",
+ "eingabe": {
+  "fach": "Biologie",
+  "stufe": "sek1",
+  "klasse": null,
+  "dauer_min": null,
+  "thema": "Ursachen und Folgen der globalen Erwärmung",
+  "ziele": [
+   "Treibhauseffekt angeleitet erklären",
+   "Negative Langzeitfolgen der Erderwärmung benennen",
+   "Zu einer klimapolitischen Streitfrage begründet Stellung nehmen"
+  ],
+  "vorwissen": null,
+  "lerngruppe": null,
+  "ausstattung": [
+   "Folie/Beamer",
+   "Video",
+   "Arbeitsblätter",
+   "Internetzugang zur Recherche"
+  ],
+  "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": 5,
+    "sozialform": "Plenum",
+    "methode": "Diskussionsimpuls mit Schlagzeile oder Tweet",
+    "lernhandlung": "Auf einen aktuellen Impuls zum Klimawandel kurz reagieren",
+    "material": "Folie"
+   },
+   {
+    "name": "Erarbeitung 1",
+    "minuten": 25,
+    "sozialform": "gemischt",
+    "methode": "Videoanalyse mit Arbeitsblatt",
+    "lernhandlung": "Folgen des Klimawandels notieren und Treibhauseffekt angeleitet erläutern",
+    "material": "Video, Arbeitsblatt 2"
+   },
+   {
+    "name": "Sicherung 1",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Ergebnisvorstellung und Diskussion",
+    "lernhandlung": "Einzelne Ergebnisse vorstellen und besprechen",
+    "material": null
+   },
+   {
+    "name": "Erarbeitung 2",
+    "minuten": 20,
+    "sozialform": "gemischt",
+    "methode": "Recherche",
+    "lernhandlung": "Zu einer von drei Diskussionsfragen recherchieren",
+    "material": "Arbeitsblatt, Internet"
+   },
+   {
+    "name": "Austausch",
+    "minuten": 15,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Gruppenpuzzle mit Diskussion",
+    "lernhandlung": "In gemischten Gruppen Rechercheergebnisse gegenseitig vortragen",
+    "material": null
+   },
+   {
+    "name": "Vertiefung",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Diskussion",
+    "lernhandlung": "Eis-Albedo-Rückkopplung oder CO2-Wirkung auf Ozeane besprechen",
+    "material": null
+   }
+  ],
+  "summe_min": 90,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Doppelstunde aus '2 Unterrichtsstunden' und Summe 90 Min. erschlossen; dauer_min nicht explizit genannt",
+  "Sozialform 'Einzelarbeit, Partnerarbeit' als gemischt erfasst",
+  "Methode 'Gruppenpuzzle' aus Gruppenbildung mit je einem Vertreter pro Frage erschlossen",
+  "Stufe: Seite nennt Sek I und Sek II"
+ ]
+}

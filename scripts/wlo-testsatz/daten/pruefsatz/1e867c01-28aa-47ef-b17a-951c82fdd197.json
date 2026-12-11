@@ -1,0 +1,79 @@
+{
+ "wlo_id": "1e867c01-28aa-47ef-b17a-951c82fdd197",
+ "titel": "Abschreibungen auf Sachanlagen",
+ "anbieter": "Lehrer-Online",
+ "lizenz": "CC_BY_SA",
+ "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/rechnungswesen/unterrichtseinheit/ue/abschreibungen-auf-sachanlagen/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "Einzelstunde",
+ "eingabe": {
+  "fach": "Rechnungswesen",
+  "stufe": "berufsbildung",
+  "klasse": null,
+  "dauer_min": null,
+  "thema": "Abschreibungen auf Sachanlagen (linear und geometrisch-degressiv) mit Tabellenkalkulation",
+  "ziele": [
+   "Gründe für den Wertverlust von Sachanlagen herausarbeiten",
+   "Abschreibungspläne nach linearer und degressiver Methode in Excel erstellen",
+   "Restbuchwerte und Abschreibungsbeträge beider Methoden vergleichen",
+   "Vor- und Nachteile computergestützten Unterrichts diskutieren"
+  ],
+  "vorwissen": null,
+  "lerngruppe": "Auszubildende im kaufmännischen Bereich (Berufskolleg)",
+  "ausstattung": [
+   "PC mit MS Excel",
+   "Einstiegsfolie (PowerPoint)",
+   "Arbeitsblatt"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": null,
+    "sozialform": "Lehrervortrag",
+    "methode": "Impulsvortrag mit Problemfall",
+    "lernhandlung": "Fall zur Bewertung eines Firmenwagens zum Jahresende wahrnehmen und spontan dazu Stellung nehmen",
+    "material": "Einstiegsfolie"
+   },
+   {
+    "name": "Erarbeitung",
+    "minuten": null,
+    "sozialform": "Partnerarbeit",
+    "methode": "Fallbearbeitung am PC",
+    "lernhandlung": "Gründe für Abschreibungen klären, Abschreibungsverläufe beider Methoden in Excel berechnen und buchen",
+    "material": "Arbeitsblatt, Excel-Datei"
+   },
+   {
+    "name": "Präsentation",
+    "minuten": null,
+    "sozialform": "Plenum",
+    "methode": "Schülervortrag mit Diskussion",
+    "lernhandlung": "Ergebnisse der Partnerarbeit vorstellen und besprechen",
+    "material": "Ausdrucke der Ergebnisse"
+   },
+   {
+    "name": "Reflexion",
+    "minuten": null,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Reflexionsgespräch",
+    "lernhandlung": "Den computergestützten Unterricht bewerten",
+    "material": null
+   }
+  ],
+  "summe_min": null,
+  "zeit_im_text": false
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Stufe berufsbildung aus Kontext (Auszubildende, Berufskolleg) erschlossen; Metadaten nennen sek2",
+  "Phasennamen erschlossen; Text nennt nur Inhalte und Sozialformen",
+  "Dauer laut Seite 1 Unterrichtsstunde, keine Minutenangabe"
+ ]
+}

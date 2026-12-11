@@ -1,0 +1,77 @@
+{
+ "wlo_id": "5b77de1b-d254-4ff9-aee4-76f11b7ea145",
+ "titel": "„Berufe im Wandel“ – Warum lebenslanges Lernen immer wichtiger wird",
+ "anbieter": "Joachim Herz Stiftung",
+ "lizenz": "COPYRIGHT_FREE",
+ "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/berufe-im-wandel-gym1/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "1. Stunde von 2",
+ "eingabe": {
+  "fach": "Berufsorientierung",
+  "stufe": "sek1",
+  "klasse": "7/8",
+  "dauer_min": null,
+  "thema": "Berufe, Berufsfelder und Megatrends als Treiber des Wandels",
+  "ziele": [
+   "Unterschiedliche Berufe und Berufsfelder kennenlernen",
+   "Beschreiben, was Megatrends für die Berufswelt bedeuten"
+  ],
+  "vorwissen": "Berufsfelder, Berufsbilder",
+  "lerngruppe": null,
+  "ausstattung": [
+   "ausgedruckte Tabu-Kärtchen",
+   "Arbeitsblätter"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg I",
+    "minuten": 15,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Tabu-Spiel",
+    "lernhandlung": "Vorwissen aktivieren, Berufe erraten und Berufsfeldern zuordnen",
+    "material": "M1 Tabu-Kärtchen, Arbeitsblatt Berufsfelder"
+   },
+   {
+    "name": "Sicherung I",
+    "minuten": 5,
+    "sozialform": "Plenum",
+    "methode": null,
+    "lernhandlung": "Zuordnungen vergleichen",
+    "material": "Arbeitsblatt Berufsfelder"
+   },
+   {
+    "name": "Erarbeitung I",
+    "minuten": 15,
+    "sozialform": null,
+    "methode": null,
+    "lernhandlung": "Bedeutung von Megatrends für Berufe beschreiben und drei Trends auswählen",
+    "material": "M2 Megatrends"
+   },
+   {
+    "name": "Sicherung II",
+    "minuten": 10,
+    "sozialform": "gemischt",
+    "methode": null,
+    "lernhandlung": "Aufgabe bearbeiten und Antworten im Plenum vergleichen",
+    "material": "M3 Berufe im Wandel der Zeit"
+   }
+  ],
+  "summe_min": 45,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": false,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Stundendauer nicht in Minuten genannt (Zeitbedarf 2 Unterrichtsstunden); Summe 45",
+  "Ziele aus den Kompetenzen der Gesamteinheit auf Stunde 1 bezogen",
+  "Hinweise zu Endgeräten und digitaler Umfrage beziehen sich vermutlich auf Stunde 2",
+  "Fach aus Themenbereich Berufsorientierung erschlossen"
+ ]
+}

@@ -1,0 +1,13 @@
+{"wlo_id": "9c02c9e3-9742-46cf-923f-fc952f43609a", "titel": "Unterrichtseinheit Familie", "anbieter": "Bundeszentrale für politische Bildung", "lizenz": "COPYRIGHT_FREE", "url": "https://www.hanisauland.de/lehrer-innen/unterrichtsmaterial/online-arbeitsblaetter/unterrichtseinheit-familie",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 4",
+ "eingabe": {"fach": "Ethik", "stufe": "primar", "klasse": null, "dauer_min": null,
+   "thema": "Was ist eine Familie? Eigene Vorstellungen und Lexikondefinition",
+   "ziele": ["Eigene Vorstellungen von Familie sammeln", "Eigene Ideen mit einer Lexikonerklärung vergleichen", "Erkennen, dass Familienformen vielfältig und veränderlich sind"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Arbeitsblatt 1", "Internetzugang (HanisauLand-Lexikon)"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Stichwortsammlung im Plenum", "lernhandlung": "Ideen zu Familie sammeln und auf dem Arbeitsblatt notieren", "material": "Arbeitsblatt 1"},
+   {"name": "Recherche", "minuten": null, "sozialform": null, "methode": "Lexikonrecherche online", "lernhandlung": "Begriff Familie im HanisauLand-Lexikon nachschlagen", "material": "HanisauLand-Lexikon"},
+   {"name": "Vergleich", "minuten": null, "sozialform": null, "methode": null, "lernhandlung": "Eigene Ideen mit dem Lexikonartikel vergleichen und Grenzen der Definition erkennen", "material": "Arbeitsblatt 1"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Ablauf der Stunde nur knapp in einem Absatz beschrieben; Phasen erschlossen", "Stufe primar aus Plattform HanisauLand (Kinder) erschlossen; Metadaten nennen sek1", "Fach aus Metadaten gewählt", "Dauer nur als 'eine Unterrichtsstunde' angegeben"]}

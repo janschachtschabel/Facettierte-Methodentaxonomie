@@ -1,0 +1,13 @@
+{"wlo_id": "64c2d75a-a0c1-4736-a526-7eb09c73e0eb", "titel": "Die Farbstoff-Solarzelle (Grätzelzelle)", "anbieter": "", "lizenz": "CC_BY_SA", "url": "https://sensor.geo.tu-dresden.de/index.php/bildungsbausteine?view=article&id=22:farbstoff-solarzelle&catid=14:bausteine",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Physik", "stufe": "sek1", "klasse": "7-10", "dauer_min": 45,
+   "thema": "Bau einer Farbstoff-Solarzelle (Grätzelzelle)",
+   "ziele": ["Grätzelzelle und ihren Erfinder kennenlernen", "Funktionsweise der Grätzelzelle verstehen", "eine kleine Grätzelzelle bauen und ihre Spannung messen", "mit in Reihe geschalteten Zellen einen Verbraucher antreiben"],
+   "vorwissen": "keine", "lerngruppe": "12 bis 18 Schülerinnen und Schüler", "ausstattung": ["YouTube-Video", "SENSOr-Materialpaket (beschichtete Glasträger, Elektrolyt, Hibiskustee, Multimeter, Messleitungen, Lampe, Motor, Klammern)"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum", "methode": "Erklärvideo", "lernhandlung": "Video über die Grätzelzelle ansehen", "material": "YouTube-Video"},
+   {"name": "Erarbeitung", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "Bau- und Messexperiment in Kleingruppen", "lernhandlung": "in Gruppen von 2-3 eine Grätzelzelle bauen und die Spannung messen", "material": "SENSOr-Paket"},
+   {"name": "Sicherung", "minuten": 10, "sozialform": "Plenum", "methode": "Gemeinsamer Versuch mit Reihenschaltung", "lernhandlung": "Zellen in Reihe schalten und einen Verbraucher antreiben", "material": "Grätzelzellen, Motor"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Anbieter in Metadaten leer", "Sozialform Erarbeitung aus Tabelle (GA) zugeordnet", "Fach Physik aus Metadaten"]}

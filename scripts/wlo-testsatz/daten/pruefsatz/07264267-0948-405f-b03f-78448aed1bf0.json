@@ -1,0 +1,14 @@
+{"wlo_id": "07264267-0948-405f-b03f-78448aed1bf0", "titel": "Mein Ausbildungsvertrag: Muss ich alles wissen, was drin steht?", "anbieter": "Joachim Herz Stiftung", "lizenz": "COPYRIGHT_FREE", "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/ausbildungsvertrag-gs/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 2",
+ "eingabe": {"fach": "Arbeitslehre", "stufe": "sek1", "klasse": "9/10", "dauer_min": 45,
+   "thema": "Ausbildungsverträge heute und früher",
+   "ziele": ["Rechte und Pflichten von Auszubildenden und gesetzliche Grundlagen kennen", "Wesentliche Inhalte eines Ausbildungsvertrags benennen"],
+   "vorwissen": null, "lerngruppe": "Gesamtschule", "ausstattung": ["Beamer", "digitale Endgeräte"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 5, "sozialform": "Einzelarbeit", "methode": "Stellenanzeige mit digitaler Entscheidungsmatrix", "lernhandlung": "Stellenanzeige lesen und in digitaler Umfrage abstimmen", "material": "M1 Stellenanzeige, digitale Umfrage"},
+   {"name": "Erarbeitung I", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "arbeitsteilige Textarbeit", "lernhandlung": "Einen von zwei fiktiven Blogbeiträgen zu Ausbildungsverträgen heute und im 19. Jh. erarbeiten", "material": "M2 Blogbeiträge, Arbeitsblatt Partnerbriefing"},
+   {"name": "Erarbeitung II", "minuten": 15, "sozialform": "Partnerarbeit", "methode": "Partnerbriefing", "lernhandlung": "Sich gegenseitig über die gelesenen Ausbildungsverträge informieren", "material": "Arbeitsblätter Partnerbriefing und Ausbildungsvertrag"},
+   {"name": "Sicherung I", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "lehrergeleitetes Unterrichtsgespräch", "lernhandlung": "Ergebnisse zur Leitfrage zusammentragen und auf dem Arbeitsblatt sichern", "material": "Arbeitsblatt (per Beamer projiziert)"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Partnerarbeit für Schwächere, vorgegebene Leitfragen, Zusatztext für schnell Lesende", "pruefung_leistung": false},
+ "unsicher": ["Zuordnung der Inhaltsspalten zu den Phasenzeilen aus der Tabelle erschlossen", "Fach aus WLO-Metadaten gewählt", "Sozialform Erarbeitung I erschlossen"]}

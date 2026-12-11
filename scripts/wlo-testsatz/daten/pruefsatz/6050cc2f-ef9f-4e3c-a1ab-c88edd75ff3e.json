@@ -1,0 +1,14 @@
+{"wlo_id": "6050cc2f-ef9f-4e3c-a1ab-c88edd75ff3e", "titel": "90 Minuten-Unterrichtseinheit zum Thema \"Toxic lifestyle trends on social media\" für die 11. Klasse Englisch", "anbieter": "Universität Bielefeld", "lizenz": "CC_BY_SA", "url": null,
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde",
+ "eingabe": {"fach": "Englisch", "stufe": "sek2", "klasse": "11", "dauer_min": 90,
+   "thema": "Schädliche Lifestyle-Trends in sozialen Medien",
+   "ziele": ["Wissen über toxische Social-Media-Trends und ihre Folgen aufbauen", "Kernaussagen englischer Blogtexte erfassen und notieren", "Textinformationen mit eigenem Vorwissen verknüpfen", "Ergebnisse der Textarbeit mündlich präsentieren"],
+   "vorwissen": null, "lerngruppe": "Basiskurs Englisch", "ausstattung": ["Beamer", "digitale Endgeräte der Lernenden", "Mentimeter", "TaskCards-Pinnwand"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 10, "sozialform": "gemischt", "methode": "Brainstorming mit Mentimeter", "lernhandlung": "Assoziationen zu toxischen Lifestyle-Trends sammeln und erläutern", "material": "Mentimeter-Umfrage, Beamer"},
+   {"name": "Erarbeitung", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "arbeitsteilige Textarbeit mit Task Cards", "lernhandlung": "Blogtext zu einem Trend lesen, Merkmale und Gefahren notieren, Präsentation vorbereiten", "material": "Blogtexte 1-3, TaskCards-Pinnwand, Endgeräte"},
+   {"name": "Präsentation & Sicherung", "minuten": 15, "sozialform": "Plenum", "methode": "Gruppenpräsentation mit Feedback", "lernhandlung": "Trend, Gefahren und eigene Meinung vorstellen, Nachfragen stellen", "material": "Endgeräte, Beamer"},
+   {"name": "Bonus", "minuten": null, "sozialform": "Plenum", "methode": "Klassendiskussion", "lernhandlung": "Über eine Kennzeichnungspflicht bearbeiteter Fotos diskutieren", "material": "ggf. Text zur norwegischen Regelung"}],
+   "summe_min": 55, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Bonusphase mit 'Rest' angegeben, keine Minutenzahl; Summe der Zeitangaben 55 von 90 Min.", "Sozialform Einstieg: Einzelarbeit, anschließend Plenum"]}

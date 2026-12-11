@@ -1,0 +1,15 @@
+{"wlo_id": "be11ee0a-ab00-4659-a9b1-07b446ea8097", "titel": "Sinkende Inseln", "anbieter": "Lehrer-Online", "lizenz": "CC_BY_SA", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/sinkende-inseln/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde (Ablauf mit 50 Minuten)",
+ "eingabe": {"fach": "Geografie", "stufe": "sek1", "klasse": null, "dauer_min": null,
+   "thema": "Steigender Meeresspiegel am Beispiel Kiribati und Verantwortung des Menschen für den Klimawandel",
+   "ziele": ["Ursachen des steigenden Meeresspiegels mit Wissen zum Klimawandel erklären", "Prognosen zum Meeresspiegelanstieg erstellen und deren Unsicherheit einschätzen", "Belege auswerten, um über die menschliche Verantwortung am Klimawandel zu urteilen"],
+   "vorwissen": "Grundkenntnisse zum Klimawandel", "lerngruppe": null, "ausstattung": ["Präsentation (PowerPoint)", "Video", "Schülerinformationsblätter"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 10, "sozialform": "gemischt", "methode": "Lehrervortrag, Unterrichtsgespräch und Videosichtung", "lernhandlung": "Fall Kiribati kennenlernen und Gründe für den Meeresspiegelanstieg besprechen", "material": "Präsentation, Videoclip"},
+   {"name": "Prognose", "minuten": 15, "sozialform": "gemischt", "methode": "Einzel- oder Gruppenarbeit mit Daten", "lernhandlung": "Anstieg des Meeresspiegels für Kiribati vorhersagen", "material": "Schülerinformationen"},
+   {"name": "Auswirkungen", "minuten": 5, "sozialform": "Plenum", "methode": "Diskussion im Plenum", "lernhandlung": "Folgen für die Bevölkerung erörtern", "material": null},
+   {"name": "Beweise auswerten", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Gruppenarbeit", "lernhandlung": "Belege zur menschlichen Verantwortung für den Klimawandel bewerten", "material": "Schülerinformationen"},
+   {"name": "Abstimmung", "minuten": 5, "sozialform": "Plenum", "methode": "Diskussion im Plenum mit Abstimmung", "lernhandlung": "Über Landkauf durch Hauptverursacher abstimmen", "material": null}],
+   "summe_min": 50, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Text nennt 1-2 Unterrichtsstunden; Phasen summieren sich auf 50 Minuten, daher als eine Stunde gewertet", "Phasennamen erschlossen", "Stufe laut Text Sek I und II, sek1 aus Metadaten gewählt", "Vorwissen erschlossen aus Kompetenzformulierung"]}

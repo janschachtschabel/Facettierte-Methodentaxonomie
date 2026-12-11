@@ -1,0 +1,15 @@
+{"wlo_id": "86fdbfd1-f8ce-425b-988a-6f61c072eaa8", "titel": "Lohnunterschiede: kostenloses Unterrichtsmaterial - Teach Economy", "anbieter": "Joachim Herz Stiftung", "lizenz": "COPYRIGHT_FREE", "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/lohnunterschiede-gym1/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde",
+ "eingabe": {"fach": "Wirtschaft", "stufe": "sek1", "klasse": "9/10", "dauer_min": 90,
+   "thema": "Gender Pay Gap: bereinigte und unbereinigte Lohnlücke",
+   "ziele": ["Unterschied zwischen bereinigtem und unbereinigtem Gender Pay Gap beschreiben", "Aussagekraft des unbereinigten Wertes beurteilen", "Maßnahmen gegen die Lohnlücke diskutieren"],
+   "vorwissen": "Sozialstaat, Sozialabgaben, Brutto- und Nettolohn", "lerngruppe": "Gymnasium", "ausstattung": ["Whiteboard/Leinwand", "Handys für digitale Positionslinie", "interaktive Statistik"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Fallbeispiel Bewerberprofile", "lernhandlung": "Zwei gleich qualifizierten Bewerbern begründet einen Stundenlohn zuordnen", "material": "M2 Bewerberprofile, M3 Der neue Job"},
+   {"name": "Erarbeitung I", "minuten": 20, "sozialform": "Partnerarbeit", "methode": "Statistikanalyse", "lernhandlung": "Lohnunterschied anhand einer Statistik beschreiben und Ursachen vermuten", "material": "interaktive Statistik Gender Pay Gap"},
+   {"name": "Erarbeitung II", "minuten": 25, "sozialform": "Einzelarbeit", "methode": "Textarbeit", "lernhandlung": "Bereinigte und unbereinigte Lohnlücke erklären und deren Aussagekraft beurteilen", "material": "M4 Wie groß ist die Lohnlücke wirklich?"},
+   {"name": "Erarbeitung III", "minuten": 20, "sozialform": "Partnerarbeit", "methode": "digitales Ranking", "lernhandlung": "Wirksamkeit von Maßnahmen gegen die Lohnlücke diskutieren und ordnen", "material": "M5 Maßnahmen gegen den Gender Pay Gap"},
+   {"name": "Vertiefung", "minuten": 15, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Branchen benennen, in denen Männer weniger verdienen", "material": "M6, M7"}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Differenzierungskarten, Zusatzaufgaben, Wahl der Sozialform", "pruefung_leistung": false},
+ "unsicher": ["Tabellenspalten im PDF verschoben, Zuordnung Inhalt zu Phase erschlossen", "alternativer Einstieg (10 min, Karikatur M1 mit digitaler Positionslinie) und optionale Anwendungsphase (10 min, europäische Statistiken) nicht aufgenommen", "Stufe sek1 aus Klasse 9/10; WLO-Metadaten nennen sek2", "Dauer 90 min aus zwei Unterrichtsstunden erschlossen"]}

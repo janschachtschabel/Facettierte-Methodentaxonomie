@@ -1,0 +1,14 @@
+{"wlo_id": "942c3913-9193-4c8f-ac39-139193fc8fb2", "titel": "KI in Anwendung: Baue einen Wetter-Chatbot", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/ki-in-anwendung-baue-einen-wetter-chatbot/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "3. Einheit von 4 (Einzelstunde; Einheiten 1 und 2 nur verlinkt)",
+ "eingabe": {"fach": "Informatik", "stufe": "sek1", "klasse": "ab 7", "dauer_min": 45,
+   "thema": "Ideensammlung für einen Wetterchatbot: Begrüßungen, Wetter-Stichwörter und Gesprächsende",
+   "ziele": ["Grundlagen von Chatbots und NLP wiederholen", "Fragen, Stichwörter und Antworten für einen Wetterchatbot sammeln", "Bedeutung umfangreicher Stichwortlisten für die Erkennung von Fragen begründen"],
+   "vorwissen": "Scratch- und KI-Grundkenntnisse; Einheiten zu Chatbots und NLP", "lerngruppe": null, "ausstattung": ["Arbeitsblatt Wetterchatbot", "Beamer/interaktives Whiteboard"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 10, "sozialform": "Plenum", "methode": "Wiederholung und Aufgabenvorstellung", "lernhandlung": "Erkenntnisse der letzten Einheit auffrischen und Ziel des Chatbots verstehen", "material": null},
+   {"name": "Erarbeitung", "minuten": 20, "sozialform": "Partnerarbeit", "methode": "Arbeitsblattbearbeitung in Zweiergruppen", "lernhandlung": "Fragen und Stichwörter für den Chatbot sammeln", "material": "Arbeitsblatt Wetterchatbot"},
+   {"name": "Abschluss", "minuten": 10, "sozialform": "Plenum", "methode": "Ergebnispräsentation mit Diskussion", "lernhandlung": "Ergebnisse vorstellen und Bedeutung der Stichwortauswahl diskutieren", "material": null},
+   {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Ausblick", "lernhandlung": "Programmierung in der nächsten Einheit vorbereiten", "material": null}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Einheiten 1 und 2 verweisen nur auf andere Seiten, daher 3. Einheit als erste vollständige gewählt", "dauer_min 45 aus Reihenangabe 5-6 x 45 erschlossen", "Sozialform Ausblick erschlossen"]}

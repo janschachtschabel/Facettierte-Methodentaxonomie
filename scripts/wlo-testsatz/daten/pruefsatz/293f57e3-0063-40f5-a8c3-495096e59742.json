@@ -1,0 +1,68 @@
+{
+ "wlo_id": "293f57e3-0063-40f5-a8c3-495096e59742",
+ "titel": "Fluchtursachen verstehen – Warum fliehen Menschen?",
+ "anbieter": "Lehrer-Online",
+ "lizenz": "CC_BY_NC",
+ "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/fluchtursachen-verstehen-warum-fliehen-menschen/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "Einzelstunde (optional zur Doppelstunde erweiterbar)",
+ "eingabe": {
+  "fach": "Politik",
+  "stufe": "sek1",
+  "klasse": null,
+  "dauer_min": null,
+  "thema": "Fluchtursachen am Beispiel von Syrien, Somalia und Venezuela",
+  "ziele": [
+   "Ursachen von Flucht an drei Länderbeispielen erläutern",
+   "Für die Vielschichtigkeit von Fluchtursachen sensibilisiert werden"
+  ],
+  "vorwissen": null,
+  "lerngruppe": null,
+  "ausstattung": [
+   "digitale Endgeräte mit Internet (Padlet)",
+   "Tafel"
+  ],
+  "besonderheiten": "Rücksicht auf geflüchtete Lernende; vorab informieren und Triggerwarnung beachten"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Brainstorming zur Leitfrage",
+    "lernhandlung": "Mögliche Fluchtgründe digital oder an der Tafel sammeln",
+    "material": "Tafel oder digitales Board"
+   },
+   {
+    "name": "Erarbeitung",
+    "minuten": 20,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Recherche auf interaktiver Weltkarte",
+    "lernhandlung": "Zugewiesenes Land finden und Materialien zu Fluchtursachen auswerten",
+    "material": "Padlet-Weltkarte"
+   },
+   {
+    "name": "Reflexion",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Reflexion anhand von Leitfragen",
+    "lernhandlung": "Lernzuwachs der Stunde reflektieren",
+    "material": null
+   }
+  ],
+  "summe_min": 45,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Optionale vierte Phase (30 Min., Videoportraits) für die Doppelstunden-Variante nicht übernommen",
+  "Text nennt Sek I und Sek II; sek1 gewählt",
+  "Dauer nur als '1 bis 2 Unterrichtsstunden' angegeben; Summe 45"
+ ]
+}

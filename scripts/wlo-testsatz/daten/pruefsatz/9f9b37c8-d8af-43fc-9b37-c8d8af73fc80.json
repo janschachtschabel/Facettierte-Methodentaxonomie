@@ -1,0 +1,74 @@
+{
+ "wlo_id": "9f9b37c8-d8af-43fc-9b37-c8d8af73fc80",
+ "titel": "Hate Speech – Hassrede im Netz begegnen",
+ "anbieter": "Coding for Tomorrow",
+ "lizenz": "CC_BY_SA",
+ "url": "https://coding-for-tomorrow.de/konzepte/hate-speech-im-netz/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "Doppelstunde",
+ "eingabe": {
+  "fach": "Sozialwissenschaften/Deutsch",
+  "stufe": "sek1",
+  "klasse": "7-10",
+  "dauer_min": 90,
+  "thema": "Arten von Hate Speech und Motive dahinter",
+  "ziele": [
+   "Verschiedene Arten von Hassrede erkennen",
+   "Eigenes Verhalten im Netz reflektieren und Strategien gegen Hassrede kennen"
+  ],
+  "vorwissen": "keine",
+  "lerngruppe": null,
+  "ausstattung": ["Stifte und Papier", "Kreppband", "Moderationskarten", "Arbeitsblatt Sprechblasen", "Broschüre 'Geh Sterben'"],
+  "besonderheiten": "Eigene Erfahrungen mit Hassrede können ein sensibles Thema sein; Alternative mit Klebepunkten"
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einführung",
+    "minuten": 25,
+    "sozialform": "gemischt",
+    "methode": "Sprechblasen im Stuhlkreis",
+    "lernhandlung": "Beispiele für Hassrede lesen, eigene Erfahrungen notieren und Empfindungen in der Gruppe teilen",
+    "material": "Sprechblasen mit Hassrede, leere Sprechblasen"
+   },
+   {
+    "name": "Arbeitsphase 1",
+    "minuten": 50,
+    "sozialform": "gemischt",
+    "methode": "Think-Pair-Share",
+    "lernhandlung": "Mögliche Motive für Hassrede erst allein, dann zu zweit sammeln und im Plenum vorstellen",
+    "material": "Moderationskarten"
+   },
+   {
+    "name": "Arbeitsphase 2",
+    "minuten": 30,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Clustern an der Wand und Gespräch über Reaktionsstrategien",
+    "lernhandlung": "Motive nach Diskriminierungsart ordnen, Beispiele zuordnen und Strategien gegen Hassrede besprechen",
+    "material": "Broschüre 'Geh Sterben', S. 22"
+   },
+   {
+    "name": "Ausblick",
+    "minuten": 5,
+    "sozialform": "Lehrervortrag",
+    "methode": null,
+    "lernhandlung": "Hinweis auf die folgende Einheit zu Counter Speech aufnehmen",
+    "material": null
+   }
+  ],
+  "summe_min": 110,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": false,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Phasenminuten summieren sich auf 110, angegebene Dauer ist 90 Minuten",
+  "Think-Pair-Share-Teilschritte ergeben nur 25 der 50 Minuten von Arbeitsphase 1",
+  "Sozialformen erschlossen",
+  "Fach aus Fachbezug Sozialwissenschaften/Deutsch"
+ ]
+}

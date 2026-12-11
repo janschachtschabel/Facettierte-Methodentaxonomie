@@ -1,0 +1,14 @@
+{"wlo_id": "69942dac-f06f-4b39-89e8-cca2b0398579", "titel": "Die Nutzung von Pflanzen als Energielieferanten", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/die-nutzung-von-pflanzen-als-energielieferanten/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde (Ablauf mit 90 Minuten)",
+ "eingabe": {"fach": "Biologie", "stufe": "sek2", "klasse": null, "dauer_min": null,
+   "thema": "Nachwachsende Rohstoffe am Beispiel Miscanthus als Energiepflanze",
+   "ziele": ["Nachwachsende Rohstoffe als alternative Energiequellen kennenlernen", "Miscanthus als typischen Vertreter nachwachsender Rohstoffe beschreiben", "Merkmale von C4-Pflanzen nennen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Internetzugang", "Arbeitsblätter"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Recherche Steckbrief", "minuten": 20, "sozialform": "Einzelarbeit", "methode": "Internetrecherche", "lernhandlung": "Steckbriefe zu Miscanthus und Mais erstellen", "material": "Arbeitsblatt 1"},
+   {"name": "Präsentation", "minuten": 25, "sozialform": "Gruppenarbeit", "methode": "Plakat oder Präsentation in Kleingruppen", "lernhandlung": "Steckbriefe aufbereiten und im Plenum vorstellen", "material": "Arbeitsblatt 1, Plakat"},
+   {"name": "Grafikauswertung", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Grafikauswertung", "lernhandlung": "Grafik zu Industriepflanzen auswerten", "material": "Arbeitsblatt 2"},
+   {"name": "Vertiefung", "minuten": 30, "sozialform": "Einzelarbeit", "methode": "Internetrecherche", "lernhandlung": "Vertiefende Fragen zu C3- und C4-Pflanzen recherchieren und lösen", "material": "Arbeitsblatt 3"}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Text nennt 2 bis 3 Unterrichtsstunden; Phasen summieren sich auf 90 Minuten, als Doppelstunde gewertet", "Phasennamen erschlossen", "Material teilweise hinter Bezahlschranke"]}

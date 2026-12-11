@@ -1,0 +1,14 @@
+{"wlo_id": "cea2b59f-351a-49a3-ad23-776697ac0f7e", "titel": "Lehrer:innen-Handreichung zur Cheops-Pyramide", "anbieter": "Tutory", "lizenz": "CC_BY_SA", "url": "https://www.tutory.de/bereitstellung/dokument/4e976e4d-93a3-47a1-aa3c-0ba15bfa93d9",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Teil 1 von 3 (Einzelstunde, 45 Minuten)",
+ "eingabe": {"fach": "Geschichte", "stufe": "sek1", "klasse": "5", "dauer_min": 45,
+   "thema": "Virtuelle Erkundung der Cheops-Pyramide",
+   "ziele": ["Google-Maps zur Erkundung eines historischen Ortes nutzen", "Merkmale der Pyramide schätzen und Hypothesen zu ihrem Bau bilden", "Beurteilen, ob virtuelle Erkundungen einen Besuch vor Ort ersetzen können"],
+   "vorwissen": null, "lerngruppe": "Gymnasium",
+   "ausstattung": ["digitale Endgeräte mit Internetzugang", "Google-Maps", "Erklärvideo"], "besonderheiten": "Material in differenzierter A- und B-Variante"},
+ "referenz": {"phasen": [
+   {"name": "Einführung in das Werkzeug", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Erklärvideo zu Google-Maps", "lernhandlung": "Funktionen von Google-Maps aus einem kurzen Video erfassen", "material": "M2 Erklärvideo"},
+   {"name": "Virtuelle Erkundung", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Virtuelle Erkundung mit Beobachtungsaufträgen", "lernhandlung": "Pyramide wahrnehmen, Höhe, Material und Grundfläche schätzen, Merkmale in den historischen Kontext einordnen und Hypothesen bilden", "material": "M3 Google-Maps-Startpunkt, Arbeitsblatt Aufgaben 1.2-1.4"},
+   {"name": "Diskussion", "minuten": null, "sozialform": "Plenum", "methode": "Diskussion im Plenum", "lernhandlung": "Virtuelle Erkundung mit einem echten Besuch vergleichen und beurteilen", "material": "Aufgabe 1.5"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "A- und B-Variante des Materials", "pruefung_leistung": false},
+ "unsicher": ["Phasen aus der Aufgabenfolge der Handreichung erschlossen, kein ausdrücklicher Verlaufsplan", "Sozialform der Erarbeitung aus 'eigenständige Arbeit' erschlossen", "Teil 1 kann mit Teil 2 zur Doppelstunde verbunden werden", "Präsentation als sonstige Leistung gehört zum Ende der Einheit, nicht zu dieser Stunde"]}

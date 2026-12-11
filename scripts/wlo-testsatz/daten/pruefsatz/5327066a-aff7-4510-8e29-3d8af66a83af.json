@@ -1,0 +1,16 @@
+{"wlo_id": "5327066a-aff7-4510-8e29-3d8af66a83af", "titel": "Regenerative Energiegewinnung und Klimaschutz", "anbieter": "Lehrer-Online", "lizenz": "CC_BY_NC_ND", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/klimaschutz-und-regenerative-energiegewinnung/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 3",
+ "eingabe": {"fach": "Geografie", "stufe": "sek2", "klasse": null, "dauer_min": 90,
+   "thema": "Energiesparen im Haushalt, Energielabel, Energieausweis und Smart Home",
+   "ziele": ["Gründe und Möglichkeiten des Energiesparens sammeln", "Merkmale von Energielabel und Energieausweis erläutern", "Begriffe Smart Home und intelligente Gebäudetechnik selbst definieren"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Tafel", "Internetzugang", "Arbeitsblätter"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": null, "sozialform": "Plenum", "methode": "Brainstorming mit Tafelsammlung", "lernhandlung": "Gründe und Wege zum Energiesparen sammeln", "material": "Tafel"},
+   {"name": "Exkurs Energielabel", "minuten": null, "sozialform": null, "methode": null, "lernhandlung": "Energielabel und seine Merkmale besprechen", "material": "Arbeitsblatt 1"},
+   {"name": "Recherche Energieausweis", "minuten": null, "sozialform": null, "methode": "Internetrecherche (alternativ Befragung von Hausbesitzern)", "lernhandlung": "Inhalte des Energieausweises herausfinden", "material": "Internet"},
+   {"name": "Ergebnisvergleich", "minuten": null, "sozialform": "Plenum", "methode": "Vergleich im Plenum", "lernhandlung": "Rechercheergebnisse vergleichen", "material": null},
+   {"name": "Definition Smart Home", "minuten": null, "sozialform": null, "methode": "Quellengestützte Definitionsarbeit", "lernhandlung": "Eigene Definition von Smart Home und Gebäudetechnik formulieren", "material": "Informationsquellen auf dem Arbeitsblatt"},
+   {"name": "Diskussion", "minuten": null, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "Definitionen vergleichen und diskutieren", "material": null}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Zuordnung der drei Ablaufblöcke zu den drei Doppelstunden erschlossen", "Sozialformen nur blockweise angegeben (Plenum, Gruppenarbeit, Einzelarbeit); Zuordnung zu Phasen teils erschlossen, sonst null", "Phasennamen erschlossen"]}

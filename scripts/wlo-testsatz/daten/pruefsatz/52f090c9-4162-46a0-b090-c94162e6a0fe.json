@@ -1,0 +1,13 @@
+{"wlo_id": "52f090c9-4162-46a0-b090-c94162e6a0fe", "titel": "Dialog zu Cyberbullying mit Scratch erstellen", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/cyberbullying-mit-scratch/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Einheit von 3",
+ "eingabe": {"fach": "Medienbildung", "stufe": "sek1", "klasse": "5-6", "dauer_min": 45,
+   "thema": "Lösungen für Cyberbullying-Situationen als Geschichte planen",
+   "ziele": ["Probleme und Lösungen zu Cyberbullying sammeln", "Eine Geschichte mit Problem und Lösung in einem Storyboard planen", "Programmschritte für eine Scratch-Geschichte vorbereiten"],
+   "vorwissen": "Thema Cyberbullying bereits behandelt; erste Unterrichtsstunde mit Scratch", "lerngruppe": null, "ausstattung": ["Post-its in Gelb und Grün", "Storyboard-Arbeitsblatt", "optional Informationsflyer", "Beamer/interaktives Whiteboard"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 5, "sozialform": "Plenum", "methode": "Zielvorstellung und Teameinteilung", "lernhandlung": "Ziel der Stunde und Arbeitsauftrag aufnehmen", "material": null},
+   {"name": "Arbeitsphase", "minuten": 35, "sozialform": "gemischt", "methode": "Post-it-Sammlung in Vierergruppen, Sammlung im Plenum, Storyboard in Zweierteams", "lernhandlung": "Probleme und Lösungen sammeln, im Plenum zusammentragen und eine Geschichte im Storyboard planen", "material": "gelbe und grüne Post-its, Informationsflyer, Storyboard-Arbeitsblatt"},
+   {"name": "Ausblick", "minuten": 5, "sozialform": "Plenum", "methode": "Beispielvideo", "lernhandlung": "Ausblick auf die Umsetzung in Scratch erhalten", "material": "Beispielvideo"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Stundendauer aus Gesamtangabe '3-4 x 45 Minuten' erschlossen", "Fach aus Metadaten (Deutsch; Medienbildung); Text nennt Fachbezug Philosophie/Deutsch", "Teamgröße im Text uneinheitlich (2-3er, 4er, 2er Teams)"]}

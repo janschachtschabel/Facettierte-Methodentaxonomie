@@ -1,0 +1,12 @@
+{"wlo_id": "a1d9b9b6-0f5c-4740-ac6f-cae92527a319", "titel": "\"Das Wunder von Bern\" - Film und Buch", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/deutsch/unterrichtseinheit/ue/das-wunder-von-bern-film-e-book-und-online-quiz/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 3",
+ "eingabe": {"fach": "Deutsch", "stufe": "sek1", "klasse": null, "dauer_min": null,
+   "thema": "Nachkriegszeit und die Fußball-WM 1954",
+   "ziele": ["Interesse am 'Wunder von Bern' wecken", "Wirtschaftliche und soziale Lage der Nachkriegszeit kennenlernen", "Bedeutung des WM-Siegs 1954 einordnen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Bild/Projektion"], "besonderheiten": "Arbeitsblätter auch in leichter Sprache"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Bildimpuls (WM-Trophäe)", "lernhandlung": "Bild beschreiben, Vorwissen und Assoziationen äußern", "material": "Arbeitsblatt 1 (Foto der Trophäe)"},
+   {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": "Textarbeit mit Fragen", "lernhandlung": "Zwei Informationstexte zu Film und Kindheit in den 1950ern lesen, Fragen beantworten und besprechen", "material": "Arbeitsblatt 2 (auch leichte Sprache)"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": false, "differenzierung": "Arbeitsblatt in leichter Sprache", "pruefung_leistung": false},
+ "unsicher": ["Zuordnung der ersten beiden Ablaufzeilen zur 1. Stunde aus der Stundenbeschreibung erschlossen", "Sozialform Erarbeitung: Einzelarbeit und Plenum", "Stufe aus Metadaten"]}

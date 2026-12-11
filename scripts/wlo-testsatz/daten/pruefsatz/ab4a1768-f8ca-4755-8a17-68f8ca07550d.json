@@ -1,0 +1,14 @@
+{"wlo_id": "ab4a1768-f8ca-4755-8a17-68f8ca07550d", "titel": "Einführung & erste Unterrichtsstunde mit dem micro:bit", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/einfuehrung-in-den-microbit/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Informatik", "stufe": "sek1", "klasse": "5-8", "dauer_min": 45,
+   "thema": "Erste Programme mit dem micro:bit",
+   "ziele": ["Grundbegriffe des Programmierens kennen", "Algorithmen erkennen und nachvollziehen", "Zentrale Funktionen der Programmierumgebung MakeCode anwenden"],
+   "vorwissen": "keine Vorkenntnisse nötig", "lerngruppe": null,
+   "ausstattung": ["Tablet/Computer je Zweierteam mit Internet", "micro:bit je Zweierteam", "Beamer oder interaktives Whiteboard", "Lernkarten"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 15, "sozialform": "Plenum", "methode": "Warm-up Algorithmisches Zeichnen, danach Lehrerdemonstration der Programmieroberfläche", "lernhandlung": "Ein erstes Verständnis von Algorithmen gewinnen, Grundfunktionen der Oberfläche kennenlernen", "material": "Stifte und Papier, Beamer mit MakeCode"},
+   {"name": "Erarbeitung", "minuten": 25, "sozialform": "Partnerarbeit", "methode": "Pair Programming mit Lernkarten", "lernhandlung": "Kleine Programme schreiben, auf den micro:bit übertragen, eigenes Programm entwerfen", "material": "Lernkarten, micro:bit, Computer/Tablet"},
+   {"name": "Abschluss / Rückfragen", "minuten": 5, "sozialform": "Plenum", "methode": null, "lernhandlung": "Fragen klären, Ausblick auf die nächste Einheit erhalten", "material": null}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Schnellere Teams entwerfen ein eigenes Programm", "pruefung_leistung": false},
+ "unsicher": ["Minuten als ca.-Angaben", "Differenzierung aus Zusatzauftrag erschlossen"]}

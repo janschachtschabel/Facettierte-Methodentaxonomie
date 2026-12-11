@@ -1,0 +1,13 @@
+{"wlo_id": "dbf88c53-cc10-47c3-8991-2c0cc93599e3", "titel": "Digitalisierung und Arbeitswelt – Was sich für uns ändert", "anbieter": "Joachim Herz Stiftung", "lizenz": "", "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/digitalisierung-gym1/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 2",
+ "eingabe": {"fach": "Wirtschaft", "stufe": "sek1", "klasse": "9/10", "dauer_min": null,
+   "thema": "Ich und die digitale Arbeitswelt: Begriff Digitalisierung und eigene Stärken",
+   "ziele": ["Den Begriff Digitalisierung bestimmen", "Eigene Stärken im Hinblick auf die digitale Arbeitswelt erkennen", "Anforderungen an Arbeitnehmende im digitalen Zeitalter mit eigenen Kompetenzen abgleichen"],
+   "vorwissen": "Pro-Kontra-Diskussion", "lerngruppe": "Gymnasium", "ausstattung": ["Tafel", "optional Wortwolken-Tool", "Arbeitsblätter"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 15, "sozialform": "gemischt", "methode": "Wortwolke mit anschließender Begriffsdefinition", "lernhandlung": "Schlagworte zur digitalen Arbeitswelt sammeln und Digitalisierung definieren", "material": "Arbeitsblatt, Tafelbild, Wortwolken-Tool"},
+   {"name": "Erarbeitung I", "minuten": 15, "sozialform": "gemischt", "methode": "Selbsteinschätzung mit Partnerabgleich", "lernhandlung": "Nötige Kompetenzen überlegen, eigene Stärken notieren und mit Partner abgleichen", "material": "Arbeitsblatt Hobbys und Stärken"},
+   {"name": "Erarbeitung II / Sicherung", "minuten": 15, "sozialform": "gemischt", "methode": "Textarbeit mit Abgleich im Unterrichtsgespräch", "lernhandlung": "Anforderungen aus einem Text herausarbeiten und mit eigenen Kompetenzen vergleichen", "material": "M1"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Überblickstabelle im PDF verschoben; Klassenstufe 9/10 und Vorwissen aus Spaltenzuordnung erschlossen", "Fach aus Themenbereich Berufsorientierung erschlossen", "Lizenz im Metadatenkopf leer", "dauer_min nicht explizit, Summe 45 Minuten"]}
