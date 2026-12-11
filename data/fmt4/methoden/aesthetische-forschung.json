@@ -633,48 +633,53 @@
       "facette": "method.class",
       "wert": "klasse.geruest",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Nachprüfung 2026-12-04: Mehrwöchiges Rahmenformat zu einer eigenen Forschungsfrage; die Arbeitstermine werden erst mit frei gewählten künstlerischen und wissenschaftlichen Verfahren gefüllt, also Gerüst (forschend)."
+      "beleg": "Nachprüfung 2026-12-04: Mehrwöchiges Rahmenformat zu einer eigenen Forschungsfrage; die Arbeitstermine werden erst mit frei gewählten künstlerischen und wissenschaftlichen Verfahren gefüllt, also Gerüst (forschend).",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.gestaltung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.erfahrung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.reflexion",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 3,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.einheit",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "differentiation.mode",

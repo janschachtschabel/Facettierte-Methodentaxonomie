@@ -39,7 +39,7 @@ afterEach(() => cleanup());
 /** Typisierung der Planungsinstrumente 3.2.9 in Katalog und Methodenseite (Vorschlag einer KI). */
 
 describe('Web: Typisierung 3.2.9', () => {
-  it('Methodenseite zeigt Art, Einsatzzwecke mit Hauptzweck, Ebene und den Hinweis „Vorschlag einer KI“', () => {
+  it('Methodenseite zeigt Art, Einsatzzwecke mit Hauptzweck, Ebene und den Hinweis zum Prüfstand (freigegeben)', () => {
     render(
       <SuchdatenProvider initial={SUCHKERN}>
         <MemoryRouter initialEntries={['/methoden/flipped']}>
@@ -53,7 +53,7 @@ describe('Web: Typisierung 3.2.9', () => {
     expect(within(t).getByText('Ablaufgerüst')).toBeTruthy();
     expect(t.textContent).toMatch(/Ansatz: Zeitlich und örtlich flexibel/);
     expect(t.textContent).toMatch(/Hauptzweck/);
-    expect(t.textContent).toMatch(/Vorschlag einer KI, von keiner Fachperson geprüft/);
+    expect(t.textContent).toMatch(/Vorschlag einer KI, in der Datenpflege an der Entscheidungsregel und der Beschreibung geprüft und am 11.12.2026 freigegeben; nicht von Fachpersonen kodiert/);
     expect(within(t).getByText('Ablaufgerüst').closest('a')?.getAttribute('href')).toBe('/katalog/methoden?klasse=klasse.geruest');
   });
 

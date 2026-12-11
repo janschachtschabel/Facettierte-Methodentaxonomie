@@ -157,6 +157,17 @@ describe('typisierungAusProfil', () => {
     );
     expect(t).toMatchObject({ klasse: 'klasse.geruest', klasse_grund: 'Grund', zwecke: ['zweck.a', 'zweck.b'], zweck_quelle: 'korrigiert', ebene: 'ebene.stunde', pattern: true });
     expect(typisierungAusProfil(profil([]))).toBeUndefined();
+    expect(t).toMatchObject({ review: 'unreviewed', status: 'ki_vorschlag' });
+  });
+
+  it('freigegebene Klasse: Prüfstand freigegeben mit Datum', () => {
+    const t = typisierungAusProfil(
+      profil([
+        { facette: 'method.class', wert: 'klasse.methode', rolle: 'hinweis', stand: 'aktiv', review: 'freigegeben', freigegeben: '2026-12-11', quelle: 'fmt3:typisierung_3.2.9' } as Aussage4,
+        { facette: 'method.action_level', wert: 'ebene.phase', rolle: 'hinweis', stand: 'aktiv', review: 'freigegeben', quelle: 'fmt3:typisierung_3.2.9' }
+      ])
+    );
+    expect(t).toMatchObject({ klasse: 'klasse.methode', review: 'freigegeben', status: 'freigegeben', freigegeben: '2026-12-11' });
   });
 });
 
@@ -181,8 +192,14 @@ describe('suchkernDatenAusProfilen: echter Bestand gegen den Ausgang', () => {
     expect(ist).toEqual(soll);
   });
 
-  it('Typisierung (Klasse, Zwecke, Ebene) je Kennung gleich dem Ausgang', () => {
-    for (const x of F3.methoden) expect(methodeBild(x, F3.typisierung?.methoden[x.kennung]).typisierung, x.kennung).toEqual(ALT.methoden[x.kennung].typisierung);
+  it('Typisierung (Klasse, Zwecke, Ebene) je Kennung gleich dem Ausgang, bis auf die freigegebenen Ebenen-Korrekturen', () => {
+    // Typisierungsprüfung 2026-12-11 (K41-TY001–004): prozessbegleitende Methoden auf Handlungsebene Einheit
+    const KORREKTUR: Record<string, string> = { 'kanban-lernboard': 'ebene.einheit', 'klassen-glossar': 'ebene.einheit', lerntagebuch: 'ebene.einheit', wandzeitung: 'ebene.einheit' };
+    for (const x of F3.methoden) {
+      const soll = ALT.methoden[x.kennung].typisierung;
+      const erwartet = soll && KORREKTUR[x.kennung] ? { ...soll, ebene: KORREKTUR[x.kennung] } : soll;
+      expect(methodeBild(x, F3.typisierung?.methoden[x.kennung]).typisierung, x.kennung).toEqual(erwartet);
+    }
   });
 
   it('Lernhandlungen (F03): alle Aussagen der Profile außer denen aus zusammengeführten Methoden', () => {

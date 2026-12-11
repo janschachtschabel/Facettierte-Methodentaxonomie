@@ -4,7 +4,7 @@ import { suchkern } from '@fmt/core';
 
 /**
  * Typisierung einer Methode (FMT 3.2.9): Art, Einsatzzwecke mit Gründen, Handlungsebene, bei Ablaufgerüsten der Ansatz.
- * Ein Vorschlag einer KI, nie als geprüft gezeigt; jeder Wert führt in den gefilterten Katalog.
+ * Ein Vorschlag einer KI; nach der Freigabe in der Datenpflege als freigegeben gezeigt. Jeder Wert führt in den gefilterten Katalog.
  */
 export function Typisierung({ daten, kennung }: { daten: suchkern.TypisierungDaten; kennung: string }) {
   const t = daten.methoden[kennung];
@@ -39,7 +39,10 @@ export function Typisierung({ daten, kennung }: { daten: suchkern.TypisierungDat
         </dd>
       </dl>
       <p className="muted typ-hinweis">
-        Vorschlag einer KI, von keiner Fachperson geprüft. Die Zwecke sind {suchkern.zweckQuelleKlartext(t.zweck_quelle)}
+        {t.status === 'freigegeben'
+          ? `Vorschlag einer KI, in der Datenpflege an der Entscheidungsregel und der Beschreibung geprüft und${t.freigegeben ? ` am ${t.freigegeben.split('-').reverse().join('.')}` : ''} freigegeben; nicht von Fachpersonen kodiert.`
+          : 'Vorschlag einer KI, von keiner Fachperson geprüft.'}{' '}
+        Die Zwecke sind {suchkern.zweckQuelleKlartext(t.zweck_quelle)}
         {zweckGrund ? ` (${zweckGrund})` : ''}.
         {t.nachpruefung && t.zweck_quelle !== 'nachgeprueft' ? ` Art oder Ebene wurden an der Beschreibung nachgeprüft: ${t.nachpruefung.grund}` : ''} Die
         Typisierung ändert die Reihenfolge der Vorschläge nicht.

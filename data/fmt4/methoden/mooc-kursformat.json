@@ -656,48 +656,53 @@
       "facette": "method.class",
       "wert": "klasse.geruest",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Nachprüfung 2026-12-04: Kursformat aus Wochenmodulen, deren Inputs, Quizze, Foren und Peer-Aufgaben mit anderen Methoden gefüllt werden, also Gerüst (zeitlich und örtlich flexibel); ein ganzer Kurs ist Ebene Modul."
+      "beleg": "Nachprüfung 2026-12-04: Kursformat aus Wochenmodulen, deren Inputs, Quizze, Foren und Peer-Aufgaben mit anderen Methoden gefüllt werden, also Gerüst (zeitlich und örtlich flexibel); ein ganzer Kurs ist Ebene Modul.",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.organisation",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.darbietung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.uebung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 3,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.modul",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "freigegeben": "2026-12-11"
     }
   ],
   "komposition": {

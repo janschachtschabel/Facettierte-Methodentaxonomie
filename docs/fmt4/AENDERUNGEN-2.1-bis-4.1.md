@@ -482,3 +482,15 @@ Zwei Literaturrecherchen zu Taxonomien von Lehrmethoden und zu Szenario-Facetten
 |---|---|
 | Systematik | neuer Abschnitt „Wie die Taxonomie zur Forschung steht“ vor dem Stand der Datenbank: W-Fragen als Ordnung, Ebenen von der Ausrichtung bis zur Aufgabe, Lernergebnis als Dimension, Name vs. Vorgehen; offene Grenze (Übereinstimmung der Kodierung ungeprüft); Quellen mit DOI |
 | Datenpflege | Aufnahmekriterium „belegte Verwendung“ für Neuaufnahmen (`docs/datenpflege/2026-12-10-aufnahmekriterium-belegte-verwendung.md`) |
+
+## 22. Typisierung geprüft und freigegeben (2026-12-11)
+
+Die Typisierung 3.2.9 (Klasse, Einsatzzwecke, Handlungsebene) stand an allen 345 Einträgen nur als Vorschlag. Sie ist
+an der Entscheidungsregel und den Beschreibungen geprüft (`docs/datenpflege/2026-12-11-typisierung-pruefung.md`).
+
+| Bereich | Änderung |
+|---|---|
+| Daten | 326 Einträge freigegeben (1.312 Aussagen aktiv, Prüfstand `freigegeben`; 285 Methoden, 41 Ablaufgerüste); 4 Handlungsebenen korrigiert (K41-TY001–004); 19 strittige Einträge bleiben Vorschlag |
+| Kern | `typisierungAusProfil`: review/status `freigegeben` mit Datum, wenn die Klasse aktiv ist; sonst wie bisher `unreviewed`/`ki_vorschlag` |
+| App, MCP | Hinweis nennt den Prüfstand: freigegeben (nicht von Fachpersonen kodiert) oder ungeprüfter KI-Vorschlag |
+| Messung | 300er unverändert (`evaluation/fmt4/typisierung-freigabe.json`) |

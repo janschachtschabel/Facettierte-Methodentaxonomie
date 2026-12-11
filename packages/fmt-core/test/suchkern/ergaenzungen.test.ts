@@ -39,7 +39,7 @@ describe('Ergänzungen der App', () => {
       expect(m.ki_kuration?.review).toBe('unreviewed');
       const t = F3.typisierung!.methoden[m.kennung];
       expect(t?.zweck_quelle, m.kennung).toBe('ergaenzung');
-      expect(t?.review).toBe('unreviewed');
+      expect(['unreviewed', 'freigegeben']).toContain(t?.review);
     }
   });
 

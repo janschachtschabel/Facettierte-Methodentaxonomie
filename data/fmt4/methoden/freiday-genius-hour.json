@@ -603,38 +603,42 @@
       "facette": "method.class",
       "wert": "klasse.geruest",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Nachprüfung 2026-12-04: Selbstbestimmte Projektzeit gibt nur den Rahmen vor, die Arbeitsphasen werden mit anderen Methoden gefüllt; analog zur Projektmethode ein Gerüst."
+      "beleg": "Nachprüfung 2026-12-04: Selbstbestimmte Projektzeit gibt nur den Rahmen vor, die Arbeitsphasen werden mit anderen Methoden gefüllt; analog zur Projektmethode ein Gerüst.",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.anwendung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.organisation",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: korrigiert"
+      "beleg": "zweck_quelle: korrigiert",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.einheit",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "freigegeben": "2026-12-11"
     },
     {
       "facette": "feedback.timing",

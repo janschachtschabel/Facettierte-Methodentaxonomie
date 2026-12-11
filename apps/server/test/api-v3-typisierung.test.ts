@@ -107,7 +107,7 @@ describe('MCP fmt3_method: Typisierung', () => {
     const katalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8'));
     const f3 = loadSuchkernStore(path.join(ROOT, 'dist-data'), katalog.weiterleitungen, katalog.bausteine);
     const r = suchkernMethode(f3, f3.methodenById.get('flipped')!, 'flipped') as { typisierung?: Record<string, unknown> };
-    expect(r.typisierung).toMatchObject({ klasse: { id: 'klasse.geruest', label: 'Ablaufgerüst' }, ansatz: { id: 'ansatz.flexibel' }, review: 'unreviewed' });
+    expect(r.typisierung).toMatchObject({ klasse: { id: 'klasse.geruest', label: 'Ablaufgerüst' }, ansatz: { id: 'ansatz.flexibel' }, review: 'freigegeben' });
     expect(String(r.typisierung!.hinweis)).toMatch(/Rangfolge der Suche nicht/);
   });
 });

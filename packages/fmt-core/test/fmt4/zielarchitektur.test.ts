@@ -104,29 +104,35 @@ describe('FMT 4.1 Typisierung 3.2.9 in den Profilen', () => {
     'method.purpose': 'instrument_purposes',
     'method.action_level': 'action_levels'
   };
-  const typ = (p: { aussagen: { quelle?: string }[] }) => p.aussagen.filter((a) => a.quelle === QUELLE) as Array<Record<string, any>>;
+  // Typisierung aus 3.2.9 und ihre freigegebenen Korrekturen (freigabe:K41-TY…)
+  const typ = (p: { aussagen: { quelle?: string }[] }) =>
+    p.aussagen.filter((a) => a.quelle === QUELLE || String(a.quelle).startsWith('freigabe:K41-TY')) as Array<Record<string, any>>;
 
-  it('jedes Profil hat genau eine Klasse und eine Handlungsebene, Zwecke mit Rang 1..n, alles als Vorschlag', () => {
+  it('jedes Profil hat genau eine Klasse und eine Handlungsebene, Zwecke mit Rang 1..n; je Profil alles Vorschlag oder alles freigegeben', () => {
     for (const p of profile) {
       const t = typ(p);
       expect(t.filter((a) => a.facette === 'method.class').length, p.kennung).toBe(1);
       expect(t.filter((a) => a.facette === 'method.action_level').length, p.kennung).toBe(1);
       const raenge = t.filter((a) => a.facette === 'method.purpose').map((a) => a.rang);
       expect(raenge, p.kennung).toEqual(raenge.map((_, i) => i + 1));
+      // Typisierungsprüfung 2026-12-11: 326 Profile freigegeben, 19 strittige bleiben Vorschlag
+      expect(new Set(t.map((a) => a.stand)).size, p.kennung).toBe(1);
       for (const a of t) {
-        expect(a.stand, p.kennung).toBe('vorschlag');
+        if (a.stand === 'aktiv') expect(a.review, p.kennung).toBe('freigegeben');
+        else expect(a.stand, p.kennung).toBe('vorschlag');
         expect(vokabular.get(VOKABULAR_DER_FACETTE[a.facette])!.has(a.wert), `${p.kennung}: ${a.facette}=${a.wert}`).toBe(true);
       }
     }
   });
 
-  it('die Freigabeliste nennt genau die Vorschläge der Profile, keiner ist schon freigegeben', () => {
+  it('die Freigabeliste nennt genau die Typisierung der Profile; Freigabe und Stand stimmen überein', () => {
     const liste = lies('data/fmt4/freigabe/typisierung-vorschlaege.json');
-    const ausProfilen = profile.flatMap((p) => typ(p).map((a) => `${p.kennung}|${a.facette}|${a.wert}|${a.rang ?? ''}`)).sort();
-    const ausListe = liste.eintraege.map((e: Record<string, any>) => `${e.kennung}|${e.facette}|${e.wert}|${e.rang ?? ''}`).sort();
+    // Korrigierte Werte (freigabe:K41-TY…) stehen nur im Profil, die verworfenen alten nur in der Liste.
+    const ausProfilen = profile.flatMap((p) => typ(p).filter((a) => !String(a.quelle).startsWith('freigabe:')).map((a) => `${p.kennung}|${a.facette}|${a.wert}|${a.rang ?? ''}|${a.stand}`)).sort();
+    const offen = liste.eintraege.filter((e: Record<string, any>) => !String(e.freigegeben ?? '').startsWith('verworfen'));
+    const ausListe = offen.map((e: Record<string, any>) => `${e.kennung}|${e.facette}|${e.wert}|${e.rang ?? ''}|${e.freigegeben ? 'aktiv' : 'vorschlag'}`).sort();
     expect(ausListe).toEqual(ausProfilen);
-    expect(liste.anzahl).toBe(ausListe.length);
-    expect(liste.eintraege.every((e: { freigegeben: unknown }) => e.freigegeben === null)).toBe(true);
+    expect(liste.anzahl).toBe(liste.eintraege.length);
   });
 
   it('Schritte und Lernprodukte aus dem Archiv stehen in der Komposition, das Archiv verweist nur noch', () => {

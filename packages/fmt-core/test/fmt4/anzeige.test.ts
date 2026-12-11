@@ -40,9 +40,9 @@ describe('profilAnzeige', () => {
   });
 
   it('Vorschläge sind markiert, abgelöste und Historie fehlen', () => {
-    const p = profil('tps');
+    const p = profil('quellenkritik-faktencheck');
     const vorschlaege = p.aussagen.filter((x) => x.stand === 'vorschlag').length;
-    const alle = anzeige('tps').felder.flatMap((f) => f.eintraege);
+    const alle = anzeige('quellenkritik-faktencheck').felder.flatMap((f) => f.eintraege);
     expect(alle.filter((e) => e.vorschlag).length).toBeGreaterThan(0);
     expect(alle.filter((e) => e.vorschlag).length).toBeLessThanOrEqual(vorschlaege * 3);
     expect(alle.every((e) => e.vorschlag === true || e.vorschlag === undefined)).toBe(true);
