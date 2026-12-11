@@ -1,0 +1,48 @@
+{
+  "wlo_id": "003aa19e-1093-4137-b519-395fd912a7d4",
+  "titel": "Die Folgen des Klimawandels für Deutschland",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "COPYRIGHT_LICENSE",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/die-folgen-des-klimawandels-fuer-deutschland/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "gesamte Einheit (ca. 4 Unterrichtsstunden, ohne Stundengrenzen)",
+  "eingabe": {
+    "fach": "Geografie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Klimamodelle und mögliche regionale Folgen des Klimawandels in Deutschland",
+    "ziele": [
+      "Aufbau von Klimamodellen verstehen",
+      "Mögliche Temperatur- und Niederschlagsänderungen in Deutschland mit einem Online-Portal erarbeiten",
+      "Folgen des Klimawandels für die Landwirtschaft eines Bundeslands untersuchen",
+      "Klimamodellierung und Simulationen kritisch diskutieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Internetzugang", "Präsentationssoftware", "Video"],
+    "besonderheiten": "Arbeitsblätter mit alternativen Zugängen, alternativ oder differenzierend einsetzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Motivation", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Sich auf das Thema einstimmen", "material": null},
+      {"name": "Erarbeitung Klimamodell", "minuten": null, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Grundlagen und Bestandteile eines Klimamodells erarbeiten", "material": "Arbeitsblatt 1 mit Video"},
+      {"name": "Vergleich und Diskussion", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Ergebnisse vergleichen und mit vereinfachtem Modell abgleichen", "material": "Arbeitsblatt 2"},
+      {"name": "Erarbeitung Klimadaten", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Arbeit mit Online-Portal", "lernhandlung": "Temperatur- und Niederschlagsänderungen erarbeiten und Kurzpräsentation erstellen", "material": "Arbeitsblatt 3, Online-Portal"},
+      {"name": "Präsentation I", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Präsentation", "lernhandlung": "Teams stellen vor, andere ergänzen und diskutieren", "material": null},
+      {"name": "Erarbeitung Folgen für Landwirtschaft", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Arbeit mit Online-Portal", "lernhandlung": "Folgen für die Landwirtschaft erarbeiten und Präsentation erstellen oder erweitern", "material": "Arbeitsblatt 4, Online-Portal"},
+      {"name": "Präsentation II", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Präsentation", "lernhandlung": "Teams stellen Ergebnisse vor", "material": null},
+      {"name": "Abschlussdiskussion", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Diskussion", "lernhandlung": "Zukünftige Entwicklungen diskutieren", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "alternative Arbeitsblätter und Einstiege", "pruefung_leistung": false},
+  "unsicher": [
+    "Ablauf gilt für die ganze Einheit, keine Stundengrenzen erkennbar",
+    "Phasennamen nicht im Text, selbst benannt",
+    "Zuordnung der Arbeitsblätter zu Phasen erschlossen",
+    "Stufe aus Metadaten (Sek I und II)"
+  ]
+}

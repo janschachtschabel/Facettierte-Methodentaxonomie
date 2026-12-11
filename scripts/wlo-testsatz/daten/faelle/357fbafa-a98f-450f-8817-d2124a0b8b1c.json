@@ -1,0 +1,44 @@
+{
+  "wlo_id": "357fbafa-a98f-450f-8817-d2124a0b8b1c",
+  "titel": "Assoziationen in UML-Klassendiagrammen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/technik/informationstechnik/unterrichtseinheit/ue/assoziationen-in-uml-klassendiagrammen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Assoziationen in UML-Klassendiagrammen am Beispiel eines Kundenauftrags",
+    "ziele": [
+      "Assoziationen mit Leserichtung, Rolle, Sichtbarkeit, Eigenschaft, Einschränkung und Navigierbarkeit darstellen und erläutern",
+      "Schreibweise von Assoziationsname und Multiplizität vertiefen",
+      "Assoziationen in einem UML-Werkzeug umsetzen"
+    ],
+    "vorwissen": "Assoziationsname und Multiplizität in UML-Klassendiagrammen",
+    "lerngruppe": "technisch orientierte Bildungsgänge am Berufskolleg",
+    "ausstattung": ["Lehrerrechner mit Beamer", "ein Computer pro 2-3 Lernende", "UML-Software Objecteering", "Lernplattform"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Problemstellung", "minuten": null, "sozialform": "Plenum", "methode": "Auftragsschreiben vorlesen", "lernhandlung": "Kundenauftrag kennenlernen", "material": "Auftragsschreiben"},
+      {"name": "Problemformulierung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch", "lernhandlung": "Leitfrage zur Darstellung von Beziehungen formulieren", "material": null},
+      {"name": "Erarbeitung Expertengruppen", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Gruppenpuzzle (Phasen 1 und 2)", "lernhandlung": "Teilaspekte der Assoziation in Expertengruppen erarbeiten", "material": "Arbeitsblätter, Objecteering"},
+      {"name": "Austausch Stammgruppen", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Gruppenpuzzle (Phase 3)", "lernhandlung": "Expertenwissen an die Stammgruppe weitergeben und Diagramm erstellen", "material": "ein PC je Stammgruppe"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Lösungsvordruck gemeinsam ergänzen", "lernhandlung": "Gesamtdiagramm erweitern, Beiträge hinterfragen", "material": "Lösungsvordruck"},
+      {"name": "Hausaufgabe", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Übung auf Lernplattform", "lernhandlung": "Assoziationen an einem Kundenauftrag üben", "material": "Lernplattform"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "dauer_min aus Angabe 1 Unterrichtsstunde abgeleitet",
+    "Stufe berufsbildung aus Rubrik und Zielgruppe, Metadaten nennen Sek II",
+    "Vorwissen aus Formulierung vertiefen erschlossen"
+  ]
+}

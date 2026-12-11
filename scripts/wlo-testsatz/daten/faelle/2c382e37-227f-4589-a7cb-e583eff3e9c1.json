@@ -1,0 +1,40 @@
+{
+  "wlo_id": "2c382e37-227f-4589-a7cb-e583eff3e9c1",
+  "titel": "Bleiben oder gehen? Deutsch-jüdische Migrationsbiografien",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterrichtseinheit/ue/bleiben-oder-gehen-deutsch-juedische-migrationsbiografien/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 von 2",
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Jüdische Auswanderung im 19. Jahrhundert am Beispiel der Familie Strauss",
+    "ziele": [
+      "Ursachen, Motive und Folgen jüdischer Auswanderung in die USA recherchieren",
+      "Biografie von Levi Strauss historisch einordnen",
+      "Ausgrenzendes Edikt von 1813 aus Sicht der Familie auswerten und Stellung nehmen"
+    ],
+    "vorwissen": "Grundkenntnis der autoritären Herrschaft in deutschen Staaten des 19. Jahrhunderts",
+    "lerngruppe": null,
+    "ausstattung": ["virtuelle Ausstellung (Internetzugang)", "Arbeitsblätter", "interaktive Übung"],
+    "besonderheiten": "Teil einer virtuellen Ausstellung; flexibles Stundenende"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "stummer Bildimpuls, Unterrichtsgespräch", "lernhandlung": "Bild eines Auswandererschiffs deuten, Fragen zu Motiven sammeln", "material": "Bild aus virtueller Ausstellung"},
+      {"name": "Erarbeitung 1", "minuten": 20, "sozialform": "Partnerarbeit", "methode": "Recherche", "lernhandlung": "Ursachen, Motive und Folgen der Auswanderung der Familie Strauss recherchieren", "material": "virtuelle Ausstellung"},
+      {"name": "Präsentation", "minuten": 10, "sozialform": "Plenum", "methode": "Schülervortrag", "lernhandlung": "Ergebnisse vorstellen, ergänzen, Motive klären", "material": null},
+      {"name": "Erarbeitung 2", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "Quellenarbeit in Vierergruppen", "lernhandlung": "Edikt von 1813 und Reaktion der Familie erarbeiten", "material": "Arbeitsblatt 01"},
+      {"name": "Auswertung", "minuten": 15, "sozialform": "Plenum", "methode": "Schülervortrag, Rollenspiel", "lernhandlung": "Gesetz auswerten, eine Gruppe spielt Familienkonferenz vor", "material": null},
+      {"name": "Sicherung / Abschluss", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Drag-and-Drop-Übung, Rote Karte", "lernhandlung": "Interaktive Übung bearbeiten, Stunde reflektieren; Hausaufgabe Charakterisierung", "material": "interaktive Übung, Arbeitsblatt 02"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nicht im Text, nach Funktion benannt", "Sozialform der Schlussphase unklar", "Klasse nicht genannt"]
+}

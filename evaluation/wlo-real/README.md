@@ -1,0 +1,65 @@
+# Realer Testsatz aus WLO-Unterrichtsplänen (2026-12-11)
+
+Ergänzung zum synthetischen 300er-Satz: 178 echte Verlaufspläne von WirLernenOnline (Inhaltstyp „Unterrichtsplan“),
+je Fall die Eingabe einer Lehrkraft (Fach, Stufe, Dauer, Thema, Ziele, Vorwissen, Ausstattung) und ihr Ablauf
+(Phasen, Minuten, Sozialform, Methode). Volltexte liegen nicht im Repo; die Fälle enthalten nur abgeleitete
+Strukturangaben und WLO-Metadaten (Kennung, Titel, Anbieter, Lizenz, URL).
+
+## Herkunft
+
+| Schritt | Ergebnis |
+|---|---|
+| Metadaten (edu-sharing ngsearch, feste Sortierung) | 2.436 Unterrichtspläne, 1.868 Methoden, 412 Lernobjekte/-pfade |
+| Originale (Seite, verlinkte PDF/DOCX/ODT) | 2.401 von 2.848 mit Datei, 569 mit Dokument |
+| Verlaufsplan-Signale (Phasenwörter, Minuten) | 617 Kandidaten |
+| Geschichtete Stichprobe, gelesen | 309, davon 178 echte Stundenverläufe (131 verworfen: Reihenabläufe, Portalseiten, Materialsammlungen) |
+| Doppelextraktion (10 Fälle) | Phasen, Minuten, Stundenwahl 10/10 gleich; Methodenname je Phase 22/39 |
+
+Skripte und Arbeitsauftrag: `scripts/wlo-testsatz/` (Abruf und Extraktion liefen auf einem PC, weil WLO aus der
+Cloud gesperrt ist). Der Textendpunkt `/textContent` ist anonym gesperrt (403); der Text kommt aus den Originalen.
+
+## Messung (`npx tsx scripts/wlo-testsatz/messung.mts <label> [paare.jsonl]`)
+
+| | Ausgang main 7a6038d (`ausgang-main.json`) | Nach Lesekorrektur (`nach-lesen.json`) |
+|---|---|---|
+| Stufe | 154/177 | 170/177 |
+| Fachbereich | 137/140 | 137/140 |
+| Dauer | 107/109 | 107/109 |
+| Zeit gefüllt | 93/109 | 93/109 |
+| Phasen je Plan (Lehrkraft / App) | 4,4 / 5,1 | 4,4 / 5,1 |
+
+Lesekorrektur: „Klasse ab 9“ und die Schulformen Berufsfachschule/Handelsschule. Der 300er-Satz bleibt unverändert
+(0 von 300 Plänen geändert). Test: `apps/server/test/wlo-real.test.ts` (Untergrenzen).
+
+## Blindes Gutachten (`gutachten-ausgang.json`)
+
+Je Fall zwei Abläufe A/B in zufälliger Reihenfolge, beurteilt von Fable 5.2 nach `scripts/wlo-testsatz/AUFTRAG-*.md`.
+
+| Runde | Fälle | Lehrkraft besser | App besser | gleich | Gesamtnote Lehrkraft / App |
+|---|---|---|---|---|---|
+| 1: ganzer Ablauf | 178 | 173 | 1 | 4 | 2,13 / 4,06 |
+| 2: nur Methodengerüst | 175 | 164 | 4 | 7 | 2,17 / 3,61 |
+
+Einschränkung: Die Gutachter erkannten den App-Plan in 352 von 353 Fällen (Phasennamen, Methodennamen, Länge).
+Das Urteil ist also nicht blind im strengen Sinn. Die Richtung ist trotzdem eindeutig, und die Mängel sind konkret:
+zu generisch (166), Methode passt nicht (128), Ziel verfehlt (95), keine fachliche Arbeit (68).
+
+## Befunde für die App
+
+1. Wenige Ablaufvorlagen: 64 Pläne nutzen dieselben fünf Phasen (Vorwissen → Konzept → Konsolidieren → Transfer →
+   Reflexion), 33 die Urteilsvorlage, 25 die Gestaltungsvorlage. Lehrkräfte planen meist drei bis vier Phasen
+   (Einstieg, Erarbeitung, Sicherung).
+2. Füllmethoden: `blitz-anwendung` steht in 62 % der Pläne, `stummer-impuls` in 25 %; als unpassend genannt werden
+   vor allem Kurztransfer, Aktives Zuhören, Zielscheiben-Feedback, Freihandexperiment, Diagnosebogen, Votum-Ei.
+3. Kurze Diagnose-, Feedback- und Abrufphasen verdrängen die fachliche Erarbeitung (Mangel „keine fachliche
+   Arbeit“ 68-mal). Lehrkräfte geben Erarbeitungsphasen im Median die Hälfte der Zeit (84 Pläne mit Minuten).
+4. Häufigste Methoden der Lehrkräfte (Katalogabgleich): Referat/Präsentation, Klassendiskussion, Lehrervortrag,
+   Lehrgespräch, Stummer Impuls, Film, Brainstorming, Gruppenarbeit, Internetrecherche.
+
+## Methodenabgleich
+
+- Inhaltstyp „Methoden“ (1.868): 286 Treffer, 167 ähnlich, 38 fehlen, 98 Sammlungen, 1.279 ohne Methode
+  (Arbeitsblätter, Werkzeuge, Fachinhalte). Fehlende sind meist Theater-, Sprach- und Aufwärmübungen
+  (`scripts/wlo-testsatz/daten/methoden-abgleich.csv`).
+- Methoden in den 178 Plänen (711 Nennungen): 289 Treffer, 254 ähnlich, 161 freie Umschreibung, 7 fehlen
+  (`methoden-in-plaenen.csv`).

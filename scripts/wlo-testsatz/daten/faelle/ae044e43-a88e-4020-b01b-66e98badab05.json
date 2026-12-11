@@ -1,0 +1,41 @@
+{
+  "wlo_id": "ae044e43-a88e-4020-b01b-66e98badab05",
+  "titel": "Tanzend die Uhr lernen: Choreografie der Zeitmessung",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/ich-und-meine-welt/unterrichtseinheit/ue/tanzend-die-uhr-lernen-choreografie-der-zeitmessung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Aufbau der Uhr und Stundenzeiger spielerisch durch ein Bewegungsspiel erfahren",
+    "ziele": [
+      "Teile einer Uhr benennen",
+      "Uhr lesen über ein Bewegungsspiel anbahnen",
+      "Eigene Bewegung zu einer Zahl entwickeln und präsentieren",
+      "Eigene Rolle im Ablauf des Gruppenspiels erkennen"
+    ],
+    "vorwissen": "keine besonderen Vorkenntnisse nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Turnhalle/Bewegungsraum", "Schwungtuch", "laminierte Zahlen", "Bodenmarkierungen", "Gong", "Holzlatten als Zeiger"],
+    "besonderheiten": "Unterstützung durch Tanzpädagogin empfohlen; fächerverbindend mit Mathematik"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg/Aufwärmen", "minuten": 10, "sozialform": "Plenum", "methode": "Schwungtuchspiel", "lernhandlung": "Schwungtuch gemeinsam heben, senken, Plätze tauschen", "material": "Schwungtuch"},
+      {"name": "Hinführung", "minuten": 5, "sozialform": "Plenum", "methode": "Vergleich Tuch und Uhr", "lernhandlung": "Kreisform erkennen, Teile der Uhr benennen", "material": "Schwungtuch"},
+      {"name": "Rollenverteilung", "minuten": 5, "sozialform": "Plenum", "methode": null, "lernhandlung": "Rolle und Requisit erhalten", "material": "Zahlen, Markierungen, Zeiger, Gong"},
+      {"name": "Bewegung erfinden", "minuten": 5, "sozialform": "gemischt", "methode": "Vormachen-Nachmachen", "lernhandlung": "Eigene Bewegung zur Zahl ausdenken und vorstellen, Klasse wiederholt", "material": null},
+      {"name": "Spiel kennenlernen", "minuten": 10, "sozialform": "Plenum", "methode": "Flitzer-Spiel (Basisversion)", "lernhandlung": "Spielregeln kennenlernen und Spiel komplett durchspielen", "material": "Spielregeln (Arbeitsblatt für Lehrkraft)"},
+      {"name": "Rollenwechsel", "minuten": 10, "sozialform": "Plenum", "methode": "Flitzer-Spiel mit neuen Rollen", "lernhandlung": "Spiel in anderer Rolle wiederholen", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Rollenverteilung nach Neigungen und Talenten; doppelt besetzte Zahlen in Partnerarbeit", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze aus Materialliste und Minutensumme abgeleitet", "Fach Sachunterricht/Mathematik, Metadatenfach leer", "Klasse nicht genannt"]
+}

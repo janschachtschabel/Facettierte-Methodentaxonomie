@@ -1,0 +1,39 @@
+{
+  "wlo_id": "32313726-985f-4b83-b2e1-db2bc0496b6a",
+  "titel": "Smart Home: Smart leben, lernen und arbeiten in Gegenwart und Zukunft",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_NC_ND",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/smart-home-smart-leben-lernen-und-arbeiten-in-gegenwart-und-zukunft/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 6-8",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "7-10",
+    "dauer_min": null,
+    "thema": "Einstieg Smart Home: Vorstellungen vom Wohnen in der Zukunft",
+    "ziele": [
+      "Eigene Vorstellungen zu Smart Home sammeln und mit fremden vergleichen",
+      "Leben in einem vernetzten Haus beurteilen",
+      "Eigenes Wohnen im Jahr 2035 in einem Essay entwerfen",
+      "Bedeutung von Zukunftsforschung diskutieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Videos (u. a. YouTube)", "Arbeitsblatt 1"],
+    "besonderheiten": "Essay kann als Hausaufgabe erfolgen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Assoziationen sammeln, Video", "lernhandlung": "Assoziationen zu Smart Home sammeln und mit Interviewaussagen im Video abgleichen", "material": "Video Elektroniker-Azubis"},
+      {"name": "Video und Diskussion", "minuten": null, "sozialform": "Plenum", "methode": "Videoanalyse, Diskussion", "lernhandlung": "Alltagsbericht einer Familie ansehen und über eigenes Wohnen im Smart Home sprechen", "material": "YouTube-Video"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Essay (alternativ Collage)", "lernhandlung": "Essay über eigenes Wohnen 2035 verfassen und im Plenum präsentieren", "material": "Arbeitsblatt 1"},
+      {"name": "Abschlussdiskussion", "minuten": null, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "Relevanz von Zukunftsforschung erörtern", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Collage statt Essay je nach Zeit oder Begabung", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nach Funktion benannt", "Fach laut Metadaten Politik/Gesellschafts-/Wirtschaftskunde", "Essay ggf. als Hausaufgabe, Zeitbedarf einer Stunde fraglich"]
+}

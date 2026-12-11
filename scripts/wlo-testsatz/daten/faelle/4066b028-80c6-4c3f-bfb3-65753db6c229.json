@@ -1,0 +1,44 @@
+{
+  "wlo_id": "4066b028-80c6-4c3f-bfb3-65753db6c229",
+  "titel": "Korrekturhilfen in WORD",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/orga-und-buerowirtschaft/unterrichtseinheit/ue/korrekturhilfen-in-word/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Bürowirtschaft",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Korrekturhilfen in Word an einem fehlerhaften Mandantenbrief erproben und bewerten",
+    "ziele": [
+      "Notwendigkeit fehlerfreier Geschäftsbriefe erkennen",
+      "Rechtschreib- und Grammatikprüfung an einem Brief erproben",
+      "Silbentrennung und Synonymsuche anwenden",
+      "Korrekturhilfen vergleichen und ihre Grenzen kritisch bewerten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Auszubildende am Berufskolleg",
+    "ausstattung": ["Computer mit Word", "Metaplankarten"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Problemstellung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Impuls durch fehlerhaften Brief", "lernhandlung": "Fehlerhaften Brief als Problem wahrnehmen",
+       "material": "Fehlerhafter Mandantenbrief"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Partnerarbeit mit Metaplankarten", "lernhandlung": "Korrekturmöglichkeiten erproben und Ergebnisse auf Karten notieren",
+       "material": "Arbeitsblatt, Metaplankarten"},
+      {"name": "Zusammentragen der Ergebnisse", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation und Bewertung", "lernhandlung": "Ergebnisse darstellen und bewerten",
+       "material": "Metaplankarten"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stufe berufsbildung aus Text (Berufsbildung, Ausbildungsbetrieb), Metadaten nennen sek2", "Fach aus Rubrik Orga/Bürowirtschaft", "Ablauf nur stichwortartig; Computernutzung erschlossen"]
+}

@@ -1,0 +1,56 @@
+{
+  "wlo_id": "977aff98-fbed-48cb-bd13-c137a5d9c4d5",
+  "titel": "Überwachungsstaat in George Orwells Roman \"1984\" und heute: fächerübergreifend lehren und lernen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/fremdsprachen/englisch/unterrichtseinheit/ue/ueberwachungsstaat-in-george-orwells-roman-1984-und-heute-faecheruebergreifend-lehren-und-lernen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Englisch",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Überwachung in Orwells \"1984\" und heute erleben und künstlerisch gestalten",
+    "ziele": [
+      "Überwachen und Beobachtetwerden selbst erleben und reflektieren",
+      "Eigenen dystopischen Text verfassen und als Rauminszenierung umsetzen",
+      "Orwells Dystopie mit heutiger digitaler Überwachung vergleichen"
+    ],
+    "vorwissen": "Roman \"1984\" gelesen; Dystopian Novel im Unterricht behandelt",
+    "lerngruppe": null,
+    "ausstattung": ["Überwachungskameras bzw. Laptops mit Webcams", "Video-Kamera", "Megafon", "zwei Beamer", "Video-Mixer", "Kamera-Switcher", "Kostüm", "Arbeitsblätter"],
+    "besonderheiten": "Tandem-Unterricht von Lehrkraft und Künstlerin/Künstler (alternativ zwei Lehrkräfte); Raum als Überwachungsinstallation vorbereitet"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Inszenierte Überwachungssituation", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Performance/Rauminszenierung", "lernhandlung": "Überwachten Raum betreten und Anweisungen der Darstellerin folgen",
+       "material": "Kameras, Beamer, Megafon, Roman, Kostüm"},
+      {"name": "Übung und Auflösung", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Gymnastische Übung nach Romanszene", "lernhandlung": "Übungen auf Anweisung ausführen, Auflösung und Begrüßung",
+       "material": null},
+      {"name": "Erarbeitung I: Beobachten", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Geheimer Beobachtungsauftrag", "lernhandlung": "Romanseite lesen und dabei unauffällig eine Person beobachten",
+       "material": "Arbeitsblatt 1 (Beobachtungsauftrag), Romanseite"},
+      {"name": "Reflexion: Interview", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Partnerinterview", "lernhandlung": "Gefühle beim Beobachten und Beobachtetwerden erfragen und notieren",
+       "material": "Arbeitsblatt 2 (Befragung und Reflexion)"},
+      {"name": "Erarbeitung II: Gestaltung", "minuten": 40, "sozialform": "Gruppenarbeit",
+       "methode": "Kreatives Schreiben und Rauminstallation", "lernhandlung": "Kurzen dystopischen Text schreiben und mit Technik als Szene oder Installation umsetzen",
+       "material": "Technisches Equipment, Interviewergebnisse"},
+      {"name": "Präsentation und Reflexion", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": "Vorführung mit gemeinsamer Reflexion", "lernhandlung": "Inszenierungen vorführen, reflektieren und mit heutiger Überwachung vergleichen",
+       "material": null}
+    ],
+    "summe_min": 75,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Dauer aus \"2 Unterrichtsstunden\" abgeleitet",
+    "Zwei Phasen mit Spanne 5-10 Min. als null erfasst",
+    "Letzte Phase im Text als Gruppenarbeit markiert, Reflexion aber gemeinsam mit Lehrkraft"
+  ]
+}

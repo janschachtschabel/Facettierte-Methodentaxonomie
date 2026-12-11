@@ -1,0 +1,42 @@
+{
+  "wlo_id": "c3cd504d-78ba-4b0f-96b4-3f688eb414c5",
+  "titel": "Fotografieren in der Grundschule",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/sache-und-technik/unterrichtseinheit/ue/fotografieren-in-der-grundschule/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 von 4",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Einstieg ins Fotografieren: eigene Fotopraxis, Geschichte und Technik der Fotografie",
+    "ziele": [
+      "Eigene Erfahrungen mit dem Fotografieren beschreiben",
+      "Ausgewählte Fakten zu Geschichte und Technik der Fotografie kennenlernen",
+      "Mit einem üblichen Gerät selbst Fotos aufnehmen"
+    ],
+    "vorwissen": "Keine konkreten Vorkenntnisse; erste Erfahrungen mit digitalen Medien",
+    "lerngruppe": null,
+    "ausstattung": ["Quizkarten", "Tablets oder andere Aufnahmegeräte"],
+    "besonderheiten": "Erste von vier Doppelstunden einer Unterrichtssequenz; Fotografieren kann auch als Hausaufgabe erfolgen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorkenntnisse ermitteln", "minuten": null, "sozialform": "Plenum", "methode": "Meinungsbarometer", "lernhandlung": "Eigene Fotopraxis und Geräteausstattung schildern", "material": null},
+      {"name": "Wissensvermittlung rund um Fotografie", "minuten": null, "sozialform": null, "methode": "Quiz mit Quizkarten", "lernhandlung": "Fragen zu Geschichte und Technik der Fotografie bearbeiten", "material": "Quizkarten"},
+      {"name": "Fotos anfertigen", "minuten": null, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Selbst Fotos aufnehmen", "material": "Tablet"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Nur knapper Ablauf je Doppelstunde auf der Übersichtsseite; ausführlicher Leitfaden steht in nicht vorliegendem PDF",
+    "Sozialformen nur für die ganze Doppelstunde genannt (Plenum, Meinungsbarometer, Einzelarbeit), Zuordnung zu Phasen geschätzt",
+    "Doppelstunde als 90 Minuten angenommen",
+    "Fach: Sachunterricht aus Rubrik der Seite, Metadaten ohne Fach"
+  ]
+}

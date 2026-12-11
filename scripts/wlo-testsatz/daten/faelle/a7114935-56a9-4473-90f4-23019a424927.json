@@ -1,0 +1,40 @@
+{
+  "wlo_id": "a7114935-56a9-4473-90f4-23019a424927",
+  "titel": "Diabetes – Grundlagen der Krankheit",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/diabetes-grundlagen-der-krankheit/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Stunden 1-2 von 4",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Ursachen und Grundlagen von Diabetes (Typ I und II, Insulin, Signalkaskade)",
+    "ziele": [
+      "Diabetes als Stoffwechselerkrankung mit verschiedenen Ursachen erkennen und benennen",
+      "Blutzuckerregelung durch Insulin und Glucagon als Regelkreis darstellen",
+      "Kriteriengeleitet im Internet recherchieren und Ergebnisse festhalten",
+      "Recherchierte Inhalte adressatengerecht aufbereiten und vortragen"
+    ],
+    "vorwissen": "Hormonwirkung, Enzym-Substrat-Spezifität, Zuckerstoffwechsel",
+    "lerngruppe": null,
+    "ausstattung": ["Beamer", "Tafel/Whiteboard", "Internetzugang"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Fallstudie, Lehrervortrag am Beamer mit Unterrichtsgespräch", "lernhandlung": "Fall kennenlernen, Diabetestypen unterscheiden", "material": "Fallstudie, Beamer"},
+      {"name": "Sammlung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Mindmap", "lernhandlung": "Stichworte sammeln und gemeinsame Mindmap erstellen", "material": "Tafel/Whiteboard"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit", "methode": "arbeitsteilige Partnerarbeit", "lernhandlung": "Informationsblätter lesen und Aufgaben bearbeiten", "material": "Informationsblätter"},
+      {"name": "Recherche", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Internetrecherche", "lernhandlung": "Eigenes Thema ausgehend vom Arbeitsblatt recherchieren", "material": "Arbeitsblatt, Internet, Fachliteratur"},
+      {"name": "Aufteilung/Hausaufgabe", "minuten": null, "sozialform": "Partnerarbeit", "methode": null, "lernhandlung": "Material aufteilen, Kurzvortrag als Hausarbeit vorbereiten", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Ablaufplan ohne klare Stundengrenzen, jede Zeile mit '2 Stunden' beschriftet", "Zuordnung der Phasen zur ersten Doppelstunde geschätzt", "Spaltenzuordnung Sozialform/Inhalt im extrahierten Text unklar"]
+}

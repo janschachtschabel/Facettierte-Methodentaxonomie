@@ -1,0 +1,37 @@
+{
+  "wlo_id": "c4b6a17d-8bcc-4cc2-8568-fc332998717c",
+  "titel": "Strom sparen: Unterrichtseinheit 'Ich und meine Umwelt'",
+  "anbieter": "",
+  "lizenz": "",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/ich-und-meine-umwelt/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 von 3,5",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "7/8",
+    "dauer_min": 90,
+    "thema": "Bedeutung von Umwelt- und Klimaschutz und entsprechende Initiativen",
+    "ziele": [
+      "Umwelt- und Klimaschutzinitiativen auf verschiedenen Ebenen und in der Region kennen",
+      "Entstehung, Ziele und Forderungen von Fridays for Future erarbeiten",
+      "Überlegen, was man selbst zum Klimaschutz beitragen kann"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Internetzugang", "Handys für Videoclips", "Poster oder Präsentationssoftware", "Arbeitsblatt 1"],
+    "besonderheiten": "Fächerübergreifend; auch für Projektwoche geeignet"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Schulumfrage", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Umfrage mit Auswertung", "lernhandlung": "Mitschüler zu bekannten Klimaschutzinitiativen befragen und auswerten", "material": "Arbeitsblatt 1"},
+      {"name": "Recherche Fridays for Future", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Internetrecherche mit Präsentation", "lernhandlung": "Geschichte, Ziele und Forderungen recherchieren und als Poster oder Folien präsentieren", "material": "Internet, Poster/Präsentationssoftware"},
+      {"name": "Diskussion und regionale Recherche", "minuten": null, "sozialform": "gemischt", "methode": "Diskussion, Handyclip", "lernhandlung": "Eigene Beiträge zum Klimaschutz diskutieren, lokale Initiative recherchieren und im Clip vorstellen", "material": "Handys"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Zuordnung des ersten Ablaufblocks zur ersten Doppelstunde nicht ausdrücklich", "Sozialform nur für den Block insgesamt genannt (Kleingruppen, Plenum)", "Metadaten zu Anbieter/Lizenz leer", "Fach aus Seitenkategorie Politik/SoWi", "Klasse aus Einsatzempfehlung"]
+}

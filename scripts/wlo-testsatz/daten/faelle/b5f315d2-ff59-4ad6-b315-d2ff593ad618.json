@@ -1,0 +1,38 @@
+{
+  "wlo_id": "b5f315d2-ff59-4ad6-b315-d2ff593ad618",
+  "titel": "Interaktiver Englischunterricht mit Scratch",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/interaktiver-englischunterricht-mit-scratch/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Englisch",
+    "stufe": "primar",
+    "klasse": "3",
+    "dauer_min": 90,
+    "thema": "Einen einfachen Übersetzer in Scratch programmieren",
+    "ziele": [
+      "Scratch-Oberfläche und wichtige Funktionen kennen",
+      "Grundfertigkeiten des Programmierens erwerben, Dateien speichern und laden",
+      "Tastatur richtig nutzen",
+      "Sprachkompetenz erweitern und Problemlösestrategien entwickeln"
+    ],
+    "vorwissen": "Scratch Jr",
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Scratch und Internet", "alternativ iPads mit Tastatur"],
+    "besonderheiten": "Lehrkraft-Account empfohlen; maschinelle Übersetzung kritisch reflektieren"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 20, "sozialform": "Lehrervortrag", "methode": "Lehrerdemonstration", "lernhandlung": "Scratch-Oberfläche, Speichern, Figuren und Erweiterungen kennenlernen", "material": "Computer/Projektion"},
+      {"name": "Arbeitsphase", "minuten": 45, "sozialform": "Einzelarbeit", "methode": "angeleitetes Programmieren Schritt für Schritt", "lernhandlung": "Übersetzerprogramm nach Anweisungen bauen", "material": "Scratch mit Erweiterung Übersetzen"},
+      {"name": "Abschluss", "minuten": 25, "sozialform": "gemischt", "methode": "Personalisieren und Reflexion", "lernhandlung": "Übersetzer gestalten, Vokabeln testen, Ergebnisse reflektieren", "material": "Scratch"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Minuten als ca.-Angaben", "Sozialform der Arbeitsphase nicht genannt", "Fach laut Metadaten auch Sachunterricht"]
+}

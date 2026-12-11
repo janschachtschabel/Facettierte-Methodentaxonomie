@@ -1,0 +1,41 @@
+{
+  "wlo_id": "218d8c96-4abf-4ead-a9b4-a2a99ba1a8b3",
+  "titel": "Frauen im Mittelalter: gläubig, gebildet, engagiert",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/geschichte/unterrichtseinheit/ue/frauen-im-mittelalter-glaeubig-gebildet-engagiert/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Einflussreiche Frauen im Mittelalter: Hildegard von Bingen, Elisabeth von Thüringen, Königin Mathilde",
+    "ziele": [
+      "Lebensentwürfe adliger und geistlicher Frauen im Mittelalter kennenlernen",
+      "Leistungen der Frauen im Zeitkontext einordnen und bewerten",
+      "Zusammenhang von Stand, Bildung und Einfluss erkennen",
+      "Internetrecherche üben, Informationen kritisch auswerten und als Kurzvortrag aufbereiten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Internetzugang"],
+    "besonderheiten": "Einheit über drei Stunden; optional Einführung in Recherchetechniken"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "gemischt", "methode": "Bilderpuzzle", "lernhandlung": "Vorwissen aktivieren und Thesen zu den Bildern aufstellen", "material": "Bilder"},
+      {"name": "Recherche", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Internetrecherche", "lernhandlung": "Zu je einer Frau Informationen sammeln und einen Kurzvortrag vorbereiten", "material": "Arbeitsblätter mit Infotext und Links, ggf. Blatt zur Recherchetechnik"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum", "methode": "Kurzreferat", "lernhandlung": "Ergebnisse zu den Persönlichkeiten der Klasse vortragen", "material": "Arbeitsblatt Kurzvortrag"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl zwischen Infoblatt mit Links oder Einführung in die Online-Recherche", "pruefung_leistung": false},
+  "unsicher": [
+    "Ablauf erstreckt sich über drei Stunden, keine Zuordnung der Phasen zu einzelnen Stunden",
+    "Stufe aus Metadaten (Sek I und Primar genannt)"
+  ]
+}

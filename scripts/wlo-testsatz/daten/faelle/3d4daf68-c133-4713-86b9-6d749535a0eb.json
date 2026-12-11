@@ -1,0 +1,39 @@
+{
+  "wlo_id": "3d4daf68-c133-4713-86b9-6d749535a0eb",
+  "titel": "Flucht und Migration: Handlungsoptionen in Instagram-Posts darstellen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_NC",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/flucht-und-migration-handlungsoptionen-in-instagram-posts-darstellen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Eigene Handlungsmöglichkeiten zu Flucht und Migration in einem Instagram-Post darstellen",
+    "ziele": [
+      "Herausforderungen und Kritikpunkte zu Flucht und Migration benennen",
+      "Eigene Haltung entwickeln und Handlungsoptionen formulieren",
+      "Einen Instagram-Post nach Vorlage gestalten",
+      "Situation von Migrantinnen und Migranten anhand von Porträts reflektieren"
+    ],
+    "vorwissen": "Vorangegangene Reihe zu Flucht und Migration (Abschlusseinheit)",
+    "lerngruppe": null,
+    "ausstattung": ["(digitale) Tafel", "Präsentation", "Arbeitsblatt mit Post-Vorlage", "Plakate, Post-its", "Videoausschnitte"],
+    "besonderheiten": "Abschluss einer Reihe; Erweiterung auf zwei Stunden möglich; Bewertung mit Bewertungshorizont optional"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Plenum", "methode": "Sammlung an der Tafel", "lernhandlung": "Probleme und Kritikpunkte aus der Reihe konkret benennen", "material": "(digitale) Tafel"},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "Gestaltung eines Instagram-Posts", "lernhandlung": "In Kleingruppen Post zu ausgewähltem Problem mit Handlungsoptionen gestalten", "material": "Präsentation, Arbeitsblattvorlage"},
+      {"name": "Präsentation", "minuten": 15, "sozialform": "Plenum", "methode": "Gallery Walk mit Post-it-Feedback", "lernhandlung": "Ergebnisse anderer Gruppen betrachten und Rückmeldung geben", "material": "Plakate, Post-its"},
+      {"name": "Reflexion", "minuten": 30, "sozialform": "Plenum", "methode": "Videoimpuls mit Reflexionsgespräch", "lernhandlung": "Porträtausschnitte ansehen und Reflexionsfragen besprechen", "material": "Videoausschnitte"}
+    ],
+    "summe_min": 75,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stundenumfang laut Text eine bis zwei Stunden; Summe 75 Min.", "Fach laut Metadaten Politik/Gesellschaftskunde"]
+}

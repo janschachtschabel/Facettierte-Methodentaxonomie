@@ -1,0 +1,39 @@
+{
+  "wlo_id": "2346a307-1cda-4352-9068-cc96981e4f73",
+  "titel": "Mathematisch modellieren mit Sportwetten",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/mathematik/unterrichtseinheit/ue/mathematisch-modellieren-mit-sportwetten/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 6",
+  "eingabe": {
+    "fach": "Mathematik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Modellierung der Wahrscheinlichkeit eines WM-Achtelfinaleinzugs: Situation vereinfachen und als zweistufiges Zufallsexperiment fassen",
+    "ziele": [
+      "Realsituation analysieren und vereinfachende Annahmen treffen",
+      "Situation als zweistufiges Zufallsexperiment modellieren und als Baumdiagramm darstellen",
+      "Simulationen zur Visualisierung nutzen"
+    ],
+    "vorwissen": "Zufallsexperimente, Baumdiagramme, Pfadregeln, bedingte Wahrscheinlichkeit",
+    "lerngruppe": null,
+    "ausstattung": ["Digitale Endgeräte mit Internet", "Moodle-Lernumgebung", "GeoGebra", "Arbeitsheft"],
+    "besonderheiten": "Lernumgebung auch zu Hause nutzbar; eigenes Arbeitstempo"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Situation erfassen und vereinfachen", "minuten": 20, "sozialform": "gemischt", "methode": "Digitale Lernumgebung", "lernhandlung": "Turnierregeln kennenlernen und nötige vereinfachende Annahmen festlegen", "material": "Lernumgebung, Arbeitsheft"},
+      {"name": "Mathematisches Modell aufstellen", "minuten": 25, "sozialform": "gemischt", "methode": "Simulation", "lernhandlung": "Gesamtsituation als zweistufiges Zufallsexperiment deuten und mit Simulation ein Baumdiagramm erstellen", "material": "GeoGebra-Simulation, Arbeitsheft"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "optionale Hilfestellungen in Pop-up-Fenstern, eigenes Tempo", "pruefung_leistung": false},
+  "unsicher": [
+    "Plan ist nach Arbeitsschritten über 270 Minuten gegliedert; erste Stunde aus den ersten beiden Schritten (20+25 Minuten) abgeleitet",
+    "Sozialform jeweils Einzel- oder Paararbeit wahlweise"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "wlo_id": "c9149129-5661-4cce-b656-a794a1e17e30",
+  "titel": "Esst Insekten!",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/esst-insekten/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Insekten als ressourcenschonende Alternative zu Fleisch",
+    "ziele": [
+      "Eigene Meinung mit Belegen überzeugend darstellen",
+      "Wissen über natürliche Ressourcen auf den Vergleich Insekten und Nutztiere anwenden"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Präsentation", "Schülerinformationsblätter", "Weblinks zur Recherche"],
+    "besonderheiten": "Umfang 1 bis 2 Unterrichtsstunden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Lehrervortrag mit Impuls zur Insektenkantine", "lernhandlung": "Erste Gedanken zum Insektenessen äußern", "material": "Präsentation"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": "Unterrichtsgespräch und Einzelarbeit", "lernhandlung": "Ressourcenverbrauch vergleichen, Menü planen und überzeugenden Kommentar schreiben", "material": "Schülerinformationsblätter"},
+      {"name": "Auswertung", "minuten": null, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "Argumente der anderen gegenseitig begutachten", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Ablauf gilt für 1 bis 2 Stunden, keine genaue Dauer",
+    "Phasennamen selbst gebildet",
+    "Stufe: Metadaten nennen Sek I und Sek II"
+  ]
+}

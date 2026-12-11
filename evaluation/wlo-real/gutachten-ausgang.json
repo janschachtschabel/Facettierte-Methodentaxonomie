@@ -1,0 +1,2290 @@
+{
+ "ablauf": {
+  "faelle": 178,
+  "sieger": {
+   "lehrkraft": 173,
+   "gleich": 4,
+   "app": 1
+  },
+  "herkunft_erkannt": {
+   "richtig": 178
+  },
+  "mittel": {
+   "ziel": {
+    "app": 3.77,
+    "lehrkraft": 1.58
+   },
+   "stufe": {
+    "app": 2.85,
+    "lehrkraft": 1.8
+   },
+   "logik": {
+    "app": 3.06,
+    "lehrkraft": 1.96
+   },
+   "zeit": {
+    "app": 3.26,
+    "lehrkraft": 2.73
+   },
+   "aktivierung": {
+    "app": 2.99,
+    "lehrkraft": 1.97
+   },
+   "umsetzbar": {
+    "app": 3.08,
+    "lehrkraft": 1.67
+   },
+   "gesamt": {
+    "app": 4.06,
+    "lehrkraft": 2.13
+   }
+  },
+  "maengel_app": {
+   "zu_generisch": 166,
+   "methode_unpassend": 128,
+   "ziel_verfehlt": 95,
+   "fehlende_fachliche_arbeit": 68,
+   "zeit_unrealistisch": 43,
+   "stufe_unpassend": 24,
+   "zu_lehrerzentriert": 20,
+   "thema_nicht_bearbeitet": 17,
+   "ohne_sicherung": 16,
+   "zu_viele_wechsel": 8,
+   "ohne_einstieg": 2
+  },
+  "maengel_lehrkraft": {
+   "ohne_sicherung": 22,
+   "zu_lehrerzentriert": 11,
+   "zeit_unrealistisch": 9,
+   "ohne_einstieg": 7,
+   "zu_viele_wechsel": 6,
+   "zu_generisch": 2
+  },
+  "unpassend_app": {
+   "Kurztransfer-Aufgabe (Near-Transfer-Sprint)": 32,
+   "Aktives Zuhören & Paraphrasieren": 21,
+   "Zielscheiben-Feedback": 18,
+   "Freihandexperiment": 12,
+   "Diagnosebogen & Kompetenzraster-Check": 11,
+   "Peer-Tutoring": 11,
+   "Votum-Ei (Zeichnerisches Vier-Quadranten-Feedback)": 10,
+   "Abrufquiz (ohne Notendruck)": 8,
+   "Ampelspiel (Positionierung mit Rot–Gelb–Grün)": 8,
+   "Freier Abruf (Brain Dump)": 8,
+   "Kooperatives Skript (Scripted Cooperation)": 7,
+   "Strukturierte Gruppenreflexion": 6,
+   "Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)": 6,
+   "Fünf-Finger-Feedback": 6,
+   "Lernen am Modell": 5,
+   "Storytelling im Unterricht": 5,
+   "Kollaboratives Digitales Whiteboard": 5,
+   "Bewertungsraster (Rubric-Selbsteinschätzung)": 5,
+   "Thinking at the Edge (Implizites Wissen artikulieren)": 4,
+   "Induktive Beispielreihe": 4,
+   "Stummer Impuls (Provokation)": 4,
+   "Verschachteltes Üben (Interleaving)": 4,
+   "Vortrag mit Selbsterklärungsprompts": 4,
+   "Produktive Fehleranalyse (Fehlersuche)": 4,
+   "Vorführung mit Rückmeldung": 3,
+   "Lernplakat & Posterpräsentation": 3,
+   "Dilemmadiskussion (Konstanzer Methode)": 3,
+   "Lern-Podcast selbst produzieren": 3,
+   "Feynman-Methode (Einfach erklären & Lücken finden)": 3,
+   "Productive Failure": 3
+  },
+  "je_fall": {
+   "003aa19e": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A deckt alle vier Ziele in schlüssiger Folge aus Modellarbeit, Portalrecherche, Präsentation und Diskussion ab. B bleibt bei einer Simulationsphase; Landwirtschaftsfolgen und kritische Modelldiskussion fehlen, 45 Minuten reichen nicht."
+   },
+   "06a3d231": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A erarbeitet Fachwissen am Text und übt Elterngespräche im Rollenspiel, trotz schwachem Leseeinstieg. B behandelt Allergiewissen wie eine motorische Fertigkeit; nur die Gesprächssimulation passt, die biologische Grundlage fehlt."
+   },
+   "0e9a2d1f": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A führt von eigenen Erfahrungen über Video und Gebote zur Prüfung mit Kant und sichert zweimal. B bleibt bei Intuitionen stehen; Gebote, Kritiktext und Kategorischer Imperativ werden in fünfminütigen Phasen nicht ernsthaft bearbeitet."
+   },
+   "218d8c96": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A setzt Recherche und Kurzvortrag zu den drei Frauen tatsächlich um, es fehlt nur eine wertende Zusammenführung. B enthält weder Internetrecherche noch Vortrag und passt nicht zur dreistündigen Einheit."
+   },
+   "2a5cadb3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A bildet die drei Ziele direkt ab: Vorwissen notieren, Aussagen formulieren und im Tandem vergleichen, eigene Situation vorstellen. B sucht in 26 Minuten eine Regel, wo persönliche Reflexion gefragt ist."
+   },
+   "32f56e3c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A nutzt verwandte Spiele als Hinführung und steigert das Zielspiel über drei Stufen mit beiden Schlagvarianten. B verkürzt auf eine Technikstunde; Wurfscheibe, Regelkunde und Spielstufen fehlen, Vorführen ersetzt das Spielen."
+   },
+   "3df88468": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B trainiert Lesetempo, Scanning und genaues Lesen am Text und reflektiert die Methoden. A übt Zusammenfassen im Tandem, lässt aber Tempoübung, Scanning und Vokabelrecherche aus und fragt Wissen ab statt Lesefertigkeit."
+   },
+   "4327217d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A nutzt die vorhandenen Materialien zielgenau: Barometer, Prüffragen an Tipp-Karten, persönlicher Pausenplan. B macht daraus eine Streitfrage mit Mindmap; Prüffragen, Warnsignale und Pausenplan kommen nicht vor."
+   },
+   "4f2e1649": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A lässt das Kostenproblem entdecken, Formeln aufstellen, in Excel umsetzen und die Näherung reflektieren. B kann mit Video und Lösungsbeispielen die Technik vermitteln, nimmt aber Problemfindung und Interpretation vorweg; die Auswertung fehlt."
+   },
+   "5d490d2a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B führt Storyboard am Beispiel ein, lässt Merkmale erwürfeln und gibt Zweierteams lange Planungszeit. A verdichtet in Achtergruppen, was als Teamgeschichte entstehen soll, und ersetzt das Storyboard durch ein Plakat; nur das Peer-Feedback überzeugt."
+   },
+   "68bde880": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B wiederholt das Photonenmodell, lässt am Arbeitsblatt recherchieren und rechnen und gleicht Ergebnisse ab. A ist mit Vormachen und Üben vertretbar, lässt aber den Transfer auf das Lichtsegel offen und nutzt Tutoring für neuen Stoff."
+   },
+   "779d68db": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A verbindet Video, Recherche und Schülerexperiment mit der Smartphone-Kamera und sichert im Plenum. B vermittelt das Spektrum per Vortrag mit Erklärimpulsen, verzichtet aber auf Experiment und Recherche und nutzt die Ausstattung nicht."
+   },
+   "81b4d3b3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B lässt ein Zeugnis im Tandem untersuchen und die verdeckte Kritik selbst entdecken, auch wenn die Zeugnisarten knapp bleiben. A erreicht die Wissensziele über Vortrag und Transferaufgabe, bleibt aber darbietend und ohne Arbeit am Text."
+   },
+   "8ff6e3b2": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A entwickelt die Definition, erweitert sie über die Handelskette und arbeitet mit den Bildern samt Begründung und Vergleich. B hat keine Definitionsarbeit, konstruiert eine Streitfrage und verbraucht zwölf Minuten für Stundenfeedback."
+   },
+   "9c2e791c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A aktiviert Erfahrungen per Bingo, lässt den Comic gestalten und reflektiert im Galerierundgang; Chancen und Risiken kommen etwas kurz. B erzählt eine Geschichte statt die Lernenden gestalten zu lassen und reflektiert Zusammenarbeit statt KI."
+   },
+   "a58afaf5": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B lässt eigene Kränkungserlebnisse anonym darstellen und im moderierten Stuhlkreis Gefühle herausarbeiten, wenn auch ohne Einstieg und Abschluss. A behandelt das sensible Thema wie Wissensstoff mit Abruf und Transfer; persönliche Geschichten und Zuhören fehlen."
+   },
+   "b2193429": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt vom Steckbrief über Stationen zum gestalteten Buch und zur Präsentation, lässt Planen und Bewerten aber offen. B kommt in 45 Minuten nicht zum Buch, nutzt ein Whiteboard statt der Buch-App und unterstellt eine Streitfrage."
+   },
+   "b9da9f98": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt den Test durch, prüft seine Aussagekraft und lässt Berufe vorstellen; der Steckbrief am Ende ist knapp und ungesichert. B enthält weder Test noch Stärkenreflexion noch Berufsbeschreibung und füllt 50 Minuten mit Urteilsbildung."
+   },
+   "bfbf42e2": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A problematisiert Wordclouds, gibt 40 Minuten Werkzeugarbeit am Korpus und vergleicht Hypothesen in Kurzvorträgen. B lässt kaum neun Minuten eigene Anwendung und verwendet 56 Minuten für eine moralische Dilemmadiskussion ohne Bezug zum Analysewerkzeug."
+   },
+   "c9149129": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A vergleicht Ressourcenverbrauch, lässt einen überzeugenden Kommentar schreiben und Argumente gegenseitig prüfen. B stützt das Argumentieren schrittweise sinnvoll, bleibt beim Fachvergleich unbestimmt und endet mit Tutoring-Wiederholung statt Begutachtung der Argumente."
+   },
+   "cf0a26f4": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A zeigt die Sprachfunktionen am Beispiel, gibt den Kleingruppen 25 Minuten zum Ausprobieren und Aufnehmen und tauscht Erfahrungen aus. B lässt nur neun Minuten Arbeitszeit, ohne Scratch-Einführung und mit fachfremdem Experiment."
+   },
+   "e9f99489": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A knüpft an die aufbewahrten Schülerarbeiten an, klärt das Projektziel und prüft die Quellenauswertung an Hörbeispielen. B erschließt Material entdeckend und brauchbar, verfehlt aber Rückbezug und Projektziel und nutzt die Hörbeispiele nicht erkennbar."
+   },
+   "fc86b36a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B lässt Quellen einschätzen, ranken, mit Checkliste prüfen und bezieht die Erkenntnisse auf die These; nur ein Einstieg fehlt. A macht den Klimawandel selbst zur Streitfrage und kommt nicht zur Quellenprüfung mit Checkliste."
+   },
+   "007a1a60": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A führt Projekt und Werkzeug ein, lässt üben, planen und Ideen vorstellen; alle Ziele gedeckt. B arbeitet nie mit Delightex, die Podcastproduktion verfehlt Thema und Ziele völlig."
+   },
+   "07fff502": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A geht vom eigenen Wunschberuf aus und prüft dessen Automatisierbarkeit konkret, mit Austausch. B bleibt inhaltsleer; Erklär- und Transferformate passen nicht zu einem Reflexionsthema ohne Konzeptkern."
+   },
+   "0f46c2d5": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B bildet alle drei Ziele ab: Bedeutung klären, Vortest, Plattform, Kursmodul, Ausblick. A enthält weder Vortest zu Beginn noch Plattformarbeit; das Partnerskript passt nicht zum Online-Kurs."
+   },
+   "23458665": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A deckt alle vier Ziele ab, inklusive Stromrechnung, startet aber ohne Einstieg. B erarbeitet Sachwissen in acht Minuten per Paraphrasieren, Stromrechnung und Entwicklungsdaten fehlen, das Plakat dominiert."
+   },
+   "2c382e37": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A verbindet Bildimpuls, Recherche, Quellenarbeit zum Edikt, Rollenspiel und Sicherung schlüssig, zeitlich etwas dicht. B übt per Tutoring und Abruf, wo Recherche, Quellenauswertung und Stellungnahme gefordert sind."
+   },
+   "3369d623": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B führt Definition und Technik ein, lässt Instrumente bauen und reflektiert Nachhaltigkeit ausdrücklich; neun Phasen sind für 90 Minuten knapp. A führt die Technik nicht ein, die Nachhaltigkeitsreflexion fehlt."
+   },
+   "3e20a072": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B nutzt Lernumgebung, Stationen, Experten und Paare, mit Zwischenbericht und Rekapitulation; kindgerecht gerahmt. A arbeitet weder mit der Lernumgebung noch mit Recherche, Absprachen zur Computernutzung fehlen."
+   },
+   "44821670": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.0,
+    "lehrkraft_gesamt": 3.0,
+    "begruendung": "A ordnet Ursachen den Dimensionen zu, zeichnet Wechselwirkungen und recherchiert Handlungsoptionen; nur die Sicherung fehlt. B setzt 45 Minuten Versuchsprotokoll ohne Experiment an und verfehlt das Thema."
+   },
+   "4ff6682d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 3.0,
+    "begruendung": "B rahmt das Musizieren politisch und baut die Rhythmusarbeit gestuft auf, endet aber ohne Sicherung und reiht alle Niveaustufen. A übt plausibel, das 45-minütige sokratische Gespräch ohne Sachinput trägt nicht."
+   },
+   "5d810841": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.5,
+    "lehrkraft_gesamt": 3.5,
+    "begruendung": "A bildet den Workshopbogen von Idee über Umsetzung bis Präsentation ab, bleibt jedoch grob. B plant 45 von 360 Minuten und sieht neun Minuten Ausarbeitung vor; ein Textadventure entsteht so nicht."
+   },
+   "6a80f9a0": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B führt in drei klaren Schritten vom Sammeln der Gründungsideen über die Fallzuordnung zur Diskussion. A ist schlüssig gebaut, zerlegt 45 Minuten aber in fünf Phasen und bleibt inhaltlich unbestimmt."
+   },
+   "78bfe71b": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B arbeitet mit dem Datenspiel an Diagrammmustern, schätzt die eigene Zufuhr und führt zur Entscheidung. A enthält keine Diagrammarbeit und keine begründete Entscheidung, immerhin eine Strukturierung der Folgen."
+   },
+   "8251492d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A verbindet Alltagsfragen, Video, arbeitsteilige Recherche, Präsentation, Upcycling-Ideen und Ausblick. B ist als arbeitsteilige Gruppenarbeit tragfähig, doch Alltagsbezug, Upcycling und eine echte Gruppenpräsentation bleiben unbestimmt."
+   },
+   "930ac4d8": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B lässt Daten erspielen, die KI anlernen, testen und Verbesserungen diskutieren; der 30-minütige Vortrag ist für jüngere Klassen zu lang. A nennt weder Datensammeln noch Test, Interleaving passt nicht."
+   },
+   "9c9c45ad": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A knüpft an Erfahrungen an, lässt Challenges sortieren, Folgen recherchieren, eine harmlose Challenge entwerfen und Handlungsoptionen sammeln. B ist kooperativ strukturiert, das 30-minütige Tutoring passt nicht zur Urteilsbildung."
+   },
+   "a7114935": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B führt vom Fall über Mindmap und Infoblätter zur Recherche und bereitet den Vortrag vor; die Sicherung wandert in die Hausaufgabe. A sichert den Regelkreis gut, Recherche und Vortrag fehlen."
+   },
+   "b356644e": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A ordnet Wärmequellen, erarbeitet die Wärmepumpe am Arbeitsblatt und fordert eine Stellungnahme zum Zitat, mit Sicherung. B hat einen passenden Experimenteinstieg und Abruf, aber keine begründete Stellungnahme."
+   },
+   "ba87121a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B klärt Begriffe über Impuls, Cluster und Infotext, sammelt Auswirkungen in einer Mindmap und lässt Handwerksbeispiele recherchieren und vorstellen. A ist als Projektbogen brauchbar, die Begriffsarbeit bleibt unbestimmt."
+   },
+   "bfe34b49": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A arbeitet Merkmale an Fotos heraus, lässt Ansprüche erschließen und gewichten; das Urteil bekommt nur fünf Minuten. B ersetzt Diskussion und Urteil durch Transferaufgabe und Prozessfeedback, das Beurteilen entfällt."
+   },
+   "c971a7d4": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A setzt die Differenzierung um: Niveauwahl, Lernhilfen, Recherche, Stellungnahme, Feedback, Reflexion; ein gemeinsamer Falleinstieg fehlt. B überfordert die inklusive Gruppe, Aufgabenwahl, Lernhilfen und schriftliche Stellungnahme kommen nicht vor."
+   },
+   "d4d7a4a3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A überträgt den Netzwerkbegriff auf das Drama, lässt mit Ezlinavis Netzwerke je Akt erstellen und führt sie deutend zusammen; Gattungsmerkmale bleiben blass. B nutzt das Werkzeug überhaupt nicht."
+   },
+   "ed4374f3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B setzt das Konzept sauber um: Video vorab, Klärung, dann Übungen, Tandembogen und Lied. A verlegt den Erwerb in die Präsenzzeit und modelliert erneut, was selbst erschlossen sein soll; das Lied fehlt."
+   },
+   "fd2fa6c4": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B grenzt die Begriffe diskursiv ab und lässt nach der Demonstration in Gruppen ein Korpus modellieren; eine Auswertung fehlt. A wiederholt trotz Vorbereitung 45 Minuten Vortrag, Toolarbeit findet kaum statt."
+   },
+   "01c8cd60": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A deckt alle drei Ziele ab: Medienkompetenz, Vortest, Plattform und Kursmodul mit Test. B bearbeitet weder Plattform noch Kursmodul, die Selbsteinschätzung kommt zu spät, und ein Abruf-Einstieg passt nicht zu einer Einführungsveranstaltung."
+   },
+   "088e907d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A nutzt das Lernmodul, problematisiert und lässt die Begriffe am Versuch in Gruppen erschließen. B ist als Physikstunde denkbar, bleibt aber gesprächslastig, ohne Lernmodul und ohne erkennbare Arbeit an Objektfarbe und Reflexionseigenschaften."
+   },
+   "1073bd3c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B bildet alle vier Ziele ab: Begriff, persönliche Positionierung, Gefahren am Beispiel, Prüfen mit Analysehilfe, dazu das Lerntagebuch. A ist schlüssig gebaut, lässt aber Positionierung und Prüfen mit Leitfragen nur erahnen; 48 Minuten bleiben unstrukturiert."
+   },
+   "2346a307": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt vom Vereinfachen der Realsituation zum zweistufigen Modell mit Simulation und Baumdiagramm, allerdings ohne ausgewiesene Sicherung. B hat einen guten Vorhersage-Einstieg, verfehlt mit induktiver Regelfindung aber das Modellieren und nutzt keine Simulation."
+   },
+   "2d7e4389": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B erreicht alle Ziele: Textarbeit zu Wertstoffhof und Recyclingweg, selbst ausgehandelte Gruppen, Produkte, Präsentation, Reflexion. Lange Vorlesephasen im Plenum sind die Schwäche. A bleibt bei Begriffsarbeit und Abruf; Produkt, Präsentation und Gruppenorganisation fehlen."
+   },
+   "339d0873": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B führt von der Leitfrage über Textarbeit und Portalrecherche im Gruppenpuzzle zum Brief mit Forderungen. A ersetzt Portaluntersuchung und Brief durch Vortrag und eine in 45 Minuten nicht leistbare Podcastproduktion; Stundenfeedback ersetzt kein Sachurteil."
+   },
+   "3e341f58": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "Das Planspiel ist Gegenstand der Stunde. B lässt spielen, verhandeln und wertet mit dem Protokoll aus. In A wird gar nicht gespielt; Verhandeln und Kompromissfinden kommen nicht vor, die Schlussphase ist bloßes Stundenfeedback."
+   },
+   "46853420": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B wertet die Statistik aus, erarbeitet Ursachen an Fallgeschichten und lässt präsentieren; die 20 Minuten dafür sind knapp. A enthält weder Statistikanalyse noch Präsentation, und Storytelling ist keine kooperative Erarbeitung von Ursachen."
+   },
+   "503929ca": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A setzt am eigenen Kleidungsstück an, erarbeitet Fasern, Produktzyklus und Mikroplastik und endet mit einem Produkt; der Flyer in zehn Minuten ist knapp. B bleibt textlastig, und verschachteltes Üben passt nicht zu diesem Sachthema."
+   },
+   "5f0d8335": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt über Input und Recherche zur Diskussion, zum Fallbeispiel und zur begründeten Abstimmung. B plant Demonstrations- und Schülerexperimente zur Organzüchtung, die schulisch nicht durchführbar sind; Recherche und begründetes Urteil fehlen."
+   },
+   "6b4c5707": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A rechnet erst die Massenbilanz, wertet dann gegebene Messwerte aus und vergleicht beides, jeweils mit Sicherung. B unterstellt ein selbst geplantes und durchgeführtes Schülerexperiment zum Betazerfall, das mit der Ausstattung unmöglich ist; die Rechnung fehlt."
+   },
+   "7a23c688": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A aktiviert Vorwissen, führt die Überwinterungsarten ein, lässt Paare ein Tier wählen und hält die Wahl fest. B hat keinen erkennbaren Bezug zu Überwinterung, Tierwahl oder Reihenüberblick; Experiment und Bewertungsraster sind hier fehl am Platz."
+   },
+   "8253a6f1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B arbeitet mit echten Gegenständen, entwickelt die Definition gemeinsam und lässt Fragen an ein Objekt sowie Fundorte überlegen. A beginnt passend mit einer Positionierung, überfordert Fachanfänger aber mit einem textbasierten Skriptverfahren; die gemeinsame Definition fehlt."
+   },
+   "95ff6150": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B erarbeitet Initiativen über Umfrage und Recherche, lässt präsentieren und regional weiterforschen, ist für 90 Minuten aber überfrachtet. A setzt 47 Minuten Podium an, bei dem wenige sprechen; die Erarbeitung der Initiativen bleibt unklar."
+   },
+   "9cef8485": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A erarbeitet Gleichung, Ort und künstliche Fotosynthese videogestützt und lässt präsentieren. In B fehlen künstliche Fotosynthese und Präsentation; Beobachten nach Kriterien trägt die Erarbeitung einer Reaktionsgleichung nicht."
+   },
+   "a767604f": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B verbindet kindgerechten Einstieg, Unterrichtsgang mit Hausmeister und Sortieren echter Abfälle auf Plakate; der Einstieg ist lang. A lässt das Entsorgungssystem der Schule aus, und ein Freihandexperiment passt nicht zur Mülltrennung."
+   },
+   "b36e8487": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B führt von der eigenen Wunschliste über die Puzzleteile zur gemeinsamen Einordnung und schriftlichen Auswertung der Verteilung. A könnte das Puzzle enthalten, benennt aber weder die individuelle Wunschphase noch die Auswertung; die Thesenpositionierung passt kaum."
+   },
+   "bbc63d34": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A trägt die Wocheneinheit: Bildimpuls, Film, selbstständige Arbeit in der Lernumgebung mit Experten, Zwischenbericht, Präsentation eigener Ideen. B ist eine gesprächsgeführte Einzelstunde, in der eigene Erfindungsideen und deren Vorstellung kaum Platz haben."
+   },
+   "c1fbeaa3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B lässt Brille und App vor der Exkursion erproben, löst Aufträge am Nachthimmel und sichert durch Präsentation. A geht ohne Geräteerprobung auf Exkursion und füllt 180 Minuten mit einer Testrallye, die zur Himmelsbeobachtung nicht passt."
+   },
+   "c9b70055": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B lässt in Teams die Fabel als Dialog schreiben und das Storyboard ausfüllen, knapp, aber machbar. A plant 180 Minuten für eine 45-Minuten-Stunde und enthält weder Dialogschreiben noch Storyboard, stattdessen Exzerpieren, Lautlesen und Testrallye."
+   },
+   "d99c590d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B untersucht Verpackungen, lässt Kriterien entwickeln, zubereiten, blind verkosten und in einer Tabelle auswerten. A folgt formal dem 5E-Modell, benennt aber keinen Versuch; in 15 Minuten ist Backen und Verkosten nicht möglich."
+   },
+   "efcc4591": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A aktiviert spielerisch, lässt Berufe anhand von Texten Feldern zuordnen und Megatrends bearbeiten, je mit Vergleich; die erste Phase ist dicht. B kann die Ziele erreichen, erarbeitet aber alles im gelenkten Plenumsgespräch statt kooperativ."
+   },
+   "036fb682": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt schlüssig von der Leitfrage über Informationssammlung und Pro-Contra zur begründeten Entscheidung. B hat eine passende Urteilsstruktur, füllt sie aber mit themenfremden Methoden (Freihandexperiment, Transferaufgabe statt Diskussion)."
+   },
+   "08c362d1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A lässt eigene Marktrollen sammeln und das Kreislaufmodell mit Karteikarten aufbauen, genau die Ziele. B aktiviert kognitiv, baut aber kein Modell auf; KI-Textfeedback passt weder zum Ziel noch zur Ausstattung."
+   },
+   "136ef6c8": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B lässt die Lernenden tatsächlich ein gemeinsames Dokument in der Cloud anlegen, bearbeiten, präsentieren und Suche sowie Plagiate bedenken. A bleibt bei Plakatrotation und Tutoring, ohne erkennbare Arbeit in der Anwendung."
+   },
+   "234e1b41": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A deckt alle Ziele ab: Fallsituation, Infotexte, gegenseitiges Erklären, Präsentation, Rückbezug und Zuordnungsübung. B ersetzt die Textarbeit durch Storytelling und das Urteil durch Stundenfeedback; Erklären und Präsentieren fehlen."
+   },
+   "2de4acda": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A verbindet Färbeexperiment, textgestützte Erarbeitung von Haaraufbau und Färbevorgängen und den geforderten Fachtext. B ist formal vollständig, bleibt aber inhaltlich unbestimmt; der Fachtext als Zielprodukt fehlt."
+   },
+   "33fb4db8": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B führt von der Exploration mit Einheitswürfeln über Zwischensicherung und effizientes Bestimmen zur Übertragung auf Würfel und Kubikzahlen. A nutzt die Simulation ebenfalls, aber Phasenbezeichnung und Methode passen nicht zusammen, der Transfer ist zu knapp."
+   },
+   "3ecdae08": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A setzt Positionierung, Szene und Lernlandkarte genau als Einstieg in die Lernsituation um; nur die Zeit ist knapp. B bearbeitet das Thema nicht, Bodypercussion und Osborn-Checkliste sind hier sachfremd."
+   },
+   "47dd41ca": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A führt vom Filmimpuls über den CD-Versuch mit Bezug zum Lotusblatt zur Begriffseinführung. B plant einen offenen Forschungszyklus mit Black-Box-Experiment im Plenum und langem Protokoll; die Fachbegriffe kommen nicht erkennbar vor."
+   },
+   "53530a3d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A setzt die 45-minütige Ideensammlung mit Einzelüberlegung, Partneraustausch und Vorstellung passgenau um. B plant 450 Minuten für eine ganze Reihe, mit Methoden, die an einer Ideensammlung in Klasse 3/4 vorbeigehen."
+   },
+   "62d13200": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A arbeitet historisch: Bildimpuls, kontrastive Quellen, Steckbriefe, Vergleich damals und heute, Tafelsicherung. B hat ein plausibles Gerüst, aber keine Quellenarbeit; Productive Failure über 60 Minuten passt nicht zum Gegenstand."
+   },
+   "716325e7": {
+    "sieger": "gleich",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 3.0,
+    "begruendung": "A trifft beide Ziele inhaltlich mit dem Gedankenversuch, bleibt aber im Plenum und ohne Sicherung. B ist besser gegliedert und sichert, lässt jedoch offen, ob Postulate und Gedankenversuch tatsächlich bearbeitet werden."
+   },
+   "7e7a7587": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B übt die Kräftigungs- und Koordinationsübungen einzeln, bindet sie in die Bewegungsgeschichte ein und bespricht Muskulatur, Nutzen und Heimtraining. A ist ein brauchbares Sportgerüst, aber ohne Bewegungsgeschichte und mit Reflexion, die den Nutzen nicht klärt."
+   },
+   "8340e1db": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A erarbeitet mit Video und Arbeitsblatt Bedeutung, Atombau und Allotrope und beantwortet die Leitfrage im Hefteintrag. B arbeitet am Text statt am Video, lässt das Zeichnen des Atommodells aus und endet mit Selbsteinschätzung statt Sicherung."
+   },
+   "977aff98": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A lässt Überwachung erleben, reflektieren, in Text und Rauminstallation gestalten und mit heute vergleichen. B enthält weder das Erleben noch Schreiben oder Inszenieren; die 41-minütige Reflexionsmethode trägt die Ziele nicht."
+   },
+   "9dde48af": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A öffnet im Sitzkreis das Gottesbild, lässt Himmelsvorstellungen legen und vergleicht Himmel und Erde. B behandelt persönliche Glaubensvorstellungen wie Lernstoff mit Fehlersuche und Transferaufgabe; das verfehlt Gegenstand und Altersstufe."
+   },
+   "a9a96eb1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B entwickelt aus Dehnübungen Wintermotive, lässt an Gerätestationen eine eigene Choreografie erarbeiten, vorführen und auf Erkennbarkeit prüfen. A lässt Vorgemachtes abschnittsweise nachüben; Eigengestaltung, Geräte und Darstellungsreflexion fehlen."
+   },
+   "b4d43847": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A knüpft an die Deponie an, vergleicht das eigene Wohlbefinden, führt die Kinderrechte per Video ein und lässt sie für die Deponie bewerten. B führt die zehn Rechte nicht erkennbar ein; das Urteil wird durch Stundenfeedback ersetzt."
+   },
+   "bc8b6f0e": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A verbindet Bildimpuls, Textarbeit, Ertragsberechnung, Rollenspiel und begründete Stellungnahme und deckt beide Schwerpunkte ab. B hat keine Berechnung, 105 Minuten TBL und 45 Minuten Reflexion sind überdehnt."
+   },
+   "c251d024": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B bearbeitet Chancen, Risiken und Missbrauch, lässt die Sicht der Beteiligten einnehmen und wendet auf Fallbeispiele an, bleibt methodisch aber vage. A ist methodisch konkret, doch Abruf und Stundenfeedback tragen wenig zur Konfliktreflexion bei."
+   },
+   "ca47e579": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A lässt am schlechten Beispiel Kritik üben, in Gruppen Animationen selbst erarbeiten und Gütekriterien ableiten. B macht vor statt nach Anleitung aneignen zu lassen; Einzelarbeit scheitert an einem Rechner für drei Lernende."
+   },
+   "df210621": {
+    "sieger": "gleich",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A sichert Begriff und Rollen im Tafelbild, festigt kooperativ und diagnostiziert, bleibt aber lehrergelenkt und ohne klaren Waldbezug. B erarbeitet eigenständiger und greift den Wald auf, endet jedoch ohne Sicherung; die Rollen bleiben unbenannt."
+   },
+   "f51b6962": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A klärt Vorstellungen an Schaubildern, erarbeitet die vier Impfstofftypen im Expertenpuzzle mit Steckbriefen und bündelt in der Mindmap. B ist lernwirksam angelegt, aber Vorstellungen sowie Vor- und Nachteile werden nicht erkennbar bearbeitet."
+   },
+   "0389e442": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A lässt Kinder im Rollenspiel und beim Kartensortieren genau die Abwägung Bot oder Erwachsene üben. B setzt bei Neun- bis Zwölfjährigen auf 19 Minuten gelenktes Gespräch und reflektiert am Ende nur den Prozess."
+   },
+   "08fb06a6": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A deckt alle drei Ziele ab: Werbekontakte erfassen, Einfluss besprechen, Plakat gestalten. B erfasst weder Alltagswerbung noch Kaufeinfluss und lässt für den Plakatentwurf nur neun Minuten."
+   },
+   "13a6187a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt von der Problemfrage über die videogestützte Erarbeitung zur beantworteten Stundenfrage und nutzt das Material. B bleibt lehrergelenkt, lässt Video und Arbeitsblätter ungenutzt und reflektiert nur den Prozess."
+   },
+   "23d13a9d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A setzt beide Ziele direkt um: eigene Routine notieren, Partner beraten, recherchieren, Grenzen individuellen Handelns reflektieren. B zwingt ein Streitfragen-Schema auf; Routinenanalyse und Ideenentwicklung finden nicht erkennbar statt."
+   },
+   "2e1ed68a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B führt Grundschulkinder über Stromkreisspiel und Demonstration an die Platine heran, lässt sie dann Materialien testen und sammelt Erkenntnisse. A fehlt die Einführung der Platine; Peer-Feedback ohne Produkt passt nicht."
+   },
+   "357fbafa": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B entwickelt aus dem Kundenauftrag eine Leitfrage, erarbeitet die Assoziationsaspekte arbeitsteilig im Gruppenpuzzle und sichert am Gesamtdiagramm. A beginnt mit einem fachfremden Freihandexperiment und lässt nur neun Minuten Werkzeugarbeit."
+   },
+   "3f9e1f0f": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B lässt die Lernenden KI-Freund und echten Freund selbst vergleichen und diskutieren, passend zum sensiblen Thema und zum Wertschätzungsziel. A vermittelt per Vortrag und Quiz; Wertschätzung und Abwägung entstehen so kaum."
+   },
+   "4b118c79": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B erarbeitet angegebene und abgeleitete Daten konkret mit Klebezetteln und endet mit persönlicher Schutzmaßnahme; Rechte kommen knapp. A ist methodisch stimmig, bleibt aber inhaltlich offen und braucht nicht genanntes Erkundungsmaterial."
+   },
+   "548b097a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A nutzt Video, Recherche und 360°-Lab für zwei klar gesicherte Erarbeitungsschritte bis zum Urknall-Bezug. B ersetzt das Material durch Gespräch und 35 Minuten KI-Tutor, der nicht zur Ausstattung gehört."
+   },
+   "64f6d8e5": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A analysiert Karikatur, Statistiken und Film zielbezogen, lässt aber für Maßnahmen nur fünf Minuten. B ist auf Abruf und Wiedergabe angelegt; Analyse an Beispielen und Maßnahmenentwicklung fehlen für die Oberstufe."
+   },
+   "720b98b3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A baut Wissen an Quellen auf, wendet es im Tribunal mit Perspektive der Kolonisierten an und reflektiert Verantwortung. B enthält keine Quellenarbeit; Relevanzbaum und Zielscheiben-Feedback ersetzen weder Sachanalyse noch Urteil."
+   },
+   "7f194616": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A lässt Lernende die Animation selbst kommentieren, also die Erklärung formulieren, und prüft am Ende Schlagzeile und Modell kritisch. B vermittelt per Vortrag; Medienkritik fehlt, das Abschlussfeedback betrifft nicht die Sache."
+   },
+   "83cc9600": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A ist problemorientiert und erfüllt alle Ziele samt Präsentation, Risikodiskussion und Transfer. B übt Darstellung und Zinsrechnung mit Vormachen und Fading solide, lässt aber Präsentation, Risikodiskussion und Sicherung aus."
+   },
+   "97973555": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt über Vorwissen, Vergleichsquiz und Opferfallbeispiel zur begründeten Antwort auf die Forschungsfrage, wenn auch plenumslastig. B aktiviert stärker, endet aber ohne Urteil und braucht Rechercheplätze, die fehlen."
+   },
+   "a1f2eee0": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B ist anschaulich und kindgerecht: Malmaterialien, Lascaux-Rundgang, Demonstration, Pilzfarbenatlas; allerdings rezeptiv und ohne Sicherung. A bleibt inhaltlich unbestimmt und schließt mit einer Gruppenreflexion ohne vorherige Gruppenarbeit."
+   },
+   "aa9cfa04": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B enthält Demonstration, Auftragsklärung, Rundgang in Gruppen mit Werkauswahl und Requisitenplanung sowie den Vergleich virtuell und real. In A findet der virtuelle Rundgang gar nicht statt; Peer-Tutoring übt nichts Eingeführtes."
+   },
+   "b5b63278": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A wiederholt per Quiz, knüpft im Stuhlkreis an Reparaturerfahrungen an und veranschaulicht Recycling im Film; das Gespräch ist lang. B führt Begriffe über Fehleranalyse ein, was Grundschulkinder ohne Begriffsbasis überfordert."
+   },
+   "bd486c55": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B lässt aus einer echten Sachsituation Terme entwickeln, vergleichen, variieren und rückübersetzen, also genau die Ziele. A erarbeitet lehrergelenkt, bleibt unspezifisch und verwendet 18 Minuten auf eine Paraphrasierübung."
+   },
+   "c3cd504d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 3,
+    "begruendung": "A bedient alle drei Ziele einschließlich eigenem Fotografieren, endet aber ohne Auswertung. In B wird nicht fotografiert; 30 Minuten Peer-Tutoring üben Faktenwissen, das laut Ziel nur kennengelernt werden soll."
+   },
+   "cb1bc1af": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B erreicht alle Ziele bis zum Wunschautomaten, ist für 90 Minuten jedoch überladen. A trägt Erfassen und Abwägen gut, lässt aber Branche und Wunschautomat weg und ersetzt das Urteil durch Stundenfeedback."
+   },
+   "e06fa8af": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A lässt das Simulationsspiel spielen, wertet das Lernverfahren aus und klärt im Gruppenpuzzle die Intelligenzfrage. In B kommt das Spiel nicht vor; Instruktion, Tutoring und Bingo ersetzen die Erfahrung nicht."
+   },
+   "f82067d9": {
+    "sieger": "gleich",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 3,
+    "begruendung": "A ist konkret und sichert regelmäßig, zerfällt aber in viele kurze Definitionsphasen mit Schwerpunkt Moral und Ethik. B passt mit geleiteter Erkundung gut zur Ausstellung, bleibt inhaltlich offen und sichert 59 Minuten nichts."
+   },
+   "048bfa61": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B führt durch die Ausstellung, erarbeitet Zusammenleben im Mittelalter und schließt mit Bildquellenanalyse samt Besprechung; alle drei Ziele sind abgedeckt. A bleibt methodisch abstrakt, Ausstellung und Bildquelle kommen nicht vor, Interleaving passt nicht."
+   },
+   "09a2583e": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A trennt sauber Figurenarbeit am Text und Internetbegriffe mit Blogrecherche, jeweils mit Sicherung. B verlangt von Grundschulkindern 33 Minuten Concept Mapping mit beschrifteten Relationen; Blogrecherche und Begriffsklärung sind nicht erkennbar."
+   },
+   "1aa5f9cb": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B arbeitet am Fall, sammelt und ordnet Standortfaktoren und lässt die Nutzwertanalyse tatsächlich durchführen; es fehlen Auswertung und Grenzen der Quantifizierung. A legt Begriffe, die Nutzwertanalyse selbst findet nicht statt."
+   },
+   "2408eb00": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 3,
+    "begruendung": "A führt über arbeitsteilige Lektüre und Partneraustausch zur Begriffsklärung, ohne Einstieg und mit schwacher Selbstreflexion. B gibt ausreichend Lesezeit und konsolidiert, bleibt aber inhaltsleer; Abruf-Einstieg und Stundenfeedback ersetzen Hinführung und Reflexion eigener Denkmuster nicht."
+   },
+   "2e2903cb": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A klärt Methode, problematisiert die Datenreduktion und lässt in Gruppen mit Gephi an den Dramennetzwerken arbeiten. B inszeniert eine Streitfragen-Debatte; Tool-Arbeit, Daten und Günderrode kommen überhaupt nicht vor."
+   },
+   "3597a872": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A entwickelt am Satellitenbild schlüssig Orientierung, Deutung der Flächen, Suche weiterer Gebiete und Problematisierung, allerdings durchgehend im Plenum. B aktiviert formal mehr, benennt aber keine Bildarbeit; ABC-Liste und Feynman-Erklärung treffen den Gegenstand nicht."
+   },
+   "4066b028": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B geht vom fehlerhaften Brief aus, lässt die Korrekturhilfen in Partnerarbeit erproben und im Plenum vergleichend bewerten. A setzt auf langes Vormachen und kurze Übung; kritische Bewertung der Grenzen und Sicherung fehlen."
+   },
+   "4c9bb4f4": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A lässt Belege nach Stichhaltigkeit sortieren, klärt Korrelation und Kausalität und führt zu einer begründeten Entscheidung mit außerwissenschaftlichen Gründen. B ersetzt das durch gelenktes Gespräch und 45 Minuten Zusammenfassen im Tandem; Abwägung fehlt."
+   },
+   "548f5450": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B sichtet Bauteile, baut arbeitsteilig nach Anleitung und schließt mit Messung und Fehlerbetrachtung. A macht aus dem gemeinsamen Bau einen Wettbewerb unter Zeitdruck und endet mit Selbsteinschätzung statt Messung und Lüftungsregeln."
+   },
+   "6571cf08": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B erarbeitet arbeitsteilig die Briefings und lässt Gruppen ein selbstgewähltes Präsentationsformat entwickeln und vorstellen; ein Einstieg fehlt. A enthält keine Präsentation, Peer-Tutoring übt nicht vorhandenen Stoff, Vorwissen wird durch Vortrag ersetzt."
+   },
+   "736f8f64": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A nutzt Simulation, Video zur Sicherheitsarchitektur und Fallarbeit passend zu den drei Zielen; Zeitangaben und Abschluss bleiben unscharf. B erzählt eine Geschichte, diskutiert nicht wirklich und endet mit Stundenfeedback statt begründetem Urteil."
+   },
+   "800550f4": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A reaktiviert Vorwissen, stellt Aufgabe und Regeln und gibt Raum für Planen, Erproben, Verbessern und Vorführen. B plant am Computer statt am Material, experimentiert neun Minuten und lässt die Lehrkraft auswerten; Präsentation fehlt."
+   },
+   "860ef5d7": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A aktiviert Vorwissen, lässt recherchieren und einen Lexikoneintrag schreiben, der präsentiert und verglichen wird; alle Ziele erreicht. B setzt eine Simulation statt Recherche an und sieht keine Präsentation eigener Ergebnisse vor."
+   },
+   "997ebf34": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A arbeitet an den Materialien zu Heimatverständnis und Schwierigkeiten, bildet Hypothesen und lässt medial präsentieren; Einstieg fehlt. B sammelt und verdichtet Meinungen ohne Quellenarbeit, was bei diesem Thema Klischees begünstigt; mediale Präsentation fehlt."
+   },
+   "a21d4663": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B führt über ein Blitzlicht zur Selbst- und Fremdeinschätzung in Partnerarbeit und zum vergleichenden Austausch, genau die Ziele. A behandelt persönliche Stärken als abfragbaren Wissensstoff mit Vortrag und Quiz; Fremdeinschätzung fehlt."
+   },
+   "ad15438c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B gliedert in drei Erarbeitungs- und Sicherungsschritte zu Wesen, Tumorviren und Therapien mit Videoauswertung und Schema. A beginnt mit unpassendem Freihandexperiment, benennt die Videoarbeit nicht und lässt Tumorviren-Schema und Prävention offen."
+   },
+   "b5f315d2": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A zeigt die Oberfläche, leitet das Programmieren schrittweise an und lässt gestalten, testen und reflektieren; die Demonstration ist etwas lang. B überfordert Drittklässler mit 38 Minuten freiem Erkunden und ebenso langen Sketchnotes statt Programmierarbeit."
+   },
+   "bd5fbab3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A geht vom Problemimpuls über Vorwissen und geführte Rechercheaufgaben zur Sicherung der Operatoren und ihrer Schreibweise. B ist als Struktur stimmig und aktivierend, benennt aber weder Operatoren noch Rechercheaufgaben; eine fachliche Sicherung bleibt unklar."
+   },
+   "c4695ac1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A verbindet Quiz mit Mehrheitsentscheid, Begriffsklärung, individuelle Gestaltung und Präsentation; alle Ziele erreicht. B macht aus dem Daumenkino ein Gruppenprodukt, klärt GIF nicht und übt keine Mehrheitsentscheidung; Präsentation der Ergebnisse fehlt."
+   },
+   "cc7bcc67": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B führt Nudging per Video ein und gibt 30 Minuten für die Recherche von Pro- und Contra-Argumenten mit Sammlung im Klassenverband. A ist strukturell sauber, lässt aber Video und Argumentrecherche unbenannt und zerstückelt 45 Minuten."
+   },
+   "e678ca21": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A steigt mit Gehirnbild und Video ein, wiederholt Neuronen und lässt Patch-Clamp recherchieren und präsentieren. B gibt für alle Inhalte 19 Minuten, sieht keine adressatengerechte Präsentation vor und reflektiert Zusammenarbeit statt Fachinhalt."
+   },
+   "f8fb92e9": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt von Assoziationen über die Recherche der Berufe und das Gedankenexperiment zur Diskussion der Systemrelevanz; schlüssig und zielgenau. B trägt vor, ersetzt die Diskussion durch eine Transferaufgabe und das Urteil durch Stundenfeedback."
+   },
+   "064e9cbc": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt vom Programmieren zum Bau und Fahrtest und trifft beide Ziele. B beginnt mit Pair Programming passend, ersetzt dann aber Konstruktion und Test durch ein Plakat; das zweite Ziel wird verfehlt."
+   },
+   "0c7cbf43": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B sammelt Inhalte, lässt in Zweierteams planen, skizzieren und erproben und reflektiert mit Reflexionskarten – genau die Ziele. A überfordert Erst- und Zweitklässler mit Whiteboard-Kollaboration und Rubric und lässt nur neun Minuten zum Entwerfen."
+   },
+   "1f5140a5": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A bindet eigene Arbeitsplatzwünsche, Filmanalyse, Diskussion und Umfrage stimmig an die Ziele, die Erörterung bleibt knapp. B erarbeitet arbeitsteilig plausibel, zerfällt danach in drei Fünf-Minuten-Phasen ohne Erörterung und persönliches Urteil."
+   },
+   "2792e7e7": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B lässt die Kinder Richtungsbefehle im Rollenspiel auf dem Bodenfeld körperlich erfahren und sichert sie im Wortspeicher. A bleibt abstrakt, nutzt Feld und Pfeilkarten nicht erkennbar und verlangt Partnerfeedback, das diese Lerngruppe überfordert."
+   },
+   "30779989": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B führt vom Assoziieren zu Schuld über die CATMA-Analyse in Teams zur Präsentation und zur kritischen Reflexion der Ein-Wort-Statistik. A setzt ein Freihandexperiment an den Anfang und lässt die Arbeit mit CATMA am Text nicht erkennen."
+   },
+   "3aee1254": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A baut vom Material über Hypothese, systematische Variation und Graphdeutung zum Merksatz und zur Anwendung auf, wenn auch kleinschrittig. B nutzt die Simulation sinnvoll, ersetzt aber Merksatz und Darstellungsarbeit durch eine dreißigminütige Fehleranalyse."
+   },
+   "41bba744": {
+    "sieger": "app",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 3.5,
+    "begruendung": "B aktiviert Vorwissen, modelliert das Rechnen und übergibt schrittweise bis zum Lerntempoduett, passend zu den zwei Niveaus. A besteht fast nur aus sechzig Minuten Einzelrechnen ohne gemeinsame Klärung. Astronauten-Anforderungen fehlen bei B."
+   },
+   "4cc1f70a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B klärt Problem und Vorgehen, lässt die Imagemap am Organigramm einzeln erstellen und sichert am Quelltext. A hat mit Live Coding einen guten Kern, doch Interleaving passt nicht, Koordinatenbestimmung und eigenes Produkt bleiben unklar."
+   },
+   "578184f1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A verbindet Film, gelenktes Gespräch, zwei Erfahrungsspiele und Quiz kindgerecht und zielbezogen. B verlangt von Grundschulkindern 45 Minuten Sketchnotes ohne erkennbaren Input und freien schriftlichen Abruf; CO2 und Alltagsbezug bleiben ungesichert."
+   },
+   "65f68fe2": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B klärt GANs am Bild, lässt vergleichen oder recherchieren und gibt Präsentation und Diskussion ausreichend Raum. A aktiviert mit der Positionslinie gut, doch die GAN-Grundlagen und der Bildvergleich bleiben unbestimmt, der Schluss passt wenig."
+   },
+   "7469f68b": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A deckt alle drei Ziele ab: Gefahren über Podcast, PLURV arbeitsteilig mit Anwendung, Faktencheck, eigenes Fazit zu Biases. B bleibt ohne Arbeit an Falschmeldungen und füllt die halbe Zeit mit einer kaum leistbaren Podcastproduktion."
+   },
+   "8014aa98": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B trifft die Ziele: mangelhaftes Diagramm beurteilen, im Team Ablauf und Kriterien als Präsentation erarbeiten, vortragen, auswerten – für 45 Minuten allerdings sehr voll. A modelliert Bekanntes erneut und lässt Präsentationsprogramm und Vortrag aus."
+   },
+   "8eed738c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B geht vom Hörvergleich zu eigenen Definitionen, sichert im Plenum und klärt die Rechtslage per Video. A ist mit Feynman-Erklärung und Transfer brauchbar, doch arbeitsteilige Gruppen erschweren das Abgrenzen, Hören und Recht bleiben unbestimmt."
+   },
+   "9a242208": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A lässt Tricks in der Scroll-Challenge erleben, benennen und in einem eigenen gesünderen App-Entwurf umsetzen; die Hauptphase ist dicht gepackt. B gibt dem Entwurf neun Minuten und endet mit einem Kompetenzraster statt Reflexion der Bildschirmzeit."
+   },
+   "a2e837cd": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A folgt sportdidaktisch sauber: Erwärmung, Demonstration mit Beobachtungsauftrag, Partnerkorrektur, gestufte Übungsformen bis zum Spiel, Reflexion. B hat kein körperliches Aufwärmen und springt vom Nachmachen direkt ins Spiel; das Vorführen bringt wenig Übungszeit."
+   },
+   "ae044e43": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt vom Schwungtuch über den Vergleich mit der Uhr zu Rollen, eigener Bewegung und dem Spiel mit Rollenwechsel; ein Abschluss fehlt. B enthält kein Bewegungsspiel und setzt für Grundschulkinder ungeeignete Beobachtungs- und Rasterarbeit an."
+   },
+   "b690d5d9": {
+    "sieger": "gleich",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 3.5,
+    "begruendung": "A bearbeitet Thema und Rechercheziel, bleibt aber bei Vortrag und offener Gruppenrecherche ohne Sicherung. B hat Einstieg, Sicherung und Transfer, lässt jedoch nur sechzehn Minuten zur Erarbeitung und die Recherche unbestimmt. Beide ausreichend."
+   },
+   "bd747ed1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B bildet die Ziele direkt ab: Bedeutung klären, Vortest, Plattform kennenlernen, Modul mit Test, Ausblick. A beginnt mit einem Abruf ohne vorangegangene Stunden, setzt ein Partnerskript statt des Online-Kurses und die Selbsteinschätzung erst ans Ende."
+   },
+   "c4b6a17d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 3,
+    "begruendung": "A trifft alle drei Ziele mit Umfrage, Recherche zu Fridays for Future und regionalem Clip, ist für neunzig Minuten aber überladen. B ist zeitlich machbar, lässt jedoch Region und eigenen Beitrag offen; das Partnerskript passt nicht zur Recherche."
+   },
+   "cd691ed3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B nutzt die App für Wissen, Meinung und Handeln, reflektiert einzeln und im Plenum und lässt Ideen ausarbeiten und präsentieren. A fördert Positionierung, bezieht die App aber nicht erkennbar ein und setzt K-W-L erst an den Schluss."
+   },
+   "e7381048": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt per Video zum Begriff Counter Speech, lässt Memes erstellen und ihre Eignung im Plenum diskutieren. B lässt offen, ob überhaupt Memes entstehen, gibt dafür höchstens neun Minuten und reflektiert am Ende nur die Zusammenarbeit."
+   },
+   "f9144f19": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A setzt bei eigenen Werbekontakten an, vertieft mit Quiz und Werbe-Bingo und mündet in eigene Plakate. B bleibt bei einer Mindmap, lässt neun Minuten für das Gestalten und schließt mit einem Kompetenzraster statt kritischer Reflexion."
+   },
+   "068b2344": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B bildet alle vier Ziele ab: Skalierung, Anliegen, zehn Schritte, arbeitsteilige App-Erkundung mit Präsentation, eigenes Ziel. A bleibt ein Schema; Vorhersage und Feynman-Erklärung passen nicht zur Berufsorientierung."
+   },
+   "0c9bb1d9": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A nutzt Laser- und Elektronen-Doppelspalt und knüpft an Fotoeffekt und Interferenz an, sichert aber kaum. B ersetzt die Versuche durch Vortrag und fachfremde Bausteine; der Dualismus wird nicht am Experiment gedeutet."
+   },
+   "1fea1854": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A arbeitet mit Echtzeitkarte, Produkten, Film und Hafenaufgaben alle Ziele ab und bereitet die Rallye organisatorisch vor. B enthält weder Karte noch Film noch Erkundungsvorbereitung; die Fehleranalyse hat keinen Gegenstand."
+   },
+   "2a042558": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B führt über Vier-Ecken-Positionierung und Bildkarten-Partnersuche zur gemeinsamen Strukturskizze; alle Ziele erreicht, altersgerecht. A ist vortragslastig, in sechs Kurzphasen zerstückelt und lässt die eigene Positionierung zum Energieverbrauch aus."
+   },
+   "32313726": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A sammelt Vorstellungen, gleicht sie mit Videos ab, lässt beurteilen, den Essay schreiben und Zukunftsforschung diskutieren. B setzt Relevanzbaum und SCAMPER ein, die weder zum Essay noch zur Urteilsbildung führen; Videos fehlen."
+   },
+   "3d4daf68": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A greift die Reihe auf, lässt den Post gestalten, per Gallery Walk rückmelden und reflektiert anhand der Porträts. B produziert ein Plakat statt des Posts nach Vorlage und lässt die Porträtreflexion aus."
+   },
+   "427dfabd": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A verbindet Farbcodespiel als Algorithmus-Einstieg mit Pair Programming an Lernkarten und sichert die Funktionen. B verbringt die Hälfte der Zeit am Whiteboard und lässt nur neun Minuten zum Programmieren; für Anfänger ungeeignet."
+   },
+   "4e461752": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B nutzt Lernbausteine, Partnerpuzzle zu den Biografien, Lernprodukt und Urteilsdiskussion; nur die Erarbeitungszeit ist knapp. A enthält keine Biografiearbeit, kein Lernprodukt und ersetzt das historische Urteil durch Stundenfeedback."
+   },
+   "5bc6a55f": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt Redemittel ein, wendet sie an Graphen und Karten an, präsentiert in Expertengruppen und diskutiert Folgen. B übt Redemittel formal, aber ohne erkennbare Arbeit an Klimadaten, Gruppenwechsel und Folgendiskussion."
+   },
+   "683e2f81": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B stellt Schülerexperiment und AR-App ins Zentrum, vergleicht Ergebnisse und leitet das Kraftgesetz ab; ein problemorientierter Einstieg fehlt. A ersetzt die Durchführung durch ein Gedankenexperiment und nutzt die App nicht."
+   },
+   "749b61b1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A gibt nach Projektüberblick und Demonstration dreißig Minuten für Suche und Freistellen und sichert die Dateien. B lässt neun Minuten Arbeitszeit, aber zwanzig Minuten Kompetenzraster; Bildbeschaffung und Freistellen gelingen so nicht."
+   },
+   "8016350c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B erarbeitet Gründerfähigkeiten am Film, gleicht sie mit der Wortwolke ab und lässt per Positionslinie Stellung beziehen. A hat keine Sachgrundlage; Interviews ohne Input liefern nur Vorwissen, die Selbsteinschätzung bleibt unbegründet."
+   },
+   "8f6f5579": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A verbindet Hypothesen im Sitzkreis, Lernspiel, Auswertung und Experiment am echten Fahrrad schlüssig. B kennt weder Spiel noch Stromkreisbau; 45 Minuten kooperatives Skript überfordern Grundschulkinder."
+   },
+   "9a29ab9e": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B führt das Planspiel mit Regelerklärung, langer Spielphase und protokollgestützter Nachbesprechung durch. A enthält das Planspiel überhaupt nicht; Verhandeln und Kompromisse werden nicht erfahren, die Reflexion ist bloßes Stundenfeedback."
+   },
+   "a36b323f": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B startet mit dem Vergleich eigener Startseiten, erarbeitet Filterblase per Erklärtext und überträgt auf andere Plattformen. A verlangt von Fünft- bis Achtklässlern ohne Vorwissen, einer KI etwas zu erklären, das nie erarbeitet wurde."
+   },
+   "af12059d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A lässt Fehlverhalten an fünf Fallstationen analysieren und Regeln im Plenum präsentieren, genau die Ziele. B folgt einem Sprechtrainingsmuster mit Rollenspiel; die kritische Fallanalyse und die Regelableitung fehlen."
+   },
+   "b6fa0c86": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A verbindet Lernspiel, eigene Muster, Knabbertechnik und Spiegelexperimente handlungsorientiert. B bleibt unbestimmt: Ampelspiel und Faltbüchlein tragen zum Musterlegen und Entwerfen wenig bei, Spiegel werden nicht genutzt."
+   },
+   "bf895ba8": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B untersucht Verpackungen, erarbeitet Haltungsformen an der Lerntheke mit Selbstkontrolle und endet mit begründeter Konsumabstimmung. A diskutiert 47 Minuten ein Dilemma, ohne dass Sachwissen zu Haltungsformen und Werbetricks erarbeitet wurde."
+   },
+   "c79fe3b6": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A baut von Definition über Recherche, Mythenprüfung und Perspektivübernahme zur Talkrunde auf und passt in 4–5 Stunden. B sprengt mit 300 Minuten den Rahmen; Productive Failure und Tutorsystem passen nicht zur Quellenarbeit."
+   },
+   "ced3a1a6": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A nutzt Lied, Lernumgebung, Partnerarbeit am PC, Zwischenbilanz und Englisch-Domino passend zur offenen Einheit. B ist strukturell plausibel, lässt aber Recherche, Beeinträchtigungen der Sinne und die gegenseitige Hilfe am PC nicht erkennen."
+   },
+   "e9143650": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B grenzt per Fall vom Privatbrief ab, lässt Briefbestandteile arbeitsteilig am PC erarbeiten, vortragen und mit Musterlösung sichern. A gibt neun Minuten für den Brief, zwanzig für ein Kompetenzraster; der Privatbriefvergleich fehlt."
+   },
+   "f9ecc702": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A arbeitet konkret mit Material 1, präsentiert und thematisiert das Fehlen offener Kritik; Material 2 folgt als Hausaufgabe. B ist durchführbar, bleibt aber unbestimmt; Zeugnisarten und Formulierungscodes sind nicht erkennbar verankert."
+   }
+  }
+ },
+ "geruest": {
+  "faelle": 175,
+  "sieger": {
+   "lehrkraft": 164,
+   "app": 4,
+   "gleich": 7
+  },
+  "herkunft_erkannt": {
+   "richtig": 174,
+   "unklar": 1
+  },
+  "mittel": {
+   "passung": {
+    "app": 3.43,
+    "lehrkraft": 1.83
+   },
+   "stufe": {
+    "app": 2.84,
+    "lehrkraft": 1.94
+   },
+   "logik": {
+    "app": 3.16,
+    "lehrkraft": 2.18
+   },
+   "aktivierung": {
+    "app": 2.87,
+    "lehrkraft": 2.02
+   },
+   "zeit": {
+    "app": 3.2,
+    "lehrkraft": 2.27
+   },
+   "gesamt": {
+    "app": 3.61,
+    "lehrkraft": 2.17
+   }
+  },
+  "maengel_app": {},
+  "maengel_lehrkraft": {},
+  "unpassend_app": {
+   "Aktives Zuhören & Paraphrasieren": 17,
+   "Abrufquiz": 14,
+   "Kurztransfer-Aufgabe": 12,
+   "Freihandexperiment": 12,
+   "Zielscheiben-Feedback": 9,
+   "Freier Abruf": 8,
+   "Daily Review": 8,
+   "Erotematik": 8,
+   "Diagnosebogen & Kompetenzraster-Check": 8,
+   "Bewertungsraster": 7,
+   "Ampelspiel": 7,
+   "Feynman-Methode": 6,
+   "Votum-Ei": 6,
+   "Kooperatives Skript": 6,
+   "Vortrag mit Selbsterklärungsprompts": 6,
+   "Kollaboratives Digitales Whiteboard": 6,
+   "Storytelling im Unterricht": 5,
+   "Kriteriengeleitete Beobachtung": 5,
+   "Verschachteltes Üben": 4,
+   "Peer-Tutoring": 4,
+   "Thinking at the Edge": 4,
+   "Numbered Heads Together": 4,
+   "Produktive Fehleranalyse": 4,
+   "Two Stars and a Wish": 3,
+   "Lern-Podcast selbst produzieren": 3,
+   "Advance Organizer": 3,
+   "Productive Failure": 3,
+   "Sketchnotes": 3,
+   "Clustering": 3,
+   "Induktive Beispielreihe": 3
+  },
+  "je_fall": {
+   "003aa19e": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B bildet Portalarbeit, Präsentation und kritische Diskussion ab; A endet in Einzelarbeit ohne Diskussion und ohne Ergebnisvorstellung."
+   },
+   "064e9cbc": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B führt vom Programmieren zu Bau und Fahrtest; A ersetzt Konstruktion durch 50 Minuten Plakatarbeit und verfehlt das zweite Ziel."
+   },
+   "08fb06a6": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B erfasst Werbekontakte spielerisch-kooperativ und mündet in Plakatgestaltung; A bleibt fast durchgehend Einzelarbeit ohne erkennbare Gestaltungsphase."
+   },
+   "1073bd3c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A deckt Begriff, persönlichen Bezug, gesellschaftliche Gefahren und Prüfübung im Spiel ab; B aktiviert individuell, aber ohne Diskussion der Demokratiegefahren, eine Phase sehr lang."
+   },
+   "218d8c96": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B enthält Internetrecherche und Kurzreferat wie gefordert; A hat weder Recherche noch Vortrag, überwiegend Einzelarbeit. B fehlt eine abschließende Bewertung."
+   },
+   "2792e7e7": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A ist handelnd, ritualisiert und bewegungsnah mit Wortspeicher als Sicherung; B überfordert Klasse 2 im Förderschwerpunkt ESE mit Einzeltransfer und zwölf Minuten Peer-Feedback."
+   },
+   "2e1ed68a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A verbindet Demonstration, Ausprobieren im Zweierteam und Ergebnissammlung; B ist ein fachneutrales Schema, Einzeltransfer und Peer-Feedback passen kaum zur Materialerkundung."
+   },
+   "339d0873": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt über Textarbeit und Gruppenpuzzle zum geforderten Brief; B ersetzt Portaluntersuchung und Brief durch Vortrag und aufwendige Podcastproduktion ohne inhaltliche Sicherung."
+   },
+   "3df88468": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A trainiert Lesetempo, Scanning und genaues Lesen individuell und reflektiert im Plenum; B setzt auf Partnerformen und Quiz, die individuelles Lesetraining kaum leisten."
+   },
+   "41bba744": {
+    "sieger": "app",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 3,
+    "begruendung": "A modelliert die Rechnung und gibt Verantwortung schrittweise ab, dann Üben im Lerntempo; B verlangt 60 Minuten Einzelarbeit ohne Plenumssicherung. A: Transfer vor Übung unglücklich."
+   },
+   "4b118c79": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A knüpft an eigene Gewohnheiten an, lässt Daten sammeln und zuordnen und endet mit persönlicher Maßnahme; B ist schlüssig, aber weniger lebensweltnah und einzelarbeitslastig."
+   },
+   "503929ca": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A ist handlungsnah und abwechslungsreich mit Produkt am Ende, Flyerphase jedoch zu kurz; B setzt auf Übungsformate, obwohl kein Übungsstoff vorliegt, viel Einzelarbeit."
+   },
+   "5d490d2a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A führt vom Beispiel über Märchenwürfel zum Storyboard im Zweierteam mit Reflexion und Ausblick; B ersetzt das Storyboard durch Plakatarbeit und ignoriert die Teamvorgabe."
+   },
+   "683e2f81": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B gibt dem Schülerexperiment 25 Minuten und sichert im Plenum; A hat guten Einstieg und Abruf, kürzt aber das Experimentieren zugunsten eines Gedankenexperiments."
+   },
+   "736f8f64": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B nutzt Simulation, Videoauswertung und Fallarbeit passend zu allen drei Zielen; A bleibt rezeptiv, ohne Simulation und ohne echte Fallbeurteilung."
+   },
+   "800550f4": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A stellt das Egg Race mit realem Experiment und Vorführung ins Zentrum; B ersetzt Planen, Bauen und Verbessern durch Simulation und Quiz und verfehlt die Ziele."
+   },
+   "8340e1db": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B verbindet Leitfrage, Videoanalyse mit Arbeitsblatt und Präsentation; A arbeitet textbezogen statt videobezogen, bleibt in Einzelarbeit und sichert nicht gemeinsam."
+   },
+   "930ac4d8": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B lässt Gruppen Trainingsdaten spielerisch sammeln und diskutiert Ergebnisse, Vortrag allerdings zu lang; A setzt auf Einzelübung entgegen der Gruppenempfehlung und trifft das Datensammeln nicht."
+   },
+   "9a29ab9e": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B besteht aus Regelerklärung, Planspiel und Nachbesprechung, genau passend; A enthält kein Planspiel und keine Verhandlungsphase, die Kernziele sind nicht erreichbar."
+   },
+   "a21d4663": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A stellt Selbst- und Fremdeinschätzung im Partnerformat ins Zentrum; B behandelt ein Selbstreflexionsthema mit Vortrag und Wissensabruf, ohne Fremdeinschätzung."
+   },
+   "a9a96eb1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B lässt Gruppen an Gerätestationen eigene Bewegungen entwickeln und präsentieren; A übt angeleitet im Plenum, eigene Gestaltung kommt zu kurz. B ist zeitlich kleinteilig."
+   },
+   "b356644e": {
+    "sieger": "gleich",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "Beide tragfähig: A mit Phänomeneinstieg, kooperativer Erarbeitung und Abruf, aber ohne Plenumssicherung; B mit Think-Pair-Share und Zusammenfassung, aber ohne Festigung."
+   },
+   "b6fa0c86": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B ist kindgerecht rhythmisiert mit Sitzkreis, Lernspiel, Spiegelexperiment und Präsentation; A enthält das Lernspiel, endet aber in drei Einzelphasen ohne gemeinsame Sicherung."
+   },
+   "bd5fbab3": {
+    "sieger": "app",
+    "app_gesamt": 2,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A lässt Operatoren entdeckend erproben und sichert kooperativ mit Transfer; B ist solide, aber kleinschrittig und lehrerzentriert mit wenig Eigenaktivität."
+   },
+   "c251d024": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 3,
+    "begruendung": "B sieht Gespräch und Perspektivübernahme zu den Fällen vor, bleibt aber vage; A strukturiert klar, behandelt Fallarbeit jedoch als Abrufstoff ohne Diskussion."
+   },
+   "c971a7d4": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A setzt Niveauwahl, Lernhilfen, Recherche, Stellungnahme und Feedback um; B fehlen Differenzierung und schriftliche Stellungnahme, Productive Failure belastet eine inklusive Gruppe."
+   },
+   "ced3a1a6": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A passt zu offenen Formen mit selbstständiger PC-Arbeit, Bericht und spielerischer Sicherung; B ist mit Stationen und Peer-Tutoring ebenfalls gut, Beobachtungsphase und Quiz weniger kindgerecht."
+   },
+   "e678ca21": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B enthält Wiederholung per Video, angeleitete Recherche und Ergebnispräsentation; A fehlen eigenständige Recherche und adressatengerechte Präsentation."
+   },
+   "f51b6962": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "Expertenpuzzle passt ideal zu vier Impfstofftypen, Mindmap und Besprechung sichern den Vergleich; A ist solide, aber ohne arbeitsteilige Struktur und Plenumssicherung."
+   },
+   "fd2fa6c4": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A klärt Begriffe diskursiv und gibt 60 Minuten für Demonstration und Erprobung des Tools; B lässt das Tool nicht erproben, 45 Minuten Vortrag, nur 85 Minuten verplant."
+   },
+   "007a1a60": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B führt vom Beispielprojekt über Selbstlernen der Grundfunktionen zur Ideenentwicklung und Vorstellung; A übt das Werkzeug nicht und bindet die Hälfte der Zeit an Podcastproduktion."
+   },
+   "068b2344": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A bildet alle vier Ziele ab: Selbsteinschätzung, Input, arbeitsteilige App-Erkundung, Präsentation, eigenes Ziel. B fehlt die Vorstellung vor der Klasse, die Erkundungsphase ist überdehnt."
+   },
+   "09a2583e": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A wechselt kleinschrittig zwischen Text, Sicherung, Begriffsarbeit und Recherche, grundschulgerecht. B verlangt 33 Minuten Concept Mapping allein und hat keine gemeinsame Sicherung."
+   },
+   "136ef6c8": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B zeigt die Einrichtung zuerst, lässt dann im Team arbeiten, präsentieren und einzeln anwenden. A fehlt jede Einführung ins Werkzeug vor der kooperativen Arbeit."
+   },
+   "23458665": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B verbindet Texterarbeitung, arbeitsteilige Gruppen, Diskussion und Einzelphase zur Stromrechnung zielgenau. In A passt das Freihandexperiment nicht zu Daten- und Bewertungszielen."
+   },
+   "2a042558": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B deckt Positionieren, Erkennen und Ordnen mit drei bewegten, bildgestützten Phasen ab. A ist für eine jahrgangsgemischte Gruppe zu vortragslastig und kleinteilig einzeln."
+   },
+   "2e2903cb": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B gibt Gephi 60 Minuten Hands-on mit Input, das trägt die Bedienziele. A hat keine erkennbare Werkzeugphase; B fehlt allerdings ein sichernder Abschluss."
+   },
+   "33fb4db8": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "Beide tragen das entdeckende Arbeiten am Rechner. A sichert die Formel ausdrücklich im Plenum und übt danach; B bleibt nach der Simulation fast nur in Einzelarbeit."
+   },
+   "3e20a072": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B passt mit Lied, Stationenlernen an der Lernumgebung, Berichtsrunde und Domino zu Zielen und Alter. A lässt die Arbeit mit der Lernumgebung und Absprachen kaum erkennen."
+   },
+   "427dfabd": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B: Warm-up mit Demonstration, Pair Programming im Zweierteam, Klärung, Ausblick. A lässt nicht programmieren und endet mit einer themenfremden Gesprächsübung statt Sicherung."
+   },
+   "4c9bb4f4": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B trennt Belegprüfung und Abwägung über zwei Kartensortierungen mit anschließender Diskussion. A bleibt lehrergelenkt und führt die Kontroverse um das Verbot nicht aus."
+   },
+   "53530a3d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A leistet genau die Ideensammlung: Einzeln, Partner, Vorstellung in 45 Minuten. B plant 450 Minuten und ein ganzes Filmprojekt statt dieser Stunde."
+   },
+   "5f0d8335": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A führt über Input, Recherche, Kartenordnen und Abstimmung zum begründeten Urteil. B setzt auf Experimente, die beim Tissue Engineering in der Schule nicht durchführbar sind."
+   },
+   "68bde880": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "Beide sind tragfähig. B verbindet Wiederholung, Partnerarbeit mit Recherche und Rechnung sowie Ergebnisdiskussion; A modelliert gut, sichert aber nur per freiem Abruf."
+   },
+   "7469f68b": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B führt von echten Falschmeldungen über arbeitsteilige PLURV-Gruppen zum Faktencheck und persönlichen Fazit. A überfrachtet die Doppelstunde mit Podcastproduktion und prüft keine Meldungen."
+   },
+   "8014aa98": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A folgt der Lernsituation: Auftrag, arbeitsgleiche Gruppen, Schülervorträge, gelenkte Kriteriensicherung. B fehlen Präsentation und Teamarbeit, die ausdrücklich Ziele sind."
+   },
+   "83cc9600": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A deckt Vorwissen, Partnerarbeit am Fall, Präsentation und Risikodiskussion ab. B stützt das Rechnen gut mit Lösungsbeispielen, lässt aber Vorstellen und Diskutieren weg."
+   },
+   "95ff6150": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B lässt Initiativen recherchieren und präsentieren und diskutiert eigene Beiträge. A fehlt eine Erarbeitungsphase mit Recherche; die Podiumsdiskussion hätte keine Wissensbasis."
+   },
+   "9c2e791c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "A erreicht mit Bingo, Comic in Partnerarbeit und Galerierundgang alle Ziele, wenn auch knapp getaktet. B lässt den Comic aus und bleibt 20 Minuten rezeptiv im Plenum."
+   },
+   "a2e837cd": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B baut sportdidaktisch sauber auf: Erwärmung, Demonstration mit Beobachtungsauftrag, Partnerkorrektur, gestufte Übungsformen, Spiel, Reflexion. A springt ohne Übungsphase ins Zielspiel."
+   },
+   "aa9cfa04": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B enthält Demonstration der Anwendung, Rundgang in Gruppen mit kollaborativem Schreiben und Plenumsvergleich. A lässt weder Rundgang noch Gruppenauswahl noch gemeinsame Planung erkennen."
+   },
+   "b36e8487": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B folgt den Zielen direkt: Wunschliste, Einordnen ins gemeinsame Puzzle, Erklärung, Auswertung mit Besprechung. A bleibt in Partnerarbeit und verfehlt das gemeinsame Klassenprodukt."
+   },
+   "b9da9f98": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B stellt Test, Auswertung und Berufssteckbrief ins Zentrum und lässt Ergebnisse pitchen. A nutzt den Computerraum nicht und ersetzt den Test durch 50 Minuten Urteilsbildung."
+   },
+   "bd747ed1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B ordnet Information, Vortest, Einführung, Kursmodul und Abschluss schlüssig. A beginnt mit Wiederholung ohne Vorwissen und setzt die Selbsteinschätzung ans Ende statt an den Anfang."
+   },
+   "c3cd504d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 3.0,
+    "begruendung": "B passt mit Meinungsbarometer, Quizkarten und eigenem Fotografieren zu den drei Zielen, bleibt aber ohne Sicherung. A lässt das Fotografieren nicht erkennen."
+   },
+   "c9b70055": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B bleibt in 45 Minuten und stellt das Storyboard in Partnerarbeit ins Zentrum. A plant 180 Minuten, ohne Dialog oder Storyboard entstehen zu lassen."
+   },
+   "cf0a26f4": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B ist schlicht und treffend: Demonstration, Ausprobieren in Kleingruppen, Reflexion. A passt mit Experiment und Whiteboard nicht zum Werkzeug, K-W-L am Ende steht falsch."
+   },
+   "e7381048": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 2.0,
+    "begruendung": "B führt vom Videoimpuls über die Meme-Erstellung zur Präsentation mit Auswertung. A bleibt methodisch unspezifisch und zeigt die Ergebnisse nicht im Plenum."
+   },
+   "f82067d9": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.0,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B verbindet Input, freie Erkundung der Ausstellung, Recherche und Plenumsdiskussion, wirkt aber kleinteilig. A erkundet ebenfalls, sichert jedoch nur einzeln ohne gemeinsamen Abgleich."
+   },
+   "01c8cd60": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A bildet Vortest, Plattformeinführung und Kursmodul direkt ab; B übergeht Online-Kurs und Plattform, beginnt ohne Vorstunde mit Wiederholung und reiht Einzelphasen."
+   },
+   "06a3d231": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B erarbeitet Wissen passend und übt das Elterngespräch im Rollenspiel; A nutzt Unterweisungsmethoden für Wissensziele, punktet aber mit Simulation. Sicherung bei B schwach."
+   },
+   "0c7cbf43": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B ist für Klasse 1/2 schlicht und zielgenau: sammeln, im Tandem planen, mit Karten reflektieren. A überfordert mit Whiteboard-Tool und Bewertungsraster in Einzelarbeit."
+   },
+   "13a6187a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt von Problemfrage über Video-Erarbeitung zu Präsentation und Hefteintrag; B bleibt lehrergelenkt, nutzt das Video nicht und sichert nur schwach."
+   },
+   "2346a307": {
+    "sieger": "gleich",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 3,
+    "begruendung": "A ist didaktisch sauber gegliedert, lässt aber die Simulation aus; B trifft Simulation und Lernumgebung, hat jedoch weder Einstieg noch Sicherung."
+   },
+   "2a5cadb3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A folgt genau den Zielen: Vorwissen reflektieren, Aussagen im Tandem vergleichen, vorstellen. Bei B passt die induktive Beispielreihe kaum zum persönlichen Thema."
+   },
+   "30779989": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B verbindet Hypothesenbildung, Teamanalyse mit CATMA, Präsentation und Reflexion schlüssig. A beginnt mit fachfremdem Freihandexperiment und bindet Toolarbeit in unpassende Poster-Session."
+   },
+   "357fbafa": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B verteilt die vielen Assoziationsaspekte per Gruppenpuzzle, sichert gemeinsam und übt am Werkzeug. A startet fachfremd und endet in drei Einzelphasen ohne gemeinsame Sicherung."
+   },
+   "3e341f58": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A enthält das Planspiel mit Regelerklärung und Nachbesprechung. B lässt das Planspiel ganz weg; Verhandeln und Kompromisse sind so nicht erfahrbar."
+   },
+   "4327217d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B deckt Reflexion, Prüffragen an Tipp-Karten und Notfallplan ab und nutzt das Material. A besteht fast nur aus Einzelarbeit und verfehlt Prüffragen und Plan."
+   },
+   "4cc1f70a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt im Gespräch ein, lässt selbstständig am PC arbeiten und präsentieren. B ist brauchbar, doch verschachteltes Üben passt bei einer einzigen neuen Technik nicht."
+   },
+   "548b097a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B nutzt Video, Recherche und 360°-Lab und wechselt Erarbeitung mit Austausch. A lässt das Material ungenutzt, übt lange einzeln und endet ohne inhaltliche Sicherung."
+   },
+   "62d13200": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A ist klassisch geschichtsdidaktisch: Bildimpuls, Quellenarbeit, Vortrag, Tafelsicherung. B setzt auf Productive Failure und Feynman-Methode, die zu Quellenarbeit und Gegenwartsvergleich schlecht passen."
+   },
+   "6a80f9a0": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B bildet die drei Ziele direkt ab: sammeln, Fälle in Gruppen zuordnen, präsentieren. A ist tragfähig, zerfällt aber am Ende in drei kurze Einzelphasen."
+   },
+   "779d68db": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B lässt mit Smartphone-Kamera experimentieren und recherchieren, danach wird vorgestellt. A vermittelt per Vortrag und verschenkt Experiment und Video."
+   },
+   "8016350c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A nutzt Wortwolke, Film und Positionslinie für Erarbeitung und Stellungnahme. B verzichtet auf den Film und endet mit langem Diagnosebogen statt Positionierung."
+   },
+   "860ef5d7": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A entspricht den Zielen: Impuls, Webrecherche im Tandem, Präsentation. B ersetzt Recherche durch Simulation und lässt das Präsentieren und Zuhören ganz weg."
+   },
+   "977aff98": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A lässt Überwachung erleben, schreiben, inszenieren und reflektieren. B enthält weder Schreibauftrag noch Rauminszenierung und endet in esoterischer Einzelreflexion."
+   },
+   "9c9c45ad": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A ist workshopgerecht: ausprobieren, sortieren, recherchieren, Quiz. B ist mit Gruppenpuzzle solide, aber Peer-Tutoring über 30 Minuten passt nicht zum Reflexionsziel."
+   },
+   "a36b323f": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A geht vom Startseitenvergleich der Lernenden aus und sammelt Ergebnisse gemeinsam. B verlangt von Fünft- bis Achtklässlern ohne Vorwissen, einen KI-Agenten zu belehren."
+   },
+   "ad15438c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B gliedert die drei Themenblöcke mit Videoanalyse, Schema und Tafelsicherung. A beginnt mit einem zum Thema Krebs unmöglichen Freihandexperiment und sichert kaum."
+   },
+   "b4d43847": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B arbeitet grundschulgerecht im Sitzkreis, mit Videos und gemeinsamer Abstimmung. A besteht fast nur aus langer Einzelarbeit, ungeeignet für das emotionale Thema."
+   },
+   "ba87121a": {
+    "sieger": "gleich",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "Beide tragen: A mit entdeckender Partnerarbeit, Postern und Selbsteinschätzung, B mit Quiz, Clustern, Recherche und Präsentation. A sichert besser, B trifft Rechercheziel direkter."
+   },
+   "bf895ba8": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B baut mit Lerntheke und Verpackungen Wissen auf, dann Selbstkontrolle und Abstimmung. A lässt Fünftklässler 47 Minuten Dilemmata diskutieren, ohne Sachgrundlage."
+   },
+   "c4695ac1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B führt über Quiz und Anleitung zum eigenen Daumenkino mit Präsentation. A lässt in Gruppen gestalten und endet mit Paraphrasieren statt Vorführen der Produkte."
+   },
+   "ca47e579": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B lässt Kriterien am schlechten Beispiel entwickeln und arbeitsteilig am Rechner erproben. A plant fast nur Einzelarbeit, obwohl drei Lernende einen Computer teilen."
+   },
+   "d4d7a4a3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt Gattung und Tool ein, lässt am Rechner analysieren, präsentieren und deuten. B hat keine Tooleinführung und keine gemeinsame Auswertung der Netzwerke."
+   },
+   "e9143650": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B grenzt Brieftypen fallbezogen ab, lässt arbeitsteilig erstellen, vortragen und mit Musterlösung sichern. A setzt auf Vormachen-Nachmachen; das Erklären vor der Klasse fehlt."
+   },
+   "f8fb92e9": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A aktiviert mit Mindmap, Recherche und Gedankenexperiment und mündet in die geforderte Diskussion. B vermittelt per Vortrag; die Diskussion zur Systemrelevanz fehlt."
+   },
+   "036fb682": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B führt über Recherche, Abwägung und Diskussion direkt zum begründeten Urteil; A beginnt mit unpassendem Experiment und endet ohne Entscheidung oder Sicherung."
+   },
+   "07fff502": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B nutzt Online-Test und Austausch passend zur Berufsreflexion; A ist fast durchgehend Einzelarbeit, Feynman passt nicht zu persönlichen Erwartungen."
+   },
+   "0c9bb1d9": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B stellt Demonstrationsversuche und Simulation ins Zentrum, wie Thema und Ausstattung verlangen; A reduziert das Experiment auf fünf Minuten, Sicherung in B aber knapp."
+   },
+   "1aa5f9cb": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B gibt der Nutzwertanalyse 25 Minuten Gruppenarbeit nach Fallaufriss; A lässt kaum Zeit für die Durchführung. B fehlt jedoch Schlussreflexion zu Grenzen."
+   },
+   "234e1b41": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A deckt Textarbeit, gegenseitiges Erklären, Präsentation und Beurteilung ab; B bleibt lehrerzentriert, Erklären und Präsentieren kommen nicht vor."
+   },
+   "2c382e37": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B verbindet Recherche, Quellenarbeit, Rollenspiel zur Perspektivübernahme und Sicherung; A bindet 35 Minuten in Markierarbeit, Stellungnahme und Quellenperspektive fehlen."
+   },
+   "32313726": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt von Assoziationen über Video zu Essay und Diskussion, genau wie die Ziele; B überfrachtet einen Einstieg mit anspruchsvollen Kreativtechniken, Essay fehlt."
+   },
+   "3597a872": {
+    "sieger": "gleich",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 3,
+    "begruendung": "A passt fachlich zur Bildauswertung, bleibt aber reines Plenum; B aktiviert stärker mit entdeckender Partnerarbeit, problematisiert jedoch kaum und endet abruflastig."
+   },
+   "3ecdae08": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "Meinungsbarometer und Rollenspiel treffen Haltung zeigen und Interessen vertreten exakt; Osborn-Checkliste und Bodypercussion sind für Auszubildende und dieses Ziel abwegig."
+   },
+   "44821670": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 3,
+    "begruendung": "A baut von Impuls über Zuordnung zur arbeitsteiligen Recherche schlüssig auf, nur die Sicherung fehlt; B startet ohne Input und enthält ein unpassendes Versuchsprotokoll."
+   },
+   "4e461752": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "Partnerpuzzle zu zwei Biografien, Präsentation und Diskussion passen genau; B bietet nur eine Erarbeitungsphase, Urteilsbildung und Gegenwartsbezug bleiben offen."
+   },
+   "548f5450": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "Arbeitsteiliger Bau und abschließende Messung mit Fehlerbetrachtung entsprechen den Zielen; B macht aus dem gemeinsamen Bau einen Wettbewerb und ersetzt Messung durch Diagnosebogen."
+   },
+   "64f6d8e5": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B analysiert Karikatur, Statistiken und Film arbeitsteilig, passend zum Analyseziel; A endet doppelt im Abruf. Maßnahmen entwickeln kommt in beiden zu kurz."
+   },
+   "6b4c5707": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B arbeitet realistisch mit Video und vorgegebenen Messwerten samt Präsentationen; A verlangt eigene Messungen zum Betazerfall, die Schule und Ausstattung nicht hergeben."
+   },
+   "78bfe71b": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A nutzt Schlagzeilen und Lernspiel für Diagrammlesen und Entscheidung; B bleibt generisch, das Diagrammlesen hat keinen erkennbaren Ort. A ist gesprächslastig."
+   },
+   "81b4d3b3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A lässt Zeugnisse in Partnerarbeit untersuchen und präsentieren, Sicherung aber nur zwei Minuten; B ist vortragslastig und fast ohne Austausch, Daily Review ohne Vorwissen."
+   },
+   "8eed738c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B stellt Hören über Quiz und Videoanalyse ins Zentrum, was das Fach verlangt; A aktiviert besser, lässt aber offen, wo gehört wird. B fehlt Schlusssicherung."
+   },
+   "97973555": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B führt über Aktivierung, Wissensaufbau und Fallarbeit zur Diskussion der Forschungsfrage; A ist anregend, endet aber ohne Urteil und Sicherung."
+   },
+   "9cef8485": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A nutzt das Video zur Erarbeitung und schließt mit Präsentation und Diskussion, wie gefordert; B hat keine Präsentation und eine unklare Beobachtungsphase."
+   },
+   "a58afaf5": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "Erlebnis zeichnen und moderierter Stuhlkreis treffen Schildern, Zuhören und Einfühlen genau; B besteht fast nur aus Einzelarbeit mit Abruf, das Zuhören wird nicht geübt."
+   },
+   "ae044e43": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A ist ein durchgängiges, gestuftes Bewegungsspiel passend zu Zielen und Raum; B setzt Grundschulkinder 40 Minuten in Einzelarbeit, ohne Bewegung und Gruppenrolle."
+   },
+   "b5b63278": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "Quiz, Stuhlkreis für eigene Erfahrungen, Film und Abschlussgespräch passen zu Zielen und Alter; A verlangt 18 Minuten Fehleranalyse in Einzelarbeit, Erfahrungen bleiben außen vor."
+   },
+   "bbc63d34": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A nutzt Film, Lernumgebung mit Wahlaufgaben, Reflexion, Präsentation und handelndes Erproben; B bleibt gesprächsbasiert und lässt eigene Ideenentwicklung und Vorstellung kaum zu."
+   },
+   "bfbf42e2": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B gibt 40 Minuten Partnerarbeit am Tool und endet mit Schülervorträgen; A lässt kaum Anwendungszeit und füllt 56 Minuten mit einer unpassenden Dilemmadiskussion."
+   },
+   "c4b6a17d": {
+    "sieger": "gleich",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "Beide tragfähig: A mit klarer Erarbeitung, Poster und Abschluss, B lebensnäher mit Umfrage, Recherche und Clip, aber ohne klare Sicherung."
+   },
+   "cb1bc1af": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 3,
+    "begruendung": "A deckt alle vier Ziele ab, ist mit zehn Schritten für 90 Minuten aber überladen; B ist machbar, lässt Branche und kreativen Wunschautomaten jedoch aus."
+   },
+   "d99c590d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A folgt dem Forscherkreislauf von Impuls über Experiment und Ergebnistabelle zu Resümee und neuen Fragen; in B ist der Versuch nicht erkennbar verankert."
+   },
+   "e9f99489": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A knüpft an die alten Schülerarbeiten an und wertet Quellen mit Hörbeispielen aus; B ist generisch, Rückgriff und Hören fehlen."
+   },
+   "f9144f19": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt alltagsnah vom Tagesablauf über Quiz und Bingo zur Plakatgestaltung; B bleibt in Einzelarbeit und enthält kein eigenes Werbeprodukt."
+   },
+   "0389e442": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A lässt 9- bis 12-Jährige im Rollenspiel Chancen und Risiken erleben und sichert per Exit-Zettel; B ist gesprächs- und einzelarbeitslastig."
+   },
+   "088e907d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B nutzt das vorhandene Lernmodul mit Versuch und Plenumsabschluss; A ist schlüssig, ignoriert aber die Ausstattung und das Erkunden verschiedener Objekte."
+   },
+   "0e9a2d1f": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt von Erfahrungsreflexion über Textanalyse zur gesicherten Kant-Prüfung; B setzt auf 25 Minuten Einzelarbeit ohne Textarbeit und ohne gemeinsame Sicherung."
+   },
+   "1f5140a5": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A verbindet Film, Diskussion und Tafelbild zum Erörtern; in B bleibt die arbeitsteilige Gruppenarbeit ohne Präsentation und Zusammenführung."
+   },
+   "23d13a9d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B trifft mit Beratungssetting, Recherche und Leitfragen-Reflexion beide Ziele; A bleibt beim Austausch, Analyse und Ideenentwicklung kommen zu kurz."
+   },
+   "2d7e4389": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B enthält Gruppenprodukt, Präsentation und Reflexion wie gefordert, trotz langer Vorlesephasen; A verfehlt Produkt-, Präsentations- und Selbstorganisationsziel."
+   },
+   "32f56e3c": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B bildet den gestuften Weg über verwandte Spiele zum Zielspiel ab und endet mit Reflexion; A bleibt generisch, ohne Stufung."
+   },
+   "3aee1254": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A wechselt Handexperiment, Simulation, Darstellung und Teamaustausch passend zu den Zielen; B hat zwei überlange Blöcke und 30 Minuten Einzelarbeit."
+   },
+   "3f9e1f0f": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B ermöglicht Austausch und Vergleich in Gruppen, nötig für Werturteil und sensibles Thema; A ist Vortrag plus Einzelarbeit ohne Diskussion."
+   },
+   "46853420": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A arbeitet an der Statistik, lässt Gruppen präsentieren und sichert per Arbeitsblatt; B ersetzt Statistikanalyse durch Erzählung, Präsentationsziel fehlt."
+   },
+   "4f2e1649": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt vom Problemimpuls über Excel-Arbeit zur Besprechung und Rückübertragung; B ist reine Einzelarbeit ohne gemeinsame Interpretation, Fading passt aber gut."
+   },
+   "578184f1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B wechselt kindgerecht Film, Bildkarten, Bewegungsspiel und Quiz; A verlangt 45 Minuten Sketchnotes in Einzelarbeit, für Grundschule ungeeignet."
+   },
+   "6571cf08": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B führt über Briefing-Gruppen zur geforderten Präsentation, nur der Einstieg fehlt; A endet in Einzelarbeit ohne Präsentation."
+   },
+   "716325e7": {
+    "sieger": "app",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 3.5,
+    "begruendung": "A bietet Erarbeitung, Lehrerklärung und Sicherung, bei geringem Vorwissen wichtig; B hat den passenden Gedankenversuch, aber kaum Sicherung außer Hausaufgabe."
+   },
+   "7e7a7587": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B bindet Übungen in die Bewegungsgeschichte ein und reflektiert den Nutzen ausdrücklich; A übt solide, die Reflexion fehlt."
+   },
+   "8251492d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B gliedert in kürzere Recherche- und Präsentationsphasen mit Reflexion; A hat 51 Minuten Gruppenarbeit am Stück und keine Gruppenpräsentation."
+   },
+   "8f6f5579": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "B verbindet Hypothesen, Lernspiel, Ausstellung und reales Experiment; A enthält weder Lernspiel noch handelnden Umgang mit dem Stromkreis."
+   },
+   "997ebf34": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B arbeitet an den Quellen und führt zur Präsentation, die Abschlussrecherche ist ambitioniert; A hat weder Quellenarbeit noch mediale Präsentation."
+   },
+   "9dde48af": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A öffnet mit Impuls und Legematerial Raum für persönliche Gottes- und Himmelsbilder; B behandelt Glaubensvorstellungen wie fehleranalysierbaren Lernstoff."
+   },
+   "a7114935": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A enthält Fallbezug, Recherche und vermutlich Vortrag der Paare; B deckt Regelkreisdarstellung ab, aber weder Internetrecherche noch adressatengerechtes Vortragen."
+   },
+   "af12059d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B nutzt die fünf Stationen mit Fallbeispielen und sichert per Präsentation; A trainiert eher eigenes Verkaufen als das Analysieren von Fehlverhalten."
+   },
+   "b5f315d2": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B führt Drittklässler kleinschrittig durch das Programmieren und endet mit Reflexion; A verlangt 38 Minuten Sketchnotes und überfordert mit offener Erkundung."
+   },
+   "bc8b6f0e": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A deckt Abschätzung, Rechnung und gesellschaftliche Diskussion mit Rollenspiel ab; B hat keine Rechenphase, keine Kontroverse und endet ohne Sicherung."
+   },
+   "bfe34b49": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt über Text, Ranking und Vergleich zur Stellungnahme im Plenum; B fehlt die gemeinsame Beurteilung, zwölf Minuten Feedback sind zu viel."
+   },
+   "c79fe3b6": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B passt mit Recherche, Schreibgespräch und Talkrunde zum Urteilsziel und Zeitrahmen; A sprengt ihn, Productive Failure über 125 Minuten ist verfehlt."
+   },
+   "cc7bcc67": {
+    "sieger": "gleich",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 3,
+    "begruendung": "A passt mit Video und Recherche direkt zu den Zielen, sichert aber nichts; B sichert gut, die Recherche ist nur implizit."
+   },
+   "df210621": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A hat Vorwissensaktivierung, materialgestützte Erarbeitung, Tafelsicherung und Wald-Transfer in Gruppen; B fehlt eine echte Erarbeitungsphase am Material."
+   },
+   "ed4374f3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A folgt dem Flipped-Classroom-Ablauf mit Vergleich, Tandem und Lied; B stellt Think-Pair-Share vor die Heimarbeit, Hörverstehen fehlt."
+   },
+   "f9ecc702": {
+    "sieger": "gleich",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "Beide erarbeiten in Partnerarbeit; A sichert über Präsentation, B über Abruf und Transfer auf Formulierungen. Unterschiedliche, gleichwertige Stärken."
+   },
+   "048bfa61": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B bildet Erkundung der Ausstellung und Bildquellenanalyse mit Besprechung ab; A bleibt generisch, langes Skript und Üben verfehlen Quellenarbeit, Sicherung schwach."
+   },
+   "08c362d1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B führt vom Video über Beispiele zum gemeinsamen Legen des Kreislaufmodells; A enthält keine Modellkonstruktion, KI-Textfeedback passt weder zu Ziel noch Ausstattung."
+   },
+   "0f46c2d5": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A deckt Vortest, Plattformeinführung und Kursmodul passgenau ab; B setzt 45 Minuten Skriptarbeit an, Diagnose erst am Ende, Plattformarbeit fehlt."
+   },
+   "1fea1854": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B nutzt Karte, Gegenstände und Film entsprechend den Zielen und bereitet die Rallye an; A bietet weder Karten- noch Filmarbeit, Fehleranalyse ohne Anlass."
+   },
+   "2408eb00": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A verbindet Lektüre, Austausch und Klassengespräch, nötig für Reflexion eigener Denkmuster; B besteht nur aus Einzelarbeit, Daily Review ohne Vorwissen."
+   },
+   "2de4acda": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B lässt selbst experimentieren und endet mit dem geforderten Fachtext; A zeigt nur ein Demonstrationsexperiment und sichert per Blitzlicht statt Text."
+   },
+   "3369d623": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B bietet Input, Werkzeugeinführung, Experimentieren, Präsentation und Nachhaltigkeitsdiskussion, wenn auch dicht; A fehlt Werkzeugeinführung und Reflexion, Diagnosebogen unpassend für Fortbildung."
+   },
+   "3d4daf68": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt direkt zum Instagram-Post mit Gallery Walk und Porträtreflexion; B ersetzt den Post durch Lernplakat, Porträts fehlen, Whiteboard nicht in Ausstattung."
+   },
+   "4066b028": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A motiviert am fehlerhaften Brief, lässt erproben und endet mit Präsentation und Bewertung; B demonstriert und übt, aber ohne Vergleich, Kritik und Sicherung."
+   },
+   "47dd41ca": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A verbindet Filmimpuls, Schülerexperiment und sichernde Begriffseinführung; B experimentiert überwiegend im Plenum, Begriffsklärung und gemeinsame Sicherung fehlen."
+   },
+   "4ff6682d": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B rahmt ausgiebige Rhythmus- und Ensemblepraxis mit Inputs zum Kontext; A endet mit 45 Minuten sokratischem Gespräch, für Sek I deutlich zu lang."
+   },
+   "5bc6a55f": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt über Redemittel zu Gruppenarbeit, Expertengruppen und Diskussion gemäß Zielen; B übt mündlich aktiv, aber ohne Präsentation in neuen Gruppen und Folgendiskussion."
+   },
+   "65f68fe2": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A erklärt Grundlagen, lässt vergleichen, präsentieren und diskutieren; B aktiviert stärker, aber GAN-Erklärung bleibt dem Entdecken überlassen, Abschlussdiskussion fehlt."
+   },
+   "720b98b3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A verbindet Quellenarbeit, Tribunal-Rollenspiel und Gegenwartstransfer ideal für Urteilsbildung und Perspektivwechsel; B bietet keine Quellenarbeit und keine inhaltliche Sicherung."
+   },
+   "7f194616": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B problematisiert über Schlagzeile, lässt Animation kommentieren, präsentieren und Modell kritisieren, trifft auch Medienkritik; A bleibt vortragszentriert ohne inhaltliche Sicherung."
+   },
+   "8253a6f1": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B arbeitet am Gegenstand, entwickelt die Definition gemeinsam an der Tafel und sammelt Ideen; A überfordert Klasse 5 mit Skriptarbeit, gemeinsame Definition fehlt."
+   },
+   "8ff6e3b2": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B entwickelt Definition gemeinsam und sichert sie nach Bildarbeit im Heft; A aktiviert kooperativer, hat aber keine inhaltliche Sicherung und zu langes Feedback."
+   },
+   "9a242208": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B enthält Gestaltungsaufgabe und Museumsrundgang passend zum Entwurfsziel; A besteht fast nur aus Einzelarbeit, 16 Minuten Diagnosebogen sind für Neun- bis Zwölfjährige verfehlt."
+   },
+   "a1f2eee0": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "A führt anschaulich über Gegenstand, virtuellen Rundgang und Demonstration zu den Wissenszielen, allerdings lehrerzentriert; B aktiviert mehr, bleibt aber themenfern und für Klasse 3 abstrakt."
+   },
+   "a767604f": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 1.5,
+    "begruendung": "A verbindet Lied, Unterrichtsgang mit Hausmeister und handelndes Sortieren kindgerecht; B fehlt der Unterrichtsgang zum Entsorgungssystem, Freihandexperiment passt nicht."
+   },
+   "b2193429": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B führt vom Steckbrief über Stationenarbeit zur Präsentation und deckt Planen, Gestalten, Präsentieren ab; A fehlt Buchgestaltung und Präsentation, Raster überfordert Grundschüler."
+   },
+   "b690d5d9": {
+    "sieger": "app",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 3.5,
+    "begruendung": "A strukturiert Entdecken, Abruf und Transfer mit Sicherung; B trifft das Rechercheziel besser, endet aber nach 35 Minuten Recherche ohne jede Sicherung."
+   },
+   "bd486c55": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B startet mit Modellierungsaufgabe, wechselt Erarbeitung und Gespräch, enthält Selbstkontrolle und Verbalisierung; A solide, aber gesprächsgeführt statt problemorientiert für potenzialstarke Lernende."
+   },
+   "c1fbeaa3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A bereitet Technik und Orientierung vor der Exkursion vor und sichert durch Präsentation und Diskussion; B geht unvorbereitet hinaus und endet ohne Sicherung."
+   },
+   "c9149129": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3.5,
+    "lehrkraft_gesamt": 2.5,
+    "begruendung": "B führt über Impuls und Erarbeitung zur Diskussion, in der Meinungen belegt vertreten werden; A fehlt jede Argumentations- oder Diskussionsphase."
+   },
+   "cd691ed3": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "B nutzt die App, reflektiert, diskutiert, recherchiert und präsentiert zielgenau, wenn auch kleinschrittig; A lässt Spielphase offen, K-W-L am Ende ist fehlplatziert."
+   },
+   "e06fa8af": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 4,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A stellt das Simulationsspiel ins Zentrum und wertet es aus; B enthält kein Spiel, Daily Review ohne Vorwissen, Bingo sichert das Verständnisziel nicht."
+   },
+   "efcc4591": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 2.5,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "Beide tragfähig; A aktiviert Vorwissen spielerisch per Tabu und sichert zweifach, B erarbeitet Megatrends 20 Minuten lehrergelenkt, dafür mit Exit-Ticket."
+   },
+   "fc86b36a": {
+    "sieger": "lehrkraft",
+    "app_gesamt": 3,
+    "lehrkraft_gesamt": 2,
+    "begruendung": "A führt vom Einschätzen über Ranking zur Checklistenprüfung und Abschlussrunde; B bildet Urteilsbildung gut ab, die Checklistenprüfung von Internetquellen bleibt jedoch unklar."
+   }
+  }
+ }
+}

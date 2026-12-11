@@ -1,0 +1,40 @@
+{
+  "wlo_id": "5bc6a55f-6445-4f27-93c6-37d5b1119557",
+  "titel": "Talking about statistics and climate change",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/fremdsprachen/englisch/unterrichtseinheit/ue/talking-about-statistics-and-climate-change/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Englisch",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Redemittel zur Beschreibung von Statistiken am Beispiel von Klimadaten",
+    "ziele": [
+      "Redemittel zur Besprechung von Statistiken lernen",
+      "Klimaveränderungen in Deutschland anhand von Graphen und Karten beschreiben",
+      "Mögliche Folgen des Klimawandels diskutieren",
+      "Ergebnisse in neuen Gruppen präsentieren"
+    ],
+    "vorwissen": "Arbeit mit Klimamodellen aus dem Geographieunterricht",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter AB01-AB05 mit Graphen/Karten", "ggf. Internet für Redemittel-Übersicht"],
+    "besonderheiten": "Material eines Klimafolgen-Portals; Arbeitsblätter alternativ oder differenzierend einsetzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung/Motivierung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch mit Leitfragen", "lernhandlung": "Über Nutzen von Statistiken sprechen", "material": null},
+      {"name": "Vokabel- und Redemitteleinführung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch", "lernhandlung": "Neue Fachwörter und Redemittel kennenlernen", "material": "Redemittel-Übersicht"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Gruppenarbeit", "lernhandlung": "Karten und Graphen mit Redemitteln besprechen, Notizen machen", "material": "Arbeitsblätter AB01-AB05"},
+      {"name": "Expertenrunde", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Expertengruppen", "lernhandlung": "Ergebnisse in neuen Gruppen vorstellen", "material": "Notizen"},
+      {"name": "Abschlussdiskussion", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Plenumsdiskussion", "lernhandlung": "Über den Klimawandel diskutieren", "material": "Karten und Graphen"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Unterschiedliche Arbeitsblätter mit verschiedenen Zugängen", "pruefung_leistung": false},
+  "unsicher": ["Umfang 1 bis 2 Unterrichtsstunden, keine Minuten", "Digitale Nutzung nur optional (Redemittel-Website)"]
+}

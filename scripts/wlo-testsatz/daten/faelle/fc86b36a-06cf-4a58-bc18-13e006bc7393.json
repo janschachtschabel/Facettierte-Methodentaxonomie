@@ -1,0 +1,43 @@
+{
+  "wlo_id": "fc86b36a-06cf-4a58-bc18-13e006bc7393",
+  "titel": "Critical Literacy am Beispiel von Nachrichten zum Klimawandel | education 21",
+  "anbieter": "Education21 UG",
+  "lizenz": "CC_BY_SA",
+  "url": "https://catalogue.education21.ch/de/critical-literacy-am-beispiel-von-nachrichten-zum-klimawandel",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Modul 2, Übung Glaubwürdigkeit und Plausibilität (aus eintägigem Workshop)",
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "sek2",
+    "klasse": "ab 10",
+    "dauer_min": 80,
+    "thema": "Glaubwürdigkeit von Quellen zum Klimawandel beurteilen",
+    "ziele": [
+      "Aussagen und Quellen zum Klimawandel nach Glaubwürdigkeit und Plausibilität einschätzen",
+      "Internetquellen mit einer Checkliste prüfen",
+      "Kernaussagen von Texten auf die These eines menschengemachten Klimawandels beziehen"
+    ],
+    "vorwissen": "Unterscheidung von Meinung und Fakt aus vorangehender Übung",
+    "lerngruppe": null,
+    "ausstattung": ["Computer/Tablets/Smartphones mit Internet", "Beamer/Smartboard", "Tafel mit Magneten"],
+    "besonderheiten": "Teil eines Workshoptags; Pause zwischen den beiden Teilen möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Aussagen und Quellen bearbeiten", "minuten": 25, "sozialform": "Partnerarbeit", "methode": null, "lernhandlung": "Aussagen lesen und Glaubwürdigkeit der Quellen im Team diskutieren", "material": "Ausgeschnittene Aussagen und Quellen"},
+      {"name": "Ranking und Auswertung", "minuten": 15, "sozialform": "Plenum", "methode": "Ranking an der Tafel", "lernhandlung": "Glaubwürdigkeitsrangfolge gemeinsam diskutieren", "material": "Präsentation, Namensbögen, Magnete"},
+      {"name": "Quellenprüfung mit Checkliste", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Checkliste", "lernhandlung": "Einen verlinkten Text inhaltlich und formal prüfen", "material": "Checkliste, internetfähige Geräte"},
+      {"name": "Reflexion in der Gruppe", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": null, "lernhandlung": "Leitfragen zum Text und zur Checkliste diskutieren", "material": null},
+      {"name": "Auswertung", "minuten": 10, "sozialform": "Plenum", "methode": "Abschlussrunde", "lernhandlung": "Erkenntnisse festhalten und auf die Klimawandelthese beziehen", "material": null}
+    ],
+    "summe_min": 80,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Material ist ein Workshoptag mit Zeitplan; als erste abgrenzbare Einheit mit gegliedertem Ablauf die 80-Minuten-Übung gewählt (Übung 1 hat nur 20 Minuten ohne Phasen)",
+    "Fach: mehrere genannt (Deutsch, Geografie, Politik)",
+    "Phasennamen aus Ablauf abgeleitet"
+  ]
+}

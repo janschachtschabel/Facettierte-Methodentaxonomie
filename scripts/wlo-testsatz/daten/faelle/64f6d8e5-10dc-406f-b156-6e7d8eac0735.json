@@ -1,0 +1,39 @@
+{
+  "wlo_id": "64f6d8e5-10dc-406f-b156-6e7d8eac0735",
+  "titel": "Wozu brauchen wir den Gendershift?",
+  "anbieter": "Joachim Herz Stiftung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/gendershift/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Gendershift in Arbeitswelt und Berufsorientierung",
+    "ziele": [
+      "Lage der ökonomischen Geschlechtergerechtigkeit an Beispielen analysieren",
+      "Bedeutung des Gendershift für die Berufswelt erläutern",
+      "Maßnahmen zur Förderung des Gendershift in der Berufsorientierung entwickeln"
+    ],
+    "vorwissen": "Chancengleichheit, Gender Pay Gap",
+    "lerngruppe": null,
+    "ausstattung": ["Karikatur", "Statistiken", "Film", "Arbeitsblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg I", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Karikaturanalyse", "lernhandlung": "Geschlechterstereotype an einer Karikatur hinterfragen", "material": "Karikatur M1"},
+      {"name": "Erarbeitung I", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Arbeitsteilige Statistikanalyse", "lernhandlung": "Statistiken zur Geschlechtergerechtigkeit ökonomisch auswerten", "material": "Statistiken M2"},
+      {"name": "Sicherung I", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Plenumsdiskussion", "lernhandlung": "Gruppenergebnisse sammeln, Überleitung zum Gendershift", "material": "M2"},
+      {"name": "Erarbeitung II", "minuten": 15, "sozialform": "Partnerarbeit", "methode": "Filmanalyse", "lernhandlung": "Grundwissen zum Gendershift aus einem Film erarbeiten", "material": "Film, Arbeitsblatt"},
+      {"name": "Sicherung II", "minuten": 5, "sozialform": null, "methode": null, "lernhandlung": "Fördermaßnahmen entwickeln und Rolle des Staates diskutieren", "material": "Arbeitsblatt"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Statistiken unterschiedlicher Komplexität", "pruefung_leistung": false},
+  "unsicher": ["Sozialformen aus verschobener Hinweisspalte zugeordnet", "Fach (Wirtschaft/Berufsorientierung) aus Themenbereich", "Metadaten nennen auch Klassen 9-10"]
+}

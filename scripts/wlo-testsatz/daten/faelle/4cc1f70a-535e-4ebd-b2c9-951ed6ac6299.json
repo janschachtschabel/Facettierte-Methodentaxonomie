@@ -1,0 +1,39 @@
+{
+  "wlo_id": "4cc1f70a-535e-4ebd-b2c9-951ed6ac6299",
+  "titel": "Erstellen von Imagemaps",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/technik/informationstechnik/unterrichtseinheit/ue/erstellen-von-imagemaps/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Wirtschaftsinformatik",
+    "stufe": "berufsbildung",
+    "klasse": "Zweijährige Berufsfachschule",
+    "dauer_min": null,
+    "thema": "Imagemaps mit rechteckigen Hot-Spots für die Webseite eines Modellunternehmens erstellen",
+    "ziele": [
+      "Imagemaps als Navigationsmöglichkeit in HTML-Dokumenten erkennen",
+      "Koordinaten von Hot-Spots mit einem Grafikprogramm bestimmen",
+      "Hot-Spots definieren, verlinken und die Imagemap ins HTML-Dokument einbinden",
+      "Selbstständig mit Editor, Browser und Grafikprogramm am PC arbeiten"
+    ],
+    "vorwissen": "HTML-Grundlagen; Webauftritt des Modellunternehmens Rand OHG",
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Internetzugang", "Editor", "Bildbearbeitungsprogramm", "Lehrer-PC"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch", "lernhandlung": "Möglichkeiten zur Einbindung der Abteilungsseiten besprechen", "material": null},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Unterrichtsgespräch", "lernhandlung": "Grundsätzliches Vorgehen beim Erstellen einer Imagemap klären", "material": null},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Einzelarbeit am PC mit Peer-Unterstützung", "lernhandlung": "Imagemap aus dem Organigramm erstellen und Abteilungsseiten verlinken", "material": "Arbeitsblatt, fragmentarische Dateien"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": "Schülerpräsentation", "lernhandlung": "Lösung am Lehrer-PC vorführen, Quelltext besprechen", "material": "Quelltext, Lehrer-PC"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Schnellere unterstützen langsamere Lernende", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nicht ausdrücklich genannt, aus Reihenfolge abgeleitet", "Dauer nur als '1 Unterrichtsstunde' angegeben, keine Minuten", "Fach laut Text Wirtschaftsinformatik/Organisationslehre"]
+}

@@ -1,0 +1,49 @@
+{
+  "wlo_id": "9cef8485-2214-4f0f-bdb0-d188b6126ef8",
+  "titel": "Die Lichtreaktion der Fotosynthese",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/die-lichtreaktion-der-fotosynthese/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Grundlagen der Fotosynthese: Gleichung, Ort und künstliche Fotosynthese",
+    "ziele": [
+      "Fotosynthesegleichung als Wort- und Symbolgleichung erarbeiten",
+      "Ort der Fotosynthese und grüne Blattfarbe erklären",
+      "Chancen und Probleme künstlicher Fotosynthese darstellen",
+      "Ergebnisse mit Fachsprache präsentieren"
+    ],
+    "vorwissen": "Chemische Symbole und Aufbau der Zelle",
+    "lerngruppe": null,
+    "ausstattung": ["Beamer oder interaktives Whiteboard", "Erklärvideo", "Arbeitsblätter"],
+    "besonderheiten": "In Sek I als erste Behandlung, in Sek II als Wiederholung gedacht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Think-Pair-Share", "lernhandlung": "Zu einer provokanten Aussage nachdenken und diskutieren",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung", "minuten": 45, "sozialform": "gemischt",
+       "methode": "Videogestützte Erarbeitung", "lernhandlung": "Video ansehen, Gleichung und Ort der Fotosynthese erarbeiten, künstliche Fotosynthese erläutern",
+       "material": "Erklärvideo, Arbeitsblatt 2"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Ergebnispräsentation und Diskussion", "lernhandlung": "Ergebnisse vorstellen, festhalten und diskutieren",
+       "material": null}
+    ],
+    "summe_min": 55,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Vertiefungsaufgaben (Arbeitsblatt 3) zur Binnendifferenzierung", "pruefung_leistung": false},
+  "unsicher": [
+    "Sicherung mit 15 bis 30 Minuten als Spanne angegeben, daher null",
+    "Gesamtdauer nicht eindeutig (2 bis 4 Stunden für die Einheit)",
+    "Vertiefung in Folgestunde nicht als Phase aufgenommen",
+    "Stufe: Seite nennt Sek I und II, Metadaten Sek II"
+  ]
+}

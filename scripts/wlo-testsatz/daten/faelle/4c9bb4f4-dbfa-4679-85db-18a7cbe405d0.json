@@ -1,0 +1,43 @@
+{
+  "wlo_id": "4c9bb4f4-dbfa-4679-85db-18a7cbe405d0",
+  "titel": "Ernährung und Gesundheit: Verbot von Softdrinks?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/ernaehrung-und-gesundheit-verbot-von-softdrinks/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Zuckerkonsum, Übergewicht und die Frage eines Softdrink-Verkaufsverbots für Minderjährige",
+    "ziele": [
+      "Belege zum Zusammenhang von Zucker, Übergewicht und Krankheit auf ihre Stichhaltigkeit prüfen",
+      "Unterschied zwischen Korrelation und Ursache-Wirkung erkennen",
+      "Für und Wider eines Verkaufsverbots auch mit nichtwissenschaftlichen Gründen abwägen"
+    ],
+    "vorwissen": "Kenntnisse über Ernährung und Gesundheit",
+    "lerngruppe": null,
+    "ausstattung": ["Präsentation", "Beweis- und Diskussionskarten", "Schüler-Informationsblätter"],
+    "besonderheiten": "auf 1 bis 2 Unterrichtsstunden angelegt; Material aus EU-Projekt ENGAGE"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung der Leitfrage", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag", "lernhandlung": "an die Frage eines Verkaufsverbots herangeführt werden", "material": "Präsentation"},
+      {"name": "Beweise sortieren", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Kartensortierung", "lernhandlung": "Beweiskarten nach Stichhaltigkeit ordnen und Ursachenfrage beurteilen", "material": "Beweiskarten"},
+      {"name": "Wissenschaftliche Einordnung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Lehrervortrag mit Diskussion", "lernhandlung": "Unsicherheit von Schlussfolgerungen und Rolle von Ursache-Wirkung klären", "material": "Präsentation"},
+      {"name": "Entscheidung zum Verbot", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Diskussionskarten sortieren", "lernhandlung": "Argumente ordnen, Entscheidung treffen und vor der Klasse begründen", "material": "Schüler-Informationsblatt SI2"},
+      {"name": "Abschlussdiskussion", "minuten": null, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "erkennen, dass auch moralische und andere Gründe in die Entscheidung einfließen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Ablauf für 1 bis 2 Stunden, Stundengrenze nicht erkennbar",
+    "Phasennamen erschlossen",
+    "Klasse nicht genannt"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "wlo_id": "548f5450-dc2a-4633-a47c-822deae07567",
+  "titel": "CO₂-Sensor für das Klassenzimmer",
+  "anbieter": "SENSOR",
+  "lizenz": "CC_BY_SA",
+  "url": "https://sensor.geo.tu-dresden.de/index.php/bildungsbausteine?view=article&id=10:co2-ampel&catid=14:bausteine",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": "ab 9, jahrgangsübergreifend",
+    "dauer_min": 90,
+    "thema": "Bau eines Arduino-CO2-Sensors mit Ampelanzeige für das Klassenzimmer",
+    "ziele": [
+      "Funktionsweise eines CO2-Sensors kennen",
+      "Gemeinsam einen Sensor mit Arduino bauen und programmieren",
+      "Aussagekraft der Messwerte per Fehlerbetrachtung reflektieren",
+      "Bedeutung guter Raumluft erkennen und Lüftungsregeln ableiten"
+    ],
+    "vorwissen": "Eigenschaften von Treibhausgasen, handwerkliche Fähigkeiten, ggf. Programmiergrundlagen",
+    "lerngruppe": "5-10 Schülerinnen und Schüler",
+    "ausstattung": ["Arduino-Bauteile und CO2-Sensor", "Bilderrahmen/Gehäuse", "Computer mit Arduino-IDE", "Arbeitsblätter"],
+    "besonderheiten": "Schwierigkeit variabel; Programmierung kann von der Lehrkraft übernommen werden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum", "methode": null, "lernhandlung": "Überblick über die Einzelteile des Sensors gewinnen", "material": "Bauteile, Schülermaterial"},
+      {"name": "Erarbeitung", "minuten": 55, "sozialform": "Gruppenarbeit", "methode": "Arbeitsteilige Gruppenarbeit (Hardware, Software, Gehäuse)", "lernhandlung": "Material prüfen und Sensor nach Anleitung in drei Gruppen bauen", "material": "Arbeitsblatt, Bauteile"},
+      {"name": "Sicherung", "minuten": 20, "sozialform": "Plenum", "methode": "Messung mit Fehlerbetrachtung", "lernhandlung": "Sensor aufstellen, messen, Werte deuten und Fehler betrachten", "material": "Arbeitsblatt, Sensor"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Schwierigkeitsgrad variabel (Programmierung ggf. durch Lehrkraft)", "pruefung_leistung": false},
+  "unsicher": ["Erarbeitung mit ca. 55 Min angegeben", "Sozialform Erarbeitung GA/Plenum", "Fach laut Metadaten Biologie, Inhalt auch Informatik/Physik"]
+}

@@ -1,0 +1,43 @@
+{
+  "wlo_id": "860ef5d7-dc1e-4106-8bb0-657703924227",
+  "titel": "Klimazonen Materialpaket",
+  "anbieter": "Berliner Wasserbetriebe",
+  "lizenz": "CC_BY_NC_SA",
+  "url": "https://schule.klassewasser.de/581.php",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2-3",
+  "eingabe": {
+    "fach": "Geografie",
+    "stufe": "sek1",
+    "klasse": "7-10",
+    "dauer_min": null,
+    "thema": "Was Klimazonen sind und wie die Erde in Klimazonen gegliedert ist",
+    "ziele": [
+      "Lage und typische Merkmale der Klimazonen kennen",
+      "Selbstständig online zu den Klimazonen recherchieren",
+      "Eigene Ergebnisse präsentieren und anderen zuhören"
+    ],
+    "vorwissen": "Umgang mit Karten und Informationsverarbeitung aus dem Sachunterricht",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "PC oder Laptop mit Internet"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "stummer Impuls mit Impulsfragen", "lernhandlung": "Assoziationen und Vorwissen zu Klimazonen äußern",
+       "material": "Tafel"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Webrecherche", "lernhandlung": "Klimazonen auf einer Website erarbeiten und kurzen Lexikoneintrag schreiben",
+       "material": "Website zu Klimazonen"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation und Diskussion", "lernhandlung": "Lexikoneinträge vorstellen, vergleichen und gelungenen Eintrag übernehmen",
+       "material": "Heft"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze nur durch Markierung 2. Stunde erschlossen", "Fach laut Text Geografie, Metadaten Biologie"]
+}

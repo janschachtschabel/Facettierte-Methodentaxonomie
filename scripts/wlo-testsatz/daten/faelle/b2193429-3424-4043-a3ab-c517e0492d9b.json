@@ -1,0 +1,38 @@
+{
+  "wlo_id": "b2193429-3424-4043-a3ab-c517e0492d9b",
+  "titel": "Erstellen eines digitalen Buches in der Grundschule",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/faecheruebergreifend/unterrichtseinheit/ue/erstellen-eines-digitalen-buches-in-der-grundschule/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Fächerübergreifend",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Gemeinsames digitales Klassenbuch über Herkunft, Feste, Familie und Freunde gestalten",
+    "ziele": [
+      "Medienkompetenz durch aktives Gestalten mit einer Buch-App fördern",
+      "Arbeit planen, umsetzen und bewerten",
+      "Ergebnisse zielgruppengerecht präsentieren",
+      "Sprachkompetenz trainieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Tablets mit App Book Creator", "Arbeitsblätter", "mitgebrachte Fotos"],
+    "besonderheiten": "Steckbrief ggf. als Hausaufgabe; auch im herkunftssprachlichen Unterricht oder Ganztag möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorbereitung", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Steckbrief", "lernhandlung": "Bilder mitbringen und eigenen Steckbrief ausfüllen", "material": "Arbeitsblatt 1, Fotos"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Stationen", "methode": "Stationenarbeit in Kleingruppen", "lernhandlung": "Buchseiten zu Steckbrief, Festen und anderen Ländern digital gestalten", "material": "Arbeitsblätter 1-3, Tablets mit Book Creator"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Digitale Bücher oder Lernplakate einander vorstellen", "material": "digitales Buch oder Lernplakat"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Alternative Lernplakate statt digitalem Buch", "pruefung_leistung": false},
+  "unsicher": ["Ablauf beschreibt das ganze Projekt, keine einzelne Stunde; Dauer variabel", "Fach fächerübergreifend"]
+}

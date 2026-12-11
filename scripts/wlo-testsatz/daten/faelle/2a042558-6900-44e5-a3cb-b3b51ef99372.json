@@ -1,0 +1,40 @@
+{
+  "wlo_id": "2a042558-6900-44e5-a3cb-b3b51ef99372",
+  "titel": "Einstiegsmodul „Was ist Energie“",
+  "anbieter": "",
+  "lizenz": "CC_BY_SA",
+  "url": "https://sensor.geo.tu-dresden.de/index.php/bildungsbausteine?view=article&id=21:energie&catid=14:bausteine",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": "5-8",
+    "dauer_min": 45,
+    "thema": "Energieformen und Energieträger im Alltag",
+    "ziele": [
+      "Sich zum eigenen Energieverbrauch positionieren",
+      "Verschiedene Energieformen kennen und erkennen, dass Energie mehr als Strom ist",
+      "Energieformen in einer Strukturskizze ordnen"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": "20-30 Schülerinnen und Schüler, jahrgangsübergreifend",
+    "ausstattung": ["Tafel", "Abbildungen/Fotos zu Energie", "Magnete"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum", "methode": "4-Ecken-Methode", "lernhandlung": "Zu vorgelesenen Impulsfragen in einer Raumecke Position beziehen", "material": "Impulsfragen"},
+      {"name": "Erarbeitung", "minuten": 15, "sozialform": "Plenum", "methode": "Partnersuche mit Bildkarten", "lernhandlung": "Bild wählen, passende Partnerbilder suchen und Zusammenhang begründen", "material": "Abbildungen zu Energie, Tafel"},
+      {"name": "Sicherung", "minuten": 15, "sozialform": "Plenum", "methode": "Diskussion mit Strukturskizze an der Tafel", "lernhandlung": "Gefundene Paare besprechen und Bilder den Energieformen zuordnen", "material": "Tafel, Abbildungen"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Zuordnung der Tätigkeiten zu Erarbeitung und Sicherung in der Tabelle nicht ganz eindeutig",
+    "Fach aus Metadaten (Projekt aus Geographiedidaktik)"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "wlo_id": "0c9bb1d9-b384-4e69-aa92-a7b19c0beb72",
+  "titel": "Wellen am Doppelspalt",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/wellen-am-doppelspalt/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Welle-Teilchen-Dualismus am Doppelspaltversuch",
+    "ziele": [
+      "Bedeutung des Welle-Teilchen-Dualismus für die Quantenphysik kennen",
+      "Verhalten von Quantenobjekten als Grundprinzip der Natur erkennen",
+      "Dualismus anhand einfacher Versuche beschreiben und deuten"
+    ],
+    "vorwissen": "Interferenz durch Überlagerung von Wellen; Fotoeffekt",
+    "lerngruppe": null,
+    "ausstattung": ["Laser", "Doppelspalt", "Elektronenstrahl-Versuch", "Arbeitsblätter"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg und Übung", "minuten": 15, "sozialform": "gemischt", "methode": "Demonstrationsversuch und Rechenaufgabe", "lernhandlung": "Interferenzmuster mit Laser deuten; berechnen, dass Wellentheorie den Fotoeffekt nicht erklärt", "material": "Laser, Doppelspalt, Arbeitsblatt 1"},
+      {"name": "Erarbeitung", "minuten": 25, "sozialform": "Plenum", "methode": "Demonstrationsversuch und Simulation", "lernhandlung": "Doppelspalt mit Elektronen beobachten, Entstehung des Musters nachvollziehen, erwartete und tatsächliche Verteilung vergleichen", "material": "Elektronenstrahl, Abbildungen auf Arbeitsblatt"},
+      {"name": "Hausaufgabe", "minuten": 5, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Hausaufgabe zu weiteren Teilaufgaben erhalten", "material": "Arbeitsblatt 1 und 2"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundengrenze aus Minutensumme erschlossen (45 + 45 Minuten)",
+    "Titel nennt Wellen am Doppelspalt, Text behandelt Welle-Teilchen-Dualismus",
+    "Phasennamen selbst benannt"
+  ]
+}

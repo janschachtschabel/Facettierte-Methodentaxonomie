@@ -1,0 +1,54 @@
+{
+  "wlo_id": "97973555-c191-41b9-aa82-c38af6cbfc86",
+  "titel": "Unterrichtsmaterial für das Whiteboard: Die Stasi",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/geschichte/unterrichtseinheit/ue/unterrichtsmaterial-fuer-das-whiteboard-die-stasi/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Die Stasi im Vergleich zu heutigen deutschen Geheimdiensten",
+    "ziele": [
+      "Aufgaben, Strukturen und Kontrollmechanismen des MfS kennen",
+      "MfS und heutige deutsche Geheimdienste voneinander unterscheiden",
+      "Eigene Antwort auf die Forschungsfrage entwickeln und begründen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Interaktives Whiteboard", "Audio-/Videobeiträge"],
+    "besonderheiten": "Modular aufgebaut; Module auch einzeln einsetzbar; Dauer 90 bis 120 Minuten"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg (Modul 1)", "minuten": null, "sozialform": "Plenum",
+       "methode": "Ratespiel \"Aufgedeckt\" mit schrittweise aufgedecktem Foto", "lernhandlung": "Begriff anhand von Hinweisen erraten, erste Fragen zur Forschungsfrage sammeln",
+       "material": "Whiteboard-Datei mit Hinweisen und Foto"},
+      {"name": "Vorwissen aktivieren (Modul 2)", "minuten": null, "sozialform": "Plenum",
+       "methode": "Assoziationssammlung und Zuordnungsübung am Whiteboard", "lernhandlung": "Stichworte zu Geheimdienst und Stasi sammeln und Informationen zuordnen",
+       "material": "Interaktives Whiteboard"},
+      {"name": "Erarbeitung (Modul 3)", "minuten": null, "sozialform": "Plenum",
+       "methode": "Quiz mit Antwort- und Vergleichsfolien", "lernhandlung": "Fragen zu Macht, Mitarbeitern und Kontrolle beantworten, MfS mit heutigen Diensten vergleichen",
+       "material": "Frage-, Antwort- und Vergleichsfolien"},
+      {"name": "Vertiefung (Modul 4)", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Fallbeispiel mit Audio-/Videobeitrag, Gruppenarbeit und Präsentation", "lernhandlung": "Schicksal eines Stasi-Opfers erschließen, Vermutungen bilden, präsentieren und am zweiten Beitragsteil prüfen",
+       "material": "Audio- bzw. Videobeitrag, Aufgabenfolien"},
+      {"name": "Schlussbetrachtung (Modul 5)", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Diskussion", "lernhandlung": "Forschungsfrage erneut aufgreifen und kontroverse Positionen diskutieren",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl zwischen zwei Fallbeispielen (Audio oder Video)", "pruefung_leistung": false},
+  "unsicher": [
+    "Ablauf als Module einer Einheit (90-120 Min.) beschrieben, als eine Doppelstunde gewertet",
+    "Modul 6 (Projektarbeit/Nachbereitung) als Anschluss nicht aufgenommen",
+    "Fach aus Rubrik Geschichte; Metadaten nennen mehrere Fächer",
+    "Sozialformen der Module 1-3 aus Beschreibung erschlossen"
+  ]
+}

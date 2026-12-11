@@ -1,0 +1,38 @@
+{
+  "wlo_id": "bfe34b49-923e-4894-8ee4-ec8515bc73a4",
+  "titel": "Wie New Work unsere Arbeitswelt verändern wird ",
+  "anbieter": "Joachim Herz Stiftung",
+  "lizenz": "COPYRIGHT_LICENSE",
+  "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/new-work-gym1/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek1",
+    "klasse": "9/10",
+    "dauer_min": 45,
+    "thema": "Der moderne Arbeitsplatz und die Erwartungen der Generation Z",
+    "ziele": [
+      "Merkmale eines modernen Arbeitsplatzes herausarbeiten",
+      "Ansprüche der Generation Z an den künftigen Arbeitsplatz untersuchen und gewichten",
+      "Beurteilen, wie realistisch diese Ansprüche sind"
+    ],
+    "vorwissen": "Eigene Stärken und Schwächen kennen",
+    "lerngruppe": "Gymnasium",
+    "ausstattung": ["Fotos von Arbeitsplätzen", "Materialtext", "Arbeitsblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg I", "minuten": 15, "sozialform": "gemischt", "methode": "Bildimpuls", "lernhandlung": "Arbeitsplätze auf Fotos beschreiben und begründet bewerten", "material": "M1 Fotos"},
+      {"name": "Erarbeitung I", "minuten": 20, "sozialform": "Einzelarbeit", "methode": "Textarbeit, Mindmap, Ranking", "lernhandlung": "Ansprüche der Gen Z herausarbeiten, ergänzen und eigene Rangfolge bilden", "material": "M2, Arbeitsblatt"},
+      {"name": "Sicherung I", "minuten": 5, "sozialform": "Partnerarbeit", "methode": "Ergebnisvergleich", "lernhandlung": "Ergebnisse mit dem Sitznachbarn vergleichen", "material": "M2"},
+      {"name": "Vertiefung I", "minuten": 5, "sozialform": "Plenum", "methode": "Stellungnahme", "lernhandlung": "Realismus der Ansprüche beurteilen", "material": "M2"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Hilfestellungen und Zusatzaufgaben per Symbol, Wahlaufgaben", "pruefung_leistung": false},
+  "unsicher": ["Sozialformspalte im PDF verschoben; Zuordnung Einstieg/Erarbeitung unsicher", "Fach Wirtschaft aus Themenbereich, Metadaten Arbeitslehre", "Stundendauer 45 aus Minutensumme abgeleitet", "Differenzierung nur aus allgemeiner Symbolerklärung"]
+}

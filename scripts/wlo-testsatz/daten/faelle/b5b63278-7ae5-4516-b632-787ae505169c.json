@@ -1,0 +1,39 @@
+{
+  "wlo_id": "b5b63278-7ae5-4516-b632-787ae505169c",
+  "titel": "Recycling – Reparieren und Tauschen statt Wegwerfen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/natur-und-umwelt/unterrichtseinheit/ue/recycling-reparieren-und-tauschen-statt-wegwerfen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3 bis 4",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Reparieren und Recyceln als Alternativen zum Wegwerfen",
+    "ziele": [
+      "Vorwissen zu Müll, E-Schrott und Kinderrechten auffrischen",
+      "Reparieren und Recyceln unterscheiden und erklären",
+      "Wortbedeutung über die Silbe 're' ableiten",
+      "Eigene Erfahrungen mit Reparaturen schildern"
+    ],
+    "vorwissen": "Vorangegangene Einheiten zu E-Schrott, Mülltrennung und Kinderrechten",
+    "lerngruppe": "Klasse oder AG",
+    "ausstattung": ["Arbeitsblätter", "Video (Sendung mit der Maus)", "Abspielgerät"],
+    "besonderheiten": "Kinder aus anderen Kulturkreisen können eigene Erfahrungen einbringen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "Quiz mit Lösungswort", "lernhandlung": "Quiz zur Wiederholung lösen", "material": "Arbeitsblatt 01, Ausmalbild (AB 02) für Schnelle"},
+      {"name": "Unterrichtsgespräch", "minuten": 20, "sozialform": "Unterrichtsgespräch", "methode": "Impulsfragen im Stuhlkreis", "lernhandlung": "Von Reparaturerfahrungen erzählen, Begriff recyceln kennenlernen", "material": "ggf. Flyer von Schneiderei oder Repair-Café"},
+      {"name": "Film", "minuten": 10, "sozialform": "Plenum", "methode": "Lehrfilm", "lernhandlung": "Film über Kleidung aus Plastikflaschen anschauen", "material": "Sendung mit der Maus (PET-Recycling)"},
+      {"name": "Abschluss", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Abschlussgespräch", "lernhandlung": "Unterschied Reparieren und Recyceln erklären", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Ausmalbild als Zusatz für schnelle Kinder", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze aus Minutensumme abgeleitet", "Fach laut Metadaten Kunst/Chemie, Text Sachunterricht"]
+}

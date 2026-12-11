@@ -1,0 +1,44 @@
+{
+  "wlo_id": "8340e1db-87cc-4786-b317-2a27c292520c",
+  "titel": "Flash-Animation zur Chlorknallgasreaktion",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/chemie/unterrichtseinheit/ue/flash-animation-zur-chlorknallgasreaktion/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Besonderheit und Bedeutung des Elements Kohlenstoff",
+    "ziele": [
+      "Besonderheit von Kohlenstoff aus Aufgabenergebnissen ableiten",
+      "Atommodell und Bindungsmöglichkeiten von Kohlenstoff zeichnen",
+      "Wichtige Informationen aus einem Video filtern und strukturiert wiedergeben"
+    ],
+    "vorwissen": "Schalenmodell nach Bohr, Oktettregel, Bindigkeit, Strukturformeln zu Summenformeln",
+    "lerngruppe": null,
+    "ausstattung": ["Video", "Arbeitsblätter"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht; optionale Vertiefungsphasen für Sek II"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum", "methode": "Leitfrage", "lernhandlung": "Zentrale Stundenfrage zur Besonderheit von Kohlenstoff aufnehmen", "material": null},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "gemischt", "methode": "Videoanalyse mit Arbeitsblatt", "lernhandlung": "Während und nach dem Video Bedeutung, Atombau und Allotrope erarbeiten", "material": "Erklärvideo, Arbeitsblatt"},
+      {"name": "Ergebnisvorstellung", "minuten": 15, "sozialform": "Plenum", "methode": "Präsentation und Diskussion", "lernhandlung": "Einzelne Ergebnisse vorstellen und diskutieren", "material": null},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "Stundenfrage anhand der Ergebnisse beantworten und Hefteintrag anlegen", "material": "Heft"}
+    ],
+    "summe_min": 40,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "optionale Vertiefungsaufgabe zu Allotropen zur Binnendifferenzierung", "pruefung_leistung": false},
+  "unsicher": [
+    "Text behandelt Kohlenstoff, passt nicht zum Titel (Chlorknallgasreaktion)",
+    "Sicherung mit Zeitspanne 5-10 Minuten, daher null",
+    "Optionale Sek-II-Phasen (Allotrope, Kohlenstoffkreislauf-Stationen, Forscherarbeit) nicht aufgenommen",
+    "Phasennamen selbst benannt",
+    "Stufe aus Metadaten (Sek I und II)"
+  ]
+}

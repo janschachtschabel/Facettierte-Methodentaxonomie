@@ -1,0 +1,44 @@
+{
+  "wlo_id": "136ef6c8-c894-4c6e-9f8b-c48f65c53976",
+  "titel": "Dokumente erstellen mit sozialen Medien",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/deutsch/unterrichtseinheit/ue/dokumente-erstellen-mit-sozialen-medien/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Gemeinsames Erstellen von Dokumenten in einer Cloud-Anwendung (Google Drive)",
+    "ziele": [
+      "Plattformen zum gemeinsamen Bearbeiten von Dokumenten kennen und ihre Vorteile benennen",
+      "Eine Cloud-Anwendung einrichten und grundlegend nutzen, inklusive Chat und Kommentaren",
+      "Ortsunabhängig im Team arbeiten und Zuständigkeiten absprechen",
+      "Suchfunktion nutzen und Bewusstsein für Plagiate und Urheberrecht stärken"
+    ],
+    "vorwissen": "Arbeit mit Schreibprogrammen",
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Internetzugang", "Google Drive"],
+    "besonderheiten": "Gruppenarbeit kann auch zu Hause stattfinden; Dauer flexibel je nach Vorwissen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorbereitung durch die Lehrkraft", "minuten": null, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Lehrkraft bereitet Technik vor und arbeitet sich in Google Drive ein", "material": "Google Drive"},
+      {"name": "Einführung Cloud-Anwendung", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrerdemonstration", "lernhandlung": "Installation und Nutzung von Google Drive verfolgen", "material": "Google Drive"},
+      {"name": "Gemeinsames Dokument erstellen", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Gruppenarbeit mit optionaler Hilfestellung", "lernhandlung": "Dokument schreiben, Administration bestimmen, Dokument hochladen und gemeinsam bearbeiten", "material": "Schreibprogramm, Google Drive"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Präsentation", "lernhandlung": "Gemeinsam erstelltes Dokument vorstellen", "material": "Google Drive"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Einzelarbeit mit Hilfestellung", "lernhandlung": "Weiterführende Funktionen wie die Suche erproben und über Plagiate nachdenken", "material": "Google Drive"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "optionale Hilfestellung", "pruefung_leistung": false},
+  "unsicher": [
+    "Ablauf einer Unterrichtseinheit, nicht klar einer Einzelstunde zugeordnet",
+    "Fach laut Metadaten Informatik, Seite unter Deutsch eingeordnet",
+    "Stufe aus Metadaten"
+  ]
+}

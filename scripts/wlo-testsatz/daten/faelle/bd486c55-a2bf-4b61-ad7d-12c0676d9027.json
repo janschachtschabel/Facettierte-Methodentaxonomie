@@ -1,0 +1,48 @@
+{
+  "wlo_id": "bd486c55-a2bf-4b61-ad7d-12c0676d9027",
+  "titel": "Terme sind cool: Einsatz von Termen in Sachsituationen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/mathematik/unterrichtseinheit/ue/terme-sind-cool-einsatz-von-termen-in-sachsituationen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Mathematik",
+    "stufe": "sek1",
+    "klasse": "6/7",
+    "dauer_min": null,
+    "thema": "Terme zu Alltagssituationen aufstellen und ihren Aufbau verstehen",
+    "ziele": [
+      "eine reale Situation in einen Term übersetzen",
+      "Lösungswege beschreiben und begründen",
+      "Wirkung von Veränderungen der Situation auf den Term erörtern",
+      "mit Termen und Variablen arbeiten"
+    ],
+    "vorwissen": "Termbegriff, Grundaufbau von Termen, Variablen als Platzhalter",
+    "lerngruppe": "Lernende mit ungenutztem Potenzial in Mathematik (Programm Mkid)",
+    "ausstattung": ["Tafel", "Arbeitsblätter", "Smartphones zur Recherche"],
+    "besonderheiten": "für 45 bis 90 Minuten ausgelegt; Basis-Variante mit geringerem Umfang"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg mit Sachsituation", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Modellierungsaufgabe", "lernhandlung": "Kosten einer Exkursion als Term aufstellen, fehlende Werte schätzen oder recherchieren", "material": "Schülerblatt 1, Smartphone"},
+      {"name": "Besprechung der Terme", "minuten": 12, "sozialform": "Unterrichtsgespräch", "methode": "fragend-entwickelndes Unterrichtsgespräch", "lernhandlung": "Terme an der Tafel vorstellen und auf Richtigkeit und Unterschiede prüfen", "material": "Tafel"},
+      {"name": "Vertiefung", "minuten": 10, "sozialform": "Partnerarbeit", "methode": null, "lernhandlung": "Veränderungen der Situation im Term nachvollziehen", "material": "Schülerblatt 2"},
+      {"name": "Besprechung und Leitfrage", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "fragend-entwickelndes Unterrichtsgespräch", "lernhandlung": "Term für beliebige Personenzahl finden, Nutzen von Termen diskutieren", "material": null},
+      {"name": "Übung", "minuten": 12, "sozialform": "gemischt", "methode": "Selbstkontrolle mit ausgehängten Lösungen", "lernhandlung": "Situationen zu einem vorgegebenen Term beschreiben und selbst kontrollieren", "material": "Schülerblatt 3, Lösungsblatt"},
+      {"name": "Kurze Besprechung", "minuten": 3, "sozialform": "Unterrichtsgespräch", "methode": "fragend-entwickelndes Unterrichtsgespräch", "lernhandlung": "Bedeutung der Variable klären", "material": null},
+      {"name": "Erweiterung (bei 90 Minuten)", "minuten": null, "sozialform": "gemischt", "methode": null, "lernhandlung": "weitere Terme zu Sachsituationen aufstellen", "material": "Schülerblätter 2, 3, 5"},
+      {"name": "Reflexion", "minuten": 3, "sozialform": "gemischt", "methode": "Kurznachricht formulieren", "lernhandlung": "knapp begründen, warum Terme und Variablen nützlich sind", "material": "Schülerblatt 4"}
+    ],
+    "summe_min": 60,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "zwei Niveaustufen (Basis-Variante B)", "pruefung_leistung": false},
+  "unsicher": [
+    "Phasennamen erschlossen, im Text nur Tätigkeit und Sozialform",
+    "Stundendauer 45 bis 90 Minuten, Summe der Minuten 60",
+    "Erweiterungsphase vermutlich nur für 90-Minuten-Variante",
+    "Einzel-/Partnerarbeit als gemischt erfasst"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "wlo_id": "f82067d9-2153-47bd-8c32-d05622cde356",
+  "titel": "Was ist eigentlich jüdisch?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/religion-ethik/unterrichtseinheit/ue/was-ist-eigentlich-juedisch/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde von 2",
+  "eingabe": {
+    "fach": "Religion/Ethik",
+    "stufe": "sek1",
+    "klasse": "ab 9",
+    "dauer_min": 90,
+    "thema": "Was Jüdisch-Sein bedeutet, erkundet in einer virtuellen Ausstellung",
+    "ziele": [
+      "Judentum als monotheistische Religion kennenlernen",
+      "Judentum auch als Kultur, Sprache und Volkszugehörigkeit verstehen",
+      "Religiöse Ausdrucks- und Handlungsformen erkennen und beschreiben"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Geräte mit Internetzugang für die virtuelle Ausstellung", "Arbeitsblätter"],
+    "besonderheiten": "Arbeit mit Raum 1 der virtuellen Ausstellung zu Antisemitismus"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": "Lehrkraftvortrag", "lernhandlung": "Einführung in die Ausstellung verfolgen",
+       "material": "virtuelle Ausstellung"},
+      {"name": "Vorwissen aktivieren", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "freie Diskussion", "lernhandlung": "Über die Ausstellung sprechen, Vorwissen zum Judentum klären",
+       "material": null},
+      {"name": "Orientierung im Ausstellungsraum", "minuten": 10, "sozialform": "gemischt",
+       "methode": "freie Erkundung", "lernhandlung": "Raum 1 erkunden, Arbeitsaufträge erhalten",
+       "material": "virtuelle Ausstellung, Arbeitsblätter"},
+      {"name": "Erarbeitung Begriffe", "minuten": 5, "sozialform": "Einzelarbeit",
+       "methode": "Recherche", "lernhandlung": "Eigene Definitionen erstellen, zentrale Begriffe klären",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Sicherung Begriffe", "minuten": 5, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Definition gemeinsam klären",
+       "material": "Erwartungshorizont Arbeitsblatt 1"},
+      {"name": "Erarbeitung Moral und Ethik", "minuten": 20, "sozialform": "gemischt",
+       "methode": "Einzelarbeit mit anschließender Paararbeit", "lernhandlung": "Definitionen vorformulieren und zu zweit ausarbeiten",
+       "material": "Arbeitsblatt 2"},
+      {"name": "Besprechung Moral und Ethik", "minuten": null, "sozialform": "gemischt",
+       "methode": null, "lernhandlung": "Ergebnisse verschriftlichen und gemeinsam besprechen",
+       "material": "Erwartungshorizont Arbeitsblatt 2"},
+      {"name": "Erarbeitung Alles koscher?", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Begriff definieren und Anwendung ausarbeiten",
+       "material": "Arbeitsblatt 3"},
+      {"name": "Reflexion", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Diskussion im Plenum", "lernhandlung": "Ergebnisse reflektieren, gelenkt durch Fragen",
+       "material": "Erwartungshorizont Arbeitsblatt 3"},
+      {"name": "Bündelung", "minuten": 10, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Zentrale Ergebnisse der Arbeitsblätter 1 bis 3 zusammenfassen",
+       "material": "Arbeitsblätter 1 bis 3"}
+    ],
+    "summe_min": 85,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Aufgabenwahl und Bearbeitungsform nach Leistungsniveau, optionale Recherchelinks", "pruefung_leistung": false},
+  "unsicher": [
+    "Grenze zwischen den Doppelstunden nicht markiert; bis zur Bündelung von AB 1-3 angenommen",
+    "Phase mit Spanne 10-15 Min. als null erfasst",
+    "Phasennamen selbst vergeben",
+    "Klasse aus Beschreibung (ab Klasse 9)"
+  ]
+}

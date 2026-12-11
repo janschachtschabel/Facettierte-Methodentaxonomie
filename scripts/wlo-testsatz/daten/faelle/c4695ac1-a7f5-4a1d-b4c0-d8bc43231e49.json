@@ -1,0 +1,49 @@
+{
+  "wlo_id": "c4695ac1-a7f5-4a1d-b4c0-d8bc43231e49",
+  "titel": "Bewegte Bilder: Daumenkinos analog und digital gestalten mit FlipKit",
+  "anbieter": "digileg-macht-schule.de",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.digileg-macht-schule.de/lernumgebung/bewegte-bilder-90/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 von 2",
+  "eingabe": {
+    "fach": "Kunst",
+    "stufe": "primar",
+    "klasse": "3-4",
+    "dauer_min": 90,
+    "thema": "Ein analoges Daumenkino gestalten",
+    "ziele": [
+      "Begriffe Daumenkino und GIF erklären können",
+      "Ein analoges Daumenkino zur Darstellung einer Bewegung gestalten",
+      "Eine Mehrheitsentscheidung anwenden"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["digitale Tafel", "Tablets", "Notizzettel-Stapel", "Stifte", "transparenter Boxdeckel"],
+    "besonderheiten": "Tablet dient als Leuchtfläche für das Durchpausen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "interaktives Quiz mit Positionierung im Raum", "lernhandlung": "Sich zu Antwortoptionen stellen, per Mehrheit entscheiden, kurzen Input gemeinsam lesen",
+       "material": "Quiz-Präsentation auf digitaler Tafel"},
+      {"name": "Zielangabe", "minuten": null, "sozialform": "Plenum",
+       "methode": "Arbeitsblatt mit Anleitung", "lernhandlung": "Grundlagen-Arbeitsblatt erhalten und Stundenziel besprechen",
+       "material": "AB Daumenkino Grundlagen"},
+      {"name": "Arbeitsphase", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Gestalten eines Daumenkinos", "lernhandlung": "Bewegungsidee skizzieren, rund 22 Einzelbilder zeichnen, testen und ggf. kolorieren",
+       "material": "Notizzettel, Bleistift, Tablet als Leuchtfläche"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation und bewegte Auswertungsrunde", "lernhandlung": "Daumenkinos zeigen und erklären, zu Aussagen per Körperbewegung Stellung nehmen",
+       "material": "Daumenkinos"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Phasengrenzen nur aus Fließtext abgeleitet",
+    "Phase Zielangabe evtl. Teil des Einstiegs"
+  ]
+}

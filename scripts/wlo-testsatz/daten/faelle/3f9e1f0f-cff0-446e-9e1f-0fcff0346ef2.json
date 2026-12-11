@@ -1,0 +1,44 @@
+{
+  "wlo_id": "3f9e1f0f-cff0-446e-9e1f-0fcff0346ef2",
+  "titel": "KI-Begleiter: Eine neue Art Mensch?",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/ki-begleiter-eine-neue-art-mensch/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "sek1",
+    "klasse": "ab 7",
+    "dauer_min": 45,
+    "thema": "KI-Begleiter-Apps im Vergleich zu echter Freundschaft",
+    "ziele": [
+      "Verstehen, was ein KI-Begleiter ist und wie er arbeitet",
+      "Gemeinsamkeiten und Unterschiede zwischen echten und KI-Freundschaften benennen",
+      "Chancen und Risiken von KI-Freunden, auch für Privatsphäre, einschätzen",
+      "Echte soziale Beziehungen wertschätzen"
+    ],
+    "vorwissen": "Grundkenntnisse soziale Medien und Datenschutz",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel oder digitales Whiteboard (optional)", "Computer oder Tablet (optional)", "Arbeitsblatt 1"],
+    "besonderheiten": "Sensible Themen (z. B. Einsamkeit) respektvoll aufgreifen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "gemischt",
+       "methode": "Think-Pair-Share", "lernhandlung": "Erfahrungen mit Sprachassistenten nennen, still überlegen, mit Partner austauschen, Funktionen im Plenum sammeln",
+       "material": "Tafel/Whiteboard"},
+      {"name": "Praxisteil", "minuten": 30, "sozialform": "gemischt",
+       "methode": "Gruppenarbeit, Tabellenvergleich, Diskussion", "lernhandlung": "Gründe für KI-Freunde sammeln, KI-Freund und echten Freund vergleichen, Reflexionsfragen beantworten und besprechen",
+       "material": "Tafel/Whiteboard, Arbeitsblatt 1"},
+      {"name": "Abschluss", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Zusammenfassung", "lernhandlung": "Zentrale Punkte wie Datenschutz und Empathie zusammenfassen",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Optionale Erweiterung für Interessierte; Hausaufgabe als Gespräch mit Eltern", "pruefung_leistung": false},
+  "unsicher": ["Methode der Einführung als Think-Pair-Share gedeutet (still - Partner - Plenum)", "Digitale Medien nur optional", "Optionale Erweiterung (15 Min.) nicht als Phase aufgenommen"]
+}

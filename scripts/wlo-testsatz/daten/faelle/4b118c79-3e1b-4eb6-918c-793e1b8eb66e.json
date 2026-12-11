@@ -1,0 +1,50 @@
+{
+  "wlo_id": "4b118c79-3e1b-4eb6-918c-793e1b8eb66e",
+  "titel": "Meine Daten- Meine Wahl: Freigabe persönlicher Daten",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/meine-daten-meine-wahl/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "sek1",
+    "klasse": "ab 7",
+    "dauer_min": 45,
+    "thema": "Datensammlung durch Apps und eigene Datenschutzrechte",
+    "ziele": [
+      "Verstehen, wie Apps persönliche Daten sammeln und auswerten",
+      "Bewusst angegebene von abgeleiteten Daten unterscheiden",
+      "Eigene Datenschutzrechte kennen und nutzen",
+      "Eigene Gewohnheiten reflektieren und eine Schutzmaßnahme festlegen"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": "Alter 13-16",
+    "ausstattung": ["Beamer oder Display", "Tablets/PCs optional", "digitales Whiteboard optional", "Tafel/Flipchart", "Klebezettel in zwei Farben"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Umfrage per Handzeichen oder digital", "lernhandlung": "Eigenen Umgang mit Datenschutzeinstellungen anzeigen, Stundenziel erfahren",
+       "material": "Beamer, ggf. Umfragetool"},
+      {"name": "Übung wahrgenommene Kontrolle", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Gesprächsrunde", "lernhandlung": "Über Gefühl von Kontrollverlust bei Daten sprechen und Datenarten kennenlernen",
+       "material": null},
+      {"name": "Übung Daten sichtbar machen", "minuten": 25, "sozialform": "Partnerarbeit",
+       "methode": "Partnergespräch, Sammlung und Zuordnung", "lernhandlung": "Von einer App erfasste Daten sammeln, im Plenum bündeln und in angegebene oder abgeleitete Daten einteilen",
+       "material": "Zettel oder interaktives Whiteboard, Marker/Klebepunkte"},
+      {"name": "Abschluss", "minuten": 10, "sozialform": "gemischt",
+       "methode": "persönliche Maßnahme notieren und vorstellen", "lernhandlung": "Eigene Datenschutzmaßnahme festhalten und DSGVO-Rechte kennenlernen",
+       "material": "Notizen, ggf. digitale Sammlung"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "vereinfachte Sprache und konkrete Beispiele für Unterstützungsbedarf", "pruefung_leistung": false},
+  "unsicher": [
+    "optionale Erweiterung (15 Min) nicht als Phase aufgenommen",
+    "Stufe aus Klassenangabe ab 7"
+  ]
+}

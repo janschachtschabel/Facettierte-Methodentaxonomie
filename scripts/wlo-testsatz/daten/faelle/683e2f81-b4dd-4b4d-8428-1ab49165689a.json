@@ -1,0 +1,47 @@
+{
+  "wlo_id": "683e2f81-b4dd-4b4d-8428-1ab49165689a",
+  "titel": "Versuch von Oersted – experimentelle Vertiefung",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/versuch-von-oersted-experimentelle-vertiefung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Magnetfeld stromdurchflossener Leiter und Ampèresches Kraftgesetz",
+    "ziele": [
+      "Zusammenhang zwischen Stromfluss und magnetischer Wirkung erkennen",
+      "Experimentelle Kompetenz fördern",
+      "Bedeutung des Ampèreschen Kraftgesetzes kennen",
+      "Digitales Werkzeug (AR-App) zur Erklärung des Phänomens nutzen"
+    ],
+    "vorwissen": "Funktionsweise eines geschlossenen Stromkreises",
+    "lerngruppe": null,
+    "ausstattung": ["AR-App auf mobilen Geräten", "Experimentiermaterial", "Arbeitsblatt"],
+    "besonderheiten": "Entdeckendes Lernen mit AR-Applikation; Aufgabenteil 3 optional"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung der App", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Präsentation", "lernhandlung": "App und ihre Nutzung kennenlernen",
+       "material": "AR-App"},
+      {"name": "Experimentierphase", "minuten": 25, "sozialform": "Gruppenarbeit",
+       "methode": "Experiment", "lernhandlung": "Versuch selbstständig aufbauen und durchführen (Aufgabenteile 1 und 2)",
+       "material": "Arbeitsblatt, Versuchsmaterial, AR-App"},
+      {"name": "Ergebnisvergleich", "minuten": 5, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Ergebnisse vergleichen",
+       "material": null},
+      {"name": "Vertiefung", "minuten": 10, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Aufgabenteil 3 bearbeiten und Ampèresches Kraftgesetz ableiten",
+       "material": "Arbeitsblatt"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Aufgabenteil 3 optional; Lernen in unterschiedlichem Tempo", "pruefung_leistung": false},
+  "unsicher": ["Sozialform der Experimentierphase: Paar- oder 3er-Gruppenarbeit", "Dauer 45 aus Phasensumme und 1 Unterrichtsstunde abgeleitet"]
+}

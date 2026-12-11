@@ -1,0 +1,50 @@
+{
+  "wlo_id": "78bfe71b-e56c-40d6-bdc9-e7fc2aba8bcb",
+  "titel": "Vitamin D",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/vitamin-d/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Vitamin-D-Mangel und die Frage nach Nahrungsergänzung",
+    "ziele": [
+      "Muster in Liniendiagrammen erkennen und Werte ablesen",
+      "Gesundheitliche Folgen von Vitamin-D-Mangel darstellen",
+      "Begründet entscheiden, ob ein Ergänzungspräparat nötig ist"
+    ],
+    "vorwissen": "Grundwissen über Ernährung",
+    "lerngruppe": null,
+    "ausstattung": ["PowerPoint-Präsentation", "Computerspiel \"Datendoktor\"", "Informationsblätter"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "gemischt",
+       "methode": "Schlagzeilen als Impuls", "lernhandlung": "Über das eigene Risiko für Knochenerkrankungen nachdenken",
+       "material": "Schlagzeilen (Präsentation)"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt",
+       "methode": "Lehrervortrag und Lernspiel", "lernhandlung": "Muster in Daten mit dem Computerspiel analysieren",
+       "material": "Computerspiel \"Datendoktor\""},
+      {"name": "Anwendung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Eigene Vitamin-D-Zufuhr aus Sonnenlicht und Ernährung abschätzen",
+       "material": "Informationsblätter"},
+      {"name": "Entscheidung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": null, "lernhandlung": "Entscheiden, ob eine tägliche Vitamin-D-Tablette nötig ist",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Phasennamen nicht im Text, aus Ablauf abgeleitet",
+    "Dauer im Text als variabel angegeben",
+    "Material je Phase teils erschlossen"
+  ]
+}

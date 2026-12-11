@@ -1,0 +1,44 @@
+{
+  "wlo_id": "0f46c2d5-9ec1-4ba6-a41e-e09f12a8b88c",
+  "titel": "Online-Kurs: Einführung in die Internetsicherheit",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/informatik/unterrichtseinheit/ue/online-kurs-einfuehrung-in-die-internetsicherheit/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Einführungsworkshop (erste Sitzung des Kurses)",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Einstieg in einen Online-Kurs zur Internetsicherheit",
+    "ziele": [
+      "Bedeutung von Medienkompetenz für Privat- und Berufsleben erkennen",
+      "eigene IT-Kompetenzen per Vortest einschätzen",
+      "Lernplattform kennenlernen und ein erstes Kursmodul bearbeiten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Rechnerraum mit Internet", "Beamer", "PC-Lautsprecher"],
+    "besonderheiten": "Durchführung gemeinsam mit externen Instruktoren der Cisco Networking Academy; Account auf der Lernplattform nötig"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Bedeutung von Medienkompetenz", "minuten": 15, "sozialform": "Plenum", "methode": "Informationsveranstaltung mit interaktiven Sequenzen", "lernhandlung": "Bedeutung digitaler Kompetenzen besprechen", "material": null},
+      {"name": "Pre-Test", "minuten": 20, "sozialform": "Einzelarbeit", "methode": "Vortest mit Auswertung", "lernhandlung": "IT-Kompetenzen per Test einschätzen und Ergebnisse auswerten", "material": "Pre-Test auf der Lernplattform"},
+      {"name": "Einführung in Lernplattform und Kurs", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Einführung", "lernhandlung": "Lernplattform und Kurs kennenlernen", "material": "Lernplattform, Beamer"},
+      {"name": "Durcharbeit eines Kursmoduls", "minuten": 40, "sozialform": "Einzelarbeit", "methode": "Online-Kurs mit Test", "lernhandlung": "ein Kursmodul bearbeiten und Test absolvieren", "material": "Online-Kurs"},
+      {"name": "Die nächsten Schritte", "minuten": 10, "sozialform": "Plenum", "methode": null, "lernhandlung": "weiteres Vorgehen klären", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": true},
+  "unsicher": [
+    "Ablauf ist ein Workshop-Programm des Anbieters, kein klassischer Stundenentwurf",
+    "Zuordnung der Minuten zu den Punkten im PDF-Text verschoben, Reihenfolge angenommen",
+    "Sozialformen erschlossen",
+    "Test im Modul eher Selbstkontrolle als benotete Leistung"
+  ]
+}

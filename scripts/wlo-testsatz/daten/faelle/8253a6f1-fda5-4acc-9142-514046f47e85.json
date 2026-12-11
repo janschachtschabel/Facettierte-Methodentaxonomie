@@ -1,0 +1,50 @@
+{
+  "wlo_id": "8253a6f1-fda5-4acc-9142-514046f47e85",
+  "titel": "Gegenstände erzählen Geschichte(n) - Wir hören zu",
+  "anbieter": "Universität Jena",
+  "lizenz": "CC_0",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 6",
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek1",
+    "klasse": "5",
+    "dauer_min": null,
+    "thema": "Was ist eine historische Quelle? Einstieg in ein Projekt zu Alltagsgegenständen",
+    "ziele": [
+      "Zwischen historischer Quelle und Darstellung unterscheiden",
+      "Gemeinsam eine Definition für historische Quellen entwickeln",
+      "Überlegen, welche Fragen ein gegenständliches Objekt über die Vergangenheit beantworten kann",
+      "Ideen sammeln, wo man ein eigenes historisches Objekt finden kann"
+    ],
+    "vorwissen": "kein epochenspezifisches Vorwissen nötig",
+    "lerngruppe": "Einstieg ins Fach Geschichte, auch für Grundschulgruppen geeignet; Fähigkeit zu Kleingruppenarbeit",
+    "ausstattung": ["Tafel", "digitales Endgerät zum Vorstellen des Projektverlaufs"],
+    "besonderheiten": "Erste Stunde eines Projekts über sechs bis acht Stunden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Projektvorstellung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Lehrervortrag", "lernhandlung": "Ablauf und Ziele des Projekts kennenlernen, Rückfragen stellen",
+       "material": "digitales Endgerät mit Projektverlauf"},
+      {"name": "Quelle oder Darstellung?", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Gegenstandsimpuls mit Zuordnungsfrage", "lernhandlung": "Mitgebrachte Gegenstände als Quelle oder fiktive Darstellung einordnen und begründen",
+       "material": "exemplarische Objekte"},
+      {"name": "Definition", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Definition an der Tafel", "lernhandlung": "Gemeinsam eine Definition historischer Quelle formulieren",
+       "material": "Tafel"},
+      {"name": "Erarbeitung am Fallbeispiel", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Arbeitsblatt", "lernhandlung": "Fragen an eine gegenständliche Quelle und Fundorte für Objekte überlegen",
+       "material": "Arbeitsblatt mit Fallbeispiel"},
+      {"name": "Sicherung und Hausaufgabe", "minuten": null, "sozialform": "Plenum",
+       "methode": "Sammeln an der Tafel", "lernhandlung": "Ideen und Kriterien für ein eigenes Objekt zusammentragen; Hausaufgabe erhalten",
+       "material": "Tafel, Hausaufgabenblatt zur Objektfindung"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Klasse 5 als Idealfall genannt, auch Grundschule möglich", "Projektdauer sechs bis acht Stunden, Stundenzahl in Verlaufsplanung sechs", "medien_digital nur durch Endgerät der Lehrkraft zur Projektvorstellung", "Einstiegsphase Quellenfrage: Gruppen oder Plenum möglich"]
+}

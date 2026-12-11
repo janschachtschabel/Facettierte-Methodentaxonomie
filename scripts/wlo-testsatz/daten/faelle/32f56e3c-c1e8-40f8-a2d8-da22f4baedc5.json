@@ -1,0 +1,43 @@
+{
+  "wlo_id": "32f56e3c-c1e8-40f8-a2d8-da22f4baedc5",
+  "titel": "Baseball mit integrativem Ansatz",
+  "anbieter": "KNSU - Universität Koblenz Landau",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.knsu.de/spielsportarten/integrative-spiele/baseball-mit-integrativem-ansatz",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Integrative Heranführung an Baseball über verwandte Spiele und vereinfachte Spielstufen",
+    "ziele": [
+      "Taktische, koordinative und technische Basiskompetenzen in verwandten Spielen schulen",
+      "Werfen und Fangen mit Ball und Wurfscheibe verbessern",
+      "Ablauf und Regeln des Zielspiels Baseball kennenlernen",
+      "Schlagen nach Zuwurf und mit Abschlaghilfe erproben"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Turnhalle mit drei Hallendritteln", "Matten, Bälle, Wurfscheiben, Leibchen", "Softbaseballset, Softtennisschläger, Abschlagständer", "interaktive Tafel, Laptop"],
+    "besonderheiten": "Durchführung durch ein Lehrertrio"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung", "minuten": 2, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag im Halbkreis", "lernhandlung": "Begrüßung und Einteilung zuhören", "material": null},
+      {"name": "Einstieg/Aufwärmen 1", "minuten": 18, "sozialform": "Gruppenarbeit", "methode": "Kleine Spiele (Wurfscheibenspiel, Mattenball)", "lernhandlung": "In zwei Gruppen je eines der Aufwärmspiele spielen", "material": "Matten, Bälle, Wurfscheiben, Leibchen"},
+      {"name": "Aufwärmen 2", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Kleine Spiele mit Feldwechsel", "lernhandlung": "Jeweils die andere Spielform spielen", "material": "wie Aufwärmen 1"},
+      {"name": "Erarbeitungsphase/Umbauphase", "minuten": 5, "sozialform": "Plenum", "methode": "Einführungsvideo, Lehrervortrag", "lernhandlung": "Ziel, Ablauf und Spielfeld des Baseballs im Video kennenlernen", "material": "interaktive Tafel, Laptop, Video"},
+      {"name": "Spielphase 1", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Vereinfachtes Zielspiel Stufe 1", "lernhandlung": "Mit Softtennisschläger nach Zuwurf schlagen, Bases ablaufen bzw. verteidigen", "material": "Softtennisschläger, Softbaseballset"},
+      {"name": "Spielphase 2", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Vereinfachtes Zielspiel Stufe 2", "lernhandlung": "Mit Baseballschläger vom Abschlagständer schlagen", "material": "Softbaseballset, Abschlagständer"},
+      {"name": "Spielphase 3", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Zielspiel Stufe 3", "lernhandlung": "Schlag nach Zuwurf im Zielspiel anwenden", "material": "Softbaseballset"},
+      {"name": "Reflexion", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Reflexionsgespräch im Halbkreis", "lernhandlung": "Schwierigkeiten besprechen und Spielverbesserungen sammeln", "material": null}
+    ],
+    "summe_min": 85,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Vereinfachungsstufen des Zielspiels (Leistungsanpassung)", "pruefung_leistung": false},
+  "unsicher": ["Reflexion mit Spanne 5-10 Min. angegeben, daher null", "Stundendauer nicht genannt", "Sozialform der Spielphasen als Gruppenarbeit (Mannschaften) gewertet", "Stufe aus Metadaten"]
+}

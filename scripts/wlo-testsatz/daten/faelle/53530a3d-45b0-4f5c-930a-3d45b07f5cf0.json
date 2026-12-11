@@ -1,0 +1,37 @@
+{
+  "wlo_id": "53530a3d-45b0-4f5c-930a-3d45b07f5cf0",
+  "titel": "Ein digitaler Schulrundgang mit iMovie",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/digitaler-schulrundgang-mit-imovie/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 7 (Ideensammlung)",
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "primar",
+    "klasse": "3/4",
+    "dauer_min": 45,
+    "thema": "Ideensammlung für einen digitalen Video-Schulrundgang",
+    "ziele": [
+      "Bereiche und Aktivitäten sammeln, die neue Kinder an der Schule kennen sollten",
+      "Ideen mit einem Partner austauschen und als Stichpunkte festhalten",
+      "Ideen für die Umsetzung vor der Klasse vorstellen"
+    ],
+    "vorwissen": "Grundlagen im Umgang mit dem iPad, Kenntnisse im Bildschnitt",
+    "lerngruppe": null,
+    "ausstattung": ["Stift und Papier", "ggf. Beispielvideo"],
+    "besonderheiten": "Projektreihe über ca. 10 x 45 Minuten, fächerübergreifend (Deutsch, Sachunterricht, Kunst)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Projektvorstellung, optional Beispielvideo", "lernhandlung": "Projektidee und Ziel kennenlernen", "material": "Beispielvideo"},
+      {"name": "Arbeitsphase", "minuten": 25, "sozialform": "gemischt", "methode": "Einzelüberlegung, dann Partneraustausch", "lernhandlung": "Ideen allein sammeln, mit Sitznachbarn besprechen und notieren", "material": "Papier, Stifte"},
+      {"name": "Abschluss", "minuten": 15, "sozialform": "Plenum", "methode": "Ergebnisvorstellung und Ideensammlung", "lernhandlung": "Ergebnisse präsentieren; Lehrkraft sammelt Ideen und gibt Ausblick", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Fach mehrfach (Deutsch, Sachunterricht, Medienbildung, Kunst), Medienbildung gewählt", "medien_digital nur durch optionales Beispielvideo in Stunde 1"]
+}

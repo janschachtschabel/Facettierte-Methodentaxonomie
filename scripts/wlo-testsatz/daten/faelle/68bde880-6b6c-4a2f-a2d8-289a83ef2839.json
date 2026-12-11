@@ -1,0 +1,37 @@
+{
+  "wlo_id": "68bde880-6b6c-4a2f-a2d8-289a83ef2839",
+  "titel": "Licht kann Dinge bewegen: Lichtsegler und optische Pinzette",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/licht-kann-dinge-bewegen-lichtsegler-und-optische-pinzette/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Abschnitt (Lichtsegel) einer Einheit von 5 Stunden",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Lichtdruck: Antrieb von Raumsonden mit einem Lichtsegel",
+    "ziele": [
+      "Photonenmodell des Lichts auf neue Anwendungen übertragen",
+      "Formeln zu Impuls und Energie von Photonen anwenden",
+      "Impulserhaltungssatz rechnerisch anwenden"
+    ],
+    "vorwissen": "Stöße, Impulserhaltungssatz, Teilchenmodell des Lichts mit Photonenimpuls, Lichtbrechung",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblatt 1", "Internetzugang zur Recherche"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Wiederholung", "minuten": 15, "sozialform": "Plenum", "methode": "Wiederholungsgespräch", "lernhandlung": "Teilchenmodell des Lichts und zentrale Formeln wiederholen", "material": null},
+      {"name": "Erarbeitung", "minuten": 45, "sozialform": "Partnerarbeit", "methode": "Arbeitsblatt mit Recherche und Berechnungen", "lernhandlung": "Lichtdruck, Beschleunigung und Geschwindigkeit eines Lichtsegels berechnen", "material": "Arbeitsblatt 1"},
+      {"name": "Sicherung", "minuten": 15, "sozialform": "Plenum", "methode": "Ergebnisvorstellung und Diskussion", "lernhandlung": "Recherche- und Rechenergebnisse vorstellen und abgleichen", "material": null}
+    ],
+    "summe_min": 75,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Keine Stundengrenzen im Text; erster thematischer Block als Einheit gewählt", "Sozialform Erarbeitung im Text Einzel-/Partnerarbeit", "Internetrecherche als digital gewertet"]
+}

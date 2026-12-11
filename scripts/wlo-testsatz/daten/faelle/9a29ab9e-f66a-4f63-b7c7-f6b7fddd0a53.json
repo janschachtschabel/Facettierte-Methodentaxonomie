@@ -1,0 +1,49 @@
+{
+  "wlo_id": "9a29ab9e-f66a-4f63-b7c7-f6b7fddd0a53",
+  "titel": "Keep Cool Online - das Planspiel zum Klimawandel",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/keep-cool-online-das-planspiel-zum-klimawandel/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Geografie",
+    "stufe": "sek1",
+    "klasse": "8-10",
+    "dauer_min": null,
+    "thema": "Globale Klimapolitik im Online-Planspiel erleben",
+    "ziele": [
+      "Erkennen, dass der Mensch das Weltklima beeinflusst",
+      "Anpassungsmaßnahmen gegen Klimafolgen kennenlernen",
+      "Schwierigkeiten weltpolitischen Handelns erfahren",
+      "In Gruppen verhandeln und Kompromisse eingehen"
+    ],
+    "vorwissen": "Keine speziellen Vorkenntnisse nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Internetzugang je Spielpartei (3-6)", "Flash-Player"],
+    "besonderheiten": "Spielleitung muss vorab ein Spiel anlegen; Vorbereitung ca. 1 Stunde"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung in das Spiel", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Moderierte Regelerklärung", "lernhandlung": "Spielidee und Regeln kennenlernen",
+       "material": "Spielwebsite"},
+      {"name": "Spielphase", "minuten": 90, "sozialform": "Gruppenarbeit",
+       "methode": "Planspiel", "lernhandlung": "Als Gruppe eine Spielpartei führen, Taktiken entwickeln und verhandeln",
+       "material": "Keep Cool Online"},
+      {"name": "Auswertung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Nachbesprechung mit Spielprotokoll", "lernhandlung": "Spielverlauf und eingespielte Ereignisse besprechen",
+       "material": "Digitales Spielprotokoll"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Ablauf eher als Methodenbeschreibung denn als Stundenplan",
+    "Nur für die Spielphase Minuten genannt",
+    "Sozialformen Einführung/Auswertung erschlossen",
+    "Gesamtdauer 1-2 Stunden, nicht eindeutig"
+  ]
+}

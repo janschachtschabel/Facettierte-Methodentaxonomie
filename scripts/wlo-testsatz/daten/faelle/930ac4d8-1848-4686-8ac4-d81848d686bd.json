@@ -1,0 +1,40 @@
+{
+  "wlo_id": "930ac4d8-1848-4686-8ac4-d81848d686bd",
+  "titel": "Künstliche Intelligenz selbst programmieren: Autonomes Fahren mit dem Calliope Mini",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/informatik/unterrichtseinheit/ue/kuenstliche-intelligenz-selbst-programmieren-autonomes-fahren-mit-dem-calliope-mini/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Block (1./2. Stunde) von mind. 4 Stunden",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": "6-13",
+    "dauer_min": null,
+    "thema": "Eine KI für ein simuliertes autonomes Auto mit eigenen Spieldaten trainieren",
+    "ziele": [
+      "verstehen, dass KI aus Daten lernt",
+      "durch Spielen Trainingsdaten sammeln und eine KI anlernen",
+      "Lernerfolg der KI mit einem Test prüfen und Verbesserungsideen entwickeln"
+    ],
+    "vorwissen": "KI- und Programmierkenntnisse hilfreich, aber nicht nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Calliope Mini", "Rechner mit Software je Gruppe", "Folien"],
+    "besonderheiten": "Einzelarbeit statt Gruppenarbeit erst ab Oberstufe empfohlen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 30, "sozialform": "Lehrervortrag", "methode": "Lehrkraftvortrag", "lernhandlung": "in das Thema KI eingeführt werden", "material": "Folien"},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Datensammeln per Autorennspiel", "lernhandlung": "mit vorgegebenem Fahrstil spielen, KI anlernen und per IQ-Test prüfen", "material": "Calliope Mini, Lernsoftware"},
+      {"name": "Auswertung", "minuten": 30, "sozialform": "Unterrichtsgespräch", "methode": "Gruppendiskussion", "lernhandlung": "Ergebnisse vergleichen und Ideen zur Verbesserung der KI sammeln", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Gruppen- oder Einzelmodus je nach Klassenstufe; Expertenvariante für höhere Klassen", "pruefung_leistung": false},
+  "unsicher": [
+    "Abgrenzung des ersten Blocks als Doppelstunde erschlossen (nächster Block verweist auf 'letzte Stunde' und 3. Stunde)",
+    "Stundendauer nicht ausdrücklich genannt"
+  ]
+}

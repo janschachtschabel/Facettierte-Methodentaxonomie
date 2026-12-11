@@ -1,0 +1,37 @@
+{
+  "wlo_id": "af12059d-3650-485a-86d9-59827e9011da",
+  "titel": "Das Verkaufsgespräch: No-Gos und wie es geht",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/allgemeinbildung/deutsch-kommunikation/unterrichtseinheit/ue/das-verkaufsgespraech-no-gos-und-wie-es-geht/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Ungünstiges Verkäuferverhalten erkennen und Regeln für gute Verkaufsgespräche ableiten",
+    "ziele": [
+      "Fehlverhalten in Verkaufsgesprächen anhand von Fallbeispielen kritisch reflektieren",
+      "Regeln für Gesprächseröffnung, Angebot, Preisnennung, Einwände und schwierige Kunden ableiten",
+      "Ergebnisse im Plenum präsentieren und fair diskutieren"
+    ],
+    "vorwissen": "kommunikationstheoretische Grundlagen, Kundentypen, Phasen des Verkaufsgesprächs",
+    "lerngruppe": "Auszubildende im Einzelhandel",
+    "ausstattung": ["Tafel", "Arbeitsblätter an fünf Stationen"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Brainstorming an der Tafel", "lernhandlung": "Aus Kundensicht Erwartungen an Verkaufspersonal nennen", "material": "Tafel"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Stationen", "methode": "Stationenlernen", "lernhandlung": "Fünf Fallbeispiele an Stationen bearbeiten und im Uhrzeigersinn wechseln", "material": "Arbeitsblätter 1-5"},
+      {"name": "Auswertung", "minuten": 30, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Ergebnisse je Station präsentieren und besprechen", "material": "Lösungen"}
+    ],
+    "summe_min": 30,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Wahl zwischen Einzel-, Partner- oder Kleingruppenarbeit an den Stationen", "pruefung_leistung": false},
+  "unsicher": ["Zeitangabe beim Einstieg (2 Unterrichtsstunden) offenbar Gesamtdauer, daher null", "Stationenphase mit '1 Unterrichtsstunde' angegeben, nicht als Minuten übernommen"]
+}

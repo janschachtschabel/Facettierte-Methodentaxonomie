@@ -1,0 +1,44 @@
+{
+  "wlo_id": "b6fa0c86-7f48-4046-9143-b73a43b22386",
+  "titel": "Unterrichtsmaterial zum Lernspiel \"Felia legt Fliesen\"",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/mathematik/rechnen-und-logik/unterrichtseinheit/ue/unterrichtsmaterial-zum-lernspiel-felia-legt-fliesen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Mathematik",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Parkettierung und Spiegelsymmetrie mit dem Lernspiel Felia legt Fliesen",
+    "ziele": [
+      "Regeln in geometrischen Mustern erkennen und Muster fortsetzen",
+      "Eigene geometrische Muster entwerfen",
+      "Zusammenhänge zwischen einfachen Flächenformen entdecken",
+      "Erkennen, aus welchen Formen eine Figur besteht"
+    ],
+    "vorwissen": "keine geometrischen Vorkenntnisse nötig, einfache Flächenformen sinnvoll",
+    "lerngruppe": null,
+    "ausstattung": ["Computer/Tablet mit Lernspiel", "Spiegel", "Papier/Pappe"],
+    "besonderheiten": "Umfang 1 bis 2 Unterrichtsstunden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstimmung", "minuten": null, "sozialform": "Plenum", "methode": "Sitzkreis mit Erzählimpuls", "lernhandlung": "Von bekannten Fliesenmustern erzählen", "material": null},
+      {"name": "Lernspiel und Austausch", "minuten": null, "sozialform": "gemischt", "methode": "Lernspiel am Computer, anschließendes Gespräch", "lernhandlung": "Muster mit Quadraten und Dreiecken legen, eigene erfinden und vorstellen", "material": "Lernspiel Felia legt Fliesen"},
+      {"name": "Eigene Fliesenformen", "minuten": null, "sozialform": "gemischt", "methode": "Sitzkreis und Knabbertechnik", "lernhandlung": "Andere Pflasterformen nennen und eigene Fliesenformen herstellen", "material": "Papier"},
+      {"name": "Vertiefung Spiegel", "minuten": null, "sozialform": "gemischt", "methode": "Experiment mit Spiegeln", "lernhandlung": "Mit Spiegeln experimentieren, Spiegel-Tangram basteln, Wissenstexte lesen", "material": "Spiegel, Bastelmaterial, Webseite"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Ergebnisse vorstellen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Ablauf gilt für 1 bis 2 Stunden, keine genaue Stundendauer",
+    "Stufe primar aus Seitenrubrik Grundschule, Metadaten nennen auch Sek I",
+    "Phasennamen teils selbst gebildet"
+  ]
+}

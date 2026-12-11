@@ -1,0 +1,40 @@
+{
+  "wlo_id": "3ecdae08-2692-408b-8dae-082692408b83",
+  "titel": "Kühlschmierstoffe durch die grüne Lupe - Unterrichtsmaterial für die Metallgrundbildung ",
+  "anbieter": "EPIZ e.V.",
+  "lizenz": "CC_BY",
+  "url": "https://epiz-berlin.de/lernmaterialien/kuehlschmierstoffe-durch-die-gruene-lupe-unterrichtsmaterial-fuer-die-metallgrundbildung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Lerneinheit 1 von 5",
+  "eingabe": {
+    "fach": "Metalltechnik",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 25,
+    "thema": "Einstieg in die Lernsituation zu Kühlschmierstoffen und ihrem umweltgerechten Umgang",
+    "ziele": [
+      "Eigene Haltung zu Kühlschmierstoffen, Arbeits- und Umweltschutz zeigen",
+      "Zentrale Fragen zum Umgang mit Kühlschmierstoffen aus einer Szene herausarbeiten",
+      "Ökologische und soziale Interessen im Betrieb reflektiert vertreten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Auszubildende in Metallberufen (Industriemechaniker, Lernfeld 4)",
+    "ausstattung": ["Arbeitsblatt 01", "Lernlandkarte"],
+    "besonderheiten": "Positionierung wird am Ende der Lernsituation wieder aufgegriffen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Positionierung", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Meinungsbarometer", "lernhandlung": "Sich zu Aussagen im Raum aufstellen und Position kurz begründen",
+       "material": null},
+      {"name": "Rollenspiel und Lernlandkarte", "minuten": 20, "sozialform": "Plenum",
+       "methode": "Rollenspiel", "lernhandlung": "Szene zu einem Kühlschmierstoff-Problem spielen, angesprochene Themen sammeln, Lernlandkarte kennenlernen",
+       "material": "Arbeitsblatt 01 (Rollenskript), Lernlandkarte"}
+    ],
+    "summe_min": 25,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Lerneinheit 1 ist nur 25 Minuten lang, keine volle Unterrichtsstunde", "Rollenspiel nur von vier Lernenden gespielt, Rest beobachtet"]
+}

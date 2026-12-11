@@ -1,0 +1,49 @@
+{
+  "wlo_id": "0389e442-0dd8-4e86-89e4-420dd8ae8631",
+  "titel": "Freundliche Bots und echte Emotionen",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/freundliche-bots-und-echte-emotionen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "sek1",
+    "klasse": "ab 5",
+    "dauer_min": 45,
+    "thema": "Chancen und Risiken von KI-Begleiter-Apps",
+    "ziele": [
+      "Erklären, was ein KI-Begleiter ist",
+      "Mindestens zwei emotionale Vorteile und Risiken von KI-Begleitern benennen",
+      "Einschätzen, wann man sich besser an eine erwachsene Person wendet"
+    ],
+    "vorwissen": "Regeln respektvoller Kommunikation",
+    "lerngruppe": "Alter 9-12",
+    "ausstattung": ["Beamer oder Smartboard", "digitales Whiteboard (optional)", "Karten-Sets", "Flipchart-Papier", "Aufkleber", "Exit-Zettel"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Emoji-Abfrage und Gefühlsrunde", "lernhandlung": "Vorerfahrung mit Chatbots abstimmen, eigene Stimmung dem Nachbarn mitteilen",
+       "material": "Beamer/Smartboard oder Emojis auf Papier"},
+      {"name": "Rollenspiel Runde 1", "minuten": 15, "sozialform": "Partnerarbeit",
+       "methode": "Rollenspiel User/Bot, Kartensortierung mit Galerierundgang", "lernhandlung": "Passende Bot-Antwort auswählen, Aussagen nach hilfreich oder Erwachsenen-Rücksprache sortieren und andere Sortierungen bewerten",
+       "material": "Bot-Antwort-Karten, Vorteile-Risiken-Karten, Flipchart, Aufkleber"},
+      {"name": "Rollenspiel Runde 2", "minuten": 15, "sozialform": "Partnerarbeit",
+       "methode": "Rollenspiel mit Rollentausch", "lernhandlung": "Mit neuem Szenario unterstützende Antworten wählen oder selbst formulieren und im Plenum diskutieren",
+       "material": "Bot-Antwort-Karten, Papier"},
+      {"name": "Abschluss und Ausblick", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Satzanfänge und Exit-Zettel", "lernhandlung": "Situationen für Bot bzw. erwachsene Person reflektieren und Exit-Zettel ausfüllen",
+       "material": "Exit-Zettel"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Erweiterung für Fortgeschrittene, Satzanfangskarten und Partnerhilfe für Unterstützungsbedarf", "pruefung_leistung": false},
+  "unsicher": [
+    "zweite Rollenspielrunde im Text ebenfalls als Runde 1 bezeichnet",
+    "Stufe aus Klassenangabe ab 5 abgeleitet"
+  ]
+}

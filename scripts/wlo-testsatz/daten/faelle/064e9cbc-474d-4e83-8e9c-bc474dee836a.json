@@ -1,0 +1,42 @@
+{
+  "wlo_id": "064e9cbc-474d-4e83-8e9c-bc474dee836a",
+  "titel": "Abstandswarner mit Calliope mini",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/abstandswarner-mit-calliope-mini/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 2",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": "7/8",
+    "dauer_min": null,
+    "thema": "Ansteuerung zweier Motoren mit dem Calliope mini und Bau eines Fahrzeugunterbaus",
+    "ziele": [
+      "Zwei Motoren über den Calliope mini programmieren und in Gang setzen",
+      "Fahrzeugunterbau bauen und Fahrfunktionen testen"
+    ],
+    "vorwissen": "Inbetriebnahme und Grundfunktionen des Calliope mini, ggf. Löterfahrung",
+    "lerngruppe": null,
+    "ausstattung": ["Calliope mini", "Computer/Laptops", "Motoren, Kabel, Stiftleiste", "Pappe oder Fahrgestell aus dem 3D-Drucker"],
+    "besonderheiten": "Ein Calliope für zwei Lernende; Hardware muss vorbereitet werden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": "Wiederholung und Zielklärung", "lernhandlung": "Bedienung des Calliope wiederholen, Stundenziel erfahren", "material": null},
+      {"name": "Arbeitsphase I", "minuten": 30, "sozialform": "Partnerarbeit", "methode": "Programmieraufgabe", "lernhandlung": "Motoren in MakeCode programmieren und anschließen", "material": "Calliope mini, Motoren, Online-Editor"},
+      {"name": "Arbeitsphase II", "minuten": 40, "sozialform": "Partnerarbeit", "methode": "Konstruktion und Fahrtest", "lernhandlung": "Unterbau bauen, Motoren anbringen, Fahrrichtungen testen", "material": "Pappe oder 3D-Druck-Teile"},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Plenum", "methode": "Feedbackrunde", "lernhandlung": "Schwierigkeiten besprechen, Ausblick erhalten", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Programmierblöcke je nach Kompetenz vorgeben", "pruefung_leistung": false},
+  "unsicher": [
+    "Dauer der Einheit nicht genannt (gesamt ca. 4 x 45 Minuten)",
+    "Sozialform Arbeitsphase II nicht genannt, Partnerarbeit erschlossen",
+    "Fach: Informatik aus Metadaten, Text nennt Physik/Mathematik/Technik als Bezug",
+    "Stufe aus Klassenangabe"
+  ]
+}

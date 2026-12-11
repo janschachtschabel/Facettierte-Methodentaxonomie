@@ -1,0 +1,38 @@
+{
+  "wlo_id": "2e2903cb-1f9b-4b8b-a903-cb1f9b1b8b13",
+  "titel": "Netzwerkanalyse mit Gephi lehren",
+  "anbieter": "forTEXT",
+  "lizenz": "CC_BY_SA",
+  "url": "https://portal.fortext.org/routinen/lehrmodule/netzwerkanalyse-mit-gephi-lehren",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Sitzung 1 von 2 (je 90 Min.)",
+  "eingabe": {
+    "fach": "Germanistik",
+    "stufe": "hochschule",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Figurennetzwerke in Dramen Karoline von Günderrodes mit Gephi analysieren",
+    "ziele": [
+      "Methode der Netzwerkanalyse und ihre Herkunft kennen",
+      "Gephi sicher bedienen",
+      "Datenreduktion der Methode kritisch bewerten",
+      "Einblick in Dramen und Leben der Autorin gewinnen"
+    ],
+    "vorwissen": "Vorab gelesene Methoden- und Tooleinträge, Fallstudienvideo, Lerneinheit zu Gephi, Software installiert",
+    "lerngruppe": "Seminar mit sechs Arbeitsgruppen",
+    "ausstattung": ["Laptops mit Gephi für alle Studierenden", "Beamer und Laptop der Lehrperson", "Netzwerkdaten (GEXF), DraCor"],
+    "besonderheiten": "Keine Tablets/Smartphones geeignet; höchstens zwei Personen pro Laptop"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorab und Einstieg", "minuten": 15, "sozialform": "Plenum", "methode": "Diskussion im Plenum", "lernhandlung": "Herkunft und Prinzip der Netzwerkanalyse besprechen, Beispiele für Netzwerke sammeln", "material": "Beamer, Laptop, ggf. Folien"},
+      {"name": "Problematisierung", "minuten": 15, "sozialform": "Plenum", "methode": "Diskussion im Plenum", "lernhandlung": "Vor- und Nachteile der Reduktion auf Knoten und Kanten diskutieren", "material": "Beamer, Laptop"},
+      {"name": "Erarbeitung", "minuten": 60, "sozialform": "Gruppenarbeit", "methode": "Lehrvortrag und Gruppenarbeit (Hands-on)", "lernhandlung": "Toolfunktionen kennenlernen, Dramennetzwerke in Kleingruppen analysieren, Präsentation als Hausaufgabe vorbereiten", "material": "Laptops, Gephi, Korpus, Netzwerkdaten"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl einer von sechs Aufgabenvarianten je Gruppe", "pruefung_leistung": false},
+  "unsicher": ["Minuten als ca.-Angaben", "Sozialform der Erarbeitung gemischt (Vortrag und Gruppenarbeit)", "Zuordnung der Phasen zur ersten Sitzung aus Gesamtraster abgeleitet"]
+}

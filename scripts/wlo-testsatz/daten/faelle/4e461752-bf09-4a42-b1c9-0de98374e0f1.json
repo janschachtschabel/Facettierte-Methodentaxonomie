@@ -1,0 +1,39 @@
+{
+  "wlo_id": "4e461752-bf09-4a42-b1c9-0de98374e0f1",
+  "titel": "Deutsch-jüdische Frauen zwischen Tradition und Umbruch | Lehrer-Online",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/geschichte/unterrichtseinheit/ue/deutsch-juedische-frauen-zwischen-tradition-und-umbruch/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Bürgerliche Frauenbewegung im Kaiserreich und in Weimar am Beispiel Henriette Goldschmidt und Alice Salomon",
+    "ziele": [
+      "Biografien und Handlungsspielräume zweier jüdischer Frauenrechtlerinnen erschließen",
+      "Wirken der beiden Frauen beurteilen und vor heutigen Normen bewerten",
+      "Digital recherchieren und ein Lernprodukt (Interview oder Werbeanzeige) gestalten",
+      "Bedeutung des Rollenwandels der Frau für die eigene Gegenwart reflektieren"
+    ],
+    "vorwissen": "Grundkenntnisse zu Reichsgründung 1871, Weimarer Republik und NS-Zeit bis 1939",
+    "lerngruppe": null,
+    "ausstattung": ["Internetzugang/Endgeräte", "virtuelle Ausstellung mit interaktiven Lernbausteinen", "Arbeitsblätter"],
+    "besonderheiten": "Teil einer virtuellen Ausstellung; Einführung auch asynchron zu Hause möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 25, "sozialform": "gemischt", "methode": "Lehrervortrag, interaktiver Lernbaustein, Lehrer-Schüler-Gespräch", "lernhandlung": "Einführungstext lesen, interaktive Aufgaben lösen, Frauenrechte damals und heute vergleichen", "material": "Virtuelle Ausstellung, interaktiver Lernbaustein 1"},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "Partnerarbeit", "methode": "Partnerpuzzle", "lernhandlung": "Paarweise eine Biografie erarbeiten und Interview bzw. Werbeanzeige erstellen", "material": "Arbeitsblatt 01 und 02, Internet"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "gemischt", "methode": "Präsentation", "lernhandlung": "Ergebnisse in Vierergruppen vorstellen, ausgewählte Produkte im Plenum besprechen", "material": "Schülerprodukte"},
+      {"name": "Beurteilung/Diskussion", "minuten": null, "sozialform": "gemischt", "methode": "Diskussion mit Lehrerimpulsen", "lernhandlung": "Urteilsaufgaben stichwortartig vorbereiten, Lernbaustein 2 bearbeiten, Leistungen der Frauen diskutieren", "material": "Arbeitsblätter, interaktiver Lernbaustein 2"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasen 3 und 4 mit 15 bis 20 Min angegeben, daher minuten null", "Dauer nur als 2 Unterrichtsstunden genannt", "Stufe Sek I/II laut Metadaten, Sek I gewählt", "Phasennamen nicht im Text genannt"]
+}

@@ -1,0 +1,44 @@
+{
+  "wlo_id": "41bba744-9010-4183-ac08-16a3083e19e8",
+  "titel": "Gewicht und Masse: Was wiegt ein Astronaut auf dem Mond?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/gewicht-und-masse-was-wiegt-ein-astronaut-auf-dem-mond/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Teil 1 (Gewicht und Masse) einer Einheit von 4 Unterrichtsstunden",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": "7-10",
+    "dauer_min": null,
+    "thema": "Gewicht und Masse eines Astronauten auf Erde und Mond",
+    "ziele": [
+      "Zusammenhang zwischen Masse und Gewicht verstehen",
+      "Gravitationsgleichung anwenden und auswerten",
+      "Gewicht auf verschiedenen Himmelskörpern berechnen und vergleichen",
+      "Anforderungen an Astronauten kennenlernen"
+    ],
+    "vorwissen": "Grundlagen der Mechanik, Impuls, Zusammenhang Masse und Gewicht",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter"],
+    "besonderheiten": "Material in zwei Niveaus (Klasse 7-9 und 9-10)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Lesen und Fragen klären", "lernhandlung": "Einführung und Aufgaben lesen, erste Fragen klären",
+       "material": "Arbeitsblatt Gewicht und Masse"},
+      {"name": "Erarbeitung", "minuten": 60, "sozialform": "Einzelarbeit",
+       "methode": "Aufgabenbearbeitung", "lernhandlung": "Rechenaufgaben zu Gewicht und Masse lösen, bei Bedarf Hilfe der Lehrkraft",
+       "material": "Arbeitsblatt Gewicht und Masse"},
+      {"name": "Austausch", "minuten": 15, "sozialform": "Partnerarbeit",
+       "methode": "Ergebnisaustausch", "lernhandlung": "Ergebnisse untereinander vergleichen",
+       "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Arbeitsblätter in zwei Klassenstufen-Niveaus; vertiefende Mondolympiade als Erweiterung", "pruefung_leistung": false},
+  "unsicher": ["Ablauf nicht nach Stunden gegliedert; erster Block bis zur Erweiterung (90 Min.) genommen", "Erweiterungsphase Mondolympiade (120 Min.) nicht aufgenommen", "Phasennamen aus Ablauf abgeleitet"]
+}

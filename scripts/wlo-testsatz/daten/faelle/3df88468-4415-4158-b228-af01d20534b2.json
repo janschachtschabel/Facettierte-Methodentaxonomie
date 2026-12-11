@@ -1,0 +1,45 @@
+{
+  "wlo_id": "3df88468-4415-4158-b228-af01d20534b2",
+  "titel": "Reading Skills",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/fremdsprachen/englisch/unterrichtseinheit/ue/reading-skills/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Englisch",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Lesetechniken Scanning und Close Reading an einem Sachtext über die Wirtschaft des Irak",
+    "ziele": [
+      "Lesetempo durch eine zeitgesteuerte Bildschirmübung steigern",
+      "Gezielt Informationen durch selektives Lesen (Scanning) entnehmen",
+      "Textabschnitte mit Überschriften zusammenfassen",
+      "Unbekannte Vokabeln markieren und selbstständig online nachschlagen",
+      "Angewandte Lesemethoden im Gespräch reflektieren"
+    ],
+    "vorwissen": "Übungen und Techniken zur Texterschließung teils bekannt",
+    "lerngruppe": "Leistungsstarke, leistungsbereite Lerngruppe an einem Berufskolleg",
+    "ausstattung": ["Einzelcomputer", "Präsentationssoftware", "Internetzugang"],
+    "besonderheiten": "Text und Aufgaben für andere Schulformen austauschbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Zeitgesteuerte Leseübung am Computer", "lernhandlung": "Automatisch wechselnde Folien mit wachsender Textmenge lesen; danach Vorstellung von Scanning und Close Reading",
+       "material": "Präsentation (reading_test)"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Selektives und genaues Lesen", "lernhandlung": "Antworten auf situative Fragen im Text suchen, dann den Text genau lesen",
+       "material": "Text mit Arbeitsaufträgen (reading_tasks)"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Plenumsgespräch", "lernhandlung": "Ergebnisse überprüfen und die genutzten Methoden reflektieren",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nicht im Text benannt, aus Ablauf abgeleitet", "Stufe berufsbildung aus Text (Berufskolleg), Metadaten nennen sek1/sek2", "Stundendauer nicht genannt (eine Unterrichtsstunde)"]
+}

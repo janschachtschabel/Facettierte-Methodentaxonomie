@@ -1,0 +1,37 @@
+{
+  "wlo_id": "720b98b3-88a7-4d25-bc94-e25739eb4c49",
+  "titel": "Völkermord an Herero und Nama",
+  "anbieter": "Staatsinstitut für Schulqualität und Bildungsforschung (ISB)",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Einheit über 3-4 Stunden (Gesamtablauf)",
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek1",
+    "klasse": "9",
+    "dauer_min": null,
+    "thema": "Deutsche Kolonialherrschaft in Deutsch-Südwestafrika und der Völkermord an Herero und Nama",
+    "ziele": [
+      "Motive, Ideologie und Folgen deutscher Kolonialpolitik auch aus Sicht der Kolonisierten bewerten",
+      "Historisch begründete Verantwortung Deutschlands gegenüber ehemaligen Kolonien erkennen",
+      "Sachtexte und Quellen mit Lesestrategien auswerten"
+    ],
+    "vorwissen": "Einführung in Kolonialismus und Imperialismus, Motive der europäischen Mächte",
+    "lerngruppe": "Realschule",
+    "ausstattung": ["Quellen und Darstellungen M1-M9", "Haager Landkriegsordnung", "Ablaufbeschreibung Tribunal", "Anklageschrift und Rollenkarten"],
+    "besonderheiten": "Lernaufgabe zum bayerischen LehrplanPLUS"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Wissen aufbauen", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Quellen- und Textarbeit mit Lesestrategien (ggf. STEX)", "lernhandlung": "Materialien zur Kolonialherrschaft und zum Aufstand auswerten, Rollen vorbereiten", "material": "M1-M10, Rollenbeschreibungen"},
+      {"name": "Wissen anwenden", "minuten": null, "sozialform": "Plenum", "methode": "Rollenspiel (Tribunal)", "lernhandlung": "Tribunal in Rollen durchführen, Jury fällt Urteil", "material": "Ablaufbeschreibung, Anklageschrift, Rollenkarten"},
+      {"name": "Reflexion", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Auswertung mit Gegenwartstransfer", "lernhandlung": "Tribunal auswerten, deutsche Verantwortung und Einstufung als Völkermord diskutieren", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Lesestrategien zur Unterstützung; Rollenvergabe nach Leistungsvermögen", "pruefung_leistung": false},
+  "unsicher": ["Nur grobe Phasengliederung der Gesamteinheit, keine Einzelstunde", "Sozialform Reflexion nicht genannt", "Grenzfall Verlaufsplan ja/nein"]
+}

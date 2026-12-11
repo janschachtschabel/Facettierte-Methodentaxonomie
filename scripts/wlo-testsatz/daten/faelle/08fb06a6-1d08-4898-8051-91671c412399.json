@@ -1,0 +1,43 @@
+{
+  "wlo_id": "08fb06a6-1d08-4898-8051-91671c412399",
+  "titel": "Das Thema \"Werbung\" im Unterricht: Werbequiz und Plakatwettbewerb",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/das-thema-werbung-im-unterricht-werbequiz-und-plakatwettbewerb/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Einfluss von Werbung im Alltag und eigene Werbung für den Regenwaldschutz",
+    "ziele": [
+      "Werbekontakte im eigenen Alltag erfassen",
+      "Einfluss von Werbung auf Kaufentscheidungen kritisch reflektieren",
+      "Eigene Werbeplakate für einen guten Zweck gestalten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter"],
+    "besonderheiten": "Anschluss an einen Plakatwettbewerb möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Werbung im Tagesablauf", "minuten": null, "sozialform": "gemischt", "methode": "Sammeln in Kleingruppen, Klassengespräch", "lernhandlung": "Werbekontakte im Tagesablauf notieren und Einfluss auf Geldausgaben diskutieren", "material": null},
+      {"name": "Werbequiz", "minuten": null, "sozialform": "gemischt", "methode": "Quiz", "lernhandlung": "Quiz zu Werbefakten lösen und im Klassenverband überprüfen", "material": "Arbeitsblatt 2"},
+      {"name": "Werbe-Bingo", "minuten": null, "sozialform": "gemischt", "methode": "Werbe-Bingo, Klassengespräch", "lernhandlung": "Werbesprüche sammeln, Ergebnisse zusammentragen und auswerten", "material": "Arbeitsblatt 1"},
+      {"name": "Plakatgestaltung", "minuten": null, "sozialform": "gemischt", "methode": "Plakaterstellung", "lernhandlung": "Eigene Werbeplakate entwerfen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Zwei Unterrichtsstunden ohne Stundengrenze; ganzer Ablauf genommen",
+    "Fach aus mehreren (Politik, Wirtschaft, Kunst, Deutsch) gewählt",
+    "Phasennamen selbst benannt",
+    "Plakatgestaltung evtl. außerhalb der zwei Stunden"
+  ]
+}

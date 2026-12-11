@@ -1,0 +1,43 @@
+{
+  "wlo_id": "47dd41ca-a49e-41c2-971b-653696bf4546",
+  "titel": "Nanochemie Schülerlabor: Unterlagen",
+  "anbieter": "Universität Hildesheim",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.uni-hildesheim.de/fb4/institute/biologie/abteilung-chemie/projekte-schuelerlabore/unterrichtseinheiten-fuer-die-schule/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde",
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek1",
+    "klasse": "10",
+    "dauer_min": 90,
+    "thema": "Lotuseffekt und Einführung in die Nanotechnologie",
+    "ziele": [
+      "Lotuseffekt beschreiben und Vermutungen zu seiner Ursache aufstellen",
+      "Im Experiment den Einfluss einer rauen Oberfläche auf Wassertropfen beobachten",
+      "Begriffe hydrophob, Nanometer und Nanotechnologie kennenlernen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Film", "Versuchsmaterialien (CD, Aceton, Pipetten)", "Arbeitsblätter", "Overheadprojektor mit Folien"],
+    "besonderheiten": "Teil einer Einheit zu Nanotechnologie im Kontext nachhaltiger Entwicklung"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Filmimpuls", "lernhandlung": "Lotuseffekt beschreiben und Vermutungen zur Ursache äußern",
+       "material": "Kurzfilm zum Lotuseffekt"},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Experiment", "lernhandlung": "CD-Versuch durchführen, beobachten und mit Mikroskopaufnahme eines Lotusblatts verknüpfen",
+       "material": "Versuchsmaterialien, AB 1, AB 2"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "gemischt",
+       "methode": "Schülervortrag, Unterrichtsgespräch, Lehrervortrag", "lernhandlung": "Versuchsergebnisse vorstellen, Fachbegriffe kennenlernen",
+       "material": "OHP-Folien 1-3"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Keine Phasenminuten; nur Versuchsdauer (ca. 45 Min.) auf Arbeitsblatt", "Stufe aus Klasse 10; Sammlung enthält auch Sek-II-Einheiten"]
+}

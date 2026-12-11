@@ -1,0 +1,35 @@
+{
+  "wlo_id": "4ff6682d-6940-4927-984f-cdb83c641f84",
+  "titel": "Globales Lernen im Musikunterricht: arabische, türkische, deutsche, indische und indonesische Musik",
+  "anbieter": "",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "http://www.schulen-globales-lernen.de/fileadmin/user_upload/SGL_OWL/BM_Musik_red.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Modul 1 von 5",
+  "eingabe": {
+    "fach": "Musik",
+    "stufe": "sek1",
+    "klasse": "5-12",
+    "dauer_min": null,
+    "thema": "Traditionelle arabische Musik im Kontext der politischen Lage im Mittelmeerraum",
+    "ziele": [],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Weltkarte", "eine Trommel pro Lernendem", "Musikinstrumente", "Musikbeispiele"],
+    "besonderheiten": "Drei Lernniveaustufen; Stufen I-II für Sek I, Stufe III für Sek II; Bezug zu Gesellschaftslehre/Politik"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 15, "sozialform": "Plenum", "methode": "Input", "lernhandlung": "Hintergründe zur politischen Lage arabischer Mittelmeerländer aufnehmen", "material": "Weltkarte"},
+      {"name": "Arabische Musik Stufe I", "minuten": 30, "sozialform": "Plenum", "methode": "Rhythmen mit lautmalerischen Silben", "lernhandlung": "Rhythmen sprechen, klatschen und trommeln", "material": "Trommeln"},
+      {"name": "Arabische Musik Stufe II", "minuten": 45, "sozialform": "gemischt", "methode": "Rhythmusarbeit in drei Gruppen", "lernhandlung": "Rhythmen erweitert in Gruppen musizieren", "material": "Trommeln, Instrumente/Gesang"},
+      {"name": "Arabische Musik Stufe III", "minuten": 30, "sozialform": "gemischt", "methode": "Musizieren eines traditionellen Stücks", "lernhandlung": "Traditionelles Musikstück gemeinsam spielen", "material": "Instrumente, Musikbeispiele"},
+      {"name": "Moderne Musikszene", "minuten": 15, "sozialform": "Plenum", "methode": "Input", "lernhandlung": "Informationen zur aktuellen Musikszene aufnehmen", "material": "Musikbeispiele"}
+    ],
+    "summe_min": 135,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Drei Niveaustufen (Stufe I-III)", "pruefung_leistung": false},
+  "unsicher": ["Modul-Dauer als ca. 90-120 Min angegeben, Phasensumme 135", "Unklar, ob Stufen I-III nacheinander oder alternativ durchlaufen werden", "Keine Ziele im gelesenen Teil", "Text gekürzt; Musikbeispiele ggf. digital abgespielt"]
+}

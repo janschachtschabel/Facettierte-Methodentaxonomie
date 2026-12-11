@@ -1,0 +1,47 @@
+{
+  "wlo_id": "4327217d-4968-417a-a721-7d4968d17acc",
+  "titel": "Chatbots und ein gesunder Umgang mit Gefühlen",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/chatbots-und-ein-gesunder-umgang-mit-gefuehlen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "primar",
+    "klasse": "ab 5",
+    "dauer_min": 45,
+    "thema": "Warnsignale bei Chatbot-Nutzung erkennen und einen bildschirmfreien Pausenplan entwickeln",
+    "ziele": [
+      "Die eigene Nutzung von KI-Begleitern reflektieren",
+      "Ratschläge von Bots mit vier Prüffragen bewerten",
+      "Warnsignale erkennen und angemessen reagieren",
+      "Nicht-digitale Strategien für das eigene Wohlbefinden planen"
+    ],
+    "vorwissen": "Regeln respektvoller Kommunikation; Grundwissen zu KI-Begleitern",
+    "lerngruppe": "Kinder etwa 9-12 Jahre",
+    "ausstattung": ["Beamer oder Smartboard", "Digitales Whiteboard (optional)", "Klebepunkte", "Bot-Tipp-Karten", "Stimmungs-Barometer", "Digitale-Pause-Plan"],
+    "besonderheiten": "Baut auf einer vorherigen Einheit zu KI-Begleitern auf"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "gemischt",
+       "methode": "Stimmungs-Barometer mit Klebepunkten", "lernhandlung": "Stimmung markieren, kurz mit Nachbarn über Bot-Nutzung sprechen, Ziele kennenlernen",
+       "material": "Stimmungs-Barometer, Klebepunkte"},
+      {"name": "Übung: KI-Begleiter auf dem Prüfstand", "minuten": 15, "sozialform": "Partnerarbeit",
+       "methode": "R.E.A.L.-Prüffragen an Tipp-Karten", "lernhandlung": "Bot-Tipps prüfen, Regelverstöße markieren und vorstellen",
+       "material": "Bot-Tipp-Karten, Textmarker"},
+      {"name": "Übung: Digitale-Pause-Plan", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": "Persönlicher Notfallplan", "lernhandlung": "Ausstiegssatz, bildschirmfreie Strategie und Vertrauensperson notieren",
+       "material": "Digitale-Pause-Plan-Zettel"},
+      {"name": "Abschluss und Reflexion", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Zusammenfassung", "lernhandlung": "Erarbeitete Schritte zusammenfassen, Transfer nach Hause anregen",
+       "material": null}
+    ],
+    "summe_min": 35,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Umschreiben fragwürdiger Bot-Tipps für Stärkere; Satzanfangskarten und Partnerhilfe für Lernende mit Unterstützungsbedarf", "pruefung_leistung": false},
+  "unsicher": ["Phasensumme 35 Min. bei 45 Min. Dauer", "Optionale Übung Warnschilder (30 Min.) nicht aufgenommen", "Stufe: Klasse ab 5, Alter 9-12; Metadaten sek1 und Primarstufe"]
+}

@@ -1,0 +1,40 @@
+{
+  "wlo_id": "0c7cbf43-5774-4b15-bcbf-4357743b158f",
+  "titel": "Grußkarten erstellen mit Scratch Jr",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/grusskarten-erstellen-mit-scratch-jr/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 3",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": "1-2",
+    "dauer_min": 45,
+    "thema": "Planung einer digitalen Weihnachtskarte mit Scratch Jr",
+    "ziele": [
+      "Inhalte einer Grußkarte sammeln",
+      "im Team eine eigene digitale Grußkarte planen und skizzieren",
+      "eigene Arbeit mit Reflexionskarten bewerten"
+    ],
+    "vorwissen": "erste Programmierung in Scratch Jr",
+    "lerngruppe": null,
+    "ausstattung": ["Tablet/Computer je Zweierteam", "Scratch Jr", "Beamer/interaktives Whiteboard", "Internet"],
+    "besonderheiten": "fächerverbindend mit Deutsch, ggf. Kunst (eigene Hintergründe)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Plenum", "methode": "Brainstorming", "lernhandlung": "Stundenziel klären und mögliche Inhalte einer Grußkarte sammeln, Zweierteams bilden", "material": "Arbeitsblatt Planung"},
+      {"name": "Arbeitsphase", "minuten": 25, "sozialform": "Partnerarbeit", "methode": null, "lernhandlung": "Grußkarte planen, skizzieren und in Scratch Jr ausprobieren", "material": "Arbeitsblatt Planung, Tablet mit Scratch Jr, Hilfe- und Forscherkarten"},
+      {"name": "Reflexion", "minuten": 10, "sozialform": "Plenum", "methode": "Reflexion mit Reflexionskarten", "lernhandlung": "Arbeitsprozess besprechen und Ausblick auf nächste Stunde", "material": "Reflexionskarten"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Hilfekarten und Forscherkarten", "pruefung_leistung": false},
+  "unsicher": [
+    "Fach: Sachunterricht/Deutsch fächerverbindend",
+    "Dauer 45 aus Angabe 2x45 + 1x90 und Phasensumme erschlossen"
+  ]
+}

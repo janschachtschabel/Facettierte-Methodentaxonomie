@@ -1,0 +1,50 @@
+{
+  "wlo_id": "8f6f5579-1577-4abf-927b-131ff9bedb7a",
+  "titel": "Unterrichtsmaterial \"Fridas Fahrradwerkstatt\"",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/sache-und-technik/unterrichtseinheit/ue/unterrichtsmaterial-fridas-fahrradwerkstatt/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Einfacher Stromkreis am Beispiel der Fahrradbeleuchtung",
+    "ziele": [
+      "Notwendige Bauteile einer funktionierenden Fahrradbeleuchtung kennen",
+      "Aufbau eines Stromkreises für die Fahrradbeleuchtung verstehen",
+      "Fehlerquellen in Stromkreisen kennenlernen",
+      "Ein virtuelles Fahrrad per Drag and Drop bestücken und ausdrucken"
+    ],
+    "vorwissen": "Alltagserfahrungen mit dem Fahrrad",
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Internetzugang", "Drucker", "echtes Fahrrad", "Lämpchen, Batterien, Kabel"],
+    "besonderheiten": "Online-Lernspiel Fridas Fahrradwerkstatt; 1 bis 2 Unterrichtsstunden; Ausflug in Fahrradwerkstatt als Alternative"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Problemstellung", "minuten": null, "sozialform": "gemischt",
+       "methode": "Sitzkreis mit Hypothesenbildung", "lernhandlung": "Erfahrungen mit defektem Licht berichten, Vermutungen aufstellen und notieren",
+       "material": null},
+      {"name": "Lernspiel", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Digitales Lernspiel", "lernhandlung": "Levels durchspielen und Fantasie-Fahrrad ausdrucken",
+       "material": "Online-Lernspiel, Drucker"},
+      {"name": "Auswertung des Spiels", "minuten": null, "sozialform": "Plenum",
+       "methode": "Unterrichtsgespräch mit Ausstellung der Ausdrucke", "lernhandlung": "Erlebtes und Fehlerursachen schildern, eigenes Fahrrad vorstellen",
+       "material": "Ausdrucke"},
+      {"name": "Reparatur und Experiment", "minuten": null, "sozialform": "gemischt",
+       "methode": "Experiment", "lernhandlung": "Fehlerquellen am echten Fahrrad prüfen; mit Lämpchen, Batterien und Kabeln Stromkreise bauen und dokumentieren",
+       "material": "Fahrrad, Lämpchen, Batterien, Kabel"},
+      {"name": "Verkehrssicherheit und Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation", "lernhandlung": "Merkmale eines verkehrssicheren Fahrrads besprechen und Ergebnisse vorstellen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stufe aus Seitenpfad Grundschule/Sachunterricht statt Metadaten (sek1)", "Ablauf umfasst 1 bis 2 Stunden, Grenze zwischen Stunden unklar", "Phasengrenzen und -namen teils selbst gesetzt"]
+}

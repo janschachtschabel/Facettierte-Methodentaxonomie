@@ -1,0 +1,50 @@
+{
+  "wlo_id": "30779989-53a1-40c5-b799-8953a1f0c5ed",
+  "titel": "Textanalyse mit CATMA unterrichten",
+  "anbieter": "forTEXT",
+  "lizenz": "CC_BY_SA",
+  "url": "https://portal.fortext.org/routinen/schulunterricht/textanalyse-mit-catma-unterrichten",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Digitale Analyse des Schuldmotivs in Schlinks Roman Der Vorleser mit CATMA",
+    "ziele": [
+      "Dimensionen von Schuld im Roman herausarbeiten und diskutieren",
+      "Texte selbstständig erschließen und Interpretationshypothesen entwickeln",
+      "CATMA als Werkzeug der Textanalyse kennen und anwenden",
+      "Suchergebnisse visualisieren und Grenzen von Ein-Wort-Analysen reflektieren"
+    ],
+    "vorwissen": "Kenntnis des Romans; vorbereitender Videorundgang durch CATMA und eigener Account; grundlegende Englischkenntnisse",
+    "lerngruppe": null,
+    "ausstattung": ["PCs (2 Lernende je Gerät)", "Internetverbindung", "CATMA", "Laptop mit Beamer", "Tafel/Smartboard", "Roman in digitaler Form"],
+    "besonderheiten": "Lehrkraft legt CATMA-Projekt und Tagset vorab an"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorab und Einstieg", "minuten": 5, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Gemeinsames CATMA-Projekt betreten",
+       "material": "Laptop, CATMA, digitaler Romantext"},
+      {"name": "Problematisierung", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Brainstorming an der Tafel (Mindmap)", "lernhandlung": "Assoziationen zu Schuld sammeln",
+       "material": "Tafel/Smartboard"},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "Partnerarbeit",
+       "methode": "Digitale Textanalyse in Teams", "lernhandlung": "Worthäufigkeiten suchen, Verteilung und Wortwolke erstellen, Fundstellen annotieren",
+       "material": "PCs, CATMA"},
+      {"name": "Sicherung", "minuten": 25, "sozialform": "Plenum",
+       "methode": "Präsentation und Diskussion", "lernhandlung": "Analyseergebnisse vorstellen und besprechen",
+       "material": null},
+      {"name": "Reflexion und Transfer", "minuten": 20, "sozialform": "Plenum",
+       "methode": "Diskussion", "lernhandlung": "Mindmap mit Analyseergebnissen vergleichen, statistische Textauswertung kritisch reflektieren",
+       "material": "Beamer"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Teamarbeit als Partnerarbeit gedeutet (Zweierteams am PC)", "Minuten als ca.-Angaben"]
+}

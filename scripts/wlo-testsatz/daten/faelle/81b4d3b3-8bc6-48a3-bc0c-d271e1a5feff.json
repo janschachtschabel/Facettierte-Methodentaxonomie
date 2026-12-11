@@ -1,0 +1,46 @@
+{
+  "wlo_id": "81b4d3b3-8bc6-48a3-bc0c-d271e1a5feff",
+  "titel": "Arbeitsorganisation: Leistung auf den Punkt gebracht",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/orga-und-buerowirtschaft/unterrichtseinheit/ue/arbeitsorganisation-leistung-auf-den-punkt-gebracht/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3",
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Arten, Aufbau und Funktion von Arbeitszeugnissen",
+    "ziele": [
+      "Verschiedene Arten von Arbeitszeugnissen unterscheiden",
+      "Inhalt und Aufbau eines qualifizierten Zeugnisses kennen",
+      "Hinter positiven Formulierungen eine kritische Beurteilung erkennen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Fachklassen der Berufsbildung",
+    "ausstattung": ["Arbeitsblätter"],
+    "besonderheiten": "Hausaufgabe zur Vorbereitung der Folgestunde"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 8, "sozialform": "Plenum",
+       "methode": "Brainstorming", "lernhandlung": "Funktionen von Zeugnissen sammeln",
+       "material": null},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "Partnerarbeit",
+       "methode": null, "lernhandlung": "Aufgabe zu einem Arbeitszeugnis im Zweierteam bearbeiten",
+       "material": "Material 1"},
+      {"name": "Auswertung", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Präsentation", "lernhandlung": "Ergebnisse vorstellen, Vermutungen zum Fehlen offener Kritik äußern",
+       "material": null},
+      {"name": "Hausaufgabe", "minuten": 2, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Hausaufgabe entgegennehmen",
+       "material": "Material 2"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Metadatentitel passt nicht zum Seiteninhalt (Arbeitszeugnis)", "Fach aus Seitenrubrik Deutsch/Kommunikation"]
+}

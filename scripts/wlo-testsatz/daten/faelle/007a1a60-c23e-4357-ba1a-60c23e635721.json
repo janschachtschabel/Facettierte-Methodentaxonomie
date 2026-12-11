@@ -1,0 +1,41 @@
+{
+  "wlo_id": "007a1a60-c23e-4357-ba1a-60c23e635721",
+  "titel": "Mit Delightex im virtuellen Raum lernen",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/mit-delightex-im-virtuellen-raum-lernen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 3",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek2",
+    "klasse": "Q1",
+    "dauer_min": 90,
+    "thema": "Einführung in Delightex und Planung eines virtuellen Raums zu Datenstrukturen und Algorithmen",
+    "ziele": [
+      "Projektablauf und Anforderungen kennen",
+      "Grundfunktionen von Delightex anwenden (Objekte einfügen, skalieren, programmieren)",
+      "Eine Projektidee in der Gruppe entwickeln und vorstellen"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": null,
+    "ausstattung": ["Tablets oder Computer mit Internet", "Interaktive Tafel oder Whiteboard mit Beamer", "Lernkarten", "Erklärvideos"],
+    "besonderheiten": "Delightex-Lizenzen und Klassenanlage vorab nötig"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung in das Projekt", "minuten": 20, "sozialform": "Lehrervortrag", "methode": "Vorstellung an Beispielprojekt per Beamer/Whiteboard", "lernhandlung": "Projektziel und Editorfunktionen kennenlernen, 2er- oder 3er-Gruppen bilden", "material": "Beispielprojekt, Beamer/Whiteboard"},
+      {"name": "Die Basics in Delightex", "minuten": 20, "sozialform": "Einzelarbeit", "methode": "Selbstlernen mit Erklärvideos und Lernkarten", "lernhandlung": "Oberfläche erkunden, Übungsaufgaben lösen", "material": "Lernkarten, Erklärvideos, Tablets/Computer"},
+      {"name": "Planungsphase", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Ideenentwicklung mit Kurzpräsentation", "lernhandlung": "Idee für interaktives Projekt entwerfen und festhalten", "material": "Präsentationssoftware"},
+      {"name": "Abschluss", "minuten": 20, "sozialform": "Plenum", "methode": "Ideenvorstellung mit Feedback (Fünf-Finger-Methode)", "lernhandlung": "Ideen vorstellen, Feedback geben, Fragen klären", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Sozialform der Basics-Phase nicht genannt, Einzelarbeit erschlossen",
+    "Minuten als ca.-Angaben"
+  ]
+}

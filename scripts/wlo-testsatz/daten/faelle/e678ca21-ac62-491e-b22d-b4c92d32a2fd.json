@@ -1,0 +1,44 @@
+{
+  "wlo_id": "e678ca21-ac62-491e-b22d-b4c92d32a2fd",
+  "titel": "Informationsweiterleitung im Gehirn",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/informationsweiterleitung-im-gehirn/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Gehirnbereiche, Signalweiterleitung über Neuronen und die Patch-Clamp-Technik",
+    "ziele": [
+      "Bereiche des Gehirns und ihre Aufgaben kennenlernen",
+      "Aufbau und Funktion von Neuronen wiederholen",
+      "Funktionsweise der Patch-Clamp-Technik selbstständig recherchieren und erläutern",
+      "Rechercheergebnisse adressatengerecht präsentieren"
+    ],
+    "vorwissen": "Aufbau und Funktion von Neuronen, Erregungsweiterleitung",
+    "lerngruppe": null,
+    "ausstattung": ["Videos", "Arbeitsblätter", "Recherchemöglichkeit"],
+    "besonderheiten": "Entstanden mit dem Kuratorium der Lindauer Nobelpreisträgertagungen; optionale Folgestunde mit arbeitsteiliger Gruppenarbeit"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "gemischt",
+       "methode": "Bildimpuls und Lernvideo mit Arbeitsblatt", "lernhandlung": "Zum Gehirnbild äußern, Video ansehen, Arbeitsblatt bearbeiten und besprechen",
+       "material": "Gehirnbild, Video, Arbeitsblatt 1"},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "Gruppenarbeit",
+       "methode": "Video und angeleitete Recherche", "lernhandlung": "Vorwissen zur Informationsweiterleitung erklären, Video sehen, Patch-Clamp-Technik recherchieren",
+       "material": "Video, Arbeitsblatt 2"},
+      {"name": "Sicherung", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Ergebnispräsentation", "lernhandlung": "Ein bis zwei Gruppen stellen Rechercheergebnisse vor",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Einstieg mit Spanne 15-20 Minuten angegeben, daher minuten null", "Phasennamen nicht im Text, nach Ablauf benannt", "Dauer 1-2 Stunden, keine feste Stundenlänge"]
+}

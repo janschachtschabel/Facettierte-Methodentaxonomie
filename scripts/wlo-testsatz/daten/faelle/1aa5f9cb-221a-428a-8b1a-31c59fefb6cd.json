@@ -1,0 +1,42 @@
+{
+  "wlo_id": "1aa5f9cb-221a-428a-8b1a-31c59fefb6cd",
+  "titel": "www.teacheconomy.de/media/unterrichtsmaterial/standortwahl/Standortwahl_Material.pdf",
+  "anbieter": "www.teacheconomy.de",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.teacheconomy.de/media/unterrichtsmaterial/standortwahl/Standortwahl_Material.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Standortwahl eines Unternehmens mit der Nutzwertanalyse",
+    "ziele": [
+      "Relevante Standortfaktoren an einem Fallbeispiel bestimmen",
+      "Abhängigkeit der Faktoren von der Lage und ihre strategische Bedeutung erkennen",
+      "Eine Nutzwertanalyse mit gewichteten Kriterien durchführen",
+      "Alternativen vergleichen und Entscheidungen ökonomisch begründen, Grenzen der Quantifizierung erkennen"
+    ],
+    "vorwissen": "Unternehmensbegriff, Unternehmensgründung, Wettbewerbsstrategien",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "Flipchart", "Papierstreifen und Magnete"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Fallbeispiel als Problemaufriss", "lernhandlung": "Fall eines Brauereiunternehmers lesen und die anstehende Entscheidung erklären", "material": "M1 Fallbeispiel"},
+      {"name": "Erarbeitung I", "minuten": 10, "sozialform": "gemischt", "methode": "Think-Pair-Share", "lernhandlung": "Mögliche Standortfaktoren für die Produktionserweiterung überlegen und auf Streifen notieren", "material": "M2 Standortfaktoren, Papierstreifen"},
+      {"name": "Sicherung I", "minuten": 5, "sozialform": "Plenum", "methode": "Schülervortrag mit Tafelsortierung", "lernhandlung": "Streifen an die Tafel heften und nach Beschaffung, Produktion, Absatz ordnen", "material": "Tafel/Flipchart, Magnete"},
+      {"name": "Erarbeitung II", "minuten": 25, "sozialform": "Gruppenarbeit", "methode": "Nutzwertanalyse", "lernhandlung": "Als Beratende in Vierergruppen eine Nutzwertanalyse für zwei Standorte durchführen", "material": "M3, M4, Arbeitsblatt zum Vorgehen"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Aufgabe frei oder mit Materialhilfe M2 je nach Leistungsstand", "pruefung_leistung": false},
+  "unsicher": [
+    "Zuordnung von Inhalten und Hinweisen zu den Zeitzeilen in der Tabelle nicht eindeutig",
+    "Stufe aus Metadaten"
+  ]
+}

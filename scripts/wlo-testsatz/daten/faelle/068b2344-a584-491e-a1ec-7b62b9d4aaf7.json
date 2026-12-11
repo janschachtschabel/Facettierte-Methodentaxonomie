@@ -1,0 +1,43 @@
+{
+  "wlo_id": "068b2344-a584-491e-a1ec-7b62b9d4aaf7",
+  "titel": "Berufs- und Studienorientierung mit der Selbstcoaching-App DEEP!",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/unterrichtseinheit/ue/berufs-und-studienorientierung-mit-der-selbstcoaching-app-deep/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 von 2",
+  "eingabe": {
+    "fach": "Berufs- und Studienorientierung",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Einstieg in die Berufs- und Studienwahl mit einer Selbstcoaching-App",
+    "ziele": [
+      "Eigenen Stand der Berufsorientierung einschätzen und ein Anliegen formulieren",
+      "Die zehn Schritte der Berufs- und Studienwahl kennenlernen",
+      "Einen Schritt in der App erkunden und der Klasse vorstellen",
+      "Ein eigenes erstes Ziel in der App festlegen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Endgeräte mit der App", "digitales Umfragetool oder Flipchart", "Arbeitsblatt", "Einführungsvideo"],
+    "besonderheiten": "App muss vorab installiert sein (Kauf oder Schullizenz)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum", "methode": "Skalierungsabfrage (digital oder analog)", "lernhandlung": "Aussagen zum eigenen Orientierungsstand einschätzen", "material": "Umfragetool"},
+      {"name": "Problemorientierung / individuelle Vertiefung", "minuten": 5, "sozialform": "Einzelarbeit", "methode": "Leitfragen", "lernhandlung": "Eigenes Anliegen an die App schriftlich formulieren", "material": null},
+      {"name": "Erarbeitung", "minuten": 10, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag mit Video", "lernhandlung": "Zehn Schritte der Berufswahl kennenlernen, Video ansehen", "material": "Arbeitsblatt 01, Einführungsvideo"},
+      {"name": "Erarbeitung", "minuten": 25, "sozialform": "Gruppenarbeit", "methode": "Arbeitsteilige Exploration mit Leitfragen", "lernhandlung": "Einen Schritt in der App erkunden und Kurzpräsentation vorbereiten", "material": "Endgeräte mit App"},
+      {"name": "Pause", "minuten": 5, "sozialform": null, "methode": null, "lernhandlung": null, "material": null},
+      {"name": "Ergebnispräsentation und -sicherung", "minuten": 30, "sozialform": "Plenum", "methode": "Gruppenpräsentation und Diskussion", "lernhandlung": "Ergebnisse vorstellen und Zeitpunkt des Schritts klären", "material": null},
+      {"name": "Individuelle Ergebnissicherung", "minuten": 10, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Ersten Arbeitsschritt als Ziel in der App anlegen", "material": "Endgeräte mit App"},
+      {"name": "Abschluss und Hausaufgabe", "minuten": 5, "sozialform": "Lehrervortrag", "methode": null, "lernhandlung": "Hausaufgabe zur Selbsteinschätzung und Fremdfeedback erhalten", "material": null}
+    ],
+    "summe_min": 95,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Pause (5 Min.) zusätzlich zu 2 x 45 Minuten, daher Summe 95", "Vorbereitende Hausaufgabe (App laden) nicht als Phase aufgenommen", "Fach fächerübergreifend, Klasse nicht genannt"]
+}

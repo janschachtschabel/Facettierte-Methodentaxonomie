@@ -1,0 +1,39 @@
+{
+  "wlo_id": "6b4c5707-3271-494e-b77a-fea0a1588ec1",
+  "titel": "Neutrinos – die Geister des Herrn Pauli",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/neutrinos-die-geister-des-herrn-pauli/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 von 2 (Einheit von 4 Stunden)",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Betazerfall: erwartete und gemessene Elektronenenergie",
+    "ziele": [
+      "Energie von Betateilchen über eine Massenbilanz berechnen",
+      "Experiment zur Bestimmung der Elektronenenergie erklären und Messwerte auswerten",
+      "Versuchsergebnisse mit der theoretischen Erwartung vergleichen und bewerten"
+    ],
+    "vorwissen": "Massendefekt/Bindungsenergie, Bewegung geladener Teilchen im Magnetfeld",
+    "lerngruppe": "Grund- oder Leistungskurs",
+    "ausstattung": ["Arbeitsblätter 1 und 2", "Erklärvideo", "Tafel", "Tipp-Karten"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag", "lernhandlung": "Thema und Ablauf der Einheit kennenlernen", "material": null},
+      {"name": "Erarbeitung 1", "minuten": 15, "sozialform": "Partnerarbeit", "methode": "Arbeitsblatt mit Video", "lernhandlung": "Elektronenenergie aus Massenbilanz berechnen", "material": "Arbeitsblatt 1, Video"},
+      {"name": "Sicherung 1", "minuten": 10, "sozialform": "Plenum", "methode": "Schülerpräsentation und Diskussion", "lernhandlung": "Lösung vorstellen und diskutieren", "material": null},
+      {"name": "Erarbeitung 2", "minuten": 40, "sozialform": "Partnerarbeit", "methode": "Arbeitsblatt zur Messauswertung", "lernhandlung": "Kinetische Energie aus Messwerten berechnen und Messreihe bewerten", "material": "Arbeitsblatt 2"},
+      {"name": "Sicherung 2", "minuten": 15, "sozialform": "Plenum", "methode": "Tafelpräsentation und Diskussion", "lernhandlung": "Teillösungen an der Tafel vorstellen und besprechen", "material": "Tafel"}
+    ],
+    "summe_min": 85,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Tipp-Karten", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze nicht genannt; nach Arbeitsblatt 2 (85 min) als Doppelstunde angenommen", "Sozialform Erarbeitung im Text Partner-/Gruppenarbeit"]
+}

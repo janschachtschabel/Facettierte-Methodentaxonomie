@@ -1,0 +1,39 @@
+{
+  "wlo_id": "2792e7e7-18de-4ab7-92e7-e718de2ab7f2",
+  "titel": "Mit dem Bee-Bot auf Schatzsuche",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/bee-bot-auf-schatzsuche/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 6",
+  "eingabe": {
+    "fach": "Mathematik",
+    "stufe": "foerder",
+    "klasse": "2",
+    "dauer_min": 45,
+    "thema": "Grundbefehle für Richtungen als Vorbereitung auf das Programmieren mit dem Bee-Bot",
+    "ziele": [
+      "Sich nach mündlichen Anweisungen im Raum orientieren",
+      "Richtungsbefehle geradeaus, rückwärts, rechts und links kennen und anwenden"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": "Förderschule für emotionale und soziale Entwicklung, ohne Vorkenntnisse",
+    "ausstattung": ["Beamer", "Tablet", "Tafel", "laminierte Pfeilkarten", "Bodenfeld 4x4 aus Kreppband"],
+    "besonderheiten": "Partnerarbeitsregeln; Einheit auch mit Blue-Bot durchführbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 15, "sozialform": "Plenum", "methode": "Brainstorming mit Lied und Bildcollage", "lernhandlung": "Lied hören und sammeln, wie Roboter aussehen und was sie können", "material": "Roboterlied, Robotercollage am Beamer"},
+      {"name": "Arbeitsphase", "minuten": 25, "sozialform": "Partnerarbeit", "methode": "Programmier-Spiel (Rollenspiel Programmierer/Roboter)", "lernhandlung": "Richtungsbefehle kennenlernen und sich gegenseitig per Befehl über das Bodenfeld lenken", "material": "Pfeilkarten an der Tafel, Bodenfeld"},
+      {"name": "Abschluss", "minuten": 5, "sozialform": "Plenum", "methode": "Wortspeicher", "lernhandlung": "Wortspeicher aufhängen und Ausblick auf die nächste Stunde hören", "material": "Wortspeicher"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Fach laut Metadaten Sachunterricht, im Text Fachbezug Mathematik",
+    "Stufe: Förderschule, Klasse 2 laut Text (SE3/3 in Beschreibung)"
+  ]
+}

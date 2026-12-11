@@ -1,0 +1,38 @@
+{
+  "wlo_id": "339d0873-596e-425f-890d-9b9a8912a500",
+  "titel": "Das Ökosystem Wald und seine Funktion als Kohlenstoff-Speicher",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/das-oekosystem-wald-und-seine-funktion-als-kohlenstoff-speicher/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Folgen der Zwei-Grad-Grenze für Wälder in Berlin/Brandenburg und Wald als Kohlenstoffspeicher",
+    "ziele": [
+      "Bedeutung des Waldes als Kohlenstoffspeicher erklären",
+      "Klimafolgen für Fichte, Kiefer und Buche mit einem Online-Portal untersuchen",
+      "Ergebnisse in einem adressatengerechten Brief bewerten und Forderungen formulieren"
+    ],
+    "vorwissen": "Ökosystem Wald (wird per Arbeitsblatt aktiviert)",
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Internet (Portal KlimafolgenOnline)", "Video/Pressebericht", "Broschüre, Arbeitsblatt"],
+    "besonderheiten": "Umfang 2 Schulstunden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag mit Pressebericht/Video, Leitfrage", "lernhandlung": "Zwei-Grad-Grenze kennenlernen, Leitfrage aufnehmen", "material": "Pressebericht oder Video"},
+      {"name": "Erarbeitung I", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Textarbeit mit Zwischensicherung im Unterrichtsgespräch", "lernhandlung": "Informationen aus Broschüre entnehmen und Aufgaben zum Wald als Speicher lösen", "material": "Broschüre, Arbeitsblatt"},
+      {"name": "Erarbeitung II", "minuten": 50, "sozialform": "Gruppenarbeit", "methode": "Gruppenpuzzle", "lernhandlung": "Paarweise am Computer Klimafolgen für eine Baumart untersuchen, in Experten- und Stammgruppen austauschen", "material": "Computer, Portal KlimafolgenOnline-Bildung"},
+      {"name": "Sicherung", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "Brief schreiben in Kleingruppen", "lernhandlung": "Erkenntnisse in einem Brief an eine Behörde erläutern, bewerten und Forderungen stellen", "material": null}
+    ],
+    "summe_min": 80,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Hilfsmaterialien bei Bedarf; Wahl des Briefadressaten; heterogene Gruppen", "pruefung_leistung": false},
+  "unsicher": ["Einstieg mit Spanne 5-10 Min., daher null", "Dauer nur als 2 Schulstunden angegeben", "Briefe können von der Lehrkraft beurteilt werden; nicht als Leistungsprüfung gewertet"]
+}

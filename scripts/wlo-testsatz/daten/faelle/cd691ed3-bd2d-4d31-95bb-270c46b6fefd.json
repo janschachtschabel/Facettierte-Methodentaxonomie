@@ -1,0 +1,43 @@
+{
+  "wlo_id": "cd691ed3-bd2d-4d31-95bb-270c46b6fefd",
+  "titel": "TRAIN 4 Science – Spiele-App zur Reflexion über Klimawandel und -schutz",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/train-4-science-spiele-app-zur-reflexion-ueber-klimawandel-und-schutz/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": "ab 7",
+    "dauer_min": null,
+    "thema": "Klimawandel und Klimaschutz mit einer Spiele-App reflektieren",
+    "ziele": [
+      "Wissen, Meinungen und eigenes Handeln zum Klimawandel reflektieren",
+      "Eigene Position zu kontroversen Klimafragen bilden und begründen",
+      "Ideen zu klimapolitischem Handeln oder Wissenschaftskommunikation ausarbeiten und präsentieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Smartphone/Tablet/Computer mit App", "Projektion", "Plakate"],
+    "besonderheiten": "Klassenraum-Version der App mit Klassen-Code und Gesamtauswertung möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 3, "sozialform": "gemischt", "methode": "Tutorial der Spiele-App", "lernhandlung": "Tutorial-Fragen in der App beantworten", "material": "Spiele-App"},
+      {"name": "Erarbeitung: Spielkapitel", "minuten": 20, "sozialform": "Einzelarbeit", "methode": "Lernspiel", "lernhandlung": "Kapitel Wissen, Meinung und Handlung in der App bearbeiten", "material": "Spiele-App"},
+      {"name": "Rückmeldung", "minuten": 2, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Eigenen Score und Feedback lesen", "material": "Spiele-App"},
+      {"name": "Metareflexion", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Reflexionsfragen", "lernhandlung": "Fragen zur Reflexion beantworten, Ideen sammeln", "material": "Spiele-App"},
+      {"name": "Reflexion im Plenum", "minuten": 10, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "Fragestellungen gemeinsam diskutieren, Ideen sichern", "material": "Gesamtauswertung der Klasse"},
+      {"name": "Gruppendiskussion", "minuten": 5, "sozialform": "Gruppenarbeit", "methode": "Diskussion", "lernhandlung": "Ideen besprechen und weiteren Austausch planen", "material": null},
+      {"name": "Vertiefung", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "Recherche", "lernhandlung": "Idee ausarbeiten oder offener Frage nachgehen", "material": null},
+      {"name": "Präsentation", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Präsentation", "lernhandlung": "Ergebnisse frei oder per Plakat vorstellen", "material": "Plakat"},
+      {"name": "Sicherung", "minuten": 5, "sozialform": "Plenum", "methode": null, "lernhandlung": "Ergebnisse sichern und Einheit zusammenfassen", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl zwischen Ausarbeitung einer Idee oder offener Fragestellung", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nicht im Text, erschlossen", "Umfang 1 bis 2 Stunden, Dauer nicht als Stundendauer genannt", "Einstieg als Plenum/Gruppenarbeit angegeben"]
+}

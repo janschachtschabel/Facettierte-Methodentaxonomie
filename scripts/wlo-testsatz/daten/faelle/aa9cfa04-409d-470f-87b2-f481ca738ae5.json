@@ -1,0 +1,40 @@
+{
+  "wlo_id": "aa9cfa04-409d-470f-87b2-f481ca738ae5",
+  "titel": "Ein virtueller Museumsbesuch mit Google Arts & Culture",
+  "anbieter": "digileg-macht-schule.de",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.digileg-macht-schule.de/lernumgebung/ein-virtueller-museumsbesuch-mit-google-arts-culture-86/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3",
+  "eingabe": {
+    "fach": "Kunst",
+    "stufe": "primar",
+    "klasse": "4",
+    "dauer_min": 45,
+    "thema": "Virtueller Museumsrundgang mit Google Arts & Culture und Auswahl eines Kunstwerks zum Nachstellen",
+    "ziele": [
+      "Virtuellen Museumsbesuch als Weg der Kunstbegegnung nennen",
+      "Virtuellen Rundgang selbstständig durchlaufen und in der Gruppe ein Kunstwerk auswählen",
+      "Benötigte Requisiten kooperativ in einem digitalen Dokument planen",
+      "Vor- und Nachteile virtueller und realer Museumsbesuche vergleichen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["digitale Tafel", "Tablets oder PCs", "Google Arts & Culture", "ZUMPad", "Arbeitsblatt"],
+    "besonderheiten": "Gruppen bis zu vier Kinder; Hausaufgabe Material mitbringen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "gedankliche Flugreise per Präsentation", "lernhandlung": "Präsentation verfolgen und eigene Reiseerfahrungen erzählen", "material": "PowerPoint an digitaler Tafel"},
+      {"name": "Problemaufriss und Einführung", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrerdemonstration der Anwendung", "lernhandlung": "Funktionsweise des virtuellen Rundgangs kennenlernen", "material": "digitale Tafel, Google Arts & Culture"},
+      {"name": "Auftragsklärung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Besprechung des Arbeitsblatts", "lernhandlung": "Arbeitsauftrag klären, Gruppen bilden", "material": "Arbeitsblatt"},
+      {"name": "Gruppen- und Planungsphase", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "virtueller Museumsrundgang, kollaboratives Schreiben", "lernhandlung": "Museum virtuell besuchen, Kunstwerk und Auftrag wählen, Requisiten notieren", "material": "Tablets/PCs, ZUMPad oder Arbeitsblatt"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Plenumsrunde", "lernhandlung": "Stunde reflektieren, virtuellen und echten Museumsbesuch vergleichen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl zwischen zwei Arbeitsaufträgen (nachstellen oder weiterspinnen)", "pruefung_leistung": false},
+  "unsicher": ["Ablauf als Fließtext, Phasengrenzen selbst gesetzt", "nur Gesamtdauer ca. 45 min genannt"]
+}

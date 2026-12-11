@@ -1,0 +1,42 @@
+{
+  "wlo_id": "2a5cadb3-8fc9-44e5-9cad-b38fc9b4e582",
+  "titel": "Stress – psychische Belastung erkennen und vorbeugen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/arbeit-beruf/arbeitsschutz-arbeitssicherheit/unterrichtseinheit/ue/stress-psychische-belastung-erkennen-und-vorbeugen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 5",
+  "eingabe": {
+    "fach": "Soziales Lernen",
+    "stufe": "sek1",
+    "klasse": "5-8",
+    "dauer_min": 45,
+    "thema": "Was Entspannung bedeutet und welche persönliche Rolle sie spielt",
+    "ziele": [
+      "Eigenes Vorwissen zu Entspannung reflektieren",
+      "Bedeutung von Entspannung in eigenen Aussagen fassen und mit anderen vergleichen",
+      "Eine persönliche Entspannungssituation beschreiben und vorstellen"
+    ],
+    "vorwissen": "keine spezifischen Vorkenntnisse",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblatt"],
+    "besonderheiten": "Einsetzbar in Klassenlehrerstunden, Projekttagen oder fächerübergreifend"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorwissen aktivieren", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Schriftliche Reflexion", "lernhandlung": "Eigenes Vorwissen zu Entspannung aufschreiben", "material": "Arbeitsblatt 1"},
+      {"name": "Input", "minuten": null, "sozialform": null, "methode": "Kurzdefinition", "lernhandlung": "Kurze Begriffsklärung zu Entspannung aufnehmen", "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": "Aussagen formulieren und im Tandem vergleichen", "lernhandlung": "Drei eigene Aussagen zur Bedeutung von Entspannung formulieren und mit Partner vergleichen", "material": "Arbeitsblatt 1"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Vorstellung im Plenum", "lernhandlung": "Persönliche Entspannungssituation in Wort oder Bild darstellen und vorstellen", "material": "Arbeitsblatt 1"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Darstellung wahlweise in Wort oder Bild", "pruefung_leistung": false},
+  "unsicher": [
+    "Abgerufene Seite gehört zu anderer Einheit (Zeit für Entspannung, Sek I) als der Metadatentitel (Stress, Sek II)",
+    "Nur Gesamtdauer 45 Minuten genannt, keine Phasenminuten",
+    "Fach: fächerübergreifend, Klassenlehrerstunde; Sozialform des Inputs nicht genannt"
+  ]
+}

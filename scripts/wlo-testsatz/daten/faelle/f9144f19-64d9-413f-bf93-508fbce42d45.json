@@ -1,0 +1,50 @@
+{
+  "wlo_id": "f9144f19-64d9-413f-bf93-508fbce42d45",
+  "titel": "Werbequiz und Plakatwettbewerb",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.lehrer-online.de/unterrichtseinheit/ue/das-thema-werbung-im-unterricht-werbequiz-und-plakatwettbewerb/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Gesamtablauf (2 Stunden, Stundengrenze nicht angegeben)",
+  "eingabe": {
+    "fach": "Politik/Sozialwissenschaften",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Werbung im Alltag und ihr Einfluss auf das eigene Konsumverhalten",
+    "ziele": [
+      "Einfluss von Werbung auf den eigenen Konsum erkennen",
+      "Werbung im Alltag kritisch reflektieren",
+      "Eigene Werbeprodukte für einen guten Zweck gestalten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter", "Plakatmaterial"],
+    "besonderheiten": "Optionale Teilnahme an einem Plakatwettbewerb zum Regenwaldschutz"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "gemischt",
+       "methode": "Sammeln entlang des Tagesablaufs, Klassengespräch", "lernhandlung": "Werbekontakte im Alltag notieren und Einflüsse auf Kaufentscheidungen diskutieren",
+       "material": "Einstiegsarbeitsblatt"},
+      {"name": "Werbequiz", "minuten": null, "sozialform": "gemischt",
+       "methode": "Quiz", "lernhandlung": "Quiz zu Fakten über Werbung lösen und im Plenum prüfen",
+       "material": "Arbeitsblatt 2"},
+      {"name": "Werbe-Bingo und Auswertung", "minuten": null, "sozialform": "gemischt",
+       "methode": "Werbe-Bingo", "lernhandlung": "Werbesprüche sammeln, austauschen und im Klassengespräch auswerten",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Transfer", "minuten": null, "sozialform": "gemischt",
+       "methode": "Plakatgestaltung", "lernhandlung": "Eigene Werbeplakate erstellen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Einheit umfasst 2 Stunden, Grenze zwischen den Stunden nicht angegeben; Gesamtablauf erfasst",
+    "Fach aus Seitenrubrik (Metadaten: Nachhaltigkeit)",
+    "Phasennamen selbst vergeben"
+  ]
+}

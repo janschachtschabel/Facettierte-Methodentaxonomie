@@ -1,0 +1,46 @@
+{
+  "wlo_id": "44821670-58e0-42f5-9a5c-c4eaff3d9870",
+  "titel": "Korallenriffe: Gefährdung eines Ökosystems und Entwicklung von Schutzmaßnahmen",
+  "anbieter": "Engagement Global",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.globaleslernen.de/de/bildungsmaterialien/alle/korallenriffe-gefaehrdung-eines-oekosystems-und-entwicklung-von-schutzmassnahmen",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 von 2",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": "8-10",
+    "dauer_min": 90,
+    "thema": "Lokale und globale Ursachen der Schädigung von Korallenriffen",
+    "ziele": [
+      "Dimensionen nachhaltiger Entwicklung am Beispiel Korallenriff beschreiben",
+      "Wechselwirkungen zwischen den Dimensionen erklären",
+      "Folgen von Handlungsmöglichkeiten den Dimensionen zuordnen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Video/Beamer", "Internetzugang für Recherche", "Arbeitsblätter"],
+    "besonderheiten": "fächerverbindend mit Geografie, Politik, Wirtschaft, Chemie möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Videoimpuls (alternativ Bildvergleich)", "lernhandlung": "Artenvielfalt wahrnehmen, Vorwissen zu Gefährdungen äußern, Stundenfrage entwickeln",
+       "material": "Video zu Korallenriffen bzw. Bilder intaktes/geschädigtes Riff"},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": null,
+       "methode": "Textarbeit mit Zuordnung", "lernhandlung": "Ursachen den vier Nachhaltigkeitsdimensionen zuordnen und Wechselwirkungen einzeichnen",
+       "material": "AB M1"},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "arbeitsteilige Internetrecherche", "lernhandlung": "Handlungsoptionen recherchieren und Folgen nach Dimensionen notieren",
+       "material": "AB M2, Internetquellen"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Sozialform Erarbeitung I nicht genannt",
+    "Fach aus Text (Biologie), WLO nennt Nachhaltigkeit"
+  ]
+}

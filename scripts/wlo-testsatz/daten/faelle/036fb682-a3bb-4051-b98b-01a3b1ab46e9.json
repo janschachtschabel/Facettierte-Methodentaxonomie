@@ -1,0 +1,37 @@
+{
+  "wlo_id": "036fb682-a3bb-4051-b98b-01a3b1ab46e9",
+  "titel": "Ambrosia-Invasion",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/ambrosia-invasion/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Biologische Schädlingsbekämpfung gegen die invasive Pflanze Ambrosia",
+    "ziele": [
+      "Wechselwirkungen von Organismen im Ökosystem kennenlernen",
+      "Vor- und Nachteile des Einsatzes von Käfern gegen Ambrosia abwägen und eine Entscheidung begründen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Präsentation", "Schülerinformationsblätter"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag, Unterrichtsgespräch", "lernhandlung": "Szenario und Leitfrage kennenlernen", "material": "Präsentation"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": "Recherche und Abwägung", "lernhandlung": "Informationen zu Pflanze und Käfern sammeln, Pro und Contra besprechen", "material": "Schülerinformationsblätter"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "Eigene Entscheidung zur Leitfrage vorstellen", "material": null},
+      {"name": "Hausaufgabe", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Recherche und Präsentation", "lernhandlung": "Andere invasive Art recherchieren und Präsentation vorbereiten", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen erschlossen", "Umfang 1-2 Schulstunden, keine Einzelstunde abgegrenzt", "Hausaufgabe als Phase aufgenommen", "Rechercheform (digital?) unklar"]
+}

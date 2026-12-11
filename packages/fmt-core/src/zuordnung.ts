@@ -743,7 +743,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['zeitMin', /(\d{1,2})[.,]5\s*stunden\b/, (m) => Math.round((Number(m[1]) + 0.5) * 60)],
     ['zeitMin', /(\d{1,2})\s*stunden\b/, (m) => Number(m[1]) * 60],
     ['zeitMin', /\b(?:eine|einer|einzel|unterrichts|schul)\s?stunde\b/, () => 45],
-    ['bildungsstufe', /(?:klasse|klassenstufe|jahrgang|jahrgangsstufe|jg\.?|\bkl\.?|\bklase)\s*(\d{1,2})\b/, (m) => stageOfGrade(Number(m[1]))],
+    // „Klasse ab 9“ (reale WLO-Pläne, 2026-12-11) wie „Klasse 9“.
+    ['bildungsstufe', /(?:klasse|klassenstufe|jahrgang|jahrgangsstufe|jg\.?|\bkl\.?|\bklase)\s*(?:ab\s+)?(\d{1,2})\b/, (m) => stageOfGrade(Number(m[1]))],
     ['bildungsstufe', /\b(\d{1,2})\.\s*(?:klasse|jahrgang)/, (m) => stageOfGrade(Number(m[1]))],
     ['bildungsstufe', /grundschul|primarstufe/, () => 'primar'],
     ['bildungsstufe', /sekundarstufe\s*(?:i|1)\b|sek\.?\s*(?:i|1)\b|mittelstufe|realschule|gesamtschule|hauptschule/, () => 'sek1'],
@@ -761,7 +762,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ],
     [
       'bildungsstufe',
-      /\bberufsvorbereitungsjahr\b|\bbvj\b|\bausbildungsvorbereitung\b|\bmeisterschule\b|\bausbildereignung\b|\bada-schein\b|berufsschul|\bberufskolleg\w*|\bfachschule\b|\bpflegeschule\w*|berufsbildung|auszubildende|azubi|\blehrjahr\b|\w+ausbildung\b|\bausbildung\b|\blernfeld\b|fachinformatiker|kaufleute|kaufmann|kauffrau|mechatroniker|elektroniker|\w+fachleute\b|uberbetrieblich\w*/,
+      /\bberufsvorbereitungsjahr\b|\bbvj\b|\bausbildungsvorbereitung\b|\bmeisterschule\b|\bausbildereignung\b|\bada-schein\b|berufsschul|\bberufskolleg\w*|\bfachschule\b|berufsfachschul\w*|handelsschul\w*|\bpflegeschule\w*|berufsbildung|auszubildende|azubi|\blehrjahr\b|\w+ausbildung\b|\bausbildung\b|\blernfeld\b|fachinformatiker|kaufleute|kaufmann|kauffrau|mechatroniker|elektroniker|\w+fachleute\b|uberbetrieblich\w*/,
       () => 'berufsbildung'
     ],
     ['bildungsstufe', /\w*studium\b|\buni\b|\btutorium\b|studiengang|\bsemester\b/, () => 'hochschule'],

@@ -1,0 +1,43 @@
+{
+  "wlo_id": "46853420-a798-42cf-8276-352784244c23",
+  "titel": "Arbeitslosigkeit – was kann und was soll die Wirtschaftspolitik tun?",
+  "anbieter": "Joachim Herz Stiftung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.teacheconomy.de/unterrichtsmaterial/wirtschaftspolitik/arbeitslosigkeit-wirtschaftspolitische-massnahmen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Risikogruppen und Ursachen von Arbeitslosigkeit",
+    "ziele": [
+      "Anhand von Statistiken besonders betroffene Gruppen erkennen",
+      "Verschiedene Ursachen von Arbeitslosigkeit erklären",
+      "Ergebnisse in der Klasse präsentieren"
+    ],
+    "vorwissen": "Angebots- und Nachfragetheorie, Arbeitslosenquote, Marktmodell",
+    "lerngruppe": null,
+    "ausstattung": ["PC mit Beamer", "Interaktive Statistik", "Materialien M1 und M2", "Arbeitsblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Unterrichtsgespräch",
+       "methode": "Analyse einer interaktiven Statistik", "lernhandlung": "Zahlen auswerten und betroffene Personengruppen erkennen",
+       "material": "Interaktive Statistik Risikogruppen"},
+      {"name": "Erarbeitung I / Sicherung I", "minuten": 20, "sozialform": "Gruppenarbeit",
+       "methode": "Gruppenarbeit mit Präsentation", "lernhandlung": "Ursachen von Arbeitslosigkeit aus Fallgeschichten erarbeiten und vorstellen",
+       "material": "M1, M2"},
+      {"name": "Vertiefung I", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": "Arbeitsblatt", "lernhandlung": "Zusatzaufgaben zu Ursachen bearbeiten",
+       "material": "Arbeitsblatt Ursachen von Arbeitslosigkeit"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Zusatzaufgabe für schnellere Lernende oder als Hausaufgabe", "pruefung_leistung": false},
+  "unsicher": ["Sozialform der Vertiefung I nicht genannt, Einzelarbeit erschlossen", "Dauer 45 aus Phasensumme, im Text nur 2 Unterrichtsstunden", "Fach aus Thema (Wirtschaftspolitik)"]
+}

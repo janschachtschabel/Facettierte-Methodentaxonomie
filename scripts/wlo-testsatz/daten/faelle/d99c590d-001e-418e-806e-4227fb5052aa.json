@@ -1,0 +1,53 @@
+{
+  "wlo_id": "d99c590d-001e-418e-806e-4227fb5052aa",
+  "titel": "Kartoffelsorten erkunden",
+  "anbieter": "Leuphana Universität Lüneburg",
+  "lizenz": "CC_BY_SA",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Welche Kartoffelsorte eignet sich am besten für Kartoffelspalten?",
+    "ziele": [
+      "Kartoffelsorte und Kochtyp als mögliche Einflussgrößen erkennen",
+      "Kriterien zur Beurteilung festlegen und einen Versuch systematisch durchführen",
+      "Ergebnisse festhalten, Schlussfolgerungen ziehen und weiterführende Fragen formulieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Interaktives Whiteboard oder Tafel", "Ofen", "Küchenmesser und Schneidbretter", "verschiedene Kartoffelsorten", "Arbeitsblätter", "PowerPoint-Präsentation"],
+    "besonderheiten": "Phasen nach 5E-Modell; Sicherheitshinweise zu Messer und Ofen nötig"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg (Engage)", "minuten": null, "sozialform": "Plenum",
+       "methode": "Erzählimpuls mit Rezeptfoto, ggf. Think-Pair-Share", "lernhandlung": "Eigene Erfahrungen berichten, Kartoffelverpackungen untersuchen, Sorten und Kochtypen benennen, Vermutungen äußern",
+       "material": "Rezeptfoto, Kartoffeln in Verpackung, Tafel/IWB"},
+      {"name": "Erarbeitung (Explore)", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Experiment mit Verkostung", "lernhandlung": "Kartoffelspalten zubereiten, Beurteilungskriterien entwickeln, blind verkosten und Ergebnisse notieren",
+       "material": "Kochrezept, Küchenutensilien, Infokarten, Protokollbögen"},
+      {"name": "Sicherung (Explain)", "minuten": null, "sozialform": "Plenum",
+       "methode": "Ergebnistabelle an Tafel/IWB", "lernhandlung": "Gruppenergebnisse zusammentragen, Schluss ziehen und erklären",
+       "material": "Tafel/IWB, Arbeitsblätter"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum",
+       "methode": "Resümee, ggf. Think-Pair-Share", "lernhandlung": "Erkenntnis kurz zusammenfassen, z. B. als Kommentar zum Rezept",
+       "material": null},
+      {"name": "Vertiefung/Transfer (Elaborate)", "minuten": null, "sozialform": "Plenum",
+       "methode": "Fragen sammeln", "lernhandlung": "Offene Fragen formulieren, Anregungen für Recherche zuhause aufnehmen",
+       "material": "Tafel/IWB oder Notizzettel"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Infokarten und vorstrukturierte Arbeitsblätter als Hilfen", "pruefung_leistung": false},
+  "unsicher": [
+    "Dauer nur aus Fußnote (Planung auf 45 Minuten) erschlossen",
+    "Tabellentext im PDF teilweise zerrissen, Zuordnung zu Phasen nicht immer eindeutig",
+    "Klasse nicht angegeben"
+  ]
+}

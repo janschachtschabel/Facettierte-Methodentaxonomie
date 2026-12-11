@@ -1,0 +1,14 @@
+{
+  "wlo_id": "7d97906e-f3b4-47cf-83f2-d863d0587daa",
+  "titel": "Est-ce que nous voulons organiser un Grand Don?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/fremdsprachen/franzoesisch/unterrichtseinheit/ue/est-ce-que-nous-voulons-organiser-un-grand-don/",
+  "verlaufsplan": false,
+  "grund_kein_plan": "Ablauf nur für die ganze Reihe (8-12 Stunden), ohne Zuordnung der Phasen zu einzelnen Stunden; keine abgrenzbare Einzelstunde",
+  "stunde": null,
+  "eingabe": null,
+  "referenz": null,
+  "merkmale": null,
+  "unsicher": ["Grenzfall: phasischer Reihenablauf vorhanden, aber keine Stundengrenzen erkennbar"]
+}

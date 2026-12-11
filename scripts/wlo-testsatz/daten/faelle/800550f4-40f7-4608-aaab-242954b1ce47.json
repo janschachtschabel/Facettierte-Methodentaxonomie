@@ -1,0 +1,38 @@
+{
+  "wlo_id": "800550f4-40f7-4608-aaab-242954b1ce47",
+  "titel": "Bau eines Feuerlöschers",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/chemie/unterrichtseinheit/ue/bau-eines-feuerloeschers/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Stunde Schülerversuch (eine von 2)",
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Einen Schaumlöscher mit Kohlenstoffdioxid selbst konstruieren",
+    "ziele": [
+      "Vorwissen zu Kohlenstoffdioxid verknüpfen, um einen Feuerlöscher zu bauen",
+      "Einen Versuch eigenständig planen, durchführen und verbessern",
+      "Im Team experimentieren und Ergebnisse fachsprachlich präsentieren"
+    ],
+    "vorwissen": "Erstickende Wirkung von Kohlenstoffdioxid, Entstehung aus Brausetablette, Umgang mit Kunststoffspritzen",
+    "lerngruppe": null,
+    "ausstattung": ["medizinische Kunststoffspritzen", "Brausetabletten, Wasser, Spülmittel", "Aufgabenfolie/Arbeitsblatt"],
+    "besonderheiten": "Egg-Race-Format; vorangehende Stunde mit Online-Recherche und Brandsimulator"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag", "lernhandlung": "Ziel vorstellen, Vorwissen aus dem Lernzirkel reaktivieren", "material": null},
+      {"name": "Aufgabenstellung", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag", "lernhandlung": "Material, Aufgabe und Regeln kennenlernen", "material": "Aufgabenfolie"},
+      {"name": "Experimentierphase", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Egg Race / Schülerexperiment", "lernhandlung": "Feuerlöscher planen, ausprobieren, verbessern und testen", "material": "Spritzen, Brausetabletten"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Wettbewerb oder Demonstration", "lernhandlung": "Lösungen vorführen und erläutern", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Erschwerte Zusatzbedingungen für Geübte", "pruefung_leistung": false},
+  "unsicher": ["Letzte Zeile (Sicherung mit/nach Präsentation) in Präsentation integriert", "Phasennamen erschlossen", "Gruppenarbeit aus Hinweis auf Schülergruppen"]
+}

@@ -1,0 +1,43 @@
+{
+  "wlo_id": "7a23c688-1b5a-4610-a3c6-881b5ab61047",
+  "titel": "Mit Bluebot ein selbsterstelltes Tierquiz spielen",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/mit-bluebot-ein-selbsterstelltes-tierquiz-spielen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 11",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": "4",
+    "dauer_min": 45,
+    "thema": "Einstieg: Wie Tiere den Winter überstehen",
+    "ziele": [
+      "Arten der Überwinterung von Tieren benennen",
+      "Ein heimisches Tier für die Partnerarbeit auswählen",
+      "Überblick über Inhalt und Ziel der Reihe gewinnen"
+    ],
+    "vorwissen": "Grundlagen in der Programmierung von Bluebot",
+    "lerngruppe": "Anfänger und Fortgeschrittene",
+    "ausstattung": ["Wortkarten", "Arbeitsblatt"],
+    "besonderheiten": "Auftakt einer Reihe, die in ein Tierquiz mit Bluebot mündet"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Blitzlicht", "lernhandlung": "Vorwissen äußern, Überwinterungsarten kennenlernen, Reihenüberblick erhalten",
+       "material": "Wortkarten zu Überwinterungsarten"},
+      {"name": "Arbeitsphase", "minuten": 20, "sozialform": "Partnerarbeit",
+       "methode": null, "lernhandlung": "Arbeitsblatt bearbeiten und ein heimisches Tier wählen",
+       "material": "Arbeitsblatt Überwinterungsarten"},
+      {"name": "Abschluss", "minuten": 10, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Gewählte Tiere der Paare auf Übersicht festhalten, Rechercheauftrag erhalten",
+       "material": "Übersichtsblatt"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Minuten als ca.-Angaben", "Sozialform von Einführung und Abschluss erschlossen"]
+}

@@ -1,0 +1,46 @@
+{
+  "wlo_id": "1073bd3c-6f26-44d2-93e7-ff949f223ff1",
+  "titel": "Fake News - Selbstbestimmt im Netz",
+  "anbieter": "Heinrich-Böll-Stiftung e.V.",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.boell.de/de/selbstbestimmt-im-netz#Fake+News",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 2 (Lernreise Fake News)",
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Fake News verstehen, ihre Gefahren erkennen und Falschmeldungen prüfen",
+    "ziele": [
+      "Begriff Fake News und seine manipulative Absicht verstehen",
+      "Persönlichen Bezug zum Thema reflektieren",
+      "Gefahren von Fake News für Gesellschaft und Demokratie erkennen",
+      "Nachrichten mit Leitfragen auf Wahrheitsgehalt prüfen"
+    ],
+    "vorwissen": "kein Vorwissen nötig",
+    "lerngruppe": "ab 15 Jahren, alle Schularten, mindestens C1-Deutschkenntnisse",
+    "ausstattung": ["Ausgedruckte Arbeitsvorlagen", "Lerntagebuch", "Scheren", "optional Endgeräte oder Beamer"],
+    "besonderheiten": "Lerntagebuch begleitet die Einheit"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg ins Thema", "minuten": 20, "sozialform": "Plenum", "methode": "Moderiertes Gespräch mit Begriffsklärung", "lernhandlung": "Über Informationsquellen sprechen, Begriff klären, Lerntagebuch beginnen", "material": "Lerntagebuch"},
+      {"name": "Positionierung zum Thema", "minuten": 10, "sozialform": "Plenum", "methode": "Aufstellung im Raum (Positionslinie)", "lernhandlung": "Sich zwischen zwei Aussagen positionieren und begründen", "material": null},
+      {"name": "Gefahren von Fake News", "minuten": 15, "sozialform": "Plenum", "methode": "Beispielanalyse mit Klassendiskussion", "lernhandlung": "Beispielnachricht prüfen, Motive und Schäden diskutieren, Lerntagebuch ergänzen", "material": "Arbeitsvorlage, Lerntagebuch"},
+      {"name": "Wahr oder falsch? Fake News selber erkennen", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Spiel zum Erkennen von Fake News", "lernhandlung": "Nachrichten einschätzen, mit Analysehilfe prüfen, Auflösung besprechen", "material": "Arbeitsvorlagen mit Beispielen, Analysehilfe und Auflösung"},
+      {"name": "Reflexion und Abschluss", "minuten": 15, "sozialform": null, "methode": null, "lernhandlung": "Einheit reflektieren und abschließen", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Optionales Modul (30 min) ausgelassen",
+    "Details der Abschlussphase im gekürzten Text nicht enthalten",
+    "Fach: viele Fächer empfohlen, Medienbildung gewählt",
+    "Stufe aus Metadaten; Zielgruppe ab 15 Jahren (Grenze Sek I/II)",
+    "Digitale Geräte nur optional"
+  ]
+}

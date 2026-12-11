@@ -1,0 +1,43 @@
+{
+  "wlo_id": "b4d43847-f5b0-4d67-9438-47f5b03d6711",
+  "titel": "Kinderrechte in Aktion: Rollenspiel zur E-Schrott-Entsorgung und Mülltrennung",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/natur-und-umwelt/unterrichtseinheit/ue/kinderrechte-in-aktion-rollenspiel-zur-e-schrott-entsorgung-und-muelltrennung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3 (danach Doppelstunde)",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Kinderrechte kennenlernen und auf Kinder auf einer Elektroschrott-Deponie beziehen",
+    "ziele": [
+      "die zehn grundlegenden Kinderrechte kennenlernen",
+      "eigenes Wohlbefinden mit der Lage arbeitender Kinder auf der Deponie vergleichen",
+      "beurteilen, welche Kinderrechte für diese Kinder nicht erfüllt sind"
+    ],
+    "vorwissen": "Elektroschrott-Deponie Agbogbloshie aus vorangegangener Einheit",
+    "lerngruppe": null,
+    "ausstattung": ["Abspielgerät für Videos", "Tafel/Beamer/Whiteboard", "Kissen oder Stuhlkreis", "Duftkerze, Musik"],
+    "besonderheiten": "Teil einer Reihe zu Elektroschrott"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Wiederholung", "minuten": 10, "sozialform": "Plenum", "methode": "Sitzkreis mit Leitfragen", "lernhandlung": "Wissen über die Deponie aus vorigen Stunden abrufen", "material": "Kissen/Stuhlkreis, Duftkerze, Musik"},
+      {"name": "Gespräch über eigenes Wohlbefinden", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Sitzkreisgespräch", "lernhandlung": "über eigene Lebensbedingungen sprechen und mit den Kindern auf der Deponie vergleichen", "material": null},
+      {"name": "Erarbeitung Kinderrechte", "minuten": 20, "sozialform": "gemischt", "methode": "Erklärvideos und Arbeitsblatt", "lernhandlung": "zwei Videos ansehen, Verständnis klären, Kinderrechte auf dem Arbeitsblatt für die Deponie bewerten", "material": "zwei Erklärvideos, Arbeitsblatt 01, Tafel"},
+      {"name": "Auswertung", "minuten": 10, "sozialform": "Plenum", "methode": "Abfrage und Abstimmung", "lernhandlung": "Bewertungen sammeln, auszählen und gemeinsam ein Fazit ziehen", "material": "Tafel"}
+    ],
+    "summe_min": 50,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Grenze zwischen erster Stunde und Doppelstunde aus Ankündigung erschlossen",
+    "Phasensumme 50 min, Stundendauer nicht genannt",
+    "Zuordnung der Sozialform-Zeilen zu den Phasen teils unklar",
+    "Klasse nicht genannt"
+  ]
+}

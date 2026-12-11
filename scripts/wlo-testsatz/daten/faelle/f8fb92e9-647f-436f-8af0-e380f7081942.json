@@ -1,0 +1,51 @@
+{
+  "wlo_id": "f8fb92e9-647f-436f-8af0-e380f7081942",
+  "titel": "\"Handwerk\" – Was hat das eigentlich mit mir zu tun?",
+  "anbieter": "Deutscher Handwerkskammertag (DHKT) e. V.",
+  "lizenz": "COPYRIGHT_LICENSE",
+  "url": "https://www.handwerk-macht-schule.de/faecherwelt/geistes-und-gesellschaftswissenschaften/unterrichtseinheit/ue/handwerk-was-hat-das-eigentlich-mit-mir-zu-tun/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde (Einführung) von 4-6",
+  "eingabe": {
+    "fach": "Politik/Wirtschaft",
+    "stufe": "sek1",
+    "klasse": "9/10",
+    "dauer_min": 45,
+    "thema": "Bedeutung des Handwerks für den eigenen Alltag",
+    "ziele": [
+      "Vielfalt handwerklicher Berufe kennenlernen",
+      "Abhängigkeit des eigenen Alltags von Handwerksleistungen erkennen",
+      "Über die Systemrelevanz des Handwerks diskutieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblatt 1"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Mindmap", "lernhandlung": "Einführungsgeschichte lesen und Assoziationen zum Handwerk sammeln",
+       "material": "Einführungsgeschichte (Arbeitsblatt 1)"},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Recherche", "lernhandlung": "Handwerksberufe in der Handwerksordnung recherchieren und austauschen",
+       "material": "Handwerksordnung"},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Gedankenexperiment", "lernhandlung": "Sich einen Alltag ohne Handwerk vorstellen",
+       "material": "Einführungsgeschichte"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum",
+       "methode": "Klassendiskussion", "lernhandlung": "Systemrelevanz des Handwerks diskutieren",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Ablauf nur als Schrittfolge ohne Phasenminuten",
+    "Sozialformen nach Reihenfolge den Schritten zugeordnet",
+    "Phasennamen selbst vergeben",
+    "Ob die Recherche online erfolgt, unklar"
+  ]
+}

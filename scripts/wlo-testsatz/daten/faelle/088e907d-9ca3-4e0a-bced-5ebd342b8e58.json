@@ -1,0 +1,41 @@
+{
+  "wlo_id": "088e907d-9ca3-4e0a-bced-5ebd342b8e58",
+  "titel": "Was sieht ein Satellit? Dem Unsichtbaren auf der Spur",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/was-sieht-ein-satellit-dem-unsichtbaren-auf-der-spur/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Teil von 3 (Einheit 3 bis 4 Stunden)",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Reflexion und Absorption als Grundlage für Satellitenbilder",
+    "ziele": [
+      "Begriffe Reflexion und Absorption erklären und unterscheiden",
+      "Reflexionseigenschaften verschiedener Objekte kennenlernen",
+      "Zusammenhang zwischen Objektfarbe und Reflexion erklären"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit interaktivem Lernmodul"],
+    "besonderheiten": "Material auch auf Englisch, für bilingualen Unterricht nutzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Plenum", "methode": "Erläuterung des Lernmoduls", "lernhandlung": "Bedienung des computergestützten Moduls kennenlernen", "material": "Lernmodul"},
+      {"name": "Problematisierung", "minuten": null, "sozialform": "Plenum", "methode": "Problemstellung durch virtuelle Figur", "lernhandlung": "Ausgangsproblem aufnehmen", "material": "Lernmodul"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Versuch", "lernhandlung": "Reflexion und Absorption mithilfe eines Versuchs erschließen", "material": "Lernmodul"},
+      {"name": "Bündelung", "minuten": null, "sozialform": "Plenum", "methode": null, "lernhandlung": "Erkenntnisse zusammenfassen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Sozialformen nur je Block als 'Plenum, Gruppenarbeit' genannt; Zuordnung zu Phasen erschlossen",
+    "Ob der erste Block genau einer Stunde entspricht, ist offen"
+  ]
+}

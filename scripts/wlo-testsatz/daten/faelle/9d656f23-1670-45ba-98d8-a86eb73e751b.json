@@ -1,0 +1,17 @@
+{
+  "wlo_id": "9d656f23-1670-45ba-98d8-a86eb73e751b",
+  "titel": "Einführung der Sinusfunktion mit GEONExT",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/mathematik/unterrichtseinheit/ue/einfuehrung-der-sinusfunktion-mit-geonext/",
+  "verlaufsplan": false,
+  "grund_kein_plan": "nur Reihenablauf",
+  "stunde": null,
+  "eingabe": null,
+  "referenz": null,
+  "merkmale": null,
+  "unsicher": [
+    "Ablauf für 2 bis 3 Stunden ohne Stundengrenzen",
+    "Text behandelt Trigonometrie im Dreieck, nicht die Sinusfunktion aus dem Titel"
+  ]
+}

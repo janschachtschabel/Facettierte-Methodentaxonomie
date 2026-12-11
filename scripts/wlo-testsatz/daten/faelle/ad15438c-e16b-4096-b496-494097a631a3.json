@@ -1,0 +1,42 @@
+{
+  "wlo_id": "ad15438c-e16b-4096-b496-494097a631a3",
+  "titel": "Krebs: Entstehungsursachen und Therapiemöglichkeiten",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/krebs-entstehungsursachen-und-therapiemoeglichkeiten/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Krebs: Entstehung, auslösende Faktoren, Tumorviren und Therapien",
+    "ziele": [
+      "Allgemeines Wesen von Krebs erarbeiten und knapp beschreiben",
+      "Krebsauslösende Faktoren nennen und Wirkung von Tumorviren schematisch darstellen",
+      "Therapien nennen und Prävention diskutieren",
+      "Videoinformationen nach Relevanz filtern und strukturiert wiedergeben"
+    ],
+    "vorwissen": "Zellzyklus mit Mitose und Meiose, Aufbau und Lebensweise von Viren, Mutationen",
+    "lerngruppe": null,
+    "ausstattung": ["Folie/Projektion", "Video", "Tafel", "Arbeitsblätter"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Partnerarbeit", "methode": "stummer Impuls", "lernhandlung": "Sich über Einstiegsfolie austauschen", "material": "Arbeitsblatt 1 (Folie)"},
+      {"name": "Erarbeitung I", "minuten": 15, "sozialform": "gemischt", "methode": "Videoanalyse", "lernhandlung": "Wesen der Krankheit und Mutagene aus Video erarbeiten, Text verfassen", "material": "Video Abschnitt I, Arbeitsblatt 2"},
+      {"name": "Sicherung I", "minuten": 15, "sozialform": "Plenum", "methode": "Vorlesen und Diskussion", "lernhandlung": "Ergebnisse vortragen und diskutieren, Hefteintrag", "material": null},
+      {"name": "Erarbeitung II", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "Videoanalyse mit schematischer Darstellung", "lernhandlung": "Wirkungsweise von Tumorviren schematisch darstellen", "material": "Video Abschnitt II, Arbeitsblatt 2"},
+      {"name": "Sicherung II", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Präsentation / Gruppengespräche", "lernhandlung": "Ergebnisse vorstellen und diskutieren", "material": null},
+      {"name": "Erarbeitung III", "minuten": null, "sozialform": "Plenum", "methode": "Sammlung an der Tafel", "lernhandlung": "Therapiemöglichkeiten sammeln, Prävention diskutieren", "material": "Video Abschnitt III, Arbeitsblatt 2, Tafel"},
+      {"name": "Sicherung III", "minuten": 5, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Tafelanschrieb ins Heft übernehmen", "material": "Heft"}
+    ],
+    "summe_min": 65,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "optionale Vertiefungsaufgaben (Arbeitsblatt 3) zur Binnendifferenzierung", "pruefung_leistung": false},
+  "unsicher": ["Erarbeitung III mit 10-15 Minuten angegeben, daher null", "optionale Vertiefungsphase (10 Min.) nicht als Phase gezählt", "2 Unterrichtsstunden als 90 Minuten gewertet", "Stufe Sek I/II laut Metadaten"]
+}

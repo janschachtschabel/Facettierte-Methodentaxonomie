@@ -1,0 +1,50 @@
+{
+  "wlo_id": "d4d7a4a3-379f-49e6-97a4-a3379fe9e666",
+  "titel": "Netzwerkanalyse mit Ezlinavis unterrichten",
+  "anbieter": "forTEXT",
+  "lizenz": "CC_BY_SA",
+  "url": "https://portal.fortext.org/routinen/schulunterricht/netzwerkanalyse-mit-ezlinavis-unterrichten",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Figurenkonstellationen in Lessings Emilia Galotti per digitaler Netzwerkanalyse sichtbar machen",
+    "ziele": [
+      "Gattungsmerkmale des Trauerspiels erarbeiten",
+      "Dynamische Figurenkonstellationen erkennen, beschreiben und deuten",
+      "Netzwerkanalyse als Visualisierungswerkzeug für die Dramenanalyse nutzen",
+      "Ezlinavis als digitales Werkzeug zur Textvisualisierung einsetzen"
+    ],
+    "vorwissen": "Lektüre des Tooleintrags zu Ezlinavis; Kenntnis des Dramas",
+    "lerngruppe": null,
+    "ausstattung": ["Beamer", "Laptop", "PCs (2 Lernende je Gerät)", "Internetverbindung", "Dramentext gedruckt oder digital"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorab und Einstieg", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Brainstorming", "lernhandlung": "Vorbereitende Lektüre; Netzwerke und ihre Bestandteile sammeln",
+       "material": "Beamer, Laptop"},
+      {"name": "Problematisierung", "minuten": 15, "sozialform": "Unterrichtsgespräch",
+       "methode": "Unterrichtsgespräch mit Lehrerinput", "lernhandlung": "Netzwerkbegriffe auf literarische Texte übertragen; Gruppen einteilen",
+       "material": "Beamer, Laptop, Folien"},
+      {"name": "Erarbeitung", "minuten": 25, "sozialform": "Partnerarbeit",
+       "methode": "Teamarbeit am Rechner", "lernhandlung": "Mit Ezlinavis Netzwerke je Akt erstellen und Aufgaben bearbeiten",
+       "material": "PC, Ezlinavis, Dramentext, Steckbrief"},
+      {"name": "Sicherung", "minuten": 25, "sozialform": "Plenum",
+       "methode": "Präsentation und Diskussion", "lernhandlung": "Ergebnisse vorstellen und diskutieren",
+       "material": "Laptop, Beamer"},
+      {"name": "Reflexion & Transfer", "minuten": 15, "sozialform": "Unterrichtsgespräch",
+       "methode": "Unterrichtsgespräch", "lernhandlung": "Teilnetzwerke zusammenführen und Veränderungen dokumentieren",
+       "material": "Laptop, Beamer, Ezlinavis"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Sozialform Einstieg: Einzelarbeit und Unterrichtsgespräch kombiniert"]
+}

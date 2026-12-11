@@ -1,0 +1,42 @@
+{
+  "wlo_id": "bfbf42e2-0de8-439f-bf42-e20de8d39ff4",
+  "titel": "Textvisualisierung mit Voyant unterrichten",
+  "anbieter": "forTEXT",
+  "lizenz": "CC_BY_SA",
+  "url": "https://portal.fortext.org/routinen/schulunterricht/textvisualisierung-mit-voyant-unterrichten",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 der Unterrichtseinheit Lyrikanalyse",
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Digitaler Einstieg in die Gedichtanalyse: Themen und Motive eines Lyrikkorpus mit Voyant erkunden",
+    "ziele": [
+      "Das Analysetool Voyant kennen und anwenden",
+      "Grafiken und statistische Daten zu einem Gedichtkorpus auswerten und kritisch beurteilen",
+      "Aus Ergebnissen Interpretationshypothesen bilden und in kurzen Vorträgen vorstellen",
+      "Chancen und Grenzen von Distant Reading einschätzen"
+    ],
+    "vorwissen": "Als Hausaufgabe gelesener Kommentar zu Distant Reading mit eigener Definition; Englischkenntnisse",
+    "lerngruppe": null,
+    "ausstattung": ["PC je zwei Lernende", "Laptop und Beamer/Smartboard", "Tafel"],
+    "besonderheiten": "Durchführung im Computerraum; Textkorpus vorab auf dem Schulserver ablegen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorab und Einstieg", "minuten": 10, "sozialform": "Plenum", "methode": "Wordcloud als Bildimpuls mit Diskussion", "lernhandlung": "Wordcloud deuten und mit eigener Lektüre abgleichen", "material": "Präsentation, Beamer/Smartboard"},
+      {"name": "Problematisierung", "minuten": 15, "sozialform": "Lehrervortrag", "methode": "Lehrvortrag mit Video und Plenumsdiskussion", "lernhandlung": "Vermutungen zur Entstehung von Wordclouds äußern", "material": "Präsentation, Video"},
+      {"name": "Erarbeitung", "minuten": 40, "sozialform": "Partnerarbeit", "methode": null, "lernhandlung": "Korpus mit einem Voyant-Tool untersuchen und Kurzvortrag vorbereiten", "material": "Arbeitsblatt, PCs"},
+      {"name": "Sicherung", "minuten": 20, "sozialform": "Plenum", "methode": "Schülervorträge, Ergebnissammlung an der Tafel", "lernhandlung": "Ergebnisse vorstellen und vergleichen", "material": "Smartboard oder Tafel"}
+    ],
+    "summe_min": 85,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Phase 'Reflexion & Transfer' als Hausaufgabe/Folgestunde nicht aufgenommen",
+    "Minutenangaben als ca.-Werte im Text"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "wlo_id": "5d810841-d7b5-4896-8c0b-4b282a24cfac",
+  "titel": "Textadventures mit Twine erschaffen",
+  "anbieter": "Open Knowledge Foundation Deutschland e.V.",
+  "lizenz": "CC_BY",
+  "url": "https://jugendhackt.org/oer/projekte/textadventures-mit-twine-erschaffen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": "ab 12 Jahren",
+    "dauer_min": 360,
+    "thema": "Interaktive Textadventures mit dem Werkzeug Twine gestalten",
+    "ziele": [
+      "Umgang mit Twine erlernen",
+      "gesellschaftliche Themen in eine interaktive Geschichte einbauen",
+      "Grundlagen von HTML und CSS beim Einbinden von Medien kennenlernen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "bis 18 Teilnehmende mit bis zu drei Mentorinnen und Mentoren",
+    "ausstattung": ["Notebooks/PCs", "Browser", "Internet", "Beamer"],
+    "besonderheiten": "außerschulischer Workshop; Detailbeschreibung der Phasen in separatem Dokument"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Idee, Konzept und Übung", "minuten": 185, "sozialform": null, "methode": null, "lernhandlung": "Ideen entwickeln, Konzept erstellen, Twine üben", "material": null},
+      {"name": "Umsetzung", "minuten": 85, "sozialform": null, "methode": null, "lernhandlung": "Textadventure umsetzen", "material": "Twine"},
+      {"name": "Endvorbereitung", "minuten": 30, "sozialform": null, "methode": null, "lernhandlung": "Ergebnisse fertigstellen", "material": null},
+      {"name": "Präsentation und Diskussion", "minuten": 50, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Ergebnisse vorstellen und diskutieren", "material": "Beamer"}
+    ],
+    "summe_min": 350,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Workshop statt Schulstunde, Phasen nur mit Namen und Dauer",
+    "Phasensumme 350 min weicht von genannten ca. 6 Stunden ab",
+    "Fach aus Metadaten"
+  ]
+}

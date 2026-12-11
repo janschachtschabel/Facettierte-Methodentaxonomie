@@ -1,0 +1,51 @@
+{
+  "wlo_id": "1fea1854-4332-4608-82c1-308f85b45f83",
+  "titel": "Eine digitale Rallye im Fischereihafen Cuxhaven",
+  "anbieter": "Kompetenzzentrum Regionales Lernen / Universität Vechta",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.uni-vechta.de/fileadmin/user_upload/ISPA/Publikationen/ISPA_Mitteilungen/Veroeffentlichung_Lernort_Cuxhaven_Flath_Diersen_Castillo_Gruene_Reihe.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde zur schulischen Vorbereitung der Erkundung",
+  "eingabe": {
+    "fach": "Geografie",
+    "stufe": "sek1",
+    "klasse": "9/10",
+    "dauer_min": 90,
+    "thema": "Cuxhaven als Standort der Fischwirtschaft – Vorbereitung einer Hafenerkundung",
+    "ziele": [
+      "Informationen aus einer digitalen Karte entnehmen und die Lage Cuxhavens beschreiben",
+      "Wichtige Fischfanggebiete der Weltmeere benennen und verorten",
+      "Produkte Cuxhavener Firmen Stufen der Produktionskette zuordnen",
+      "Produktionsschritte der Fischverarbeitung aus einem Film erläutern",
+      "Aufgaben eines Hafens und Umschlagsarten von Fisch vergleichen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Smartboard/Beamer", "Internetverbindung", "mobile Endgeräte mit App Actionbound", "DVD-Film"],
+    "besonderheiten": "Vorbereitung einer außerschulischen App-Rallye im Fischereihafen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Schiffsverkehr weltweit", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Lehrer-Schüler-Gespräch an interaktiver Echtzeitkarte", "lernhandlung": "Schiffsarten, Fanggebiete und Häfen auf der Karte erkennen und benennen",
+       "material": "Online-Schifffahrtskarte, Legende"},
+      {"name": "Untersuchung von Produkten", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Gegenstandsuntersuchung", "lernhandlung": "Produkte Cuxhavener Firmen untersuchen und Gemeinsamkeit herausstellen",
+       "material": "Produkte der Cuxhavener Fischwirtschaft"},
+      {"name": "Räumliche Einordnung und Filmanalyse", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Filmanalyse", "lernhandlung": "Cuxhaven auf der Karte verorten; Produktionsschritte aus dem Film herausarbeiten",
+       "material": "Film (12 Minuten), Arbeitsblatt, Tippkarte"},
+      {"name": "Inhaltliche Vorbereitung der Erkundung", "minuten": null, "sozialform": null,
+       "methode": "Arbeitsblatt", "lernhandlung": "Hafentypen, Hafenaufgaben und Arten des Güterumschlags erarbeiten",
+       "material": "Arbeitsblatt, Tippkarte"},
+      {"name": "Organisation und App-Einführung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Anleitung", "lernhandlung": "Ablauf und Gruppen klären; App und Rallye herunterladen",
+       "material": "Anleitung mit QR-Code, mobile Endgeräte"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Tippkarte mit Lösungsbegriffen als Wortwolke", "pruefung_leistung": false},
+  "unsicher": ["Tabelle ohne explizite Phasennamen, Phasen aus Inhaltsspalte abgeleitet", "Sozialform Produktuntersuchung als Einzel-/Partnerarbeit angegeben", "Sozialform Arbeitsblattphase nicht genannt"]
+}

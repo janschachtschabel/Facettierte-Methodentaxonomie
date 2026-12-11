@@ -1,0 +1,49 @@
+{
+  "wlo_id": "8ff6e3b2-394a-4d42-9344-e3fdda5a4988",
+  "titel": "Handel: Vielfalt, Arbeitsteilung, Arbeitskräfte",
+  "anbieter": "https://insert.schule.at",
+  "lizenz": "CC_BY_NC_SA",
+  "url": "https://insert.schule.at/unterrichtsmaterial/konsum/handel-vielfalt-arbeitsteilung-arbeitskraefte",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Einheit 1 von 2",
+  "eingabe": {
+    "fach": "Wirtschaftskunde",
+    "stufe": "sek1",
+    "klasse": "6",
+    "dauer_min": 50,
+    "thema": "Vielfalt der Unternehmensformen im Handel",
+    "ziele": [
+      "gemeinsam eine Definition von Handel entwickeln",
+      "Bilder von Einkaufssituationen Begriffen zuordnen und die Zuordnung begründen",
+      "durch Bildvergleich Unterschiede zwischen Unternehmensformen im Handel herausarbeiten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "6. Schulstufe, Mittelschule und AHS-Unterstufe (Österreich)",
+    "ausstattung": ["Tafel", "Arbeitsblätter M1 und M2", "unterrichtsbegleitende Präsentation"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: einleitende Frage und Kurzdefinition", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Impulsfrage und gemeinsame Begriffsdefinition", "lernhandlung": "Einkaufsorte nennen und eine erste Definition von Handel erarbeiten und notieren",
+       "material": "Tafel, Heft"},
+      {"name": "Erarbeitung: Visualisierung und Erweiterung der Definition", "minuten": 15, "sozialform": "Einzelarbeit",
+       "methode": "Begriffe in Verlaufsdiagramm einordnen", "lernhandlung": "Handelskette darstellen, Groß- und Einzelhandel klären",
+       "material": "Arbeitsblatt M1, Tafelbild"},
+      {"name": "Erarbeitung: Bildzuordnung und -beschreibung", "minuten": 20, "sozialform": "Einzelarbeit",
+       "methode": "Arbeit mit Bildern", "lernhandlung": "Fotos Einkaufsformen zuordnen, begründen und zwei Bilder vergleichen",
+       "material": "Arbeitsblatt M2"},
+      {"name": "Sicherung", "minuten": 5, "sozialform": "Einzelarbeit",
+       "methode": "Ergänzung der Heftdefinition", "lernhandlung": "Definition um Handelskette und Rolle des Staates ergänzen",
+       "material": "Heft"}
+    ],
+    "summe_min": 50,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Sozialform der Erarbeitungsphasen nicht ausdrücklich genannt, Einzelarbeit angenommen",
+    "Sicherungsphase im Layout zusätzlich als Meinungspositionierung beschriftet, Inhalt passt nicht dazu"
+  ]
+}

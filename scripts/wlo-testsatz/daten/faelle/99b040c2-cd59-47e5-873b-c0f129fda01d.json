@@ -1,0 +1,14 @@
+{
+  "wlo_id": "99b040c2-cd59-47e5-873b-c0f129fda01d",
+  "titel": "Idempotente Zahlen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/mathematik/unterrichtseinheit/ue/idempotente-zahlen/",
+  "verlaufsplan": false,
+  "grund_kein_plan": "Nur Beschreibung der Einheit und Kompetenzen, kein gegliederter Stundenablauf im Text",
+  "stunde": null,
+  "eingabe": null,
+  "referenz": null,
+  "merkmale": null,
+  "unsicher": ["Verlaufshinweise liegen nur auf verlinkter Unterseite, nicht im Text"]
+}
