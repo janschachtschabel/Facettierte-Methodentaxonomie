@@ -15,6 +15,8 @@ const Q3 = 'wartet auf Q3';
 const Q4 = 'wartet auf Q4';
 const Q6 = 'wartet auf Q6';
 const QD2 = 'wartet auf QD2';
+/** A 20-minute frame asked as a whole sequence: the concept chain's minimum lengths need 30 minutes (Zielart aus den Zielen, 2026-12-11). */
+const ZEIT20 = 'Ablauf in 20 min: Mindestdauern der Kette ergeben 30 min';
 
 export const REIHE5: Qualitaetsfall[] = [
   // Grundschule
@@ -24,7 +26,7 @@ export const REIHE5: Qualitaetsfall[] = [
     // Q3 asks for the plan (modus ablauf); that /match plans on its own is Q6 (server test).
     anfrage: { modus: 'ablauf' },
     erwartet: { ketteNicht: 'kooperatives-lernen', angenommen: ['zielart'], themaNicht: ['Klassenraum'] },
-    bekannt: { ketteNicht: Q3, pflichtangaben: Q3 }
+    bekannt: { zeit: ZEIT20 }
   },
   {
     id: 'gs1-deutsch-anlaute-ohneschrift',
@@ -116,7 +118,7 @@ export const REIHE5: Qualitaetsfall[] = [
     id: 's1-geschichte-karikatur',
     text: 'Geschichte Klasse 9, Weimarer Republik, Quellenarbeit mit Karikaturen, 45 Minuten, 25 Schüler',
     erwartet: { ketteNicht: 'kooperatives-lernen', angenommen: ['zielart'], enthaelt: 'karikatur-bildanalyse' },
-    bekannt: { ketteNicht: Q3, pflichtangaben: Q3, enthaelt: QD2 }
+    bekannt: { enthaelt: QD2 }
   },
   {
     id: 's1-politik-wahlalter-urteil',
@@ -280,7 +282,7 @@ export const REIHE5: Qualitaetsfall[] = [
     // Q3 asks for the plan (modus ablauf); that /match plans on its own is Q6 (server test).
     anfrage: { modus: 'ablauf' },
     erwartet: { planungsprofil: 'betrieb', nicht: ['gebundene-musik-rhythmus'], pflichtFehlt: ['ziel'], enthaelt: 'vier-stufen-methode' },
-    bekannt: { enthaelt: QD2 }
+    bekannt: { enthaelt: QD2, zeit: ZEIT20 }
   },
   {
     id: 'bs-wirtschaft-pruefungsvorb',

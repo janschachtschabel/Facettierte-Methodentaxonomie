@@ -20,4 +20,13 @@ describe('Stufe aus Angaben realer Unterrichtspläne', () => {
     expect(k('Wirtschaftslehre, Höhere Handelsschule, 45 Minuten').bildungsstufe).toBe('berufsbildung');
     expect(k('Informatik, zweijährige Berufsfachschule, 90 Minuten').bildungsstufe).toBe('berufsbildung');
   });
+  it('die ausdrückliche Stufe im ersten Satz schlägt spätere Erwähnungen', () => {
+    expect(k('Sport, Erwachsenenbildung, 120 Minuten. Vorwissen: aus der Sek I bekannt.').bildungsstufe).toBe('erwachsenenbildung');
+    expect(k('Deutsch, Grundschule, 90 Minuten. Die Lernenden sollen wie in Klasse 6 lesen.').bildungsstufe).toBe('primar');
+    expect(k('Biologie, Sekundarstufe II, 90 Minuten. Vorwissen: Zellbau aus Sek I.').bildungsstufe).toBe('sek2');
+    expect(k('Informatik, Erwachsenenbildung, 90 Minuten. Viele haben ein Studium begonnen.').bildungsstufe).toBe('erwachsenenbildung');
+  });
+  it('„Klasse 1. Ausbildungsjahr“ ist Berufsbildung, keine Grundschule', () => {
+    expect(k('Metalltechnik, Klasse 1. Ausbildungsjahr, 90 Minuten.').bildungsstufe).toBe('berufsbildung');
+  });
 });

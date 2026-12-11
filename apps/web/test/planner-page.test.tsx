@@ -560,7 +560,8 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
 
 describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
   const N07 = 'Mathematik Klasse 8, lineare Funktionen, 90 Minuten, Erfindungsaufgabe mit kontrastierenden Fällen, Teilgruppe: 6 Lernende mit geringem Vorwissen';
-  const N08 = 'Biologie Klasse 7, Fotosynthese, 45 Minuten, Teilgruppe: 4 Lernende DaZ Niveau A2';
+  // The chain is named: a subgroup alone no longer picks the cooperative chain (WLO-Realtest 2026-12-11).
+  const N08 = 'Biologie Klasse 7, Fotosynthese, 45 Minuten, kooperatives Lernen Stunde, Teilgruppe: 4 Lernende DaZ Niveau A2';
   const pruefen = () => fireEvent.click(screen.getByRole('button', { name: /^(Vorschläge holen|Erneut prüfen)$/ }));
   const gruppen = () => screen.getAllByRole('region', { name: /^Entscheidung für / });
 
