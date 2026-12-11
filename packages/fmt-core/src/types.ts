@@ -610,6 +610,8 @@ export interface FmtData {
   wloMaterialrollen?: WloMaterialrollen;
   /** Material vocabularies and method annotation, draft (data/entwurf, optional); not read by search or planning. */
   materialEntwurf?: MaterialEntwurf;
+  /** Quality hints by basic dimension, draft (data/entwurf/qualitaetshinweise.json, optional); display only. */
+  qualitaetEntwurf?: import('./fmt4/qualitaet.js').QualitaetEntwurf;
 }
 
 /**
@@ -956,6 +958,8 @@ export interface CatalogBundle {
   wloMaterialrollen?: WloMaterialrollen;
   /** Materialanbindung im Entwurf (data/entwurf): Vokabulare und Auszeichnung der Methoden; wirkt nicht auf die Planung. */
   materialEntwurf?: MaterialEntwurf;
+  /** Qualitätshinweise nach Basisdimensionen (Entwurf, nur Anzeige). */
+  qualitaetEntwurf?: import('./fmt4/qualitaet.js').QualitaetEntwurf;
   /** Ausgelieferte SKOS-Dateien unter /vocabs/ ohne Endung, Entwürfe als `entwurf/<id>`. */
   skosDateien?: string[];
 }

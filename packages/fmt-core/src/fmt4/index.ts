@@ -8,3 +8,5 @@ export * from './anzeige.js';
 export * from './muster.js';
 export * from './konsistenz.js';
 export * from './vermerk.js';
+export * from './schritte.js';
+export * from './qualitaet.js';

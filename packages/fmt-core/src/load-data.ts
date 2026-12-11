@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { OehSubjectCrosswalk } from './fach.js';
 import type { WloMaterialrollen } from './types.js';
 import type { MaterialAuszeichnung, MaterialVokabulare } from './materialentwurf.js';
+import type { QualitaetEntwurf } from './fmt4/qualitaet.js';
 import type { Arrangement, Aussageart, Baustein, FacetMeta, FmtData, FmtMeta, Funktionskette, Passungsregel, Merkmal, Scheme, PlanungsprofileRegelsatz, TeilgruppenRegelsatz, WFeld } from './types.js';
 
 export function loadFmtData(dataDir: string): FmtData {
@@ -47,6 +48,10 @@ export function loadFmtData(dataDir: string): FmtData {
       ? { vokabulare: readJson<MaterialVokabulare>('entwurf/materialvokabulare.json'), auszeichnung: readJson<MaterialAuszeichnung>('entwurf/materialauszeichnung.json') }
       : undefined;
 
+  // Qualitätshinweise nach Basisdimensionen, Entwurf (data/entwurf): nur Anzeige.
+  const qualitaetPfad = path.join(dataDir, 'entwurf', 'qualitaetshinweise.json');
+  const qualitaetEntwurf = fs.existsSync(qualitaetPfad) ? readJson<QualitaetEntwurf>('entwurf/qualitaetshinweise.json') : undefined;
+
   return {
     VERSION: meta.version,
     NS: meta.NS,
@@ -68,6 +73,7 @@ export function loadFmtData(dataDir: string): FmtData {
     faecher,
     weiterleitungen,
     wloMaterialrollen,
-    materialEntwurf
+    materialEntwurf,
+    qualitaetEntwurf
   };
 }

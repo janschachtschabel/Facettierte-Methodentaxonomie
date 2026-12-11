@@ -10,9 +10,13 @@
  * K6  Handlungsebene fehlt oder passt nicht zur Reichweite (Hinweis)
  * K7  abgeleitete/zusammengelegte Facette widerspricht der führenden (Fehler; AFB/Bloom und Feedbackbeziehung: Hinweis)
  * K8  Differenzierung makro/mikro ohne Gegenstand (Hinweis); uniform mit Gegenstand ist erlaubt und heißt „selbst gewählt“
+ * K9  ICAP der Methode höher als jeder Schritt (Hinweis)
+ * K10 Bloom-Stufe der Methode höher als jede Handlung im Ablauf (Hinweis, Alignment)
+ * K11 Nachweisform ohne Handlung, in der sie entsteht (Hinweis, Alignment)
  */
 import type { Aussage, Facette, Profil } from './typen.js';
 import type { MusterRegister } from './muster.js';
+import { alignment, icapUeberSchritten } from './schritte.js';
 
 export interface KonsistenzBefund {
   regel: string;
@@ -93,6 +97,12 @@ function pruefeMethode(p: Profil, out: KonsistenzBefund[]): void {
   }
 
   pruefeAbleitungen(p, b);
+
+  const icap = icapUeberSchritten(p);
+  if (icap.length) b('K9', 'hinweis', `Engagement ${icap.join(', ')} zeigt kein Schritt des Ablaufs.`);
+  const al = alignment(p);
+  if (al.zielUeberAblauf.length) b('K10', 'hinweis', `Denkstufe ${al.zielUeberAblauf.join(', ')} über dem Ablauf (höchste Handlung: ${al.ablaufStufe}).`);
+  if (al.nachweisOhneHandlung.length) b('K11', 'hinweis', `Nachweisform ${al.nachweisOhneHandlung.join(', ')} ohne passende Handlung im Ablauf.`);
 
   const modus = werte(p, 'differentiation.mode').map(String);
   if (modus.some((m) => m === 'makro' || m === 'mikro') && !aktiv(p, 'differentiation.object').length) {
