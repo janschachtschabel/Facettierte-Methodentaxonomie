@@ -27,6 +27,11 @@
     "erwerb",
     "verstehen"
   ],
+  "handlung": [
+    "act.ask",
+    "act.read",
+    "act.recall"
+  ],
   "engagement": [
     "konstruktiv"
   ],

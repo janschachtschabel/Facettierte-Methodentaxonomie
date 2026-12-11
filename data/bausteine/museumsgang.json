@@ -28,6 +28,10 @@
     "verstehen",
     "diagnose"
   ],
+  "handlung": [
+    "act.give_feedback",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "aktiv",
     "interaktiv"

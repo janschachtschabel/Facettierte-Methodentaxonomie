@@ -23,6 +23,12 @@
     "orientierung",
     "verstehen"
   ],
+  "handlung": [
+    "act.present",
+    "act.explain",
+    "act.judge",
+    "act.ask"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

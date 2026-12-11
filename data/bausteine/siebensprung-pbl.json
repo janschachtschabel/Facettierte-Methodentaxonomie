@@ -23,6 +23,12 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.ask",
+    "act.explain",
+    "act.read"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

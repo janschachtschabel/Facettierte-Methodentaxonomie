@@ -25,6 +25,11 @@
     "verstehen",
     "orientierung"
   ],
+  "handlung": [
+    "act.create",
+    "act.negotiate",
+    "act.present"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

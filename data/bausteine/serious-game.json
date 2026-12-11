@@ -24,6 +24,12 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.explore",
+    "act.observe",
+    "act.compare",
+    "act.judge"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

@@ -28,6 +28,10 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.perform_artistic"
+  ],
   "engagement": [
     "interaktiv"
   ],

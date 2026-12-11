@@ -24,6 +24,10 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.present"
+  ],
   "engagement": [
     "interaktiv"
   ],

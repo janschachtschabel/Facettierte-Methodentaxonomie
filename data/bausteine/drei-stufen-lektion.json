@@ -24,6 +24,11 @@
     "erwerb",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.listen_watch",
+    "act.observe",
+    "act.recall"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

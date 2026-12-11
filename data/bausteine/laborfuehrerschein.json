@@ -25,6 +25,11 @@
     "konsolidierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.observe",
+    "act.give_feedback"
+  ],
   "engagement": [
     "aktiv"
   ],

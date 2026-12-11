@@ -23,6 +23,9 @@
     "orientierung",
     "erwerb"
   ],
+  "handlung": [
+    "act.read"
+  ],
   "engagement": [
     "passiv",
     "aktiv"

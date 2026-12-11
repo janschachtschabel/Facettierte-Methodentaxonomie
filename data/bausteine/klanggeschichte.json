@@ -27,6 +27,12 @@
     "anwendung",
     "verstehen"
   ],
+  "handlung": [
+    "act.explore",
+    "act.create",
+    "act.perform_artistic",
+    "act.justify"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

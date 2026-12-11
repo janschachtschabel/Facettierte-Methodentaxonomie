@@ -24,6 +24,10 @@
     "orientierung",
     "verstehen"
   ],
+  "handlung": [
+    "act.explain",
+    "act.justify"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

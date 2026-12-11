@@ -28,6 +28,10 @@
     "anwendung",
     "verstehen"
   ],
+  "handlung": [
+    "act.observe",
+    "act.perform_artistic"
+  ],
   "engagement": [
     "interaktiv"
   ],

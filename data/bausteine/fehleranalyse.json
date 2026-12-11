@@ -26,6 +26,11 @@
     "konsolidierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.execute_procedure",
+    "act.explain"
+  ],
   "engagement": [
     "konstruktiv"
   ],

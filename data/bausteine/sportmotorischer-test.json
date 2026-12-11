@@ -23,6 +23,10 @@
   "lernfunktion": [
     "diagnose"
   ],
+  "handlung": [
+    "act.observe",
+    "act.perform_movement"
+  ],
   "engagement": [
     "aktiv"
   ],

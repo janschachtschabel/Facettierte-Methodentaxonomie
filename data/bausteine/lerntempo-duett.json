@@ -24,6 +24,10 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.compare",
+    "act.execute_procedure"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -22,6 +22,10 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.explain",
+    "act.listen_watch"
+  ],
   "engagement": [
     "aktiv"
   ],

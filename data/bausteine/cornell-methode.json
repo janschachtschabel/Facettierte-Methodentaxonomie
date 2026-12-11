@@ -25,6 +25,11 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.ask",
+    "act.listen_watch",
+    "act.recall"
+  ],
   "engagement": [
     "konstruktiv"
   ],

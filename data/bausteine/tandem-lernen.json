@@ -37,6 +37,10 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.explain",
+    "act.give_feedback"
+  ],
   "engagement": [
     "interaktiv"
   ],

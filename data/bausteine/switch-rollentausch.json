@@ -25,6 +25,10 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.justify",
+    "act.perform_artistic"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

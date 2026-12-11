@@ -22,6 +22,10 @@
     "konsolidierung",
     "orientierung"
   ],
+  "handlung": [
+    "act.explain",
+    "act.recall"
+  ],
   "engagement": [
     "aktiv"
   ],

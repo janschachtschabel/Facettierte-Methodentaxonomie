@@ -22,6 +22,10 @@
   "lernfunktion": [
     "orientierung"
   ],
+  "handlung": [
+    "act.observe",
+    "act.listen_watch"
+  ],
   "engagement": [
     "aktiv"
   ],

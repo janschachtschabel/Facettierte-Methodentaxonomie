@@ -26,6 +26,9 @@
     "erwerb",
     "verstehen"
   ],
+  "handlung": [
+    "act.explain"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

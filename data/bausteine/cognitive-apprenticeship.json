@@ -23,6 +23,12 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.explain",
+    "act.listen_watch",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

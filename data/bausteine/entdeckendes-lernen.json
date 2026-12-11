@@ -23,6 +23,10 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.explore",
+    "act.investigate"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

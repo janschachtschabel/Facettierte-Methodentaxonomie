@@ -30,6 +30,12 @@
     "problemloesen",
     "verstehen"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.judge",
+    "act.negotiate",
+    "act.plan"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

@@ -23,6 +23,10 @@
     "metakognition",
     "verstehen"
   ],
+  "handlung": [
+    "act.explain",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "konstruktiv"
   ],

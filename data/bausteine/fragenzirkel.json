@@ -22,6 +22,10 @@
     "problemloesen",
     "verstehen"
   ],
+  "handlung": [
+    "act.ask",
+    "act.judge"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -26,6 +26,9 @@
     "orientierung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.describe"
+  ],
   "engagement": [
     "interaktiv",
     "aktiv"

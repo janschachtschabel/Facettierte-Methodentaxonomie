@@ -27,6 +27,11 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.monitor_adjust",
+    "act.recall"
+  ],
   "engagement": [
     "konstruktiv",
     "aktiv"

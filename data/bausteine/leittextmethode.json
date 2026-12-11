@@ -25,6 +25,12 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.monitor_adjust",
+    "act.plan",
+    "act.read"
+  ],
   "engagement": [
     "konstruktiv"
   ],

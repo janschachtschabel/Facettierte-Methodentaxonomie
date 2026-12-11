@@ -25,6 +25,11 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.negotiate",
+    "act.present"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

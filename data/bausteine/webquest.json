@@ -26,6 +26,12 @@
     "anwendung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.create",
+    "act.present",
+    "act.read"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -28,6 +28,10 @@
     "anwendung",
     "diagnose"
   ],
+  "handlung": [
+    "act.give_feedback",
+    "act.perform_artistic"
+  ],
   "engagement": [
     "aktiv",
     "interaktiv"

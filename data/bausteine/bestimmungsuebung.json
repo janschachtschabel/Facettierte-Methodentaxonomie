@@ -34,6 +34,11 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.justify",
+    "act.observe"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

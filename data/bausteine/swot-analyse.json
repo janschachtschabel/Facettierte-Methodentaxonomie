@@ -25,6 +25,10 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.judge"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

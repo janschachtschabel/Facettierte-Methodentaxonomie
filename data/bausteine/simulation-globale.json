@@ -38,6 +38,11 @@
     "problemloesen",
     "verstehen"
   ],
+  "handlung": [
+    "act.create",
+    "act.negotiate",
+    "act.perform_artistic"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

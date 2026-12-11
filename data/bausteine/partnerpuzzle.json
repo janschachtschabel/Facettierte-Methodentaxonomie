@@ -24,6 +24,10 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.explain",
+    "act.read"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

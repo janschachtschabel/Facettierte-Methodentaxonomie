@@ -24,7 +24,7 @@ const facette = new Map(FACETTEN.map((f) => [f.id, f]));
 /** Reihenfolge der Felder im erzeugten Baustein (stabil, lesbar). */
 const FELDORDNUNG = [
   'kennung', 'name', 'alternativname', 'eintragsart', 'status', 'kurzbeschreibung', 'piktogramm', 'ansatz', 'fachbereich', 'fachbereichUngeeignet',
-  'faecher', 'spezialisiert', 'kategorie', 'reichweite', 'lernfunktion', 'engagement', 'weltbezug', 'anleitung', 'steuerung', 'adaptivitaet',
+  'faecher', 'spezialisiert', 'kategorie', 'reichweite', 'lernfunktion', 'handlung', 'engagement', 'weltbezug', 'anleitung', 'steuerung', 'adaptivitaet',
   'interaktion', 'repraesentation', 'raumzeit', 'rolle', 'feedback', 'aufgabe', 'sequenz', 'lernzielniveau', 'vorbedingung', 'nachbedingung',
   'ungeeignetBeiStufe', 'ungeeignetBeiVorwissen', 'eignungsgrund', 'einsatzposition', 'exposition', 'familie', 'anlass', 'anlassUnpassend',
   'kanal', 'mindestKlasse', 'schulgepraegt', 'geraetearbeit', 'dauerMin', 'dauerMax', 'gruppeMin', 'gruppeMax', 'teamMin', 'teamMax',
@@ -65,6 +65,12 @@ export function projiziere21(p, opt = {}) {
     if (a.grund) eignungsgrund[l.grund || (l.ungeeignet ? 'fachbereich' : feld)] = a.grund;
   }
   if (Object.keys(eignungsgrund).length) b.eignungsgrund = eignungsgrund;
+  // Lernhandlungen (performance.action, aktiv) für die Passung je Kettenschritt (WLO-Realtest 2026-12-11, S1). Keine
+  // 2.1-Entsprechung: im Rundlauf des Verlusttests bleiben sie weg.
+  if (!opt.nurHerkunft21) {
+    const handlung = p.aussagen.filter((a) => a.stand === 'aktiv' && a.facette === 'performance.action' && typeof a.wert === 'string').map((a) => a.wert);
+    if (handlung.length) b.handlung = [...new Set(handlung)];
+  }
 
   for (const [feld, pfad] of Object.entries(AUSFUEHRUNG)) {
     let o = p.ausfuehrung;

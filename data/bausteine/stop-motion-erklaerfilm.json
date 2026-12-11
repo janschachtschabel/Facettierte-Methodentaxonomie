@@ -28,6 +28,11 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.create",
+    "act.plan",
+    "act.present"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

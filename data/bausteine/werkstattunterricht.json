@@ -23,6 +23,11 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.create",
+    "act.execute_procedure",
+    "act.investigate"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

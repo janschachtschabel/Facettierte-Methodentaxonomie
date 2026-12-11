@@ -28,6 +28,10 @@
     "orientierung",
     "metakognition"
   ],
+  "handlung": [
+    "act.judge",
+    "act.justify"
+  ],
   "engagement": [
     "interaktiv"
   ],

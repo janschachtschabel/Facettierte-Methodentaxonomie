@@ -26,6 +26,10 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.ask",
+    "act.listen_watch"
+  ],
   "engagement": [
     "interaktiv",
     "aktiv"

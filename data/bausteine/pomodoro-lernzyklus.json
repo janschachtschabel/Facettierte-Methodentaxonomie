@@ -24,6 +24,10 @@
     "konsolidierung",
     "metakognition"
   ],
+  "handlung": [
+    "act.monitor_adjust",
+    "act.plan"
+  ],
   "engagement": [
     "aktiv"
   ],

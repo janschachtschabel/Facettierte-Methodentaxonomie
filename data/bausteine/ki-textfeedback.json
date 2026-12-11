@@ -26,6 +26,11 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.judge",
+    "act.justify",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "konstruktiv"
   ],

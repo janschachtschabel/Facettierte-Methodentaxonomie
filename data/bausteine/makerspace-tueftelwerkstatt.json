@@ -28,6 +28,10 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.present"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

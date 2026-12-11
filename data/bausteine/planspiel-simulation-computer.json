@@ -32,6 +32,10 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.judge"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

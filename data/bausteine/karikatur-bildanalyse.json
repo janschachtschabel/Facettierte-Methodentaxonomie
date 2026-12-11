@@ -30,6 +30,10 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.describe",
+    "act.judge"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

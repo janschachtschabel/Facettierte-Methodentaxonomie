@@ -25,6 +25,10 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.create",
+    "act.recall"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

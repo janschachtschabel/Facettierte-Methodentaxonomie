@@ -29,6 +29,10 @@
     "problemloesen",
     "orientierung"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.create"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

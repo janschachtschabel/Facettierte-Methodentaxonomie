@@ -23,6 +23,11 @@
     "erwerb",
     "verstehen"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.compare",
+    "act.justify"
+  ],
   "engagement": [
     "konstruktiv"
   ],

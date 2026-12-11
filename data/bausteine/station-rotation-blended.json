@@ -25,6 +25,10 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.listen_watch"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv",

@@ -24,6 +24,10 @@
     "problemloesen",
     "metakognition"
   ],
+  "handlung": [
+    "act.create",
+    "act.give_feedback"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

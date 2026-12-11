@@ -25,6 +25,12 @@
     "anwendung",
     "diagnose"
   ],
+  "handlung": [
+    "act.create",
+    "act.judge",
+    "act.monitor_adjust",
+    "act.present"
+  ],
   "engagement": [
     "konstruktiv"
   ],

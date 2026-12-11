@@ -24,6 +24,10 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.give_feedback",
+    "act.present"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

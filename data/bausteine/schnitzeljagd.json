@@ -30,6 +30,10 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.recall"
+  ],
   "engagement": [
     "interaktiv",
     "aktiv"

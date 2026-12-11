@@ -25,6 +25,10 @@
     "diagnose",
     "metakognition"
   ],
+  "handlung": [
+    "act.give_feedback",
+    "act.observe"
+  ],
   "engagement": [
     "aktiv",
     "interaktiv"

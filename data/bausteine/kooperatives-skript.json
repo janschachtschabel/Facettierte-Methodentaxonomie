@@ -23,6 +23,11 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.give_feedback",
+    "act.read",
+    "act.recall"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

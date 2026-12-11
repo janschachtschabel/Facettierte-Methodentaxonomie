@@ -23,6 +23,11 @@
     "erwerb",
     "verstehen"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.listen_watch",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "konstruktiv"
   ],

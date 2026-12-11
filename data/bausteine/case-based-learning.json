@@ -23,6 +23,11 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.judge",
+    "act.justify"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

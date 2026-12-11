@@ -21,6 +21,10 @@
   "lernfunktion": [
     "anwendung"
   ],
+  "handlung": [
+    "act.compare",
+    "act.execute_procedure"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

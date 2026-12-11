@@ -26,6 +26,9 @@
     "konsolidierung",
     "erwerb"
   ],
+  "handlung": [
+    "act.perform_artistic"
+  ],
   "engagement": [
     "aktiv"
   ],

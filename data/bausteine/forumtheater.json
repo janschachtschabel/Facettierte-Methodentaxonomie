@@ -26,6 +26,11 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.perform_artistic",
+    "act.observe",
+    "act.judge"
+  ],
   "engagement": [
     "interaktiv"
   ],

@@ -22,6 +22,11 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.justify",
+    "act.judge",
+    "act.listen_watch"
+  ],
   "engagement": [
     "interaktiv",
     "aktiv"

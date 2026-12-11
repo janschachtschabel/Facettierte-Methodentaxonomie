@@ -23,6 +23,11 @@
     "orientierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.observe",
+    "act.describe"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

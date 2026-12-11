@@ -25,6 +25,11 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.negotiate",
+    "act.plan",
+    "act.present"
+  ],
   "engagement": [
     "interaktiv"
   ],

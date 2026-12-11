@@ -22,6 +22,10 @@
     "diagnose",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.ask",
+    "act.explain"
+  ],
   "engagement": [
     "interaktiv"
   ],

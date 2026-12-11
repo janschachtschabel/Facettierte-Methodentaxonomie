@@ -25,6 +25,10 @@
     "orientierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.explain",
+    "act.justify"
+  ],
   "engagement": [
     "konstruktiv"
   ],

@@ -25,6 +25,11 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.compare",
+    "act.create",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

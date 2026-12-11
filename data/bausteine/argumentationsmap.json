@@ -24,6 +24,12 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.justify",
+    "act.judge",
+    "act.create"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -25,6 +25,10 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.give_feedback",
+    "act.read"
+  ],
   "engagement": [
     "interaktiv"
   ],

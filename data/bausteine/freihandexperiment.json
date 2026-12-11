@@ -22,6 +22,11 @@
     "orientierung",
     "verstehen"
   ],
+  "handlung": [
+    "act.observe",
+    "act.describe",
+    "act.explain"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

@@ -25,6 +25,11 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.explain",
+    "act.give_feedback",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "interaktiv"
   ],

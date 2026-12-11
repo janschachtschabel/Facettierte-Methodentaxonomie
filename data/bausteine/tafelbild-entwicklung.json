@@ -24,6 +24,10 @@
     "erwerb",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.describe",
+    "act.explain"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

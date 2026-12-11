@@ -1426,6 +1426,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentStepGebunden = false;
   /** Methods the current chain step names as typical (KettenSchritt.methoden); empty when it names none. */
   let currentStepMethoden: ReadonlySet<string> = new Set();
+  /** Learning actions the current chain step asks for (KettenSchritt.handlung); empty when it names none. */
+  let currentStepHandlung: ReadonlySet<string> = new Set();
+  /** The step asks for learning actions and the method, which names its own, shares none of them. */
+  const handlungFremd = (b: Baustein) =>
+    currentStepHandlung.size > 0 && Boolean(b.handlung?.length) && !b.handlung!.some((h) => currentStepHandlung.has(h));
   /** Place of a method in the step's list of typical methods: 0 for the first, below 1 for the others, 1 when unlisted. */
   const stepMethodenRang = (kennung: string) => {
     const i = [...currentStepMethoden].indexOf(kennung);
@@ -1645,6 +1650,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // A method of another subject area is no near equivalent: the outside order does not lift it over the subject's own
         // methods (WLO-Realtest 2026-12-11: Freihandexperiment opened politics lessons).
         bevorzugt: fachfremd(b) ? 0 : bevorzugtRang(a, b.kennung),
+        // What the step asks the learners to do (S1): a named or typical method of the step is exempt.
+        handlungFremd: !genanntHier && !currentStepMethoden.has(b.kennung) && handlungFremd(b),
         taxonomiePassung: taxonomieSoftScore(b, a)
       })
     };
@@ -2400,6 +2407,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentStepRole = step.id === checkStepId ? 'pruefung' : step.rolle || '';
       currentStepGebunden = gebunden(step);
       currentStepMethoden = new Set(step.methoden || []);
+      currentStepHandlung = new Set(step.handlung || []);
       const bevorzugtListe = list(a.bevorzugt);
       currentBevorzugtOffen =
         step.rolle === 'haupt' &&
@@ -2690,6 +2698,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
 
     currentStepIndex = -1;
     currentStepMethoden = new Set();
+    currentStepHandlung = new Set();
     currentStepRole = '';
     currentStepGebunden = false;
     currentBevorzugtOffen = false;
@@ -3767,6 +3776,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentAnchorStep = new Map();
       currentStepIndex = -1;
       currentStepMethoden = new Set();
+      currentStepHandlung = new Set();
       currentSeed = '';
       currentVariante = 0;
       currentTechAsked = false;

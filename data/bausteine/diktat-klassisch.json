@@ -30,6 +30,9 @@
   "lernfunktion": [
     "diagnose"
   ],
+  "handlung": [
+    "act.execute_procedure"
+  ],
   "engagement": [
     "aktiv"
   ],

@@ -12,6 +12,12 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.describe",
+          "act.ask",
+          "act.explain"
+        ],
         "ziel": "fehlvorstellungen-sichtbar",
         "rolle": "rand",
         "zeitanteil": 12
@@ -21,6 +27,15 @@
         "label": "Konzept generieren oder darbieten und sichern",
         "funktion": [
           "verstehen"
+        ],
+        "handlung": [
+          "act.explain",
+          "act.read",
+          "act.listen_watch",
+          "act.analyse",
+          "act.compare",
+          "act.observe",
+          "act.investigate"
         ],
         "ziel": "konzept-gesichert",
         "rolle": "haupt",
@@ -34,6 +49,12 @@
         "label": "Konsolidieren",
         "funktion": [
           "konsolidierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.explain",
+          "act.describe",
+          "act.compare"
         ],
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
@@ -49,6 +70,15 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.explain",
+          "act.justify",
+          "act.create",
+          "act.compare",
+          "act.execute_procedure",
+          "act.judge"
+        ],
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 28,
@@ -61,6 +91,10 @@
         "label": "Reflexion",
         "funktion": [
           "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback"
         ],
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
@@ -89,6 +123,11 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.ask",
+          "act.describe"
+        ],
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -98,6 +137,12 @@
         "label": "Modellieren und erklären",
         "funktion": [
           "erwerb"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.observe",
+          "act.explain",
+          "act.read"
         ],
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
@@ -112,6 +157,9 @@
         "funktion": [
           "konsolidierung"
         ],
+        "handlung": [
+          "act.execute_procedure"
+        ],
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 45,
@@ -124,6 +172,10 @@
         "label": "Verteilt und verschachtelt wiederholen",
         "funktion": [
           "konsolidierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.execute_procedure"
         ],
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
@@ -150,6 +202,12 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.ask",
+          "act.read",
+          "act.describe"
+        ],
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -159,6 +217,13 @@
         "label": "Lösungsversuche",
         "funktion": [
           "problemloesen"
+        ],
+        "handlung": [
+          "act.explore",
+          "act.investigate",
+          "act.plan",
+          "act.create",
+          "act.analyse"
         ],
         "ziel": "loesungsversuche",
         "rolle": "haupt",
@@ -174,6 +239,12 @@
         "funktion": [
           "verstehen"
         ],
+        "handlung": [
+          "act.compare",
+          "act.explain",
+          "act.justify",
+          "act.listen_watch"
+        ],
         "ziel": "konzept-gesichert",
         "rolle": "sicherung",
         "zeitanteil": 25,
@@ -188,6 +259,15 @@
         "funktion": [
           "anwendung",
           "problemloesen"
+        ],
+        "handlung": [
+          "act.analyse",
+          "act.explain",
+          "act.justify",
+          "act.create",
+          "act.compare",
+          "act.execute_procedure",
+          "act.judge"
         ],
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
@@ -212,6 +292,11 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.ask",
+          "act.describe"
+        ],
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12
@@ -221,6 +306,13 @@
         "label": "Erwerb",
         "funktion": [
           "erwerb"
+        ],
+        "handlung": [
+          "act.read",
+          "act.listen_watch",
+          "act.observe",
+          "act.explain",
+          "act.describe"
         ],
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
@@ -235,6 +327,9 @@
         "funktion": [
           "konsolidierung"
         ],
+        "handlung": [
+          "act.recall"
+        ],
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 33,
@@ -247,6 +342,11 @@
         "label": "Lernstand prüfen",
         "funktion": [
           "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.monitor_adjust",
+          "act.give_feedback"
         ],
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
@@ -273,6 +373,12 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.ask",
+          "act.recall",
+          "act.observe",
+          "act.describe"
+        ],
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -282,6 +388,11 @@
         "label": "Explore: eigenständig erkunden",
         "funktion": [
           "problemloesen"
+        ],
+        "handlung": [
+          "act.explore",
+          "act.investigate",
+          "act.observe"
         ],
         "ziel": "loesungsversuche",
         "rolle": "haupt",
@@ -295,6 +406,12 @@
         "label": "Explain: Konzept klären und sichern",
         "funktion": [
           "verstehen"
+        ],
+        "handlung": [
+          "act.explain",
+          "act.compare",
+          "act.listen_watch",
+          "act.read"
         ],
         "ziel": "konzept-gesichert",
         "rolle": "sicherung",
@@ -310,6 +427,15 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.explain",
+          "act.justify",
+          "act.create",
+          "act.compare",
+          "act.execute_procedure",
+          "act.judge"
+        ],
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 25,
@@ -322,6 +448,12 @@
         "label": "Evaluate: Lernstand feststellen",
         "funktion": [
           "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.monitor_adjust",
+          "act.give_feedback",
+          "act.present"
         ],
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
@@ -342,6 +474,11 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.read",
+          "act.ask"
+        ],
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -351,6 +488,13 @@
         "label": "Hypothesen & Lernfragen entwickeln",
         "funktion": [
           "problemloesen"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.plan",
+          "act.analyse",
+          "act.negotiate",
+          "act.explore"
         ],
         "ziel": "loesungsversuche",
         "rolle": "haupt",
@@ -365,6 +509,13 @@
         "label": "Synthese & Konzeptsicherung",
         "funktion": [
           "verstehen"
+        ],
+        "handlung": [
+          "act.explain",
+          "act.compare",
+          "act.present",
+          "act.read",
+          "act.justify"
         ],
         "ziel": "konzept-gesichert",
         "rolle": "sicherung",
@@ -381,6 +532,15 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.explain",
+          "act.justify",
+          "act.create",
+          "act.compare",
+          "act.execute_procedure",
+          "act.judge"
+        ],
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 23,
@@ -394,6 +554,10 @@
         "label": "Prozess- & Lernreflexion",
         "funktion": [
           "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback"
         ],
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
@@ -419,6 +583,10 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.ask"
+        ],
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -428,6 +596,11 @@
         "label": "Explizit modellieren & erklären",
         "funktion": [
           "erwerb"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.observe",
+          "act.explain"
         ],
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
@@ -443,6 +616,9 @@
         "funktion": [
           "konsolidierung"
         ],
+        "handlung": [
+          "act.execute_procedure"
+        ],
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 35,
@@ -457,6 +633,12 @@
         "funktion": [
           "diagnose"
         ],
+        "handlung": [
+          "act.recall",
+          "act.monitor_adjust",
+          "act.ask",
+          "act.explain"
+        ],
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -466,6 +648,10 @@
         "label": "Selbstständig festigen & verteilt abrufen",
         "funktion": [
           "konsolidierung"
+        ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.recall"
         ],
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
@@ -490,6 +676,12 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.ask",
+          "act.describe",
+          "act.negotiate"
+        ],
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12
@@ -500,6 +692,14 @@
         "funktion": [
           "erwerb",
           "verstehen"
+        ],
+        "handlung": [
+          "act.read",
+          "act.explain",
+          "act.analyse",
+          "act.investigate",
+          "act.present",
+          "act.negotiate"
         ],
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
@@ -516,6 +716,12 @@
         "funktion": [
           "konsolidierung"
         ],
+        "handlung": [
+          "act.explain",
+          "act.recall",
+          "act.ask",
+          "act.give_feedback"
+        ],
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 25,
@@ -531,6 +737,10 @@
         "funktion": [
           "diagnose",
           "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback"
         ],
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
@@ -551,6 +761,12 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.ask",
+          "act.plan",
+          "act.read"
+        ],
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 10
@@ -561,6 +777,13 @@
         "funktion": [
           "erwerb",
           "verstehen"
+        ],
+        "handlung": [
+          "act.analyse",
+          "act.read",
+          "act.observe",
+          "act.compare",
+          "act.listen_watch"
         ],
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
@@ -578,6 +801,11 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.create",
+          "act.perform_artistic",
+          "act.plan"
+        ],
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 48,
@@ -593,6 +821,12 @@
         "funktion": [
           "metakognition",
           "diagnose"
+        ],
+        "handlung": [
+          "act.give_feedback",
+          "act.monitor_adjust",
+          "act.present",
+          "act.judge"
         ],
         "ziel": "lernen-reflektiert",
         "rolle": "sicherung",
@@ -621,6 +855,12 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.ask",
+          "act.plan",
+          "act.negotiate"
+        ],
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -631,6 +871,12 @@
         "funktion": [
           "verstehen",
           "erwerb"
+        ],
+        "handlung": [
+          "act.plan",
+          "act.investigate",
+          "act.read",
+          "act.negotiate"
         ],
         "ziel": "konzept-gesichert",
         "rolle": "haupt",
@@ -647,6 +893,13 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.create",
+          "act.present",
+          "act.execute_procedure",
+          "act.investigate",
+          "act.perform_artistic"
+        ],
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 48,
@@ -660,6 +913,11 @@
         "label": "Projekt- & Prozessreflexion",
         "funktion": [
           "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback",
+          "act.judge"
         ],
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
@@ -684,6 +942,12 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.judge",
+          "act.justify",
+          "act.ask",
+          "act.describe"
+        ],
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -694,6 +958,14 @@
         "funktion": [
           "erwerb",
           "verstehen"
+        ],
+        "handlung": [
+          "act.read",
+          "act.analyse",
+          "act.investigate",
+          "act.explain",
+          "act.listen_watch",
+          "act.compare"
         ],
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
@@ -711,6 +983,12 @@
           "problemloesen",
           "verstehen"
         ],
+        "handlung": [
+          "act.justify",
+          "act.negotiate",
+          "act.judge",
+          "act.compare"
+        ],
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 45,
@@ -724,6 +1002,11 @@
         "label": "Urteil begründen und reflektieren",
         "funktion": [
           "metakognition"
+        ],
+        "handlung": [
+          "act.judge",
+          "act.justify",
+          "act.monitor_adjust"
         ],
         "ziel": "lernen-reflektiert",
         "rolle": "sicherung",
@@ -748,6 +1031,11 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.perform_movement",
+          "act.observe",
+          "act.ask"
+        ],
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12
@@ -757,6 +1045,11 @@
         "label": "Vormachen und erklären",
         "funktion": [
           "erwerb"
+        ],
+        "handlung": [
+          "act.observe",
+          "act.listen_watch",
+          "act.perform_movement"
         ],
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
@@ -772,6 +1065,10 @@
           "konsolidierung",
           "anwendung"
         ],
+        "handlung": [
+          "act.perform_movement",
+          "act.give_feedback"
+        ],
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 40,
@@ -786,6 +1083,10 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.perform_movement",
+          "act.perform_artistic"
+        ],
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 20,
@@ -798,6 +1099,11 @@
         "label": "Auswerten",
         "funktion": [
           "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback",
+          "act.judge"
         ],
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
@@ -819,6 +1125,9 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.perform_movement"
+        ],
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 15
@@ -829,6 +1138,9 @@
         "funktion": [
           "konsolidierung",
           "anwendung"
+        ],
+        "handlung": [
+          "act.perform_movement"
         ],
         "ziel": "leistung-trainiert",
         "rolle": "haupt",
@@ -843,6 +1155,9 @@
         "funktion": [
           "anwendung"
         ],
+        "handlung": [
+          "act.perform_movement"
+        ],
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 25,
@@ -855,6 +1170,10 @@
         "label": "Abwärmen und Belastung auswerten",
         "funktion": [
           "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback"
         ],
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
@@ -877,6 +1196,12 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.read",
+          "act.ask",
+          "act.investigate"
+        ],
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 10
@@ -887,6 +1212,11 @@
         "funktion": [
           "problemloesen",
           "verstehen"
+        ],
+        "handlung": [
+          "act.plan",
+          "act.negotiate",
+          "act.judge"
         ],
         "ziel": "loesungsversuche",
         "rolle": "haupt",
@@ -903,6 +1233,11 @@
           "anwendung",
           "konsolidierung"
         ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.create",
+          "act.perform_movement"
+        ],
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 45,
@@ -917,6 +1252,12 @@
         "funktion": [
           "diagnose"
         ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback",
+          "act.judge",
+          "act.observe"
+        ],
         "ziel": "lernstand-diagnostiziert",
         "rolle": "sicherung",
         "zeitanteil": 13,
@@ -930,6 +1271,12 @@
         "label": "Bewerten und reflektieren",
         "funktion": [
           "metakognition"
+        ],
+        "handlung": [
+          "act.judge",
+          "act.monitor_adjust",
+          "act.give_feedback",
+          "act.present"
         ],
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
@@ -948,6 +1295,12 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.ask",
+          "act.observe",
+          "act.describe",
+          "act.explain"
+        ],
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 10,
@@ -962,6 +1315,10 @@
         "funktion": [
           "problemloesen",
           "anwendung"
+        ],
+        "handlung": [
+          "act.plan",
+          "act.investigate"
         ],
         "ziel": "loesungsversuche",
         "rolle": "haupt",
@@ -981,6 +1338,11 @@
           "anwendung",
           "problemloesen",
           "verstehen"
+        ],
+        "handlung": [
+          "act.investigate",
+          "act.observe",
+          "act.execute_procedure"
         ],
         "ziel": "loesungsversuche",
         "rolle": "haupt",
@@ -1005,6 +1367,12 @@
           "verstehen",
           "anwendung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.explain",
+          "act.compare",
+          "act.present"
+        ],
         "ziel": "erstwissen-ungesichert",
         "rolle": "sicherung",
         "zeitanteil": 25,
@@ -1024,6 +1392,12 @@
           "konsolidierung",
           "diagnose"
         ],
+        "handlung": [
+          "act.recall",
+          "act.explain",
+          "act.present",
+          "act.monitor_adjust"
+        ],
         "ziel": "wissen-konsolidiert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -1041,6 +1415,12 @@
           "orientierung",
           "verstehen"
         ],
+        "handlung": [
+          "act.ask",
+          "act.recall",
+          "act.listen_watch",
+          "act.read"
+        ],
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12,
@@ -1055,6 +1435,10 @@
         "label": "Vorbild hören und nachsprechen",
         "funktion": [
           "erwerb"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.execute_procedure"
         ],
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
@@ -1076,6 +1460,11 @@
           "konsolidierung",
           "anwendung"
         ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.present",
+          "act.ask"
+        ],
         "ziel": "wissen-konsolidiert",
         "rolle": "haupt",
         "zeitanteil": 30,
@@ -1094,6 +1483,13 @@
         "label": "Frei anwenden",
         "funktion": [
           "anwendung"
+        ],
+        "handlung": [
+          "act.present",
+          "act.negotiate",
+          "act.explain",
+          "act.describe",
+          "act.ask"
         ],
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
@@ -1117,6 +1513,10 @@
         "funktion": [
           "metakognition",
           "diagnose"
+        ],
+        "handlung": [
+          "act.give_feedback",
+          "act.monitor_adjust"
         ],
         "ziel": "lernen-reflektiert",
         "rolle": "rand",

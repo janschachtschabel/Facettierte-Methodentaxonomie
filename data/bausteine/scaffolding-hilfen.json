@@ -29,6 +29,10 @@
     "problemloesen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "konstruktiv"
   ],

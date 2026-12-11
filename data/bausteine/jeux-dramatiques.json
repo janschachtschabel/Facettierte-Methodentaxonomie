@@ -26,6 +26,9 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.perform_artistic"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

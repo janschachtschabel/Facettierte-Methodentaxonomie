@@ -25,6 +25,10 @@
     "diagnose",
     "verstehen"
   ],
+  "handlung": [
+    "act.judge",
+    "act.justify"
+  ],
   "engagement": [
     "aktiv",
     "interaktiv"

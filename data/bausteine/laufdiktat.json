@@ -23,6 +23,11 @@
   "lernfunktion": [
     "konsolidierung"
   ],
+  "handlung": [
+    "act.monitor_adjust",
+    "act.read",
+    "act.recall"
+  ],
   "engagement": [
     "aktiv"
   ],

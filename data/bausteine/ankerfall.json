@@ -24,6 +24,11 @@
     "orientierung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.justify",
+    "act.ask"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

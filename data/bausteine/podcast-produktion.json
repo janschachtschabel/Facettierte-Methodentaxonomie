@@ -30,6 +30,11 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.create",
+    "act.give_feedback",
+    "act.plan"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

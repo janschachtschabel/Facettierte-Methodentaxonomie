@@ -24,6 +24,11 @@
     "konsolidierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.explain",
+    "act.recall"
+  ],
   "engagement": [
     "interaktiv"
   ],

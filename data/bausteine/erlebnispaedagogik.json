@@ -27,6 +27,12 @@
     "problemloesen",
     "metakognition"
   ],
+  "handlung": [
+    "act.monitor_adjust",
+    "act.negotiate",
+    "act.perform_movement",
+    "act.plan"
+  ],
   "engagement": [
     "interaktiv"
   ],

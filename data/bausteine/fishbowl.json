@@ -27,6 +27,9 @@
     "metakognition",
     "anwendung"
   ],
+  "handlung": [
+    "act.observe"
+  ],
   "engagement": [
     "interaktiv",
     "aktiv"

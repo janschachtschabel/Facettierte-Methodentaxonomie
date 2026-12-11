@@ -22,6 +22,9 @@
   "lernfunktion": [
     "diagnose"
   ],
+  "handlung": [
+    "act.explain"
+  ],
   "engagement": [
     "aktiv",
     "interaktiv"

@@ -31,6 +31,10 @@
     "problemloesen",
     "orientierung"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.observe"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

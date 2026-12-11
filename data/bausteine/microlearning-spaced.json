@@ -19,6 +19,10 @@
     "erwerb",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.read",
+    "act.recall"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

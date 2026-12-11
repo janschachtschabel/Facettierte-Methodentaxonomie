@@ -24,6 +24,12 @@
     "erwerb",
     "anwendung"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.observe",
+    "act.create",
+    "act.analyse"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

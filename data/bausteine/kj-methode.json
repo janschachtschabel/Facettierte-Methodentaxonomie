@@ -24,6 +24,10 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.describe"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

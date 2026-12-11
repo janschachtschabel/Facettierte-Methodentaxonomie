@@ -25,6 +25,10 @@
     "anwendung",
     "verstehen"
   ],
+  "handlung": [
+    "act.create",
+    "act.read"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

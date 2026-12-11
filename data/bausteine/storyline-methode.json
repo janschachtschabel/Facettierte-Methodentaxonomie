@@ -25,6 +25,11 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.create",
+    "act.investigate",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

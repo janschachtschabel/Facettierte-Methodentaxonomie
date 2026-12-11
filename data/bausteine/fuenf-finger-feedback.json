@@ -24,6 +24,10 @@
     "metakognition",
     "diagnose"
   ],
+  "handlung": [
+    "act.judge",
+    "act.give_feedback"
+  ],
   "engagement": [
     "konstruktiv"
   ],

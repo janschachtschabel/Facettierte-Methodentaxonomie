@@ -27,6 +27,11 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.execute_procedure",
+    "act.justify"
+  ],
   "engagement": [
     "konstruktiv"
   ],

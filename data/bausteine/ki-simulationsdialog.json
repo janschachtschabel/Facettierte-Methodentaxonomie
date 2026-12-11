@@ -26,6 +26,10 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.ask",
+    "act.judge"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

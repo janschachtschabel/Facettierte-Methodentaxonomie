@@ -21,6 +21,9 @@
   "lernfunktion": [
     "erwerb"
   ],
+  "handlung": [
+    "act.listen_watch"
+  ],
   "engagement": [
     "passiv"
   ],

@@ -25,6 +25,9 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.perform_movement"
+  ],
   "engagement": [
     "aktiv",
     "interaktiv"

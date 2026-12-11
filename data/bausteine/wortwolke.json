@@ -26,6 +26,9 @@
     "orientierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.recall"
+  ],
   "engagement": [
     "aktiv"
   ],

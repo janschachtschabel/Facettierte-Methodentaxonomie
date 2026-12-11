@@ -26,6 +26,11 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.explore",
+    "act.investigate",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "konstruktiv",
     "aktiv"

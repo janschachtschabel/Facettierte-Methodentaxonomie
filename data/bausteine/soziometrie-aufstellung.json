@@ -26,6 +26,10 @@
     "orientierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.describe",
+    "act.judge"
+  ],
   "engagement": [
     "aktiv",
     "interaktiv"

@@ -24,6 +24,11 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.explain",
+    "act.create"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -25,6 +25,10 @@
     "konsolidierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.create"
+  ],
   "engagement": [
     "konstruktiv"
   ],

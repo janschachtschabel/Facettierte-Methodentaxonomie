@@ -25,6 +25,11 @@
     "orientierung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.create",
+    "act.monitor_adjust",
+    "act.plan"
+  ],
   "engagement": [
     "interaktiv"
   ],

@@ -25,6 +25,10 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.give_feedback",
+    "act.observe"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

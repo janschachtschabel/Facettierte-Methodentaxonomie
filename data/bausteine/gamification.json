@@ -26,6 +26,9 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure"
+  ],
   "engagement": [
     "aktiv",
     "interaktiv"

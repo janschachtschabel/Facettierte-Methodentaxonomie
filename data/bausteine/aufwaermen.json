@@ -23,6 +23,9 @@
   "lernfunktion": [
     "orientierung"
   ],
+  "handlung": [
+    "act.perform_movement"
+  ],
   "engagement": [
     "aktiv"
   ],

@@ -25,6 +25,12 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.create",
+    "act.give_feedback",
+    "act.monitor_adjust",
+    "act.present"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

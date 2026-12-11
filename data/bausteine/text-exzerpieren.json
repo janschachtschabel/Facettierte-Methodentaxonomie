@@ -28,6 +28,10 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.create",
+    "act.read"
+  ],
   "engagement": [
     "konstruktiv",
     "aktiv"

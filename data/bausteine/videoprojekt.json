@@ -27,6 +27,12 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.plan",
+    "act.create",
+    "act.present",
+    "act.give_feedback"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

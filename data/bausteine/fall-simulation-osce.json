@@ -25,6 +25,11 @@
     "diagnose",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.give_feedback",
+    "act.observe"
+  ],
   "engagement": [
     "interaktiv"
   ],

@@ -23,6 +23,12 @@
     "erwerb",
     "verstehen"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.observe",
+    "act.describe",
+    "act.compare"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

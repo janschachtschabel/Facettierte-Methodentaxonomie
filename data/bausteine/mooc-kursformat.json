@@ -26,6 +26,11 @@
     "konsolidierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.give_feedback",
+    "act.listen_watch",
+    "act.recall"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

@@ -23,6 +23,10 @@
     "konsolidierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.explain",
+    "act.present"
+  ],
   "engagement": [
     "interaktiv"
   ],

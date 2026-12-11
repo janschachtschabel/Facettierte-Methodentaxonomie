@@ -22,6 +22,10 @@
     "problemloesen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.explain",
+    "act.negotiate"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

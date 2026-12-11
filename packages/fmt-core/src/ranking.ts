@@ -44,6 +44,8 @@ export interface SoftScoreParts {
   bevorzugt?: number;
   /** Method is an occasion-bound specialist format without a matching trigger/mention/approach in the request. */
   spezialisiertOhneAnlass?: boolean;
+  /** The chain step asks for learning actions and the method offers none of them (WLO-Realtest 2026-12-11, S1). */
+  handlungFremd?: boolean;
   /** Combined soft adjustment from extended taxonomy facets (weltbezug, repraesentation, feedback, steuerung, sequenz, rolle, aufgabe AFB/context). Negative = better fit. */
   taxonomiePassung?: number;
 }
@@ -70,7 +72,8 @@ export const SOFT_WEIGHTS = {
   ohnePraxisImHauptschritt: 2.5,
   begleitziel: -0.5,
   bevorzugt: -5,
-  spezialisiertOhneAnlass: 4.0
+  spezialisiertOhneAnlass: 4.0,
+  handlungFremd: Number(process.env.FMT_HANDLUNG_W ?? 2.5)
 } as const;
 
 /**
@@ -109,6 +112,7 @@ export interface SoftScoreTrace {
     begleitziel: number;
     bevorzugt: number;
     spezialisiertOhneAnlass: number;
+    handlungFremd: number;
     taxonomiePassung: number;
   };
 }
@@ -135,6 +139,7 @@ export function explainSoftScore(p: SoftScoreParts): SoftScoreTrace {
     begleitziel: p.begleitziel ? w.begleitziel : 0,
     bevorzugt: (p.bevorzugt ?? 0) * w.bevorzugt,
     spezialisiertOhneAnlass: p.spezialisiertOhneAnlass ? w.spezialisiertOhneAnlass : 0,
+    handlungFremd: p.handlungFremd ? w.handlungFremd : 0,
     taxonomiePassung: p.taxonomiePassung ?? 0
   };
   const gesamt = Object.values(beitraege).reduce((sum, v) => sum + v, 0);

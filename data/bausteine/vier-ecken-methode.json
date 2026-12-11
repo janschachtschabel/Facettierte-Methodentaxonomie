@@ -24,6 +24,10 @@
     "orientierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.judge",
+    "act.justify"
+  ],
   "engagement": [
     "interaktiv"
   ],

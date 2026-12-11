@@ -27,6 +27,10 @@
     "erwerb",
     "anwendung"
   ],
+  "handlung": [
+    "act.give_feedback",
+    "act.read"
+  ],
   "engagement": [
     "passiv",
     "aktiv"

@@ -23,6 +23,9 @@
     "anwendung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.negotiate"
+  ],
   "engagement": [
     "aktiv",
     "interaktiv"

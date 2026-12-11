@@ -28,6 +28,11 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.investigate",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "aktiv"
   ],

@@ -26,6 +26,11 @@
     "anwendung",
     "orientierung"
   ],
+  "handlung": [
+    "act.negotiate",
+    "act.plan",
+    "act.present"
+  ],
   "engagement": [
     "interaktiv"
   ],

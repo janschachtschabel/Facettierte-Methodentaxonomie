@@ -30,6 +30,11 @@
     "anwendung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.ask",
+    "act.investigate",
+    "act.observe"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv",

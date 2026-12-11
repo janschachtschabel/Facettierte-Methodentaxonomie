@@ -23,6 +23,11 @@
     "anwendung",
     "verstehen"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.execute_procedure",
+    "act.analyse"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -25,6 +25,10 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.judge",
+    "act.justify"
+  ],
   "engagement": [
     "interaktiv"
   ],

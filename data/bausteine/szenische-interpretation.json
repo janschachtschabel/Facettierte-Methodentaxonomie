@@ -25,6 +25,12 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.read",
+    "act.perform_artistic",
+    "act.create",
+    "act.analyse"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

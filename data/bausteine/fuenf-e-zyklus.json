@@ -26,6 +26,11 @@
     "anwendung",
     "diagnose"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.explain",
+    "act.explore"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

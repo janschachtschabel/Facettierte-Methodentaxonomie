@@ -25,6 +25,10 @@
     "metakognition",
     "problemloesen"
   ],
+  "handlung": [
+    "act.judge",
+    "act.negotiate"
+  ],
   "engagement": [
     "interaktiv"
   ],

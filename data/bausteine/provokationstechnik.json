@@ -25,6 +25,10 @@
     "orientierung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.create",
+    "act.explore"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

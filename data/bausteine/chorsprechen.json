@@ -26,6 +26,9 @@
     "erwerb",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.execute_procedure"
+  ],
   "engagement": [
     "interaktiv",
     "aktiv"

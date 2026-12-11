@@ -23,6 +23,11 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.justify",
+    "act.explain"
+  ],
   "engagement": [
     "konstruktiv"
   ],

@@ -26,6 +26,10 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.plan"
+  ],
   "engagement": [
     "konstruktiv"
   ],

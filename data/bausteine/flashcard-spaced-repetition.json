@@ -22,6 +22,10 @@
   "lernfunktion": [
     "konsolidierung"
   ],
+  "handlung": [
+    "act.monitor_adjust",
+    "act.recall"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

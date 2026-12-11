@@ -24,6 +24,10 @@
     "orientierung",
     "erwerb"
   ],
+  "handlung": [
+    "act.listen_watch",
+    "act.observe"
+  ],
   "engagement": [
     "aktiv"
   ],

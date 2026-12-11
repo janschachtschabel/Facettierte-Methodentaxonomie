@@ -25,6 +25,12 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.create",
+    "act.judge",
+    "act.negotiate",
+    "act.read"
+  ],
   "engagement": [
     "interaktiv"
   ],

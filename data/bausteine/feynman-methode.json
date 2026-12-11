@@ -25,6 +25,10 @@
     "konsolidierung",
     "metakognition"
   ],
+  "handlung": [
+    "act.explain",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "konstruktiv"
   ],

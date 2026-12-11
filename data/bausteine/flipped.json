@@ -23,6 +23,11 @@
     "erwerb",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.listen_watch",
+    "act.recall"
+  ],
   "engagement": [
     "aktiv",
     "interaktiv"

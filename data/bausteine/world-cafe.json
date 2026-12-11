@@ -26,6 +26,10 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.explain",
+    "act.negotiate"
+  ],
   "engagement": [
     "interaktiv"
   ],

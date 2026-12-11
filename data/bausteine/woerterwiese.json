@@ -26,6 +26,10 @@
     "erwerb",
     "diagnose"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.recall"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

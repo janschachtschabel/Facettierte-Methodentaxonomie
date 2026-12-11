@@ -23,6 +23,10 @@
   "lernfunktion": [
     "diagnose"
   ],
+  "handlung": [
+    "act.judge",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "aktiv"
   ],

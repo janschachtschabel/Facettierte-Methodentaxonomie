@@ -24,6 +24,11 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.describe",
+    "act.explain",
+    "act.observe"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

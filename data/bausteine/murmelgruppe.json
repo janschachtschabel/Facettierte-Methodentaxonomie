@@ -25,6 +25,10 @@
     "orientierung",
     "verstehen"
   ],
+  "handlung": [
+    "act.ask",
+    "act.explain"
+  ],
   "engagement": [
     "interaktiv"
   ],

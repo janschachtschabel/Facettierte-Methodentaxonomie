@@ -24,6 +24,11 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.judge",
+    "act.negotiate",
+    "act.recall"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

@@ -24,6 +24,11 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.recall",
+    "act.ask"
+  ],
   "engagement": [
     "interaktiv"
   ],

@@ -24,6 +24,10 @@
     "erwerb",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.listen_watch"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

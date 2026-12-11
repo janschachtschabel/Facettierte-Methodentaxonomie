@@ -18,6 +18,10 @@
   "lernfunktion": [
     "problemloesen"
   ],
+  "handlung": [
+    "act.ask",
+    "act.read"
+  ],
   "engagement": [
     "passiv",
     "aktiv"

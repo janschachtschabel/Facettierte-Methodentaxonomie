@@ -30,6 +30,12 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.ask",
+    "act.explain",
+    "act.read",
+    "act.recall"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

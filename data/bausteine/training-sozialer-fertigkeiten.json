@@ -21,6 +21,11 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.give_feedback",
+    "act.listen_watch",
+    "act.perform_artistic"
+  ],
   "engagement": [
     "aktiv",
     "interaktiv"

@@ -24,6 +24,11 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.ask",
+    "act.explain",
+    "act.observe"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

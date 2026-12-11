@@ -25,6 +25,10 @@
     "orientierung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.negotiate",
+    "act.present"
+  ],
   "engagement": [
     "interaktiv"
   ],

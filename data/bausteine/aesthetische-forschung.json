@@ -23,6 +23,11 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.create",
+    "act.investigate",
+    "act.present"
+  ],
   "engagement": [
     "konstruktiv"
   ],

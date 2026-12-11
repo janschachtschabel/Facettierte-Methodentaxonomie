@@ -28,6 +28,10 @@
     "erwerb",
     "verstehen"
   ],
+  "handlung": [
+    "act.explain",
+    "act.listen_watch"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

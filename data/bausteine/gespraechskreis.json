@@ -25,6 +25,11 @@
     "orientierung",
     "metakognition"
   ],
+  "handlung": [
+    "act.describe",
+    "act.listen_watch",
+    "act.plan"
+  ],
   "engagement": [
     "aktiv"
   ],

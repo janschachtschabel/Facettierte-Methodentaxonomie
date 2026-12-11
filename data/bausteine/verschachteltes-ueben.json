@@ -26,6 +26,10 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.justify"
+  ],
   "engagement": [
     "konstruktiv"
   ],

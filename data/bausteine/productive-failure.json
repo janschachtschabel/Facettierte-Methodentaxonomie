@@ -26,6 +26,11 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.compare",
+    "act.create"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -25,6 +25,12 @@
   "lernfunktion": [
     "anwendung"
   ],
+  "handlung": [
+    "act.create",
+    "act.plan",
+    "act.monitor_adjust",
+    "act.present"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

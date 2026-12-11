@@ -19,6 +19,10 @@
   "lernfunktion": [
     "metakognition"
   ],
+  "handlung": [
+    "act.monitor_adjust",
+    "act.plan"
+  ],
   "engagement": [
     "konstruktiv"
   ],

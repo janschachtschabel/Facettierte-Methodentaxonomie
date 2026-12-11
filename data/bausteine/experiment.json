@@ -25,6 +25,11 @@
     "anwendung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.observe",
+    "act.justify"
+  ],
   "engagement": [
     "interaktiv"
   ],

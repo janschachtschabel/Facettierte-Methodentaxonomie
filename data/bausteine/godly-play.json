@@ -27,6 +27,11 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.ask",
+    "act.create",
+    "act.listen_watch"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

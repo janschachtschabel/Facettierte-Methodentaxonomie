@@ -26,6 +26,9 @@
     "diagnose",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.recall"
+  ],
   "engagement": [
     "aktiv"
   ],

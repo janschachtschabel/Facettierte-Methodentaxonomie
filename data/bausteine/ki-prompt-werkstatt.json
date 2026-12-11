@@ -25,6 +25,11 @@
     "metakognition",
     "diagnose"
   ],
+  "handlung": [
+    "act.create",
+    "act.judge",
+    "act.monitor_adjust"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

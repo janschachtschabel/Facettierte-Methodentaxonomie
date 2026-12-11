@@ -28,6 +28,10 @@
     "diagnose",
     "problemloesen"
   ],
+  "handlung": [
+    "act.judge",
+    "act.justify"
+  ],
   "engagement": [
     "interaktiv",
     "konstruktiv"

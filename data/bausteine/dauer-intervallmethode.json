@@ -25,6 +25,10 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.monitor_adjust",
+    "act.perform_movement"
+  ],
   "engagement": [
     "aktiv"
   ],

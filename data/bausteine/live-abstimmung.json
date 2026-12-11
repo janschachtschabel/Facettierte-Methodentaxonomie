@@ -25,6 +25,10 @@
     "orientierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.justify",
+    "act.recall"
+  ],
   "engagement": [
     "aktiv"
   ],

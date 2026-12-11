@@ -309,6 +309,11 @@ export interface KettenSchritt {
    */
   entfaelltBisMin?: number;
   /**
+   * Learning actions (vocabulary actions, e.g. act.judge) the step asks of the learners (WLO-Realtest 2026-12-11, S1). A
+   * method whose own learning actions (Baustein.handlung) share none of them ranks after those that share one.
+   */
+  handlung?: string[];
+  /**
    * Methods that typically fill this step (Test 300: the experiment and the speaking chain). Among the methods that fit
    * the step, these come first; the list excludes nothing.
    */
@@ -403,6 +408,8 @@ export interface Baustein {
   dqr?: string[];
   ki?: boolean;
   lernfunktion: string[];
+  /** Learning actions the method asks of the learners (performance.action, active statements). */
+  handlung?: string[];
   engagement: string[];
   weltbezug: string[];
   anleitung: string[];

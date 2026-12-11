@@ -25,6 +25,10 @@
     "diagnose",
     "metakognition"
   ],
+  "handlung": [
+    "act.ask",
+    "act.recall"
+  ],
   "engagement": [
     "konstruktiv"
   ],

@@ -25,6 +25,10 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.describe",
+    "act.listen_watch"
+  ],
   "engagement": [
     "interaktiv"
   ],

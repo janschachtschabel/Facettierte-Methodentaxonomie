@@ -29,6 +29,9 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.perform_artistic"
+  ],
   "engagement": [
     "interaktiv",
     "aktiv"

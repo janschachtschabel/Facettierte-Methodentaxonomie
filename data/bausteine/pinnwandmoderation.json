@@ -27,6 +27,10 @@
     "verstehen",
     "diagnose"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.create"
+  ],
   "engagement": [
     "aktiv",
     "konstruktiv"

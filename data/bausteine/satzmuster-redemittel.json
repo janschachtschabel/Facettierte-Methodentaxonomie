@@ -21,6 +21,10 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.describe",
+    "act.explain"
+  ],
   "engagement": [
     "aktiv"
   ],

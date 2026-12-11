@@ -24,6 +24,10 @@
   "lernfunktion": [
     "orientierung"
   ],
+  "handlung": [
+    "act.judge",
+    "act.compare"
+  ],
   "engagement": [
     "aktiv"
   ],

@@ -26,6 +26,12 @@
     "anwendung",
     "diagnose"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.execute_procedure",
+    "act.monitor_adjust",
+    "act.plan"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"

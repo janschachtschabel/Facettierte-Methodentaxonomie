@@ -26,6 +26,11 @@
     "metakognition",
     "diagnose"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.monitor_adjust",
+    "act.observe"
+  ],
   "engagement": [
     "konstruktiv",
     "interaktiv"
