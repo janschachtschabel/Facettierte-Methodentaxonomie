@@ -38,7 +38,7 @@ describe('Katalog-Übersicht', () => {
     zeige();
     const methoden = kachel('Methoden');
     expect(methoden.getAttribute('href')).toBe('/katalog/methoden');
-    for (const titel of ['Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten']) {
+    for (const titel of ['Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Differenzierung', 'Facetten']) {
       expect(kachel(titel)).toBeTruthy();
     }
     expect(within(methoden).getByText(/^\d+$/)).toBeTruthy();

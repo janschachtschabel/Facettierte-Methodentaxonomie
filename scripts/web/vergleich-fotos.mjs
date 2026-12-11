@@ -69,7 +69,7 @@ try {
   await seite.evaluate(() => window.scrollTo(0, 650));
   await foto('07-baukasten-schritt-5-unten');
 
-  for (const [name, adresse] of [['08-katalog', '/katalog'], ['09-katalog-methoden', '/katalog/methoden'], ['10-methode', '/methoden/gruppenpuzzle'], ['11-systematik', '/systematik'], ['12-teilgruppen', '/katalog/teilgruppen']]) {
+  for (const [name, adresse] of [['08-katalog', '/katalog'], ['09-katalog-methoden', '/katalog/methoden'], ['10-methode', '/methoden/gruppenpuzzle'], ['11-systematik', '/systematik'], ['12-differenzierung', '/katalog/differenzierung']]) {
     await seite.goto(`${BASIS}${adresse}`);
     await seite.waitForLoadState('networkidle');
     await foto(name);

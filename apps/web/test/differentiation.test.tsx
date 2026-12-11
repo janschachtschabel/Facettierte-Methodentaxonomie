@@ -49,7 +49,7 @@ describe('DifferentiationPage (/differenzierung)', () => {
     );
 
     // Die bisherige Funktion steht auf der Seite „Binnendifferenzierungsmatrix“ hinter einem Aufklapper.
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Teilgruppen');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Differenzierung');
     expect(screen.queryByText(/1\. Gemeinsame Basis für alle/i)).toBeNull();
     oeffneSzenarioPruefung();
     // Focused default tab shows 1. Basis für alle (UDL) without overwhelming with all 4 sections at once

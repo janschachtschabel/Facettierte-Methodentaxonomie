@@ -112,7 +112,9 @@ export function katalogArten(q: KatalogArtenQuelle): KatalogArt[] {
     art('ansaetze', 'Ansätze', 'Didaktische Orientierungen, Prinzipien und Rahmen', muster ? muster.ansaetze.length : null, erste((muster?.ansaetze ?? []).map((a) => a.name)), {
       zusatz: muster ? `${muster.arten.length} Arten` : undefined
     }),
-    art('teilgruppen', 'Teilgruppen', 'Was sich für eine Teilgruppe ändert: Tausch oder Hilfe', bundle ? teilgruppen.length : null, erste(teilgruppen.map((m) => TEILGRUPPE_NAME[m.id] ?? m.id)), {
+    art('teilgruppen', 'Differenzierung', 'Was sich für eine Teilgruppe ändert: Tausch oder Hilfe', bundle ? teilgruppen.length : null, erste(teilgruppen.map((m) => TEILGRUPPE_NAME[m.id] ?? m.id)), {
+      // Eigene Adresse statt /katalog/teilgruppen (leitet weiter); die Kennung der Art bleibt „teilgruppen“.
+      pfad: '/katalog/differenzierung',
       einheit: 'Teilgruppen-Regeln',
       zusatz: bundle && lernvoraussetzungen !== undefined ? `${lernvoraussetzungen} Lernvoraussetzungen` : undefined
     }),

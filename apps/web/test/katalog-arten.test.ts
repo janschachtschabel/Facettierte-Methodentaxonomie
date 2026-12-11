@@ -20,7 +20,9 @@ const methoden = BUNDLE.bausteine.filter((b) => !istHilfe(b));
 describe('katalogArten', () => {
   it('hat die feste Reihenfolge und Pfade', () => {
     expect(arten.map((a) => a.id)).toEqual(['methoden', 'belege', 'grossformen', 'hilfen', 'ablaufmuster', 'ansaetze', 'teilgruppen', 'facetten', 'regeln']);
-    for (const a of arten) expect(a.pfad).toBe(`/katalog/${a.id}`);
+    // Teilgruppen-Regeln stehen unter „Differenzierung“ (Jan, 2026-12-11); die Kennung der Art bleibt.
+    for (const a of arten) expect(a.pfad).toBe(a.id === 'teilgruppen' ? '/katalog/differenzierung' : `/katalog/${a.id}`);
+    expect(art('teilgruppen').titel).toBe('Differenzierung');
   });
 
   it('zählt Methoden und Hilfen aus dem Bündel', () => {

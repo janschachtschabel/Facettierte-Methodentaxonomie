@@ -131,6 +131,30 @@ describe('Katalog-Arten Ablaufmuster und Ansätze', () => {
     expect(ort()).toBe('/katalog/ablaufmuster/sequence.inquiry_5e');
   });
 
+  it('Kacheln wie die Methodenkarte: Marke für den Stand, Schrittleiste im Kasten, Lücke als Hinweismarke', async () => {
+    zeige();
+    const imBk = await screen.findByRole('list', { name: 'Ablaufmuster im Baukasten' });
+    const k = within(imBk).getByRole('button', { name: /Konzept aufbauen und vernetzen/ });
+    const m = ANSICHT.muster.find((x) => x.label === 'Konzept aufbauen und vernetzen')!;
+    const marken = [...k.querySelector('.kachel-marken')!.children].map((x) => x.textContent);
+    expect(marken).toEqual(['Im Baukasten', 'ohne Nachweisschritt']);
+    expect(k.querySelector('.kachel-kasten')!.textContent).toContain(`${m.schritte.length} Schritte`);
+    expect(k.querySelector('.kachel-kasten .am-leiste')).toBeTruthy();
+    expect(k.querySelector('.am-marke')).toBeNull();
+    const entwurf = screen.getByRole('list', { name: 'Ablaufmuster im Entwurf' });
+    expect(within(entwurf).getAllByRole('button').every((b) => b.querySelector('.kachel-marken')!.textContent!.startsWith('Entwurf'))).toBe(true);
+  });
+
+  it('Ansatzkacheln: gleiche Spaltenbreite wie die übrigen Kacheln, Art und Bereich als Marken', async () => {
+    zeige('/katalog/ansaetze');
+    const art = ANSICHT.arten[0];
+    const liste = await screen.findByRole('list', { name: `Ansätze: ${art.label}` });
+    expect(liste.className).not.toContain('kacheln--klein');
+    const a = ANSICHT.ansaetze.find((x) => x.art === art.id)!;
+    const k = within(liste).getAllByRole('button')[0];
+    expect([...k.querySelector('.kachel-marken')!.children].map((x) => x.textContent)).toEqual([a.artLabel, a.bereich]);
+  });
+
   it('Muster ohne Nachweisschritt nennt die Lücke; Beispielmethoden verlinken die Methode', async () => {
     zeige();
     fireEvent.click(await screen.findByRole('button', { name: /Konzept aufbauen und vernetzen/ }));

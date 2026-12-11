@@ -1,20 +1,26 @@
 import type { fmt4 } from '@fmt/core';
 import { AUSSAGEART_KLARTEXT, ROLLE_KLARTEXT } from './klartext.js';
+import { FacettenWerte } from './FacettenWerte.js';
+import { useWerteAnzahl } from '../../data/vokabulare.js';
 import '../../styles/profil.css';
 
 /**
  * Die neun W-Felder als Kacheln (Knopf mit Name, Frage und Zahl der Facetten). Ein Klick zeigt darunter die Facetten des
- * W-Felds mit Definition, Aussageart und Rolle. Eine Facette kann in mehreren W-Feldern stehen.
+ * W-Felds mit Definition, Aussageart und Rolle. Eine Facette kann in mehreren W-Feldern stehen. Facetten mit Vokabular
+ * zeigen ihre Werte auf Knopfdruck; `facette` (aus der Adresse) ist zu Beginn offen.
  */
 export function WFelderUebersicht({
   buendel,
   ausgewaehlt,
-  onWaehle
+  onWaehle,
+  facette
 }: {
   buendel: fmt4.ProfilBuendel;
   ausgewaehlt: string;
   onWaehle: (id: string) => void;
+  facette?: string;
 }) {
+  const werteAnzahl = useWerteAnzahl();
   const facettenVon = (w: string) => buendel.facetten.filter((f) => f.w_felder.includes(w));
   const gewaehlt = buendel.wFelder.find((w) => w.id === ausgewaehlt) ?? buendel.wFelder[0];
   const liste = facettenVon(gewaehlt.id);
@@ -41,7 +47,7 @@ export function WFelderUebersicht({
         {liste.length ? (
           <ul aria-label={`Facetten im W-Feld ${gewaehlt.name}`} className="profil-wfeld-facetten">
             {liste.map((f) => (
-              <li key={f.id}>
+              <li key={f.id} id={`facette-${f.id}`}>
                 <strong data-daten>{f.label}</strong>{' '}
                 <span className="muted" style={{ fontSize: 13.5 }}>
                   {[f.aussageart && AUSSAGEART_KLARTEXT[f.aussageart], f.rolle && ROLLE_KLARTEXT[f.rolle]].filter(Boolean).join(' · ')}
@@ -51,6 +57,7 @@ export function WFelderUebersicht({
                     {f.definition}
                   </p>
                 )}
+                {werteAnzahl?.get(f.id) ? <FacettenWerte id={f.id} label={f.label} anzahl={werteAnzahl.get(f.id)!} offenZuBeginn={f.id === facette} /> : null}
               </li>
             ))}
           </ul>

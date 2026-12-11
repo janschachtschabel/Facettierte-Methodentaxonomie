@@ -185,13 +185,13 @@ describe('Systematik mit vier Schaubildern', () => {
     const ziele = within(fig)
       .getAllByRole('link')
       .map((a) => a.getAttribute('href'));
-    expect(ziele).toEqual(['/', '/katalog/ablaufmuster', '/katalog/methoden', '/katalog/hilfen', '/katalog/teilgruppen']);
+    expect(ziele).toEqual(['/', '/katalog/ablaufmuster', '/katalog/methoden', '/katalog/hilfen', '/katalog/differenzierung']);
     const svg = fig.querySelector('svg')!;
     await vi.waitFor(() => expect(svg.textContent).toContain(String(art('ablaufmuster').anzahl)));
     expect(svg.textContent).toContain(String(art('methoden').anzahl));
     expect(svg.textContent).toContain(String(art('hilfen').anzahl));
     const alt = svg.querySelector('desc')?.textContent ?? '';
-    for (const t of ['Szenario', 'Ablaufmuster', 'Methoden', 'Hilfen', 'Teilgruppen']) expect(alt, t).toContain(t);
+    for (const t of ['Szenario', 'Ablaufmuster', 'Methoden', 'Hilfen', 'Differenzierung']) expect(alt, t).toContain(t);
     // Darunter: alle Arten des Katalogs zum Nachschlagen.
     const sec = document.getElementById('gesamtbild')!;
     for (const a of ARTEN) expect(within(sec).getAllByRole('link').some((l) => l.getAttribute('href') === a.pfad), a.id).toBe(true);

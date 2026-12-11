@@ -154,7 +154,7 @@ export function BelegePage() {
               ebene={2}
               to={`/methoden/${a.kennung}`}
               titel={a.methode}
-              kennzeichen={[`Grad ${a.grad}`, BEZUG_TEXT[a.bezug]]}
+              marken={[{ text: `Grad ${a.grad}`, art: 'dunkel' }, BEZUG_TEXT[a.bezug]]}
             >
               <span className="kachel-satz" data-daten>
                 {a.befund}
@@ -176,7 +176,7 @@ export function BelegePage() {
             const url = safeExternalUrl(q.url);
             const rest = q.methoden.length - MAX_METHODEN;
             return (
-              <Kachel key={q.id} ebene={2} titel={q.titel} kennzeichen={[QUELLTYP_TEXT[q.quelltyp], ...(q.lizenz ? [q.lizenz] : [])]}>
+              <Kachel key={q.id} ebene={2} titel={q.titel} marken={[{ text: QUELLTYP_TEXT[q.quelltyp], art: 'dunkel' as const }, ...(q.lizenz ? [q.lizenz] : [])]}>
                 {url && (
                   <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Quelle öffnen: ${q.titel} (öffnet in neuem Fenster)`}>
                     Quelle öffnen

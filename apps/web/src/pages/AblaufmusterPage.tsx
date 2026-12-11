@@ -53,17 +53,33 @@ function Schrittleiste({ m }: { m: Muster }) {
 }
 
 function MusterKachel({ m, offen, onWaehle }: { m: Muster; offen: boolean; onWaehle: () => void }) {
+  const stand = m.imBaukasten ? 'Im Baukasten' : 'Entwurf';
+  const beispiele = new Set(m.schritte.flatMap((s) => s.beispielmethoden.map((x) => x.kennung))).size;
+  // Wie der Fuß der Ansatzkachel („1 Muster · 2 Methoden“); Beispielmethoden nur, wenn das Muster welche nennt.
+  const n = m.ansaetze.length;
+  const fuss = [n ? `${n} ${n === 1 ? 'Ansatz' : 'Ansätze'}` : 'kein Ansatz', beispiele ? `${beispiele} ${beispiele === 1 ? 'Beispielmethode' : 'Beispielmethoden'}` : '']
+    .filter(Boolean)
+    .join(' · ');
   return (
     <Kachel
       titel={m.label}
-      satz={[m.zielarten.map((z) => z.label).join(', '), `${m.schritte.length} Schritte`].filter(Boolean).join(' · ')}
+      marken={[
+        { text: stand, art: m.imBaukasten ? 'dunkel' : 'schlicht' },
+        ...(m.nachweisLuecke ? [{ text: 'ohne Nachweisschritt', art: 'hinweis' as const, titel: 'Noch kein Schritt, in dem sich der Lernerfolg zeigt' }] : [])
+      ]}
+      satz={m.zielarten.length ? m.zielarten.map((z) => z.label).join(', ') : undefined}
+      kasten={
+        <>
+          <span>{m.schritte.length} Schritte</span>
+          <Schrittleiste m={m} />
+        </>
+      }
+      fuss={fuss}
       offen={offen}
       steuert="am-muster-details"
+      ariaLabel={[m.label, stand, `${m.schritte.length} Schritte`, m.nachweisLuecke ? 'ohne Nachweisschritt' : '', fuss].filter(Boolean).join(', ')}
       onWaehle={onWaehle}
-    >
-      <Schrittleiste m={m} />
-      {m.nachweisLuecke && <span className="am-marke">ohne Nachweisschritt</span>}
-    </Kachel>
+    />
   );
 }
 
@@ -426,12 +442,12 @@ function AnsatzTeil({
                 {art.label} <span className="muted">({liste.length})</span>
               </h2>
               <p className="muted am-gruppe-text">Ein Ansatz dieser Art {ART_TEXT[art.id] ?? ''}.</p>
-              <KachelListe label={`Ansätze: ${art.label}`} klein>
+              <KachelListe label={`Ansätze: ${art.label}`}>
                 {liste.map((a) => (
                   <Kachel
                     key={a.id}
                     titel={a.name}
-                    satz={a.bereich}
+                    marken={[{ text: a.artLabel, art: 'dunkel' }, a.bereich]}
                     fuss={`${a.muster.length} Muster · ${a.methoden.length} ${a.methoden.length === 1 ? 'Methode' : 'Methoden'}`}
                     offen={a.id === gewaehlt?.id}
                     steuert="am-ansatz-details"

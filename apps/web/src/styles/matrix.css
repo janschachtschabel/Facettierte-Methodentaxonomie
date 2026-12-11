@@ -18,13 +18,10 @@
 
 /* ------------------------------------------------------------------ Kopf */
 
-.mx-kopf h1 {
-  margin: 0;
-}
 .mx-lead {
   max-width: var(--prosa);
   margin: var(--s2) 0 0;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--ink);
 }
 .mx-verweis {
@@ -266,8 +263,7 @@
 .mx-knopf:not(:disabled):active,
 .mx-marke:active,
 .mx-top button:active,
-.mx-reiter button:active,
-.mx-vorlagekarte:active {
+.mx-reiter button:active {
   transform: scale(0.97);
   transition-duration: 90ms;
 }
@@ -590,17 +586,24 @@ ol.mx-liste .mx-massnahme-name::before {
   gap: var(--s1);
   width: 100%;
   height: 100%;
-  padding: var(--s3) var(--s4);
-  border: 1px solid var(--ink-2);
-  border-radius: var(--mx-r);
+  padding: 16px 16px 14px;
+  /* wie die Katalogkacheln: heller Rand, großer Radius, Rand in Tinte beim Zeigen */
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  transition: transform 150ms var(--mx-ease);
+}
+.mx-vorlagekarte:hover {
+  border-color: var(--ink-2);
+}
+.mx-vorlagekarte:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 .mx-vorlagekarte strong {
-  font: 700 14px/1.3 var(--display);
+  font: 600 15px/1.3 var(--display);
 }
 .mx-vorlagekarte span {
   font-family: var(--text);
@@ -641,8 +644,7 @@ ol.mx-liste .mx-massnahme-name::before {
 
 @media (hover: hover) and (pointer: fine) {
   .mx-marke:not([aria-pressed='true']):hover,
-  .mx-knopf:not(:disabled):not(.mx-knopf--haupt):hover,
-  .mx-vorlagekarte:hover {
+  .mx-knopf:not(:disabled):not(.mx-knopf--haupt):hover {
     background: var(--surface-2);
   }
   .mx-top button:not([aria-pressed='true']):hover,
@@ -661,8 +663,7 @@ ol.mx-liste .mx-massnahme-name::before {
   .mx-knopf:not(:disabled):active,
   .mx-marke:active,
   .mx-top button:active,
-  .mx-reiter button:active,
-  .mx-vorlagekarte:active {
+  .mx-reiter button:active {
     transform: none;
   }
 }

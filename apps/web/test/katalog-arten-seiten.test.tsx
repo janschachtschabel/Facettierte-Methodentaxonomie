@@ -221,7 +221,7 @@ describe('Katalog-Arten als eigene Seiten', () => {
     ['Ansätze', '/katalog/ansaetze', ANSICHT.ansaetze.map((a) => ({ name: a.name, text: JSON.stringify(a), da: () => kachelDa(a.name) }))],
     [
       'Teilgruppen',
-      '/katalog/teilgruppen',
+      '/katalog/differenzierung',
       MERKMALE.map((m) => ({ name: m.name, text: JSON.stringify(m), da: () => within(screen.getByRole('complementary', { name: 'Auswahl' })).queryByLabelText(m.name) !== null }))
     ],
     ['Facetten', '/katalog/facetten', PROFILE.facetten.map((f) => ({ name: f.label, text: JSON.stringify(f), da: () => screen.queryByTestId(`facette-${f.id}`) !== null }))]
@@ -262,6 +262,6 @@ describe('Katalog-Arten als eigene Seiten', () => {
   it('Systematik verlinkt die Katalog-Arten', () => {
     zeige('/systematik');
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-    for (const p of ['/katalog/facetten', '/katalog/teilgruppen', '/katalog/ablaufmuster', '/katalog/ansaetze', '/katalog/methoden']) expect(hrefs).toContain(p);
+    for (const p of ['/katalog/facetten', '/katalog/differenzierung', '/katalog/ablaufmuster', '/katalog/ansaetze', '/katalog/methoden']) expect(hrefs).toContain(p);
   });
 });
