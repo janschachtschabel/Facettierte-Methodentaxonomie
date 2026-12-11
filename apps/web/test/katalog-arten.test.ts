@@ -22,7 +22,7 @@ describe('katalogArten', () => {
     expect(arten.map((a) => a.id)).toEqual(['methoden', 'belege', 'grossformen', 'hilfen', 'ablaufmuster', 'ansaetze', 'teilgruppen', 'facetten', 'regeln']);
     // Teilgruppen-Regeln stehen unter „Differenzierung“ (Jan, 2026-12-11); die Kennung der Art bleibt.
     for (const a of arten) expect(a.pfad).toBe(a.id === 'teilgruppen' ? '/katalog/differenzierung' : `/katalog/${a.id}`);
-    expect(art('teilgruppen').titel).toBe('Differenzierung');
+    expect(art('teilgruppen').titel).toBe('Binnendifferenzierung');
   });
 
   it('zählt Methoden und Hilfen aus dem Bündel', () => {

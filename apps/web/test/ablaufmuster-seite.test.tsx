@@ -224,15 +224,47 @@ describe('Katalog-Arten Ablaufmuster und Ansätze', () => {
     zeige();
     await screen.findByRole('list', { name: 'Ablaufmuster im Baukasten' });
     fireEvent.change(screen.getByLabelText('Stand'), { target: { value: 'entwurf' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Info: Über „Ablaufmuster“' }));
     fireEvent.click(screen.getByRole('link', { name: 'Ansätze' }));
     await screen.findAllByRole('list', { name: /^Ansätze: / });
     expect((screen.getByLabelText('Art') as HTMLSelectElement).value).toBe('');
-    expect(screen.getAllByRole('button').length).toBe(ANSICHT.ansaetze.length);
+    expect(document.querySelectorAll('button.kachel').length).toBe(ANSICHT.ansaetze.length);
+    expect(screen.queryByRole('list', { name: 'Aktive Filter' })).toBeNull();
   });
 
   it('Ladefehler wird genannt', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 500, json: async () => ({}) }) as Response));
     render(<MemoryRouter initialEntries={['/katalog/ablaufmuster']}>{seiten}</MemoryRouter>);
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('konnten nicht geladen werden'));
+  });
+  it('Ansatz im Seitenpanel: Kurzbeschreibung als Entwurf, drei Kennzeichen, Escape schließt', async () => {
+    const a = ANSICHT.ansaetze.find((x) => x.id === 'approach.genetisch')!;
+    zeige('/katalog/ansaetze/approach.genetisch');
+    const panel = await screen.findByRole('region', { name: a.name });
+    expect(panel.classList.contains('seitenpanel')).toBe(true);
+    expect(panel.textContent).toContain(a.beschreibung!);
+    expect(panel.textContent).toContain('Entwurf, fachlich ungeprüft');
+    for (const k of a.kennzeichen) expect(panel.textContent).toContain(k);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(ort()).toBe('/katalog/ansaetze'));
+  });
+
+  it('Ansatzkachel zeigt die Kurzbeschreibung', async () => {
+    const a = ANSICHT.ansaetze[0];
+    zeige('/katalog/ansaetze');
+    await screen.findAllByRole('list', { name: /^Ansätze: / });
+    expect(document.body.textContent).toContain(a.beschreibung!);
+  });
+
+  it('Filterknopf klappt das Filterfeld auf und zählt gesetzte Filter', async () => {
+    zeige();
+    await screen.findByRole('list', { name: 'Ablaufmuster im Baukasten' });
+    const knopf = screen.getByRole('button', { name: 'Filter' });
+    expect(knopf.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(knopf);
+    expect(knopf.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.change(screen.getByLabelText('Stand'), { target: { value: 'entwurf' } });
+    expect(screen.getByRole('button', { name: 'Filter, 1 gesetzt' })).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Aktive Filter' })).toBeTruthy();
   });
 });

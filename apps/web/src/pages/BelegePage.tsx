@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArtKopf } from '../components/ArtKopf.js';
-import { ArtSuche, KeineTreffer, trifftSuche } from '../components/ArtSuche.js';
+import { ArtSuche, KeineTreffer, trifftSuche, type AktiverFilter } from '../components/ArtSuche.js';
 import { Kachel, KachelListe } from '../components/Kachel.js';
 import { EVIDENZGRAD_TEXT } from '../components/EvidenceBadge.js';
 import { useCatalog } from '../data/CatalogContext.js';
@@ -93,41 +93,40 @@ export function BelegePage() {
   const anteil = z.nennungen ? Math.round((z.jeQuelltyp.wikipedia / z.nennungen) * 100) : 0;
 
   const knopf = (wert: Ansicht, beschriftung: string): ReactNode => (
-    <button type="button" aria-pressed={ansicht === wert} onClick={() => setze({ ansicht: wert === 'aussagen' ? '' : wert })}>
-      {beschriftung}
-    </button>
+    <li>
+      <button type="button" aria-pressed={ansicht === wert} onClick={() => setze({ ansicht: wert === 'aussagen' ? '' : wert })}>
+        {beschriftung}
+      </button>
+    </li>
   );
+  const aktiv: AktiverFilter[] = [
+    ...(methode ? [{ key: 'methode', text: `Methode: ${methodenName}`, weg: () => setze({ methode: '' }) }] : []),
+    ...(aussageAnsicht && grad ? [{ key: 'grad', text: `Grad ${grad}`, weg: () => setze({ grad: '' }) }] : []),
+    ...(aussageAnsicht && bezug ? [{ key: 'bezug', text: BEZUG_TEXT[bezug], weg: () => setze({ bezug: '' }) }] : []),
+    ...(!aussageAnsicht && quelltyp ? [{ key: 'quelltyp', text: QUELLTYP_TEXT[quelltyp], weg: () => setze({ quelltyp: '' }) }] : [])
+  ];
 
   return (
     <div className="page-section belege-seite">
-      <ArtKopf art={art} />
-      <section className="belege-hinweis" aria-label="Hinweis zum Prüfstand">
-        <p>
-          Die Grade A, B und C sind die heutige Einstufung im Katalog. Ein Prüfbericht schlägt vier Vertrauensstufen vor; sie stehen noch nicht in den
-          Daten. Die Angaben sind fachlich ungeprüft und sagen nichts über die Wirkung im einzelnen Unterricht.
-        </p>
-        <ul>
-          {GRADE.map((g) => (
-            <li key={g}>{EVIDENZGRAD_TEXT[g]}</li>
-          ))}
-        </ul>
-        <p data-testid="belege-wikipedia">
-          {z.jeQuelltyp.wikipedia} von {z.nennungen} Quellenangaben nennen Wikipedia ({anteil} %).
-        </p>
-      </section>
-      <fieldset className="belege-ansicht">
-        <legend>Ansicht</legend>
-        {knopf('aussagen', `Evidenzaussagen (${z.aussagen})`)}
-        {knopf('quellen', `Quellen (${z.quellen})`)}
-      </fieldset>
-      {methode && (
-        <p className="belege-methodenfilter">
-          Nur Methode „{methodenName}“.{' '}
-          <button type="button" onClick={() => setze({ methode: '' })}>
-            Alle Methoden zeigen
-          </button>
-        </p>
-      )}
+      <ArtKopf
+        art={art}
+        info={
+          <>
+            <p>
+              Die Grade A, B und C sind die heutige Einstufung im Katalog. Ein Prüfbericht schlägt vier Vertrauensstufen vor; sie stehen noch nicht in
+              den Daten. Die Angaben sind fachlich ungeprüft und sagen nichts über die Wirkung im einzelnen Unterricht.
+            </p>
+            <ul>
+              {GRADE.map((g) => (
+                <li key={g}>{EVIDENZGRAD_TEXT[g]}</li>
+              ))}
+            </ul>
+            <p data-testid="belege-wikipedia">
+              {z.jeQuelltyp.wikipedia} von {z.nennungen} Quellenangaben nennen Wikipedia ({anteil} %).
+            </p>
+          </>
+        }
+      />
       <ArtSuche
         wert={text}
         onWert={(s) => setze({ text: s })}
@@ -135,6 +134,14 @@ export function BelegePage() {
         gesamt={aussageAnsicht ? z.aussagen : z.quellen}
         einheit={aussageAnsicht ? 'Evidenzaussagen' : 'Quellen'}
         platzhalter={aussageAnsicht ? 'z. B. Gruppenpuzzle, Feedback' : 'z. B. Hattie, Wikipedia'}
+        segment={
+          <ul className="kat-segment" role="group" aria-label="Ansicht">
+            {knopf('aussagen', `Evidenzaussagen (${z.aussagen})`)}
+            {knopf('quellen', `Quellen (${z.quellen})`)}
+          </ul>
+        }
+        aktiv={aktiv}
+        onZuruecksetzen={() => setze({ text: '', methode: '', grad: '', bezug: '', quelltyp: '' })}
       >
         {aussageAnsicht ? (
           <>
@@ -154,9 +161,13 @@ export function BelegePage() {
               ebene={2}
               to={`/methoden/${a.kennung}`}
               titel={a.methode}
-              marken={[{ text: `Grad ${a.grad}`, art: 'dunkel' }, BEZUG_TEXT[a.bezug]]}
+              marken={[
+                { text: `Grad ${a.grad}`, art: 'dunkel' },
+                BEZUG_TEXT[a.bezug],
+                ...(a.umstritten ? [{ text: 'umstritten', art: 'hinweis' as const, titel: a.umstritten }] : [])
+              ]}
             >
-              <span className="kachel-satz" data-daten>
+              <span className="kachel-satz belege-befund" data-daten>
                 {a.befund}
               </span>
               {a.umstritten && (

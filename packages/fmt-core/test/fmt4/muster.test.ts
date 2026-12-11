@@ -88,4 +88,16 @@ describe('Ablaufmuster und Ansätze', () => {
     expect(A.regeln.length).toBe(3);
     expect(A.regeln.join(' ')).toContain('nie gestrichen');
   });
+
+  it('jeder Ansatz hat eine Kurzbeschreibung und drei Kennzeichen, ohne Eignungswörter', () => {
+    for (const a of A.ansaetze) {
+      expect(a.beschreibung, a.id).toBeTruthy();
+      expect(a.beschreibung!.length, a.id).toBeLessThan(260);
+      expect(a.kennzeichen.length, a.id).toBe(3);
+      expect(`${a.beschreibung} ${a.kennzeichen.join(' ')}`, a.id).not.toMatch(/\b(passend|geeignet|empfohlen)/i);
+    }
+    const ohne = musterAnsicht({ ...REG, ansaetze: REG.ansaetze.map(({ beschreibung, kennzeichen, ...r }) => r) }, KONTEXT);
+    expect(ohne.ansaetze[0].beschreibung).toBeUndefined();
+    expect(ohne.ansaetze[0].kennzeichen).toEqual([]);
+  });
 });

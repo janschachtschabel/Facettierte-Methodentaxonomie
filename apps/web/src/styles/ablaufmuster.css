@@ -120,3 +120,16 @@
   font-family: var(--display);
   font-weight: 600;
 }
+
+/* Ansatzkacheln: Kurzbeschreibung höchstens drei Zeilen; der volle Text steht im Seitenpanel. */
+.am-seite .kacheln--liste > li > .kachel .kachel-satz {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+/* Legendenfelder auch in der Info-Karte am Titel */
+.info-knopf__karte .am-legende-feld {
+  vertical-align: middle;
+}

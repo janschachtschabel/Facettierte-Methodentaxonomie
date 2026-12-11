@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { InfoKnopf } from './InfoKnopf.js';
 import type { KatalogArt } from '../data/katalogArten.js';
 import '../styles/kacheln.css';
 
@@ -10,14 +12,24 @@ export function kennzahlen(art: KatalogArt): string {
   return dazu ? `${art.anzahl} · ${dazu}` : String(art.anzahl);
 }
 
-/** Kopf einer Katalog-Art: Brotkrume, Titel, Satz und Kennzahlenzeile. */
-export function ArtKopf({ art }: { art: KatalogArt }) {
+/**
+ * Kopf einer Katalog-Art: Brotkrume, Titel, Satz und Kennzahlenzeile. Längere Erklärungen zur Seite stehen hinter dem
+ * Info-Knopf neben dem Titel (`info`), damit die erste Kachelreihe nach oben rückt.
+ */
+export function ArtKopf({ art, info }: { art: KatalogArt; info?: ReactNode }) {
   return (
     <div className="art-kopf" data-testid="art-kopf">
       <nav aria-label="Brotkrume" className="art-krume">
         <Link to="/katalog">Katalog</Link> › {art.titel}
       </nav>
-      <h1>{art.titel}</h1>
+      <div className="art-titelzeile">
+        <h1>{art.titel}</h1>
+        {info && (
+          <InfoKnopf thema={`Über „${art.titel}“`} block>
+            {info}
+          </InfoKnopf>
+        )}
+      </div>
       <p className="art-satz">{art.satz}</p>
       <p className="art-kennzahlen" data-testid="art-kennzahlen">
         {kennzahlen(art)}

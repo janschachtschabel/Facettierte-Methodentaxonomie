@@ -10,7 +10,8 @@ import { InfoKnopf } from '../components/InfoKnopf.js';
 import { SUCHDATEN_FILTER_SCHLUESSEL, filterAusUrl, filterInUrl } from '../data/katalogFilter.js';
 import { useMerkliste } from '../data/merkliste.js';
 import { useSuchdaten } from '../data/SuchdatenContext.js';
-import { SuchkernBestand } from '../components/suchkern/SuchkernBestand.js';
+import { SuchkernBestandSatz } from '../components/suchkern/SuchkernBestand.js';
+import { AktiveFilter, FilterKnopf } from '../components/Filterfeld.js';
 import { STAND3_LABEL, lernhandlungText, passtZuSuchkernFilter } from '../components/suchkern/suchkernAnsicht.js';
 import { ArtKopf } from '../components/ArtKopf.js';
 import { useKatalogArt } from '../data/useKatalogArten.js';
@@ -55,9 +56,6 @@ export const ERGEBNIS_INFO =
   'Der Lernstand, den die Methode nach ihrer Beschreibung hinterlässt; das Gegenstück ist die Voraussetzung, also der Lernstand davor.';
 
 const KENNZ_UNGEPRUEFT: [string, string] = ['ungeprüft', 'Angabe ungeprüft'];
-
-/** Filters shown in the first row (and the search, type and approach); every other filter sits under „Weitere Filter“. */
-const HAUPTFILTER = new Set(['text', 'eintragsart', 'ansatz', 'lernhandlung', 'fuerFachbereich', 'maxDauer', 'raum']);
 
 type Wert = { id: string; label: string };
 
@@ -328,13 +326,8 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
   if (typeof filters.minEvidenz === 'string') nimm('minEvidenz', filters.minEvidenz === 'A' ? 'Evidenz: Grad A' : `Evidenz: Grad ${filters.minEvidenz} oder besser`);
   if (typeof filters.status === 'string') nimm('status', filters.status === 'kuratiert' ? 'Kuratiert' : 'Ersterfassung');
 
-  const filterAnzahl = Object.keys(urlFilter).length;
-  const weitereAktiv = Object.keys(urlFilter).filter((k) => !HAUPTFILTER.has(k)).length;
-
-  const entferne = (i: number, weg: () => void) => {
-    fokusNach.current = i;
-    weg();
-  };
+  // Zahl am Knopf „Filter“: gesetzte Filter im Feld (Methoden/Hilfen steht schon sichtbar in der Zeile).
+  const filterZahl = aktiv.filter((a) => !a.key.startsWith('eintragsart:')).length;
 
   const addToPlanner = (kennung: string) => {
     queueBlockForPlanner(kennung);
@@ -345,16 +338,18 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
     <div className="page-section kat">
       <div className="kat-kopf">
         <div>
-          <ArtKopf art={artDaten} />
-          {!Object.keys(vor).length && (
-            <>
-              <p className="muted kat-lead">
-                {bundle.bausteine.length - hilfenAnzahl} Unterrichtsmethoden und {hilfenAnzahl} Hilfen für Bildung im deutschsprachigen Raum – beschrieben
-                in Facetten nach W-Feldern, verknüpfbar über Lernzustände und maschinenlesbar unter CC BY 4.0 (Jan Schachtschabel).
-              </p>
-              {f3.suchkern && <SuchkernBestand data={f3.suchkern} />}
-            </>
-          )}
+          <ArtKopf
+            art={artDaten}
+            info={
+              <>
+                <p>
+                  {bundle.bausteine.length - hilfenAnzahl} Unterrichtsmethoden und {hilfenAnzahl} Hilfen für Bildung im deutschsprachigen Raum, beschrieben
+                  in Facetten nach W-Feldern, verknüpfbar über Lernzustände und maschinenlesbar unter CC BY 4.0 (Jan Schachtschabel).
+                </p>
+                {f3.suchkern && <SuchkernBestandSatz data={f3.suchkern} />}
+              </>
+            }
+          />
         </div>
         <div className="kat-kopf-aktionen">
           <Link to="/" className="btn btn-primary">
@@ -366,11 +361,11 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
         </div>
       </div>
 
-      {/* Search and filters: the search field first, four filters in view, every other filter in a panel; all live in the URL. */}
-      <section className="bk kat-suche" aria-label="Such- und Facettenfilter">
-        <div className="kat-suchzeile">
+      {/* Eine Suchzeile: Suche, Methoden/Hilfen, Knopf „Filter“, Treffer. Alle Filter stehen im Feld darunter; alles in der Adresse. */}
+      <section className="bk kat-suche art-suche" aria-label="Such- und Facettenfilter">
+        <div className="art-suchleiste">
           <div className="kat-suchfeld">
-            <label htmlFor="kat-text" className="bk-lbl">
+            <label htmlFor="kat-text" className="sr-only">
               Suche nach Name, Synonym oder Phase
             </label>
             <div className="kat-suchrahmen">
@@ -390,18 +385,6 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
               />
             </div>
           </div>
-          <div className="kat-treffer">
-            <p className="kat-trefferzahl" data-testid="trefferzahl" aria-live="polite">
-              <strong className="bk-num">{hits.length}</strong> von {basis} Einträgen
-            </p>
-            <button type="button" className="bk-btn bk-btn--klein" onClick={resetFilters} disabled={!filterAnzahl}>
-              Filter zurücksetzen
-            </button>
-          </div>
-        </div>
-
-        {/* Methods carry a phase, helps support learners inside a method */}
-        <div className="kat-artzeile">
           {!istVor('eintragsart') && (
             <div className="kat-artkopf">
               <ul className="kat-segment" role="group" aria-label="Methoden / Hilfen">
@@ -426,14 +409,20 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
               </InfoKnopf>
             </div>
           )}
+          <FilterKnopf offen={weitereOffen} anzahl={filterZahl} steuert="kat-weitere" onUmschalten={() => setWeitereOffen((s) => !s)} />
+          <p className="kat-trefferzahl art-treffer" data-testid="trefferzahl" aria-live="polite">
+            <strong className="bk-num">{hits.length}</strong> von {basis} Einträgen
+          </p>
+        </div>
+
+        {/* Alle Filter: erst die häufigen (Ansatz, Lernhandlung, Fachbereich, Zeit, Raum), darunter nach W-Feldern. Zu, solange der Knopf zu ist; bleiben im DOM. */}
+        <div id="kat-weitere" className="kat-weitere" data-offen={weitereOffen ? '' : undefined}>
           <div className="kat-ansatzzeile">
             <span className="kat-ansatz-titel" aria-hidden="true">
               Ansatz
             </span>
             <AnsatzLeiste werte={ansatzValues} aktiv={activeAnsatz} onWahl={(id) => setFilter('ansatz', id)} />
           </div>
-        </div>
-
         <div className="kat-hauptfilter">
           {auswahl({
             key: 'lernhandlung',
@@ -452,18 +441,6 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
           })}
           {zahlFeld({ key: 'maxDauer', label: 'Zeitbudget (min)', min: 0, placeholder: 'verfügbar' })}
           {auswahl({ key: 'raum', label: 'Raum', werte: valuesOf('raumtyp'), info: 'Zeigt Methoden, deren Raumbedarf dieser Raum deckt.' })}
-          <button
-            type="button"
-            className="bk-btn kat-weitere-knopf"
-            aria-expanded={weitereOffen}
-            aria-controls="kat-weitere"
-            onClick={() => setWeitereOffen((s) => !s)}
-          >
-            Weitere Filter{weitereAktiv > 0 ? ` (${weitereAktiv} aktiv)` : ''}
-            <svg className="kat-pfeil" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
         </div>
 
         {f3Filter.lernhandlung && (
@@ -478,8 +455,6 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
           </p>
         )}
 
-        {/* Further filters, grouped by W-fields; hidden by CSS while closed, so they stay in the DOM. */}
-        <div id="kat-weitere" className="kat-weitere" data-offen={weitereOffen ? '' : undefined}>
           <div className="filter-gruppen kat-gruppen">
             {typ && (
               <fieldset className="filter-gruppe" data-testid="typ-filter">
@@ -611,28 +586,27 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
         </div>
       </section>
 
+      <AktiveFilter ref={aktivRef} filter={aktiv} onAlle={resetFilters} onEntfernt={(i) => (fokusNach.current = i)} />
       <div className="bk kat-ergebniskopf">
-        <div className="kat-aktiv">
-          {aktiv.length > 0 && (
-            <>
-              <span className="kat-aktiv-titel" id="kat-aktiv-titel">
-                Aktive Filter
-              </span>
-              <ul className="kat-aktiv-liste" ref={aktivRef} aria-labelledby="kat-aktiv-titel">
-                {aktiv.map((a, i) => (
-                  <li key={a.key}>
-                    <button type="button" className="kat-chip kat-chip--weg" aria-label={`${a.text} entfernen`} onClick={() => entferne(i, a.weg)}>
-                      {a.text}
-                      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                        <path d="m4.5 4.5 7 7m0-7-7 7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                      </svg>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
+        <span className="kat-legende-zeile">
+          Legende der Karten
+          <InfoKnopf thema="Legende der Karten" block>
+            <p>
+              <strong>Granularität:</strong> Interaktion (R1, 2–15 min) → Szenario (R2, 15–60 min) → Reihe / Ensemble (R3, Stunden–Wochen) → Modul / Kurs (R4)
+            </p>
+            <p>
+              <strong>Lenkungsfarbe:</strong> <span style={{ color: 'var(--dA)', fontWeight: 600 }}>■ explizit</span> ·{' '}
+              <span style={{ color: 'var(--dC)', fontWeight: 600 }}>■ geleitet</span> · <span style={{ color: 'var(--dB)', fontWeight: 600 }}>■ offen</span> ·{' '}
+              <span style={{ color: 'var(--dD)', fontWeight: 600 }}>■ offen → explizit</span>
+            </p>
+            <p>
+              <strong>Kreise:</strong> Schritte der Methode, umrandet in der Lenkungsfarbe; gestrichelt: Rahmenmethode mit Plätzen für andere Methoden
+            </p>
+            <p>
+              <strong>Balken rechts:</strong> Aktivitätsgrad (ICAP: passiv → aktiv → konstruktiv → interaktiv)
+            </p>
+          </InfoKnopf>
+        </span>
         <div className="kat-ansicht" role="group" aria-label="Ansicht der Treffer">
           <button type="button" className="bk-btn bk-btn--klein" aria-pressed={viewMode === 'cards'} onClick={() => setViewMode('cards')}>
             Karten
@@ -641,26 +615,6 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
             Tabelle
           </button>
         </div>
-        <details className="kat-legende">
-          <summary>Legende der Karten: Granularität, Lenkungsfarben und Ablaufvorschau</summary>
-          <div className="kat-legende-inhalt">
-            <span>
-              <strong>Granularität:</strong> Interaktion (R1, 2–15 min) → Szenario (R2, 15–60 min) → Reihe / Ensemble (R3, Stunden–Wochen) → Modul / Kurs (R4)
-            </span>
-            <span>
-              <strong>Lenkungsfarbe:</strong> <span style={{ color: 'var(--dA)', fontWeight: 600 }}>■ explizit</span> ·{' '}
-              <span style={{ color: 'var(--dC)', fontWeight: 600 }}>■ geleitet</span> ·{' '}
-              <span style={{ color: 'var(--dB)', fontWeight: 600 }}>■ offen</span> ·{' '}
-              <span style={{ color: 'var(--dD)', fontWeight: 600 }}>■ offen → explizit</span>
-            </span>
-            <span>
-              <strong>Kreise:</strong> Schritte der Methode, umrandet in der Lenkungsfarbe; gestrichelt: Rahmenmethode mit Plätzen für andere Methoden
-            </span>
-            <span>
-              <strong>Balken rechts:</strong> Aktivitätsgrad (ICAP: passiv → aktiv → konstruktiv → interaktiv)
-            </span>
-          </div>
-        </details>
       </div>
 
       {hits.length === 0 ? (

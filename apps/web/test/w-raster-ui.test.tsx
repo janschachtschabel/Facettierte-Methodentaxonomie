@@ -405,6 +405,7 @@ describe('Zahlen des Katalogs: Methoden und Hilfen getrennt (Fix-Welle D)', () =
       </MemoryRouter>
     );
     fireEvent.click(screen.getByRole('button', { name: 'Tabelle' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Info: Über „Methoden“' }));
     pruefe(document.body.textContent || '', 'Katalog');
   }, 60_000);
 });

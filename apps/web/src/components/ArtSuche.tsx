@@ -1,13 +1,16 @@
-import { useId, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { trifftSuche } from '../data/trifftSuche.js';
+import { AktiveFilter, FilterKnopf, type AktiverFilter } from './Filterfeld.js';
 import '../styles/baukasten.css';
 import '../styles/katalog.css';
 
 export { trifftSuche };
+export type { AktiverFilter };
 
 /**
- * Suche einer Katalog-Art im Aussehen der Methoden-Suche: Feld „Suchen“ mit Lupe, rechts „n von m“. Höchstens ein
- * Filter kommt als `children` dazu.
+ * Suchzeile einer Katalog-Art im Aussehen der Methoden-Suche: Suchfeld mit Lupe, optional ein Umschalter (`segment`),
+ * der Knopf „Filter“ und rechts „n von m“. Die Filter (`children`) stehen in einem Feld darunter, das der Knopf auf- und
+ * zuklappt; gesetzte Filter (`aktiv`) stehen als Chips unter der Zeile.
  */
 export function ArtSuche(p: {
   wert: string;
@@ -17,15 +20,26 @@ export function ArtSuche(p: {
   /** Wort hinter der Zahl, etwa „Facetten“. */
   einheit: string;
   platzhalter?: string;
+  /** Umschalter in der Zeile, etwa „Evidenzaussagen / Quellen“. */
+  segment?: ReactNode;
+  /** Gesetzte Filter als Chips; ohne Angabe keine Chipzeile. */
+  aktiv?: AktiverFilter[];
+  /** Setzt alle Filter und die Suche zurück (Knopf „Alle zurücksetzen“ in der Chipzeile). */
+  onZuruecksetzen?: () => void;
+  /** Startet mit offenem Filterfeld. */
+  offen?: boolean;
   children?: ReactNode;
 }) {
   const id = useId();
+  const feldId = useId();
+  const [offen, setOffen] = useState(Boolean(p.offen));
+  const aktiv = p.aktiv ?? [];
   return (
-    <section className="bk kat kat-suche art-suche" aria-label="Suche">
-      <div className="kat-suchzeile">
-        <div className="art-suche-felder">
+    <>
+      <section className="bk kat kat-suche art-suche" aria-label="Suche">
+        <div className="art-suchleiste">
           <div className="kat-suchfeld">
-            <label htmlFor={id} className="bk-lbl">
+            <label htmlFor={id} className="sr-only">
               Suchen
             </label>
             <div className="kat-suchrahmen">
@@ -44,18 +58,23 @@ export function ArtSuche(p: {
               />
             </div>
           </div>
-          {p.children}
-        </div>
-        <div className="kat-treffer">
-          <p className="kat-trefferzahl" aria-live="polite">
+          {p.segment}
+          {p.children && <FilterKnopf offen={offen} anzahl={aktiv.length} steuert={feldId} onUmschalten={() => setOffen((o) => !o)} />}
+          <p className="kat-trefferzahl art-treffer" aria-live="polite">
             <span data-testid="art-treffer">
               <strong className="bk-num">{p.treffer}</strong> von {p.gesamt}
             </span>{' '}
             {p.einheit}
           </p>
         </div>
-      </div>
-    </section>
+        {p.children && (
+          <div id={feldId} className="art-filterfeld" data-offen={offen ? '' : undefined} role="group" aria-label="Filter">
+            {p.children}
+          </div>
+        )}
+      </section>
+      {p.aktiv && <AktiveFilter filter={aktiv} onAlle={() => p.onZuruecksetzen?.()} />}
+    </>
   );
 }
 
