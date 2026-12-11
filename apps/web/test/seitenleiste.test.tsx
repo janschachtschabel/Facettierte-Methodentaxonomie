@@ -80,7 +80,7 @@ describe('Seitenleiste', () => {
     const namen = within(hauptnav())
       .getAllByRole('link')
       .map((a) => a.querySelector('.lt-name')?.textContent ?? a.textContent);
-    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Differenzierung', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
+    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Binnendifferenzierung', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
   });
 
   it('Methoden zeigt die Zahl aus dem Bündel und den Prüfstand im Titel', () => {
@@ -98,7 +98,7 @@ describe('Seitenleiste', () => {
   it('Teilgruppen trägt die Kennzahlen im Titel, Quellen & Belege steht nach Methoden', () => {
     zeige();
     const t = ARTEN.find((a) => a.id === 'teilgruppen')!;
-    expect(within(hauptnav()).getByRole('link', { name: /^Differenzierung/ }).getAttribute('title')).toBe(kennzahlen(t));
+    expect(within(hauptnav()).getByRole('link', { name: /^Binnendifferenzierung/ }).getAttribute('title')).toBe(kennzahlen(t));
     const namen = within(hauptnav()).getAllByRole('link').map((a) => a.querySelector('.lt-name')?.textContent);
     expect(namen[namen.indexOf('Methoden') + 1]).toBe('Quellen & Belege');
   });
@@ -352,7 +352,7 @@ describe('Layout mit Seitenleiste', () => {
     expect(link(/^Ablaufmuster/)).toBe('…');
     expect(link(/^Facetten/)).toBe('…');
   });
-  it('Kachel-Klick bei Ablaufmustern und Ansätzen rollt nicht nach oben; die Details kommen ins Bild', async () => {
+  it('Kachel-Klick bei Ablaufmustern und Ansätzen rollt nicht nach oben; die Details stehen im Seitenpanel', async () => {
     const ANSICHT = fmt4.musterAnsicht(ladeMusterRegister(path.join(ROOT, 'data')), {
       label: () => undefined,
       methodeName: (k) => BUNDLE.bausteine.find((b) => b.kennung === k)?.name
@@ -384,22 +384,21 @@ describe('Layout mit Seitenleiste', () => {
       const kachel = await within(main).findByRole('button', { name: new RegExp(ANSICHT.muster[ANSICHT.muster.length - 1].label.replace(/[()]/g, '.')) });
       fireEvent.click(kachel);
       expect(kachel.getAttribute('aria-expanded')).toBe('true');
-      await waitFor(() => expect(insBild).toHaveBeenCalled());
-      expect((insBild.mock.contexts.at(-1) as HTMLElement).id).toBe('am-muster-details');
+      expect(document.getElementById('am-muster-details')?.className).toContain('seitenpanel');
       // Schließen rollt ebenfalls nicht nach oben.
       fireEvent.click(kachel);
       expect(kachel.getAttribute('aria-expanded')).toBe('false');
       expect(nachOben).not.toHaveBeenCalled();
 
       // Ein Link auf eine andere Seite beginnt dagegen oben.
-      fireEvent.click(within(main).getAllByRole('link', { name: 'Ansätze' })[0]);
+      fireEvent.click(screen.getAllByRole('link').find((a) => a.getAttribute('href') === '/katalog/ansaetze')!);
       await waitFor(() => expect(nachOben).toHaveBeenCalledTimes(1));
-      const ansatz = (await within(main).findAllByRole('button', { expanded: false }))[0];
+      await within(main).findAllByRole('list', { name: /^Ansätze: / });
+      const ansatz = main.querySelector<HTMLButtonElement>('button.kachel')!;
       insBild.mockClear();
       fireEvent.click(ansatz);
       expect(ansatz.getAttribute('aria-expanded')).toBe('true');
-      await waitFor(() => expect(insBild).toHaveBeenCalled());
-      expect((insBild.mock.contexts.at(-1) as HTMLElement).id).toBe('am-ansatz-details');
+      expect(document.getElementById('am-ansatz-details')?.className).toContain('seitenpanel');
       expect(nachOben).toHaveBeenCalledTimes(1);
     } finally {
       delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;

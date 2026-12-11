@@ -98,13 +98,13 @@ describe('Seite Quellen & Belege', () => {
     expect(kacheln(r.container).length).toBe(0);
   });
 
-  it('Filter ?methode= zeigt genau die Aussagen und Quellen dieser Methode, mit Knopf zum Aufheben', () => {
+  it('Filter ?methode= zeigt genau die Aussagen und Quellen dieser Methode, als Chip zum Aufheben', () => {
     const k = aussagen[0]!.kennung;
     const eigene = aussagen.filter((a) => a.kennung === k).length;
     const { container, unmount } = zeige(`/katalog/belege?methode=${k}`);
     expect(kacheln(container).length).toBe(eigene);
     expect(screen.getByTestId('art-treffer').textContent).toBe(`${eigene} von ${z.aussagen}`);
-    fireEvent.click(screen.getByRole('button', { name: 'Alle Methoden zeigen' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Methode: .* entfernen$/ }));
     expect(ort()).not.toContain('methode=');
     unmount();
     const mitQuelle = quellen.filter((q) => q.methoden.some((m) => m.kennung === k)).length;
@@ -131,11 +131,13 @@ describe('Seite Quellen & Belege', () => {
 
   it('Wikipedia-Anteil', () => {
     zeige('/katalog/belege');
+    fireEvent.click(screen.getByRole('button', { name: 'Info: Über „Quellen & Belege“' }));
     expect(screen.getByTestId('belege-wikipedia').textContent).toContain(`${z.jeQuelltyp.wikipedia} von ${z.nennungen}`);
   });
 
   it('Wortlaut: ehrlicher Prüfstand, keine Eignungswörter', () => {
     const { container } = zeige('/katalog/belege');
+    fireEvent.click(screen.getByRole('button', { name: 'Info: Über „Quellen & Belege“' }));
     const kopie = container.cloneNode(true) as HTMLElement;
     kopie.querySelectorAll('[data-daten]').forEach((n) => n.remove());
     const text = kopie.textContent ?? '';

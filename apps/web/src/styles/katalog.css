@@ -301,7 +301,7 @@
 /* Die vier häufigsten Filter in einer Zeile, daneben der Schalter für die übrigen */
 .kat-hauptfilter {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: end;
   gap: var(--s3) var(--s4);
 }
@@ -722,4 +722,118 @@
 .mkd-meta {
   font: 400 12px var(--display);
   color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ Suchzeile mit Filterfeld (alle Katalog-Arten) */
+
+/* Eine Zeile: Suchfeld, Umschalter, Knopf „Filter“, Trefferzahl. Die Filter stehen im Feld darunter. */
+.art-suchleiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+}
+.art-suchleiste .kat-suchfeld {
+  flex: 1 1 280px;
+}
+.art-suchleiste .kat-segment {
+  flex: none;
+}
+.art-treffer {
+  margin-left: auto;
+}
+.kat .art-suche,
+.kat-suche.art-suche {
+  padding: var(--s3) var(--s4);
+  gap: 0;
+}
+.filter-knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: var(--kat-r);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px/1 var(--display);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.filter-knopf:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.filter-knopf[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.filter-knopf[aria-expanded='true'] .kat-pfeil {
+  transform: rotate(180deg);
+}
+.filter-knopf-symbol {
+  width: 16px;
+  height: 16px;
+}
+.filter-knopf-zahl {
+  min-width: 20px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--dA);
+  color: var(--on-domain);
+  font: 600 12px/1.2 var(--display);
+  text-align: center;
+}
+/* Filterfeld: zu, solange der Knopf zu ist (bleibt im DOM, ist aber weder sichtbar noch erreichbar). */
+.art-filterfeld {
+  display: none;
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--rule);
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--s3) var(--s4);
+  align-items: end;
+}
+.art-filterfeld[data-offen] {
+  display: grid;
+}
+.art-filterfeld .art-suche-filter {
+  min-width: 0;
+}
+.art-filterfeld select.bk-feld {
+  width: 100%;
+}
+/* Gesetzte Filter unter der Suchzeile */
+.aktive-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  margin: 0 0 var(--s4);
+}
+.kat-suche.art-suche + .aktive-filter {
+  margin-top: calc(-1 * var(--s2));
+}
+@media (prefers-reduced-motion: reduce) {
+  .filter-knopf .kat-pfeil {
+    transition: none;
+  }
+}
+.kat-legende-zeile {
+  display: inline-flex;
+  align-items: center;
+  font: 500 13px/1.3 var(--display);
+  color: var(--ink-2);
+}
+.kat-weitere > .kat-ansatzzeile {
+  margin-bottom: var(--s4);
+}
+.kat-weitere > .kat-hauptfilter {
+  margin-bottom: var(--s4);
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--rule);
+}
+.art-suche > .kat-weitere {
+  margin-top: var(--s3);
 }

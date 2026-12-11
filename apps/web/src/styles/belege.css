@@ -78,3 +78,27 @@
   gap: var(--s2);
   margin: var(--s4) 0 0;
 }
+
+/* Kacheln der Evidenzaussagen: Befund höchstens vier, Einwand höchstens zwei Zeilen, damit die Reihen gleich wirken;
+   der volle Text steht auf der Methodenseite. */
+.belege-befund {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+.belege-umstritten {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.belege-seite .kachel-fuss {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}

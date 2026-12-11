@@ -17,6 +17,18 @@ export function RegelnPage() {
   const planId = useId();
   const pruefId = useId();
   const text = params.get('text') ?? '';
+  // Teil: alle, nur Planungsregeln oder nur Ablaufprüfungen (Umschalter in der Suchzeile); Grundlage im Filterfeld.
+  const teil = params.get('teil') === 'planung' || params.get('teil') === 'pruefung' ? params.get('teil')! : '';
+  const grundlage = params.get('grundlage') ?? '';
+  const setze = (aenderung: Record<string, string>) => {
+    const neu = new URLSearchParams(params);
+    for (const [k, v] of Object.entries(aenderung)) {
+      if (v) neu.set(k, v);
+      else neu.delete(k);
+    }
+    setParams(neu, { replace: true });
+  };
+  const grundlageId = useId();
 
   if (!bundle) {
     return (
@@ -30,32 +42,67 @@ export function RegelnPage() {
   const wfeldName = (id: string) => bundle.wfelder.find((w) => w.id === id)?.name ?? id;
   const alleRegeln = bundle.regeln ?? [];
   const allePruefungen = bundle.rules ?? [];
-  const regeln = alleRegeln.filter((r) => trifftSuche(text, r.name, regelText(r.text), r.quelle ?? '', r.wfelder.map(wfeldName).join(' ')));
-  const pruefungen = allePruefungen.filter((r) => trifftSuche(text, r.prueft, r.begruendung, r.id));
+  const regeln =
+    teil === 'pruefung'
+      ? []
+      : alleRegeln.filter(
+          (r) => (!grundlage || r.grundlage === grundlage) && trifftSuche(text, r.name, regelText(r.text), r.quelle ?? '', r.wfelder.map(wfeldName).join(' '))
+        );
+  const pruefungen = teil === 'planung' ? [] : allePruefungen.filter((r) => (!grundlage || r.grundlage === grundlage) && trifftSuche(text, r.prueft, r.begruendung, r.id));
+  const grundlagen = [...new Set([...alleRegeln.map((r) => r.grundlage), ...allePruefungen.map((r) => r.grundlage)])].sort();
+  const segment = (wert: string, beschriftung: string) => (
+    <li>
+      <button type="button" aria-pressed={teil === wert} onClick={() => setze({ teil: wert })}>
+        {beschriftung}
+      </button>
+    </li>
+  );
   const treffer = regeln.length + pruefungen.length;
   const gesamt = alleRegeln.length + allePruefungen.length;
 
   return (
     <div className="page-section belege-seite">
-      <ArtKopf art={art} />
-      <p className="regeln-einleitung">
-        Planungsregeln wirken, wenn der Baukasten Methoden zuordnet: Sie schließen aus, warnen, ordnen oder weisen hin. Ablaufprüfungen prüfen den
-        fertigen Ablauf. Jede Regel nennt ihre Grundlage: belegt, gefolgert, gesetzt oder formal.{' '}
-        <Link to="/systematik#ablaufplanung">Wie der Baukasten plant</Link>
-      </p>
+      <ArtKopf
+        art={art}
+        info={
+          <p>
+            Planungsregeln wirken, wenn der Baukasten Methoden zuordnet: Sie schließen aus, warnen, ordnen oder weisen hin. Ablaufprüfungen prüfen den
+            fertigen Ablauf. Jede Regel nennt ihre Grundlage: belegt, gefolgert, gesetzt oder formal.{' '}
+            <Link to="/systematik#ablaufplanung">Wie der Baukasten plant</Link>
+          </p>
+        }
+      />
       <ArtSuche
         wert={text}
-        onWert={(s) => {
-          const neu = new URLSearchParams(params);
-          if (s) neu.set('text', s);
-          else neu.delete('text');
-          setParams(neu, { replace: true });
-        }}
+        onWert={(s) => setze({ text: s })}
         treffer={treffer}
         gesamt={gesamt}
         einheit="Regeln"
         platzhalter="z. B. Bedarf, Vorwissen"
-      />
+        segment={
+          <ul className="kat-segment" role="group" aria-label="Art der Regel">
+            {segment('', `Alle (${gesamt})`)}
+            {segment('planung', `Planungsregeln (${alleRegeln.length})`)}
+            {segment('pruefung', `Ablaufprüfungen (${allePruefungen.length})`)}
+          </ul>
+        }
+        aktiv={grundlage ? [{ key: 'grundlage', text: `Grundlage: ${GRUNDLAGE_TEXT[grundlage] ?? grundlage}`, weg: () => setze({ grundlage: '' }) }] : []}
+        onZuruecksetzen={() => setze({ text: '', teil: '', grundlage: '' })}
+      >
+        <div className="art-suche-filter">
+          <label htmlFor={grundlageId} className="bk-lbl">
+            Grundlage
+          </label>
+          <select id={grundlageId} className="bk-feld" value={grundlage} onChange={(e) => setze({ grundlage: e.target.value })}>
+            <option value="">alle</option>
+            {grundlagen.map((g) => (
+              <option key={g} value={g}>
+                {GRUNDLAGE_TEXT[g] ?? g}
+              </option>
+            ))}
+          </select>
+        </div>
+      </ArtSuche>
       {treffer === 0 && <KeineTreffer />}
       {regeln.length > 0 && (
         <section id="planungsregeln" aria-labelledby={planId}>

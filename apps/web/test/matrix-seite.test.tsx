@@ -94,7 +94,8 @@ describe('Rechnung der Binnendifferenzierungsmatrix', () => {
 describe('Seite „Binnendifferenzierungsmatrix“', () => {
   it('leerer Zustand: Anleitung und drei Vorlagen zum Anklicken, Herkunft der Werte', () => {
     zeige();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Differenzierung');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Binnendifferenzierung');
+    fireEvent.click(screen.getByRole('button', { name: 'Info: Über „Binnendifferenzierung“' }));
     expect(screen.getByText(/Wähle Lernvoraussetzungen oder eine Teilgruppen-Vorlage/)).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Baukasten (Schritt Teilgruppen)' }).getAttribute('href')).toBe('/');
     expect(screen.getByRole('heading', { name: 'So gehst du vor' })).toBeTruthy();
@@ -218,8 +219,8 @@ describe('Menü', () => {
     const namen = within(nav)
       .getAllByRole('link')
       .map((a) => a.querySelector('.lt-name')?.textContent ?? a.textContent);
-    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Differenzierung', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
-    const matrix = within(nav).getByRole('link', { name: /^Differenzierung/ });
+    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Binnendifferenzierung', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
+    const matrix = within(nav).getByRole('link', { name: /^Binnendifferenzierung/ });
     expect(matrix.getAttribute('href')).toBe('/katalog/differenzierung');
     expect(matrix.getAttribute('aria-current')).toBe('page');
   });

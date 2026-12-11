@@ -113,7 +113,7 @@ describe('Oberflächenregeln FMT 3.0 auf Methodendetail, Katalog und Vergleich',
         </MemoryRouter>
       </SuchdatenProvider>
     );
-    fireEvent.click(screen.getByRole('button', { name: /Weitere Filter/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Filter/ }));
     expect(screen.getAllByRole('article').length).toBeGreaterThan(0);
     expect(pruefe(`Katalog ${url} (Karten)`)).toEqual([]);
     fireEvent.click(screen.getByRole('button', { name: 'Tabelle' }));
