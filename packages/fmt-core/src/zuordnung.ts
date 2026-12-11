@@ -2060,7 +2060,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     bewegungsKette(kette) && steps[0]?.rolle === 'rand' && steps[0].funktion.includes('orientierung') ? 1 : 0;
 
   function planSteps(kette: Funktionskette, a: MatchRequest): PlanStep[] {
-    let steps: PlanStep[] = kette.schritte.map((st) => ({ ...st }));
+    const zeit = given(a.zeitMin) ? Number(a.zeitMin) : null;
+    // A short lesson leaves out the steps its chain marks as optional there (entfaelltBisMin), unless the request asks for
+    // their learning state.
+    let steps: PlanStep[] = kette.schritte
+      .filter((st) => !(zeit != null && st.entfaelltBisMin != null && zeit <= st.entfaelltBisMin && !list(a.liefert).includes(st.ziel)))
+      .map((st) => ({ ...st }));
     if (list(a.liefert).includes('lernstand-diagnostiziert')) {
       const own = steps.find((st) => st.ziel === 'lernstand-diagnostiziert');
       if (own) {
@@ -2524,7 +2529,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Schritt, kein Bezug im Text) füllt keine Arbeitsphase vor allgemeinen Methoden. Sonst wird sie zum Lückenfüller
       // (Schreiben mit Schreibrahmen als Transfer in Informatik, Mathematik, Sachunterricht).
       const spezialOhneAnlass = (b: Baustein) =>
-        step.rolle === 'haupt' &&
+        (step.rolle === 'haupt' || step.rolle === 'sicherung' || (step.rolle === 'rand' && idx > 0)) &&
         step.id !== checkStepId &&
         Boolean(b.spezialisiert) &&
         !currentMentions.has(b.kennung) &&

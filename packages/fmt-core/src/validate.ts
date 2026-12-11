@@ -457,6 +457,7 @@ export function createValidator(data: FmtData): FmtValidator {
       if (!kette) add('R-04', 'Fehler', '/zieltyp', `Unbekannter Zieltyp „${arr.zieltyp}“.`);
       else {
         kette.schritte
+          .filter((s) => !(s.entfaelltBisMin != null && dauerMin > 0 && dauerMin <= s.entfaelltBisMin))
           .filter((s) => !st.zustand.has(s.ziel))
           .forEach((s) => add('R-04', 'Fehler', '/ablauf', `Funktion „${s.label}“ ist nicht abgedeckt (Zielzustand ${labelOf('lernzustand', s.ziel)}).`));
         if (
