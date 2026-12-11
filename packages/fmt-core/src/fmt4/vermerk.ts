@@ -20,9 +20,9 @@ export type HerkunftGruppe =
 export type HerkunftArt = 'ki' | 'person' | 'regel' | 'kuration' | 'unbekannt';
 
 export const HERKUNFT_GRUPPEN: Record<HerkunftGruppe, { label: string; art: HerkunftArt; erlaeuterung: string }> = {
-  'ki-ersterfassung': { label: 'KI-Ersterfassung', art: 'ki', erlaeuterung: 'Beim Aufbau des Katalogs (FMT 2.1) von einer KI auf Grundlage von Quellen erfasst, nicht einzeln geprüft.' },
-  kuratiert: { label: 'redaktionell kuratiert', art: 'person', erlaeuterung: 'Von einer Person durchgesehen und bestätigt (FMT 2.1).' },
-  'ki-vorschlag': { label: 'KI-Ergänzung', art: 'ki', erlaeuterung: 'Später von einer KI ergänzt (FMT 3), nicht einzeln geprüft.' },
+  'ki-ersterfassung': { label: 'KI-Ersterfassung', art: 'ki', erlaeuterung: 'Beim Aufbau des Katalogs von einer KI auf Grundlage von Quellen erfasst, nicht einzeln geprüft.' },
+  kuratiert: { label: 'redaktionell kuratiert', art: 'person', erlaeuterung: 'Von einer Person durchgesehen und bestätigt.' },
+  'ki-vorschlag': { label: 'KI-Ergänzung', art: 'ki', erlaeuterung: 'Später von einer KI ergänzt, nicht einzeln geprüft.' },
   typisierung: { label: 'Typisierung nach Durchsicht', art: 'kuration', erlaeuterung: 'Typisierung der Planungsinstrumente, modellgestützt durchgesehen und freigegeben.' },
   durchsicht: { label: 'Vorschlag nach Durchsicht', art: 'kuration', erlaeuterung: 'Vorschlag aus einer Durchsicht, freigegeben.' },
   freigabeliste: { label: 'Freigabeliste', art: 'kuration', erlaeuterung: 'Über eine Freigabeliste mit Begründung je Eintrag gesetzt (modellgestützte Kuration).' },
