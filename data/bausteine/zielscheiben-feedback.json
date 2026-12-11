@@ -16,6 +16,7 @@
   "fachbereich": [
     "uebergreifend"
   ],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2"

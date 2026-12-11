@@ -12,9 +12,12 @@ import { eingabeText, ladeFaelleReal, pruefeReal, type ErgebnisReal } from './wl
  * Ausgang main 7a6038d: Stufe 154/177, Fachbereich 137/140, Zeit 107/109, Zeit gedeckt 93/109.
  * Nach den Regeln gegen Lückenfüller (2026-12-11): Zeit gedeckt 101/109; von 389 im Gutachten unpassend genannten
  * Methoden stehen mit der Transferaufgabe noch 335 im Plan (Obergrenze `fehlbesetzt`, senken, wenn es besser wird).
+ * Nach V1/V2 (Schlussreflexion entfällt bis 50 min, Spezialformate nur mit Anlass): 276 von 389. Zeit gedeckt 100/109:
+ * ein 90-Minuten-Plan (Physik, Streitfrage) ersetzt das im Gutachten unpassend genannte Aktive Zuhören, verteilt die
+ * Zeit neu und kommt mit der Transferaufgabe (höchstens 35 min) auf 81 statt 90 min; bewusst hingenommen.
  */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const GRENZEN = { faelle: 178, stufe: 170, fachbereich: 137, zeit: 107, zeitgedeckt: 101, fehlbesetzt: 335 };
+const GRENZEN = { faelle: 178, stufe: 170, fachbereich: 137, zeit: 107, zeitgedeckt: 100, fehlbesetzt: 276 };
 
 describe('Realer WLO-Testsatz: Planung ohne LLM', () => {
   let app: FastifyInstance;

@@ -553,6 +553,18 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN080"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude",
+      "begruendung": "Zurückhaltung: Feedback zur Stunde oder zum Prozess; kein Ersatz für eine inhaltliche Reflexion oder Urteilsbildung",
+      "begruendung_von": "claude",
+      "begruendung_datum": "2026-12-11"
     }
   ],
   "komposition": {

@@ -39,6 +39,20 @@ import { wloPlanBlock, wloPlanOption, wloTrefferFuerPlan, type WloParameter } fr
 import { fachbereichAusFach } from '../kandidaten.js';
 import { entwurfAusTabelle, profilRahmen } from './entwurf.js';
 
+/** An open step that only stays open for lack of minutes: every exclusion is "braucht mindestens N min" above the frame. */
+function zeitAusschluss(grund: string, budget: number): boolean {
+  const teil = /Ausgeschlossen: (.*?)\.?$/.exec(grund)?.[1];
+  if (!teil) return false;
+  const gruende = teil.split(/;\s*/).filter(Boolean);
+  return (
+    gruende.length > 0 &&
+    gruende.every((g) => {
+      const m = /^braucht mindestens (\d+) min/.exec(g);
+      return m != null && Number(m[1]) > budget;
+    })
+  );
+}
+
 export interface PromptPair {
   systemPrompt: string;
   userPrompt: string;
@@ -928,7 +942,16 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   const budget = typeof matched.kriterien.zeitMin === 'number' ? matched.kriterien.zeitMin : undefined;
   // Runde 2, Vorschlag 6: a text that opens with a phase word and a colon ("Einstieg: …") asks for that phase only.
   const phaseWort = PHASE_AM_ANFANG.exec(args.text)?.[1];
-  const zuKurz = matched.modus === 'ablauf' && budget != null && (matched.pruefung?.dauerMin ?? 0) > budget;
+  // Also too short when a step stays open for lack of time: a plan that leaves out what does not fit is no plan for this
+  // frame (a short lesson drops its closing reflection, so the rest may fit in minutes only by staying open).
+  const zuKurz =
+    matched.modus === 'ablauf' &&
+    budget != null &&
+    ((matched.pruefung?.dauerMin ?? 0) > budget ||
+      (matched.pruefung?.gueltig === false &&
+        (matched.offenGruende || []).some(
+          (o) => /^Zeit reicht nicht/.test(o.grund) || zeitAusschluss(o.grund, budget)
+        )));
   if (matched.modus === 'ablauf' && (zuKurz || phaseWort)) {
     const phase = store.matcher.zuordnen({ ...matchReq, modus: 'phase' });
     if (phase.modus === 'phase' && phase.vorschlaege.length) {

@@ -304,6 +304,11 @@ export interface KettenSchritt {
   /** Knowledge types (D1) the step asks for; without it (edge steps) the step does not bind. */
   wissensart?: string[];
   /**
+   * Test (2026-12-11, realer WLO-Testsatz): in a lesson of at most this many minutes the step is left out; the check of
+   * function coverage (R-04) then does not ask for it either.
+   */
+  entfaelltBisMin?: number;
+  /**
    * Methods that typically fill this step (Test 300: the experiment and the speaking chain). Among the methods that fit
    * the step, these come first; the list excludes nothing.
    */
