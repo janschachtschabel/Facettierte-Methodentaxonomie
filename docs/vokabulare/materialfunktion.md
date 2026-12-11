@@ -1,0 +1,21 @@
+# Funktion des Materials im Lernschritt
+
+Kennung: `materialfunktion` · Datei: `dist-data/vocabs/entwurf/materialfunktion.ttl` · Abruf in der App: `/vocabs/entwurf/materialfunktion.ttl`
+
+Wozu ein Material in einem Schritt einer Methode dient. Unabhängig von Format und Inhaltstyp (vgl. Ullrich 2005: instruktionale Rolle getrennt vom Ressourcentyp). Abbildung auf OEH new_lrt nur als relatedMatch, weil Funktion und Typ verschiedene Dinge beschreiben. Status: Entwurf, ungeprüft; nicht festgeschrieben.
+
+| Notation | Bezeichnung | Definition | Abbildungen |
+|---|---|---|---|
+| `impuls` | Impuls | Gibt einen Anlass, ein Problem oder eine Frage vor und weckt Interesse. | `relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/f9630e1c-2247-42ed-87b0-b1e18e4ec02b`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/dc5763ab-6f47-4aa3-9ff3-1303efbeef6e` |
+| `information` | Information | Stellt Sachinformation dar, die erschlossen oder aufgenommen wird. | `relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/b98c0c8c-5696-4537-82fa-dded7236081e`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/a0218a48-a008-4975-a62a-27b1a83d454f`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/6a15628c-0e59-43e3-9fc5-9a7f7fa261c4`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/6a360309-969b-46ce-a7a2-566051587ce8`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/6eb493be-e072-4afc-a5b4-aea34beeca70` |
+| `beispiel` | Ausgearbeitetes Beispiel | Zeigt eine Lösung, ein Vorgehen oder ein Produkt als Modell zum Nachvollziehen. | `relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/e6ae7ead-4379-4b6d-b1c4-e30b57e69f3d`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/7c236821-bfae-4eeb-bc79-590bf8ea1d96` |
+| `aufgabe` | Aufgabe | Enthält den Arbeitsauftrag, mit dem Lernende selbst tätig werden. | `relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/36e68792-6159-481d-a97b-2c00901f4f78`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/1cac68e6-dafe-4ce4-a52f-f33cde26da59` |
+| `uebung` | Übung | Dient dem wiederholten Abrufen und Üben, möglichst mit Rückmeldung. | `relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/a33ef73d-9210-4305-97f9-7357bbf43486`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/29f0d682-38c6-4a64-a1fa-04e673c28128` |
+| `gegenstand` | Untersuchungsgegenstand | Ist selbst Gegenstand der Untersuchung: Quelle, Daten, Objekt oder Phänomen. Darf nicht erfunden werden. | `relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/ab5b99ea-551c-42f3-995b-e4b5f469ad7e`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/345cba59-9fa0-4ec8-ba93-2c75f4a40003`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/2e4157ad-e29a-4f10-b4e6-370e0fd59d26`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/4735c61a-429b-4909-9f3c-cbf975e2aa0e` |
+| `fall-rolle` | Fall- und Rollenmaterial | Beschreibt einen Fall, ein Dilemma oder Rollen, in die sich Lernende hineinversetzen. | `relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/88da6c0d-e0f9-4f37-a382-5ed7e609de8d`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/ac82dc13-3be1-464d-9cdc-88e608d99c39` |
+| `struktur` | Strukturhilfe | Gibt dem Denken, Schreiben oder Sprechen eine Form vor, ohne Inhalt zu liefern. | `relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/44868358-7b1f-42e4-a6b9-c3889d9d2623` |
+| `kriterien` | Kriterien | Legt Maßstäbe für Rückmeldung, Beobachtung oder Bewertung fest. | `relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/7c236821-bfae-4eeb-bc79-590bf8ea1d96`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/44868358-7b1f-42e4-a6b9-c3889d9d2623` |
+| `pruefung` | Prüfung und Diagnose | Erhebt, was Lernende können oder wissen. | `relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/9cf3c183-f37c-4b6b-8beb-65f530595dff`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/29f0d682-38c6-4a64-a1fa-04e673c28128`<br>`relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/d31a5b68-611f-4015-8be9-56bd5eb44c64` |
+| `werkzeug` | Werkzeug | Digitales Werkzeug, mit dem gearbeitet wird; trägt selbst keinen Lerninhalt. | `relatedMatch http://w3id.org/openeduhub/vocabs/new_lrt/cefccf75-cba3-427d-9a0f-35b4fedcbba1` |
+
+_Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

@@ -5,7 +5,7 @@
 
 <https://w3id.org/fmt/vocab/materialbedarf/> a skos:ConceptScheme ;
   dct:title "Materialbedarf einer Methode"@de ;
-  dct:description "Wie viel Material eine Methode über die Standardausstattung hinaus braucht. Hinweis und Grundlage der Vorbereitungsschätzung, kein Ausschlusskriterium. Status: Vorschlag, ungeprüft (2026-12-11)."@de ;
+  dct:description "Wie viel Material eine Methode über die Standardausstattung hinaus braucht. Hinweis und Grundlage der Vorbereitungsschätzung, kein Ausschlusskriterium. Status: Entwurf, ungeprüft; nicht festgeschrieben."@de ;
   dct:creator "Jan Schachtschabel" ;
   dct:license <https://creativecommons.org/licenses/by/4.0/> ;
   owl:versionInfo "0.1.0-vorschlag" ;

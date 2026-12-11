@@ -5,7 +5,7 @@
 
 <https://w3id.org/fmt/vocab/materialanforderung/> a skos:ConceptScheme ;
   dct:title "Anforderung an das Material"@de ;
-  dct:description "Was ein Material können muss, damit die Methode funktioniert. Höchstens zwei je Materialplatz; wirkt als Hinweis, nicht als Filter. Status: Vorschlag, ungeprüft (2026-12-11)."@de ;
+  dct:description "Was ein Material können muss, damit die Methode funktioniert. Höchstens zwei je Materialplatz; wirkt als Hinweis, nicht als Filter. Status: Entwurf, ungeprüft; nicht festgeschrieben."@de ;
   dct:creator "Jan Schachtschabel" ;
   dct:license <https://creativecommons.org/licenses/by/4.0/> ;
   owl:versionInfo "0.1.0-vorschlag" ;
