@@ -104,7 +104,12 @@ function MusterDetails({ m, ansatzName }: { m: Muster; ansatzName: Map<string, s
                 .join(' · ')}
             </div>
             {s.erzeugt && <div className="am-schritt-zeile">Danach: {s.erzeugt.label}</div>}
-            {s.nachweis && <div className="am-schritt-zeile am-nachweis-text">Hier zeigt sich der Lernerfolg.</div>}
+            {s.nachweis && (
+              <div className="am-schritt-zeile am-nachweis-text">
+                Hier zeigt sich der Lernerfolg.{m.nachweisBegruendung && <> {m.nachweisBegruendung}</>}
+                {m.nachweisNachgetragen && <span className="muted"> (nachgetragen, fachlich noch nicht geprüft)</span>}
+              </div>
+            )}
             {s.beispielmethoden.length > 0 && (
               <div className="am-schritt-zeile">
                 Beispielmethoden:{' '}

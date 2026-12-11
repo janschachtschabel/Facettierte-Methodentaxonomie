@@ -131,13 +131,13 @@ describe('Katalog-Arten Ablaufmuster und Ansätze', () => {
     expect(ort()).toBe('/katalog/ablaufmuster/sequence.inquiry_5e');
   });
 
-  it('Kacheln wie die Methodenkarte: Marke für den Stand, Schrittleiste im Kasten, Lücke als Hinweismarke', async () => {
+  it('Kacheln wie die Methodenkarte: Marke für den Stand, Schrittleiste im Kasten, ohne Lücke keine Hinweismarke', async () => {
     zeige();
     const imBk = await screen.findByRole('list', { name: 'Ablaufmuster im Baukasten' });
     const k = within(imBk).getByRole('button', { name: /Konzept aufbauen und vernetzen/ });
     const m = ANSICHT.muster.find((x) => x.label === 'Konzept aufbauen und vernetzen')!;
     const marken = [...k.querySelector('.kachel-marken')!.children].map((x) => x.textContent);
-    expect(marken).toEqual(['Im Baukasten', 'ohne Nachweisschritt']);
+    expect(marken).toEqual(['Im Baukasten']);
     expect(k.querySelector('.kachel-kasten')!.textContent).toContain(`${m.schritte.length} Schritte`);
     expect(k.querySelector('.kachel-kasten .am-leiste')).toBeTruthy();
     expect(k.querySelector('.am-marke')).toBeNull();
@@ -155,10 +155,13 @@ describe('Katalog-Arten Ablaufmuster und Ansätze', () => {
     expect([...k.querySelector('.kachel-marken')!.children].map((x) => x.textContent)).toEqual([a.artLabel, a.bereich]);
   });
 
-  it('Muster ohne Nachweisschritt nennt die Lücke; Beispielmethoden verlinken die Methode', async () => {
+  it('Nachgetragener Nachweisschritt nennt Begründung und Prüfstand; Beispielmethoden verlinken die Methode', async () => {
     zeige();
     fireEvent.click(await screen.findByRole('button', { name: /Konzept aufbauen und vernetzen/ }));
-    expect(screen.getByRole('region', { name: 'Konzept aufbauen und vernetzen' }).textContent).toContain('Noch kein Schritt, in dem sich der Lernerfolg zeigt');
+    const k = screen.getByRole('region', { name: 'Konzept aufbauen und vernetzen' }).textContent;
+    expect(k).toContain('Im Transfer zeigt sich, ob das Konzept verstanden ist');
+    expect(k).toContain('nachgetragen, fachlich noch nicht geprüft');
+    expect(k).not.toContain('Noch kein Schritt, in dem sich der Lernerfolg zeigt');
     fireEvent.click(screen.getByRole('button', { name: /Naturwissenschaftlich untersuchen/ }));
     const r = screen.getByRole('region', { name: 'Naturwissenschaftlich untersuchen' });
     expect(within(r).getAllByRole('link').some((a) => a.getAttribute('href') === '/methoden/freihandexperiment')).toBe(true);

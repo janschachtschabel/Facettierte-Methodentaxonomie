@@ -25,7 +25,7 @@ export interface MusterRegister {
       wissensart?: string[];
       methoden?: string[];
     }>;
-    nachweis?: { ereignis?: string; luecke?: string };
+    nachweis?: { ereignis?: string; luecke?: string; begruendung?: string; stand?: string };
     soll_4_0?: string[];
     varianten?: string[];
   }>;
@@ -77,6 +77,9 @@ export interface AblaufmusterAnsicht {
   schritte: MusterSchritt[];
   /** Kein Schritt, in dem sich der Lernerfolg zeigt. */
   nachweisLuecke: boolean;
+  /** Warum sich der Lernerfolg im Nachweisschritt zeigt; nachgetragen: regelbasiert ergänzt, noch nicht fachlich geprüft. */
+  nachweisBegruendung?: string;
+  nachweisNachgetragen?: boolean;
   varianten: string[];
   /** Beim Umbau des Planers vorgesehene Änderungen. */
   geplant: string[];
@@ -146,6 +149,8 @@ export function musterAnsicht(reg: MusterRegister, k: MusterKontext): MusterAnsi
         beispielmethoden: methoden(e.methoden)
       })),
       nachweisLuecke: !nachweisId,
+      ...(m.nachweis?.begruendung ? { nachweisBegruendung: m.nachweis.begruendung } : {}),
+      ...(m.nachweis?.stand?.startsWith('regelbasiert') ? { nachweisNachgetragen: true } : {}),
       varianten: m.varianten ?? [],
       geplant: m.soll_4_0 ?? [],
       katalogAnsaetze: (m.ansatz ?? []).map(begriff('ansatz')),
