@@ -14,6 +14,7 @@ import { erstelleSuche } from '../../src/suchkern/suche.js';
 import { SuchkernEingabeFehler } from '../../src/suchkern/vertrag.js';
 import type { SuchkernSuche, SuchkernPaareingabe } from '../../src/suchkern/suche.js';
 import { FIX } from '../fixtures/fmt3/pfad.js';
+import { KATALOG } from '../neuaufnahmen.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HERE, '..', '..', '..', '..', 'data');
@@ -73,7 +74,7 @@ describe('Methodensuche FMT 3.0: Goldfälle des Referenzkerns', () => {
     expect(stand(suche)).toBe(315);
     const app = ladeSuche(DATA);
     // Die Pilotvarianten experiment:labor/:alltag sind seit der Migration eine (PR 3, Grund d).
-    expect(stand(app)).toBe(345);
+    expect(stand(app)).toBe(KATALOG);
     const ids = (app.beantworten(ein) as unknown as Antwort).liste.map((e) => e.variant_id.split(':')[0]);
     for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode', 'simulationsspiel-digital']) expect(ids).not.toContain(k);
   });

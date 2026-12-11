@@ -1,0 +1,77 @@
+{
+ "wlo_id": "5e118a0b-465c-4d0c-a72a-f80b11f45396",
+ "titel": "Schutz- und Heilimpfungen",
+ "anbieter": "Lehrer-Online",
+ "lizenz": "CUSTOM",
+ "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/schutz-und-heilimpfungen/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "Einzelstunde",
+ "eingabe": {
+  "fach": "Biologie",
+  "stufe": "sek1",
+  "klasse": null,
+  "dauer_min": null,
+  "thema": "Schutz- und Heilimpfung, Impfkalender",
+  "ziele": [
+   "Grundprinzipien von Schutz- und Heilimpfung unterscheiden",
+   "Mit dem Impfkalender empfohlene Impfzeitpunkte bestimmen",
+   "Fachbegriffe wie Grundimmunisierung und Auffrischung anwenden"
+  ],
+  "vorwissen": "Grundlegende Funktionsweise des Immunsystems",
+  "lerngruppe": null,
+  "ausstattung": [
+   "Arbeitsblätter",
+   "Material 1"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": 10,
+    "sozialform": "gemischt",
+    "methode": "Think-Pair-Share",
+    "lernhandlung": "Bekannte Impfungen erst allein, dann zu zweit und zu viert sammeln",
+    "material": null
+   },
+   {
+    "name": "Erarbeitung 1",
+    "minuten": 15,
+    "sozialform": "Einzelarbeit",
+    "methode": "Textarbeit mit anschließender Besprechung",
+    "lernhandlung": "Wissen zu Impfungen erarbeiten und mit Einstiegsergebnissen abgleichen",
+    "material": "Arbeitsblatt 1, Material 1"
+   },
+   {
+    "name": "Erarbeitung 2",
+    "minuten": 15,
+    "sozialform": "Partnerarbeit",
+    "methode": "Expertenpuzzle",
+    "lernhandlung": "Begriffe rund ums Impfen klären und sich gegenseitig informieren",
+    "material": "Arbeitsblätter 2 und 3"
+   },
+   {
+    "name": "Sicherung",
+    "minuten": null,
+    "sozialform": "gemischt",
+    "methode": null,
+    "lernhandlung": "Besprochenes auf einem Arbeitsblatt festhalten",
+    "material": "Arbeitsblatt 5"
+   }
+  ],
+  "summe_min": 40,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": false,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Seite nennt 1 bis 2 Unterrichtsstunden; Sicherung ggf. als Hausaufgabe oder in der Folgestunde",
+  "Erarbeitung 2: Zeitangabe 10–15 Minuten, oberer Wert übernommen",
+  "Sozialform Erarbeitung 2 aus 'Paare informieren sich gegenseitig' erschlossen"
+ ]
+}

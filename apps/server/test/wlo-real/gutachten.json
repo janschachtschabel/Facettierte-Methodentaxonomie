@@ -1,0 +1,734 @@
+{
+ "quelle": "Blindes Gutachten Fable 5.2 (2026-12-11), Runde 1 (ganzer Ablauf) und 2 (Gerüst): Methoden des App-Plans, die der Gutachter für diesen Fall unpassend nannte. Stand main 0b943e7.",
+ "fehlbesetzt": {
+  "003aa19e-1093-4137-b519-395fd912a7d4": [
+   "abrufquiz",
+   "zielscheiben-feedback"
+  ],
+  "007a1a60-c23e-4357-ba1a-60c23e635721": [
+   "interaktives-whiteboard",
+   "kompetenzraster-diagnose",
+   "podcast-produktion"
+  ],
+  "01c8cd60-f265-4a60-8669-971e3f68450d": [
+   "abrufquiz",
+   "blitz-anwendung",
+   "rosenshine-daily-review"
+  ],
+  "036fb682-a3bb-4051-b98b-01a3b1ab46e9": [
+   "aktives-zuhoeren",
+   "blitz-anwendung",
+   "freihandexperiment"
+  ],
+  "0389e442-0dd8-4e86-89e4-420dd8ae8631": [
+   "lehrgespraech",
+   "votum-ei"
+  ],
+  "048bfa61-b7eb-40b5-847c-cef1def10fbe": [
+   "aktives-zuhoeren",
+   "kooperatives-skript",
+   "verschachteltes-ueben"
+  ],
+  "064e9cbc-474d-4e83-8e9c-bc474dee836a": [
+   "kriteriales-rubric",
+   "lernplakat"
+  ],
+  "068b2344-a584-491e-a1ec-7b62b9d4aaf7": [
+   "feynman-methode",
+   "kriteriales-rubric",
+   "vorhersage-aufgabe"
+  ],
+  "06a3d231-a682-45a6-a3d2-31a682a5a67f": [
+   "soziometrie-aufstellung",
+   "teil-ganz-ueben",
+   "vier-stufen-methode"
+  ],
+  "07fff502-2577-4fe6-b6d2-f472b98ee01d": [
+   "blitz-anwendung",
+   "feynman-methode"
+  ],
+  "08c362d1-bd36-4500-8b98-526ce0e7e11d": [
+   "ki-textfeedback"
+  ],
+  "08fb06a6-1d08-4898-8051-91671c412399": [
+   "blitz-anwendung",
+   "kriteriales-rubric"
+  ],
+  "09a2583e-625c-41c1-8fa3-a290910bd141": [
+   "abrufquiz",
+   "concept-mapping"
+  ],
+  "0c7cbf43-5774-4b15-bcbf-4357743b158f": [
+   "blitz-anwendung",
+   "interaktives-whiteboard",
+   "kriteriales-rubric"
+  ],
+  "0c9bb1d9-b384-4e69-aa92-a7b19c0beb72": [
+   "aktives-zuhoeren",
+   "freihandexperiment"
+  ],
+  "0e9a2d1f-1f8f-4e85-bcc2-e1217cfccb7a": [
+   "blitz-anwendung",
+   "concept-cartoon",
+   "thinking-at-the-edge"
+  ],
+  "0f46c2d5-9ec1-4ba6-a41e-e09f12a8b88c": [
+   "blitz-anwendung",
+   "brain-dump",
+   "kompetenzraster-diagnose",
+   "kooperatives-skript"
+  ],
+  "1073bd3c-6f26-44d2-93e7-ff949f223ff1": [
+   "feynman-methode"
+  ],
+  "136ef6c8-c894-4c6e-9f8b-c48f65c53976": [
+   "gruppen-karussell",
+   "peer-tutoring"
+  ],
+  "13a6187a-7cff-4f03-86d6-d0aca1ca112e": [
+   "votum-ei"
+  ],
+  "1aa5f9cb-221a-428a-8b1a-31c59fefb6cd": [
+   "zielscheiben-feedback"
+  ],
+  "1f5140a5-63bf-4702-9b65-4816333b9f99": [
+   "brain-dump",
+   "zielscheiben-feedback"
+  ],
+  "1fea1854-4332-4608-82c1-308f85b45f83": [
+   "aktives-zuhoeren",
+   "erotematik",
+   "fehleranalyse"
+  ],
+  "218d8c96-4abf-4ead-a9b4-a2a99ba1a8b3": [
+   "ampelspiel",
+   "lernen-am-modell",
+   "votum-ei"
+  ],
+  "23458665-421a-44b1-8c27-4a50e21525c8": [
+   "aktives-zuhoeren",
+   "freihandexperiment"
+  ],
+  "2346a307-1cda-4352-9068-cc96981e4f73": [
+   "sos-modell"
+  ],
+  "234e1b41-53cb-4ac6-b236-4b280bceae13": [
+   "storytelling",
+   "stummer-impuls",
+   "zielscheiben-feedback"
+  ],
+  "23d13a9d-d874-4536-913a-9dd8743536d8": [
+   "aktives-zuhoeren",
+   "blitz-anwendung"
+  ],
+  "2408eb00-3aa3-4bfc-9b54-323d92c5e797": [
+   "rosenshine-daily-review",
+   "votum-ei"
+  ],
+  "2792e7e7-18de-4ab7-92e7-e718de2ab7f2": [
+   "blitz-anwendung",
+   "partnerarbeit",
+   "stummer-impuls",
+   "zwei-sterne-ein-wunsch"
+  ],
+  "2a042558-6900-44e5-a3cb-b3b51ef99372": [
+   "vorhersage-aufgabe",
+   "vortrag-prompts"
+  ],
+  "2a5cadb3-8fc9-44e5-9cad-b38fc9b4e582": [
+   "blitz-anwendung",
+   "induktives-entdecken"
+  ],
+  "2c382e37-227f-4589-a7cb-e583eff3e9c1": [
+   "numbered-heads-together",
+   "peer-tutoring",
+   "vorlesen-lesung"
+  ],
+  "2d7e4389-dc5e-491b-be43-89dc5e791b36": [
+   "abrufquiz",
+   "drei-stufen-lektion",
+   "mind-mapping"
+  ],
+  "2e1ed68a-1ada-4c27-9ed6-8a1ada7c271e": [
+   "zwei-sterne-ein-wunsch"
+  ],
+  "2e2903cb-1f9b-4b8b-a903-cb1f9b1b8b13": [
+   "deliberation",
+   "induktives-entdecken",
+   "positionslinie",
+   "zielscheiben-feedback"
+  ],
+  "30779989-53a1-40c5-b799-8953a1f0c5ed": [
+   "freihandexperiment",
+   "kompetenzraster-diagnose",
+   "poster-session"
+  ],
+  "32313726-985f-4b83-b2e1-db2bc0496b6a": [
+   "relevanzbaum",
+   "scamper"
+  ],
+  "32f56e3c-c1e8-40f8-a2d8-da22f4baedc5": [
+   "strukturierte-gruppenreflexion",
+   "vorfuehrung-rueckmeldung"
+  ],
+  "3369d623-eacd-4775-a9d6-23eacd8775fc": [
+   "kompetenzraster-diagnose",
+   "thinking-at-the-edge"
+  ],
+  "339d0873-596e-425f-890d-9b9a8912a500": [
+   "fuenf-finger-feedback",
+   "podcast-produktion"
+  ],
+  "357fbafa-a98f-450f-8817-d2124a0b8b1c": [
+   "freihandexperiment"
+  ],
+  "3597a872-ceb9-4c93-90db-2344ff5a2b9b": [
+   "abc-liste",
+   "feynman-methode"
+  ],
+  "3aee1254-8aea-4914-9f12-d834493033e9": [
+   "fehleranalyse"
+  ],
+  "3d4daf68-c133-4713-86b9-6d749535a0eb": [
+   "interaktives-whiteboard",
+   "lernplakat"
+  ],
+  "3df88468-4415-4158-b228-af01d20534b2": [
+   "abrufquiz",
+   "kompetenzraster-diagnose",
+   "kooperatives-skript",
+   "murmelgruppe"
+  ],
+  "3e20a072-d78d-44ab-844b-cd5b057a6c3e": [
+   "ampelspiel",
+   "kriteriengeleitete-beobachtung",
+   "peer-tutoring"
+  ],
+  "3e341f58-ae44-48a7-9161-601b2ebf77ce": [
+   "advance-organizer",
+   "blitz-anwendung",
+   "fuenf-finger-feedback"
+  ],
+  "3ecdae08-2692-408b-8dae-082692408b83": [
+   "gebundene-musik-rhythmus",
+   "osborn-checkliste"
+  ],
+  "3f9e1f0f-cff0-446e-9e1f-0fcff0346ef2": [
+   "abrufquiz",
+   "vortrag-prompts",
+   "votum-ei"
+  ],
+  "4066b028-80c6-4c3f-bfb3-65753db6c229": [
+   "abc-liste"
+  ],
+  "427dfabd-79f2-40c2-bdfa-bd79f2f0c24b": [
+   "aktives-zuhoeren",
+   "interaktives-whiteboard"
+  ],
+  "4327217d-4968-417a-a721-7d4968d17acc": [
+   "mind-mapping",
+   "punktabfrage",
+   "zielscheiben-feedback"
+  ],
+  "44821670-58e0-42f5-9a5c-c4eaff3d9870": [
+   "lern-bingo",
+   "numbered-heads-together",
+   "versuchsprotokoll"
+  ],
+  "46853420-a798-42cf-8276-352784244c23": [
+   "brain-dump",
+   "storytelling"
+  ],
+  "47dd41ca-a49e-41c2-971b-653696bf4546": [
+   "black-box-experiment"
+  ],
+  "4b118c79-3e1b-4eb6-918c-793e1b8eb66e": [
+   "feynman-methode"
+  ],
+  "4c9bb4f4-dbfa-4679-85db-18a7cbe405d0": [
+   "aktives-zuhoeren",
+   "kooperatives-skript"
+  ],
+  "4cc1f70a-535e-4ebd-b2c9-951ed6ac6299": [
+   "verschachteltes-ueben"
+  ],
+  "4e461752-bf09-4a42-b1c9-0de98374e0f1": [
+   "blitz-anwendung",
+   "fuenf-finger-feedback"
+  ],
+  "4f2e1649-0d4c-49d8-a2fc-861413686305": [
+   "clustering-schreiben"
+  ],
+  "4ff6682d-6940-4927-984f-cdb83c641f84": [
+   "ampelspiel",
+   "sokratisches-gespraech"
+  ],
+  "503929ca-36d7-47f1-b1f3-d4205c17839f": [
+   "verschachteltes-ueben"
+  ],
+  "53530a3d-45b0-4f5c-930a-3d45b07f5cf0": [
+   "abrufquiz",
+   "lernen-durch-lehren",
+   "lerntagebuch",
+   "station-rotation-blended",
+   "stop-motion-erklaerfilm"
+  ],
+  "548b097a-b2a1-49b5-8f9e-1b57d7b00fd7": [
+   "aktives-zuhoeren",
+   "ki-lernbegleiter-adaptiv"
+  ],
+  "548f5450-dc2a-4633-a47c-822deae07567": [
+   "darstellungswechsel",
+   "egg-race",
+   "freihandexperiment",
+   "kompetenzraster-diagnose"
+  ],
+  "578184f1-d2e1-4f08-a7fe-c7f933a5308f": [
+   "brain-dump",
+   "erotematik",
+   "sketchnotes",
+   "zielscheiben-feedback"
+  ],
+  "5bc6a55f-6445-4f27-93c6-37d5b1119557": [
+   "blitzlicht",
+   "chorsprechen"
+  ],
+  "5d490d2a-9353-4df4-890d-2a93530df468": [
+   "lernplakat",
+   "schneeball-verfahren",
+   "stummer-impuls"
+  ],
+  "5d810841-d7b5-4896-8c0b-4b282a24cfac": [
+   "aktives-zuhoeren",
+   "blitz-anwendung",
+   "darstellungswechsel"
+  ],
+  "5f0d8335-1d2a-41be-a478-bc4f03392aa2": [
+   "demonstrationsexperiment",
+   "experiment",
+   "zielscheiben-feedback"
+  ],
+  "62d13200-e97d-4ea1-89d6-298eee3fdb1a": [
+   "ampelspiel",
+   "feynman-methode",
+   "productive-failure"
+  ],
+  "64f6d8e5-10dc-406f-b156-6e7d8eac0735": [
+   "abrufquiz",
+   "brain-dump"
+  ],
+  "6571cf08-785c-48c1-b75a-ae483ef9c4e8": [
+   "einzelarbeit-uebung",
+   "impulsreferat",
+   "peer-tutoring"
+  ],
+  "65f68fe2-8c89-490a-b68f-e28c89990a04": [
+   "aktives-zuhoeren"
+  ],
+  "683e2f81-b4dd-4b4d-8428-1ab49165689a": [
+   "gedankenexperiment"
+  ],
+  "68bde880-6b6c-4a2f-a2d8-289a83ef2839": [
+   "peer-tutoring"
+  ],
+  "6a80f9a0-f7ad-440b-8360-79e2bfba95e3": [
+   "erotematik"
+  ],
+  "6b4c5707-3271-494e-b77a-fea0a1588ec1": [
+   "digitale-messwerterfassung",
+   "freihandexperiment",
+   "versuchsplanung"
+  ],
+  "716325e7-7bde-493f-94bd-69e18cfd3e0e": [
+   "clustering-schreiben"
+  ],
+  "720b98b3-88a7-4d25-bc94-e25739eb4c49": [
+   "blitz-anwendung",
+   "relevanzbaum",
+   "zielscheiben-feedback"
+  ],
+  "736f8f64-93ad-42db-af8f-6493adb2db1e": [
+   "blitz-anwendung",
+   "storytelling",
+   "stummer-impuls",
+   "zielscheiben-feedback"
+  ],
+  "7469f68b-e0de-4441-979a-61e5edfd9187": [
+   "erotematik",
+   "podcast-produktion",
+   "sketchnotes"
+  ],
+  "749b61b1-6c09-4fee-9b61-b16c097fee89": [
+   "blitz-anwendung",
+   "kompetenzraster-diagnose"
+  ],
+  "779d68db-3b31-4d42-8ab9-28ab1ecc08e1": [
+   "vortrag-prompts",
+   "votum-ei"
+  ],
+  "78bfe71b-e56c-40d6-bdc9-e7fc2aba8bcb": [
+   "strukturlegetechnik"
+  ],
+  "7a23c688-1b5a-4610-a3c6-881b5ab61047": [
+   "aktives-zuhoeren",
+   "blitz-anwendung",
+   "freihandexperiment",
+   "kriteriales-rubric"
+  ],
+  "7e7a7587-657f-4378-b363-98764e1db957": [
+   "vorfuehrung-rueckmeldung",
+   "votum-ei"
+  ],
+  "7f194616-b033-4108-8b1c-e05f127a9e81": [
+   "zielscheiben-feedback"
+  ],
+  "800550f4-40f7-4608-aaab-242954b1ce47": [
+   "abrufquiz",
+   "blitz-anwendung",
+   "lautes-denken",
+   "planspiel-simulation-computer"
+  ],
+  "8014aa98-4345-4476-9459-aed70c797815": [
+   "clustering-schreiben",
+   "lautes-denken",
+   "peer-tutoring"
+  ],
+  "8016350c-2c32-46c5-a35c-9cd653de9a80": [
+   "drei-schritt-interview",
+   "kompetenzraster-diagnose"
+  ],
+  "81b4d3b3-8bc6-48a3-bc0c-d271e1a5feff": [
+   "rosenshine-daily-review"
+  ],
+  "8251492d-a76f-46d6-9149-2da76f76d690": [
+   "ampelspiel",
+   "numbered-heads-together"
+  ],
+  "8253a6f1-fda5-4acc-9142-514046f47e85": [
+   "abrufquiz",
+   "kooperatives-skript",
+   "strukturierte-gruppenreflexion"
+  ],
+  "8340e1db-87cc-4786-b317-2a27c292520c": [
+   "kriteriales-rubric",
+   "text-exzerpieren"
+  ],
+  "860ef5d7-dc1e-4106-8bb0-657703924227": [
+   "brain-dump",
+   "planspiel-simulation-computer"
+  ],
+  "8eed738c-60f1-460a-ad73-8c60f1a60a2a": [
+   "aktives-zuhoeren"
+  ],
+  "8f6f5579-1577-4abf-927b-131ff9bedb7a": [
+   "abrufquiz",
+   "kooperatives-skript",
+   "rosenshine-daily-review"
+  ],
+  "8ff6e3b2-394a-4d42-9344-e3fdda5a4988": [
+   "blitz-anwendung",
+   "zielscheiben-feedback"
+  ],
+  "930ac4d8-1848-4686-8ac4-d81848d686bd": [
+   "kriteriales-rubric",
+   "verschachteltes-ueben"
+  ],
+  "95ff6150-24b5-441d-a1cb-44744874040c": [
+   "gradual-release",
+   "podiumsdiskussion"
+  ],
+  "977aff98-fbed-48cb-bd13-c137a5d9c4d5": [
+   "induktives-entdecken",
+   "switch-rollentausch",
+   "thinking-at-the-edge"
+  ],
+  "97973555-c191-41b9-aa82-c38af6cbfc86": [
+   "quellenkritik-faktencheck"
+  ],
+  "997ebf34-a6b3-41dc-bc02-27fb10ff4e58": [
+   "numbered-heads-together",
+   "schneeball-verfahren"
+  ],
+  "9a242208-f3ea-451c-a422-08f3ea551c5d": [
+   "blitz-anwendung",
+   "kompetenzraster-diagnose",
+   "mind-mapping"
+  ],
+  "9a29ab9e-f66a-4f63-b7c7-f6b7fddd0a53": [
+   "advance-organizer",
+   "blitz-anwendung",
+   "fuenf-finger-feedback"
+  ],
+  "9c2e791c-5202-4d4a-ae79-1c52022d4aa6": [
+   "storytelling",
+   "strukturierte-gruppenreflexion"
+  ],
+  "9c9c45ad-8d70-41af-9c45-ad8d7051af0b": [
+   "peer-tutoring"
+  ],
+  "9cef8485-2214-4f0f-bdb0-d188b6126ef8": [
+   "kriteriengeleitete-beobachtung"
+  ],
+  "9dde48af-2bee-42f3-a03d-299b6106a135": [
+   "blitz-anwendung",
+   "erotematik",
+   "fehleranalyse",
+   "votum-ei"
+  ],
+  "a1f2eee0-30a9-4622-b343-b003dad225c0": [
+   "blitz-anwendung",
+   "strukturierte-gruppenreflexion"
+  ],
+  "a21d4663-7f6b-488f-96c1-9645391514fc": [
+   "abrufquiz",
+   "entry-ticket",
+   "vortrag-prompts",
+   "zielscheiben-feedback"
+  ],
+  "a2e837cd-2f61-4043-bd9c-14e93c45b1bc": [
+   "klassenspaziergang",
+   "vorfuehrung-rueckmeldung",
+   "zwei-sterne-ein-wunsch"
+  ],
+  "a36b323f-1d01-4b85-ab32-3f1d015b856e": [
+   "belehrbarer-ki-agent",
+   "erotematik"
+  ],
+  "a58afaf5-f65b-41cf-8478-2872494357c6": [
+   "blitz-anwendung",
+   "brain-dump",
+   "concept-cartoon",
+   "lernen-am-modell"
+  ],
+  "a7114935-56a9-4473-90f4-23019a424927": [
+   "murmelgruppe"
+  ],
+  "a767604f-edd2-4e3f-a760-4fedd20e3ffa": [
+   "freihandexperiment"
+  ],
+  "a9a96eb1-a164-4d11-a145-33f8ff2b66c3": [
+   "teil-ganz-ueben",
+   "votum-ei"
+  ],
+  "aa9cfa04-409d-470f-87b2-f481ca738ae5": [
+   "aktives-zuhoeren",
+   "ampelspiel",
+   "peer-tutoring"
+  ],
+  "ad15438c-e16b-4096-b496-494097a631a3": [
+   "aktives-zuhoeren",
+   "freihandexperiment"
+  ],
+  "ae044e43-a88e-4020-b01b-66e98badab05": [
+   "blitz-anwendung",
+   "freihandexperiment",
+   "kompetenzraster-diagnose",
+   "kriteriengeleitete-beobachtung"
+  ],
+  "af12059d-3650-485a-86d9-59827e9011da": [
+   "elevator-pitch",
+   "lernen-am-modell",
+   "zielscheiben-feedback"
+  ],
+  "b2193429-3424-4043-a3ab-c517e0492d9b": [
+   "blitz-anwendung",
+   "interaktives-whiteboard",
+   "kriteriales-rubric",
+   "stummer-impuls"
+  ],
+  "b356644e-2c28-4f1c-8a7e-68b5796efaf0": [
+   "aktives-zuhoeren"
+  ],
+  "b36e8487-3e2f-46d5-9c93-eaf32b845be7": [
+   "ampelspiel"
+  ],
+  "b4d43847-f5b0-4d67-9438-47f5b03d6711": [
+   "blitz-anwendung",
+   "kriteriengeleitete-beobachtung",
+   "zielscheiben-feedback"
+  ],
+  "b5b63278-7ae5-4516-b632-787ae505169c": [
+   "erotematik",
+   "fehleranalyse"
+  ],
+  "b5f315d2-ff59-4ad6-b315-d2ff593ad618": [
+   "entdeckendes-lernen",
+   "sketchnotes"
+  ],
+  "b690d5d9-e795-46bd-bb3b-65f9061c0a5b": [
+   "aktives-zuhoeren"
+  ],
+  "b6fa0c86-7f48-4046-9143-b73a43b22386": [
+   "ampelspiel",
+   "blitz-anwendung",
+   "buddy-book",
+   "reflexionsprompt"
+  ],
+  "b9da9f98-a2e8-42c8-b2ca-95dfac66c98f": [
+   "aktives-zuhoeren",
+   "aktuelle-stunde",
+   "dynamische-urteilsbildung"
+  ],
+  "bbc63d34-6506-4855-83fc-6a8327922e31": [
+   "aktives-zuhoeren"
+  ],
+  "bc8b6f0e-6fec-4c55-9261-e643f6987b53": [
+   "freihandexperiment",
+   "team-based-learning",
+   "thinking-at-the-edge"
+  ],
+  "bd486c55-a2bf-4b61-ad7d-12c0676d9027": [
+   "aktives-zuhoeren"
+  ],
+  "bd747ed1-f5a5-4597-8bcb-62c108801b53": [
+   "blitz-anwendung",
+   "kompetenzraster-diagnose",
+   "kooperatives-skript",
+   "rosenshine-daily-review"
+  ],
+  "bf895ba8-383a-4d12-a394-31c6b61dec2e": [
+   "aktives-zuhoeren",
+   "aktuelle-stunde",
+   "dilemmadiskussion"
+  ],
+  "bfbf42e2-0de8-439f-bf42-e20de8d39ff4": [
+   "blitz-anwendung",
+   "dilemmadiskussion",
+   "stummer-impuls"
+  ],
+  "bfe34b49-923e-4894-8ee4-ec8515bc73a4": [
+   "blitz-anwendung",
+   "zielscheiben-feedback"
+  ],
+  "c1fbeaa3-c298-4302-90e0-bf8930606009": [
+   "blitz-anwendung",
+   "gruppenrallye"
+  ],
+  "c251d024-7b25-40f2-bc38-3dbcdd98bc9d": [
+   "brain-dump",
+   "zielscheiben-feedback"
+  ],
+  "c3cd504d-78ba-4b0f-96b4-3f688eb414c5": [
+   "drei-stufen-lektion",
+   "peer-tutoring"
+  ],
+  "c4695ac1-a7f5-4a1d-b4c0-d8bc43231e49": [
+   "aktives-zuhoeren",
+   "gestaltungsaufgabe-gruppen",
+   "storytelling"
+  ],
+  "c4b6a17d-8bcc-4cc2-8568-fc332998717c": [
+   "kooperatives-skript"
+  ],
+  "c79fe3b6-0231-4465-afba-ea2c38ddee11": [
+   "advance-organizer",
+   "computerunterstuetztes-lernen",
+   "productive-failure"
+  ],
+  "c9149129-5661-4cce-b656-a794a1e17e30": [
+   "lerntempo-duett",
+   "peer-tutoring"
+  ],
+  "c971a7d4-e83c-4793-9870-74448b4ac2ea": [
+   "dilemmadiskussion",
+   "kompetenzraster-diagnose",
+   "positionslinie",
+   "productive-failure"
+  ],
+  "c9b70055-ada2-4b5d-b700-55ada28b5dba": [
+   "gruppenrallye",
+   "lautleseverfahren",
+   "text-exzerpieren"
+  ],
+  "ca47e579-3fd3-4991-ab8c-3fb020bec032": [
+   "einzelarbeit-uebung",
+   "lernen-am-modell",
+   "zielscheiben-feedback"
+  ],
+  "cb1bc1af-a877-4e4f-825b-5262cf7e5b24": [
+   "fuenf-finger-feedback"
+  ],
+  "cc7bcc67-ef83-4b4c-bbcc-67ef834b4c9f": [
+   "abrufquiz",
+   "votum-ei"
+  ],
+  "cd691ed3-bd2d-4d31-95bb-270c46b6fefd": [
+   "kwl-methode"
+  ],
+  "ced3a1a6-ae73-485e-9fd8-ffbbb65995ce": [
+   "ampelspiel",
+   "kriteriengeleitete-beobachtung"
+  ],
+  "cf0a26f4-5f5c-4868-8a26-f45f5c0868a8": [
+   "freihandexperiment",
+   "interaktives-whiteboard",
+   "kwl-methode"
+  ],
+  "d4d7a4a3-379f-49e6-97a4-a3379fe9e666": [
+   "aktives-zuhoeren",
+   "induktives-entdecken",
+   "kooperatives-skript",
+   "rosenshine-daily-review"
+  ],
+  "d99c590d-001e-418e-806e-4227fb5052aa": [
+   "ampelspiel",
+   "brain-dump",
+   "darstellungswechsel"
+  ],
+  "df210621-cc5c-4b61-809b-d5db200e8de9": [
+   "blitzlicht"
+  ],
+  "e06fa8af-47c3-43bc-b71b-5970a2b63bd0": [
+   "lern-bingo",
+   "peer-tutoring",
+   "rosenshine-daily-review"
+  ],
+  "e678ca21-ac62-491e-b22d-b4c92d32a2fd": [
+   "abrufquiz",
+   "strukturierte-gruppenreflexion"
+  ],
+  "e7381048-d95f-46c9-b810-48d95fc6c903": [
+   "blitz-anwendung",
+   "strukturierte-gruppenreflexion"
+  ],
+  "e9143650-1d03-4ba9-95c1-d2413bec559b": [
+   "demonstration-nachmachen",
+   "kompetenzraster-diagnose"
+  ],
+  "e9f99489-a901-452a-8a25-c139dac487b6": [
+   "ampelspiel"
+  ],
+  "ed4374f3-166a-49c7-91bf-6ff2c6eb1688": [
+   "flipped",
+   "lernen-am-modell",
+   "tps"
+  ],
+  "f51b6962-fff5-4609-b7b6-3735f8f7ffa8": [
+   "votum-ei"
+  ],
+  "f82067d9-2153-47bd-8c32-d05622cde356": [
+   "aktives-zuhoeren"
+  ],
+  "f8fb92e9-647f-436f-8af0-e380f7081942": [
+   "blitz-anwendung",
+   "fuenf-finger-feedback",
+   "vortrag-prompts"
+  ],
+  "f9144f19-64d9-413f-bf93-508fbce42d45": [
+   "blitz-anwendung",
+   "kompetenzraster-diagnose"
+  ],
+  "f9ecc702-d94c-4a0b-acc7-02d94cda0be7": [
+   "erotematik"
+  ],
+  "fc86b36a-06cf-4a58-bc18-13e006bc7393": [
+   "dynamische-urteilsbildung",
+   "positionslinie"
+  ],
+  "fd2fa6c4-f1fd-417a-afa6-c4f1fd617a9e": [
+   "brain-dump",
+   "rosenshine-daily-review",
+   "vortrag-prompts"
+  ]
+ }
+}

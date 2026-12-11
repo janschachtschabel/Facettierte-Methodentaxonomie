@@ -1,0 +1,15 @@
+{"wlo_id": "8e16a3d5-9d71-4a99-a473-36843ff19c8c", "titel": "Standortsuche Atommüll-Endlager", "anbieter": "UfU e.V.", "lizenz": "CC_BY_NC", "url": "https://www.ufu.de/projekt/ue_standortsuche-atommuell-endlager/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 3",
+ "eingabe": {"fach": "fächerübergreifend (Geografie, Physik, Politik)", "stufe": "sek1", "klasse": "10 / Oberstufe", "dauer_min": 90,
+   "thema": "Einführung in die Endlagersuche für hochradioaktive Abfälle und Arbeit in Spezialteams",
+   "ziele": ["Eigene Einstellung zur Endlagersuche reflektieren", "Überblick über die Problemlage gewinnen", "In Spezialteams erste Auswahlkriterien zu einem Fachgebiet entwickeln"],
+   "vorwissen": null, "lerngruppe": "Spezialteams zu vier bis sechs Personen", "ausstattung": ["Folienvortrag", "Plakate, Stifte", "Infokarten", "Protokollbögen", "Fragebogen"], "besonderheiten": "Protokollbögen werden für die nächste Doppelstunde kopiert"},
+ "referenz": {"phasen": [
+   {"name": "Einstellungsabfrage", "minuten": 5, "sozialform": "Einzelarbeit", "methode": "Fragebogen", "lernhandlung": "Eigene Haltung zur Endlagersuche schriftlich festhalten", "material": "Fragebogen zur Einstellung"},
+   {"name": "Lehrervortrag", "minuten": 25, "sozialform": "Lehrervortrag", "methode": "Folienvortrag mit Handout", "lernhandlung": "Überblick über die Problemlage aufnehmen", "material": "Folienvortrag, Zusammenfassung"},
+   {"name": "Stille Diskussion", "minuten": 10, "sozialform": "Plenum", "methode": "Stille Diskussion an Themenpostern", "lernhandlung": "Schriftlich auf Postern kommentieren und auf andere antworten", "material": "Themenposter, Stifte"},
+   {"name": "Gruppenarbeit Spezialteams", "minuten": 45, "sozialform": "Gruppenarbeit", "methode": "arbeitsteilige Expertengruppen", "lernhandlung": "Infokarten auswerten und Kriterien zum eigenen Fachgebiet ableiten", "material": "Infokarten, Glossar, Protokollbogen"},
+   {"name": "Feedback", "minuten": 5, "sozialform": "Plenum", "methode": "Feedbackrunde", "lernhandlung": "Rückmeldung zur Arbeit geben", "material": null}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Stufe: Text nennt Oberstufe oder 10. Jahrgang; sek1 gewählt wie WLO-Metadaten", "Fach aus Fachbezügen im Text zusammengefasst", "Dauer 90 min aus Doppelstunde und Minutensumme erschlossen"]}

@@ -7,6 +7,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import type { FastifyInstance } from 'fastify';
 import { ladeSuche32 } from '@fmt/core/suchkern-suche-laden';
 import { buildApp } from '../src/app.js';
+import { KATALOG, NEUAUFNAHMEN } from '../../../packages/fmt-core/test/neuaufnahmen.js';
 
 // REST: Suche, Differenzierung, Ablauf- und Auftragsprüfung, Beispiele und OpenAPI (früher /api/v3).
 
@@ -102,14 +103,14 @@ describe('REST: Suche, Differenzierung, Beispiele, OpenAPI', () => {
           return;
         }
         expect(ist.katalogstand.modus).toBe('streng');
-        // Eine Variante je Profil (345); die Pilotvarianten experiment:labor/:alltag sind seit der Migration eine (Grund d).
-        expect(ist.katalogstand.varianten).toBe(345);
+        // Eine Variante je Profil (345 plus Neuaufnahmen); die Pilotvarianten experiment:labor/:alltag sind seit der Migration eine (Grund d).
+        expect(ist.katalogstand.varianten).toBe(KATALOG);
         const gold = new Map(soll.liste.map((e) => [e.variant_id, e]));
         // Aufgegangene Methoden (Zusammenführung) führt die App nicht mehr; alle übrigen Varianten sind dabei.
         expect(ist.liste.length).toBe(ist.katalogstand.varianten);
         const abweichend: string[] = [];
         for (const e of ist.liste as Eintrag[]) {
-          if (ERGAENZUNGEN.has(e.variant_id.split(':')[0])) continue;
+          if (ERGAENZUNGEN.has(e.variant_id.split(':')[0]) || NEUAUFNAHMEN.has(e.variant_id.split(':')[0])) continue;
           // Grund d: experiment:labor/:alltag sind seit der Migration die eine Variante experiment.
           if (e.variant_id === 'experiment') continue;
           const g = gold.get(e.variant_id);

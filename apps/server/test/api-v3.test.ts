@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
+import { KATALOG } from '../../../packages/fmt-core/test/neuaufnahmen.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DIST_DATA = path.join(ROOT, 'dist-data');
@@ -43,7 +44,8 @@ describe('REST: Katalogbündel der Such- und Prüfschicht (/api/bundle)', () => 
     const b = r.json();
     expect(b.version).toBe('3.2.9');
     // 314 gelieferte Methoden, davon 4 aufgegangen (Z1–Z3 und die Simulations-Dublette), und 35 Ergänzungen der App.
-    expect(b.methoden.length).toBe(345);
+    // Seit 2026-12-11 dazu Neuaufnahmen (test/neuaufnahmen.ts im Kern).
+    expect(b.methoden.length).toBe(KATALOG);
     expect(b.methoden.some((m: object) => 'operativ' in m)).toBe(false);
     expect(b.merkmale.length).toBe(55);
     expect(b.vokabulare.length).toBe(54);

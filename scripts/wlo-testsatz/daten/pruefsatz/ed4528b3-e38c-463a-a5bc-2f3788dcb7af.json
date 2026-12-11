@@ -1,0 +1,13 @@
+{"wlo_id": "ed4528b3-e38c-463a-a5bc-2f3788dcb7af", "titel": "Digitale Technik im Alltag", "anbieter": "Lehrer-Online", "lizenz": "CC_BY_NC_ND", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/unterrichtseinheit/ue/digitale-technik-im-alltag/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 4",
+ "eingabe": {"fach": "Politik", "stufe": "sek2", "klasse": null, "dauer_min": 90,
+   "thema": "Was ist digitale Technik? Einstieg in Digitalisierung im Alltag",
+   "ziele": ["Berührungspunkte mit digitaler Technik im Alltag sammeln", "Eigene Definition digitaler Technik erarbeiten", "Definitionen vergleichen und weitere Alltagsbeispiele finden"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Tafel", "Internetzugang", "Arbeitsblätter"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": null, "sozialform": "Plenum", "methode": "Brainstorming mit Tafelsammlung (Mindmap)", "lernhandlung": "Alltagsbereiche mit digitaler Technik sammeln", "material": "Mindmap-Vorlage, Tafel"},
+   {"name": "Recherche und Definition", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Recherche", "lernhandlung": "Informationen zu digitaler Technik suchen und eigene Definition formulieren", "material": "Arbeitsblatt 1"},
+   {"name": "Präsentation und Diskussion", "minuten": null, "sozialform": "Plenum", "methode": "Präsentation mit Diskussion", "lernhandlung": "Definitionen vorstellen, vergleichen und weitere Alltagsbeispiele recherchieren", "material": null}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Zuordnung der Ablaufblöcke zu den vier Doppelstunden erschlossen", "Sozialformen nur blockweise (Plenum, Gruppenarbeit) angegeben", "Fach fächerübergreifend; Politik aus Metadaten gewählt", "Phasennamen erschlossen"]}

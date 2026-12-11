@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 // @ts-expect-error – ESM-Skript ohne Typdeklaration
 import { projiziere21, ladeProfile } from '../../../../scripts/fmt4/projektion.mjs';
+import { NEUAUFNAHMEN } from '../neuaufnahmen.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -78,8 +79,10 @@ describe('FMT 4.0 Datenkern', () => {
   });
 
   it('jedes Profil weist seine Herkunft aus FMT 2.1 und FMT 3 aus', () => {
-    expect(profile.filter((p) => !p.provenienz?.fmt21?.datei).map((p) => p.kennung)).toEqual([]);
-    const ohneSuchkern = profile.filter((p) => !(p.provenienz?.fmt3 || []).length).map((p) => p.kennung);
+    // Neuaufnahmen (provenienz.neu_4_1) haben keine Herkunft aus FMT 2.1 und FMT 3.
+    const alt = profile.filter((p) => !NEUAUFNAHMEN.has(p.kennung));
+    expect(alt.filter((p) => !p.provenienz?.fmt21?.datei).map((p) => p.kennung)).toEqual([]);
+    const ohneSuchkern = alt.filter((p) => !(p.provenienz?.fmt3 || []).length).map((p) => p.kennung);
     expect(ohneSuchkern).toEqual([]);
   });
 });

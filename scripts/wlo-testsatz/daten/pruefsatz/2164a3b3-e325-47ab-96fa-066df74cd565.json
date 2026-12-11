@@ -1,0 +1,14 @@
+{"wlo_id": "2164a3b3-e325-47ab-96fa-066df74cd565", "titel": "Überblick \"Nachhaltigkeit\"", "anbieter": "TU Dresden", "lizenz": "CC_BY_SA", "url": "https://sensor.geo.tu-dresden.de/index.php/bildungsbausteine?view=article&id=29:nachhaltigkeit&catid=14:bausteine",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde (1 Moduleinheit)",
+ "eingabe": {"fach": "Nachhaltigkeit (BNE)", "stufe": "sek1", "klasse": "ab 7", "dauer_min": 90,
+   "thema": "Was Nachhaltigkeit bedeutet: Dimensionen, UN-Ziele und Strategien",
+   "ziele": ["Verschiedene Sichtweisen auf Nachhaltigkeit kennenlernen", "Drei Dimensionen der Nachhaltigkeit unterscheiden", "Strategien nachhaltiger Entwicklung ordnen und zusammenfassen", "Zu den 17 UN-Zielen Stellung nehmen", "Alltagsverhalten auf Nachhaltigkeit beurteilen"],
+   "vorwissen": "keine", "lerngruppe": "20–30 Schülerinnen und Schüler, jahrgangsübergreifend",
+   "ausstattung": ["Tafel", "Aufgabenstellungen, Material und Quellen für SuS"], "besonderheiten": "Begleitung durch zwei bis drei Lehrkräfte verschiedener Fächer empfohlen"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 20, "sozialform": "Plenum", "methode": "Impulsfrage mit Austausch mit dem Sitznachbarn und Sammlung im Plenum", "lernhandlung": "Eigene Vorstellungen von Nachhaltigkeit austauschen und Ideen für eine Definition sammeln", "material": "Aufgabenstellungen, Material SuS, Quellen SuS"},
+   {"name": "Erarbeitung", "minuten": 40, "sozialform": "Gruppenarbeit", "methode": "Aufgabenbearbeitung in Kleingruppen", "lernhandlung": "Restliche Aufgaben zu Dimensionen, Zielen und Strategien bearbeiten", "material": "Aufgabenstellungen, Material SuS, Quellen SuS"},
+   {"name": "Sicherung", "minuten": 30, "sozialform": "Plenum", "methode": "Schülervorstellung der 17 Ziele an der Tafel", "lernhandlung": "Je ein Nachhaltigkeitsziel kurz vorstellen und auf die Aufgaben beziehen", "material": "Tafel, Arbeitsmaterialien"}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": false, "differenzierung": "Schwierigkeitsgrad für jüngere Klassen anpassbar", "pruefung_leistung": false},
+ "unsicher": ["Webseite nennt 2–4 Unterrichtsstunden, Verlaufsplanung dagegen 90 min; Verlaufsplanung übernommen", "Fach aus Metadaten erschlossen"]}

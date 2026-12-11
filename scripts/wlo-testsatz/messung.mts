@@ -43,7 +43,9 @@ const kennzahlen = {
   zeitgedeckt: pct(e.zeitgedeckt),
   leer: e.leer,
   phasen: e.phasen,
-  methodeImKatalog: e.methodeImKatalog
+  methodeImKatalog: e.methodeImKatalog,
+  fehlbesetzt: `${e.fehlbesetzt.bleiben}/${e.fehlbesetzt.gesamt}`,
+  haeufigste: e.haeufigste.slice(0, 6).map(([k, n]) => `${k} ${n}`).join(', ')
 };
 console.log(JSON.stringify(kennzahlen, null, 1));
 const appPlaene = faelle.map((f, i) => ({

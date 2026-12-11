@@ -1,0 +1,13 @@
+{"wlo_id": "14720240-630e-4f1f-9b4c-0b643afd023f", "titel": "Nachhaltigkeit: Papier sparen, Ressourcen schonen", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/nachhaltigkeit-papier-sparen-ressourcen-schonen/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde (1 bis 2 Unterrichtsstunden angegeben)",
+ "eingabe": {"fach": "Geografie", "stufe": "sek1", "klasse": null, "dauer_min": null,
+   "thema": "Papierverbrauch und Precycling als Einstieg ins Ressourcenschonen",
+   "ziele": ["Ausmaß des Papierverbrauchs in Deutschland einschätzen", "Begriff und Idee des Precyclings kennenlernen", "Aussagen sorgfältig auf ihre Richtigkeit prüfen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Arbeitsblatt mit Quizfragen und Lösungen", "Klassenraumecken als Antwortfelder"], "besonderheiten": "als Frage- oder Bewegungsspiel nutzbar"},
+ "referenz": {"phasen": [
+   {"name": "Vorbereitung und Spielregeln", "minuten": null, "sozialform": "Plenum", "methode": "Ecken-Spiel vorbereiten, Regeln erklären", "lernhandlung": "Spielregeln verstehen", "material": "markierte Ecken des Raums"},
+   {"name": "Papierquiz", "minuten": null, "sozialform": "Plenum", "methode": "Quiz als Bewegungs- bzw. Meldespiel", "lernhandlung": "Antworten auf Fragen zum Papierverbrauch wählen", "material": "Arbeitsblatt 2 (Quizfragen)"},
+   {"name": "Auswertung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Nachbesprechung mit Hintergrundinformationen", "lernhandlung": "Lösungen besprechen und Neues vom Bekannten unterscheiden", "material": "Arbeitsblatt 1 (Hintergrund)"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Dauer mit 1 bis 2 Unterrichtsstunden angegeben, Ablauf als eine Stunde gewertet", "Phasennamen erschlossen", "Stufe sek1 aus Metadaten; Text nennt Sek I und II", "Fach aus Rubrik Geographie"]}

@@ -1,0 +1,13 @@
+{"wlo_id": "1470acef-723d-4ebd-b0ac-ef723deebd64", "titel": "KI Detektive: Dem Bias auf der Spur", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/ki-detektive-dem-bias-auf-der-spur/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Informatik", "stufe": "sek1", "klasse": "ab 7", "dauer_min": 45,
+   "thema": "Voreingenommenheit (Bias) in KI-Bildgeneratoren",
+   "ziele": ["Begriff Bias erklären", "Entstehung von Bias in KI-Bildgeneratoren nachvollziehen", "Folgen verzerrter Darstellungen einschätzen", "erste Lösungsideen für fairere KI entwickeln"],
+   "vorwissen": "Grundkenntnisse maschinelles Lernen und Algorithmen", "lerngruppe": null, "ausstattung": ["Computer oder Tablet", "Text-zu-Bild-Generator", "digitales Whiteboard (optional)"], "besonderheiten": "Selbstlerneinheit für Schülerinnen und Schüler"},
+ "referenz": {"phasen": [
+   {"name": "Einführung und theoretischer Hintergrund", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Informationstext lesen und Bildbetrachtung mit Schreibauftrag", "lernhandlung": "Funktionsweise von Bildgeneratoren lesen, KI-Beispielbilder betrachten und eigene Erwartungen notieren", "material": "Erklärtext, KI-generierte Beispielbilder"},
+   {"name": "Bilder erstellen mit KI", "minuten": 20, "sozialform": "Einzelarbeit", "methode": "Bias-Detektiv-Untersuchung mit vorgegebenen Prompts", "lernhandlung": "Bilder zu vorgegebenen Prompts erzeugen, sammeln, nach Merkmalen vergleichen und verzerrte Bilder markieren", "material": "Bildgenerator, Dokument oder digitales Whiteboard"},
+   {"name": "Abschluss", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Erklärtext und Quiz", "lernhandlung": "Ursachen von Bias in Trainingsdaten nachvollziehen und Wissen per Quiz überprüfen", "material": "Infotext, Quiz"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "optionale Erweiterung (15 Minuten) zum Experimentieren mit Prompts", "pruefung_leistung": false},
+ "unsicher": ["Fach aus Metadaten (Informatik, auch Ethik/Medienbildung)", "optionale Erweiterungsphase (15 Minuten) nicht als Phase gezählt", "Quiz dient Selbstkontrolle, nicht Leistungsbewertung"]}

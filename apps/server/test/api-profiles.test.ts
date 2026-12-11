@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 import { fmt4 } from '@fmt/core';
+import { KATALOG } from '../../../packages/fmt-core/test/neuaufnahmen.js';
 
 /** Profilbündel nach W-Feldern für die Web-App (Methodenseite, Vergleich, Katalog). */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -39,7 +40,7 @@ describe('REST /api/profiles', () => {
     const b = r.json();
     expect(b.wFelder.map((w: { id: string }) => w.id)).toContain('lernbegleitung');
     expect(b.facetten.length).toBe(65);
-    expect(b.methoden.length).toBe(345);
+    expect(b.methoden.length).toBe(KATALOG);
     const tps = fmt4.profilAusBuendel(b, 'tps')!;
     expect(tps.felder.some((f) => f.wFeld === 'methode')).toBe(true);
     expect(JSON.stringify(b)).not.toMatch(/"legacy"|suchkern|fmt2\.1/);

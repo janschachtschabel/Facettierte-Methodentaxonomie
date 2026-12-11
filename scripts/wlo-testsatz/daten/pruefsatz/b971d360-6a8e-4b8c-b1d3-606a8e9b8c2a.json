@@ -1,0 +1,68 @@
+{
+ "wlo_id": "b971d360-6a8e-4b8c-b1d3-606a8e9b8c2a",
+ "titel": "Hate Speech - Häusliche Gewalt",
+ "anbieter": "Internet",
+ "lizenz": "CC_BY",
+ "url": "https://frauenrechte.de/fileadmin/Redaktion/Unsere_Arbeit/Haeusliche_und_Sexualiserte_Gewalt/HSG_Materialien/HateSpeech-Handreichung-fuer-Lehrkraefte-2020.pdf?utm_source=chatgpt.com",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "1. Stunde von 2 (alternativ als Doppelstunde)",
+ "eingabe": {
+  "fach": "Deutsch",
+  "stufe": "sek1",
+  "klasse": "8–11",
+  "dauer_min": 45,
+  "thema": "Was ist Hate Speech? Begriffsklärung anhand der Kampagne #unhatewomen",
+  "ziele": [
+   "Über Hassrede und ihre gesellschaftliche Bedeutung diskutieren",
+   "In Gruppen eine gemeinsame Begriffsbestimmung von Hate Speech erarbeiten"
+  ],
+  "vorwissen": null,
+  "lerngruppe": null,
+  "ausstattung": [
+   "Smartboard oder Beamer",
+   "Tafel/Whiteboard",
+   "ausgedruckte Kampagnenmotive"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": 15,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Video-Impuls mit Leitfrage an der Tafel",
+    "lernhandlung": "Video ansehen, Eindrücke schildern und Leitfrage beantworten",
+    "material": "Video #unhatewomen, Kampagnenmotive"
+   },
+   {
+    "name": "Erarbeitung I",
+    "minuten": 20,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Placemat",
+    "lernhandlung": "Eigenes Verständnis von Hate Speech notieren und gemeinsame Auffassung formulieren",
+    "material": "Placemat-Arbeitsblätter"
+   },
+   {
+    "name": "Sicherung",
+    "minuten": 10,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Gruppenpräsentation mit Feedback",
+    "lernhandlung": "Ergebnisse vorstellen, Feedback geben, gemeinsame Formulierung festhalten",
+    "material": "Placemat, Tafel/Whiteboard"
+   }
+  ],
+  "summe_min": 45,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Stufe aus Klassenangabe 8–11 als sek1 gewählt; WLO nennt sek2",
+  "Fach Deutsch aus Bezug auf Rahmenlehrplan Deutsch erschlossen"
+ ]
+}

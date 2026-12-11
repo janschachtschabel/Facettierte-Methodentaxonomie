@@ -1,0 +1,16 @@
+{"wlo_id": "5db5e2f6-f10f-4081-9089-31ae60e03c41", "titel": "GPS-Zeichnungen: Digitales Zeichnen mittels GPS-Tracking", "anbieter": "digileg-macht-schule.de", "lizenz": "CC_BY_SA", "url": "https://www.digileg-macht-schule.de/lernumgebung/gps-zeichnungen-29/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 3",
+ "eingabe": {"fach": "Kunst", "stufe": "primar", "klasse": "4", "dauer_min": 90,
+   "thema": "Einlinienzeichnungen laufen, GPS-Kunst von Lenny Maughan und der Begriff Zuhause",
+   "ziele": ["Einlinienzeichnungen durch eigene Bewegung erzeugen und deuten", "Arbeitsweise eines GPS-Künstlers erschließen", "Grundidee von GPS sowie Chancen und Risiken kennen", "Persönliche Bedeutung von Zuhause im Gespräch klären"],
+   "vorwissen": "Einlinienzeichnung bereits behandelt; erste Erfahrungen mit Tablets, digitalem Zeichnen und digitalen Karten", "lerngruppe": null, "ausstattung": ["Schulhof oder großer Raum", "Schnur", "interaktive Tafel oder Beamer", "Beispielbilder von Lenny Maughan"], "besonderheiten": "Raumwechsel vom Schulhof in den Kunstraum; vorbereitende Hausaufgabe: Gegenstände oder Fotos zum Thema Zuhause mitbringen"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Lehrkraft läuft eine unsichtbare Einlinienzeichnung vor", "lernhandlung": "Beobachten und klären, wie durch eine Laufroute eine Linie entsteht", "material": null},
+   {"name": "Übung", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Einlinienzeichnungen mit Schnur legen und raten", "lernhandlung": "Figuren ablaufen, mit Schnur sichtbar machen und vom Partner erraten lassen", "material": "Schnur"},
+   {"name": "Auswertung", "minuten": null, "sozialform": "Plenum", "methode": "Besprechung im Plenum", "lernhandlung": "Schwierigkeiten und Lösungen beim Legen besprechen", "material": null},
+   {"name": "Künstler kennenlernen", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Bildbetrachtung mit Impulsfragen", "lernhandlung": "Werke betrachten und Entstehungsweise erschließen", "material": "Beispiele von Lenny Maughan"},
+   {"name": "Input GPS", "minuten": null, "sozialform": "Lehrervortrag", "methode": "kurzer Lehrerinput mit gemeinsamer Erarbeitung", "lernhandlung": "Vorwissen zu GPS einbringen, Chancen und Risiken sammeln", "material": null},
+   {"name": "Gespräch Zuhause", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Sitzkreis mit moderiertem Klassengespräch", "lernhandlung": "Mitgebrachte Dinge zum Thema Zuhause vorstellen und besprechen", "material": "mitgebrachte Gegenstände oder Fotos"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "Zusatzaufgabe: weitere Varianten zum Sichtbarmachen von Bewegungsspuren suchen", "pruefung_leistung": false},
+ "unsicher": ["Phasennamen teils erschlossen", "nur Gesamtdauer ca. 90 Min. angegeben, keine Phasenminuten"]}

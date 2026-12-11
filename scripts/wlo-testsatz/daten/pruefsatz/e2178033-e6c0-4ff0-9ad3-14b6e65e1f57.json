@@ -1,0 +1,16 @@
+{"wlo_id": "e2178033-e6c0-4ff0-9ad3-14b6e65e1f57", "titel": "Multiplizieren von Brüchen anhand des \"Von-Ansatzes\": Teil mich und versteh mich!", "anbieter": "Lehrer-Online", "lizenz": "CC_BY_SA", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/mathematik/unterrichtseinheit/ue/multiplizieren-von-bruechen-anhand-des-von-ansatzes-teil-mich-und-versteh-mich/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde",
+ "eingabe": {"fach": "Mathematik", "stufe": "sek1", "klasse": null, "dauer_min": 90,
+   "thema": "Multiplikation von Brüchen über wiederholtes Halbieren (Von-Ansatz)",
+   "ziele": ["erste Bruchmultiplikationen spielerisch und körperlich durchführen", "vom Erleben zum abstrakten Rechenweg übertragen", "Ergebnisse gemeinsam erarbeiten und präsentieren"],
+   "vorwissen": null, "lerngruppe": "Gruppe von 32 Personen, ggf. ergänzt durch Lehrkräfte und Kunstschaffende", "ausstattung": ["vier Faltdecken mit 32er-Raster", "Musikanlage", "Tafel", "Arbeitsblatt"], "besonderheiten": "Tandemunterricht von Lehrkraft und Künstlerin/Künstler; Tische und Stühle zur Seite geräumt"},
+ "referenz": {"phasen": [
+   {"name": "Ankommen und Spielanleitung", "minuten": 5, "sozialform": "Plenum", "methode": "Veränderte Raumsituation mit Musik, Spielanleitung", "lernhandlung": "Raum wahrnehmen und Spielregeln hören", "material": "Musik, Faltdecken"},
+   {"name": "Teilungsspiel", "minuten": 10, "sozialform": "Plenum", "methode": "Bewegungsspiel mit Musikstopp und Teilungsanweisungen", "lernhandlung": "sich als Gruppe nach Bruchanteilen auf farbige Decken verteilen", "material": "Faltdecken, Musik"},
+   {"name": "Faltwettbewerbe", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Wett-Falten in Achter- und Vierergruppen", "lernhandlung": "Decke wiederholt halbieren und dabei auf der Fläche stehen bleiben", "material": "Faltdecken"},
+   {"name": "Umbau zu Arbeitsgruppen", "minuten": 5, "sozialform": "Plenum", "methode": null, "lernhandlung": "Decken wegräumen und Gruppentische bilden", "material": null},
+   {"name": "Erarbeitung", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Kooperative Arbeitsblattbearbeitung in Vierergruppen", "lernhandlung": "Flächenanteile tabellarisch erfassen, Von-Fragen beantworten und Rechenweg ableiten", "material": "Arbeitsblatt, Decke als Hilfsmittel"},
+   {"name": "Präsentation und Reflexion", "minuten": 10, "sozialform": "Plenum", "methode": "Kurzpräsentation je Gruppe (eine Minute) mit Tafelsicherung", "lernhandlung": "Ergebnisse vorstellen und Lernerfahrungen reflektieren", "material": "Tafel"}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Phasennamen teils selbst gewählt", "Faltwettbewerbe (10 und 20 Minuten) zu einer Phase von 30 Minuten zusammengefasst, wie im Text angegeben", "Klassenstufe nicht genannt"]}

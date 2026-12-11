@@ -1,0 +1,16 @@
+{"wlo_id": "4e251122-0aef-4ad5-a511-220aefead59b", "titel": "KI für die Umwelt: Mülltrennung mit neuronalen Netzwerken", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/ki-fuer-die-umwelt-muelltrennung-mit-neuronalen-netzwerken-verstehen/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Informatik", "stufe": "sek1", "klasse": "ab 5", "dauer_min": 45,
+   "thema": "Wie KI mit neuronalen Netzen Müll sortiert, verglichen mit menschlichem Sortieren",
+   "ziele": ["Kriterien der Mülltrennung im lokalen Recyclingsystem benennen", "Menschliches Sortieren und maschinelles Lernen vergleichen", "Grundprinzip der Mustererkennung in neuronalen Netzen nachvollziehen", "Grenzen eines einfachen Klassifikationsmodells erkennen"],
+   "vorwissen": "Grundverständnis von Mülltrennung und Recycling", "lerngruppe": null,
+   "ausstattung": ["mitgebrachte Abfallgegenstände", "Arbeitsblatt A (Mülltonnen)", "Arbeitsblatt B (Bildkarten)", "Papier, Bunt- und Bleistifte"], "besonderheiten": "Schüler*innen bringen 3-5 saubere Abfallgegenstände mit"},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Impulsfrage oder Statistik als Einstieg", "lernhandlung": "Bedeutung der Mülltrennung besprechen, Fakten zum lokalen System sammeln", "material": null},
+   {"name": "Manuelle Müllsortierung", "minuten": 10, "sozialform": "Gruppenarbeit", "methode": "Sortierübung mit anschließender Reflexion", "lernhandlung": "Mitgebrachten Abfall in Kategorien sortieren und Vorgehen reflektieren", "material": "Arbeitsblatt A, Abfallgegenstände"},
+   {"name": "Theoretischer Hintergrund", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Lehrererklärung", "lernhandlung": "Unterschied zwischen menschlichem Lernen und maschinellem Lernen hören", "material": null},
+   {"name": "KI Bilderkennung analog", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "Rollenspiel neuronales Netz (AI Unplugged)", "lernhandlung": "In Dreiergruppen als Netzschichten Bildkarten skizzieren, Merkmale prüfen und klassifizieren", "material": "Arbeitsblatt B, Klassifikationstabelle"},
+   {"name": "Reflexion und Abschluss", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Reflexionsgespräch mit Leitfragen", "lernhandlung": "Spiel auswerten und Grenzen des Modells diskutieren", "material": null}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Optionale Erweiterung (15 min) nicht als Phase aufgenommen", "Fach aus Metadaten"]}

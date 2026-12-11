@@ -7,6 +7,7 @@ import { endwerte, leseEntscheidung, uebernehme, WISSENSARTEN } from '../scripts
 import { deute, formatiereTeilgruppen, wendeAn, type Op } from '../scripts/uebernehme-eignung.js';
 import { ENTSCHEIDUNGEN, ordne, wendeAn as wendeAnKatalog } from '../scripts/uebernehme-katalog.js';
 import { erstelleRegeln } from '../src/regeln.js';
+import { NEUAUFNAHMEN } from './neuaufnahmen.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const D = loadFmtData(path.resolve(HERE, '..', '..', '..', 'data'));
@@ -78,7 +79,7 @@ describe('FMT 2.0: Daten nach Durchsicht 1', () => {
     expect(ohne).toEqual(BEWUSST_LEER);
     // The other values of D1 (AFB, structure, authenticity) stay untouched. The fixture predates the eleven entries
     // adopted after Tor D3 (Task D7); exactly those have no row and are left out of the comparison.
-    expect(D.bausteine.filter((b) => !ALT[b.kennung] && !ERGAENZUNGEN.has(b.kennung)).map((b) => b.kennung).sort()).toEqual([...NEU_D3].sort());
+    expect(D.bausteine.filter((b) => !ALT[b.kennung] && !ERGAENZUNGEN.has(b.kennung) && !NEUAUFNAHMEN.has(b.kennung)).map((b) => b.kennung).sort()).toEqual([...NEU_D3].sort());
     // Nachtrag 2026-12-10 (K41-FN…, freigegeben): Anforderungsbereiche an Methoden, die keinen hatten
     const nachtragAfb = new Set(
       (JSON.parse(fs.readFileSync(path.resolve(HERE, '..', '..', '..', 'data', 'fmt4', 'freigabe', 'datenkorrekturen.json'), 'utf8')).korrekturen as { id: string; kennung: string; facette: string }[])
@@ -94,7 +95,7 @@ describe('FMT 2.0: Daten nach Durchsicht 1', () => {
     );
     const KONTEXT = ['authentisch', 'simulation', 'abstrakt', 'fall'];
     for (const b of D.bausteine) {
-      if (NEU_D3.includes(b.kennung) || ERGAENZUNGEN.has(b.kennung)) continue;
+      if (NEU_D3.includes(b.kennung) || ERGAENZUNGEN.has(b.kennung) || NEUAUFNAHMEN.has(b.kennung)) continue;
       const rest = (x: string[]) =>
         x.filter((y) => !WISSENSARTEN.includes(y) && !(nachtragAfb.has(b.kennung) && /^afb[123]$/.test(y)) && !(kontextAngeglichen.has(b.kennung) && KONTEXT.includes(y)));
       expect(rest(b.aufgabe || []), b.kennung).toEqual(rest(ALT[b.kennung].aufgabe));

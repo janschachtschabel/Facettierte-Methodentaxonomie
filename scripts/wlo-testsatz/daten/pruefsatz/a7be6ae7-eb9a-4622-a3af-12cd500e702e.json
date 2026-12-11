@@ -1,0 +1,13 @@
+{"wlo_id": "a7be6ae7-eb9a-4622-a3af-12cd500e702e", "titel": "Bewegungsfördernder Einsatz von Tablets im Sport-Unterricht", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/grundschule/sport-und-bewegung/unterrichtseinheit/ue/bewegungsfoerdernder-einsatz-von-tablets-im-sport-unterricht/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Doppelstunde von 3",
+ "eingabe": {"fach": "Sport", "stufe": "primar", "klasse": null, "dauer_min": null,
+   "thema": "Bewegungslandschaft erkunden und Kameraperspektiven mit dem Tablet erproben",
+   "ziele": ["Bewegungsformen an Stationen ausprobieren", "Wirkung von Vogel- und Froschperspektive erarbeiten", "Kurze Clips aus verschiedenen Perspektiven filmen"],
+   "vorwissen": null, "lerngruppe": "Vierergruppen", "ausstattung": ["Bewegungslandschaft mit fünf Stationen", "ein Tablet pro Gruppe", "Arbeitsblatt Perspektiven"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Kennenlernphase", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Stationen einer Bewegungslandschaft", "lernhandlung": "Klettern, Schwingen, Rutschen und Kriechen an Stationen erproben", "material": "Bewegungslandschaft"},
+   {"name": "Einführung Perspektiven", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Bildvergleich", "lernhandlung": "Wirkung von Vogel- und Froschperspektive an Bildern erarbeiten", "material": "Arbeitsblatt mit Stofftierfotos"},
+   {"name": "Filmen an den Stationen", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Filmauftrag mit dem Tablet", "lernhandlung": "Sich gegenseitig in drei Perspektiven bei Bewegungen filmen", "material": "Tablets"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Sozialform der Perspektiven-Einführung aus Tabelle (Gruppenarbeit, Lehrervortrag) erschlossen", "keine Minutenangaben, Doppelstunde ohne Dauer", "Einheit laut Text fünf Sportstunden plus eine Stunde im Klassenraum, Tabelle zeigt drei Doppelstunden"]}

@@ -1,0 +1,13 @@
+{"wlo_id": "0adbd1d3-7a42-472a-b450-eb93e0707696", "titel": "Jüdische Künstlerinnen und Künstler im Deutschland des 19./20. Jahrhunderts – am Rand oder in der Mitte der Gesellschaft?", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/geschichte/unterrichtseinheit/ue/juedische-kuenstlerinnen-und-kuenstler-im-deutschland-des-1920-jahrhunderts-am-rand-oder-in-der-mitte-der-gesellschaft/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 5",
+ "eingabe": {"fach": "Geschichte", "stufe": "sek1", "klasse": null, "dauer_min": 45,
+   "thema": "Emanzipation, Integration und Assimilation von Jüdinnen und Juden im 19./20. Jahrhundert",
+   "ziele": ["Vorwissen zur Lage jüdischer Menschen im 19./20. Jahrhundert aktivieren", "Begriffe Emanzipation, Integration und Assimilation recherchieren und erklären", "Bedeutungsunterschiede der Begriffe an Beispielen diskutieren"],
+   "vorwissen": "Stellung von Jüdinnen und Juden in Mittelalter und Neuzeit, Ideen der Aufklärung; Recherchieren im Internet", "lerngruppe": null, "ausstattung": ["Internetzugang", "virtuelle Ausstellung Gemeinsame Geschichte(n)", "Arbeitsblatt I"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Klassengespräch zum Vorwissen", "lernhandlung": "Vorwissen zur gesellschaftlichen und politischen Lage jüdischer Menschen austauschen", "material": null},
+   {"name": "Erarbeitung", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Begriffsrecherche", "lernhandlung": "Begriffe Emanzipation, Integration und Assimilation recherchieren und erklären", "material": "Arbeitsblatt I, Internet"},
+   {"name": "Diskussion", "minuten": null, "sozialform": "Plenum", "methode": "Klassendiskussion", "lernhandlung": "Bedeutungsunterschiede der Begriffe an konkreten Beispielen diskutieren", "material": null}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "Suchvorschläge für weniger geübte Lerngruppen, entfernbar; Einzelarbeit auch als Partnerarbeit möglich", "pruefung_leistung": false},
+ "unsicher": ["Phasennamen erschlossen; Text nennt nur Arbeitsschritte mit Sozialformen", "Zuordnung der Sozialformen zu den drei Schritten aus Reihenfolge erschlossen", "Gesamteinheit circa 5 Stunden"]}

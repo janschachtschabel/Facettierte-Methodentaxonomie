@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
+import { NEUAUFNAHMEN } from './neuaufnahmen.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HERE, '..', '..', '..', 'data');
@@ -69,7 +70,7 @@ describe('FMT 3.0: Datenkorrekturen 1–25 (D2)', () => {
 
   it('Name und Alternativnamen jedes Bausteins stimmen mit der 3.0-Methodendatei überein, ergänzt um die Alternativnamen der App (behaltene Methoden: Obermenge)', () => {
     const abweichend: string[] = [];
-    for (const b of D.bausteine) {
+    for (const b of D.bausteine.filter((x) => !NEUAUFNAHMEN.has(x.kennung))) {
       const m = methodendatei(b.kennung);
       if (m.name !== b.name) abweichend.push(`${b.kennung}: name`);
       const alt = b.alternativname || [];

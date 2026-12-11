@@ -1,0 +1,13 @@
+{"wlo_id": "5cfb4659-cc85-40d5-8cbf-22627ee03820", "titel": "Von Hamburg nach New York: Ein Mecklenburger wandert aus", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/frueher-und-heute/unterrichtseinheit/ue/von-hamburg-nach-new-york-ein-mecklenburger-wandert-aus/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Sachunterricht", "stufe": "primar", "klasse": null, "dauer_min": null,
+   "thema": "Die Überfahrt von Auswanderern nach Amerika im 19. Jahrhundert",
+   "ziele": ["Hintergründe der Amerika-Auswanderung im 19. Jahrhundert kennenlernen", "Reiseerlebnisse eines Auswanderers aus einer Quelle herausarbeiten", "Werbeplakat und Erfahrungsbericht vergleichen und Unterschiede begründen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Werbeplakat einer Schifffahrtsgesellschaft (M1)", "vereinfachter Brief des Auswanderers (M2, Arbeitsblatt)"], "besonderheiten": "Quelle sprachlich vereinfacht; Zeit für Textarbeit einplanen; auch in früher Sek I nutzbar"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": null, "methode": "Bildbeschreibung eines Werbeplakats", "lernhandlung": "Plakat beschreiben, Informationen entnehmen und Vorstellungen von der Schiffsreise äußern", "material": "M1 Werbeplakat"},
+   {"name": "Erarbeitung I", "minuten": null, "sozialform": null, "methode": "Quellenarbeit mit Erlebnisliste", "lernhandlung": "Brief lesen und Erlebnisse des Auswanderers auflisten", "material": "M2 Quelle"},
+   {"name": "Erarbeitung II", "minuten": null, "sozialform": null, "methode": "Vergleich von Vorstellung und Quelle", "lernhandlung": "Eigene Vorstellungen mit dem Bericht vergleichen und Gründe für Unterschiede suchen", "material": "M1, M2"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Phasen nur über Arbeitsaufträge 'für Einstieg und Erarbeitungsphasen' erkennbar, Zuordnung erschlossen", "Sozialformen nicht genannt", "Dauer nur als 'ungefähr eine Unterrichtsstunde' (Metadaten: 1 bis 3 Stunden)", "Fach aus Text (Sachunterricht, alternativ Geschichte)"]}

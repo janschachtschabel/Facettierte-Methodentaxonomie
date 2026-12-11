@@ -7,6 +7,7 @@ import { loadFmtData } from '../src/load-data.js';
 import { baueSuchkernBundle, loadSuchkernData } from '../src/suchkern/laden.js';
 import { SICHT_REIHENFOLGE } from '../src/suchkern/typen.js';
 import { suchkern } from '../src/index.js';
+import { KATALOG } from './neuaufnahmen.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HERE, '..', '..', '..', 'data');
@@ -35,7 +36,7 @@ describe('Engine-Daten aus data/fmt4 (Profile, Bausteine, Vokabulare)', () => {
   it('eine Methode je Profil (data/fmt4/methoden), nach Kennung, je mit Baustein gleicher Kennung; keine aufgegangene', () => {
     const profile = fs.readdirSync(path.join(DATA, 'fmt4', 'methoden')).filter((f) => f.endsWith('.json'));
     expect(F3.methoden.length).toBe(profile.length);
-    expect(F3.methoden.length).toBe(345);
+    expect(F3.methoden.length).toBe(KATALOG);
     const kennungen = F3.methoden.map((m) => m.kennung);
     expect(kennungen).toEqual([...kennungen].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)));
     expect([...kennungen].sort()).toEqual(D.bausteine.map((b) => b.kennung).sort());
@@ -130,7 +131,7 @@ describe('Engine-Daten aus data/fmt4 (Profile, Bausteine, Vokabulare)', () => {
   it('Bündel für die Web-App: alles außer operativ', () => {
     const b = baueSuchkernBundle(F3);
     // Aufgegangene Methoden führt die App nicht mehr.
-    expect(b.methoden.length).toBe(345);
+    expect(b.methoden.length).toBe(KATALOG);
     expect(b.methoden.some((m) => m.kennung in AUFGEGANGEN)).toBe(false);
     expect(b.methoden.every((m) => !('operativ' in m))).toBe(true);
     expect(b.methoden[0].merkmale).toEqual(F3.methoden.find((m) => m.kennung === b.methoden[0].kennung)!.merkmale);

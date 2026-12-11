@@ -1,0 +1,13 @@
+{"wlo_id": "3035a1e6-0002-4ed9-b5a1-e600024ed953", "titel": "Richtlinien im digitalen Raum", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/richtlinien-im-digitalen-raum/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Medienbildung", "stufe": "sek1", "klasse": "ab 7", "dauer_min": 45,
+   "thema": "Einwilligung und Privatsphäre beim Teilen von Inhalten in sozialen Medien",
+   "ziele": ["Bedeutung von Einwilligung vor dem Posten über andere erklären", "Schützenswerte persönliche Informationen erkennen", "Respektvolles Verhalten online beschreiben", "Eigene Regeln für das Teilen digitaler Inhalte entwickeln"],
+   "vorwissen": "keine notwendig", "lerngruppe": "Alter 13 bis 16", "ausstattung": ["Beamer/Display", "optional Tablets oder PCs", "digitales Whiteboard oder Tafel"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 15, "sozialform": "gemischt", "methode": "Abstimmung per Daumen, Kleingruppendiskussion, Sammlung in zwei Spalten", "lernhandlung": "Beispielpost beurteilen, Gründe in Kleingruppen besprechen und in Spalten eintragen", "material": "Beispiel-Post-Image (Anhang 1), Whiteboard/Tafel"},
+   {"name": "Praxisteil: Gefühle und digitale Rechte", "minuten": 20, "sozialform": "Gruppenarbeit", "methode": "Gruppenarbeit mit Handout, anschließende Präsentation im Plenum", "lernhandlung": "In Vierergruppen Richtlinien für das Teilen von Inhalten formulieren und einen Merksatz vorstellen", "material": "Handout mit Beispielen (Anhang 2), Taskcard oder Papier"},
+   {"name": "Abschluss", "minuten": 10, "sozialform": "gemischt", "methode": "Zitat als Impuls, kurze Schreibphase, Austausch", "lernhandlung": "Persönliche Bedeutung digitaler Zustimmung notieren und teilen", "material": "UNICEF-Zitat"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "optionale Erweiterung (15 Min.) für fortgeschrittene Lernende: Poster mit Canva", "pruefung_leistung": false},
+ "unsicher": ["Fach aus Metadaten (Politik; Medienbildung) gewählt", "optionale Erweiterungsphase (15 Min.) nicht in die Summe aufgenommen"]}

@@ -1,0 +1,77 @@
+{
+ "wlo_id": "7dcdc03c-241d-4889-8dc0-3c241d788947",
+ "titel": "Bias in KI aufdecken, verstehen und nachvollziehen",
+ "anbieter": "Coding for Tomorrow",
+ "lizenz": "CC_BY_SA",
+ "url": "https://coding-for-tomorrow.de/konzepte/bias-in-ki-aufdecken/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "Einzelstunde",
+ "eingabe": {
+  "fach": "Informatik",
+  "stufe": "sek1",
+  "klasse": "ab 7",
+  "dauer_min": 45,
+  "thema": "Bias in KI-Systemen",
+  "ziele": [
+   "Den Begriff Bias erklären",
+   "Entstehung von Verzerrungen in KI-Systemen nachvollziehen",
+   "Reale Beispiele und Folgen unfairer KI-Entscheidungen kennen",
+   "Erste Lösungsideen gegen Bias entwickeln"
+  ],
+  "vorwissen": "Grundkenntnisse maschinelles Lernen und Algorithmen",
+  "lerngruppe": null,
+  "ausstattung": [
+   "Tablets/Laptops mit Internet",
+   "Beamer oder digitales Whiteboard"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einführung",
+    "minuten": 5,
+    "sozialform": "Plenum",
+    "methode": "Bildimpuls mit Blitzlicht",
+    "lernhandlung": "Abbildung einer KI-Bewerberauswahl beschreiben und erste Eindrücke äußern",
+    "material": "Abbildung/Skizze"
+   },
+   {
+    "name": "Theoretischer Hintergrund",
+    "minuten": 10,
+    "sozialform": "Lehrervortrag",
+    "methode": "Lehrervortrag",
+    "lernhandlung": "Erklärung zu Bias und seinen Ursachen in KI aufnehmen",
+    "material": null
+   },
+   {
+    "name": "Implementation",
+    "minuten": 20,
+    "sozialform": "Partnerarbeit",
+    "methode": "Fallbeispiele lesen oder Internetrecherche in Zweiergruppen",
+    "lernhandlung": "Reale Beispiele für Bias (Geschlecht, Herkunft, Wohnort) bearbeiten bzw. recherchieren",
+    "material": "Steckbriefe, Beispieltexte, Tablets"
+   },
+   {
+    "name": "Abschluss",
+    "minuten": 10,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Reflexionsgespräch mit Leitfragen",
+    "lernhandlung": "Gefundene Beispiele reflektieren und Lösungsansätze sammeln",
+    "material": null
+   }
+  ],
+  "summe_min": 45,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "Wahl zwischen zwei Optionen je nach Alter und Medienkompetenz",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Sozialform Implementation: Option 1 auch im Plenum möglich; Partnerarbeit aus Option 2 übernommen",
+  "Optionales Rollenspiel als Erweiterung nicht aufgenommen"
+ ]
+}

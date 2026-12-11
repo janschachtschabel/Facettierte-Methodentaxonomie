@@ -15,6 +15,7 @@ import { erstelleSuche32, SUCHE32_VERSION, type Baustein32, type SuchkernSuche32
 import { SuchkernEingabeFehler } from '../../src/suchkern/vertrag.js';
 import { pythonJson } from '../../src/suchkern/pythonform.js';
 import { FIX } from '../fixtures/fmt3/pfad.js';
+import { KATALOG } from '../neuaufnahmen.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HERE, '..', '..', '..', '..', 'data');
@@ -150,7 +151,7 @@ describe('Suche 3.2.8 im Aufbau der App (Profile aus data/fmt4, ohne aufgegangen
     const app = ladeSuche32(DATA);
     const eingabe = fix<Record<string, unknown>>('suche-beispiele/01_sportplatz_leistung.eingabe.json');
     const a = app.sucheJson(eingabe as never) as unknown as { katalogstand: { varianten: number }; liste: { variant_id: string; platz: number }[]; quittung_3_2: unknown };
-    expect(a.katalogstand.varianten).toBe(345);
+    expect(a.katalogstand.varianten).toBe(KATALOG);
     const ids = a.liste.map((e) => e.variant_id.split(':')[0]);
     for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode', 'simulationsspiel-digital']) expect(ids).not.toContain(k);
     expect(a.quittung_3_2).toEqual(gz<{ quittung_3_2: unknown }>('01_sportplatz_leistung.antwort.json.gz').quittung_3_2);

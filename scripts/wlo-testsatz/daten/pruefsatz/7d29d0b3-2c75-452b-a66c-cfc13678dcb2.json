@@ -1,0 +1,66 @@
+{
+ "wlo_id": "7d29d0b3-2c75-452b-a66c-cfc13678dcb2",
+ "titel": "Bewusster und rationeller Umgang mit Wasser",
+ "anbieter": "Handwerk macht Schule",
+ "lizenz": "CC_BY_NC",
+ "url": "https://www.handwerk-macht-schule.de/faecherwelt/geistes-und-gesellschaftswissenschaften/unterrichtseinheit/ue/bewusster-und-rationeller-umgang-mit-wasser/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "1. Stunde von 3",
+ "eingabe": {
+  "fach": "Erdkunde/Geographie",
+  "stufe": "sek1",
+  "klasse": "7-8",
+  "dauer_min": null,
+  "thema": "Wasserverbrauch und Wasserknappheit in Deutschland",
+  "ziele": [
+   "Richtwerte zum täglichen Pro-Kopf-Wasserverbrauch und Gründe regionaler Wasserknappheit kennen",
+   "Vor- und Nachteile des Wassersparens benennen"
+  ],
+  "vorwissen": null,
+  "lerngruppe": null,
+  "ausstattung": ["Tafel/Smartboard", "Arbeitsblatt 1"],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": 15,
+    "sozialform": "Plenum",
+    "methode": "Mindmap an der Tafel",
+    "lernhandlung": "Eigenen Wasserverbrauch des Tages sammeln und über die Notwendigkeit des Wassersparens nachdenken",
+    "material": "Tafel"
+   },
+   {
+    "name": "Erarbeitung I",
+    "minuten": 20,
+    "sozialform": "gemischt",
+    "methode": "Textarbeit, wahlweise Think-Pair-Share",
+    "lernhandlung": "Informationen zu Verbrauch, Knappheit und Sparmöglichkeiten aus einem Text erschließen",
+    "material": "Arbeitsblatt 1"
+   },
+   {
+    "name": "Ergebnissicherung",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Besprechung mit Tafelanschrieb",
+    "lernhandlung": "Ergebnisse besprechen und schriftlich festhalten",
+    "material": "Tafel/Smartboard"
+   }
+  ],
+  "summe_min": 45,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": false,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Stundengrenzen nicht ausdrücklich markiert; erste Stunde über die Minutensumme 45 von 135 Minuten abgegrenzt",
+  "Sozialform der Ergebnissicherung aus 'im Plenum besprochen' erschlossen",
+  "Fach laut Text Erdkunde/Geographie, WLO-Metadaten nennen Politik/Wirtschaftskunde",
+  "Binnendifferenzierung erst in Erarbeitung II (2. Stunde) genannt"
+ ]
+}

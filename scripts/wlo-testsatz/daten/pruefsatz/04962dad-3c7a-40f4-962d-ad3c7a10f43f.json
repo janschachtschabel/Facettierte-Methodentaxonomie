@@ -1,0 +1,61 @@
+{
+ "wlo_id": "04962dad-3c7a-40f4-962d-ad3c7a10f43f",
+ "titel": "Die elektronische Patientenakte im Unterricht: Digitalisierung im Gesundheitswesen – Grundlagenwissen zur ePA für alle",
+ "anbieter": "Lehrer-Online",
+ "lizenz": "CC_BY_NC_ND",
+ "url": "https://www.lehrer-online.de/unterricht/berufsbildung/gesundheit-medizin/pflege-therapie-pharmazie/unterrichtseinheit/ue/die-elektronische-patientenakte-im-unterricht-digitalisierung-im-gesundheitswesen-grundlagenwissen-zur-epa-fuer-alle/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "1. Doppelstunde von 4 Unterrichtsstunden",
+ "eingabe": {
+  "fach": "Gesundheit/Pflege",
+  "stufe": "berufsbildung",
+  "klasse": null,
+  "dauer_min": null,
+  "thema": "Grundlagen der elektronischen Patientenakte (ePA)",
+  "ziele": [
+   "Stand der Digitalisierung im Gesundheitswesen einschätzen",
+   "Grundlagen und Zweck der ePA erklären",
+   "Dokumentation in Praxis- und Kliniksystemen mit der ePA vergleichen"
+  ],
+  "vorwissen": "Grundlegende digitale Kompetenzen, idealerweise Erfahrung mit Datenschutz",
+  "lerngruppe": null,
+  "ausstattung": [
+   "Internetzugang zur Recherche",
+   "Arbeitsblatt 1"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": 10,
+    "sozialform": "gemischt",
+    "methode": "Positionslinie/Meinungslinie",
+    "lernhandlung": "Sich zum Digitalisierungsstand im Gesundheitswesen positionieren und Positionen diskutieren",
+    "material": null
+   },
+   {
+    "name": "Erarbeitung",
+    "minuten": 80,
+    "sozialform": "gemischt",
+    "methode": "Rechercheauftrag mit Vergleichstabelle",
+    "lernhandlung": "Fragen zur ePA recherchieren, besprechen, Vergleichstabelle ausfüllen und einen Text verfassen",
+    "material": "Arbeitsblatt 1"
+   }
+  ],
+  "summe_min": 90,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Grenze der ersten Doppelstunde aus Zeitangaben (10 + 80 = 90 Min.) und Arbeitsblattzuordnung erschlossen, nicht ausdrücklich genannt",
+  "Zeitangaben der ganzen Einheit (ca. 270 Min.) passen nicht zu 4 Unterrichtsstunden",
+  "Art des verfassten Textes in der Erarbeitung im Abruf abgeschnitten"
+ ]
+}

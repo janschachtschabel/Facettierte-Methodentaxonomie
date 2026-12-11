@@ -1,0 +1,13 @@
+{"wlo_id": "76f0f64d-9b27-49e9-b0f6-4d9b2709e930", "titel": "Verkehrswegeplanung mit Scratch Jr", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/verkehrswegeplanung-mit-scratch-jr/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 3",
+ "eingabe": {"fach": "Sachunterricht", "stufe": "primar", "klasse": "2/3", "dauer_min": 45,
+   "thema": "Schrittweise Wegbeschreibungen als Vorbereitung auf das Programmieren",
+   "ziele": ["schrittweise Wegbeschreibungen erstellen", "verstehen, warum Roboter und Computer eindeutige Anweisungen brauchen", "Regeln für Anweisungen an Maschinen ableiten"],
+   "vorwissen": "Erste Unterrichtsstunde mit Scratch Jr; Thema Verkehrswegeplanung bekannt", "lerngruppe": null, "ausstattung": ["Arbeitsblatt Schatzkarte", "Beamer/interaktives Whiteboard"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 10, "sozialform": "Plenum", "methode": "Zielvorstellung und Brainstorming zu guten Wegbeschreibungen", "lernhandlung": "Merkmale guter Wegbeschreibungen sammeln oder wiederholen", "material": null},
+   {"name": "Arbeitsphase", "minuten": 30, "sozialform": "Partnerarbeit", "methode": "Wegbeschreibung im Rollenwechsel an der Schatzkarte, anschließende Diskussion", "lernhandlung": "Partner per Wegbeschreibung zur Figur führen, Rollen tauschen und Regeln für Roboteranweisungen ableiten", "material": "Arbeitsblatt Schatzkarte"},
+   {"name": "Ausblick", "minuten": 5, "sozialform": "Plenum", "methode": "Präsentation eines Beispielprojekts", "lernhandlung": "Beispielprojekt der nächsten Einheit ansehen", "material": "Beispielprojekt, Beamer"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": false, "differenzierung": "Wegbeschreibung wahlweise erst aufschreiben und dann vorlesen; eigene Karten statt Arbeitsblatt möglich", "pruefung_leistung": false},
+ "unsicher": ["Fach Sachunterricht aus Metadaten, auch Mathematik", "Diskussion in Arbeitsphase im Klassenverband oder in 4er-Teams", "Projekt umfasst 3 bis 4 Einheiten; Angabe 'von 3' nach gegliederten Einheiten", "dauer_min 45 aus Gesamtangabe 3-4 x 45 Minuten erschlossen"]}

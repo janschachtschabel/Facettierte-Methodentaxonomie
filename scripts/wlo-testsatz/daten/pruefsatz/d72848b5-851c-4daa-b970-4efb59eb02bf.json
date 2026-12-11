@@ -1,0 +1,14 @@
+{"wlo_id": "d72848b5-851c-4daa-b970-4efb59eb02bf", "titel": "Drug Targets: Angriffspunkte für Medikamente", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/drug-targets-angriffspunkte-fuer-medikamente/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Biologie", "stufe": "sek2", "klasse": null, "dauer_min": null,
+   "thema": "Angriffspunkte und Wirkweisen von Medikamenten und Entwicklung der Medikamentenforschung",
+   "ziele": ["Wirkmechanismen ausgewählter Medikamente an Beispielen erarbeiten", "Drug Targets und Drug Design früher und heute vergleichen", "Vor- und Nachteile eines künftigen Forschungsansatzes nennen", "Videoinhalte nach Relevanz filtern und strukturiert wiedergeben"],
+   "vorwissen": "Aufbau der DNA, Basenpaarung, Grundkenntnisse zu Enzymen", "lerngruppe": null,
+   "ausstattung": ["Foto von Medikamenten", "Lehrvideo", "Arbeitsblatt 1"], "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum", "methode": "Bildimpuls mit Diskussion (alternativ Schätzfrage)", "lernhandlung": "Über Gebrauch und Entwicklung von Medikamenten diskutieren", "material": "Foto von Medikamenten, ggf. Grafik"},
+   {"name": "Erarbeitung", "minuten": 20, "sozialform": "Partnerarbeit", "methode": "Videoanalyse mit Arbeitsblatt", "lernhandlung": "Angriffspunkte und Wirkweisen aus dem Lehrvideo herausarbeiten und Forschungsentwicklung darstellen", "material": "Lehrvideo, Arbeitsblatt 1"},
+   {"name": "Sicherung", "minuten": 15, "sozialform": "Plenum", "methode": "Ergebnisvorstellung und Diskussion, Hefteintrag", "lernhandlung": "Ergebnisse vorstellen, diskutieren und abstrahierte Erkenntnisse festhalten", "material": null}],
+   "summe_min": 40, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Einzel- oder Partnerarbeit wählbar; drei Vertiefungsmöglichkeiten nach Interesse", "pruefung_leistung": false},
+ "unsicher": ["Stundendauer nur als '1 Unterrichtsstunde' angegeben", "Optionale Vertiefung (drei Möglichkeiten, ohne Zeit) nicht als Phase aufgenommen", "Sozialform Erarbeitung: Einzel- oder Partnerarbeit, Partnerarbeit empfohlen", "Phasennamen erschlossen"]}

@@ -1,0 +1,14 @@
+{"wlo_id": "dbf89962-5efd-458b-b899-625efd058ba6", "titel": "Wie verlässlich ist ChatGPT? - klicksafe", "anbieter": "klicksafe", "lizenz": "COPYRIGHT_LICENSE", "url": "https://www.klicksafe.de/news/wie-zuverlaessig-ist-chatgpt-informationskompetenz-foerdern",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Unterrichtsbeispiel 1 von 5 („Stimmt’s?“)",
+ "eingabe": {"fach": "Sprachen, IT, Medienkompetenz", "stufe": "sek1", "klasse": "ab 11 Jahren", "dauer_min": null,
+   "thema": "Von Chatbots erzeugte Antworten auf Richtigkeit prüfen",
+   "ziele": ["Informationskompetenz stärken", "Quellenkritik üben", "Informationen einschätzen und bewerten", "Neue KI-Tools kritisch einschätzen und nutzen"],
+   "vorwissen": null, "lerngruppe": null,
+   "ausstattung": ["Zugang zu Chatbot/KI-Tool", "Suchmaschinen", "Endgeräte mit Internet"], "besonderheiten": "Für manche Tools ist ein Account nötig"},
+ "referenz": {"phasen": [
+   {"name": "Phase 1", "minuten": null, "sozialform": "gemischt", "methode": "Chatbot-Recherche mit Prompt-Dokumentation", "lernhandlung": "Vorgegebene Frage an einen Chatbot stellen und Prompts festhalten", "material": "Chatbot"},
+   {"name": "Phase 2", "minuten": null, "sozialform": "gemischt", "methode": "Suchmaschinenrecherche und Quellenbewertung im Klassengespräch", "lernhandlung": "Zwei bis drei verlässliche Vergleichsquellen suchen und gemeinsam bewerten", "material": "Suchmaschinen"},
+   {"name": "Phase 3", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Vergleich mit Leitfragen und gemeinsame Reflexion", "lernhandlung": "Chatbot-Antwort mit Quellen abgleichen, Stärken und Schwächen der Tools besprechen", "material": "Leitfragen"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "Einzel- oder Gruppenarbeit wählbar; Reihenfolge der Phasen 1 und 2 tauschbar", "pruefung_leistung": false},
+ "unsicher": ["Keine Dauer angegeben; Umfang einer Stunde erschlossen", "Material enthält fünf eigenständige Unterrichtsbeispiele, erstes genommen", "Sozialform Phase 1/2: allein oder in Gruppen"]}

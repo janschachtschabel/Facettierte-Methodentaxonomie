@@ -1,0 +1,13 @@
+{"wlo_id": "5dd05411-47cc-47bd-a5fc-b83992f7e932", "titel": "Überblick \"Klimawandel\"", "anbieter": "SENSOR", "lizenz": "CC_BY_SA", "url": "https://sensor.geo.tu-dresden.de/index.php/bildungsbausteine?view=article&id=28:klimawandel&catid=14:bausteine",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Doppelstunde (1 Moduleinheit, 90 Min.)",
+ "eingabe": {"fach": "Geografie", "stufe": "sek1", "klasse": "ab 7", "dauer_min": 90,
+   "thema": "Ursachen und Folgen des Klimawandels, natürlicher und menschengemachter Treibhauseffekt",
+   "ziele": ["Verschiedene Ursachen des Klimawandels kennen", "Zusammenhang zwischen Treibhausgasen und Treibhauseffekt verstehen", "Natürlichen und anthropogenen Treibhauseffekt unterscheiden", "Eigene Position zu bereits spürbaren Klimafolgen beziehen"],
+   "vorwissen": null, "lerngruppe": "20-30 Lernende, jahrgangsübergreifend", "ausstattung": ["Menti.com oder Karteikarten", "Aufgaben-, Material- und Quellenblätter"], "besonderheiten": "Begleitung durch zwei bis drei Lehrkräfte verschiedener Fächer empfohlen"},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum", "methode": "Assoziationssammlung (Menti.com oder Karteikarten)", "lernhandlung": "Erste Gedanken zum Klimawandel nennen", "material": "Menti.com oder Karteikarten"},
+   {"name": "Erarbeitung", "minuten": 60, "sozialform": "Gruppenarbeit", "methode": "Aufgabenbearbeitung mit Materialien", "lernhandlung": "Aufgaben zu Ursachen und Treibhauseffekt mit Materialien und Quellen bearbeiten", "material": "Aufgabenstellungen, Material und Quellen für SuS"},
+   {"name": "Sicherung", "minuten": 15, "sozialform": "Plenum", "methode": "Unterrichtsgespräch mit Leitfragen", "lernhandlung": "Bereits spürbare Klimafolgen anhand eigener Erlebnisse und Nachrichten benennen", "material": null}],
+   "summe_min": 90, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Schwierigkeitsgrad der Aufgaben anpassbar", "pruefung_leistung": false},
+ "unsicher": ["Fach nicht ausdrücklich genannt; Geografie aus Herkunft (Geographiedidaktik) erschlossen, Metadaten: Nachhaltigkeit/Biologie", "Webseite nennt 2-4 Unterrichtsstunden, Verlaufsplanung 90 Min.", "Digitale Medien optional (Menti.com)"]}

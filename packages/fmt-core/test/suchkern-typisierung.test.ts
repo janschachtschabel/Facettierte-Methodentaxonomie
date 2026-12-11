@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { baueSuchkernBundle, loadSuchkernData } from '../src/suchkern/laden.js';
 import { passtZuTypFilter, typAnzahlen, typLabel, typWerte } from '../src/suchkern/typisierung.js';
+import { KATALOG } from './neuaufnahmen.js';
 
 /** Typisierung der Planungsinstrumente 3.2.9 (Paket 3.2.9, doku/Typisierung_3.2.9.md). */
 const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data');
@@ -19,7 +20,7 @@ describe('Typisierung 3.2.9: Daten', () => {
       ['sequence_approaches', 11],
       ['design_problems', 47]
     ]);
-    expect(Object.keys(T.methoden)).toHaveLength(345);
+    expect(Object.keys(T.methoden)).toHaveLength(KATALOG);
     expect(F3.methoden.every((m) => T.methoden[m.kennung])).toBe(true);
     expect(Object.values(T.methoden).every((t) => (t.review === 'unreviewed' || t.review === 'freigegeben') && t.zwecke.length >= 1 && t.zwecke.length <= 3)).toBe(true);
   });

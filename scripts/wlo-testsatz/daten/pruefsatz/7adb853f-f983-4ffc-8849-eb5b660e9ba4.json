@@ -1,0 +1,14 @@
+{"wlo_id": "7adb853f-f983-4ffc-8849-eb5b660e9ba4", "titel": "Das Wissen indigener Völker für mehr Umweltschutz", "anbieter": "Deutsche Welle", "lizenz": "COPYRIGHT_FREE", "url": "https://www.dw.com/de/wissen-indigene-voelker-umweltschutz/a-58016354",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Handreichung 1 von 10 (Modul I, 45 Minuten)",
+ "eingabe": {"fach": "Biologie", "stufe": "sek1", "klasse": null, "dauer_min": 45,
+   "thema": "Traditionen indigener Völker und ihre Bedrohung",
+   "ziele": ["Erklären, was indigene Völker ausmacht", "Probleme indigener Völker benennen", "Begründen, warum indigene Traditionen für den Umweltschutz schützenswert sind"],
+   "vorwissen": null, "lerngruppe": "Jugendliche ab 12 Jahren",
+   "ausstattung": ["Abspielmöglichkeit für Film", "Plakatpapier", "Kopien Arbeitsblatt 1"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Filmimpuls mit anschließender Begriffsklärung", "lernhandlung": "Film ansehen, unbekannte Begriffe und Fragen klären", "material": "Film 1"},
+   {"name": "Erarbeitung: Plakat gestalten", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Plakaterstellung in Gruppen zu Leitfragen", "lernhandlung": "Notizen zu drei Leitfragen machen, optional recherchieren, Plakat gestalten", "material": "Arbeitsblatt 1, Plakat"},
+   {"name": "Besprechung", "minuten": null, "sozialform": "Plenum", "methode": "Plakatbesprechung im Plenum", "lernhandlung": "Plakate vorstellen und gemeinsam besprechen", "material": "Plakate"}],
+   "summe_min": null, "zeit_im_text": false},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Lernpaket mit zehn Handreichungen; erste Handreichung als Einzelstunde genommen", "Phasennamen teils erschlossen", "Stufe aus Altersangabe ab 12 Jahren und Metadaten", "medien_digital wegen Online-Film und optionaler Recherche"]}

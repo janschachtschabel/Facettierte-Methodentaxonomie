@@ -1,0 +1,13 @@
+{"wlo_id": "1b4ae163-a631-4efb-91a8-745c27c9ac0b", "titel": "Messunsicherheiten interaktiv entdecken", "anbieter": "Lehrer-Online", "lizenz": "CUSTOM", "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/messunsicherheiten-interaktiv-entdecken/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Physik", "stufe": "sek1", "klasse": "ab 8", "dauer_min": null,
+   "thema": "Messunsicherheiten und Vergleich von Messergebnissen",
+   "ziele": ["Mittelwert und Messunsicherheit berechnen", "Qualität von Messdaten mit Referenzwerten abschätzen", "Eigene Daten mit Referenzwerten vergleichen"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Computer/Tablets mit Internet", "Beamer"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 5, "sozialform": "Plenum", "methode": "Einführungsvideo", "lernhandlung": "Video ansehen und Bedienung der Lernumgebung klären", "material": "Einführungsvideo"},
+   {"name": "Erarbeitung", "minuten": 50, "sozialform": "gemischt", "methode": "selbstgesteuertes Lernen in digitaler Lernumgebung", "lernhandlung": "Erklärvideos ansehen und Übungsaufgaben mit Rückmeldung bearbeiten", "material": "digitale Lernumgebung 'Messunsicherheiten'"},
+   {"name": "Abschluss", "minuten": null, "sozialform": null, "methode": "Rückblick per Video", "lernhandlung": "Zusammenfassung ansehen, optional weitere Messreihen vergleichen", "material": "Video 5"}],
+   "summe_min": 55, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Zusatzübung mit weiteren Messreihen", "pruefung_leistung": false},
+ "unsicher": ["Einheit mit 1 bis 2 Unterrichtsstunden angegeben; Ablauf (55 Min.) als eine Stunde gewertet", "Erarbeitung in Einzel- oder Partnerarbeit, daher 'gemischt'", "Stufe sek1/sek2 laut Text; sek1 wegen 'ab Klasse 8' gewählt"]}

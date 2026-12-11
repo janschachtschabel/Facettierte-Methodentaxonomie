@@ -1,0 +1,106 @@
+{
+ "wlo_id": "9083220d-d047-4fe6-b182-9fc5e3f72f8a",
+ "titel": "Israelbezogenen Antisemitismus erkennen!",
+ "anbieter": "Lehrer-Online",
+ "lizenz": "CUSTOM",
+ "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/geschichte/unterrichtseinheit/ue/israelbezogenen-antisemitismus-erkennen/",
+ "verlaufsplan": true,
+ "grund_kein_plan": null,
+ "stunde": "1. Doppelstunde von 2",
+ "eingabe": {
+  "fach": "Geschichte/Politik",
+  "stufe": "sek1",
+  "klasse": null,
+  "dauer_min": null,
+  "thema": "Israel, Judentum und Grundzüge des Nahostkonflikts",
+  "ziele": [
+   "Israel und Judentum voneinander abgrenzen und aufeinander beziehen",
+   "Entstehung des Staates Israel und Dimensionen des Nahostkonflikts erarbeiten",
+   "Ergebnisse aus einer virtuellen Ausstellung präsentieren"
+  ],
+  "vorwissen": null,
+  "lerngruppe": null,
+  "ausstattung": [
+   "Beamer",
+   "Tafel",
+   "Tablets/Smartphones oder PC-Raum",
+   "Virtuelle Ausstellung",
+   "Video"
+  ],
+  "besonderheiten": null
+ },
+ "referenz": {
+  "phasen": [
+   {
+    "name": "Einstieg",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Bildimpuls mit Mindmap an der Tafel",
+    "lernhandlung": "Zur israelischen Flagge frei assoziieren und Vorwissen aktivieren",
+    "material": "Flaggenprojektion, Tafel"
+   },
+   {
+    "name": "Problematisierung",
+    "minuten": 10,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Begriffsklärung an der Mindmap",
+    "lernhandlung": "Israel und Judentum abgrenzen und in Beziehung setzen",
+    "material": "Tafel"
+   },
+   {
+    "name": "Erarbeitung 1",
+    "minuten": 20,
+    "sozialform": "Plenum",
+    "methode": "aufgabengeleitete Filmvorführung",
+    "lernhandlung": "Video zum Nahostkonflikt ansehen und Zusammenhänge in der Mindmap notieren",
+    "material": "Erklärvideo"
+   },
+   {
+    "name": "Überleitung",
+    "minuten": 10,
+    "sozialform": "Plenum",
+    "methode": "Austausch im Plenum",
+    "lernhandlung": "Video zusammenfassen und virtuelle Ausstellung kennenlernen",
+    "material": "Virtuelle Ausstellung"
+   },
+   {
+    "name": "Erarbeitung 2",
+    "minuten": 20,
+    "sozialform": "Gruppenarbeit",
+    "methode": "Erkundung von Ausstellungsexponaten",
+    "lernhandlung": "Exponat zu Staatsgründung oder Nahostkonflikt erkunden und Kurzpräsentation vorbereiten",
+    "material": "Exponate, Endgeräte"
+   },
+   {
+    "name": "Präsentation",
+    "minuten": 20,
+    "sozialform": "Plenum",
+    "methode": "Gruppenpräsentation",
+    "lernhandlung": "Exponate vorstellen, ergänzen und Rückfragen beantworten",
+    "material": "Exponate"
+   },
+   {
+    "name": "Sicherung",
+    "minuten": 10,
+    "sozialform": "Unterrichtsgespräch",
+    "methode": "Rückbezug auf die Leitfrage an der Mindmap",
+    "lernhandlung": "Verhältnis von Judentum und Israel abschließend klären",
+    "material": "Tafel"
+   }
+  ],
+  "summe_min": 100,
+  "zeit_im_text": true
+ },
+ "merkmale": {
+  "medien_digital": true,
+  "differenzierung": "keine Angabe",
+  "pruefung_leistung": false
+ },
+ "unsicher": [
+  "Zeitangaben teils als Spannen (5–10, 15–20 Min.); jeweils oberer Wert übernommen",
+  "Hausaufgabe (Ausstellung weiter erkunden oder Video) nicht als Phase aufgenommen",
+  "Stufe: Seite nennt Sek I, Sek II und berufliche Bildung; sek1 aus Metadaten",
+  "Dauer_min nicht explizit genannt (Doppelstunde)",
+  "Ziele aus Ablauf der ersten Doppelstunde erschlossen"
+ ]
+}

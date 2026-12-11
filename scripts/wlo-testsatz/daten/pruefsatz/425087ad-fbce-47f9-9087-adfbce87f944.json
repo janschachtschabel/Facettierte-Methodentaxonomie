@@ -1,0 +1,15 @@
+{"wlo_id": "425087ad-fbce-47f9-9087-adfbce87f944", "titel": "Sicherheit im Netz - Digitaler Fußabdruck", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/sicherheit-im-netz/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Einheit von 3 (Doppelstunde)",
+ "eingabe": {"fach": "Medienbildung", "stufe": "sek1", "klasse": "6-8", "dauer_min": 90,
+   "thema": "Big Data: wie Unternehmen persönliche Daten erheben und nutzen",
+   "ziele": ["Verstehen, wie Unternehmen persönliche Daten sammeln und verwenden", "Begriffe Big Data und Cookies erklären"],
+   "vorwissen": null, "lerngruppe": null, "ausstattung": ["Tablets mit Internet und QR-Scanner (1 pro Team)", "Beamer/interaktives Whiteboard"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 10, "sozialform": "Plenum", "methode": "Video mit Leitfragen", "lernhandlung": "Video zu Big Data ansehen, Notizen machen und Antworten sammeln", "material": "Video"},
+   {"name": "Arbeitsphase I", "minuten": 25, "sozialform": "Gruppenarbeit", "methode": "Fallbeispielanalyse", "lernhandlung": "Fallbeispiele zu Big Data auf Vor- und Nachteile und gesammelte Daten prüfen, Ergebnisse im Plenum bündeln", "material": "AB Fallbeispiele Big Data"},
+   {"name": "Arbeitsphase II", "minuten": 25, "sozialform": "Gruppenarbeit", "methode": "arbeitsteilige Internetrecherche", "lernhandlung": "Zu GPS, IP-Adressen, Cookies oder AGB einen Informationszettel erstellen", "material": "Infoblatt, Internet"},
+   {"name": "Präsentation", "minuten": 20, "sozialform": "Plenum", "methode": "Gruppenpräsentation", "lernhandlung": "Informationen je Thema vorstellen und ergänzen", "material": "Informationszettel"},
+   {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag", "methode": null, "lernhandlung": "Ziel der nächsten Einheit erfahren", "material": null}],
+   "summe_min": 85, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Themen mehrfach besetzbar, digitale Produkte statt Infozettel möglich", "pruefung_leistung": false},
+ "unsicher": ["Reihe 4 x 45 Min. in 3 Einheiten; Dauer der 1. Einheit (90 Min.) aus Minutensumme erschlossen", "Fach aus WLO-Metadaten (mehrere Fächer)", "Sozialform Ausblick erschlossen"]}

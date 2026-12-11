@@ -1,0 +1,14 @@
+{"wlo_id": "dd5738a4-2d58-4ed9-b763-215bbf2a6f9d", "titel": "Vom Praktikum zum Beruf –  Interessen und Fähigkeiten einsetzen  und erfolgreich bewerben", "anbieter": "Joachim Herz Stiftung", "lizenz": "COPYRIGHT_FREE", "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/bewerbung-gym1/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 2",
+ "eingabe": {"fach": "Berufsorientierung", "stufe": "sek1", "klasse": "9/10", "dauer_min": null,
+   "thema": "Berufsorientierung, Bewerbungsschreiben und Analyse von Stellenanzeigen",
+   "ziele": ["Formale und inhaltliche Vorgaben für Bewerbungsunterlagen kennenlernen", "Eigene Stärken erkennen und Praktikumsstellen finden", "Eine Stellenanzeige auswählen und analysieren"],
+   "vorwissen": "Ausbildung, Berufsfelder, 'Jobchecker' zur Potenzialanalyse", "lerngruppe": "Gymnasium", "ausstattung": ["Web Based Training 'Bewerbungstraining'", "Computer/Tablets oder Beamer und Whiteboard", "Materialien M1 und M2"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 5, "sozialform": "gemischt", "methode": "Fallimpuls zur Figur Marc", "lernhandlung": "Problem einer Schülerfigur bei der Bewerbung erfassen und spontane Lösungsideen notieren", "material": "M1 Marcs Problem"},
+   {"name": "Erarbeitung", "minuten": 20, "sozialform": "gemischt", "methode": "Web Based Training (Simulation)", "lernhandlung": "Bausteine der Berufsorientierung, Stärkenanalyse, Praktikumssuche und Bewerbung kennenlernen", "material": "Web Based Training"},
+   {"name": "Sicherung I", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Austausch mit Leitfragen", "lernhandlung": "Erfahrungen und offene Fragen aus dem Training austauschen", "material": null},
+   {"name": "Erarbeitung II", "minuten": 15, "sozialform": "Partnerarbeit", "methode": "Partnerberatung zu Stellenanzeigen", "lernhandlung": "Interessante Stellenanzeige suchen, analysieren und sich gegenseitig beraten", "material": "M2 Wo und wie bewerbe ich mich?"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Einsatzszenarien wahlweise Einzelarbeit, Kleingruppe oder Plenum", "pruefung_leistung": false},
+ "unsicher": ["Sozialformspalte im Text unklar zugeordnet; Einstieg und Erarbeitung als gemischt gewertet", "Sozialform Sicherung I erschlossen", "Fach aus Themenbereich gewählt (Metadaten: Allgemein; Arbeitslehre)", "Stundendauer nicht ausdrücklich genannt"]}

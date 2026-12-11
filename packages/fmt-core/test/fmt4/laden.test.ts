@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { loadFmt4Data } from '../../src/fmt4/laden.js';
+import { KATALOG } from '../neuaufnahmen.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const D = loadFmt4Data(path.join(ROOT, 'data'));
@@ -16,7 +17,7 @@ describe('FMT 4.1 Lader', () => {
     expect(D.facetten).toHaveLength(65);
     expect(D.szenarioFacetten.length).toBeGreaterThan(0);
     expect(D.anfragevertrag).toHaveLength(47);
-    expect(D.methoden).toHaveLength(345);
+    expect(D.methoden).toHaveLength(KATALOG);
     expect(D.methoden.every((m) => typeof m.kennung === 'string' && Array.isArray(m.aussagen))).toBe(true);
   });
 

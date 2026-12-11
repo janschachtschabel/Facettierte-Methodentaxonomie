@@ -1,0 +1,15 @@
+{"wlo_id": "8b398661-c683-46ac-b986-61c68336ac57", "titel": "Face-Filter mit KI in Scratch programmieren", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/face-filter-mit-ki-in-scratch-programmieren/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "Einzelstunde",
+ "eingabe": {"fach": "Informatik", "stufe": "sek1", "klasse": "ab 5", "dauer_min": null,
+   "thema": "Wie KI-Gesichtsfilter funktionieren: Gesichtserfassung, Gesichtspunkte und Programmierung in Scratch",
+   "ziele": ["Erklären, wie KI Gesichter und Gesichtspunkte in Echtzeit erkennt", "Gesichtserfassung, Gesichtspunkterkennung und Gesichtsidentifikation unterscheiden", "Einen einfachen Face-Filter in Scratch programmieren", "Chancen und Risiken von Gesichtserkennung im Alltag abwägen"],
+   "vorwissen": "Grundkenntnisse in Scratch und maschinellem Lernen", "lerngruppe": "ab 10 Jahren", "ausstattung": ["Tablets oder Laptops (mind. halber Klassensatz)", "digitales Whiteboard", "Scratch", "Webcam", "WLAN"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Bildimpuls mit Erfahrungsaustausch und Sammlung von Vermutungen am Whiteboard", "lernhandlung": "Eigene Filtererfahrungen teilen und Vermutungen zur Technik äußern", "material": "Beispielbilder, Whiteboard"},
+   {"name": "Technologie hinter den Filtern", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrererklärung an Beispielbildern", "lernhandlung": "Drei Arten der Gesichtstechnik an Bildern unterscheiden", "material": "Übungsbilder 1-3"},
+   {"name": "Erkundung des Face Landmark Detectors", "minuten": 5, "sozialform": "gemischt", "methode": "Erkundung einer Online-Demo", "lernhandlung": "Gesichtspunkt-Tracking mit eigener Kamera ausprobieren und Anzahl der Punkte schätzen", "material": "Face-Landmarker-Demo, Webcam"},
+   {"name": "Programmierung eines Face-Filters", "minuten": 20, "sozialform": "gemischt", "methode": "angeleitete Programmierung mit Arbeitsblatt", "lernhandlung": "Filter in Scratch mit Face-Sensing-Blöcken programmieren", "material": "Scratch, Arbeitsblatt Scratch Gesichtsfilter"},
+   {"name": "Abschluss und Reflexion", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Reflexionsgespräch mit Leitfragen", "lernhandlung": "Funktion, Vorteile und Risiken von Gesichtsfiltern reflektieren, Erfahrungen zu Schönheitsidealen teilen", "material": null}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Arbeit im eigenen Tempo mit Arbeitsblatt; optionale Erweiterung (15 Min.)", "pruefung_leistung": false},
+ "unsicher": ["Dauer als 45 bis 60 Minuten angegeben, daher dauer_min null", "Phase Technologie ohne eigene Zeitangabe, evtl. Teil der Einführung", "optionale Erweiterung (15 Min.) nicht aufgenommen"]}

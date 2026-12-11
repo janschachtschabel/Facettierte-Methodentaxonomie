@@ -63,3 +63,41 @@ zu generisch (166), Methode passt nicht (128), Ziel verfehlt (95), keine fachlic
   (`scripts/wlo-testsatz/daten/methoden-abgleich.csv`).
 - Methoden in den 178 Plänen (711 Nennungen): 289 Treffer, 254 ähnlich, 161 freie Umschreibung, 7 fehlen
   (`methoden-in-plaenen.csv`).
+
+## Verbesserungen nach dem Gutachten (2026-12-11)
+
+Gemessen auf den 178 Fällen und dem 300er-Satz (`nach-verbesserung.json`). Das Gutachten liegt als
+`apps/server/test/wlo-real/gutachten.json` vor: 389 Methoden, die die Gutachter im App-Plan unpassend nannten.
+
+| Stand | Zeit gedeckt | unpassende bleiben (WLO) | `blitz-anwendung` | 300er unpassend |
+|---|---|---|---|---|
+| Ausgang (main 0b943e7) | 93/109 | 389/389 | 110 | 120/469 |
+| Kurzmethode füllt keine Arbeitsphase | 101/109 | 346/389 | 51 | 126/469 |
+| + Spezialformat nur mit Anlass | 101/109 | 343/389 | 51 | 124/469 |
+| + neue Methode Transferaufgabe | 101/109 | 335/389 | 47 | 117/469 |
+
+- **Kurzmethode füllt keine Arbeitsphase:** In einem Hauptschritt ab 15 Minuten kommt eine Methode mit höchstens
+  15 Minuten Höchstdauer zuletzt, wenn sie höchstens zwei Drittel der Schrittzeit tragen kann.
+  Blindvergleich alt gegen neu (Fable, geänderte Fälle): WLO 36:24, 300er 45:40 für neu.
+- **Spezialformat nur mit Anlass:** Eine spezialisierte Methode, die weder genannt noch für den Schritt typisch ist und
+  im Text keinen Bezug hat (semantische Nähe unter 0,3), kommt in einem Hauptschritt nach allgemeinen Methoden.
+  Grund: „Schreiben mit Schreibrahmen“ wurde nach der ersten Regel zum neuen Lückenfüller (46-mal unpassend).
+- **Katalogslücke geschlossen:** Für einen Transferschritt von 20 bis 30 Minuten gab es kaum allgemeine Methoden; deshalb
+  sprangen Spezialformate ein. Die neue Methode „Transferaufgabe“ (15–35 Minuten, Einzel- oder Partnerarbeit, alle
+  Fachbereiche, Status Entwurf, Aufnahme von Jan am 2026-12-11 freigegeben) gewann im Blindvergleich gegen den Stand
+  ohne sie WLO 54:14 und 300er 66:24 (Noten 3,72 → 3,10 und 3,45 → 2,92). Sie ist die erste Neuaufnahme nach der
+  Migration (`provenienz.neu_4_1`); Tests, die mit Ausgangsständen vergleichen, lassen Neuaufnahmen aus
+  (`packages/fmt-core/test/neuaufnahmen.ts`). Im 300er sinkt Experiment von 17 auf 16 von 19.
+- **Nicht umgesetzt:** weniger Phasen je Plan. Das Weglassen von Rand- oder Nachschritten bricht die Ablaufprüfung
+  (R-04: jede Funktion der Kette muss abgedeckt sein); das braucht eine Entscheidung über die Kettenvorlagen.
+
+## Zurückgehaltener Prüfsatz (100 neue Pläne)
+
+Vor den Änderungen gezogen (`apps/server/test/wlo-real/pruefsatz.json`, Herkunft `scripts/wlo-testsatz/pruefsatz.py`) und
+erst danach gemessen, damit die Verbesserungen nicht auf ihn zugeschnitten sind. `pruef-vorher.json` ist main 0b943e7,
+`pruef-nachher.json` der Stand dieses Abschnitts.
+
+- Stufe 97/100 in beiden Ständen; Zeit gedeckt 67/71 → 69/71.
+- 31 von 100 Plänen ändern sich. Blindvergleich alt gegen neu (Fable, nur geänderte Fälle): **29:2 für neu**,
+  Noten 4,06 → 3,34. Am häufigsten unpassend im alten Stand: Kurztransfer (14); im neuen: Aktives Zuhören (4),
+  Zielscheiben-Feedback (3), Transferaufgabe (2).

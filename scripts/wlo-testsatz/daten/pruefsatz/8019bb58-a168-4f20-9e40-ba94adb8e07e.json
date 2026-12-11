@@ -1,0 +1,13 @@
+{"wlo_id": "8019bb58-a168-4f20-9e40-ba94adb8e07e", "titel": "Das Problem der Knappheit – warum wir wirtschaften müssen", "anbieter": "https://www.teacheconomy.de", "lizenz": "COPYRIGHT_FREE", "url": "https://www.teacheconomy.de/media/unterrichtsmaterial/knappheit-gym1/Knappheit_Gym1_Material.pdf",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Stunde von 2",
+ "eingabe": {"fach": "Wirtschaft", "stufe": "sek1", "klasse": "7/8", "dauer_min": null,
+   "thema": "Bedürfnisse und Knappheit als ökonomisches Grundproblem",
+   "ziele": ["Bedürfnisarten nach Maslow und ihre Gewichtung erarbeiten", "Bedürfnisse aus einem Film und eigene Wünsche den Stufen zuordnen"],
+   "vorwissen": null, "lerngruppe": "Gymnasium", "ausstattung": ["Beamer", "Computer", "Dokumentenkamera"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einstieg", "minuten": 10, "sozialform": null, "methode": null, "lernhandlung": null, "material": null},
+   {"name": "Erarbeitung I", "minuten": 25, "sozialform": "gemischt", "methode": "Filmauswertung und digitales Ranking", "lernhandlung": "Bedürfnisse aus dem Film sammeln, eigene ergänzen, Maslow-Stufen erarbeiten und Beispiele zuordnen", "material": "Econovela-Film, M1, M2, Arbeitsblatt Bedürfnisarten"},
+   {"name": "Sicherung I", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Ergebnisvergleich im Plenum", "lernhandlung": "Ergebnisse vergleichen", "material": "Dokumentenkamera"}],
+   "summe_min": 45, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "Zusatzaufgabe 1b für Leistungsstärkere", "pruefung_leistung": false},
+ "unsicher": ["Inhalt der Einstiegsphase im extrahierten Text nicht lesbar", "Stundendauer nicht genannt; Summe 45 Min.", "Erarbeitung I in Einzel- bzw. Partnerarbeit", "Ziele der ersten Stunde aus Kompetenzliste der Einheit ausgewählt"]}

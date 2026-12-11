@@ -1,0 +1,14 @@
+{"wlo_id": "deb42f11-4ff3-41c4-b42f-114ff361c45f", "titel": "Einführung & erste Unterrichtsstunde mit dem BlueBot", "anbieter": "Coding for Tomorrow", "lizenz": "CC_BY_SA", "url": "https://coding-for-tomorrow.de/konzepte/einfuehrung-in-den-bluebot/",
+ "verlaufsplan": true, "grund_kein_plan": null, "stunde": "1. Einheit von 2 (je 45 Minuten)",
+ "eingabe": {"fach": "Sachunterricht", "stufe": "primar", "klasse": "1-4", "dauer_min": 45,
+   "thema": "Einstieg in Robotik und Programmierung mit dem BlueBot",
+   "ziele": ["Merkmale und Einsatzorte von Robotern benennen", "Grundbegriffe wie Programmieren und Befehl verstehen", "Den BlueBot über seine Tasten gezielt zu einem Ziel steuern"],
+   "vorwissen": "keine Vorkenntnisse nötig", "lerngruppe": null,
+   "ausstattung": ["BlueBots (einer je zwei Kinder)", "BlueBot-Matten", "Bastelvorlagen, Scheren, Farbstifte, Gummibänder"], "besonderheiten": null},
+ "referenz": {"phasen": [
+   {"name": "Einführung", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Analoges Spiel Roboterfreunde als Warm-up, Sammeln von Robotermerkmalen", "lernhandlung": "Befehle spielerisch ausführen, Wissen über Roboter zusammentragen", "material": "Bastelvorlagen Roboterfreunde, optional Roboterbilder"},
+   {"name": "Erarbeitung", "minuten": 25, "sozialform": "Partnerarbeit", "methode": "Vorstellen der Funktionen, dann freies Ausprobieren in Zweierteams", "lernhandlung": "Tasten testen, Ziele festlegen und den Roboter dorthin programmieren", "material": "BlueBot und Matte"},
+   {"name": "Ausblick", "minuten": 5, "sozialform": "Plenum", "methode": null, "lernhandlung": "Offene Fragen klären, Plan für die nächste Einheit kennenlernen", "material": null}],
+   "summe_min": 40, "zeit_im_text": true},
+ "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+ "unsicher": ["Minuten als ca.-Angaben; Summe 40 bei angegebener Dauer von 45 Minuten", "Sozialform der Einführung erschlossen (Spiel in Gruppen plus Gespräch)", "medien_digital: programmierbarer Roboter als digitales Medium gewertet"]}

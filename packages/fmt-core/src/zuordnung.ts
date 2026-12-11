@@ -246,6 +246,13 @@ export class FmtRequestError extends Error {
   }
 }
 
+/** Ab dieser Schrittzeit (Minuten) gilt ein Hauptschritt als Arbeitsphase, die eine Kurzmethode nicht füllt. */
+const ARBEITSPHASE_AB_MIN = 15;
+/** Eine Methode mit höchstens so vielen Minuten Höchstdauer gilt als Kurzmethode (Impuls, Kurztransfer, Feedback). */
+const KURZMETHODE_BIS_MIN = 15;
+/** Ab diesem Textbezug (semantische Nähe 0–1) hat eine spezialisierte Methode einen Anlass im Text. */
+const SPEZIAL_ANLASS_SCORE = 0.3;
+
 export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatcher {
   // Rule knowledge as data (FMT 4.1): situation signals and the values that carry weights, compiled once.
   const leseSignale = compileSituationssignale(data.schemes);
@@ -2484,11 +2491,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // draft), when it leaves a work phase passive, when it shows no Lernstand in a step that asks for one, or when it
       // belongs to another subject. A method the teacher named is never moved back.
       const vorprodukte = erzeugteVorprodukte(teile, blocks);
+      const schrittZeit = budgets ? budgets[idx] : 0;
+      const kurzFuerArbeitsphase = (b: Baustein) =>
+        step.rolle === 'haupt' &&
+        step.id !== checkStepId &&
+        schrittZeit >= ARBEITSPHASE_AB_MIN &&
+        !currentStepMethoden.has(b.kennung) &&
+        b.dauerMax <= KURZMETHODE_BIS_MIN &&
+        b.dauerMax * 1.5 <= schrittZeit;
       const stark = (b: Baustein) => {
         if (currentMentions.has(b.kennung)) return false;
         const braucht = brauchtVorprodukt(b);
         if (braucht && !vorprodukte.has(braucht)) return true;
         if (step.rolle === 'haupt' && (b.engagement || []).length > 0 && (b.engagement || []).every((e) => e === 'passiv')) return true;
+        // Realer WLO-Testsatz (2026-12-11): eine Kurzmethode füllt keine lange Arbeitsphase („Kontrovers diskutieren“ mit
+        // einem 5-Minuten-Transfer). Eine Kurzmethode kommt zurück, wenn sie höchstens zwei Drittel der Schrittzeit tragen kann.
+        if (kurzFuerArbeitsphase(b)) return true;
         return step.ziel === 'lernstand-diagnostiziert' && !zeigtLernstand(b);
       };
       // Another subject only moves back among methods that fit the step's time (the ranking already weighs the time).
@@ -2502,9 +2520,24 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           ...cands.filter(stark)
         ]
         : [...cands.filter((b) => !stark(b)), ...cands.filter(stark)];
+      // Realer WLO-Testsatz (2026-12-11): eine spezialisierte Methode ohne Anlass (nicht genannt, nicht typisch für den
+      // Schritt, kein Bezug im Text) füllt keine Arbeitsphase vor allgemeinen Methoden. Sonst wird sie zum Lückenfüller
+      // (Schreiben mit Schreibrahmen als Transfer in Informatik, Mathematik, Sachunterricht).
+      const spezialOhneAnlass = (b: Baustein) =>
+        step.rolle === 'haupt' &&
+        step.id !== checkStepId &&
+        Boolean(b.spezialisiert) &&
+        !currentMentions.has(b.kennung) &&
+        !currentStepMethoden.has(b.kennung) &&
+        (currentSemanticScores.get(b.kennung) ?? 0) < SPEZIAL_ANLASS_SCORE;
+      const geordnetAnlass = [
+        ...geordnet.filter((b) => !stark(b) && !spezialOhneAnlass(b)),
+        ...geordnet.filter((b) => !stark(b) && spezialOhneAnlass(b)),
+        ...geordnet.filter(stark)
+      ];
       // A method longer than the time left after the minimum of the later steps comes last, so the plan stays within
       // the lesson (a shorter opening leaves more time to a step, and its ranking may then prefer a long method).
-      const zeitGeordnet = [...geordnet.filter(passtZeit), ...geordnet.filter((b) => !passtZeit(b))];
+      const zeitGeordnet = [...geordnetAnlass.filter(passtZeit), ...geordnetAnlass.filter((b) => !passtZeit(b))];
       // Runde 2, Vorschlag 2: a method already in the plan comes back only when no other method can take the step.
       const nochNicht = (b: Baustein) => !used.has(b.kennung) || currentMentions.has(b.kennung);
       const reihenfolge = [...zeitGeordnet.filter(nochNicht), ...zeitGeordnet.filter((b) => !nochNicht(b))];

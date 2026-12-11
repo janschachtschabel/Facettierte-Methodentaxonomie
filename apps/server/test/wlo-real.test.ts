@@ -10,9 +10,11 @@ import { eingabeText, ladeFaelleReal, pruefeReal, type ErgebnisReal } from './wl
  * (Herkunft: scripts/wlo-testsatz/, Bericht evaluation/wlo-real/). Ergänzt den 300er-Satz um echte Eingaben.
  * Untergrenzen; steigt ein Wert, die Grenze im selben Commit anheben.
  * Ausgang main 7a6038d: Stufe 154/177, Fachbereich 137/140, Zeit 107/109, Zeit gedeckt 93/109.
+ * Nach den Regeln gegen Lückenfüller (2026-12-11): Zeit gedeckt 101/109; von 389 im Gutachten unpassend genannten
+ * Methoden stehen mit der Transferaufgabe noch 335 im Plan (Obergrenze `fehlbesetzt`, senken, wenn es besser wird).
  */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const GRENZEN = { faelle: 178, stufe: 170, fachbereich: 137, zeit: 107, zeitgedeckt: 93 };
+const GRENZEN = { faelle: 178, stufe: 170, fachbereich: 137, zeit: 107, zeitgedeckt: 101, fehlbesetzt: 335 };
 
 describe('Realer WLO-Testsatz: Planung ohne LLM', () => {
   let app: FastifyInstance;
@@ -41,5 +43,9 @@ describe('Realer WLO-Testsatz: Planung ohne LLM', () => {
   it('liefert für jeden Fall einen Plan, der die Zeit füllt', () => {
     expect(e.leer).toBe(0);
     expect(e.zeitgedeckt.ok, JSON.stringify(e.fehler.zeitgedeckt)).toBeGreaterThanOrEqual(GRENZEN.zeitgedeckt);
+  });
+  it('setzt die im Gutachten unpassend genannten Methoden nicht wieder ein (Obergrenze)', () => {
+    expect(e.fehlbesetzt.gesamt).toBeGreaterThan(0);
+    expect(e.fehlbesetzt.bleiben).toBeLessThanOrEqual(GRENZEN.fehlbesetzt);
   });
 });
