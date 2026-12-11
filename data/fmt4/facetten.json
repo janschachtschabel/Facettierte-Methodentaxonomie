@@ -24,7 +24,10 @@
       "w_felder": [
         "methode"
       ],
-      "aussageart": "einordnung"
+      "aussageart": "einordnung",
+      "pflege": "abgeleitet",
+      "pflege_aus": "ansatzregister",
+      "pflege_regel": "Katalogbereich für die Navigation; das Ansatzregister führt."
     },
     {
       "id": "method.function",
@@ -51,7 +54,8 @@
         "lernziele",
         "methode"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "engagement.icap",
@@ -77,7 +81,8 @@
       "w_felder": [
         "methode"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "world.reference",
@@ -104,7 +109,8 @@
         "methode",
         "lerninhalte"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "guidance.level",
@@ -132,7 +138,8 @@
         "methode",
         "lernbegleitung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "decision.authority",
@@ -160,7 +167,8 @@
         "methode",
         "lernbegleitung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "method.granularity",
@@ -188,7 +196,10 @@
         "zeit",
         "methode"
       ],
-      "aussageart": "einordnung"
+      "aussageart": "einordnung",
+      "pflege": "abgeleitet",
+      "pflege_aus": "method.action_level",
+      "pflege_regel": "Reichweite folgt der Handlungsebene (Aufgabe r1, Phase r1–r2, Stunde und Block r2–r3, Einheit r3–r4, Modul r4–r5)."
     },
     {
       "id": "method.specialized",
@@ -208,7 +219,8 @@
       "w_felder": [
         "methode"
       ],
-      "aussageart": "einordnung"
+      "aussageart": "einordnung",
+      "pflege": "gepflegt"
     },
     {
       "id": "classification.oeh_planning_tool",
@@ -231,7 +243,8 @@
       "w_felder": [
         "methode"
       ],
-      "aussageart": "einordnung"
+      "aussageart": "einordnung",
+      "pflege": "gepflegt"
     },
     {
       "id": "activity.grouping",
@@ -284,7 +297,8 @@
         "methode",
         "lernbegleitung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "cooperation.condition",
@@ -305,7 +319,8 @@
         "methode",
         "lernbegleitung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "teacher.role",
@@ -334,7 +349,8 @@
         "lernbegleitung",
         "methode"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "ai.role",
@@ -360,7 +376,8 @@
         "lernbegleitung",
         "medien"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "representation.form",
@@ -387,7 +404,8 @@
         "methode",
         "medien"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "delivery.place",
@@ -415,7 +433,8 @@
       "w_felder": [
         "lernumgebung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "delivery.time",
@@ -443,7 +462,8 @@
       "w_felder": [
         "zeit"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "support.function",
@@ -466,7 +486,8 @@
       "w_felder": [
         "lernbegleitung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "differentiation.mode",
@@ -495,7 +516,8 @@
         "methode",
         "lernende"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "access.design",
@@ -521,7 +543,9 @@
         "methode",
         "lernende"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "kennzeichen",
+      "pflege_regel": "Kennzeichen „UDL-gestaltet“."
     },
     {
       "id": "differentiation.object",
@@ -547,7 +571,8 @@
         "methode",
         "lernende"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "performance.action",
@@ -571,7 +596,8 @@
         "methode",
         "lernziele"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "task.knowledge_type",
@@ -600,7 +626,8 @@
         "lernziele",
         "lerninhalte"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "task.demand_level",
@@ -625,7 +652,10 @@
       "w_felder": [
         "lernziele"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "abgeleitet",
+      "pflege_aus": "objective.supported_process",
+      "pflege_regel": "Anforderungsbereich folgt der Bloom-Stufe (erinnern → AFB I, verstehen/anwenden → AFB II, analysieren/bewerten/erschaffen → AFB III); sichtbar, weil KMK-Standard."
     },
     {
       "id": "task.structure",
@@ -651,7 +681,8 @@
       "w_felder": [
         "lerninhalte"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "task.context",
@@ -676,7 +707,10 @@
       "w_felder": [
         "lerninhalte"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "zusammengelegt",
+      "pflege_in": "task.reference_practice",
+      "pflege_regel": "Kontextart steht in der Bezugspraxis (kind); Widersprüche authentisch/simuliert bereinigt."
     },
     {
       "id": "task.solution_path",
@@ -699,7 +733,8 @@
       "w_felder": [
         "methode"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "task.reference_practice",
@@ -719,7 +754,8 @@
       "w_felder": [
         "lerninhalte"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "objective.supported_process",
@@ -743,7 +779,8 @@
       "w_felder": [
         "lernziele"
       ],
-      "aussageart": "beitrag"
+      "aussageart": "beitrag",
+      "pflege": "gepflegt"
     },
     {
       "id": "sequencing.order",
@@ -772,7 +809,8 @@
         "methode",
         "zeit"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "sequencing.blocking",
@@ -798,7 +836,8 @@
         "methode",
         "zeit"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "sequencing.spacing",
@@ -824,7 +863,8 @@
         "methode",
         "zeit"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "learning_state.requires",
@@ -851,7 +891,8 @@
       "w_felder": [
         "lernende"
       ],
-      "aussageart": "bedarf"
+      "aussageart": "bedarf",
+      "pflege": "gepflegt"
     },
     {
       "id": "learning_state.produces",
@@ -877,7 +918,8 @@
       "w_felder": [
         "lernziele"
       ],
-      "aussageart": "beitrag"
+      "aussageart": "beitrag",
+      "pflege": "gepflegt"
     },
     {
       "id": "feedback.source",
@@ -902,7 +944,9 @@
       "w_felder": [
         "ueberpruefung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt",
+      "pflege_regel": "Bleibt gepflegt: die Feedbackbeziehung steht nur an 136 Methoden. Wo sie steht, muss ihre Quelle unter den Feedbackquellen sein (Hinweis K7)."
     },
     {
       "id": "feedback.timing",
@@ -927,7 +971,8 @@
       "w_felder": [
         "ueberpruefung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "feedback.level",
@@ -952,7 +997,8 @@
       "w_felder": [
         "ueberpruefung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "feedback.information",
@@ -977,7 +1023,8 @@
       "w_felder": [
         "ueberpruefung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "assessment.function",
@@ -1002,7 +1049,8 @@
       "w_felder": [
         "ueberpruefung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "assessment.norm",
@@ -1027,7 +1075,8 @@
       "w_felder": [
         "ueberpruefung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "feedback.participants",
@@ -1047,7 +1096,8 @@
       "w_felder": [
         "ueberpruefung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "feedback.follow_up",
@@ -1067,7 +1117,8 @@
       "w_felder": [
         "ueberpruefung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "workflow.repetition",
@@ -1087,7 +1138,10 @@
       "w_felder": [
         "zeit"
       ],
-      "aussageart": "bedarf"
+      "aussageart": "bedarf",
+      "pflege": "zusammengelegt",
+      "pflege_in": "ausfuehrung.termine_min",
+      "pflege_regel": "Wiederholung steht als Zahl der Termine in der Ausführung."
     },
     {
       "id": "evidence.method",
@@ -1110,7 +1164,8 @@
       "w_felder": [
         "ueberpruefung"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "gepflegt"
     },
     {
       "id": "subject.area",
@@ -1137,7 +1192,8 @@
       "w_felder": [
         "lerninhalte"
       ],
-      "aussageart": "einordnung"
+      "aussageart": "einordnung",
+      "pflege": "gepflegt"
     },
     {
       "id": "subject.discipline",
@@ -1160,7 +1216,8 @@
       "w_felder": [
         "lerninhalte"
       ],
-      "aussageart": "einordnung"
+      "aussageart": "einordnung",
+      "pflege": "gepflegt"
     },
     {
       "id": "education.sector",
@@ -1188,7 +1245,8 @@
       "w_felder": [
         "lernende"
       ],
-      "aussageart": "eignung"
+      "aussageart": "eignung",
+      "pflege": "gepflegt"
     },
     {
       "id": "learner.prior_knowledge",
@@ -1213,7 +1271,9 @@
       "w_felder": [
         "lernende"
       ],
-      "aussageart": "eignung"
+      "aussageart": "eignung",
+      "pflege": "kennzeichen",
+      "pflege_regel": "Belegter Ausschluss bei geringem oder hohem Vorwissen; sonst regelt die Kombination aus Anleitung und Vorwissen."
     },
     {
       "id": "requirements.literacy",
@@ -1239,7 +1299,8 @@
       "w_felder": [
         "lernende"
       ],
-      "aussageart": "bedarf"
+      "aussageart": "bedarf",
+      "pflege": "gepflegt"
     },
     {
       "id": "requirements.space",
@@ -1265,7 +1326,8 @@
       "w_felder": [
         "lernumgebung"
       ],
-      "aussageart": "bedarf"
+      "aussageart": "bedarf",
+      "pflege": "gepflegt"
     },
     {
       "id": "requirements.equipment",
@@ -1288,7 +1350,10 @@
       "w_felder": [
         "lernumgebung"
       ],
-      "aussageart": "bedarf"
+      "aussageart": "bedarf",
+      "pflege": "zusammengelegt",
+      "pflege_in": "requirements.space",
+      "pflege_regel": "Ausstattungsart ist Unterwert von Fachausstattung."
     },
     {
       "id": "requirements.technology",
@@ -1315,7 +1380,8 @@
       "w_felder": [
         "medien"
       ],
-      "aussageart": "bedarf"
+      "aussageart": "bedarf",
+      "pflege": "gepflegt"
     },
     {
       "id": "requirements.internet",
@@ -1338,7 +1404,8 @@
       "w_felder": [
         "medien"
       ],
-      "aussageart": "bedarf"
+      "aussageart": "bedarf",
+      "pflege": "gepflegt"
     },
     {
       "id": "requirements.ai",
@@ -1361,7 +1428,9 @@
       "w_felder": [
         "medien"
       ],
-      "aussageart": "bedarf"
+      "aussageart": "bedarf",
+      "pflege": "gepflegt",
+      "pflege_regel": "Bleibt gepflegt: KI-Rollen beschreiben auch freiwillige KI-Nutzung. KI nötig verlangt eine KI-Rolle (K7)."
     },
     {
       "id": "sequencing.position",
@@ -1385,7 +1454,10 @@
         "zeit",
         "methode"
       ],
-      "aussageart": "bedarf"
+      "aussageart": "bedarf",
+      "pflege": "zusammengelegt",
+      "pflege_in": "method.purpose",
+      "pflege_regel": "Nur Einstieg oder Abschluss ist eine Einschränkung des Zwecks."
     },
     {
       "id": "participation.exposure",
@@ -1413,7 +1485,9 @@
         "lernende",
         "methode"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "kennzeichen",
+      "pflege_regel": "Kennzeichen „Lernende positionieren sich sichtbar“."
     },
     {
       "id": "method.family",
@@ -1436,7 +1510,8 @@
       "w_felder": [
         "methode"
       ],
-      "aussageart": "einordnung"
+      "aussageart": "einordnung",
+      "pflege": "gepflegt"
     },
     {
       "id": "selection.occasion",
@@ -1460,7 +1535,8 @@
       "w_felder": [
         "lerninhalte"
       ],
-      "aussageart": "bedarf"
+      "aussageart": "bedarf",
+      "pflege": "gepflegt"
     },
     {
       "id": "selection.excluded_occasion",
@@ -1484,7 +1560,8 @@
         "lerninhalte",
         "lernumgebung"
       ],
-      "aussageart": "eignung"
+      "aussageart": "eignung",
+      "pflege": "gepflegt"
     },
     {
       "id": "representation.channel",
@@ -1511,7 +1588,9 @@
         "medien",
         "lernende"
       ],
-      "aussageart": "bauweise"
+      "aussageart": "bauweise",
+      "pflege": "kennzeichen",
+      "pflege_regel": "Kennzeichen „überwiegend auditiv“ für den Zugang."
     },
     {
       "id": "education.grade_min",
@@ -1531,7 +1610,10 @@
       "w_felder": [
         "lernende"
       ],
-      "aussageart": "eignung"
+      "aussageart": "eignung",
+      "pflege": "zusammengelegt",
+      "pflege_in": "education.sector",
+      "pflege_regel": "Mindestklasse ist eine Feinangabe zur Bildungsstufe."
     },
     {
       "id": "education.school_oriented",
@@ -1551,7 +1633,10 @@
       "w_felder": [
         "lernende"
       ],
-      "aussageart": "eignung"
+      "aussageart": "eignung",
+      "pflege": "zusammengelegt",
+      "pflege_in": "education.sector",
+      "pflege_regel": "Schulgeprägt ist eine Feinangabe zur Bildungsstufe."
     },
     {
       "id": "requirements.learner_devices",
@@ -1574,7 +1659,10 @@
       "w_felder": [
         "medien"
       ],
-      "aussageart": "bedarf"
+      "aussageart": "bedarf",
+      "pflege": "zusammengelegt",
+      "pflege_in": "requirements.technology",
+      "pflege_regel": "Gerätearbeit ist ein Sonderfall des Technikbedarfs."
     },
     {
       "id": "method.class",
@@ -1595,7 +1683,8 @@
       "w_felder": [
         "methode"
       ],
-      "aussageart": "einordnung"
+      "aussageart": "einordnung",
+      "pflege": "gepflegt"
     },
     {
       "id": "method.purpose",
@@ -1615,7 +1704,8 @@
       "w_felder": [
         "methode"
       ],
-      "aussageart": "einordnung"
+      "aussageart": "einordnung",
+      "pflege": "gepflegt"
     },
     {
       "id": "method.action_level",
@@ -1636,7 +1726,8 @@
       "w_felder": [
         "zeit"
       ],
-      "aussageart": "einordnung"
+      "aussageart": "einordnung",
+      "pflege": "gepflegt"
     }
   ],
   "szenario_facetten": [

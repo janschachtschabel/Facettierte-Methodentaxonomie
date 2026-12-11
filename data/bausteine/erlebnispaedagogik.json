@@ -59,8 +59,7 @@
   ],
   "rolle": [
     "moderator",
-    "coach",
-    "ki-keine"
+    "coach"
   ],
   "feedback": [
     "fb-lehrkraft",
@@ -75,7 +74,7 @@
     "metakognitiv",
     "afb3",
     "schlecht-strukturiert",
-    "authentisch"
+    "simulation"
   ],
   "sequenz": [
     "instruktion-vor-problem",

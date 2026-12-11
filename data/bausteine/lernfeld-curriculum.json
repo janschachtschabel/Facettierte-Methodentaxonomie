@@ -60,8 +60,7 @@
     "synchron"
   ],
   "rolle": [
-    "coach",
-    "ki-keine"
+    "coach"
   ],
   "feedback": [
     "fb-lehrkraft",
@@ -77,7 +76,7 @@
     "afb2",
     "afb3",
     "schlecht-strukturiert",
-    "authentisch"
+    "simulation"
   ],
   "sequenz": [
     "instruktion-vor-problem",

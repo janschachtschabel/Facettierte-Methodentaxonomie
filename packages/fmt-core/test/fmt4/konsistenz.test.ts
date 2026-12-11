@@ -42,6 +42,29 @@ describe('Konsistenzprüfung', () => {
     expect(BEFUNDE.filter((b) => b.regel === 'K6' && b.text.includes('fehlt'))).toEqual([]);
   });
 
+  it('K7: abgeleitete und zusammengelegte Facetten widersprechen ihrer führenden Facette nicht', () => {
+    expect(BEFUNDE.filter((b) => b.regel === 'K7' && b.schwere === 'fehler')).toEqual([]);
+    const m = (aussagen: Array<[string, unknown]>) => ({ kennung: 'x', name: 'X', aussagen: aussagen.map(([facette, wert]) => ({ facette, wert, stand: 'aktiv' })) });
+    const k7 = (p: ReturnType<typeof m>) => pruefeKonsistenz({ profile: [p], facetten: D.facetten, muster: [] }).filter((b) => b.regel === 'K7');
+    expect(k7(m([['requirements.ai', true]]))[0]?.schwere).toBe('fehler');
+    expect(k7(m([['requirements.ai', true], ['ai.role', 'feedbackgeber']]))).toEqual([]);
+    expect(k7(m([['task.context', 'authentisch'], ['task.reference_practice', { kind: 'context.simulated' }]]))[0]?.schwere).toBe('fehler');
+    expect(k7(m([['sequencing.position', 'einstieg'], ['method.purpose', 'zweck.uebung']]))[0]?.schwere).toBe('fehler');
+    expect(k7(m([['requirements.equipment', 'labor'], ['requirements.space', 'klassenraum']]))[0]?.schwere).toBe('fehler');
+    expect(k7(m([['task.demand_level', 'afb3'], ['objective.supported_process', 'erinnern']]))[0]?.schwere).toBe('hinweis');
+    expect(k7(m([['task.demand_level', 'afb1'], ['objective.supported_process', 'erinnern']]))).toEqual([]);
+  });
+
+  it('Register: 51 gepflegt, 3 abgeleitet, 7 zusammengelegt, 4 Kennzeichen; jede nicht gepflegte Facette nennt ihre Regel', () => {
+    const n = (p: string) => D.facetten.filter((f) => f.pflege === p).length;
+    expect([n('gepflegt'), n('abgeleitet'), n('zusammengelegt'), n('kennzeichen')]).toEqual([51, 3, 7, 4]);
+    expect(D.facetten.filter((f) => f.pflege !== 'gepflegt' && !f.pflege_regel)).toEqual([]);
+  });
+
+  it('KI-Rolle „keine“ ist gestrichen: fehlende Rolle heißt keine KI', () => {
+    expect(D.methoden.filter((p) => p.aussagen.some((a) => a.facette === 'ai.role' && a.wert === 'ki-keine')).length).toBe(0);
+  });
+
   it('Methode ohne Schritte und ohne Aussagen läuft ohne Absturz durch', () => {
     expect(() => pruefeKonsistenz({ profile: [{ kennung: 'leer', name: 'Leer', aussagen: [] }], facetten: D.facetten, muster: [] })).not.toThrow();
   });

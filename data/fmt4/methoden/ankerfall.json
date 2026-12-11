@@ -215,14 +215,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "ai.role",
-      "wert": "ki-keine",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "kuratiert",
-      "quelle": "fmt2.1"
-    },
-    {
       "facette": "task.knowledge_type",
       "wert": "konzepte",
       "rolle": "angebot",
@@ -256,11 +248,11 @@
     },
     {
       "facette": "task.context",
-      "wert": "authentisch",
+      "wert": "simulation",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "kuratiert",
-      "quelle": "fmt2.1"
+      "review": "unreviewed",
+      "quelle": "regel:kontext-bezugspraxis-2026-12-11"
     },
     {
       "facette": "sequencing.order",

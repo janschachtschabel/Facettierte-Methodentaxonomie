@@ -222,14 +222,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "ai.role",
-      "wert": "ki-keine",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "kuratiert",
-      "quelle": "fmt2.1"
-    },
-    {
       "facette": "task.knowledge_type",
       "wert": "fakten",
       "rolle": "angebot",

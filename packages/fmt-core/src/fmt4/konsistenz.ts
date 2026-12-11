@@ -8,6 +8,7 @@
  * K4  aktives Ablaufmuster ohne Zielart oder ohne bestehendes Nachweisereignis (Fehler)
  * K5  spezialisierte Methode ohne Anlass und ohne Fach (Hinweis)
  * K6  Handlungsebene fehlt oder passt nicht zur Reichweite (Hinweis)
+ * K7  abgeleitete/zusammengelegte Facette widerspricht der führenden (Fehler; AFB/Bloom und Feedbackbeziehung: Hinweis)
  * K8  Differenzierung makro/mikro ohne Gegenstand (Hinweis); uniform mit Gegenstand ist erlaubt und heißt „selbst gewählt“
  */
 import type { Aussage, Facette, Profil } from './typen.js';
@@ -91,9 +92,56 @@ function pruefeMethode(p: Profil, out: KonsistenzBefund[]): void {
     if (!(ebene === 'ebene.phase' && reichweite === 'r3' && wiederkehr)) b('K6', 'hinweis', `Handlungsebene ${ebene} passt nicht zur Reichweite ${reichweite}.`);
   }
 
+  pruefeAbleitungen(p, b);
+
   const modus = werte(p, 'differentiation.mode').map(String);
   if (modus.some((m) => m === 'makro' || m === 'mikro') && !aktiv(p, 'differentiation.object').length) {
     b('K8', 'hinweis', 'Differenzierung makro/mikro ohne Gegenstand.');
+  }
+}
+
+/** Bloom-Stufe → Anforderungsbereich (KMK). */
+export const BLOOM_AFB: Record<string, string> = {
+  erinnern: 'afb1',
+  verstehen: 'afb2',
+  anwenden: 'afb2',
+  analysieren: 'afb3',
+  bewerten: 'afb3',
+  erschaffen: 'afb3'
+};
+/** Art der Bezugspraxis → Aufgabenkontext. */
+export const PRAXIS_KONTEXT: Record<string, string> = { 'context.actual': 'authentisch', 'context.simulated': 'simulation', 'context.abstract': 'abstrakt' };
+const FEEDBACK_QUELLE: Record<string, string> = { lehrkraft: 'fb-lehrkraft', peer: 'peer', gruppe: 'peer', software: 'system', selbst: 'selbstkontrolle' };
+const POSITION_ZWECK: Record<string, string[]> = { einstieg: ['zweck.einstieg'], abschluss: ['zweck.reflexion', 'zweck.lernstand'] };
+
+function pruefeAbleitungen(p: Profil, b: (regel: string, schwere: KonsistenzBefund['schwere'], text: string) => void): void {
+  if (werte(p, 'requirements.ai').includes(true) && !werte(p, 'ai.role').some((r) => r !== 'ki-keine')) {
+    b('K7', 'fehler', 'KI nötig, aber keine KI-Rolle genannt.');
+  }
+  const kontext = werte(p, 'task.context').map(String);
+  for (const praxis of werte(p, 'task.reference_practice') as Array<{ kind?: string }>) {
+    const soll = praxis?.kind ? PRAXIS_KONTEXT[praxis.kind] : undefined;
+    const gegen = kontext.filter((k) => k !== 'fall' && soll && k !== soll);
+    if (soll && gegen.length && !kontext.includes(soll)) b('K7', 'fehler', `Aufgabenkontext ${gegen.join(', ')} widerspricht der Bezugspraxis ${praxis.kind}.`);
+  }
+  const zweck = werte(p, 'method.purpose').map(String);
+  for (const pos of werte(p, 'sequencing.position').map(String)) {
+    if (POSITION_ZWECK[pos] && !POSITION_ZWECK[pos].some((z) => zweck.includes(z))) b('K7', 'fehler', `Einsatzposition ${pos} ohne passenden Zweck.`);
+  }
+  if (aktiv(p, 'requirements.equipment').length && !werte(p, 'requirements.space').includes('fachausstattung')) {
+    b('K7', 'fehler', 'Fachausstattung genannt, aber Raumbedarf ohne Fachausstattung.');
+  }
+  const bloom = werte(p, 'objective.supported_process').map(String);
+  const afb = werte(p, 'task.demand_level').map(String);
+  if (bloom.length && afb.length) {
+    const erlaubt = new Set(bloom.map((x) => BLOOM_AFB[x]).filter(Boolean));
+    const ab = afb.filter((x) => !erlaubt.has(x));
+    if (ab.length) b('K7', 'hinweis', `Anforderungsbereich ${ab.join(', ')} folgt nicht aus den Bloom-Stufen (${bloom.join(', ')}); Ausnahme prüfen.`);
+  }
+  const quellen = new Set(werte(p, 'feedback.source').map(String));
+  for (const fb of werte(p, 'feedback.participants') as Array<{ source_ref?: string }>) {
+    const q = fb?.source_ref ? FEEDBACK_QUELLE[fb.source_ref] : undefined;
+    if (q && !quellen.has(q)) b('K7', 'hinweis', `Feedbackbeziehung nennt Quelle ${fb.source_ref}, die Feedbackquellen nicht.`);
   }
 }
 

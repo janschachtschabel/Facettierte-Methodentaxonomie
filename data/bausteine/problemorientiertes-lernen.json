@@ -65,8 +65,7 @@
     "asynchron"
   ],
   "rolle": [
-    "coach",
-    "ki-keine"
+    "coach"
   ],
   "feedback": [
     "peer",
@@ -81,7 +80,7 @@
     "afb2",
     "afb3",
     "schlecht-strukturiert",
-    "authentisch"
+    "simulation"
   ],
   "sequenz": [
     "problem-vor-instruktion"

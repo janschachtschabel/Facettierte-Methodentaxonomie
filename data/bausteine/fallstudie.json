@@ -63,8 +63,7 @@
   ],
   "rolle": [
     "moderator",
-    "coach",
-    "ki-keine"
+    "coach"
   ],
   "feedback": [
     "peer",
@@ -80,7 +79,7 @@
     "afb3",
     "schlecht-strukturiert",
     "fall",
-    "authentisch"
+    "simulation"
   ],
   "sequenz": [
     "problem-vor-instruktion"

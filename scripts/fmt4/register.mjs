@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FACETTEN, ORDNUNG, SZENARIO_FACETTEN, ANFRAGEVERTRAG, SZENARIO_VORGESEHEN } from './facetten.mjs';
+import { FACETTEN, ORDNUNG, PFLEGE, SZENARIO_FACETTEN, ANFRAGEVERTRAG, SZENARIO_VORGESEHEN } from './facetten.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ZIEL = path.join(ROOT, 'data', 'fmt4', 'facetten.json');
@@ -23,7 +23,8 @@ export function baueRegister() {
     const o = ORDNUNG[f.id];
     if (!o) throw new Error(`Facette ${f.id} hat keine Ordnung (W-Felder, Aussageart) in ORDNUNG.`);
     const [w_felder, aussageart] = o;
-    return { ...f, traeger: 'methode', w_felder, aussageart };
+    const p = PFLEGE[f.id] ?? { pflege: 'gepflegt' };
+    return { ...f, traeger: 'methode', w_felder, aussageart, pflege: p.pflege, ...(p.aus ? { pflege_aus: p.aus } : {}), ...(p.in ? { pflege_in: p.in } : {}), ...(p.regel ? { pflege_regel: p.regel } : {}) };
   });
   const unbenutzt = Object.keys(ORDNUNG).filter((id) => !FACETTEN.some((f) => f.id === id));
   if (unbenutzt.length) throw new Error(`ORDNUNG nennt unbekannte Facetten: ${unbenutzt.join(', ')}`);

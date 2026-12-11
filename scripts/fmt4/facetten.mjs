@@ -145,6 +145,36 @@ export const ORDNUNG = {
   'method.class': [['methode'], 'einordnung'], 'method.purpose': [['methode'], 'einordnung'], 'method.action_level': [['zeit'], 'einordnung']
 };
 
+/**
+ * Pflege der Methodenfacetten (Literaturprüfung 11.12.2026, Nachtrag Abschnitt 2): jede Eigenschaft wird genau einmal
+ * gepflegt. Facetten, die in Deutschland gebräuchlich oder außen anschlussfähig sind, bleiben in Export und Anzeige,
+ * werden aber gegen die führende Facette geprüft (Konsistenzregel K7) statt frei gepflegt.
+ *  gepflegt        frei gepflegt
+ *  abgeleitet      folgt der führenden Facette (`aus`); Abweichungen sind Ausnahmen, die K7 meldet
+ *  zusammengelegt  gehört inhaltlich zur Facette `in`; bleibt als Feld, bis der Planer umgestellt ist
+ *  kennzeichen     an zu wenigen Methoden für eine eigene Facette; als Kennzeichen gezeigt
+ * Feedbackquelle und „KI nötig“ bleiben gepflegt: die Daten tragen keine vollständige Ableitung (Messung 11.12.2026).
+ * Keine Facette entfällt: Vorwissen trägt drei belegte Ausschlüsse (Expertise-Reversal) und bleibt als Kennzeichen.
+ */
+export const PFLEGE = {
+  'method.granularity': { pflege: 'abgeleitet', aus: 'method.action_level', regel: 'Reichweite folgt der Handlungsebene (Aufgabe r1, Phase r1–r2, Stunde und Block r2–r3, Einheit r3–r4, Modul r4–r5).' },
+  'task.demand_level': { pflege: 'abgeleitet', aus: 'objective.supported_process', regel: 'Anforderungsbereich folgt der Bloom-Stufe (erinnern → AFB I, verstehen/anwenden → AFB II, analysieren/bewerten/erschaffen → AFB III); sichtbar, weil KMK-Standard.' },
+  'feedback.source': { pflege: 'gepflegt', regel: 'Bleibt gepflegt: die Feedbackbeziehung steht nur an 136 Methoden. Wo sie steht, muss ihre Quelle unter den Feedbackquellen sein (Hinweis K7).' },
+  'requirements.ai': { pflege: 'gepflegt', regel: 'Bleibt gepflegt: KI-Rollen beschreiben auch freiwillige KI-Nutzung. KI nötig verlangt eine KI-Rolle (K7).' },
+  'method.approach': { pflege: 'abgeleitet', aus: 'ansatzregister', regel: 'Katalogbereich für die Navigation; das Ansatzregister führt.' },
+  'sequencing.position': { pflege: 'zusammengelegt', in: 'method.purpose', regel: 'Nur Einstieg oder Abschluss ist eine Einschränkung des Zwecks.' },
+  'task.context': { pflege: 'zusammengelegt', in: 'task.reference_practice', regel: 'Kontextart steht in der Bezugspraxis (kind); Widersprüche authentisch/simuliert bereinigt.' },
+  'requirements.equipment': { pflege: 'zusammengelegt', in: 'requirements.space', regel: 'Ausstattungsart ist Unterwert von Fachausstattung.' },
+  'requirements.learner_devices': { pflege: 'zusammengelegt', in: 'requirements.technology', regel: 'Gerätearbeit ist ein Sonderfall des Technikbedarfs.' },
+  'workflow.repetition': { pflege: 'zusammengelegt', in: 'ausfuehrung.termine_min', regel: 'Wiederholung steht als Zahl der Termine in der Ausführung.' },
+  'education.grade_min': { pflege: 'zusammengelegt', in: 'education.sector', regel: 'Mindestklasse ist eine Feinangabe zur Bildungsstufe.' },
+  'education.school_oriented': { pflege: 'zusammengelegt', in: 'education.sector', regel: 'Schulgeprägt ist eine Feinangabe zur Bildungsstufe.' },
+  'representation.channel': { pflege: 'kennzeichen', regel: 'Kennzeichen „überwiegend auditiv“ für den Zugang.' },
+  'participation.exposure': { pflege: 'kennzeichen', regel: 'Kennzeichen „Lernende positionieren sich sichtbar“.' },
+  'access.design': { pflege: 'kennzeichen', regel: 'Kennzeichen „UDL-gestaltet“.' },
+  'learner.prior_knowledge': { pflege: 'kennzeichen', regel: 'Belegter Ausschluss bei geringem oder hohem Vorwissen; sonst regelt die Kombination aus Anleitung und Vorwissen.' }
+};
+
 /** Felder der Ausführung (Zahlen) – kein Aussage-, sondern ein Strukturblock. */
 export const AUSFUEHRUNG = {
   dauerMin: ['dauer', 'min'], dauerMax: ['dauer', 'max'],
