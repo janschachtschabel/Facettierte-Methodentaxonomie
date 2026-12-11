@@ -211,7 +211,7 @@ Das vorhandene Vokabular `material_properties` wird damit erstmals genutzt: Es w
 | `materialherkunft` | 6 | `vokabulare/entwurf/materialherkunft.ttl` | keine |
 | `materialanforderung` | 8 | `vokabulare/entwurf/materialanforderung.ttl` | `original` → FMT `material_properties`; `sprachlich-zugaenglich` → OEH `languageLevel` (später) |
 
-Die Dateien folgen dem Stil der 77 SKOS-Exporte der App (`dist-data/vocabs/`, Namensraum `https://w3id.org/fmt/vocab/`) und bestehen die SKOHub-SHACL-Prüfung (skohub-io/shapes, `skohub.shacl.ttl`) ohne Verstoß und ohne Warnung. Quelle ist `vokabulare/entwurf/materialvokabulare.json`, gebaut mit `vokabulare/entwurf/skos_bauen.py`.
+Die Dateien folgen dem Stil der 77 SKOS-Exporte der App (`dist-data/vocabs/`, Namensraum `https://w3id.org/fmt/vocab/`) und bestehen die SKOHub-SHACL-Prüfung (skohub-io/shapes, `skohub.shacl.ttl`) ohne Verstoß und ohne Warnung. Quelle ist inzwischen `data/entwurf/materialvokabulare.json`; die App erzeugt daraus die TTL-Dateien (`npm run build:data`, Abbilder mit `npm run build:vokabulare`).
 
 Abbildung im Einzelnen, geprüft an den TTL-Dateien unter `raw.githubusercontent.com/openeduhub/oeh-metadata-vocabs/master/` (Abruf 11.12.2026).
 
@@ -322,5 +322,5 @@ Geprüft über OpenAlex (Abruf 11.12.2026), außer wo vermerkt.
 
 - **A** `2026-12-11-materialangaben-einstufung.csv`: alle 345 Methoden mit Freitext, Herkunft je Angabe, Hauptherkunft, Vorschlag `material.need`, heutige Materialrolle.
 - **B** `einstufung_materialangaben.py`: Einstufungsregeln (Aufruf: `python3 einstufung_materialangaben.py <repo> <ausgabe.json>`).
-- **C** `vokabulare/entwurf/` (Repo-Wurzel): vier SKOS-Dateien (`materialbedarf.ttl`, `materialfunktion.ttl`, `materialherkunft.ttl`, `materialanforderung.ttl`), Quelle `materialvokabulare.json`, Bauskript `skos_bauen.py`.
+- **C** `vokabulare/entwurf/` (Repo-Wurzel): vier SKOS-Dateien (`materialbedarf.ttl`, `materialfunktion.ttl`, `materialherkunft.ttl`, `materialanforderung.ttl`), Quelle `data/entwurf/materialvokabulare.json`, erzeugt vom App-Export.
 - **D** `2026-12-11-umsetzungsvorschlag-vokabulare.md`: eigene Vokabulare, SKOHub-Veröffentlichung und Dokumentation der Systematiken in Projekt und App.
