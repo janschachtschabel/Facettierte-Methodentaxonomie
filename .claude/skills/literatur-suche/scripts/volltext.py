@@ -106,6 +106,9 @@ def openalex_url(doi: str, mail: str) -> str:
     p = {"select": "title,open_access,best_oa_location,locations"}
     if mail:
         p["mailto"] = mail
+    k = os.environ.get("OPENALEX_API_KEY", "").strip()
+    if k:
+        p["api_key"] = k
     return f"https://api.openalex.org/works/doi:{urllib.parse.quote(doi)}?" + urllib.parse.urlencode(p)
 
 

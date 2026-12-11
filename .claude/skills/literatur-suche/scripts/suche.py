@@ -66,6 +66,9 @@ def openalex_url(q: str, n: int, ab: int | None) -> str:
     if ab:
         p["filter"] = f"from_publication_date:{ab}-01-01"
     p.update(_mailto())
+    k = os.environ.get("OPENALEX_API_KEY", "").strip()
+    if k:  # ohne Schlüssel drosselt OpenAlex stärker (HTTP 429)
+        p["api_key"] = k
     return "https://api.openalex.org/works?" + urllib.parse.urlencode(p)
 
 

@@ -29,13 +29,13 @@ python .claude/skills/literatur-suche/scripts/suche.py "pedagogy typology resear
 
   | Quelle | Wofür | Hinweis |
   | --- | --- | --- |
-  | `openalex` | breit, mit Abstract und OA-Link | |
+  | `openalex` | breit, mit Abstract und OA-Link | ohne `OPENALEX_API_KEY` (kostenlos) zeitweise HTTP 429; dann OpenAlex-Connector nutzen |
   | `crossref` | DOI-Metadaten | |
   | `dnb` | deutschsprachige Bücher, ISBN und URN | |
   | `eric` | Bildungsforschung (US-IES), auch Berichte ohne DOI | englischsprachig suchen (deutsche Begriffe treffen fast nur Titel der 1970er); ERIC-Nummer EJ…/ED…; ED-Berichte oft mit freier PDF |
   | `semanticscholar` | Abstracts, Zitationszahlen, OA-PDF | ohne `SEMANTIC_SCHOLAR_API_KEY` (kostenlos beantragen) praktisch immer HTTP 429 |
   | `arxiv` | Preprints (Informatik, Lernanalytik, KI in der Bildung) | Preprint ist kein begutachteter Beleg |
-  | `doaj` | Artikel aus Open-Access-Zeitschriften | Wörter werden mit AND verknüpft; eigene Operatoren (AND/OR, Anführungszeichen) bleiben |
+  | `doaj` | Artikel aus Open-Access-Zeitschriften | Wörter werden mit AND verknüpft; Relevanz schwach, Treffer genau prüfen |
   | `core` | Volltexte aus Hochschulrepositorien | ohne `CORE_API_KEY` (kostenlos) nur wenige Anfragen, dann rund 10 Minuten gesperrt |
 - `--ab JAHR` frühestes Erscheinungsjahr, `-n` Treffer je Quelle.
 - `--protokoll docs/paper/literatur/suchprotokoll.md` hängt Suche (Zeit, Quelle, Trefferzahl, Abfrage-URL über die
