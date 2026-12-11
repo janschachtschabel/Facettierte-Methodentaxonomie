@@ -69,9 +69,10 @@ function seite(s: Schema): string {
 export function erzeugeVerzeichnis(rootDir: string): Map<string, string> {
   const distDir = path.join(rootDir, 'dist-data');
   const dataDir = path.join(rootDir, 'data');
+  const entwurfDir = path.join(distDir, 'vocabs', 'entwurf');
   const rels = [
     ...fs.readdirSync(path.join(distDir, 'vocabs')).filter((f) => f.endsWith('.ttl')).map((f) => 'vocabs/' + f),
-    ...fs.readdirSync(path.join(distDir, 'vocabs', 'entwurf')).filter((f) => f.endsWith('.ttl')).map((f) => 'vocabs/entwurf/' + f)
+    ...(fs.existsSync(entwurfDir) ? fs.readdirSync(entwurfDir) : []).filter((f) => f.endsWith('.ttl')).map((f) => 'vocabs/entwurf/' + f)
   ].sort();
   const schemata = rels.map((r) => leseSchema(distDir, r));
   const F4 = loadFmt4Data(dataDir);

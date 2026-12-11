@@ -290,8 +290,8 @@ describe('SKOS-Export für SKOHub vollständig (U1)', () => {
   });
 
   it('maskiert Anführungszeichen, Backslash und Zeilenumbruch in Literalen', () => {
-    const lit = turtleLiteral('a "b" \\ c\nd');
-    const q = new Parser().parse(`<urn:x> <urn:p> ${lit} .`);
-    expect(q[0].object.value).toBe('a "b" \\ c\nd');
+    const roh = 'a "b" \\ c\nd\re\tf';
+    const q = new Parser().parse(`<urn:x> <urn:p> ${turtleLiteral(roh)} .`);
+    expect(q[0].object.value).toBe(roh);
   });
 });

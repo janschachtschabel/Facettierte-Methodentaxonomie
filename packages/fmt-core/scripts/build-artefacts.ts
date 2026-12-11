@@ -60,7 +60,7 @@ const STEUERUNG_DIMS = ['organisation', 'lernweg', 'inhalt', 'sozial', 'bewertun
 const MATCHES = ['closeMatch', 'relatedMatch', 'broadMatch'] as const;
 
 /** Turtle-Literal mit maskiertem Backslash, Anführungszeichen und Zeilenumbruch. */
-export const turtleLiteral = (s: string) => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"';
+export const turtleLiteral = (s: string) => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t') + '"';
 const lit = turtleLiteral;
 /** Ersatzbeschreibung, wenn ein Vokabular keine eigene hat (SKOHub verlangt dct:description). */
 const beschreibungOder = (text: string | undefined, titel: string) =>

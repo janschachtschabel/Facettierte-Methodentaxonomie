@@ -76,7 +76,7 @@ describe('Materialanbindung (Entwurf) in der App', () => {
   });
 
   it('Methode ohne Plätze zeigt nur den Bedarf; ohne Entwurf im Bündel fehlt der Block', () => {
-    methode('chorsprechen');
+    methode('loci-methode');
     const block = screen.getByText('Material (Entwurf)').closest('details')!;
     expect(block.textContent).toContain('Kein Material');
     expect(block.textContent).not.toContain('Schritt 1');

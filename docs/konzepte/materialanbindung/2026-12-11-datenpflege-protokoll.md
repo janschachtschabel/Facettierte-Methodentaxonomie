@@ -144,3 +144,7 @@ Berichtigte Einstufungen: aufwaermen, drei-schritt-interview, elevator-pitch, ex
 ## Kontrollmessung (300 Szenarien)
 
 `npx tsx scripts/fmt4/messung-300.mts materialentwurf` → `evaluation/fmt4/materialentwurf.json`. Gegen den letzten Stand (`facetten-nachtrag.json`): alle Kennzahlen gleich, 0 von 300 Plänen anders. Gegen `app-etappe2.json` weichen 4 Pläne ab; das ist die bekannte Änderung durch den Facetten-Nachtrag (PR 62), nicht dieser Entwurf. Die Materialangaben und die Auszeichnung wirken also nicht auf die Planung.
+
+## Nach der Gegenprüfung (Fable 5.2)
+
+Die Prüfung meldet jetzt auch Widersprüche zwischen Bedarf und Herkunft („keins“ nur mit allgemeinem Material oder Lernprodukten, „standardausstattung“ ohne Themenmaterial, Vorlage oder Werkzeug, „speziell“ nur mit Werkzeug oder Ausstattung) und Plätze, deren Herkunft bei keiner Materialangabe steht. Dadurch wurden 31 Einstufungen berichtigt, etwa Nadeln und Tische als allgemein bzw. Ausstattung statt Thema, 6-3-5-Blätter und Feedbackbögen als Vorlage, Schreib- und Mathekonferenz, Textlupe und Rubric-Feedback als „vorzubereiten“, Experiment, Black Box und Modellbildung als „speziell“. Methoden, die Papier und Stift brauchen, stehen nicht mehr auf „keins“, sondern auf „standardausstattung“ (die Definition von „keins“ schließt Notizen aus). Materialplätze: Aufwärmen ohne Platz, induktive Beispielreihe als Untersuchungsgegenstand, kooperatives Skript „in gleichwertige Teile teilbar“, Protokollvorlage im Experiment ab Schritt 3; Erotematik, Two Stars and a Wish und Cool-down erhielten Plätze.

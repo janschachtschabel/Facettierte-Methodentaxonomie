@@ -26,7 +26,7 @@
       "bedarf": "standardausstattung",
       "herkunft": [
         "allgemein",
-        "thema"
+        "allgemein"
       ]
     },
     "aktives-zuhoeren": {
@@ -78,7 +78,7 @@
       "bedarf": "vorzubereiten",
       "herkunft": [
         "allgemein",
-        "vorlage"
+        "thema"
       ],
       "plaetze": [
         {
@@ -111,18 +111,10 @@
       ]
     },
     "aufwaermen": {
-      "bedarf": "speziell",
+      "bedarf": "standardausstattung",
       "herkunft": [
         "ausstattung",
         "ausstattung"
-      ],
-      "plaetze": [
-        {
-          "schritt": 1,
-          "funktion": "gegenstand",
-          "herkunft": "ausstattung",
-          "je": "plan"
-        }
       ]
     },
     "autogrammjagd": {
@@ -133,7 +125,7 @@
       ]
     },
     "barcamp": {
-      "bedarf": "standardausstattung",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage",
         "ausstattung"
@@ -176,10 +168,10 @@
       ]
     },
     "black-box-experiment": {
-      "bedarf": "standardausstattung",
+      "bedarf": "speziell",
       "herkunft": [
-        "thema",
-        "thema",
+        "ausstattung",
+        "ausstattung",
         "allgemein"
       ]
     },
@@ -227,9 +219,9 @@
       ]
     },
     "brainwriting-635": {
-      "bedarf": "standardausstattung",
+      "bedarf": "vorzubereiten",
       "herkunft": [
-        "thema",
+        "vorlage",
         "allgemein"
       ]
     },
@@ -263,13 +255,13 @@
       ]
     },
     "chorsprechen": {
-      "bedarf": "keins",
+      "bedarf": "standardausstattung",
       "herkunft": [
         "allgemein"
       ]
     },
     "clustering-schreiben": {
-      "bedarf": "keins",
+      "bedarf": "standardausstattung",
       "herkunft": [
         "allgemein"
       ]
@@ -326,9 +318,18 @@
       ]
     },
     "cool-down-auswertung": {
-      "bedarf": "standardausstattung",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 2,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "plan",
+          "pflicht": false
+        }
       ]
     },
     "cooperatives-offenes-lernen": {
@@ -354,7 +355,7 @@
     "darstellungswechsel": {
       "bedarf": "vorzubereiten",
       "herkunft": [
-        "vorlage",
+        "thema",
         "vorlage"
       ],
       "plaetze": [
@@ -425,7 +426,7 @@
       ]
     },
     "differenzielles-lernen": {
-      "bedarf": "standardausstattung",
+      "bedarf": "speziell",
       "herkunft": [
         "ausstattung"
       ]
@@ -500,7 +501,7 @@
       ]
     },
     "ecriture-automatique": {
-      "bedarf": "keins",
+      "bedarf": "standardausstattung",
       "herkunft": [
         "allgemein"
       ]
@@ -555,10 +556,7 @@
           "schritt": 1,
           "funktion": "gegenstand",
           "herkunft": "thema",
-          "je": "gruppe",
-          "anforderung": [
-            "original"
-          ]
+          "je": "gruppe"
         },
         {
           "schritt": 2,
@@ -574,7 +572,7 @@
     "entry-ticket": {
       "bedarf": "vorzubereiten",
       "herkunft": [
-        "vorlage"
+        "thema"
       ],
       "plaetze": [
         {
@@ -614,9 +612,17 @@
       ]
     },
     "erotematik": {
-      "bedarf": "keins",
+      "bedarf": "vorzubereiten",
       "herkunft": [
-        "allgemein"
+        "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "impuls",
+          "herkunft": "thema",
+          "je": "plan"
+        }
       ]
     },
     "eselsbruecken-mnemonik": {
@@ -628,7 +634,7 @@
     "exit-ticket": {
       "bedarf": "vorzubereiten",
       "herkunft": [
-        "vorlage"
+        "thema"
       ],
       "plaetze": [
         {
@@ -656,20 +662,20 @@
       ]
     },
     "experiment": {
-      "bedarf": "vorzubereiten",
+      "bedarf": "speziell",
       "herkunft": [
-        "thema",
+        "ausstattung",
         "vorlage"
       ],
       "plaetze": [
         {
           "schritt": 3,
           "funktion": "gegenstand",
-          "herkunft": "thema",
+          "herkunft": "ausstattung",
           "je": "gruppe"
         },
         {
-          "schritt": 4,
+          "schritt": 3,
           "funktion": "struktur",
           "herkunft": "vorlage",
           "je": "gruppe"
@@ -685,7 +691,7 @@
       ]
     },
     "fall-simulation-osce": {
-      "bedarf": "speziell",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "thema",
         "vorlage"
@@ -710,7 +716,7 @@
       ]
     },
     "feynman-methode": {
-      "bedarf": "keins",
+      "bedarf": "standardausstattung",
       "herkunft": [
         "allgemein"
       ]
@@ -753,12 +759,12 @@
     "fragenzirkel": {
       "bedarf": "standardausstattung",
       "herkunft": [
-        "thema",
+        "allgemein",
         "allgemein"
       ]
     },
     "freewriting": {
-      "bedarf": "keins",
+      "bedarf": "standardausstattung",
       "herkunft": [
         "allgemein"
       ]
@@ -946,10 +952,10 @@
       ]
     },
     "gruppenturnier": {
-      "bedarf": "standardausstattung",
+      "bedarf": "vorzubereiten",
       "herkunft": [
-        "allgemein",
-        "thema"
+        "thema",
+        "vorlage"
       ]
     },
     "handlungsorientiertes-projekt": {
@@ -987,12 +993,9 @@
       "plaetze": [
         {
           "schritt": 1,
-          "funktion": "beispiel",
+          "funktion": "gegenstand",
           "herkunft": "thema",
-          "je": "gruppe",
-          "anforderung": [
-            "gestuft"
-          ]
+          "je": "gruppe"
         }
       ]
     },
@@ -1087,7 +1090,7 @@
       ]
     },
     "ki-textfeedback": {
-      "bedarf": "keins",
+      "bedarf": "speziell",
       "herkunft": [
         "lernprodukt",
         "vorlage",
@@ -1181,7 +1184,7 @@
     "kompetenzraster-diagnose": {
       "bedarf": "vorzubereiten",
       "herkunft": [
-        "vorlage"
+        "thema"
       ],
       "plaetze": [
         {
@@ -1209,7 +1212,7 @@
           "herkunft": "thema",
           "je": "gruppe",
           "anforderung": [
-            "kurz"
+            "teilbar-gleichwertig"
           ]
         },
         {
@@ -1420,7 +1423,7 @@
       ]
     },
     "lernprodukt-galerie": {
-      "bedarf": "keins",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "lernprodukt",
         "allgemein",
@@ -1462,7 +1465,7 @@
       ]
     },
     "lernwerkstatt": {
-      "bedarf": "standardausstattung",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "thema",
         "allgemein"
@@ -1525,7 +1528,7 @@
       "bedarf": "standardausstattung",
       "herkunft": [
         "allgemein",
-        "thema",
+        "ausstattung",
         "allgemein"
       ]
     },
@@ -1544,12 +1547,12 @@
       ]
     },
     "mathekonferenz": {
-      "bedarf": "keins",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "lernprodukt",
         "vorlage",
         "vorlage",
-        "thema"
+        "vorlage"
       ]
     },
     "meldekette": {
@@ -1582,7 +1585,8 @@
     "microlearning-impuls": {
       "bedarf": "speziell",
       "herkunft": [
-        "thema"
+        "thema",
+        "ausstattung"
       ]
     },
     "microlearning-spaced": {
@@ -1593,7 +1597,7 @@
       ]
     },
     "microteaching": {
-      "bedarf": "standardausstattung",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage",
         "ausstattung"
@@ -1613,11 +1617,11 @@
       ]
     },
     "modellbildung": {
-      "bedarf": "standardausstattung",
+      "bedarf": "speziell",
       "herkunft": [
         "thema",
         "allgemein",
-        "thema"
+        "ausstattung"
       ]
     },
     "modellexperiment": {
@@ -1668,7 +1672,7 @@
       ]
     },
     "mystery-methode": {
-      "bedarf": "standardausstattung",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "thema",
         "allgemein",
@@ -1784,7 +1788,7 @@
       ]
     },
     "peer-feedback-rubric": {
-      "bedarf": "keins",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "vorlage",
         "lernprodukt"
@@ -1827,7 +1831,7 @@
       "herkunft": [
         "allgemein",
         "allgemein",
-        "thema",
+        "allgemein",
         "allgemein"
       ]
     },
@@ -1920,7 +1924,7 @@
       ]
     },
     "programmierte-unterweisung": {
-      "bedarf": "speziell",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "thema"
       ]
@@ -2002,7 +2006,7 @@
     "rollenspiel": {
       "bedarf": "vorzubereiten",
       "herkunft": [
-        "vorlage",
+        "thema",
         "vorlage"
       ],
       "plaetze": [
@@ -2051,7 +2055,7 @@
       ]
     },
     "schneeball-verfahren": {
-      "bedarf": "keins",
+      "bedarf": "standardausstattung",
       "herkunft": [
         "allgemein"
       ]
@@ -2078,7 +2082,7 @@
       ]
     },
     "schreibkonferenz": {
-      "bedarf": "keins",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "lernprodukt",
         "vorlage",
@@ -2459,10 +2463,10 @@
       ]
     },
     "textlupe": {
-      "bedarf": "keins",
+      "bedarf": "vorzubereiten",
       "herkunft": [
         "lernprodukt",
-        "ausstattung"
+        "vorlage"
       ]
     },
     "thinking-at-the-edge": {
@@ -2632,9 +2636,9 @@
       ]
     },
     "vorlesung-klassisch": {
-      "bedarf": "standardausstattung",
+      "bedarf": "vorzubereiten",
       "herkunft": [
-        "vorlage",
+        "thema",
         "ausstattung"
       ]
     },
@@ -2645,12 +2649,6 @@
         "ausstattung"
       ],
       "plaetze": [
-        {
-          "schritt": 2,
-          "funktion": "information",
-          "herkunft": "thema",
-          "je": "plan"
-        },
         {
           "schritt": 3,
           "funktion": "impuls",
@@ -2780,9 +2778,17 @@
       ]
     },
     "zwei-sterne-ein-wunsch": {
-      "bedarf": "standardausstattung",
+      "bedarf": "vorzubereiten",
       "herkunft": [
-        "vorlage"
+        "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "kriterien",
+          "herkunft": "thema",
+          "je": "plan"
+        }
       ]
     }
   }

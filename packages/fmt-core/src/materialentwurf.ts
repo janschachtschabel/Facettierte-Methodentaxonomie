@@ -124,10 +124,15 @@ export function pruefeMaterialEntwurf(
       continue;
     }
     if (!bedarf.has(e.bedarf)) fehler.push(`${k}: unbekannter Bedarf ${e.bedarf}`);
+    if (!Array.isArray(e.herkunft)) {
+      fehler.push(`${k}: Herkunft fehlt`);
+      continue;
+    }
     if (e.herkunft.length !== p.material.length) fehler.push(`${k}: Herkunft hat ${e.herkunft.length} Angaben, Material ${p.material.length}`);
     e.herkunft.forEach((h, i) => {
       if (!herkunft.has(h)) fehler.push(`${k}: unbekannte Herkunft ${h} (Angabe ${i + 1})`);
     });
+    fehler.push(...bedarfWiderspruch(k, e.bedarf, e.herkunft));
     const plaetze = e.plaetze ?? [];
     if (plaetze.length && !MIT_PLAETZEN.has(e.bedarf)) fehler.push(`${k}: Plätze nur bei Bedarf vorzubereiten oder speziell`);
     const schritte = new Set(p.schritte);
@@ -136,6 +141,8 @@ export function pruefeMaterialEntwurf(
       if (!schritte.has(pl.schritt)) fehler.push(`${ort}: Schritt ${pl.schritt} fehlt`);
       if (!funktion.has(pl.funktion)) fehler.push(`${ort}: unbekannte Funktion ${pl.funktion}`);
       if (!herkunft.has(pl.herkunft)) fehler.push(`${ort}: unbekannte Herkunft ${pl.herkunft}`);
+      if (pl.herkunft !== 'lernprodukt' && !e.herkunft.includes(pl.herkunft))
+        fehler.push(`${ort}: Herkunft ${pl.herkunft} steht bei keiner Materialangabe`);
       if (pl.je !== undefined && !je.has(pl.je)) fehler.push(`${ort}: unbekannte Menge ${pl.je}`);
       const anf = pl.anforderung ?? [];
       if (anf.length > 2) fehler.push(`${ort}: höchstens 2 Anforderungen`);
@@ -154,3 +161,18 @@ export function pruefeMaterialEntwurf(
   }
   return fehler;
 }
+
+/**
+ * Bedarf und Herkunft der Angaben müssen zusammenpassen: „keins“ nur mit allgemeinem Material oder Lernprodukten,
+ * „standardausstattung“ ohne Themenmaterial, Vorlage oder Werkzeug, „speziell“ nur mit Werkzeug oder Ausstattung.
+ */
+export function bedarfWiderspruch(k: string, bedarf: string, herkunft: string[]): string[] {
+  const hat = (...h: string[]) => herkunft.some((x) => h.includes(x));
+  if (bedarf === 'keins' && herkunft.some((x) => x !== 'allgemein' && x !== 'lernprodukt'))
+    return [`${k}: Bedarf keins, aber Herkunft ${herkunft.join(', ')}`];
+  if (bedarf === 'standardausstattung' && hat('thema', 'vorlage', 'werkzeug'))
+    return [`${k}: Bedarf standardausstattung, aber Herkunft ${herkunft.join(', ')}`];
+  if (bedarf === 'speziell' && !hat('werkzeug', 'ausstattung')) return [`${k}: Bedarf speziell ohne Werkzeug oder Ausstattung`];
+  return [];
+}
+

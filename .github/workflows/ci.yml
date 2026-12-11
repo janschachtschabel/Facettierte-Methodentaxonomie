@@ -41,8 +41,9 @@ jobs:
 
       - name: SKOS gegen SKOHub-Regeln prüfen
         run: |
-          python3 -m pip install --quiet pyshacl==0.40.2
-          python3 -I scripts/vokabulare/pruefe_skos.py dist-data/vocabs
+          python3 -m venv "$RUNNER_TEMP/skos"
+          "$RUNNER_TEMP/skos/bin/pip" install --quiet pyshacl==0.40.2
+          "$RUNNER_TEMP/skos/bin/python" -I scripts/vokabulare/pruefe_skos.py dist-data/vocabs
 
       - name: Validate Hostinger Docker Compose configs
         run: |

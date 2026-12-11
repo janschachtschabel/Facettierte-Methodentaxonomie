@@ -24,7 +24,7 @@ const Kennzeichen = () => (
 
 function VokabularTabelle({ v }: { v: MaterialVokabular }) {
   return (
-    <details className="card" style={{ padding: '10px 14px' }}>
+    <details id={v.id} className="card" style={{ padding: '10px 14px' }} open={typeof window !== 'undefined' && window.location.hash === `#${v.id}`}>
       <summary style={{ cursor: 'pointer', fontFamily: 'var(--display)', fontSize: 16 }}>
         <strong data-daten>{v.titel}</strong> <code style={{ fontSize: 12.5 }}>{v.id}</code>{' '}
         <span className="muted">· {v.werte.length} Werte</span>
@@ -77,19 +77,19 @@ export function MaterialEntwurfAbschnitt({ bundle }: { bundle: CatalogBundle }) 
   const mitPlaetzen = methoden.filter((m) => (m.plaetze ?? []).length > 0).length;
   const bedarf = e.vokabulare.vokabulare.find((v) => v.id === 'materialbedarf');
   return (
-    <div aria-label="Materialvokabulare (Entwurf)">
-      <h3 style={{ display: 'flex', alignItems: 'center' }}>
+    <section aria-labelledby="materialentwurf-h">
+      <h3 id="materialentwurf-h" style={{ display: 'flex', alignItems: 'center' }}>
         Materialvokabulare
         <Kennzeichen />
       </h3>
       <p className="suchkern-text">
-        Damit Methoden später mit passendem Material verbunden werden können, beschreibt ein Entwurf das Material jeder Methode:
+        Damit Methoden später mit dem richtigen Material verbunden werden können, beschreibt ein Entwurf das Material jeder Methode:
         wie viel sie braucht (Bedarf) und für die meistgenutzten Methoden, welches Material in welchem Schritt wozu dient, woher es
-        kommt und was es können muss. Die Vokabulare sind eigene der Taxonomie; nur die Funktion verweist auf den OEH-Inhaltstyp.
+        kommt und welche Anforderungen es erfüllen muss. Die Vokabulare sind eigene der Taxonomie; nur die Funktion verweist auf den OEH-Inhaltstyp.
         Der Entwurf ist ungeprüft und wirkt nicht auf Suche und Planung.
       </p>
       <p className="suchkern-text">
-        Ausgezeichnet: {methoden.length} Methoden
+        Ausgezeichnet: {methoden.length} Einträge des Katalogs
         {bedarf ? ` (${bedarf.werte.map((w) => `${jeBedarf.get(w.id) ?? 0} ${name('materialbedarf', w.id)}`).join(', ')})` : ''}, davon{' '}
         {mitPlaetzen} mit Materialplätzen je Schritt.
       </p>
@@ -100,7 +100,7 @@ export function MaterialEntwurfAbschnitt({ bundle }: { bundle: CatalogBundle }) 
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -180,7 +180,7 @@ export function MaterialEntwurfMethode({ bundle, kennung, material }: { bundle: 
                     {name('materialherkunft', p.herkunft)}
                     {p.aus_schritt ? <span className="muted"> aus Schritt {p.aus_schritt}</span> : null}
                   </td>
-                  <td>{JE[p.je ?? 'plan'] ?? p.je}</td>
+                  <td>{p.je ? (JE[p.je] ?? p.je) : '–'}</td>
                   <td>{(p.anforderung ?? []).map((a) => name('materialanforderung', a)).join(', ') || '–'}</td>
                 </tr>
               ))}

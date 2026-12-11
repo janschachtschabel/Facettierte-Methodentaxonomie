@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
 import { loadFmt4Data } from '../src/fmt4/laden.js';
-import { methodenFuerMaterialpruefung, pruefeMaterialEntwurf, type MaterialAuszeichnung } from '../src/materialentwurf.js';
+import { methodenFuerMaterialpruefung, bedarfWiderspruch, pruefeMaterialEntwurf, type MaterialAuszeichnung } from '../src/materialentwurf.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..');
@@ -66,6 +66,21 @@ describe('Materialentwurf (data/entwurf)', () => {
     expect(f).toContain('gruppenpuzzle Platz 6: höchstens 2 Anforderungen');
     expect(f).toContain('gruppenpuzzle Platz 7: unbekannte Menge klasse');
     expect(f).toContain(`${alt}: alte Kennung, gilt jetzt ${D.weiterleitungen![alt]}`);
+  });
+
+  it('meldet Widersprüche zwischen Bedarf, Herkunft und Plätzen', () => {
+    expect(bedarfWiderspruch('x', 'keins', ['vorlage'])).toEqual(['x: Bedarf keins, aber Herkunft vorlage']);
+    expect(bedarfWiderspruch('x', 'keins', ['allgemein', 'lernprodukt'])).toEqual([]);
+    expect(bedarfWiderspruch('x', 'standardausstattung', ['allgemein', 'thema'])).toHaveLength(1);
+    expect(bedarfWiderspruch('x', 'standardausstattung', ['allgemein', 'ausstattung'])).toEqual([]);
+    expect(bedarfWiderspruch('x', 'speziell', ['thema'])).toEqual(['x: Bedarf speziell ohne Werkzeug oder Ausstattung']);
+    expect(bedarfWiderspruch('x', 'speziell', ['thema', 'werkzeug'])).toEqual([]);
+    const a = kopie();
+    const k = Object.entries(a.methoden).find(([, e]) => (e.plaetze ?? []).length > 0 && !e.herkunft.includes('werkzeug'))![0];
+    a.methoden[k].plaetze = [{ schritt: a.methoden[k].plaetze![0].schritt, funktion: 'werkzeug', herkunft: 'werkzeug' }];
+    expect(pruefe(a).join('\n')).toContain(`${k} Platz 1: Herkunft werkzeug steht bei keiner Materialangabe`);
+    (a.methoden[k] as { herkunft?: string[] }).herkunft = undefined;
+    expect(pruefe(a).join('\n')).toContain(`${k}: Herkunft fehlt`);
   });
 
   it('gibt Methoden ohne Material (keins, standardausstattung) keine Materialplätze', () => {
