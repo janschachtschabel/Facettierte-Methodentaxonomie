@@ -363,7 +363,10 @@
       "rolle": "hinweis",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "fmt2.1",
+      "begruendung": "Format: Großgruppenformat mit Tischwechseln",
+      "begruendung_von": "claude",
+      "begruendung_datum": "2026-12-11"
     },
     {
       "facette": "objective.supported_process",
@@ -1008,6 +1011,19 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Organisation geteilt → Lehrkraft; Lernweg geteilt → Lernende; Inhalt geteilt → Lehrkraft. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "K41-CE043",
+        "facette": "method.specialized",
+        "vorher": [
+          true
+        ],
+        "nachher": [
+          true
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als Format (Großgruppenformat mit Tischwechseln); kein Situationssignal passt."
       }
     ]
   }

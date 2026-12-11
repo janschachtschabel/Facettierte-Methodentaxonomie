@@ -499,6 +499,17 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "selection.occasion",
+      "wert": "theorie-wirtschaft-ethik",
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "entscheidung:claude-2026-12-11",
+      "entschieden_von": "claude",
+      "entschieden": "2026-12-11"
+    },
+    {
       "facette": "objective.supported_process",
       "wert": "verstehen",
       "rolle": "angebot",
@@ -1223,6 +1234,17 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium"
+      },
+      {
+        "id": "K41-CE004",
+        "facette": "selection.occasion",
+        "vorher": [],
+        "nachher": [
+          "theorie-wirtschaft-ethik"
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): Anlass „theorie-wirtschaft-ethik“ (Entscheidungsprozesse in Politik und Wirtschaft); die Spezialisierung bleibt; fehlt der Anlass in der Anfrage, rückt die Methode weiter nach hinten."
       }
     ]
   }

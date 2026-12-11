@@ -128,6 +128,38 @@
       "name": "Verankerung an realer beruflicher Handlungssituation"
     }
   ],
+  "slot": [
+    {
+      "kennung": "lernsituation",
+      "name": "Lernsituation einführen",
+      "lernfunktion": [
+        "orientierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "erarbeitung",
+      "name": "Fachtheorie erarbeiten und anwenden",
+      "lernfunktion": [
+        "erwerb",
+        "anwendung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "diagnose",
+      "name": "Kompetenzstand und Reflexion",
+      "lernfunktion": [
+        "diagnose",
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Berufliche Lernsituation mit Handlungsauftrag"
   ],

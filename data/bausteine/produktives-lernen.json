@@ -131,6 +131,28 @@
       "name": "Regelmäßige fachliche Auswertung in der Schule"
     }
   ],
+  "slot": [
+    {
+      "kennung": "lernfragen",
+      "name": "Lernfragen vereinbaren",
+      "lernfunktion": [
+        "orientierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "auswertung",
+      "name": "Praxis fachlich auswerten",
+      "lernfunktion": [
+        "verstehen",
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Praxislerntagebuch und Reflexionsbogen"
   ],

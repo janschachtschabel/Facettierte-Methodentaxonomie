@@ -348,7 +348,10 @@
       "rolle": "hinweis",
       "stand": "aktiv",
       "review": "kuratiert",
-      "quelle": "fmt2.1"
+      "quelle": "fmt2.1",
+      "begruendung": "Format: muss vor der Instruktion stehen (produktives Scheitern); gilt nur an dieser Stelle",
+      "begruendung_von": "claude",
+      "begruendung_datum": "2026-12-11"
     },
     {
       "facette": "objective.supported_process",
@@ -943,6 +946,19 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil A: Die Rückmeldung kommt mit der anschließenden Instruktion (feedback.timing verzögert ist gesetzt). (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+      },
+      {
+        "id": "K41-CE053",
+        "facette": "method.specialized",
+        "vorher": [
+          true
+        ],
+        "nachher": [
+          true
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als Format (muss vor der Instruktion stehen (produktives Scheitern); gilt nur an dieser Stelle); kein Situationssignal passt."
       }
     ]
   }

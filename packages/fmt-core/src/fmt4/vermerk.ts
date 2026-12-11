@@ -14,6 +14,7 @@ export type HerkunftGruppe =
   | 'durchsicht'
   | 'freigabeliste'
   | 'regel'
+  | 'claude-entscheidung'
   | 'unbekannt';
 
 /** Wer eine Aussage hervorgebracht hat: KI, Person, Regel oder modellgestützte Durchsicht mit Freigabe. */
@@ -26,6 +27,11 @@ export const HERKUNFT_GRUPPEN: Record<HerkunftGruppe, { label: string; art: Herk
   typisierung: { label: 'Typisierung nach Durchsicht', art: 'kuration', erlaeuterung: 'Typisierung der Planungsinstrumente, modellgestützt durchgesehen und freigegeben.' },
   durchsicht: { label: 'Vorschlag nach Durchsicht', art: 'kuration', erlaeuterung: 'Vorschlag aus einer Durchsicht, freigegeben.' },
   freigabeliste: { label: 'Freigabeliste', art: 'kuration', erlaeuterung: 'Über eine Freigabeliste mit Begründung je Eintrag gesetzt (modellgestützte Kuration).' },
+  'claude-entscheidung': {
+    label: 'Entscheidung durch Claude',
+    art: 'kuration',
+    erlaeuterung: 'Strittiger Fall, im Auftrag des Projekts von Claude (Sprachmodell) mit Begründung entschieden; nicht von Fachpersonen geprüft.'
+  },
   regel: { label: 'aus einer Regel', art: 'regel', erlaeuterung: 'Aus einer festen Regel abgeleitet (Programmcode oder Datenregel).' },
   unbekannt: { label: 'ohne Angabe', art: 'unbekannt', erlaeuterung: 'Die Herkunft ist nicht vermerkt.' }
 };
@@ -38,7 +44,8 @@ export interface Vermerk {
   beleg: boolean;
 }
 
-export function herkunftGruppe(quelle: string | undefined, review: string | undefined): HerkunftGruppe {
+export function herkunftGruppe(quelle: string | undefined, review: string | undefined, entschiedenVon?: unknown): HerkunftGruppe {
+  if (entschiedenVon === 'claude' || quelle?.startsWith('entscheidung:claude')) return 'claude-entscheidung';
   if (!quelle) return 'unbekannt';
   if (quelle.startsWith('freigabe:')) return 'freigabeliste';
   if (quelle.startsWith('regel:')) return 'regel';
@@ -54,7 +61,7 @@ export function vermerkId(kennung: string, facette: string, wert: unknown, stand
 }
 
 export function vermerk(kennung: string, a: Aussage): Vermerk {
-  const herkunft = herkunftGruppe(a.quelle, a.review);
+  const herkunft = herkunftGruppe(a.quelle, a.review, a.entschieden_von);
   return {
     id: vermerkId(kennung, a.facette, a.wert, a.stand ?? 'aktiv'),
     herkunft,

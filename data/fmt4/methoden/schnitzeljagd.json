@@ -397,7 +397,10 @@
       "rolle": "hinweis",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "fmt2.1",
+      "begruendung": "Format: aufwendiges Stationsformat mit Rätselkette",
+      "begruendung_von": "claude",
+      "begruendung_datum": "2026-12-11"
     },
     {
       "facette": "requirements.space",
@@ -970,6 +973,19 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg geteilt → Lehrkraft; Sozialform geteilt → Lehrkraft. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "K41-CE052",
+        "facette": "method.specialized",
+        "vorher": [
+          true
+        ],
+        "nachher": [
+          true
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als Format (aufwendiges Stationsformat mit Rätselkette); kein Situationssignal passt."
       }
     ]
   }

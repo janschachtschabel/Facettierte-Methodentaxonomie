@@ -118,6 +118,38 @@
       "name": "Spätere Wiederaufnahme gegen Vergessenskurve (R-07)"
     }
   ],
+  "slot": [
+    {
+      "kennung": "einfuehrung",
+      "name": "Epochenthema und Kernfragen",
+      "lernfunktion": [
+        "orientierung"
+      ],
+      "reichweite": "r1",
+      "pflicht": true
+    },
+    {
+      "kennung": "arbeitsphase",
+      "name": "Tägliche Arbeitsphase",
+      "lernfunktion": [
+        "erwerb",
+        "konsolidierung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "abschluss",
+      "name": "Epochenabschluss und Lernstand",
+      "lernfunktion": [
+        "diagnose",
+        "metakognition"
+      ],
+      "reichweite": "r1",
+      "pflicht": true,
+      "nachKernphase": true
+    }
+  ],
   "material": [
     "Material zum Epochenthema für mehrere Wochen"
   ],

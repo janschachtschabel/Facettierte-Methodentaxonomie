@@ -11,3 +11,4 @@ export * from './vermerk.js';
 export * from './schritte.js';
 export * from './qualitaet.js';
 export * from './ablaufstruktur.js';
+export * from './schrittfluss.js';

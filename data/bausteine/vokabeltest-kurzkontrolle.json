@@ -86,6 +86,9 @@
     "lernstand-diagnostiziert",
     "wissen-konsolidiert"
   ],
+  "anlass": [
+    "test"
+  ],
   "dauerMin": 5,
   "dauerMax": 15,
   "gruppeMin": 1,

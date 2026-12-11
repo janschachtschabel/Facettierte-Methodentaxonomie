@@ -466,56 +466,58 @@
       "facette": "method.class",
       "wert": "klasse.methode",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+      "beleg": "Grenzfall nach Frage 0 (Hilfe, kein eigenes Vorgehen). Das geschlossene Vokabular kennt keine Klasse dafür; der Eintrag bleibt als „Methode und Technik“ geführt, weil er im Katalog als Hilfe zu einer Methode genutzt wird. Eine eigene Klasse (z. B. Sozialform, Werkzeug, Hilfe) wäre eine Vokabularerweiterung und bleibt offen.",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.uebung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: abgeleitet"
+      "beleg": "zweck_quelle: abgeleitet",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.kooperation",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: abgeleitet"
+      "beleg": "zweck_quelle: abgeleitet",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.einstieg",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 3,
-      "beleg": "zweck_quelle: abgeleitet"
-    },
-    {
-      "facette": "method.action_level",
-      "wert": "ebene.block",
-      "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "beleg": "zweck_quelle: abgeleitet",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.block",
       "rolle": "hinweis",
       "stand": "aktiv",
-      "review": "unreviewed",
-      "quelle": "regel:handlungsebene-2026-12-11"
+      "review": "freigegeben",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {

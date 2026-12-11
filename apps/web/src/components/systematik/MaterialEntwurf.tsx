@@ -9,7 +9,7 @@ const JE: Record<string, string> = {
 };
 
 /** Bezeichnung eines Werts aus einem Materialvokabular; unbekannte Codes erscheinen unverändert. */
-function bezeichner(e: MaterialEntwurf) {
+export function bezeichner(e: MaterialEntwurf) {
   const karte = new Map<string, Map<string, string>>(
     e.vokabulare.vokabulare.map((v) => [v.id, new Map(v.werte.map((w) => [w.id, w.label]))])
   );

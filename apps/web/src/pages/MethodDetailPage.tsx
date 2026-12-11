@@ -293,7 +293,7 @@ export function MethodDetailPage() {
           </div>
         </div>
         <MaterialEntwurfMethode bundle={bundle} kennung={b.kennung} material={b.material} />
-        <SchrittAuszeichnung kennung={b.kennung} labelFunktion={(c) => labelOf('lernfunktion', c)} />
+        <SchrittAuszeichnung kennung={b.kennung} labelFunktion={(c) => labelOf('lernfunktion', c)} bundle={bundle} />
       </section>
       {istHilfe(b) && (
         <div className="card methode-hilfe" role="region" aria-label="Was die Hilfe stützt">

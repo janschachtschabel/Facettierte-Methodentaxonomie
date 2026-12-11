@@ -576,38 +576,46 @@
       "facette": "method.class",
       "wert": "klasse.methode",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
-      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+      "beleg": "Der Kern ist ein festes Vorgehen (Stoff im Team erarbeiten, Mitlernende unterrichten); dass die Lernenden dabei Methoden wählen, macht es nicht zum Gerüst.",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.kooperation",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 1,
-      "beleg": "zweck_quelle: nachgeprueft"
+      "beleg": "zweck_quelle: nachgeprueft",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.purpose",
       "wert": "zweck.erarbeitung",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "rang": 2,
-      "beleg": "zweck_quelle: nachgeprueft"
+      "beleg": "zweck_quelle: nachgeprueft",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.action_level",
       "wert": "ebene.block",
       "rolle": "hinweis",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:typisierung_3.2.9"
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "freigegeben": "2026-12-11",
+      "entschieden_von": "claude"
     },
     {
       "facette": "assessment.norm",
@@ -616,14 +624,6 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN119"
-    },
-    {
-      "facette": "method.action_level",
-      "wert": "ebene.block",
-      "rolle": "hinweis",
-      "stand": "aktiv",
-      "review": "unreviewed",
-      "quelle": "regel:handlungsebene-2026-12-11"
     }
   ],
   "komposition": {

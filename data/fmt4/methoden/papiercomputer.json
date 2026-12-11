@@ -403,6 +403,17 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "selection.occasion",
+      "wert": "theorie-wirtschaft-ethik",
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "entscheidung:claude-2026-12-11",
+      "entschieden_von": "claude",
+      "entschieden": "2026-12-11"
+    },
+    {
       "facette": "objective.supported_process",
       "wert": "verstehen",
       "rolle": "angebot",
@@ -1062,6 +1073,17 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg geteilt → Lehrkraft; Inhalt Lehrkraft → geteilt; Sozialform geteilt → Lehrkraft; Bewertung Lehrkraft → geteilt. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "K41-CE007",
+        "facette": "selection.occasion",
+        "vorher": [],
+        "nachher": [
+          "theorie-wirtschaft-ethik"
+        ],
+        "freigegeben": "2026-12-11",
+        "entschieden_von": "claude",
+        "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): Anlass „theorie-wirtschaft-ethik“ (Systemanalyse von Einflussfaktoren); die Spezialisierung bleibt; fehlt der Anlass in der Anfrage, rückt die Methode weiter nach hinten."
       }
     ]
   }

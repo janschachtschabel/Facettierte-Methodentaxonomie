@@ -16273,6 +16273,160 @@
       "begruendung": "Typisierungsprüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): Die Beschreibung nennt ein prozessbegleitendes, längerfristiges Vorgehen; Handlungsebene ebene.stunde → ebene.einheit.",
       "freigegeben": "2026-12-11",
       "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY005",
+      "kennung": "juniorfirma-schuelerfirma",
+      "facette": "method.class",
+      "hinzufuegen": [
+        "klasse.geruest"
+      ],
+      "vorschlaege_erledigt": [
+        "klasse.methode"
+      ],
+      "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Produktion, Vertrieb und Buchhaltung werden über Wochen mit eigenen Methoden gefüllt; die Juniorfirma gibt Rahmen und Takt vor (Frage 2).",
+      "beleg": "Produktion, Vertrieb und Buchhaltung werden über Wochen mit eigenen Methoden gefüllt; die Juniorfirma gibt Rahmen und Takt vor (Frage 2).",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY006",
+      "kennung": "simulation-globale",
+      "facette": "method.class",
+      "hinzufuegen": [
+        "klasse.geruest"
+      ],
+      "vorschlaege_erledigt": [
+        "klasse.methode"
+      ],
+      "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Ort und Figuren rahmen die Arbeit; die Ereignisphase wird mit Schreib-, Rollen- und Sprechaufgaben gefüllt (Frage 2).",
+      "beleg": "Ort und Figuren rahmen die Arbeit; die Ereignisphase wird mit Schreib-, Rollen- und Sprechaufgaben gefüllt (Frage 2).",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY007",
+      "kennung": "produktives-lernen",
+      "facette": "method.class",
+      "hinzufuegen": [
+        "klasse.geruest"
+      ],
+      "vorschlaege_erledigt": [
+        "klasse.methode"
+      ],
+      "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Praxisplatz und Auswertungsgruppe sind der Rahmen; was dort geschieht, füllen andere Methoden (Frage 2).",
+      "beleg": "Praxisplatz und Auswertungsgruppe sind der Rahmen; was dort geschieht, füllen andere Methoden (Frage 2).",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY008",
+      "kennung": "dual-praxismodul",
+      "facette": "method.class",
+      "hinzufuegen": [
+        "klasse.geruest"
+      ],
+      "vorschlaege_erledigt": [
+        "klasse.methode"
+      ],
+      "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Vorbereitung, Praxisphase und Kolloquium sind der Rahmen; Beobachtung und Bericht füllen andere Methoden (Frage 2).",
+      "beleg": "Vorbereitung, Praxisphase und Kolloquium sind der Rahmen; Beobachtung und Bericht füllen andere Methoden (Frage 2).",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY009",
+      "kennung": "dual-praxismodul",
+      "facette": "method.action_level",
+      "hinzufuegen": [
+        "ebene.modul"
+      ],
+      "vorschlaege_erledigt": [
+        "ebene.einheit"
+      ],
+      "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Handlungsebene ebene.einheit → ebene.modul; passt zu Reichweite und Dauer (Regel Handlungsebene, Konsistenzregel K6).",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY010",
+      "kennung": "computerunterstuetztes-lernen",
+      "facette": "method.action_level",
+      "hinzufuegen": [
+        "ebene.phase"
+      ],
+      "vorschlaege_erledigt": [
+        "ebene.stunde"
+      ],
+      "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Handlungsebene ebene.stunde → ebene.phase; passt zu Reichweite und Dauer (Regel Handlungsebene, Konsistenzregel K6).",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY011",
+      "kennung": "unangeleitete-gruppenarbeit",
+      "facette": "method.action_level",
+      "hinzufuegen": [
+        "ebene.phase"
+      ],
+      "vorschlaege_erledigt": [
+        "ebene.stunde"
+      ],
+      "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Handlungsebene ebene.stunde → ebene.phase; passt zu Reichweite und Dauer (Regel Handlungsebene, Konsistenzregel K6).",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY012",
+      "kennung": "scaffolding-hilfen",
+      "facette": "method.action_level",
+      "hinzufuegen": [
+        "ebene.phase"
+      ],
+      "vorschlaege_erledigt": [
+        "ebene.stunde"
+      ],
+      "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Handlungsebene ebene.stunde → ebene.phase; passt zu Reichweite und Dauer (Regel Handlungsebene, Konsistenzregel K6).",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY013",
+      "kennung": "zielsetzung-planungsbogen",
+      "facette": "method.action_level",
+      "hinzufuegen": [
+        "ebene.phase"
+      ],
+      "vorschlaege_erledigt": [
+        "ebene.aufgabe"
+      ],
+      "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Handlungsebene ebene.aufgabe → ebene.phase; passt zu Reichweite und Dauer (Regel Handlungsebene, Konsistenzregel K6).",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-TY014",
+      "kennung": "satzmuster-redemittel",
+      "facette": "method.action_level",
+      "hinzufuegen": [
+        "ebene.phase"
+      ],
+      "vorschlaege_erledigt": [
+        "ebene.stunde"
+      ],
+      "begruendung": "Strittiger Fall der Typisierungsprüfung, entschieden durch Claude (Sprachmodell) im Auftrag von Jan am 2026-12-11 (docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md): Handlungsebene ebene.stunde → ebene.phase; passt zu Reichweite und Dauer (Regel Handlungsebene, Konsistenzregel K6).",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-11",
+      "fmt3_abweichung": null
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { fmt4, type Baustein } from '@fmt/core';
 import { QUELLTYP_TEXT, type Grad, type Quelltyp } from './belege.js';
 
-export type HerkunftArt = 'bestand' | 'typisierung' | 'ki' | 'vorschlag' | 'setzung' | 'freigabe' | 'regel' | 'sonst';
+export type HerkunftArt = 'bestand' | 'typisierung' | 'ki' | 'vorschlag' | 'setzung' | 'freigabe' | 'regel' | 'entscheidung' | 'sonst';
 
 export const HERKUNFT_TEXT: Record<HerkunftArt, string> = {
   bestand: 'aus dem bisherigen Katalog übernommen',
@@ -11,6 +11,7 @@ export const HERKUNFT_TEXT: Record<HerkunftArt, string> = {
   setzung: 'Setzung',
   freigabe: 'Freigabe nach Durchsicht',
   regel: 'aus einer Regel abgeleitet',
+  entscheidung: 'strittiger Fall, von Claude entschieden',
   sonst: 'ohne Angabe'
 };
 
@@ -38,7 +39,8 @@ const REGELN: Array<[string, HerkunftArt]> = [
   ['fmt3:vorschlag', 'vorschlag'],
   ['fmt3:setzung', 'setzung'],
   ['freigabe:', 'freigabe'],
-  ['regel:', 'regel']
+  ['regel:', 'regel'],
+  ['entscheidung:claude', 'entscheidung']
 ];
 
 export function herkunftArt(quelle: string | undefined): HerkunftArt {

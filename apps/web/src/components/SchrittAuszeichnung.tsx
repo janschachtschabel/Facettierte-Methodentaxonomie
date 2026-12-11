@@ -1,4 +1,5 @@
-import { fmt4 } from '@fmt/core';
+import { fmt4, type CatalogBundle } from '@fmt/core';
+import { bezeichner } from './systematik/MaterialEntwurf.js';
 import { useMethodenProfil } from '../data/methodenProfil.js';
 
 const ICAP_TEXT: Record<fmt4.IcapStufe, string> = {
@@ -26,10 +27,30 @@ const NACHWEIS_TEXT: Record<string, string> = {
  * Was die Ablaufschritte anregen können (Literaturprüfung 11.12.2026, P9/P10/P13): Modus nach ICAP je Schritt und ein
  * Abgleich von Ziel, Tun und Nachweis. Regelbasiert aus den Lernhandlungen abgeleitet, ungeprüft; wirkt nicht auf die Planung.
  */
-export function SchrittAuszeichnung({ kennung, labelFunktion }: { kennung: string; labelFunktion: (code: string) => string }) {
+export function SchrittAuszeichnung({
+  kennung,
+  labelFunktion,
+  bundle
+}: {
+  kennung: string;
+  labelFunktion: (code: string) => string;
+  bundle?: CatalogBundle | null;
+}) {
   const { profil } = useMethodenProfil(kennung);
   if (!profil) return null;
   const marken = fmt4.schrittMarken(profil).filter((m) => m.icap);
+  const entwurf = bundle?.materialEntwurf;
+  const name = entwurf ? bezeichner(entwurf) : (_v: string, c: string) => c;
+  const fluss = new Map(fmt4.schrittfluss(profil, entwurf?.auszeichnung.methoden[kennung]?.plaetze ?? []).map((f) => [f.nr, f]));
+  const flussText = (nr: number): string => {
+    const f = fluss.get(nr);
+    if (!f) return '';
+    const braucht = f.braucht.map((x) =>
+      x.art === 'material' ? `${name('materialfunktion', x.funktion)} (${name('materialherkunft', x.herkunft)})` : `Ergebnis aus Schritt ${x.ausSchritt}`
+    );
+    const erzeugt = f.erzeugt.some((x) => x.art === 'ergebnis') ? ['ein Arbeitsergebnis'] : [];
+    return [braucht.length ? `braucht ${braucht.join(', ')}` : '', erzeugt.length ? `erzeugt ${erzeugt.join(', ')}` : ''].filter(Boolean).join(' · ');
+  };
   if (!marken.length) return null;
   const haupt = fmt4.hauptfunktion(profil);
   const al = fmt4.alignment(profil);
@@ -45,12 +66,13 @@ export function SchrittAuszeichnung({ kennung, labelFunktion }: { kennung: strin
       </summary>
       <p className="muted" style={{ fontSize: 14 }}>
         Aus den Lernhandlungen jedes Schritts abgeleitet (nach Chi &amp; Wylie: aufnehmen, selbst tun, eigenes erzeugen, gemeinsam erzeugen). Das ist ein
-        Potenzial: ob es eintritt, hängt von der Umsetzung ab. Ungeprüft; wirkt nicht auf Suche und Planung.
+        Potenzial: ob es eintritt, hängt von der Umsetzung ab. Dazu, was ein Schritt braucht (Material oder ein Ergebnis eines früheren Schritts) und was er erzeugt. Ungeprüft; wirkt nicht auf Suche und Planung.
       </p>
       <ol style={{ fontSize: 14 }} aria-label="Modus je Schritt">
         {marken.map((m) => (
           <li key={m.nr} value={m.nr}>
             <span data-katalogtext>{m.text}</span> <span className="chip chip-a">kann anregen: {ICAP_TEXT[m.icap!]}</span>
+            {flussText(m.nr) && <span className="muted" data-testid="schrittfluss"> · {flussText(m.nr)}</span>}
           </li>
         ))}
       </ol>

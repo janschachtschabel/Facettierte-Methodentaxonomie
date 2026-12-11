@@ -103,6 +103,9 @@
       "grundlage": "S"
     }
   },
+  "anlass": [
+    "theorie-wirtschaft-ethik"
+  ],
   "dauerMin": 35,
   "dauerMax": 60,
   "gruppeMin": 4,

@@ -47,6 +47,11 @@ Bewusst nicht umgesetzt:
 
 Konsistenzhinweise danach: K2 64 · K3 0 · K5 55 · K6 3 · K7 34 · K8 7 · K9 61 · K10 64 · K11 15.
 
+## Dritter Schritt (11.12.2026 abends)
+
+- Strittige Typisierungsfälle und die 55 spezialisierten Methoden: von Claude entschieden, siehe `2026-12-11-strittige-faelle-entschieden.md` (K3 0, K5 0, 300er unverändert).
+- **braucht/erzeugt je Schritt (P17)** zusammen mit den Materialplätzen: `fmt4/schrittfluss.ts` leitet je Schritt ab, was er braucht (Materialplatz aus dem Materialentwurf oder Ergebnis eines früheren Schritts) und was er erzeugt (Arbeitsergebnis aus `act.create`/`act.plan` oder Wörtern wie „notieren“, „gestalten“; Artefakte aus `komposition.erzeugt` am letzten erzeugenden Schritt). 227 von 345 Methoden haben einen erzeugenden Schritt, 89 einen Schritt, der ein früheres Ergebnis nutzt. Die Methodenseite zeigt es je Schritt in „Was die Schritte anregen können“. Nur Anzeige, ungeprüft.
+
 ## Offen (Ausbau)
 
-braucht/erzeugt je Schritt mit M4, Begründung für 55 spezialisierte Methoden ohne Anlass oder Fach (K5), Prüfung der regelbasierten Angaben durch Fachpersonen.
+Prüfung der regelbasierten Angaben durch Fachpersonen; eigene Klasse für Sozialformen, Werkzeuge und Hilfen (Vokabularerweiterung); Kurations- und Statusangaben im künftigen Systematik-Repo prüfen.

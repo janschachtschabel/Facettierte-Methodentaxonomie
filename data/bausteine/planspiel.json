@@ -106,6 +106,9 @@
     "transfer-gezeigt",
     "lernen-reflektiert"
   ],
+  "anlass": [
+    "theorie-wirtschaft-ethik"
+  ],
   "dauerMin": 180,
   "dauerMax": 600,
   "gruppeMin": 12,
