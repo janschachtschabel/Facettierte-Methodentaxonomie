@@ -21,6 +21,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -47,12 +49,36 @@ def doi_normal(x: str) -> str:
     return x
 
 
-def _get_json(url: str, headers: dict | None = None) -> dict:
+# Bekannte, verlässliche Orte für freie Fassungen; sie werden vor unbekannten Hosts versucht.
+VERTRAUT = ("arxiv.org", "ncbi.nlm.nih.gov", "europepmc.org", "core.ac.uk", "files.eric.ed.gov", "zenodo.org",
+            "hal.science", "archives-ouvertes.fr", "pedocs.de", "ssoar.info", "econstor.eu", "osf.io", "doaj.org",
+            "figshare.com", "biorxiv.org", "psyarxiv.com", "edarxiv.org", "plos.org", "frontiersin.org",
+            "springeropen.com", "mdpi.com", "uni-", "tu-", ".edu", ".ac.uk", ".ac.at")
+
+
+def vertraut(url: str) -> bool:
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    return any(t in host for t in VERTRAUT)
+
+
+def _get_json(url: str, headers: dict | None = None, versuche: int = 3) -> dict:
+    """JSON holen, bei 429/5xx bis zu zweimal wiederholen (Retry-After, sonst 3 s, 6 s)."""
     if gesperrt(url):
         raise PermissionError(f"gesperrte Adresse: {url}")
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json", **(headers or {})})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        return json.loads(r.read().decode("utf-8"))
+    for v in range(versuche):
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or v == versuche - 1:
+                raise
+            try:
+                pause = min(float(e.headers.get("Retry-After", "")), 20.0)
+            except (TypeError, ValueError):
+                pause = 3.0 * (v + 1)
+            time.sleep(pause)
+    raise RuntimeError("unerreichbar")
 
 
 def _ort(quelle, url, art, lizenz="", version="", wirt="") -> dict:
@@ -166,9 +192,15 @@ def fundorte(doi: str) -> dict:
             continue
         gesehen.add(o["url"])
         sauber.append(o)
-    # PDFs zuerst, darin veröffentlichte Fassung vor akzeptierter vor Preprint
+    # PDFs zuerst; dann bekannte Repositorien und Verlage vor unbekannten Hosts; dann veröffentlichte Fassung
+    # vor akzeptierter vor Preprint
     rang = {"publishedVersion": 0, "acceptedVersion": 1, "submittedVersion": 2}
-    sauber.sort(key=lambda o: (o["art"] != "pdf", rang.get(o["version"], 3)))
+
+    def ort_rang(o):
+        if vertraut(o["url"]):
+            return 0
+        return 1 if o["wirt"] in ("publisher", "journal") else 2
+    sauber.sort(key=lambda o: (o["art"] != "pdf", ort_rang(o), rang.get(o["version"], 3)))
     return {"info": info, "orte": sauber, "protokoll": prot}
 
 

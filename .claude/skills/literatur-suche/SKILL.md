@@ -32,10 +32,10 @@ python .claude/skills/literatur-suche/scripts/suche.py "pedagogy typology resear
   | `openalex` | breit, mit Abstract und OA-Link | |
   | `crossref` | DOI-Metadaten | |
   | `dnb` | deutschsprachige Bücher, ISBN und URN | |
-  | `eric` | Bildungsforschung (US-IES), auch Berichte ohne DOI | ERIC-Nummer EJ…/ED…; ED-Berichte oft mit freier PDF |
-  | `semanticscholar` | Abstracts, Zitationszahlen, OA-PDF | ohne `SEMANTIC_SCHOLAR_API_KEY` oft HTTP 429, dann später erneut |
+  | `eric` | Bildungsforschung (US-IES), auch Berichte ohne DOI | englischsprachig suchen (deutsche Begriffe treffen fast nur Titel der 1970er); ERIC-Nummer EJ…/ED…; ED-Berichte oft mit freier PDF |
+  | `semanticscholar` | Abstracts, Zitationszahlen, OA-PDF | ohne `SEMANTIC_SCHOLAR_API_KEY` (kostenlos beantragen) praktisch immer HTTP 429 |
   | `arxiv` | Preprints (Informatik, Lernanalytik, KI in der Bildung) | Preprint ist kein begutachteter Beleg |
-  | `doaj` | Artikel aus Open-Access-Zeitschriften | |
+  | `doaj` | Artikel aus Open-Access-Zeitschriften | Wörter werden mit AND verknüpft; eigene Operatoren (AND/OR, Anführungszeichen) bleiben |
   | `core` | Volltexte aus Hochschulrepositorien | ohne `CORE_API_KEY` (kostenlos) nur wenige Anfragen, dann rund 10 Minuten gesperrt |
 - `--ab JAHR` frühestes Erscheinungsjahr, `-n` Treffer je Quelle.
 - `--protokoll docs/paper/literatur/suchprotokoll.md` hängt Suche (Zeit, Quelle, Trefferzahl, Abfrage-URL über die
@@ -43,7 +43,8 @@ python .claude/skills/literatur-suche/scripts/suche.py "pedagogy typology resear
 - Optional `LITERATUR_MAILTO` setzen (höfliche Nutzung von OpenAlex und Crossref), nur mit einer Adresse, die Jan
   freigegeben hat.
 
-Treffer mit freier Fassung zeigen eine Zeile `OA-Volltext:` (Link, kann auch eine Landeseite sein).
+Treffer mit freier Fassung zeigen eine Zeile `OA-Volltext:` (Link, kann auch eine Landeseite sein). Bei HTTP 429
+und 5xx wiederholt das Skript eine Anfrage bis zu zweimal (Wartezeit laut Server, sonst 3 s und 6 s).
 
 Das Skript beendet sich mit Code 1, wenn keine Quelle geantwortet hat. Ein Netzfehler ist kein Suchergebnis: dann
 nicht „nichts gefunden“ melden. In der Cloud-Umgebung sind diese Hosts gesperrt; dort auf Jans Rechner ausführen
@@ -61,7 +62,8 @@ python .claude/skills/literatur-suche/scripts/volltext.py --datei dois.txt --lad
 - Fragt Unpaywall (nur mit `LITERATUR_MAILTO`), OpenAlex, Semantic Scholar, CORE (nur mit `CORE_API_KEY`) und
   leitet arXiv-PDFs aus arXiv-DOIs ab. Zeigt alle Fundorte mit Lizenz, Fassung (veröffentlicht, akzeptiert,
   Preprint) und Art des Ortes (Verlag, Repositorium).
-- `--laden ORDNER` lädt die beste PDF (veröffentlichte Fassung zuerst), prüft PDF-Kopf und -Ende, höchstens 50 MB,
+- `--laden ORDNER` lädt die beste PDF (bekannte Repositorien und Verlage vor unbekannten Hosts, dann
+  veröffentlichte Fassung vor akzeptierter vor Preprint), prüft PDF-Kopf und -Ende, höchstens 50 MB,
   und legt daneben eine `.json` mit Herkunft, Lizenz und Abrufzeit ab. Antworten, die keine PDF sind (Anmeldeseite,
   Cookie-Sperre), werden verworfen. Den Titel in der PDF vor dem Zitieren von Hand prüfen.
 - Volltexte des Papers liegen auf Jans Rechner unter `paper\volltexte` (nicht in Git). Akzeptierte Fassungen und

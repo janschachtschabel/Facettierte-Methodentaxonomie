@@ -14,7 +14,10 @@ import datetime as _dt
 import html
 import json
 import os
+import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -27,10 +30,28 @@ class Uebersprungen(Exception):
     """Quelle bewusst nicht abgefragt (z. B. fehlender Schlüssel). Kein Netzfehler, kein Ergebnis."""
 
 
-def _get(url: str, headers: dict | None = None) -> str:
+WIEDERHOLEN = (429, 500, 502, 503, 504)
+
+
+def _warte(e: urllib.error.HTTPError, versuch: int) -> float:
+    try:
+        return min(float(e.headers.get("Retry-After", "")), 20.0)
+    except (TypeError, ValueError):
+        return 3.0 * (versuch + 1)
+
+
+def _get(url: str, headers: dict | None = None, versuche: int = 3) -> str:
+    """GET mit bis zu zwei Wiederholungen bei 429/5xx (Wartezeit aus Retry-After, sonst 3 s, 6 s)."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        return r.read().decode("utf-8")
+    for v in range(versuche):
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            if e.code not in WIEDERHOLEN or v == versuche - 1:
+                raise
+            time.sleep(_warte(e, v))
+    raise RuntimeError("unerreichbar")
 
 
 def _mailto() -> dict:
@@ -265,8 +286,15 @@ def parse_arxiv(text: str) -> list[dict]:
 
 
 # ---------- DOAJ (Open-Access-Zeitschriften) ----------
+def _und(q: str) -> str:
+    """Mehrere Wörter ohne eigene Operatoren mit AND verbinden (DOAJ verknüpft sonst mit OR)."""
+    if re.search(r'\b(AND|OR|NOT)\b|["()]', q):
+        return q
+    return " AND ".join(q.split())
+
+
 def doaj_url(q: str, n: int, ab: int | None) -> str:
-    such = q if not ab else f"({q}) AND bibjson.year:[{ab} TO 2100]"
+    such = _und(q) if not ab else f"({_und(q)}) AND bibjson.year:[{ab} TO 2100]"
     return ("https://doaj.org/api/search/articles/" + urllib.parse.quote(such, safe="")
             + "?" + urllib.parse.urlencode({"pageSize": str(n)}))
 
@@ -287,8 +315,8 @@ def parse_doaj(text: str) -> list[dict]:
 
 # ---------- CORE (Repositorien, Volltexte; ohne Schlüssel nur wenige Anfragen, dann ~10 Minuten Sperre) ----------
 def core_url(q: str, n: int, ab: int | None) -> str:
-    such = q if not ab else f"({q}) AND yearPublished>={ab}"
-    return "https://api.core.ac.uk/v3/search/works?" + urllib.parse.urlencode({"q": such, "limit": str(n)})
+    # Jahresfilter in der CORE-Abfrage liefert 0 Treffer (Test 2026-12-11); deshalb nur nachträglich filtern.
+    return "https://api.core.ac.uk/v3/search/works?" + urllib.parse.urlencode({"q": q, "limit": str(n)})
 
 
 def core_header() -> dict:

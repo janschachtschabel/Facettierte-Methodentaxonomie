@@ -130,6 +130,36 @@ class NeueQuellen(unittest.TestCase):
         finally:
             suche._get = orig
 
+    def test_doaj_woerter_mit_und(self):
+        self.assertIn("taxonomy%20AND%20teaching", suche.doaj_url("taxonomy teaching", 3, None))
+        self.assertIn("a%20OR%20b", suche.doaj_url("a OR b", 3, None))
+
+    def test_core_ohne_jahr_in_anfrage(self):
+        self.assertNotIn("yearPublished", suche.core_url("x", 3, 2010))
+
+    def test_wiederholung_bei_429(self):
+        import io
+        import urllib.error
+        aufrufe = []
+
+        class Ok:
+            def read(self): return b"ok"
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+
+        def urlopen(req, timeout=0):
+            aufrufe.append(1)
+            if len(aufrufe) == 1:
+                raise urllib.error.HTTPError("u", 429, "x", {"Retry-After": "0"}, io.BytesIO())
+            return Ok()
+        orig = suche.urllib.request.urlopen
+        suche.urllib.request.urlopen = urlopen
+        try:
+            self.assertEqual(suche._get("https://example.org"), "ok")
+            self.assertEqual(len(aufrufe), 2)
+        finally:
+            suche.urllib.request.urlopen = orig
+
     def test_standard_unveraendert(self):
         self.assertEqual(suche.STANDARD, "openalex,crossref,dnb")
 

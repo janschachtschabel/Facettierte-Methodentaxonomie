@@ -78,7 +78,8 @@ class Auswertung(unittest.TestCase):
             del os.environ["LITERATUR_MAILTO"]
         urls = [o["url"] for o in e["orte"]]
         self.assertNotIn("https://sci-hub.se/10.1/x", urls)
-        self.assertEqual(urls[0], "https://pub.example.com/1.pdf")  # veröffentlichte PDF zuerst
+        # Hochschulrepositorium (.edu) gilt als bekannt und kommt vor dem Verlag, der Verlag vor Unbekanntem
+        self.assertEqual(urls[:2], ["https://repo.example.edu/1.pdf", "https://pub.example.com/1.pdf"])
         self.assertEqual(urls.count("https://repo.example.edu/1.pdf"), 1)
         self.assertEqual(e["info"]["doi"], "10.1/x")
 
@@ -92,6 +93,23 @@ class Auswertung(unittest.TestCase):
             v._get_json = orig
         self.assertIn("uebersprungen", e["protokoll"][0])
         self.assertIn("Keine legale freie Fassung", v.markdown(e, None))
+
+
+class Reihenfolge(unittest.TestCase):
+    def test_bekannte_hosts_vor_unbekannten(self):
+        antworten = {"api.openalex.org": {"title": "T", "open_access": {"is_oa": True}, "locations": [
+            {"is_oa": True, "pdf_url": "https://langtaosha.org.cn/x/download/10/108", "version": "publishedVersion",
+             "source": {"type": "repository"}},
+            {"is_oa": True, "pdf_url": "https://arxiv.org/pdf/1706.03762", "version": "submittedVersion",
+             "source": {"type": "repository"}}]},
+            "api.semanticscholar.org": {}}
+        orig = v._get_json
+        v._get_json = lambda url, headers=None: antworten[url.split("/")[2]]
+        try:
+            e = v.fundorte("10.1/y")
+        finally:
+            v._get_json = orig
+        self.assertEqual(e["orte"][0]["url"], "https://arxiv.org/pdf/1706.03762")
 
 
 class Laden(unittest.TestCase):
