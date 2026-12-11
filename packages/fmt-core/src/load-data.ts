@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { OehSubjectCrosswalk } from './fach.js';
 import type { WloMaterialrollen } from './types.js';
+import type { MaterialAuszeichnung, MaterialVokabulare } from './materialentwurf.js';
 import type { Arrangement, Aussageart, Baustein, FacetMeta, FmtData, FmtMeta, Funktionskette, Passungsregel, Merkmal, Scheme, PlanungsprofileRegelsatz, TeilgruppenRegelsatz, WFeld } from './types.js';
 
 export function loadFmtData(dataDir: string): FmtData {
@@ -38,6 +39,14 @@ export function loadFmtData(dataDir: string): FmtData {
   const rollenPath = path.join(dataDir, 'crosswalk', 'wlo-materialrollen.json');
   const wloMaterialrollen = fs.existsSync(rollenPath) ? readJson<WloMaterialrollen>('crosswalk/wlo-materialrollen.json') : undefined;
 
+  // Materialanbindung, Entwurf (data/entwurf): nur Beschreibung, wirkt nicht auf Suche und Planung.
+  const entwurfVok = path.join(dataDir, 'entwurf', 'materialvokabulare.json');
+  const entwurfAus = path.join(dataDir, 'entwurf', 'materialauszeichnung.json');
+  const materialEntwurf =
+    fs.existsSync(entwurfVok) && fs.existsSync(entwurfAus)
+      ? { vokabulare: readJson<MaterialVokabulare>('entwurf/materialvokabulare.json'), auszeichnung: readJson<MaterialAuszeichnung>('entwurf/materialauszeichnung.json') }
+      : undefined;
+
   return {
     VERSION: meta.version,
     NS: meta.NS,
@@ -58,6 +67,7 @@ export function loadFmtData(dataDir: string): FmtData {
     beispiele,
     faecher,
     weiterleitungen,
-    wloMaterialrollen
+    wloMaterialrollen,
+    materialEntwurf
   };
 }

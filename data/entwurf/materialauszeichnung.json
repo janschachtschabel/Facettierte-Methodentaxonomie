@@ -1,0 +1,2366 @@
+{
+  "titel": "Materialauszeichnung der Methoden (Entwurf)",
+  "beschreibung": "Materialbedarf, Herkunft je Materialangabe (gleiche Reihenfolge wie beschreibung.material) und Materialplätze je Ablaufschritt. Vokabulare: data/entwurf/materialvokabulare.json. Wirkt nicht auf Suche, Planung und WLO-Suche.",
+  "status": "entwurf",
+  "stand": "2026-12-11",
+  "methoden": {
+    "abc-liste": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "abrufquiz": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "advance-organizer": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "aesthetische-forschung": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "thema"
+      ]
+    },
+    "aktives-zuhoeren": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "vorlage"
+      ]
+    },
+    "aktuelle-stunde": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "thema"
+      ]
+    },
+    "amerikanische-debatte": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "ampelabfrage": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "ampelspiel": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "allgemein",
+        "vorlage"
+      ]
+    },
+    "analogiebildung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "ankerfall": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "argumentationsmap": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "allgemein",
+        "allgemein",
+        "thema"
+      ]
+    },
+    "aufwaermen": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "thema"
+      ]
+    },
+    "autogrammjagd": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "barcamp": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "belehrbarer-ki-agent": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "beobachtungsbogen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "bestimmungsuebung": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "vorlage",
+        "thema",
+        "ausstattung"
+      ]
+    },
+    "bewegungspause": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "thema"
+      ]
+    },
+    "bisoziation": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "black-box-experiment": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "thema",
+        "thema",
+        "allgemein"
+      ]
+    },
+    "blended-learning": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "blitz-anwendung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "blitzlicht": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "brain-dump": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "brainstorming": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "brainwriting-635": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "thema",
+        "allgemein"
+      ]
+    },
+    "british-parliamentary-debate": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "buddy-book": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "case-based-learning": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "catwoe-analyse": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "chorsprechen": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "clustering-schreiben": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "cocktail-party": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "cognitive-apprenticeship": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "collective-notebook": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "computerunterstuetztes-lernen": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "ausstattung"
+      ]
+    },
+    "concept-cartoon": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "concept-mapping": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "cool-down-auswertung": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "cooperatives-offenes-lernen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "cornell-methode": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "daltonplan": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "darstellungswechsel": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "vorlage"
+      ]
+    },
+    "dauer-intervallmethode": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "thema",
+        "ausstattung"
+      ]
+    },
+    "deduktives-erlaeutern": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "deliberation": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "demonstration-nachmachen": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "demonstrationsexperiment": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "design-thinking": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "dialogisches-lernen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "differenzielles-lernen": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "digitale-messwerterfassung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "werkzeug",
+        "thema",
+        "vorlage"
+      ]
+    },
+    "diktat-klassisch": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "allgemein"
+      ]
+    },
+    "dilemmadiskussion": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "direkte-instruktion": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "drei-schritt-interview": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "drei-stufen-lektion": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "dual-praxismodul": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "dynamische-urteilsbildung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "e-portfolio-kurs": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "ecriture-automatique": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "eduscrum": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "allgemein",
+        "thema",
+        "vorlage"
+      ]
+    },
+    "egg-race": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "thema",
+        "ausstattung"
+      ]
+    },
+    "einzelarbeit-uebung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "elevator-pitch": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "allgemein",
+        "ausstattung"
+      ]
+    },
+    "entdeckendes-lernen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "entry-ticket": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "epochenunterricht": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "erfindungsaufgabe": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "erklaervideo": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "erlebnispaedagogik": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "erotematik": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "eselsbruecken-mnemonik": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "exit-ticket": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "exkursion": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "werkzeug"
+      ]
+    },
+    "exkursionsfuehrung-rezeptiv": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "experiment": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "experteninterview": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "fall-simulation-osce": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "fallstudie": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "fantasiereise": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "fehleranalyse": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "feynman-methode": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "fishbowl": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "allgemein"
+      ]
+    },
+    "flashcard-spaced-repetition": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "flipped": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "forschendes-lernen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "forumtheater": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "ausstattung"
+      ]
+    },
+    "fragenzirkel": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "thema",
+        "allgemein"
+      ]
+    },
+    "freewriting": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "freiarbeit": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "freiday-genius-hour": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema",
+        "werkzeug"
+      ]
+    },
+    "freie-internetrecherche": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "freies-stoebern-leseecke": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "freihandexperiment": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "freinet-druckerei": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "freispiel-primar": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "fuenf-e-zyklus": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "fuenf-finger-feedback": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "galeriemethode": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "gamification": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "gebundene-musik-rhythmus": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "gedankenexperiment": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "gemeinschaftliche-wissenskonstruktion": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "gerichtssimulation": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "thema",
+        "allgemein"
+      ]
+    },
+    "gespraechskreis": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "allgemein",
+        "thema"
+      ]
+    },
+    "gestaltungsaufgabe-gruppen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "godly-play": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "gradual-release": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "gruppen-karussell": {
+      "bedarf": "keins",
+      "herkunft": [
+        "lernprodukt",
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "gruppenarbeit-klassisch": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "gruppenbildung-zufall": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "gruppenpuzzle": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "gruppenrallye": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema",
+        "vorlage"
+      ]
+    },
+    "gruppenturnier": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "thema"
+      ]
+    },
+    "handlungsorientiertes-projekt": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "heimexperiment": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema",
+        "vorlage"
+      ]
+    },
+    "herausforderung-projekt": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "impulsreferat": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "induktives-entdecken": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "interaktives-whiteboard": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "jenaplan-kreis": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "jeux-dramatiques": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "ausstattung"
+      ]
+    },
+    "juniorfirma-schuelerfirma": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "vorlage"
+      ]
+    },
+    "just-in-time-teaching": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "kanban-lernboard": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "karikatur-bildanalyse": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "karteikarten-leitner": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "kartierung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "vorlage",
+        "allgemein",
+        "thema"
+      ]
+    },
+    "ki-chat": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "werkzeug"
+      ]
+    },
+    "ki-lernbegleiter-adaptiv": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "ki-prompt-werkstatt": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "ki-simulationsdialog": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "ki-textfeedback": {
+      "bedarf": "keins",
+      "herkunft": [
+        "lernprodukt",
+        "vorlage",
+        "werkzeug"
+      ]
+    },
+    "ki-tutor": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "werkzeug"
+      ]
+    },
+    "kj-methode": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "klanggeschichte": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "ausstattung",
+        "allgemein"
+      ]
+    },
+    "klassen-glossar": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "klassenarbeit-summativ": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "vorlage"
+      ]
+    },
+    "klassendiskussion": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "klassenmusizieren": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "allgemein"
+      ]
+    },
+    "klassenrat": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "klassenspaziergang": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "kofferpacken": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "kollegiale-fallberatung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "kompetenzraster-checkliste": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "kompetenzraster-diagnose": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "kooperatives-skript": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "kraftfeldanalyse": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "kreatives-schreiben": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "kriteriales-rubric": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "kriteriengeleitete-beobachtung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "kugellager": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "kwl-methode": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "laborfuehrerschein": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "ausstattung",
+        "vorlage",
+        "thema",
+        "thema"
+      ]
+    },
+    "laufdiktat": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "lautes-denken": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "lautleseverfahren": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "lehrervortrag": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "lehrfilm-rezeption": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "lehrgang": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "lehrgespraech": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "lehrkunst": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "leittextmethode": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "ausstattung",
+        "vorlage"
+      ]
+    },
+    "lern-bingo": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "lernbuero": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema",
+        "vorlage",
+        "thema"
+      ]
+    },
+    "lernen-am-modell": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "lernen-durch-lehren": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "lernentwicklungsgespraech": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "lernfeld-curriculum": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "lernplakat": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "allgemein",
+        "thema",
+        "thema"
+      ]
+    },
+    "lernpodcast-hoeren": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "lernportfolio": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "lernprodukt-galerie": {
+      "bedarf": "keins",
+      "herkunft": [
+        "lernprodukt",
+        "allgemein",
+        "vorlage"
+      ]
+    },
+    "lernspiel": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema",
+        "allgemein"
+      ]
+    },
+    "lerntagebuch": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "lerntempo-duett": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "lerntheke": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "lernvertrag": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "lernwerkstatt": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "thema",
+        "allgemein"
+      ]
+    },
+    "lesetagebuch": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "allgemein",
+        "thema"
+      ]
+    },
+    "literaturkreis": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "thema"
+      ]
+    },
+    "live-abstimmung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "werkzeug"
+      ]
+    },
+    "loci-methode": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "loesungsbeispiele": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "makerspace-tueftelwerkstatt": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "markt-der-moeglichkeiten": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "thema",
+        "allgemein"
+      ]
+    },
+    "marshmallow-challenge": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "mastery-learning-bloom": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema",
+        "thema"
+      ]
+    },
+    "mathekonferenz": {
+      "bedarf": "keins",
+      "herkunft": [
+        "lernprodukt",
+        "vorlage",
+        "vorlage",
+        "thema"
+      ]
+    },
+    "meldekette": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "messreihe-auswertung": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "allgemein",
+        "thema"
+      ]
+    },
+    "methode-66": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "methodische-uebungsreihe": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "ausstattung",
+        "vorlage"
+      ]
+    },
+    "microlearning-impuls": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "microlearning-spaced": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "microteaching": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "mind-mapping": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "model-united-nations": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "modellbildung": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "thema",
+        "allgemein",
+        "thema"
+      ]
+    },
+    "modellexperiment": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "vorlage"
+      ]
+    },
+    "mooc-kursformat": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "morphologischer-kasten": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "muendliche-leistungsabfrage": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "vorlage"
+      ]
+    },
+    "multiple-choice-test": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "werkzeug"
+      ]
+    },
+    "murmelgruppe": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "museumsgang": {
+      "bedarf": "keins",
+      "herkunft": [
+        "lernprodukt",
+        "allgemein"
+      ]
+    },
+    "mystery-methode": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "thema",
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "netzplantechnik-projekt": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "nominal-group-technique": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "numbered-heads-together": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "one-minute-paper": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "open-space": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "vorlage"
+      ]
+    },
+    "osborn-checkliste": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "pair-programming": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema",
+        "thema"
+      ]
+    },
+    "papiercomputer": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "parlamentssimulation": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "partnerarbeit": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "partnerpuzzle": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "pecha-kucha": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "peer-assessment": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "peer-feedback-rubric": {
+      "bedarf": "keins",
+      "herkunft": [
+        "vorlage",
+        "lernprodukt"
+      ]
+    },
+    "peer-instruction": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "thema",
+        "werkzeug"
+      ]
+    },
+    "peer-tutoring": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "pinnwandmoderation": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein",
+        "thema",
+        "allgemein"
+      ]
+    },
+    "placemat": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "planspiel": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "planspiel-simulation-computer": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "podcast-produktion": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "podiumsdiskussion": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "pomodoro-lernzyklus": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "positionslinie": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "poster-session": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "praxisauftrag-arbeitsplatz": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "pro-contra-debatte": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "ausstattung",
+        "vorlage"
+      ]
+    },
+    "problemorientiertes-lernen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema",
+        "thema"
+      ]
+    },
+    "productive-failure": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "produktives-lernen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "programmierte-unterweisung": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "projektmethode": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "provokationstechnik": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "punktabfrage": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "quellenkritik-faktencheck": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "redestabrunde": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "referat": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "reflexionsprompt": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "relevanzbaum": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "reverse-brainstorming": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "reziprokes-lesen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "rollenspiel": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "rosenshine-daily-review": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "satzmuster-redemittel": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "scaffolding-hilfen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "werkzeug"
+      ]
+    },
+    "scamper": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "schneeball-verfahren": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "schnitzeljagd": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "vorlage"
+      ]
+    },
+    "schreiben-mit-schreibrahmen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "schreibgespraech": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "schreibkonferenz": {
+      "bedarf": "keins",
+      "herkunft": [
+        "lernprodukt",
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "schuelercoaching": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "schuelerlabor-frei": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "ausstattung",
+        "vorlage"
+      ]
+    },
+    "sechs-denkhuete": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "selbstevaluation-bogen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "selbstorganisiertes-lernen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "serious-game": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "thema"
+      ]
+    },
+    "service-learning": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema",
+        "vorlage"
+      ]
+    },
+    "siebensprung-pbl": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "allgemein",
+        "thema"
+      ]
+    },
+    "simulation-globale": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "allgemein",
+        "thema",
+        "allgemein",
+        "werkzeug"
+      ]
+    },
+    "sketchnotes": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "sokratisches-gespraech": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "allgemein"
+      ]
+    },
+    "sos-modell": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "allgemein"
+      ]
+    },
+    "soziometrie-aufstellung": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "allgemein"
+      ]
+    },
+    "spielform-zielspiel": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "ausstattung",
+        "ausstattung"
+      ]
+    },
+    "spiral-wiederholung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "sportmotorischer-test": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "ausstattung",
+        "vorlage",
+        "thema"
+      ]
+    },
+    "sprachvergleich": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "sq3r-lesemethode": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "standbild": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "station-rotation-blended": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "thema",
+        "vorlage"
+      ]
+    },
+    "stationenlernen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "stationstraining-bewegung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "ausstattung",
+        "thema"
+      ]
+    },
+    "stegreiftheater": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "stilleuebung": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "stop-motion-erklaerfilm": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "allgemein",
+        "vorlage"
+      ]
+    },
+    "storyline-methode": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema",
+        "thema"
+      ]
+    },
+    "storytelling": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "strukturierte-gruppenreflexion": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "strukturierte-kontroverse": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "strukturlegetechnik": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "stummer-impuls": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "supervision-gruppe": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "survey-feedback": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "switch-rollentausch": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "swot-analyse": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "synektik": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "szenario-technik": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "szenische-interpretation": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "tafelabschrift-abschreiben": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "allgemein"
+      ]
+    },
+    "tafelbild-entwicklung": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "tandem-lernen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "team-based-learning": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema",
+        "allgemein"
+      ]
+    },
+    "teil-ganz-ueben": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "thema",
+        "ausstattung"
+      ]
+    },
+    "text-exzerpieren": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema",
+        "vorlage"
+      ]
+    },
+    "textlupe": {
+      "bedarf": "keins",
+      "herkunft": [
+        "lernprodukt",
+        "ausstattung"
+      ]
+    },
+    "thinking-at-the-edge": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "tps": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "training-sozialer-fertigkeiten": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "transferauftrag-variation": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "uebung-variation": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "umfrage": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "unangeleitete-gruppenarbeit": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "ursache-wirkungs-diagramm": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "vbe": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "vergleichende-instruktion": {
+      "bedarf": "keins",
+      "herkunft": [
+        "lernprodukt"
+      ]
+    },
+    "verschachteltes-ueben": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "versuchsplanung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "versuchsprotokoll": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "videoprojekt": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "werkzeug",
+        "vorlage",
+        "thema"
+      ]
+    },
+    "vier-ecken-methode": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "vier-stufen-methode": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "ausstattung",
+        "vorlage"
+      ]
+    },
+    "vokabeltest-kurzkontrolle": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "vorfuehrung-rueckmeldung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "vorhersage-aufgabe": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "vorlesen-lesung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "vorlesung-klassisch": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "vortrag-prompts": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "votum-ei": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "waldpaedagogik": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "ausstattung",
+        "thema"
+      ]
+    },
+    "walt-disney-methode": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "wandzeitung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "allgemein",
+        "allgemein",
+        "thema",
+        "allgemein"
+      ]
+    },
+    "webquest": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "werkstattunterricht": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "thema"
+      ]
+    },
+    "wiki-kollaboration": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "werkzeug",
+        "vorlage"
+      ]
+    },
+    "wirbelgruppe": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "wochenplanarbeit": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "woerterwiese": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "allgemein",
+        "thema"
+      ]
+    },
+    "world-cafe": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "allgemein",
+        "allgemein",
+        "vorlage"
+      ]
+    },
+    "wortwolke": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "zickzack-dialog": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "zielscheiben-feedback": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "zielsetzung-planungsbogen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "zukunftskonferenz": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "ausstattung"
+      ]
+    },
+    "zukunftswerkstatt": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "zwei-sterne-ein-wunsch": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "vorlage"
+      ]
+    }
+  }
+}
