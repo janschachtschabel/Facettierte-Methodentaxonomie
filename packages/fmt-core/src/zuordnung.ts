@@ -752,7 +752,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['zeitMin', /(\d{1,2})\s*stunden\b/, (m) => Number(m[1]) * 60],
     ['zeitMin', /\b(?:eine|einer|einzel|unterrichts|schul)\s?stunde\b/, () => 45],
     // „Klasse ab 9“ (reale WLO-Pläne, 2026-12-11) wie „Klasse 9“.
-    ['bildungsstufe', /(?:klasse|klassenstufe|jahrgang|jahrgangsstufe|jg\.?|\bkl\.?|\bklase)\s*(?:ab\s+)?(\d{1,2})\b/, (m) => stageOfGrade(Number(m[1]))],
+    ['bildungsstufe', /(?:klasse|klassenstufe|jahrgang|jahrgangsstufe|jg\.?|\bkl\.?|\bklase)\s*(?:ab\s+)?(\d{1,2})\b(?!\.?\s*(?:ausbildungs|lehr)jahr)/, (m) => stageOfGrade(Number(m[1]))],
     ['bildungsstufe', /\b(\d{1,2})\.\s*(?:klasse|jahrgang)/, (m) => stageOfGrade(Number(m[1]))],
     ['bildungsstufe', /grundschul|primarstufe/, () => 'primar'],
     ['bildungsstufe', /sekundarstufe\s*(?:i|1)\b|sek\.?\s*(?:i|1)\b|mittelstufe|realschule|gesamtschule|hauptschule/, () => 'sek1'],
@@ -770,7 +770,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ],
     [
       'bildungsstufe',
-      /\bberufsvorbereitungsjahr\b|\bbvj\b|\bausbildungsvorbereitung\b|\bmeisterschule\b|\bausbildereignung\b|\bada-schein\b|berufsschul|\bberufskolleg\w*|\bfachschule\b|berufsfachschul\w*|handelsschul\w*|\bpflegeschule\w*|berufsbildung|auszubildende|azubi|\blehrjahr\b|\w+ausbildung\b|\bausbildung\b|\blernfeld\b|fachinformatiker|kaufleute|kaufmann|kauffrau|mechatroniker|elektroniker|\w+fachleute\b|uberbetrieblich\w*/,
+      /\bberufsvorbereitungsjahr\b|\bbvj\b|\bausbildungsvorbereitung\b|\bmeisterschule\b|\bausbildereignung\b|\bada-schein\b|berufsschul|\bberufskolleg\w*|\bfachschule\b|berufsfachschul\w*|handelsschul\w*|\bpflegeschule\w*|berufsbildung|auszubildende|azubi|\blehrjahr\b|\bausbildungsjahr\w*|\w+ausbildung\b|\bausbildung\b|\blernfeld\b|fachinformatiker|kaufleute|kaufmann|kauffrau|mechatroniker|elektroniker|\w+fachleute\b|uberbetrieblich\w*/,
       () => 'berufsbildung'
     ],
     ['bildungsstufe', /\w*studium\b|\buni\b|\btutorium\b|studiengang|\bsemester\b/, () => 'hochschule'],
@@ -1103,6 +1103,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // „(Fehler-)Diagnose am Fahrzeug / an der Bordelektrik“ ist eine technische Diagnose, keine Lerndiagnose: das Wort
     // fällt für Ansatz, Lernfunktion und die semantische Lesart weg.
     const tPos = withoutNegated(t).replace(TECHNISCHE_DIAGNOSE, ' ');
+    // An explicit level in the opening sentence ("Deutsch, Grundschule, 90 Minuten.") wins over levels named later
+    // ("wie in Klasse 6", "aus der Sek I bekannt"); there the rules keep their order (WLO-Frischsatz 2026-12-11).
+    {
+      const kopf = (tPos.split('\n')[0] || '').split(/(?<!\d)\.\s/)[0] || '';
+      for (const [feld, re, fn] of RULES) {
+        if (feld !== 'bildungsstufe' || 'bildungsstufe' in kriterien) continue;
+        const m = re.exec(kopf);
+        if (m) take(feld, fn(m), m[0].trim());
+      }
+    }
     RULES.forEach(([feld, re, fn]) => {
       if (feld === 'zielart' || feld === 'zieltyp') return;
       const m = re.exec(NEGATION_AWARE.has(feld) ? t : tPos);
@@ -1593,7 +1603,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // At the first main step without a method of the outside order (learning action), such a method comes first
         // among those equal in all tiers above.
         // A whole arrangement (reichweite r3, e.g. Stationenlernen) is no phase to be pulled in this way.
-        currentBevorzugtOffen && (bevorzugtRang(a, b.kennung) === 0 || (rang.get(b.reichweite) ?? 0) > 2) ? 1 : 0,
+        currentBevorzugtOffen && (bevorzugtRang(a, b.kennung) === 0 || (rang.get(b.reichweite) ?? 0) > 2 || fachfremd(b)) ? 1 : 0,
         // Test 300: a step that names its typical methods (experiment, speaking) takes one of them before other methods
         // that fit equally; a named method is a wish.
         // Graded by the order of the list: the first typical method comes before the later ones.
@@ -1632,7 +1642,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // A named method gets its bonus at the step reserved for it, not at an earlier step it could also serve.
         mentioned: genanntHier,
         begleitziel,
-        bevorzugt: bevorzugtRang(a, b.kennung),
+        // A method of another subject area is no near equivalent: the outside order does not lift it over the subject's own
+        // methods (WLO-Realtest 2026-12-11: Freihandexperiment opened politics lessons).
+        bevorzugt: fachfremd(b) ? 0 : bevorzugtRang(a, b.kennung),
         taxonomiePassung: taxonomieSoftScore(b, a)
       })
     };
@@ -1872,6 +1884,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const kreativFremd = (b: Baustein, genannt: boolean) => !genannt && kreativTechnik(b) && kreativNichtHier();
 
   /** Place of the method in the outside order (1 = first, falling to 0 at the end; 0 when not listed). */
+  /** The method belongs to other subject areas than the request's (neither its own nor cross-subject). */
+  function fachfremd(b: Baustein): boolean {
+    return Boolean(currentArea) && Boolean(b.fachbereich?.length) && !areaFits(b) && !b.fachbereich!.includes('uebergreifend');
+  }
+
   function bevorzugtRang(a: MatchRequest, kennung: string): number {
     const liste = list(a.bevorzugt);
     const i = liste.indexOf(kennung);
