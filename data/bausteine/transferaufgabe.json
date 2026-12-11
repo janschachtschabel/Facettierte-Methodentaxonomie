@@ -1,0 +1,154 @@
+{
+  "kennung": "transferaufgabe",
+  "name": "Transferaufgabe",
+  "alternativname": [
+    "Anwendungsaufgabe",
+    "Übertragungsaufgabe"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende lösen in Einzel- oder Partnerarbeit eine oder mehrere Aufgaben, die das Gelernte auf einen neuen Fall, ein neues Beispiel oder eine veränderte Ausgangslage übertragen; Lösungen werden verglichen und gesichert.",
+  "piktogramm": "uebung",
+  "ansatz": [
+    "uebung",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "anwendung",
+    "konsolidierung"
+  ],
+  "engagement": [
+    "konstruktiv",
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit",
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "bewertung": "lehrkraft",
+    "lernweg": "lernende",
+    "sozial": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron",
+    "distanz",
+    "asynchron"
+  ],
+  "rolle": [
+    "instrukteur",
+    "coach"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "verschachtelt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
+  "vorbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "nachbedingung": [
+    "transfer-gezeigt"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 1,
+  "gruppeMax": 400,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Nach der Erarbeitung fehlt oft eine eigene Arbeitsphase, in der Lernende das Neue selbstständig auf einen anderen Fall übertragen; ein Kurztransfer von fünf Minuten reicht dafür nicht.",
+  "durchfuehrung": [
+    "Eine oder mehrere Aufgaben mit neuem Fall oder veränderter Ausgangslage stellen, gestuft nach Schwierigkeit",
+    "Lernende bearbeiten die Aufgaben einzeln oder im Tandem",
+    "Lösungswege im Tandem oder Plenum vergleichen und an einer Schülerlösung sichern"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "neuer-fall",
+      "name": "Neuer Fall oder veränderte Ausgangslage statt Wiederholung des Beispiels"
+    }
+  ],
+  "material": [
+    "Transferaufgaben zum Thema, gestuft nach Schwierigkeit"
+  ],
+  "variante": [
+    "Wahlaufgaben auf zwei Niveaus",
+    "Transfer auf einen Fall aus der Lebenswelt der Lernenden"
+  ],
+  "hinweis": "Neu aus dem realen WLO-Testsatz (2026-12-11): Unterrichtspläne von Lehrkräften haben fast immer eine Anwendungs- oder Transferphase von 15 bis 30 Minuten; dem Katalog fehlte dafür eine allgemeine Methode (nur der Kurztransfer bis 12 Minuten).",
+  "qualitaetsrisiko": [
+    "Aufgaben wiederholen nur das Beispiel und verlangen keinen Transfer",
+    "Zu großer Transfersprung überfordert ohne gestufte Hilfen"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "befund": "Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.",
+      "quelle": "Meyer 1987; Mühlhausen 2023",
+      "geltung": "Deutschsprachiger Schul-, Berufs- und Hochschulbereich",
+      "umstritten": "Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Lerntransfer",
+      "url": "https://de.wikipedia.org/wiki/Lerntransfer",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.78,
+    "y": 1.82
+  }
+}

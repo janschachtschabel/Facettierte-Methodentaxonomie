@@ -66,7 +66,7 @@ zu generisch (166), Methode passt nicht (128), Ziel verfehlt (95), keine fachlic
 
 ## Verbesserungen nach dem Gutachten (2026-12-11)
 
-Gemessen auf den 178 Fällen und dem 300er-Satz (`nach-regeln.json`). Das Gutachten liegt als
+Gemessen auf den 178 Fällen und dem 300er-Satz (`nach-verbesserung.json`). Das Gutachten liegt als
 `apps/server/test/wlo-real/gutachten.json` vor: 389 Methoden, die die Gutachter im App-Plan unpassend nannten.
 
 | Stand | Zeit gedeckt | unpassende bleiben (WLO) | `blitz-anwendung` | 300er unpassend |
@@ -74,6 +74,7 @@ Gemessen auf den 178 Fällen und dem 300er-Satz (`nach-regeln.json`). Das Gutach
 | Ausgang (main 0b943e7) | 93/109 | 389/389 | 110 | 120/469 |
 | Kurzmethode füllt keine Arbeitsphase | 101/109 | 346/389 | 51 | 126/469 |
 | + Spezialformat nur mit Anlass | 101/109 | 343/389 | 51 | 124/469 |
+| + neue Methode Transferaufgabe | 101/109 | 335/389 | 47 | 117/469 |
 
 - **Kurzmethode füllt keine Arbeitsphase:** In einem Hauptschritt ab 15 Minuten kommt eine Methode mit höchstens
   15 Minuten Höchstdauer zuletzt, wenn sie höchstens zwei Drittel der Schrittzeit tragen kann.
@@ -81,8 +82,11 @@ Gemessen auf den 178 Fällen und dem 300er-Satz (`nach-regeln.json`). Das Gutach
 - **Spezialformat nur mit Anlass:** Eine spezialisierte Methode, die weder genannt noch für den Schritt typisch ist und
   im Text keinen Bezug hat (semantische Nähe unter 0,3), kommt in einem Hauptschritt nach allgemeinen Methoden.
   Grund: „Schreiben mit Schreibrahmen“ wurde nach der ersten Regel zum neuen Lückenfüller (46-mal unpassend).
-- **Katalogslücke:** Für einen Transferschritt von 20 bis 30 Minuten gibt es kaum allgemeine Methoden; deshalb springen
-  Spezialformate ein. Eine allgemeine „Transferaufgabe“ (15–35 Minuten) gewann im Blindvergleich WLO 54:14 und 300er
-  66:24 (Noten 3,72 → 3,10 und 3,45 → 2,92). Sie ist ein Datenvorschlag und noch nicht im Katalog.
+- **Katalogslücke geschlossen:** Für einen Transferschritt von 20 bis 30 Minuten gab es kaum allgemeine Methoden; deshalb
+  sprangen Spezialformate ein. Die neue Methode „Transferaufgabe“ (15–35 Minuten, Einzel- oder Partnerarbeit, alle
+  Fachbereiche, Status Entwurf, Aufnahme von Jan am 2026-12-11 freigegeben) gewann im Blindvergleich gegen den Stand
+  ohne sie WLO 54:14 und 300er 66:24 (Noten 3,72 → 3,10 und 3,45 → 2,92). Sie ist die erste Neuaufnahme nach der
+  Migration (`provenienz.neu_4_1`); Tests, die mit Ausgangsständen vergleichen, lassen Neuaufnahmen aus
+  (`packages/fmt-core/test/neuaufnahmen.ts`). Im 300er sinkt Experiment von 17 auf 16 von 19.
 - **Nicht umgesetzt:** weniger Phasen je Plan. Das Weglassen von Rand- oder Nachschritten bricht die Ablaufprüfung
   (R-04: jede Funktion der Kette muss abgedeckt sein); das braucht eine Entscheidung über die Kettenvorlagen.

@@ -2496,6 +2496,24 @@
         "thema"
       ]
     },
+    "transferaufgabe": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "aufgabe",
+          "herkunft": "thema",
+          "je": "person",
+          "anforderung": [
+            "gestuft",
+            "mit-loesung"
+          ]
+        }
+      ]
+    },
     "transferauftrag-variation": {
       "bedarf": "vorzubereiten",
       "herkunft": [

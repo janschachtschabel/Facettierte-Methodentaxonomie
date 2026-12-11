@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { loadSuchkernData } from '../../src/suchkern/laden.js';
 import { loadFmt4Data } from '../../src/fmt4/laden.js';
+import { KATALOG } from '../neuaufnahmen.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const DATA = path.join(ROOT, 'data');
@@ -49,9 +50,9 @@ describe('ohne data/fmt3', () => {
   });
 
   it('die Lader laden ohne data/fmt3', () => {
-    expect(loadFmt4Data(DATA).methoden.length).toBe(345);
+    expect(loadFmt4Data(DATA).methoden.length).toBe(KATALOG);
     const f3 = loadSuchkernData(DATA);
-    expect(f3.methoden.length).toBe(345);
+    expect(f3.methoden.length).toBe(KATALOG);
     expect(f3.vokabulare.length).toBeGreaterThan(0);
   });
 });

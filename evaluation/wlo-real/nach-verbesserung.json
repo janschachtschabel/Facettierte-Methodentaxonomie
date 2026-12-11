@@ -1,5 +1,5 @@
 {
- "label": "nach-regeln",
+ "label": "nach-verbesserung",
  "kennzahlen": {
   "faelle": 178,
   "stufe": "170/177 (96 %)",
@@ -18,8 +18,8 @@
    "aehnlich": 254,
    "aehnlichImAppPlan": 15
   },
-  "fehlbesetzt": "343/389",
-  "haeufigste": "blitz-anwendung 51, abrufquiz 46, stummer-impuls 45, brain-dump 35, numbered-heads-together 31, partnerarbeit 26"
+  "fehlbesetzt": "335/389",
+  "haeufigste": "transferaufgabe 65, blitz-anwendung 47, abrufquiz 46, stummer-impuls 45, brain-dump 35, numbered-heads-together 31"
  },
  "roh": {
   "faelle": 178,
@@ -60,12 +60,16 @@
   },
   "fehlbesetzt": {
    "gesamt": 389,
-   "bleiben": 343
+   "bleiben": 335
   },
   "haeufigste": [
    [
+    "transferaufgabe",
+    65
+   ],
+   [
     "blitz-anwendung",
-    51
+    47
    ],
    [
     "abrufquiz",
@@ -96,12 +100,8 @@
     24
    ],
    [
-    "schreiben-mit-schreibrahmen",
-    21
-   ],
-   [
-    "aktives-zuhoeren",
-    21
+    "freihandexperiment",
+    20
    ]
   ],
   "fehler": {
@@ -162,7 +162,6 @@
     "47dd41ca-a49e-41c2-971b-653696bf4546",
     "4b118c79-3e1b-4eb6-918c-793e1b8eb66e",
     "4c9bb4f4-dbfa-4679-85db-18a7cbe405d0",
-    "4cc1f70a-535e-4ebd-b2c9-951ed6ac6299",
     "4e461752-bf09-4a42-b1c9-0de98374e0f1",
     "4f2e1649-0d4c-49d8-a2fc-861413686305",
     "4ff6682d-6940-4927-984f-cdb83c641f84",
@@ -226,7 +225,6 @@
     "ae044e43-a88e-4020-b01b-66e98badab05",
     "af12059d-3650-485a-86d9-59827e9011da",
     "b2193429-3424-4043-a3ab-c517e0492d9b",
-    "b356644e-2c28-4f1c-8a7e-68b5796efaf0",
     "b36e8487-3e2f-46d5-9c93-eaf32b845be7",
     "b4d43847-f5b0-4d67-9438-47f5b03d6711",
     "b5b63278-7ae5-4516-b632-787ae505169c",
@@ -402,7 +400,7 @@
     {
      "phase": "Transfer",
      "min": 35,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Diagnose (Lernstand sichtbar machen)",
@@ -443,7 +441,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 20,
-     "kennung": "fishbowl"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -520,7 +518,7 @@
     {
      "phase": "Transfer",
      "min": 26,
-     "kennung": "verschachteltes-ueben"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -591,7 +589,7 @@
     {
      "phase": "Elaborate: auf neue Situationen anwenden",
      "min": 24,
-     "kennung": "ki-textfeedback"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Evaluate: Lernstand feststellen",
@@ -781,7 +779,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 20,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -817,7 +815,7 @@
     {
      "phase": "Elaborate: auf neue Situationen anwenden",
      "min": 26,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Evaluate: Lernstand feststellen",
@@ -966,7 +964,7 @@
     {
      "phase": "Transfer",
      "min": 33,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -1007,7 +1005,7 @@
     {
      "phase": "Transfer",
      "min": 29,
-     "kennung": "ki-textfeedback"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -1206,13 +1204,13 @@
     },
     {
      "phase": "Transfer",
-     "min": 30,
-     "kennung": "schnitzeljagd"
+     "min": 27,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
-     "min": 5,
-     "kennung": "blitzlicht"
+     "min": 8,
+     "kennung": "aktives-zuhoeren"
     },
     {
      "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
@@ -1351,7 +1349,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 20,
-     "kennung": "fishbowl"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -1371,7 +1369,7 @@
    "phasen": [
     {
      "phase": "Streitfrage erschließen und erste Position beziehen",
-     "min": 8,
+     "min": 5,
      "kennung": "stummer-impuls"
     },
     {
@@ -1381,12 +1379,12 @@
     },
     {
      "phase": "Kontrovers diskutieren und abwägen",
-     "min": 9,
-     "kennung": "blitz-anwendung"
+     "min": 17,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
-     "min": 10,
+     "min": 5,
      "kennung": "blitzlicht"
     }
    ]
@@ -1418,7 +1416,7 @@
     {
      "phase": "Transfer",
      "min": 29,
-     "kennung": "fishbowl"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -1453,12 +1451,12 @@
     },
     {
      "phase": "Entwerfen und ausarbeiten",
-     "min": 20,
-     "kennung": "pair-programming"
+     "min": 21,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
-     "min": 10,
+     "min": 9,
      "kennung": "zwei-sterne-ein-wunsch"
     }
    ]
@@ -1530,7 +1528,7 @@
     {
      "phase": "Produktentwicklung, Erprobung & Präsentation",
      "min": 15,
-     "kennung": "praxisauftrag-arbeitsplatz"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Projekt- & Prozessreflexion",
@@ -1679,7 +1677,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 21,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -1772,7 +1770,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 15,
-     "kennung": "scamper"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -1859,7 +1857,7 @@
    "phasen": [
     {
      "phase": "Streitfrage erschließen und erste Position beziehen",
-     "min": 10,
+     "min": 11,
      "kennung": "stummer-impuls"
     },
     {
@@ -1869,8 +1867,8 @@
     },
     {
      "phase": "Kontrovers diskutieren und abwägen",
-     "min": 45,
-     "kennung": "podcast-produktion"
+     "min": 35,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -2019,7 +2017,7 @@
     {
      "phase": "Elaborate: auf neue Situationen anwenden",
      "min": 26,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Evaluate: Lernstand feststellen",
@@ -2153,7 +2151,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 20,
-     "kennung": "ki-textfeedback"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -2322,13 +2320,13 @@
     },
     {
      "phase": "Vorbilder, Muster und Techniken erschließen",
-     "min": 12,
+     "min": 11,
      "kennung": "interaktives-whiteboard"
     },
     {
      "phase": "Entwerfen und ausarbeiten",
-     "min": 20,
-     "kennung": "pair-programming"
+     "min": 21,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -2352,14 +2350,19 @@
      "kennung": "stummer-impuls"
     },
     {
+     "phase": "Orientierung & Motivierung",
+     "min": 5,
+     "kennung": "punktabfrage"
+    },
+    {
      "phase": "Sachwissen und Argumente erarbeiten",
      "min": 15,
      "kennung": "mind-mapping"
     },
     {
      "phase": "Kontrovers diskutieren und abwägen",
-     "min": 20,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "min": 15,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -2549,7 +2552,7 @@
     {
      "phase": "Transfer",
      "min": 26,
-     "kennung": "fishbowl"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -2585,7 +2588,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 15,
-     "kennung": "verschachteltes-ueben"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -2611,7 +2614,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 20,
-     "kennung": "ki-textfeedback"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -2806,7 +2809,7 @@
     {
      "phase": "Transfer",
      "min": 26,
-     "kennung": "ki-simulationsdialog"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -2836,17 +2839,17 @@
     },
     {
      "phase": "Vorbilder, Muster und Techniken erschließen",
-     "min": 24,
+     "min": 30,
      "kennung": "darstellungswechsel"
     },
     {
      "phase": "Entwerfen und ausarbeiten",
-     "min": 43,
-     "kennung": "egg-race"
+     "min": 35,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
-     "min": 18,
+     "min": 20,
      "kennung": "kompetenzraster-diagnose"
     }
    ]
@@ -2878,7 +2881,7 @@
     {
      "phase": "Transfer",
      "min": 31,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -2903,28 +2906,28 @@
    "phasen": [
     {
      "phase": "Situation klären und Redemittel sammeln",
-     "min": 8,
+     "min": 5,
      "kennung": "blitzlicht"
     },
     {
      "phase": "Vorbild hören und nachsprechen",
-     "min": 8,
+     "min": 7,
      "kennung": "chorsprechen"
     },
     {
      "phase": "Gelenkt üben",
-     "min": 12,
+     "min": 10,
      "kennung": "elevator-pitch"
     },
     {
      "phase": "Frei anwenden",
-     "min": 9,
-     "kennung": "blitz-anwendung"
+     "min": 18,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung geben und reflektieren",
-     "min": 8,
-     "kennung": "aktives-zuhoeren"
+     "min": 5,
+     "kennung": "votum-ei"
     },
     {
      "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
@@ -2986,7 +2989,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 20,
-     "kennung": "fishbowl"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -3053,7 +3056,7 @@
     {
      "phase": "Transfer",
      "min": 32,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -3396,12 +3399,12 @@
     },
     {
      "phase": "Kontrovers diskutieren und abwägen",
-     "min": 9,
-     "kennung": "blitz-anwendung"
+     "min": 15,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
-     "min": 11,
+     "min": 5,
      "kennung": "zielscheiben-feedback"
     }
    ]
@@ -3428,7 +3431,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 20,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -3500,7 +3503,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 21,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -3536,7 +3539,7 @@
     {
      "phase": "Transfer",
      "min": 25,
-     "kennung": "ki-simulationsdialog"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -3613,7 +3616,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 23,
-     "kennung": "praxisauftrag-arbeitsplatz"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -3680,7 +3683,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 20,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -3788,7 +3791,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 21,
-     "kennung": "ki-textfeedback"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -3865,7 +3868,7 @@
     {
      "phase": "Transfer",
      "min": 29,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -3942,7 +3945,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 20,
-     "kennung": "praxisauftrag-arbeitsplatz"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -4050,7 +4053,7 @@
     {
      "phase": "Transfer",
      "min": 26,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -4091,7 +4094,7 @@
     {
      "phase": "Transfer",
      "min": 32,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -4127,7 +4130,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 23,
-     "kennung": "fishbowl"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -4157,8 +4160,8 @@
     },
     {
      "phase": "Entwerfen und ausarbeiten",
-     "min": 38,
-     "kennung": "verschachteltes-ueben"
+     "min": 35,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -4167,8 +4170,8 @@
     },
     {
      "phase": "Diagnose (Lernstand sichtbar machen)",
-     "min": 7,
-     "kennung": "exit-ticket"
+     "min": 10,
+     "kennung": "kompetenzraster-checkliste"
     }
    ]
   },
@@ -4183,7 +4186,7 @@
    "phasen": [
     {
      "phase": "Streitfrage erschließen und erste Position beziehen",
-     "min": 5,
+     "min": 10,
      "kennung": "stummer-impuls"
     },
     {
@@ -4193,13 +4196,13 @@
     },
     {
      "phase": "Kontrovers diskutieren und abwägen",
-     "min": 47,
-     "kennung": "podiumsdiskussion"
+     "min": 35,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
-     "min": 13,
-     "kennung": "fuenf-finger-feedback"
+     "min": 20,
+     "kennung": "kompetenzraster-diagnose"
     }
    ]
   },
@@ -4328,7 +4331,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 20,
-     "kennung": "spielform-zielspiel"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -4359,7 +4362,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 20,
-     "kennung": "ki-textfeedback"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -4390,7 +4393,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 20,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -4914,7 +4917,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 20,
-     "kennung": "fishbowl"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -4985,7 +4988,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 20,
-     "kennung": "ki-textfeedback"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -5010,23 +5013,23 @@
     },
     {
      "phase": "Konzept generieren oder darbieten und sichern",
-     "min": 28,
+     "min": 23,
      "kennung": "kooperatives-skript"
     },
     {
      "phase": "Konsolidieren",
-     "min": 10,
+     "min": 9,
      "kennung": "abrufquiz"
     },
     {
      "phase": "Transfer",
-     "min": 9,
-     "kennung": "blitz-anwendung"
+     "min": 18,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
-     "min": 8,
-     "kennung": "aktives-zuhoeren"
+     "min": 5,
+     "kennung": "blitzlicht"
     },
     {
      "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
@@ -5098,7 +5101,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 23,
-     "kennung": "museumsgang"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -5175,7 +5178,7 @@
     {
      "phase": "Anwendung auf neue Fälle",
      "min": 27,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     }
    ]
   },
@@ -5252,7 +5255,7 @@
     {
      "phase": "Transfer",
      "min": 30,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -5313,13 +5316,13 @@
     },
     {
      "phase": "Planung, Recherche & Konzeptsicherung",
-     "min": 27,
+     "min": 35,
      "kennung": "entdeckendes-lernen"
     },
     {
      "phase": "Produktentwicklung, Erprobung & Präsentation",
-     "min": 43,
-     "kennung": "lernplakat"
+     "min": 35,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Projekt- & Prozessreflexion",
@@ -5411,7 +5414,7 @@
    "phasen": [
     {
      "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
-     "min": 5,
+     "min": 7,
      "kennung": "ampelspiel"
     },
     {
@@ -5426,8 +5429,8 @@
     },
     {
      "phase": "Transfer",
-     "min": 37,
-     "kennung": "lernplakat"
+     "min": 35,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -5509,7 +5512,7 @@
     {
      "phase": "Transfer",
      "min": 25,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Diagnose (Lernstand sichtbar machen)",
@@ -5617,7 +5620,7 @@
     {
      "phase": "Kontrovers diskutieren und abwägen",
      "min": 20,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
@@ -5694,7 +5697,7 @@
     {
      "phase": "Transfer",
      "min": 33,
-     "kennung": "pro-contra-debatte"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -5791,13 +5794,13 @@
     },
     {
      "phase": "Planung, Recherche & Konzeptsicherung",
-     "min": 32,
+     "min": 40,
      "kennung": "kooperatives-skript"
     },
     {
      "phase": "Produktentwicklung, Erprobung & Präsentation",
-     "min": 43,
-     "kennung": "lernplakat"
+     "min": 35,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Projekt- & Prozessreflexion",
@@ -5997,7 +6000,7 @@
    "phasen": [
     {
      "phase": "Streitfrage erschließen und erste Position beziehen",
-     "min": 5,
+     "min": 10,
      "kennung": "stummer-impuls"
     },
     {
@@ -6007,12 +6010,12 @@
     },
     {
      "phase": "Kontrovers diskutieren und abwägen",
-     "min": 42,
-     "kennung": "dynamische-urteilsbildung"
+     "min": 35,
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Urteil begründen und reflektieren",
-     "min": 13,
+     "min": 15,
      "kennung": "fuenf-finger-feedback"
     }
    ]
@@ -6147,7 +6150,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 21,
-     "kennung": "praxisauftrag-arbeitsplatz"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -6183,7 +6186,7 @@
     {
      "phase": "Transfer",
      "min": 22,
-     "kennung": "ki-textfeedback"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -6609,7 +6612,7 @@
     {
      "phase": "Transfer",
      "min": 30,
-     "kennung": "pro-contra-debatte"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",
@@ -6676,7 +6679,7 @@
     {
      "phase": "Entwerfen und ausarbeiten",
      "min": 20,
-     "kennung": "schreiben-mit-schreibrahmen"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
@@ -6784,7 +6787,7 @@
     {
      "phase": "Transfer",
      "min": 33,
-     "kennung": "ki-textfeedback"
+     "kennung": "transferaufgabe"
     },
     {
      "phase": "Reflexion",

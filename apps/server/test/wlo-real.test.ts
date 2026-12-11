@@ -11,10 +11,10 @@ import { eingabeText, ladeFaelleReal, pruefeReal, type ErgebnisReal } from './wl
  * Untergrenzen; steigt ein Wert, die Grenze im selben Commit anheben.
  * Ausgang main 7a6038d: Stufe 154/177, Fachbereich 137/140, Zeit 107/109, Zeit gedeckt 93/109.
  * Nach den Regeln gegen Lückenfüller (2026-12-11): Zeit gedeckt 101/109; von 389 im Gutachten unpassend genannten
- * Methoden stehen noch 343 im Plan (Obergrenze `fehlbesetzt`, senken, wenn es besser wird).
+ * Methoden stehen mit der Transferaufgabe noch 335 im Plan (Obergrenze `fehlbesetzt`, senken, wenn es besser wird).
  */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const GRENZEN = { faelle: 178, stufe: 170, fachbereich: 137, zeit: 107, zeitgedeckt: 101, fehlbesetzt: 343 };
+const GRENZEN = { faelle: 178, stufe: 170, fachbereich: 137, zeit: 107, zeitgedeckt: 101, fehlbesetzt: 335 };
 
 describe('Realer WLO-Testsatz: Planung ohne LLM', () => {
   let app: FastifyInstance;

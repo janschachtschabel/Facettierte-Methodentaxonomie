@@ -16,6 +16,7 @@ import { lernhandlungen, suchstand } from '../../src/suchkern/anzeige.js';
 import { methodeBild, type Aufnahme } from '../../src/suchkern/vergleich.js';
 import type { Aussage as Aussage4, Profil } from '../../src/fmt4/typen.js';
 import type { Methode3 } from '../../src/suchkern/typen.js';
+import { KATALOG, NEUAUFNAHMEN } from '../neuaufnahmen.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HERE, '..', '..', '..', '..', 'data');
@@ -177,7 +178,7 @@ describe('suchkernDatenAusProfilen: echter Bestand gegen den Ausgang', () => {
   const ALT = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(HERE, '..', 'fixtures', 'abloesung', 'alt.json.gz'))).toString('utf8')) as Aufnahme;
 
   it('345 Methoden nach Kennung, je eine Variante mit variant_id = Kennung, nur Merkmale F01–F55', () => {
-    expect(F3.methoden).toHaveLength(345);
+    expect(F3.methoden).toHaveLength(KATALOG);
     expect(F3.methoden.map((x) => x.kennung)).toEqual([...F3.methoden.map((x) => x.kennung)].sort());
     for (const x of F3.methoden) {
       expect(x.operativ.map((v) => v.variant_id), x.kennung).toEqual([x.kennung]);
@@ -187,7 +188,7 @@ describe('suchkernDatenAusProfilen: echter Bestand gegen den Ausgang', () => {
   });
 
   it('Suchstand je Kennung gleich dem Ausgang', () => {
-    const ist = Object.fromEntries(F3.methoden.map((x) => [x.kennung, suchstand(x)]));
+    const ist = Object.fromEntries(F3.methoden.filter((x) => !NEUAUFNAHMEN.has(x.kennung)).map((x) => [x.kennung, suchstand(x)]));
     const soll = Object.fromEntries(Object.entries(ALT.methoden).map(([k, b]) => [k, b.suchstand]));
     expect(ist).toEqual(soll);
   });
@@ -207,7 +208,7 @@ describe('suchkernDatenAusProfilen: echter Bestand gegen den Ausgang', () => {
       'zielsetzung-planungsbogen': { ebene: 'ebene.phase' },
       'satzmuster-redemittel': { ebene: 'ebene.phase' }
     };
-    for (const x of F3.methoden) {
+    for (const x of F3.methoden.filter((m) => !NEUAUFNAHMEN.has(m.kennung))) {
       const soll = ALT.methoden[x.kennung].typisierung;
       const erwartet = soll && (KORREKTUR[x.kennung] || CLAUDE[x.kennung]) ? { ...soll, ...(KORREKTUR[x.kennung] ? { ebene: KORREKTUR[x.kennung] } : {}), ...CLAUDE[x.kennung] } : soll;
       expect(methodeBild(x, F3.typisierung?.methoden[x.kennung]).typisierung, x.kennung).toEqual(erwartet);
@@ -217,9 +218,10 @@ describe('suchkernDatenAusProfilen: echter Bestand gegen den Ausgang', () => {
   it('Lernhandlungen (F03): alle Aussagen der Profile außer denen aus zusammengeführten Methoden', () => {
     const f03 = D4.methoden.flatMap((p) => p.aussagen.filter((a) => (a.fmt3 as { merkmal?: string } | undefined)?.merkmal === 'F03'));
     const ausZusammenfuehrung = f03.filter((a) => (a.fmt3 as { aus?: string }).aus).length;
-    // 11.12.2026: eine doppelte Aussage (quellenkritik-faktencheck, act.analyse) entfernt.
-    expect(f03).toHaveLength(839);
-    expect(F3.methoden.flatMap((x) => x.merkmale.filter((a) => a.merkmal === 'F03'))).toHaveLength(839 - ausZusammenfuehrung);
+    // 11.12.2026: eine doppelte Aussage (quellenkritik-faktencheck, act.analyse) entfernt. Neuaufnahmen kommen dazu.
+    const neu = D4.methoden.filter((p) => NEUAUFNAHMEN.has(p.kennung)).flatMap((p) => p.aussagen.filter((a) => (a.fmt3 as { merkmal?: string } | undefined)?.merkmal === 'F03')).length;
+    expect(f03).toHaveLength(839 + neu);
+    expect(F3.methoden.flatMap((x) => x.merkmale.filter((a) => a.merkmal === 'F03'))).toHaveLength(839 + neu - ausZusammenfuehrung);
   });
 
   it('kein Profil, das in weiterleitungen.json steht; fehlender Baustein ist ein Fehler', () => {
@@ -274,7 +276,8 @@ describe('Nachtrag aus dem Archiv (PR 3, Aufgabe 6: kuration.fmt3.pilot_operativ
     const { vergleiche } = await import('../../src/suchkern/vergleich.js');
     const alt = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(HERE, '..', 'fixtures', 'abloesung', 'alt.json.gz'))).toString('utf8')) as Aufnahme;
     const gruende = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'fixtures', 'abloesung', 'gruende.json'), 'utf8')) as { id: string; gruppe?: string }[];
-    const ohne = vergleiche(alt, aufnehmen()).filter((a) => !gruende.some((g) => g.id === a.id && (!g.gruppe || g.gruppe === a.gruppe)));
+    // Neuaufnahmen haben keinen Ausgang.
+    const ohne = vergleiche(alt, aufnehmen()).filter((a) => !NEUAUFNAHMEN.has(String(a.id).split(/[ :|]/)[0])).filter((a) => !gruende.some((g) => g.id === a.id && (!g.gruppe || g.gruppe === a.gruppe)));
     expect(ohne.map((a) => `${a.id} ${a.pfad}`)).toEqual([]);
   }, 300_000);
 });

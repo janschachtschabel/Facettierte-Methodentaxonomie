@@ -106,7 +106,7 @@ describe('FMT 4.1 Typisierung 3.2.9 in den Profilen', () => {
   };
   // Typisierung aus 3.2.9 und ihre freigegebenen Korrekturen (freigabe:K41-TY…)
   const typ = (p: { aussagen: { quelle?: string }[] }) =>
-    p.aussagen.filter((a) => a.quelle === QUELLE || String(a.quelle).startsWith('freigabe:K41-TY')) as Array<Record<string, any>>;
+    p.aussagen.filter((a) => a.quelle === QUELLE || String(a.quelle).startsWith('freigabe:K41-TY') || String(a.quelle).startsWith('freigabe:neuaufnahme')) as Array<Record<string, any>>;
 
   it('jedes Profil hat genau eine Klasse und eine Handlungsebene, Zwecke mit Rang 1..n; je Profil alles Vorschlag oder alles freigegeben', () => {
     for (const p of profile) {
