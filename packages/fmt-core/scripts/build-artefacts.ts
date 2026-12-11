@@ -856,6 +856,12 @@ export function buildAllArtefacts(rootDir: string) {
     write(`beispiele/${id}.jsonld`, json(exportArrangement(D, a)));
   });
 
+  const skosDateien = [
+    ...D.schemes.map((s) => s.id),
+    'funktionskette',
+    ...fmt4Vokabulare.keys(),
+    ...(D.materialEntwurf?.vokabulare.vokabulare ?? []).map((v) => `entwurf/${v.id}`)
+  ].sort();
   const hashPayload = JSON.stringify({
     version: D.VERSION,
     schemes: D.schemes,
@@ -872,7 +878,9 @@ export function buildAllArtefacts(rootDir: string) {
     oeh,
     faecher: D.faecher,
     weiterleitungen: D.weiterleitungen,
-    wloMaterialrollen: D.wloMaterialrollen
+    wloMaterialrollen: D.wloMaterialrollen,
+    materialEntwurf: D.materialEntwurf,
+    skosDateien
   });
   const versionHash = crypto.createHash('sha256').update(hashPayload).digest('hex');
 
@@ -900,7 +908,9 @@ export function buildAllArtefacts(rootDir: string) {
     rules: FMT_RULES,
     faecher: D.faecher,
     weiterleitungen: D.weiterleitungen,
-    wloMaterialrollen: D.wloMaterialrollen
+    wloMaterialrollen: D.wloMaterialrollen,
+    materialEntwurf: D.materialEntwurf,
+    skosDateien
   };
   write('catalog.bundle.json', json(bundle));
   // Engine-Daten der FMT-3-Schicht für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.

@@ -954,4 +954,8 @@ export interface CatalogBundle {
   faecher?: OehSubjectCrosswalk;
   weiterleitungen?: Record<string, string>;
   wloMaterialrollen?: WloMaterialrollen;
+  /** Materialanbindung im Entwurf (data/entwurf): Vokabulare und Auszeichnung der Methoden; wirkt nicht auf die Planung. */
+  materialEntwurf?: MaterialEntwurf;
+  /** Ausgelieferte SKOS-Dateien unter /vocabs/ ohne Endung, Entwürfe als `entwurf/<id>`. */
+  skosDateien?: string[];
 }

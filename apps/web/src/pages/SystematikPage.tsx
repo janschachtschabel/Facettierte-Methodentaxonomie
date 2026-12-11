@@ -23,6 +23,7 @@ import {
   type ProfilBestand
 } from '../components/profil/systematikDaten.js';
 import { Vokabulare } from '../components/suchkern/systematik/Vokabulare.js';
+import { MaterialEntwurfAbschnitt, SkosVerzeichnis } from '../components/systematik/MaterialEntwurf.js';
 import { Ablaufplanung } from '../components/suchkern/systematik/Ablaufplanung.js';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { InfoKnopf } from '../components/InfoKnopf.js';
@@ -627,6 +628,8 @@ export function SystematikPage() {
           Kennungen (etwa <code>act.explain</code>) bleiben stabil, die Bezeichnungen dürfen sich ändern.
         </p>
         <Vokabulare suchkern={b} />
+        {katalog && <SkosVerzeichnis bundle={katalog} />}
+        {katalog && <MaterialEntwurfAbschnitt bundle={katalog} />}
       </Abschnitt>
 
       {/* 10 Forschung */}
@@ -745,7 +748,10 @@ export function SystematikPage() {
             Methode weiter. Die Cocktail-Party (Z4) bleibt eine eigene Methode. Ein Fachurteil zu sieben strittigen Zusagen liegt bei
             der Produktverantwortung.
           </li>
-          <li>Die Lizenz der Vokabulare und Schemas ist noch nicht entschieden.</li>
+          <li>
+            Die Lizenz der Vokabulare und Schemas ist noch nicht entschieden, ebenso der Namensraum bei w3id. Die Materialvokabulare sind ein
+            Entwurf und werden erst nach der Verfeinerung der Systematik festgeschrieben.
+          </li>
           <li>Eine Lernhandlung wird nie aus freiem Text erzeugt; ein Freitextleser nach dem Goldsatz ist ein möglicher Folgeschritt.</li>
           {(bk.zusagegrenzen?.darf_nicht ?? []).length > 0 && (
             <li>
