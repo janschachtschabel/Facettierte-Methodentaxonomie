@@ -1,0 +1,36 @@
+{
+  "wlo_id": "cf0a26f4-5f5c-4868-8a26-f45f5c0868a8",
+  "titel": "Stadtführung – Mit sprechenden Plakaten Düsseldorf erkunden",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/stadtfuehrung-durch-duesseldorf-mit-sprechenden-plakaten-erkunden/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 4",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": "4",
+    "dauer_min": null,
+    "thema": "Sprachfunktionen von Scratch für sprechende Stadtplakate kennenlernen",
+    "ziele": [
+      "Die Sprachfunktionen von Scratch kennenlernen",
+      "Erste Aufnahmen bzw. Texte für das eigene Plakat erstellen"
+    ],
+    "vorwissen": "Stromkreislauf, Scratch",
+    "lerngruppe": "Kleingruppen zu 2-3 Kindern",
+    "ausstattung": ["iPads", "Scratch im Browser", "Tafel", "Beispielvideo"],
+    "besonderheiten": "Vorab Recherche zu Sehenswürdigkeiten Düsseldorfs in Kleingruppen; zwei Lehrkräfte empfohlen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Demonstration mit Beispielvideo", "lernhandlung": "Idee und Aufbau des sprechenden Plakats und Scratch-Sprachfunktionen kennenlernen", "material": "Beispielvideo, Scratch an der Tafel"},
+      {"name": "Arbeitsphase", "minuten": 25, "sozialform": "Gruppenarbeit", "methode": "Ausprobieren", "lernhandlung": "Scratch testen, erste Aufnahmen und Texte erstellen", "material": "iPads, Scratch"},
+      {"name": "Abschluss", "minuten": 5, "sozialform": "Plenum", "methode": "Reflexionsrunde", "lernhandlung": "Erfahrungen, Tipps und Schwierigkeiten austauschen", "material": null}
+    ],
+    "summe_min": 30,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Einführung als Spanne 10-15 Minuten angegeben, daher null", "Alle Minuten nur ca.-Angaben", "Stundendauer nicht genannt"]
+}

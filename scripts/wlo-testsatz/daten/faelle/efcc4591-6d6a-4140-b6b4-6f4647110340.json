@@ -1,0 +1,42 @@
+{
+  "wlo_id": "efcc4591-6d6a-4140-b6b4-6f4647110340",
+  "titel": "Berufe im Wandel – Warum lebenslanges Lernen immer wichtiger wird",
+  "anbieter": "Joachim Herz Stiftung",
+  "lizenz": "COPYRIGHT_LICENSE",
+  "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/berufe-im-wandel-gym1/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek1",
+    "klasse": "7/8",
+    "dauer_min": 45,
+    "thema": "Berufe und Berufsfelder sowie Megatrends als Treiber des Berufswandels",
+    "ziele": [
+      "Verschiedene Berufe und Berufsfelder kennenlernen",
+      "Erklären, was Megatrends für die Berufswelt bedeuten"
+    ],
+    "vorwissen": "Berufsfelder, Berufsbilder",
+    "lerngruppe": "Gymnasium",
+    "ausstattung": ["Tabu-Kärtchen", "Arbeitsblätter"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg I", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Tabu-Spiel", "lernhandlung": "Vorwissen zu Berufen aktivieren, Infotexte lesen und Berufe Feldern zuordnen", "material": "Tabukarten, Arbeitsblatt Berufsfelder"},
+      {"name": "Sicherung I", "minuten": 5, "sozialform": "Plenum", "methode": "Ergebnisvergleich", "lernhandlung": "Zuordnungen vergleichen", "material": "Arbeitsblatt Berufsfelder"},
+      {"name": "Erarbeitung I", "minuten": 15, "sozialform": null, "methode": null, "lernhandlung": "Bedeutung von Megatrends beschreiben und drei auswählen", "material": "Material zu Megatrends"},
+      {"name": "Sicherung II", "minuten": 10, "sozialform": "gemischt", "methode": "Ergebnisvergleich", "lernhandlung": "Aufgabe bearbeiten und Antworten im Plenum vergleichen", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Zuordnung der Materialspalte zu Phasen im extrahierten Text verschoben",
+    "Sozialform Erarbeitung I nicht genannt",
+    "Digitale Geräte und Umfrage erst in Stunde 2 eindeutig",
+    "Fach aus Themenbereich Berufsorientierung/Wirtschaft abgeleitet"
+  ]
+}

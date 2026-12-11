@@ -1,0 +1,48 @@
+{
+  "wlo_id": "9c2e791c-5202-4d4a-ae79-1c52022d4aa6",
+  "titel": "KI im Alltag – Reflexion über die tägliche Nutzung",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/ki-im-alltag/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": "ab 5",
+    "dauer_min": 45,
+    "thema": "Künstliche Intelligenz im eigenen Alltag erkennen und reflektieren",
+    "ziele": [
+      "Alltägliche KI-Anwendungen und genutzte Daten kennen",
+      "Einfluss von KI auf Vorlieben, Routinen und Entscheidungen bedenken",
+      "Eigene KI-Erfahrungen kreativ in einem Comic darstellen",
+      "Chancen und Risiken von KI abwägen"
+    ],
+    "vorwissen": "Erfahrung mit einem Comic-Tool (optional)",
+    "lerngruppe": null,
+    "ausstattung": ["Tablets oder Computer", "Digitales Whiteboard oder Beamer", "Comic- oder Präsentationssoftware", "Arbeitsblatt KI-Bingo"],
+    "besonderheiten": "Analoge Comic-Variante ohne Technik möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "gemischt",
+       "methode": "KI-Bingo mit kurzer Reflexion", "lernhandlung": "Eigene Erfahrungen mit KI auf dem Bingofeld markieren und im Plenum austauschen",
+       "material": "Arbeitsblatt KI-Bingo"},
+      {"name": "Comic-Erstellung", "minuten": 30, "sozialform": "Partnerarbeit",
+       "methode": "Digitaler Comic", "lernhandlung": "Einen typischen Tag mit KI-Momenten in 4-6 Szenen gestalten und beschriften",
+       "material": "Comic-Tool oder Comicvorlage"},
+      {"name": "Präsentation und Abschluss", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Galerierundgang und Abschlussdiskussion", "lernhandlung": "Comics der anderen betrachten und Einfluss von KI gemeinsam reflektieren",
+       "material": "Ausgestellte Comics"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl zwischen digitalen Tools und analoger Variante; optionale Erweiterung", "pruefung_leistung": false},
+  "unsicher": [
+    "Dauer 45 bis 60 Minuten angegeben; optionale Erweiterungsphase (15 Min.) nicht als Phase aufgenommen",
+    "Comic wahlweise in Einzel- oder Partnerarbeit",
+    "Fach aus Metadaten (Medienbildung/Informatik)"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "wlo_id": "df210621-cc5c-4b61-809b-d5db200e8de9",
+  "titel": "Ökosystem Wald",
+  "anbieter": "Berliner Wasserbetriebe",
+  "lizenz": "CC_BY_NC_SA",
+  "url": "https://schule.klassewasser.de/576.php",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 4",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": "7-10",
+    "dauer_min": null,
+    "thema": "Der Begriff Ökosystem und Einstieg ins Ökosystem Wald",
+    "ziele": [
+      "Den Begriff Ökosystem erklären und definieren",
+      "Produzenten, Konsumenten und Destruenten in ihrer Rolle beschreiben",
+      "Erste Vorstellungen zum Aufbau des Ökosystems Wald entwickeln"
+    ],
+    "vorwissen": "keine besonderen Vorkenntnisse nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "Arbeitsblatt", "optional PC/Laptop für Webseite"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Mindmap an der Tafel", "lernhandlung": "Vorwissen zum Begriff Ökosystem austauschen", "material": "Tafel"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Arbeitsblatt oder Webseite", "lernhandlung": "Begriff Ökosystem erarbeiten", "material": "Arbeitsblatt 1 oder Webseite"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": "Tafelbild", "lernhandlung": "Definition festhalten, Mindmap fortführen", "material": "Tafel"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Mindmap", "lernhandlung": "Ideen zum Aufbau des Ökosystems Wald austauschen und darstellen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Alternative Erarbeitung über Webseite statt Arbeitsblatt", "pruefung_leistung": false},
+  "unsicher": ["Stunde aus Reihenablauf, gesamter Umfang Projekttag", "medien_digital: digitale Alternative nur optional"]
+}

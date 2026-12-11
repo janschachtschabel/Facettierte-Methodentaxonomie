@@ -1,0 +1,41 @@
+{
+  "wlo_id": "578184f1-d2e1-4f08-a7fe-c7f933a5308f",
+  "titel": "Klimawandel – Klimaschutz",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "COPYRIGHT_LICENSE",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/natur-und-umwelt/unterrichtseinheit/ue/klimawandel-klimaschutz/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Treibhauseffekt, menschengemachter Klimawandel und Klimaschutz im Alltag",
+    "ziele": [
+      "Erfahren, dass es einen menschengemachten, weltweiten Klimawandel gibt",
+      "Den Begriff CO2 kennen",
+      "Zusammenhang zwischen eigenem Verhalten und Klimawandel erkennen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Beamer und Laptop", "Tafel/Flipchart", "Zeitungspapier", "5-6 Decken"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum", "methode": "Plenumsgespräch", "lernhandlung": "Vorwissen zum Begriff Klimawandel äußern", "material": "Tafel"},
+      {"name": "Filmvorführung", "minuten": 5, "sozialform": "Plenum", "methode": "Präsentation (Kurzfilm)", "lernhandlung": "Kurzfilm zum Klimawandel ansehen", "material": "Kurzfilm, Beamer, Laptop"},
+      {"name": "Filmauswertung", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": "Gelenktes Plenumsgespräch mit Bildkarten", "lernhandlung": "Filminhalte wiedergeben, Begriffe klären, Ideen an der Tafel sammeln", "material": "Bilder aus dem Film, Tafel"},
+      {"name": "Eisschollen-Spiel", "minuten": 20, "sozialform": "Plenum", "methode": "Bewegungsspiel mit Geschichte", "lernhandlung": "Schrumpfenden Lebensraum erleben und Gefühle reflektieren", "material": "Zeitungspapier, Eisbärbild"},
+      {"name": "Deckenspiel", "minuten": 10, "sozialform": "Gruppenarbeit", "methode": "Spiel", "lernhandlung": "Wirkung von CO2 spüren und klimafreundliche Alternativen nennen", "material": "Decken"},
+      {"name": "Wiederholung", "minuten": 10, "sozialform": "Plenum", "methode": "Quizspiel '1, 2 oder 3'", "lernhandlung": "Wichtige Fakten durch Ecken-Wahl wiederholen", "material": "Spielanleitung, Bilder"},
+      {"name": "Vertiefung", "minuten": 20, "sozialform": "Einzelarbeit", "methode": "Lückentext (optional Hausaufgabe/Freiarbeit)", "lernhandlung": "Lückentext zum Treibhauseffekt ausfüllen oder Bild malen", "material": "Lückentext"}
+    ],
+    "summe_min": 85,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Bild malen statt Lückentext für Kinder mit Förderbedarf", "pruefung_leistung": false},
+  "unsicher": ["Dauer als 60-90 Min angegeben", "Zusätzliche 5 Minuten am Ende ohne Inhalt nicht aufgenommen", "Lückentext-Phase optional", "Phasennamen selbst gewählt"]
+}

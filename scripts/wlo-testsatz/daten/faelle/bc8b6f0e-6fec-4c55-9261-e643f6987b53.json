@@ -1,0 +1,41 @@
+{
+  "wlo_id": "bc8b6f0e-6fec-4c55-9261-e643f6987b53",
+  "titel": "Repowering - mehr Strom aus weniger Anlagen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/repowering-mehr-strom-aus-weniger-anlagen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Repowering von Windkraftanlagen: Effizienz und gesellschaftliche Sichtweisen",
+    "ziele": [
+      "Abschätzen, wie viel Strom Windkraft liefert und wie viele Haushalte versorgt werden",
+      "Erklären, warum neue Windkraftanlagen effizienter sind als alte",
+      "Physikalische Einflussgrößen der Windenergienutzung kennen",
+      "Sozialgeografische Aspekte von Bau und Betrieb der Anlagen diskutieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Bildcollage", "Informationstext", "Arbeitsblätter"],
+    "besonderheiten": "Einheit von 2-3 Stunden; Schwerpunkt wahlweise physikalisch oder sozialgeografisch"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Bildimpuls mit Brainstorming", "lernhandlung": "Zu Bildern alter und neuer Anlagen Ideen sammeln", "material": "Bildcollage"},
+      {"name": "Informationsphase", "minuten": null, "sozialform": "gemischt", "methode": "Textarbeit mit Besprechung", "lernhandlung": "Informationstext lesen, Notizen machen, im Plenum besprechen", "material": "Informationstext"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Berechnungsaufgabe", "lernhandlung": "Energieertrag berechnen und Anlagen nach Effizienz beurteilen", "material": "Arbeitsblatt 1"},
+      {"name": "Besprechung", "minuten": null, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "Ergebnisse vergleichen und diskutieren", "material": null},
+      {"name": "Vertiefung", "minuten": null, "sozialform": null, "methode": "Rollenspiel", "lernhandlung": "Verschiedene Sichtweisen auf Repowering einnehmen", "material": "Arbeitsblatt 2"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Abschlussdiskussion", "lernhandlung": "Begründet Stellung zum Repowering nehmen", "material": "Bildcollage"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Wahl zwischen physikalischer und sozialgeografischer Vertiefung", "pruefung_leistung": false},
+  "unsicher": ["Ablauf gilt für 2-3 Stunden, keine Einzelstunde", "Fach Physik gewählt, Metadaten auch Geografie", "Sozialform Rollenspiel nicht genannt", "Phasennamen selbst vergeben"]
+}

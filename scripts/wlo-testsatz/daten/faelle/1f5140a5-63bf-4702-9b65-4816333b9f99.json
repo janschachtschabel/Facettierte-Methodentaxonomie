@@ -1,0 +1,42 @@
+{
+  "wlo_id": "1f5140a5-63bf-4702-9b65-4816333b9f99",
+  "titel": "New Work: Megatrend, oder schon wieder out?",
+  "anbieter": "Joachim Herz Stiftung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/new-work/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Das New-Work-Konzept aus Sicht der Arbeitnehmenden",
+    "ziele": [
+      "Merkmale eines gewünschten Arbeitsplatzes erarbeiten",
+      "Kernprinzipien von New Work analysieren",
+      "Chancen und Risiken von New Work für Beschäftigte erörtern",
+      "Relevanz des Konzepts für die eigene berufliche Zukunft beurteilen"
+    ],
+    "vorwissen": "Digitalisierung",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel", "Film", "Digitales Umfragetool"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg I", "minuten": 10, "sozialform": "gemischt", "methode": "Think-Pair-Share", "lernhandlung": "Aus Sicht von Arbeitnehmenden Wünsche an künftige Arbeitsbedingungen äußern", "material": "M1 Traumarbeitsplatz"},
+      {"name": "Erarbeitung I", "minuten": 20, "sozialform": "gemischt", "methode": "Filmanalyse", "lernhandlung": "Aspekte, Chancen und Risiken von New Work aus einem Film herausarbeiten", "material": "Film, Arbeitsblatt New Work"},
+      {"name": "Sicherung I", "minuten": 10, "sozialform": "Plenum", "methode": "Diskussion mit Tafelbild", "lernhandlung": "Konzept anhand der Filmnotizen diskutieren, offene Fragen klären", "material": "Tafelbild"},
+      {"name": "Vertiefung I", "minuten": 5, "sozialform": "gemischt", "methode": "Digitale Umfrage", "lernhandlung": "Zwischenbewertung des Konzepts aus eigener Sicht abgeben", "material": "Digitale Umfrage"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Fach laut Metadaten Arbeitslehre, Themenbereich Berufsorientierung",
+    "Sozialform der Vertiefung: Unterrichtsgespräch und Partnerarbeit genannt"
+  ]
+}

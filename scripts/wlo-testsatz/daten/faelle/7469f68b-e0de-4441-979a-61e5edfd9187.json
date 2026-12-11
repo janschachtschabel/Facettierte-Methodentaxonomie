@@ -1,0 +1,51 @@
+{
+  "wlo_id": "7469f68b-e0de-4441-979a-61e5edfd9187",
+  "titel": "Unterrichtsmaterial zum Podcast \"Science Fiction trifft Realität\" | bpb.de",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY",
+  "url": "https://www.bpb.de/lernen/digitale-bildung/543480/unterrichtsmaterial-zum-podcast-science-fiction-trifft-realitaet/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Einheit zu Folge 1 von 6",
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "sek1",
+    "klasse": "ab 9",
+    "dauer_min": 90,
+    "thema": "Fake News und Desinformation erkennen und prüfen",
+    "ziele": [
+      "Gefahren von Desinformation für die Gesellschaft erkennen",
+      "Rhetorische Strategien der Wissenschaftsleugnung (PLURV) kennen und an Beispielen aufdecken",
+      "Heuristik und Biases erklären und eigene Strategien im Umgang mit Informationen formulieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Tablets oder Laptops", "Internet", "Podcast", "PLURV-Plakat", "Arbeitsblatt"],
+    "besonderheiten": "Fächerübergreifend; Lehrkraft wählt vorab aktuelle Falschmeldungen aus"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "gemischt",
+       "methode": "Falschmeldungen zeigen, Podcast hören, Denken-Austauschen-Besprechen", "lernhandlung": "Podcast mit Notizen hören, Folgen von Desinformation erst allein, dann in Gruppe, dann im Plenum überlegen",
+       "material": "Ausgewählte Falschmeldungen, Podcast, Arbeitsblatt"},
+      {"name": "Arbeitsphase 1", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Arbeitsteilige Gruppenarbeit mit Präsentation", "lernhandlung": "Je eine PLURV-Technik erarbeiten, vorstellen und auf eine Falschmeldung anwenden",
+       "material": "PLURV-Plakat"},
+      {"name": "Arbeitsphase 2", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Faktencheck-Recherche", "lernhandlung": "Wahrheitsgehalt der Falschmeldungen mit Faktencheck-Seiten oder Suchmaschine prüfen",
+       "material": "Faktencheck-Internetseiten, digitale Endgeräte"},
+      {"name": "Abschluss und Fazit", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Begriffsklärung und persönliches Fazit", "lernhandlung": "Heuristik und Biases in eigenen Worten beschreiben und persönliches Fazit formulieren",
+       "material": "Podcast, ggf. Internetrecherche"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Dauer: mindestens 45, empfohlen 90 Minuten; 90 gewählt",
+    "Fach fächerübergreifend; Medienbildung aus Metadaten gewählt",
+    "Stufe ab Jahrgang 9, auch Sek II möglich",
+    "Sozialform in Arbeitsphase 2 und Abschluss nicht ausdrücklich genannt"
+  ]
+}

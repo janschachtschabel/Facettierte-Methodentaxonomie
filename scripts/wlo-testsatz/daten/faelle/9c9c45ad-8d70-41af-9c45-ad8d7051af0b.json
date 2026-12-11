@@ -1,0 +1,49 @@
+{
+  "wlo_id": "9c9c45ad-8d70-41af-9c45-ad8d7051af0b",
+  "titel": "Challenges kritisch hinterfragen – Fluch oder Segen",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/challenges-fluch-oder-segen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "sek1",
+    "klasse": "7-8",
+    "dauer_min": 120,
+    "thema": "Chancen und Risiken von Social-Media-Challenges",
+    "ziele": [
+      "Begriff Challenge erklären und typische Merkmale nennen",
+      "Challenges nach Gefahrenpotenzial einordnen",
+      "Kritisches Bewusstsein für Inhalte in sozialen Medien entwickeln"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": null,
+    "ausstattung": ["Tablets", "Beamer/Video", "Umfragetool", "Challenge-Karten", "Flyer", "Wasserflaschen"],
+    "besonderheiten": "als Workshop konzipiert; Fachbezug Deutsch und Ethik"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 20, "sozialform": "Plenum",
+       "methode": "Video, Ausprobieren einer Challenge, Online-Umfrage mit Wortwolke", "lernhandlung": "Challenge ausprobieren, Begriffe Challenge und Prank klären, eigene Erfahrungen teilen und besprechen",
+       "material": "Video, Wasserflaschen, Umfragetool"},
+      {"name": "Arbeitsphase", "minuten": 70, "sozialform": "Gruppenarbeit",
+       "methode": "Kartensortierung, Internetrecherche, eigene Challenge entwerfen", "lernhandlung": "Challenges nach Gefahrenpotenzial einordnen, Folgen recherchieren, Kategorien verfeinern, harmlose Challenge entwickeln und präsentieren",
+       "material": "Challenge-Karten, Tablets"},
+      {"name": "Abschluss", "minuten": 20, "sozialform": "Plenum",
+       "methode": "Kahoot-Quiz", "lernhandlung": "Grenzen von Challenges festhalten und Gefahrenpotenzial im Quiz bewerten",
+       "material": "Kahoot"},
+      {"name": "Ausblick", "minuten": 10, "sozialform": "Unterrichtsgespräch",
+       "methode": "Ideensammlung und Live-Demonstration", "lernhandlung": "Verhaltensmöglichkeiten sammeln, Meldefunktion kennenlernen, Feedback geben",
+       "material": "Flyer"}
+    ],
+    "summe_min": 120,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": true},
+  "unsicher": [
+    "pruefung_leistung wegen Kahoot-Quiz als Lernkontrolle, unbenotet",
+    "Fach: Medienbildung laut WLO, Fachbezug Deutsch/Ethik"
+  ]
+}

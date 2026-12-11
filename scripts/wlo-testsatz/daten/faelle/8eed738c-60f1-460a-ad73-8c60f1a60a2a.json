@@ -1,0 +1,47 @@
+{
+  "wlo_id": "8eed738c-60f1-460a-ad73-8c60f1a60a2a",
+  "titel": "Interpolation in der Popmusik: Digital-kreativer Musikunterricht - Einblicke - Selbststudium - Unterrichtsressourcen",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA",
+  "url": "https://interpolation.web.leuphana.de",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 von 8",
+  "eingabe": {
+    "fach": "Musik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Übernahme fremder Musik in Popsongs: Cover, Sample und Interpolation unterscheiden",
+    "ziele": [
+      "Produktionsweisen aktueller Popsongs an Hörbeispielen vergleichen",
+      "Cover, Sample und Interpolation voneinander abgrenzen",
+      "Formen des Interpolierens beschreiben",
+      "Rechtliche Grundunterschiede zwischen Sample und Interpolation nennen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter mit Lösungsblatt", "Website-Modul", "Hörbeispiele", "Video"],
+    "besonderheiten": "Auftakt eines Songproduktionsprojekts mit GarageBand"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "gemischt",
+       "methode": "Hörquiz", "lernhandlung": "Songbeispiele vergleichen, Ergebnisse notieren und im Plenum besprechen",
+       "material": "Hörbeispiele, Arbeitsblatt"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": null,
+       "methode": null, "lernhandlung": "Eigene Definitionen der drei Übernahmeformen formulieren, interpolierbare Songteile bestimmen",
+       "material": "Arbeitsblatt"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Gespräch im Plenum", "lernhandlung": "Definitionen und Möglichkeiten der Interpolation besprechen",
+       "material": "Arbeitsblatt"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Videoanalyse mit Zwischenstopps", "lernhandlung": "Unterschiede und Rechtslage von Sample und Interpolation klären, Projektausblick erhalten",
+       "material": "Erklärvideo (englisch)"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Erste Doppelstunde der Reihe gewählt, im Dokument steht zuerst Doppelstunde 4", "Dauer aus Angabe Doppelstunde abgeleitet", "Sozialform der Erarbeitung nicht genannt", "Klasse nicht angegeben"]
+}

@@ -1,0 +1,43 @@
+{
+  "wlo_id": "a36b323f-1d01-4b85-ab32-3f1d015b856e",
+  "titel": "Algorithmen in Social Media – Wie werden wir beeinflusst?",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/algorithmen-in-sozialen-medien/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sozialwissenschaften",
+    "stufe": "sek1",
+    "klasse": "5-8",
+    "dauer_min": 45,
+    "thema": "Wie Algorithmen in sozialen Medien Inhalte auswählen und Filterblasen erzeugen",
+    "ziele": [
+      "Erläutern, wie Algorithmen Inhalte vorschlagen",
+      "Filterblase und Einfluss von Cookies erklären",
+      "Regeln für die eigene Social-Media-Nutzung ableiten"
+    ],
+    "vorwissen": "Keine",
+    "lerngruppe": null,
+    "ausstattung": ["Tablet oder Computer je Person", "Internetzugang", "Beamer oder interaktives Whiteboard", "ggf. Smartphones"],
+    "besonderheiten": "Kein eigenes YouTube-Konto nötig"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Tandemvergleich der Startseiten", "lernhandlung": "Vorgeschlagene Inhalte vergleichen, Unterschiede deuten und Filterblase kennenlernen",
+       "material": "Smartphones oder Tablets"},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "gemischt",
+       "methode": "Partnerarbeit mit Tabelle, Sammlung am Whiteboard", "lernhandlung": "Erklärtext lesen, Chancen und Risiken notieren, sammeln und auf andere Plattformen übertragen",
+       "material": "Arbeitsblatt, Whiteboard"},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": "Ausblick", "lernhandlung": "Vorschau auf das Folgethema Fake News",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Minuten als ca.-Angaben", "Fach: Sozialwissenschaften/Deutsch laut Seite"]
+}

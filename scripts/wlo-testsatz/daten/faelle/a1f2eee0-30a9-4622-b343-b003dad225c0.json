@@ -1,0 +1,52 @@
+{
+  "wlo_id": "a1f2eee0-30a9-4622-b343-b003dad225c0",
+  "titel": "Farbenwerkstatt: Wir stellen Farben selbst her!",
+  "anbieter": "digileg-macht-schule.de",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.digileg-macht-schule.de/lernumgebung/farbenwerkstatt-250/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 4",
+  "eingabe": {
+    "fach": "Kunst",
+    "stufe": "primar",
+    "klasse": "3",
+    "dauer_min": 45,
+    "thema": "Woher Farben kommen: Höhlenmalerei, Pigmente und Bindemittel",
+    "ziele": [
+      "Erfahren, dass Menschen früher Farben selbst herstellten",
+      "Pigment und Bindemittel unterscheiden und Beispiele nennen",
+      "Bandbreite natürlicher Farben am Beispiel von Pilzfarben kennenlernen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Smartboard oder Laptop mit Beamer", "Tablets mit Internetzugang", "verschiedene Mal- und Farbmaterialien"],
+    "besonderheiten": "Tabletregeln vorab besprechen; Folgestunden mit Farbherstellung im Kunstraum oder grünen Klassenzimmer"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg im Sitzkreis", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Gegenstandsimpuls mit Leitfrage", "lernhandlung": "Gemeinsamkeit verschiedener Malmaterialien erkennen und über Farben früher nachdenken",
+       "material": "Farbmaterialien (Tempera, Kreiden, Stifte)"},
+      {"name": "Höhlenmalereien", "minuten": null, "sozialform": "Plenum",
+       "methode": "Virtueller Rundgang", "lernhandlung": "Bilder der Höhle von Lascaux betrachten und überlegen, womit gemalt wurde",
+       "material": "Online-Rundgang Lascaux"},
+      {"name": "Aufbau von Farben", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Erklärung mit Demonstration", "lernhandlung": "Rolle von Pigment und Bindemittel kennenlernen",
+       "material": "z. B. Paprikapulver und Öl"},
+      {"name": "Pilzfarbenatlas", "minuten": null, "sozialform": "Plenum",
+       "methode": "Gemeinsame Betrachtung", "lernhandlung": "Farbspektrum aus Pilzen erkunden und fehlende Farben entdecken",
+       "material": "Mushroom Color Atlas"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum",
+       "methode": "Ausblick", "lernhandlung": "Ankündigung der eigenen Farbherstellung, ggf. Materialien als Hausaufgabe sammeln",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Einheit über 4 x 45 Min.; Text gliedert nur grob in Einstieg, Erarbeitung, Auswertung; Einstieg als 1. Stunde gedeutet",
+    "Phasengrenzen innerhalb der ersten Stunde aus Fließtext erschlossen"
+  ]
+}

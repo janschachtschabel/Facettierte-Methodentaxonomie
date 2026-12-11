@@ -1,0 +1,49 @@
+{
+  "wlo_id": "b36e8487-3e2f-46d5-9c93-eaf32b845be7",
+  "titel": "Bedürfnisse befriedigen",
+  "anbieter": "https://insert.schule.at",
+  "lizenz": "CC_BY_NC_SA",
+  "url": "https://insert.schule.at/fileadmin/Insert/Unterrichtsmaterial/28/BMSGKP_1_Beduerfnisse_27042021.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Einheit 1 von 2",
+  "eingabe": {
+    "fach": "Geografie und Wirtschaftskunde",
+    "stufe": "sek1",
+    "klasse": "5",
+    "dauer_min": 50,
+    "thema": "Eigene Wünsche und Bedürfnisse ordnen: das Bedürfnispuzzle",
+    "ziele": [
+      "eigene Wünsche benennen",
+      "eigene Bedürfnisse in ein gemeinsames Bedürfnispuzzle einordnen",
+      "Arten und Verteilung der Bedürfnisse im Puzzle auswerten"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "5. Schulstufe, Mittelschule und AHS-Unterstufe (Österreich)",
+    "ausstattung": ["Beamer", "Tafel/Whiteboard", "farbiges Klebeband", "Smartphone der Lehrkraft zum Fotografieren", "Arbeitsblätter M1-M3"],
+    "besonderheiten": "Puzzle entsteht auf dem Boden, Tische in U-Form; alternativ im Freien mit Straßenkreide"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Wunschliste", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": "Wunschliste", "lernhandlung": "eigene aktuelle Wünsche notieren",
+       "material": "Arbeitsblatt M1"},
+      {"name": "Erarbeitung: Bedürfnispuzzle Teil 1", "minuten": 10, "sozialform": "Einzelarbeit",
+       "methode": "Bedürfnispuzzle", "lernhandlung": "wichtigste Bedürfnisse auf Puzzleteile übertragen und ausschneiden",
+       "material": "Arbeitsblatt M3, Klebeband"},
+      {"name": "Erarbeitung: Bedürfnispuzzle Teil 2", "minuten": 15, "sozialform": "gemischt",
+       "methode": "Bedürfnispuzzle mit Lehrererklärung", "lernhandlung": "Bedürfnisbereiche kennenlernen und Puzzleteile nach kurzer Partnerabsprache zuordnen",
+       "material": "Materialien M2/M3, Bodenpuzzle"},
+      {"name": "Ergebnissicherung: Auswertung Bedürfnispuzzle", "minuten": 15, "sozialform": "gemischt",
+       "methode": "Auswertungsaufgaben mit Plenumsbesprechung", "lernhandlung": "Verteilung der Bedürfnisse auswerten und begründen, Antworten ins Heft",
+       "material": "Präsentation, Heft"}
+    ],
+    "summe_min": 50,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Beispielwunschliste und Einordnungsbeispiele als Hilfestellung, Unterstützung durch Lehrkraft", "pruefung_leistung": false},
+  "unsicher": [
+    "Fach im Metadatum Wirtschaftskunde, Heft als GW(K) bezeichnet",
+    "Sozialform der Auswertung: Einzelarbeit mit Plenumsbesprechung"
+  ]
+}

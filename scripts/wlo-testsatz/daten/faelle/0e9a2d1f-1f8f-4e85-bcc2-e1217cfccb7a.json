@@ -1,0 +1,44 @@
+{
+  "wlo_id": "0e9a2d1f-1f8f-4e85-bcc2-e1217cfccb7a",
+  "titel": "11 Gebote zu Respekt und Anstand im Netz: #anstanddigital",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_NC_ND",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/religion-ethik/unterrichtseinheit/ue/11-gebote-zu-respekt-und-anstand-im-netz-anstanddigital/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Block von 4 (Reihe 5 bis 6 Stunden)",
+  "eingabe": {
+    "fach": "Ethik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Verletzendes Verhalten im Netz und die 11 Gebote von #anstanddigital",
+    "ziele": [
+      "Eigene Erfahrungen in der digitalen Welt reflektieren",
+      "Positionen zu den Geboten wiedergeben und kritisch prüfen",
+      "Gebote mit Kants Kategorischem Imperativ auf Allgemeingültigkeit prüfen"
+    ],
+    "vorwissen": "Grundpositionen der Ethik, besonders Kants Kategorischer Imperativ",
+    "lerngruppe": null,
+    "ausstattung": ["Videos (Internet)", "Tafel", "Arbeitsblätter"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Unterrichtseinstieg", "minuten": 8, "sozialform": "Plenum", "methode": "Impulsfrage", "lernhandlung": "Positive und negative Erfahrungen im Netz schildern", "material": null},
+      {"name": "Erarbeitung", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Stummes Schreibgespräch", "lernhandlung": "Video zweimal ansehen, schriftlich zu Leitfragen austauschen, Schlüsselbegriffe finden", "material": "Arbeitsblatt 1 (Placemat), Video"},
+      {"name": "Sicherung", "minuten": 15, "sozialform": "Plenum", "methode": "Tafelsicherung", "lernhandlung": "Gruppenergebnisse vorstellen, Gebote kennenlernen", "material": "Tafel, Gebote-Ausdruck"},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "gemischt", "methode": "Textanalyse", "lernhandlung": "Kritik an den Geboten wiedergeben und mit Kant prüfen", "material": "Arbeitsblatt 2, Audio/Video"},
+      {"name": "Sicherung", "minuten": 20, "sozialform": "Plenum", "methode": "Tafelsicherung", "lernhandlung": "Kategorischen Imperativ wiederholen, Ergebnisse auf Gebote beziehen", "material": "Tafel"},
+      {"name": "Vertiefung oder Hausaufgabe", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Reflexion oder kreative Gedichtproduktion", "lernhandlung": "Eigenes Verhalten in sozialen Medien reflektieren", "material": null}
+    ],
+    "summe_min": 93,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Leitfragen unterschiedlich ausführlich bearbeitbar (Binnendifferenzierung)", "pruefung_leistung": false},
+  "unsicher": [
+    "Blockgrenzen aus Sozialform-Zeilen erschlossen, keine Stundenangabe je Block",
+    "Letzte Phase kann Hausaufgabe sein",
+    "Fach aus Religion/Ethik gewählt"
+  ]
+}

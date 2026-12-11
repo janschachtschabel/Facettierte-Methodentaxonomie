@@ -1,0 +1,43 @@
+{
+  "wlo_id": "3aee1254-8aea-4914-9f12-d834493033e9",
+  "titel": "Das Baumhaus-Projekt – tragfähiger Einstieg in funktionale Zusammenhänge",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/mathematik/unterrichtseinheit/ue/das-baumhaus-projekt-tragfaehiger-einstieg-in-funktionale-zusammenhaenge/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 von 3 (erster Kontext, linearer Zusammenhang)",
+  "eingabe": {
+    "fach": "Mathematik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Änderungsverhalten funktionaler Zusammenhänge im Baumhaus-Kontext entdecken",
+    "ziele": [
+      "Eingangs- und Ausgangsgröße identifizieren und Hypothesen zum Zusammenhang bilden",
+      "Kovariation durch systematisches Variieren in einer Simulation beobachten",
+      "Zusammenhang im Graphen interpretieren und als Merksatz formulieren",
+      "Zusammenhänge in Tabelle und Graph darstellen und anwenden"
+    ],
+    "vorwissen": "Koordinatensystem, Wertetabellen, Punkte ablesen, Längen messen",
+    "lerngruppe": null,
+    "ausstattung": ["Alltagsmaterial (hands-on)", "Geräte mit Browser für GeoGebra-Aktivitäten", "Arbeits- und Hilfeheft"],
+    "besonderheiten": "Selbstlernumgebung; Zweierteams in Rollen Architekten/Ingenieure; auch im Distanzunterricht möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg mit Material", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "hands-on-Experiment", "lernhandlung": "Material erkunden und erste Vermutungen zum Änderungsverhalten bilden", "material": "Alltagsmaterial"},
+      {"name": "Exploration Animation", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "GeoGebra-Simulation", "lernhandlung": "Größen identifizieren und Hypothese zum Zusammenhang formulieren", "material": "GeoGebra-Aktivität"},
+      {"name": "Systematische Variation", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "GeoGebra-Simulation", "lernhandlung": "Eingangsgröße variieren und Änderung der Ausgangsgröße beobachten", "material": "GeoGebra-Aktivität"},
+      {"name": "Graph und Merksätze", "minuten": 15, "sozialform": "Partnerarbeit", "methode": "GeoGebra mit parallelem Graph", "lernhandlung": "Kovariation im Graphen deuten, Hypothese prüfen, Merksätze formulieren", "material": "GeoGebra-Aktivität"},
+      {"name": "Austausch (Glühbirnen-Aufgabe)", "minuten": 10, "sozialform": "Gruppenarbeit", "methode": "Vierer-Team-Austausch", "lernhandlung": "Ergebnisse vorstellen, Merksätze vergleichen und verallgemeinern", "material": "Tabelle"},
+      {"name": "Messung im anderen Kontext", "minuten": 15, "sozialform": "Partnerarbeit", "methode": "Experiment/Messung", "lernhandlung": "Messungen mit dem Material des anderen Teams durchführen", "material": "Alltagsmaterial"},
+      {"name": "Darstellung", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "Tabelle und Graph erstellen", "lernhandlung": "Ergebnisse darstellen und Merksätze prüfen", "material": null},
+      {"name": "Anwendung", "minuten": 10, "sozialform": "Gruppenarbeit", "methode": "Kontextaufgabe im Vierer-Team", "lernhandlung": "Mit dem gefundenen Zusammenhang eine Aufgabe berechnen", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Hilfeheft mit Tipps; Aufgaben zum Weiterdenken als Puffer für unterschiedliches Tempo", "pruefung_leistung": false},
+  "unsicher": ["Ablauf gilt laut Text identisch für jeden der drei Kontexte (je ca. Doppelstunde)", "Dauer nur als ca. Doppelstunde beschrieben", "Phasennamen nach Funktion benannt"]
+}

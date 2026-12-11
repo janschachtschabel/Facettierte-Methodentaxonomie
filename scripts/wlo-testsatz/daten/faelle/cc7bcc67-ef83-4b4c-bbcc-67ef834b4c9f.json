@@ -1,0 +1,36 @@
+{
+  "wlo_id": "cc7bcc67-ef83-4b4c-bbcc-67ef834b4c9f",
+  "titel": "Nudging - Zu mehr Fahrradfahren bewegen",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/nudging-zu-mehr-fahrradfahren-bewegen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 4",
+  "eingabe": {
+    "fach": "Sozialwissenschaften",
+    "stufe": "sek1",
+    "klasse": "6-8",
+    "dauer_min": 45,
+    "thema": "Nudging verstehen am Beispiel Fahrradfahren",
+    "ziele": [
+      "Verstehen, was Nudging ist und wie es wirkt",
+      "Argumente für und gegen das Radfahren recherchieren"
+    ],
+    "vorwissen": "Erste Unterrichtsstunde mit dem Calliope mini",
+    "lerngruppe": "2er-Teams",
+    "ausstattung": ["Computer/Tablets mit Internet", "Beamer/interaktives Whiteboard", "Arbeitsblatt", "Erklärvideo"],
+    "besonderheiten": "BNE-Projekt zum Klimaschutz; Ergebnisse optional digital sammeln"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Lehrervortrag", "methode": "Projektüberblick mit Video, Erklärung", "lernhandlung": "Projektüberblick und Stundenziel aufnehmen, Nudging kennenlernen", "material": "Projektvideo oder Prototyp, Erklärvideo"},
+      {"name": "Arbeitsphase", "minuten": 30, "sozialform": "Partnerarbeit", "methode": "Internetrecherche", "lernhandlung": "Pro- und Contra-Argumente zum Radfahren recherchieren und notieren, danach im Klassenverband sammeln", "material": "Arbeitsblatt Fahrradfahren, Computer/Tablet"},
+      {"name": "Abschluss / Rückfragen", "minuten": 5, "sozialform": "Plenum", "methode": "Ausblick", "lernhandlung": "Fragen klären und Ausblick auf die nächste Einheit erhalten", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Minuten als ca.-Angaben", "Fach aus Fachbereich Sozialwissenschaften/Erdkunde"]
+}

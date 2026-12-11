@@ -1,0 +1,46 @@
+{
+  "wlo_id": "fd2fa6c4-f1fd-417a-afa6-c4f1fd617a9e",
+  "titel": "Topic Modeling mit dem DARIAH Topics Explorer lehren",
+  "anbieter": "forTEXT",
+  "lizenz": "CC_BY_SA",
+  "url": "https://portal.fortext.org/routinen/lehrmodule/topic-modeling-mit-dem-dariah-topics-explorer-lehren",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Sitzung von 2",
+  "eingabe": {
+    "fach": "Germanistik",
+    "stufe": "hochschule",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Topic Modeling an Werken von Schiller und Hauff",
+    "ziele": [
+      "Begriffe Thema und Topic voneinander abgrenzen",
+      "Methode des Topic Modeling verstehen",
+      "DARIAH Topics Explorer sicher bedienen und an Korpora erproben"
+    ],
+    "vorwissen": "Methodeneintrag und Lerneinheit zu Topic Modeling vorab bearbeitet, Tool installiert",
+    "lerngruppe": "Studierende eines literaturwissenschaftlichen Seminars",
+    "ausstattung": ["Laptops mit DARIAH Topics Explorer für alle Studierenden", "Laptop und Beamer für Lehrende"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorab und Einstieg", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Diskussion im Plenum", "lernhandlung": "Fachbegriffe wie Thema, Motiv und Topic abgrenzen",
+       "material": "Beamer, Laptop, Einstiegsfolien"},
+      {"name": "Problematisierung", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Diskussion im Plenum", "lernhandlung": "Unterschied Topic und Thema sowie Funktionsweise des Verfahrens erörtern",
+       "material": "Beamer, Laptop"},
+      {"name": "Erarbeitung", "minuten": 60, "sozialform": "gemischt",
+       "methode": "Lehrvortrag mit Tool-Demonstration, dann Gruppenarbeit", "lernhandlung": "Toolfunktionen kennenlernen und in Kleingruppen ein Korpus modellieren",
+       "material": "DARIAH Topics Explorer, zwei Korpora, Stoppwortlisten"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Minutenangaben im Text als ca.-Werte",
+    "Zuordnung der Erarbeitung zur ersten Sitzung aus dem Fließtext erschlossen"
+  ]
+}

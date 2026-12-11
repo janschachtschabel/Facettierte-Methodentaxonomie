@@ -1,0 +1,43 @@
+{
+  "wlo_id": "ca47e579-3fd3-4991-ab8c-3fb020bec032",
+  "titel": "Präsentationen sinnvoll animieren",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/technik/informationstechnik/unterrichtseinheit/ue/praesentationen-sinnvoll-animieren/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Wirtschaftsinformatik",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Animationen in PowerPoint-Präsentationen angemessen einsetzen",
+    "ziele": [
+      "Gütekriterien für Animationen entwickeln und anwenden",
+      "Angemessene von unangemessenen Animationen unterscheiden",
+      "Sich nach schriftlicher Anleitung eine Programmtechnik aneignen"
+    ],
+    "vorwissen": "Grundlagen der Präsentationserstellung in PowerPoint",
+    "lerngruppe": "Kaufmännisch orientierte Bildungsgänge",
+    "ausstattung": ["Computer (einer für drei Lernende)", "MS PowerPoint", "Beamer"],
+    "besonderheiten": "Kann Teil einer Reihe zu eigenen Präsentationen sein; Anwendung folgt in der nächsten Stunde"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Impuls durch schlecht animierte Beispielpräsentation", "lernhandlung": "Vorgestellte Präsentation kritisieren", "material": "Beispielpräsentation"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Arbeitsteilige Gruppenarbeit mit Parallelgruppen", "lernhandlung": "Kurzpräsentation mit Text-, Schema- oder Übergangsanimationen gestalten und Tipps ableiten", "material": "Arbeitsblätter, PowerPoint-Dateien"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum", "methode": "Schülerpräsentation", "lernhandlung": "Animationsmöglichkeiten vorstellen und Gütekriterien benennen", "material": "Beamer"},
+      {"name": "Ausblick", "minuten": null, "sozialform": null, "methode": null, "lernhandlung": "Ideen für die Animation der eigenen Präsentation entwickeln", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Phasennamen nicht genannt, aus Ablauf abgeleitet",
+    "Dauer nur als 'eine Unterrichtsstunde' angegeben",
+    "Sozialform der letzten Phase nicht genannt",
+    "Fach aus Steckbrief (mehrere Fächer genannt)"
+  ]
+}

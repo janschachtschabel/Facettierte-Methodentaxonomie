@@ -1,0 +1,37 @@
+{
+  "wlo_id": "6571cf08-785c-48c1-b75a-ae483ef9c4e8",
+  "titel": "Klimakonferenz: Was hat das mit mir zu tun?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/unterrichtseinheit/ue/klimakonferenz-was-hat-das-mit-mir-zu-tun/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Einheit über 2-3 Stunden (Gesamtablauf)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "7-12",
+    "dauer_min": null,
+    "thema": "Weltklimakonferenz, Klimawandel, Konsum und tropischer Regenwald",
+    "ziele": [
+      "Globale Politik sowie EU und UN überblicken",
+      "Funktion und Geschichte der Weltklimakonferenz kennen",
+      "Ergebnisse mit einem selbstgewählten Medium präsentieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter (Briefings)", "ggf. PowerPoint"],
+    "besonderheiten": "Fächerübergreifend; Auszug aus Material von OroVerde"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Gruppenarbeit mit Briefings", "lernhandlung": "Je ein Themenblatt zur Klimakonferenz erarbeiten", "material": "Arbeitsblätter 1-5"},
+      {"name": "Präsentationsvorbereitung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Gruppenarbeit", "lernhandlung": "Präsentationskonzept entwickeln und umsetzen (z. B. Nachrichtensendung, Theater, Folien)", "material": null},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum", "methode": "Gruppenpräsentation im Plenum", "lernhandlung": "Ergebnisse der Klasse vorstellen", "material": null}
+    ],
+    "summe_min": 30,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl des Präsentationsmediums", "pruefung_leistung": false},
+  "unsicher": ["Plan umfasst ganze Einheit statt einer Stunde", "Phasen 2 und 3 nur als je 1 Unterrichtsstunde angegeben, keine Minuten", "Fach fächerübergreifend, Politik gewählt", "Stufe aus Metadaten"]
+}

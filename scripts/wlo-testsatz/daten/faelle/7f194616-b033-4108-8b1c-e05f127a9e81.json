@@ -1,0 +1,39 @@
+{
+  "wlo_id": "7f194616-b033-4108-8b1c-e05f127a9e81",
+  "titel": "Die Entstehung der Jahreszeiten",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/die-entstehung-der-jahreszeiten/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Neigung der Erdachse als Ursache der Jahreszeiten",
+    "ziele": [
+      "Die Anfangsdaten der vier Jahreszeiten nennen",
+      "Die Neigung der Erdachse als Ursache der Jahreszeiten erklären",
+      "Die stabilisierende Rolle des Mondes für die Erdachse kennenlernen",
+      "Mediendarstellungen kritisch beurteilen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Computer für Animation und Online-Arbeitsblätter", "Folie", "fiktive Schlagzeile"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Problematisierung über fiktive Schlagzeile", "lernhandlung": "In das Szenario einsteigen", "material": "Schlagzeile"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": "Kommentar zu einer Animation verfassen", "lernhandlung": "Fernsehkommentar zur Animation erarbeiten", "material": "Animation, Online-Arbeitsblätter"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum", "methode": "Schülerpräsentation und -diskussion", "lernhandlung": "Animation mit eigenem Kommentar vorführen", "material": "Animation"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Modellkritik", "lernhandlung": "Schlagzeile kritisch prüfen, Modell diskutieren", "material": "Folie"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Fach Physik/Geographie (Seite unter Geographie, Metadaten Physik/Astronomie)", "Phasennamen erschlossen", "Erarbeitung Partner- oder Gruppenarbeit"]
+}

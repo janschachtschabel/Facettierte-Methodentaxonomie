@@ -1,0 +1,46 @@
+{
+  "wlo_id": "a21d4663-7f6b-488f-96c1-9645391514fc",
+  "titel": "Meine Zukunft im E-Handwerk",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_NC_ND",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/unterrichtseinheit/ue/meine-zukunft-im-e-handwerk/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Abschnitt von 8 bis 10 Stunden",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek1",
+    "klasse": "8-10",
+    "dauer_min": null,
+    "thema": "Eigene Stärken und Fähigkeiten im Hinblick auf Beruf und Bewerbung erkennen",
+    "ziele": [
+      "Eigene Stärken und Fähigkeiten benennen",
+      "Selbst- und Fremdeinschätzung vergleichen und besprechen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblatt Eigene Stärken und Schwächen"],
+    "besonderheiten": "Einheit zur Berufsorientierung; soll auch Gymnasiasten für Ausbildung im E-Handwerk sensibilisieren"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Blitzlicht", "lernhandlung": "Erste Gedanken zu Berufen und Bewerbung äußern",
+       "material": null},
+      {"name": "Selbst- und Fremdwahrnehmung", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Selbst- und Fremdeinschätzung", "lernhandlung": "Eigene Stärken und die eines Mitschülers notieren",
+       "material": "Arbeitsblatt Eigene Stärken und Schwächen"},
+      {"name": "Austausch", "minuten": null, "sozialform": "Plenum",
+       "methode": "Diskussion", "lernhandlung": "Ergebnisse vergleichen und besprechen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Ablauf nur in Blöcken ohne Stundenzählung; erster Block als erste Stunde gedeutet",
+    "Sozialformen nur blockweise (Plenum, Einzel- und Partnerarbeit)",
+    "Fach fächerübergreifend (Arbeitslehre, Wirtschaft, Sozialkunde, Technik)"
+  ]
+}

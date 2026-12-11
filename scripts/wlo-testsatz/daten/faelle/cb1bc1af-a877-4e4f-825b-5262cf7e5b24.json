@@ -1,0 +1,45 @@
+{
+  "wlo_id": "cb1bc1af-a877-4e4f-825b-5262cf7e5b24",
+  "titel": "Auf Knopfdruck: Eine Reise in die Welt der Automaten",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/auf-knopfdruck-eine-reise-in-die-welt-der-automaten/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek1",
+    "klasse": "8-10",
+    "dauer_min": 90,
+    "thema": "Bedeutung von Automaten im Alltag und die Automatenbranche",
+    "ziele": [
+      "Automaten im eigenen Alltag erkennen und Automatentypen zuordnen",
+      "Chancen und Risiken von Automaten aus verschiedenen Perspektiven abwägen",
+      "Die Automatenbranche als möglichen Arbeitgeber einschätzen",
+      "Wissen über Automaten kreativ für einen eigenen Wunschautomaten nutzen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Handys/Kameras", "Infoblatt", "Arbeitsblätter", "Internetzugang", "Bastelmaterial"],
+    "besonderheiten": "Vorbereitende Hausaufgabe; kreative Abschlussaufgabe optional, auch für Projekttage"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorbereitende Hausaufgabe", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Fotodokumentation und Collage", "lernhandlung": "Automaten im Tagesverlauf fotografieren, tabellarisch festhalten, Collage erstellen", "material": "Arbeitsblatt 1, Handy"},
+      {"name": "Einstieg", "minuten": null, "sozialform": "gemischt", "methode": "Wortwolke", "lernhandlung": "Ideen zur Rolle von Automaten im eigenen Leben sammeln", "material": null},
+      {"name": "Information", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Plenumsgespräch", "lernhandlung": "Automatentypen, Merkmale, Aufgaben und Aufbau kennenlernen", "material": "Infoblatt"},
+      {"name": "Strukturierung", "minuten": null, "sozialform": "gemischt", "methode": "Mindmap", "lernhandlung": "Gesammelte Automaten Typen zuordnen", "material": "Arbeitsblatt 2"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": "Pro-Contra-Liste mit Assoziativsätzen", "lernhandlung": "Vor- und Nachteile von Automaten auflisten", "material": "Arbeitsblatt 3"},
+      {"name": "Diskussion", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Klassendiskussion", "lernhandlung": "Vor- und Nachteile aus Sicht von Kunden, Beschäftigten und Betreibern abwägen", "material": null},
+      {"name": "Erweiterung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Internetrecherche", "lernhandlung": "Ungewöhnliche Automaten kennenlernen", "material": "Arbeitsblatt 4"},
+      {"name": "Ideenfindung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": null, "lernhandlung": "Ideen für einen Wunschautomaten entwickeln", "material": null},
+      {"name": "Gestaltung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Modellbau oder Marketingkampagne", "lernhandlung": "Modell bauen oder Vermarktung planen", "material": null},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Wunschautomat und Kampagne vorstellen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl zwischen Einzel- und Partnerarbeit; Wahl Modell oder Kampagne", "pruefung_leistung": false},
+  "unsicher": ["Dauer 90 aus Angabe 2 Unterrichtsstunden abgeleitet", "Fach Wirtschaft aus Kategorie, Metadaten nennen Politik", "Klasse 8-10 als Schwerpunkt genannt", "Kreativteil optional, passt kaum in 2 Stunden", "Phasennamen selbst vergeben"]
+}

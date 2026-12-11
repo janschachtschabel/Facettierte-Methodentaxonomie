@@ -1,0 +1,14 @@
+{
+  "wlo_id": "8dd173aa-28eb-4dcb-94ac-1052b4c3e5c3",
+  "titel": "MuxBooks: multimediale Bücher erstellen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/faecheruebergreifend/unterrichtseinheit/ue/muxbooks-multimediale-buecher-erstellen/",
+  "verlaufsplan": false,
+  "grund_kein_plan": "Projektablauf über variable Dauer in vier Schritten, nicht nach Stunden gegliedert; keine abgrenzbare Einzelstunde",
+  "stunde": null,
+  "eingabe": null,
+  "referenz": null,
+  "merkmale": null,
+  "unsicher": ["Grenzfall: Projektphasen erkennbar, aber Dauer variabel und keine Stunde ausgewiesen"]
+}

@@ -1,0 +1,37 @@
+{
+  "wlo_id": "6a80f9a0-f7ad-440b-8360-79e2bfba95e3",
+  "titel": "Karrierestart im Netz: Was muss ich beachten?",
+  "anbieter": "Joachim Herz Stiftung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.teacheconomy.de/unterrichtsmaterial/die-unternehmung/karrierestart-im-netz/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Rechtsformen bei einer Existenzgründung im Internet",
+    "ziele": [
+      "Möglichkeiten einer Existenzgründung im Netz sammeln",
+      "Rechtsformen bei Unternehmensgründungen unterscheiden",
+      "Passende Rechtsformen Fallbeispielen zuordnen"
+    ],
+    "vorwissen": "Influencer, Social Media",
+    "lerngruppe": null,
+    "ausstattung": ["Materialblätter M1 und M2"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg I", "minuten": 10, "sozialform": "Plenum", "methode": "Brainstorming", "lernhandlung": "Ideen für Online-Existenzgründungen sammeln, Vorwissen aktivieren", "material": "M1"},
+      {"name": "Erarbeitung I", "minuten": 25, "sozialform": "Gruppenarbeit", "methode": "Fallbeispiele zuordnen", "lernhandlung": "Rechtsformen erarbeiten und Fallbeispielen zuordnen", "material": "M2"},
+      {"name": "Sicherung", "minuten": 10, "sozialform": "Plenum", "methode": "Präsentation und Diskussion", "lernhandlung": "Ergebnisse vorstellen und diskutieren", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Fach Wirtschaft aus Themenbereich 'Die Unternehmung' abgeleitet", "Sozialform Einstieg nicht genannt, Plenum angenommen"]
+}

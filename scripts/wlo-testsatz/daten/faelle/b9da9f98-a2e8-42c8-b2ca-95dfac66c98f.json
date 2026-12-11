@@ -1,0 +1,40 @@
+{
+  "wlo_id": "b9da9f98-a2e8-42c8-b2ca-95dfac66c98f",
+  "titel": "Schule aus – und dann? Auf dem Weg in meine berufliche Zukunft",
+  "anbieter": "Joachim Herz Stiftung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/berufliche-zukunft-gym1/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek1",
+    "klasse": "9/10",
+    "dauer_min": 90,
+    "thema": "Berufsorientierung: eigene Stärken erkennen und passende Berufe finden",
+    "ziele": [
+      "Eigene Stärken und Schwächen reflektieren",
+      "Mit einem Berufsorientierungstest passende Berufe identifizieren",
+      "Aussagekraft des Testergebnisses kritisch hinterfragen",
+      "Einen Beispielberuf beschreiben und beurteilen"
+    ],
+    "vorwissen": "Berufsfelder, Ausbildung, duales Studium, Hochschulstudium",
+    "lerngruppe": "Gymnasium",
+    "ausstattung": ["Computerraum", "interaktive Anwendung JobChecker", "Arbeitsblätter"],
+    "besonderheiten": "Selbst- und Fremdeinschätzung als optionale vorbereitende Hausaufgabe (15 Min.)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Zitatanalyse", "lernhandlung": "Zitat deuten und Hinweise zur Berufsfindung ableiten", "material": "M1 Zitat"},
+      {"name": "Erarbeitung I", "minuten": 40, "sozialform": "Einzelarbeit", "methode": "Online-Berufsorientierungstest", "lernhandlung": "Interessen und Fähigkeiten testen, Berufsvorschläge erhalten", "material": "JobChecker im Computerraum"},
+      {"name": "Vertiefung", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Testauswertung", "lernhandlung": "Aussagekraft des Ergebnisses kritisch prüfen", "material": "Arbeitsblatt Testauswertung"},
+      {"name": "Präsentation", "minuten": 20, "sozialform": "Plenum", "methode": "Elevator Pitch", "lernhandlung": "Berufsvorschläge kurz vorstellen und sich über Berufe informieren", "material": "Differenzierungskarte"},
+      {"name": "Erarbeitung II", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Steckbrief", "lernhandlung": "Steckbrief zu einem Beispielberuf erstellen", "material": "M2 Beruf der Woche"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Differenzierungskarte; Galeriegang als Alternative zum Elevator Pitch; Hilfen und Zusatzaufgaben", "pruefung_leistung": false},
+  "unsicher": ["Zuordnung Phasen zu Inhalten/Sozialformen aus verschobener Tabellenspalte erschlossen", "optionale Vorbereitungsphase nicht mitgezählt", "Fach aus Anbieterkontext (Wirtschaft/Berufsorientierung)"]
+}

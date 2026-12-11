@@ -1,0 +1,38 @@
+{
+  "wlo_id": "2de4acda-43cd-4f29-be02-d6176489d960",
+  "titel": "Haare färben - für immer oder für eine bestimmte Zeit?",
+  "anbieter": "Handwerk macht Schule",
+  "lizenz": "CC_BY_NC",
+  "url": "https://www.handwerk-macht-schule.de/faecherwelt/mint-mathematik-informatik-naturwissenschaften-technik/unterrichtseinheit/ue/haare-faerben-fuer-immer-oder-fuer-eine-bestimmte-zeit/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek1",
+    "klasse": "10",
+    "dauer_min": null,
+    "thema": "Oxidation beim Haarefärben: temporäre und dauerhafte Haarfarben",
+    "ziele": [
+      "Unterschiede in Aussehen und Haltbarkeit von Haarfarben benennen",
+      "Aufbau des Haars erläutern",
+      "Färbevorgänge temporärer, semipermanenter und permanenter Farben beschreiben",
+      "Ergebnisse in einem kurzen Fachtext darstellen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["temporäre Haarfarben, ungefärbte Wolle, Handschuhe, Bechergläser", "Haarfarbenpackungen (alternativ)", "Infoblatt, Arbeitsblätter"],
+    "besonderheiten": "Alternativer Einstieg je nach Lerngruppe und Material"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Schülerexperiment (Wolle färben), anschließend Plenum", "lernhandlung": "Wolle mit temporären Mitteln färben und Beobachtungen berichten", "material": "temporäre Haarfarben, Wolle, Becher"},
+      {"name": "Erarbeitung", "minuten": 25, "sozialform": "Partnerarbeit", "methode": "Fragen auf den Tisch", "lernhandlung": "Haaraufbau aus Infotext erschließen, Färbevorgänge per Fragen am Text klären", "material": "Infoblatt, Arbeitsblatt 2"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Fachtext schreiben", "lernhandlung": "Kurzen Text zum Unterschied temporärer und permanenter Haarfarbe verfassen (ggf. Hausaufgabe)", "material": null}
+    ],
+    "summe_min": 40,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "schnelle Paare schreiben Text früher; gestufte Fragen (leicht vor schwer)", "pruefung_leistung": false},
+  "unsicher": ["Einheit als 2 Unterrichtsstunden angegeben, Ablauf aber nur einmal; stunde null", "Alternativer Einstieg (15-20 Min.) nicht als Phase gezählt", "Sicherung ohne Minuten"]
+}

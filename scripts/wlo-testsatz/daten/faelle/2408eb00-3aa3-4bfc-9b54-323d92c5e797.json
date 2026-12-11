@@ -1,0 +1,43 @@
+{
+  "wlo_id": "2408eb00-3aa3-4bfc-9b54-323d92c5e797",
+  "titel": "Schule und Vielfalt - Konzepte und Methoden für die Unterrichtspraxis",
+  "anbieter": "Landeszentrale für politische Bildung Baden-Württemberg",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.politikundunterricht.de/4_2018/vielfalt.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Baustein A2 (Doppelstunde)",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "ab 7",
+    "dauer_min": 90,
+    "thema": "Stereotype und Vorurteile am Beispiel fiktiver Figuren aus Harry Potter",
+    "ziele": [
+      "Grundwissen zu Stereotypen und Vorurteilen erwerben",
+      "Entstehung von Stereotypen nachvollziehen",
+      "Eigene Denkmuster kritisch reflektieren"
+    ],
+    "vorwissen": "Kenntnis der Harry-Potter-Reihe hilfreich, aber nicht nötig",
+    "lerngruppe": null,
+    "ausstattung": [],
+    "besonderheiten": "Sprachlich anspruchsvolle Texte; ausreichend Lesezeit einplanen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Textarbeit", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Arbeitsteilige Lektüre", "lernhandlung": "Je einen von zwei Artikeln lesen",
+       "material": "zwei Arbeitstexte"},
+      {"name": "Austausch im Zweierteam", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Partneraustausch mit Arbeitsanregungen", "lernhandlung": "Sich über Bilder von Menschen sowie deren Entstehung und Sinn austauschen",
+       "material": "Arbeitsanregungen"},
+      {"name": "Zusammenführung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Klassengespräch", "lernhandlung": "Ergebnisse zusammentragen und unter Anleitung klären, was Stereotype sind",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Heft ist Materialsammlung mit Durchführungshinweisen je Baustein, kein klassischer Stundenentwurf", "Baustein A1 (ca. 30 min) als zu kurz für eine Stunde übergangen", "Fach aus Metadaten", "Stufe: Metadaten nennen viele Stufen, Text nennt ab Klasse 7"]
+}

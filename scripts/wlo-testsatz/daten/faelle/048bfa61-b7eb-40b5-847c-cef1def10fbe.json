@@ -1,0 +1,46 @@
+{
+  "wlo_id": "048bfa61-b7eb-40b5-847c-cef1def10fbe",
+  "titel": "Antisemitismus hat Geschichte",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/geschichte/unterrichtseinheit/ue/antisemitismus-hat-geschichte/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Doppelstunde von 2",
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek1",
+    "klasse": "ab 9",
+    "dauer_min": 90,
+    "thema": "Historische Wurzeln des Antisemitismus mithilfe einer virtuellen Ausstellung",
+    "ziele": [
+      "Erkennen, dass Antisemitismus eine lange Geschichte hat",
+      "Zusammenleben jüdischer und nicht-jüdischer Menschen im Mittelalter beschreiben",
+      "Antisemitische Stereotype in einer Bildquelle erkennen"
+    ],
+    "vorwissen": "kaum Vorkenntnisse nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Endgeräte mit Internet für die virtuelle Ausstellung", "Arbeitsblätter"],
+    "besonderheiten": "Hessische Operatorenliste als Grundlage der Aufgaben"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Lehrkraftvortrag", "lernhandlung": "Ausstellung kennenlernen", "material": "virtuelle Ausstellung"},
+      {"name": "Vorwissen klären", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "freie Diskussion", "lernhandlung": "Über Ausstellung sprechen, Vorwissen einbringen", "material": null},
+      {"name": "Erkundung des Ausstellungsraums", "minuten": 10, "sozialform": "gemischt", "methode": "freie Erkundung", "lernhandlung": "Raum 2 frei erkunden, Arbeitsblätter erhalten", "material": "virtuelle Ausstellung, Arbeitsblätter"},
+      {"name": "Erarbeitung Antijudaismus", "minuten": 30, "sozialform": "Einzelarbeit", "methode": "Recherche und Kartenauswertung", "lernhandlung": "Begriff und Ursprünge erarbeiten, Zusammenleben im Mittelalter auswerten", "material": "Arbeitsblatt 1"},
+      {"name": "Besprechung", "minuten": 10, "sozialform": "Plenum", "methode": "Diskussion im Plenum", "lernhandlung": "Zusammenleben im Mittelalter diskutieren", "material": "Arbeitsblatt 1, Erwartungshorizont"},
+      {"name": "Quellenanalyse", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Bildquellenanalyse", "lernhandlung": "Bildquelle zum Antisemitismus im 19. Jahrhundert analysieren", "material": "Arbeitsblatt 2"},
+      {"name": "Ergebnisbesprechung", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "lehrergelenkte Besprechung", "lernhandlung": "Ergebnisse im Plenum besprechen", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Optionen je Leistungsniveau (Sozialform, Aufgabenumfang)", "pruefung_leistung": false},
+  "unsicher": [
+    "Grenze der ersten Doppelstunde aus Minutensumme und Hinweis erschlossen",
+    "Phasennamen nicht im Text, selbst benannt",
+    "Fach aus mehreren möglichen (Geschichte, Politik, Religion/Ethik) gewählt",
+    "Quellenanalyse alternativ als Hausaufgabe oder Klausur vorgesehen"
+  ]
+}

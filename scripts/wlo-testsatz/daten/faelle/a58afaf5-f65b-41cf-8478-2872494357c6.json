@@ -1,0 +1,44 @@
+{
+  "wlo_id": "a58afaf5-f65b-41cf-8478-2872494357c6",
+  "titel": "Unterrichtseinheit Menschenwürde | Hanisauland",
+  "anbieter": "Bundeszentrale für politische Bildung",
+  "lizenz": "CC_BY_NC_ND",
+  "url": "https://www.hanisauland.de/lehrer-innen/unterrichtsmaterial/online-arbeitsblaetter/unterrichtseinheit-menschenwuerde",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Sequenz 1 von 5",
+  "eingabe": {
+    "fach": "Ethik",
+    "stufe": "sek1",
+    "klasse": "3/4 und 5",
+    "dauer_min": null,
+    "thema": "Erlebte Kränkungen und Konflikte im Schulalltag als Zugang zur Menschenwürde",
+    "ziele": [
+      "Verletzende Konfliktsituationen aus der Schule in Wort oder Bild schildern",
+      "Gefühle der Betroffenen benennen",
+      "Aktiv zuhören und sich in andere einfühlen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblatt 1", "Stuhlkreis"],
+    "besonderheiten": "Geschichten anonymisiert und freiwillig vorstellen; Lehrkraft greift bei Belastung ein, ggf. Einzelgespräche"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Stör-Geschichten verfassen", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Erlebnis beschreiben oder zeichnen", "lernhandlung": "Eine störende oder verletzende Schulsituation anonym darstellen",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Vorstellung im Stuhlkreis", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Moderierter Stuhlkreis mit aktivem Zuhören", "lernhandlung": "Geschichten freiwillig vorstellen, Gefühle herausarbeiten und empathisch reagieren",
+       "material": "Lehrkräftematerial 4 (aktives Zuhören)"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Sequenz umfasst 3-4 Stunden, keine einzelne Stunde ausgewiesen",
+    "Stufe: für Klasse 5 entwickelt, auch Klasse 3/4 (Grundschule) nutzbar",
+    "Fach mehrdeutig (Sachunterricht, Religion, Ethik, Politik)"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "wlo_id": "427dfabd-79f2-40c2-bdfa-bd79f2f0c24b",
+  "titel": "Einführung & erste Unterrichtsstunde mit dem Calliope mini",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/erste-unterrichtsstunde-mit-dem-calliope-mini/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "primar",
+    "klasse": "3-8",
+    "dauer_min": 45,
+    "thema": "Erste Programme mit dem Mikrocontroller Calliope mini in NEPO",
+    "ziele": [
+      "Grundbegriffe des Programmierens kennen",
+      "Algorithmen erkennen und nachvollziehen",
+      "Wichtige Funktionen der Programmierumgebung NEPO nutzen"
+    ],
+    "vorwissen": "Keine",
+    "lerngruppe": null,
+    "ausstattung": ["Computer oder Tablet je Zweierteam", "Calliope mini je Zweierteam", "Internetzugang", "Beamer oder interaktives Whiteboard", "Lernkarten", "Farbcodekarten"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Warm-up Farbcodespiel und Demonstration", "lernhandlung": "Algorithmus-Spiel spielen, Mikrocontroller und NEPO-Oberfläche kennenlernen",
+       "material": "Farbcodekarten, Einführungsvideo, Beamer"},
+      {"name": "Erarbeitung", "minuten": 25, "sozialform": "Partnerarbeit",
+       "methode": "Pair Programming", "lernhandlung": "Mit Lernkarten erste Programme schreiben und auf den Calliope übertragen",
+       "material": "Lernkarten, Calliope mini, Computer/Tablet"},
+      {"name": "Rückfragen", "minuten": 5, "sozialform": "Unterrichtsgespräch",
+       "methode": "Klärung", "lernhandlung": "Wichtigste Funktionen sichern",
+       "material": null},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": "Präsentation weiterer Projektideen", "lernhandlung": "Weitere Projektideen kennenlernen",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Auswahl von mindestens drei Lernkarten", "pruefung_leistung": false},
+  "unsicher": ["Stufe: Klasse 3-8, Text betont Grundschulalter; Metadaten sek1", "Sozialform der Rückfragen und des Ausblicks erschlossen"]
+}

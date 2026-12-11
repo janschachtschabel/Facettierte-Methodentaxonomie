@@ -1,0 +1,50 @@
+{
+  "wlo_id": "3e20a072-d78d-44ab-844b-cd5b057a6c3e",
+  "titel": "Meine Sinne: Schmeckt's?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/ernaehrung-und-gesundheit/unterrichtseinheit/ue/meine-sinne-schmeckts/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Ablauf der gesamten Einheit (ca. 10 Stunden)",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Die fünf Sinne und ihre Funktionen mit einer interaktiven Lernumgebung",
+    "ziele": [
+      "Die fünf Sinne und ihre Aufgaben kennen",
+      "Wissen, dass Sinne beeinträchtigt sein und ausgeglichen werden können",
+      "Gezielt im Internet recherchieren und interaktive Übungen bearbeiten",
+      "Absprachen zur Computernutzung treffen und sich gegenseitig helfen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Kinder sollten an offene Unterrichtsformen gewöhnt sein",
+    "ausstattung": ["PC-Arbeitsplätze oder Tablets", "Internetzugang", "Interaktive Lernumgebung", "Arbeitsblätter"],
+    "besonderheiten": "Fächerübergreifend (Sachunterricht, Deutsch, Englisch); PC-Expertinnen und -Experten als Ansprechpersonen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Lied als Einstieg, Vorstellung der Lernumgebung", "lernhandlung": "Lied zu den Sinnen hören; Lernumgebung kennenlernen, Experten wählen, Paare bilden",
+       "material": "Lied-Video, interaktive Lernumgebung"},
+      {"name": "Arbeitsphase", "minuten": null, "sozialform": "gemischt",
+       "methode": "Stationenlernen mit interaktiver Lernumgebung", "lernhandlung": "Arbeitsblätter bearbeiten und interaktive Aufgaben am PC lösen",
+       "material": "Arbeitsblätter, PC/Tablet"},
+      {"name": "Zwischenbericht", "minuten": null, "sozialform": "Plenum",
+       "methode": "Berichtsrunde", "lernhandlung": "Arbeitsstand berichten, technische oder soziale Probleme klären",
+       "material": null},
+      {"name": "Englischübung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Domino", "lernhandlung": "Englische Begriffe zu den Sinnen benennen und Aussprache gegenseitig korrigieren",
+       "material": "Domino-Karten"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum",
+       "methode": "Rekapitulation", "lernhandlung": "Gelerntes wiederholen, Lied erneut hören",
+       "material": "Lied-Video"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Zusatzaufträge zur Vertiefung bei Bedarf", "pruefung_leistung": false},
+  "unsicher": ["Ablauf bezieht sich auf die ganze Einheit, nicht auf eine Einzelstunde", "Titel der Metadaten (Schmecken/Obst) passt nicht zum Text (alle Sinne)", "Phasennamen aus Ablauf abgeleitet"]
+}

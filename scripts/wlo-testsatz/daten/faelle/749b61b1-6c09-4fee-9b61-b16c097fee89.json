@@ -1,0 +1,39 @@
+{
+  "wlo_id": "749b61b1-6c09-4fee-9b61-b16c097fee89",
+  "titel": "Das faszinierende Reich der Pilze – Natur trifft Technik",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/pilze-natur-trifft-technik/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 9-12",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": "7",
+    "dauer_min": 45,
+    "thema": "Pilzbilder für ein Scratch-Spiel beschaffen und freistellen",
+    "ziele": [
+      "Ablauf und Ziel des Pilz-Fangspiel-Projekts kennen",
+      "Lizenzfreie Pilzbilder finden und herunterladen",
+      "Bilder mit einem Online-Editor freistellen und als PNG speichern"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": "Anfänger*innen, Hauptschule",
+    "ausstattung": ["Laptops", "Online-Bildeditor", "Pilz-Zuchtbox"],
+    "besonderheiten": "Fächerverbindung Biologie und Informatik"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Vorbereitung", "minuten": null, "sozialform": "Plenum", "methode": "Pilzzucht anlegen", "lernhandlung": "Pilzzucht im Klassenverbund anlegen und dokumentieren", "material": "Pilzbox, Arbeitsmaterial"},
+      {"name": "Einführung", "minuten": 10, "sozialform": "Plenum", "methode": null, "lernhandlung": "Ablauf und Ziel des Projekts kennenlernen", "material": null},
+      {"name": "Arbeitsphase", "minuten": 30, "sozialform": "Einzelarbeit", "methode": "Demonstration durch Lehrkraft, Bildbearbeitung", "lernhandlung": "Lizenzfreie Pilzbilder herunterladen und freistellen", "material": "Laptops, Online-Bildeditor"},
+      {"name": "Abschluss", "minuten": 3, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Bilder für die nächste Stunde speichern oder senden", "material": "Laptops"},
+      {"name": "Ausblick", "minuten": 2, "sozialform": "Lehrervortrag", "methode": null, "lernhandlung": "Ausblick auf das Einbinden der Bilder hören", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Fach: Informatik gewählt, Konzept fächerverbindend mit Biologie", "Sozialformen nicht genannt, erschlossen", "Dauer 45 aus Gesamtangabe 9-12 x 45 Minuten", "Vorbereitung evtl. außerhalb der Stunde"]
+}

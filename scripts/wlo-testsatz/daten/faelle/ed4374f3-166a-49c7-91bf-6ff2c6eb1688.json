@@ -1,0 +1,44 @@
+{
+  "wlo_id": "ed4374f3-166a-49c7-91bf-6ff2c6eb1688",
+  "titel": "Das Verb \"gustar\" im \"Flipped Classroom\"",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/fremdsprachen/spanisch/unterrichtseinheit/ue/das-verb-gustar-im-flipped-classroom/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Spanisch",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Konjugation und Gebrauch des Verbs gustar im Flipped Classroom",
+    "ziele": [
+      "Form- und Regelbildung von gustar selbstständig erschließen",
+      "Neuen Lernstoff im eigenen Tempo eigenverantwortlich erarbeiten",
+      "Neue Strukturen mündlich in neuen Kontexten anwenden",
+      "Hörverstehen mit einem Lied schulen"
+    ],
+    "vorwissen": "Vertrautheit mit den Phasen des Flipped-Classroom-Konzepts",
+    "lerngruppe": null,
+    "ausstattung": ["Lehrvideo mit interaktiven Übungen", "Endgeräte mit Internetzugang", "Arbeitsblätter"],
+    "besonderheiten": "Erste Phase als vorbereitende Heimarbeit (Flipped Classroom); 1 bis 2 Unterrichtsstunden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Input (vorab)", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Lehrvideo (Flipped Classroom)", "lernhandlung": "Regeln zu gustar per Video erschließen, interaktive Übungen und Regelblatt bearbeiten",
+       "material": "Lehrvideo, Regelblatt"},
+      {"name": "Austausch und Klärung", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Ergebnisvergleich", "lernhandlung": "Ergebnisse vergleichen, Fragen klären, mit Lösungsblatt abgleichen",
+       "material": "Regelblatt, Lösungsblatt"},
+      {"name": "Übung und Vertiefung", "minuten": null, "sozialform": "gemischt",
+       "methode": "Einsetzübungen, Tandembogen, Liedarbeit", "lernhandlung": "Formen digital und analog üben, Lied hören und bearbeiten",
+       "material": "Arbeitsblätter, Lied über Youtube"}
+    ],
+    "summe_min": 10,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Eigenes Lerntempo; Sozialform wählbar", "pruefung_leistung": false},
+  "unsicher": ["Phase 1 mit 20-30 Min und Phase 3 mit 30-45 Min nur als Spanne angegeben, daher null", "Phase 1 findet vorab (zu Hause) statt", "Gesamtdauer 1 bis 2 Stunden"]
+}

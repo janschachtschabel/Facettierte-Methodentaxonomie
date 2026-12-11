@@ -1,0 +1,40 @@
+{
+  "wlo_id": "23d13a9d-d874-4536-913a-9dd8743536d8",
+  "titel": "Faktencheck Klimawandel",
+  "anbieter": "EPIZ e.V.",
+  "lizenz": "CC_BY",
+  "url": "https://epiz-berlin.de/lernmaterialien/faktencheck-klimawandel/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Lerneinheit 2 von 5",
+  "eingabe": {
+    "fach": "Wirtschafts- und Sozialkunde",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 35,
+    "thema": "Klimafreundliche Alltagsroutinen im Berufs- und Privatalltag (Klima-Beratung)",
+    "ziele": [
+      "Eigene Alltagsroutinen beschreiben und ihren Klimabezug analysieren und bewerten",
+      "Ideen für klimafreundlichere Routinen entwickeln und begründen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Berufsschüler*innen",
+    "ausstattung": ["Arbeitsblätter", "Papier und Stifte", "Smartphones mit Internetzugang"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 5, "sozialform": "Einzelarbeit", "methode": "Losverfahren Tagesetappen", "lernhandlung": "Eine Tagesetappe ziehen und eigene Tätigkeiten darin aufschreiben", "material": "zerschnittenes Arbeitsblatt 1, Papier, Stifte"},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "Partnerarbeit", "methode": "Klima-Beratung mit Internetrecherche", "lernhandlung": "Klimaschädliches im Ablauf des Partners erkennen, Tipps recherchieren und vorstellen", "material": "Arbeitsblatt 2, Smartphones"},
+      {"name": "Reflexion", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Leitfragen-Reflexion", "lernhandlung": "Tipps bewerten, Umsetzbarkeit und Grenzen individuellen Handelns besprechen", "material": null}
+    ],
+    "summe_min": 35,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Einheit umfasst 180 Minuten in fünf Lerneinheiten ohne Stundengrenzen; Lerneinheit 2 als erster Baustein mit mehrphasigem Verlauf gewählt",
+    "Lerneinheit 1 (5 Min. Aufstellung) hat nur eine Phase",
+    "Fach aus Rahmenlehrplanbezug, Metadaten nennen Nachhaltigkeit"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "wlo_id": "3369d623-eacd-4775-a9d6-23eacd8775fc",
+  "titel": "What the Hack? Music Hacking für einen nachhaltigen Musikunterricht",
+  "anbieter": "ComeIn",
+  "lizenz": "CC_BY_SA",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Musik",
+    "stufe": "erwachsenenbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Music Hacking: eigene Instrumente mit Scratch und Makey-Makey als Beitrag zu nachhaltigem Musikunterricht",
+    "ziele": [
+      "Konzept und Arbeitsdefinition von Music Hacking kennenlernen",
+      "erste Schritte im Musikprogrammieren und im Bau von Controllern gehen",
+      "Bezüge zwischen Hacking und ökologischer, sozialer und digitaler Nachhaltigkeit reflektieren"
+    ],
+    "vorwissen": "keine Vorkenntnisse nötig",
+    "lerngruppe": "Lehrkräfte bzw. Fortbildungsteilnehmende; auch für heterogene Schulklassen einsetzbar",
+    "ausstattung": ["Makey-Makey-Platinen je Gruppe", "Computer oder Tablets mit Scratch", "digitales Whiteboard (Mural)", "Präsentation", "Videobeispiele"],
+    "besonderheiten": "Fortbildungsmodul, auch im Unterricht erprobt; Coding und Platine je nach Lerngruppe ggf. durch Lehrkraft"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Problemstellung und Arbeitsdefinition", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Lehrervortrag mit Beispielen", "lernhandlung": "Input zu Black-Box-Technik und Music Hacking aufnehmen",
+       "material": "Präsentation, Videobeispiele"},
+      {"name": "Technik-Einführung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Einführung in Werkzeuge", "lernhandlung": "Scratch und Makey-Makey kennenlernen",
+       "material": "Scratch, Makey-Makey, PDF"},
+      {"name": "Erarbeitung: eigenes Instrument hacken", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Projektarbeit / freies Experimentieren", "lernhandlung": "mit Alltagsgegenständen und Klängen ein interaktives Klangobjekt bauen",
+       "material": "Makey-Makey, Alltagsgegenstände, Scratch"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": "Ergebnispräsentation", "lernhandlung": "Instrumente und Entstehungsprozess vorstellen",
+       "material": "Gruppenprodukte"},
+      {"name": "Reflexion: Diskussion zu Erfahrungen", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "offene Diskussionsrunde", "lernhandlung": "eigene Erfahrungen mit digitaler Musiktechnologie austauschen",
+       "material": null},
+      {"name": "Theorie-Input BNE", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Input", "lernhandlung": "Dimensionen der Nachhaltigkeit und Bezug zu Hacking nachvollziehen",
+       "material": "Präsentation"},
+      {"name": "Zweite Diskussion", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Diskussion", "lernhandlung": "Zusammenhänge von Hacking, Inklusion und Nachhaltigkeit erörtern",
+       "material": null},
+      {"name": "Ergebnissicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "kollaboratives digitales Board", "lernhandlung": "Erkenntnisse gemeinsam festhalten",
+       "material": "Mural-Board"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum",
+       "methode": "Feedbackrunde", "lernhandlung": "offene Fragen sammeln und Rückmeldung geben",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Coding und Platine je nach Lerngruppe durch Lehrkraft übernehmbar", "pruefung_leistung": false},
+  "unsicher": [
+    "Fortbildungskonzept statt Schulstunde; Stufe als Erwachsenenbildung gewertet",
+    "Verlauf aus Baustein-Beschreibung rekonstruiert, eigentlicher Verlaufsplan nicht im Text",
+    "Reihenfolge von Baustein 1/2 und Praxisphase nicht eindeutig",
+    "nur Gesamtdauer ca. 90 Minuten genannt"
+  ]
+}

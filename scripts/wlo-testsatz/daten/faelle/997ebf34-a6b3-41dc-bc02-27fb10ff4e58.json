@@ -1,0 +1,54 @@
+{
+  "wlo_id": "997ebf34-a6b3-41dc-bc02-27fb10ff4e58",
+  "titel": "\"Schwebezustand?\" - Türkische Migrantenkinder",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/schwebezustand-tuerkische-migrantenkinder/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Selbstverständnis türkischstämmiger Jugendlicher der zweiten und dritten Generation in Deutschland",
+    "ziele": [
+      "Verhältnis türkischer Jugendlicher zu Deutschland als zweiter Heimat erarbeiten",
+      "Schwierigkeiten von Gastarbeiterkindern in den 70er- und 80er-Jahren aufzeigen",
+      "Ergebnisse medial aufbereiten und präsentieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblatt mit Materialien M1-M4", "PowerPoint oder Website-Werkzeug"],
+    "besonderheiten": "Hinweis auf Gefahr klischeehafter, ausländerfeindlicher Übertragungen; M2 ist ein fiktiver Text"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Quellenarbeit", "lernhandlung": "Verhältnis türkischer Jugendlicher zu Deutschland und Ausdruck in der Sprache herausarbeiten",
+       "material": "M1, M2"},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Quellenarbeit", "lernhandlung": "Schwierigkeiten von Kindern türkischer Gastarbeiter benennen",
+       "material": "M3, M4"},
+      {"name": "Vermutungen", "minuten": null, "sozialform": "Partnerarbeit",
+       "methode": "Hypothesenbildung", "lernhandlung": "Vermuten, welche städtischen Einrichtungen Hilfe boten und wie",
+       "material": null},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": "Präsentation", "lernhandlung": "Ergebnisse als Folien oder Website dokumentieren und vorstellen",
+       "material": "PowerPoint oder Website"},
+      {"name": "Projektideen (Vertiefung)", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Archivrecherche, Befragung, Fragebogen", "lernhandlung": "Pressemeldungen recherchieren, Behörden befragen oder Fragebogen zur Familiengeschichte erstellen",
+       "material": "Stadt- oder Zeitungsarchiv, Internet"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Sozialform jeweils Einzel- oder Partnerarbeit wahlweise",
+    "Dauer nur als 1 Unterrichtsstunde (erweiterbar) angegeben",
+    "Projektphase geht über die Einzelstunde hinaus",
+    "Fach Geschichte/Politik mehrdeutig"
+  ]
+}

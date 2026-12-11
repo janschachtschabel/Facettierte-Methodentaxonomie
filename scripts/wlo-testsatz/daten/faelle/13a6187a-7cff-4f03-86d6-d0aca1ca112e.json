@@ -1,0 +1,50 @@
+{
+  "wlo_id": "13a6187a-7cff-4f03-86d6-d0aca1ca112e",
+  "titel": "Kohlenstoff: das chemisch vielseitigste Element",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/chemie/unterrichtseinheit/ue/kohlenstoff-das-chemisch-vielseitigste-element/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Warum Kohlenstoff ein besonderes Element ist",
+    "ziele": [
+      "Atombau und Bindungsmöglichkeiten von Kohlenstoff darstellen",
+      "Allotrope von Kohlenstoff kennen",
+      "Besonderheit und Bedeutung von Kohlenstoff begründen"
+    ],
+    "vorwissen": "Schalenmodell nach Bohr, Oktettregel, Bindigkeit, Strukturformeln zeichnen",
+    "lerngruppe": null,
+    "ausstattung": ["Erklärvideo", "Arbeitsblätter"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht; optionale Erweiterung für Sek II"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Problemfrage", "lernhandlung": "Zentrale Stundenfrage aufnehmen",
+       "material": null},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "gemischt",
+       "methode": "Videobasierte Erarbeitung mit Arbeitsblatt", "lernhandlung": "Bedeutung, Atomaufbau und Allotrope aus dem Video erarbeiten",
+       "material": "Erklärvideo, Arbeitsblatt"},
+      {"name": "Ergebnisvorstellung", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Präsentation und Diskussion", "lernhandlung": "Ergebnisse vorstellen und diskutieren",
+       "material": null},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Diskussion mit Hefteintrag", "lernhandlung": "Stundenfrage anhand der Ergebnisse beantworten und festhalten",
+       "material": "Heft"}
+    ],
+    "summe_min": 40,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Vertiefungsaufgabe zu Allotropen zur Binnendifferenzierung", "pruefung_leistung": false},
+  "unsicher": [
+    "Nur Kernstunde erfasst; optionale Sek-II-Phasen (Vertiefung, Stationen zum Kohlenstoffkreislauf, Forscherarbeit) weggelassen",
+    "Sicherung mit 5-10 Min. als null erfasst",
+    "Dauer im Text 1 bis 2 Unterrichtsstunden"
+  ]
+}

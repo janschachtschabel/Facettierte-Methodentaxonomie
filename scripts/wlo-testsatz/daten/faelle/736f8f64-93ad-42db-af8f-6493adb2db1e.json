@@ -1,0 +1,38 @@
+{
+  "wlo_id": "736f8f64-93ad-42db-af8f-6493adb2db1e",
+  "titel": "Die elektronische Patientenakte in der Praxis: Veränderungen im Arbeitsalltag",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_NC_ND",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/gesundheit-medizin/pflege-therapie-pharmazie/unterrichtseinheit/ue/die-elektronische-patientenakte-in-der-praxis-veraenderungen-im-arbeitsalltag/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Block (Arbeitsblatt 1) der Einheit",
+  "eingabe": {
+    "fach": "Gesundheit/Pflege",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Funktionen und Sicherheit der elektronischen Patientenakte im Berufsalltag",
+    "ziele": [
+      "Grundfunktionen der ePA und die Verwaltung von Patientendaten erklären",
+      "Datenschutz und Sicherheitsarchitektur der ePA erfassen",
+      "ePA als Werkzeug für interdisziplinäre Kommunikation an einem Fall beurteilen"
+    ],
+    "vorwissen": "Grundlagen Digitalisierung im Gesundheitswesen, Datenschutz, Patientenversorgung; baut auf Grundlageneinheit zur ePA auf",
+    "lerngruppe": "Auszubildende in Gesundheitsberufen",
+    "ausstattung": ["ePA-Simulation", "Erklärvideo", "Arbeitsblatt 1 mit Fallbeschreibung"],
+    "besonderheiten": "Teil 2 einer Unterrichtsreihe"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Plenum", "methode": "Impulsfrage mit Diskussion", "lernhandlung": "Über wichtige eigene Gesundheitsdaten diskutieren", "material": null},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": "Interaktive Simulation", "lernhandlung": "ePA-Simulation durchlaufen, Funktionen zusammenfassen, Praxisfragen formulieren", "material": "Online-Simulation"},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Video auswerten", "lernhandlung": "Zentrale Inhalte zur Sicherheitsarchitektur festhalten", "material": "Erklärvideo"},
+      {"name": "Erarbeitung II", "minuten": 80, "sozialform": "gemischt", "methode": "Fallarbeit", "lernhandlung": "Fragen zu Datenverwaltung, Kommunikation und Selbstverantwortung an einem Fall beantworten", "material": "Fallbeschreibung"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["80 Minuten stehen nach Erarbeitung II, gelten vermutlich für alle drei Erarbeitungsphasen", "Stundengrenzen nicht genannt; Block bis Arbeitsblatt 1 gewählt", "Fach aus Metadaten (Gesundheit)"]
+}

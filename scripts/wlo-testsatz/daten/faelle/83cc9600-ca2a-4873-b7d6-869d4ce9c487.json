@@ -1,0 +1,45 @@
+{
+  "wlo_id": "83cc9600-ca2a-4873-b7d6-869d4ce9c487",
+  "titel": "Dispokredit als mögliche Schuldenfalle",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/rechnungswesen/unterrichtseinheit/ue/dispokredit-als-moegliche-schuldenfalle/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Rechnungswesen",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Dispokredit als Risiko für Verschuldung, an einem Fallbeispiel",
+    "ziele": [
+      "Vorwissen zur Ausgangssituation einbringen",
+      "Kontobewegungen eines Falls mit Tabellenkalkulation grafisch darstellen",
+      "Zugehörige Guthaben-, Dispo- und Überziehungszinsen berechnen",
+      "Ergebnisse vorstellen und erläutern",
+      "Risiken des Dispokredits diskutieren"
+    ],
+    "vorwissen": "Girokonto, Kontoauszug, Berechnung von Guthabenzinsen; Grundkenntnisse Tabellenkalkulation",
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Tabellenkalkulation", "Präsentationen"],
+    "besonderheiten": "Binnendifferenziertes Vorgehen für unterschiedliche Lerngeschwindigkeiten vorgesehen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Stiller Impuls, Lehrer-Schüler-Gespräch", "lernhandlung": "Assoziationen zur Ausgangssituation äußern und Problem formulieren", "material": "Forumsbeitrag als Impuls"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Themengleiche Partnerarbeit", "lernhandlung": "Merkmale des Dispokredits erarbeiten, Kontobewegungen darstellen und Zinsen berechnen", "material": "Arbeitsblatt, Tabellenkalkulation"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum", "methode": "Schülerpräsentation, Lehrer-Schüler-Gespräch", "lernhandlung": "Ergebnisse vergleichen und besprechen", "material": null},
+      {"name": "Problemlösung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Erarbeitendes Lehrer-Schüler-Gespräch", "lernhandlung": "Ausgangssituation aufgreifen und erklären", "material": null},
+      {"name": "Transfer", "minuten": null, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Antwort auf den Forumsbeitrag verfassen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Binnendifferenzierung nach Lerngeschwindigkeit", "pruefung_leistung": false},
+  "unsicher": [
+    "Phasennamen nicht im Text, aus Inhalten abgeleitet",
+    "Stufe: Berufsbildung aus Rubrik, Metadaten nennen Sek II",
+    "Doppelstunde als 90 Minuten angenommen"
+  ]
+}

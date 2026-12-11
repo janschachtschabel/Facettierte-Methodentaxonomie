@@ -1,0 +1,40 @@
+{
+  "wlo_id": "33fb4db8-9dbf-4aac-9fc4-5694c354bdae",
+  "titel": "Volumen eines Quaders – mit Grundvorstellungen verbinden",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/mathematik/unterrichtseinheit/ue/volumen-eines-quaders-mit-grundvorstellungen-verbinden/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Mathematik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Quadervolumen experimentell über Einheitswürfel bestimmen",
+    "ziele": [
+      "Erkennen, dass Quader mit Einheitswürfeln gefüllt werden können",
+      "Abhängigkeit der Würfelanzahl von Länge, Breite und Höhe erkennen",
+      "Volumen als Produkt der Kantenlängen bestimmen",
+      "Kenntnisse auf Würfelvolumen und Kubikzahlen übertragen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Computerraum", "interaktive GeoGebra-Arbeitsblätter (online)", "PDF-Arbeitsblatt"],
+    "besonderheiten": "Unterricht im Computerraum; Lernumgebung gibt automatische Rückmeldungen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag", "lernhandlung": "Aufbau und Bedienung des Online-Arbeitsblatts kennenlernen", "material": "Online-Arbeitsblatt"},
+      {"name": "Exploration", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Experimentieren mit dynamischer Geometrie", "lernhandlung": "Quader virtuell mit cm³-Würfeln füllen und Volumen bestimmen", "material": "Online-Arbeitsblatt 1"},
+      {"name": "Zwischensicherung", "minuten": null, "sozialform": "Plenum", "methode": "Schülervortrag, Zusammenfassung durch Lehrkraft", "lernhandlung": "Lösungsstrategien vorstellen und Ergebnisse festhalten", "material": "PDF-Arbeitsblatt"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Partnerarbeit", "methode": "Übung am Rechner", "lernhandlung": "Quadervolumen möglichst effizient ermitteln", "material": "Online-Arbeitsblatt"},
+      {"name": "Übertragung", "minuten": null, "sozialform": "gemischt", "methode": "Übung am Rechner", "lernhandlung": "Würfelvolumen und Kubikzahlen ermitteln", "material": "Online-Arbeitsblatt 2"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Hilfestellungen und Ergebniskontrolle in der Lernumgebung", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze aus Hinweis abgeleitet (Stunde 2 beginnt mit Wiederholung)", "Phasennamen nach Funktion benannt", "Einzel- oder Partnerarbeit in letzter Phase"]
+}

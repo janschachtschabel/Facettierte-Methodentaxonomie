@@ -1,0 +1,43 @@
+{
+  "wlo_id": "08c362d1-bd36-4500-8b98-526ce0e7e11d",
+  "titel": "Märkte verstehen: Geld und Wirtschaft, Europäische Finanzpolitik, Globale Kapitalmärkte",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_NC_ND",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/maerkte-verstehen-geld-und-wirtschaft-europaeische-finanzpolitik-globale-kapitalmaerkte/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 4",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Der Wirtschaftskreislauf und die Rollen seiner Akteure",
+    "ziele": [
+      "Volkswirtschaft als System verbundener Geld- und Güterströme verstehen",
+      "Eigene Rolle als Marktteilnehmer erkennen",
+      "Kreislaufmodell aus Grundbegriffen zusammensetzen"
+    ],
+    "vorwissen": "wirtschaftliche Grundbegriffe wie Staat, Kapital, Zinsen, Steuern, Kredit",
+    "lerngruppe": null,
+    "ausstattung": ["Erklärvideo (Internet)", "Tafel oder Flipchart", "Karteikarten"],
+    "besonderheiten": "auch für berufliche Bildung"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Plenum", "methode": "Erklärvideo mit Fragerunde", "lernhandlung": "Video ansehen und Fragen stellen", "material": "Erklärvideo zum Wirtschaftskreislauf"},
+      {"name": "Erarbeitungsphase I", "minuten": 10, "sozialform": null, "methode": "Beispiele sammeln", "lernhandlung": "Eigene Marktaktionen mit Banken, Unternehmen, Haushalten und Staat zusammentragen", "material": null},
+      {"name": "Erarbeitungsphase II", "minuten": 20, "sozialform": "Einzelarbeit", "methode": "Textarbeit", "lernhandlung": "Arbeitsmaterial zu Geld und Wirtschaft lesen", "material": "Arbeitsmaterial 1"},
+      {"name": "Sicherung", "minuten": 20, "sozialform": "Plenum", "methode": "Kreislaufmodell mit Karteikarten legen", "lernhandlung": "Begriffe notieren und an Tafel zum Modell anordnen", "material": "Karteikarten, Tafel/Flipchart"}
+    ],
+    "summe_min": 60,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "optionale Problematisierungsaufgaben", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundengrenzen nicht markiert, erster Block aus Phasenwechsel erschlossen",
+    "Summe 60 Minuten passt nicht zu 45-Minuten-Stunde",
+    "Zwei optionale Problematisierungsphasen ohne Zeit ausgelassen",
+    "Sozialform der Erarbeitungsphase I und der Sicherung nicht eindeutig genannt"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "wlo_id": "e9f99489-a901-452a-8a25-c139dac487b6",
+  "titel": "Musik im Alltag: Musik in der Werbung",
+  "anbieter": "Niedersächsisches Landesinstitut für schulische Qualitätsentwicklung (NLQ)",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.bildung-lsa.de/archiv/medienbausteine/pdf/gollmer2.pdf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 7",
+  "eingabe": {
+    "fach": "Musik",
+    "stufe": "sek1",
+    "klasse": "10",
+    "dauer_min": null,
+    "thema": "Einstieg in das Thema Musik in der Werbung",
+    "ziele": [
+      "An frühere Arbeit zum Musikmarkt anknüpfen und das Projektziel kennen",
+      "Funktion und Gestaltung von Werbemusik aus verschiedenen Quellen erarbeiten"
+    ],
+    "vorwissen": "Funktionsweise des Musikmarkts (Schülerarbeit aus Klasse 7)",
+    "lerngruppe": "Gymnasium, Klasse 10",
+    "ausstattung": ["Stereoanlage", "Hörbeispiele", "Videozusammenschnitt mit Werbespots"],
+    "besonderheiten": "Teil eines Projekts mit Produktion eigener Werbespots"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Motivation und Zielstellung", "minuten": null, "sozialform": null,
+       "methode": "Rückgriff auf aufbewahrte Schülerarbeiten", "lernhandlung": "Sich an eigene frühere Arbeit erinnern, Ziel der Einheit erfahren",
+       "material": "Schülerarbeiten aus Klasse 7"},
+      {"name": "Erarbeitung Musik und Werbung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "selbständige Quellenauswertung", "lernhandlung": "Quellen zu Musik in der Werbung auswerten",
+       "material": "Arbeitsblätter 1.1 bis 1.3"},
+      {"name": "Auswertung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Auswertung mit Demonstrationsbeispielen", "lernhandlung": "Ergebnisse besprechen und an Beispielen prüfen",
+       "material": "Demonstrationsbeispiele"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Nur Gesamtplanung der Einheit, Stunde 1 grob in Schritte gegliedert",
+    "Sozialform der Erarbeitung (selbständige Schülerarbeit) als Einzelarbeit gedeutet",
+    "Zuordnung des Videozusammenschnitts zu Stunde 1 oder 2 unklar",
+    "Grenze Auswertung Stunde 1/2 unklar"
+  ]
+}

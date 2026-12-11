@@ -1,0 +1,49 @@
+{
+  "wlo_id": "3597a872-ceb9-4c93-90db-2344ff5a2b9b",
+  "titel": "Braunkohle - Landnutzungswandel durch den Tagebau",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/braunkohle-landnutzungswandel-durch-den-tagebau/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 5",
+  "eingabe": {
+    "fach": "Geografie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Braunkohletagebau im Rheinland auf Satellitenbildern entdecken",
+    "ziele": [
+      "Sich auf einem Satellitenbild orientieren und Köln verorten",
+      "Tagebauflächen auf dem Satellitenbild erkennen und weitere Abbaugebiete finden",
+      "Den Einfluss des Tagebaus auf die Landschaft problematisieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Satellitenbild (MODIS)"],
+    "besonderheiten": "Materialien auch für bilingualen Unterricht auf Englisch"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Satellitenbild als Impuls", "lernhandlung": "Sich im Bild orientieren und Köln lokalisieren",
+       "material": "Satellitenbild"},
+      {"name": "Problematisierung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Problemfrage", "lernhandlung": "Auffällige braune Flächen als Tagebau deuten",
+       "material": "Satellitenbild"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Bildauswertung", "lernhandlung": "Weitere Abbaugebiete suchen",
+       "material": "Satellitenbild"},
+      {"name": "Bündelung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Unterrichtsgespräch", "lernhandlung": "Landschaftseinfluss des Tagebaus festhalten und nach Hintergründen fragen",
+       "material": null},
+      {"name": "Hausaufgabe", "minuten": null, "sozialform": null,
+       "methode": null, "lernhandlung": "Wirtschaftliche Bedeutung der Braunkohle für die Energieversorgung erarbeiten",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Sozialform nur pauschal als Plenum für die ganze Stunde angegeben", "medien_digital: Satellitenbild digital vermutet, Reihe nutzt Software", "Hausaufgabe als Phase gezählt"]
+}

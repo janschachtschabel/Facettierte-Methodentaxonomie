@@ -1,0 +1,39 @@
+{
+  "wlo_id": "5f0d8335-1d2a-41be-a478-bc4f03392aa2",
+  "titel": "Züchte deinen eigenen Körper",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/zuechte-deinen-eigenen-koerper/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Züchtung von Ersatzorganen im Labor (Tissue Engineering) und ihre Bewertung",
+    "ziele": [
+      "Wissen über Zellen, Gewebe und Organe auf einen neuen Kontext übertragen",
+      "Informationen beschaffen, bewerten und zusammenfassen",
+      "Begründet einschätzen, ob die Technologie in zehn Jahren einsetzbar ist"
+    ],
+    "vorwissen": "Zellen, Gewebe und Organe",
+    "lerngruppe": null,
+    "ausstattung": ["PowerPoint-Präsentation", "Schülerinformationsblätter", "Weblinks zur Recherche"],
+    "besonderheiten": "Umfang laut Text 1-2 Schulstunden; Material aus dem EU-Projekt ENGAGE"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Lehrervortrag, Diskussion", "lernhandlung": "Leitfrage zur Organzüchtung in den nächsten zehn Jahren aufnehmen", "material": "Präsentation"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": "Lehrervortrag, selbstständige Recherche", "lernhandlung": "Erklärung zur Laborzüchtung von Blasen verfolgen und Informationen recherchieren", "material": "Schülerinformationen, Weblinks"},
+      {"name": "Diskussion", "minuten": null, "sozialform": "Plenum", "methode": "Diskussion", "lernhandlung": "Diskutieren, welche Organe künftig gezüchtet werden können", "material": null},
+      {"name": "Anwendung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Diskussionskarten ordnen", "lernhandlung": "Fallbeispiel Ersatzluftröhre beurteilen und Ratschlag formulieren", "material": "Diskussionskarten"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Abstimmung, Diskussion", "lernhandlung": "Abstimmen und Entscheidungen vortragen", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen selbst vergeben", "Online-Recherche als digitale Mediennutzung gewertet", "Einheit ggf. über zwei Stunden verteilt"]
+}

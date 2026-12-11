@@ -1,0 +1,46 @@
+{
+  "wlo_id": "c9b70055-ada2-4b5d-b700-55ada28b5dba",
+  "titel": "Fabeln mit Delightex visuell gestalten",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/fabeln-mit-delightex/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 3",
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "sek1",
+    "klasse": "5-6",
+    "dauer_min": 45,
+    "thema": "Fabel in Dialog umschreiben und Storyboard für Delightex planen",
+    "ziele": [
+      "Eine Fabel in einen Dialog umformen",
+      "Ein Storyboard mit Figuren und Hintergründen anlegen",
+      "Schritte für ein späteres Programm festlegen"
+    ],
+    "vorwissen": "Fabeln grundlegend behandelt; erste Unterrichtsstunde mit Delightex",
+    "lerngruppe": null,
+    "ausstattung": ["Beamer/interaktives Whiteboard", "Stift und Papier", "Storyboard-Arbeitsblatt"],
+    "besonderheiten": "Projekt über 4 x 45 Minuten; Fertigstellung als Hausaufgabe möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Zielvorstellung und Arbeitsauftrag", "lernhandlung": "Ziel und Auftrag aufnehmen, Zweierteams bilden",
+       "material": "Storyboard-Arbeitsblatt"},
+      {"name": "Arbeitsphase", "minuten": 30, "sozialform": "Partnerarbeit",
+       "methode": "Storyboard erstellen", "lernhandlung": "Fabel als Dialog schreiben, Storyboard ausfüllen, Figuren und Hintergründe festlegen",
+       "material": "Storyboard-Arbeitsblatt"},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Plenum",
+       "methode": "Beispielvideo", "lernhandlung": "Ausblick auf die Umsetzung in Delightex erhalten",
+       "material": "Beispielvideo"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Dauer laut Text 4 x 45 Min., aber nur drei Einheiten beschrieben (Einheit 2 hat ca. 90 Min.)",
+    "medien_digital wegen Beispielvideo im Ausblick"
+  ]
+}

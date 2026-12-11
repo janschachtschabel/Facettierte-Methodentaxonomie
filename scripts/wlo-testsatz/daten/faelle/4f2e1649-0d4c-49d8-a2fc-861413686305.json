@@ -1,0 +1,41 @@
+{
+  "wlo_id": "4f2e1649-0d4c-49d8-a2fc-861413686305",
+  "titel": "Einkauf: Ermittlung einer optimalen Bestellmenge",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/orga-und-buerowirtschaft/unterrichtseinheit/ue/einkauf-ermittlung-einer-optimalen-bestellmenge/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Wirtschaft (Organisation/Bürowirtschaft)",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Optimale Bestellmenge mit Tabellenkalkulation bestimmen",
+    "ziele": [
+      "Betriebswirtschaftliches Problem gegenläufiger Lager- und Bestellkosten erkennen",
+      "Mathematisches Modell aufstellen und Wertetabelle in Excel erstellen",
+      "Numerisches und grafisches Ergebnis interpretieren und auf das Ausgangsproblem übertragen",
+      "Für die Näherungslösung sensibilisiert werden"
+    ],
+    "vorwissen": "Excel-Grundlagen (Formeln, Zellbezüge, Kopieren); Einbettung in Excel-Reihe",
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Excel", "Videosequenz", "OHP/Folien"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Filmimpuls", "lernhandlung": "Filmausschnitt zu unsinnigen Bestellmengen ansehen", "material": "Videosequenz"},
+      {"name": "Problemerarbeitung", "minuten": null, "sozialform": "Unterrichtsgespräch", "methode": "Fragend-entwickelndes Unterrichtsgespräch nach Lehrerimpuls", "lernhandlung": "Gegenläufige Entwicklung von Lager- und Bestellkosten herausarbeiten, Begriffe klären", "material": null},
+      {"name": "Erarbeitung I", "minuten": null, "sozialform": "gemischt", "methode": "Einzel- oder Partnerarbeit", "lernhandlung": "Aufgabenblatt bearbeiten, Formeln aufstellen", "material": "Aufgabenblatt"},
+      {"name": "Sicherung I", "minuten": null, "sozialform": "Plenum", "methode": "Ergebnisbesprechung", "lernhandlung": "Ergebnisse nennen, korrekte Formeln festhalten", "material": "Folie 2"},
+      {"name": "Erarbeitung II", "minuten": null, "sozialform": null, "methode": null, "lernhandlung": "Wertetabelle und Diagramm in Excel erstellen", "material": "Excel"},
+      {"name": "Sicherung II", "minuten": null, "sozialform": "Plenum", "methode": "Stummer Impuls (Folie auflegen)", "lernhandlung": "Grafik auswerten, optimale Bestellmenge bestimmen, Näherungscharakter reflektieren", "material": "Folie 3, OHP"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Zusatzaufgabe: exakte Berechnung", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nicht im Text genannt", "Dauer nur als eine Unterrichtsstunde genannt", "Stufe aus Kontext Berufskolleg, Metadaten Sek II", "Sozialform der Excel-Phase nicht genannt"]
+}

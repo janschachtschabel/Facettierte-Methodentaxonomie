@@ -1,0 +1,47 @@
+{
+  "wlo_id": "9dde48af-2bee-42f3-a03d-299b6106a135",
+  "titel": "Das Vaterunser – mehr als nur ein auswendig gelerntes Gebet",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/religion-ethik/religion-und-ethik/unterrichtseinheit/ue/das-vaterunser-mehr-als-nur-ein-auswendig-gelerntes-gebet/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 7 bis 10",
+  "eingabe": {
+    "fach": "Religion",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Erster Vers des Vaterunsers: eigenes Gottesbild und Vorstellungen vom Himmel",
+    "ziele": [
+      "Eigenes Gottesbild mit dem Vaterunser in Beziehung setzen",
+      "Vorstellungen vom Himmel sprachlich und bildlich ausdrücken",
+      "Himmel und irdisches Leben vergleichend bedenken"
+    ],
+    "vorwissen": "Günstig: Bildsprache und Gebetsformen aus vorheriger Einheit zum Beten",
+    "lerngruppe": null,
+    "ausstattung": ["Bild oder Bibelvers als Impuls", "Legematerial (Tücher, Figuren, Naturmaterialien)", "Arbeitsblatt 1"],
+    "besonderheiten": "Vorstellungen geben Hinweis auf religiöse Entwicklungsstufe; Stunde kann sich auf zwei ausweiten"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Bild- oder Zitatimpuls im Sitzkreis", "lernhandlung": "Über das eigene Gottesbild ins Gespräch kommen",
+       "material": "Bild, Zitat oder Bibelvers"},
+      {"name": "Kreative Umsetzung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Gestaltung mit Legematerial", "lernhandlung": "Eigene Himmelsvorstellungen versprachlichen und bildlich darstellen",
+       "material": "Legematerial, Arbeitsblatt 1"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Impulsfragen", "lernhandlung": "Vorstellungen erweitern und Leben im Himmel mit dem auf Erden vergleichen",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Kreative Umsetzung je nach Lerngruppe einzeln oder in Kleingruppen", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundengrenzen nicht ausdrücklich markiert; erster Abschnitt als 1. Stunde gedeutet",
+    "Reihenfolge der Phasen aus Fließtext erschlossen",
+    "Kreative Umsetzung wahlweise einzeln oder in Kleingruppen"
+  ]
+}

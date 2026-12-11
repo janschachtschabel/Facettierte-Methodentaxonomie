@@ -1,0 +1,36 @@
+{
+  "wlo_id": "716325e7-7bde-493f-94bd-69e18cfd3e0e",
+  "titel": "FAST ... so schnell wie das Licht - Abenteuer der Erkenntnis",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/fast-so-schnell-wie-das-licht-abenteuer-der-erkenntnis/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Grundprinzipien der Speziellen Relativitätstheorie",
+    "ziele": [
+      "Einsteins Postulate und Grundprinzipien der Speziellen Relativitätstheorie kennen",
+      "Unterschied zwischen ruhendem und mitbewegtem Beobachter an einem Gedankenversuch nachvollziehen"
+    ],
+    "vorwissen": "Kaum Vorkenntnisse; Name Einstein bekannt",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblatt 1"],
+    "besonderheiten": "Premium-Material; Webseitentext weicht teils vom WLO-Titel ab"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": "Diskussion im Plenum", "lernhandlung": "Grundprinzipien der Relativitätstheorie besprechen", "material": null},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "Plenum", "methode": "Gedankenversuch", "lernhandlung": "Beobachterperspektiven an einem Gedankenexperiment vergleichen", "material": null},
+      {"name": "Hausaufgabe", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Hausaufgabe", "lernhandlung": "Abbildungen auswerten und Gleichungen aufstellen", "material": "Arbeitsblatt 1"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stundengrenze aus Verweis auf Hausaufgabe erschlossen", "Videos nur als Linktipps, Einsatz in der Stunde nicht genannt"]
+}

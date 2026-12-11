@@ -1,0 +1,42 @@
+{
+  "wlo_id": "a9a96eb1-a164-4d11-a145-33f8ff2b66c3",
+  "titel": "Turnen mit Wintermotiven - KNSU",
+  "anbieter": "KNSU - Universität Koblenz Landau",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.knsu.de/individualsportarten/geraetturnen/basiselemente-und-grundtaetigkeiten/parcours/turnen-mit-wintermotiven",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Gerätturnen als Bewegungsgeschichte mit Wintermotiven zu einem Lied",
+    "ziele": [
+      "Eine selbst gestaltete Choreografie zum Thema Winter vorführen",
+      "Aus Dehnübungen eine Übung mit Wintermotiv entwickeln",
+      "Einfache Bewegungen am zugeteilten Gerät sicher turnen",
+      "Mit Mimik und Gestik Wintermotive erkennbar darstellen und reflektieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Boden/Matten", "Sprossenwand", "Schwebebalken", "Reck", "Kasten", "Musik"],
+    "besonderheiten": "Lied als Grundlage der Bewegungsgeschichte"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstiegsphase", "minuten": 2, "sozialform": "Plenum", "methode": "Themeneinführung im Innenstirnkreis", "lernhandlung": "Einstimmung auf das Winterturnen", "material": null},
+      {"name": "Hinführungsphase", "minuten": 10, "sozialform": "Plenum", "methode": "Vormachen-Nachmachen", "lernhandlung": "Dehnübungen nachmachen und zu Wintermotiv umgestalten", "material": null},
+      {"name": "Demonstrationsphase", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Lehrerdemonstration", "lernhandlung": "Mimik und Gestik der Lehrkraft beobachten", "material": "Kasten, Musik"},
+      {"name": "Vorbereitungsphase", "minuten": 3, "sozialform": "Gruppenarbeit", "methode": "Bewegungsformen ausprobieren an Stationen", "lernhandlung": "Zugeteiltes Gerät kennenlernen und einfache Bewegungen turnen", "material": "Geräte für 4 Stationen"},
+      {"name": "Hauptphase I", "minuten": 12, "sozialform": "Gruppenarbeit", "methode": "Stationsarbeit", "lernhandlung": "Choreografie zur Musik an der Station erarbeiten", "material": "Geräte, Musik, Aufgabenkarte"},
+      {"name": "Hauptphase II/Präsentation", "minuten": 10, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Bewegungsgeschichte vorführen", "material": "Geräte, Musik"},
+      {"name": "Reflexionsphase", "minuten": 3, "sozialform": "Unterrichtsgespräch", "methode": "Reflexionsfragen der Lehrkraft", "lernhandlung": "Erkennbarkeit der Motive beurteilen", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Stufe aus Metadaten (Primar und Sek I genannt)", "Stundendauer nicht genannt, nur Summe 45"]
+}

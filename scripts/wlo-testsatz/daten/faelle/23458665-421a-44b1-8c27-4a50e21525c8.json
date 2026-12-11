@@ -1,0 +1,43 @@
+{
+  "wlo_id": "23458665-421a-44b1-8c27-4a50e21525c8",
+  "titel": "Erneuerbare Energien und nachhaltiges Wohnen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_NC_ND",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/erneuerbare-energien-im-detail/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 von 4 bis 5",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Bedeutung erneuerbarer Energien für die Stromversorgung und die Energiewende",
+    "ziele": [
+      "Entwicklung des Anteils erneuerbarer Energien an der Stromversorgung kennen",
+      "Wichtige erneuerbare Energieträger mit Merkmalen und Funktionsweise beschreiben",
+      "Chancen und Herausforderungen der Energiewende diskutieren",
+      "Herkunft des eigenen Haushaltsstroms anhand der Stromrechnung ermitteln"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter mit QR-Codes", "Smartphone/Internet"],
+    "besonderheiten": "Fächerübergreifend einsetzbar (Physik, Geografie, Technik, Sozialkunde)"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Erarbeitung Infotext", "minuten": null, "sozialform": null, "methode": "Textarbeit", "lernhandlung": "Aktuelle und künftige Rolle erneuerbarer Energien aus einem Infotext erschließen", "material": "Arbeitsblatt 1"},
+      {"name": "Gruppenarbeit und Präsentation", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Kleingruppenarbeit mit Präsentation", "lernhandlung": "Merkmale und Funktionsweise einzelner Energieträger sammeln und der Klasse vorstellen, Netzausbau einbeziehen", "material": "Arbeitsblatt 1"},
+      {"name": "Medienanalyse und Diskussion", "minuten": null, "sozialform": "Plenum", "methode": "Medienanalyse, Diskussion", "lernhandlung": "Berichte zur Energiewende auswerten und Chancen sowie Herausforderungen diskutieren", "material": "Medienberichte"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Einzelarbeit", "methode": null, "lernhandlung": "Eigene Stromrechnung auf Herkunft des Stroms prüfen, ggf. als Hausaufgabe", "material": "Stromrechnung"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Ablauf nur als Fließtext je Doppelstunde, Phasengrenzen selbst abgeleitet",
+    "Sozialformen der Phasen 1, 3 und 4 nicht explizit genannt",
+    "Fach laut Metadaten Nachhaltigkeit, Seite unter Physik"
+  ]
+}

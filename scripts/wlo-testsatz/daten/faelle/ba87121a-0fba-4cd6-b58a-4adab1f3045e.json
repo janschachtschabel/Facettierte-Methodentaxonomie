@@ -1,0 +1,47 @@
+{
+  "wlo_id": "ba87121a-0fba-4cd6-b58a-4adab1f3045e",
+  "titel": " Gesellschaftliche Entwicklungen und Herausforderungen: Digitalisierung",
+  "anbieter": "Handwerk macht Schule",
+  "lizenz": "CC_BY_NC",
+  "url": "https://www.handwerk-macht-schule.de/faecherwelt/geistes-und-gesellschaftswissenschaften/unterrichtseinheit/ue/gesellschaftliche-entwicklungen-und-herausforderungen-digitalisierung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 (1. und 2. Stunde von 4)",
+  "eingabe": {
+    "fach": "Politik/Wirtschaft",
+    "stufe": "sek2",
+    "klasse": "11",
+    "dauer_min": 90,
+    "thema": "Digitalisierung und digitale Transformation am Beispiel des Handwerks",
+    "ziele": [
+      "Digitalisierung, digitale Transformation und Kompetenzen definieren",
+      "Auswirkungen der Digitalisierung auf Gesellschaftsbereiche darstellen",
+      "Beispiele für Digitalisierung im Handwerk recherchieren und präsentieren",
+      "Digitale Werkzeuge und Trends im Handwerk kennenlernen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Tafel/Smartboard", "Internetzugang für Recherche", "Präsentationssoftware"],
+    "besonderheiten": "Quiz optional digital (z. B. Kahoot); Projektarbeit bei der Recherche möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "gemischt",
+       "methode": "Quiz", "lernhandlung": "Quiz zum Digitalisierungsstand im Handwerk lösen",
+       "material": "Arbeitsblatt 1 (Quiz), optional Kahoot"},
+      {"name": "Überleitung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Stummer Impuls mit Clustern", "lernhandlung": "Assoziationen zum Begriff notieren, mit Oberbegriffen clustern und auswerten",
+       "material": "Tafel/Smartboard"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt",
+       "methode": "Think-Pair-Share", "lernhandlung": "Infotext lesen, austauschen, Begriffe gemeinsam definieren; Mindmap zu Auswirkungen erstellen",
+       "material": "Arbeitsblatt 2"},
+      {"name": "Recherche und Präsentation", "minuten": null, "sozialform": null,
+       "methode": "Internetrecherche mit Präsentation", "lernhandlung": "Beispiele für Digitalisierung im Handwerk recherchieren und vorstellen",
+       "material": "Arbeitsblatt 2, Internet"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "verschiedene Sozialformen und Aufgabenstellungen zur Binnendifferenzierung", "pruefung_leistung": false},
+  "unsicher": ["Nur Gesamtdauer 90 Minuten genannt, keine Phasenminuten", "Recherche als eigene Phase aus Aufgabe 3 abgeleitet", "Sozialform der Recherche nicht genannt"]
+}

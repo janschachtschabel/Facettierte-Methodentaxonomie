@@ -1,0 +1,44 @@
+{
+  "wlo_id": "3e341f58-ae44-48a7-9161-601b2ebf77ce",
+  "titel": "Keep Cool Online - das Planspiel zum Klimawandel ",
+  "anbieter": "Lehrer‑Online",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/geographie/unterrichtseinheit/ue/keep-cool-online-das-planspiel-zum-klimawandel/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Geografie",
+    "stufe": "sek1",
+    "klasse": "8-10",
+    "dauer_min": null,
+    "thema": "Klimapolitik im Online-Planspiel Keep Cool",
+    "ziele": [
+      "Erkennen, dass Menschen das Weltklima beeinflussen",
+      "Anpassungsmaßnahmen gegen Klimafolgen kennenlernen",
+      "Möglichkeiten und Schwierigkeiten weltpolitischen Handelns erfahren",
+      "In Gruppen verhandeln und Kompromisse eingehen"
+    ],
+    "vorwissen": "Keine speziellen Vorkenntnisse nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Internetzugang je Spielpartei (3-6)"],
+    "besonderheiten": "Spiel legt ein Protokoll für die Nachbereitung an"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Erklärung der Spielregeln", "lernhandlung": "Grundzüge und Regeln des Spiels kennenlernen",
+       "material": null},
+      {"name": "Spielphase", "minuten": 90, "sozialform": "Gruppenarbeit",
+       "methode": "Planspiel", "lernhandlung": "Als Gruppe eine Spielpartei führen, Taktiken entwickeln, verhandeln",
+       "material": "Keep Cool Online"},
+      {"name": "Auswertung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Nachbesprechung", "lernhandlung": "Spielverlauf und Ereignisse besprechen, Protokoll auswerten",
+       "material": "Spielprotokoll"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Eher Spielbeschreibung als Stundenverlauf", "Nur Spielphase mit Minuten (ca. 90), übrige Phasen ohne Zeit", "Sozialformen von Einführung und Auswertung erschlossen", "Gesamtdauer 1-2 Stunden, keine feste Stundendauer"]
+}

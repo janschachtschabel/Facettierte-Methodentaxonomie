@@ -1,0 +1,48 @@
+{
+  "wlo_id": "95ff6150-24b5-441d-a1cb-44744874040c",
+  "titel": "Strom sparen: Unterrichtseinheit 'Ich und meine Umwelt' ",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_NC_ND",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/politik-sowi/unterrichtseinheit/ue/ich-und-meine-umwelt/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde 1 von 3,5",
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "sek1",
+    "klasse": "7/8",
+    "dauer_min": 90,
+    "thema": "Bedeutung von Umwelt- und Klimaschutz und entsprechende Initiativen",
+    "ziele": [
+      "Umwelt- und Klimaschutzinitiativen national, international und regional kennen",
+      "Entstehung, Ziele und Forderungen von Fridays for Future erarbeiten",
+      "Eigene Beiträge zum Klimaschutz überlegen und diskutieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Internetzugang", "Handy", "PowerPoint oder Poster"],
+    "besonderheiten": "Fächerübergreifend angelegt (Politik, Technik, Mathematik); auch für Projektwoche geeignet"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Schulumfrage und Auswertung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Umfrage", "lernhandlung": "Mitschüler zu bekannten Klimaschutzinitiativen befragen und Ergebnisse in der Klasse auswerten",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Recherche Fridays for Future", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Internetrecherche mit Präsentation", "lernhandlung": "Geschichte, Ziele und Forderungen recherchieren und als Poster oder Folien vorstellen",
+       "material": "Arbeitsblatt 1, Internet"},
+      {"name": "Diskussion und regionale Recherche", "minuten": null, "sozialform": "gemischt",
+       "methode": "Diskussion; Recherche mit Handyclip", "lernhandlung": "Eigene Beiträge zum Klimaschutz diskutieren, lokale Initiativen recherchieren und im Kurzvideo vorstellen",
+       "material": "Arbeitsblatt 1, Handy"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Einheit aus 3,5 Doppelstunden; erster Block als Doppelstunde 1 gedeutet",
+    "Fach mehrdeutig (Politik/SoWi laut Seite, Metadaten Nachhaltigkeit/Biologie)",
+    "Klassenstufe aus Einsatzhinweis",
+    "Sozialformen nur blockweise angegeben (Kleingruppenarbeit, Plenum)"
+  ]
+}

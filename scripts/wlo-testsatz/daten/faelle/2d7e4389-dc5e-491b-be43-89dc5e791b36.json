@@ -1,0 +1,43 @@
+{
+  "wlo_id": "2d7e4389-dc5e-491b-be43-89dc5e791b36",
+  "titel": "Was passiert auf einem Recycling- oder Wertstoffhof? Wir planen einen Klassenausflug!",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/natur-und-umwelt/unterrichtseinheit/ue/was-passiert-auf-einem-recycling-oder-wertstoffhof-wir-planen-einen-klassenausflug/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Einheit über 3 Unterrichtsstunden (durchgehender Ablauf, nicht nach Stunden getrennt)",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Vorbereitung eines Besuchs auf dem Wertstoffhof: Recycling von Elektroschrott",
+    "ziele": [
+      "Aufgaben und Abläufe eines Wertstoffhofs kennenlernen",
+      "Recyclingprozess eines Elektrogeräts nachvollziehen",
+      "Wissen per Poster, Mindmap oder Interviewfragen aufbereiten und präsentieren",
+      "Gruppenarbeit selbst organisieren und reflektieren"
+    ],
+    "vorwissen": "Inhalte der vorangegangenen Einheiten zu E-Schrott (Sammelboxen, Recycling, Rohstoffe)",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter", "Plakate, farbiges Klebeband, dicke Stifte", "Flure/Nebenräume für Gruppenarbeit"],
+    "besonderheiten": "Abschluss einer Reihe; Vorbereitung eines Ausflugs; Bewegungspausen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Plenum", "methode": "Unterrichtsgespräch", "lernhandlung": "Über Erfahrungen mit den Sammelboxen in den Familien berichten", "material": null},
+      {"name": "Information und Textarbeit 1", "minuten": 15, "sozialform": "Plenum", "methode": "Lehrerinformation, lautes Vorlesen", "lernhandlung": "Ablauf des Besuchs erfahren, Gruppenwahl überlegen, Erklärtext lesen und Fachwörter klären", "material": "Arbeitsblatt 01"},
+      {"name": "Bewegungsspiel und Textarbeit 2", "minuten": 20, "sozialform": "Plenum", "methode": "Bewegungspause (Pantomime), lautes Vorlesen", "lernhandlung": "Bewegungsübung mitmachen, Text zum Recycling eines Haartrockners lesen und klären", "material": "Arbeitsblatt 02"},
+      {"name": "Organisation der Gruppenarbeit", "minuten": 15, "sozialform": "Plenum", "methode": "Gruppenbildung nach Interesse (Raumecken)", "lernhandlung": "Arbeitsauftrag wählen und Gruppen selbst aushandeln", "material": "Arbeitsblätter 03-05"},
+      {"name": "Gruppenarbeit", "minuten": 45, "sozialform": "Gruppenarbeit", "methode": "Poster, Mindmap, Interviewvorbereitung", "lernhandlung": "In Gruppen oder Paaren Poster gestalten, Mindmap erstellen oder Interviewfragen vorbereiten", "material": "Arbeitsblätter 03-05, Plakat, Stifte, Klebeband"},
+      {"name": "Reflexion", "minuten": 15, "sozialform": "Plenum", "methode": "Stuhlkreis", "lernhandlung": "Über Erfahrungen in der Gruppenarbeit sprechen", "material": null},
+      {"name": "Präsentation", "minuten": 20, "sozialform": "Plenum", "methode": "Gruppenpräsentation im Stuhlkreis", "lernhandlung": "Ergebnisse vorstellen, Zeit wachen, zusammenfassen", "material": "Gruppenprodukte"},
+      {"name": "Abschluss", "minuten": 10, "sozialform": "Plenum", "methode": "Fazitrunde, ggf. Bewegungsübung", "lernhandlung": "Fazit zur Reihe ziehen, auf Ausflug einstimmen", "material": null}
+    ],
+    "summe_min": 150,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Wahl zwischen drei Aufgabenformaten; Poster und Interview zur Binnendifferenzierung, Poster auch für Kinder mit geistiger Beeinträchtigung", "pruefung_leistung": false},
+  "unsicher": ["Ablauf umfasst laut Text 3 Unterrichtsstunden ohne Stundentrennung; gesamter Ablauf übernommen", "Phasennamen weitgehend nach Funktion benannt", "Fach aus Metadaten/Seitenkopf"]
+}

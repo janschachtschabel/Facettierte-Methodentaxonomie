@@ -1,0 +1,45 @@
+{
+  "wlo_id": "e7381048-d95f-46c9-b810-48d95fc6c903",
+  "titel": "Counter Speech - Hasskommentare entkräften",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/counter-speech/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sozialwissenschaften",
+    "stufe": "sek1",
+    "klasse": "7-10",
+    "dauer_min": 45,
+    "thema": "Gegenrede auf Hassrede im Netz mit selbst erstellten Memes",
+    "ziele": [
+      "Bedeutung von Counter Speech kennen",
+      "Memes als Mittel der Gegenrede nutzen können"
+    ],
+    "vorwissen": "Hate Speech im Netz",
+    "lerngruppe": null,
+    "ausstattung": ["Tablets/Laptops", "Interaktives Whiteboard/Beamer", "Internetzugang"],
+    "besonderheiten": "Bei Gerätemangel Arbeit in Zweierteams"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Videoimpuls, Ideensammlung, Lehrererklärung", "lernhandlung": "Video ansehen, Reaktionsideen sammeln, Begriff Counter Speech kennenlernen",
+       "material": "Kampagnenvideo"},
+      {"name": "Erarbeitung", "minuten": 15, "sozialform": "Partnerarbeit",
+       "methode": "Meme-Erstellung mit Online-Generator", "lernhandlung": "Eigene Gegenrede-Memes gestalten und auf digitales Whiteboard hochladen",
+       "material": "Meme-Generator, digitales Whiteboard"},
+      {"name": "Präsentation", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Präsentation und Auswertungsgespräch", "lernhandlung": "Memes vorstellen und über ihre Eignung diskutieren",
+       "material": "Digitales Whiteboard"},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag",
+       "methode": null, "lernhandlung": "Ausblick auf nächste Stunde erhalten",
+       "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Beispiel-Memes als Ideenhilfe", "pruefung_leistung": false},
+  "unsicher": ["Fach doppelt (Sozialwissenschaften/Deutsch), erstes gewählt", "Erarbeitung allein oder in Zweierteams"]
+}

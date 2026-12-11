@@ -1,0 +1,39 @@
+{
+  "wlo_id": "5d490d2a-9353-4df4-890d-2a93530df468",
+  "titel": "Märchen programmieren mit Scratch Jr",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/maerchen-programmieren-mit-scratch-jr/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 2 (Storyboard erarbeiten)",
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "primar",
+    "klasse": "4",
+    "dauer_min": 90,
+    "thema": "Ein eigenes Märchen mit einem Storyboard planen",
+    "ziele": [
+      "Zweck und Aufbau eines Storyboards verstehen",
+      "Märchenmerkmale festlegen und eine eigene Geschichte im Team planen",
+      "Übertragung der Geschichte in eine Programmier-App vorbereiten"
+    ],
+    "vorwissen": "Erste Programmierung in Scratch Jr; vorherige Stunden zum Thema Märchen",
+    "lerngruppe": null,
+    "ausstattung": ["Beamer und Leinwand", "Tafel oder interaktives Whiteboard", "Arbeitsblätter Storyboard und Märchenwürfel", "Stifte, ggf. Bastelmaterial"],
+    "besonderheiten": "Arbeit in Zweierteams; auch als Projekttag möglich"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Lehrerinput mit Beispiel-Storyboard, Mindmap", "lernhandlung": "Storyboard-Idee kennenlernen, Märchenwissen wiederholen", "material": "Beispiel-Storyboard, Beamer"},
+      {"name": "Märchenmerkmale auswürfeln", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "Märchenwürfel", "lernhandlung": "Figuren, Ort, Bösewicht, Gegenstand und Ende erwürfeln", "material": "Arbeitsblatt Märchenwürfel"},
+      {"name": "Arbeitsphase", "minuten": 55, "sozialform": "Partnerarbeit", "methode": "Storyboard erstellen", "lernhandlung": "Geschichte in Bildern und Text im Storyboard planen", "material": "Arbeitsblatt Storyboard, Stifte"},
+      {"name": "Reflexion", "minuten": 10, "sozialform": "Plenum", "methode": "Reflexionsgespräch", "lernhandlung": "Planungsprozess besprechen, Schwierigkeiten benennen", "material": null},
+      {"name": "Ausblick", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Ausblick", "lernhandlung": "Nächste Stunde kennenlernen, offene Fragen klären", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Tandems mit Lernenden ohne Förderbedarf beim Lesen/Schreiben", "pruefung_leistung": false},
+  "unsicher": ["Digitales Mindmap-Tool/Whiteboard nur optional, daher medien_digital false", "Sozialform Würfelphase nicht explizit (Zweierteams angenommen)"]
+}

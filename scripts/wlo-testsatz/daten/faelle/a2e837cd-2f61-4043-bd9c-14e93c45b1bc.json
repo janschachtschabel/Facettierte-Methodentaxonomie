@@ -1,0 +1,48 @@
+{
+  "wlo_id": "a2e837cd-2f61-4043-bd9c-14e93c45b1bc",
+  "titel": "KNSU - Passen und Fangen im Handball- Planungsentwurf",
+  "anbieter": "KNSU - Universität Koblenz Landau",
+  "lizenz": "CC_BY_SA",
+  "url": "https://knsu.de/spielsportarten/handball/passen-und-fangen/passen-und-fangen-im-handball-planungsentwurf",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Doppelstunde (Stunden 3 und 4 von 12)",
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "sek1",
+    "klasse": "6",
+    "dauer_min": null,
+    "thema": "Technik des Passens und Fangens im Handball",
+    "ziele": [
+      "Passen und Fangen in Grobform anwenden",
+      "Merkmale des Passens und Fangens erfassen",
+      "Mit einem Partner zusammenarbeiten und im Team handeln"
+    ],
+    "vorwissen": "Ballgewöhnung aus den vorherigen Stunden",
+    "lerngruppe": null,
+    "ausstattung": ["Handbälle", "Softhandbälle", "Parteibänder", "Pylonen", "Technikkarten", "Hallenwand"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg/Motivation", "minuten": 3, "sozialform": "Plenum", "methode": "Begrüßung im Sitzkreis", "lernhandlung": "Thema und Ziel der Stunde erfahren", "material": null},
+      {"name": "Aufwärmen", "minuten": 8, "sozialform": "Plenum", "methode": "Fangspiel Tupfball", "lernhandlung": "Muskulatur im Fangspiel erwärmen", "material": "Softhandbälle, Parteibänder"},
+      {"name": "Kognitive Phase", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Lehrerdemonstration mit Beobachtungsauftrag", "lernhandlung": "Bewegung beobachten und Technikmerkmale benennen", "material": "Handball"},
+      {"name": "Hinführung", "minuten": 16, "sozialform": "Partnerarbeit", "methode": "Partnerkorrektur mit Technikkarte", "lernhandlung": "Passen und Fangen gegen die Wand üben, Partner beobachtet und korrigiert", "material": "Handbälle, Wand, Technikkarten"},
+      {"name": "Anwendungsphase 1", "minuten": 7, "sozialform": "Partnerarbeit", "methode": "Lehrer-Schüler-Demonstration", "lernhandlung": "Passen und Fangen mit Partner im Stand", "material": "Handbälle"},
+      {"name": "Anwendungsphase 2", "minuten": 7, "sozialform": "Gruppenarbeit", "methode": "Übungsform in Gassen", "lernhandlung": "Passen in Vierergruppen mit verschiedenen Laufwegen", "material": "Handbälle"},
+      {"name": "Anwendungsphase 3", "minuten": 7, "sozialform": "Gruppenarbeit", "methode": "Übungsform im Viereck", "lernhandlung": "Ball in der Bewegung fangen und passen, Richtungswechsel auf Signal", "material": "Handbälle, Pylonen"},
+      {"name": "Anwendungsphase 4", "minuten": 7, "sozialform": "Gruppenarbeit", "methode": "Zahlenpassen", "lernhandlung": "In fester Reihenfolge frei im Raum passen", "material": "Handbälle"},
+      {"name": "Anwendungsphase 5", "minuten": 10, "sozialform": "Gruppenarbeit", "methode": "Spiel Tigerball", "lernhandlung": "Passen und Fangen gegen Gegenspieler anwenden", "material": "Handbälle, Pylonen"},
+      {"name": "Reflexion", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Sitzkreis mit Fragen", "lernhandlung": "Schwierigkeiten bei Technik und Spiel besprechen", "material": null}
+    ],
+    "summe_min": 80,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "selbst gewählte Technikmerkmale, Zusatzkarte bei Erfolg, Tempo je Gruppe steigerbar", "pruefung_leistung": false},
+  "unsicher": [
+    "Zuordnung der Minuten Hinführung/Anwendungsphasen 1-2 im Tabellensatz unklar",
+    "Dauer der Doppelstunde nicht genannt (Summe 80 Minuten)",
+    "Klasse aus Lehrplanbezug erschlossen"
+  ]
+}

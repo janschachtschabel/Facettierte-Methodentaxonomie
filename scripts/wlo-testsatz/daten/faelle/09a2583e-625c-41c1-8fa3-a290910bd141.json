@@ -1,0 +1,46 @@
+{
+  "wlo_id": "09a2583e-625c-41c1-8fa3-a290910bd141",
+  "titel": "Wir sind die Bloggerbande: Detektivarbeit im Buch und auf dem Blog",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_ND",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sprache/lesen-und-schreiben/unterrichtseinheit/ue/wir-sind-die-bloggerbande-detektivarbeit-im-buch-und-auf-dem-blog/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "primar",
+    "klasse": "3-6",
+    "dauer_min": 90,
+    "thema": "Figuren einer Kinderbuchreihe analog und digital erkunden und Internetbegriffe klären",
+    "ziele": [
+      "Hauptfiguren der Buchreihe kennenlernen",
+      "Informationen im Textausschnitt und auf dem Blog recherchieren",
+      "Grundlegende Internetbegriffe erklären"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Tafel oder Folie", "Geräte mit Internetzugang (QR-Code oder Browser)", "Arbeitsblatt", "Textausschnitte"],
+    "besonderheiten": "Einstieg in eine längere Reihe; 4. Klasse empfohlen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Plenum", "methode": "Stiller Impuls", "lernhandlung": "Assoziationen zum Titel der Reihe äußern", "material": "Tafel"},
+      {"name": "Erarbeitung I", "minuten": 20, "sozialform": "Einzelarbeit", "methode": "Textarbeit", "lernhandlung": "Mit Textausschnitt erste Hälfte des Arbeitsblatts ausfüllen", "material": "Textausschnitt, Arbeitsblatt"},
+      {"name": "Sicherung I", "minuten": 10, "sozialform": "Plenum", "methode": "Ergebnissicherung an der Tafel", "lernhandlung": "Figuren und Eigenschaften nennen", "material": "Tafel/Folie"},
+      {"name": "Impuls", "minuten": 5, "sozialform": "Plenum", "methode": "Stiller Impuls", "lernhandlung": "Assoziationen zum Begriff Internet äußern", "material": "Tafel, zweiter Textausschnitt"},
+      {"name": "Erarbeitung II", "minuten": 15, "sozialform": "gemischt", "methode": "Lesen und Begriffstabelle", "lernhandlung": "Text lesen, gemeinsam Medienbegriffe in Tabelle klären", "material": "Textausschnitt"},
+      {"name": "Internetrecherche", "minuten": 15, "sozialform": "Partnerarbeit", "methode": "Internetrecherche", "lernhandlung": "Website erkunden, zweite Hälfte des Arbeitsblatts ausfüllen", "material": "Website, Arbeitsblatt"},
+      {"name": "Sicherung II", "minuten": 10, "sozialform": "Plenum", "methode": "Ergebnisaustausch", "lernhandlung": "Rechercheergebnisse austauschen und sichern", "material": "Tafel/Folie"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Zwei Unterrichtsstunden ohne Stundengrenze; ganzer Ablauf genommen, dauer_min aus 2 Stunden",
+    "Recherchephase im Plan als Einzelarbeit, im Text Partnerarbeit",
+    "Stufe: Primar- und Sek I genannt, Klasse 3 bis 6",
+    "Phasennamen selbst benannt"
+  ]
+}

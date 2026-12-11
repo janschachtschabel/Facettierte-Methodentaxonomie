@@ -1,0 +1,39 @@
+{
+  "wlo_id": "bf895ba8-383a-4d12-a394-31c6b61dec2e",
+  "titel": "Tierschutzwissen über Legehennen",
+  "anbieter": "Deutscher Tierschutzbund e.V.",
+  "lizenz": "CC_BY_SA",
+  "url": "",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Ethik",
+    "stufe": "sek1",
+    "klasse": "5/6",
+    "dauer_min": 90,
+    "thema": "Haltungsformen von Legehennen und bewusster Eierkonsum",
+    "ziele": [
+      "Haltungsbedingungen von Legehennen in Deutschland beschreiben",
+      "Tierwohlaspekte benennen und bewerten",
+      "Versteckte Eier in Lebensmitteln und Werbetricks auf Verpackungen erkennen",
+      "Einen eigenen ethischen Standpunkt zum Konsum entwickeln"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Produktverpackungen und Eierkartons", "Lerntheke mit Arbeitsmaterial", "Laptops/Tablets mit Kopfhörern", "Digitale Tafel", "Klebepunkte"],
+    "besonderheiten": "Material analog oder digital nutzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Woher kommt mein Ei?", "minuten": 15, "sozialform": "Plenum", "methode": "Unterrichtsgespräch mit Produktpräsentation", "lernhandlung": "Verpackungen und Eierkartons untersuchen, Fragen zu Eiern beantworten", "material": "Produktverpackungen, Präsentation E1-AM1"},
+      {"name": "Erarbeitung 1: Verschiedene Hühnerleben", "minuten": 45, "sozialform": "Einzelarbeit", "methode": "Lerntheke", "lernhandlung": "Aufgaben an vier Theken in selbst gewählter Reihenfolge bearbeiten", "material": "E1-AM2 bis E1-AM5, Video, Tablets"},
+      {"name": "Erarbeitung 2: Eigenständige Fehlerkontrolle", "minuten": 10, "sozialform": "Einzelarbeit", "methode": "Selbstkontrolle", "lernhandlung": "Lösungen mit Kontrollbogen abgleichen und verbessern, kurz besprechen", "material": "Kontrollbogen"},
+      {"name": "Ausstieg: Meine Konsumentscheidung", "minuten": 20, "sozialform": "Plenum", "methode": "Quiz & Abstimmung", "lernhandlung": "Quizfragen beantworten, per Klebepunkt über Produkte abstimmen und begründen", "material": "Quiz E1-AM7, Produkte, Klebepunkte"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Aufgaben mit Schwierigkeitsgraden (Sterne), freie Reihenfolge an der Lerntheke", "pruefung_leistung": false},
+  "unsicher": ["Einstieg: Übersicht nennt 15, Detailbeschreibung 10 Minuten; 15 übernommen", "URL in Metadaten leer", "Fach Ethik/Philosophie"]
+}

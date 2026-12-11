@@ -1,0 +1,44 @@
+{
+  "wlo_id": "7e7a7587-657f-4378-b363-98764e1db957",
+  "titel": "Skigymnastik mit Bewegungsgeschichte - KNSU",
+  "anbieter": "KNSU - Universität Koblenz Landau",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.knsu.de/weitere-sportbereiche/schneesport/skigymnastik-mit-bewegungsgeschichte",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sport",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Skigymnastik zur Vorbereitung auf eine Skifahrt mit Bewegungsgeschichte",
+    "ziele": [
+      "Für das Skifahren benötigte Muskulatur kräftigen",
+      "Koordinative Fähigkeiten trainieren",
+      "Übungen für das Training zu Hause erlernen",
+      "Übungen reflektieren und ihren Nutzen für die Skifahrt erkennen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Turnmatten", "Musikanlage", "Musik", "Leitfaden/Bewegungsgeschichte"],
+    "besonderheiten": "Koordinationsübungen können andere Übungen ersetzen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Begrüßung", "minuten": 5, "sozialform": "Plenum", "methode": "Lehrererläuterung", "lernhandlung": "Thema und Sinn der Skivorbereitung kennenlernen", "material": null},
+      {"name": "Aufbau", "minuten": 5, "sozialform": "Plenum", "methode": null, "lernhandlung": "Matte holen und in Aufstellung Block auf Lücke legen", "material": "Turnmatten"},
+      {"name": "Hauptphase", "minuten": 25, "sozialform": "Plenum", "methode": "Vormachen-Nachmachen, dann Bewegungsgeschichte", "lernhandlung": "Sprung-, Dehn-, Kräftigungs- und Koordinationsübungen einzeln üben und dann in einer Bewegungsgeschichte durchführen", "material": "Musikanlage, Musik, Leitfaden"},
+      {"name": "Besprechungsphase", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Reflexionsfragen", "lernhandlung": "Beanspruchte Muskeln, Nutzen der Vorbereitung und Übungen für zu Hause besprechen", "material": null},
+      {"name": "Abbau", "minuten": 5, "sozialform": "Plenum", "methode": null, "lernhandlung": "Matten wegräumen", "material": "Turnmatten"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Variationen der Übungen", "pruefung_leistung": false},
+  "unsicher": [
+    "Minuten als ca.-Angaben",
+    "Stufe und Klasse aus Metadaten (Sek I und II)",
+    "Musikanlage nicht als digitales Medium gewertet"
+  ]
+}

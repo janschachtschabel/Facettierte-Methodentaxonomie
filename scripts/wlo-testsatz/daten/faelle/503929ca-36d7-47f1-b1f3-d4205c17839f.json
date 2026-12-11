@@ -1,0 +1,40 @@
+{
+  "wlo_id": "503929ca-36d7-47f1-b1f3-d4205c17839f",
+  "titel": "Kleidung im Kreis gedacht",
+  "anbieter": "Forum Umweltbildung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.umweltbildung.at/praxismaterial/kleidung-im-kreis-gedacht/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Nachhaltigkeit",
+    "stufe": "sek1",
+    "klasse": "11-14 Jahre, 15+",
+    "dauer_min": null,
+    "thema": "Produktzyklus von Kleidung und Mikroplastik aus Textilien",
+    "ziele": [
+      "Natur- und Synthetikfasern unterscheiden",
+      "Umweltfolgen des eigenen Kleidungskonsums verstehen",
+      "Produktionsweg eines Kleidungsstücks kennen",
+      "Entstehung von Mikroplastik durch Textilien verstehen und Vermeidungsmöglichkeiten kennen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["PC mit Internetzugang", "ggf. Beamer", "Plakat", "Klebezettel", "Stifte", "Flipchart/Tafel"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg ins Thema", "minuten": 5, "sozialform": "Partnerarbeit", "methode": "Partnergespräch mit Leitfragen", "lernhandlung": "Sich über eigenes Kleidungs- und Kaufverhalten austauschen", "material": null},
+      {"name": "Untersuchung von Textilien", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Etikettenanalyse", "lernhandlung": "Material des eigenen Kleidungsstücks bestimmen und Umweltprobleme notieren", "material": "Infoblatt Textilfasern, Arbeitsblatt Etiketten"},
+      {"name": "Vertiefung Produktzyklus", "minuten": 20, "sozialform": "Partnerarbeit", "methode": "Arbeit mit einem Plakat", "lernhandlung": "Stationen des Kleidungszyklus auf dem Plakat zuordnen und beschriften", "material": "Plakat, Klebezettel"},
+      {"name": "Vertiefung Mikroplastik", "minuten": 10, "sozialform": "Plenum", "methode": "Kurzfilm und Gruppengespräch", "lernhandlung": "Video ansehen, Vermeidungsmöglichkeiten sammeln", "material": "Video, Flipchart/Tafel"},
+      {"name": "Abschluss mit Botschaft", "minuten": 10, "sozialform": "Partnerarbeit", "methode": "Flyer gestalten", "lernhandlung": "Botschaft für die Schulgemeinschaft auf einem Flyer gestalten", "material": "Flyer"}
+    ],
+    "summe_min": 60,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Dauer nur als <60 Min angegeben", "Phase 6 (Upcycling-Projekt) ohne Zeit als weiterführende Idee weggelassen", "Stufe aus Altersangabe/Metadaten"]
+}

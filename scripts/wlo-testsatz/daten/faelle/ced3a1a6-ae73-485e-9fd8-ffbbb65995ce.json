@@ -1,0 +1,40 @@
+{
+  "wlo_id": "ced3a1a6-ae73-485e-9fd8-ffbbb65995ce",
+  "titel": "Augen auf und voll bei Sinnen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/natur-und-umwelt/unterrichtseinheit/ue/augen-auf-und-voll-bei-sinnen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Die fünf Sinne, ihre Aufgaben und Beeinträchtigungen",
+    "ziele": [
+      "Die fünf Sinne und ihre Funktionen kennen",
+      "Wissen, dass Sinne beeinträchtigt sein und ausgeglichen werden können",
+      "Gezielt im Internet recherchieren und interaktive Übungen bearbeiten",
+      "Sich bei der Computernutzung absprechen und gegenseitig helfen"
+    ],
+    "vorwissen": "Gewöhnung an offene Unterrichtsformen",
+    "lerngruppe": null,
+    "ausstattung": ["PCs/Tablets mit Internet", "Interaktive Lernumgebung", "Arbeitsblätter", "Lied (Audio/Video)"],
+    "besonderheiten": "Einheit von ca. 10 Stunden; fächerübergreifend mit Deutsch und Englisch; PC-Expertinnen und -Experten als Ansprechpersonen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "Lied, Vorstellung der Lernumgebung, Unterrichtsgespräch", "lernhandlung": "Lied zu den Sinnen hören, Lernumgebung kennenlernen, Paare bilden", "material": "Lied, interaktive Lernumgebung"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt", "methode": "Selbstständige Arbeit an Arbeitsblättern und PC", "lernhandlung": "Arbeitsblätter und interaktive Aufgaben bearbeiten, online recherchieren", "material": "Arbeitsblätter, PC/Tablet"},
+      {"name": "Zwischenbilanz", "minuten": null, "sozialform": "Plenum", "methode": "Bericht", "lernhandlung": "Arbeitsstand berichten, Probleme klären", "material": null},
+      {"name": "Übung Englisch", "minuten": null, "sozialform": "Plenum", "methode": "Domino", "lernhandlung": "Englische Begriffe benennen und Aussprache prüfen", "material": "Domino"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Rekapitulation", "lernhandlung": "Gelerntes wiederholen, Lied erneut hören", "material": "Lied"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Zusatzaufträge zur Vertiefung bei Bedarf", "pruefung_leistung": false},
+  "unsicher": ["Ablauf gilt für die ganze Einheit (ca. 10 Stunden)", "Hefter wird nach Projektende überprüft, nicht in einer Stunde", "Phasennamen selbst vergeben"]
+}

@@ -1,0 +1,40 @@
+{
+  "wlo_id": "c1fbeaa3-c298-4302-90e0-bf8930606009",
+  "titel": "Orientierung am Nachthimmel mithilfe digitaler Medien",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/astronomie/unterrichtseinheit/ue/orientierung-am-nachthimmel-mithilfe-digitaler-medien/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Astronomie",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Orientierung am Sternhimmel mit einer Augmented-Reality-Sternenbrille",
+    "ziele": [
+      "Sich an Sternbildern am Nachthimmel orientieren",
+      "Mondverlauf nutzen, um die eigene Position zu bestimmen",
+      "Sternbilder mit der Sternenbrille wiederfinden",
+      "Eine AR-Smartphone-App zur Himmelsbeobachtung anwenden"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Sternenbrille Universe2go", "Smartphones mit App", "Arbeitsblatt"],
+    "besonderheiten": "Einheit von 6-8 Stunden mit nächtlicher Exkursion"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Stummer Impuls, Lehrervortrag", "lernhandlung": "Bildmaterial betrachten, ins Thema räumliche Orientierung bei Nacht einsteigen", "material": "Bildmaterial, Sternenbrille"},
+      {"name": "Erprobung", "minuten": null, "sozialform": "Partnerarbeit", "methode": null, "lernhandlung": "Sternenbrille und App kennenlernen und ausprobieren", "material": "Sternenbrille, App"},
+      {"name": "Exkursion", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Exkursion", "lernhandlung": "Arbeitsaufträge am Nachthimmel mit der Brille lösen", "material": "Arbeitsblatt, Sternenbrille"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "gemischt", "methode": "Präsentation", "lernhandlung": "Gruppenergebnisse vorstellen und sichern", "material": null},
+      {"name": "Reflexion", "minuten": null, "sozialform": "Plenum", "methode": "Diskussion im Plenum", "lernhandlung": "Soziale Folgen von Augmented Reality diskutieren", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Ablauf gilt für die ganze Einheit (6-8 Stunden), keine Einzelstunde", "Stufe aus Metadaten (Sek I und II)", "Phasennamen selbst vergeben"]
+}

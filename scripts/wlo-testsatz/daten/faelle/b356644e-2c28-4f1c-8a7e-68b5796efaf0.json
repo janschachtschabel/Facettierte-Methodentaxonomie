@@ -1,0 +1,37 @@
+{
+  "wlo_id": "b356644e-2c28-4f1c-8a7e-68b5796efaf0",
+  "titel": "Regelung einer Wärmepumpenanlage",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/technik/elektrotechnik/unterrichtseinheit/ue/regelung-einer-waermepumpenanlage/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": "7-9",
+    "dauer_min": null,
+    "thema": "Erneuerbare Energien und Funktionsweise einer Wärmepumpe",
+    "ziele": [
+      "Regenerative Wärmequellen und ihre Nutzung beschreiben",
+      "Funktionsweise einer Wärmepumpe erklären",
+      "Begründet Stellung zur Klimafreundlichkeit von Wärmepumpen beziehen"
+    ],
+    "vorwissen": "Aggregatzustände, Energieformen und Energiespeicherung",
+    "lerngruppe": null,
+    "ausstattung": ["Tafel oder digitale Sammlung", "Arbeitsblatt 1", "QR-Code zu interaktiver Anwendung"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Plenum", "methode": "Begriffssammlung (impulssetzendes Verfahren)", "lernhandlung": "Begriffe zu erneuerbaren Energien sammeln und nach Nutzung ordnen", "material": "Tafel oder digital"},
+      {"name": "Erarbeitung", "minuten": 35, "sozialform": "gemischt", "methode": "Think-Pair-Share", "lernhandlung": "Arbeitsblatt bearbeiten und Position zu einem Zitat beziehen", "material": "Arbeitsblatt 1"},
+      {"name": "Ergebnissicherung", "minuten": 15, "sozialform": "Plenum", "methode": "Besprechung und Zusammenfassung", "lernhandlung": "Ergebnisse besprechen, Unklarheiten klären, Neues benennen", "material": "Arbeitsblatt 1"}
+    ],
+    "summe_min": 60,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Aufgaben mit Sternen nach Schwierigkeit; Einzel- oder Partnerarbeit wählbar", "pruefung_leistung": false},
+  "unsicher": ["Text stammt von Handwerk macht Schule (Physik Sek I), passt nicht zu Metadatentitel/-fach (Elektrotechnik Sek II)", "Phasensumme 60 Minuten, Stundendauer nicht genannt", "digitale Medien nur optional (digitale Sammlung, QR-Code)"]
+}

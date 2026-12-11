@@ -1,0 +1,49 @@
+{
+  "wlo_id": "e9143650-1d03-4ba9-95c1-d2413bec559b",
+  "titel": "Erstellung eines Geschäftsbriefes",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/orga-und-buerowirtschaft/unterrichtseinheit/ue/erstellung-eines-geschaeftsbriefes/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Bürowirtschaft",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Geschäftsbrief nach Norm am Computer gestalten und vom Privatbrief abgrenzen",
+    "ziele": [
+      "Unterschiede zwischen Privat- und Geschäftsbrief benennen",
+      "Geschäftsbriefmuster nach DIN 676 Form A in MS Word erstellen",
+      "Informationen anwenden und Ergebnisse vor der Klasse erklären"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Auszubildende in kaufmännischen Berufen",
+    "ausstattung": ["Computer mit MS Word", "OHP-Folie", "Präsentation", "Arbeitsblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Fallimpuls, fragend-entwickelndes Gespräch", "lernhandlung": "Einstiegsfall vorlesen und Unterschiede zum Privatbrief erörtern",
+       "material": "Einstiegsfall, Präsentation"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Arbeitsteilige Einzelarbeit in zwei Gruppen", "lernhandlung": "Briefbestandteile laut Auftrag bearbeiten",
+       "material": "Arbeitsblatt"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": "Schülervortrag", "lernhandlung": "Je ein Gruppenvertreter stellt Ergebnisse vor",
+       "material": null},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Fragend-entwickelndes Gespräch mit Musterlösung", "lernhandlung": "Word-Arbeitsschritte nennen und auf Musterlösung notieren",
+       "material": "Musterlösung, OHP-Folie"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Musterlösung vervollständigen und Leitfrage beantworten",
+       "material": "Musterlösung"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nicht im Text, nach Ablauf benannt", "Fach aus Rubrik Orga/Bürowirtschaft", "medien_digital wegen Textverarbeitung am Computer laut Ziel"]
+}

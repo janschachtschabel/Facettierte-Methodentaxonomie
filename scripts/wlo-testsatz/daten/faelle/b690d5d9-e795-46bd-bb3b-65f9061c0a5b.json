@@ -1,0 +1,40 @@
+{
+  "wlo_id": "b690d5d9-e795-46bd-bb3b-65f9061c0a5b",
+  "titel": "Schwarze Löcher – rätselhafte Phänomene in den Tiefen des Universums",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/schwarze-loecher-raetselhafte-phaenomene-in-den-tiefen-des-universums/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 4",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Dimensionen des Universums und Lebenszyklen von Sternen als Einstieg zu Schwarzen Löchern",
+    "ziele": [
+      "Entstehung, Aufbau und Wirkung Schwarzer Löcher beschreiben",
+      "Forschungsarbeit zum Nachweis eines Schwarzen Lochs kennen",
+      "Selbstständig im Internet recherchieren"
+    ],
+    "vorwissen": "Newtonsches Gravitationsgesetz, Keplersche Gesetze",
+    "lerngruppe": null,
+    "ausstattung": ["Animationen/Videos", "Internetzugang", "Arbeitsblätter"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "Lehrervortrag", "methode": "Lehrerstatement", "lernhandlung": "Dimensionen des Universums und Hintergrund des Nobelpreises 2020 kennenlernen", "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung", "minuten": 35, "sozialform": "Gruppenarbeit", "methode": "Internetrecherche mit Animationen und Videos", "lernhandlung": "Lebenszyklen von Sternen bis zum Weißen Zwerg oder Schwarzen Loch erarbeiten; Rechercheaufgabe als Hausaufgabe", "material": "Animationen, Videos, Arbeitsblatt 2"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Stundengrenze aus Minutensumme erschlossen (Einheit mit 180 Minuten)",
+    "Erarbeitung gemischt: Besprechung mit Medien und Gruppenrecherche",
+    "Ziele gelten für die ganze Einheit"
+  ]
+}

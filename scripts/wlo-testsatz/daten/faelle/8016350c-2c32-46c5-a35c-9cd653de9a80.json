@@ -1,0 +1,37 @@
+{
+  "wlo_id": "8016350c-2c32-46c5-a35c-9cd653de9a80",
+  "titel": "Entrepreneurship – ganz einfach Unternehmer/-in werden?",
+  "anbieter": "Joachim Herz Stiftung",
+  "lizenz": "COPYRIGHT_FREE",
+  "url": "https://www.teacheconomy.de/unterrichtsmaterial/berufs-und-arbeitswelt/entrepreneurship-gym1/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 3",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek1",
+    "klasse": "9/10",
+    "dauer_min": 45,
+    "thema": "Welche Fähigkeiten Gründerinnen und Gründer brauchen",
+    "ziele": [
+      "Voraussetzungen für eine Unternehmensgründung herausarbeiten",
+      "Eigene unternehmerische Fähigkeiten einschätzen und Stellung beziehen"
+    ],
+    "vorwissen": "Nachhaltigkeit (ökonomisch und ökologisch)",
+    "lerngruppe": "Gymnasium",
+    "ausstattung": ["digitales Umfragewerkzeug", "Film", "optional Smartphones/Tablets mit Kopfhörern"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg I", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Digitale Wortwolke", "lernhandlung": "Erste Vorstellungen zum Gründen sammeln", "material": "M1, digitale Umfrage"},
+      {"name": "Erarbeitung I", "minuten": 15, "sozialform": "Einzelarbeit", "methode": "Filmanalyse", "lernhandlung": "Eigenschaften und Fähigkeiten von Gründern aus Film herausarbeiten", "material": "Film"},
+      {"name": "Sicherung I", "minuten": 15, "sozialform": null, "methode": null, "lernhandlung": "Filmergebnisse mit der Wortwolke vergleichen", "material": null},
+      {"name": "Transfer", "minuten": 10, "sozialform": "Unterrichtsgespräch", "methode": "Positionslinie (digitale Umfrage)", "lernhandlung": "Zur eigenen Eignung als Gründer Stellung nehmen", "material": "digitale Umfrage"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Film bei leistungsschwächeren Gruppen zweimal zeigen; individuelles Anschauen auf Geräten", "pruefung_leistung": false},
+  "unsicher": ["Sozialform-Spalte im PDF verschoben, Zuordnung unsicher", "Fach Wirtschaft aus Kontext (Metadaten: Arbeitslehre)", "Dauer 45 nicht explizit, aus Summe"]
+}

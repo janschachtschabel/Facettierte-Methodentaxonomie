@@ -1,0 +1,53 @@
+{
+  "wlo_id": "8014aa98-4345-4476-9459-aed70c797815",
+  "titel": "Arbeitsablauf bei der Diagrammerstellung",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/wirtschaftsinformatik/unterrichtseinheit/ue/arbeitsablauf-bei-der-diagrammerstellung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Wirtschaftsinformatik",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": 45,
+    "thema": "Arbeitsschritte und Gestaltungskriterien beim Erstellen von Säulendiagrammen in der Tabellenkalkulation",
+    "ziele": [
+      "Arbeitsschritte zum Erstellen eines Säulendiagramms beschreiben",
+      "Kriterien für die optische Gestaltung von Diagrammen herausarbeiten",
+      "Sicherer mit dem Präsentationsprogramm umgehen",
+      "Inhalte strukturieren und präsentieren, im Team arbeiten"
+    ],
+    "vorwissen": "Diagrammerstellung in Tabellenkalkulation und Umgang mit Präsentationsprogramm",
+    "lerngruppe": "Höhere Handelsschule bzw. Berufsschule, kaufmännische Berufe",
+    "ausstattung": ["Computer je Schülerpaar", "Beamer", "OHP-Folie", "Flipchart", "Tabellenkalkulation", "Präsentationsprogramm"],
+    "besonderheiten": "Lernsituation im Modellunternehmen mit Arbeitsauftrag per Anruf"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Impuls mit Folie, gelenktes Unterrichtsgespräch", "lernhandlung": "Mangelhaftes Diagramm betrachten und beurteilen",
+       "material": "OHP-Folie mit Diagramm"},
+      {"name": "Arbeitsauftrag", "minuten": null, "sozialform": "Plenum",
+       "methode": "Anruf als Auftragsimpuls", "lernhandlung": "Auftrag anhören und stichpunktartig festhalten",
+       "material": "Tonaufnahme, Flipchart"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "arbeitsgleiche Gruppenarbeit", "lernhandlung": "Arbeitsablauf und Gestaltungskriterien am Computer als Präsentation erstellen",
+       "material": "Computer, Präsentationsprogramm"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": "Schülervorträge", "lernhandlung": "Gruppenergebnisse vorstellen",
+       "material": "Beamer"},
+      {"name": "Auswertung", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "gelenktes Unterrichtsgespräch, ggf. fragend-entwickelnd", "lernhandlung": "Zweckmäßigste Präsentation diskutieren",
+       "material": null},
+      {"name": "Transfer", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": null, "lernhandlung": "Kurzbericht mit den wichtigsten Inhalten verfassen",
+       "material": "zweiter Anruf als Impuls"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Phasennamen nicht im Text, selbst benannt", "Dauer aus Angabe 1 Unterrichtsstunde abgeleitet", "Stufe aus Zielgruppe (Berufsschule), Metadaten nennen Sek II"]
+}

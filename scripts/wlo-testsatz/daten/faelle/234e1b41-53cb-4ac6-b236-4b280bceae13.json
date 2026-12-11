@@ -1,0 +1,53 @@
+{
+  "wlo_id": "234e1b41-53cb-4ac6-b236-4b280bceae13",
+  "titel": "Einführung in die Marktforschung",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/wirtschaft/wirtschaftslehre/unterrichtseinheit/ue/einfuehrung-in-die-marktforschung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Wirtschaftslehre",
+    "stufe": "berufsbildung",
+    "klasse": "Höhere Handelsschule, Unterstufe",
+    "dauer_min": null,
+    "thema": "Primär- und Sekundärforschung als Methoden der Marktforschung",
+    "ziele": [
+      "Merkmale und Methoden der Primär- und Sekundärforschung anhand von Infotexten kennenlernen",
+      "Vor- und Nachteile beider Methoden kritisch beurteilen",
+      "Textinformationen Mitlernenden erklären",
+      "Ergebnisse vor der Gruppe präsentieren"
+    ],
+    "vorwissen": "Allgemeine Kenntnisse zum Marketingbegriff; Unterscheidung Käufer- und Verkäufermarkt",
+    "lerngruppe": null,
+    "ausstattung": ["Beamer oder Overhead-Projektor", "Arbeitsblätter"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Lehrervortrag",
+       "methode": "Lehrerpräsentation einer Fallsituation", "lernhandlung": "Fiktive Kundenbefragung eines Unternehmens kennenlernen",
+       "material": "AB01"},
+      {"name": "Vorerfahrungen", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Diskussion", "lernhandlung": "Eigene Erfahrungen mit Marktforschung austauschen",
+       "material": null},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "gemischt",
+       "methode": "Arbeit mit Informations- und Lückentexten", "lernhandlung": "Primär- bzw. Sekundärforschung erarbeiten",
+       "material": "AB02, AB03"},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum",
+       "methode": "Schülerpräsentation mit Moderation durch die Lehrkraft", "lernhandlung": "Ergebnisse zu beiden Methoden vorstellen",
+       "material": null},
+      {"name": "Zusammenfassung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Diskussion im Plenum", "lernhandlung": "Erkenntnisse bündeln und auf den Einstiegsfall beziehen",
+       "material": "Zeitungsartikel"},
+      {"name": "Übung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Zuordnungsübung", "lernhandlung": "Fallbeispiele Primär- oder Sekundärforschung zuordnen",
+       "material": "AB04"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Dauer 1-2 Schulstunden, keine Phasenminuten", "Phasennamen selbst vergeben", "Sozialform der Erarbeitung: Einzel- oder Gruppenarbeit", "Materialzuordnung zu Phasen aus Arbeitsblattbeschreibungen abgeleitet", "Lernkontrolle im Materialtyp genannt, aber nicht im Ablauf"]
+}

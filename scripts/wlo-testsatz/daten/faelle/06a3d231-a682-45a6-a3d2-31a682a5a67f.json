@@ -1,0 +1,51 @@
+{
+  "wlo_id": "06a3d231-a682-45a6-a3d2-31a682a5a67f",
+  "titel": "Berufsbedingte Allergien: Entstehung, Folgen, Schutzmaßnahmen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/gesundheit-medizin/gesundheit-gesundheitsschutz/unterrichtseinheit/ue/berufsbedingte-allergien-entstehung-folgen-schutzmassnahmen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Gesundheit/Pflege",
+    "stufe": "berufsbildung",
+    "klasse": "11-13",
+    "dauer_min": null,
+    "thema": "Allergien erkennen und im Berufsalltag angemessen handeln",
+    "ziele": [
+      "Biologische Grundlagen allergischer Reaktionen erklären",
+      "Wichtige Allergie-Typen mit Auslösern und Symptomen unterscheiden, auch von Pseudoallergien",
+      "Notfälle wie anaphylaktischen Schock erkennen und Erste Hilfe kennen",
+      "Professionell mit Eltern und Sorgeberechtigten über Allergien sprechen"
+    ],
+    "vorwissen": "keine speziellen Vorkenntnisse nötig; Grundwissen zum Immunsystem hilfreich",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter", "Handreichung"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Einzelarbeit",
+       "methode": "Lesen einer Handreichung", "lernhandlung": "Fachtext zu Allergien lesen",
+       "material": "Arbeitsblatt 1 (Handreichung)"},
+      {"name": "Erarbeitung", "minuten": 45, "sozialform": "gemischt",
+       "methode": "Wahr-Falsch-Aufgaben", "lernhandlung": "Wissen zu Allergie-Typen und Symptomen prüfen und vertiefen",
+       "material": "Arbeitsblatt 2"},
+      {"name": "Vertiefung", "minuten": 30, "sozialform": "Plenum",
+       "methode": "Rollenspiel (Kartenmethode)", "lernhandlung": "Gesprächssituationen zu Allergien durchspielen",
+       "material": "Arbeitsblatt 3"},
+      {"name": "Sicherung", "minuten": 30, "sozialform": "Plenum",
+       "methode": "Erfahrungsaustausch", "lernhandlung": "Praxiserfahrungen austauschen und notieren",
+       "material": "Arbeitsblatt 3"}
+    ],
+    "summe_min": 120,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "wechselnde Sozialformen, Aufgaben auf unterschiedlichen Niveaus", "pruefung_leistung": false},
+  "unsicher": [
+    "Text betrifft anderes Material (Allergien in der Pflege, Weiterleitung) als der WLO-Titel",
+    "Ablauf für 2-3 Unterrichtsstunden, nicht als Einzelstunde abgegrenzt",
+    "Phasennamen aus methodischem Kommentar abgeleitet"
+  ]
+}

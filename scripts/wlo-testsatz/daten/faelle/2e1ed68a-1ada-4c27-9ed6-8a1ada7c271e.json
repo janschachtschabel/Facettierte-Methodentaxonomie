@@ -1,0 +1,38 @@
+{
+  "wlo_id": "2e1ed68a-1ada-4c27-9ed6-8a1ada7c271e",
+  "titel": "Einführung & erste Unterrichtsstunde mit dem Makey Makey",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/einfuehrung-in-den-makey-makey/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde der Reihe",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "primar",
+    "klasse": "3-6",
+    "dauer_min": 45,
+    "thema": "Erste Erkundung der Makey-Makey-Platine und leitfähiger Materialien",
+    "ziele": [
+      "Grundbegriffe des Programmierens kennen",
+      "Wissen über geschlossene Stromkreise vertiefen",
+      "Einfache Probleme beim Makey Makey lösen",
+      "Leitfähige und nicht leitfähige Gegenstände unterscheiden"
+    ],
+    "vorwissen": "Funktionsweise eines Stromkreises",
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit Internet (1 pro Zweierteam)", "Makey Makey (1 pro Zweierteam)", "Beamer/interaktives Whiteboard", "leitfähige und nicht leitfähige Gegenstände", "optional Kopfhörer"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 20, "sozialform": "Plenum", "methode": "Warm-up-Spiel, Lehrerdemonstration mit Video", "lernhandlung": "Stromkreisspiel spielen, Platine kennenlernen, gemeinsam erste Tasten anschließen", "material": "Stromkreisspiel, Einführungsvideo, Makey Makey, Bongo-Webseite"},
+      {"name": "Erarbeitung", "minuten": 20, "sozialform": "Partnerarbeit", "methode": "Pair Programming / Ausprobieren", "lernhandlung": "Makey Makey anschließen und Gegenstände auf Leitfähigkeit testen", "material": "Laptop, Makey Makey, Gegenstände, Arbeitsblatt Fehlersuche"},
+      {"name": "Rückfragen und Ausblick", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": "Ergebnissammlung", "lernhandlung": "Erkenntnisse zu leitfähigen Materialien sammeln, Projektideen ansehen", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Minuten im Text als ca.-Angaben", "Stufe: Klasse 3-6 umfasst Primar und Sek I", "Fach Informatik/Sachunterricht laut Metadaten"]
+}

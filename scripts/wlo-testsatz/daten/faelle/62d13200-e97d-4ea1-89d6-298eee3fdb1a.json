@@ -1,0 +1,50 @@
+{
+  "wlo_id": "62d13200-e97d-4ea1-89d6-298eee3fdb1a",
+  "titel": "Kinderarbeit im 19. Jahrhundert",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/geschichte/unterrichtseinheit/ue/kinderarbeit-im-19-jahrhundert/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek1",
+    "klasse": "7/8",
+    "dauer_min": null,
+    "thema": "Kinderarbeit im 19. Jahrhundert im Vergleich zum heutigen Kinderalltag",
+    "ziele": [
+      "Unterschiedliche Formen historischer Kinderarbeit kennen",
+      "Ausbeutung von Kindern in Fabriken während der Industrialisierung erkennen",
+      "Einbindung von Kindern in die Arbeitswelt der Erwachsenen verstehen",
+      "Kindheitsalltag damals und heute vergleichen und reflektieren"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Computer und Beamer", "Tafel"],
+    "besonderheiten": "Hausaufgabe bereitet einen Ausstellungsbesuch vor; Umfang 1 bis 2 Stunden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Stummer Impuls mit Bilddokumenten", "lernhandlung": "Bilder arbeitender Kinder beschreiben und mit dem eigenen Alltag vergleichen",
+       "material": "vier bis fünf projizierte Bilder"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit",
+       "methode": "Quellenarbeit mit Steckbrief", "lernhandlung": "Kontrastive Textquellen auswerten und Steckbriefe zu den Kindern erstellen",
+       "material": "zwei bis drei Quellentexte"},
+      {"name": "Auswertung und Diskussion", "minuten": null, "sozialform": "Plenum",
+       "methode": "Schülervortrag", "lernhandlung": "Steckbriefe vorstellen und Alltag damals mit heute vergleichen",
+       "material": "Steckbriefe"},
+      {"name": "Ergebnissicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Tafelanschrieb", "lernhandlung": "Arbeitsbedingungen von Kindern nennen und festhalten",
+       "material": "Tafel"},
+      {"name": "Hausaufgabe", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Lektüre und Arbeitsblatt", "lernhandlung": "Heftkapitel lesen und Arbeitsblatt ausfüllen",
+       "material": "Arbeitsheft Sozialgeschichte"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Umfang 1 bis 2 Stunden, Dauer nicht eindeutig", "Klasse 7/8 aus Empfehlung im Kommentar", "Fach: Metadaten nennen mehrere Fächer, Seite ordnet Geschichte zu", "Hausaufgabe als eigene Phase gezählt", "Beamer mit Computer als digitales Medium gewertet"]
+}

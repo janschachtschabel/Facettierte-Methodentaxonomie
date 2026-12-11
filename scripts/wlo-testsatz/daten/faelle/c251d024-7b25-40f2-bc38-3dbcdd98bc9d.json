@@ -1,0 +1,38 @@
+{
+  "wlo_id": "c251d024-7b25-40f2-bc38-3dbcdd98bc9d",
+  "titel": "Nicht alles, was geht, geht: das Handy",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/deutsch/unterrichtseinheit/ue/nicht-alles-was-geht-geht-das-handy/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Deutsch",
+    "stufe": "sek1",
+    "klasse": "7/8",
+    "dauer_min": 90,
+    "thema": "Risiken und Rechtsverstöße bei der Handynutzung anhand von Fallbeispielen",
+    "ziele": [
+      "Medienprodukte kritisch betrachten und darüber sprechen",
+      "Sich produktiv mit Texten auseinandersetzen",
+      "Konflikte im Zusammenleben einer medial geprägten Gesellschaft erkennen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Fallbeispiele (Unterrichtsmaterial)"],
+    "besonderheiten": "Fächerübergreifend Deutsch/Politik"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": null, "methode": "Unterrichtsgespräch oder Gruppenarbeit (wahlweise)", "lernhandlung": "Ins Thema Handynutzung einsteigen", "material": null},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": null, "methode": null, "lernhandlung": "Chancen und Risiken der Handynutzung und Missbrauch von Handyfilmen untersuchen", "material": "Fallbeispiele"},
+      {"name": "Vertiefung und Auswertung", "minuten": null, "sozialform": null, "methode": "Perspektivübernahme", "lernhandlung": "Sicht der Beteiligten einnehmen, Täterverhalten hinterfragen", "material": null},
+      {"name": "Sicherung und Festigung", "minuten": null, "sozialform": null, "methode": null, "lernhandlung": "Erkenntnisse auf Fallbeispiele anwenden und reflektieren", "material": "Fallbeispiele"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Ablauf nur grob beschrieben", "Klasse aus Hinweis auf Kerncurriculum 7/8 abgeleitet", "Fach Deutsch aus Seitenkategorie, Metadaten nennen andere Fächer", "Einstieg: Sozialform wahlweise"]
+}

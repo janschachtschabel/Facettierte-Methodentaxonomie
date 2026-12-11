@@ -1,0 +1,45 @@
+{
+  "wlo_id": "bd5fbab3-5b44-495a-bffa-49b01c14a5bb",
+  "titel": "Recherche mit Suchmaschinen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/faecheruebergreifend/unterrichtseinheit/ue/recherche-mit-suchmaschinen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Gezielte Internetrecherche mit Suchoperatoren",
+    "ziele": [
+      "Suchbegriffe mit Operatoren verknüpfen, um Treffer gezielt einzugrenzen",
+      "Notwendigkeit präziser Suchanfragen erkennen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Ursprünglich am Berufskolleg erprobt",
+    "ausstattung": ["Folie/Projektion", "Whiteboard oder Tafel", "Internetzugang", "Arbeitsblatt und Informationsblatt"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum",
+       "methode": "Bildimpuls (Grafik auf Folie)", "lernhandlung": "Problem anhand der Grafik erfassen",
+       "material": "Einstiegsgrafik"},
+      {"name": "Vorwissen sammeln", "minuten": null, "sozialform": "Unterrichtsgespräch",
+       "methode": "Sammeln an der Tafel", "lernhandlung": "Eigenes Vorwissen zur Suche einbringen",
+       "material": "Whiteboard/Tafel"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": null,
+       "methode": "Kleinschrittiges Arbeitsblatt mit Internetrecherche", "lernhandlung": "Aufgaben mit Informationsblatt und Internet lösen",
+       "material": "Arbeitsblatt, Informationsblatt, Internet"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": null, "lernhandlung": "Wirkung der Operatoren UND/ODER vertiefen und Schreibweise festhalten",
+       "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Ablauf nur aus dem didaktischen Kommentar; eigentlicher Stundenverlaufsplan im nicht enthaltenen PDF", "Fach (fächerübergreifend/Medienkompetenz) und Stufe aus Herkunft Berufskolleg abgeleitet", "Sozialform der Erarbeitung nicht genannt"]
+}

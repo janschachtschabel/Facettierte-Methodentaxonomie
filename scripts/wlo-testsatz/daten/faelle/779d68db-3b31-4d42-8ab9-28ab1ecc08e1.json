@@ -1,0 +1,37 @@
+{
+  "wlo_id": "779d68db-3b31-4d42-8ab9-28ab1ecc08e1",
+  "titel": "Unsichtbares Licht",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/physik/unterrichtseinheit/ue/unsichtbares-licht/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Abschnitt (Arbeitsblatt 1) einer Einheit von 5 Stunden",
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Infrarot- und UV-Strahlung als unsichtbare Teile des elektromagnetischen Spektrums",
+    "ziele": [
+      "Elektromagnetisches Spektrum über den sichtbaren Bereich hinaus kennenlernen",
+      "IR- und UV-Strahlung als gleichartig zum sichtbaren Licht einordnen",
+      "Anwendungen und Wirkungen von IR- und UV-Strahlung kennen"
+    ],
+    "vorwissen": "Grundlagen der Strahlenoptik, spektrale Zerlegung durch Prismen",
+    "lerngruppe": null,
+    "ausstattung": ["Erklärvideo", "Arbeitsblatt 1", "Smartphone-Kamera", "Internetzugang"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 5, "sozialform": "Plenum", "methode": "Videopräsentation", "lernhandlung": "Einstiegsvideo zum elektromagnetischen Spektrum ansehen", "material": "Video"},
+      {"name": "Erarbeitung", "minuten": 40, "sozialform": "Partnerarbeit", "methode": "Arbeitsblatt mit Recherche und Schülerexperiment", "lernhandlung": "IR- und UV-Strahlung recherchieren und experimentell untersuchen", "material": "Arbeitsblatt 1"},
+      {"name": "Sicherung", "minuten": 20, "sozialform": "Plenum", "methode": "Ergebnisvorstellung und Diskussion", "lernhandlung": "Recherche- und Versuchsergebnisse vorstellen und besprechen", "material": null}
+    ],
+    "summe_min": 65,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Keine Stundengrenzen im Text; erster thematischer Block gewählt", "Sozialform Erarbeitung im Text Einzel-/Partnerarbeit", "Smartphone-Nutzung aus Beschreibung erschlossen"]
+}

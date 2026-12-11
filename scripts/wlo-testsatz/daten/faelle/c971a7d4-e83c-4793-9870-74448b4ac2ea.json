@@ -1,0 +1,39 @@
+{
+  "wlo_id": "c971a7d4-e83c-4793-9870-74448b4ac2ea",
+  "titel": "Inklusiver Unterricht: Rechte und Pflichten in der Ausbildung",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.lehrer-online.de/unterricht/berufsbildung/allgemeinbildung/wiso-politik/unterrichtseinheit/ue/inklusiver-unterricht-rechte-und-pflichten-in-der-ausbildung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Politik",
+    "stufe": "berufsbildung",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Rechte und Pflichten von Auszubildenden am Fall eines Verzichts auf Ausbildungsvergütung",
+    "ziele": [
+      "Eine passende Aufgabe aus drei Niveaustufen auswählen und bearbeiten",
+      "Geeignete Lernhilfen auswählen und nutzen",
+      "Rechtliche Grundlagen recherchieren und begründet schriftlich Stellung nehmen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": "Inklusive Lerngruppe, auch Lernende mit Förderbedarf",
+    "ausstattung": ["Gestufte Aufgabenstellungen", "Lernhilfen (u. a. zweisprachige Tabelle)", "Berufsbildungsgesetz"],
+    "besonderheiten": "Einheit von 2-3 Stunden; Schwerpunkt auf Differenzierung für inklusiven Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Aufgabenwahl", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Wahl einer Niveaustufe", "lernhandlung": "Aufgabenstellungen sichten und eine passende auswählen", "material": "Gestufte Aufgabenstellungen"},
+      {"name": "Wahl der Lernhilfe", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Gestufte Lernhilfen", "lernhandlung": "Entscheiden, ob und mit welcher Hilfe gearbeitet wird", "material": "Lernhilfen 1 und 2"},
+      {"name": "Bearbeitung mit Feedback", "minuten": null, "sozialform": null, "methode": "Recherche, schriftliche Stellungnahme, Peer- oder Lehrerfeedback", "lernhandlung": "Aufgabe lösen und Rückmeldung erhalten", "material": "Gesetzestext"},
+      {"name": "Schlussreflexion", "minuten": null, "sozialform": "Einzelarbeit", "methode": "Reflexion des Lernprozesses", "lernhandlung": "Eignung von Niveau und Lernhilfe für sich einschätzen", "material": null},
+      {"name": "Weiterarbeit", "minuten": null, "sozialform": null, "methode": null, "lernhandlung": "Neue Aufgabe ggf. auf höherem Niveau bearbeiten", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Drei Niveaustufen und gestufte Lernhilfen zur Wahl", "pruefung_leistung": false},
+  "unsicher": ["Ablauf eher als Arbeitsprozess beschrieben, Phasengrenzen selbst gesetzt", "Sozialformen nicht genannt, Einzelarbeit erschlossen", "Ablauf für 2-3 Stunden"]
+}

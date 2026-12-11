@@ -1,0 +1,44 @@
+{
+  "wlo_id": "bd747ed1-f5a5-4597-8bcb-62c108801b53",
+  "titel": "Get Connected: Grundlagen Computer- und Internetwissen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "COPYRIGHT_LICENSE",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/informatik/unterrichtseinheit/ue/get-connected-grundlagen-computer-und-internetwissen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "Start-Workshop zum Online-Kurs",
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Einführung in den Online-Kurs Get Connected zu Computer- und Internetgrundlagen",
+    "ziele": [
+      "Bedeutung von Medienkompetenz für Alltag und Beruf erkennen",
+      "Eigene IT-Kenntnisse mit einem Vortest einschätzen",
+      "Lernplattform kennenlernen und ein erstes Kursmodul mit Test bearbeiten"
+    ],
+    "vorwissen": "keine Vorkenntnisse zu Computer und Internet nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Rechnerraum mit Internet, möglichst ein Rechner pro Person", "Beamer und PC-Lautsprecher"],
+    "besonderheiten": "Workshop wird von Instruktoren des Anbieters gemeinsam mit der Lehrkraft durchgeführt"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Bedeutung von Medienkompetenz", "minuten": 15, "sozialform": "Lehrervortrag", "methode": "Informationsveranstaltung", "lernhandlung": "Zuhören und sich über Medienkompetenz austauschen", "material": null},
+      {"name": "Pre-Test", "minuten": 20, "sozialform": "Einzelarbeit", "methode": "Vortest mit Auswertung", "lernhandlung": "IT-Kenntnisse testen und Ergebnisse betrachten", "material": "Pre-Test auf der Lernplattform"},
+      {"name": "Einführung Lernplattform", "minuten": 5, "sozialform": "Lehrervortrag", "methode": "Einführung", "lernhandlung": "Lernplattform und Kurs kennenlernen", "material": "Lernplattform"},
+      {"name": "Kursmodul bearbeiten", "minuten": 40, "sozialform": "Einzelarbeit", "methode": "Online-Kurs", "lernhandlung": "Ein Modul durcharbeiten und Test absolvieren", "material": "Online-Kurs"},
+      {"name": "Nächste Schritte", "minuten": 10, "sozialform": "Plenum", "methode": null, "lernhandlung": "Weiteres Vorgehen besprechen", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": true},
+  "unsicher": [
+    "Minutenzuordnung zu den Ablaufpunkten im extrahierten Text verschoben, Reihenfolge angenommen",
+    "Ablauf ist ein Anbieter-Workshop, keine reguläre Unterrichtsstunde",
+    "Sozialformen erschlossen",
+    "Test eher Diagnose als Leistungsbewertung"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "wlo_id": "07fff502-2577-4fe6-b6d2-f472b98ee01d",
+  "titel": "Alte Berufe, neue Kompetenzen? Mein Job 4.0",
+  "anbieter": "",
+  "lizenz": "CC_BY_SA",
+  "url": "https://www.digibits.de/materialien/digibits-unterrichtseinheit-alte-berufe-neue-kompetenzen-mein-job-4-0/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1.–2. Schulstunde von 8",
+  "eingabe": {
+    "fach": "Wirtschaft",
+    "stufe": "sek1",
+    "klasse": "ab 9",
+    "dauer_min": null,
+    "thema": "Eigene Berufswünsche und Wandel von Berufsbildern durch Digitalisierung",
+    "ziele": [
+      "Eigene Erwartungen an den Beruf und Wunschberufe reflektieren",
+      "Einschätzen, wie Digitalisierung den eigenen Wunschberuf verändert oder ersetzen könnte"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": null,
+    "ausstattung": ["PC/Tablet mit Internet", "ggf. Beamer"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg: Meine berufliche Zukunft", "minuten": null, "sozialform": "Plenum", "methode": "Brainstorming (digital oder analog)", "lernhandlung": "Erwartungen an den ersten Job und Traumberufe austauschen", "material": "optional Arbeitsblätter aus externem Modul, Wortwolken-Tool"},
+      {"name": "Veränderungen der Berufsbilder", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Online-Test mit Austausch nach Leitfragen", "lernhandlung": "Automatisierbarkeit des Wunschberufs testen und in Kleingruppen diskutieren", "material": "Job-Futuromat (Webseite)"},
+      {"name": "Austausch", "minuten": null, "sozialform": "Plenum", "methode": null, "lernhandlung": "Einzelne teilen Eindrücke mit der Klasse", "material": null}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Fach: Text nennt Wirtschaft, Technik und Sozialkunde/Politik",
+    "Dauer nur als zwei Schulstunden angegeben",
+    "Plenumsaustausch als eigene Phase abgetrennt"
+  ]
+}

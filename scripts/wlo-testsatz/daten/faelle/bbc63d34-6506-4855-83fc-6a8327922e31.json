@@ -1,0 +1,41 @@
+{
+  "wlo_id": "bbc63d34-6506-4855-83fc-6a8327922e31",
+  "titel": "Bionik: Multimediales Unterrichtsmaterial für den Sachunterricht in der Grundschule - Lehrer-Online",
+  "anbieter": "Eduversum GmbH",
+  "lizenz": "COPYRIGHT_LICENSE",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/natur-und-umwelt/unterrichtseinheit/ue/bionik-von-der-natur-lernen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Bionik: technische Erfindungen nach Vorbildern aus der Natur",
+    "ziele": [
+      "Begriff Bionik verstehen und erklären",
+      "Natürliche Vorbilder und ihre technischen Umsetzungen zuordnen",
+      "Eigene Ideen zur technischen Nutzung natürlicher Vorbilder entwickeln und vorstellen"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Computer mit interaktiver Lerneinheit", "Video (Löwenzahn)", "Arbeitsblätter mit Checkliste"],
+    "besonderheiten": "Einheit über ca. eine Woche; Computer-Experten unter den Kindern"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": null, "sozialform": "Plenum", "methode": "stummer Impuls (Bildvergleich)", "lernhandlung": "Vermutungen zum Zusammenhang zweier Bilder äußern", "material": "Bilder Libelle und Hubschrauber"},
+      {"name": "Film", "minuten": null, "sozialform": "Plenum", "methode": "Lehrfilm", "lernhandlung": "Video zur Bionik gemeinsam ansehen", "material": "Löwenzahn-Video"},
+      {"name": "Einführung", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Vorstellung der Lernumgebung", "lernhandlung": "Lerneinheit und Arbeitsblätter kennenlernen, Computer-Experten wählen", "material": "Deckblatt"},
+      {"name": "Erarbeitung", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Lernumgebung mit Wahlaufgaben", "lernhandlung": "Arbeitsblätter und interaktive Aufgaben bearbeiten", "material": "Arbeitsblätter, Computer"},
+      {"name": "Zwischenbericht", "minuten": null, "sozialform": "Plenum", "methode": "Zwischenreflexion", "lernhandlung": "Arbeitsstand berichten, Probleme lösen", "material": null},
+      {"name": "Präsentation", "minuten": null, "sozialform": "Plenum", "methode": "Präsentation", "lernhandlung": "Forscherergebnisse vorstellen, Geschichten vorlesen", "material": "Arbeitsblatt 8"},
+      {"name": "Abschluss", "minuten": null, "sozialform": "Plenum", "methode": "Wettfliegen mit Papierfliegern", "lernhandlung": "Papierflieger fliegen lassen", "material": "Papierflieger"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "freie Wahl der Aufgaben durch Gruppen oder Partner", "pruefung_leistung": false},
+  "unsicher": ["Ablauf gilt für die ganze Einheit (ca. eine Woche), keine einzelne Stunde", "Fach laut Metadaten Biologie, Text Sachunterricht", "Sozialform Erarbeitung Gruppen- oder Partnerarbeit"]
+}

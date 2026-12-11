@@ -1,0 +1,48 @@
+{
+  "wlo_id": "a767604f-edd2-4e3f-a760-4fedd20e3ffa",
+  "titel": "Die Olchis erklären Abfall, Müll und E-Schrott",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/grundschule/sachunterricht/natur-und-umwelt/unterrichtseinheit/ue/die-olchis-erklaeren-abfall-muell-und-e-schrott/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Abschnitt (bis zur Hausaufgabe) einer Einheit von 3-4 Stunden",
+  "eingabe": {
+    "fach": "Sachunterricht",
+    "stufe": "primar",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Mülltrennung und Entsorgungssystem kennenlernen",
+    "ziele": [
+      "Müllarten unterscheiden und Kategorien benennen",
+      "Das Entsorgungssystem der Schule kennenlernen, auch Sonderfälle wie E-Schrott",
+      "Abfälle den passenden Tonnen zuordnen"
+    ],
+    "vorwissen": "vorherige Einheit zu Elektroschrott; Alltagserfahrung mit Mülltrennung",
+    "lerngruppe": null,
+    "ausstattung": ["Audio-Wiedergabe für Lied", "Tischdecke", "verschiedene Abfälle", "farbige Plakate"],
+    "besonderheiten": "Unterrichtsgang zu den Müllcontainern mit Hausmeister"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 20, "sozialform": "Plenum",
+       "methode": "Lied und Klatschreim, Olchi-Buffet decken", "lernhandlung": "Lied hören, Reim rhythmisch mitsprechen, Abfallgegenstände als Buffet arrangieren",
+       "material": "Olchi-Lied, Arbeitsblatt 03, Abfälle, Tischdecke"},
+      {"name": "Erkundung und Gruppenarbeit", "minuten": null, "sozialform": "gemischt",
+       "methode": "Unterrichtsgang mit Expertengespräch, Sortieren auf Plakate", "lernhandlung": "Mülltonnen benennen, Entsorgungssystem erklärt bekommen, Buffet-Gegenstände Müllkategorien zuordnen",
+       "material": "Müllcontainer der Schule, Plakate zu Müllkategorien"},
+      {"name": "Ergebnissicherung", "minuten": 15, "sozialform": "Plenum",
+       "methode": "Ergebnisnennung, Plakate aufhängen", "lernhandlung": "Zuordnungen nennen; Hausaufgabe: Test mit Erwachsenen",
+       "material": "Plakate, Arbeitsblatt 01"}
+    ],
+    "summe_min": 35,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Zweite Phase mit Zeitspanne 20-30 Minuten, daher null",
+    "Stundengrenze nur über Hausaufgabe erkennbar, kein expliziter Stundenschnitt",
+    "Klassenstufe nicht genannt",
+    "medien_digital wegen abgespieltem Lied angenommen"
+  ]
+}

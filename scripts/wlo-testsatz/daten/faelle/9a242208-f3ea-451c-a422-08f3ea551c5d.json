@@ -1,0 +1,37 @@
+{
+  "wlo_id": "9a242208-f3ea-451c-a422-08f3ea551c5d",
+  "titel": "Streaks, Badges & Co. - unsere Aufmerksamkeit in Apps",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/unsere-aufmerksamkeit-in-apps/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Medienbildung",
+    "stufe": "sek1",
+    "klasse": "ab 5",
+    "dauer_min": 45,
+    "thema": "Wie Apps und Spiele mit Gestaltungstricks Aufmerksamkeit binden",
+    "ziele": [
+      "Aufmerksamkeitsbindende Gestaltungstricks in Apps erkennen und benennen",
+      "Eigene Bildschirmzeit und digitales Wohlbefinden reflektieren",
+      "Eine App-Oberfläche entwerfen, die Wohlbefinden fördert"
+    ],
+    "vorwissen": "Grundkenntnisse zu Smartphones und Apps",
+    "lerngruppe": "Alter 9 bis 12",
+    "ausstattung": ["Beamer", "digitales Whiteboard", "Papier, Schere, Kleber, Stifte", "Vorlagen und Symbolkarten"],
+    "besonderheiten": null
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung: Scroll-Challenge", "minuten": 5, "sozialform": "Plenum", "methode": "Aktivierungsübung mit Timer", "lernhandlung": "Beim Scrollen mitzählen und über das Weiterscrollen sprechen", "material": "Scroll-Präsentation"},
+      {"name": "App-Entwicklungs-Lab", "minuten": 35, "sozialform": "gemischt", "methode": "Lehrererklärung mit Beispielen, Gestaltungsaufgabe, stiller Museumsrundgang", "lernhandlung": "Hooks kennenlernen, Lieblings-App gestalten, dann eine gesündere App entwerfen und betrachten", "material": "Beispielbilder, Smartphone-Vorlagen, Symbolkarten, Bastelmaterial"},
+      {"name": "Abschluss und Ausblick", "minuten": 5, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Gelerntes gemeinsam zusammenfassen", "material": null}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Erweiterung: Nutzungsbedingungen für die eigene App schreiben", "pruefung_leistung": false},
+  "unsicher": ["Stufe sek1 aus Klassenangabe, Metadaten auch Primarstufe", "Sozialform im Lab gemischt (Plenum und Einzelarbeit)"]
+}

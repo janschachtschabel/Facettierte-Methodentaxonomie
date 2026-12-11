@@ -1,0 +1,38 @@
+{
+  "wlo_id": "65f68fe2-8c89-490a-b68f-e28c89990a04",
+  "titel": "KI im Kunstunterricht – Kann KI kreativ sein?",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/ki-im-kunstunterricht/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit von 3",
+  "eingabe": {
+    "fach": "Kunst",
+    "stufe": "sek1",
+    "klasse": "ab 9",
+    "dauer_min": null,
+    "thema": "Einführung in KI-generierte Kunst",
+    "ziele": [
+      "Grundlagen von KI-Kunst und die Funktionsweise von GANs erklären",
+      "KI-generierte Gemälde untersuchen und mit Originalen vergleichen",
+      "Ergebnisse vorstellen und den Erfolg von KI-Kunstprojekten diskutieren"
+    ],
+    "vorwissen": "KI-Grundkenntnisse",
+    "lerngruppe": null,
+    "ausstattung": ["Tablet oder Computer mit Internet", "Beamer / interaktives Whiteboard", "digitale Pinnwand"],
+    "besonderheiten": "Quellen überwiegend englischsprachig, Übersetzungsfunktion nutzbar"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": "Bildbeschreibung mit Lehrererklärung", "lernhandlung": "KI-generiertes Porträt beschreiben, Erklärung zu GANs hören", "material": "Porträt per Beamer"},
+      {"name": "Arbeitsphase", "minuten": 30, "sozialform": "gemischt", "methode": "Bildvergleich (Partnerarbeit) oder Gruppenrecherche", "lernhandlung": "KI-Gemälde mit Original vergleichen oder Entstehung eines KI-Bildes recherchieren", "material": "digitale Pinnwand, Internet"},
+      {"name": "Präsentation", "minuten": 30, "sozialform": "Plenum", "methode": "Präsentation und Diskussion", "lernhandlung": "Ergebnisse vorstellen und diskutieren", "material": null},
+      {"name": "Abschluss", "minuten": 15, "sozialform": "Unterrichtsgespräch", "methode": null, "lernhandlung": "Erkenntnisse zusammenfassen, Ausblick", "material": null}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "Wahl zwischen zwei Aufgabenvarianten (durch Lehrkraft)", "pruefung_leistung": false},
+  "unsicher": ["Fach Kunst gewählt, Fachbezug auch Informatik", "Dauer der Einheit nicht explizit genannt (Reihe 4 x 45)", "Sozialform der Arbeitsphase je nach Variante"]
+}

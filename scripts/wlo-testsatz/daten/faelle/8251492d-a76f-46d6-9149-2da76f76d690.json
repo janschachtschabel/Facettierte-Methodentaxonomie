@@ -1,0 +1,43 @@
+{
+  "wlo_id": "8251492d-a76f-46d6-9149-2da76f76d690",
+  "titel": "Plastic Fantastic?",
+  "anbieter": "Coding for Tomorrow",
+  "lizenz": "CC_BY_SA",
+  "url": "https://coding-for-tomorrow.de/konzepte/plastic-fantastic/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Einheit (Doppelstunde) von 2",
+  "eingabe": {
+    "fach": "Chemie",
+    "stufe": "primar",
+    "klasse": "4-6",
+    "dauer_min": 90,
+    "thema": "Kunststoffarten, Recycling und Folgen des Plastikverbrauchs",
+    "ziele": [
+      "Bedeutung des Themas Plastik für den eigenen Alltag einordnen",
+      "Plastiksorten unterscheiden und Möglichkeiten von Recycling und Upcycling verstehen",
+      "Rechercheergebnisse der Gruppe präsentieren"
+    ],
+    "vorwissen": "keine",
+    "lerngruppe": null,
+    "ausstattung": ["Computer/Laptops mit Internet", "Whiteboard", "Videos", "Arbeitsblätter 1-5"],
+    "besonderheiten": "Bezug zum Nachhaltigkeitsziel 13; Hausaufgabe: HDPE-Plastik sammeln für die zweite Einheit"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung", "minuten": 20, "sozialform": "Plenum", "methode": "Brainstorming am Whiteboard und Videoinput", "lernhandlung": "Projektüberblick erhalten, Fragen zu Plastik sammeln, Videos ansehen", "material": "Projektvideo oder Prototyp, Whiteboard, Videos"},
+      {"name": "Arbeitsphase 1", "minuten": 30, "sozialform": "Gruppenarbeit", "methode": "Silent Brainstorming und Internetrecherche", "lernhandlung": "zu einem von vier Teilthemen erst allein notieren, dann recherchieren und Arbeitsblatt in der Gruppe ergänzen", "material": "Arbeitsblätter 1-4, Computer"},
+      {"name": "Präsentation der Gruppen", "minuten": 15, "sozialform": "Plenum", "methode": "Gruppenpräsentation", "lernhandlung": "Ergebnisse vorstellen und gemeinsamen Wissensstand herstellen", "material": null},
+      {"name": "Arbeitsphase 2", "minuten": 15, "sozialform": "Gruppenarbeit", "methode": "Recherche mit Kurzpräsentation", "lernhandlung": "Upcycling-Ideen recherchieren, skizzieren und kurz vorstellen", "material": "Arbeitsblatt 5"},
+      {"name": "Ausblick", "minuten": 10, "sozialform": "Plenum", "methode": "Reflexion am Whiteboard", "lernhandlung": "Überraschendes und Mitgenommenes benennen, Hausaufgabe erhalten", "material": "Whiteboard"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Stufe: Klasse 4-6 liegt zwischen Primar und Sek I",
+    "Fach fächerverbindend (Chemie, Deutsch, Kunst)",
+    "Arbeitsphase 1 beginnt mit Einzelarbeit, als Gruppenarbeit erfasst"
+  ]
+}

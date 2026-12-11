@@ -1,0 +1,51 @@
+{
+  "wlo_id": "f51b6962-fff5-4609-b7b6-3735f8f7ffa8",
+  "titel": "Impfstofftypen",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/biologie/unterrichtseinheit/ue/impfstofftypen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": "1. Stunde von 2",
+  "eingabe": {
+    "fach": "Biologie",
+    "stufe": "sek1",
+    "klasse": "ab 9",
+    "dauer_min": null,
+    "thema": "Arten von Impfstoffen und ihre Wirkweise",
+    "ziele": [
+      "Vorstellungen zur Impfstoffentwicklung klären und ordnen",
+      "Lebend-, Tot-, Vektor- und mRNA-Impfstoffe in ihrer Wirkweise unterscheiden",
+      "Vor- und Nachteile der Impfstofftypen herausstellen"
+    ],
+    "vorwissen": "Zellaufbau, Grundfunktionen des Immunsystems, Genetik (DNA, RNA, Proteinbiosynthese)",
+    "lerngruppe": null,
+    "ausstattung": ["Schaubilder als Kopie oder Großdarstellung", "Arbeitsblätter"],
+    "besonderheiten": "Teil eines Materialpakets zum Thema Impfen"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 15, "sozialform": "Unterrichtsgespräch",
+       "methode": "fragend-entwickelndes Unterrichtsgespräch", "lernhandlung": "Vorstellungen zur Impfstoffentwicklung äußern und mit Schaubildern abgleichen",
+       "material": "Schaubilder (Material 7 und 8)"},
+      {"name": "Erarbeitung", "minuten": 30, "sozialform": "Gruppenarbeit",
+       "methode": "Expertinnen- und Experten-Puzzle", "lernhandlung": "Text zu einem Impfstofftyp aufbereiten, Steckbrief erstellen und in der Gruppe vorstellen",
+       "material": "Texte (Material 1 bis 4), Steckbrief (Arbeitsblatt 1)"},
+      {"name": "Vertiefung", "minuten": null, "sozialform": "Einzelarbeit",
+       "methode": "Mindmap", "lernhandlung": "Steckbriefe lesen, Mindmap ergänzen, offene Fragen notieren",
+       "material": "Mindmap (Material 5)"},
+      {"name": "Sicherung", "minuten": null, "sozialform": "Plenum",
+       "methode": "Besprechung anhand der Mindmap", "lernhandlung": "Impfstoffarten besprechen und offene Fragen klären",
+       "material": "Mindmap"}
+    ],
+    "summe_min": 45,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "Texte unterschiedlicher Schwierigkeit (Lebend-/Totimpfstoff leichter)", "pruefung_leistung": false},
+  "unsicher": [
+    "Phasennamen nicht im Text, selbst vergeben",
+    "Zwei Phasen mit Spanne 10-15 Min. als null erfasst",
+    "Stundendauer nicht genannt; Stundengrenze aus Kommentar erschlossen",
+    "Kurzer Lehrerinput vor der Gruppenarbeit der Erarbeitung zugeordnet"
+  ]
+}

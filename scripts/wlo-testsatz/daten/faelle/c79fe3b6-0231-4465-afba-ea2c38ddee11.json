@@ -1,0 +1,40 @@
+{
+  "wlo_id": "c79fe3b6-0231-4465-afba-ea2c38ddee11",
+  "titel": "Ostalgie – von Nostalgie bis Geschichtsverfälschung",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/geisteswissenschaften/geschichte/unterrichtseinheit/ue/ostalgie-von-nostalgie-bis-geschichtsverfaelschung/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Geschichte",
+    "stufe": "sek2",
+    "klasse": null,
+    "dauer_min": null,
+    "thema": "Ostalgie nach der Wiedervereinigung: harmlose Nostalgie oder Geschichtsverfälschung",
+    "ziele": [
+      "Ostalgie kritisch untersuchen und verschiedene Sichtweisen auf die DDR kennen",
+      "Emotionale Seiten der Wiedervereinigung nachvollziehen",
+      "Aussagen und Geschichtsbilder über die DDR auf Verfälschungen prüfen",
+      "Im Internet recherchieren und mit verschiedenen Quellen arbeiten"
+    ],
+    "vorwissen": "Keine besonderen Vorkenntnisse nötig",
+    "lerngruppe": null,
+    "ausstattung": ["Arbeitsblätter", "Materialtexte", "Internetzugang"],
+    "besonderheiten": "Einheit von 4-5 Stunden"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 20, "sozialform": "gemischt", "methode": "Textarbeit, Begriffsdefinition", "lernhandlung": "Vorwissen austauschen und gemeinsam eine Definition entwickeln", "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung 1", "minuten": 70, "sozialform": "Gruppenarbeit", "methode": "Recherche und Präsentation", "lernhandlung": "Erscheinungsformen der Ostalgie recherchieren und vorstellen", "material": "Arbeitsblatt 2, Materialien 1-3"},
+      {"name": "Erarbeitung 2", "minuten": 30, "sozialform": "Partnerarbeit", "methode": "Recherche", "lernhandlung": "DDR-Mythen recherchieren und widerlegen", "material": "Arbeitsblatt 3"},
+      {"name": "Erarbeitung 3", "minuten": 30, "sozialform": "gemischt", "methode": "Schreibgespräch", "lernhandlung": "Sich in DDR-Bürger nach der Wende hineinversetzen, Erklärungen für Ostalgie finden", "material": "Arbeitsblatt 4, Materialtexte"},
+      {"name": "Urteilsbildung", "minuten": 45, "sozialform": "Gruppenarbeit", "methode": "Talkrunde", "lernhandlung": "Erörtern, ob Ostalgie Geschichtsfälschung ist", "material": "Arbeitsblatt 5"}
+    ],
+    "summe_min": 195,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": ["Ablauf gilt für die ganze Einheit (4-5 Stunden), nicht in Einzelstunden gegliedert", "Phasennamen selbst vergeben", "Materialzuordnung teils aus Arbeitsblattbeschreibungen erschlossen", "medien_digital wegen Internetrecherche"]
+}

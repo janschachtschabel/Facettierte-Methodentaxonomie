@@ -1,0 +1,42 @@
+{
+  "wlo_id": "e06fa8af-47c3-43bc-b71b-5970a2b63bd0",
+  "titel": "Künstliche Intelligenz: Wie funktioniert Maschinelles Lernen?",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/informatik/unterrichtseinheit/ue/kuenstliche-intelligenz-wie-funktioniert-maschinelles-lernen/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Informatik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Grundprinzip des Maschinellen Lernens mit dem Simulationsspiel MENSCH, Maschine!",
+    "ziele": [
+      "Bestärkendes Lernen von Maschinen spielerisch nachvollziehen",
+      "Verstehen, dass heutige KI aus für eine Aufgabe trainierten Lernverfahren besteht",
+      "Erkennen, dass das Verhalten der Maschine auf Regeln beruht und nicht intelligent ist"
+    ],
+    "vorwissen": null,
+    "lerngruppe": null,
+    "ausstattung": ["Spielsets an Gruppentischen", "Präsentation", "Arbeitsblätter"],
+    "besonderheiten": "Spiel für Gruppen von drei bis sechs Personen, ideal fünf"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einführung ins Spiel", "minuten": null, "sozialform": "Lehrervortrag", "methode": "Lehrervortrag mit Präsentation", "lernhandlung": "Spielregeln kennenlernen und Rollen übernehmen", "material": "Präsentation, Begleitheft"},
+      {"name": "Spielphase", "minuten": null, "sozialform": "Gruppenarbeit", "methode": "Simulationsspiel", "lernhandlung": "Erste Runde angeleitet, dann mindestens zehn weitere Runden spielen", "material": "Spielset, gedruckter Spielablauf"},
+      {"name": "Reflexion Lernverfahren", "minuten": null, "sozialform": "gemischt", "methode": "Arbeitsblatt und Unterrichtsgespräch", "lernhandlung": "Beobachtungen festhalten und Lernverfahren der Maschine gemeinsam erarbeiten", "material": "Arbeitsblatt 1"},
+      {"name": "Ist die Maschine intelligent?", "minuten": null, "sozialform": "gemischt", "methode": "Gruppenpuzzle", "lernhandlung": "In Rollen-Expertengruppen klären, dass die Maschine nicht intelligent ist, Ergebnisse sichern", "material": "Arbeitsblatt 2, ggf. Plakate"}
+    ],
+    "summe_min": null,
+    "zeit_im_text": false
+  },
+  "merkmale": {"medien_digital": false, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "dauer_min aus Angabe 2 Unterrichtsstunden abgeleitet",
+    "Stufe: Metadaten nennen Sek I und Sek II",
+    "Präsentation zur Spielerklärung evtl. digital, Spiel selbst analog"
+  ]
+}

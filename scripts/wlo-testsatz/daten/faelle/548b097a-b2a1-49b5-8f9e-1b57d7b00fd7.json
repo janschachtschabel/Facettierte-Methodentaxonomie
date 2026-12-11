@@ -1,0 +1,56 @@
+{
+  "wlo_id": "548b097a-b2a1-49b5-8f9e-1b57d7b00fd7",
+  "titel": "Bildgebende Verfahren in der Weltraum-Teleskopie",
+  "anbieter": "Lehrer-Online",
+  "lizenz": "CUSTOM",
+  "url": "https://www.lehrer-online.de/unterricht/sekundarstufen/naturwissenschaften/astronomie/unterrichtseinheit/ue/bildgebende-verfahren-in-der-weltraum-teleskopie/",
+  "verlaufsplan": true,
+  "grund_kein_plan": null,
+  "stunde": null,
+  "eingabe": {
+    "fach": "Physik",
+    "stufe": "sek1",
+    "klasse": null,
+    "dauer_min": 90,
+    "thema": "Sichtbares und infrarotes Licht in der Weltraum-Teleskopie",
+    "ziele": [
+      "Elektromagnetische Wellen benennen und ihre Eigenschaften beschreiben",
+      "Arten der Weltraum-Teleskopie mit Vor- und Nachteilen erläutern",
+      "Bedeutung der Infrarotmessung für das Verständnis des Urknalls erklären"
+    ],
+    "vorwissen": "Keine speziellen Kenntnisse; Grundkenntnisse zu Wellen hilfreich",
+    "lerngruppe": null,
+    "ausstattung": ["Erklärvideo", "Internetzugang", "360°-Nobel-Lab", "Arbeitsblätter"],
+    "besonderheiten": "Material auch auf Englisch für bilingualen Unterricht"
+  },
+  "referenz": {
+    "phasen": [
+      {"name": "Einstieg", "minuten": 10, "sozialform": "gemischt",
+       "methode": "Vorwissensaktivierung mit Arbeitsblatt", "lernhandlung": "Vorwissen zu abgebildeten Wellenlängen aktivieren",
+       "material": "Arbeitsblatt 1"},
+      {"name": "Erarbeitung I", "minuten": 25, "sozialform": "gemischt",
+       "methode": "Erklärvideo und Internetrecherche", "lernhandlung": "Unterschiede zwischen sichtbarem und infrarotem Licht an Teleskopaufnahmen erarbeiten",
+       "material": "Erklärvideo, Arbeitsblatt 2, Internet"},
+      {"name": "Sicherung I", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Präsentation und Diskussion", "lernhandlung": "Ergebnisse vorstellen und diskutieren",
+       "material": null},
+      {"name": "Erarbeitung II", "minuten": 20, "sozialform": "gemischt",
+       "methode": "Interview und 360°-Lab auswerten", "lernhandlung": "Bezug der Infrarotmessung zum Urknall erarbeiten",
+       "material": "Interview, 360° Nobel Lab, Arbeitsblatt 3"},
+      {"name": "Sicherung II", "minuten": 15, "sozialform": "Gruppenarbeit",
+       "methode": "Diskussion", "lernhandlung": "Ergebnisse vorstellen und diskutieren",
+       "material": null},
+      {"name": "Vertiefung", "minuten": 10, "sozialform": "Plenum",
+       "methode": "Bildvergleich und Diskussion", "lernhandlung": "Historische und aktuelle Aufnahmen der Hintergrundstrahlung vergleichen",
+       "material": "Aufnahmen von Penzias/Wilson, COBE, WMAP"}
+    ],
+    "summe_min": 90,
+    "zeit_im_text": true
+  },
+  "merkmale": {"medien_digital": true, "differenzierung": "keine Angabe", "pruefung_leistung": false},
+  "unsicher": [
+    "Dauer aus \"2 Unterrichtsstunden\" und Phasensumme abgeleitet",
+    "Phasennamen nicht im Text, aus Ablauf abgeleitet",
+    "Vertiefung im Text als optional formuliert"
+  ]
+}
