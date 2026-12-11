@@ -69,7 +69,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Präsentation",
      "lernhandlung": "Teams stellen vor, andere ergänzen und diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Erarbeitung Folgen für Landwirtschaft",
@@ -85,7 +86,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Präsentation",
      "lernhandlung": "Teams stellen Ergebnisse vor",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Abschlussdiskussion",
@@ -93,7 +95,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Diskussion",
      "lernhandlung": "Zukünftige Entwicklungen diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -157,7 +160,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Selbstlernen mit Erklärvideos und Lernkarten",
      "lernhandlung": "Oberfläche erkunden, Übungsaufgaben lösen",
-     "material": "Lernkarten, Erklärvideos, Tablets/Computer"
+     "material": "Lernkarten, Erklärvideos, Tablets/Computer",
+     "aehnlich": "erklaervideo"
     },
     {
      "name": "Planungsphase",
@@ -173,7 +177,8 @@
      "sozialform": "Plenum",
      "methode": "Ideenvorstellung mit Feedback (Fünf-Finger-Methode)",
      "lernhandlung": "Ideen vorstellen, Feedback geben, Fragen klären",
-     "material": null
+     "material": null,
+     "kennung": "fuenf-finger-feedback"
     }
    ],
    "summe_min": 90,
@@ -225,7 +230,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Informationsveranstaltung",
      "lernhandlung": "Zuhören und sich über Medienkompetenz austauschen",
-     "material": null
+     "material": null,
+     "aehnlich": "vorlesung-klassisch"
     },
     {
      "name": "Pre-Test",
@@ -233,7 +239,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Vortest mit Auswertung",
      "lernhandlung": "IT-Kenntnisse testen und Ergebnisse betrachten",
-     "material": "Pre-Test auf der Lernplattform"
+     "material": "Pre-Test auf der Lernplattform",
+     "aehnlich": "entry-ticket"
     },
     {
      "name": "Einführung Lernplattform",
@@ -249,7 +256,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Online-Kurs",
      "lernhandlung": "Ein Modul durcharbeiten und Test absolvieren",
-     "material": "Online-Kurs"
+     "material": "Online-Kurs",
+     "aehnlich": "mooc-kursformat"
     },
     {
      "name": "Nächste Schritte",
@@ -310,7 +318,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrervortrag, Unterrichtsgespräch",
      "lernhandlung": "Szenario und Leitfrage kennenlernen",
-     "material": "Präsentation"
+     "material": "Präsentation",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Erarbeitung",
@@ -326,7 +335,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion",
      "lernhandlung": "Eigene Entscheidung zur Leitfrage vorstellen",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Hausaufgabe",
@@ -392,7 +402,8 @@
      "sozialform": "Plenum",
      "methode": "Emoji-Abfrage und Gefühlsrunde",
      "lernhandlung": "Vorerfahrung mit Chatbots abstimmen, eigene Stimmung dem Nachbarn mitteilen",
-     "material": "Beamer/Smartboard oder Emojis auf Papier"
+     "material": "Beamer/Smartboard oder Emojis auf Papier",
+     "aehnlich": "ampelabfrage"
     },
     {
      "name": "Rollenspiel Runde 1",
@@ -400,7 +411,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Rollenspiel User/Bot, Kartensortierung mit Galerierundgang",
      "lernhandlung": "Passende Bot-Antwort auswählen, Aussagen nach hilfreich oder Erwachsenen-Rücksprache sortieren und andere Sortierungen bewerten",
-     "material": "Bot-Antwort-Karten, Vorteile-Risiken-Karten, Flipchart, Aufkleber"
+     "material": "Bot-Antwort-Karten, Vorteile-Risiken-Karten, Flipchart, Aufkleber",
+     "kennung": "rollenspiel"
     },
     {
      "name": "Rollenspiel Runde 2",
@@ -408,7 +420,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Rollenspiel mit Rollentausch",
      "lernhandlung": "Mit neuem Szenario unterstützende Antworten wählen oder selbst formulieren und im Plenum diskutieren",
-     "material": "Bot-Antwort-Karten, Papier"
+     "material": "Bot-Antwort-Karten, Papier",
+     "kennung": "rollenspiel"
     },
     {
      "name": "Abschluss und Ausblick",
@@ -416,7 +429,8 @@
      "sozialform": "gemischt",
      "methode": "Satzanfänge und Exit-Zettel",
      "lernhandlung": "Situationen für Bot bzw. erwachsene Person reflektieren und Exit-Zettel ausfüllen",
-     "material": "Exit-Zettel"
+     "material": "Exit-Zettel",
+     "kennung": "satzmuster-redemittel"
     }
    ],
    "summe_min": 45,
@@ -468,7 +482,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrkraftvortrag",
      "lernhandlung": "Ausstellung kennenlernen",
-     "material": "virtuelle Ausstellung"
+     "material": "virtuelle Ausstellung",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Vorwissen klären",
@@ -476,7 +491,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "freie Diskussion",
      "lernhandlung": "Über Ausstellung sprechen, Vorwissen einbringen",
-     "material": null
+     "material": null,
+     "aehnlich": "klassendiskussion"
     },
     {
      "name": "Erkundung des Ausstellungsraums",
@@ -500,7 +516,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion im Plenum",
      "lernhandlung": "Zusammenleben im Mittelalter diskutieren",
-     "material": "Arbeitsblatt 1, Erwartungshorizont"
+     "material": "Arbeitsblatt 1, Erwartungshorizont",
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Quellenanalyse",
@@ -508,7 +525,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Bildquellenanalyse",
      "lernhandlung": "Bildquelle zum Antisemitismus im 19. Jahrhundert analysieren",
-     "material": "Arbeitsblatt 2"
+     "material": "Arbeitsblatt 2",
+     "aehnlich": "karikatur-bildanalyse"
     },
     {
      "name": "Ergebnisbesprechung",
@@ -516,7 +534,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "lehrergelenkte Besprechung",
      "lernhandlung": "Ergebnisse im Plenum besprechen",
-     "material": null
+     "material": null,
+     "aehnlich": "lehrgespraech"
     }
    ],
    "summe_min": 90,
@@ -587,7 +606,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Konstruktion und Fahrtest",
      "lernhandlung": "Unterbau bauen, Motoren anbringen, Fahrrichtungen testen",
-     "material": "Pappe oder 3D-Druck-Teile"
+     "material": "Pappe oder 3D-Druck-Teile",
+     "aehnlich": "egg-race"
     },
     {
      "name": "Ausblick",
@@ -595,7 +615,8 @@
      "sozialform": "Plenum",
      "methode": "Feedbackrunde",
      "lernhandlung": "Schwierigkeiten besprechen, Ausblick erhalten",
-     "material": null
+     "material": null,
+     "aehnlich": "blitzlicht"
     }
    ],
    "summe_min": 90,
@@ -652,7 +673,8 @@
      "sozialform": "Plenum",
      "methode": "Skalierungsabfrage (digital oder analog)",
      "lernhandlung": "Aussagen zum eigenen Orientierungsstand einschätzen",
-     "material": "Umfragetool"
+     "material": "Umfragetool",
+     "aehnlich": "punktabfrage"
     },
     {
      "name": "Problemorientierung / individuelle Vertiefung",
@@ -668,7 +690,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrervortrag mit Video",
      "lernhandlung": "Zehn Schritte der Berufswahl kennenlernen, Video ansehen",
-     "material": "Arbeitsblatt 01, Einführungsvideo"
+     "material": "Arbeitsblatt 01, Einführungsvideo",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Erarbeitung",
@@ -676,7 +699,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Arbeitsteilige Exploration mit Leitfragen",
      "lernhandlung": "Einen Schritt in der App erkunden und Kurzpräsentation vorbereiten",
-     "material": "Endgeräte mit App"
+     "material": "Endgeräte mit App",
+     "aehnlich": "gruppenarbeit-klassisch"
     },
     {
      "name": "Pause",
@@ -692,7 +716,8 @@
      "sozialform": "Plenum",
      "methode": "Gruppenpräsentation und Diskussion",
      "lernhandlung": "Ergebnisse vorstellen und Zeitpunkt des Schritts klären",
-     "material": null
+     "material": null,
+     "aehnlich": "referat"
     },
     {
      "name": "Individuelle Ergebnissicherung",
@@ -770,7 +795,8 @@
      "sozialform": "gemischt",
      "methode": "Wahr-Falsch-Aufgaben",
      "lernhandlung": "Wissen zu Allergie-Typen und Symptomen prüfen und vertiefen",
-     "material": "Arbeitsblatt 2"
+     "material": "Arbeitsblatt 2",
+     "aehnlich": "multiple-choice-test"
     },
     {
      "name": "Vertiefung",
@@ -778,7 +804,8 @@
      "sozialform": "Plenum",
      "methode": "Rollenspiel (Kartenmethode)",
      "lernhandlung": "Gesprächssituationen zu Allergien durchspielen",
-     "material": "Arbeitsblatt 3"
+     "material": "Arbeitsblatt 3",
+     "kennung": "rollenspiel"
     },
     {
      "name": "Sicherung",
@@ -838,7 +865,8 @@
      "sozialform": "Plenum",
      "methode": "Brainstorming (digital oder analog)",
      "lernhandlung": "Erwartungen an den ersten Job und Traumberufe austauschen",
-     "material": "optional Arbeitsblätter aus externem Modul, Wortwolken-Tool"
+     "material": "optional Arbeitsblätter aus externem Modul, Wortwolken-Tool",
+     "kennung": "brainstorming"
     },
     {
      "name": "Veränderungen der Berufsbilder",
@@ -846,7 +874,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Online-Test mit Austausch nach Leitfragen",
      "lernhandlung": "Automatisierbarkeit des Wunschberufs testen und in Kleingruppen diskutieren",
-     "material": "Job-Futuromat (Webseite)"
+     "material": "Job-Futuromat (Webseite)",
+     "aehnlich": "multiple-choice-test"
     },
     {
      "name": "Austausch",
@@ -914,7 +943,8 @@
      "sozialform": "Plenum",
      "methode": "Problemstellung durch virtuelle Figur",
      "lernhandlung": "Ausgangsproblem aufnehmen",
-     "material": "Lernmodul"
+     "material": "Lernmodul",
+     "aehnlich": "ankerfall"
     },
     {
      "name": "Erarbeitung",
@@ -922,7 +952,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Versuch",
      "lernhandlung": "Reflexion und Absorption mithilfe eines Versuchs erschließen",
-     "material": "Lernmodul"
+     "material": "Lernmodul",
+     "aehnlich": "experiment"
     },
     {
      "name": "Bündelung",
@@ -983,7 +1014,8 @@
      "sozialform": "Plenum",
      "methode": "Erklärvideo mit Fragerunde",
      "lernhandlung": "Video ansehen und Fragen stellen",
-     "material": "Erklärvideo zum Wirtschaftskreislauf"
+     "material": "Erklärvideo zum Wirtschaftskreislauf",
+     "kennung": "erklaervideo"
     },
     {
      "name": "Erarbeitungsphase I",
@@ -1007,7 +1039,8 @@
      "sozialform": "Plenum",
      "methode": "Kreislaufmodell mit Karteikarten legen",
      "lernhandlung": "Begriffe notieren und an Tafel zum Modell anordnen",
-     "material": "Karteikarten, Tafel/Flipchart"
+     "material": "Karteikarten, Tafel/Flipchart",
+     "aehnlich": "strukturlegetechnik"
     }
    ],
    "summe_min": 60,
@@ -1068,7 +1101,8 @@
      "sozialform": "gemischt",
      "methode": "Quiz",
      "lernhandlung": "Quiz zu Werbefakten lösen und im Klassenverband überprüfen",
-     "material": "Arbeitsblatt 2"
+     "material": "Arbeitsblatt 2",
+     "aehnlich": "abrufquiz"
     },
     {
      "name": "Werbe-Bingo",
@@ -1076,7 +1110,8 @@
      "sozialform": "gemischt",
      "methode": "Werbe-Bingo, Klassengespräch",
      "lernhandlung": "Werbesprüche sammeln, Ergebnisse zusammentragen und auswerten",
-     "material": "Arbeitsblatt 1"
+     "material": "Arbeitsblatt 1",
+     "aehnlich": "lern-bingo"
     },
     {
      "name": "Plakatgestaltung",
@@ -1084,7 +1119,8 @@
      "sozialform": "gemischt",
      "methode": "Plakaterstellung",
      "lernhandlung": "Eigene Werbeplakate entwerfen",
-     "material": null
+     "material": null,
+     "kennung": "lernplakat"
     }
    ],
    "summe_min": null,
@@ -1140,7 +1176,8 @@
      "sozialform": "Plenum",
      "methode": "Stiller Impuls",
      "lernhandlung": "Assoziationen zum Titel der Reihe äußern",
-     "material": "Tafel"
+     "material": "Tafel",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Erarbeitung I",
@@ -1156,7 +1193,8 @@
      "sozialform": "Plenum",
      "methode": "Ergebnissicherung an der Tafel",
      "lernhandlung": "Figuren und Eigenschaften nennen",
-     "material": "Tafel/Folie"
+     "material": "Tafel/Folie",
+     "aehnlich": "tafelbild-entwicklung"
     },
     {
      "name": "Impuls",
@@ -1164,7 +1202,8 @@
      "sozialform": "Plenum",
      "methode": "Stiller Impuls",
      "lernhandlung": "Assoziationen zum Begriff Internet äußern",
-     "material": "Tafel, zweiter Textausschnitt"
+     "material": "Tafel, zweiter Textausschnitt",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Erarbeitung II",
@@ -1180,7 +1219,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Internetrecherche",
      "lernhandlung": "Website erkunden, zweite Hälfte des Arbeitsblatts ausfüllen",
-     "material": "Website, Arbeitsblatt"
+     "material": "Website, Arbeitsblatt",
+     "aehnlich": "freie-internetrecherche"
     },
     {
      "name": "Sicherung II",
@@ -1244,7 +1284,8 @@
      "sozialform": "Plenum",
      "methode": "Brainstorming",
      "lernhandlung": "Stundenziel klären und mögliche Inhalte einer Grußkarte sammeln, Zweierteams bilden",
-     "material": "Arbeitsblatt Planung"
+     "material": "Arbeitsblatt Planung",
+     "kennung": "brainstorming"
     },
     {
      "name": "Arbeitsphase",
@@ -1260,7 +1301,8 @@
      "sozialform": "Plenum",
      "methode": "Reflexion mit Reflexionskarten",
      "lernhandlung": "Arbeitsprozess besprechen und Ausblick auf nächste Stunde",
-     "material": "Reflexionskarten"
+     "material": "Reflexionskarten",
+     "aehnlich": "reflexionsprompt"
     }
    ],
    "summe_min": 45,
@@ -1314,7 +1356,8 @@
      "sozialform": "gemischt",
      "methode": "Demonstrationsversuch und Rechenaufgabe",
      "lernhandlung": "Interferenzmuster mit Laser deuten; berechnen, dass Wellentheorie den Fotoeffekt nicht erklärt",
-     "material": "Laser, Doppelspalt, Arbeitsblatt 1"
+     "material": "Laser, Doppelspalt, Arbeitsblatt 1",
+     "kennung": "demonstrationsexperiment"
     },
     {
      "name": "Erarbeitung",
@@ -1322,7 +1365,8 @@
      "sozialform": "Plenum",
      "methode": "Demonstrationsversuch und Simulation",
      "lernhandlung": "Doppelspalt mit Elektronen beobachten, Entstehung des Musters nachvollziehen, erwartete und tatsächliche Verteilung vergleichen",
-     "material": "Elektronenstrahl, Abbildungen auf Arbeitsblatt"
+     "material": "Elektronenstrahl, Abbildungen auf Arbeitsblatt",
+     "kennung": "demonstrationsexperiment"
     },
     {
      "name": "Hausaufgabe",
@@ -1384,7 +1428,8 @@
      "sozialform": "Plenum",
      "methode": "Impulsfrage",
      "lernhandlung": "Positive und negative Erfahrungen im Netz schildern",
-     "material": null
+     "material": null,
+     "aehnlich": "erotematik"
     },
     {
      "name": "Erarbeitung",
@@ -1392,7 +1437,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Stummes Schreibgespräch",
      "lernhandlung": "Video zweimal ansehen, schriftlich zu Leitfragen austauschen, Schlüsselbegriffe finden",
-     "material": "Arbeitsblatt 1 (Placemat), Video"
+     "material": "Arbeitsblatt 1 (Placemat), Video",
+     "kennung": "schreibgespraech"
     },
     {
      "name": "Sicherung",
@@ -1400,7 +1446,8 @@
      "sozialform": "Plenum",
      "methode": "Tafelsicherung",
      "lernhandlung": "Gruppenergebnisse vorstellen, Gebote kennenlernen",
-     "material": "Tafel, Gebote-Ausdruck"
+     "material": "Tafel, Gebote-Ausdruck",
+     "aehnlich": "tafelbild-entwicklung"
     },
     {
      "name": "Erarbeitung",
@@ -1416,7 +1463,8 @@
      "sozialform": "Plenum",
      "methode": "Tafelsicherung",
      "lernhandlung": "Kategorischen Imperativ wiederholen, Ergebnisse auf Gebote beziehen",
-     "material": "Tafel"
+     "material": "Tafel",
+     "aehnlich": "tafelbild-entwicklung"
     },
     {
      "name": "Vertiefung oder Hausaufgabe",
@@ -1424,7 +1472,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Reflexion oder kreative Gedichtproduktion",
      "lernhandlung": "Eigenes Verhalten in sozialen Medien reflektieren",
-     "material": null
+     "material": null,
+     "aehnlich": "reflexionsprompt"
     }
    ],
    "summe_min": 93,
@@ -1478,7 +1527,8 @@
      "sozialform": "Plenum",
      "methode": "Informationsveranstaltung mit interaktiven Sequenzen",
      "lernhandlung": "Bedeutung digitaler Kompetenzen besprechen",
-     "material": null
+     "material": null,
+     "aehnlich": "vortrag-prompts"
     },
     {
      "name": "Pre-Test",
@@ -1486,7 +1536,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Vortest mit Auswertung",
      "lernhandlung": "IT-Kompetenzen per Test einschätzen und Ergebnisse auswerten",
-     "material": "Pre-Test auf der Lernplattform"
+     "material": "Pre-Test auf der Lernplattform",
+     "aehnlich": "entry-ticket"
     },
     {
      "name": "Einführung in Lernplattform und Kurs",
@@ -1502,7 +1553,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Online-Kurs mit Test",
      "lernhandlung": "ein Kursmodul bearbeiten und Test absolvieren",
-     "material": "Online-Kurs"
+     "material": "Online-Kurs",
+     "aehnlich": "mooc-kursformat"
     },
     {
      "name": "Die nächsten Schritte",
@@ -1567,7 +1619,8 @@
      "sozialform": "Plenum",
      "methode": "Moderiertes Gespräch mit Begriffsklärung",
      "lernhandlung": "Über Informationsquellen sprechen, Begriff klären, Lerntagebuch beginnen",
-     "material": "Lerntagebuch"
+     "material": "Lerntagebuch",
+     "aehnlich": "klassendiskussion"
     },
     {
      "name": "Positionierung zum Thema",
@@ -1575,7 +1628,8 @@
      "sozialform": "Plenum",
      "methode": "Aufstellung im Raum (Positionslinie)",
      "lernhandlung": "Sich zwischen zwei Aussagen positionieren und begründen",
-     "material": null
+     "material": null,
+     "kennung": "positionslinie"
     },
     {
      "name": "Gefahren von Fake News",
@@ -1583,7 +1637,8 @@
      "sozialform": "Plenum",
      "methode": "Beispielanalyse mit Klassendiskussion",
      "lernhandlung": "Beispielnachricht prüfen, Motive und Schäden diskutieren, Lerntagebuch ergänzen",
-     "material": "Arbeitsvorlage, Lerntagebuch"
+     "material": "Arbeitsvorlage, Lerntagebuch",
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Wahr oder falsch? Fake News selber erkennen",
@@ -1591,7 +1646,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Spiel zum Erkennen von Fake News",
      "lernhandlung": "Nachrichten einschätzen, mit Analysehilfe prüfen, Auflösung besprechen",
-     "material": "Arbeitsvorlagen mit Beispielen, Analysehilfe und Auflösung"
+     "material": "Arbeitsvorlagen mit Beispielen, Analysehilfe und Auflösung",
+     "aehnlich": "serious-game"
     },
     {
      "name": "Reflexion und Abschluss",
@@ -1663,7 +1719,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrerdemonstration",
      "lernhandlung": "Installation und Nutzung von Google Drive verfolgen",
-     "material": "Google Drive"
+     "material": "Google Drive",
+     "kennung": "demonstrationsexperiment"
     },
     {
      "name": "Gemeinsames Dokument erstellen",
@@ -1671,7 +1728,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Gruppenarbeit mit optionaler Hilfestellung",
      "lernhandlung": "Dokument schreiben, Administration bestimmen, Dokument hochladen und gemeinsam bearbeiten",
-     "material": "Schreibprogramm, Google Drive"
+     "material": "Schreibprogramm, Google Drive",
+     "kennung": "gruppenarbeit-klassisch"
     },
     {
      "name": "Präsentation",
@@ -1679,7 +1737,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Präsentation",
      "lernhandlung": "Gemeinsam erstelltes Dokument vorstellen",
-     "material": "Google Drive"
+     "material": "Google Drive",
+     "kennung": "referat"
     },
     {
      "name": "Vertiefung",
@@ -1687,7 +1746,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Einzelarbeit mit Hilfestellung",
      "lernhandlung": "Weiterführende Funktionen wie die Suche erproben und über Plagiate nachdenken",
-     "material": "Google Drive"
+     "material": "Google Drive",
+     "kennung": "einzelarbeit-uebung"
     }
    ],
    "summe_min": null,
@@ -1740,7 +1800,8 @@
      "sozialform": "Plenum",
      "methode": "Problemfrage",
      "lernhandlung": "Zentrale Stundenfrage aufnehmen",
-     "material": null
+     "material": null,
+     "aehnlich": "ankerfall"
     },
     {
      "name": "Erarbeitung",
@@ -1748,7 +1809,8 @@
      "sozialform": "gemischt",
      "methode": "Videobasierte Erarbeitung mit Arbeitsblatt",
      "lernhandlung": "Bedeutung, Atomaufbau und Allotrope aus dem Video erarbeiten",
-     "material": "Erklärvideo, Arbeitsblatt"
+     "material": "Erklärvideo, Arbeitsblatt",
+     "aehnlich": "erklaervideo"
     },
     {
      "name": "Ergebnisvorstellung",
@@ -1756,7 +1818,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation und Diskussion",
      "lernhandlung": "Ergebnisse vorstellen und diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Sicherung",
@@ -1764,7 +1827,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion mit Hefteintrag",
      "lernhandlung": "Stundenfrage anhand der Ergebnisse beantworten und festhalten",
-     "material": "Heft"
+     "material": "Heft",
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": 40,
@@ -1819,7 +1883,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Fallbeispiel als Problemaufriss",
      "lernhandlung": "Fall eines Brauereiunternehmers lesen und die anstehende Entscheidung erklären",
-     "material": "M1 Fallbeispiel"
+     "material": "M1 Fallbeispiel",
+     "kennung": "ankerfall"
     },
     {
      "name": "Erarbeitung I",
@@ -1827,7 +1892,8 @@
      "sozialform": "gemischt",
      "methode": "Think-Pair-Share",
      "lernhandlung": "Mögliche Standortfaktoren für die Produktionserweiterung überlegen und auf Streifen notieren",
-     "material": "M2 Standortfaktoren, Papierstreifen"
+     "material": "M2 Standortfaktoren, Papierstreifen",
+     "kennung": "tps"
     },
     {
      "name": "Sicherung I",
@@ -1835,7 +1901,8 @@
      "sozialform": "Plenum",
      "methode": "Schülervortrag mit Tafelsortierung",
      "lernhandlung": "Streifen an die Tafel heften und nach Beschaffung, Produktion, Absatz ordnen",
-     "material": "Tafel/Flipchart, Magnete"
+     "material": "Tafel/Flipchart, Magnete",
+     "kennung": "referat"
     },
     {
      "name": "Erarbeitung II",
@@ -1897,7 +1964,8 @@
      "sozialform": "gemischt",
      "methode": "Think-Pair-Share",
      "lernhandlung": "Aus Sicht von Arbeitnehmenden Wünsche an künftige Arbeitsbedingungen äußern",
-     "material": "M1 Traumarbeitsplatz"
+     "material": "M1 Traumarbeitsplatz",
+     "kennung": "tps"
     },
     {
      "name": "Erarbeitung I",
@@ -1905,7 +1973,8 @@
      "sozialform": "gemischt",
      "methode": "Filmanalyse",
      "lernhandlung": "Aspekte, Chancen und Risiken von New Work aus einem Film herausarbeiten",
-     "material": "Film, Arbeitsblatt New Work"
+     "material": "Film, Arbeitsblatt New Work",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Sicherung I",
@@ -1913,7 +1982,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion mit Tafelbild",
      "lernhandlung": "Konzept anhand der Filmnotizen diskutieren, offene Fragen klären",
-     "material": "Tafelbild"
+     "material": "Tafelbild",
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Vertiefung I",
@@ -1921,7 +1991,8 @@
      "sozialform": "gemischt",
      "methode": "Digitale Umfrage",
      "lernhandlung": "Zwischenbewertung des Konzepts aus eigener Sicht abgeben",
-     "material": "Digitale Umfrage"
+     "material": "Digitale Umfrage",
+     "aehnlich": "umfrage"
     }
    ],
    "summe_min": 45,
@@ -1977,7 +2048,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Lehrer-Schüler-Gespräch an interaktiver Echtzeitkarte",
      "lernhandlung": "Schiffsarten, Fanggebiete und Häfen auf der Karte erkennen und benennen",
-     "material": "Online-Schifffahrtskarte, Legende"
+     "material": "Online-Schifffahrtskarte, Legende",
+     "aehnlich": "lehrgespraech"
     },
     {
      "name": "Untersuchung von Produkten",
@@ -1993,7 +2065,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Filmanalyse",
      "lernhandlung": "Cuxhaven auf der Karte verorten; Produktionsschritte aus dem Film herausarbeiten",
-     "material": "Film (12 Minuten), Arbeitsblatt, Tippkarte"
+     "material": "Film (12 Minuten), Arbeitsblatt, Tippkarte",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Inhaltliche Vorbereitung der Erkundung",
@@ -2070,7 +2143,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Internetrecherche",
      "lernhandlung": "Zu je einer Frau Informationen sammeln und einen Kurzvortrag vorbereiten",
-     "material": "Arbeitsblätter mit Infotext und Links, ggf. Blatt zur Recherchetechnik"
+     "material": "Arbeitsblätter mit Infotext und Links, ggf. Blatt zur Recherchetechnik",
+     "aehnlich": "freie-internetrecherche"
     },
     {
      "name": "Präsentation",
@@ -2078,7 +2152,8 @@
      "sozialform": "Plenum",
      "methode": "Kurzreferat",
      "lernhandlung": "Ergebnisse zu den Persönlichkeiten der Klasse vortragen",
-     "material": "Arbeitsblatt Kurzvortrag"
+     "material": "Arbeitsblatt Kurzvortrag",
+     "kennung": "referat"
     }
    ],
    "summe_min": null,
@@ -2139,7 +2214,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Kleingruppenarbeit mit Präsentation",
      "lernhandlung": "Merkmale und Funktionsweise einzelner Energieträger sammeln und der Klasse vorstellen, Netzausbau einbeziehen",
-     "material": "Arbeitsblatt 1"
+     "material": "Arbeitsblatt 1",
+     "kennung": "gruppenarbeit-klassisch"
     },
     {
      "name": "Medienanalyse und Diskussion",
@@ -2218,7 +2294,8 @@
      "sozialform": "gemischt",
      "methode": "Simulation",
      "lernhandlung": "Gesamtsituation als zweistufiges Zufallsexperiment deuten und mit Simulation ein Baumdiagramm erstellen",
-     "material": "GeoGebra-Simulation, Arbeitsheft"
+     "material": "GeoGebra-Simulation, Arbeitsheft",
+     "aehnlich": "planspiel-simulation-computer"
     }
    ],
    "summe_min": 45,
@@ -2271,7 +2348,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrerpräsentation einer Fallsituation",
      "lernhandlung": "Fiktive Kundenbefragung eines Unternehmens kennenlernen",
-     "material": "AB01"
+     "material": "AB01",
+     "aehnlich": "ankerfall"
     },
     {
      "name": "Vorerfahrungen",
@@ -2279,7 +2357,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Diskussion",
      "lernhandlung": "Eigene Erfahrungen mit Marktforschung austauschen",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Erarbeitung",
@@ -2295,7 +2374,8 @@
      "sozialform": "Plenum",
      "methode": "Schülerpräsentation mit Moderation durch die Lehrkraft",
      "lernhandlung": "Ergebnisse zu beiden Methoden vorstellen",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Zusammenfassung",
@@ -2303,7 +2383,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion im Plenum",
      "lernhandlung": "Erkenntnisse bündeln und auf den Einstiegsfall beziehen",
-     "material": "Zeitungsartikel"
+     "material": "Zeitungsartikel",
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Übung",
@@ -2382,7 +2463,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Leitfragen-Reflexion",
      "lernhandlung": "Tipps bewerten, Umsetzbarkeit und Grenzen individuellen Handelns besprechen",
-     "material": null
+     "material": null,
+     "aehnlich": "reflexionsprompt"
     }
    ],
    "summe_min": 35,
@@ -2432,7 +2514,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Arbeitsteilige Lektüre",
      "lernhandlung": "Je einen von zwei Artikeln lesen",
-     "material": "zwei Arbeitstexte"
+     "material": "zwei Arbeitstexte",
+     "aehnlich": "gruppenpuzzle"
     },
     {
      "name": "Austausch im Zweierteam",
@@ -2440,7 +2523,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Partneraustausch mit Arbeitsanregungen",
      "lernhandlung": "Sich über Bilder von Menschen sowie deren Entstehung und Sinn austauschen",
-     "material": "Arbeitsanregungen"
+     "material": "Arbeitsanregungen",
+     "aehnlich": "partnerarbeit"
     },
     {
      "name": "Zusammenführung",
@@ -2448,7 +2532,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Klassengespräch",
      "lernhandlung": "Ergebnisse zusammentragen und unter Anleitung klären, was Stereotype sind",
-     "material": null
+     "material": null,
+     "aehnlich": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -2504,7 +2589,8 @@
      "sozialform": "Plenum",
      "methode": "Brainstorming mit Lied und Bildcollage",
      "lernhandlung": "Lied hören und sammeln, wie Roboter aussehen und was sie können",
-     "material": "Roboterlied, Robotercollage am Beamer"
+     "material": "Roboterlied, Robotercollage am Beamer",
+     "kennung": "brainstorming"
     },
     {
      "name": "Arbeitsphase",
@@ -2512,7 +2598,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Programmier-Spiel (Rollenspiel Programmierer/Roboter)",
      "lernhandlung": "Richtungsbefehle kennenlernen und sich gegenseitig per Befehl über das Bodenfeld lenken",
-     "material": "Pfeilkarten an der Tafel, Bodenfeld"
+     "material": "Pfeilkarten an der Tafel, Bodenfeld",
+     "aehnlich": "rollenspiel"
     },
     {
      "name": "Abschluss",
@@ -2520,7 +2607,8 @@
      "sozialform": "Plenum",
      "methode": "Wortspeicher",
      "lernhandlung": "Wortspeicher aufhängen und Ausblick auf die nächste Stunde hören",
-     "material": "Wortspeicher"
+     "material": "Wortspeicher",
+     "kennung": "klassen-glossar"
     }
    ],
    "summe_min": 45,
@@ -2573,7 +2661,8 @@
      "sozialform": "Plenum",
      "methode": "4-Ecken-Methode",
      "lernhandlung": "Zu vorgelesenen Impulsfragen in einer Raumecke Position beziehen",
-     "material": "Impulsfragen"
+     "material": "Impulsfragen",
+     "kennung": "vier-ecken-methode"
     },
     {
      "name": "Erarbeitung",
@@ -2581,7 +2670,8 @@
      "sozialform": "Plenum",
      "methode": "Partnersuche mit Bildkarten",
      "lernhandlung": "Bild wählen, passende Partnerbilder suchen und Zusammenhang begründen",
-     "material": "Abbildungen zu Energie, Tafel"
+     "material": "Abbildungen zu Energie, Tafel",
+     "aehnlich": "gruppenbildung-zufall"
     },
     {
      "name": "Sicherung",
@@ -2589,7 +2679,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion mit Strukturskizze an der Tafel",
      "lernhandlung": "Gefundene Paare besprechen und Bilder den Energieformen zuordnen",
-     "material": "Tafel, Abbildungen"
+     "material": "Tafel, Abbildungen",
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": 45,
@@ -2640,7 +2731,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Schriftliche Reflexion",
      "lernhandlung": "Eigenes Vorwissen zu Entspannung aufschreiben",
-     "material": "Arbeitsblatt 1"
+     "material": "Arbeitsblatt 1",
+     "aehnlich": "reflexionsprompt"
     },
     {
      "name": "Input",
@@ -2664,7 +2756,8 @@
      "sozialform": "Plenum",
      "methode": "Vorstellung im Plenum",
      "lernhandlung": "Persönliche Entspannungssituation in Wort oder Bild darstellen und vorstellen",
-     "material": "Arbeitsblatt 1"
+     "material": "Arbeitsblatt 1",
+     "aehnlich": "referat"
     }
    ],
    "summe_min": null,
@@ -2718,7 +2811,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "stummer Bildimpuls, Unterrichtsgespräch",
      "lernhandlung": "Bild eines Auswandererschiffs deuten, Fragen zu Motiven sammeln",
-     "material": "Bild aus virtueller Ausstellung"
+     "material": "Bild aus virtueller Ausstellung",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Erarbeitung 1",
@@ -2734,7 +2828,8 @@
      "sozialform": "Plenum",
      "methode": "Schülervortrag",
      "lernhandlung": "Ergebnisse vorstellen, ergänzen, Motive klären",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Erarbeitung 2",
@@ -2742,7 +2837,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Quellenarbeit in Vierergruppen",
      "lernhandlung": "Edikt von 1813 und Reaktion der Familie erarbeiten",
-     "material": "Arbeitsblatt 01"
+     "material": "Arbeitsblatt 01",
+     "aehnlich": "quellenkritik-faktencheck"
     },
     {
      "name": "Auswertung",
@@ -2750,7 +2846,8 @@
      "sozialform": "Plenum",
      "methode": "Schülervortrag, Rollenspiel",
      "lernhandlung": "Gesetz auswerten, eine Gruppe spielt Familienkonferenz vor",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Sicherung / Abschluss",
@@ -2813,7 +2910,8 @@
      "sozialform": "Plenum",
      "methode": "Unterrichtsgespräch",
      "lernhandlung": "Über Erfahrungen mit den Sammelboxen in den Familien berichten",
-     "material": null
+     "material": null,
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Information und Textarbeit 1",
@@ -2821,7 +2919,8 @@
      "sozialform": "Plenum",
      "methode": "Lehrerinformation, lautes Vorlesen",
      "lernhandlung": "Ablauf des Besuchs erfahren, Gruppenwahl überlegen, Erklärtext lesen und Fachwörter klären",
-     "material": "Arbeitsblatt 01"
+     "material": "Arbeitsblatt 01",
+     "aehnlich": "lehrervortrag"
     },
     {
      "name": "Bewegungsspiel und Textarbeit 2",
@@ -2829,7 +2928,8 @@
      "sozialform": "Plenum",
      "methode": "Bewegungspause (Pantomime), lautes Vorlesen",
      "lernhandlung": "Bewegungsübung mitmachen, Text zum Recycling eines Haartrockners lesen und klären",
-     "material": "Arbeitsblatt 02"
+     "material": "Arbeitsblatt 02",
+     "kennung": "bewegungspause"
     },
     {
      "name": "Organisation der Gruppenarbeit",
@@ -2837,7 +2937,8 @@
      "sozialform": "Plenum",
      "methode": "Gruppenbildung nach Interesse (Raumecken)",
      "lernhandlung": "Arbeitsauftrag wählen und Gruppen selbst aushandeln",
-     "material": "Arbeitsblätter 03-05"
+     "material": "Arbeitsblätter 03-05",
+     "kennung": "gruppenbildung-zufall"
     },
     {
      "name": "Gruppenarbeit",
@@ -2845,7 +2946,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Poster, Mindmap, Interviewvorbereitung",
      "lernhandlung": "In Gruppen oder Paaren Poster gestalten, Mindmap erstellen oder Interviewfragen vorbereiten",
-     "material": "Arbeitsblätter 03-05, Plakat, Stifte, Klebeband"
+     "material": "Arbeitsblätter 03-05, Plakat, Stifte, Klebeband",
+     "kennung": "lernplakat"
     },
     {
      "name": "Reflexion",
@@ -2853,7 +2955,8 @@
      "sozialform": "Plenum",
      "methode": "Stuhlkreis",
      "lernhandlung": "Über Erfahrungen in der Gruppenarbeit sprechen",
-     "material": null
+     "material": null,
+     "aehnlich": "gespraechskreis"
     },
     {
      "name": "Präsentation",
@@ -2861,7 +2964,8 @@
      "sozialform": "Plenum",
      "methode": "Gruppenpräsentation im Stuhlkreis",
      "lernhandlung": "Ergebnisse vorstellen, Zeit wachen, zusammenfassen",
-     "material": "Gruppenprodukte"
+     "material": "Gruppenprodukte",
+     "aehnlich": "referat"
     },
     {
      "name": "Abschluss",
@@ -2869,7 +2973,8 @@
      "sozialform": "Plenum",
      "methode": "Fazitrunde, ggf. Bewegungsübung",
      "lernhandlung": "Fazit zur Reihe ziehen, auf Ausflug einstimmen",
-     "material": null
+     "material": null,
+     "aehnlich": "blitzlicht"
     }
    ],
    "summe_min": 150,
@@ -2924,7 +3029,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Schülerexperiment (Wolle färben), anschließend Plenum",
      "lernhandlung": "Wolle mit temporären Mitteln färben und Beobachtungen berichten",
-     "material": "temporäre Haarfarben, Wolle, Becher"
+     "material": "temporäre Haarfarben, Wolle, Becher",
+     "kennung": "experiment"
     },
     {
      "name": "Erarbeitung",
@@ -2997,7 +3103,8 @@
      "sozialform": "Plenum",
      "methode": "Warm-up-Spiel, Lehrerdemonstration mit Video",
      "lernhandlung": "Stromkreisspiel spielen, Platine kennenlernen, gemeinsam erste Tasten anschließen",
-     "material": "Stromkreisspiel, Einführungsvideo, Makey Makey, Bongo-Webseite"
+     "material": "Stromkreisspiel, Einführungsvideo, Makey Makey, Bongo-Webseite",
+     "kennung": "aufwaermen"
     },
     {
      "name": "Erarbeitung",
@@ -3005,7 +3112,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Pair Programming / Ausprobieren",
      "lernhandlung": "Makey Makey anschließen und Gegenstände auf Leitfähigkeit testen",
-     "material": "Laptop, Makey Makey, Gegenstände, Arbeitsblatt Fehlersuche"
+     "material": "Laptop, Makey Makey, Gegenstände, Arbeitsblatt Fehlersuche",
+     "kennung": "pair-programming"
     },
     {
      "name": "Rückfragen und Ausblick",
@@ -3068,7 +3176,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion im Plenum",
      "lernhandlung": "Herkunft und Prinzip der Netzwerkanalyse besprechen, Beispiele für Netzwerke sammeln",
-     "material": "Beamer, Laptop, ggf. Folien"
+     "material": "Beamer, Laptop, ggf. Folien",
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Problematisierung",
@@ -3076,7 +3185,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion im Plenum",
      "lernhandlung": "Vor- und Nachteile der Reduktion auf Knoten und Kanten diskutieren",
-     "material": "Beamer, Laptop"
+     "material": "Beamer, Laptop",
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Erarbeitung",
@@ -3084,7 +3194,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Lehrvortrag und Gruppenarbeit (Hands-on)",
      "lernhandlung": "Toolfunktionen kennenlernen, Dramennetzwerke in Kleingruppen analysieren, Präsentation als Hausaufgabe vorbereiten",
-     "material": "Laptops, Gephi, Korpus, Netzwerkdaten"
+     "material": "Laptops, Gephi, Korpus, Netzwerkdaten",
+     "kennung": "lehrervortrag"
     }
    ],
    "summe_min": 90,
@@ -3150,7 +3261,8 @@
      "sozialform": "Plenum",
      "methode": "Brainstorming an der Tafel (Mindmap)",
      "lernhandlung": "Assoziationen zu Schuld sammeln",
-     "material": "Tafel/Smartboard"
+     "material": "Tafel/Smartboard",
+     "kennung": "brainstorming"
     },
     {
      "name": "Erarbeitung",
@@ -3166,7 +3278,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation und Diskussion",
      "lernhandlung": "Analyseergebnisse vorstellen und besprechen",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Reflexion und Transfer",
@@ -3174,7 +3287,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion",
      "lernhandlung": "Mindmap mit Analyseergebnissen vergleichen, statistische Textauswertung kritisch reflektieren",
-     "material": "Beamer"
+     "material": "Beamer",
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": 90,
@@ -3235,7 +3349,8 @@
      "sozialform": "Plenum",
      "methode": "Videoanalyse, Diskussion",
      "lernhandlung": "Alltagsbericht einer Familie ansehen und über eigenes Wohnen im Smart Home sprechen",
-     "material": "YouTube-Video"
+     "material": "YouTube-Video",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Erarbeitung",
@@ -3243,7 +3358,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Essay (alternativ Collage)",
      "lernhandlung": "Essay über eigenes Wohnen 2035 verfassen und im Plenum präsentieren",
-     "material": "Arbeitsblatt 1"
+     "material": "Arbeitsblatt 1",
+     "aehnlich": "kreatives-schreiben"
     },
     {
      "name": "Abschlussdiskussion",
@@ -3251,7 +3367,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion",
      "lernhandlung": "Relevanz von Zukunftsforschung erörtern",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -3307,7 +3424,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrervortrag im Halbkreis",
      "lernhandlung": "Begrüßung und Einteilung zuhören",
-     "material": null
+     "material": null,
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Einstieg/Aufwärmen 1",
@@ -3315,7 +3433,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Kleine Spiele (Wurfscheibenspiel, Mattenball)",
      "lernhandlung": "In zwei Gruppen je eines der Aufwärmspiele spielen",
-     "material": "Matten, Bälle, Wurfscheiben, Leibchen"
+     "material": "Matten, Bälle, Wurfscheiben, Leibchen",
+     "aehnlich": "spielform-zielspiel"
     },
     {
      "name": "Aufwärmen 2",
@@ -3323,7 +3442,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Kleine Spiele mit Feldwechsel",
      "lernhandlung": "Jeweils die andere Spielform spielen",
-     "material": "wie Aufwärmen 1"
+     "material": "wie Aufwärmen 1",
+     "aehnlich": "spielform-zielspiel"
     },
     {
      "name": "Erarbeitungsphase/Umbauphase",
@@ -3331,7 +3451,8 @@
      "sozialform": "Plenum",
      "methode": "Einführungsvideo, Lehrervortrag",
      "lernhandlung": "Ziel, Ablauf und Spielfeld des Baseballs im Video kennenlernen",
-     "material": "interaktive Tafel, Laptop, Video"
+     "material": "interaktive Tafel, Laptop, Video",
+     "aehnlich": "erklaervideo"
     },
     {
      "name": "Spielphase 1",
@@ -3339,7 +3460,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Vereinfachtes Zielspiel Stufe 1",
      "lernhandlung": "Mit Softtennisschläger nach Zuwurf schlagen, Bases ablaufen bzw. verteidigen",
-     "material": "Softtennisschläger, Softbaseballset"
+     "material": "Softtennisschläger, Softbaseballset",
+     "kennung": "spielform-zielspiel"
     },
     {
      "name": "Spielphase 2",
@@ -3347,7 +3469,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Vereinfachtes Zielspiel Stufe 2",
      "lernhandlung": "Mit Baseballschläger vom Abschlagständer schlagen",
-     "material": "Softbaseballset, Abschlagständer"
+     "material": "Softbaseballset, Abschlagständer",
+     "kennung": "spielform-zielspiel"
     },
     {
      "name": "Spielphase 3",
@@ -3355,7 +3478,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Zielspiel Stufe 3",
      "lernhandlung": "Schlag nach Zuwurf im Zielspiel anwenden",
-     "material": "Softbaseballset"
+     "material": "Softbaseballset",
+     "kennung": "spielform-zielspiel"
     },
     {
      "name": "Reflexion",
@@ -3363,7 +3487,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Reflexionsgespräch im Halbkreis",
      "lernhandlung": "Schwierigkeiten besprechen und Spielverbesserungen sammeln",
-     "material": null
+     "material": null,
+     "aehnlich": "gespraechskreis"
     }
    ],
    "summe_min": 85,
@@ -3420,7 +3545,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrervortrag mit Beispielen",
      "lernhandlung": "Input zu Black-Box-Technik und Music Hacking aufnehmen",
-     "material": "Präsentation, Videobeispiele"
+     "material": "Präsentation, Videobeispiele",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Technik-Einführung",
@@ -3436,7 +3562,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Projektarbeit / freies Experimentieren",
      "lernhandlung": "mit Alltagsgegenständen und Klängen ein interaktives Klangobjekt bauen",
-     "material": "Makey-Makey, Alltagsgegenstände, Scratch"
+     "material": "Makey-Makey, Alltagsgegenstände, Scratch",
+     "kennung": "projektmethode"
     },
     {
      "name": "Präsentation",
@@ -3444,7 +3571,8 @@
      "sozialform": "Plenum",
      "methode": "Ergebnispräsentation",
      "lernhandlung": "Instrumente und Entstehungsprozess vorstellen",
-     "material": "Gruppenprodukte"
+     "material": "Gruppenprodukte",
+     "aehnlich": "referat"
     },
     {
      "name": "Reflexion: Diskussion zu Erfahrungen",
@@ -3452,7 +3580,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "offene Diskussionsrunde",
      "lernhandlung": "eigene Erfahrungen mit digitaler Musiktechnologie austauschen",
-     "material": null
+     "material": null,
+     "aehnlich": "klassendiskussion"
     },
     {
      "name": "Theorie-Input BNE",
@@ -3460,7 +3589,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Input",
      "lernhandlung": "Dimensionen der Nachhaltigkeit und Bezug zu Hacking nachvollziehen",
-     "material": "Präsentation"
+     "material": "Präsentation",
+     "aehnlich": "impulsreferat"
     },
     {
      "name": "Zweite Diskussion",
@@ -3468,7 +3598,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Diskussion",
      "lernhandlung": "Zusammenhänge von Hacking, Inklusion und Nachhaltigkeit erörtern",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Ergebnissicherung",
@@ -3476,7 +3607,8 @@
      "sozialform": "Plenum",
      "methode": "kollaboratives digitales Board",
      "lernhandlung": "Erkenntnisse gemeinsam festhalten",
-     "material": "Mural-Board"
+     "material": "Mural-Board",
+     "kennung": "interaktives-whiteboard"
     },
     {
      "name": "Abschluss",
@@ -3484,7 +3616,8 @@
      "sozialform": "Plenum",
      "methode": "Feedbackrunde",
      "lernhandlung": "offene Fragen sammeln und Rückmeldung geben",
-     "material": null
+     "material": null,
+     "aehnlich": "blitzlicht"
     }
    ],
    "summe_min": null,
@@ -3539,7 +3672,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrervortrag mit Pressebericht/Video, Leitfrage",
      "lernhandlung": "Zwei-Grad-Grenze kennenlernen, Leitfrage aufnehmen",
-     "material": "Pressebericht oder Video"
+     "material": "Pressebericht oder Video",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Erarbeitung I",
@@ -3555,7 +3689,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Gruppenpuzzle",
      "lernhandlung": "Paarweise am Computer Klimafolgen für eine Baumart untersuchen, in Experten- und Stammgruppen austauschen",
-     "material": "Computer, Portal KlimafolgenOnline-Bildung"
+     "material": "Computer, Portal KlimafolgenOnline-Bildung",
+     "kennung": "gruppenpuzzle"
     },
     {
      "name": "Sicherung",
@@ -3618,7 +3753,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrervortrag",
      "lernhandlung": "Aufbau und Bedienung des Online-Arbeitsblatts kennenlernen",
-     "material": "Online-Arbeitsblatt"
+     "material": "Online-Arbeitsblatt",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Exploration",
@@ -3626,7 +3762,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Experimentieren mit dynamischer Geometrie",
      "lernhandlung": "Quader virtuell mit cm³-Würfeln füllen und Volumen bestimmen",
-     "material": "Online-Arbeitsblatt 1"
+     "material": "Online-Arbeitsblatt 1",
+     "aehnlich": "planspiel-simulation-computer"
     },
     {
      "name": "Zwischensicherung",
@@ -3634,7 +3771,8 @@
      "sozialform": "Plenum",
      "methode": "Schülervortrag, Zusammenfassung durch Lehrkraft",
      "lernhandlung": "Lösungsstrategien vorstellen und Ergebnisse festhalten",
-     "material": "PDF-Arbeitsblatt"
+     "material": "PDF-Arbeitsblatt",
+     "kennung": "referat"
     },
     {
      "name": "Vertiefung",
@@ -3642,7 +3780,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Übung am Rechner",
      "lernhandlung": "Quadervolumen möglichst effizient ermitteln",
-     "material": "Online-Arbeitsblatt"
+     "material": "Online-Arbeitsblatt",
+     "aehnlich": "computerunterstuetztes-lernen"
     },
     {
      "name": "Übertragung",
@@ -3650,7 +3789,8 @@
      "sozialform": "gemischt",
      "methode": "Übung am Rechner",
      "lernhandlung": "Würfelvolumen und Kubikzahlen ermitteln",
-     "material": "Online-Arbeitsblatt 2"
+     "material": "Online-Arbeitsblatt 2",
+     "aehnlich": "computerunterstuetztes-lernen"
     }
    ],
    "summe_min": null,
@@ -3705,7 +3845,8 @@
      "sozialform": "Plenum",
      "methode": "Auftragsschreiben vorlesen",
      "lernhandlung": "Kundenauftrag kennenlernen",
-     "material": "Auftragsschreiben"
+     "material": "Auftragsschreiben",
+     "aehnlich": "vorlesen-lesung"
     },
     {
      "name": "Problemformulierung",
@@ -3713,7 +3854,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Unterrichtsgespräch",
      "lernhandlung": "Leitfrage zur Darstellung von Beziehungen formulieren",
-     "material": null
+     "material": null,
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Erarbeitung Expertengruppen",
@@ -3721,7 +3863,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Gruppenpuzzle (Phasen 1 und 2)",
      "lernhandlung": "Teilaspekte der Assoziation in Expertengruppen erarbeiten",
-     "material": "Arbeitsblätter, Objecteering"
+     "material": "Arbeitsblätter, Objecteering",
+     "kennung": "gruppenpuzzle"
     },
     {
      "name": "Austausch Stammgruppen",
@@ -3729,7 +3872,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Gruppenpuzzle (Phase 3)",
      "lernhandlung": "Expertenwissen an die Stammgruppe weitergeben und Diagramm erstellen",
-     "material": "ein PC je Stammgruppe"
+     "material": "ein PC je Stammgruppe",
+     "kennung": "gruppenpuzzle"
     },
     {
      "name": "Sicherung",
@@ -3737,7 +3881,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Lösungsvordruck gemeinsam ergänzen",
      "lernhandlung": "Gesamtdiagramm erweitern, Beiträge hinterfragen",
-     "material": "Lösungsvordruck"
+     "material": "Lösungsvordruck",
+     "aehnlich": "loesungsbeispiele"
     },
     {
      "name": "Hausaufgabe",
@@ -3745,7 +3890,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Übung auf Lernplattform",
      "lernhandlung": "Assoziationen an einem Kundenauftrag üben",
-     "material": "Lernplattform"
+     "material": "Lernplattform",
+     "aehnlich": "computerunterstuetztes-lernen"
     }
    ],
    "summe_min": null,
@@ -3797,7 +3943,8 @@
      "sozialform": "Plenum",
      "methode": "Satellitenbild als Impuls",
      "lernhandlung": "Sich im Bild orientieren und Köln lokalisieren",
-     "material": "Satellitenbild"
+     "material": "Satellitenbild",
+     "aehnlich": "stummer-impuls"
     },
     {
      "name": "Problematisierung",
@@ -3805,7 +3952,8 @@
      "sozialform": "Plenum",
      "methode": "Problemfrage",
      "lernhandlung": "Auffällige braune Flächen als Tagebau deuten",
-     "material": "Satellitenbild"
+     "material": "Satellitenbild",
+     "aehnlich": "ankerfall"
     },
     {
      "name": "Erarbeitung",
@@ -3813,7 +3961,8 @@
      "sozialform": "Plenum",
      "methode": "Bildauswertung",
      "lernhandlung": "Weitere Abbaugebiete suchen",
-     "material": "Satellitenbild"
+     "material": "Satellitenbild",
+     "aehnlich": "karikatur-bildanalyse"
     },
     {
      "name": "Bündelung",
@@ -3821,7 +3970,8 @@
      "sozialform": "Plenum",
      "methode": "Unterrichtsgespräch",
      "lernhandlung": "Landschaftseinfluss des Tagebaus festhalten und nach Hintergründen fragen",
-     "material": null
+     "material": null,
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Hausaufgabe",
@@ -3884,7 +4034,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "hands-on-Experiment",
      "lernhandlung": "Material erkunden und erste Vermutungen zum Änderungsverhalten bilden",
-     "material": "Alltagsmaterial"
+     "material": "Alltagsmaterial",
+     "kennung": "experiment"
     },
     {
      "name": "Exploration Animation",
@@ -3892,7 +4043,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "GeoGebra-Simulation",
      "lernhandlung": "Größen identifizieren und Hypothese zum Zusammenhang formulieren",
-     "material": "GeoGebra-Aktivität"
+     "material": "GeoGebra-Aktivität",
+     "aehnlich": "planspiel-simulation-computer"
     },
     {
      "name": "Systematische Variation",
@@ -3900,7 +4052,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "GeoGebra-Simulation",
      "lernhandlung": "Eingangsgröße variieren und Änderung der Ausgangsgröße beobachten",
-     "material": "GeoGebra-Aktivität"
+     "material": "GeoGebra-Aktivität",
+     "aehnlich": "planspiel-simulation-computer"
     },
     {
      "name": "Graph und Merksätze",
@@ -3908,7 +4061,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "GeoGebra mit parallelem Graph",
      "lernhandlung": "Kovariation im Graphen deuten, Hypothese prüfen, Merksätze formulieren",
-     "material": "GeoGebra-Aktivität"
+     "material": "GeoGebra-Aktivität",
+     "aehnlich": "planspiel-simulation-computer"
     },
     {
      "name": "Austausch (Glühbirnen-Aufgabe)",
@@ -3924,7 +4078,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Experiment/Messung",
      "lernhandlung": "Messungen mit dem Material des anderen Teams durchführen",
-     "material": "Alltagsmaterial"
+     "material": "Alltagsmaterial",
+     "kennung": "experiment"
     },
     {
      "name": "Darstellung",
@@ -3997,7 +4152,8 @@
      "sozialform": "Plenum",
      "methode": "Sammlung an der Tafel",
      "lernhandlung": "Probleme und Kritikpunkte aus der Reihe konkret benennen",
-     "material": "(digitale) Tafel"
+     "material": "(digitale) Tafel",
+     "aehnlich": "brainstorming"
     },
     {
      "name": "Erarbeitung",
@@ -4013,7 +4169,8 @@
      "sozialform": "Plenum",
      "methode": "Gallery Walk mit Post-it-Feedback",
      "lernhandlung": "Ergebnisse anderer Gruppen betrachten und Rückmeldung geben",
-     "material": "Plakate, Post-its"
+     "material": "Plakate, Post-its",
+     "kennung": "museumsgang"
     },
     {
      "name": "Reflexion",
@@ -4021,7 +4178,8 @@
      "sozialform": "Plenum",
      "methode": "Videoimpuls mit Reflexionsgespräch",
      "lernhandlung": "Porträtausschnitte ansehen und Reflexionsfragen besprechen",
-     "material": "Videoausschnitte"
+     "material": "Videoausschnitte",
+     "aehnlich": "lehrfilm-rezeption"
     }
    ],
    "summe_min": 75,
@@ -4076,7 +4234,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Zeitgesteuerte Leseübung am Computer",
      "lernhandlung": "Automatisch wechselnde Folien mit wachsender Textmenge lesen; danach Vorstellung von Scanning und Close Reading",
-     "material": "Präsentation (reading_test)"
+     "material": "Präsentation (reading_test)",
+     "aehnlich": "computerunterstuetztes-lernen"
     },
     {
      "name": "Erarbeitung",
@@ -4084,7 +4243,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Selektives und genaues Lesen",
      "lernhandlung": "Antworten auf situative Fragen im Text suchen, dann den Text genau lesen",
-     "material": "Text mit Arbeitsaufträgen (reading_tasks)"
+     "material": "Text mit Arbeitsaufträgen (reading_tasks)",
+     "aehnlich": "text-exzerpieren"
     },
     {
      "name": "Sicherung",
@@ -4092,7 +4252,8 @@
      "sozialform": "Plenum",
      "methode": "Plenumsgespräch",
      "lernhandlung": "Ergebnisse überprüfen und die genutzten Methoden reflektieren",
-     "material": null
+     "material": null,
+     "aehnlich": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -4156,7 +4317,8 @@
      "sozialform": "gemischt",
      "methode": "Stationenlernen mit interaktiver Lernumgebung",
      "lernhandlung": "Arbeitsblätter bearbeiten und interaktive Aufgaben am PC lösen",
-     "material": "Arbeitsblätter, PC/Tablet"
+     "material": "Arbeitsblätter, PC/Tablet",
+     "kennung": "stationenlernen"
     },
     {
      "name": "Zwischenbericht",
@@ -4164,7 +4326,8 @@
      "sozialform": "Plenum",
      "methode": "Berichtsrunde",
      "lernhandlung": "Arbeitsstand berichten, technische oder soziale Probleme klären",
-     "material": null
+     "material": null,
+     "aehnlich": "blitzlicht"
     },
     {
      "name": "Englischübung",
@@ -4172,7 +4335,8 @@
      "sozialform": "Plenum",
      "methode": "Domino",
      "lernhandlung": "Englische Begriffe zu den Sinnen benennen und Aussprache gegenseitig korrigieren",
-     "material": "Domino-Karten"
+     "material": "Domino-Karten",
+     "aehnlich": "lernspiel"
     },
     {
      "name": "Abschluss",
@@ -4180,7 +4344,8 @@
      "sozialform": "Plenum",
      "methode": "Rekapitulation",
      "lernhandlung": "Gelerntes wiederholen, Lied erneut hören",
-     "material": "Lied-Video"
+     "material": "Lied-Video",
+     "aehnlich": "rosenshine-daily-review"
     }
    ],
    "summe_min": null,
@@ -4241,7 +4406,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Planspiel",
      "lernhandlung": "Als Gruppe eine Spielpartei führen, Taktiken entwickeln, verhandeln",
-     "material": "Keep Cool Online"
+     "material": "Keep Cool Online",
+     "kennung": "planspiel"
     },
     {
      "name": "Auswertung",
@@ -4303,7 +4469,8 @@
      "sozialform": "Plenum",
      "methode": "Meinungsbarometer",
      "lernhandlung": "Sich zu Aussagen im Raum aufstellen und Position kurz begründen",
-     "material": null
+     "material": null,
+     "kennung": "positionslinie"
     },
     {
      "name": "Rollenspiel und Lernlandkarte",
@@ -4311,7 +4478,8 @@
      "sozialform": "Plenum",
      "methode": "Rollenspiel",
      "lernhandlung": "Szene zu einem Kühlschmierstoff-Problem spielen, angesprochene Themen sammeln, Lernlandkarte kennenlernen",
-     "material": "Arbeitsblatt 01 (Rollenskript), Lernlandkarte"
+     "material": "Arbeitsblatt 01 (Rollenskript), Lernlandkarte",
+     "kennung": "rollenspiel"
     }
    ],
    "summe_min": 25,
@@ -4365,7 +4533,8 @@
      "sozialform": "gemischt",
      "methode": "Think-Pair-Share",
      "lernhandlung": "Erfahrungen mit Sprachassistenten nennen, still überlegen, mit Partner austauschen, Funktionen im Plenum sammeln",
-     "material": "Tafel/Whiteboard"
+     "material": "Tafel/Whiteboard",
+     "kennung": "tps"
     },
     {
      "name": "Praxisteil",
@@ -4373,7 +4542,8 @@
      "sozialform": "gemischt",
      "methode": "Gruppenarbeit, Tabellenvergleich, Diskussion",
      "lernhandlung": "Gründe für KI-Freunde sammeln, KI-Freund und echten Freund vergleichen, Reflexionsfragen beantworten und besprechen",
-     "material": "Tafel/Whiteboard, Arbeitsblatt 1"
+     "material": "Tafel/Whiteboard, Arbeitsblatt 1",
+     "kennung": "gruppenarbeit-klassisch"
     },
     {
      "name": "Abschluss",
@@ -4435,7 +4605,8 @@
      "sozialform": "Plenum",
      "methode": "Impuls durch fehlerhaften Brief",
      "lernhandlung": "Fehlerhaften Brief als Problem wahrnehmen",
-     "material": "Fehlerhafter Mandantenbrief"
+     "material": "Fehlerhafter Mandantenbrief",
+     "aehnlich": "fehleranalyse"
     },
     {
      "name": "Erarbeitung",
@@ -4443,7 +4614,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Partnerarbeit mit Metaplankarten",
      "lernhandlung": "Korrekturmöglichkeiten erproben und Ergebnisse auf Karten notieren",
-     "material": "Arbeitsblatt, Metaplankarten"
+     "material": "Arbeitsblatt, Metaplankarten",
+     "kennung": "partnerarbeit"
     },
     {
      "name": "Zusammentragen der Ergebnisse",
@@ -4451,7 +4623,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation und Bewertung",
      "lernhandlung": "Ergebnisse darstellen und bewerten",
-     "material": "Metaplankarten"
+     "material": "Metaplankarten",
+     "kennung": "referat"
     }
    ],
    "summe_min": null,
@@ -4577,7 +4750,8 @@
      "sozialform": "Plenum",
      "methode": "Warm-up Farbcodespiel und Demonstration",
      "lernhandlung": "Algorithmus-Spiel spielen, Mikrocontroller und NEPO-Oberfläche kennenlernen",
-     "material": "Farbcodekarten, Einführungsvideo, Beamer"
+     "material": "Farbcodekarten, Einführungsvideo, Beamer",
+     "kennung": "aufwaermen"
     },
     {
      "name": "Erarbeitung",
@@ -4585,7 +4759,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Pair Programming",
      "lernhandlung": "Mit Lernkarten erste Programme schreiben und auf den Calliope übertragen",
-     "material": "Lernkarten, Calliope mini, Computer/Tablet"
+     "material": "Lernkarten, Calliope mini, Computer/Tablet",
+     "kennung": "pair-programming"
     },
     {
      "name": "Rückfragen",
@@ -4601,7 +4776,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Präsentation weiterer Projektideen",
      "lernhandlung": "Weitere Projektideen kennenlernen",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     }
    ],
    "summe_min": 45,
@@ -4658,7 +4834,8 @@
      "sozialform": "gemischt",
      "methode": "Stimmungs-Barometer mit Klebepunkten",
      "lernhandlung": "Stimmung markieren, kurz mit Nachbarn über Bot-Nutzung sprechen, Ziele kennenlernen",
-     "material": "Stimmungs-Barometer, Klebepunkte"
+     "material": "Stimmungs-Barometer, Klebepunkte",
+     "kennung": "punktabfrage"
     },
     {
      "name": "Übung: KI-Begleiter auf dem Prüfstand",
@@ -4666,7 +4843,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "R.E.A.L.-Prüffragen an Tipp-Karten",
      "lernhandlung": "Bot-Tipps prüfen, Regelverstöße markieren und vorstellen",
-     "material": "Bot-Tipp-Karten, Textmarker"
+     "material": "Bot-Tipp-Karten, Textmarker",
+     "aehnlich": "scaffolding-hilfen"
     },
     {
      "name": "Übung: Digitale-Pause-Plan",
@@ -4736,7 +4914,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Videoimpuls (alternativ Bildvergleich)",
      "lernhandlung": "Artenvielfalt wahrnehmen, Vorwissen zu Gefährdungen äußern, Stundenfrage entwickeln",
-     "material": "Video zu Korallenriffen bzw. Bilder intaktes/geschädigtes Riff"
+     "material": "Video zu Korallenriffen bzw. Bilder intaktes/geschädigtes Riff",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Erarbeitung I",
@@ -4752,7 +4931,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "arbeitsteilige Internetrecherche",
      "lernhandlung": "Handlungsoptionen recherchieren und Folgen nach Dimensionen notieren",
-     "material": "AB M2, Internetquellen"
+     "material": "AB M2, Internetquellen",
+     "aehnlich": "freie-internetrecherche"
     }
    ],
    "summe_min": null,
@@ -4814,7 +4994,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Gruppenarbeit mit Präsentation",
      "lernhandlung": "Ursachen von Arbeitslosigkeit aus Fallgeschichten erarbeiten und vorstellen",
-     "material": "M1, M2"
+     "material": "M1, M2",
+     "kennung": "gruppenarbeit-klassisch"
     },
     {
      "name": "Vertiefung I",
@@ -4877,7 +5058,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Filmimpuls",
      "lernhandlung": "Lotuseffekt beschreiben und Vermutungen zur Ursache äußern",
-     "material": "Kurzfilm zum Lotuseffekt"
+     "material": "Kurzfilm zum Lotuseffekt",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Erarbeitung I",
@@ -4885,7 +5067,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Experiment",
      "lernhandlung": "CD-Versuch durchführen, beobachten und mit Mikroskopaufnahme eines Lotusblatts verknüpfen",
-     "material": "Versuchsmaterialien, AB 1, AB 2"
+     "material": "Versuchsmaterialien, AB 1, AB 2",
+     "kennung": "experiment"
     },
     {
      "name": "Sicherung",
@@ -4893,7 +5076,8 @@
      "sozialform": "gemischt",
      "methode": "Schülervortrag, Unterrichtsgespräch, Lehrervortrag",
      "lernhandlung": "Versuchsergebnisse vorstellen, Fachbegriffe kennenlernen",
-     "material": "OHP-Folien 1-3"
+     "material": "OHP-Folien 1-3",
+     "kennung": "referat"
     }
    ],
    "summe_min": null,
@@ -4949,7 +5133,8 @@
      "sozialform": "Plenum",
      "methode": "Umfrage per Handzeichen oder digital",
      "lernhandlung": "Eigenen Umgang mit Datenschutzeinstellungen anzeigen, Stundenziel erfahren",
-     "material": "Beamer, ggf. Umfragetool"
+     "material": "Beamer, ggf. Umfragetool",
+     "aehnlich": "live-abstimmung"
     },
     {
      "name": "Übung wahrgenommene Kontrolle",
@@ -4957,7 +5142,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Gesprächsrunde",
      "lernhandlung": "Über Gefühl von Kontrollverlust bei Daten sprechen und Datenarten kennenlernen",
-     "material": null
+     "material": null,
+     "aehnlich": "gespraechskreis"
     },
     {
      "name": "Übung Daten sichtbar machen",
@@ -4965,7 +5151,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Partnergespräch, Sammlung und Zuordnung",
      "lernhandlung": "Von einer App erfasste Daten sammeln, im Plenum bündeln und in angegebene oder abgeleitete Daten einteilen",
-     "material": "Zettel oder interaktives Whiteboard, Marker/Klebepunkte"
+     "material": "Zettel oder interaktives Whiteboard, Marker/Klebepunkte",
+     "aehnlich": "partnerarbeit"
     },
     {
      "name": "Abschluss",
@@ -5026,7 +5213,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrervortrag",
      "lernhandlung": "an die Frage eines Verkaufsverbots herangeführt werden",
-     "material": "Präsentation"
+     "material": "Präsentation",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Beweise sortieren",
@@ -5034,7 +5222,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Kartensortierung",
      "lernhandlung": "Beweiskarten nach Stichhaltigkeit ordnen und Ursachenfrage beurteilen",
-     "material": "Beweiskarten"
+     "material": "Beweiskarten",
+     "aehnlich": "strukturlegetechnik"
     },
     {
      "name": "Wissenschaftliche Einordnung",
@@ -5042,7 +5231,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Lehrervortrag mit Diskussion",
      "lernhandlung": "Unsicherheit von Schlussfolgerungen und Rolle von Ursache-Wirkung klären",
-     "material": "Präsentation"
+     "material": "Präsentation",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Entscheidung zum Verbot",
@@ -5058,7 +5248,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion",
      "lernhandlung": "erkennen, dass auch moralische und andere Gründe in die Entscheidung einfließen",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -5114,7 +5305,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Unterrichtsgespräch",
      "lernhandlung": "Möglichkeiten zur Einbindung der Abteilungsseiten besprechen",
-     "material": null
+     "material": null,
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Erarbeitung I",
@@ -5122,7 +5314,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Unterrichtsgespräch",
      "lernhandlung": "Grundsätzliches Vorgehen beim Erstellen einer Imagemap klären",
-     "material": null
+     "material": null,
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Erarbeitung II",
@@ -5130,7 +5323,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Einzelarbeit am PC mit Peer-Unterstützung",
      "lernhandlung": "Imagemap aus dem Organigramm erstellen und Abteilungsseiten verlinken",
-     "material": "Arbeitsblatt, fragmentarische Dateien"
+     "material": "Arbeitsblatt, fragmentarische Dateien",
+     "aehnlich": "einzelarbeit-uebung"
     },
     {
      "name": "Sicherung",
@@ -5138,7 +5332,8 @@
      "sozialform": "Plenum",
      "methode": "Schülerpräsentation",
      "lernhandlung": "Lösung am Lehrer-PC vorführen, Quelltext besprechen",
-     "material": "Quelltext, Lehrer-PC"
+     "material": "Quelltext, Lehrer-PC",
+     "kennung": "referat"
     }
    ],
    "summe_min": null,
@@ -5193,7 +5388,8 @@
      "sozialform": "gemischt",
      "methode": "Lehrervortrag, interaktiver Lernbaustein, Lehrer-Schüler-Gespräch",
      "lernhandlung": "Einführungstext lesen, interaktive Aufgaben lösen, Frauenrechte damals und heute vergleichen",
-     "material": "Virtuelle Ausstellung, interaktiver Lernbaustein 1"
+     "material": "Virtuelle Ausstellung, interaktiver Lernbaustein 1",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Erarbeitung",
@@ -5201,7 +5397,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Partnerpuzzle",
      "lernhandlung": "Paarweise eine Biografie erarbeiten und Interview bzw. Werbeanzeige erstellen",
-     "material": "Arbeitsblatt 01 und 02, Internet"
+     "material": "Arbeitsblatt 01 und 02, Internet",
+     "kennung": "partnerpuzzle"
     },
     {
      "name": "Präsentation",
@@ -5209,7 +5406,8 @@
      "sozialform": "gemischt",
      "methode": "Präsentation",
      "lernhandlung": "Ergebnisse in Vierergruppen vorstellen, ausgewählte Produkte im Plenum besprechen",
-     "material": "Schülerprodukte"
+     "material": "Schülerprodukte",
+     "kennung": "referat"
     },
     {
      "name": "Beurteilung/Diskussion",
@@ -5217,7 +5415,8 @@
      "sozialform": "gemischt",
      "methode": "Diskussion mit Lehrerimpulsen",
      "lernhandlung": "Urteilsaufgaben stichwortartig vorbereiten, Lernbaustein 2 bearbeiten, Leistungen der Frauen diskutieren",
-     "material": "Arbeitsblätter, interaktiver Lernbaustein 2"
+     "material": "Arbeitsblätter, interaktiver Lernbaustein 2",
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": 45,
@@ -5273,7 +5472,8 @@
      "sozialform": "Plenum",
      "methode": "Filmimpuls",
      "lernhandlung": "Filmausschnitt zu unsinnigen Bestellmengen ansehen",
-     "material": "Videosequenz"
+     "material": "Videosequenz",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Problemerarbeitung",
@@ -5281,7 +5481,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Fragend-entwickelndes Unterrichtsgespräch nach Lehrerimpuls",
      "lernhandlung": "Gegenläufige Entwicklung von Lager- und Bestellkosten herausarbeiten, Begriffe klären",
-     "material": null
+     "material": null,
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Erarbeitung I",
@@ -5289,7 +5490,8 @@
      "sozialform": "gemischt",
      "methode": "Einzel- oder Partnerarbeit",
      "lernhandlung": "Aufgabenblatt bearbeiten, Formeln aufstellen",
-     "material": "Aufgabenblatt"
+     "material": "Aufgabenblatt",
+     "kennung": "einzelarbeit-uebung"
     },
     {
      "name": "Sicherung I",
@@ -5313,7 +5515,8 @@
      "sozialform": "Plenum",
      "methode": "Stummer Impuls (Folie auflegen)",
      "lernhandlung": "Grafik auswerten, optimale Bestellmenge bestimmen, Näherungscharakter reflektieren",
-     "material": "Folie 3, OHP"
+     "material": "Folie 3, OHP",
+     "kennung": "stummer-impuls"
     }
    ],
    "summe_min": null,
@@ -5365,7 +5568,8 @@
      "sozialform": "Plenum",
      "methode": "Input",
      "lernhandlung": "Hintergründe zur politischen Lage arabischer Mittelmeerländer aufnehmen",
-     "material": "Weltkarte"
+     "material": "Weltkarte",
+     "aehnlich": "impulsreferat"
     },
     {
      "name": "Arabische Musik Stufe I",
@@ -5373,7 +5577,8 @@
      "sozialform": "Plenum",
      "methode": "Rhythmen mit lautmalerischen Silben",
      "lernhandlung": "Rhythmen sprechen, klatschen und trommeln",
-     "material": "Trommeln"
+     "material": "Trommeln",
+     "aehnlich": "gebundene-musik-rhythmus"
     },
     {
      "name": "Arabische Musik Stufe II",
@@ -5381,7 +5586,8 @@
      "sozialform": "gemischt",
      "methode": "Rhythmusarbeit in drei Gruppen",
      "lernhandlung": "Rhythmen erweitert in Gruppen musizieren",
-     "material": "Trommeln, Instrumente/Gesang"
+     "material": "Trommeln, Instrumente/Gesang",
+     "aehnlich": "gebundene-musik-rhythmus"
     },
     {
      "name": "Arabische Musik Stufe III",
@@ -5389,7 +5595,8 @@
      "sozialform": "gemischt",
      "methode": "Musizieren eines traditionellen Stücks",
      "lernhandlung": "Traditionelles Musikstück gemeinsam spielen",
-     "material": "Instrumente, Musikbeispiele"
+     "material": "Instrumente, Musikbeispiele",
+     "kennung": "klassenmusizieren"
     },
     {
      "name": "Moderne Musikszene",
@@ -5397,7 +5604,8 @@
      "sozialform": "Plenum",
      "methode": "Input",
      "lernhandlung": "Informationen zur aktuellen Musikszene aufnehmen",
-     "material": "Musikbeispiele"
+     "material": "Musikbeispiele",
+     "aehnlich": "impulsreferat"
     }
    ],
    "summe_min": 135,
@@ -5456,7 +5664,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Partnergespräch mit Leitfragen",
      "lernhandlung": "Sich über eigenes Kleidungs- und Kaufverhalten austauschen",
-     "material": null
+     "material": null,
+     "aehnlich": "partnerarbeit"
     },
     {
      "name": "Untersuchung von Textilien",
@@ -5480,7 +5689,8 @@
      "sozialform": "Plenum",
      "methode": "Kurzfilm und Gruppengespräch",
      "lernhandlung": "Video ansehen, Vermeidungsmöglichkeiten sammeln",
-     "material": "Video, Flipchart/Tafel"
+     "material": "Video, Flipchart/Tafel",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Abschluss mit Botschaft",
@@ -5549,7 +5759,8 @@
      "sozialform": "gemischt",
      "methode": "Einzelüberlegung, dann Partneraustausch",
      "lernhandlung": "Ideen allein sammeln, mit Sitznachbarn besprechen und notieren",
-     "material": "Papier, Stifte"
+     "material": "Papier, Stifte",
+     "aehnlich": "tps"
     },
     {
      "name": "Abschluss",
@@ -5557,7 +5768,8 @@
      "sozialform": "Plenum",
      "methode": "Ergebnisvorstellung und Ideensammlung",
      "lernhandlung": "Ergebnisse präsentieren; Lehrkraft sammelt Ideen und gibt Ausblick",
-     "material": null
+     "material": null,
+     "aehnlich": "referat"
     }
    ],
    "summe_min": 45,
@@ -5619,7 +5831,8 @@
      "sozialform": "gemischt",
      "methode": "Erklärvideo und Internetrecherche",
      "lernhandlung": "Unterschiede zwischen sichtbarem und infrarotem Licht an Teleskopaufnahmen erarbeiten",
-     "material": "Erklärvideo, Arbeitsblatt 2, Internet"
+     "material": "Erklärvideo, Arbeitsblatt 2, Internet",
+     "kennung": "erklaervideo"
     },
     {
      "name": "Sicherung I",
@@ -5627,7 +5840,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation und Diskussion",
      "lernhandlung": "Ergebnisse vorstellen und diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Erarbeitung II",
@@ -5635,7 +5849,8 @@
      "sozialform": "gemischt",
      "methode": "Interview und 360°-Lab auswerten",
      "lernhandlung": "Bezug der Infrarotmessung zum Urknall erarbeiten",
-     "material": "Interview, 360° Nobel Lab, Arbeitsblatt 3"
+     "material": "Interview, 360° Nobel Lab, Arbeitsblatt 3",
+     "kennung": "experteninterview"
     },
     {
      "name": "Sicherung II",
@@ -5643,7 +5858,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Diskussion",
      "lernhandlung": "Ergebnisse vorstellen und diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Vertiefung",
@@ -5651,7 +5867,8 @@
      "sozialform": "Plenum",
      "methode": "Bildvergleich und Diskussion",
      "lernhandlung": "Historische und aktuelle Aufnahmen der Hintergrundstrahlung vergleichen",
-     "material": "Aufnahmen von Penzias/Wilson, COBE, WMAP"
+     "material": "Aufnahmen von Penzias/Wilson, COBE, WMAP",
+     "aehnlich": "karikatur-bildanalyse"
     }
    ],
    "summe_min": 90,
@@ -5715,7 +5932,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Arbeitsteilige Gruppenarbeit (Hardware, Software, Gehäuse)",
      "lernhandlung": "Material prüfen und Sensor nach Anleitung in drei Gruppen bauen",
-     "material": "Arbeitsblatt, Bauteile"
+     "material": "Arbeitsblatt, Bauteile",
+     "kennung": "gruppenarbeit-klassisch"
     },
     {
      "name": "Sicherung",
@@ -5723,7 +5941,8 @@
      "sozialform": "Plenum",
      "methode": "Messung mit Fehlerbetrachtung",
      "lernhandlung": "Sensor aufstellen, messen, Werte deuten und Fehler betrachten",
-     "material": "Arbeitsblatt, Sensor"
+     "material": "Arbeitsblatt, Sensor",
+     "kennung": "messreihe-auswertung"
     }
    ],
    "summe_min": 90,
@@ -5778,7 +5997,8 @@
      "sozialform": "Plenum",
      "methode": "Plenumsgespräch",
      "lernhandlung": "Vorwissen zum Begriff Klimawandel äußern",
-     "material": "Tafel"
+     "material": "Tafel",
+     "aehnlich": "klassendiskussion"
     },
     {
      "name": "Filmvorführung",
@@ -5786,7 +6006,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation (Kurzfilm)",
      "lernhandlung": "Kurzfilm zum Klimawandel ansehen",
-     "material": "Kurzfilm, Beamer, Laptop"
+     "material": "Kurzfilm, Beamer, Laptop",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Filmauswertung",
@@ -5794,7 +6015,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Gelenktes Plenumsgespräch mit Bildkarten",
      "lernhandlung": "Filminhalte wiedergeben, Begriffe klären, Ideen an der Tafel sammeln",
-     "material": "Bilder aus dem Film, Tafel"
+     "material": "Bilder aus dem Film, Tafel",
+     "aehnlich": "lehrgespraech"
     },
     {
      "name": "Eisschollen-Spiel",
@@ -5802,7 +6024,8 @@
      "sozialform": "Plenum",
      "methode": "Bewegungsspiel mit Geschichte",
      "lernhandlung": "Schrumpfenden Lebensraum erleben und Gefühle reflektieren",
-     "material": "Zeitungspapier, Eisbärbild"
+     "material": "Zeitungspapier, Eisbärbild",
+     "aehnlich": "bewegungspause"
     },
     {
      "name": "Deckenspiel",
@@ -5818,7 +6041,8 @@
      "sozialform": "Plenum",
      "methode": "Quizspiel '1, 2 oder 3'",
      "lernhandlung": "Wichtige Fakten durch Ecken-Wahl wiederholen",
-     "material": "Spielanleitung, Bilder"
+     "material": "Spielanleitung, Bilder",
+     "aehnlich": "abrufquiz"
     },
     {
      "name": "Vertiefung",
@@ -5881,7 +6105,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Unterrichtsgespräch mit Leitfragen",
      "lernhandlung": "Über Nutzen von Statistiken sprechen",
-     "material": null
+     "material": null,
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Vokabel- und Redemitteleinführung",
@@ -5889,7 +6114,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Unterrichtsgespräch",
      "lernhandlung": "Neue Fachwörter und Redemittel kennenlernen",
-     "material": "Redemittel-Übersicht"
+     "material": "Redemittel-Übersicht",
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Erarbeitung",
@@ -5897,7 +6123,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Gruppenarbeit",
      "lernhandlung": "Karten und Graphen mit Redemitteln besprechen, Notizen machen",
-     "material": "Arbeitsblätter AB01-AB05"
+     "material": "Arbeitsblätter AB01-AB05",
+     "kennung": "gruppenarbeit-klassisch"
     },
     {
      "name": "Expertenrunde",
@@ -5905,7 +6132,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Expertengruppen",
      "lernhandlung": "Ergebnisse in neuen Gruppen vorstellen",
-     "material": "Notizen"
+     "material": "Notizen",
+     "kennung": "gruppenpuzzle"
     },
     {
      "name": "Abschlussdiskussion",
@@ -5913,7 +6141,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Plenumsdiskussion",
      "lernhandlung": "Über den Klimawandel diskutieren",
-     "material": "Karten und Graphen"
+     "material": "Karten und Graphen",
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -5967,7 +6196,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Lehrerinput mit Beispiel-Storyboard, Mindmap",
      "lernhandlung": "Storyboard-Idee kennenlernen, Märchenwissen wiederholen",
-     "material": "Beispiel-Storyboard, Beamer"
+     "material": "Beispiel-Storyboard, Beamer",
+     "aehnlich": "impulsreferat"
     },
     {
      "name": "Märchenmerkmale auswürfeln",
@@ -5975,7 +6205,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Märchenwürfel",
      "lernhandlung": "Figuren, Ort, Bösewicht, Gegenstand und Ende erwürfeln",
-     "material": "Arbeitsblatt Märchenwürfel"
+     "material": "Arbeitsblatt Märchenwürfel",
+     "aehnlich": "kreatives-schreiben"
     },
     {
      "name": "Arbeitsphase",
@@ -5983,7 +6214,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Storyboard erstellen",
      "lernhandlung": "Geschichte in Bildern und Text im Storyboard planen",
-     "material": "Arbeitsblatt Storyboard, Stifte"
+     "material": "Arbeitsblatt Storyboard, Stifte",
+     "aehnlich": "videoprojekt"
     },
     {
      "name": "Reflexion",
@@ -5991,7 +6223,8 @@
      "sozialform": "Plenum",
      "methode": "Reflexionsgespräch",
      "lernhandlung": "Planungsprozess besprechen, Schwierigkeiten benennen",
-     "material": null
+     "material": null,
+     "aehnlich": "reflexionsprompt"
     },
     {
      "name": "Ausblick",
@@ -6077,7 +6310,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "Ergebnisse vorstellen und diskutieren",
-     "material": "Beamer"
+     "material": "Beamer",
+     "kennung": "referat"
     }
    ],
    "summe_min": 350,
@@ -6131,7 +6365,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Lehrervortrag, Diskussion",
      "lernhandlung": "Leitfrage zur Organzüchtung in den nächsten zehn Jahren aufnehmen",
-     "material": "Präsentation"
+     "material": "Präsentation",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Erarbeitung",
@@ -6139,7 +6374,8 @@
      "sozialform": "gemischt",
      "methode": "Lehrervortrag, selbstständige Recherche",
      "lernhandlung": "Erklärung zur Laborzüchtung von Blasen verfolgen und Informationen recherchieren",
-     "material": "Schülerinformationen, Weblinks"
+     "material": "Schülerinformationen, Weblinks",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Diskussion",
@@ -6147,7 +6383,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion",
      "lernhandlung": "Diskutieren, welche Organe künftig gezüchtet werden können",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Anwendung",
@@ -6155,7 +6392,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Diskussionskarten ordnen",
      "lernhandlung": "Fallbeispiel Ersatzluftröhre beurteilen und Ratschlag formulieren",
-     "material": "Diskussionskarten"
+     "material": "Diskussionskarten",
+     "aehnlich": "strukturlegetechnik"
     },
     {
      "name": "Abschluss",
@@ -6163,7 +6401,8 @@
      "sozialform": "Plenum",
      "methode": "Abstimmung, Diskussion",
      "lernhandlung": "Abstimmen und Entscheidungen vortragen",
-     "material": null
+     "material": null,
+     "aehnlich": "live-abstimmung"
     }
    ],
    "summe_min": null,
@@ -6233,7 +6472,8 @@
      "sozialform": "Plenum",
      "methode": "Schülervortrag",
      "lernhandlung": "Steckbriefe vorstellen und Alltag damals mit heute vergleichen",
-     "material": "Steckbriefe"
+     "material": "Steckbriefe",
+     "kennung": "referat"
     },
     {
      "name": "Ergebnissicherung",
@@ -6241,7 +6481,8 @@
      "sozialform": "Plenum",
      "methode": "Tafelanschrieb",
      "lernhandlung": "Arbeitsbedingungen von Kindern nennen und festhalten",
-     "material": "Tafel"
+     "material": "Tafel",
+     "aehnlich": "tafelbild-entwicklung"
     },
     {
      "name": "Hausaufgabe",
@@ -6306,7 +6547,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Karikaturanalyse",
      "lernhandlung": "Geschlechterstereotype an einer Karikatur hinterfragen",
-     "material": "Karikatur M1"
+     "material": "Karikatur M1",
+     "kennung": "karikatur-bildanalyse"
     },
     {
      "name": "Erarbeitung I",
@@ -6314,7 +6556,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Arbeitsteilige Statistikanalyse",
      "lernhandlung": "Statistiken zur Geschlechtergerechtigkeit ökonomisch auswerten",
-     "material": "Statistiken M2"
+     "material": "Statistiken M2",
+     "aehnlich": "gruppenarbeit-klassisch"
     },
     {
      "name": "Sicherung I",
@@ -6322,7 +6565,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Plenumsdiskussion",
      "lernhandlung": "Gruppenergebnisse sammeln, Überleitung zum Gendershift",
-     "material": "M2"
+     "material": "M2",
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Erarbeitung II",
@@ -6330,7 +6574,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Filmanalyse",
      "lernhandlung": "Grundwissen zum Gendershift aus einem Film erarbeiten",
-     "material": "Film, Arbeitsblatt"
+     "material": "Film, Arbeitsblatt",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Sicherung II",
@@ -6391,7 +6636,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Gruppenarbeit mit Briefings",
      "lernhandlung": "Je ein Themenblatt zur Klimakonferenz erarbeiten",
-     "material": "Arbeitsblätter 1-5"
+     "material": "Arbeitsblätter 1-5",
+     "kennung": "gruppenarbeit-klassisch"
     },
     {
      "name": "Präsentationsvorbereitung",
@@ -6399,7 +6645,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Gruppenarbeit",
      "lernhandlung": "Präsentationskonzept entwickeln und umsetzen (z. B. Nachrichtensendung, Theater, Folien)",
-     "material": null
+     "material": null,
+     "kennung": "gruppenarbeit-klassisch"
     },
     {
      "name": "Präsentation",
@@ -6407,7 +6654,8 @@
      "sozialform": "Plenum",
      "methode": "Gruppenpräsentation im Plenum",
      "lernhandlung": "Ergebnisse der Klasse vorstellen",
-     "material": null
+     "material": null,
+     "aehnlich": "referat"
     }
    ],
    "summe_min": 30,
@@ -6470,7 +6718,8 @@
      "sozialform": "gemischt",
      "methode": "Bildvergleich (Partnerarbeit) oder Gruppenrecherche",
      "lernhandlung": "KI-Gemälde mit Original vergleichen oder Entstehung eines KI-Bildes recherchieren",
-     "material": "digitale Pinnwand, Internet"
+     "material": "digitale Pinnwand, Internet",
+     "aehnlich": "partnerarbeit"
     },
     {
      "name": "Präsentation",
@@ -6478,7 +6727,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation und Diskussion",
      "lernhandlung": "Ergebnisse vorstellen und diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Abschluss",
@@ -6541,7 +6791,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "App und ihre Nutzung kennenlernen",
-     "material": "AR-App"
+     "material": "AR-App",
+     "kennung": "referat"
     },
     {
      "name": "Experimentierphase",
@@ -6549,7 +6800,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Experiment",
      "lernhandlung": "Versuch selbstständig aufbauen und durchführen (Aufgabenteile 1 und 2)",
-     "material": "Arbeitsblatt, Versuchsmaterial, AR-App"
+     "material": "Arbeitsblatt, Versuchsmaterial, AR-App",
+     "kennung": "experiment"
     },
     {
      "name": "Ergebnisvergleich",
@@ -6617,7 +6869,8 @@
      "sozialform": "Plenum",
      "methode": "Wiederholungsgespräch",
      "lernhandlung": "Teilchenmodell des Lichts und zentrale Formeln wiederholen",
-     "material": null
+     "material": null,
+     "aehnlich": "lehrgespraech"
     },
     {
      "name": "Erarbeitung",
@@ -6633,7 +6886,8 @@
      "sozialform": "Plenum",
      "methode": "Ergebnisvorstellung und Diskussion",
      "lernhandlung": "Recherche- und Rechenergebnisse vorstellen und abgleichen",
-     "material": null
+     "material": null,
+     "aehnlich": "referat"
     }
    ],
    "summe_min": 75,
@@ -6685,7 +6939,8 @@
      "sozialform": "Plenum",
      "methode": "Brainstorming",
      "lernhandlung": "Ideen für Online-Existenzgründungen sammeln, Vorwissen aktivieren",
-     "material": "M1"
+     "material": "M1",
+     "kennung": "brainstorming"
     },
     {
      "name": "Erarbeitung I",
@@ -6693,7 +6948,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Fallbeispiele zuordnen",
      "lernhandlung": "Rechtsformen erarbeiten und Fallbeispielen zuordnen",
-     "material": "M2"
+     "material": "M2",
+     "aehnlich": "fallstudie"
     },
     {
      "name": "Sicherung",
@@ -6701,7 +6957,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation und Diskussion",
      "lernhandlung": "Ergebnisse vorstellen und diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     }
    ],
    "summe_min": 45,
@@ -6755,7 +7012,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrervortrag",
      "lernhandlung": "Thema und Ablauf der Einheit kennenlernen",
-     "material": null
+     "material": null,
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Erarbeitung 1",
@@ -6771,7 +7029,8 @@
      "sozialform": "Plenum",
      "methode": "Schülerpräsentation und Diskussion",
      "lernhandlung": "Lösung vorstellen und diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Erarbeitung 2",
@@ -6787,7 +7046,8 @@
      "sozialform": "Plenum",
      "methode": "Tafelpräsentation und Diskussion",
      "lernhandlung": "Teillösungen an der Tafel vorstellen und besprechen",
-     "material": "Tafel"
+     "material": "Tafel",
+     "aehnlich": "referat"
     }
    ],
    "summe_min": 85,
@@ -6837,7 +7097,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Diskussion im Plenum",
      "lernhandlung": "Grundprinzipien der Relativitätstheorie besprechen",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Erarbeitung",
@@ -6845,7 +7106,8 @@
      "sozialform": "Plenum",
      "methode": "Gedankenversuch",
      "lernhandlung": "Beobachterperspektiven an einem Gedankenexperiment vergleichen",
-     "material": null
+     "material": null,
+     "kennung": "gedankenexperiment"
     },
     {
      "name": "Hausaufgabe",
@@ -6907,7 +7169,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Quellen- und Textarbeit mit Lesestrategien (ggf. STEX)",
      "lernhandlung": "Materialien zur Kolonialherrschaft und zum Aufstand auswerten, Rollen vorbereiten",
-     "material": "M1-M10, Rollenbeschreibungen"
+     "material": "M1-M10, Rollenbeschreibungen",
+     "aehnlich": "text-exzerpieren"
     },
     {
      "name": "Wissen anwenden",
@@ -6915,7 +7178,8 @@
      "sozialform": "Plenum",
      "methode": "Rollenspiel (Tribunal)",
      "lernhandlung": "Tribunal in Rollen durchführen, Jury fällt Urteil",
-     "material": "Ablaufbeschreibung, Anklageschrift, Rollenkarten"
+     "material": "Ablaufbeschreibung, Anklageschrift, Rollenkarten",
+     "kennung": "rollenspiel"
     },
     {
      "name": "Reflexion",
@@ -6977,7 +7241,8 @@
      "sozialform": "Plenum",
      "methode": "Impulsfrage mit Diskussion",
      "lernhandlung": "Über wichtige eigene Gesundheitsdaten diskutieren",
-     "material": null
+     "material": null,
+     "aehnlich": "klassendiskussion"
     },
     {
      "name": "Erarbeitung",
@@ -6985,7 +7250,8 @@
      "sozialform": "gemischt",
      "methode": "Interaktive Simulation",
      "lernhandlung": "ePA-Simulation durchlaufen, Funktionen zusammenfassen, Praxisfragen formulieren",
-     "material": "Online-Simulation"
+     "material": "Online-Simulation",
+     "kennung": "planspiel-simulation-computer"
     },
     {
      "name": "Erarbeitung I",
@@ -6993,7 +7259,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Video auswerten",
      "lernhandlung": "Zentrale Inhalte zur Sicherheitsarchitektur festhalten",
-     "material": "Erklärvideo"
+     "material": "Erklärvideo",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Erarbeitung II",
@@ -7001,7 +7268,8 @@
      "sozialform": "gemischt",
      "methode": "Fallarbeit",
      "lernhandlung": "Fragen zu Datenverwaltung, Kommunikation und Selbstverantwortung an einem Fall beantworten",
-     "material": "Fallbeschreibung"
+     "material": "Fallbeschreibung",
+     "kennung": "fallstudie"
     }
    ],
    "summe_min": 90,
@@ -7065,7 +7333,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Arbeitsteilige Gruppenarbeit mit Präsentation",
      "lernhandlung": "Je eine PLURV-Technik erarbeiten, vorstellen und auf eine Falschmeldung anwenden",
-     "material": "PLURV-Plakat"
+     "material": "PLURV-Plakat",
+     "kennung": "gruppenarbeit-klassisch"
     },
     {
      "name": "Arbeitsphase 2",
@@ -7073,7 +7342,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Faktencheck-Recherche",
      "lernhandlung": "Wahrheitsgehalt der Falschmeldungen mit Faktencheck-Seiten oder Suchmaschine prüfen",
-     "material": "Faktencheck-Internetseiten, digitale Endgeräte"
+     "material": "Faktencheck-Internetseiten, digitale Endgeräte",
+     "kennung": "quellenkritik-faktencheck"
     },
     {
      "name": "Abschluss und Fazit",
@@ -7152,7 +7422,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Demonstration durch Lehrkraft, Bildbearbeitung",
      "lernhandlung": "Lizenzfreie Pilzbilder herunterladen und freistellen",
-     "material": "Laptops, Online-Bildeditor"
+     "material": "Laptops, Online-Bildeditor",
+     "aehnlich": "demonstrationsexperiment"
     },
     {
      "name": "Abschluss",
@@ -7224,7 +7495,8 @@
      "sozialform": "Plenum",
      "methode": "Videopräsentation",
      "lernhandlung": "Einstiegsvideo zum elektromagnetischen Spektrum ansehen",
-     "material": "Video"
+     "material": "Video",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Erarbeitung",
@@ -7240,7 +7512,8 @@
      "sozialform": "Plenum",
      "methode": "Ergebnisvorstellung und Diskussion",
      "lernhandlung": "Recherche- und Versuchsergebnisse vorstellen und besprechen",
-     "material": null
+     "material": null,
+     "aehnlich": "referat"
     }
    ],
    "summe_min": 65,
@@ -7294,7 +7567,8 @@
      "sozialform": "gemischt",
      "methode": "Schlagzeilen als Impuls",
      "lernhandlung": "Über das eigene Risiko für Knochenerkrankungen nachdenken",
-     "material": "Schlagzeilen (Präsentation)"
+     "material": "Schlagzeilen (Präsentation)",
+     "aehnlich": "stummer-impuls"
     },
     {
      "name": "Erarbeitung",
@@ -7302,7 +7576,8 @@
      "sozialform": "gemischt",
      "methode": "Lehrervortrag und Lernspiel",
      "lernhandlung": "Muster in Daten mit dem Computerspiel analysieren",
-     "material": "Computerspiel \"Datendoktor\""
+     "material": "Computerspiel \"Datendoktor\"",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Anwendung",
@@ -7371,7 +7646,8 @@
      "sozialform": "Plenum",
      "methode": "Blitzlicht",
      "lernhandlung": "Vorwissen äußern, Überwinterungsarten kennenlernen, Reihenüberblick erhalten",
-     "material": "Wortkarten zu Überwinterungsarten"
+     "material": "Wortkarten zu Überwinterungsarten",
+     "kennung": "blitzlicht"
     },
     {
      "name": "Arbeitsphase",
@@ -7442,7 +7718,8 @@
      "sozialform": "Plenum",
      "methode": "Lehrererläuterung",
      "lernhandlung": "Thema und Sinn der Skivorbereitung kennenlernen",
-     "material": null
+     "material": null,
+     "aehnlich": "lehrervortrag"
     },
     {
      "name": "Aufbau",
@@ -7458,7 +7735,8 @@
      "sozialform": "Plenum",
      "methode": "Vormachen-Nachmachen, dann Bewegungsgeschichte",
      "lernhandlung": "Sprung-, Dehn-, Kräftigungs- und Koordinationsübungen einzeln üben und dann in einer Bewegungsgeschichte durchführen",
-     "material": "Musikanlage, Musik, Leitfaden"
+     "material": "Musikanlage, Musik, Leitfaden",
+     "kennung": "demonstration-nachmachen"
     },
     {
      "name": "Besprechungsphase",
@@ -7466,7 +7744,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Reflexionsfragen",
      "lernhandlung": "Beanspruchte Muskeln, Nutzen der Vorbereitung und Übungen für zu Hause besprechen",
-     "material": null
+     "material": null,
+     "aehnlich": "reflexionsprompt"
     },
     {
      "name": "Abbau",
@@ -7529,7 +7808,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Problematisierung über fiktive Schlagzeile",
      "lernhandlung": "In das Szenario einsteigen",
-     "material": "Schlagzeile"
+     "material": "Schlagzeile",
+     "aehnlich": "ankerfall"
     },
     {
      "name": "Erarbeitung",
@@ -7545,7 +7825,8 @@
      "sozialform": "Plenum",
      "methode": "Schülerpräsentation und -diskussion",
      "lernhandlung": "Animation mit eigenem Kommentar vorführen",
-     "material": "Animation"
+     "material": "Animation",
+     "kennung": "referat"
     },
     {
      "name": "Abschluss",
@@ -7553,7 +7834,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Modellkritik",
      "lernhandlung": "Schlagzeile kritisch prüfen, Modell diskutieren",
-     "material": "Folie"
+     "material": "Folie",
+     "kennung": "modellbildung"
     }
    ],
    "summe_min": null,
@@ -7607,7 +7889,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrervortrag",
      "lernhandlung": "Ziel vorstellen, Vorwissen aus dem Lernzirkel reaktivieren",
-     "material": null
+     "material": null,
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Aufgabenstellung",
@@ -7615,7 +7898,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrervortrag",
      "lernhandlung": "Material, Aufgabe und Regeln kennenlernen",
-     "material": "Aufgabenfolie"
+     "material": "Aufgabenfolie",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Experimentierphase",
@@ -7623,7 +7907,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Egg Race / Schülerexperiment",
      "lernhandlung": "Feuerlöscher planen, ausprobieren, verbessern und testen",
-     "material": "Spritzen, Brausetabletten"
+     "material": "Spritzen, Brausetabletten",
+     "kennung": "egg-race"
     },
     {
      "name": "Präsentation",
@@ -7689,7 +7974,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Impuls mit Folie, gelenktes Unterrichtsgespräch",
      "lernhandlung": "Mangelhaftes Diagramm betrachten und beurteilen",
-     "material": "OHP-Folie mit Diagramm"
+     "material": "OHP-Folie mit Diagramm",
+     "aehnlich": "stummer-impuls"
     },
     {
      "name": "Arbeitsauftrag",
@@ -7705,7 +7991,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "arbeitsgleiche Gruppenarbeit",
      "lernhandlung": "Arbeitsablauf und Gestaltungskriterien am Computer als Präsentation erstellen",
-     "material": "Computer, Präsentationsprogramm"
+     "material": "Computer, Präsentationsprogramm",
+     "aehnlich": "gruppenarbeit-klassisch"
     },
     {
      "name": "Präsentation",
@@ -7713,7 +8000,8 @@
      "sozialform": "Plenum",
      "methode": "Schülervorträge",
      "lernhandlung": "Gruppenergebnisse vorstellen",
-     "material": "Beamer"
+     "material": "Beamer",
+     "kennung": "referat"
     },
     {
      "name": "Auswertung",
@@ -7721,7 +8009,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "gelenktes Unterrichtsgespräch, ggf. fragend-entwickelnd",
      "lernhandlung": "Zweckmäßigste Präsentation diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Transfer",
@@ -7782,7 +8071,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Digitale Wortwolke",
      "lernhandlung": "Erste Vorstellungen zum Gründen sammeln",
-     "material": "M1, digitale Umfrage"
+     "material": "M1, digitale Umfrage",
+     "kennung": "wortwolke"
     },
     {
      "name": "Erarbeitung I",
@@ -7790,7 +8080,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Filmanalyse",
      "lernhandlung": "Eigenschaften und Fähigkeiten von Gründern aus Film herausarbeiten",
-     "material": "Film"
+     "material": "Film",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Sicherung I",
@@ -7806,7 +8097,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Positionslinie (digitale Umfrage)",
      "lernhandlung": "Zur eigenen Eignung als Gründer Stellung nehmen",
-     "material": "digitale Umfrage"
+     "material": "digitale Umfrage",
+     "kennung": "positionslinie"
     }
    ],
    "summe_min": 45,
@@ -7858,7 +8150,8 @@
      "sozialform": "Plenum",
      "methode": "Brainstorming",
      "lernhandlung": "Funktionen von Zeugnissen sammeln",
-     "material": null
+     "material": null,
+     "kennung": "brainstorming"
     },
     {
      "name": "Erarbeitung",
@@ -7874,7 +8167,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "Ergebnisse vorstellen, Vermutungen zum Fehlen offener Kritik äußern",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Hausaufgabe",
@@ -7936,7 +8230,8 @@
      "sozialform": "Plenum",
      "methode": "Brainstorming am Whiteboard und Videoinput",
      "lernhandlung": "Projektüberblick erhalten, Fragen zu Plastik sammeln, Videos ansehen",
-     "material": "Projektvideo oder Prototyp, Whiteboard, Videos"
+     "material": "Projektvideo oder Prototyp, Whiteboard, Videos",
+     "kennung": "brainstorming"
     },
     {
      "name": "Arbeitsphase 1",
@@ -7944,7 +8239,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Silent Brainstorming und Internetrecherche",
      "lernhandlung": "zu einem von vier Teilthemen erst allein notieren, dann recherchieren und Arbeitsblatt in der Gruppe ergänzen",
-     "material": "Arbeitsblätter 1-4, Computer"
+     "material": "Arbeitsblätter 1-4, Computer",
+     "aehnlich": "brainwriting-635"
     },
     {
      "name": "Präsentation der Gruppen",
@@ -7952,7 +8248,8 @@
      "sozialform": "Plenum",
      "methode": "Gruppenpräsentation",
      "lernhandlung": "Ergebnisse vorstellen und gemeinsamen Wissensstand herstellen",
-     "material": null
+     "material": null,
+     "aehnlich": "referat"
     },
     {
      "name": "Arbeitsphase 2",
@@ -7960,7 +8257,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Recherche mit Kurzpräsentation",
      "lernhandlung": "Upcycling-Ideen recherchieren, skizzieren und kurz vorstellen",
-     "material": "Arbeitsblatt 5"
+     "material": "Arbeitsblatt 5",
+     "aehnlich": "freie-internetrecherche"
     },
     {
      "name": "Ausblick",
@@ -8022,7 +8320,8 @@
      "sozialform": "Plenum",
      "methode": "Lehrervortrag",
      "lernhandlung": "Ablauf und Ziele des Projekts kennenlernen, Rückfragen stellen",
-     "material": "digitales Endgerät mit Projektverlauf"
+     "material": "digitales Endgerät mit Projektverlauf",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Quelle oder Darstellung?",
@@ -8030,7 +8329,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Gegenstandsimpuls mit Zuordnungsfrage",
      "lernhandlung": "Mitgebrachte Gegenstände als Quelle oder fiktive Darstellung einordnen und begründen",
-     "material": "exemplarische Objekte"
+     "material": "exemplarische Objekte",
+     "aehnlich": "stummer-impuls"
     },
     {
      "name": "Definition",
@@ -8054,7 +8354,8 @@
      "sozialform": "Plenum",
      "methode": "Sammeln an der Tafel",
      "lernhandlung": "Ideen und Kriterien für ein eigenes Objekt zusammentragen; Hausaufgabe erhalten",
-     "material": "Tafel, Hausaufgabenblatt zur Objektfindung"
+     "material": "Tafel, Hausaufgabenblatt zur Objektfindung",
+     "aehnlich": "brainstorming"
     }
    ],
    "summe_min": null,
@@ -8116,7 +8417,8 @@
      "sozialform": "gemischt",
      "methode": "Videoanalyse mit Arbeitsblatt",
      "lernhandlung": "Während und nach dem Video Bedeutung, Atombau und Allotrope erarbeiten",
-     "material": "Erklärvideo, Arbeitsblatt"
+     "material": "Erklärvideo, Arbeitsblatt",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Ergebnisvorstellung",
@@ -8124,7 +8426,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation und Diskussion",
      "lernhandlung": "Einzelne Ergebnisse vorstellen und diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Sicherung",
@@ -8132,7 +8435,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion",
      "lernhandlung": "Stundenfrage anhand der Ergebnisse beantworten und Hefteintrag anlegen",
-     "material": "Heft"
+     "material": "Heft",
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": 40,
@@ -8189,7 +8493,8 @@
      "sozialform": "Plenum",
      "methode": "Stiller Impuls, Lehrer-Schüler-Gespräch",
      "lernhandlung": "Assoziationen zur Ausgangssituation äußern und Problem formulieren",
-     "material": "Forumsbeitrag als Impuls"
+     "material": "Forumsbeitrag als Impuls",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Erarbeitung",
@@ -8197,7 +8502,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Themengleiche Partnerarbeit",
      "lernhandlung": "Merkmale des Dispokredits erarbeiten, Kontobewegungen darstellen und Zinsen berechnen",
-     "material": "Arbeitsblatt, Tabellenkalkulation"
+     "material": "Arbeitsblatt, Tabellenkalkulation",
+     "kennung": "partnerarbeit"
     },
     {
      "name": "Sicherung",
@@ -8205,7 +8511,8 @@
      "sozialform": "Plenum",
      "methode": "Schülerpräsentation, Lehrer-Schüler-Gespräch",
      "lernhandlung": "Ergebnisse vergleichen und besprechen",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Problemlösung",
@@ -8213,7 +8520,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Erarbeitendes Lehrer-Schüler-Gespräch",
      "lernhandlung": "Ausgangssituation aufgreifen und erklären",
-     "material": null
+     "material": null,
+     "aehnlich": "lehrgespraech"
     },
     {
      "name": "Transfer",
@@ -8274,7 +8582,8 @@
      "sozialform": "Plenum",
      "methode": "stummer Impuls mit Impulsfragen",
      "lernhandlung": "Assoziationen und Vorwissen zu Klimazonen äußern",
-     "material": "Tafel"
+     "material": "Tafel",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Erarbeitung",
@@ -8282,7 +8591,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Webrecherche",
      "lernhandlung": "Klimazonen auf einer Website erarbeiten und kurzen Lexikoneintrag schreiben",
-     "material": "Website zu Klimazonen"
+     "material": "Website zu Klimazonen",
+     "aehnlich": "freie-internetrecherche"
     },
     {
      "name": "Sicherung",
@@ -8290,7 +8600,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation und Diskussion",
      "lernhandlung": "Lexikoneinträge vorstellen, vergleichen und gelungenen Eintrag übernehmen",
-     "material": "Heft"
+     "material": "Heft",
+     "kennung": "referat"
     }
    ],
    "summe_min": null,
@@ -8345,7 +8656,8 @@
      "sozialform": "gemischt",
      "methode": "Hörquiz",
      "lernhandlung": "Songbeispiele vergleichen, Ergebnisse notieren und im Plenum besprechen",
-     "material": "Hörbeispiele, Arbeitsblatt"
+     "material": "Hörbeispiele, Arbeitsblatt",
+     "aehnlich": "lernspiel"
     },
     {
      "name": "Erarbeitung",
@@ -8361,7 +8673,8 @@
      "sozialform": "Plenum",
      "methode": "Gespräch im Plenum",
      "lernhandlung": "Definitionen und Möglichkeiten der Interpolation besprechen",
-     "material": "Arbeitsblatt"
+     "material": "Arbeitsblatt",
+     "aehnlich": "klassendiskussion"
     },
     {
      "name": "Vertiefung",
@@ -8369,7 +8682,8 @@
      "sozialform": "Plenum",
      "methode": "Videoanalyse mit Zwischenstopps",
      "lernhandlung": "Unterschiede und Rechtslage von Sample und Interpolation klären, Projektausblick erhalten",
-     "material": "Erklärvideo (englisch)"
+     "material": "Erklärvideo (englisch)",
+     "aehnlich": "lehrfilm-rezeption"
     }
    ],
    "summe_min": null,
@@ -8426,7 +8740,8 @@
      "sozialform": "gemischt",
      "methode": "Sitzkreis mit Hypothesenbildung",
      "lernhandlung": "Erfahrungen mit defektem Licht berichten, Vermutungen aufstellen und notieren",
-     "material": null
+     "material": null,
+     "kennung": "gespraechskreis"
     },
     {
      "name": "Lernspiel",
@@ -8434,7 +8749,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Digitales Lernspiel",
      "lernhandlung": "Levels durchspielen und Fantasie-Fahrrad ausdrucken",
-     "material": "Online-Lernspiel, Drucker"
+     "material": "Online-Lernspiel, Drucker",
+     "kennung": "serious-game"
     },
     {
      "name": "Auswertung des Spiels",
@@ -8442,7 +8758,8 @@
      "sozialform": "Plenum",
      "methode": "Unterrichtsgespräch mit Ausstellung der Ausdrucke",
      "lernhandlung": "Erlebtes und Fehlerursachen schildern, eigenes Fahrrad vorstellen",
-     "material": "Ausdrucke"
+     "material": "Ausdrucke",
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Reparatur und Experiment",
@@ -8450,7 +8767,8 @@
      "sozialform": "gemischt",
      "methode": "Experiment",
      "lernhandlung": "Fehlerquellen am echten Fahrrad prüfen; mit Lämpchen, Batterien und Kabeln Stromkreise bauen und dokumentieren",
-     "material": "Fahrrad, Lämpchen, Batterien, Kabel"
+     "material": "Fahrrad, Lämpchen, Batterien, Kabel",
+     "kennung": "experiment"
     },
     {
      "name": "Verkehrssicherheit und Präsentation",
@@ -8458,7 +8776,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "Merkmale eines verkehrssicheren Fahrrads besprechen und Ergebnisse vorstellen",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     }
    ],
    "summe_min": null,
@@ -8512,7 +8831,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Impulsfrage und gemeinsame Begriffsdefinition",
      "lernhandlung": "Einkaufsorte nennen und eine erste Definition von Handel erarbeiten und notieren",
-     "material": "Tafel, Heft"
+     "material": "Tafel, Heft",
+     "aehnlich": "erotematik"
     },
     {
      "name": "Erarbeitung: Visualisierung und Erweiterung der Definition",
@@ -8520,7 +8840,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Begriffe in Verlaufsdiagramm einordnen",
      "lernhandlung": "Handelskette darstellen, Groß- und Einzelhandel klären",
-     "material": "Arbeitsblatt M1, Tafelbild"
+     "material": "Arbeitsblatt M1, Tafelbild",
+     "aehnlich": "strukturlegetechnik"
     },
     {
      "name": "Erarbeitung: Bildzuordnung und -beschreibung",
@@ -8536,7 +8857,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Ergänzung der Heftdefinition",
      "lernhandlung": "Definition um Handelskette und Rolle des Staates ergänzen",
-     "material": "Heft"
+     "material": "Heft",
+     "aehnlich": "tafelabschrift-abschreiben"
     }
    ],
    "summe_min": 50,
@@ -8589,7 +8911,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrkraftvortrag",
      "lernhandlung": "in das Thema KI eingeführt werden",
-     "material": "Folien"
+     "material": "Folien",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Erarbeitung",
@@ -8605,7 +8928,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Gruppendiskussion",
      "lernhandlung": "Ergebnisse vergleichen und Ideen zur Verbesserung der KI sammeln",
-     "material": null
+     "material": null,
+     "aehnlich": "klassendiskussion"
     }
    ],
    "summe_min": 90,
@@ -8658,7 +8982,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Umfrage",
      "lernhandlung": "Mitschüler zu bekannten Klimaschutzinitiativen befragen und Ergebnisse in der Klasse auswerten",
-     "material": "Arbeitsblatt 1"
+     "material": "Arbeitsblatt 1",
+     "kennung": "umfrage"
     },
     {
      "name": "Recherche Fridays for Future",
@@ -8666,7 +8991,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Internetrecherche mit Präsentation",
      "lernhandlung": "Geschichte, Ziele und Forderungen recherchieren und als Poster oder Folien vorstellen",
-     "material": "Arbeitsblatt 1, Internet"
+     "material": "Arbeitsblatt 1, Internet",
+     "aehnlich": "freie-internetrecherche"
     },
     {
      "name": "Diskussion und regionale Recherche",
@@ -8674,7 +9000,8 @@
      "sozialform": "gemischt",
      "methode": "Diskussion; Recherche mit Handyclip",
      "lernhandlung": "Eigene Beiträge zum Klimaschutz diskutieren, lokale Initiativen recherchieren und im Kurzvideo vorstellen",
-     "material": "Arbeitsblatt 1, Handy"
+     "material": "Arbeitsblatt 1, Handy",
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -8750,7 +9077,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Geheimer Beobachtungsauftrag",
      "lernhandlung": "Romanseite lesen und dabei unauffällig eine Person beobachten",
-     "material": "Arbeitsblatt 1 (Beobachtungsauftrag), Romanseite"
+     "material": "Arbeitsblatt 1 (Beobachtungsauftrag), Romanseite",
+     "aehnlich": "kriteriengeleitete-beobachtung"
     },
     {
      "name": "Reflexion: Interview",
@@ -8758,7 +9086,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Partnerinterview",
      "lernhandlung": "Gefühle beim Beobachten und Beobachtetwerden erfragen und notieren",
-     "material": "Arbeitsblatt 2 (Befragung und Reflexion)"
+     "material": "Arbeitsblatt 2 (Befragung und Reflexion)",
+     "kennung": "drei-schritt-interview"
     },
     {
      "name": "Erarbeitung II: Gestaltung",
@@ -8766,7 +9095,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Kreatives Schreiben und Rauminstallation",
      "lernhandlung": "Kurzen dystopischen Text schreiben und mit Technik als Szene oder Installation umsetzen",
-     "material": "Technisches Equipment, Interviewergebnisse"
+     "material": "Technisches Equipment, Interviewergebnisse",
+     "kennung": "kreatives-schreiben"
     },
     {
      "name": "Präsentation und Reflexion",
@@ -8774,7 +9104,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Vorführung mit gemeinsamer Reflexion",
      "lernhandlung": "Inszenierungen vorführen, reflektieren und mit heutiger Überwachung vergleichen",
-     "material": null
+     "material": null,
+     "kennung": "vorfuehrung-rueckmeldung"
     }
    ],
    "summe_min": 75,
@@ -8827,7 +9158,8 @@
      "sozialform": "Plenum",
      "methode": "Ratespiel \"Aufgedeckt\" mit schrittweise aufgedecktem Foto",
      "lernhandlung": "Begriff anhand von Hinweisen erraten, erste Fragen zur Forschungsfrage sammeln",
-     "material": "Whiteboard-Datei mit Hinweisen und Foto"
+     "material": "Whiteboard-Datei mit Hinweisen und Foto",
+     "aehnlich": "lernspiel"
     },
     {
      "name": "Vorwissen aktivieren (Modul 2)",
@@ -8835,7 +9167,8 @@
      "sozialform": "Plenum",
      "methode": "Assoziationssammlung und Zuordnungsübung am Whiteboard",
      "lernhandlung": "Stichworte zu Geheimdienst und Stasi sammeln und Informationen zuordnen",
-     "material": "Interaktives Whiteboard"
+     "material": "Interaktives Whiteboard",
+     "aehnlich": "brainstorming"
     },
     {
      "name": "Erarbeitung (Modul 3)",
@@ -8843,7 +9176,8 @@
      "sozialform": "Plenum",
      "methode": "Quiz mit Antwort- und Vergleichsfolien",
      "lernhandlung": "Fragen zu Macht, Mitarbeitern und Kontrolle beantworten, MfS mit heutigen Diensten vergleichen",
-     "material": "Frage-, Antwort- und Vergleichsfolien"
+     "material": "Frage-, Antwort- und Vergleichsfolien",
+     "aehnlich": "abrufquiz"
     },
     {
      "name": "Vertiefung (Modul 4)",
@@ -8851,7 +9185,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Fallbeispiel mit Audio-/Videobeitrag, Gruppenarbeit und Präsentation",
      "lernhandlung": "Schicksal eines Stasi-Opfers erschließen, Vermutungen bilden, präsentieren und am zweiten Beitragsteil prüfen",
-     "material": "Audio- bzw. Videobeitrag, Aufgabenfolien"
+     "material": "Audio- bzw. Videobeitrag, Aufgabenfolien",
+     "aehnlich": "fallstudie"
     },
     {
      "name": "Schlussbetrachtung (Modul 5)",
@@ -8859,7 +9194,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Diskussion",
      "lernhandlung": "Forschungsfrage erneut aufgreifen und kontroverse Positionen diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -8913,7 +9249,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Quellenarbeit",
      "lernhandlung": "Verhältnis türkischer Jugendlicher zu Deutschland und Ausdruck in der Sprache herausarbeiten",
-     "material": "M1, M2"
+     "material": "M1, M2",
+     "aehnlich": "quellenkritik-faktencheck"
     },
     {
      "name": "Erarbeitung II",
@@ -8921,7 +9258,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Quellenarbeit",
      "lernhandlung": "Schwierigkeiten von Kindern türkischer Gastarbeiter benennen",
-     "material": "M3, M4"
+     "material": "M3, M4",
+     "aehnlich": "quellenkritik-faktencheck"
     },
     {
      "name": "Vermutungen",
@@ -8929,7 +9267,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Hypothesenbildung",
      "lernhandlung": "Vermuten, welche städtischen Einrichtungen Hilfe boten und wie",
-     "material": null
+     "material": null,
+     "aehnlich": "vorhersage-aufgabe"
     },
     {
      "name": "Präsentation",
@@ -8937,7 +9276,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "Ergebnisse als Folien oder Website dokumentieren und vorstellen",
-     "material": "PowerPoint oder Website"
+     "material": "PowerPoint oder Website",
+     "kennung": "referat"
     },
     {
      "name": "Projektideen (Vertiefung)",
@@ -9001,7 +9341,8 @@
      "sozialform": "Plenum",
      "methode": "Aktivierungsübung mit Timer",
      "lernhandlung": "Beim Scrollen mitzählen und über das Weiterscrollen sprechen",
-     "material": "Scroll-Präsentation"
+     "material": "Scroll-Präsentation",
+     "aehnlich": "aufwaermen"
     },
     {
      "name": "App-Entwicklungs-Lab",
@@ -9009,7 +9350,8 @@
      "sozialform": "gemischt",
      "methode": "Lehrererklärung mit Beispielen, Gestaltungsaufgabe, stiller Museumsrundgang",
      "lernhandlung": "Hooks kennenlernen, Lieblings-App gestalten, dann eine gesündere App entwerfen und betrachten",
-     "material": "Beispielbilder, Smartphone-Vorlagen, Symbolkarten, Bastelmaterial"
+     "material": "Beispielbilder, Smartphone-Vorlagen, Symbolkarten, Bastelmaterial",
+     "aehnlich": "lehrervortrag"
     },
     {
      "name": "Abschluss und Ausblick",
@@ -9070,7 +9412,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Moderierte Regelerklärung",
      "lernhandlung": "Spielidee und Regeln kennenlernen",
-     "material": "Spielwebsite"
+     "material": "Spielwebsite",
+     "aehnlich": "deduktives-erlaeutern"
     },
     {
      "name": "Spielphase",
@@ -9078,7 +9421,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Planspiel",
      "lernhandlung": "Als Gruppe eine Spielpartei führen, Taktiken entwickeln und verhandeln",
-     "material": "Keep Cool Online"
+     "material": "Keep Cool Online",
+     "kennung": "planspiel"
     },
     {
      "name": "Auswertung",
@@ -9143,7 +9487,8 @@
      "sozialform": "gemischt",
      "methode": "KI-Bingo mit kurzer Reflexion",
      "lernhandlung": "Eigene Erfahrungen mit KI auf dem Bingofeld markieren und im Plenum austauschen",
-     "material": "Arbeitsblatt KI-Bingo"
+     "material": "Arbeitsblatt KI-Bingo",
+     "kennung": "lern-bingo"
     },
     {
      "name": "Comic-Erstellung",
@@ -9159,7 +9504,8 @@
      "sozialform": "Plenum",
      "methode": "Galerierundgang und Abschlussdiskussion",
      "lernhandlung": "Comics der anderen betrachten und Einfluss von KI gemeinsam reflektieren",
-     "material": "Ausgestellte Comics"
+     "material": "Ausgestellte Comics",
+     "kennung": "museumsgang"
     }
    ],
    "summe_min": 45,
@@ -9224,7 +9570,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Kartensortierung, Internetrecherche, eigene Challenge entwerfen",
      "lernhandlung": "Challenges nach Gefahrenpotenzial einordnen, Folgen recherchieren, Kategorien verfeinern, harmlose Challenge entwickeln und präsentieren",
-     "material": "Challenge-Karten, Tablets"
+     "material": "Challenge-Karten, Tablets",
+     "aehnlich": "strukturlegetechnik"
     },
     {
      "name": "Abschluss",
@@ -9232,7 +9579,8 @@
      "sozialform": "Plenum",
      "methode": "Kahoot-Quiz",
      "lernhandlung": "Grenzen von Challenges festhalten und Gefahrenpotenzial im Quiz bewerten",
-     "material": "Kahoot"
+     "material": "Kahoot",
+     "aehnlich": "live-abstimmung"
     },
     {
      "name": "Ausblick",
@@ -9240,7 +9588,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Ideensammlung und Live-Demonstration",
      "lernhandlung": "Verhaltensmöglichkeiten sammeln, Meldefunktion kennenlernen, Feedback geben",
-     "material": "Flyer"
+     "material": "Flyer",
+     "kennung": "brainstorming"
     }
    ],
    "summe_min": 120,
@@ -9294,7 +9643,8 @@
      "sozialform": "gemischt",
      "methode": "Think-Pair-Share",
      "lernhandlung": "Zu einer provokanten Aussage nachdenken und diskutieren",
-     "material": "Arbeitsblatt 1"
+     "material": "Arbeitsblatt 1",
+     "kennung": "tps"
     },
     {
      "name": "Erarbeitung",
@@ -9302,7 +9652,8 @@
      "sozialform": "gemischt",
      "methode": "Videogestützte Erarbeitung",
      "lernhandlung": "Video ansehen, Gleichung und Ort der Fotosynthese erarbeiten, künstliche Fotosynthese erläutern",
-     "material": "Erklärvideo, Arbeitsblatt 2"
+     "material": "Erklärvideo, Arbeitsblatt 2",
+     "aehnlich": "erklaervideo"
     },
     {
      "name": "Sicherung",
@@ -9310,7 +9661,8 @@
      "sozialform": "Plenum",
      "methode": "Ergebnispräsentation und Diskussion",
      "lernhandlung": "Ergebnisse vorstellen, festhalten und diskutieren",
-     "material": null
+     "material": null,
+     "aehnlich": "referat"
     }
    ],
    "summe_min": 55,
@@ -9365,7 +9717,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Bild- oder Zitatimpuls im Sitzkreis",
      "lernhandlung": "Über das eigene Gottesbild ins Gespräch kommen",
-     "material": "Bild, Zitat oder Bibelvers"
+     "material": "Bild, Zitat oder Bibelvers",
+     "aehnlich": "stummer-impuls"
     },
     {
      "name": "Kreative Umsetzung",
@@ -9381,7 +9734,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Impulsfragen",
      "lernhandlung": "Vorstellungen erweitern und Leben im Himmel mit dem auf Erden vergleichen",
-     "material": null
+     "material": null,
+     "aehnlich": "erotematik"
     }
    ],
    "summe_min": null,
@@ -9435,7 +9789,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Gegenstandsimpuls mit Leitfrage",
      "lernhandlung": "Gemeinsamkeit verschiedener Malmaterialien erkennen und über Farben früher nachdenken",
-     "material": "Farbmaterialien (Tempera, Kreiden, Stifte)"
+     "material": "Farbmaterialien (Tempera, Kreiden, Stifte)",
+     "aehnlich": "stummer-impuls"
     },
     {
      "name": "Höhlenmalereien",
@@ -9443,7 +9798,8 @@
      "sozialform": "Plenum",
      "methode": "Virtueller Rundgang",
      "lernhandlung": "Bilder der Höhle von Lascaux betrachten und überlegen, womit gemalt wurde",
-     "material": "Online-Rundgang Lascaux"
+     "material": "Online-Rundgang Lascaux",
+     "aehnlich": "exkursion"
     },
     {
      "name": "Aufbau von Farben",
@@ -9451,7 +9807,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Erklärung mit Demonstration",
      "lernhandlung": "Rolle von Pigment und Bindemittel kennenlernen",
-     "material": "z. B. Paprikapulver und Öl"
+     "material": "z. B. Paprikapulver und Öl",
+     "aehnlich": "lehrervortrag"
     },
     {
      "name": "Pilzfarbenatlas",
@@ -9517,7 +9874,8 @@
      "sozialform": "Plenum",
      "methode": "Blitzlicht",
      "lernhandlung": "Erste Gedanken zu Berufen und Bewerbung äußern",
-     "material": null
+     "material": null,
+     "kennung": "blitzlicht"
     },
     {
      "name": "Selbst- und Fremdwahrnehmung",
@@ -9525,7 +9883,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Selbst- und Fremdeinschätzung",
      "lernhandlung": "Eigene Stärken und die eines Mitschülers notieren",
-     "material": "Arbeitsblatt Eigene Stärken und Schwächen"
+     "material": "Arbeitsblatt Eigene Stärken und Schwächen",
+     "aehnlich": "peer-assessment"
     },
     {
      "name": "Austausch",
@@ -9533,7 +9892,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion",
      "lernhandlung": "Ergebnisse vergleichen und besprechen",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -9590,7 +9950,8 @@
      "sozialform": "Plenum",
      "methode": "Begrüßung im Sitzkreis",
      "lernhandlung": "Thema und Ziel der Stunde erfahren",
-     "material": null
+     "material": null,
+     "aehnlich": "gespraechskreis"
     },
     {
      "name": "Aufwärmen",
@@ -9598,7 +9959,8 @@
      "sozialform": "Plenum",
      "methode": "Fangspiel Tupfball",
      "lernhandlung": "Muskulatur im Fangspiel erwärmen",
-     "material": "Softhandbälle, Parteibänder"
+     "material": "Softhandbälle, Parteibänder",
+     "aehnlich": "spielform-zielspiel"
     },
     {
      "name": "Kognitive Phase",
@@ -9606,7 +9968,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Lehrerdemonstration mit Beobachtungsauftrag",
      "lernhandlung": "Bewegung beobachten und Technikmerkmale benennen",
-     "material": "Handball"
+     "material": "Handball",
+     "kennung": "demonstrationsexperiment"
     },
     {
      "name": "Hinführung",
@@ -9614,7 +9977,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Partnerkorrektur mit Technikkarte",
      "lernhandlung": "Passen und Fangen gegen die Wand üben, Partner beobachtet und korrigiert",
-     "material": "Handbälle, Wand, Technikkarten"
+     "material": "Handbälle, Wand, Technikkarten",
+     "aehnlich": "peer-feedback-rubric"
     },
     {
      "name": "Anwendungsphase 1",
@@ -9622,7 +9986,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Lehrer-Schüler-Demonstration",
      "lernhandlung": "Passen und Fangen mit Partner im Stand",
-     "material": "Handbälle"
+     "material": "Handbälle",
+     "aehnlich": "demonstration-nachmachen"
     },
     {
      "name": "Anwendungsphase 2",
@@ -9630,7 +9995,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Übungsform in Gassen",
      "lernhandlung": "Passen in Vierergruppen mit verschiedenen Laufwegen",
-     "material": "Handbälle"
+     "material": "Handbälle",
+     "aehnlich": "methodische-uebungsreihe"
     },
     {
      "name": "Anwendungsphase 3",
@@ -9638,7 +10004,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Übungsform im Viereck",
      "lernhandlung": "Ball in der Bewegung fangen und passen, Richtungswechsel auf Signal",
-     "material": "Handbälle, Pylonen"
+     "material": "Handbälle, Pylonen",
+     "aehnlich": "methodische-uebungsreihe"
     },
     {
      "name": "Anwendungsphase 4",
@@ -9646,7 +10013,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Zahlenpassen",
      "lernhandlung": "In fester Reihenfolge frei im Raum passen",
-     "material": "Handbälle"
+     "material": "Handbälle",
+     "aehnlich": "spielform-zielspiel"
     },
     {
      "name": "Anwendungsphase 5",
@@ -9654,7 +10022,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Spiel Tigerball",
      "lernhandlung": "Passen und Fangen gegen Gegenspieler anwenden",
-     "material": "Handbälle, Pylonen"
+     "material": "Handbälle, Pylonen",
+     "aehnlich": "spielform-zielspiel"
     },
     {
      "name": "Reflexion",
@@ -9662,7 +10031,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Sitzkreis mit Fragen",
      "lernhandlung": "Schwierigkeiten bei Technik und Spiel besprechen",
-     "material": null
+     "material": null,
+     "kennung": "gespraechskreis"
     }
    ],
    "summe_min": 80,
@@ -9717,7 +10087,8 @@
      "sozialform": "gemischt",
      "methode": "Tandemvergleich der Startseiten",
      "lernhandlung": "Vorgeschlagene Inhalte vergleichen, Unterschiede deuten und Filterblase kennenlernen",
-     "material": "Smartphones oder Tablets"
+     "material": "Smartphones oder Tablets",
+     "aehnlich": "partnerarbeit"
     },
     {
      "name": "Erarbeitung",
@@ -9725,7 +10096,8 @@
      "sozialform": "gemischt",
      "methode": "Partnerarbeit mit Tabelle, Sammlung am Whiteboard",
      "lernhandlung": "Erklärtext lesen, Chancen und Risiken notieren, sammeln und auf andere Plattformen übertragen",
-     "material": "Arbeitsblatt, Whiteboard"
+     "material": "Arbeitsblatt, Whiteboard",
+     "kennung": "partnerarbeit"
     },
     {
      "name": "Ausblick",
@@ -9793,7 +10165,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Moderierter Stuhlkreis mit aktivem Zuhören",
      "lernhandlung": "Geschichten freiwillig vorstellen, Gefühle herausarbeiten und empathisch reagieren",
-     "material": "Lehrkräftematerial 4 (aktives Zuhören)"
+     "material": "Lehrkräftematerial 4 (aktives Zuhören)",
+     "kennung": "gespraechskreis"
     }
    ],
    "summe_min": null,
@@ -9848,7 +10221,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Fallstudie, Lehrervortrag am Beamer mit Unterrichtsgespräch",
      "lernhandlung": "Fall kennenlernen, Diabetestypen unterscheiden",
-     "material": "Fallstudie, Beamer"
+     "material": "Fallstudie, Beamer",
+     "kennung": "fallstudie"
     },
     {
      "name": "Sammlung",
@@ -9856,7 +10230,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Mindmap",
      "lernhandlung": "Stichworte sammeln und gemeinsame Mindmap erstellen",
-     "material": "Tafel/Whiteboard"
+     "material": "Tafel/Whiteboard",
+     "kennung": "mind-mapping"
     },
     {
      "name": "Erarbeitung",
@@ -9864,7 +10239,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "arbeitsteilige Partnerarbeit",
      "lernhandlung": "Informationsblätter lesen und Aufgaben bearbeiten",
-     "material": "Informationsblätter"
+     "material": "Informationsblätter",
+     "aehnlich": "partnerarbeit"
     },
     {
      "name": "Recherche",
@@ -9872,7 +10248,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Internetrecherche",
      "lernhandlung": "Eigenes Thema ausgehend vom Arbeitsblatt recherchieren",
-     "material": "Arbeitsblatt, Internet, Fachliteratur"
+     "material": "Arbeitsblatt, Internet, Fachliteratur",
+     "aehnlich": "freie-internetrecherche"
     },
     {
      "name": "Aufteilung/Hausaufgabe",
@@ -9943,7 +10320,8 @@
      "sozialform": "gemischt",
      "methode": "Unterrichtsgang mit Expertengespräch, Sortieren auf Plakate",
      "lernhandlung": "Mülltonnen benennen, Entsorgungssystem erklärt bekommen, Buffet-Gegenstände Müllkategorien zuordnen",
-     "material": "Müllcontainer der Schule, Plakate zu Müllkategorien"
+     "material": "Müllcontainer der Schule, Plakate zu Müllkategorien",
+     "kennung": "exkursion"
     },
     {
      "name": "Ergebnissicherung",
@@ -10010,7 +10388,8 @@
      "sozialform": "Plenum",
      "methode": "Themeneinführung im Innenstirnkreis",
      "lernhandlung": "Einstimmung auf das Winterturnen",
-     "material": null
+     "material": null,
+     "aehnlich": "gespraechskreis"
     },
     {
      "name": "Hinführungsphase",
@@ -10018,7 +10397,8 @@
      "sozialform": "Plenum",
      "methode": "Vormachen-Nachmachen",
      "lernhandlung": "Dehnübungen nachmachen und zu Wintermotiv umgestalten",
-     "material": null
+     "material": null,
+     "kennung": "demonstration-nachmachen"
     },
     {
      "name": "Demonstrationsphase",
@@ -10026,7 +10406,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrerdemonstration",
      "lernhandlung": "Mimik und Gestik der Lehrkraft beobachten",
-     "material": "Kasten, Musik"
+     "material": "Kasten, Musik",
+     "kennung": "demonstrationsexperiment"
     },
     {
      "name": "Vorbereitungsphase",
@@ -10034,7 +10415,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Bewegungsformen ausprobieren an Stationen",
      "lernhandlung": "Zugeteiltes Gerät kennenlernen und einfache Bewegungen turnen",
-     "material": "Geräte für 4 Stationen"
+     "material": "Geräte für 4 Stationen",
+     "aehnlich": "stationstraining-bewegung"
     },
     {
      "name": "Hauptphase I",
@@ -10042,7 +10424,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Stationsarbeit",
      "lernhandlung": "Choreografie zur Musik an der Station erarbeiten",
-     "material": "Geräte, Musik, Aufgabenkarte"
+     "material": "Geräte, Musik, Aufgabenkarte",
+     "kennung": "stationenlernen"
     },
     {
      "name": "Hauptphase II/Präsentation",
@@ -10050,7 +10433,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "Bewegungsgeschichte vorführen",
-     "material": "Geräte, Musik"
+     "material": "Geräte, Musik",
+     "kennung": "referat"
     },
     {
      "name": "Reflexionsphase",
@@ -10058,7 +10442,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Reflexionsfragen der Lehrkraft",
      "lernhandlung": "Erkennbarkeit der Motive beurteilen",
-     "material": null
+     "material": null,
+     "aehnlich": "reflexionsprompt"
     }
    ],
    "summe_min": 45,
@@ -10114,7 +10499,8 @@
      "sozialform": "Plenum",
      "methode": "gedankliche Flugreise per Präsentation",
      "lernhandlung": "Präsentation verfolgen und eigene Reiseerfahrungen erzählen",
-     "material": "PowerPoint an digitaler Tafel"
+     "material": "PowerPoint an digitaler Tafel",
+     "aehnlich": "fantasiereise"
     },
     {
      "name": "Problemaufriss und Einführung",
@@ -10122,7 +10508,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrerdemonstration der Anwendung",
      "lernhandlung": "Funktionsweise des virtuellen Rundgangs kennenlernen",
-     "material": "digitale Tafel, Google Arts & Culture"
+     "material": "digitale Tafel, Google Arts & Culture",
+     "aehnlich": "demonstrationsexperiment"
     },
     {
      "name": "Auftragsklärung",
@@ -10138,7 +10525,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "virtueller Museumsrundgang, kollaboratives Schreiben",
      "lernhandlung": "Museum virtuell besuchen, Kunstwerk und Auftrag wählen, Requisiten notieren",
-     "material": "Tablets/PCs, ZUMPad oder Arbeitsblatt"
+     "material": "Tablets/PCs, ZUMPad oder Arbeitsblatt",
+     "aehnlich": "museumsgang"
     },
     {
      "name": "Abschluss",
@@ -10146,7 +10534,8 @@
      "sozialform": "Plenum",
      "methode": "Plenumsrunde",
      "lernhandlung": "Stunde reflektieren, virtuellen und echten Museumsbesuch vergleichen",
-     "material": null
+     "material": null,
+     "aehnlich": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -10201,7 +10590,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "stummer Impuls",
      "lernhandlung": "Sich über Einstiegsfolie austauschen",
-     "material": "Arbeitsblatt 1 (Folie)"
+     "material": "Arbeitsblatt 1 (Folie)",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Erarbeitung I",
@@ -10209,7 +10599,8 @@
      "sozialform": "gemischt",
      "methode": "Videoanalyse",
      "lernhandlung": "Wesen der Krankheit und Mutagene aus Video erarbeiten, Text verfassen",
-     "material": "Video Abschnitt I, Arbeitsblatt 2"
+     "material": "Video Abschnitt I, Arbeitsblatt 2",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Sicherung I",
@@ -10217,7 +10608,8 @@
      "sozialform": "Plenum",
      "methode": "Vorlesen und Diskussion",
      "lernhandlung": "Ergebnisse vortragen und diskutieren, Hefteintrag",
-     "material": null
+     "material": null,
+     "kennung": "vorlesen-lesung"
     },
     {
      "name": "Erarbeitung II",
@@ -10225,7 +10617,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Videoanalyse mit schematischer Darstellung",
      "lernhandlung": "Wirkungsweise von Tumorviren schematisch darstellen",
-     "material": "Video Abschnitt II, Arbeitsblatt 2"
+     "material": "Video Abschnitt II, Arbeitsblatt 2",
+     "aehnlich": "lehrfilm-rezeption"
     },
     {
      "name": "Sicherung II",
@@ -10233,7 +10626,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Präsentation / Gruppengespräche",
      "lernhandlung": "Ergebnisse vorstellen und diskutieren",
-     "material": null
+     "material": null,
+     "aehnlich": "referat"
     },
     {
      "name": "Erarbeitung III",
@@ -10241,7 +10635,8 @@
      "sozialform": "Plenum",
      "methode": "Sammlung an der Tafel",
      "lernhandlung": "Therapiemöglichkeiten sammeln, Prävention diskutieren",
-     "material": "Video Abschnitt III, Arbeitsblatt 2, Tafel"
+     "material": "Video Abschnitt III, Arbeitsblatt 2, Tafel",
+     "aehnlich": "brainstorming"
     },
     {
      "name": "Sicherung III",
@@ -10332,7 +10727,8 @@
      "sozialform": "gemischt",
      "methode": "Vormachen-Nachmachen",
      "lernhandlung": "Eigene Bewegung zur Zahl ausdenken und vorstellen, Klasse wiederholt",
-     "material": null
+     "material": null,
+     "kennung": "demonstration-nachmachen"
     },
     {
      "name": "Spiel kennenlernen",
@@ -10340,7 +10736,8 @@
      "sozialform": "Plenum",
      "methode": "Flitzer-Spiel (Basisversion)",
      "lernhandlung": "Spielregeln kennenlernen und Spiel komplett durchspielen",
-     "material": "Spielregeln (Arbeitsblatt für Lehrkraft)"
+     "material": "Spielregeln (Arbeitsblatt für Lehrkraft)",
+     "aehnlich": "spielform-zielspiel"
     },
     {
      "name": "Rollenwechsel",
@@ -10348,7 +10745,8 @@
      "sozialform": "Plenum",
      "methode": "Flitzer-Spiel mit neuen Rollen",
      "lernhandlung": "Spiel in anderer Rolle wiederholen",
-     "material": null
+     "material": null,
+     "aehnlich": "spielform-zielspiel"
     }
    ],
    "summe_min": 45,
@@ -10401,7 +10799,8 @@
      "sozialform": "Plenum",
      "methode": "Brainstorming an der Tafel",
      "lernhandlung": "Aus Kundensicht Erwartungen an Verkaufspersonal nennen",
-     "material": "Tafel"
+     "material": "Tafel",
+     "kennung": "brainstorming"
     },
     {
      "name": "Erarbeitung",
@@ -10409,7 +10808,8 @@
      "sozialform": "Stationen",
      "methode": "Stationenlernen",
      "lernhandlung": "Fünf Fallbeispiele an Stationen bearbeiten und im Uhrzeigersinn wechseln",
-     "material": "Arbeitsblätter 1-5"
+     "material": "Arbeitsblätter 1-5",
+     "kennung": "stationenlernen"
     },
     {
      "name": "Auswertung",
@@ -10417,7 +10817,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "Ergebnisse je Station präsentieren und besprechen",
-     "material": "Lösungen"
+     "material": "Lösungen",
+     "kennung": "referat"
     }
    ],
    "summe_min": 30,
@@ -10479,7 +10880,8 @@
      "sozialform": "Stationen",
      "methode": "Stationenarbeit in Kleingruppen",
      "lernhandlung": "Buchseiten zu Steckbrief, Festen und anderen Ländern digital gestalten",
-     "material": "Arbeitsblätter 1-3, Tablets mit Book Creator"
+     "material": "Arbeitsblätter 1-3, Tablets mit Book Creator",
+     "kennung": "stationenlernen"
     },
     {
      "name": "Präsentation",
@@ -10487,7 +10889,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "Digitale Bücher oder Lernplakate einander vorstellen",
-     "material": "digitales Buch oder Lernplakat"
+     "material": "digitales Buch oder Lernplakat",
+     "kennung": "referat"
     }
    ],
    "summe_min": null,
@@ -10540,7 +10943,8 @@
      "sozialform": "Plenum",
      "methode": "Begriffssammlung (impulssetzendes Verfahren)",
      "lernhandlung": "Begriffe zu erneuerbaren Energien sammeln und nach Nutzung ordnen",
-     "material": "Tafel oder digital"
+     "material": "Tafel oder digital",
+     "aehnlich": "brainstorming"
     },
     {
      "name": "Erarbeitung",
@@ -10548,7 +10952,8 @@
      "sozialform": "gemischt",
      "methode": "Think-Pair-Share",
      "lernhandlung": "Arbeitsblatt bearbeiten und Position zu einem Zitat beziehen",
-     "material": "Arbeitsblatt 1"
+     "material": "Arbeitsblatt 1",
+     "kennung": "tps"
     },
     {
      "name": "Ergebnissicherung",
@@ -10690,7 +11095,8 @@
      "sozialform": "Plenum",
      "methode": "Sitzkreis mit Leitfragen",
      "lernhandlung": "Wissen über die Deponie aus vorigen Stunden abrufen",
-     "material": "Kissen/Stuhlkreis, Duftkerze, Musik"
+     "material": "Kissen/Stuhlkreis, Duftkerze, Musik",
+     "kennung": "gespraechskreis"
     },
     {
      "name": "Gespräch über eigenes Wohlbefinden",
@@ -10698,7 +11104,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Sitzkreisgespräch",
      "lernhandlung": "über eigene Lebensbedingungen sprechen und mit den Kindern auf der Deponie vergleichen",
-     "material": null
+     "material": null,
+     "kennung": "gespraechskreis"
     },
     {
      "name": "Erarbeitung Kinderrechte",
@@ -10706,7 +11113,8 @@
      "sozialform": "gemischt",
      "methode": "Erklärvideos und Arbeitsblatt",
      "lernhandlung": "zwei Videos ansehen, Verständnis klären, Kinderrechte auf dem Arbeitsblatt für die Deponie bewerten",
-     "material": "zwei Erklärvideos, Arbeitsblatt 01, Tafel"
+     "material": "zwei Erklärvideos, Arbeitsblatt 01, Tafel",
+     "kennung": "erklaervideo"
     },
     {
      "name": "Auswertung",
@@ -10714,7 +11122,8 @@
      "sozialform": "Plenum",
      "methode": "Abfrage und Abstimmung",
      "lernhandlung": "Bewertungen sammeln, auszählen und gemeinsam ein Fazit ziehen",
-     "material": "Tafel"
+     "material": "Tafel",
+     "aehnlich": "live-abstimmung"
     }
    ],
    "summe_min": 50,
@@ -10770,7 +11179,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Quiz mit Lösungswort",
      "lernhandlung": "Quiz zur Wiederholung lösen",
-     "material": "Arbeitsblatt 01, Ausmalbild (AB 02) für Schnelle"
+     "material": "Arbeitsblatt 01, Ausmalbild (AB 02) für Schnelle",
+     "aehnlich": "abrufquiz"
     },
     {
      "name": "Unterrichtsgespräch",
@@ -10778,7 +11188,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Impulsfragen im Stuhlkreis",
      "lernhandlung": "Von Reparaturerfahrungen erzählen, Begriff recyceln kennenlernen",
-     "material": "ggf. Flyer von Schneiderei oder Repair-Café"
+     "material": "ggf. Flyer von Schneiderei oder Repair-Café",
+     "aehnlich": "gespraechskreis"
     },
     {
      "name": "Film",
@@ -10786,7 +11197,8 @@
      "sozialform": "Plenum",
      "methode": "Lehrfilm",
      "lernhandlung": "Film über Kleidung aus Plastikflaschen anschauen",
-     "material": "Sendung mit der Maus (PET-Recycling)"
+     "material": "Sendung mit der Maus (PET-Recycling)",
+     "kennung": "lehrfilm-rezeption"
     },
     {
      "name": "Abschluss",
@@ -10847,7 +11259,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrerdemonstration",
      "lernhandlung": "Scratch-Oberfläche, Speichern, Figuren und Erweiterungen kennenlernen",
-     "material": "Computer/Projektion"
+     "material": "Computer/Projektion",
+     "kennung": "demonstrationsexperiment"
     },
     {
      "name": "Arbeitsphase",
@@ -10855,7 +11268,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "angeleitetes Programmieren Schritt für Schritt",
      "lernhandlung": "Übersetzerprogramm nach Anweisungen bauen",
-     "material": "Scratch mit Erweiterung Übersetzen"
+     "material": "Scratch mit Erweiterung Übersetzen",
+     "aehnlich": "direkte-instruktion"
     },
     {
      "name": "Abschluss",
@@ -10917,7 +11331,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrerstatement",
      "lernhandlung": "Dimensionen des Universums und Hintergrund des Nobelpreises 2020 kennenlernen",
-     "material": "Arbeitsblatt 1"
+     "material": "Arbeitsblatt 1",
+     "aehnlich": "lehrervortrag"
     },
     {
      "name": "Erarbeitung",
@@ -10925,7 +11340,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Internetrecherche mit Animationen und Videos",
      "lernhandlung": "Lebenszyklen von Sternen bis zum Weißen Zwerg oder Schwarzen Loch erarbeiten; Rechercheaufgabe als Hausaufgabe",
-     "material": "Animationen, Videos, Arbeitsblatt 2"
+     "material": "Animationen, Videos, Arbeitsblatt 2",
+     "aehnlich": "freie-internetrecherche"
     }
    ],
    "summe_min": 45,
@@ -10980,7 +11396,8 @@
      "sozialform": "Plenum",
      "methode": "Sitzkreis mit Erzählimpuls",
      "lernhandlung": "Von bekannten Fliesenmustern erzählen",
-     "material": null
+     "material": null,
+     "kennung": "gespraechskreis"
     },
     {
      "name": "Lernspiel und Austausch",
@@ -10988,7 +11405,8 @@
      "sozialform": "gemischt",
      "methode": "Lernspiel am Computer, anschließendes Gespräch",
      "lernhandlung": "Muster mit Quadraten und Dreiecken legen, eigene erfinden und vorstellen",
-     "material": "Lernspiel Felia legt Fliesen"
+     "material": "Lernspiel Felia legt Fliesen",
+     "kennung": "lernspiel"
     },
     {
      "name": "Eigene Fliesenformen",
@@ -10996,7 +11414,8 @@
      "sozialform": "gemischt",
      "methode": "Sitzkreis und Knabbertechnik",
      "lernhandlung": "Andere Pflasterformen nennen und eigene Fliesenformen herstellen",
-     "material": "Papier"
+     "material": "Papier",
+     "kennung": "gespraechskreis"
     },
     {
      "name": "Vertiefung Spiegel",
@@ -11004,7 +11423,8 @@
      "sozialform": "gemischt",
      "methode": "Experiment mit Spiegeln",
      "lernhandlung": "Mit Spiegeln experimentieren, Spiegel-Tangram basteln, Wissenstexte lesen",
-     "material": "Spiegel, Bastelmaterial, Webseite"
+     "material": "Spiegel, Bastelmaterial, Webseite",
+     "aehnlich": "experiment"
     },
     {
      "name": "Präsentation",
@@ -11012,7 +11432,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "Ergebnisse vorstellen",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     }
    ],
    "summe_min": null,
@@ -11091,7 +11512,8 @@
      "sozialform": "Plenum",
      "methode": "Elevator Pitch",
      "lernhandlung": "Berufsvorschläge kurz vorstellen und sich über Berufe informieren",
-     "material": "Differenzierungskarte"
+     "material": "Differenzierungskarte",
+     "kennung": "elevator-pitch"
     },
     {
      "name": "Erarbeitung II",
@@ -11154,7 +11576,8 @@
      "sozialform": "gemischt",
      "methode": "Quiz",
      "lernhandlung": "Quiz zum Digitalisierungsstand im Handwerk lösen",
-     "material": "Arbeitsblatt 1 (Quiz), optional Kahoot"
+     "material": "Arbeitsblatt 1 (Quiz), optional Kahoot",
+     "aehnlich": "abrufquiz"
     },
     {
      "name": "Überleitung",
@@ -11162,7 +11585,8 @@
      "sozialform": "Plenum",
      "methode": "Stummer Impuls mit Clustern",
      "lernhandlung": "Assoziationen zum Begriff notieren, mit Oberbegriffen clustern und auswerten",
-     "material": "Tafel/Smartboard"
+     "material": "Tafel/Smartboard",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Erarbeitung",
@@ -11170,7 +11594,8 @@
      "sozialform": "gemischt",
      "methode": "Think-Pair-Share",
      "lernhandlung": "Infotext lesen, austauschen, Begriffe gemeinsam definieren; Mindmap zu Auswirkungen erstellen",
-     "material": "Arbeitsblatt 2"
+     "material": "Arbeitsblatt 2",
+     "kennung": "tps"
     },
     {
      "name": "Recherche und Präsentation",
@@ -11178,7 +11603,8 @@
      "sozialform": null,
      "methode": "Internetrecherche mit Präsentation",
      "lernhandlung": "Beispiele für Digitalisierung im Handwerk recherchieren und vorstellen",
-     "material": "Arbeitsblatt 2, Internet"
+     "material": "Arbeitsblatt 2, Internet",
+     "aehnlich": "freie-internetrecherche"
     }
    ],
    "summe_min": null,
@@ -11232,7 +11658,8 @@
      "sozialform": "Plenum",
      "methode": "stummer Impuls (Bildvergleich)",
      "lernhandlung": "Vermutungen zum Zusammenhang zweier Bilder äußern",
-     "material": "Bilder Libelle und Hubschrauber"
+     "material": "Bilder Libelle und Hubschrauber",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Film",
@@ -11240,7 +11667,8 @@
      "sozialform": "Plenum",
      "methode": "Lehrfilm",
      "lernhandlung": "Video zur Bionik gemeinsam ansehen",
-     "material": "Löwenzahn-Video"
+     "material": "Löwenzahn-Video",
+     "kennung": "lehrfilm-rezeption"
     },
     {
      "name": "Einführung",
@@ -11256,7 +11684,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Lernumgebung mit Wahlaufgaben",
      "lernhandlung": "Arbeitsblätter und interaktive Aufgaben bearbeiten",
-     "material": "Arbeitsblätter, Computer"
+     "material": "Arbeitsblätter, Computer",
+     "aehnlich": "lerntheke"
     },
     {
      "name": "Zwischenbericht",
@@ -11264,7 +11693,8 @@
      "sozialform": "Plenum",
      "methode": "Zwischenreflexion",
      "lernhandlung": "Arbeitsstand berichten, Probleme lösen",
-     "material": null
+     "material": null,
+     "aehnlich": "reflexionsprompt"
     },
     {
      "name": "Präsentation",
@@ -11272,7 +11702,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "Forscherergebnisse vorstellen, Geschichten vorlesen",
-     "material": "Arbeitsblatt 8"
+     "material": "Arbeitsblatt 8",
+     "kennung": "referat"
     },
     {
      "name": "Abschluss",
@@ -11280,7 +11711,8 @@
      "sozialform": "Plenum",
      "methode": "Wettfliegen mit Papierfliegern",
      "lernhandlung": "Papierflieger fliegen lassen",
-     "material": "Papierflieger"
+     "material": "Papierflieger",
+     "aehnlich": "egg-race"
     }
    ],
    "summe_min": null,
@@ -11335,7 +11767,8 @@
      "sozialform": "Plenum",
      "methode": "Bildimpuls mit Brainstorming",
      "lernhandlung": "Zu Bildern alter und neuer Anlagen Ideen sammeln",
-     "material": "Bildcollage"
+     "material": "Bildcollage",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Informationsphase",
@@ -11359,7 +11792,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion",
      "lernhandlung": "Ergebnisse vergleichen und diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Vertiefung",
@@ -11367,7 +11801,8 @@
      "sozialform": null,
      "methode": "Rollenspiel",
      "lernhandlung": "Verschiedene Sichtweisen auf Repowering einnehmen",
-     "material": "Arbeitsblatt 2"
+     "material": "Arbeitsblatt 2",
+     "kennung": "rollenspiel"
     },
     {
      "name": "Abschluss",
@@ -11375,7 +11810,8 @@
      "sozialform": "Plenum",
      "methode": "Abschlussdiskussion",
      "lernhandlung": "Begründet Stellung zum Repowering nehmen",
-     "material": "Bildcollage"
+     "material": "Bildcollage",
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -11431,7 +11867,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Modellierungsaufgabe",
      "lernhandlung": "Kosten einer Exkursion als Term aufstellen, fehlende Werte schätzen oder recherchieren",
-     "material": "Schülerblatt 1, Smartphone"
+     "material": "Schülerblatt 1, Smartphone",
+     "aehnlich": "modellbildung"
     },
     {
      "name": "Besprechung der Terme",
@@ -11439,7 +11876,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "fragend-entwickelndes Unterrichtsgespräch",
      "lernhandlung": "Terme an der Tafel vorstellen und auf Richtigkeit und Unterschiede prüfen",
-     "material": "Tafel"
+     "material": "Tafel",
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Vertiefung",
@@ -11455,7 +11893,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "fragend-entwickelndes Unterrichtsgespräch",
      "lernhandlung": "Term für beliebige Personenzahl finden, Nutzen von Termen diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Übung",
@@ -11471,7 +11910,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "fragend-entwickelndes Unterrichtsgespräch",
      "lernhandlung": "Bedeutung der Variable klären",
-     "material": null
+     "material": null,
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Erweiterung (bei 90 Minuten)",
@@ -11542,7 +11982,8 @@
      "sozialform": "Plenum",
      "methode": "Bildimpuls (Grafik auf Folie)",
      "lernhandlung": "Problem anhand der Grafik erfassen",
-     "material": "Einstiegsgrafik"
+     "material": "Einstiegsgrafik",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Vorwissen sammeln",
@@ -11550,7 +11991,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Sammeln an der Tafel",
      "lernhandlung": "Eigenes Vorwissen zur Suche einbringen",
-     "material": "Whiteboard/Tafel"
+     "material": "Whiteboard/Tafel",
+     "aehnlich": "brainstorming"
     },
     {
      "name": "Erarbeitung",
@@ -11619,7 +12061,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Informationsveranstaltung",
      "lernhandlung": "Zuhören und sich über Medienkompetenz austauschen",
-     "material": null
+     "material": null,
+     "aehnlich": "vorlesung-klassisch"
     },
     {
      "name": "Pre-Test",
@@ -11627,7 +12070,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Vortest mit Auswertung",
      "lernhandlung": "IT-Kenntnisse testen und Ergebnisse betrachten",
-     "material": "Pre-Test auf der Lernplattform"
+     "material": "Pre-Test auf der Lernplattform",
+     "aehnlich": "entry-ticket"
     },
     {
      "name": "Einführung Lernplattform",
@@ -11643,7 +12087,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Online-Kurs",
      "lernhandlung": "Ein Modul durcharbeiten und Test absolvieren",
-     "material": "Online-Kurs"
+     "material": "Online-Kurs",
+     "aehnlich": "mooc-kursformat"
     },
     {
      "name": "Nächste Schritte",
@@ -11709,7 +12154,8 @@
      "sozialform": "Plenum",
      "methode": "Unterrichtsgespräch mit Produktpräsentation",
      "lernhandlung": "Verpackungen und Eierkartons untersuchen, Fragen zu Eiern beantworten",
-     "material": "Produktverpackungen, Präsentation E1-AM1"
+     "material": "Produktverpackungen, Präsentation E1-AM1",
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Erarbeitung 1: Verschiedene Hühnerleben",
@@ -11717,7 +12163,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Lerntheke",
      "lernhandlung": "Aufgaben an vier Theken in selbst gewählter Reihenfolge bearbeiten",
-     "material": "E1-AM2 bis E1-AM5, Video, Tablets"
+     "material": "E1-AM2 bis E1-AM5, Video, Tablets",
+     "kennung": "lerntheke"
     },
     {
      "name": "Erarbeitung 2: Eigenständige Fehlerkontrolle",
@@ -11733,7 +12180,8 @@
      "sozialform": "Plenum",
      "methode": "Quiz & Abstimmung",
      "lernhandlung": "Quizfragen beantworten, per Klebepunkt über Produkte abstimmen und begründen",
-     "material": "Quiz E1-AM7, Produkte, Klebepunkte"
+     "material": "Quiz E1-AM7, Produkte, Klebepunkte",
+     "aehnlich": "live-abstimmung"
     }
    ],
    "summe_min": 90,
@@ -11788,7 +12236,8 @@
      "sozialform": "Plenum",
      "methode": "Wordcloud als Bildimpuls mit Diskussion",
      "lernhandlung": "Wordcloud deuten und mit eigener Lektüre abgleichen",
-     "material": "Präsentation, Beamer/Smartboard"
+     "material": "Präsentation, Beamer/Smartboard",
+     "kennung": "wortwolke"
     },
     {
      "name": "Problematisierung",
@@ -11796,7 +12245,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrvortrag mit Video und Plenumsdiskussion",
      "lernhandlung": "Vermutungen zur Entstehung von Wordclouds äußern",
-     "material": "Präsentation, Video"
+     "material": "Präsentation, Video",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Erarbeitung",
@@ -11812,7 +12262,8 @@
      "sozialform": "Plenum",
      "methode": "Schülervorträge, Ergebnissammlung an der Tafel",
      "lernhandlung": "Ergebnisse vorstellen und vergleichen",
-     "material": "Smartboard oder Tafel"
+     "material": "Smartboard oder Tafel",
+     "kennung": "referat"
     }
    ],
    "summe_min": 85,
@@ -11865,7 +12316,8 @@
      "sozialform": "gemischt",
      "methode": "Bildimpuls",
      "lernhandlung": "Arbeitsplätze auf Fotos beschreiben und begründet bewerten",
-     "material": "M1 Fotos"
+     "material": "M1 Fotos",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Erarbeitung I",
@@ -11945,7 +12397,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Stummer Impuls, Lehrervortrag",
      "lernhandlung": "Bildmaterial betrachten, ins Thema räumliche Orientierung bei Nacht einsteigen",
-     "material": "Bildmaterial, Sternenbrille"
+     "material": "Bildmaterial, Sternenbrille",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Erprobung",
@@ -11961,7 +12414,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Exkursion",
      "lernhandlung": "Arbeitsaufträge am Nachthimmel mit der Brille lösen",
-     "material": "Arbeitsblatt, Sternenbrille"
+     "material": "Arbeitsblatt, Sternenbrille",
+     "kennung": "exkursion"
     },
     {
      "name": "Sicherung",
@@ -11969,7 +12423,8 @@
      "sozialform": "gemischt",
      "methode": "Präsentation",
      "lernhandlung": "Gruppenergebnisse vorstellen und sichern",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Reflexion",
@@ -11977,7 +12432,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion im Plenum",
      "lernhandlung": "Soziale Folgen von Augmented Reality diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -12029,7 +12485,8 @@
      "sozialform": null,
      "methode": "Unterrichtsgespräch oder Gruppenarbeit (wahlweise)",
      "lernhandlung": "Ins Thema Handynutzung einsteigen",
-     "material": null
+     "material": null,
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Erarbeitung",
@@ -12045,7 +12502,8 @@
      "sozialform": null,
      "methode": "Perspektivübernahme",
      "lernhandlung": "Sicht der Beteiligten einnehmen, Täterverhalten hinterfragen",
-     "material": null
+     "material": null,
+     "aehnlich": "switch-rollentausch"
     },
     {
      "name": "Sicherung und Festigung",
@@ -12107,7 +12565,8 @@
      "sozialform": "Plenum",
      "methode": "Meinungsbarometer",
      "lernhandlung": "Eigene Fotopraxis und Geräteausstattung schildern",
-     "material": null
+     "material": null,
+     "kennung": "positionslinie"
     },
     {
      "name": "Wissensvermittlung rund um Fotografie",
@@ -12115,7 +12574,8 @@
      "sozialform": null,
      "methode": "Quiz mit Quizkarten",
      "lernhandlung": "Fragen zu Geschichte und Technik der Fotografie bearbeiten",
-     "material": "Quizkarten"
+     "material": "Quizkarten",
+     "aehnlich": "abrufquiz"
     },
     {
      "name": "Fotos anfertigen",
@@ -12180,7 +12640,8 @@
      "sozialform": "Plenum",
      "methode": "interaktives Quiz mit Positionierung im Raum",
      "lernhandlung": "Sich zu Antwortoptionen stellen, per Mehrheit entscheiden, kurzen Input gemeinsam lesen",
-     "material": "Quiz-Präsentation auf digitaler Tafel"
+     "material": "Quiz-Präsentation auf digitaler Tafel",
+     "aehnlich": "positionslinie"
     },
     {
      "name": "Zielangabe",
@@ -12204,7 +12665,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation und bewegte Auswertungsrunde",
      "lernhandlung": "Daumenkinos zeigen und erklären, zu Aussagen per Körperbewegung Stellung nehmen",
-     "material": "Daumenkinos"
+     "material": "Daumenkinos",
+     "aehnlich": "referat"
     }
    ],
    "summe_min": null,
@@ -12258,7 +12720,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Umfrage mit Auswertung",
      "lernhandlung": "Mitschüler zu bekannten Klimaschutzinitiativen befragen und auswerten",
-     "material": "Arbeitsblatt 1"
+     "material": "Arbeitsblatt 1",
+     "kennung": "umfrage"
     },
     {
      "name": "Recherche Fridays for Future",
@@ -12266,7 +12729,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Internetrecherche mit Präsentation",
      "lernhandlung": "Geschichte, Ziele und Forderungen recherchieren und als Poster oder Folien präsentieren",
-     "material": "Internet, Poster/Präsentationssoftware"
+     "material": "Internet, Poster/Präsentationssoftware",
+     "aehnlich": "freie-internetrecherche"
     },
     {
      "name": "Diskussion und regionale Recherche",
@@ -12274,7 +12738,8 @@
      "sozialform": "gemischt",
      "methode": "Diskussion, Handyclip",
      "lernhandlung": "Eigene Beiträge zum Klimaschutz diskutieren, lokale Initiative recherchieren und im Clip vorstellen",
-     "material": "Handys"
+     "material": "Handys",
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -12355,7 +12820,8 @@
      "sozialform": "gemischt",
      "methode": "Schreibgespräch",
      "lernhandlung": "Sich in DDR-Bürger nach der Wende hineinversetzen, Erklärungen für Ostalgie finden",
-     "material": "Arbeitsblatt 4, Materialtexte"
+     "material": "Arbeitsblatt 4, Materialtexte",
+     "kennung": "schreibgespraech"
     },
     {
      "name": "Urteilsbildung",
@@ -12363,7 +12829,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Talkrunde",
      "lernhandlung": "Erörtern, ob Ostalgie Geschichtsfälschung ist",
-     "material": "Arbeitsblatt 5"
+     "material": "Arbeitsblatt 5",
+     "aehnlich": "podiumsdiskussion"
     }
    ],
    "summe_min": 195,
@@ -12417,7 +12884,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Lehrervortrag mit Impuls zur Insektenkantine",
      "lernhandlung": "Erste Gedanken zum Insektenessen äußern",
-     "material": "Präsentation"
+     "material": "Präsentation",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Erarbeitung",
@@ -12425,7 +12893,8 @@
      "sozialform": "gemischt",
      "methode": "Unterrichtsgespräch und Einzelarbeit",
      "lernhandlung": "Ressourcenverbrauch vergleichen, Menü planen und überzeugenden Kommentar schreiben",
-     "material": "Schülerinformationsblätter"
+     "material": "Schülerinformationsblätter",
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Auswertung",
@@ -12433,7 +12902,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion",
      "lernhandlung": "Argumente der anderen gegenseitig begutachten",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -12495,7 +12965,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Gestufte Lernhilfen",
      "lernhandlung": "Entscheiden, ob und mit welcher Hilfe gearbeitet wird",
-     "material": "Lernhilfen 1 und 2"
+     "material": "Lernhilfen 1 und 2",
+     "kennung": "scaffolding-hilfen"
     },
     {
      "name": "Bearbeitung mit Feedback",
@@ -12511,7 +12982,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Reflexion des Lernprozesses",
      "lernhandlung": "Eignung von Niveau und Lernhilfe für sich einschätzen",
-     "material": null
+     "material": null,
+     "aehnlich": "selbstevaluation-bogen"
     },
     {
      "name": "Weiterarbeit",
@@ -12581,7 +13053,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Storyboard erstellen",
      "lernhandlung": "Fabel als Dialog schreiben, Storyboard ausfüllen, Figuren und Hintergründe festlegen",
-     "material": "Storyboard-Arbeitsblatt"
+     "material": "Storyboard-Arbeitsblatt",
+     "aehnlich": "videoprojekt"
     },
     {
      "name": "Ausblick",
@@ -12589,7 +13062,8 @@
      "sozialform": "Plenum",
      "methode": "Beispielvideo",
      "lernhandlung": "Ausblick auf die Umsetzung in Delightex erhalten",
-     "material": "Beispielvideo"
+     "material": "Beispielvideo",
+     "aehnlich": "erklaervideo"
     }
    ],
    "summe_min": 45,
@@ -12642,7 +13116,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Impuls durch schlecht animierte Beispielpräsentation",
      "lernhandlung": "Vorgestellte Präsentation kritisieren",
-     "material": "Beispielpräsentation"
+     "material": "Beispielpräsentation",
+     "aehnlich": "stummer-impuls"
     },
     {
      "name": "Erarbeitung",
@@ -12650,7 +13125,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Arbeitsteilige Gruppenarbeit mit Parallelgruppen",
      "lernhandlung": "Kurzpräsentation mit Text-, Schema- oder Übergangsanimationen gestalten und Tipps ableiten",
-     "material": "Arbeitsblätter, PowerPoint-Dateien"
+     "material": "Arbeitsblätter, PowerPoint-Dateien",
+     "kennung": "gruppenarbeit-klassisch"
     },
     {
      "name": "Präsentation",
@@ -12658,7 +13134,8 @@
      "sozialform": "Plenum",
      "methode": "Schülerpräsentation",
      "lernhandlung": "Animationsmöglichkeiten vorstellen und Gütekriterien benennen",
-     "material": "Beamer"
+     "material": "Beamer",
+     "kennung": "referat"
     },
     {
      "name": "Ausblick",
@@ -12732,7 +13209,8 @@
      "sozialform": "gemischt",
      "methode": "Wortwolke",
      "lernhandlung": "Ideen zur Rolle von Automaten im eigenen Leben sammeln",
-     "material": null
+     "material": null,
+     "kennung": "wortwolke"
     },
     {
      "name": "Information",
@@ -12740,7 +13218,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Plenumsgespräch",
      "lernhandlung": "Automatentypen, Merkmale, Aufgaben und Aufbau kennenlernen",
-     "material": "Infoblatt"
+     "material": "Infoblatt",
+     "aehnlich": "klassendiskussion"
     },
     {
      "name": "Strukturierung",
@@ -12748,7 +13227,8 @@
      "sozialform": "gemischt",
      "methode": "Mindmap",
      "lernhandlung": "Gesammelte Automaten Typen zuordnen",
-     "material": "Arbeitsblatt 2"
+     "material": "Arbeitsblatt 2",
+     "kennung": "mind-mapping"
     },
     {
      "name": "Erarbeitung",
@@ -12756,7 +13236,8 @@
      "sozialform": "gemischt",
      "methode": "Pro-Contra-Liste mit Assoziativsätzen",
      "lernhandlung": "Vor- und Nachteile von Automaten auflisten",
-     "material": "Arbeitsblatt 3"
+     "material": "Arbeitsblatt 3",
+     "aehnlich": "pro-contra-debatte"
     },
     {
      "name": "Diskussion",
@@ -12764,7 +13245,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Klassendiskussion",
      "lernhandlung": "Vor- und Nachteile aus Sicht von Kunden, Beschäftigten und Betreibern abwägen",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Erweiterung",
@@ -12772,7 +13254,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Internetrecherche",
      "lernhandlung": "Ungewöhnliche Automaten kennenlernen",
-     "material": "Arbeitsblatt 4"
+     "material": "Arbeitsblatt 4",
+     "aehnlich": "freie-internetrecherche"
     },
     {
      "name": "Ideenfindung",
@@ -12796,7 +13279,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "Wunschautomat und Kampagne vorstellen",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     }
    ],
    "summe_min": null,
@@ -12860,7 +13344,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Internetrecherche",
      "lernhandlung": "Pro- und Contra-Argumente zum Radfahren recherchieren und notieren, danach im Klassenverband sammeln",
-     "material": "Arbeitsblatt Fahrradfahren, Computer/Tablet"
+     "material": "Arbeitsblatt Fahrradfahren, Computer/Tablet",
+     "aehnlich": "freie-internetrecherche"
     },
     {
      "name": "Abschluss / Rückfragen",
@@ -12921,7 +13406,8 @@
      "sozialform": "gemischt",
      "methode": "Tutorial der Spiele-App",
      "lernhandlung": "Tutorial-Fragen in der App beantworten",
-     "material": "Spiele-App"
+     "material": "Spiele-App",
+     "aehnlich": "erklaervideo"
     },
     {
      "name": "Erarbeitung: Spielkapitel",
@@ -12929,7 +13415,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Lernspiel",
      "lernhandlung": "Kapitel Wissen, Meinung und Handlung in der App bearbeiten",
-     "material": "Spiele-App"
+     "material": "Spiele-App",
+     "kennung": "lernspiel"
     },
     {
      "name": "Rückmeldung",
@@ -12945,7 +13432,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Reflexionsfragen",
      "lernhandlung": "Fragen zur Reflexion beantworten, Ideen sammeln",
-     "material": "Spiele-App"
+     "material": "Spiele-App",
+     "aehnlich": "reflexionsprompt"
     },
     {
      "name": "Reflexion im Plenum",
@@ -12953,7 +13441,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion",
      "lernhandlung": "Fragestellungen gemeinsam diskutieren, Ideen sichern",
-     "material": "Gesamtauswertung der Klasse"
+     "material": "Gesamtauswertung der Klasse",
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Gruppendiskussion",
@@ -12961,7 +13450,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Diskussion",
      "lernhandlung": "Ideen besprechen und weiteren Austausch planen",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Vertiefung",
@@ -12977,7 +13467,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Präsentation",
      "lernhandlung": "Ergebnisse frei oder per Plakat vorstellen",
-     "material": "Plakat"
+     "material": "Plakat",
+     "kennung": "referat"
     },
     {
      "name": "Sicherung",
@@ -13049,7 +13540,8 @@
      "sozialform": "gemischt",
      "methode": "Selbstständige Arbeit an Arbeitsblättern und PC",
      "lernhandlung": "Arbeitsblätter und interaktive Aufgaben bearbeiten, online recherchieren",
-     "material": "Arbeitsblätter, PC/Tablet"
+     "material": "Arbeitsblätter, PC/Tablet",
+     "aehnlich": "einzelarbeit-uebung"
     },
     {
      "name": "Zwischenbilanz",
@@ -13065,7 +13557,8 @@
      "sozialform": "Plenum",
      "methode": "Domino",
      "lernhandlung": "Englische Begriffe benennen und Aussprache prüfen",
-     "material": "Domino"
+     "material": "Domino",
+     "aehnlich": "lernspiel"
     },
     {
      "name": "Abschluss",
@@ -13073,7 +13566,8 @@
      "sozialform": "Plenum",
      "methode": "Rekapitulation",
      "lernhandlung": "Gelerntes wiederholen, Lied erneut hören",
-     "material": "Lied"
+     "material": "Lied",
+     "aehnlich": "rosenshine-daily-review"
     }
    ],
    "summe_min": null,
@@ -13127,7 +13621,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Demonstration mit Beispielvideo",
      "lernhandlung": "Idee und Aufbau des sprechenden Plakats und Scratch-Sprachfunktionen kennenlernen",
-     "material": "Beispielvideo, Scratch an der Tafel"
+     "material": "Beispielvideo, Scratch an der Tafel",
+     "aehnlich": "demonstrationsexperiment"
     },
     {
      "name": "Arbeitsphase",
@@ -13143,7 +13638,8 @@
      "sozialform": "Plenum",
      "methode": "Reflexionsrunde",
      "lernhandlung": "Erfahrungen, Tipps und Schwierigkeiten austauschen",
-     "material": null
+     "material": null,
+     "aehnlich": "blitzlicht"
     }
    ],
    "summe_min": 30,
@@ -13200,7 +13696,8 @@
      "sozialform": "gemischt",
      "methode": "Brainstorming",
      "lernhandlung": "Vorbereitende Lektüre; Netzwerke und ihre Bestandteile sammeln",
-     "material": "Beamer, Laptop"
+     "material": "Beamer, Laptop",
+     "kennung": "brainstorming"
     },
     {
      "name": "Problematisierung",
@@ -13208,7 +13705,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Unterrichtsgespräch mit Lehrerinput",
      "lernhandlung": "Netzwerkbegriffe auf literarische Texte übertragen; Gruppen einteilen",
-     "material": "Beamer, Laptop, Folien"
+     "material": "Beamer, Laptop, Folien",
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Erarbeitung",
@@ -13224,7 +13722,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation und Diskussion",
      "lernhandlung": "Ergebnisse vorstellen und diskutieren",
-     "material": "Laptop, Beamer"
+     "material": "Laptop, Beamer",
+     "kennung": "referat"
     },
     {
      "name": "Reflexion & Transfer",
@@ -13232,7 +13731,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Unterrichtsgespräch",
      "lernhandlung": "Teilnetzwerke zusammenführen und Veränderungen dokumentieren",
-     "material": "Laptop, Beamer, Ezlinavis"
+     "material": "Laptop, Beamer, Ezlinavis",
+     "kennung": "lehrgespraech"
     }
    ],
    "summe_min": 90,
@@ -13287,7 +13787,8 @@
      "sozialform": "Plenum",
      "methode": "Erzählimpuls mit Rezeptfoto, ggf. Think-Pair-Share",
      "lernhandlung": "Eigene Erfahrungen berichten, Kartoffelverpackungen untersuchen, Sorten und Kochtypen benennen, Vermutungen äußern",
-     "material": "Rezeptfoto, Kartoffeln in Verpackung, Tafel/IWB"
+     "material": "Rezeptfoto, Kartoffeln in Verpackung, Tafel/IWB",
+     "aehnlich": "storytelling"
     },
     {
      "name": "Erarbeitung (Explore)",
@@ -13295,7 +13796,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Experiment mit Verkostung",
      "lernhandlung": "Kartoffelspalten zubereiten, Beurteilungskriterien entwickeln, blind verkosten und Ergebnisse notieren",
-     "material": "Kochrezept, Küchenutensilien, Infokarten, Protokollbögen"
+     "material": "Kochrezept, Küchenutensilien, Infokarten, Protokollbögen",
+     "aehnlich": "experiment"
     },
     {
      "name": "Sicherung (Explain)",
@@ -13319,7 +13821,8 @@
      "sozialform": "Plenum",
      "methode": "Fragen sammeln",
      "lernhandlung": "Offene Fragen formulieren, Anregungen für Recherche zuhause aufnehmen",
-     "material": "Tafel/IWB oder Notizzettel"
+     "material": "Tafel/IWB oder Notizzettel",
+     "aehnlich": "fragenzirkel"
     }
    ],
    "summe_min": null,
@@ -13373,7 +13876,8 @@
      "sozialform": "Plenum",
      "methode": "Mindmap an der Tafel",
      "lernhandlung": "Vorwissen zum Begriff Ökosystem austauschen",
-     "material": "Tafel"
+     "material": "Tafel",
+     "kennung": "mind-mapping"
     },
     {
      "name": "Erarbeitung",
@@ -13389,7 +13893,8 @@
      "sozialform": "Plenum",
      "methode": "Tafelbild",
      "lernhandlung": "Definition festhalten, Mindmap fortführen",
-     "material": "Tafel"
+     "material": "Tafel",
+     "kennung": "tafelbild-entwicklung"
     },
     {
      "name": "Erarbeitung",
@@ -13397,7 +13902,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Mindmap",
      "lernhandlung": "Ideen zum Aufbau des Ökosystems Wald austauschen und darstellen",
-     "material": null
+     "material": null,
+     "kennung": "mind-mapping"
     }
    ],
    "summe_min": null,
@@ -13450,7 +13956,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrervortrag mit Präsentation",
      "lernhandlung": "Spielregeln kennenlernen und Rollen übernehmen",
-     "material": "Präsentation, Begleitheft"
+     "material": "Präsentation, Begleitheft",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Spielphase",
@@ -13458,7 +13965,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Simulationsspiel",
      "lernhandlung": "Erste Runde angeleitet, dann mindestens zehn weitere Runden spielen",
-     "material": "Spielset, gedruckter Spielablauf"
+     "material": "Spielset, gedruckter Spielablauf",
+     "kennung": "planspiel"
     },
     {
      "name": "Reflexion Lernverfahren",
@@ -13474,7 +13982,8 @@
      "sozialform": "gemischt",
      "methode": "Gruppenpuzzle",
      "lernhandlung": "In Rollen-Expertengruppen klären, dass die Maschine nicht intelligent ist, Ergebnisse sichern",
-     "material": "Arbeitsblatt 2, ggf. Plakate"
+     "material": "Arbeitsblatt 2, ggf. Plakate",
+     "kennung": "gruppenpuzzle"
     }
    ],
    "summe_min": null,
@@ -13529,7 +14038,8 @@
      "sozialform": "gemischt",
      "methode": "Bildimpuls und Lernvideo mit Arbeitsblatt",
      "lernhandlung": "Zum Gehirnbild äußern, Video ansehen, Arbeitsblatt bearbeiten und besprechen",
-     "material": "Gehirnbild, Video, Arbeitsblatt 1"
+     "material": "Gehirnbild, Video, Arbeitsblatt 1",
+     "kennung": "stummer-impuls"
     },
     {
      "name": "Erarbeitung",
@@ -13545,7 +14055,8 @@
      "sozialform": "Plenum",
      "methode": "Ergebnispräsentation",
      "lernhandlung": "Ein bis zwei Gruppen stellen Rechercheergebnisse vor",
-     "material": null
+     "material": null,
+     "aehnlich": "referat"
     }
    ],
    "summe_min": 45,
@@ -13598,7 +14109,8 @@
      "sozialform": "Plenum",
      "methode": "Videoimpuls, Ideensammlung, Lehrererklärung",
      "lernhandlung": "Video ansehen, Reaktionsideen sammeln, Begriff Counter Speech kennenlernen",
-     "material": "Kampagnenvideo"
+     "material": "Kampagnenvideo",
+     "aehnlich": "stummer-impuls"
     },
     {
      "name": "Erarbeitung",
@@ -13614,7 +14126,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation und Auswertungsgespräch",
      "lernhandlung": "Memes vorstellen und über ihre Eignung diskutieren",
-     "material": "Digitales Whiteboard"
+     "material": "Digitales Whiteboard",
+     "aehnlich": "referat"
     },
     {
      "name": "Ausblick",
@@ -13676,7 +14189,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Fallimpuls, fragend-entwickelndes Gespräch",
      "lernhandlung": "Einstiegsfall vorlesen und Unterschiede zum Privatbrief erörtern",
-     "material": "Einstiegsfall, Präsentation"
+     "material": "Einstiegsfall, Präsentation",
+     "aehnlich": "ankerfall"
     },
     {
      "name": "Erarbeitung",
@@ -13684,7 +14198,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Arbeitsteilige Einzelarbeit in zwei Gruppen",
      "lernhandlung": "Briefbestandteile laut Auftrag bearbeiten",
-     "material": "Arbeitsblatt"
+     "material": "Arbeitsblatt",
+     "aehnlich": "einzelarbeit-uebung"
     },
     {
      "name": "Präsentation",
@@ -13692,7 +14207,8 @@
      "sozialform": "Plenum",
      "methode": "Schülervortrag",
      "lernhandlung": "Je ein Gruppenvertreter stellt Ergebnisse vor",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Sicherung",
@@ -13700,7 +14216,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "Fragend-entwickelndes Gespräch mit Musterlösung",
      "lernhandlung": "Word-Arbeitsschritte nennen und auf Musterlösung notieren",
-     "material": "Musterlösung, OHP-Folie"
+     "material": "Musterlösung, OHP-Folie",
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Vertiefung",
@@ -13761,7 +14278,8 @@
      "sozialform": null,
      "methode": "Rückgriff auf aufbewahrte Schülerarbeiten",
      "lernhandlung": "Sich an eigene frühere Arbeit erinnern, Ziel der Einheit erfahren",
-     "material": "Schülerarbeiten aus Klasse 7"
+     "material": "Schülerarbeiten aus Klasse 7",
+     "aehnlich": "lernportfolio"
     },
     {
      "name": "Erarbeitung Musik und Werbung",
@@ -13769,7 +14287,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "selbständige Quellenauswertung",
      "lernhandlung": "Quellen zu Musik in der Werbung auswerten",
-     "material": "Arbeitsblätter 1.1 bis 1.3"
+     "material": "Arbeitsblätter 1.1 bis 1.3",
+     "aehnlich": "quellenkritik-faktencheck"
     },
     {
      "name": "Auswertung",
@@ -13833,7 +14352,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Lehrvideo (Flipped Classroom)",
      "lernhandlung": "Regeln zu gustar per Video erschließen, interaktive Übungen und Regelblatt bearbeiten",
-     "material": "Lehrvideo, Regelblatt"
+     "material": "Lehrvideo, Regelblatt",
+     "kennung": "flipped"
     },
     {
      "name": "Austausch und Klärung",
@@ -13901,7 +14421,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Tabu-Spiel",
      "lernhandlung": "Vorwissen zu Berufen aktivieren, Infotexte lesen und Berufe Feldern zuordnen",
-     "material": "Tabukarten, Arbeitsblatt Berufsfelder"
+     "material": "Tabukarten, Arbeitsblatt Berufsfelder",
+     "aehnlich": "lernspiel"
     },
     {
      "name": "Sicherung I",
@@ -13979,7 +14500,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "fragend-entwickelndes Unterrichtsgespräch",
      "lernhandlung": "Vorstellungen zur Impfstoffentwicklung äußern und mit Schaubildern abgleichen",
-     "material": "Schaubilder (Material 7 und 8)"
+     "material": "Schaubilder (Material 7 und 8)",
+     "kennung": "lehrgespraech"
     },
     {
      "name": "Erarbeitung",
@@ -13987,7 +14509,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Expertinnen- und Experten-Puzzle",
      "lernhandlung": "Text zu einem Impfstofftyp aufbereiten, Steckbrief erstellen und in der Gruppe vorstellen",
-     "material": "Texte (Material 1 bis 4), Steckbrief (Arbeitsblatt 1)"
+     "material": "Texte (Material 1 bis 4), Steckbrief (Arbeitsblatt 1)",
+     "kennung": "gruppenpuzzle"
     },
     {
      "name": "Vertiefung",
@@ -13995,7 +14518,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Mindmap",
      "lernhandlung": "Steckbriefe lesen, Mindmap ergänzen, offene Fragen notieren",
-     "material": "Mindmap (Material 5)"
+     "material": "Mindmap (Material 5)",
+     "kennung": "mind-mapping"
     },
     {
      "name": "Sicherung",
@@ -14057,7 +14581,8 @@
      "sozialform": "Lehrervortrag",
      "methode": "Lehrkraftvortrag",
      "lernhandlung": "Einführung in die Ausstellung verfolgen",
-     "material": "virtuelle Ausstellung"
+     "material": "virtuelle Ausstellung",
+     "kennung": "lehrervortrag"
     },
     {
      "name": "Vorwissen aktivieren",
@@ -14065,7 +14590,8 @@
      "sozialform": "Unterrichtsgespräch",
      "methode": "freie Diskussion",
      "lernhandlung": "Über die Ausstellung sprechen, Vorwissen zum Judentum klären",
-     "material": null
+     "material": null,
+     "aehnlich": "klassendiskussion"
     },
     {
      "name": "Orientierung im Ausstellungsraum",
@@ -14097,7 +14623,8 @@
      "sozialform": "gemischt",
      "methode": "Einzelarbeit mit anschließender Paararbeit",
      "lernhandlung": "Definitionen vorformulieren und zu zweit ausarbeiten",
-     "material": "Arbeitsblatt 2"
+     "material": "Arbeitsblatt 2",
+     "kennung": "einzelarbeit-uebung"
     },
     {
      "name": "Besprechung Moral und Ethik",
@@ -14121,7 +14648,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion im Plenum",
      "lernhandlung": "Ergebnisse reflektieren, gelenkt durch Fragen",
-     "material": "Erwartungshorizont Arbeitsblatt 3"
+     "material": "Erwartungshorizont Arbeitsblatt 3",
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Bündelung",
@@ -14182,7 +14710,8 @@
      "sozialform": "Einzelarbeit",
      "methode": "Mindmap",
      "lernhandlung": "Einführungsgeschichte lesen und Assoziationen zum Handwerk sammeln",
-     "material": "Einführungsgeschichte (Arbeitsblatt 1)"
+     "material": "Einführungsgeschichte (Arbeitsblatt 1)",
+     "kennung": "mind-mapping"
     },
     {
      "name": "Erarbeitung I",
@@ -14198,7 +14727,8 @@
      "sozialform": "Partnerarbeit",
      "methode": "Gedankenexperiment",
      "lernhandlung": "Sich einen Alltag ohne Handwerk vorstellen",
-     "material": "Einführungsgeschichte"
+     "material": "Einführungsgeschichte",
+     "kennung": "gedankenexperiment"
     },
     {
      "name": "Abschluss",
@@ -14206,7 +14736,8 @@
      "sozialform": "Plenum",
      "methode": "Klassendiskussion",
      "lernhandlung": "Systemrelevanz des Handwerks diskutieren",
-     "material": null
+     "material": null,
+     "kennung": "klassendiskussion"
     }
    ],
    "summe_min": null,
@@ -14268,7 +14799,8 @@
      "sozialform": "gemischt",
      "methode": "Quiz",
      "lernhandlung": "Quiz zu Fakten über Werbung lösen und im Plenum prüfen",
-     "material": "Arbeitsblatt 2"
+     "material": "Arbeitsblatt 2",
+     "aehnlich": "abrufquiz"
     },
     {
      "name": "Werbe-Bingo und Auswertung",
@@ -14276,7 +14808,8 @@
      "sozialform": "gemischt",
      "methode": "Werbe-Bingo",
      "lernhandlung": "Werbesprüche sammeln, austauschen und im Klassengespräch auswerten",
-     "material": "Arbeitsblatt 1"
+     "material": "Arbeitsblatt 1",
+     "kennung": "lern-bingo"
     },
     {
      "name": "Transfer",
@@ -14284,7 +14817,8 @@
      "sozialform": "gemischt",
      "methode": "Plakatgestaltung",
      "lernhandlung": "Eigene Werbeplakate erstellen",
-     "material": null
+     "material": null,
+     "kennung": "lernplakat"
     }
    ],
    "summe_min": null,
@@ -14337,7 +14871,8 @@
      "sozialform": "Plenum",
      "methode": "Brainstorming",
      "lernhandlung": "Funktionen von Zeugnissen in verschiedenen Zusammenhängen nennen",
-     "material": null
+     "material": null,
+     "kennung": "brainstorming"
     },
     {
      "name": "Erarbeitung",
@@ -14353,7 +14888,8 @@
      "sozialform": "Plenum",
      "methode": "Präsentation",
      "lernhandlung": "Ergebnisse vorstellen, Vermutungen zum Fehlen offener Kritik äußern",
-     "material": null
+     "material": null,
+     "kennung": "referat"
     },
     {
      "name": "Hausaufgabe",
@@ -14422,7 +14958,8 @@
      "sozialform": "Plenum",
      "methode": "Ranking an der Tafel",
      "lernhandlung": "Glaubwürdigkeitsrangfolge gemeinsam diskutieren",
-     "material": "Präsentation, Namensbögen, Magnete"
+     "material": "Präsentation, Namensbögen, Magnete",
+     "aehnlich": "punktabfrage"
     },
     {
      "name": "Quellenprüfung mit Checkliste",
@@ -14430,7 +14967,8 @@
      "sozialform": "Gruppenarbeit",
      "methode": "Checkliste",
      "lernhandlung": "Einen verlinkten Text inhaltlich und formal prüfen",
-     "material": "Checkliste, internetfähige Geräte"
+     "material": "Checkliste, internetfähige Geräte",
+     "aehnlich": "kompetenzraster-checkliste"
     },
     {
      "name": "Reflexion in der Gruppe",
@@ -14446,7 +14984,8 @@
      "sozialform": "Plenum",
      "methode": "Abschlussrunde",
      "lernhandlung": "Erkenntnisse festhalten und auf die Klimawandelthese beziehen",
-     "material": null
+     "material": null,
+     "aehnlich": "blitzlicht"
     }
    ],
    "summe_min": 80,
@@ -14499,7 +15038,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion im Plenum",
      "lernhandlung": "Fachbegriffe wie Thema, Motiv und Topic abgrenzen",
-     "material": "Beamer, Laptop, Einstiegsfolien"
+     "material": "Beamer, Laptop, Einstiegsfolien",
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Problematisierung",
@@ -14507,7 +15047,8 @@
      "sozialform": "Plenum",
      "methode": "Diskussion im Plenum",
      "lernhandlung": "Unterschied Topic und Thema sowie Funktionsweise des Verfahrens erörtern",
-     "material": "Beamer, Laptop"
+     "material": "Beamer, Laptop",
+     "kennung": "klassendiskussion"
     },
     {
      "name": "Erarbeitung",
@@ -14515,7 +15056,8 @@
      "sozialform": "gemischt",
      "methode": "Lehrvortrag mit Tool-Demonstration, dann Gruppenarbeit",
      "lernhandlung": "Toolfunktionen kennenlernen und in Kleingruppen ein Korpus modellieren",
-     "material": "DARIAH Topics Explorer, zwei Korpora, Stoppwortlisten"
+     "material": "DARIAH Topics Explorer, zwei Korpora, Stoppwortlisten",
+     "kennung": "lehrervortrag"
     }
    ],
    "summe_min": 90,

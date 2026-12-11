@@ -15,7 +15,8 @@ export interface PhaseReal {
   methode: string | null;
   lernhandlung?: string | null;
   material?: string | null;
-  kennung?: string | null; // Abgleich der Methode mit dem Katalog, falls vorhanden
+  kennung?: string | null; // Abgleich der Methode mit dem Katalog: Treffer
+  aehnlich?: string | null; // ähnliche Katalogmethode (scripts/wlo-testsatz/kennungen.py)
 }
 export interface FallReal {
   wlo_id: string;
@@ -52,11 +53,39 @@ export function ladeFaelleReal(): FallReal[] {
   return (Array.isArray(roh) ? roh : roh.faelle).filter((f) => f.verlaufsplan);
 }
 
+/** Zeitklasse eines Falls: kern = Dauer und alle Phasenminuten im Text; dauer_aus_summe = keine Dauer genannt, aber alle
+ * Phasenminuten; nur_dauer = Dauer ohne vollständige Phasenminuten; ohne = keine Zeit; reihe = Ablauf einer ganzen Reihe. */
+export type Zeitklasse = 'kern' | 'dauer_aus_summe' | 'nur_dauer' | 'ohne' | 'reihe';
+export function zeitklasse(f: FallReal): Zeitklasse {
+  const st = (f.stunde || '').toLowerCase();
+  if (/gesamte einheit|gesamtablauf|block von|ablauf der gesamten/.test(st)) return 'reihe';
+  const alle = f.referenz.phasen.length > 0 && f.referenz.phasen.every((p) => (p.minuten || 0) > 0);
+  const d = f.eingabe.dauer_min;
+  if (d && d <= 135 && alle) return 'kern';
+  if (!d && alle && f.referenz.summe_min && f.referenz.summe_min <= 135) return 'dauer_aus_summe';
+  if (d && d <= 135) return 'nur_dauer';
+  return 'ohne';
+}
+
+/** Dauer, die die Eingabe nennt: genannte Stundendauer, sonst Summe der Phasenminuten (dauer_aus_summe). */
+export function eingabeDauer(f: FallReal): number | null {
+  const k = zeitklasse(f);
+  if (k === 'kern' || k === 'nur_dauer') return f.eingabe.dauer_min;
+  if (k === 'dauer_aus_summe') return f.referenz.summe_min;
+  return null;
+}
+
+const STUFENNAME: Record<string, string> = {
+  primar: 'Grundschule', sek1: 'Sekundarstufe I', sek2: 'Sekundarstufe II', berufsbildung: 'Berufsschule',
+  hochschule: 'Hochschule', erwachsenenbildung: 'Erwachsenenbildung', foerder: 'Förderschule'
+};
+
 /** Eingabe so, wie eine Lehrkraft sie in den Baukasten tippen würde: Fach, Klasse, Dauer, Thema, Ziele, Vorwissen. */
 export function eingabeText(f: FallReal): string {
   const e = f.eingabe;
   const teile: string[] = [];
-  const kopf = [e.fach, e.klasse ? `Klasse ${e.klasse}` : null, e.dauer_min ? `${e.dauer_min} Minuten` : null].filter(Boolean);
+  const stufe = e.stufe ? STUFENNAME[e.stufe] : null;
+  const kopf = [e.fach, e.klasse ? `Klasse ${e.klasse}` : stufe, eingabeDauer(f) ? `${eingabeDauer(f)} Minuten` : null].filter(Boolean);
   if (kopf.length) teile.push(kopf.join(', ') + '.');
   if (e.thema) teile.push(`Thema: ${e.thema}.`);
   if (e.ziele?.length) teile.push(`Die Lernenden sollen ${e.ziele.join('; ')}.`);
@@ -88,8 +117,9 @@ export interface ErgebnisReal {
   zeit: Zaehler;
   leer: number;
   zeitgedeckt: Zaehler;
-  methodeImKatalog: { referenz: number; imKatalog: number; imAppPlan: number };
+  methodeImKatalog: { referenz: number; imKatalog: number; imAppPlan: number; aehnlich: number; aehnlichImAppPlan: number };
   phasen: { referenzMittel: number; appMittel: number };
+  zeitklassen: Record<string, number>;
   fehler: Record<string, string[]>;
 }
 
@@ -106,7 +136,7 @@ export function pruefeReal(faelle: FallReal[], plaene: PlanAntwort[]): ErgebnisR
   const z = (): Zaehler => ({ ok: 0, n: 0 });
   const e: ErgebnisReal = {
     faelle: faelle.length, stufe: z(), fachbereich: z(), zeit: z(), leer: 0, zeitgedeckt: z(),
-    methodeImKatalog: { referenz: 0, imKatalog: 0, imAppPlan: 0 }, phasen: { referenzMittel: 0, appMittel: 0 }, fehler: {}
+    methodeImKatalog: { referenz: 0, imKatalog: 0, imAppPlan: 0, aehnlich: 0, aehnlichImAppPlan: 0 }, phasen: { referenzMittel: 0, appMittel: 0 }, zeitklassen: {}, fehler: {}
   };
   const fehl = (art: string, id: string) => (e.fehler[art] ||= []).push(id);
   const zaehle = (c: Zaehler, ok: boolean, art: string, id: string) => {
@@ -123,10 +153,12 @@ export function pruefeReal(faelle: FallReal[], plaene: PlanAntwort[]): ErgebnisR
     if (f.eingabe.stufe && f.eingabe.stufe !== 'foerder') zaehle(e.stufe, k.bildungsstufe === f.eingabe.stufe, 'stufe', f.wlo_id);
     const soll = f.eingabe.fach ? fb.get(f.eingabe.fach.toLowerCase()) : undefined;
     if (soll) zaehle(e.fachbereich, (k.fachbereich || p.fachErkannt?.fachbereich) === soll, 'fachbereich', f.wlo_id);
-    if (f.eingabe.dauer_min) {
-      zaehle(e.zeit, k.zeitMin === f.eingabe.dauer_min, 'zeit', f.wlo_id);
-      zaehle(e.zeitgedeckt, (p.pruefung?.dauerMin || 0) === f.eingabe.dauer_min, 'zeitgedeckt', f.wlo_id);
+    const dauer = eingabeDauer(f);
+    if (dauer) {
+      zaehle(e.zeit, k.zeitMin === dauer, 'zeit', f.wlo_id);
+      zaehle(e.zeitgedeckt, (p.pruefung?.dauerMin || 0) === dauer, 'zeitgedeckt', f.wlo_id);
     }
+    e.zeitklassen[zeitklasse(f)] = (e.zeitklassen[zeitklasse(f)] || 0) + 1;
     if (!ms.length) {
       e.leer++;
       fehl('leer', f.wlo_id);
@@ -139,6 +171,9 @@ export function pruefeReal(faelle: FallReal[], plaene: PlanAntwort[]): ErgebnisR
       if (ph.kennung) {
         e.methodeImKatalog.imKatalog++;
         if (ms.includes(ph.kennung)) e.methodeImKatalog.imAppPlan++;
+      } else if (ph.aehnlich) {
+        e.methodeImKatalog.aehnlich++;
+        if (ms.includes(ph.aehnlich)) e.methodeImKatalog.aehnlichImAppPlan++;
       }
     }
   });

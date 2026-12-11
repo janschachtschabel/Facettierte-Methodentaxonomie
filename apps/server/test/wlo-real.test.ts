@@ -1,0 +1,45 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { FastifyInstance } from 'fastify';
+import { buildApp } from '../src/app.js';
+import { eingabeText, ladeFaelleReal, pruefeReal, type ErgebnisReal } from './wlo-real/pruefe.js';
+
+/**
+ * Realer Testsatz (Jan, 2026-12-11): 178 Verlaufspläne aus WLO-Unterrichtsplänen, Eingabe und Referenzablauf je Fall
+ * (Herkunft: scripts/wlo-testsatz/, Bericht evaluation/wlo-real/). Ergänzt den 300er-Satz um echte Eingaben.
+ * Untergrenzen; steigt ein Wert, die Grenze im selben Commit anheben.
+ * Ausgang main 7a6038d: Stufe 154/177, Fachbereich 137/140, Zeit 107/109, Zeit gedeckt 93/109.
+ */
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const GRENZEN = { faelle: 178, stufe: 170, fachbereich: 137, zeit: 107, zeitgedeckt: 93 };
+
+describe('Realer WLO-Testsatz: Planung ohne LLM', () => {
+  let app: FastifyInstance;
+  let e: ErgebnisReal;
+  beforeAll(async () => {
+    app = await buildApp({
+      distDataDir: path.join(ROOT, 'dist-data'),
+      config: { port: 0, host: '127.0.0.1', corsOrigin: '*', llmBaseUrl: '', llmModel: '', llmApiKey: '', llmAllowByok: false, llmRateLimitPerMin: 100000, llmTimeoutMs: 5000, llmCacheMax: 100, llmCacheTtlMs: 60000 }
+    });
+    const faelle = ladeFaelleReal();
+    const plaene = [];
+    for (const f of faelle) {
+      const r = await app.inject({ method: 'POST', url: '/api/v1/plan', payload: { text: eingabeText(f), umfang: 'kompakt' } });
+      plaene.push(r.json());
+    }
+    e = pruefeReal(faelle, plaene);
+  }, 180000);
+  afterAll(async () => app.close());
+
+  it('liest Stufe, Fachbereich und Dauer aus realen Eingaben', () => {
+    expect(e.faelle).toBe(GRENZEN.faelle);
+    expect(e.stufe.ok, JSON.stringify(e.fehler.stufe)).toBeGreaterThanOrEqual(GRENZEN.stufe);
+    expect(e.fachbereich.ok, JSON.stringify(e.fehler.fachbereich)).toBeGreaterThanOrEqual(GRENZEN.fachbereich);
+    expect(e.zeit.ok, JSON.stringify(e.fehler.zeit)).toBeGreaterThanOrEqual(GRENZEN.zeit);
+  });
+  it('liefert für jeden Fall einen Plan, der die Zeit füllt', () => {
+    expect(e.leer).toBe(0);
+    expect(e.zeitgedeckt.ok, JSON.stringify(e.fehler.zeitgedeckt)).toBeGreaterThanOrEqual(GRENZEN.zeitgedeckt);
+  });
+});
