@@ -46,6 +46,13 @@ export interface FallReal {
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HIER, '..', '..', '..', '..');
 
+/** Methoden je Fall, die das blinde Gutachten (2026-12-11) im App-Plan unpassend nannte (Kennungen). */
+export function ladeGutachtenReal(): Record<string, string[]> {
+  const datei = path.join(HIER, 'gutachten.json');
+  if (!fs.existsSync(datei)) return {};
+  return (JSON.parse(fs.readFileSync(datei, 'utf8')) as { fehlbesetzt: Record<string, string[]> }).fehlbesetzt;
+}
+
 export function ladeFaelleReal(): FallReal[] {
   const datei = path.join(HIER, 'faelle.json');
   if (!fs.existsSync(datei)) return [];
@@ -120,6 +127,8 @@ export interface ErgebnisReal {
   methodeImKatalog: { referenz: number; imKatalog: number; imAppPlan: number; aehnlich: number; aehnlichImAppPlan: number };
   phasen: { referenzMittel: number; appMittel: number };
   zeitklassen: Record<string, number>;
+  fehlbesetzt: { gesamt: number; bleiben: number };
+  haeufigste: Array<[string, number]>;
   fehler: Record<string, string[]>;
 }
 
@@ -131,12 +140,12 @@ export type PlanAntwort = {
   methodenDetails?: Array<{ kennung: string; dauerMinGeplant?: number; phase?: string }>;
 };
 
-export function pruefeReal(faelle: FallReal[], plaene: PlanAntwort[]): ErgebnisReal {
+export function pruefeReal(faelle: FallReal[], plaene: PlanAntwort[], gutachten: Record<string, string[]> = ladeGutachtenReal()): ErgebnisReal {
   const fb = fachbereichNachName();
   const z = (): Zaehler => ({ ok: 0, n: 0 });
   const e: ErgebnisReal = {
     faelle: faelle.length, stufe: z(), fachbereich: z(), zeit: z(), leer: 0, zeitgedeckt: z(),
-    methodeImKatalog: { referenz: 0, imKatalog: 0, imAppPlan: 0, aehnlich: 0, aehnlichImAppPlan: 0 }, phasen: { referenzMittel: 0, appMittel: 0 }, zeitklassen: {}, fehler: {}
+    methodeImKatalog: { referenz: 0, imKatalog: 0, imAppPlan: 0, aehnlich: 0, aehnlichImAppPlan: 0 }, phasen: { referenzMittel: 0, appMittel: 0 }, zeitklassen: {}, fehlbesetzt: { gesamt: 0, bleiben: 0 }, haeufigste: [], fehler: {}
   };
   const fehl = (art: string, id: string) => (e.fehler[art] ||= []).push(id);
   const zaehle = (c: Zaehler, ok: boolean, art: string, id: string) => {
@@ -144,6 +153,7 @@ export function pruefeReal(faelle: FallReal[], plaene: PlanAntwort[]): ErgebnisR
     if (ok) c.ok++;
     else fehl(art, id);
   };
+  const haeufig = new Map<string, number>();
   let refPh = 0;
   let appPh = 0;
   faelle.forEach((f, i) => {
@@ -159,6 +169,12 @@ export function pruefeReal(faelle: FallReal[], plaene: PlanAntwort[]): ErgebnisR
       zaehle(e.zeitgedeckt, (p.pruefung?.dauerMin || 0) === dauer, 'zeitgedeckt', f.wlo_id);
     }
     e.zeitklassen[zeitklasse(f)] = (e.zeitklassen[zeitklasse(f)] || 0) + 1;
+    const gutachtenFall = gutachten[f.wlo_id] || [];
+    e.fehlbesetzt.gesamt += gutachtenFall.length;
+    const bleiben = gutachtenFall.filter((k) => ms.includes(k));
+    e.fehlbesetzt.bleiben += bleiben.length;
+    if (bleiben.length) fehl('fehlbesetzt', f.wlo_id);
+    for (const k of new Set(ms)) haeufig.set(k, (haeufig.get(k) || 0) + 1);
     if (!ms.length) {
       e.leer++;
       fehl('leer', f.wlo_id);
@@ -177,6 +193,7 @@ export function pruefeReal(faelle: FallReal[], plaene: PlanAntwort[]): ErgebnisR
       }
     }
   });
+  e.haeufigste = [...haeufig.entries()].sort((x, y) => y[1] - x[1]).slice(0, 10);
   const n = faelle.length || 1;
   e.phasen = { referenzMittel: Math.round((refPh / n) * 10) / 10, appMittel: Math.round((appPh / n) * 10) / 10 };
   return e;
