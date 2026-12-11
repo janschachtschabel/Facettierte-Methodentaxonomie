@@ -6,3 +6,5 @@ export * from './typen.js';
 export * from './vokabular.js';
 export * from './anzeige.js';
 export * from './muster.js';
+export * from './konsistenz.js';
+export * from './vermerk.js';

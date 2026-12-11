@@ -132,6 +132,10 @@ describe('REST-Pfade ohne Version, v1 als Alias, v3 beendet', () => {
     expect(p.statusCode).toBe(200);
     expect(p.json()).toMatchObject({ kennung: 'gruppenpuzzle' });
     expect(Array.isArray(p.json().aussagen)).toBe(true);
+    // Herkunftsvermerk je Aussage (automatisch aus quelle und review), mit und ohne ?herkunft=1
+    expect(p.json().aussagen[0].vermerk).toMatchObject({ id: expect.stringMatching(/^[0-9a-f]{10}$/), herkunft: expect.any(String), art: expect.any(String) });
+    const mit = (await app.inject({ method: 'GET', url: '/api/profiles/gruppenpuzzle?herkunft=1' })).json();
+    expect(mit.aussagen.every((a: { vermerk?: unknown }) => a.vermerk)).toBe(true);
     expect((await app.inject({ method: 'GET', url: '/api/profiles/gibtsnicht' })).statusCode).toBe(404);
   });
 

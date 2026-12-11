@@ -52,6 +52,9 @@ export function EintragPruefstandKarte({ baustein }: { baustein: Baustein }) {
             </Zeile>
             <Zeile titel="Prüfstand der Aussagen">{liste(a.jeReview)}</Zeile>
             <Zeile titel="Herkunft der Aussagen">{liste(a.jeHerkunft)}</Zeile>
+            <Zeile titel="Wer die Aussagen erstellt hat">
+              {liste(a.jeErsteller)}; {a.mitFundstelle === 0 ? "keine mit eigener Fundstelle" : `${a.mitFundstelle} mit eigener Fundstelle`}
+            </Zeile>
           </>
         ) : (
           <Zeile titel="Aussagen">

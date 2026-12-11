@@ -500,18 +500,6 @@
     },
     {
       "facette": "performance.action",
-      "wert": "act.analyse",
-      "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
-      "quelle": "fmt3:vorschlag:2.3-handlungsart",
-      "fmt3": {
-        "merkmal": "F03",
-        "status": "vorschlag"
-      }
-    },
-    {
-      "facette": "performance.action",
       "wert": "act.judge",
       "rolle": "angebot",
       "stand": "aktiv",

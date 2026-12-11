@@ -1,4 +1,4 @@
-import type { Baustein, fmt4 } from '@fmt/core';
+import { fmt4, type Baustein } from '@fmt/core';
 import { QUELLTYP_TEXT, type Grad, type Quelltyp } from './belege.js';
 
 export type HerkunftArt = 'bestand' | 'typisierung' | 'ki' | 'vorschlag' | 'setzung' | 'freigabe' | 'regel' | 'sonst';
@@ -12,6 +12,15 @@ export const HERKUNFT_TEXT: Record<HerkunftArt, string> = {
   freigabe: 'Freigabe nach Durchsicht',
   regel: 'aus einer Regel abgeleitet',
   sonst: 'ohne Angabe'
+};
+
+/** Wer eine Aussage hervorgebracht hat (Herkunftsvermerk, automatisch aus quelle und review). */
+export const ERSTELLER_TEXT: Record<fmt4.HerkunftArt, string> = {
+  ki: 'von einer KI erfasst, nicht einzeln geprüft',
+  person: 'von einer Person kuratiert',
+  kuration: 'nach modellgestützter Durchsicht gesetzt',
+  regel: 'aus einer Regel abgeleitet',
+  unbekannt: 'ohne Angabe'
 };
 
 export const REVIEW_TEXT: Record<string, string> = {
@@ -51,7 +60,17 @@ export interface Zaehlung<T extends string = string> {
 export interface EintragPruefstand {
   status: 'kuratiert' | 'ersterfassung';
   /** null, solange das Profil fehlt. */
-  aussagen: { gesamt: number; aktiv: number; vorschlag: number; jeReview: Zaehlung[]; jeHerkunft: Zaehlung<HerkunftArt>[] } | null;
+  aussagen: {
+    gesamt: number;
+    aktiv: number;
+    vorschlag: number;
+    jeReview: Zaehlung[];
+    jeHerkunft: Zaehlung<HerkunftArt>[];
+    /** Wer die Aussagen erstellt hat (KI, Person, Regel, Durchsicht). */
+    jeErsteller: Zaehlung<fmt4.HerkunftArt>[];
+    /** Aussagen mit eigener Fundstelle. */
+    mitFundstelle: number;
+  } | null;
   evidenz: { anzahl: number; besterGrad: Grad | null };
   quellen: { anzahl: number; jeTyp: Zaehlung[] };
   /** null, solange die Muster laden. */
@@ -86,7 +105,12 @@ export function eintragPruefstand(q: {
       jeHerkunft: zaehle(
         gezaehlt.map((a) => herkunftArt(a.quelle)),
         (h) => HERKUNFT_TEXT[h]
-      )
+      ),
+      jeErsteller: zaehle(
+        gezaehlt.map((a) => fmt4.vermerk(k, a).art),
+        (h) => ERSTELLER_TEXT[h]
+      ),
+      mitFundstelle: gezaehlt.filter((a) => fmt4.vermerk(k, a).beleg).length
     },
     evidenz: { anzahl: (baustein.evidenz ?? []).length, besterGrad: q.besterGrad },
     quellen: {

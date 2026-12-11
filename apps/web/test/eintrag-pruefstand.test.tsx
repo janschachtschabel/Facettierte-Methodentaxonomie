@@ -150,6 +150,9 @@ describe("Prüfstand je Eintrag: Rechnung", () => {
     expect(a.aktiv + a.vorschlag).toBe(a.gesamt);
     expect(summe(a.jeReview)).toBe(a.gesamt);
     expect(summe(a.jeHerkunft)).toBe(a.gesamt);
+    expect(summe(a.jeErsteller)).toBe(a.gesamt);
+    expect(a.jeErsteller.every((z) => z.id !== "unbekannt")).toBe(true);
+    expect(a.mitFundstelle).toBeLessThanOrEqual(a.gesamt);
     expect(a.jeReview.every((z) => z.anzahl > 0)).toBe(true);
     expect(a.jeReview.map((z) => z.anzahl)).toEqual(
       [...a.jeReview.map((z) => z.anzahl)].sort((x, y) => y - x),

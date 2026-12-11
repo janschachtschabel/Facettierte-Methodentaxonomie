@@ -330,7 +330,9 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
   app.get('/api/profiles/:kennung', async (req: FastifyRequest<{ Params: { kennung: string }; Querystring: { herkunft?: string } }>, reply) => {
     const m = profile.get(req.params.kennung);
     if (!m) return reply.code(404).send({ fehler: `Unbekannte Methode „${req.params.kennung}“.` });
-    return mitHerkunft(req.query) ? m : ohneHerkunft(m);
+    const aus = mitHerkunft(req.query) ? m : ohneHerkunft(m);
+    // Herkunftsvermerk je Aussage: wird aus quelle und review abgeleitet, nie von Hand gepflegt.
+    return { ...aus, aussagen: aus.aussagen.map((a, i) => ({ ...a, vermerk: fmt4.vermerk(m.kennung, m.aussagen[i]) })) };
   });
 
   // Ablaufmuster und didaktische Ansätze (nur Anzeige; keine Suchbedingung).
