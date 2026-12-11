@@ -58,6 +58,7 @@ import {
 import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, ZIELART_NACH_HANDLUNG, type Kettenwahl } from './zielart.js';
 import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
 import { liesLernhandlungen } from './lernhandlung.js';
+import { mehrheitDerKlauseln, zielklauseln } from './zielklauseln.js';
 import { compileSituationssignale } from './situationssignale.js';
 import { kontextMalus, regelWerte, type MalusKontext } from './kontextmalus.js';
 import { datenschutzHinweis } from './datenschutz.js';
@@ -1103,9 +1104,39 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // fällt für Ansatz, Lernfunktion und die semantische Lesart weg.
     const tPos = withoutNegated(t).replace(TECHNISCHE_DIAGNOSE, ' ');
     RULES.forEach(([feld, re, fn]) => {
+      if (feld === 'zielart' || feld === 'zieltyp') return;
       const m = re.exec(NEGATION_AWARE.has(feld) ? t : tPos);
       if (m) take(feld, fn(m), m[0].trim());
     });
+    // Goal kind and goal type by the goals (WLO-Realtest 2026-12-11): each clause outside the framing votes for the first
+    // goal rule it matches; what most clauses name wins, ties by rule order. A chain type wins over a goal kind only with
+    // at least as many votes; the goal kind is kept beside it.
+    {
+      const klauseln = zielklauseln(tPos);
+      const ziel = RULES.filter(([feld]) => feld === 'zielart' || feld === 'zieltyp');
+      const stimme = mehrheitDerKlauseln(
+        klauseln,
+        ziel.map(([feld, re, fn]) => [re, { feld, re, fn }] as [RegExp, { feld: string; re: RegExp; fn: (m: RegExpExecArray) => unknown }]),
+        (w) => `${w.feld}:${String(w.fn(w.re.exec(klauseln.find((k) => w.re.test(k)) || '') as RegExpExecArray))}`
+      );
+      if (stimme) {
+        const k = klauseln.find((x) => stimme.wert.re.test(x)) || '';
+        const m = stimme.wert.re.exec(k) as RegExpExecArray;
+        take(stimme.wert.feld, stimme.wert.fn(m), m[0].trim());
+        if (stimme.wert.feld === 'zieltyp') {
+          const art = mehrheitDerKlauseln(
+            klauseln,
+            ziel.filter(([feld]) => feld === 'zielart').map(([, re, fn]) => [re, { re, fn }] as [RegExp, { re: RegExp; fn: (m: RegExpExecArray) => unknown }]),
+            (w) => String(w.fn(w.re.exec(klauseln.find((x) => w.re.test(x)) || '') as RegExpExecArray))
+          );
+          if (art && art.stimmen <= stimme.stimmen) {
+            const k2 = klauseln.find((x) => art.wert.re.test(x)) || '';
+            const m2 = art.wert.re.exec(k2) as RegExpExecArray;
+            take('zielart', art.wert.fn(m2), m2[0].trim());
+          }
+        }
+      }
+    }
     // FMT 4.0: In einer Fremdsprachenstunde sind Erzählen, Diskutieren, Präsentieren oder ein Rollenspiel Sprechanlässe
     // („Spanisch 7: Wochenendaktivitäten erzählen“, „Französisch: Diskussionsrunde vorbereiten“) – Kette „Sprechen üben“.
     if (!('zieltyp' in kriterien) && !('zielart' in kriterien)) {
@@ -3557,7 +3588,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             `Keine Zielart angegeben: ${label('zielart', 'handlung')} angenommen, weil die Ausbildung im Praxisraum stattfindet.`
           );
         }
-        if (!wahl && ansatzList.length) wahl = waehleKette(data.ketten, { ansatz: ansatzList });
+        // "Gruppenarbeit", "Partnerarbeit" or "kooperativ" in the text name a social form, not a sequence of goals: read
+        // from the text, the cooperative approach does not choose the chain on its own (WLO-Realtest 2026-12-11: 3 of 20
+        // such plans fit). A stated approach still does.
+        const kettenAnsatz = fromText('ansatz') ? ansatzList.filter((x) => x !== 'kooperativ') : ansatzList;
+        if (!wahl && kettenAnsatz.length) wahl = waehleKette(data.ketten, { ansatz: kettenAnsatz });
         // The learning action the text names ("die Lernenden sollen untersuchen") chooses the chain where nothing else
         // in the text does (Lesetest 2026-12-04); a stated action does so earlier, before the text's own signals.
         if (!wahl && nachHandlungText && !formAusText && !vollstaendigeHandlung && !uebenAusText) {

@@ -1,3 +1,4 @@
+import { foldDe, liesLernhandlungen, ZIELART_NACH_HANDLUNG, zielklauseln } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import type { E5Analyse } from '../embeddings/e5-index.js';
 
@@ -125,6 +126,18 @@ async function felderAusE5(store: CatalogStore, e: TextsignalEingang, ganz: E5An
   return Object.keys(felder).length ? { felder, treffer } : {};
 }
 
+/** Goal-kind words of the free text, read clause by clause (textsignale). */
+const PRODUKT_DANN_VERB = /\b(?:eigene[nrs]?\s+)?(?:fabel|brief|erzählung|bericht|essay|geschichte|gedicht|artikel|rede|plakat|poster|bild|zeichnung|zentralperspektive|skizze|collage|modell|prototyp|podcast|video|song|musikstück|standbild\w*|szene|programm|app|code)\b[^.?!]{0,45}\b(?:schreiben|verfassen|zeichnen|skizzieren|malen|gestalten|entwerfen|erstellen|komponier\w*|produzier\w*|drehen|bauen|entwickeln|programmier\w*|inszenier\w*|darstellen)\b/i;
+const VERB_DANN_PRODUKT = /\b(?:schreiben|verfassen|zeichnen|skizzieren|malen|gestalten|entwerfen|erstellen|komponier\w*|produzier\w*|drehen|bauen|entwickeln|programmier\w*|inszenier\w*)\b[^.?!]{0,45}\b(?:eigene[nrs]?\s+)?(?:fabel|brief|erzählung|bericht|essay|geschichte|gedicht|plakat|poster|bild|zeichnung|zentralperspektive|skizze|collage|modell|prototyp|podcast|video|song|musikstück|standbild\w*|szene|programm|app|code)\b/i;
+const URTEILEN_WORT = /\b(?:diskutier\w*|debattier\w*|argumentier\w*|dilemma\w*|stellung\s+bezieh\w*|pro\s+und\s+contra|kontrovers\w*|bewerten|beurteilen|streit\s+schlichten|ethisch\w*\s+(?:frage|konflikt|urteil))\b/i;
+const BEWEGUNG_WORT = /\b(?:sägen|anreißen|feilen|löten|bohren|schweißen|hobeln|nähen|kochen|backen|knoten\s+und\s+stiche|turnen|klettern|balancieren|schwimmen|dribbeln|passen\s+und\s+fangen|werfen\s+und\s+fangen)\b/i;
+const FORSCHEN_WORT = /\b(?:experiment\w*|versuch\w*\s+(?:durchführen|planen|bauen)|hypothese\w*|forschend\w*|forschungsfrage|phänomen\w*\s+untersuch\w*)\b/i;
+const HANDLUNG_WORT = /\b(?:kundengespräch|beratungsgespräch|verkaufsgespräch|bewerbungsgespräch|konfliktgespräch|aufklärungsgespräch|lernfeld|arbeitsauftrag|fallbearbeitung|fallbesprechung|rollenspiel|dialoge?\s+(?:üben|führen|spielen)|patienten\s+aufklären)\b/i;
+const GESTALTEN_WORT = /\b(?:gestalten|basteln|malen|töpfern|drucken|farbmischen|komponier\w*|aufsatz\s+schreiben|programmier\w*|scratch|entwerfen)\b/i;
+const FAKTEN_WORT = /\b(?:vokabel\w*|wortschatz|fachbegriffe\s+(?:lernen|merken|wiederholen|abrufen)|auswendig|einprägen)\b/i;
+const PROZEDUR_WORT = /\b(?:üben|einüben|trainier\w*|festigen|automatisier\w*|wiederholen\s+vor|rechenverfahren|prozentrechnung|bruchrechnung|dreisatz|gleichungen\s+lösen|formale\w*\s+(?:aussagen)?logik|mediation|sprachmittlung|schriftliche\s+(?:addition|subtraktion|multiplikation|division)|rechtschreibung|einmaleins|leseflüssigkeit|einkaufen\s+mit\s+bargeld)\b/i;
+const KONZEPT_WORT = /\b(?:unterscheiden|verwechslungsgefahr|funktionsweise|aufbau\s+von|zusammenhang\s+zwischen|erkunden\s+und\s+verstehen|entdecken\s+und\s+überprüfen|spiegelachsen|symmetrie|instrumentenkunde)\b/i;
+
 /**
  * Signals from a free text beyond what the core reads: the learning-goal kind from verb rules, then from a
  * contextual embedding (E5, else Model2Vec), and method scores from E5. One place for the plan (REST, MCP) and the
@@ -142,27 +155,39 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
   if (!e.vorgegeben && !e.gelesen.zielart && !e.gelesen.zieltyp) {
     const fb = e.fachbereich || (e.gelesen.fachbereich as string | undefined) || '';
     const isPhysContext = fb === 'sport' || /\b(?:sporthalle|hallenbad|schwimm|werkstatt|werkraum|lehrküche|küche|sägen|löten|bohren|feilen|schweißen|nähen|kochen|backen|balancieren|klettern|turnen|feuerwehr|knoten\s+und\s+stiche|erste\s+hilfe)\b/i.test(t);
-    const hasProductionPair =
-      /\b(?:eigene[nrs]?\s+)?(?:fabel|brief|erzählung|bericht|essay|geschichte|gedicht|artikel|rede|plakat|poster|bild|zeichnung|zentralperspektive|skizze|collage|modell|prototyp|podcast|video|song|musikstück|standbild\w*|szene|programm|app|code)\b[^.?!]{0,45}\b(?:schreiben|verfassen|zeichnen|skizzieren|malen|gestalten|entwerfen|erstellen|komponier\w*|produzier\w*|drehen|bauen|entwickeln|programmier\w*|inszenier\w*|darstellen)\b/i.test(t) ||
-      /\b(?:schreiben|verfassen|zeichnen|skizzieren|malen|gestalten|entwerfen|erstellen|komponier\w*|produzier\w*|drehen|bauen|entwickeln|programmier\w*|inszenier\w*)\b[^.?!]{0,45}\b(?:eigene[nrs]?\s+)?(?:fabel|brief|erzählung|bericht|essay|geschichte|gedicht|plakat|poster|bild|zeichnung|zentralperspektive|skizze|collage|modell|prototyp|podcast|video|song|musikstück|standbild\w*|szene|programm|app|code)\b/i.test(t);
-    let inferred: string | undefined;
-    if (/\b(?:diskutier\w*|debattier\w*|argumentier\w*|dilemma\w*|stellung\s+bezieh\w*|pro\s+und\s+contra|kontrovers\w*|bewerten|beurteilen|streit\s+schlichten|ethisch\w*\s+(?:frage|konflikt|urteil))\b/i.test(t)) {
-      inferred = 'urteilen';
-    } else if (/\b(?:sägen|anreißen|feilen|löten|bohren|schweißen|hobeln|nähen|kochen|backen|knoten\s+und\s+stiche|turnen|klettern|balancieren|schwimmen|dribbeln|passen\s+und\s+fangen|werfen\s+und\s+fangen)\b/i.test(t) && isPhysContext) {
-      inferred = 'bewegung';
-    } else if (/\b(?:experiment\w*|versuch\w*\s+(?:durchführen|planen|bauen)|hypothese\w*|forschend\w*|forschungsfrage|phänomen\w*\s+untersuch\w*)\b/i.test(t) && !/\blaplace|zufallsversuch\b/i.test(t)) {
-      inferred = 'problemloesen';
-    } else if (/\b(?:kundengespräch|beratungsgespräch|verkaufsgespräch|bewerbungsgespräch|konfliktgespräch|aufklärungsgespräch|lernfeld|arbeitsauftrag|fallbearbeitung|fallbesprechung|rollenspiel|dialoge?\s+(?:üben|führen|spielen)|patienten\s+aufklären)\b/i.test(t)) {
-      inferred = 'handlung';
-    } else if (hasProductionPair || /\b(?:gestalten|basteln|malen|töpfern|drucken|farbmischen|komponier\w*|aufsatz\s+schreiben|programmier\w*|scratch|entwerfen)\b/i.test(t)) {
-      inferred = 'gestalten';
-    } else if (/\b(?:vokabel\w*|wortschatz|fachbegriffe\s+(?:lernen|merken|wiederholen|abrufen)|auswendig|einprägen)\b/i.test(t)) {
-      inferred = 'fakten';
-    } else if (/\b(?:üben|einüben|trainier\w*|festigen|automatisier\w*|wiederholen\s+vor|rechenverfahren|prozentrechnung|bruchrechnung|dreisatz|gleichungen\s+lösen|formale\w*\s+(?:aussagen)?logik|mediation|sprachmittlung|schriftliche\s+(?:addition|subtraktion|multiplikation|division)|rechtschreibung|einmaleins|leseflüssigkeit|einkaufen\s+mit\s+bargeld)\b/i.test(t) && fb !== 'gesellschaft') {
-      inferred = 'prozeduren';
-    } else if (/\b(?:unterscheiden|verwechslungsgefahr|funktionsweise|aufbau\s+von|zusammenhang\s+zwischen|erkunden\s+und\s+verstehen|entdecken\s+und\s+überprüfen|spiegelachsen|symmetrie|instrumentenkunde)\b/i.test(t)) {
-      inferred = 'konzepte';
-    } else if (extZielart?.length) {
+    const istProduktionspaar = (k: string): boolean =>
+      PRODUKT_DANN_VERB.test(k) || VERB_DANN_PRODUKT.test(k);
+    // Each clause outside the framing votes for the first rule it matches; the goal kind most clauses name wins
+    // (WLO-Realtest 2026-12-11: one "diskutieren" among four goals had chosen the judging chain).
+    const regeln: Array<[(k: string) => boolean, string]> = [
+      [(k) => URTEILEN_WORT.test(k), 'urteilen'],
+      [(k) => isPhysContext && BEWEGUNG_WORT.test(k), 'bewegung'],
+      [(k) => FORSCHEN_WORT.test(k) && !/\blaplace|zufallsversuch\b/i.test(k), 'problemloesen'],
+      [(k) => HANDLUNG_WORT.test(k), 'handlung'],
+      [(k) => istProduktionspaar(k) || GESTALTEN_WORT.test(k), 'gestalten'],
+      [(k) => FAKTEN_WORT.test(k), 'fakten'],
+      [(k) => fb !== 'gesellschaft' && PROZEDUR_WORT.test(k), 'prozeduren'],
+      [(k) => KONZEPT_WORT.test(k), 'konzepte']
+    ];
+    const nachHandlung = (k: string): string | undefined => {
+      const h = liesLernhandlungen(foldDe(k))[0];
+      const z = h ? ZIELART_NACH_HANDLUNG[h.handlung]?.zielart : undefined;
+      return z === 'bewegung' && !isPhysContext ? undefined : z;
+    };
+    const stimmen = new Map<string, { n: number; rang: number }>();
+    for (const k of zielklauseln(t)) {
+      const i = regeln.findIndex(([passt]) => passt(k));
+      // A clause without a goal-kind word votes by what the learners do in it ("erklären" → concepts, "gestalten" → making).
+      const code = i >= 0 ? regeln[i][1] : nachHandlung(k);
+      if (!code) continue;
+      const rang = i >= 0 ? i : regeln.length;
+      const z = stimmen.get(code) || { n: 0, rang };
+      z.n++;
+      z.rang = Math.min(z.rang, rang);
+      stimmen.set(code, z);
+    }
+    let inferred: string | undefined = [...stimmen.entries()].sort((x, y) => y[1].n - x[1].n || x[1].rang - y[1].rang)[0]?.[0];
+    if (!inferred && extZielart?.length) {
       const isHandlungContext = e.stufe === 'berufsbildung' || e.stufe === 'erwachsenenbildung' || fb === 'beruf-praxis' || fb === 'sprachen';
       const allowedByFb = (code: string): boolean => {
         if (!isPhysContext && (code === 'bewegung' || code === 'kondition')) return false;
@@ -184,7 +209,7 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
       } else if (isStrictZielart && second && second[1] >= 0.815 && second[0] !== 'urteilen' && second[0] !== 'gestalten') {
         inferred = second[0];
       }
-    } else if (store.model2vec) {
+    } else if (!inferred && store.model2vec) {
       const zHits = store.model2vec.classifyZielart(t).filter((h) => isPhysContext || (h.code !== 'bewegung' && h.code !== 'kondition'));
       const top = zHits[0];
       const second = zHits[1];

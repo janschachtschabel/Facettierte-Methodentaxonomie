@@ -72,3 +72,5 @@ export { KI_OPTIONALE_ANGABEN, KI_PFLICHTANGABEN, MCP_HINWEISE, PFLICHTANGABEN_N
 export * as suchkern from './suchkern/index.js';
 export * as fmt4 from './fmt4/index.js';
 export * from './ablaufpruefung.js';
+export { mehrheitDerKlauseln, zielklauseln } from './zielklauseln.js';
+export { liesLernhandlungen } from './lernhandlung.js';

@@ -77,7 +77,9 @@ describe('Prüfmeldungen in den Hinweisen (Task Q1, U7)', () => {
     // Test 300 (2026-12-05): hs-vorlesung-statistik-250 has no passive stretch over 20 minutes any more; since worked examples
     // allow up to 300 people (2026-12-08), the Dijkstra lecture has none either. Since the Transferaufgabe (2026-12-11) takes
     // the transfer step, the lecture needs its length named in the text.
-    const r = M.zuordnen({ text: 'Hochschule Vorlesung Geschichte, 90 Min, 200 Studierende im Hörsaal mit 45 Minuten Vorlesung: Ursachen des Ersten Weltkriegs kennenlernen.' });
+    // Since the goal kind comes from the goals (2026-12-11), "Studierende" no longer chooses the cooperative chain; the chain
+    // whose step keeps the named lecture is stated here.
+    const r = M.zuordnen({ text: 'Hochschule Vorlesung Geschichte, 90 Min, 200 Studierende im Hörsaal mit 45 Minuten Vorlesung: Ursachen des Ersten Weltkriegs kennenlernen.', zieltyp: 'kooperatives-lernen' });
     expect(r.hinweise).toContainEqual(expect.stringMatching(/^Mehr als 20 Minuten am Stück im passiven Modus\. \(Prüfregel R-08, Phase „.+“: .+\)$/));
   });
 
