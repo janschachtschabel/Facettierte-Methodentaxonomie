@@ -1,0 +1,346 @@
+kennung;name;klasse;material_freitext;herkunft_je_angabe;herkunft_haupt;vorschlag_material_need;materialrolle_wlo_heute
+abc-liste;ABC-Liste (nach Birkenbihl);methode;Papier oder ABC-Vorlage;vorlage;vorlage;vorzubereiten;
+abrufquiz;Abrufquiz (ohne Notendruck);methode;Fragen auf Papier oder im Quizsystem;allgemein;allgemein;standardausstattung;quiz, uebung, interaktiv
+advance-organizer;Advance Organizer;methode;Plakat, Folie oder Handout mit Strukturübersicht;allgemein;allgemein;standardausstattung;bild, praesentation
+aesthetische-forschung;Ästhetische Forschung (nach Kämpf-Jansen);geruest;Forschungsbuch (Heft oder Skizzenbuch) | Gestaltungsmaterial nach Wahl;allgemein | unklar;allgemein;standardausstattung;
+aktives-zuhoeren;Aktives Zuhören & Paraphrasieren;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+aktuelle-stunde;Aktuelle Stunde;methode;Terminliste mit den Zuständigen | Leitfragen-Karte für Zusammenfassung und Einordnung | Optional Projektion für Schlagzeile, Bild oder Karte;unklar | vorlage | thema;thema;vorzubereiten;
+amerikanische-debatte;Amerikanische Debatte;methode;Zeitsignal | Tafel mit Pro-/Contra-Spalten;allgemein | allgemein;allgemein;standardausstattung;artikel, quelle, video
+ampelabfrage;Ampel- und Fingerabfrage;methode;Ampelkarten/Becher oder schlicht die Hand;allgemein;allgemein;standardausstattung;
+ampelspiel;Ampelspiel (Positionierung mit Rot–Gelb–Grün);methode;Rot-, Gelb- und Grün-Karten (oder farbige Becher) je Person | 3–6 vorbereitete Thesen oder Fachfragen;allgemein | vorlage;vorlage;vorzubereiten;quiz
+analogiebildung;Analogiebildung;methode;Zuordnungstabelle (Bekanntes, Neues, passt, passt nicht) | Ggf. Bild oder Gegenstand zum Vergleichsbereich;unklar | thema;thema;vorzubereiten;bild
+ankerfall;Ankerfall (Problemaufriss);methode;Reichhaltiger Fall als Text, Video oder Datensatz;thema;thema;vorzubereiten;fallstudie, video, artikel, daten
+argumentationsmap;Argumentationsmap;methode;Großes Papier (A3) oder Kartenmaterial | Zwei Stiftfarben für stützende Aussagen und Einwände | Ggf. Ausgangstext oder Materialsammlung;allgemein | allgemein | thema;thema;vorzubereiten;artikel, quelle
+aufwaermen;Aufwärmen / Aufwärmspiel;methode;Ggf. Musik | Markierungen;ausstattung | unklar;ausstattung;speziell;
+autogrammjagd;Autogrammjagd (Find Someone Who);methode;Kopiertes Suchraster (1 Blatt pro Person) | Stifte;vorlage | allgemein;vorlage;vorzubereiten;
+barcamp;Barcamp (Unkonferenz);geruest;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+belehrbarer-ki-agent;Belehrbarer KI-Agent (Teachable Agent);methode;Endgerät mit KI-Zugang | Geprüfter Rollen-Prompt;werkzeug | vorlage;vorlage;vorzubereiten;
+beobachtungsbogen;Prozessbegleitender Beobachtungs- & Feedbackbogen;methode;Gedruckter Beobachtungsbogen auf Klemmbrett | Stift;vorlage | allgemein;vorlage;vorzubereiten;
+bestimmungsuebung;Bestimmungsübung mit Bestimmungsschlüssel;methode;Bestimmungsschlüssel | Objekte oder Fundstellen | Lupe;unklar | unklar | unklar;unklar;prüfen;arbeitsblatt, bild
+bewegungspause;Bewegungspause;methode;Ggf. Musik | Ggf. Kartei mit Übungen;ausstattung | unklar;ausstattung;speziell;
+bisoziation;Bisoziation (Zufallswort-Verknüpfung);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+black-box-experiment;Black-Box-Experiment;methode;Vorbereitete verschlossene Boxen je Gruppe (z. B. Schachtel mit Kugel und Hindernissen, Wasser-Black-Box mit verborgenem Heber, Schaltungsbox mit Anschlüssen) | Je nach Box: Messbecher, Durchgangsprüfer, Magnet | Papier für Modellzeichnungen;unklar | unklar | allgemein;allgemein;standardausstattung;experiment
+blended-learning;Blended Learning (Integriertes Lernen);geruest;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);interaktiv, video, arbeitsblatt
+blitz-anwendung;Kurztransfer-Aufgabe (Near-Transfer-Sprint);methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);uebung, arbeitsblatt
+blitzlicht;Blitzlicht-Runde;methode;Kein Material nötig (optional Gesprächsstein);allgemein;allgemein;standardausstattung;
+brain-dump;Freier Abruf (Brain Dump);methode;Leeres Blatt Papier;allgemein;allgemein;standardausstattung;
+brainstorming;Brainstorming;methode;Tafel, Flipchart oder digitale Pinnwand;werkzeug;werkzeug;speziell;
+brainwriting-635;Methode 6-3-5 (Brainwriting);methode;6-3-5-Arbeitsblätter | Stifte;unklar | allgemein;allgemein;standardausstattung;
+british-parliamentary-debate;British Parliamentary Style Debatte;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);artikel, quelle
+buddy-book;Buddy Book (Faltbüchlein);methode;1 Blatt DIN-A4-Papier pro Person | Schere | Stifte;allgemein | allgemein | allgemein;allgemein;standardausstattung;
+case-based-learning;Case-Based Learning (Fallbasiertes Lernen);methode;Fallvignette (1–2 Seiten) | Analysematrix / Leitfragen;thema | vorlage;thema;vorzubereiten;fallstudie, arbeitsblatt
+catwoe-analyse;CATWOE-Perspektivenanalyse;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);fallstudie
+chorsprechen;Chorsprechen & Strukturierte Nachsprechübung;methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);audio
+clustering-schreiben;Clustering (Assoziationsnetz);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+cocktail-party;Cocktail-Party (Aktivierender Kurzaustausch);methode;Impuls- oder Rollenkarten (optional) | Freie Bewegungsfläche im Raum;vorlage | ausstattung;vorlage;vorzubereiten;
+cognitive-apprenticeship;Cognitive Apprenticeship (Kognitive Meisterlehre);geruest;Authentische Aufgabenreihe | Strategiekarten / Leitfragen;thema | vorlage;thema;vorzubereiten;arbeitsblatt, uebung, video
+collective-notebook;Collective-Notebook-Methode;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+computerunterstuetztes-lernen;Adaptives computerunterstütztes Üben (ITS);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);interaktiv, uebung, quiz
+concept-cartoon;Concept Cartoon (Meinungsbild zu einer Streitfrage);methode;Concept Cartoon (Folie oder Ausdruck);unklar;unklar;prüfen;bild
+concept-mapping;Concept Mapping;methode;Papier/Plakat oder Concept-Map-Software | Begriffskarten;werkzeug | vorlage;vorlage;vorzubereiten;
+cool-down-auswertung;Cool-down mit Belastungsrückmeldung;methode;Ggf. Belastungsskala (z. B. 1–10);unklar;unklar;prüfen;
+cooperatives-offenes-lernen;Cooperatives Offenes Lernen (COOL);geruest;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);arbeitsblatt, uebung
+cornell-methode;Cornell-Methode (Strukturierte Mitschrift);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);artikel, video
+daltonplan;Daltonplan-Lernorganisation;geruest;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);arbeitsblatt, uebung
+darstellungswechsel;Darstellungswechsel (Darstellungen vernetzen);methode;Aufgabenkarte mit der Ausgangsdarstellung | Leere Vorlage für die zweite Darstellung;vorlage | vorlage;vorlage;vorzubereiten;arbeitsblatt, uebung
+dauer-intervallmethode;Dauer- und Intervallmethode (Ausdauertraining);methode;Stoppuhr | Markierungen | Ggf. Pulsuhren oder Pulsmessung per Hand;ausstattung | unklar | ausstattung;ausstattung;speziell;
+deduktives-erlaeutern;Deduktive Regelvermittlung;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);video, praesentation, arbeitsblatt
+deliberation;Deliberative Beratung (Bürgerrat im Unterricht);methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);artikel, quelle, video
+demonstration-nachmachen;Bewegungsdemonstration & Angeleitetes Nachmachen;methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);video
+demonstrationsexperiment;Demonstrationsexperiment;methode;Versuchsaufbau | Protokollbogen oder Tafel;unklar | vorlage;vorlage;vorzubereiten;experiment, video
+design-thinking;Design Thinking im Unterricht;geruest;Bastel-/Prototyping-Material | Klebezettel | Whiteboard/Flipchart;ausstattung | allgemein | allgemein;ausstattung;speziell;
+dialogisches-lernen;Dialogisches Lernen (nach Ruf & Gallin);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);arbeitsblatt
+differenzielles-lernen;Differenzielles Lernen (Bewegungsvariation nach Schöllhorn);methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);
+digitale-messwerterfassung;Digitale Messwerterfassung;methode;Smartphone, Tablet oder Messinterface je Team | Mess-App (z. B. phyphox) oder Videoanalyseprogramm | Versuchsmaterial und Stativ oder Halterung | Auswertungsbogen;werkzeug | werkzeug | unklar | vorlage;vorlage;vorzubereiten;experiment, tool
+diktat-klassisch;Klassisches Diktat (Rechtschreibkontrolle);methode;Diktattext | Liniiertes Papier;thema | allgemein;thema;vorzubereiten;artikel, arbeitsblatt
+dilemmadiskussion;Dilemmadiskussion (Konstanzer Methode);methode;Ausgearbeitete Dilemmageschichte;unklar;unklar;prüfen;artikel, fallstudie, video
+direkte-instruktion;Direkte Instruktion (explizite Instruktion);geruest;Gestufte Übungsaufgaben;thema;thema;vorzubereiten;video, praesentation, uebung, arbeitsblatt
+drei-schritt-interview;Drei-Schritt-Interview;methode;2–3 Interview-Leitfragen | Notizkarten;vorlage | allgemein;vorlage;vorzubereiten;
+drei-stufen-lektion;Drei-Stufen-Lektion (Montessori);methode;Anschauungsmaterial oder Begriffskarten;vorlage;vorlage;vorzubereiten;bild
+dual-praxismodul;Begleitetes Praxis- & Reflexionsmodul (Praktikum);methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);
+dynamische-urteilsbildung;Dynamische Urteilsbildung;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);artikel, quelle, video
+e-portfolio-kurs;Digitales E-Portfolio mit Peer-Kommentaren;methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);
+ecriture-automatique;Automatisches Schreiben (Ideenfluss);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+eduscrum;eduScrum (Agiles Projektlernen in Sprints);geruest;Projekt-Board / Pinnwand | Klebepunkte & Aufgabenkarten | Kriterienraster;allgemein | thema | vorlage;thema;vorzubereiten;
+egg-race;Egg-Race (Konstruktionswettbewerb);methode;Einheitliche Materialpakete | Messgeräte/Stoppuhr;unklar | ausstattung;ausstattung;speziell;
+einzelarbeit-uebung;Strukturierte Einzelarbeit (Stillarbeit);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);arbeitsblatt, uebung
+elevator-pitch;Elevator Pitch (60-Sekunden-Kernbotschaft);methode;Karteikarten | Stoppuhr / Timer;allgemein | ausstattung;ausstattung;speziell;
+entdeckendes-lernen;Geleitet-entdeckendes Lernen;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);entdeckend, experiment, interaktiv, arbeitsblatt
+entry-ticket;Entry-Ticket (Eingangsdiagnose);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);quiz
+epochenunterricht;Epochenunterricht;geruest;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);
+erfindungsaufgabe;Erfindungsaufgabe mit kontrastierenden Fällen;methode;Vier bis sechs kontrastierende Fälle;unklar;unklar;prüfen;arbeitsblatt, daten
+erklaervideo;Erklärvideo mit Leitfragen;methode;Kurzes Erklärvideo | Leitfragenbogen oder interaktives H5P-Video;thema | vorlage;thema;vorzubereiten;video, interaktiv
+erlebnispaedagogik;Erlebnispädagogische Kooperationsaufgabe;methode;Seile, Matten oder einfache Hilfsmittel;ausstattung;ausstattung;speziell;
+erotematik;Erotematik (Fragend-entwickelnder Impuls);methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+eselsbruecken-mnemonik;Mnemotechnik & Eselsbrücken entwickeln;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+exit-ticket;Exit-Ticket;methode;Zettel oder digitales Formular;werkzeug;werkzeug;speziell;quiz
+exkursion;Exkursion (Außerschulischer Lernort);methode;Erkundungsbogen/Klemmbrett | Kamera oder Messgerät nach Bedarf;vorlage | werkzeug;vorlage;vorzubereiten;
+exkursionsfuehrung-rezeptiv;Exkursions- & Museumsführung (rezeptiv);methode;Optional: Beobachtungsbogen / Klemmbrett;vorlage;vorlage;vorzubereiten;
+experiment;Geleitetes Experiment in Kleingruppen;methode;Versuchsmaterial je Gruppe | Protokollvorlage;thema | vorlage;thema;vorzubereiten;experiment, arbeitsblatt
+experteninterview;Interview (Experten- oder Zeitzeugenbefragung);methode;"Leitfaden mit Fragen | Protokollbogen; Aufnahmegerät nur mit Einwilligung | Hintergrundmaterial zur Vorbereitung und für den Quellenvergleich";vorlage | werkzeug | thema;thema;vorzubereiten;
+fall-simulation-osce;Simulationsstation / OSCE-Praxischeck;methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);fallstudie
+fallstudie;Fallstudie (Case Study);methode;Falldossier (Texte, Daten, Dokumente);thema;thema;vorzubereiten;fallstudie, artikel, daten, quelle
+fantasiereise;Fantasiereise (Imaginative Hinführung);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);artikel, audio
+fehleranalyse;Produktive Fehleranalyse (Fehlersuche);methode;Fehlerhafte Lösungsbeispiele;thema;thema;vorzubereiten;arbeitsblatt, uebung
+feynman-methode;Feynman-Methode (Einfach erklären & Lücken finden);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+fishbowl;Fishbowl-Diskussion;methode;Stuhlkreise | Beobachtungskarten;ausstattung | allgemein;ausstattung;speziell;
+flashcard-spaced-repetition;Digitales Spaced-Repetition-Training (Anki / Leitner);methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);uebung, interaktiv
+flipped;Flipped Classroom;geruest;Vorbereitungsmaterial, etwa Video oder Text | Zugang zum Material außerhalb der Schule;thema | unklar;thema;vorzubereiten;video, interaktiv, artikel
+forschendes-lernen;Offenes Forschendes Lernen;geruest;Forschungstagebuch | Mess- oder Erhebungsinstrumente;vorlage | ausstattung;vorlage;vorzubereiten;entdeckend, experiment, recherche
+forumtheater;Forumtheater (nach Boal);methode;Kurze Situationsbeschreibung oder gesammelte Konfliktfälle der Gruppe | Wenige Requisiten oder Stühle zur Markierung der Spielfläche;thema | ausstattung;thema;vorzubereiten;
+fragenzirkel;Fragenzirkel (Kollaborative Leitfragen-Entwicklung);methode;A4- oder A3-Bögen (1 pro Person) | Stifte;unklar | allgemein;allgemein;standardausstattung;
+freewriting;Freewriting (Freies Schreiben);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+freiarbeit;Freiarbeit (offene Arbeitsphase);geruest;Vorbereitete Materialien mit Fehlerkontrolle | Arbeitsplan/Logbuch;unklar | vorlage;vorlage;vorzubereiten;uebung, arbeitsblatt, lernspiel
+freiday-genius-hour;FREI DAY / Genius Hour (freie Zukunftsprojektzeit);geruest;Projektlogbuch | Präsentationsmaterial | Optional: digitale Werkzeuge;vorlage | unklar | werkzeug;vorlage;vorzubereiten;
+freie-internetrecherche;Freie Internetrecherche (ohne Leitfragen);methode;Endgeräte mit Internetzugang;werkzeug;werkzeug;speziell;recherche, webseite
+freies-stoebern-leseecke;Freie Lesezeit (Sustained Silent Reading);methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);buch, artikel
+freihandexperiment;Freihandexperiment;methode;Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze);ausstattung;ausstattung;speziell;experiment
+freinet-druckerei;Freier Text & Klassenzeitung (Freinet);methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+freispiel-primar;Freispiel / Freie Spiel- und Lernphase;methode;Konstruktions-, Rollen- und Lernspielmaterial;unklar;unklar;prüfen;lernspiel
+fuenf-e-zyklus;5E-Lernzyklus (Engage–Explore–Explain–Elaborate–Evaluate);geruest;Abhängig von den eingesetzten Bausteinen in den 5 Slots;unklar;unklar;prüfen;
+fuenf-finger-feedback;Fünf-Finger-Feedback;methode;Vorlage mit Handumriss oder eigene Hand auf Papier umfahren | Stifte;vorlage | allgemein;vorlage;vorzubereiten;
+galeriemethode;Galeriemethode (Skizzen-Galerie);methode;Zeichenblätter | Klebeband/Pinnwand;allgemein | allgemein;allgemein;standardausstattung;
+gamification;Gamification im Unterricht;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);lernspiel, interaktiv, quiz
+gebundene-musik-rhythmus;Bodypercussion & Rhythmische Erarbeitung;methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);audio, noten, video
+gedankenexperiment;Gedankenexperiment;methode;Szenariotext oder Skizze | Leitfragen zum Durchdenken;thema | vorlage;thema;vorzubereiten;artikel, bild
+gemeinschaftliche-wissenskonstruktion;Gemeinsame Wissenskonstruktion (Knowledge Building);methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);artikel, recherche
+gerichtssimulation;Gerichtssimulation;methode;Fallakte mit Sachverhalt und Aussagen | Rollenkarten | Auszüge der einschlägigen Gesetze | Ablaufplan der Verhandlung und Beobachtungsbögen;thema | vorlage | unklar | allgemein;thema;vorzubereiten;rollenspiel, fallstudie, quelle
+gespraechskreis;Gesprächskreis;methode;Sitzgelegenheiten im Kreis oder Teppich | Tagesplan-Karten | Optional Erzählstein;ausstattung | allgemein | unklar;ausstattung;speziell;
+gestaltungsaufgabe-gruppen;Gestaltungsaufgabe in Gruppen;methode;Auftragskarte mit Kriterien | Gestaltungsmaterial je nach Auftrag;vorlage | thema;thema;vorzubereiten;
+godly-play;Godly Play (Bodenbild-Erzählung & Ergründungsgespräch);methode;Bodenbild-Materialien | Kreativmaterial;thema | unklar;thema;vorzubereiten;
+gradual-release;Gradual Release of Responsibility (Ich – Wir – Ihr – Du);geruest;Musterbeispiel | Gestuftes Übungsblatt;thema | unklar;thema;vorzubereiten;arbeitsblatt, uebung, video
+gruppen-karussell;Gruppen-Karussell (Marktplatz-Rotation);methode;Gruppenplakate oder Arbeitsergebnisse | Timer / akustisches Wechselsignal | Haftnotizen für Fragen und Ergänzungen;lernprodukt | allgemein | allgemein;lernprodukt;keins (entsteht im Plan);
+gruppenarbeit-klassisch;Arbeitsteilige Gruppenarbeit;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);arbeitsblatt, artikel
+gruppenbildung-zufall;Methodische Gruppenbildung (Zufalls- & Kriterien-Matching);methode;Symbol- oder Themenkarten;allgemein;allgemein;standardausstattung;
+gruppenpuzzle;Gruppenpuzzle (Jigsaw);methode;Gleichwertiges Material je Teilthema | Gruppenplan;thema | unklar;thema;vorzubereiten;arbeitsblatt, artikel, quelle, video
+gruppenrallye;Gruppenrallye (STAD);methode;Übungsbögen mit Lösungen | Kurztest | Ausgangswertetabelle;unklar | unklar | unklar;unklar;prüfen;uebung, quiz, arbeitsblatt
+gruppenturnier;Gruppenturnier (TGT);methode;Nummerierte Fragenkarten | Antwortblatt je Turniertisch;allgemein | unklar;allgemein;standardausstattung;quiz, lernspiel, uebung
+handlungsorientiertes-projekt;Handlungsorientierter Unterricht (Vollständige Handlung);geruest;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);projekt, recherche
+heimexperiment;Heimexperiment;methode;Schriftlicher Versuchsauftrag mit Materialliste und Sicherheitshinweisen | Alltagsmaterialien aus dem Haushalt | Protokollvorlage oder Abgabeort für Fotos;unklar | unklar | vorlage;vorlage;vorzubereiten;experiment, arbeitsblatt
+herausforderung-projekt;Herausforderung (Außerschulisches Großprojekt);geruest;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+impulsreferat;Impulsreferat (Kurzinput);methode;1–3 Kernfolien oder Tafelbild;thema;thema;vorzubereiten;praesentation, bild, video
+induktives-entdecken;Induktive Beispielreihe;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);arbeitsblatt, uebung, entdeckend
+interaktives-whiteboard;Kollaboratives Digitales Whiteboard;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+jenaplan-kreis;Jenaplan-Rhythmisierung (Gespräch, Spiel, Arbeit, Feier);geruest;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+jeux-dramatiques;Jeux Dramatiques (Ausdrucksspiel);methode;Tücher | Stühle/Requisiten;ausstattung | ausstattung;ausstattung;speziell;
+juniorfirma-schuelerfirma;Schülerfirma / Übungsfirma (Langzeit-Projektmodul);methode;Projekt- & Kalkulationsvorlagen | Protokollbuch;vorlage | vorlage;vorlage;vorzubereiten;
+just-in-time-teaching;Just-in-Time-Teaching (JiTT);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);video, artikel, quiz, interaktiv
+kanban-lernboard;Kanban-Lernboard (To-do · In Arbeit · Fertig);methode;Plakat/Tafel mit 3–4 Spalten | Haftnotizen (Post-its) und Filzstifte;allgemein | allgemein;allgemein;standardausstattung;
+karikatur-bildanalyse;Kriteriengeleitete Bild- & Karikaturenanalyse;methode;Karikatur / Bildquelle (gedruckt oder projiziert) | Dreischritt-Leitfaden mit Satzstartern;thema | vorlage;thema;vorzubereiten;bild, quelle
+karteikarten-leitner;Lernkartei (Leitner-System);methode;Lernkarteikasten (5 Fächer) oder Spaced-Repetition-App (z. B. Anki);werkzeug;werkzeug;speziell;uebung, interaktiv
+kartierung;Kartierung;methode;Grundkarte des Gebiets je Team | Legende und Kartierschlüssel | Klemmbrett und Farbstifte | Bei Arten- oder Vegetationskartierung Bestimmungshilfe;vorlage | vorlage | allgemein | unklar;vorlage;vorzubereiten;
+ki-chat;Ungeführter KI-Chat zur Aufgabenbearbeitung;methode;Endgerät | KI-Chat;werkzeug | werkzeug;werkzeug;speziell;
+ki-lernbegleiter-adaptiv;Adaptiver KI-Übungsbegleiter (mit Mastery-Check ohne KI);methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);
+ki-prompt-werkstatt;KI-Prompt-Werkstatt & Output-Kritik;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+ki-simulationsdialog;KI-Simulationsdialog (Historische / Fachliche Rolle);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+ki-textfeedback;KI-gestütztes kriteriengeleitetes Textfeedback;methode;Eigener Textentwurf | Kriterienraster + Feedback-Prompt | Endgerät;lernprodukt | vorlage | werkzeug;lernprodukt;keins (entsteht im Plan);
+ki-tutor;KI-Tutor mit sokratischen Leitplanken;methode;Endgerät je Person | KI-System mit Leitplanken und hinterlegtem Kursmaterial;werkzeug | werkzeug;werkzeug;speziell;
+kj-methode;KJ-Methode (Affinitätsdiagramm);methode;Moderationskarten | Pinnwand oder Tisch;allgemein | allgemein;allgemein;standardausstattung;
+klanggeschichte;Klanggeschichte;methode;Kurze Geschichte, Gedicht oder Bilderbuch | Orff-Instrumente, kleine Schlaginstrumente oder klingende Alltagsgegenstände | Papier und Stifte für Klangzeichen;thema | ausstattung | allgemein;thema;vorzubereiten;artikel, audio
+klassen-glossar;Wachsendes Fachbegriffs-Glossar / Wortwand;methode;Plakatpapier / Moderationskarten oder Glossar-Blatt im Heft | Dicke Stifte;allgemein | allgemein;allgemein;standardausstattung;
+klassenarbeit-summativ;Klassenarbeit / Schriftliche Klausur (summativ);methode;Aufgabenbogen | Erwartungshorizont / Bewertungsraster;vorlage | vorlage;vorlage;vorzubereiten;quiz, arbeitsblatt
+klassendiskussion;Moderierte Klassendiskussion;methode;Redeliste | Karte mit Gesprächsregeln und Moderationshilfen | Tafel oder Plakat für die Bündelung;unklar | vorlage | allgemein;vorlage;vorzubereiten;
+klassenmusizieren;Klassenmusizieren;methode;Klasseninstrumente | Stimmenblätter oder Spielkarten;ausstattung | allgemein;ausstattung;speziell;noten, audio
+klassenrat;Klassenrat;methode;Anliegen-Wand | Klassenrats-Protokollbuch;unklar | vorlage;vorlage;vorzubereiten;
+klassenspaziergang;Klassenspaziergang;methode;Aufgaben- oder Impulskarten (optional) | Akustisches Stopp-Signal;vorlage | allgemein;vorlage;vorzubereiten;
+kofferpacken;Fachliches Kofferpacken;methode;Kein Material erforderlich (optional Wortkarten als Stütze);allgemein;allgemein;standardausstattung;
+kollegiale-fallberatung;Kollegiale Fallberatung;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+kompetenzraster-checkliste;Kompetenzraster & Ich-kann-Checkliste;methode;Gedrucktes Kompetenzraster / Ich-kann-Checkliste (A4) | Farbstifte oder Klebepunkte;vorlage | allgemein;vorlage;vorzubereiten;
+kompetenzraster-diagnose;Diagnosebogen & Kompetenzraster-Check;methode;Diagnosebogen mit Musterlösung und Materialverweisen;vorlage;vorlage;vorzubereiten;quiz
+kooperatives-skript;Kooperatives Skript (Scripted Cooperation);methode;Abschnittsweise gegliederter Fachtext | Rollenkarte Skript;werkzeug | vorlage;vorlage;vorzubereiten;artikel, arbeitsblatt
+kraftfeldanalyse;Kraftfeldanalyse (nach Lewin);methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+kreatives-schreiben;Kreatives Schreiben nach Schreibimpuls;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+kriteriales-rubric;Bewertungsraster (Rubric-Selbsteinschätzung);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+kriteriengeleitete-beobachtung;Kriteriengeleitete Beobachtung;methode;Beobachtungsobjekt oder Vorgang (Original, Präparat oder Video) | Beobachtungsbogen mit Kriterien | Bei Bedarf Lupe, Fernglas, Mikroskop oder Stoppuhr;thema | vorlage | ausstattung;thema;vorzubereiten;video, bild, experiment
+kugellager;Kugellager;methode;Gesprächsimpulse | Zeitsignal;vorlage | allgemein;vorlage;vorzubereiten;
+kwl-methode;K-W-L-Methode (Wissen – Wollen – Gelernt);methode;K-W-L-Raster auf Papier oder Tafel;vorlage;vorlage;vorzubereiten;
+laborfuehrerschein;Laborführerschein;methode;Stationskarten mit bebilderter Anleitung | Geräte und ungefährliche Übungsstoffe je Station | Laufzettel und Prüfbogen mit Kriterien | Schutzbrillen | Führerschein-Vordruck;vorlage | ausstattung | vorlage | unklar | unklar;vorlage;vorzubereiten;experiment, arbeitsblatt
+laufdiktat;Laufdiktat (Schleichdiktat);methode;Ausgehängte Textvorlagen (ggf. in 2–3 Niveaus) | Heft;vorlage | allgemein;vorlage;vorzubereiten;artikel, arbeitsblatt
+lautes-denken;Lautes Denken (Cognitive Modeling);methode;Tafel, Dokumentenkamera oder Bildschirm;werkzeug;werkzeug;speziell;
+lautleseverfahren;Lautleseverfahren (Tandem- & Chorlesen);methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);artikel, buch
+lehrervortrag;Lehrervortrag (klassisch);methode;Tafel oder Projektion;allgemein;allgemein;standardausstattung;praesentation, bild, video
+lehrfilm-rezeption;Lehrfilm / Dokumentation mit Beobachtungsauftrag;methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);video, arbeitsblatt
+lehrgang;Lehrgang;geruest;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);arbeitsblatt, uebung, video
+lehrgespraech;Fragend-entwickelndes Unterrichtsgespräch;methode;Tafel oder Flipchart zur Mitschrift;allgemein;allgemein;standardausstattung;
+lehrkunst;Lehrkunst (Exemplarisches Lehrstück);geruest;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+leittextmethode;Leittextmethode;geruest;Leittextbogen | Fachquellen/Werkzeug | Kontrollbogen;vorlage | ausstattung | vorlage;vorlage;vorzubereiten;arbeitsblatt, artikel, recherche
+lern-bingo;Begriffs- & Lern-Bingo;methode;Blanko-Bingo-Raster (3×3 oder 4×4) | Aufgaben-/Definitionsliste;vorlage | thema;thema;vorzubereiten;lernspiel, arbeitsblatt
+lernbuero;Lernbüro mit Kompetenzrastern;geruest;Kompetenzraster | Lernbausteine | Logbuch | Diagnosetests;vorlage | unklar | vorlage | unklar;vorlage;vorzubereiten;arbeitsblatt, uebung, quiz
+lernen-am-modell;Lernen am Modell;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);video
+lernen-durch-lehren;Lernen durch Lehren (LdL);methode;Fachmaterial | Methoden-Leitfaden für das Lehrendenteam;unklar | vorlage;vorlage;vorzubereiten;artikel, arbeitsblatt, video
+lernentwicklungsgespraech;Lernentwicklungsgespräch & Zielvereinbarung;methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);
+lernfeld-curriculum;Lernfeldorientiertes Unterrichtsmodul;geruest;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);
+lernplakat;Lernplakat & Posterpräsentation;methode;Flipchart-/Tonpapier | Dicke Marker | Bild-/Datenmaterial;allgemein | unklar | thema;thema;vorzubereiten;bild, daten, artikel
+lernpodcast-hoeren;Lern-Podcast / Hörtext-Rezeption;methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);audio, arbeitsblatt
+lernportfolio;Lernportfolio;methode;Portfolio-Ordner oder E-Portfolio-Plattform | Kriterienraster;werkzeug | vorlage;vorlage;vorzubereiten;
+lernprodukt-galerie;Museumsgang mit Kriterien-Feedback (Structured Gallery Walk);methode;Plakate/Lernprodukte | Klebepunkte/Feedback-Karten | Kriterienliste;lernprodukt | allgemein | vorlage;lernprodukt;keins (entsteht im Plan);
+lernspiel;Lernspiel;methode;Spielkarten, Dominosteine oder Spielplan mit Aufgabenfeldern | Würfel und Spielfiguren je nach Spiel | Lösungskarten oder Lösungen auf der Rückseite;thema | unklar | allgemein;thema;vorzubereiten;lernspiel, interaktiv
+lerntagebuch;Lerntagebuch mit Leitfragen (Prompts);methode;Papier-Heft / Ordner oder digitales Journal | Gedruckte Liste der schriftlichen Leitfragen (Prompts);werkzeug | vorlage;vorlage;vorzubereiten;
+lerntempo-duett;Lerntempo-Duett;methode;Aufgabenblatt mit Vertiefungsteil;thema;thema;vorzubereiten;arbeitsblatt, uebung
+lerntheke;Lerntheke (Lernbuffet);geruest;Gestufte Aufgabenkarten | Lösungsordner;thema | unklar;thema;vorzubereiten;uebung, arbeitsblatt, lernspiel
+lernvertrag;Lernvertrag (Zielvereinbarung);methode;Lernvertrag-Vorlage;vorlage;vorlage;vorzubereiten;
+lernwerkstatt;Lernwerkstatt;geruest;Vorbereitete Materialstationen | Forschungsheft;unklar | allgemein;allgemein;standardausstattung;arbeitsblatt, experiment, lernspiel, uebung
+lesetagebuch;Lesetagebuch (Lektürebegleitendes Journal);methode;Ganzschrift / Lektüre | Heft oder Schnellhefter | Pflicht- und Wahlaufgabenblatt;thema | allgemein | thema;thema;vorzubereiten;buch, artikel, arbeitsblatt
+literaturkreis;Literaturkreis;methode;Buchauswahl mit mehreren Exemplaren je Titel | Rollenkarten oder Rollenblätter | Leseplan der Gruppe;unklar | vorlage | unklar;vorlage;vorzubereiten;buch, artikel
+live-abstimmung;Live-Abstimmung (Audience Response);methode;Frage auf Folie | Abstimmkarten A–D oder Abstimmungs-App;thema | werkzeug;thema;vorzubereiten;quiz
+loci-methode;Loci-Methode (Gedächtnispalast);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+loesungsbeispiele;Lösungsbeispiele mit Fading;methode;Beispielserie mit schrittweise ausgeblendeten Lösungsschritten;thema;thema;vorzubereiten;arbeitsblatt, uebung
+makerspace-tueftelwerkstatt;Makerspace / Tüftelwerkstatt (FabLab);geruest;Werkstattmaterial (Karton, Elektronik, Mikrocontroller, Werkzeug);ausstattung;ausstattung;speziell;
+markt-der-moeglichkeiten;Markt der Möglichkeiten;methode;Plakate | Tische oder Stellwände | Feedback-Karten;allgemein | unklar | allgemein;allgemein;standardausstattung;
+marshmallow-challenge;Marshmallow Challenge;methode;20 Spaghetti, 1m Klebeband, 1m Schnur, 1 Marshmallow je Team;ausstattung;ausstattung;speziell;
+mastery-learning-bloom;Mastery Learning (Zielerreichendes Lernen nach Bloom);geruest;Lernzielraster | Formative Diagnose-Checks A/B | Korrektiv- & Vertiefungsmaterial;vorlage | unklar | unklar;vorlage;vorzubereiten;quiz, uebung, arbeitsblatt
+mathekonferenz;Mathekonferenz;methode;Eigene Lösungsnotizen aller Kinder | Konferenzprotokoll oder Plakat | Leitfaden mit Ablauf und Satzanfängen | Anmeldeliste für die Konferenz;lernprodukt | vorlage | vorlage | unklar;lernprodukt;keins (entsteht im Plan);
+meldekette;Meldekette;methode;Kein Material nötig (optional Ball oder Redegegenstand);ausstattung;ausstattung;speziell;
+messreihe-auswertung;Messreihe mit Datenauswertung;methode;Messgeräte und Versuchsmaterial je Gruppe | Millimeterpapier oder Tabellenkalkulation | Taschenrechner;ausstattung | allgemein | unklar;ausstattung;speziell;experiment, daten
+methode-66;Methode 66 (Phillips 66);methode;1 Karteikarte pro Gruppe;allgemein;allgemein;standardausstattung;
+methodische-uebungsreihe;Methodische Übungsreihe;methode;Geräte und Hilfsmittel für die Vorübungen | Stufenkarte mit Kriterien;ausstattung | vorlage;vorlage;vorzubereiten;
+microlearning-impuls;Microlearning-Impuls (Lernnugget);methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);video, interaktiv
+microlearning-spaced;Microlearning mit verteiltem Abruf (Spaced Micro-Units);methode;LMS / H5P / Lernkarten-App | Kurze OER-Nuggets;werkzeug | unklar;werkzeug;speziell;interaktiv, uebung, video
+microteaching;Microteaching;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+mind-mapping;Mind Mapping;methode;Querformatiges Papier und Farbstifte (oder Mindmap-Tool);werkzeug;werkzeug;speziell;
+model-united-nations;Model United Nations (MUN);methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);rollenspiel, artikel, quelle
+modellbildung;Modellbildung und Modellkritik;methode;Phänomen als Versuch (z. B. Diffusion, Volumenkontraktion beim Mischen, Aggregatzustände) | Papier oder Whiteboards für Modellzeichnungen | Versuchsmaterial für die Prüfung;unklar | allgemein | unklar;allgemein;standardausstattung;experiment, bild
+modellexperiment;Modellexperiment;methode;Modell- oder Analogieaufbau je Gruppe (z. B. Gläser mit Folie und Lampe für den Treibhauseffekt, geschlossener Wasserstromkreis mit Pumpe für den elektrischen Stromkreis) | Zuordnungstabelle Modell und Original;unklar | unklar;unklar;prüfen;experiment, modell
+mooc-kursformat;Offener Online-Kurs (MOOC / Selbstlernkurs);geruest;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);kurs, video
+morphologischer-kasten;Morphologische Analyse (Zwicky-Box);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+muendliche-leistungsabfrage;Mündliche Leistungsabfrage / Prüfungsgespräch;methode;Fragenleitfaden | Beobachtungsbogen;vorlage | vorlage;vorlage;vorzubereiten;quiz
+multiple-choice-test;Multiple-Choice-Kurztest (Richtig/Falsch-Diagnose);methode;MC-Testbogen oder Abstimmkarten | Beamer / Projektion;vorlage | werkzeug;vorlage;vorzubereiten;quiz, interaktiv
+murmelgruppe;Murmelgruppe (Buzz Group);methode;Kein Material erforderlich;allgemein;allgemein;standardausstattung;
+museumsgang;Museumsgang (Gallery Walk);methode;Ausgestellte Plakate/Produkte | Klebezettel und Stifte;lernprodukt | allgemein;lernprodukt;keins (entsteht im Plan);
+mystery-methode;Mystery-Methode;methode;Mystery-Kärtchensätze | Plakatpapier | Stifte;unklar | allgemein | allgemein;allgemein;standardausstattung;arbeitsblatt
+netzplantechnik-projekt;Netzplantechnik (Projekt- & Ablaufplanung);methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+nominal-group-technique;Nominal-Group-Technique (NGT);methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+numbered-heads-together;Numbered Heads Together (Nummerierte Köpfe);methode;Aufgabenkarte/Tafel | Würfel oder Zufallszahl;thema | thema;thema;vorzubereiten;uebung, arbeitsblatt
+one-minute-paper;One-Minute-Paper;methode;Karteikarten oder digitales Kurzformular;werkzeug;werkzeug;speziell;
+open-space;Open-Space-Konferenz;geruest;Themenwand | Zeit-Raum-Raster | Protokollbögen;unklar | vorlage | vorlage;vorlage;vorzubereiten;
+osborn-checkliste;Osborn-Checkliste;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+pair-programming;Pair Programming mit Live Coding;methode;Ein Rechner je Paar | Programmierumgebung | Aufgabenblatt;unklar | unklar | thema;thema;vorzubereiten;uebung, arbeitsblatt, tool
+papiercomputer;Papiercomputer (Einflussmatrix nach Vester);methode;Matrix-Vorlage | Taschenrechner oder Tabellenblatt;vorlage | unklar;vorlage;vorzubereiten;
+parlamentssimulation;Parlamentssimulation;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);rollenspiel, artikel, quelle
+partnerarbeit;Strukturierte Partnerarbeit;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);arbeitsblatt
+partnerpuzzle;Partnerpuzzle;methode;Zwei komplementäre Informationstexte oder Aufgabenblätter (A und B) | Gemeinsamer Sicherungsbogen;thema | vorlage;thema;vorzubereiten;arbeitsblatt, artikel
+pecha-kucha;Pecha Kucha (20×20-Kurzpräsentation);methode;Präsentationssoftware mit automatischem Folienübergang | Beamer / Display | Lizenzfreie Bilder (OER / eigene Skizzen);werkzeug | werkzeug | thema;thema;vorzubereiten;bild
+peer-assessment;Kriteriengeleitetes Peer Assessment;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+peer-feedback-rubric;Kriteriengeleitetes Peer-Feedback;methode;Kriterienraster (Rubric) | Zwischenprodukte;vorlage | lernprodukt;lernprodukt;keins (entsteht im Plan);
+peer-instruction;Peer Instruction (nach Mazur);methode;Ausgearbeitete Konzeptfragen | Abstimmungskarten oder digitales Voting-Tool;unklar | werkzeug;werkzeug;speziell;quiz, interaktiv
+peer-tutoring;Peer-Tutoring;methode;Aufgabenkarten oder Aufgabenblatt mit Lösungen | Karte mit der Korrekturroutine | Timer oder Signal für den Rollenwechsel;thema | vorlage | allgemein;thema;vorzubereiten;uebung, arbeitsblatt
+pinnwandmoderation;Pinnwandmoderation (Kartenabfrage);methode;Moderationskarten | Pinnwand | Nadeln | Filzstifte;allgemein | allgemein | unklar | allgemein;allgemein;standardausstattung;
+placemat;Placemat-Methode;methode;A3- oder Flipchart-Papier je Vierergruppe | Stifte;allgemein | allgemein;allgemein;standardausstattung;
+planspiel;Planspiel;methode;Planspiel-Handbuch, Rollenprofile, Regelkarten;allgemein;allgemein;standardausstattung;rollenspiel, lernspiel, fallstudie
+planspiel-simulation-computer;Computersimulation & Virtuelles Labor;methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);interaktiv, tool
+podcast-produktion;Lern-Podcast selbst produzieren;methode;Aufnahmegerät / Tablet / Smartphone | Redaktions- und Skriptvorlage;werkzeug | vorlage;vorlage;vorzubereiten;
+podiumsdiskussion;Podiumsdiskussion;methode;Rollenkarten/Dossiers | Namensschilder;vorlage | unklar;vorlage;vorzubereiten;artikel, quelle, video
+pomodoro-lernzyklus;Pomodoro-Lernzyklus (Fokus-Intervalle);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+positionslinie;Positionslinie (Meinungsbarometer);methode;Zwei Pol-Karten oder Kreppband;ausstattung;ausstattung;speziell;
+poster-session;Wissenschaftliche Poster-Session;methode;Posterpapier oder digitale Vorlage | Kriterienbogen;werkzeug | vorlage;vorlage;vorzubereiten;
+praxisauftrag-arbeitsplatz;Praxisauftrag am Arbeitsplatz;methode;Arbeitsauftrag | Checkliste | Werkzeug, Geräte oder Material des Fachs;unklar | vorlage | ausstattung;vorlage;vorzubereiten;
+pro-contra-debatte;Pro-Contra-Debatte (Jugend debattiert);methode;Zeitnehmer/Stoppuhr | Beobachtungsbogen mit Kriterien;ausstattung | vorlage;vorlage;vorzubereiten;artikel, quelle, video
+problemorientiertes-lernen;Problemorientiertes Lernen (POL / PBL);geruest;Authentischer Problemfall | Zugang zu Fachquellen | Moderationsmaterial;thema | thema | unklar;thema;vorzubereiten;fallstudie, artikel, recherche
+productive-failure;Productive Failure;geruest;Reichhaltiges Problem mit mehreren Lösungswegen;thema;thema;vorzubereiten;arbeitsblatt
+produktives-lernen;Produktives Lernen in der Praxis;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+programmierte-unterweisung;Programmierter Unterricht;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);interaktiv, uebung, arbeitsblatt
+projektmethode;Projektmethode (Frey);geruest;Projektplan | Material je nach Vorhaben;vorlage | thema;thema;vorzubereiten;projekt, recherche
+provokationstechnik;Provokationstechnik (PO);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+punktabfrage;Punktabfrage;methode;Klebepunkte oder Stifte | Tafel, Pinnwand oder Plakat mit den Optionen;allgemein | allgemein;allgemein;standardausstattung;
+quellenkritik-faktencheck;Quellenkritik & Faktencheck (Lateral Reading);methode;Endgeräte mit Internetzugang (oder ausgedruckte Quellen-Dossiers) | Faktencheck-Leitfaden;werkzeug | vorlage;vorlage;vorzubereiten;quelle, artikel, webseite
+redestabrunde;Redestabrunde (Talking Stick);methode;Redestab oder Gegenstand;allgemein;allgemein;standardausstattung;
+referat;Schülerreferat mit Leitfragen;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);recherche, artikel, nachschlagewerk
+reflexionsprompt;Reflexionsprompt;methode;Vorbereiteter Prompt;vorlage;vorlage;vorzubereiten;
+relevanzbaum;Relevanzbaumanalyse;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+reverse-brainstorming;Reverse Brainstorming (Problemumkehr);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+reziprokes-lesen;Reziprokes Lehren und Lesen;methode;Abschnittsweise nummerierter Fachtext | Rollenkarten;werkzeug | vorlage;vorlage;vorzubereiten;artikel, arbeitsblatt
+rollenspiel;Rollenspiel;methode;Rollenkarten | Beobachtungsbögen;vorlage | unklar;vorlage;vorzubereiten;rollenspiel, fallstudie
+rosenshine-daily-review;Daily Review (Täglicher Abruf-Einstieg nach Rosenshine);methode;Tafel/Folie mit 3–5 Fragen | Heft oder Mini-Whiteboard;allgemein | allgemein;allgemein;standardausstattung;quiz, uebung
+satzmuster-redemittel;Satzmuster und Redemittel;methode;Redemittelkarte oder Tafelanschrieb;allgemein;allgemein;standardausstattung;arbeitsblatt, wortliste
+scaffolding-hilfen;Gestufte Hilfen (Scaffolding-Karten);methode;Aufgabenblatt | Gefaltete oder digitale gestufte Hilfekarten;thema | werkzeug;thema;vorzubereiten;arbeitsblatt, uebung
+scamper;SCAMPER-Checkliste;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+schneeball-verfahren;Schneeball-Verfahren (Pyramidenmethode);methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+schnitzeljagd;Lern-Schnitzeljagd (Rallye / EduBreakout);methode;Stationskarten oder QR-Codes | Lösungsbogen;vorlage | vorlage;vorlage;vorzubereiten;lernspiel
+schreiben-mit-schreibrahmen;Schreiben mit Schreibrahmen;methode;Mustertext der Textsorte | Schreibrahmen in zwei oder drei Stufen;thema | unklar;thema;vorzubereiten;arbeitsblatt, artikel
+schreibgespraech;Schreibgespräch (Stille Diskussion);methode;Große Papierbögen (A2/Flipchart) | Filzstifte;allgemein | allgemein;allgemein;standardausstattung;
+schreibkonferenz;Schreibkonferenz;methode;Eigene Textentwürfe mit breitem Korrekturrand | Kriterienkarte / Feedbackleitfaden | Buntstifte;lernprodukt | vorlage | allgemein;lernprodukt;keins (entsteht im Plan);
+schuelercoaching;Schüler- & Lerncoaching;methode;Kompakter Coaching-Gesprächsleitfaden / Zielkarte;vorlage;vorlage;vorzubereiten;
+schuelerlabor-frei;Freies Forschen im Schülerlabor;methode;Laborausstattung | Forschungsprotokoll;ausstattung | vorlage;vorlage;vorzubereiten;experiment
+sechs-denkhuete;Sechs Denkhüte (nach de Bono);methode;Sechs farbige Rollenkarten;vorlage;vorlage;vorzubereiten;
+selbstevaluation-bogen;Selbstevaluation & Lernprozess-Bilanz;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+selbstorganisiertes-lernen;Selbstorganisiertes Lernen (SOL);geruest;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);arbeitsblatt, artikel
+serious-game;Serious Game;methode;Spiel (installiert oder im Browser, je nach Spiel mit Internetzugang) | Beobachtungsbogen | Kopfhörer bei Spielen mit Ton;unklar | vorlage | unklar;vorlage;vorzubereiten;lernspiel, interaktiv
+service-learning;Service Learning (Lernen durch Engagement);geruest;Projektplan | Kooperationsabsprache | Reflexionsleitfaden;vorlage | unklar | vorlage;vorlage;vorzubereiten;
+siebensprung-pbl;Siebensprung (Maastrichter PBL-Verfahren);geruest;Authentischer Falltext | Whiteboard/Flipchart | Fachquellen;thema | allgemein | thema;thema;vorzubereiten;fallstudie, artikel
+simulation-globale;Simulation globale (Ganzheitliche Lebensweltsimulation);methode;Großes Wandplakat / Ortsplan | Rollensteckbriefe | Ereigniskarten | Dokumentationsmappe oder digitales Board;allgemein | unklar | allgemein | werkzeug;werkzeug;speziell;rollenspiel
+sketchnotes;Sketchnotes (Visuelle Notizen);methode;Blankopapier, Fineliner, ein Akzentmarker (oder Tablet mit Stift);werkzeug;werkzeug;speziell;
+sokratisches-gespraech;Sokratisches Gespräch;methode;Stuhlkreis | Flipchart für Zwischenkonsense;ausstattung | allgemein;ausstattung;speziell;
+sos-modell;SOS-Modell (Sammeln – Ordnen – Systematisieren);methode;Kurzer Beispieltext oder vorbereitete Beispielkarten | Sortiertabelle / Markierstifte;thema | allgemein;thema;vorzubereiten;artikel, arbeitsblatt
+soziometrie-aufstellung;Soziometrische Aufstellung (Lebendige Statistik);methode;Freie Raumfläche | Optional Bodenkarten zur Orientierung;ausstattung | allgemein;ausstattung;speziell;
+spielform-zielspiel;Spielform / Zielspiel (Anwenden im Spiel);methode;Bälle oder Spielgeräte | Markierungshütchen | Leibchen;ausstattung | ausstattung | ausstattung;ausstattung;speziell;
+spiral-wiederholung;Spiraliges Wiederholungs-Warm-up (Cumulative Review);methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);uebung, quiz
+sportmotorischer-test;Sportmotorischer Test / Leistungsmessung;methode;Stoppuhr oder Maßband | Bewertungsbogen | Ergebnisliste;ausstattung | vorlage | unklar;vorlage;vorzubereiten;
+sprachvergleich;Sprachvergleich;methode;Tafel oder Karte mit der Ausgangsform;vorlage;vorlage;vorzubereiten;
+sq3r-lesemethode;Fünf-Schritt-Lesemethode (SQ3R);methode;Strukturierter Sachtext | Schrittkarte;thema | unklar;thema;vorzubereiten;artikel
+standbild;Standbild (Szenisches Spiel);methode;Textvorlage oder Situation;vorlage;vorlage;vorzubereiten;artikel, bild
+station-rotation-blended;Station-Rotation-Modell;geruest;Klassensatz Teil-Endgeräte (1/3 reicht!) | OER-/Übungslinks | Stationskarten;werkzeug | unklar | vorlage;vorlage;vorzubereiten;interaktiv, uebung, video, arbeitsblatt
+stationenlernen;Offenes Stationenlernen;geruest;Stationsmaterial mit Lösungen | Laufzettel;unklar | unklar;unklar;prüfen;arbeitsblatt, uebung, experiment, lernspiel
+stationstraining-bewegung;Zirkel- & Bewegungstraining (Motorische Stationen);methode;Stationskarten | Sport-/Übungsgeräte | Timer;vorlage | ausstattung | unklar;vorlage;vorzubereiten;
+stegreiftheater;Stegreiftheater (Improvisationsszene);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+stilleuebung;Stilleübung;methode;Ggf. Klangschale oder Triangel;ausstattung;ausstattung;speziell;
+stop-motion-erklaerfilm;Stop-Motion- & Legetrick-Erklärfilm (Schülerproduktion);methode;1 Tablet/Smartphone + Stativ je Gruppe | Papier, Scheren, Stifte, Legeelemente | Storyboard-Vorlage;werkzeug | allgemein | vorlage;vorlage;vorzubereiten;
+storyline-methode;Storyline-Methode;geruest;Wandfries | Figurenmaterial | Fachquellen;unklar | unklar | thema;thema;vorzubereiten;
+storytelling;Storytelling im Unterricht;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+strukturierte-gruppenreflexion;Strukturierte Gruppenreflexion;methode;Leitfragen an der Tafel oder auf einer Karte;vorlage;vorlage;vorzubereiten;
+strukturierte-kontroverse;Strukturierte Kontroverse (SAC);methode;Ausgewogene Materialpakete für Pro und Contra;unklar;unklar;prüfen;artikel, quelle, arbeitsblatt
+strukturlegetechnik;Strukturlegetechnik;methode;Zugeschnittene Begriffs- und Relationskarten je Gruppe;werkzeug;werkzeug;speziell;
+stummer-impuls;Stummer Impuls (Provokation);methode;Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm;thema;thema;vorzubereiten;bild
+supervision-gruppe;Pädagogische Reflexionsgruppe (Supervision);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+survey-feedback;Survey-Feedback (Unterrichts- & Lernstandsbefragung);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+switch-rollentausch;Switch / Freeze-Tag (Schneller Rollenwechsel);methode;Kurze Rollen- oder Situationskarten;allgemein;allgemein;standardausstattung;
+swot-analyse;SWOT-Analyse (Stärken · Schwächen · Chancen · Risiken);methode;SWOT-Matrix-Vorlage (A3-Plakat oder Arbeitsblatt) | Fallmaterial / Informationsquellen;vorlage | thema;thema;vorzubereiten;fallstudie, daten
+synektik;Synektik (Analogie-Verfremdung);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+szenario-technik;Szenario-Technik;methode;Szenariotrichter-Vorlage | Faktenkarten | Plakate;vorlage | allgemein | allgemein;vorlage;vorzubereiten;daten, artikel
+szenische-interpretation;Szenische Interpretation (nach Scheller);methode;Literarischer Text oder Textauszug | Rollenkarten mit Textbelegen und Fragen zur Rollenbiografie | Wenige Requisiten oder Kleidungsstücke zur Kennzeichnung der Rollen;thema | vorlage | ausstattung;thema;vorzubereiten;artikel, buch
+tafelabschrift-abschreiben;Tafelabschrift / Strukturiertes Abschreiben;methode;Tafel / Beamer | Heft;werkzeug | allgemein;werkzeug;speziell;
+tafelbild-entwicklung;Gemeinsames Struktur-Tafelbild;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+tandem-lernen;Tandem-Sprachlernen;methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+team-based-learning;Team-Based Learning (TBL: iRAT → tRAT → Transfer);methode;Vorbereitungstext | iRAT/tRAT-Test | 4S-Entscheidungskarten;thema | unklar | allgemein;thema;vorzubereiten;quiz, artikel, fallstudie
+teil-ganz-ueben;Abschnittsweises Üben (Teil-Ganz-Methode);methode;Gliederung des Ablaufs (Liedblatt, Zählzeiten, Skizze) | ggf. Musik oder Instrument;unklar | ausstattung;ausstattung;speziell;
+text-exzerpieren;Strukturiertes Textmarkieren & Exzerpieren;methode;Sachtext mit breitem Notizrand | Textmarker / Bleistift | Exzerpt-Vorlage;thema | thema | vorlage;thema;vorzubereiten;artikel
+textlupe;Textlupe (Peer-Textüberarbeitung);methode;Schülertext-Entwürfe | Textlupen-Feedbackbögen;lernprodukt | ausstattung;lernprodukt;keins (entsteht im Plan);
+thinking-at-the-edge;Thinking at the Edge (Implizites Wissen artikulieren);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);
+tps;Think-Pair-Share;methode;Eine anspruchsvolle Frage;thema;thema;vorzubereiten;
+training-sozialer-fertigkeiten;Training sozialer Fertigkeiten;methode;Karte mit den Schritten der Fertigkeit | Kurze Situationen für Rollenspiele;vorlage | unklar;vorlage;vorzubereiten;rollenspiel
+transferauftrag-variation;Transferauftrag in veränderter Situation;methode;Variationskarte | Gerät oder Material in veränderter Form;vorlage | ausstattung;vorlage;vorzubereiten;
+uebung-variation;Operatives & variierendes Üben;methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);uebung, arbeitsblatt
+umfrage;Umfrage mit Fragebogen;methode;Beispiele für gute und schlechte Fragen | Fragebogenvorlage auf Papier oder Umfragewerkzeug | Strichliste oder Tabellenkalkulation zur Auswertung;thema | werkzeug | unklar;thema;vorzubereiten;
+unangeleitete-gruppenarbeit;Freie Gruppenarbeit (ohne Rollen- oder Strukturvorgabe);methode;Plakat oder Arbeitsblatt;allgemein;allgemein;standardausstattung;
+ursache-wirkungs-diagramm;Ursache-Wirkungs-Diagramm (Ishikawa / Fischgräte);methode;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+vbe;Vorhersage–Beobachtung–Erklärung;methode;Phänomen als Versuch, Video oder Simulation;thema;thema;vorzubereiten;experiment, video, interaktiv
+vergleichende-instruktion;Vergleichende Instruktion an Schülerlösungen;methode;Lösungen der Lernenden aus der Generierungsphase;lernprodukt;lernprodukt;keins (entsteht im Plan);
+verschachteltes-ueben;Verschachteltes Üben (Interleaving);methode;Gemischte Übungsaufgaben mit Lösungsweg;thema;thema;vorzubereiten;uebung, arbeitsblatt
+versuchsplanung;Experiment planen (Variablenkontrolle);methode;Planungsbogen mit Feldern für Frage, Vermutung und die drei Arten von Größen | Liste oder Auslage des verfügbaren Materials;vorlage | unklar;vorlage;vorzubereiten;experiment
+versuchsprotokoll;Versuchsprotokoll;methode;Protokollvorlage oder Heft | Stift, Lineal;vorlage | allgemein;vorlage;vorzubereiten;experiment, arbeitsblatt
+videoprojekt;Videoprojekt;methode;Tablets oder Smartphones mit Kamera, je Gruppe eines | Schnitt-App oder Schnittprogramm | Storyboard-Vorlage und Kriterienbogen | Stativ und externes Mikrofon nach Möglichkeit;werkzeug | werkzeug | vorlage | unklar;vorlage;vorzubereiten;
+vier-ecken-methode;Vier-Ecken-Methode;methode;Vier große Thesen-Schilder;vorlage;vorlage;vorzubereiten;
+vier-stufen-methode;Vier-Stufen-Methode (Unterweisung);methode;Werkzeug / Laborgerät | Unterweisungsleitfaden;ausstattung | vorlage;vorlage;vorzubereiten;video
+vokabeltest-kurzkontrolle;Vokabeltest / Schriftliche Kurzkontrolle;methode;Teststreifen;unklar;unklar;prüfen;quiz, wortliste
+vorfuehrung-rueckmeldung;Vorführung mit Rückmeldung;methode;Kriterienkarte | ggf. Musik, Requisiten oder Werkzeug;vorlage | ausstattung;vorlage;vorzubereiten;
+vorhersage-aufgabe;Vorhersage-Aufgabe (Vermuten vor dem Erklären);methode;Bild, Versuch oder Situationsbeschreibung | Zettel;thema | unklar;thema;vorzubereiten;experiment, bild, video
+vorlesen-lesung;Vorlesen / Lehrervorlesung (rezeptiv);methode;Vorlesetext / Buch;thema;thema;vorzubereiten;buch, artikel
+vorlesung-klassisch;Vorlesung (Akademischer Überblicksvortrag);methode;Arbeitsmaterial | Kriterienbogen;platzhalter;platzhalter;prüfen (Platzhalter);praesentation, video
+vortrag-prompts;Vortrag mit Selbsterklärungsprompts;methode;Vorbereitete Prompts | Tafel oder Projektion;vorlage | allgemein;vorlage;vorzubereiten;praesentation, video
+votum-ei;Votum-Ei (Zeichnerisches Vier-Quadranten-Feedback);methode;Plakat oder Tafelzeichnung | Klebepunkte oder Stifte;allgemein | allgemein;allgemein;standardausstattung;
+waldpaedagogik;Waldpädagogische Naturerkundung;methode;Bestimmungskarten | Becherlupen | Klemmbretter;vorlage | ausstattung | unklar;vorlage;vorzubereiten;
+walt-disney-methode;Walt-Disney-Methode;methode;Drei Rollenkarten | Plakate oder Moderationskarten;vorlage | allgemein;vorlage;vorzubereiten;
+wandzeitung;Wandzeitung;methode;Packpapier/Stellwand | Karten | Bilder | Kleber;allgemein | allgemein | thema | allgemein;thema;vorzubereiten;
+webquest;WebQuest;methode;Digitale WebQuest-Seite mit geprüften Links | Bewertungsraster;werkzeug | vorlage;vorlage;vorzubereiten;recherche, webseite
+werkstattunterricht;Werkstattunterricht;geruest;Werkstattkisten/Materialien | Auftragskarten | Werkstattpass;unklar | vorlage | unklar;vorlage;vorzubereiten;arbeitsblatt, uebung
+wiki-kollaboration;Kollaboratives Unterrichtswiki;methode;Endgeräte mit Zugang zu Schul-Wiki / LMS-Wiki | Artikel-Vorlage und Kriterienraster;werkzeug | vorlage;vorlage;vorzubereiten;
+wirbelgruppe;Wirbelgruppe;methode;Notizkarten oder Tischblätter | Stifte;allgemein | allgemein;allgemein;standardausstattung;
+wochenplanarbeit;Wochenplanarbeit;geruest;Wochenplan-Übersicht | Differenzierte Aufgaben mit Lösungsblättern;unklar | thema;thema;vorzubereiten;arbeitsblatt, uebung
+woerterwiese;Wörterwiese;methode;Tafel, Packpapier oder Wortkarten | Stifte, ggf. Bildkarten;allgemein | thema;thema;vorzubereiten;
+world-cafe;World Café;methode;Packpapier/Flipcharts als Tischdecken | Stifte | Leitfragenkarten;allgemein | allgemein | vorlage;vorlage;vorzubereiten;
+wortwolke;Assoziations-Wortwolke;methode;Live-Umfragetool (z. B. Oncoo, Tweedback, Particify) | Projektion;werkzeug | unklar;werkzeug;speziell;
+zickzack-dialog;Zickzack-Dialog;methode;Impulskarten oder Satzstarter-Plakat;vorlage;vorlage;vorzubereiten;
+zielscheiben-feedback;Zielscheiben-Feedback;methode;Flipchart mit Zielscheibe | Klebepunkte oder Stifte;allgemein | allgemein;allgemein;standardausstattung;
+zielsetzung-planungsbogen;Zielsetzung mit Planungsbogen;methode;Planungsbogen mit vier Feldern;vorlage;vorlage;vorzubereiten;
+zukunftskonferenz;Zukunftskonferenz (Future Search);geruest;Arbeitsblätter | Tafel oder Pinnwand;platzhalter;platzhalter;prüfen (Platzhalter);
+zukunftswerkstatt;Zukunftswerkstatt (nach Jungk);geruest;Moderationswand, Karten, Plakate, Klebepunkte;allgemein;allgemein;standardausstattung;
+zwei-sterne-ein-wunsch;Two Stars and a Wish (Kriterienfeedback);methode;Arbeitsblätter | Moderationskarten;platzhalter;platzhalter;prüfen (Platzhalter);

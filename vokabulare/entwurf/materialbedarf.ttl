@@ -1,0 +1,46 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+
+<https://w3id.org/fmt/vocab/materialbedarf/> a skos:ConceptScheme ;
+  dct:title "Materialbedarf einer Methode"@de ;
+  dct:description "Wie viel Material eine Methode über die Standardausstattung hinaus braucht. Hinweis und Grundlage der Vorbereitungsschätzung, kein Ausschlusskriterium. Status: Vorschlag, ungeprüft (2026-12-11)."@de ;
+  dct:creator "Jan Schachtschabel" ;
+  dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+  owl:versionInfo "0.1.0-vorschlag" ;
+  vann:preferredNamespaceUri "https://w3id.org/fmt/vocab/materialbedarf/" ;
+  skos:hasTopConcept <https://w3id.org/fmt/vocab/materialbedarf/keins>, <https://w3id.org/fmt/vocab/materialbedarf/standardausstattung>, <https://w3id.org/fmt/vocab/materialbedarf/vorzubereiten>, <https://w3id.org/fmt/vocab/materialbedarf/speziell> .
+
+<https://w3id.org/fmt/vocab/materialbedarf/keins> a skos:Concept ;
+  skos:prefLabel "Kein Material"@de ;
+  skos:notation "keins" ;
+  skos:definition "Die Methode kommt ohne Material aus, auch ohne Notizen."@de ;
+  skos:example "Blitzlicht, Murmelgruppe"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialbedarf/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialbedarf/> .
+
+<https://w3id.org/fmt/vocab/materialbedarf/standardausstattung> a skos:Concept ;
+  skos:prefLabel "Standardausstattung"@de ;
+  skos:notation "standardausstattung" ;
+  skos:definition "Papier, Stifte, Tafel, Karten oder Pinnwand genügen."@de ;
+  skos:example "Placemat, Punktabfrage"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialbedarf/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialbedarf/> .
+
+<https://w3id.org/fmt/vocab/materialbedarf/vorzubereiten> a skos:Concept ;
+  skos:prefLabel "Vorzubereitendes Material"@de ;
+  skos:notation "vorzubereiten" ;
+  skos:definition "Lernmaterial oder eine Vorlage muss vor der Durchführung gefunden, erstellt oder angepasst werden."@de ;
+  skos:example "Gruppenpuzzle, Fallstudie, Rubric"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialbedarf/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialbedarf/> .
+
+<https://w3id.org/fmt/vocab/materialbedarf/speziell> a skos:Concept ;
+  skos:prefLabel "Besondere Ausstattung"@de ;
+  skos:notation "speziell" ;
+  skos:definition "Geräte, digitale Werkzeuge, Fachausstattung oder Verbrauchsmaterial über die Standardausstattung hinaus."@de ;
+  skos:example "Experiment, Podcast-Produktion, Zielspiel"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialbedarf/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialbedarf/> .
+

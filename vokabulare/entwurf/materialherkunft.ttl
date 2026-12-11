@@ -1,0 +1,62 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+
+<https://w3id.org/fmt/vocab/materialherkunft/> a skos:ConceptScheme ;
+  dct:title "Herkunft des Materials"@de ;
+  dct:description "Woher das Material für einen Schritt kommt. Entscheidet, wo die App es sucht oder erzeugt. Status: Vorschlag, ungeprüft (2026-12-11)."@de ;
+  dct:creator "Jan Schachtschabel" ;
+  dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+  owl:versionInfo "0.1.0-vorschlag" ;
+  vann:preferredNamespaceUri "https://w3id.org/fmt/vocab/materialherkunft/" ;
+  skos:hasTopConcept <https://w3id.org/fmt/vocab/materialherkunft/thema>, <https://w3id.org/fmt/vocab/materialherkunft/vorlage>, <https://w3id.org/fmt/vocab/materialherkunft/werkzeug>, <https://w3id.org/fmt/vocab/materialherkunft/lernprodukt>, <https://w3id.org/fmt/vocab/materialherkunft/ausstattung>, <https://w3id.org/fmt/vocab/materialherkunft/allgemein> .
+
+<https://w3id.org/fmt/vocab/materialherkunft/thema> a skos:Concept ;
+  skos:prefLabel "Themenmaterial"@de ;
+  skos:notation "thema" ;
+  skos:definition "Themenspezifisches Material, das zum Inhalt der Stunde gefunden oder erstellt werden muss."@de ;
+  skos:example "Sachtext zum Teilthema, Erklärvideo"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialherkunft/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialherkunft/> .
+
+<https://w3id.org/fmt/vocab/materialherkunft/vorlage> a skos:Concept ;
+  skos:prefLabel "Methodenvorlage"@de ;
+  skos:notation "vorlage" ;
+  skos:definition "Inhaltsneutrale Vorlage, die zur Methode gehört; das Thema wird eingesetzt."@de ;
+  skos:example "6-3-5-Blatt, Rubric-Gerüst, Denkhüte-Karten"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialherkunft/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialherkunft/> .
+
+<https://w3id.org/fmt/vocab/materialherkunft/werkzeug> a skos:Concept ;
+  skos:prefLabel "Digitales Werkzeug"@de ;
+  skos:notation "werkzeug" ;
+  skos:definition "Software oder Dienst, der bereitgestellt werden muss."@de ;
+  skos:example "Umfragewerkzeug, Wiki, KI-Chat"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialherkunft/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialherkunft/> .
+
+<https://w3id.org/fmt/vocab/materialherkunft/lernprodukt> a skos:Concept ;
+  skos:prefLabel "Lernprodukt aus dem Ablauf"@de ;
+  skos:notation "lernprodukt" ;
+  skos:definition "Entsteht in einem früheren Schritt durch die Lernenden und wird weiterverwendet."@de ;
+  skos:example "Textentwurf für die Textlupe, Plakat für den Museumsgang"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialherkunft/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialherkunft/> .
+
+<https://w3id.org/fmt/vocab/materialherkunft/ausstattung> a skos:Concept ;
+  skos:prefLabel "Ausstattung"@de ;
+  skos:notation "ausstattung" ;
+  skos:definition "Geräte, Verbrauchsmaterial oder Raum; strukturiert über die Bedarfsfacetten beschrieben."@de ;
+  skos:example "Bälle, Stoppuhr, Experimentiermaterial"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialherkunft/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialherkunft/> .
+
+<https://w3id.org/fmt/vocab/materialherkunft/allgemein> a skos:Concept ;
+  skos:prefLabel "Allgemeines Arbeitsmaterial"@de ;
+  skos:notation "allgemein" ;
+  skos:definition "Standardausstattung, die nicht eigens beschafft werden muss."@de ;
+  skos:example "Papier, Stifte, Moderationskarten"@de ;
+  skos:inScheme <https://w3id.org/fmt/vocab/materialherkunft/> ;
+  skos:topConceptOf <https://w3id.org/fmt/vocab/materialherkunft/> .
+
