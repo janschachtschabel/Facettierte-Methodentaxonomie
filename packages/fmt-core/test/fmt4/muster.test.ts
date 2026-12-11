@@ -51,10 +51,11 @@ describe('Ablaufmuster und Ansätze', () => {
     const e = A.muster.find((m) => m.id === 'sequence.inquiry_5e')!;
     expect(e.schritte.find((s) => s.id === 'e5')!.nachweis).toBe(true);
     expect(e.nachweisLuecke).toBe(false);
+    // Literaturprüfung 11.12.2026: alle aktiven Muster nennen ein Nachweisereignis (Konsistenzregel K4).
     const k = A.muster.find((m) => m.id === 'sequence.concept_building')!;
-    expect(k.nachweisLuecke).toBe(true);
-    expect(k.schritte.some((s) => s.nachweis)).toBe(false);
-    expect(A.muster.filter((m) => m.nachweisLuecke).length).toBe(8);
+    expect(k.nachweisLuecke).toBe(false);
+    expect(k.schritte.find((s) => s.id === 'k4')!.nachweis).toBe(true);
+    expect(A.muster.filter((m) => m.nachweisLuecke).length).toBe(0);
   });
 
   it('Beispielmethoden je Schritt mit Namen; Varianten und geplante Änderungen', () => {

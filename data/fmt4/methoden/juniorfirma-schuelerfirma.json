@@ -749,6 +749,14 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN092"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.modul",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "regel:handlungsebene-2026-12-11"
     }
   ],
   "komposition": {

@@ -427,6 +427,14 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN210"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "regel:handlungsebene-2026-12-11"
     }
   ],
   "komposition": {

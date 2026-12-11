@@ -75,7 +75,8 @@
           "pflicht": true,
           "wissensart": [
             "konzepte"
-          ]
+          ],
+          "nachweis": true
         },
         {
           "id": "k5",
@@ -90,7 +91,9 @@
         }
       ],
       "nachweis": {
-        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+        "ereignis": "k4",
+        "begruendung": "Im Transfer zeigt sich, ob das Konzept verstanden ist (Anwendung auf neue Fälle).",
+        "stand": "regelbasiert 2026-12-11, ungeprüft"
       },
       "soll_4_0": [
         "Beispiele und Gegenbeispiele als Pflichtereignis"
@@ -164,11 +167,14 @@
           "pflicht": true,
           "wissensart": [
             "prozeduren"
-          ]
+          ],
+          "nachweis": true
         }
       ],
       "nachweis": {
-        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+        "ereignis": "p4",
+        "begruendung": "In der Sicherung führen Lernende das Verfahren selbstständig aus; daran zeigt sich die Beherrschung.",
+        "stand": "regelbasiert 2026-12-11, ungeprüft"
       },
       "soll_4_0": [
         "doppelte Konsolidierung auflösen"
@@ -247,11 +253,14 @@
           "wissensart": [
             "konzepte",
             "prozeduren"
-          ]
+          ],
+          "nachweis": true
         }
       ],
       "nachweis": {
-        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+        "ereignis": "q4",
+        "begruendung": "Im Transfer lösen Lernende ein neues Problem; daran zeigt sich der Lernerfolg.",
+        "stand": "regelbasiert 2026-12-11, ungeprüft"
       },
       "soll_4_0": [
         "nur problem.structure well_defined/diagnostic; kein Kreativbonus"
@@ -491,7 +500,8 @@
           "wissensart": [
             "konzepte",
             "prozeduren"
-          ]
+          ],
+          "nachweis": true
         },
         {
           "id": "pbl5",
@@ -506,7 +516,9 @@
         }
       ],
       "nachweis": {
-        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+        "ereignis": "pbl4",
+        "begruendung": "In der Anwendung auf einen neuen Fall zeigt sich, ob die Lösung verstanden ist.",
+        "stand": "regelbasiert 2026-12-11, ungeprüft"
       },
       "soll_4_0": [
         "7 Ereignisse: Problem verstehen, Vorwissen/Hypothesen, Lernbedarf, Selbststudium, Synthese, Transfer, Reflexion",
@@ -614,7 +626,9 @@
       "status": "aktiv",
       "planer": "aktiv (als Kette kooperatives-lernen)",
       "kette_2_1": "kooperatives-lernen",
-      "zielart": [],
+      "zielart": [
+        "konzepte"
+      ],
       "ansatz": [
         "kooperativ"
       ],
@@ -828,7 +842,8 @@
           "wissensart": [
             "konzepte",
             "prozeduren"
-          ]
+          ],
+          "nachweis": true
         },
         {
           "id": "pr4",
@@ -843,7 +858,9 @@
         }
       ],
       "nachweis": {
-        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+        "ereignis": "pr3",
+        "begruendung": "Das Produkt und seine Vorstellung sind der Nachweis.",
+        "stand": "regelbasiert 2026-12-11, ungeprüft"
       },
       "soll_4_0": [
         "Zwischenfeedback und Präsentation als Ereignisse"
@@ -909,7 +926,8 @@
           "wissensart": [
             "einstellungen",
             "konzepte"
-          ]
+          ],
+          "nachweis": true
         },
         {
           "id": "u4",
@@ -928,7 +946,9 @@
         }
       ],
       "nachweis": {
-        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+        "ereignis": "u3",
+        "begruendung": "Im begründeten Urteil zeigt sich der Lernerfolg.",
+        "stand": "regelbasiert 2026-12-11, ungeprüft"
       },
       "soll_4_0": [
         "optionales Ereignis „Handeln planen“ (BNE, transformatives Lernen)"
@@ -1002,7 +1022,8 @@
           "pflicht": true,
           "wissensart": [
             "psychomotorik"
-          ]
+          ],
+          "nachweis": true
         },
         {
           "id": "b5",
@@ -1017,7 +1038,9 @@
         }
       ],
       "nachweis": {
-        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+        "ereignis": "b4",
+        "begruendung": "In der Anwendung unter veränderten Bedingungen zeigt sich die Fertigkeit.",
+        "stand": "regelbasiert 2026-12-11, ungeprüft"
       },
       "soll_4_0": [
         "Sicherheit und Demonstration als Pflicht"
@@ -1073,7 +1096,8 @@
           "pflicht": true,
           "wissensart": [
             "psychomotorik"
-          ]
+          ],
+          "nachweis": true
         },
         {
           "id": "t4",
@@ -1088,7 +1112,9 @@
         }
       ],
       "nachweis": {
-        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+        "ereignis": "t3",
+        "begruendung": "In der Belastungsphase zeigt sich der Trainingsstand.",
+        "stand": "regelbasiert 2026-12-11, ungeprüft"
       },
       "soll_4_0": [],
       "varianten": []
@@ -1193,7 +1219,10 @@
       "status": "aktiv",
       "planer": "aktiv (als Kette experiment)",
       "kette_2_1": "experiment",
-      "zielart": [],
+      "zielart": [
+        "problemloesen",
+        "konzepte"
+      ],
       "ansatz": [],
       "ereignisse": [
         {
@@ -1303,7 +1332,9 @@
       "status": "aktiv",
       "planer": "aktiv (als Kette sprechen)",
       "kette_2_1": "sprechen",
-      "zielart": [],
+      "zielart": [
+        "prozeduren"
+      ],
       "ansatz": [],
       "ereignisse": [
         {
