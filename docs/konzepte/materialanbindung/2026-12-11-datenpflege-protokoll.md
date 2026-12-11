@@ -140,3 +140,7 @@ Die Texte und Einstufungen sind modellgestützt aus Kurzbeschreibung und Durchf�
 Für die 50 in der 300er-Messung (app-etappe2) am häufigsten geplanten Methoden haben alle 35 Methoden mit Bedarf „vorzubereiten“ oder „speziell“ Materialplätze je Ablaufschritt (Funktion, Herkunft, je, höchstens zwei Anforderungen). Dabei wurden 14 regelbasierte Einstufungen berichtigt, etwa Würfel als Ausstattung statt Thema, Fachtext als Thema statt Werkzeug, Stoppuhr und Karteikarten als Standardausstattung.
 
 Berichtigte Einstufungen: aufwaermen, drei-schritt-interview, elevator-pitch, exit-ticket, freihandexperiment, fuenf-finger-feedback, kooperatives-skript, lautes-denken, numbered-heads-together, peer-tutoring, rollenspiel, soziometrie-aufstellung, text-exzerpieren, vortrag-prompts.
+
+## Kontrollmessung (300 Szenarien)
+
+`npx tsx scripts/fmt4/messung-300.mts materialentwurf` → `evaluation/fmt4/materialentwurf.json`. Gegen den letzten Stand (`facetten-nachtrag.json`): alle Kennzahlen gleich, 0 von 300 Plänen anders. Gegen `app-etappe2.json` weichen 4 Pläne ab; das ist die bekannte Änderung durch den Facetten-Nachtrag (PR 62), nicht dieser Entwurf. Die Materialangaben und die Auszeichnung wirken also nicht auf die Planung.
