@@ -45,6 +45,9 @@ jobs:
           "$RUNNER_TEMP/skos/bin/pip" install --quiet pyshacl==0.40.2
           "$RUNNER_TEMP/skos/bin/python" -I scripts/vokabulare/pruefe_skos.py dist-data/vocabs
 
+      - name: Skill literatur-suche offline testen
+        run: python3 -m unittest discover -s .claude/skills/literatur-suche/scripts -p "test_*.py"
+
       - name: Validate Hostinger Docker Compose configs
         run: |
           docker compose -f docker-compose.yml config -q
