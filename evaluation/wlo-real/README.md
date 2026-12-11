@@ -90,3 +90,14 @@ Gemessen auf den 178 Fällen und dem 300er-Satz (`nach-verbesserung.json`). Das 
   (`packages/fmt-core/test/neuaufnahmen.ts`). Im 300er sinkt Experiment von 17 auf 16 von 19.
 - **Nicht umgesetzt:** weniger Phasen je Plan. Das Weglassen von Rand- oder Nachschritten bricht die Ablaufprüfung
   (R-04: jede Funktion der Kette muss abgedeckt sein); das braucht eine Entscheidung über die Kettenvorlagen.
+
+## Zurückgehaltener Prüfsatz (100 neue Pläne)
+
+Vor den Änderungen gezogen (`apps/server/test/wlo-real/pruefsatz.json`, Herkunft `scripts/wlo-testsatz/pruefsatz.py`) und
+erst danach gemessen, damit die Verbesserungen nicht auf ihn zugeschnitten sind. `pruef-vorher.json` ist main 0b943e7,
+`pruef-nachher.json` der Stand dieses Abschnitts.
+
+- Stufe 97/100 in beiden Ständen; Zeit gedeckt 67/71 → 69/71.
+- 31 von 100 Plänen ändern sich. Blindvergleich alt gegen neu (Fable, nur geänderte Fälle): **29:2 für neu**,
+  Noten 4,06 → 3,34. Am häufigsten unpassend im alten Stand: Kurztransfer (14); im neuen: Aktives Zuhören (4),
+  Zielscheiben-Feedback (3), Transferaufgabe (2).

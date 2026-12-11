@@ -1,0 +1,3886 @@
+{
+ "label": "pruef-nachher",
+ "kennzahlen": {
+  "faelle": 100,
+  "stufe": "97/100 (97 %)",
+  "fachbereich": "74/76 (97.4 %)",
+  "zeit": "71/71 (100 %)",
+  "zeitgedeckt": "69/71 (97.2 %)",
+  "leer": 0,
+  "phasen": {
+   "referenzMittel": 4.2,
+   "appMittel": 5.3
+  },
+  "methodeImKatalog": {
+   "referenz": 390,
+   "imKatalog": 0,
+   "imAppPlan": 0,
+   "aehnlich": 0,
+   "aehnlichImAppPlan": 0
+  },
+  "fehlbesetzt": "0/0",
+  "haeufigste": "abrufquiz 36, blitz-anwendung 33, numbered-heads-together 30, brain-dump 27, transferaufgabe 25, votum-ei 23"
+ },
+ "roh": {
+  "faelle": 100,
+  "stufe": {
+   "ok": 97,
+   "n": 100
+  },
+  "fachbereich": {
+   "ok": 74,
+   "n": 76
+  },
+  "zeit": {
+   "ok": 71,
+   "n": 71
+  },
+  "leer": 0,
+  "zeitgedeckt": {
+   "ok": 69,
+   "n": 71
+  },
+  "methodeImKatalog": {
+   "referenz": 390,
+   "imKatalog": 0,
+   "imAppPlan": 0,
+   "aehnlich": 0,
+   "aehnlichImAppPlan": 0
+  },
+  "phasen": {
+   "referenzMittel": 4.2,
+   "appMittel": 5.3
+  },
+  "zeitklassen": {
+   "dauer_aus_summe": 19,
+   "kern": 39,
+   "nur_dauer": 13,
+   "ohne": 26,
+   "reihe": 3
+  },
+  "fehlbesetzt": {
+   "gesamt": 0,
+   "bleiben": 0
+  },
+  "haeufigste": [
+   [
+    "abrufquiz",
+    36
+   ],
+   [
+    "blitz-anwendung",
+    33
+   ],
+   [
+    "numbered-heads-together",
+    30
+   ],
+   [
+    "brain-dump",
+    27
+   ],
+   [
+    "transferaufgabe",
+    25
+   ],
+   [
+    "votum-ei",
+    23
+   ],
+   [
+    "erotematik",
+    19
+   ],
+   [
+    "kooperatives-skript",
+    19
+   ],
+   [
+    "stummer-impuls",
+    16
+   ],
+   [
+    "partnerarbeit",
+    14
+   ]
+  ],
+  "fehler": {
+   "zeitgedeckt": [
+    "09ec2329-2e5b-48a8-ab55-ca9620e11877",
+    "307b9e6c-6598-4054-b092-c9fc1b70b424"
+   ],
+   "fachbereich": [
+    "52f090c9-4162-46a0-b090-c94162e6a0fe",
+    "87ae8e0b-3352-49d0-ae8e-0b3352a9d001"
+   ],
+   "stufe": [
+    "bf4aa3b5-dd3b-4915-8aa3-b5dd3bc91574",
+    "dbf89962-5efd-458b-b899-625efd058ba6",
+    "e03394a8-355a-432a-9137-8fb935830a10"
+   ]
+  }
+ },
+ "plaene": [
+  {
+   "wlo_id": "04962dad-3c7a-40f4-962d-ad3c7a10f43f",
+   "eingabe": "Gesundheit/Pflege, Berufsschule, 90 Minuten. Thema: Grundlagen der elektronischen Patientenakte (ePA). Die Lernenden sollen Stand der Digitalisierung im Gesundheitswesen einschätzen; Grundlagen und Zweck der ePA erklären; Dokumentation in Praxis- und Kliniksystemen mit der ePA vergleichen. Vorwissen: Grundlegende digitale Kompetenzen, idealerweise Erfahrung mit Datenschutz. Ausstattung: Internetzugang zur Recherche, Arbeitsblatt 1.",
+   "erkannt": {
+    "stufe": "berufsbildung",
+    "zeit": 90,
+    "fachbereich": "beruf-praxis"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 45,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 30,
+     "kennung": "peer-tutoring"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 10,
+     "kennung": "kompetenzraster-diagnose"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "numbered-heads-together"
+    }
+   ]
+  },
+  {
+   "wlo_id": "07264267-0948-405f-b03f-78448aed1bf0",
+   "eingabe": "Arbeitslehre, Klasse 9/10, 45 Minuten. Thema: Ausbildungsverträge heute und früher. Die Lernenden sollen Rechte und Pflichten von Auszubildenden und gesetzliche Grundlagen kennen; Wesentliche Inhalte eines Ausbildungsvertrags benennen. Lerngruppe: Gesamtschule. Ausstattung: Beamer, digitale Endgeräte.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "beruf-praxis"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 19,
+     "kennung": "entdeckendes-lernen"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "einzelarbeit-uebung"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "one-minute-paper"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "09ec2329-2e5b-48a8-ab55-ca9620e11877",
+   "eingabe": "Arbeitslehre / Berufsorientierung, Klasse 9/10, 90 Minuten. Thema: Geschlechterspezifische Unterschiede bei der Berufswahl. Die Lernenden sollen Typische Frauen- und Männerberufe benennen und hinterfragen; Gründe für geschlechtstypische Berufsentscheidungen beschreiben; Bedeutung erklären, Jugendliche für geschlechtsuntypische Berufe zu gewinnen. Lerngruppe: Gesamtschule, Niveaus G/M/E. Ausstattung: Dokumentenkamera, Tafel/Metaplanwand, interaktive Statistik.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "beruf-praxis"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 13,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 20,
+     "kennung": "aktives-zuhoeren"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 45,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 7,
+     "kennung": "exit-ticket"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "partnerarbeit"
+    }
+   ]
+  },
+  {
+   "wlo_id": "0adbd1d3-7a42-472a-b450-eb93e0707696",
+   "eingabe": "Geschichte, Sekundarstufe I, 45 Minuten. Thema: Emanzipation, Integration und Assimilation von Jüdinnen und Juden im 19./20. Jahrhundert. Die Lernenden sollen Vorwissen zur Lage jüdischer Menschen im 19./20. Jahrhundert aktivieren; Begriffe Emanzipation, Integration und Assimilation recherchieren und erklären; Bedeutungsunterschiede der Begriffe an Beispielen diskutieren. Vorwissen: Stellung von Jüdinnen und Juden in Mittelalter und Neuzeit, Ideen der Aufklärung; Recherchieren im Internet. Ausstattung: Internetzugang, virtuelle Ausstellung Gemeinsame Geschichte(n), Arbeitsblatt I.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 13,
+     "kennung": "storytelling"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 20,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 7,
+     "kennung": "zielscheiben-feedback"
+    }
+   ]
+  },
+  {
+   "wlo_id": "0e5a8259-fc15-4dab-82c9-f5bef490c1bb",
+   "eingabe": "Chemie, Klasse 12/13, 45 Minuten. Thema: Klassische und alternative Kraftstoffe im Vergleich. Die Lernenden sollen Unterschiede zwischen klassischen und alternativen Kraftstoffen nennen; Problematik des CO2-Ausstoßes und Treibhauseffekt erklären; Maßnahmen zur Senkung von CO2-Emissionen überlegen. Vorwissen: Kohlenwasserstoffe, chemisches Grundwissen, Recherchefähigkeit. Ausstattung: Rapsölflasche, Tafel, Arbeitsblatt 1.",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 20,
+     "kennung": "lehrervortrag"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 15,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 5,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "kofferpacken"
+    }
+   ]
+  },
+  {
+   "wlo_id": "1470acef-723d-4ebd-b0ac-ef723deebd64",
+   "eingabe": "Informatik, Klasse ab 7, 45 Minuten. Thema: Voreingenommenheit (Bias) in KI-Bildgeneratoren. Die Lernenden sollen Begriff Bias erklären; Entstehung von Bias in KI-Bildgeneratoren nachvollziehen; Folgen verzerrter Darstellungen einschätzen; erste Lösungsideen für fairere KI entwickeln. Vorwissen: Grundkenntnisse maschinelles Lernen und Algorithmen. Ausstattung: Computer oder Tablet, Text-zu-Bild-Generator, digitales Whiteboard (optional). Selbstlerneinheit für Schülerinnen und Schüler",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "vorhersage-aufgabe"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 19,
+     "kennung": "lehrgespraech"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "numbered-heads-together"
+    }
+   ]
+  },
+  {
+   "wlo_id": "14720240-630e-4f1f-9b4c-0b643afd023f",
+   "eingabe": "Geografie, Sekundarstufe I. Thema: Papierverbrauch und Precycling als Einstieg ins Ressourcenschonen. Die Lernenden sollen Ausmaß des Papierverbrauchs in Deutschland einschätzen; Begriff und Idee des Precyclings kennenlernen; Aussagen sorgfältig auf ihre Richtigkeit prüfen. Ausstattung: Arbeitsblatt mit Quizfragen und Lösungen, Klassenraumecken als Antwortfelder. als Frage- oder Bewegungsspiel nutzbar",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "concept-cartoon"
+    },
+    {
+     "phase": "Erwerb",
+     "min": 20,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Abrufen und verteilt wiederholen",
+     "min": 15,
+     "kennung": "peer-tutoring"
+    },
+    {
+     "phase": "Lernstand prüfen",
+     "min": 5,
+     "kennung": "exit-ticket"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "spiral-wiederholung"
+    }
+   ]
+  },
+  {
+   "wlo_id": "1a6c15b1-f012-43a7-ac15-b1f01253a794",
+   "eingabe": "Sachunterricht, Klasse 4-6, 45 Minuten. Thema: Was ist der Klimawandel? Ursachen und Folgen als Grundlage für einen Stop-Motion-Film. Die Lernenden sollen Vorwissen zum Klimawandel aktivieren; Ursachen und Folgen des Klimawandels aus Videos zusammenfassen; Ideen für den späteren Film sammeln. Vorwissen: keine. Ausstattung: Beamer/interaktives Whiteboard, Tablets (1 je 2er-Team), Internetzugang.",
+   "erkannt": {
+    "stufe": "primar",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "freihandexperiment"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 18,
+     "kennung": "darstellungswechsel"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 8,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "fuenf-finger-feedback"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "multiple-choice-test"
+    }
+   ]
+  },
+  {
+   "wlo_id": "1b4ae163-a631-4efb-91a8-745c27c9ac0b",
+   "eingabe": "Physik, Klasse ab 8. Thema: Messunsicherheiten und Vergleich von Messergebnissen. Die Lernenden sollen Mittelwert und Messunsicherheit berechnen; Qualität von Messdaten mit Referenzwerten abschätzen; Eigene Daten mit Referenzwerten vergleichen. Ausstattung: Computer/Tablets mit Internet, Beamer.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Modellieren und erklären",
+     "min": 15,
+     "kennung": "kriteriengeleitete-beobachtung"
+    },
+    {
+     "phase": "Geleitete, dann selbstständige Übung",
+     "min": 20,
+     "kennung": "lerntempo-duett"
+    },
+    {
+     "phase": "Verteilt und verschachtelt wiederholen",
+     "min": 5,
+     "kennung": "einzelarbeit-uebung"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "partnerarbeit"
+    }
+   ]
+  },
+  {
+   "wlo_id": "1e867c01-28aa-47ef-b17a-951c82fdd197",
+   "eingabe": "Rechnungswesen, Berufsschule. Thema: Abschreibungen auf Sachanlagen (linear und geometrisch-degressiv) mit Tabellenkalkulation. Die Lernenden sollen Gründe für den Wertverlust von Sachanlagen herausarbeiten; Abschreibungspläne nach linearer und degressiver Methode in Excel erstellen; Restbuchwerte und Abschreibungsbeträge beider Methoden vergleichen; Vor- und Nachteile computergestützten Unterrichts diskutieren. Lerngruppe: Auszubildende im kaufmännischen Bereich (Berufskolleg). Ausstattung: PC mit MS Excel, Einstiegsfolie (PowerPoint), Arbeitsblatt.",
+   "erkannt": {
+    "stufe": "berufsbildung",
+    "zeit": 45,
+    "fachbereich": "beruf-praxis"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "entry-ticket"
+    },
+    {
+     "phase": "Modellieren und erklären",
+     "min": 11,
+     "kennung": "lautes-denken"
+    },
+    {
+     "phase": "Geleitete, dann selbstständige Übung",
+     "min": 20,
+     "kennung": "lerntempo-duett"
+    },
+    {
+     "phase": "Verteilt und verschachtelt wiederholen",
+     "min": 9,
+     "kennung": "einzelarbeit-uebung"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "2164a3b3-e325-47ab-96fa-066df74cd565",
+   "eingabe": "Nachhaltigkeit (BNE), Klasse ab 7, 90 Minuten. Thema: Was Nachhaltigkeit bedeutet: Dimensionen, UN-Ziele und Strategien. Die Lernenden sollen Verschiedene Sichtweisen auf Nachhaltigkeit kennenlernen; Drei Dimensionen der Nachhaltigkeit unterscheiden; Strategien nachhaltiger Entwicklung ordnen und zusammenfassen; Zu den 17 UN-Zielen Stellung nehmen; Alltagsverhalten auf Nachhaltigkeit beurteilen. Vorwissen: keine. Lerngruppe: 20–30 Schülerinnen und Schüler, jahrgangsübergreifend. Ausstattung: Tafel, Aufgabenstellungen, Material und Quellen für SuS. Begleitung durch zwei bis drei Lehrkräfte verschiedener Fächer empfohlen",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 10,
+     "kennung": "aktuelle-stunde"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 20,
+     "kennung": "storytelling"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 48,
+     "kennung": "dilemmadiskussion"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 12,
+     "kennung": "zielscheiben-feedback"
+    }
+   ]
+  },
+  {
+   "wlo_id": "254ef019-9e39-4635-b149-db445a722764",
+   "eingabe": "Physik, Sekundarstufe II, 45 Minuten. Thema: Dimensionen des Universums und Lebenszyklen von Sternen bis zum Schwarzen Loch. Die Lernenden sollen Entstehung Schwarzer Löcher aus dem Lebenszyklus von Sternen beschreiben; Hintergründe des Physik-Nobelpreises 2020 kennen; Selbstständig Fakten im Internet recherchieren. Vorwissen: Newtonsches Gravitationsgesetz und Keplersche Gesetze. Lerngruppe: gymnasiale Oberstufe. Ausstattung: Internetzugang, Animationen/Videos, Arbeitsblätter 1 und 2. Material auch auf Englisch für bilingualen Unterricht",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "blitzlicht"
+    },
+    {
+     "phase": "Erwerb",
+     "min": 19,
+     "kennung": "erklaervideo"
+    },
+    {
+     "phase": "Abrufen und verteilt wiederholen",
+     "min": 16,
+     "kennung": "peer-tutoring"
+    },
+    {
+     "phase": "Lernstand prüfen",
+     "min": 5,
+     "kennung": "exit-ticket"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "multiple-choice-test"
+    }
+   ]
+  },
+  {
+   "wlo_id": "293f57e3-0063-40f5-a8c3-495096e59742",
+   "eingabe": "Politik, Sekundarstufe I, 45 Minuten. Thema: Fluchtursachen am Beispiel von Syrien, Somalia und Venezuela. Die Lernenden sollen Ursachen von Flucht an drei Länderbeispielen erläutern; Für die Vielschichtigkeit von Fluchtursachen sensibilisiert werden. Ausstattung: digitale Endgeräte mit Internet (Padlet), Tafel. Rücksicht auf geflüchtete Lernende; vorab informieren und Triggerwarnung beachten",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "sketchnotes"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 8,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Transfer",
+     "min": 7,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "zielscheiben-feedback"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "multiple-choice-test"
+    }
+   ]
+  },
+  {
+   "wlo_id": "2d7a57a1-e4f3-420c-82eb-b3fe4b973408",
+   "eingabe": "Physik, Sekundarstufe II. Thema: Akustischer und optischer Dopplereffekt als Methode zur Entdeckung von Exoplaneten. Die Lernenden sollen Akustischen Dopplereffekt phänomenologisch erfahren und qualitativ erklären; Wissen per Analogie auf den optischen Dopplereffekt übertragen; Radialgeschwindigkeitskurve eines Sterns deuten; Grenzen der Analogie zwischen Schall und Licht benennen. Ausstattung: Stimmgabel, Tafel/Arbeitsblatt, Rechner mit Internet oder Präsentationsrechner mit Beamer, Java-Applet/Animation.",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 23,
+     "kennung": "loesungsbeispiele"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 12,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 5,
+     "kennung": "exit-ticket"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "3035a1e6-0002-4ed9-b5a1-e600024ed953",
+   "eingabe": "Medienbildung, Klasse ab 7, 45 Minuten. Thema: Einwilligung und Privatsphäre beim Teilen von Inhalten in sozialen Medien. Die Lernenden sollen Bedeutung von Einwilligung vor dem Posten über andere erklären; Schützenswerte persönliche Informationen erkennen; Respektvolles Verhalten online beschreiben; Eigene Regeln für das Teilen digitaler Inhalte entwickeln. Vorwissen: keine notwendig. Lerngruppe: Alter 13 bis 16. Ausstattung: Beamer/Display, optional Tablets oder PCs, digitales Whiteboard oder Tafel.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "uebergreifend"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "tps"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 19,
+     "kennung": "vortrag-prompts"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "blitzlicht"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "307b9e6c-6598-4054-b092-c9fc1b70b424",
+   "eingabe": "Biologie, Sekundarstufe I, 90 Minuten. Thema: Ursachen und Folgen der globalen Erwärmung. Die Lernenden sollen Treibhauseffekt angeleitet erklären; Negative Langzeitfolgen der Erderwärmung benennen; Zu einer klimapolitischen Streitfrage begründet Stellung nehmen. Ausstattung: Folie/Beamer, Video, Arbeitsblätter, Internetzugang zur Recherche. Material auch auf Englisch für bilingualen Unterricht",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 10,
+     "kennung": "freihandexperiment"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 20,
+     "kennung": "lehrgespraech"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 35,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 20,
+     "kennung": "kompetenzraster-diagnose"
+    }
+   ]
+  },
+  {
+   "wlo_id": "39833a46-ee81-43f9-a48c-7e93ce54025e",
+   "eingabe": "Englisch, Klasse 12, 90 Minuten. Thema: Romeo und Julia in klassischer und modernisierter Form. Die Lernenden sollen Ältere englische Sprache an Zitaten kennenlernen; Handlung der Balkonszene und moderne Fassungen verstehen; Eine eigene Modernisierung in einem Social-Media-Format kreativ gestalten; Produkte präsentieren und Feedback geben. Lerngruppe: Profilkurs Englisch. Ausstattung: Beamer, Laptop, eigene digitale Endgeräte der Lernenden, Papierschnipsel mit Zitaten.",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 90,
+    "fachbereich": "sprachen"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 3,
+     "kennung": "live-abstimmung"
+    },
+    {
+     "phase": "Erwerb",
+     "min": 10,
+     "kennung": "lehrervortrag"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 34,
+     "kennung": "schneeball-verfahren"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 8,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Transfer",
+     "min": 30,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "reflexionsprompt"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "eselsbruecken-mnemonik"
+    }
+   ]
+  },
+  {
+   "wlo_id": "3f1a0733-e9df-4d22-9000-71e059825b3c",
+   "eingabe": "Physik, Klasse 7, 85 Minuten. Thema: Haft- und Gleitreibung am Beispiel der Autobremse. Die Lernenden sollen Reibung als Ursache für das Abbremsen eines Autos erklären; Haft- und Gleitreibung experimentell untersuchen und unterscheiden; Funktionsweise von Scheiben- und Trommelbremse beschreiben. Vorwissen: Kräfte (ggf. kurzer Rückblick). Ausstattung: Tafel/Smartboard, Video oder Bild eines bremsenden Autos, Experimentiermaterial, Arbeitsblatt 1.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 85,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Frage stellen und Vermutung äußern",
+     "min": 5,
+     "kennung": "freihandexperiment"
+    },
+    {
+     "phase": "Versuch planen",
+     "min": 20,
+     "kennung": "versuchsplanung"
+    },
+    {
+     "phase": "Durchführen und beobachten",
+     "min": 34,
+     "kennung": "black-box-experiment"
+    },
+    {
+     "phase": "Auswerten und deuten",
+     "min": 21,
+     "kennung": "versuchsprotokoll"
+    },
+    {
+     "phase": "Ergebnis sichern und Lernstand prüfen",
+     "min": 5,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "numbered-heads-together"
+    }
+   ]
+  },
+  {
+   "wlo_id": "425087ad-fbce-47f9-9087-adfbce87f944",
+   "eingabe": "Medienbildung, Klasse 6-8, 90 Minuten. Thema: Big Data: wie Unternehmen persönliche Daten erheben und nutzen. Die Lernenden sollen Verstehen, wie Unternehmen persönliche Daten sammeln und verwenden; Begriffe Big Data und Cookies erklären. Ausstattung: Tablets mit Internet und QR-Scanner (1 pro Team), Beamer/interaktives Whiteboard.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "uebergreifend"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 35,
+     "kennung": "belehrbarer-ki-agent"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 16,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Transfer",
+     "min": 26,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 8,
+     "kennung": "aktives-zuhoeren"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "multiple-choice-test"
+    }
+   ]
+  },
+  {
+   "wlo_id": "42c12179-ce94-40a7-8515-1014c5a994cb",
+   "eingabe": "Physik, Klasse 9, 105 Minuten. Thema: Klimaziele, Emissionsbudget und Mobilität als Auftakt einer Epoche; Auswahl eines Vertiefungsthemas. Die Lernenden sollen Sinn eines Emissionsbudgets und Bezug zu Klimazielen verstehen; Rolle und politische Dimension von Mobilität für Klimaziele einordnen; Sexismus und Klassismus im Feld der Physik erkennen und benennen; Vertiefungsangebote kennen und eigenes Thema abwägen. Lerngruppe: Waldorfschule, Epochenunterricht. Ausstattung: Tafel/Beamer, Flipcharts, Beispiel-Poster, Moderationswolken. Szenario eines Taxiunternehmens mit Emissionsbudget rahmt die Epoche",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 105,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Orientierung & Motivierung",
+     "min": 5,
+     "kennung": "rosenshine-daily-review"
+    },
+    {
+     "phase": "Problemlösen & Transfer",
+     "min": 95,
+     "kennung": "szenario-technik"
+    },
+    {
+     "phase": "Metakognition & Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    }
+   ]
+  },
+  {
+   "wlo_id": "49beb579-30a4-44ee-9272-998e731876ca",
+   "eingabe": "Geografie, Klasse ab 7, 110 Minuten. Thema: Umgang mit Dilemmata am Beispiel der Tragik der Allmende. Die Lernenden sollen Den Begriff Dilemma verstehen und Dilemmata erkennen; Gemeingüter unter dem Aspekt nachhaltiger Nutzung bewerten; Vor- und Nachteile bei Umwelt-Dilemmata abwägen. Vorwissen: keine Vorkenntnisse nötig. Ausstattung: Arbeitsblätter.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 110,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 56,
+     "kennung": "deliberation"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 9,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 35,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "4e251122-0aef-4ad5-a511-220aefead59b",
+   "eingabe": "Informatik, Klasse ab 5, 45 Minuten. Thema: Wie KI mit neuronalen Netzen Müll sortiert, verglichen mit menschlichem Sortieren. Die Lernenden sollen Kriterien der Mülltrennung im lokalen Recyclingsystem benennen; Menschliches Sortieren und maschinelles Lernen vergleichen; Grundprinzip der Mustererkennung in neuronalen Netzen nachvollziehen; Grenzen eines einfachen Klassifikationsmodells erkennen. Vorwissen: Grundverständnis von Mülltrennung und Recycling. Ausstattung: mitgebrachte Abfallgegenstände, Arbeitsblatt A (Mülltonnen), Arbeitsblatt B (Bildkarten), Papier, Bunt- und Bleistifte. Schüler*innen bringen 3-5 saubere Abfallgegenstände mit",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "entry-ticket"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "induktives-entdecken"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Transfer",
+     "min": 8,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "51a5e464-2e3c-4e68-9b2f-e5b73e81d5de",
+   "eingabe": "Ethik/Philosophie, Klasse 11-13, 90 Minuten. Thema: Umgang mit männlichen Küken in der Geflügelzucht als tierethisches Dilemma. Die Lernenden sollen Ein- und Zweinutzungsrassen unterscheiden; Verfahren der Geschlechtsbestimmung im Ei und Bruderhahnaufzucht erläutern; Verschiedene Argumentationen vorwegnehmen und vertreten; Eigenen ethischen Standpunkt entwickeln und begründen; Gesellschaftliche und individuelle Verantwortung gegenüber Tieren beurteilen. Ausstattung: Tafel, Internetzugang für Recherche, optional interaktive Wandtafel.",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 90,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Modellieren und erklären",
+     "min": 35,
+     "kennung": "text-exzerpieren"
+    },
+    {
+     "phase": "Geleitete, dann selbstständige Übung",
+     "min": 30,
+     "kennung": "peer-tutoring"
+    },
+    {
+     "phase": "Verteilt und verschachtelt wiederholen",
+     "min": 20,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "partnerarbeit"
+    }
+   ]
+  },
+  {
+   "wlo_id": "52f090c9-4162-46a0-b090-c94162e6a0fe",
+   "eingabe": "Medienbildung, Klasse 5-6, 45 Minuten. Thema: Lösungen für Cyberbullying-Situationen als Geschichte planen. Die Lernenden sollen Probleme und Lösungen zu Cyberbullying sammeln; Eine Geschichte mit Problem und Lösung in einem Storyboard planen; Programmschritte für eine Scratch-Geschichte vorbereiten. Vorwissen: Thema Cyberbullying bereits behandelt; erste Unterrichtsstunde mit Scratch. Ausstattung: Post-its in Gelb und Grün, Storyboard-Arbeitsblatt, optional Informationsflyer, Beamer/interaktives Whiteboard.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Auftrag, Anlass und Kriterien klären",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Vorbilder, Muster und Techniken erschließen",
+     "min": 8,
+     "kennung": "aktives-zuhoeren"
+    },
+    {
+     "phase": "Entwerfen und ausarbeiten",
+     "min": 23,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
+     "min": 9,
+     "kennung": "selbstevaluation-bogen"
+    }
+   ]
+  },
+  {
+   "wlo_id": "52f676de-035f-4595-80fe-e786570ac4c4",
+   "eingabe": "Biologie, Klasse ab 7. Thema: CO2-Messung im Klassenraum mit der senseBox und Ableitung von Lüftungsstrategien. Die Lernenden sollen Messgerät mit der senseBox bauen und blockbasiert programmieren; CO2-Daten bei wechselnden Lüftungsbedingungen erheben und auswerten; Geeignete Lüftungsstrategien begründet ableiten; Messmethode kritisch bewerten. Vorwissen: Umgang mit Tablet und Laptop; keine Programmierkenntnisse nötig. Ausstattung: senseBox mit CO2-Sensor, Laptop mit Blockly für senseBox, Tablet/Smartphone mit Phyphox-App, Tafel.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Auftrag, Anlass und Kriterien klären",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Vorbilder, Muster und Techniken erschließen",
+     "min": 11,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Entwerfen und ausarbeiten",
+     "min": 21,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
+     "min": 8,
+     "kennung": "aktives-zuhoeren"
+    }
+   ]
+  },
+  {
+   "wlo_id": "5327066a-aff7-4510-8e29-3d8af66a83af",
+   "eingabe": "Geografie, Sekundarstufe II, 90 Minuten. Thema: Energiesparen im Haushalt, Energielabel, Energieausweis und Smart Home. Die Lernenden sollen Gründe und Möglichkeiten des Energiesparens sammeln; Merkmale von Energielabel und Energieausweis erläutern; Begriffe Smart Home und intelligente Gebäudetechnik selbst definieren. Ausstattung: Tafel, Internetzugang, Arbeitsblätter.",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 90,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 38,
+     "kennung": "sketchnotes"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 13,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Transfer",
+     "min": 29,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "reflexionsprompt"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "feynman-methode"
+    }
+   ]
+  },
+  {
+   "wlo_id": "53d48e7d-28b7-4e2e-888a-d710f4eca08d",
+   "eingabe": "Politik, Sekundarstufe I. Thema: Meinungsfreiheit und die Rolle sozialer Medien am Beispiel der Sperrung von Trumps Twitter-Konto. Die Lernenden sollen Meinungen, Meinungsäußerungen und Tatsachen unterscheiden; Grenzen der Meinungsfreiheit in Deutschland und den USA vergleichen; Richtlinien einer Plattform analysieren und die Kontosperrung begründet beurteilen. Ausstattung: Beamer, Präsentation, Arbeitsblatt. auch für Heimarbeit nutzbar",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 20,
+     "kennung": "relevanzbaum"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 15,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 5,
+     "kennung": "zielscheiben-feedback"
+    }
+   ]
+  },
+  {
+   "wlo_id": "5b77de1b-d254-4ff9-aee4-76f11b7ea145",
+   "eingabe": "Berufsorientierung, Klasse 7/8, 45 Minuten. Thema: Berufe, Berufsfelder und Megatrends als Treiber des Wandels. Die Lernenden sollen Unterschiedliche Berufe und Berufsfelder kennenlernen; Beschreiben, was Megatrends für die Berufswelt bedeuten. Vorwissen: Berufsfelder, Berufsbilder. Ausstattung: ausgedruckte Tabu-Kärtchen, Arbeitsblätter.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "rosenshine-daily-review"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 16,
+     "kennung": "vortrag-prompts"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 8,
+     "kennung": "aktives-zuhoeren"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "5cfb4659-cc85-40d5-8cbf-22627ee03820",
+   "eingabe": "Sachunterricht, Grundschule. Thema: Die Überfahrt von Auswanderern nach Amerika im 19. Jahrhundert. Die Lernenden sollen Hintergründe der Amerika-Auswanderung im 19. Jahrhundert kennenlernen; Reiseerlebnisse eines Auswanderers aus einer Quelle herausarbeiten; Werbeplakat und Erfahrungsbericht vergleichen und Unterschiede begründen. Ausstattung: Werbeplakat einer Schifffahrtsgesellschaft (M1), vereinfachter Brief des Auswanderers (M2, Arbeitsblatt). Quelle sprachlich vereinfacht; Zeit für Textarbeit einplanen; auch in früher Sek I nutzbar",
+   "erkannt": {
+    "stufe": "primar",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 15,
+     "kennung": "lehrgespraech"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 11,
+     "kennung": "partnerarbeit"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "5db5e2f6-f10f-4081-9089-31ae60e03c41",
+   "eingabe": "Kunst, Klasse 4, 90 Minuten. Thema: Einlinienzeichnungen laufen, GPS-Kunst von Lenny Maughan und der Begriff Zuhause. Die Lernenden sollen Einlinienzeichnungen durch eigene Bewegung erzeugen und deuten; Arbeitsweise eines GPS-Künstlers erschließen; Grundidee von GPS sowie Chancen und Risiken kennen; Persönliche Bedeutung von Zuhause im Gespräch klären. Vorwissen: Einlinienzeichnung bereits behandelt; erste Erfahrungen mit Tablets, digitalem Zeichnen und digitalen Karten. Ausstattung: Schulhof oder großer Raum, Schnur, interaktive Tafel oder Beamer, Beispielbilder von Lenny Maughan. Raumwechsel vom Schulhof in den Kunstraum; vorbereitende Hausaufgabe: Gegenstände oder Fotos zum Thema Zuhause mitbringen",
+   "erkannt": {
+    "stufe": "primar",
+    "zeit": 90,
+    "fachbereich": "aesthetik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 38,
+     "kennung": "schneeball-verfahren"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 9,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 33,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "5dd05411-47cc-47bd-a5fc-b83992f7e932",
+   "eingabe": "Geografie, Klasse ab 7, 90 Minuten. Thema: Ursachen und Folgen des Klimawandels, natürlicher und menschengemachter Treibhauseffekt. Die Lernenden sollen Verschiedene Ursachen des Klimawandels kennen; Zusammenhang zwischen Treibhausgasen und Treibhauseffekt verstehen; Natürlichen und anthropogenen Treibhauseffekt unterscheiden; Eigene Position zu bereits spürbaren Klimafolgen beziehen. Lerngruppe: 20-30 Lernende, jahrgangsübergreifend. Ausstattung: Menti.com oder Karteikarten, Aufgaben-, Material- und Quellenblätter. Begleitung durch zwei bis drei Lehrkräfte verschiedener Fächer empfohlen",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 10,
+     "kennung": "vier-ecken-methode"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 33,
+     "kennung": "entdeckendes-lernen"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 10,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Transfer",
+     "min": 32,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "reflexionsprompt"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "feynman-methode"
+    }
+   ]
+  },
+  {
+   "wlo_id": "5e118a0b-465c-4d0c-a72a-f80b11f45396",
+   "eingabe": "Biologie, Sekundarstufe I. Thema: Schutz- und Heilimpfung, Impfkalender. Die Lernenden sollen Grundprinzipien von Schutz- und Heilimpfung unterscheiden; Mit dem Impfkalender empfohlene Impfzeitpunkte bestimmen; Fachbegriffe wie Grundimmunisierung und Auffrischung anwenden. Vorwissen: Grundlegende Funktionsweise des Immunsystems. Ausstattung: Arbeitsblätter, Material 1.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "tps"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "lernen-am-modell"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "partnerarbeit"
+    },
+    {
+     "phase": "Transfer",
+     "min": 8,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "reflexionsprompt"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "einzelarbeit-uebung"
+    }
+   ]
+  },
+  {
+   "wlo_id": "5e2975d9-6aaa-4284-a975-d96aaa428474",
+   "eingabe": "Informatik, Klasse ab 7, 45 Minuten. Thema: Natürliche Sprachverarbeitung am Beispiel der E-Mail-Klassifikation. Die Lernenden sollen Grundlagen von NLP als Teilgebiet der KI kennen; Alltagsanwendungen von NLP erklären. Vorwissen: KI-Grundkenntnisse. Ausstattung: Browser/Beamer, ausgedruckte Arbeitsblätter.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Review & Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Explizit modellieren & erklären",
+     "min": 15,
+     "kennung": "text-exzerpieren"
+    },
+    {
+     "phase": "Geleitete Übung mit Feedback",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Verständnis & Lernstand prüfen",
+     "min": 5,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Selbstständig festigen & verteilt abrufen",
+     "min": 11,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "feynman-methode"
+    }
+   ]
+  },
+  {
+   "wlo_id": "6050cc2f-ef9f-4e3c-a1ab-c88edd75ff3e",
+   "eingabe": "Englisch, Klasse 11, 90 Minuten. Thema: Schädliche Lifestyle-Trends in sozialen Medien. Die Lernenden sollen Wissen über toxische Social-Media-Trends und ihre Folgen aufbauen; Kernaussagen englischer Blogtexte erfassen und notieren; Textinformationen mit eigenem Vorwissen verknüpfen; Ergebnisse der Textarbeit mündlich präsentieren. Lerngruppe: Basiskurs Englisch. Ausstattung: Beamer, digitale Endgeräte der Lernenden, Mentimeter, TaskCards-Pinnwand.",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 90,
+    "fachbereich": "sprachen"
+   },
+   "phasen": [
+    {
+     "phase": "Situation klären und Redemittel sammeln",
+     "min": 12,
+     "kennung": "drei-schritt-interview"
+    },
+    {
+     "phase": "Vorbild hören und nachsprechen",
+     "min": 20,
+     "kennung": "lernen-am-modell"
+    },
+    {
+     "phase": "Gelenkt üben",
+     "min": 10,
+     "kennung": "elevator-pitch"
+    },
+    {
+     "phase": "Frei anwenden",
+     "min": 33,
+     "kennung": "rollenspiel"
+    },
+    {
+     "phase": "Rückmeldung geben und reflektieren",
+     "min": 15,
+     "kennung": "kompetenzraster-diagnose"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "numbered-heads-together"
+    }
+   ]
+  },
+  {
+   "wlo_id": "64c2d75a-a0c1-4736-a526-7eb09c73e0eb",
+   "eingabe": "Physik, Klasse 7-10, 45 Minuten. Thema: Bau einer Farbstoff-Solarzelle (Grätzelzelle). Die Lernenden sollen Grätzelzelle und ihren Erfinder kennenlernen; Funktionsweise der Grätzelzelle verstehen; eine kleine Grätzelzelle bauen und ihre Spannung messen; mit in Reihe geschalteten Zellen einen Verbraucher antreiben. Vorwissen: keine. Lerngruppe: 12 bis 18 Schülerinnen und Schüler. Ausstattung: YouTube-Video, SENSOr-Materialpaket (beschichtete Glasträger, Elektrolyt, Hibiskustee, Multimeter, Messleitungen, Lampe, Motor, Klammern).",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Frage stellen und Vermutung äußern",
+     "min": 5,
+     "kennung": "freihandexperiment"
+    },
+    {
+     "phase": "Versuch planen",
+     "min": 15,
+     "kennung": "entdeckendes-lernen"
+    },
+    {
+     "phase": "Durchführen und beobachten",
+     "min": 15,
+     "kennung": "peer-tutoring"
+    },
+    {
+     "phase": "Auswerten und deuten",
+     "min": 5,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Ergebnis sichern und Lernstand prüfen",
+     "min": 5,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "66576d94-8006-4c8f-9dc2-71fdc464e714",
+   "eingabe": "fächerübergreifend, Klasse 1–6. Thema: Umgang mit Medieninhalten, die Angst machen. Die Lernenden sollen Besser mit beängstigenden Inhalten umgehen können; Erwachsene benennen, denen man sich anvertrauen kann. Ausstattung: Plakate, Stifte. Gespräch über Angstmacher kann Kinder verunsichern; Eltern informieren",
+   "erkannt": {
+    "stufe": "primar",
+    "zeit": 45
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 15,
+     "kennung": "lehrgespraech"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 11,
+     "kennung": "einzelarbeit-uebung"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "numbered-heads-together"
+    }
+   ]
+  },
+  {
+   "wlo_id": "69942dac-f06f-4b39-89e8-cca2b0398579",
+   "eingabe": "Biologie, Sekundarstufe II, 90 Minuten. Thema: Nachwachsende Rohstoffe am Beispiel Miscanthus als Energiepflanze. Die Lernenden sollen Nachwachsende Rohstoffe als alternative Energiequellen kennenlernen; Miscanthus als typischen Vertreter nachwachsender Rohstoffe beschreiben; Merkmale von C4-Pflanzen nennen. Ausstattung: Internetzugang, Arbeitsblätter.",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 90,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Review & Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "freihandexperiment"
+    },
+    {
+     "phase": "Explizit modellieren & erklären",
+     "min": 29,
+     "kennung": "kriteriengeleitete-beobachtung"
+    },
+    {
+     "phase": "Geleitete Übung mit Feedback",
+     "min": 31,
+     "kennung": "loesungsbeispiele"
+    },
+    {
+     "phase": "Verständnis & Lernstand prüfen",
+     "min": 5,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Selbstständig festigen & verteilt abrufen",
+     "min": 20,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "75eaf72e-d796-4a66-b964-e9c85d092fa3",
+   "eingabe": "Astronomie, Sekundarstufe II. Thema: Einführung in veränderliche Sterne. Die Lernenden sollen Klären, wann ein Stern als veränderlich gilt; Eine Definition veränderlicher Sterne erarbeiten; Bekannte Veränderliche auf einer Sternkarte auffinden und markieren. Ausstattung: Printmedien und Internetzugang, Tafel oder Folie, Arbeitsblatt mit Sternkarte. optionale Himmelsbeobachtung nach der Stunde oder zu Hause",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 5,
+     "kennung": "impulsreferat"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 26,
+     "kennung": "kriteriengeleitete-beobachtung"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 9,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 5,
+     "kennung": "exit-ticket"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "76f0f64d-9b27-49e9-b0f6-4d9b2709e930",
+   "eingabe": "Sachunterricht, Klasse 2/3, 45 Minuten. Thema: Schrittweise Wegbeschreibungen als Vorbereitung auf das Programmieren. Die Lernenden sollen schrittweise Wegbeschreibungen erstellen; verstehen, warum Roboter und Computer eindeutige Anweisungen brauchen; Regeln für Anweisungen an Maschinen ableiten. Vorwissen: Erste Unterrichtsstunde mit Scratch Jr; Thema Verkehrswegeplanung bekannt. Ausstattung: Arbeitsblatt Schatzkarte, Beamer/interaktives Whiteboard.",
+   "erkannt": {
+    "stufe": "primar",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Situation klären und Redemittel sammeln",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Vorbild hören und nachsprechen",
+     "min": 20,
+     "kennung": "lernen-am-modell"
+    },
+    {
+     "phase": "Gelenkt üben",
+     "min": 10,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Frei anwenden",
+     "min": 5,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Rückmeldung geben und reflektieren",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "multiple-choice-test"
+    }
+   ]
+  },
+  {
+   "wlo_id": "7adb853f-f983-4ffc-8849-eb5b660e9ba4",
+   "eingabe": "Biologie, Sekundarstufe I, 45 Minuten. Thema: Traditionen indigener Völker und ihre Bedrohung. Die Lernenden sollen Erklären, was indigene Völker ausmacht; Probleme indigener Völker benennen; Begründen, warum indigene Traditionen für den Umweltschutz schützenswert sind. Lerngruppe: Jugendliche ab 12 Jahren. Ausstattung: Abspielmöglichkeit für Film, Plakatpapier, Kopien Arbeitsblatt 1.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "sketchnotes"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "partnerarbeit"
+    },
+    {
+     "phase": "Transfer",
+     "min": 8,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "numbered-heads-together"
+    }
+   ]
+  },
+  {
+   "wlo_id": "7d29d0b3-2c75-452b-a66c-cfc13678dcb2",
+   "eingabe": "Erdkunde/Geographie, Klasse 7-8, 45 Minuten. Thema: Wasserverbrauch und Wasserknappheit in Deutschland. Die Lernenden sollen Richtwerte zum täglichen Pro-Kopf-Wasserverbrauch und Gründe regionaler Wasserknappheit kennen; Vor- und Nachteile des Wassersparens benennen. Ausstattung: Tafel/Smartboard, Arbeitsblatt 1.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 13,
+     "kennung": "drei-stufen-lektion"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 20,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 7,
+     "kennung": "zielscheiben-feedback"
+    }
+   ]
+  },
+  {
+   "wlo_id": "7dcdc03c-241d-4889-8dc0-3c241d788947",
+   "eingabe": "Informatik, Klasse ab 7, 45 Minuten. Thema: Bias in KI-Systemen. Die Lernenden sollen Den Begriff Bias erklären; Entstehung von Verzerrungen in KI-Systemen nachvollziehen; Reale Beispiele und Folgen unfairer KI-Entscheidungen kennen; Erste Lösungsideen gegen Bias entwickeln. Vorwissen: Grundkenntnisse maschinelles Lernen und Algorithmen. Ausstattung: Tablets/Laptops mit Internet, Beamer oder digitales Whiteboard.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 19,
+     "kennung": "fehleranalyse"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "numbered-heads-together"
+    }
+   ]
+  },
+  {
+   "wlo_id": "8019bb58-a168-4f20-9e40-ba94adb8e07e",
+   "eingabe": "Wirtschaft, Klasse 7/8, 45 Minuten. Thema: Bedürfnisse und Knappheit als ökonomisches Grundproblem. Die Lernenden sollen Bedürfnisarten nach Maslow und ihre Gewichtung erarbeiten; Bedürfnisse aus einem Film und eigene Wünsche den Stufen zuordnen. Lerngruppe: Gymnasium. Ausstattung: Beamer, Computer, Dokumentenkamera.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 5,
+     "kennung": "murmelgruppe"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 20,
+     "kennung": "vortrag-prompts"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 15,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 5,
+     "kennung": "zwei-sterne-ein-wunsch"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "808ede5d-fc17-43dc-ae5a-604716eec50b",
+   "eingabe": "Berufsorientierung, Klasse 9/10, 45 Minuten. Thema: Nachhaltigkeit und nachhaltiges Handeln im Unternehmen. Die Lernenden sollen Merkmale nachhaltiger Entwicklung erarbeiten; Nachhaltigkeit in Unternehmen an einem Fallbeispiel analysieren. Vorwissen: Berufe, Berufsfelder, Nachhaltigkeit, Globalisierung. Ausstattung: Film/Video-Wiedergabe, Arbeitsblätter.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "uebergreifend"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 5,
+     "kennung": "concept-cartoon"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 23,
+     "kennung": "induktives-entdecken"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 12,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 5,
+     "kennung": "zwei-sterne-ein-wunsch"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "86fdbfd1-f8ce-425b-988a-6f61c072eaa8",
+   "eingabe": "Wirtschaft, Klasse 9/10, 90 Minuten. Thema: Gender Pay Gap: bereinigte und unbereinigte Lohnlücke. Die Lernenden sollen Unterschied zwischen bereinigtem und unbereinigtem Gender Pay Gap beschreiben; Aussagekraft des unbereinigten Wertes beurteilen; Maßnahmen gegen die Lohnlücke diskutieren. Vorwissen: Sozialstaat, Sozialabgaben, Brutto- und Nettolohn. Lerngruppe: Gymnasium. Ausstattung: Whiteboard/Leinwand, Handys für digitale Positionslinie, interaktive Statistik.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 15,
+     "kennung": "positionslinie"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 13,
+     "kennung": "aktives-zuhoeren"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 50,
+     "kennung": "dynamische-urteilsbildung"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 12,
+     "kennung": "zielscheiben-feedback"
+    }
+   ]
+  },
+  {
+   "wlo_id": "87ae8e0b-3352-49d0-ae8e-0b3352a9d001",
+   "eingabe": "Medienbildung, Klasse ab 7, 45 Minuten. Thema: Empfehlungsalgorithmen in sozialen Medien. Die Lernenden sollen Verstehen, wie Plattformen aus persönlichen Daten Inhalte vorhersagen; Folgen personalisierter Feeds für Selbstbild und Gefühle erkennen; Eigene Nutzungsgewohnheiten prüfen und Strategien für bewussten Umgang entwickeln. Vorwissen: Grundkenntnisse soziale Netzwerke und Datenschutz. Ausstattung: Beamer oder Display, Whiteboard/Flipchart, Feed-Karten, optional Tablets/PCs.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "rosenshine-daily-review"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 19,
+     "kennung": "vortrag-prompts"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "87d2ca93-3502-4ecc-854f-442d92cf785c",
+   "eingabe": "Biologie, Sekundarstufe I. Thema: Nachdenken über das eigene Essverhalten als Einstieg in Ernährung und Klima. Die Lernenden sollen Eigenes Essverhalten reflektieren; Einen ersten Eindruck vom Essverhalten der Gruppe gewinnen; Sich gegenseitig zum Lieblingsgericht befragen und davon berichten. Lerngruppe: Jugendliche von 12 bis 16 Jahren. Ausstattung: Seil oder Klebeband, Arbeitsblatt 1 (Fragebogen), Platz im Raum.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 8,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "feynman-methode"
+    }
+   ]
+  },
+  {
+   "wlo_id": "89177b7b-6b33-45e8-914e-61bce30928e6",
+   "eingabe": "Wirtschaftsinformatik, Berufsschule. Thema: Manipulation von Diagrammen durch veränderte Achsenskalierung. Die Lernenden sollen Informationsbedarf und Informationsquellen benennen; Umsatzdaten in Tabelle und Diagramm darstellen und Achsen skalieren; Strategien gegen irreführende Skalierung entwickeln. Vorwissen: Tabellen erstellen, Diagrammtypen. Lerngruppe: kaufmännische Berufsschule, Höhere Handelsschule, Wirtschaftsgymnasium. Ausstattung: ein Computer je zwei Lernende, Tabellenkalkulations- und Präsentationsprogramm, Beamer, OHP, farbige Karten.",
+   "erkannt": {
+    "stufe": "berufsbildung",
+    "zeit": 45,
+    "fachbereich": "beruf-praxis"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "clustering-schreiben"
+    },
+    {
+     "phase": "Modellieren und erklären",
+     "min": 11,
+     "kennung": "lautes-denken"
+    },
+    {
+     "phase": "Geleitete, dann selbstständige Übung",
+     "min": 20,
+     "kennung": "loesungsbeispiele"
+    },
+    {
+     "phase": "Verteilt und verschachtelt wiederholen",
+     "min": 9,
+     "kennung": "einzelarbeit-uebung"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "loci-methode"
+    }
+   ]
+  },
+  {
+   "wlo_id": "8b398661-c683-46ac-b986-61c68336ac57",
+   "eingabe": "Informatik, Klasse ab 5. Thema: Wie KI-Gesichtsfilter funktionieren: Gesichtserfassung, Gesichtspunkte und Programmierung in Scratch. Die Lernenden sollen Erklären, wie KI Gesichter und Gesichtspunkte in Echtzeit erkennt; Gesichtserfassung, Gesichtspunkterkennung und Gesichtsidentifikation unterscheiden; Einen einfachen Face-Filter in Scratch programmieren; Chancen und Risiken von Gesichtserkennung im Alltag abwägen. Vorwissen: Grundkenntnisse in Scratch und maschinellem Lernen. Lerngruppe: ab 10 Jahren. Ausstattung: Tablets oder Laptops (mind. halber Klassensatz), digitales Whiteboard, Scratch, Webcam, WLAN.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Auftrag, Anlass und Kriterien klären",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Vorbilder, Muster und Techniken erschließen",
+     "min": 14,
+     "kennung": "storytelling"
+    },
+    {
+     "phase": "Entwerfen und ausarbeiten",
+     "min": 20,
+     "kennung": "pair-programming"
+    },
+    {
+     "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
+     "min": 6,
+     "kennung": "one-minute-paper"
+    }
+   ]
+  },
+  {
+   "wlo_id": "8e16a3d5-9d71-4a99-a473-36843ff19c8c",
+   "eingabe": "fächerübergreifend (Geografie, Physik, Politik), Klasse 10 / Oberstufe, 90 Minuten. Thema: Einführung in die Endlagersuche für hochradioaktive Abfälle und Arbeit in Spezialteams. Die Lernenden sollen Eigene Einstellung zur Endlagersuche reflektieren; Überblick über die Problemlage gewinnen; In Spezialteams erste Auswahlkriterien zu einem Fachgebiet entwickeln. Lerngruppe: Spezialteams zu vier bis sechs Personen. Ausstattung: Folienvortrag, Plakate, Stifte, Infokarten, Protokollbögen, Fragebogen. Protokollbögen werden für die nächste Doppelstunde kopiert",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "entry-ticket"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 38,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 13,
+     "kennung": "feynman-methode"
+    },
+    {
+     "phase": "Transfer",
+     "min": 29,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "9083220d-d047-4fe6-b182-9fc5e3f72f8a",
+   "eingabe": "Geschichte/Politik, Sekundarstufe I, 100 Minuten. Thema: Israel, Judentum und Grundzüge des Nahostkonflikts. Die Lernenden sollen Israel und Judentum voneinander abgrenzen und aufeinander beziehen; Entstehung des Staates Israel und Dimensionen des Nahostkonflikts erarbeiten; Ergebnisse aus einer virtuellen Ausstellung präsentieren. Ausstattung: Beamer, Tafel, Tablets/Smartphones oder PC-Raum, Virtuelle Ausstellung, Video.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 100,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 5,
+     "kennung": "soziometrie-aufstellung"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 70,
+     "kennung": "stop-motion-erklaerfilm"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 20,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 5,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "942c3913-9193-4c8f-ac39-139193fc8fb2",
+   "eingabe": "Informatik, Klasse ab 7, 45 Minuten. Thema: Ideensammlung für einen Wetterchatbot: Begrüßungen, Wetter-Stichwörter und Gesprächsende. Die Lernenden sollen Grundlagen von Chatbots und NLP wiederholen; Fragen, Stichwörter und Antworten für einen Wetterchatbot sammeln; Bedeutung umfangreicher Stichwortlisten für die Erkennung von Fragen begründen. Vorwissen: Scratch- und KI-Grundkenntnisse; Einheiten zu Chatbots und NLP. Ausstattung: Arbeitsblatt Wetterchatbot, Beamer/interaktives Whiteboard.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Auftrag, Anlass und Kriterien klären",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Orientierung & Motivierung",
+     "min": 5,
+     "kennung": "brainstorming"
+    },
+    {
+     "phase": "Vorbilder, Muster und Techniken erschließen",
+     "min": 17,
+     "kennung": "drei-stufen-lektion"
+    },
+    {
+     "phase": "Entwerfen und ausarbeiten",
+     "min": 15,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
+     "min": 3,
+     "kennung": "one-minute-paper"
+    }
+   ]
+  },
+  {
+   "wlo_id": "9c02c9e3-9742-46cf-923f-fc952f43609a",
+   "eingabe": "Ethik, Grundschule. Thema: Was ist eine Familie? Eigene Vorstellungen und Lexikondefinition. Die Lernenden sollen Eigene Vorstellungen von Familie sammeln; Eigene Ideen mit einer Lexikonerklärung vergleichen; Erkennen, dass Familienformen vielfältig und veränderlich sind. Ausstattung: Arbeitsblatt 1, Internetzugang (HanisauLand-Lexikon).",
+   "erkannt": {
+    "stufe": "primar",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "tps"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "schneeball-verfahren"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "einzelarbeit-uebung"
+    },
+    {
+     "phase": "Transfer",
+     "min": 8,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "strukturierte-gruppenreflexion"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "partnerarbeit"
+    }
+   ]
+  },
+  {
+   "wlo_id": "9c9e06b8-8605-44e2-b330-36b04fc32243",
+   "eingabe": "Biologie, Klasse 8-10, 90 Minuten. Thema: Lokale und globale Ursachen für die Schädigung von Korallenriffen. Die Lernenden sollen Dimensionen nachhaltiger Entwicklung am Beispiel Korallenriff beschreiben; Wechselwirkungen zwischen den Dimensionen erklären; Folgen von Handlungsoptionen den Dimensionen zuordnen. Ausstattung: Video/Beamer, Internetzugang.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Review & Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Explizit modellieren & erklären",
+     "min": 29,
+     "kennung": "kriteriengeleitete-beobachtung"
+    },
+    {
+     "phase": "Geleitete Übung mit Feedback",
+     "min": 31,
+     "kennung": "loesungsbeispiele"
+    },
+    {
+     "phase": "Verständnis & Lernstand prüfen",
+     "min": 5,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Selbstständig festigen & verteilt abrufen",
+     "min": 20,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "lern-bingo"
+    }
+   ]
+  },
+  {
+   "wlo_id": "9edb7627-a96d-4de8-9884-cfeeb3915b63",
+   "eingabe": "Physik, Sekundarstufe II. Thema: Geschichte der Elektromobilität und eigene Haltung zum Elektroauto. Die Lernenden sollen Meilensteine der Elektromobilität in einem Zeitstrahl ordnen; Eigene Einstellung zu Elektrofahrzeugen austauschen und prüfen; Eine Zukunftsvorstellung zur Elektromobilität erzählerisch ausgestalten. Ausstattung: Video (Interview mit Auszubildenden), Informationstext, weiterführende Literatur. fächerübergreifend (Physik, Technik, Sozialkunde)",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 5,
+     "kennung": "freihandexperiment"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 12,
+     "kennung": "drei-schritt-interview"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 23,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 5,
+     "kennung": "exit-ticket"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "partnerarbeit"
+    }
+   ]
+  },
+  {
+   "wlo_id": "9f9b37c8-d8af-43fc-9b37-c8d8af73fc80",
+   "eingabe": "Sozialwissenschaften/Deutsch, Klasse 7-10, 90 Minuten. Thema: Arten von Hate Speech und Motive dahinter. Die Lernenden sollen Verschiedene Arten von Hassrede erkennen; Eigenes Verhalten im Netz reflektieren und Strategien gegen Hassrede kennen. Vorwissen: keine. Ausstattung: Stifte und Papier, Kreppband, Moderationskarten, Arbeitsblatt Sprechblasen, Broschüre 'Geh Sterben'. Eigene Erfahrungen mit Hassrede können ein sensibles Thema sein; Alternative mit Klebepunkten",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "sprachen"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 8,
+     "kennung": "kwl-methode"
+    },
+    {
+     "phase": "Orientierung & Motivierung",
+     "min": 9,
+     "kennung": "punktabfrage"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "lernen-am-modell"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 10,
+     "kennung": "feynman-methode"
+    },
+    {
+     "phase": "Transfer",
+     "min": 38,
+     "kennung": "verschachteltes-ueben"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "reflexionsprompt"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "lern-bingo"
+    }
+   ]
+  },
+  {
+   "wlo_id": "9ff515c0-055e-4977-b515-c0055e89770c",
+   "eingabe": "Geografie, Klasse 11/12, 90 Minuten. Thema: Nachbereitung eines GeoBreakouts zu Wasserknappheit und nachhaltiger Siedlungsentwicklung. Die Lernenden sollen Spielerfahrungen mit Unsicherheit diskutieren und auf reale Situationen übertragen; eigene Maßnahme zur Anpassung von Siedlungen an Wasserknappheit entwickeln; Einfluss des eigenen Handelns auf den Wasserhaushalt erläutern. Vorwissen: durchgeführter GeoBreakout Water.GPT; Hydrosphäre, projektorientierte Planung. Ausstattung: Tafel/Präsentation, Arbeitsblätter, Scheren, Kleber, Puzzleteile, Moderationskarten.",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 90,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 10,
+     "kennung": "aktuelle-stunde"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 20,
+     "kennung": "storytelling"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 47,
+     "kennung": "podiumsdiskussion"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 13,
+     "kennung": "selbstevaluation-bogen"
+    }
+   ]
+  },
+  {
+   "wlo_id": "a1d9b9b6-0f5c-4740-ac6f-cae92527a319",
+   "eingabe": "Deutsch, Sekundarstufe I. Thema: Nachkriegszeit und die Fußball-WM 1954. Die Lernenden sollen Interesse am 'Wunder von Bern' wecken; Wirtschaftliche und soziale Lage der Nachkriegszeit kennenlernen; Bedeutung des WM-Siegs 1954 einordnen. Ausstattung: Bild/Projektion. Arbeitsblätter auch in leichter Sprache",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "sprachen"
+   },
+   "phasen": [
+    {
+     "phase": "Einstimmen und Bewegungsvorstellung aktivieren",
+     "min": 5,
+     "kennung": "rosenshine-daily-review"
+    },
+    {
+     "phase": "Vormachen und erklären",
+     "min": 8,
+     "kennung": "chorsprechen"
+    },
+    {
+     "phase": "Üben mit Rückmeldung",
+     "min": 18,
+     "kennung": "laufdiktat"
+    },
+    {
+     "phase": "Anwenden in Spiel-, Gestaltungs- oder Ernstform",
+     "min": 9,
+     "kennung": "transferauftrag-variation"
+    },
+    {
+     "phase": "Auswerten",
+     "min": 5,
+     "kennung": "votum-ei"
+    }
+   ]
+  },
+  {
+   "wlo_id": "a2d1dc58-d1eb-4c29-91dc-58d1eb5c29bc",
+   "eingabe": "Informatik, Klasse ab 7, 45 Minuten. Thema: Positive Einsatzbereiche von Künstlicher Intelligenz. Die Lernenden sollen Bereiche mit positivem KI-Einsatz erkennen; konkrete Beispiele für KI-Lösungen realer Probleme nennen; Funktionsweise der KI in den Beispielen beschreiben. Vorwissen: Grundkenntnisse maschinelles Lernen und Algorithmen. Lerngruppe: 13 bis 16 Jahre. Ausstattung: Computer oder Tablets, digitales Whiteboard (optional), Plakate, Marker, Klebezettel bei analoger Durchführung.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "live-abstimmung"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Transfer",
+     "min": 8,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "a3e9a48f-0c2a-4df7-85e5-4ec6d6c24ac2",
+   "eingabe": "Physik, Sekundarstufe I, 45 Minuten. Thema: Didaktische Modelle des Stromkreises mit einer AR-App kennenlernen. Die Lernenden sollen Stäbchen-, Rutschen- und Elektronengasmodell an einem einfachen Stromkreis verstehen; Mit Modellen argumentieren; AR-App sachgerecht bedienen. Vorwissen: idealerweise Analogiemodelle der Elektrizität bekannt. Ausstattung: AR-App PUMA: Spannungslabor auf Tablets/Smartphones, Klassensatz Experimentierset ELEKTRIK 1, Batterie, Lampe, Schalter. Experimentierkästen müssen vorab nach App-Anleitung präpariert werden",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Frage stellen und Vermutung äußern",
+     "min": 5,
+     "kennung": "freihandexperiment"
+    },
+    {
+     "phase": "Versuch planen",
+     "min": 20,
+     "kennung": "versuchsplanung"
+    },
+    {
+     "phase": "Durchführen und beobachten",
+     "min": 10,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Auswerten und deuten",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Ergebnis sichern und Lernstand prüfen",
+     "min": 5,
+     "kennung": "partnerarbeit"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "a7be6ae7-eb9a-4622-a3af-12cd500e702e",
+   "eingabe": "Sport, Grundschule. Thema: Bewegungslandschaft erkunden und Kameraperspektiven mit dem Tablet erproben. Die Lernenden sollen Bewegungsformen an Stationen ausprobieren; Wirkung von Vogel- und Froschperspektive erarbeiten; Kurze Clips aus verschiedenen Perspektiven filmen. Lerngruppe: Vierergruppen. Ausstattung: Bewegungslandschaft mit fünf Stationen, ein Tablet pro Gruppe, Arbeitsblatt Perspektiven.",
+   "erkannt": {
+    "stufe": "primar",
+    "zeit": 45,
+    "fachbereich": "sport"
+   },
+   "phasen": [
+    {
+     "phase": "Einstimmen und Bewegungsvorstellung aktivieren",
+     "min": 5,
+     "kennung": "aufwaermen"
+    },
+    {
+     "phase": "Vormachen und erklären",
+     "min": 8,
+     "kennung": "demonstration-nachmachen"
+    },
+    {
+     "phase": "Üben mit Rückmeldung",
+     "min": 18,
+     "kennung": "teil-ganz-ueben"
+    },
+    {
+     "phase": "Anwenden in Spiel-, Gestaltungs- oder Ernstform",
+     "min": 9,
+     "kennung": "vorfuehrung-rueckmeldung"
+    },
+    {
+     "phase": "Auswerten",
+     "min": 5,
+     "kennung": "cool-down-auswertung"
+    }
+   ]
+  },
+  {
+   "wlo_id": "ab4a1768-f8ca-4755-8a17-68f8ca07550d",
+   "eingabe": "Informatik, Klasse 5-8, 45 Minuten. Thema: Erste Programme mit dem micro:bit. Die Lernenden sollen Grundbegriffe des Programmierens kennen; Algorithmen erkennen und nachvollziehen; Zentrale Funktionen der Programmierumgebung MakeCode anwenden. Vorwissen: keine Vorkenntnisse nötig. Ausstattung: Tablet/Computer je Zweierteam mit Internet, micro:bit je Zweierteam, Beamer oder interaktives Whiteboard, Lernkarten.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Auftrag, Anlass und Kriterien klären",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Vorbilder, Muster und Techniken erschließen",
+     "min": 15,
+     "kennung": "deduktives-erlaeutern"
+    },
+    {
+     "phase": "Entwerfen und ausarbeiten",
+     "min": 20,
+     "kennung": "pair-programming"
+    },
+    {
+     "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
+     "min": 5,
+     "kennung": "zwei-sterne-ein-wunsch"
+    }
+   ]
+  },
+  {
+   "wlo_id": "aba46656-9037-4f43-92eb-df938f535180",
+   "eingabe": "Ethik/Philosophie, Klasse 5/6, 90 Minuten. Thema: Haltungsbedingungen von Masthühnern in Deutschland. Die Lernenden sollen Haltungsbedingungen von Masthühnern beschreiben; Natürliches Hühnerverhalten mit realer Haltung vergleichen; Lösungen für tiergerechtere Haltung finden; Eigenes Konsumverhalten kritisch bewerten; Gedanken und Gefühle künstlerisch ausdrücken. Ausstattung: Digitale Tafel/Beamer, Präsentation mit Bildern und Tonaufnahmen, Arbeitsmaterialien, Farbige Stifte oder Klebepunkte.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 10,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Orientierung & Motivierung",
+     "min": 15,
+     "kennung": "punktabfrage"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 20,
+     "kennung": "aktives-zuhoeren"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 35,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 10,
+     "kennung": "blitzlicht"
+    }
+   ]
+  },
+  {
+   "wlo_id": "b143773c-7cff-4d93-ae74-fb483447185d",
+   "eingabe": "Deutsch, Klasse 7-10. Thema: Battle-Rap kritisch betrachten: verbale Gewalt und diskriminierende Sprache. Die Lernenden sollen Merkmale des Battle-Rap herausarbeiten; begründen, warum verbale Schläge im Alltag keinen Platz haben; einen Songtext analysieren und seine Wirkung kritisch hinterfragen; Anziehungskraft des Genres auf Jugendliche reflektieren. Lerngruppe: Haupt- und Realschule. Ausstattung: Tafel, Folie/Arbeitsfolien, Klangbeispiele, Songtextkopie.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "sprachen"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "induktives-entdecken"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "partnerarbeit"
+    },
+    {
+     "phase": "Transfer",
+     "min": 8,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "reflexionsprompt"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "feynman-methode"
+    }
+   ]
+  },
+  {
+   "wlo_id": "b655dc6d-a4f2-4f3d-8f84-85525120087d",
+   "eingabe": "Rechnungswesen, Berufsschule. Thema: Gewinnverteilung einer OHG mit einer Tabellenkalkulation. Die Lernenden sollen Gesetzliche Gewinnverteilung auf ein Fallbeispiel anwenden und mit Excel berechnen; Gründe für eine vertragliche statt gesetzliche Regelung erkennen; Excel-Funktionen anwenden und Ergebnisse präsentieren. Lerngruppe: zweijährige Höhere Berufsfachschule (NRW). Ausstattung: PCs mit MS Excel, Arbeitsblätter, Excel-Datei.",
+   "erkannt": {
+    "stufe": "berufsbildung",
+    "zeit": 45,
+    "fachbereich": "beruf-praxis"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "rosenshine-daily-review"
+    },
+    {
+     "phase": "Modellieren und erklären",
+     "min": 20,
+     "kennung": "lernen-am-modell"
+    },
+    {
+     "phase": "Geleitete, dann selbstständige Übung",
+     "min": 15,
+     "kennung": "peer-tutoring"
+    },
+    {
+     "phase": "Verteilt und verschachtelt wiederholen",
+     "min": 5,
+     "kennung": "einzelarbeit-uebung"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "numbered-heads-together"
+    }
+   ]
+  },
+  {
+   "wlo_id": "b971d360-6a8e-4b8c-b1d3-606a8e9b8c2a",
+   "eingabe": "Deutsch, Klasse 8–11, 45 Minuten. Thema: Was ist Hate Speech? Begriffsklärung anhand der Kampagne #unhatewomen. Die Lernenden sollen Über Hassrede und ihre gesellschaftliche Bedeutung diskutieren; In Gruppen eine gemeinsame Begriffsbestimmung von Hate Speech erarbeiten. Ausstattung: Smartboard oder Beamer, Tafel/Whiteboard, ausgedruckte Kampagnenmotive.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "sprachen"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 15,
+     "kennung": "vortrag-prompts"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 20,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 5,
+     "kennung": "zielscheiben-feedback"
+    }
+   ]
+  },
+  {
+   "wlo_id": "b9ae79e9-8bed-45dc-ae79-e98bed15dc4b",
+   "eingabe": "Sachunterricht, Klasse ab 3, 45 Minuten. Thema: Tiere und Pflanzen mit KI-gestützten Bestimmungs-Apps erkennen. Die Lernenden sollen Pflanzen und Tiere mit Bestimmungs-Apps identifizieren; Ergebnisse in Steckbriefen festhalten; Über die Zuverlässigkeit KI-gestützter Erkennung nachdenken. Vorwissen: keine Vorkenntnisse nötig. Lerngruppe: Kleingruppen zu 3-5 Kindern. Ausstattung: Tablets mit Seek und Flora Incognita, Bildkarten KI-Erkennung, Arbeitsblatt Tier- und Pflanzensteckbrief, Beamer/interaktives Whiteboard. Bildkarten werden vorab im Klassenraum verteilt bzw. versteckt",
+   "erkannt": {
+    "stufe": "primar",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "schneeball-verfahren"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "einzelarbeit-uebung"
+    },
+    {
+     "phase": "Transfer",
+     "min": 8,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "strukturierte-gruppenreflexion"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "partnerarbeit"
+    }
+   ]
+  },
+  {
+   "wlo_id": "bab2f086-4a0d-4bf8-bffe-bdcb61cf9a18",
+   "eingabe": "Wirtschaft, Berufsschule. Thema: Mangelhafte Lieferung als Kaufvertragsstörung und ihre Prozessdokumentation. Die Lernenden sollen Mängelarten unterscheiden; vorrangige und nachrangige Käuferrechte nach BGB kennen; Handlungsprozess bei mangelhafter Lieferung einordnen und dokumentieren; MS Project zur Prozessvisualisierung kennenlernen. Vorwissen: rechtliche Grundlagen des Einkaufsprozesses. Lerngruppe: Auszubildende Industriekaufleute. Ausstattung: Computer mit MS Project, Fallmaterial.",
+   "erkannt": {
+    "stufe": "berufsbildung",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "concept-cartoon"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "partnerarbeit"
+    },
+    {
+     "phase": "Transfer",
+     "min": 8,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "reflexionsprompt"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "einzelarbeit-uebung"
+    }
+   ]
+  },
+  {
+   "wlo_id": "bb2b5357-4f84-4440-922a-02a5a7d99b7f",
+   "eingabe": "Chemie, Klasse 7. Thema: Gewinnung von Kupfer aus Kupferoxid am Beispiel von Ötzis Kupferbeil. Die Lernenden sollen Hypothesen aufstellen, wie Kupfer aus Kupferoxid gewonnen werden kann; Experimente zur Prüfung der Hypothesen planen und durchführen; Versuchsergebnisse auf die Hypothesen beziehen und Kohlenstoff als Reaktionspartner erkennen; Erkenntnisweg in einem Fließschema festhalten und kurz vortragen. Vorwissen: Erfahrung mit dem Erhitzen von Silberoxid. Ausstattung: Folie/OHP, Tafel, Chemikalien und Geräte für Schülerexperimente.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Auftrag, Anlass und Kriterien klären",
+     "min": 5,
+     "kennung": "freihandexperiment"
+    },
+    {
+     "phase": "Vorbilder, Muster und Techniken erschließen",
+     "min": 5,
+     "kennung": "impulsreferat"
+    },
+    {
+     "phase": "Entwerfen und ausarbeiten",
+     "min": 30,
+     "kennung": "experiment"
+    },
+    {
+     "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
+     "min": 5,
+     "kennung": "one-minute-paper"
+    }
+   ]
+  },
+  {
+   "wlo_id": "be11ee0a-ab00-4659-a9b1-07b446ea8097",
+   "eingabe": "Geografie, Sekundarstufe I, 50 Minuten. Thema: Steigender Meeresspiegel am Beispiel Kiribati und Verantwortung des Menschen für den Klimawandel. Die Lernenden sollen Ursachen des steigenden Meeresspiegels mit Wissen zum Klimawandel erklären; Prognosen zum Meeresspiegelanstieg erstellen und deren Unsicherheit einschätzen; Belege auswerten, um über die menschliche Verantwortung am Klimawandel zu urteilen. Vorwissen: Grundkenntnisse zum Klimawandel. Ausstattung: Präsentation (PowerPoint), Video, Schülerinformationsblätter.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 50,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 5,
+     "kennung": "tps"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 20,
+     "kennung": "storytelling"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 20,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 5,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "feynman-methode"
+    }
+   ]
+  },
+  {
+   "wlo_id": "be52f12a-ab3c-49a7-92f1-2aab3c09a7f9",
+   "eingabe": "Medienbildung, Klasse ab 7, 60 Minuten. Thema: Risiken von KI-Begleitern. Die Lernenden sollen Risiken wie emotionale Abhängigkeit, Datenmissbrauch und ungeeignete Inhalte erkennen; Ratschläge für einen verantwortungsvollen Umgang mit KI-Begleitern entwickeln. Vorwissen: Grundkenntnisse zu Internet und sozialen Medien; vorheriges Konzept zu KI-Begleitern. Ausstattung: Whiteboard oder Smartboard, Arbeitsblatt mit Szenarien, optional Computer/Tablets.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 60,
+    "fachbereich": "uebergreifend"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 23,
+     "kennung": "belehrbarer-ki-agent"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 9,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Transfer",
+     "min": 18,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "reflexionsprompt"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "feynman-methode"
+    }
+   ]
+  },
+  {
+   "wlo_id": "bf4aa3b5-dd3b-4915-8aa3-b5dd3bc91574",
+   "eingabe": "Informatik, Klasse 9-11 Jahre, 90 Minuten. Thema: Einstieg ins Programmieren: Code, Algorithmus und Roboter steuern. Die Lernenden sollen Grundbegriffe Code und Algorithmus verstehen; Einfache Befehlsfolgen analog und mit Robotern umsetzen. Lerngruppe: geschlossene Workshopgruppe in einer Bibliothek, nachmittags. Ausstattung: Laptops oder Tablets, Internetverbindung, BlueBots mit Matten, Video. außerschulischer Workshop im Makerspace einer Bibliothek; ggf. zweite Betreuungsperson",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Auftrag, Anlass und Kriterien klären",
+     "min": 10,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Vorbilder, Muster und Techniken erschließen",
+     "min": 30,
+     "kennung": "darstellungswechsel"
+    },
+    {
+     "phase": "Entwerfen und ausarbeiten",
+     "min": 35,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
+     "min": 15,
+     "kennung": "aktives-zuhoeren"
+    }
+   ]
+  },
+  {
+   "wlo_id": "c4e5705b-af4e-49f5-a570-5baf4e39f570",
+   "eingabe": "Fächerübergreifend (Mobilitätsbildung), Klasse 5/6, 90 Minuten. Thema: Sicher und selbstständig im Straßenverkehr: Gefahren, Regeln, Anhalteweg. Die Lernenden sollen Geschwindigkeiten im Straßenverkehr einschätzen; Reaktions-, Brems- und Anhalteweg unterscheiden und verstehen; Für Gefahren im Verkehr und richtige Sicherung im Auto sensibilisiert werden; Eigenes Mobilitätsverhalten reflektieren. Vorwissen: Achtung-Auto-Training bzw. Praxistraining zum Anhalteweg. Lerngruppe: 10–12 Jahre, alle Schularten. Ausstattung: Video, Tafel/Whiteboard oder digitale Pinnwand, Arbeitsblätter 1–3, optional Beamer, Tablets. analog oder digital durchführbar",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 38,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 13,
+     "kennung": "feynman-methode"
+    },
+    {
+     "phase": "Transfer",
+     "min": 29,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "c56c5d11-542b-4e85-ac5d-11542b7e85fc",
+   "eingabe": "Informatik, Klasse ab 7, 45 Minuten. Thema: Grundlagen und Funktionsweise von Chatbots. Die Lernenden sollen Grundlagen von Chatbots erklären; Verstehen, wie Chatbots auf menschliche Eingaben reagieren; Rolle von KI bei angemessenen Chatbot-Antworten verstehen. Ausstattung: Computer oder Tablets mit Internet, Beamer/interaktives Whiteboard, Taskcard-Board mit QR-Code.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 18,
+     "kennung": "belehrbarer-ki-agent"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 8,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "multiple-choice-test"
+    }
+   ]
+  },
+  {
+   "wlo_id": "c9b1c0c7-7210-44cd-8389-0a25cea80c9f",
+   "eingabe": "Deutsch, Klasse 7/8, 90 Minuten. Thema: Glaubwürdigkeit von Internetquellen beurteilen. Die Lernenden sollen Erkennen, dass Online-Informationen nicht automatisch stimmen; Kriterien zur Qualität von Websites erarbeiten; Internetangebote mit Kriterien vergleichen und bewerten. Ausstattung: Computer mit Internet, Plakat.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "sprachen"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 38,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 35,
+     "kennung": "karikatur-bildanalyse"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 12,
+     "kennung": "zielscheiben-feedback"
+    }
+   ]
+  },
+  {
+   "wlo_id": "caa3bc24-b8fc-4480-962b-37a4726b65f9",
+   "eingabe": "Biologie, Klasse 8-10, 90 Minuten. Thema: Lokale und globale Ursachen für die Schädigung von Korallenriffen. Die Lernenden sollen Dimensionen nachhaltiger Entwicklung am Beispiel Korallenriff beschreiben; Wechselwirkungen zwischen diesen Dimensionen erklären; Folgen von Handlungsoptionen den Dimensionen zuordnen. Ausstattung: Video oder Bilder, Internetzugang, Arbeitsblätter.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Review & Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Explizit modellieren & erklären",
+     "min": 29,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Geleitete Übung mit Feedback",
+     "min": 31,
+     "kennung": "loesungsbeispiele"
+    },
+    {
+     "phase": "Verständnis & Lernstand prüfen",
+     "min": 5,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Selbstständig festigen & verteilt abrufen",
+     "min": 20,
+     "kennung": "lern-bingo"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "numbered-heads-together"
+    }
+   ]
+  },
+  {
+   "wlo_id": "cd0cb861-e44d-4577-8cb8-61e44d9577ec",
+   "eingabe": "Sachunterricht, Klasse 1-4, 45 Minuten. Thema: Alltagsroutinen in die richtige Reihenfolge bringen und mit dem BlueBot abfahren. Die Lernenden sollen Routinen im Tages- und Wochenablauf kennenlernen; Konzentration und Merkfähigkeit trainieren; Den BlueBot gezielt zu einem Ziel steuern. Vorwissen: keine. Ausstattung: BlueBots (halber Klassensatz), Matten, Bildkarten zu Routinen. auch als Morgenritual einsetzbar",
+   "erkannt": {
+    "stufe": "primar",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Modellieren und erklären",
+     "min": 15,
+     "kennung": "kriteriengeleitete-beobachtung"
+    },
+    {
+     "phase": "Geleitete, dann selbstständige Übung",
+     "min": 20,
+     "kennung": "peer-tutoring"
+    },
+    {
+     "phase": "Verteilt und verschachtelt wiederholen",
+     "min": 5,
+     "kennung": "einzelarbeit-uebung"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "numbered-heads-together"
+    }
+   ]
+  },
+  {
+   "wlo_id": "cea2b59f-351a-49a3-ad23-776697ac0f7e",
+   "eingabe": "Geschichte, Klasse 5, 45 Minuten. Thema: Virtuelle Erkundung der Cheops-Pyramide. Die Lernenden sollen Google-Maps zur Erkundung eines historischen Ortes nutzen; Merkmale der Pyramide schätzen und Hypothesen zu ihrem Bau bilden; Beurteilen, ob virtuelle Erkundungen einen Besuch vor Ort ersetzen können. Lerngruppe: Gymnasium. Ausstattung: digitale Endgeräte mit Internetzugang, Google-Maps, Erklärvideo. Material in differenzierter A- und B-Variante",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 20,
+     "kennung": "relevanzbaum"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 15,
+     "kennung": "ki-textfeedback"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 5,
+     "kennung": "zielscheiben-feedback"
+    }
+   ]
+  },
+  {
+   "wlo_id": "d1ee9f78-e502-4222-902a-3fa716470826",
+   "eingabe": "Wirtschaft, Berufsschule. Thema: Bedeutung von Unternehmen und Mittelstand für die Volkswirtschaft. Die Lernenden sollen Kleine und mittlere Unternehmen von Großunternehmen unterscheiden; Volkswirtschaftliche Bedeutung des Mittelstands kennen. Lerngruppe: Berufsschülerinnen und Berufsschüler aller Ausbildungsberufe. Ausstattung: Videobeitrag, Bildstrecke, Infoblatt.",
+   "erkannt": {
+    "stufe": "berufsbildung",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "entry-ticket"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 19,
+     "kennung": "vortrag-prompts"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "one-minute-paper"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "d313e754-7f70-4dd8-9afa-3bddc74da495",
+   "eingabe": "Geografie, Sekundarstufe II. Thema: Wolkentypen auf Wettersatellitenbildern als Zugang zur atmosphärischen Zirkulation. Die Lernenden sollen Wettersatellitenbilder interpretieren; Wolkentypen unterscheiden und Regionen der Erde zuordnen. Ausstattung: Computer/Beamer für Satellitenfilm.",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "rosenshine-daily-review"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 25,
+     "kennung": "gruppenarbeit-klassisch"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 5,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 5,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "one-minute-paper"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "d53c1309-120c-43b8-8bf3-e8a5bed8b05a",
+   "eingabe": "Wirtschaft/Berufsorientierung, Sekundarstufe I, 45 Minuten. Thema: Neue Arbeitsformen und New Work. Die Lernenden sollen Erkennen, dass sich die Arbeitswelt wandelt; Neue Arbeitsformen kennenlernen und selbst erarbeiten; Chancen flexibler Arbeitsorte und -zeiten für Beschäftigte verstehen. Ausstattung: Tafel, Arbeitsblatt 'Neue Arbeitsformen'.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "rosenshine-daily-review"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Transfer",
+     "min": 8,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "d72848b5-851c-4daa-b970-4efb59eb02bf",
+   "eingabe": "Biologie, Sekundarstufe II, 40 Minuten. Thema: Angriffspunkte und Wirkweisen von Medikamenten und Entwicklung der Medikamentenforschung. Die Lernenden sollen Wirkmechanismen ausgewählter Medikamente an Beispielen erarbeiten; Drug Targets und Drug Design früher und heute vergleichen; Vor- und Nachteile eines künftigen Forschungsansatzes nennen; Videoinhalte nach Relevanz filtern und strukturiert wiedergeben. Vorwissen: Aufbau der DNA, Basenpaarung, Grundkenntnisse zu Enzymen. Ausstattung: Foto von Medikamenten, Lehrvideo, Arbeitsblatt 1. Material auch auf Englisch für bilingualen Unterricht",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 40,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 5,
+     "kennung": "rosenshine-daily-review"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 20,
+     "kennung": "kriteriengeleitete-beobachtung"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 10,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 5,
+     "kennung": "one-minute-paper"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "einzelarbeit-uebung"
+    }
+   ]
+  },
+  {
+   "wlo_id": "da3768e6-352b-4b20-ab9d-5a0e728a0285",
+   "eingabe": "Geschichte, Sekundarstufe II. Thema: Jüdisches Leben in Hessen heute anhand einer virtuellen Ausstellung. Die Lernenden sollen Erkennen, dass jüdisches Leben Teil der Gegenwart ist; Vielfalt jüdischen Selbstverständnisses und jüdischer Kultur kennenlernen; Jiddische Einflüsse auf Alltagssprache und Mundart entdecken. Ausstattung: Smartboard oder Beamer/Tafel, Smartphones/Tablets (BYOD) oder PC-Pool, Arbeitsblätter 1-5, virtuelle Ausstellung 'Tolerant statt ignorant 2.0'. fächerübergreifend in Geschichte, Politik, Ethik oder Religion einsetzbar",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Engage: Interesse wecken, Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "soziometrie-aufstellung"
+    },
+    {
+     "phase": "Explore: eigenständig erkunden",
+     "min": 15,
+     "kennung": "entdeckendes-lernen"
+    },
+    {
+     "phase": "Explain: Konzept klären und sichern",
+     "min": 15,
+     "kennung": "vortrag-prompts"
+    },
+    {
+     "phase": "Elaborate: auf neue Situationen anwenden",
+     "min": 5,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Evaluate: Lernstand feststellen",
+     "min": 5,
+     "kennung": "exit-ticket"
+    }
+   ]
+  },
+  {
+   "wlo_id": "db41cfde-f08e-4027-81cf-def08ea02730",
+   "eingabe": "Ethik, Klasse ab 15 Jahren, 90 Minuten. Thema: Zukunft mit Künstlicher Intelligenz zwischen Angst und Hoffnung. Die Lernenden sollen Zentrale Grundbegriffe wie KI, maschinelles Lernen und Deep Learning klären; Chancen und Probleme konkreter KI-Einsatzgebiete abwägen und beurteilen; Eine eigene Vorstellung einer wünschenswerten Zukunft mit KI entwickeln. Lerngruppe: Schülerinnen und Schüler ab 15 Jahren. Ausstattung: Smartboard oder Dokumentenkamera (optional), Arbeitsblätter M1-M3. Pufferaufgabe vorgesehen",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 90,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 8,
+     "kennung": "positionslinie"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 28,
+     "kennung": "entdeckendes-lernen"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 45,
+     "kennung": "deliberation"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 9,
+     "kennung": "zielscheiben-feedback"
+    }
+   ]
+  },
+  {
+   "wlo_id": "dbf88c53-cc10-47c3-8991-2c0cc93599e3",
+   "eingabe": "Wirtschaft, Klasse 9/10, 45 Minuten. Thema: Ich und die digitale Arbeitswelt: Begriff Digitalisierung und eigene Stärken. Die Lernenden sollen Den Begriff Digitalisierung bestimmen; Eigene Stärken im Hinblick auf die digitale Arbeitswelt erkennen; Anforderungen an Arbeitnehmende im digitalen Zeitalter mit eigenen Kompetenzen abgleichen. Vorwissen: Pro-Kontra-Diskussion. Lerngruppe: Gymnasium. Ausstattung: Tafel, optional Wortwolken-Tool, Arbeitsblätter.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 12,
+     "kennung": "drei-schritt-interview"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 21,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 7,
+     "kennung": "blitzlicht"
+    }
+   ]
+  },
+  {
+   "wlo_id": "dbf89962-5efd-458b-b899-625efd058ba6",
+   "eingabe": "Sprachen, IT, Medienkompetenz, Klasse ab 11 Jahren. Thema: Von Chatbots erzeugte Antworten auf Richtigkeit prüfen. Die Lernenden sollen Informationskompetenz stärken; Quellenkritik üben; Informationen einschätzen und bewerten; Neue KI-Tools kritisch einschätzen und nutzen. Ausstattung: Zugang zu Chatbot/KI-Tool, Suchmaschinen, Endgeräte mit Internet. Für manche Tools ist ein Account nötig",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 45,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Streitfrage erschließen und erste Position beziehen",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Sachwissen und Argumente erarbeiten",
+     "min": 15,
+     "kennung": "deduktives-erlaeutern"
+    },
+    {
+     "phase": "Kontrovers diskutieren und abwägen",
+     "min": 20,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Urteil begründen und reflektieren",
+     "min": 5,
+     "kennung": "zielscheiben-feedback"
+    }
+   ]
+  },
+  {
+   "wlo_id": "dcb9b768-9a82-46a1-819f-e4f964e739f7",
+   "eingabe": "Biologie, Sekundarstufe I, 70 Minuten. Thema: Fotosynthesegleichung, Ort der Fotosynthese und künstliche Fotosynthese. Die Lernenden sollen Fotosynthesegleichung als Wort- und Symbolgleichung aufstellen; Ort der Fotosynthese und Grünfärbung der Blätter erklären; Chancen und Probleme künstlicher Fotosynthese darstellen; Ergebnisse mit Fachsprache präsentieren. Vorwissen: Chemische Symbole und Aufbau der Zelle. Ausstattung: Beamer oder interaktives Whiteboard, Erklärvideo, Arbeitsblätter.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 70,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "erotematik"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 28,
+     "kennung": "fehleranalyse"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 10,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Transfer",
+     "min": 22,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "multiple-choice-test"
+    }
+   ]
+  },
+  {
+   "wlo_id": "dd5738a4-2d58-4ed9-b763-215bbf2a6f9d",
+   "eingabe": "Berufsorientierung, Klasse 9/10, 45 Minuten. Thema: Berufsorientierung, Bewerbungsschreiben und Analyse von Stellenanzeigen. Die Lernenden sollen Formale und inhaltliche Vorgaben für Bewerbungsunterlagen kennenlernen; Eigene Stärken erkennen und Praktikumsstellen finden; Eine Stellenanzeige auswählen und analysieren. Vorwissen: Ausbildung, Berufsfelder, 'Jobchecker' zur Potenzialanalyse. Lerngruppe: Gymnasium. Ausstattung: Web Based Training 'Bewerbungstraining', Computer/Tablets oder Beamer und Whiteboard, Materialien M1 und M2.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "beruf-praxis"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "entry-ticket"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 25,
+     "kennung": "gruppenarbeit-klassisch"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 5,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 5,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "reflexionsprompt"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "feynman-methode"
+    }
+   ]
+  },
+  {
+   "wlo_id": "ddfa190b-95ea-4d86-ad18-4d0e892abd12",
+   "eingabe": "Physik, Sekundarstufe II. Thema: Geschichte der Elektromobilität und eigene Haltung zu Elektrofahrzeugen. Die Lernenden sollen Erkennen, dass Elektrofahrzeuge keine Erfindung des 21. Jahrhunderts sind; Eigene Einstellungen und Vor- und Nachteile von Elektrofahrzeugen reflektieren. Ausstattung: Videowiedergabe, Informationstext, Arbeitsblatt 1.",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "rosenshine-daily-review"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 19,
+     "kennung": "vortrag-prompts"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "one-minute-paper"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "feynman-methode"
+    }
+   ]
+  },
+  {
+   "wlo_id": "deb42f11-4ff3-41c4-b42f-114ff361c45f",
+   "eingabe": "Sachunterricht, Klasse 1-4, 45 Minuten. Thema: Einstieg in Robotik und Programmierung mit dem BlueBot. Die Lernenden sollen Merkmale und Einsatzorte von Robotern benennen; Grundbegriffe wie Programmieren und Befehl verstehen; Den BlueBot über seine Tasten gezielt zu einem Ziel steuern. Vorwissen: keine Vorkenntnisse nötig. Ausstattung: BlueBots (einer je zwei Kinder), BlueBot-Matten, Bastelvorlagen, Scheren, Farbstifte, Gummibänder.",
+   "erkannt": {
+    "stufe": "primar",
+    "zeit": 45,
+    "fachbereich": "nawi-technik"
+   },
+   "phasen": [
+    {
+     "phase": "Auftrag, Anlass und Kriterien klären",
+     "min": 5,
+     "kennung": "stummer-impuls"
+    },
+    {
+     "phase": "Vorbilder, Muster und Techniken erschließen",
+     "min": 10,
+     "kennung": "partnerarbeit"
+    },
+    {
+     "phase": "Entwerfen und ausarbeiten",
+     "min": 21,
+     "kennung": "praxisauftrag-arbeitsplatz"
+    },
+    {
+     "phase": "Rückmeldung einholen, überarbeiten und reflektieren",
+     "min": 9,
+     "kennung": "kriteriales-rubric"
+    }
+   ]
+  },
+  {
+   "wlo_id": "dee852ab-6dfd-4498-ad76-5da6b1b30f2c",
+   "eingabe": "Nachhaltigkeit, Sekundarstufe I. Thema: Plastik und Mikroplastik im Alltag und eigene Beiträge zur Vermeidung. Die Lernenden sollen Zentrale Begriffe zum Thema Plastik kennen und unterscheiden; Problematik von Mikroplastik verstehen; Gemeinsam Lösungen gegen Plastikverschmutzung entwickeln. Lerngruppe: Altersgruppen 11-14 und 15+. Ausstattung: PC, Internetzugang, Plakatpapier, Plakatstifte, Plakat \"Dem Plastik auf der Spur\". auch außerschulisch einsetzbar",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "uebergreifend"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 8,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "e03394a8-355a-432a-9137-8fb935830a10",
+   "eingabe": "Arbeitslehre, Klasse Abschlussklassen, 90 Minuten. Thema: Jugendarbeitslosigkeit und eigene berufliche Ziele. Die Lernenden sollen Berufsorientierungs- und Beratungsangebote der Arbeitsagentur kennen; verstehen, dass gute Ausbildung vor Arbeitslosigkeit schützt; unterschiedliche Bewerbungschancen je nach Beruf erkennen; Vor- und Nachteile beruflicher Auslandsaufenthalte abwägen. Vorwissen: erste Auseinandersetzung mit Berufswahl und Bewerbung. Lerngruppe: Schülerinnen und Schüler im Bewerbungsprozess. Ausstattung: Tafel, Informationstext, Arbeitsblatt Arbeitsaufträge, Arbeitsblatt Meine beruflichen Ziele.",
+   "erkannt": {
+    "stufe": "berufsbildung",
+    "zeit": 90,
+    "fachbereich": "beruf-praxis"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 8,
+     "kennung": "kwl-methode"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 35,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 9,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 30,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 8,
+     "kennung": "kriteriales-rubric"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "e2178033-e6c0-4ff0-9ad3-14b6e65e1f57",
+   "eingabe": "Mathematik, Sekundarstufe I, 90 Minuten. Thema: Multiplikation von Brüchen über wiederholtes Halbieren (Von-Ansatz). Die Lernenden sollen erste Bruchmultiplikationen spielerisch und körperlich durchführen; vom Erleben zum abstrakten Rechenweg übertragen; Ergebnisse gemeinsam erarbeiten und präsentieren. Lerngruppe: Gruppe von 32 Personen, ggf. ergänzt durch Lehrkräfte und Kunstschaffende. Ausstattung: vier Faltdecken mit 32er-Raster, Musikanlage, Tafel, Arbeitsblatt. Tandemunterricht von Lehrkraft und Künstlerin/Künstler; Tische und Stühle zur Seite geräumt",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen aktivieren",
+     "min": 10,
+     "kennung": "numbered-heads-together"
+    },
+    {
+     "phase": "Erwerb",
+     "min": 45,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Abrufen und verteilt wiederholen",
+     "min": 30,
+     "kennung": "lernspiel"
+    },
+    {
+     "phase": "Lernstand prüfen",
+     "min": 5,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "lern-bingo"
+    }
+   ]
+  },
+  {
+   "wlo_id": "e7211c79-d781-49bc-a11c-79d78189bccd",
+   "eingabe": "Informatik, Klasse 7-10, 50 Minuten. Thema: Mülltrennung: Mythen und Fakten als Grundlage für eine Recycling-App. Die Lernenden sollen Mythen und Fakten zur Mülltrennung unterscheiden; lokale Unterschiede und Hürden beim Mülltrennen erkennen; Fakten für eine spätere Müll-App sammeln. Vorwissen: keine. Ausstattung: Arbeitsblätter Mythen und Fakten, Tafel/Whiteboard, Projektvideo oder Prototyp.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 50,
+    "fachbereich": "mathe-informatik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen aktivieren",
+     "min": 5,
+     "kennung": "live-abstimmung"
+    },
+    {
+     "phase": "Erwerb",
+     "min": 31,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Abrufen und verteilt wiederholen",
+     "min": 9,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Lernstand prüfen",
+     "min": 5,
+     "kennung": "one-minute-paper"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "e90e52d0-1289-425d-8751-d67469492185",
+   "eingabe": "Nachhaltigkeit, Klasse 5-8, 45 Minuten. Thema: Energieformen und Energieträger im Überblick. Die Lernenden sollen Eigenen Energieverbrauch einschätzen und Position beziehen; Verschiedene Energiearten kennen; Energieformen in einer Strukturskizze ordnen. Lerngruppe: 20-30 Schülerinnen und Schüler, jahrgangsübergreifend. Ausstattung: Tafel, laminierte Abbildungen mit Magneten.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "uebergreifend"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "vorhersage-aufgabe"
+    },
+    {
+     "phase": "Erwerb",
+     "min": 10,
+     "kennung": "tafelbild-entwicklung"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 15,
+     "kennung": "lehrgespraech"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 5,
+     "kennung": "partnerarbeit"
+    },
+    {
+     "phase": "Transfer",
+     "min": 5,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "reflexionsprompt"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "lern-bingo"
+    }
+   ]
+  },
+  {
+   "wlo_id": "ed4528b3-e38c-463a-a5bc-2f3788dcb7af",
+   "eingabe": "Politik, Sekundarstufe II, 90 Minuten. Thema: Was ist digitale Technik? Einstieg in Digitalisierung im Alltag. Die Lernenden sollen Berührungspunkte mit digitaler Technik im Alltag sammeln; Eigene Definition digitaler Technik erarbeiten; Definitionen vergleichen und weitere Alltagsbeispiele finden. Ausstattung: Tafel, Internetzugang, Arbeitsblätter.",
+   "erkannt": {
+    "stufe": "sek2",
+    "zeit": 90,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen & Perspektiven aktivieren",
+     "min": 10,
+     "kennung": "storytelling"
+    },
+    {
+     "phase": "Kooperative Erarbeitung (Team/Experten)",
+     "min": 35,
+     "kennung": "lerntempo-duett"
+    },
+    {
+     "phase": "Gegenseitige Konsolidierung & Abruf",
+     "min": 35,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Gemeinsame Reflexion & Diagnose",
+     "min": 10,
+     "kennung": "beobachtungsbogen"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 10 min)",
+     "min": 0,
+     "kennung": "feynman-methode"
+    }
+   ]
+  },
+  {
+   "wlo_id": "edd61946-3ee7-4f32-8f1b-6fb63bfe84cb",
+   "eingabe": "Geografie, Klasse 5/6, 90 Minuten. Thema: Fischprodukte, Meerestiere der Nordsee und Küsten- vs. Hochseefischerei. Die Lernenden sollen Verpackungen von Fischprodukten auswerten und Fanggebiete auf einer Karte verorten; Typische Meerestiere der Nordsee benennen; Küsten- und Hochseefischerei vergleichen. Ausstattung: leere Fischverpackungen, Weltkarte mit FAO-Fanggebieten, Netz- oder Reusenmodell, Bilder und Textkarten. Vorbereitung einer Kutterfahrt als außerschulischer Lernort",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "ampelspiel"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 20,
+     "kennung": "lernen-am-modell"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 31,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Transfer",
+     "min": 29,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "spiral-wiederholung"
+    }
+   ]
+  },
+  {
+   "wlo_id": "fccfea40-0221-4297-ae9a-b1b2913b55dd",
+   "eingabe": "Geografie, Klasse 7-10. Thema: Natürlicher und vom Menschen verstärkter Treibhauseffekt. Die Lernenden sollen Den Unterschied zwischen natürlichem und anthropogenem Treibhauseffekt erläutern; Erkennen, dass wissenschaftliche Unsicherheiten den menschengemachten Klimawandel nicht widerlegen. Vorwissen: keine besonderen Vorkenntnisse nötig. Ausstattung: Abspielmöglichkeit für Online-Video, Arbeitsblatt 1.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "gesellschaft"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "tps"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 19,
+     "kennung": "vortrag-prompts"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 7,
+     "kennung": "brain-dump"
+    },
+    {
+     "phase": "Transfer",
+     "min": 9,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "fuenf-finger-feedback"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "abrufquiz"
+    }
+   ]
+  },
+  {
+   "wlo_id": "fcf7232d-2011-489c-8e03-dd2c0d6c7dc6",
+   "eingabe": "Musik, Klasse ab 10, 90 Minuten. Thema: Einführung in Brittens War Requiem als Antikriegskomposition. Die Lernenden sollen Eigene Ideen für eine musikalische Kriegsszene entwickeln; Hintergrund und Entstehung des War Requiem kennenlernen; Sich für ein Gruppenthema des Projekts entscheiden. Vorwissen: gute Englischkenntnisse für das Einführungsvideo. Ausstattung: Smartboard oder Beamer, Infoblatt Basiswissen, Einführungsvideo. optional Pause von 5 Minuten; Vorbereitung auf möglichen Konzertbesuch",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 90,
+    "fachbereich": "aesthetik"
+   },
+   "phasen": [
+    {
+     "phase": "Vorwissen und Fehlvorstellungen sichtbar machen",
+     "min": 5,
+     "kennung": "rosenshine-daily-review"
+    },
+    {
+     "phase": "Konzept generieren oder darbieten und sichern",
+     "min": 38,
+     "kennung": "kooperatives-skript"
+    },
+    {
+     "phase": "Konsolidieren",
+     "min": 10,
+     "kennung": "abrufquiz"
+    },
+    {
+     "phase": "Transfer",
+     "min": 32,
+     "kennung": "transferaufgabe"
+    },
+    {
+     "phase": "Reflexion",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 5 min)",
+     "min": 0,
+     "kennung": "brain-dump"
+    }
+   ]
+  },
+  {
+   "wlo_id": "ff6c6e82-5b47-446d-b73a-3c592c9edda8",
+   "eingabe": "Französisch, Sekundarstufe I. Thema: Der Pariser Klimagipfel COP 21 und Umweltschutz im Alltag. Die Lernenden sollen Informationen aus französischen Videos und Texten zur COP 21 entnehmen; Eigene Beiträge zum Umweltschutz im Alltag sammeln; Französische und englische Begriffe vergleichen; Wichtige Inhalte präsentieren. Vorwissen: Französisch ab Niveau A. Ausstattung: Computer mit Internetzugang und Lautsprechern, Arbeitsblätter.",
+   "erkannt": {
+    "stufe": "sek1",
+    "zeit": 45,
+    "fachbereich": "sprachen"
+   },
+   "phasen": [
+    {
+     "phase": "Situation klären und Redemittel sammeln",
+     "min": 5,
+     "kennung": "wortwolke"
+    },
+    {
+     "phase": "Vorbild hören und nachsprechen",
+     "min": 20,
+     "kennung": "sos-modell"
+    },
+    {
+     "phase": "Gelenkt üben",
+     "min": 10,
+     "kennung": "elevator-pitch"
+    },
+    {
+     "phase": "Frei anwenden",
+     "min": 5,
+     "kennung": "blitz-anwendung"
+    },
+    {
+     "phase": "Rückmeldung geben und reflektieren",
+     "min": 5,
+     "kennung": "votum-ei"
+    },
+    {
+     "phase": "Wiederkehr in Folgestunden (3× à 8 min)",
+     "min": 0,
+     "kennung": "numbered-heads-together"
+    }
+   ]
+  }
+ ]
+}
