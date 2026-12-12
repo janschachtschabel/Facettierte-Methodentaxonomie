@@ -2285,6 +2285,202 @@
       ],
       "varianten": [],
       "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.task_based_language",
+      "label": "Aufgabenbasiertes Sprachenlernen (TBLT)",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette aufgabenbasiert, Entwurf 2026-12-12)",
+      "kette_2_1": "aufgabenbasiert",
+      "zielart": [
+        "prozeduren"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "tb1",
+          "label": "Thema und Aufgabe einführen, Redemittel aktivieren",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "methoden": [
+            "woerterwiese",
+            "brainstorming"
+          ]
+        },
+        {
+          "id": "tb2",
+          "label": "Aufgabe in Paaren oder Gruppen lösen",
+          "funktionen": [
+            "anwendung",
+            "problemloesen"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 35,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ],
+          "methoden": [
+            "mystery-methode",
+            "world-cafe"
+          ]
+        },
+        {
+          "id": "tb3",
+          "label": "Bericht planen und vorstellen",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ],
+          "methoden": [
+            "galeriemethode",
+            "poster-session",
+            "lernprodukt-galerie"
+          ],
+          "nachweis": true
+        },
+        {
+          "id": "tb4",
+          "label": "Sprachfokus: Formen bewusst machen und üben",
+          "funktionen": [
+            "konsolidierung",
+            "verstehen"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "fakten"
+          ],
+          "methoden": [
+            "uebung-variation",
+            "lerntempo-duett",
+            "zickzack-dialog"
+          ]
+        }
+      ],
+      "nachweis": {
+        "ereignis": "tb3"
+      },
+      "soll_4_0": [
+        "Entwurf nach Jans Recherche R5 (2026-12-12): Willis 1996, Nunan 2004; Wahl nur bei ausdrücklicher Nennung oder Fremdsprache mit authentischer Aufgabe"
+      ],
+      "varianten": [],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.source_work",
+      "label": "Quellenarbeit",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette quellenarbeit, Entwurf 2026-12-12)",
+      "kette_2_1": "quellenarbeit",
+      "zielart": [
+        "konzepte",
+        "urteilen"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "q1",
+          "label": "Fragestellung klären und Quelle einordnen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "problem-erschlossen",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "methoden": [
+            "stummer-impuls"
+          ]
+        },
+        {
+          "id": "q2",
+          "label": "Quelle beschreiben und erschließen",
+          "funktionen": [
+            "erwerb",
+            "verstehen"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "fakten"
+          ],
+          "methoden": [
+            "text-exzerpieren",
+            "sq3r-lesemethode",
+            "reziprokes-lesen",
+            "gruppenpuzzle"
+          ]
+        },
+        {
+          "id": "q3",
+          "label": "Analysieren, in den Kontext stellen und mit anderen Quellen vergleichen",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte"
+          ],
+          "methoden": [
+            "partnerpuzzle",
+            "mystery-methode"
+          ]
+        },
+        {
+          "id": "q4",
+          "label": "Deuten und Sach- oder Werturteil begründen",
+          "funktionen": [
+            "anwendung",
+            "metakognition"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "sicherung",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "einstellungen"
+          ],
+          "methoden": [
+            "dynamische-urteilsbildung",
+            "karikatur-bildanalyse",
+            "pro-contra-debatte"
+          ],
+          "nachweis": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "q4"
+      },
+      "soll_4_0": [
+        "Entwurf nach Jans Recherche R5/R6 (2026-12-12): Pandel 2003, Wineburg 1991, Reisman 2012; verwandt mit sequence.text_media_analysis"
+      ],
+      "varianten": [],
+      "zeitanteile": "Startwerte, nicht kalibriert"
     }
   ]
 }

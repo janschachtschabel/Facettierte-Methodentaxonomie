@@ -326,6 +326,39 @@ export function createChainPreset(zieltyp: string, bundle: CatalogBundle): Arran
     };
   }
 
+  if (zieltyp === 'aufgabenbasiert') {
+    return {
+      ...base,
+      kontext: { bildungsstufe: 'sek1', vorwissen: 'mittel', zeitbudgetMin: 110 },
+      ablauf: {
+        typ: 'Sequenz',
+        teile: [
+          E('brainstorming', 10, { kettenschritt: 'tb1' }),
+          E('mystery-methode', 35, { kettenschritt: 'tb2' }),
+          E('galeriemethode', 25, { kettenschritt: 'tb3' }),
+          E('lerntempo-duett', 20, { kettenschritt: 'tb4' }),
+          { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 3, abstand: 'P2D', dauerMin: 6 }
+        ]
+      }
+    };
+  }
+
+  if (zieltyp === 'quellenarbeit') {
+    return {
+      ...base,
+      kontext: { bildungsstufe: 'sek1', vorwissen: 'mittel', zeitbudgetMin: 90 },
+      ablauf: {
+        typ: 'Sequenz',
+        teile: [
+          E('stummer-impuls', 10, { kettenschritt: 'q1' }),
+          E('text-exzerpieren', 25, { kettenschritt: 'q2' }),
+          E('partnerpuzzle', 25, { kettenschritt: 'q3' }),
+          E('dynamische-urteilsbildung', 30, { kettenschritt: 'q4' })
+        ]
+      }
+    };
+  }
+
   if (zieltyp === 'rezeption') {
     return {
       ...base,

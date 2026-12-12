@@ -109,5 +109,15 @@ Zieltypen mit geordneten Lernfunktionen und Zielzuständen (nach Oser & Baeriswy
 | `re2` | Werk oder Text wahrnehmen: lesen, hören, betrachten |  |  |
 | `re3` | Verstehen sichern und deuten |  |  |
 | `re4` | Persönlichen Bezug herstellen und anschließen |  |  |
+| `aufgabenbasiert` | Aufgabenbasiertes Sprachenlernen (Vorbereitung – Aufgabe – Planung und Bericht – Sprachfokus) |  |  |
+| `tb1` | Thema und Aufgabe einführen, Redemittel aktivieren |  |  |
+| `tb2` | Aufgabe in Paaren oder Gruppen lösen |  |  |
+| `tb3` | Bericht planen und vorstellen |  |  |
+| `tb4` | Sprachfokus: Formen bewusst machen und üben |  |  |
+| `quellenarbeit` | Quellenarbeit (Fragestellung – Erschließen – Kontext und Vergleich – Deutung und Urteil) |  |  |
+| `q1` | Problem erschließen |  |  |
+| `q2` | Lösungsversuche |  |  |
+| `q3` | Vergleich und Instruktion |  |  |
+| `q4` | Anwendung auf neue Fälle |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

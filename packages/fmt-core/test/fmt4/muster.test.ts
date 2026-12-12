@@ -25,10 +25,10 @@ const REG = ladeMusterRegister(DATA);
 const A = musterAnsicht(REG, KONTEXT);
 
 describe('Ablaufmuster und Ansätze', () => {
-  it('27 Muster: 19 im Baukasten mit Kette (drei davon Entwurf 2026-12-12), 8 Entwurf ohne Kette', () => {
-    expect(A.muster.length).toBe(27);
+  it('29 Muster: 21 im Baukasten mit Kette (fünf davon Entwurf 2026-12-12), 8 Entwurf ohne Kette', () => {
+    expect(A.muster.length).toBe(29);
     const aktiv = A.muster.filter((m) => m.imBaukasten);
-    expect(aktiv.length).toBe(19);
+    expect(aktiv.length).toBe(21);
     expect(aktiv.every((m) => typeof m.kette === 'string')).toBe(true);
     expect(A.muster.filter((m) => !m.imBaukasten).every((m) => m.kette === undefined && m.status === 'entwurf')).toBe(true);
   });
@@ -74,7 +74,7 @@ describe('Ablaufmuster und Ansätze', () => {
   });
 
   it('50 Ansätze mit Art im Klartext, aufgelösten Mustern und Methoden; unbekannte Methoden fallen weg', () => {
-    expect(A.ansaetze.length).toBe(50);
+    expect(A.ansaetze.length).toBe(59);
     expect(A.arten.map((a) => a.id)).toEqual(['approach_family', 'principle', 'education_task', 'frame']);
     const sp = A.ansaetze.find((a) => a.id === 'approach.spielbasiert')!;
     expect(sp.artLabel).toBe('Ansatzfamilie');
