@@ -29,6 +29,11 @@ describe('FMT 4.0 Ablaufmuster', () => {
     expect(muster.filter((m) => m.status === 'aktiv').length).toBe(ketten.length);
   });
 
+  it('Schrittkennungen sind über alle Ketten eindeutig (SKOS: ein Begriff je Kennung)', () => {
+    const ids = ketten.flatMap((k) => k.schritte.map((s: any) => s.id));
+    expect(ids.filter((x, i) => ids.indexOf(x) !== i)).toEqual([]);
+  });
+
   it('Ereignisse nennen gültige Lernfunktionen und Lernzustände, Zeitanteile summieren sich auf 100', () => {
     const lf = werte('lernfunktion');
     const lz = werte('lernzustand');

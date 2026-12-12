@@ -2397,7 +2397,7 @@
       "ansatz": [],
       "ereignisse": [
         {
-          "id": "q1",
+          "id": "qa1",
           "label": "Fragestellung klären und Quelle einordnen",
           "funktionen": [
             "orientierung"
@@ -2411,7 +2411,7 @@
           ]
         },
         {
-          "id": "q2",
+          "id": "qa2",
           "label": "Quelle beschreiben und erschließen",
           "funktionen": [
             "erwerb",
@@ -2433,7 +2433,7 @@
           ]
         },
         {
-          "id": "q3",
+          "id": "qa3",
           "label": "Analysieren, in den Kontext stellen und mit anderen Quellen vergleichen",
           "funktionen": [
             "verstehen"
@@ -2451,7 +2451,7 @@
           ]
         },
         {
-          "id": "q4",
+          "id": "qa4",
           "label": "Deuten und Sach- oder Werturteil begründen",
           "funktionen": [
             "anwendung",
@@ -2474,7 +2474,7 @@
         }
       ],
       "nachweis": {
-        "ereignis": "q4"
+        "ereignis": "qa4"
       },
       "soll_4_0": [
         "Entwurf nach Jans Recherche R5/R6 (2026-12-12): Pandel 2003, Wineburg 1991, Reisman 2012; verwandt mit sequence.text_media_analysis"

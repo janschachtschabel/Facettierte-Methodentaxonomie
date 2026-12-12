@@ -115,9 +115,9 @@ Zieltypen mit geordneten Lernfunktionen und Zielzuständen (nach Oser & Baeriswy
 | `tb3` | Bericht planen und vorstellen |  |  |
 | `tb4` | Sprachfokus: Formen bewusst machen und üben |  |  |
 | `quellenarbeit` | Quellenarbeit (Fragestellung – Erschließen – Kontext und Vergleich – Deutung und Urteil) |  |  |
-| `q1` | Problem erschließen |  |  |
-| `q2` | Lösungsversuche |  |  |
-| `q3` | Vergleich und Instruktion |  |  |
-| `q4` | Anwendung auf neue Fälle |  |  |
+| `qa1` | Fragestellung klären und Quelle einordnen |  |  |
+| `qa2` | Quelle beschreiben und erschließen |  |  |
+| `qa3` | Analysieren, in den Kontext stellen und mit anderen Quellen vergleichen |  |  |
+| `qa4` | Deuten und Sach- oder Werturteil begründen |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

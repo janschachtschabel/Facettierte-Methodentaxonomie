@@ -350,10 +350,10 @@ export function createChainPreset(zieltyp: string, bundle: CatalogBundle): Arran
       ablauf: {
         typ: 'Sequenz',
         teile: [
-          E('stummer-impuls', 10, { kettenschritt: 'q1' }),
-          E('text-exzerpieren', 25, { kettenschritt: 'q2' }),
-          E('partnerpuzzle', 25, { kettenschritt: 'q3' }),
-          E('dynamische-urteilsbildung', 30, { kettenschritt: 'q4' })
+          E('stummer-impuls', 10, { kettenschritt: 'qa1' }),
+          E('text-exzerpieren', 25, { kettenschritt: 'qa2' }),
+          E('partnerpuzzle', 25, { kettenschritt: 'qa3' }),
+          E('dynamische-urteilsbildung', 30, { kettenschritt: 'qa4' })
         ]
       }
     };
