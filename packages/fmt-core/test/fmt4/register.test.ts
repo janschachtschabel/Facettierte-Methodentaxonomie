@@ -29,6 +29,11 @@ describe('FMT 4.0 Ablaufmuster', () => {
     expect(muster.filter((m) => m.status === 'aktiv').length).toBe(ketten.length);
   });
 
+  it('Schrittkennungen sind über alle Ketten eindeutig (SKOS: ein Begriff je Kennung)', () => {
+    const ids = ketten.flatMap((k) => k.schritte.map((s: any) => s.id));
+    expect(ids.filter((x, i) => ids.indexOf(x) !== i)).toEqual([]);
+  });
+
   it('Ereignisse nennen gültige Lernfunktionen und Lernzustände, Zeitanteile summieren sich auf 100', () => {
     const lf = werte('lernfunktion');
     const lz = werte('lernzustand');
@@ -53,15 +58,15 @@ describe('FMT 4.0 Ablaufmuster', () => {
 });
 
 describe('FMT 4.0 Ansatzregister', () => {
-  it('führt 50 typisierte Ansätze mit gültigen Muster- und Methodenverweisen', () => {
-    expect(ansaetze.length).toBe(50);
+  it('führt 59 typisierte Ansätze mit gültigen Muster- und Methodenverweisen', () => {
+    expect(ansaetze.length).toBe(59);
     const ids = new Set(muster.map((m) => m.id));
     for (const a of ansaetze) {
       expect(['approach_family', 'principle', 'education_task', 'frame']).toContain(a.art);
       for (const m of a.muster) expect(ids.has(m), `${a.name}: ${m}`).toBe(true);
       for (const k of a.methoden) expect(methode(k), `${a.name}: ${k}`).toBe(true);
     }
-    expect(new Set(ansaetze.map((a) => a.id)).size).toBe(50);
+    expect(new Set(ansaetze.map((a) => a.id)).size).toBe(59);
   });
 });
 

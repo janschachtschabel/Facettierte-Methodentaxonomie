@@ -964,6 +964,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       /(?<!gedanken|-)\bexperiment(?!alvorlesung|ell\s+herleit)\w*|\bexperimentell\s+herleit\w*|\bexperimentier\w*|\b(?:schuler|modell|zufalls)versuch\w*|\bversuche?\s+(?:\w+\s+)?(?:durchfuhr|aufbau|plan)\w*|\b(?:spannung|stromstarke|temperatur|dichte|ph-?wert|konzentration)\w*\s+(?:\w+\s+){0,3}(?:messen|bestimmen)\b|\b(?:aufbauen|bauen)\s+und\s+(?:\w+\s+)?messen\b|\btitration\w*|\b(?:temperatur|ph|druck|licht|konzentration|substrat)abhangigkeit\w*|\bals\s+indikator\b|\bmessreihe\w*|\bstromkreis\w*\s+(?:\w+\s+){0,2}bau(?:en|t)\b|\bstofftrenn\w*(?:\s+\S+){0,8}?\s+durchfuhr\w*/,
       () => 'experiment'
     ],
+    // Entwurf 2026-12-12 (Recherche R5): task-based language learning only where the text names it. A foreign language
+    // lesson with an authentic task is handled with the speaking occasions below.
+    ['zieltyp', /\baufgabenbasiert\w*\s+(?:\w+\s+)?(?:sprach|fremdsprach|englisch|franzosisch|spanisch)\w*|\btask[-\s]?based\b|\btblt\b/, () => 'aufgabenbasiert'],
+    // Entwurf 2026-12-12 (Recherche R5/R6): work with a historical or political source (Pandel, Wineburg). A source of
+    // information, light or energy is no such source.
+    [
+      'zieltyp',
+      /\bquellen(?:arbeit|interpretation|analyse|vergleich|auswertung)\w*|\b(?:historisch|schriftlich|zeitgenossisch|archiv)\w*\s+(?:\w+\s+)?quelle\w*|\b(?:bild|text|primar|sach|ton)quelle\w*|(?<!-)\bquellen?\s+(?:\w+\s+){0,3}?(?:analysier|interpretier|auswert|erschl|untersuch|vergleich|deut|herausarbeit)\w*|\bkarikatur\w*\s*(?:analys|interpret|deut)\w*/,
+      () => 'quellenarbeit'
+    ],
     [
       'zieltyp',
       /\b(?:anamnese|beratungs|verkaufs|reklamations|mitarbeiter|entwicklungs|konflikt|kunden|eltern|bewerbungs|vorstellungs|telefon)gesprach\w*|\b\w*gesprach\w*\s+(?:\w+\s+){0,3}(?:fuhren|uben|durchspielen|simulieren)\b|\bgesprachsfuhrung\b|\bdialog\w*\s+(?:\w+\s+){0,4}(?:uben|fuhren|spielen)\b|\bsprechen\s+(?:uben|trainieren)\b|\bfokus\s+auf\s+(?:dem\s+)?sprechen\b|\bsprechubung\w*|\bsprechfertigkeit\w*|\bconversation\b|\bsmall\s*talk\b|\bsich\s+(?:selbst\s+|gegenseitig\s+)?vorstellen\b(?!,?\s+(?:wie|was|wo|warum|dass|ob)\b)|\bbestellen\s+(?:und\s+(?:\w+\s+)?)?(?:bezahlen|zahlen)\b|\bim\s+(?:cafe|restaurant)\s+bestellen\b|\bwegbeschreibung\w*|\bmundlich\w*\s+\w*prufung\w*(?:\s+\S+){0,5}?\s+simulier\w*|\w*beratung\w*(?:\s+\S+){0,7}?\s+durchspiel\w*|\bargumentationstraining\w*/,
@@ -1172,6 +1182,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     if (!('zieltyp' in kriterien) && !('zielart' in kriterien)) {
       const fremdsprache = /(?<!\bauf\s)\b(?:englisch|franzosisch|spanisch|italienisch|russisch|turkisch|chinesisch|polnisch)(?:unterricht|stunde)?\b|\b(?:english|french|spanish)\b/.exec(tPos);
       const sprechanlass = /\berzahl\w*|\bdiskussionsrunde\w*|\bdiskutier\w*|\bunterhalt(?:en|ung)\b|\bprasentier\w*|\bmundlich\w*|\brollenspiel\w*/.exec(tPos);
+      // Entwurf 2026-12-12 (Recherche R5): an authentic or communicative task in a foreign language follows the task cycle.
+      const aufgabe = /\b(?:authentisch|kommunikativ|realitatsnah|lebensnah)\w*\s+(?:\w+\s+)?(?:lern)?aufgabe\w*|\b(?:komplexe|kommunikative)\s+lernaufgabe\w*/.exec(tPos);
+      if (fremdsprache && aufgabe) take('zieltyp', 'aufgabenbasiert', `${fremdsprache[0].trim()} + ${aufgabe[0].trim()}`);
       if (fremdsprache && sprechanlass) take('zieltyp', 'sprechen', `${fremdsprache[0].trim()} + ${sprechanlass[0].trim()}`);
     }
     // Learning actions (FMT 3.0, F03) the learners themselves carry out, at most two in text order (Lesetest 2026-12-04).

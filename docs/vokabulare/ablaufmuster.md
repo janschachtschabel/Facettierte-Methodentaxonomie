@@ -25,5 +25,7 @@ Vokabular „Ablaufmuster (Zieltyp)“ der Facettierten Methodentaxonomie.
 | `erfahrung` | Erfahrungen reflektieren |  |  |
 | `simulation` | Simulation und Planspiel |  |  |
 | `rezeption` | Werk oder Text erschließen |  |  |
+| `aufgabenbasiert` | Aufgabenbasiertes Sprachenlernen (TBLT) |  |  |
+| `quellenarbeit` | Quellenarbeit |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

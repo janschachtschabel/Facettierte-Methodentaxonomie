@@ -2187,5 +2187,238 @@
         ]
       }
     ]
+  },
+  {
+    "id": "aufgabenbasiert",
+    "label": "Aufgabenbasiertes Sprachenlernen (Vorbereitung – Aufgabe – Planung und Bericht – Sprachfokus)",
+    "status": "entwurf",
+    "quelle": "Entwurf (2026-12-12) nach Willis 1996 (A Framework for Task-Based Learning; nicht in OpenAlex, Angabe aus Jans Recherche R5) und Nunan 2004 (Task-Based Language Teaching, CUP, doi:10.1017/cbo9780511667336); Wirksamkeit: Bryfonski & McKay 2017 (doi:10.1177/1362168817744389)",
+    "schritte": [
+      {
+        "id": "tb1",
+        "label": "Thema und Aufgabe einführen, Redemittel aktivieren",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.listen_watch",
+          "act.read",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Aufgabenverständnis und Redemittel",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "methoden": [
+          "woerterwiese",
+          "brainstorming"
+        ]
+      },
+      {
+        "id": "tb2",
+        "label": "Aufgabe in Paaren oder Gruppen lösen",
+        "funktion": [
+          "anwendung",
+          "problemloesen"
+        ],
+        "handlung": [
+          "act.negotiate",
+          "act.ask",
+          "act.explain",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Aufgabenergebnis (Lösung, Entscheidung, Liste)",
+        "ziel": "loesungsversuche",
+        "rolle": "haupt",
+        "zeitanteil": 35,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ],
+        "methoden": [
+          "mystery-methode",
+          "world-cafe"
+        ]
+      },
+      {
+        "id": "tb3",
+        "label": "Bericht planen und vorstellen",
+        "funktion": [
+          "anwendung"
+        ],
+        "handlung": [
+          "act.plan",
+          "act.present",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Bericht über das Aufgabenergebnis",
+        "ziel": "transfer-gezeigt",
+        "rolle": "haupt",
+        "zeitanteil": 25,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ],
+        "methoden": [
+          "galeriemethode",
+          "poster-session",
+          "lernprodukt-galerie"
+        ]
+      },
+      {
+        "id": "tb4",
+        "label": "Sprachfokus: Formen bewusst machen und üben",
+        "funktion": [
+          "konsolidierung",
+          "verstehen"
+        ],
+        "handlung": [
+          "act.analyse",
+          "act.compare",
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "geklärte und geübte Sprachformen",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "sicherung",
+        "zeitanteil": 25,
+        "wissensart": [
+          "prozeduren",
+          "fakten"
+        ],
+        "methoden": [
+          "uebung-variation",
+          "lerntempo-duett",
+          "zickzack-dialog"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quellenarbeit",
+    "label": "Quellenarbeit (Fragestellung – Erschließen – Kontext und Vergleich – Deutung und Urteil)",
+    "status": "entwurf",
+    "quelle": "Entwurf (2026-12-12) nach Pandel 2003 (Quelleninterpretation, doi:10.46499/973), Wineburg 1991 (sourcing, contextualization, corroboration; doi:10.1037/0022-0663.83.1.73) und Reisman 2012 (Reading Like a Historian, doi:10.1080/07370008.2011.634081)",
+    "schritte": [
+      {
+        "id": "qa1",
+        "label": "Fragestellung klären und Quelle einordnen",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.recall",
+          "act.observe"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Leitfrage und Quellenangaben (Autor, Zeit, Art)",
+        "ziel": "problem-erschlossen",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "methoden": [
+          "stummer-impuls"
+        ]
+      },
+      {
+        "id": "qa2",
+        "label": "Quelle beschreiben und erschließen",
+        "funktion": [
+          "erwerb",
+          "verstehen"
+        ],
+        "handlung": [
+          "act.read",
+          "act.observe",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Beschreibung und Inhaltswiedergabe der Quelle",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "konzepte",
+          "fakten"
+        ],
+        "methoden": [
+          "text-exzerpieren",
+          "sq3r-lesemethode",
+          "reziprokes-lesen",
+          "gruppenpuzzle"
+        ]
+      },
+      {
+        "id": "qa3",
+        "label": "Analysieren, in den Kontext stellen und mit anderen Quellen vergleichen",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.analyse",
+          "act.compare",
+          "act.investigate"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "Analyse mit Perspektive und Kontext",
+        "ziel": "konzept-gesichert",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "konzepte"
+        ],
+        "methoden": [
+          "partnerpuzzle",
+          "mystery-methode"
+        ]
+      },
+      {
+        "id": "qa4",
+        "label": "Deuten und Sach- oder Werturteil begründen",
+        "funktion": [
+          "anwendung",
+          "metakognition"
+        ],
+        "handlung": [
+          "act.judge",
+          "act.justify",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "begründetes Urteil zur Leitfrage",
+        "ziel": "transfer-gezeigt",
+        "rolle": "sicherung",
+        "zeitanteil": 25,
+        "wissensart": [
+          "konzepte",
+          "einstellungen"
+        ],
+        "methoden": [
+          "dynamische-urteilsbildung",
+          "karikatur-bildanalyse",
+          "pro-contra-debatte"
+        ]
+      }
+    ]
   }
 ]

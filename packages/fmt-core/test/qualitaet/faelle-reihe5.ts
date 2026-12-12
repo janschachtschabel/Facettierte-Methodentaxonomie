@@ -117,7 +117,7 @@ export const REIHE5: Qualitaetsfall[] = [
   {
     id: 's1-geschichte-karikatur',
     text: 'Geschichte Klasse 9, Weimarer Republik, Quellenarbeit mit Karikaturen, 45 Minuten, 25 Schüler',
-    erwartet: { ketteNicht: 'kooperatives-lernen', angenommen: ['zielart'], enthaelt: 'karikatur-bildanalyse' },
+    erwartet: { kette: 'quellenarbeit', enthaelt: 'karikatur-bildanalyse' },
     bekannt: { enthaelt: QD2 }
   },
   {

@@ -1,6 +1,6 @@
 {
   "schema_version": "4.0.0",
-  "hinweis": "Didaktische Ansätze, typisiert. art: approach_family (bestimmt oder variiert ein Ablaufmuster), principle (Regel, die auf Ereignisse aller Muster wirkt), education_task (Bildungsaufgabe/Zielbezug), frame (umschließt ein Kernmuster). Ein Ansatz erzeugt nur dann ein eigenes Muster, wenn er eine eigene Folge von Pflichtereignissen verlangt. beschreibung und kennzeichen: Entwurf (Claude, 2026-12-11), fachlich ungeprüft.",
+  "hinweis": "Didaktische Ansätze, typisiert. art: approach_family (bestimmt oder variiert ein Ablaufmuster), principle (Regel, die auf Ereignisse aller Muster wirkt), education_task (Bildungsaufgabe/Zielbezug), frame (umschließt ein Kernmuster). Ein Ansatz erzeugt nur dann ein eigenes Muster, wenn er eine eigene Folge von Pflichtereignissen verlangt. beschreibung und kennzeichen: Entwurf (Claude, 2026-12-11), fachlich ungeprüft. Neun Einträge mit status entwurf und quelle (2026-12-12, Recherche R5/R6): Quellen per OpenAlex geprüft, wo angegeben; noch ohne fachliche Durchsicht.",
   "arten": {
     "approach_family": "Ansatzfamilie",
     "principle": "Querschnittsprinzip",
@@ -967,6 +967,199 @@
         "laufende Diagnose des Lernstands",
         "Weiter erst nach Erreichen des Ziels"
       ]
+    },
+    {
+      "id": "approach.direkte-instruktion",
+      "name": "Direkte Instruktion",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "muster",
+      "muster": [
+        "sequence.explicit_instruction"
+      ],
+      "methoden": [
+        "direkte-instruktion",
+        "rosenshine-daily-review",
+        "gradual-release"
+      ],
+      "beschreibung": "Die Lehrkraft führt planvoll durch kleine Lernschritte: Sie wiederholt Vorwissen, erklärt und zeigt vor, leitet die Übung an und gibt sie schrittweise an die Lernenden ab.",
+      "kennzeichen": [
+        "kleine Schritte mit Modellieren und lautem Denken",
+        "angeleitete Übung mit häufiger Verständnisprüfung",
+        "Abgabe an selbstständige Übung und Wiederholung"
+      ],
+      "quelle": "Rosenshine 2012 (American Educator 36(1)); Stockard et al. 2018 (doi:10.3102/0034654317751919); Kirschner, Sweller & Clark 2006 (doi:10.1207/s15326985ep4102_1)",
+      "status": "entwurf"
+    },
+    {
+      "id": "approach.offener-unterricht",
+      "name": "Offener Unterricht",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.self_regulated_learning"
+      ],
+      "methoden": [
+        "freiarbeit",
+        "wochenplanarbeit",
+        "lernwerkstatt",
+        "stationenlernen"
+      ],
+      "beschreibung": "Lernende bestimmen in einem vorbereiteten Rahmen mit, was, wann, wie und mit wem sie lernen. Der Grad der Öffnung reicht von organisatorischer bis zu inhaltlicher Mitbestimmung.",
+      "kennzeichen": [
+        "Wahl von Aufgaben, Zeit und Sozialform",
+        "vorbereitete Lernumgebung und Material",
+        "Lehrkraft berät und begleitet"
+      ],
+      "quelle": "Peschel 2003 (Offener Unterricht, Schneider Hohengehren); Bohl & Kucharz 2010 (Offener Unterricht heute, Beltz)",
+      "status": "entwurf"
+    },
+    {
+      "id": "approach.konstruktivistisch",
+      "name": "Konstruktivistisch",
+      "bereich": "Schule",
+      "art": "principle",
+      "einordnung": "prinzip",
+      "muster": [],
+      "methoden": [
+        "entdeckendes-lernen",
+        "gemeinschaftliche-wissenskonstruktion"
+      ],
+      "beschreibung": "Wissen wird von den Lernenden selbst aufgebaut, nicht übertragen. Unterricht knüpft an Vorstellungen an, lässt sie erproben und im Austausch verändern.",
+      "kennzeichen": [
+        "Anknüpfen an Vorwissen und Vorstellungen",
+        "eigene Konstruktion statt Übernahme",
+        "Aushandeln von Bedeutungen im Austausch"
+      ],
+      "quelle": "Reich 2004 (Konstruktivistische Didaktik, Beltz); Kritik: Kirschner, Sweller & Clark 2006 (doi:10.1207/s15326985ep4102_1)",
+      "status": "entwurf"
+    },
+    {
+      "id": "approach.kompetenzorientiert",
+      "name": "Kompetenzorientiert",
+      "bereich": "Schule",
+      "art": "principle",
+      "einordnung": "prinzip",
+      "muster": [],
+      "methoden": [
+        "transferaufgabe",
+        "lernportfolio"
+      ],
+      "beschreibung": "Unterricht richtet sich auf Kompetenzen, also auf Wissen und Können, das Lernende in neuen Anforderungssituationen anwenden. Ziele, Aufgaben und Überprüfung beziehen sich darauf.",
+      "kennzeichen": [
+        "Ziele als Können in Situationen formuliert",
+        "Anwendungs- und Transferaufgaben",
+        "Lernstand an Kompetenzerwartungen gemessen"
+      ],
+      "quelle": "Weinert 2001 (Leistungsmessungen in Schulen, Beltz); Klieme et al. 2003 (Zur Entwicklung nationaler Bildungsstandards, BMBF-Expertise)",
+      "status": "entwurf"
+    },
+    {
+      "id": "approach.montessori",
+      "name": "Montessori-Pädagogik",
+      "bereich": "Elementar/Primar",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.self_regulated_learning"
+      ],
+      "methoden": [
+        "freiarbeit",
+        "drei-stufen-lektion"
+      ],
+      "beschreibung": "Kinder arbeiten in einer vorbereiteten Umgebung frei mit didaktischem Material, das Fehler selbst sichtbar macht. Die Lehrkraft führt Material in kurzen Lektionen ein und beobachtet.",
+      "kennzeichen": [
+        "vorbereitete Umgebung mit Sinnesmaterial",
+        "Freiarbeit mit Fehlerkontrolle im Material",
+        "altersgemischte Gruppen"
+      ],
+      "quelle": "Lillard & Else-Quest 2006 (Science 313, doi:10.1126/science.1132362); Reformpädagogik, Entwurf",
+      "status": "entwurf"
+    },
+    {
+      "id": "approach.waldorf",
+      "name": "Waldorfpädagogik",
+      "bereich": "Schule",
+      "art": "frame",
+      "einordnung": "rahmen",
+      "muster": [],
+      "methoden": [
+        "epochenunterricht"
+      ],
+      "beschreibung": "Unterricht in Epochen, mit künstlerischen und handwerklichen Anteilen und einem Lehrplan nach Entwicklungsstufen. Grundlage ist die Anthroposophie Rudolf Steiners, die wissenschaftlich umstritten ist.",
+      "kennzeichen": [
+        "Epochenunterricht im Hauptunterricht",
+        "künstlerisch-handwerkliche Tätigkeit",
+        "Lehrplan nach Entwicklungsstufen"
+      ],
+      "quelle": "Rawson 2021 (Steiner Waldorf Pedagogy in Schools: A Critical Introduction, doi:10.4324/9780429319679); Uhrmacher 1995 (doi:10.1080/03626784.1995.11076190)",
+      "status": "entwurf"
+    },
+    {
+      "id": "approach.jenaplan",
+      "name": "Jenaplan-Pädagogik",
+      "bereich": "Schule",
+      "art": "frame",
+      "einordnung": "rahmen",
+      "muster": [],
+      "methoden": [
+        "jenaplan-kreis",
+        "wochenplanarbeit"
+      ],
+      "beschreibung": "Die Schule als Lebensgemeinschaft: altersgemischte Stammgruppen, ein Wochenplan im Rhythmus von Gespräch, Spiel, Arbeit und Feier, der Kreis als Ort des Gesprächs.",
+      "kennzeichen": [
+        "altersgemischte Stammgruppen",
+        "Rhythmus aus Gespräch, Spiel, Arbeit und Feier",
+        "Kreisgespräch"
+      ],
+      "quelle": "Petersen (Der kleine Jena-Plan, 1927); bibliografisch nicht geprüft, Entwurf",
+      "status": "entwurf"
+    },
+    {
+      "id": "approach.freinet",
+      "name": "Freinet-Pädagogik",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.creative_production"
+      ],
+      "methoden": [
+        "freinet-druckerei",
+        "klassenrat",
+        "wochenplanarbeit"
+      ],
+      "beschreibung": "Lernende schreiben freie Texte, drucken und veröffentlichen sie, korrespondieren mit anderen Klassen und regeln das Zusammenleben im Klassenrat. Lernen geht von echten Anlässen aus.",
+      "kennzeichen": [
+        "freier Text und Klassendruckerei",
+        "Korrespondenz und Veröffentlichung",
+        "Klassenrat und Arbeitsplan"
+      ],
+      "quelle": "Freinet (Pädagogische Texte); bibliografisch nicht geprüft, Entwurf",
+      "status": "entwurf"
+    },
+    {
+      "id": "approach.aufgabenbasiert",
+      "name": "Aufgabenbasiert (TBLT)",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "muster",
+      "muster": [
+        "sequence.task_based_language"
+      ],
+      "methoden": [
+        "mystery-methode",
+        "galeriemethode"
+      ],
+      "beschreibung": "Im Fremdsprachenunterricht steht eine bedeutungsvolle Aufgabe im Mittelpunkt. Lernende lösen sie mit den Mitteln, die sie haben, berichten darüber und betrachten danach gezielt Sprachformen.",
+      "kennzeichen": [
+        "Aufgabe mit echtem Ergebnis vor der Formarbeit",
+        "Bedeutung vor Form",
+        "Sprachfokus nach der Aufgabe"
+      ],
+      "quelle": "Willis 1996 (A Framework for Task-Based Learning, Longman; nicht in OpenAlex); Nunan 2004 (doi:10.1017/cbo9780511667336); Bryfonski & McKay 2017 (doi:10.1177/1362168817744389)",
+      "status": "entwurf"
     }
   ]
 }
