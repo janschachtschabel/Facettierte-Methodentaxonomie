@@ -179,7 +179,7 @@ describe('E5 laden', () => {
     const index = await ladeE5(dist, data, { FMT_E5_MODEL_DIR: MINI, FMT_E5_DTYPE: 'q8' });
     expect(index?.modelId).toBe('e5-mini (q8)');
     const r = await index!.analyse('wir diskutieren');
-    expect(r.zielart).toHaveLength(9);
+    expect(r.zielart).toHaveLength(12);
     expect(Object.keys(r.werte).length).toBeGreaterThan(20);
   });
 

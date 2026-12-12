@@ -53,8 +53,8 @@ export function ladeGutachtenReal(): Record<string, string[]> {
   return (JSON.parse(fs.readFileSync(datei, 'utf8')) as { fehlbesetzt: Record<string, string[]> }).fehlbesetzt;
 }
 
-export function ladeFaelleReal(): FallReal[] {
-  const datei = path.join(HIER, 'faelle.json');
+export function ladeFaelleReal(name = 'faelle.json'): FallReal[] {
+  const datei = path.isAbsolute(name) ? name : path.join(HIER, name);
   if (!fs.existsSync(datei)) return [];
   const roh = JSON.parse(fs.readFileSync(datei, 'utf8')) as FallReal[] | { faelle: FallReal[] };
   return (Array.isArray(roh) ? roh : roh.faelle).filter((f) => f.verlaufsplan);

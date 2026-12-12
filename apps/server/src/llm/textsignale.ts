@@ -44,9 +44,9 @@ export interface E5Schwelle {
 export const E5_SCHWELLEN_STANDARD: Record<string, E5Schwelle> = {
   // Gemessen & kalibriert 2026-12-06 (docs/qualitaet/e5-schwellen.md + LLM-Judge-Audit loop14):
   // Hoehere Schwellen (0.86) fuer satzweise Taxonomie-Felder verhindern Ueber-Triggerung (z. B. enaktiv 117/300 -> 26/300).
+  // WLO-Blindurteil 2026-12-12 (Paarvergleich je E5-Weg): engagement, interaktion und repraesentation aus dem ganzen
+  // Text zu füllen verschlechterte die Pläne (10:26, 18:27, 28:51); diese Felder füllt E5 nicht mehr.
   ansatz: { score: 0.84, abstand: 0.01 },
-  engagement: { score: 0.84, abstand: 0.01 },
-  interaktion: { score: 0.86, abstand: 0.01, satzweise: true },
   vorwissen: { score: 0.84, abstand: 0.01 },
   komplexitaet: { score: 0.86, abstand: 0.01, satzweise: true },
   fachbereich: { score: 0.84, abstand: 0.01 },
@@ -54,7 +54,6 @@ export const E5_SCHWELLEN_STANDARD: Record<string, E5Schwelle> = {
   raum: { score: 0.86, abstand: 0.02, satzweise: true },
   handlung: { score: 0.84, abstand: 0.01, satzweise: true },
   weltbezug: { score: 0.86, abstand: 0.01, satzweise: true },
-  repraesentation: { score: 0.86, abstand: 0.01, satzweise: true },
   feedback: { score: 0.86, abstand: 0.01, satzweise: true },
   rolle: { score: 0.86, abstand: 0.01, satzweise: true },
   lernzielniveau: { score: 0.86, abstand: 0.01 }
@@ -148,7 +147,9 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
   if (!t.trim()) return { engine: 'regeln' };
   const extern = Boolean(e.e5Zielart?.length || (e.e5Methods && Object.keys(e.e5Methods).length));
   const e5 = !extern && !e.vorgegeben && store.e5 ? await store.e5.analyse(t) : null;
-  const extZielart = e.e5Zielart ?? e5?.zielart;
+  // E5 guesses the goal kind only from outside (the user's LLM via e5Zielart): the server's own whole-text guess chose
+  // worse chains in the WLO sets (dev 184 → 169/278 fitting, blind 15:19 against without it, 2026-12-12).
+  const extZielart = e.e5Zielart;
   const extMethods = e.e5Methods ?? e5?.methods;
   const engine: Textsignale['engine'] = extern ? 'extern' : e5 ? 'e5' : store.model2vec ? 'model2vec' : 'regeln';
   let zielart: string | undefined;
@@ -209,7 +210,7 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
       } else if (isStrictZielart && second && second[1] >= 0.815 && second[0] !== 'urteilen' && second[0] !== 'gestalten') {
         inferred = second[0];
       }
-    } else if (!inferred && store.model2vec) {
+    } else if (!inferred && store.model2vec && !e5) {
       const zHits = store.model2vec.classifyZielart(t).filter((h) => isPhysContext || (h.code !== 'bewegung' && h.code !== 'kondition'));
       const top = zHits[0];
       const second = zHits[1];
