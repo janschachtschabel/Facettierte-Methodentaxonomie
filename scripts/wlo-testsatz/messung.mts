@@ -13,21 +13,36 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildApp } from '../../apps/server/src/app.js';
-import { ladeE5 } from '../../apps/server/src/embeddings/e5-laden.js';
+import { e5Crosswalks, e5Einstellung } from '../../apps/server/src/embeddings/e5-laden.js';
+import { buildE5Index, type E5Index } from '../../apps/server/src/embeddings/e5-index.js';
+import { loadE5Encoder } from '../../apps/server/src/embeddings/e5.js';
 import { loadCatalogStore } from '../../apps/server/src/catalog-store.js';
+import { aufnehmend, wiedergabe } from './e5-aufnahme.mjs';
 import { eingabeText, ladeFaelleReal, pruefeReal, type PlanAntwort } from '../../apps/server/test/wlo-real/pruefe.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const label = process.argv[2] || 'messung';
 const paareDatei = process.argv[3];
 
-const mitE5 = process.env.FMT_MESSUNG_E5 === '1';
-let e5: Awaited<ReturnType<typeof ladeE5>> = null;
-if (mitE5) {
-  const store = loadCatalogStore(path.join(ROOT, 'dist-data'));
-  e5 = await ladeE5(path.join(ROOT, 'dist-data'), store.data, process.env, undefined, store.suchkern.data);
-  if (!e5) throw new Error('E5 nicht geladen: Modell unter FMT_E5_MODEL_DIR fehlt');
-  console.error(`E5 geladen: ${e5.modelId}`);
+// FMT_MESSUNG_E5=1: Modell laden und jede Kodierung in FMT_MESSUNG_E5_AUFNAHME aufzeichnen (Standard
+// evaluation/wlo-real/e5-aufnahme.json.gz); =wiedergabe: E5 ohne Modell aus dieser Aufnahme nachspielen.
+const e5Modus = process.env.FMT_MESSUNG_E5 || '';
+const aufnahmeDatei = process.env.FMT_MESSUNG_E5_AUFNAHME || path.join(ROOT, 'evaluation', 'wlo-real', 'e5-aufnahme.json.gz');
+let e5: E5Index | null = null;
+let aufnahme: ReturnType<typeof aufnehmend> | null = null;
+if (e5Modus) {
+  const distDataDir = path.join(ROOT, 'dist-data');
+  const store = loadCatalogStore(distDataDir);
+  let encoder;
+  if (e5Modus === 'wiedergabe') encoder = wiedergabe(aufnahmeDatei);
+  else {
+    const { dir, variante } = e5Einstellung(distDataDir, process.env);
+    const inner = dir ? await loadE5Encoder(dir, variante) : null;
+    if (!inner) throw new Error('E5 nicht geladen: Modell unter FMT_E5_MODEL_DIR fehlt');
+    encoder = aufnahme = aufnehmend(inner, aufnahmeDatei);
+  }
+  e5 = await buildE5Index(encoder, store.data, null, store.suchkern.data, e5Crosswalks(distDataDir, store.data, process.env));
+  console.error(`E5 geladen (${e5Modus}): ${e5.modelId}`);
 }
 const app = await buildApp({
   distDataDir: path.join(ROOT, 'dist-data'),
@@ -45,6 +60,7 @@ for (const f of faelle) {
   plaene.push(r.json());
 }
 await app.close();
+if (aufnahme) console.error(`E5-Aufnahme: ${aufnahme.speichern()} Texte`);
 const e = pruefeReal(faelle, plaene);
 const pct = (c: { ok: number; n: number }) => `${c.ok}/${c.n} (${c.n ? Math.round((c.ok / c.n) * 1000) / 10 : 0} %)`;
 const kennzahlen = {
