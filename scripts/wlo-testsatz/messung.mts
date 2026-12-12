@@ -43,6 +43,22 @@ if (e5Modus) {
   }
   e5 = await buildE5Index(encoder, store.data, null, store.suchkern.data, e5Crosswalks(distDataDir, store.data, process.env));
   console.error(`E5 geladen (${e5Modus}): ${e5.modelId}`);
+  // FMT_MESSUNG_E5_WEGE: nur diese E5-Wege wirken (zielart, methoden, werte; Standard alle), für Ablationen.
+  const wege = new Set((process.env.FMT_MESSUNG_E5_WEGE || 'zielart,methoden,werte').split(','));
+  const schemas = process.env.FMT_MESSUNG_E5_SCHEMAS?.trim() ? new Set(process.env.FMT_MESSUNG_E5_SCHEMAS.split(',')) : null;
+  const voll = e5;
+  e5 = {
+    ...voll,
+    async analyse(text: string) {
+      const a = await voll.analyse(text);
+      return {
+        ...a,
+        zielart: wege.has('zielart') ? a.zielart : [],
+        methods: wege.has('methoden') ? a.methods : {},
+        werte: !wege.has('werte') ? {} : schemas ? Object.fromEntries(Object.entries(a.werte).filter(([s]) => schemas.has(s))) : a.werte
+      };
+    }
+  };
 }
 const app = await buildApp({
   distDataDir: path.join(ROOT, 'dist-data'),

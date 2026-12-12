@@ -44,9 +44,9 @@ export interface E5Schwelle {
 export const E5_SCHWELLEN_STANDARD: Record<string, E5Schwelle> = {
   // Gemessen & kalibriert 2026-12-06 (docs/qualitaet/e5-schwellen.md + LLM-Judge-Audit loop14):
   // Hoehere Schwellen (0.86) fuer satzweise Taxonomie-Felder verhindern Ueber-Triggerung (z. B. enaktiv 117/300 -> 26/300).
+  // WLO-Blindurteil 2026-12-12 (Paarvergleich je E5-Weg): engagement, interaktion und repraesentation aus dem ganzen
+  // Text zu füllen verschlechterte die Pläne (10:26, 18:27, 28:51); diese Felder füllt E5 nicht mehr.
   ansatz: { score: 0.84, abstand: 0.01 },
-  engagement: { score: 0.84, abstand: 0.01 },
-  interaktion: { score: 0.86, abstand: 0.01, satzweise: true },
   vorwissen: { score: 0.84, abstand: 0.01 },
   komplexitaet: { score: 0.86, abstand: 0.01, satzweise: true },
   fachbereich: { score: 0.84, abstand: 0.01 },
@@ -54,7 +54,6 @@ export const E5_SCHWELLEN_STANDARD: Record<string, E5Schwelle> = {
   raum: { score: 0.86, abstand: 0.02, satzweise: true },
   handlung: { score: 0.84, abstand: 0.01, satzweise: true },
   weltbezug: { score: 0.86, abstand: 0.01, satzweise: true },
-  repraesentation: { score: 0.86, abstand: 0.01, satzweise: true },
   feedback: { score: 0.86, abstand: 0.01, satzweise: true },
   rolle: { score: 0.86, abstand: 0.01, satzweise: true },
   lernzielniveau: { score: 0.86, abstand: 0.01 }
