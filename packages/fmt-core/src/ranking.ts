@@ -51,8 +51,6 @@ export interface SoftScoreParts {
   handlungFremd?: 'neben' | 'fremd';
   /** The step names task types (Leisen) and the method serves none of them. */
   aufgabentypFremd?: boolean;
-  /** A social form, tool or aid (Baustein.schrittklasse) would fill a step that asks for learning actions on its own. */
-  rahmenImSchritt?: boolean;
   /** Combined soft adjustment from extended taxonomy facets (weltbezug, repraesentation, feedback, steuerung, sequenz, rolle, aufgabe AFB/context). Negative = better fit. */
   taxonomiePassung?: number;
 }
@@ -80,9 +78,10 @@ export const SOFT_WEIGHTS = {
   begleitziel: -0.5,
   bevorzugt: -5,
   spezialisiertOhneAnlass: 4.0,
-  handlungFremd: Number(process.env.FMT_SP_HANDLUNG ?? 2.5),
-  aufgabentypFremd: Number(process.env.FMT_SP_AUFGABE ?? 1.5),
-  rahmenImSchritt: Number(process.env.FMT_SP_RAHMEN ?? 3)
+  // Schrittpassung (2026-12-12), kalibriert am Phasenurteil (Stufen 1,5/2,5/5): 5 gewann knapp. A penalty for social
+  // forms, tools and aids in work steps lost in the blind judgement (Partnerarbeit as securing step was judged fitting).
+  handlungFremd: 5,
+  aufgabentypFremd: 3
 } as const;
 
 /**
@@ -123,7 +122,6 @@ export interface SoftScoreTrace {
     spezialisiertOhneAnlass: number;
     handlungFremd: number;
     aufgabentypFremd: number;
-    rahmenImSchritt: number;
     taxonomiePassung: number;
   };
 }
@@ -152,7 +150,6 @@ export function explainSoftScore(p: SoftScoreParts): SoftScoreTrace {
     spezialisiertOhneAnlass: p.spezialisiertOhneAnlass ? w.spezialisiertOhneAnlass : 0,
     handlungFremd: p.handlungFremd === 'fremd' ? w.handlungFremd : p.handlungFremd === 'neben' ? w.handlungFremd / 2 : 0,
     aufgabentypFremd: p.aufgabentypFremd ? w.aufgabentypFremd : 0,
-    rahmenImSchritt: p.rahmenImSchritt ? w.rahmenImSchritt : 0,
     taxonomiePassung: p.taxonomiePassung ?? 0
   };
   const gesamt = Object.values(beitraege).reduce((sum, v) => sum + v, 0);

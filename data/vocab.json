@@ -1758,6 +1758,33 @@
             "praktisch"
           ],
           "lesart": "handlung"
+        },
+        {
+          "id": "erfahrung",
+          "label": "Erfahrungen und Haltungen reflektieren (Entwurf)",
+          "wissensart": [
+            "einstellungen",
+            "konzepte"
+          ],
+          "lesart": "wissen"
+        },
+        {
+          "id": "simulation",
+          "label": "In Simulation und Planspiel handeln (Entwurf)",
+          "wissensart": [
+            "konzepte",
+            "einstellungen"
+          ],
+          "lesart": "wissen"
+        },
+        {
+          "id": "rezeption",
+          "label": "Werke und Texte erschließen (Entwurf)",
+          "wissensart": [
+            "konzepte",
+            "einstellungen"
+          ],
+          "lesart": "wissen"
         }
       ]
     },

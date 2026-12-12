@@ -214,7 +214,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(alle.regeln).toHaveLength(16);
     expect(alle.regeln[0]).toEqual(expect.objectContaining({ id: expect.any(String), name: expect.any(String), wirkung: expect.any(String), grundlage: expect.any(String) }));
     expect(alle.raumtypen.map((r: { id: string }) => r.id)).toEqual(expect.arrayContaining(['klassenraum', 'fachraum']));
-    expect(alle.zielarten).toHaveLength(9);
+    expect(alle.zielarten).toHaveLength(12);
     // Rules carry text and W fields like /api/v1/meta; the description names the new lists.
     expect(alle.regeln[0]).toEqual(expect.objectContaining({ text: expect.any(String), wfelder: expect.any(Array) }));
     const { tools: alleTools } = await client.listTools();

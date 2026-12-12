@@ -57,7 +57,7 @@ describe('W-Raster in der Oberfläche', () => {
 
     const sec = sectionOf('Ablaufplanung: wie der Baukasten Methoden zu einem Ablauf zusammensetzt');
     const ziele = within(sec).getByRole('table', { name: 'Zielarten' });
-    expect(within(ziele).getAllByRole('row').slice(1).length).toBe(9);
+    expect(within(ziele).getAllByRole('row').slice(1).length).toBe(12);
     expect(within(ziele).getByText(/Urteilsbildung/)).toBeTruthy();
     expect(within(ziele).getAllByText(/Kontrovers diskutieren und abwägen/).length).toBeGreaterThan(0);
 

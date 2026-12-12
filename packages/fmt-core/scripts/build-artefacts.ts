@@ -456,6 +456,10 @@ export function buildContext(D: FmtData) {
     belegung: { '@id': 'fmt:belegung', '@container': '@set' },
     arrangement: { '@id': 'fmt:arrangement', '@type': '@id' },
     baustein: { '@id': 'fmt:baustein', '@type': '@vocab', '@context': { '@vocab': NS + 'baustein/' } },
+    handlung: { '@id': 'fmt:handlung', '@container': '@set' },
+    handlungNeben: { '@id': 'fmt:handlungNeben', '@container': '@set' },
+    aufgabentyp: { '@id': 'fmt:aufgabentyp', '@container': '@set' },
+    schrittklasse: { '@id': 'fmt:schrittklasse' },
     // Reasons of the Eignung statements: the inner keys name the statement, not the vocabulary of the same name.
     eignungsgrund: {
       '@id': 'fmt:eignungsgrund',
@@ -637,6 +641,11 @@ export function buildSchema(D: FmtData) {
       beschreibungsstufe: vocabProp.beschreibungsstufe,
       reichweite: vocabProp.reichweite,
       lernfunktion: Object.assign({ minItems: 1 }, vocabProp.lernfunktion),
+      // Schrittpassung (Entwurf, data/entwurf/schrittpassung.json): core and side learning actions, task types, kind.
+      handlung: { type: 'array', uniqueItems: true, items: { type: 'string', pattern: '^act\\.[a-z_]+$' } },
+      handlungNeben: { type: 'array', uniqueItems: true, items: { type: 'string', pattern: '^act\\.[a-z_]+$' } },
+      aufgabentyp: { type: 'array', uniqueItems: true, items: { enum: ['konfrontation', 'erarbeitung', 'vertiefung', 'uebung', 'transfer', 'reflexion'] } },
+      schrittklasse: { enum: ['methode', 'grossform', 'sozialform', 'werkzeug', 'hilfe'] },
       engagement: vocabProp.engagement,
       weltbezug: vocabProp.weltbezug,
       anleitung: Object.assign({ minItems: 1 }, vocabProp.anleitung),

@@ -15,5 +15,8 @@ Art des Lernziels; legt fest, welche Wissensarten (D1) und welche Nachweisformen
 | `urteilen` | Urteilen und Werten, auch Werkbetrachtung |  |  |
 | `gestalten` | Gestalten und Produzieren |  |  |
 | `handlung` | Berufliche Handlung |  |  |
+| `erfahrung` | Erfahrungen und Haltungen reflektieren (Entwurf) |  |  |
+| `simulation` | In Simulation und Planspiel handeln (Entwurf) |  |  |
+| `rezeption` | Werke und Texte erschließen (Entwurf) |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

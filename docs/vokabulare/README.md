@@ -8,7 +8,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 
 | Kennung | Titel | Werte | Herkunft | genutzt von Facette | Seite · TTL |
 |---|---|---:|---|---|---|
-| `ablaufmuster` | Ablaufmuster (Zieltyp) | 16 | FMT | – | [Seite](ablaufmuster.md) · `/vocabs/ablaufmuster.ttl` |
+| `ablaufmuster` | Ablaufmuster (Zieltyp) | 19 | FMT | – | [Seite](ablaufmuster.md) · `/vocabs/ablaufmuster.ttl` |
 | `actions` | Handlungen: erster fachübergreifender Bestand | 22 | FMT | `performance.action` | [Seite](actions.md) · `/vocabs/actions.ttl` |
 | `adaptivitaet` | Adaptivität | 11 | FMT, Abbildung auf OEH (1) | – | [Seite](adaptivitaet.md) · `/vocabs/adaptivitaet.ttl` |
 | `adaptivitaet__differenzierung` | Adaptivität – Differenzierung | 3 | FMT | `differentiation.mode` | [Seite](adaptivitaet__differenzierung.md) · `/vocabs/adaptivitaet__differenzierung.ttl` |
@@ -47,7 +47,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `feedback__informationsgehalt` | Feedback & Bewertung – Informationsgehalt | 3 | FMT | `feedback.information` | [Seite](feedback__informationsgehalt.md) · `/vocabs/feedback__informationsgehalt.ttl` |
 | `feedback__quelle` | Feedback & Bewertung – Quelle | 4 | FMT | `feedback.source` | [Seite](feedback__quelle.md) · `/vocabs/feedback__quelle.ttl` |
 | `feedback__zeitpunkt` | Feedback & Bewertung – Zeitpunkt | 2 | FMT | `feedback.timing` | [Seite](feedback__zeitpunkt.md) · `/vocabs/feedback__zeitpunkt.ttl` |
-| `funktionskette` | Funktionskette | 88 | FMT, Abbildung auf OEH (4) | – | [Seite](funktionskette.md) · `/vocabs/funktionskette.ttl` |
+| `funktionskette` | Funktionskette | 103 | FMT, Abbildung auf OEH (4) | – | [Seite](funktionskette.md) · `/vocabs/funktionskette.ttl` |
 | `geraetearbeit` | Gerätearbeit der Lernenden | 3 | FMT | `requirements.learner_devices` | [Seite](geraetearbeit.md) · `/vocabs/geraetearbeit.ttl` |
 | `interaktion` | Interaktionsstruktur | 6 | FMT, Abbildung auf OEH (1) | `activity.grouping` | [Seite](interaktion.md) · `/vocabs/interaktion.ttl` |
 | `kanal` | Kanal | 3 | FMT | `representation.channel` | [Seite](kanal.md) · `/vocabs/kanal.ttl` |
@@ -84,7 +84,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `typisierung__instrument_purposes` | Einsatzzweck | 65 | FMT | `method.purpose` | [Seite](typisierung__instrument_purposes.md) · `/vocabs/typisierung__instrument_purposes.ttl` |
 | `vorwissen` | Vorwissen | 3 | FMT | `learner.prior_knowledge` | [Seite](vorwissen.md) · `/vocabs/vorwissen.ttl` |
 | `weltbezug` | Weltbezug | 4 | FMT | `world.reference` | [Seite](weltbezug.md) · `/vocabs/weltbezug.ttl` |
-| `zielart` | Zielart | 9 | FMT | `objective.kind` | [Seite](zielart.md) · `/vocabs/zielart.ttl` |
+| `zielart` | Zielart | 12 | FMT | `objective.kind` | [Seite](zielart.md) · `/vocabs/zielart.ttl` |
 
 ## Entwürfe
 

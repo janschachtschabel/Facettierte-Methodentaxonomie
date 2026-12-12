@@ -4877,10 +4877,10 @@
     "tandem-lernen": {
       "klasse": "methode",
       "kern": [
+        "act.execute_procedure",
         "act.give_feedback"
       ],
       "neben": [
-        "act.execute_procedure",
         "act.explore",
         "act.listen_watch",
         "act.monitor_adjust"
@@ -4888,7 +4888,8 @@
       "aufgabentyp": [
         "uebung"
       ],
-      "herkunft": "zwei_modelle"
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
     },
     "team-based-learning": {
       "klasse": "methode",
@@ -5264,9 +5265,11 @@
       ],
       "aufgabentyp": [
         "reflexion",
+        "transfer",
         "uebung"
       ],
-      "herkunft": "zwei_modelle"
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
     },
     "vorhersage-aufgabe": {
       "klasse": "methode",

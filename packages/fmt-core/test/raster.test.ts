@@ -33,7 +33,9 @@ describe('W-Raster', () => {
   it('jedes Feld, das an einer Methode vorkommt, hat ein Merkmal oder steht auf der Liste der Verwaltungsfelder', () => {
     const verwaltung = ['kennung', 'name', 'status', 'quellen', 'piktogramm', 'plot', '@context', '@id', 'typ', 'beschreibungsstufe',
       'kurzbeschreibung', 'alternativname', 'problem', 'durchfuehrung', 'variante', 'hinweis', 'qualitaetsrisiko', 'evidenz',
-      'kernkomponente', 'slot', 'komposit', 'reichweite', 'steuerung', 'raumhinweis', 'eignungsgrund'];
+      'kernkomponente', 'slot', 'komposit', 'reichweite', 'steuerung', 'raumhinweis', 'eignungsgrund',
+      // Schrittpassung (Entwurf, data/entwurf/schrittpassung.json): matching aids, no feature of the W grid.
+      'handlung', 'handlungNeben', 'aufgabentyp', 'schrittklasse'];
     const keys = new Set(D.bausteine.flatMap((b) => Object.keys(b)));
     for (const k of keys) expect(verwaltung.includes(k) || merkmalFuer(D, k), `Feld ${k}`).toBeTruthy();
   });
@@ -77,7 +79,8 @@ describe('W-Raster', () => {
     );
     const nachweis = new Set(werte('nachweisform').map((w) => w.id));
     expect(werte('zielart').map((z) => z.id)).toEqual([
-      'fakten', 'konzepte', 'prozeduren', 'problemloesen', 'bewegung', 'kondition', 'urteilen', 'gestalten', 'handlung'
+      'fakten', 'konzepte', 'prozeduren', 'problemloesen', 'bewegung', 'kondition', 'urteilen', 'gestalten', 'handlung',
+      'erfahrung', 'simulation', 'rezeption'
     ]);
     for (const z of werte('zielart')) {
       expect(z.wissensart!.length, z.id).toBeGreaterThan(0);

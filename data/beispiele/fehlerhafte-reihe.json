@@ -28,6 +28,11 @@
       },
       {
         "typ": "Einsatz",
+        "baustein": "dynamische-urteilsbildung",
+        "dauerMin": 30
+      },
+      {
+        "typ": "Einsatz",
         "baustein": "erfindungsaufgabe",
         "dauerMin": 40
       },

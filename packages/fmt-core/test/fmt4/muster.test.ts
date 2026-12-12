@@ -25,10 +25,10 @@ const REG = ladeMusterRegister(DATA);
 const A = musterAnsicht(REG, KONTEXT);
 
 describe('Ablaufmuster und Ansätze', () => {
-  it('24 Muster: 16 im Baukasten mit Kette, 8 Entwurf ohne Kette', () => {
-    expect(A.muster.length).toBe(24);
+  it('27 Muster: 19 im Baukasten mit Kette (drei davon Entwurf 2026-12-12), 8 Entwurf ohne Kette', () => {
+    expect(A.muster.length).toBe(27);
     const aktiv = A.muster.filter((m) => m.imBaukasten);
-    expect(aktiv.length).toBe(16);
+    expect(aktiv.length).toBe(19);
     expect(aktiv.every((m) => typeof m.kette === 'string')).toBe(true);
     expect(A.muster.filter((m) => !m.imBaukasten).every((m) => m.kette === undefined && m.status === 'entwurf')).toBe(true);
   });

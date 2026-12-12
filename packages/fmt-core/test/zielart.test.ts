@@ -130,7 +130,8 @@ describe('Lesarten der Lernstände je Zielart (Paket D, D4)', () => {
     expect(LESART_JE_ZIELART).toEqual({
       fakten: 'wissen', konzepte: 'wissen', prozeduren: 'wissen', problemloesen: 'wissen',
       bewegung: 'bewegung', kondition: 'bewegung', handlung: 'handlung',
-      urteilen: 'urteilen', gestalten: 'gestalten'
+      urteilen: 'urteilen', gestalten: 'gestalten',
+      erfahrung: 'wissen', simulation: 'wissen', rezeption: 'wissen'
     });
     for (const z of D.schemes.find((s) => s.id === 'zielart')!.werte!) expect(z.lesart, z.id).toBe(LESART_JE_ZIELART[z.id]);
     expect(lesart(D, 'erstwissen-ungesichert', 'kondition')).toBe('Grobform gelingt');

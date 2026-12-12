@@ -38,10 +38,10 @@
     "konsolidierung"
   ],
   "handlung": [
+    "act.execute_procedure",
     "act.give_feedback"
   ],
   "handlungNeben": [
-    "act.execute_procedure",
     "act.explore",
     "act.listen_watch",
     "act.monitor_adjust"

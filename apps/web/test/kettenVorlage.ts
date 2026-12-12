@@ -293,6 +293,55 @@ export function createChainPreset(zieltyp: string, bundle: CatalogBundle): Arran
     };
   }
 
+  // Entwurfsketten (Schrittpassung 2026-12-12)
+  if (zieltyp === 'erfahrung') {
+    return {
+      ...base,
+      kontext: { bildungsstufe: 'sek1', vorwissen: 'mittel', zeitbudgetMin: 90 },
+      ablauf: {
+        typ: 'Sequenz',
+        teile: [
+          E('blitzlicht', 8, { kettenschritt: 'er1' }),
+          E('drei-schritt-interview', 20, { kettenschritt: 'er2' }),
+          E('schneeball-verfahren', 30, { kettenschritt: 'er3' }),
+          E('selbstevaluation-bogen', 12, { kettenschritt: 'er4' })
+        ]
+      }
+    };
+  }
+
+  if (zieltyp === 'simulation') {
+    return {
+      ...base,
+      kontext: { bildungsstufe: 'sek1', vorwissen: 'mittel', zeitbudgetMin: 90 },
+      ablauf: {
+        typ: 'Sequenz',
+        teile: [
+          E('stummer-impuls', 5, { kettenschritt: 'si1' }),
+          E('text-exzerpieren', 20, { kettenschritt: 'si2' }),
+          E('rollenspiel', 35, { kettenschritt: 'si3' }),
+          E('dynamische-urteilsbildung', 30, { kettenschritt: 'si4' })
+        ]
+      }
+    };
+  }
+
+  if (zieltyp === 'rezeption') {
+    return {
+      ...base,
+      kontext: { bildungsstufe: 'sek1', vorwissen: 'mittel', zeitbudgetMin: 90 },
+      ablauf: {
+        typ: 'Sequenz',
+        teile: [
+          E('blitzlicht', 5, { kettenschritt: 're1' }),
+          E('reziprokes-lesen', 35, { kettenschritt: 're2' }),
+          E('strukturlegetechnik', 35, { kettenschritt: 're3' }),
+          E('one-minute-paper', 5, { kettenschritt: 're4' })
+        ]
+      }
+    };
+  }
+
   // faktenwissen or fallback
   return {
     ...base,

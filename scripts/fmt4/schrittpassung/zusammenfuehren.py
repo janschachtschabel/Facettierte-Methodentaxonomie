@@ -24,7 +24,11 @@ ENTSCHEIDUNG_KERN = {
     'blended-learning': ['act.read', 'act.listen_watch'], 'blitzlicht': ['act.describe', 'act.monitor_adjust'],
     'jenaplan-kreis': [], 'numbered-heads-together': ['act.explain', 'act.present'],
     'tafelbild-entwicklung': ['act.explain', 'act.analyse'], 'zickzack-dialog': ['act.execute_procedure', 'act.explain'],
+    # Nach Testbefund: im Tandem üben beide die Zielsprache, das Feedback ist Begleitung (Integrationskurs-Fall).
+    'tandem-lernen': ['act.execute_procedure', 'act.give_feedback'],
 }
+# Nach Testbefund ergänzt (Vorführung in Ernstform ist Anwendung, Golden-Test Tanz).
+ENTSCHEIDUNG_AUFGABE_PLUS = {'vorfuehrung-rueckmeldung': ['transfer']}
 RAHMEN = {'sozialform', 'werkzeug', 'hilfe'}
 
 def lade(ordner, praefix):
@@ -54,7 +58,9 @@ def main(ordner, ziel):
             kern, entsch = list(ENTSCHEIDUNG_KERN[k]), True
         alle = a['kern'] + a['neben'] + b['kern'] + b['neben']
         neben = sorted({h for h in alle if h not in kern})
-        auf = sorted(set(a['aufgabentyp']) | set(b['aufgabentyp']))
+        auf = sorted(set(a['aufgabentyp']) | set(b['aufgabentyp']) | set(ENTSCHEIDUNG_AUFGABE_PLUS.get(k, [])))
+        if k in ENTSCHEIDUNG_AUFGABE_PLUS:
+            entsch = True
         e = {'klasse': klasse, 'kern': kern, 'neben': neben, 'aufgabentyp': auf,
              'herkunft': 'entschieden' if entsch else 'zwei_modelle'}
         if entsch:

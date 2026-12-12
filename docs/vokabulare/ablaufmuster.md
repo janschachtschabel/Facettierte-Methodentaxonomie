@@ -22,5 +22,8 @@ Vokabular „Ablaufmuster (Zieltyp)“ der Facettierten Methodentaxonomie.
 | `vollstaendige-handlung` | Vollständige berufliche Handlung |  |  |
 | `experiment` | Naturwissenschaftlich untersuchen |  |  |
 | `sprechen` | Kommunikativ handeln |  |  |
+| `erfahrung` | Erfahrungen reflektieren |  |  |
+| `simulation` | Simulation und Planspiel |  |  |
+| `rezeption` | Werk oder Text erschließen |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

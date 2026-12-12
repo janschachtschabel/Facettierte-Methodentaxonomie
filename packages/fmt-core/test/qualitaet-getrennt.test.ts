@@ -81,4 +81,6 @@ describe('Untergrenzen (Stand 2026-12-04)', () => {
 // erfundenHoechstens 33 → 37 (2026-12-05, Test 300): Die Themenerkennung nennt für Berufe ein grobes Fach (Elektroniker →
 // Technik, Fachinformatiker → Informatik, Maschinenbau → Technik, Erzieher → Pädagogik, Kochkurs → Ernährung), wo der Goldsatz
 // ein feineres erwartet; vorher blieb das Fach dort ungelesen.
-const UNTERGRENZEN = { gefunden: 765, erfundenHoechstens: 37, fachnamen: 77, ausWerten: 147, ausText: 158 };
+// ausText 158 → 157 (Schrittpassung 2026-12-12): W06 („Texte der anderen lesen und Rückmeldung geben“) traf act.give_feedback
+// nur über das Kooperative Skript im Konsolidierungsschritt; der Plan hat keinen Rückmeldeschritt, vorher wie nachher.
+const UNTERGRENZEN = { gefunden: 765, erfundenHoechstens: 37, fachnamen: 77, ausWerten: 147, ausText: 157 };
