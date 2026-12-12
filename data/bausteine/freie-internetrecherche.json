@@ -26,6 +26,14 @@
   "handlung": [
     "act.read"
   ],
+  "handlungNeben": [
+    "act.describe",
+    "act.explore"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "passiv",
     "aktiv"

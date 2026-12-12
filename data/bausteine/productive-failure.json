@@ -27,10 +27,19 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.investigate",
-    "act.compare",
-    "act.create"
+    "act.explore",
+    "act.compare"
   ],
+  "handlungNeben": [
+    "act.create",
+    "act.explain",
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

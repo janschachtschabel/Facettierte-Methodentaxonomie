@@ -24,8 +24,16 @@
   ],
   "handlung": [
     "act.ask",
+    "act.recall"
+  ],
+  "handlungNeben": [
     "act.explain"
   ],
+  "aufgabentyp": [
+    "konfrontation",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

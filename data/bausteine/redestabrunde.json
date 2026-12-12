@@ -24,10 +24,16 @@
     "orientierung",
     "metakognition"
   ],
-  "handlung": [
+  "handlung": [],
+  "handlungNeben": [
     "act.describe",
     "act.listen_watch"
   ],
+  "aufgabentyp": [
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "aktiv",
     "konstruktiv"

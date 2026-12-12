@@ -26,9 +26,18 @@
     "diagnose"
   ],
   "handlung": [
+    "act.judge"
+  ],
+  "handlungNeben": [
     "act.justify",
     "act.recall"
   ],
+  "aufgabentyp": [
+    "konfrontation",
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

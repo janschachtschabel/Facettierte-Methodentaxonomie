@@ -29,6 +29,16 @@
   "handlung": [
     "act.explain"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.monitor_adjust",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

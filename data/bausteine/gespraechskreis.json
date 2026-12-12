@@ -26,10 +26,19 @@
     "metakognition"
   ],
   "handlung": [
-    "act.describe",
+    "act.describe"
+  ],
+  "handlungNeben": [
     "act.listen_watch",
+    "act.monitor_adjust",
+    "act.negotiate",
     "act.plan"
   ],
+  "aufgabentyp": [
+    "konfrontation",
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

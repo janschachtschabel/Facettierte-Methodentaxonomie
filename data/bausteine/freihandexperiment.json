@@ -23,10 +23,20 @@
     "verstehen"
   ],
   "handlung": [
-    "act.observe",
-    "act.describe",
-    "act.explain"
+    "act.observe"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.describe",
+    "act.execute_procedure",
+    "act.explain",
+    "act.explore"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

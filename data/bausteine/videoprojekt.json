@@ -29,10 +29,17 @@
   ],
   "handlung": [
     "act.plan",
-    "act.create",
-    "act.present",
-    "act.give_feedback"
+    "act.create"
   ],
+  "handlungNeben": [
+    "act.give_feedback",
+    "act.present",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

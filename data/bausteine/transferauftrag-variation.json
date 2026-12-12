@@ -22,9 +22,16 @@
     "anwendung"
   ],
   "handlung": [
-    "act.compare",
     "act.execute_procedure"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

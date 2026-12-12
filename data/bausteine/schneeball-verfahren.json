@@ -26,10 +26,20 @@
     "orientierung"
   ],
   "handlung": [
+    "act.negotiate"
+  ],
+  "handlungNeben": [
+    "act.compare",
     "act.create",
-    "act.negotiate",
+    "act.explore",
+    "act.judge",
     "act.present"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -32,8 +32,17 @@
   ],
   "handlung": [
     "act.judge",
-    "act.justify"
+    "act.analyse"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.justify",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

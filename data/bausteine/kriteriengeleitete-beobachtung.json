@@ -24,11 +24,17 @@
     "verstehen"
   ],
   "handlung": [
-    "act.investigate",
-    "act.observe",
-    "act.describe",
-    "act.compare"
+    "act.observe"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare",
+    "act.describe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

@@ -24,10 +24,18 @@
     "verstehen",
     "konsolidierung"
   ],
-  "handlung": [
+  "handlung": [],
+  "handlungNeben": [
     "act.compare",
-    "act.execute_procedure"
+    "act.execute_procedure",
+    "act.explain",
+    "act.monitor_adjust"
   ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "konstruktiv",
     "interaktiv"

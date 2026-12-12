@@ -28,8 +28,17 @@
     "anwendung"
   ],
   "handlung": [
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.judge",
+    "act.negotiate",
     "act.observe"
   ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "aktiv"

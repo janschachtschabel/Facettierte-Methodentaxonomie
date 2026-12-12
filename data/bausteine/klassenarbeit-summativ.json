@@ -23,9 +23,19 @@
     "diagnose"
   ],
   "handlung": [
-    "act.execute_procedure",
-    "act.justify"
+    "act.recall",
+    "act.execute_procedure"
   ],
+  "handlungNeben": [
+    "act.explain",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "transfer",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

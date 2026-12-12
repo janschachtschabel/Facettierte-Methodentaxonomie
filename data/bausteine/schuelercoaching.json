@@ -28,6 +28,14 @@
     "act.monitor_adjust",
     "act.plan"
   ],
+  "handlungNeben": [
+    "act.describe",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

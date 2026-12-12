@@ -18,10 +18,15 @@
   "lernfunktion": [
     "problemloesen"
   ],
-  "handlung": [
-    "act.ask",
+  "handlung": [],
+  "handlungNeben": [
     "act.read"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "werkzeug",
   "engagement": [
     "passiv",
     "aktiv"

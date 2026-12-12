@@ -28,8 +28,18 @@
     "diagnose"
   ],
   "handlung": [
-    "act.describe"
+    "act.describe",
+    "act.monitor_adjust"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.give_feedback",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

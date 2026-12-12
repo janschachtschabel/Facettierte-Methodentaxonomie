@@ -26,9 +26,17 @@
     "metakognition"
   ],
   "handlung": [
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
     "act.ask",
+    "act.judge",
     "act.recall"
   ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

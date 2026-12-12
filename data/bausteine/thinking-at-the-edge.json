@@ -24,9 +24,21 @@
     "verstehen"
   ],
   "handlung": [
-    "act.explain",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.create",
+    "act.describe",
+    "act.give_feedback",
     "act.monitor_adjust"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

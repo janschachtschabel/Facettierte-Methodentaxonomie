@@ -24,9 +24,17 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.describe",
     "act.recall"
   ],
+  "handlungNeben": [
+    "act.explain",
+    "act.judge",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

@@ -28,6 +28,17 @@
     "act.judge",
     "act.justify"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain",
+    "act.negotiate",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

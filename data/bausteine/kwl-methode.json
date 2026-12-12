@@ -27,10 +27,17 @@
     "diagnose"
   ],
   "handlung": [
-    "act.ask",
-    "act.monitor_adjust",
-    "act.recall"
+    "act.recall",
+    "act.ask"
   ],
+  "handlungNeben": [
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

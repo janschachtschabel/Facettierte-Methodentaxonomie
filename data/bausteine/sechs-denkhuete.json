@@ -30,6 +30,15 @@
     "act.analyse",
     "act.judge"
   ],
+  "handlungNeben": [
+    "act.justify",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

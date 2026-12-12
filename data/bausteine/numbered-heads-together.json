@@ -27,6 +27,16 @@
     "act.explain",
     "act.present"
   ],
+  "handlungNeben": [
+    "act.justify",
+    "act.negotiate",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

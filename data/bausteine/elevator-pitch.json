@@ -25,9 +25,19 @@
     "anwendung"
   ],
   "handlung": [
-    "act.give_feedback",
     "act.present"
   ],
+  "handlungNeben": [
+    "act.explain",
+    "act.give_feedback",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

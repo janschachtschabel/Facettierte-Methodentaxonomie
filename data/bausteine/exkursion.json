@@ -31,10 +31,21 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.ask",
-    "act.investigate",
-    "act.observe"
+    "act.observe",
+    "act.investigate"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.describe",
+    "act.explore",
+    "act.plan",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "aktiv",
     "konstruktiv",

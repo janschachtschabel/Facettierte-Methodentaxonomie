@@ -24,10 +24,17 @@
     "verstehen",
     "anwendung"
   ],
-  "handlung": [
-    "act.analyse",
-    "act.present"
+  "handlung": [],
+  "handlungNeben": [
+    "act.compare",
+    "act.negotiate",
+    "act.present",
+    "act.read"
   ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "interaktiv"
   ],

@@ -25,10 +25,18 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.analyse",
     "act.describe",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.monitor_adjust",
+    "act.negotiate",
     "act.plan"
   ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

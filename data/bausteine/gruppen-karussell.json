@@ -25,10 +25,18 @@
     "anwendung"
   ],
   "handlung": [
-    "act.create",
-    "act.give_feedback",
-    "act.present"
+    "act.present",
+    "act.give_feedback"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.create",
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

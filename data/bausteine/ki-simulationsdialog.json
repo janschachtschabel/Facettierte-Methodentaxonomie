@@ -27,9 +27,18 @@
     "metakognition"
   ],
   "handlung": [
-    "act.ask",
-    "act.judge"
+    "act.ask"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.judge",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

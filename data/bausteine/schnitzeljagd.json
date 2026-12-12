@@ -31,9 +31,18 @@
     "anwendung"
   ],
   "handlung": [
-    "act.execute_procedure",
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.explore",
+    "act.negotiate",
     "act.recall"
   ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "aktiv"

@@ -23,9 +23,20 @@
     "metakognition"
   ],
   "handlung": [
-    "act.give_feedback",
-    "act.monitor_adjust"
+    "act.give_feedback"
   ],
+  "handlungNeben": [
+    "act.judge",
+    "act.monitor_adjust",
+    "act.observe",
+    "act.present",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

@@ -27,9 +27,17 @@
     "diagnose"
   ],
   "handlung": [
-    "act.judge",
     "act.justify"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.judge",
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

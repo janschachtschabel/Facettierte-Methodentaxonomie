@@ -25,9 +25,17 @@
     "orientierung"
   ],
   "handlung": [
-    "act.ask",
-    "act.observe"
+    "act.observe",
+    "act.ask"
   ],
+  "handlungNeben": [
+    "act.describe",
+    "act.explore"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

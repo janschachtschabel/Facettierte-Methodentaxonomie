@@ -26,9 +26,18 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.negotiate",
+    "act.negotiate"
+  ],
+  "handlungNeben": [
+    "act.explore",
     "act.present"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation",
+    "vertiefung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "interaktiv"
   ],

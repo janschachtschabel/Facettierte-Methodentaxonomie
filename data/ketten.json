@@ -18,6 +18,10 @@
           "act.ask",
           "act.explain"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "sichtbare Vorstellungen und Fragen",
         "ziel": "fehlvorstellungen-sichtbar",
         "rolle": "rand",
         "zeitanteil": 12
@@ -37,6 +41,10 @@
           "act.observe",
           "act.investigate"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "erklärtes Konzept mit Beispielen",
         "ziel": "konzept-gesichert",
         "rolle": "haupt",
         "zeitanteil": 35,
@@ -56,6 +64,11 @@
           "act.describe",
           "act.compare"
         ],
+        "aufgabentyp": [
+          "vertiefung",
+          "uebung"
+        ],
+        "lernprodukt": "gesicherte Kernaussagen",
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 15,
@@ -79,6 +92,10 @@
           "act.execute_procedure",
           "act.judge"
         ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "gelöste Anwendungsaufgabe",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 28,
@@ -96,6 +113,10 @@
           "act.monitor_adjust",
           "act.give_feedback"
         ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Einschätzung des eigenen Verständnisses",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 10,
@@ -128,6 +149,11 @@
           "act.ask",
           "act.describe"
         ],
+        "aufgabentyp": [
+          "konfrontation",
+          "uebung"
+        ],
+        "lernprodukt": "aktivierte Vorkenntnisse",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -144,6 +170,10 @@
           "act.explain",
           "act.read"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "nachvollzogenes Lösungsbeispiel",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 25,
@@ -160,6 +190,10 @@
         "handlung": [
           "act.execute_procedure"
         ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "bearbeitete Übungsaufgaben",
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 45,
@@ -177,6 +211,10 @@
           "act.recall",
           "act.execute_procedure"
         ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "abgerufene und gemischte Aufgaben",
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 20,
@@ -208,6 +246,10 @@
           "act.read",
           "act.describe"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "verstandene Problemstellung",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -225,6 +267,10 @@
           "act.create",
           "act.analyse"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "eigene Lösungsansätze",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 33,
@@ -245,6 +291,10 @@
           "act.justify",
           "act.listen_watch"
         ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "verglichene Lösungen und Prinzip",
         "ziel": "konzept-gesichert",
         "rolle": "sicherung",
         "zeitanteil": 25,
@@ -269,6 +319,10 @@
           "act.execute_procedure",
           "act.judge"
         ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "gelöster neuer Fall",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 30,
@@ -297,6 +351,10 @@
           "act.ask",
           "act.describe"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "aktivierte Vorkenntnisse",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12
@@ -314,6 +372,10 @@
           "act.explain",
           "act.describe"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "erfasste Fakten",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 40,
@@ -330,6 +392,10 @@
         "handlung": [
           "act.recall"
         ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "abgerufenes Wissen",
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 33,
@@ -348,6 +414,11 @@
           "act.monitor_adjust",
           "act.give_feedback"
         ],
+        "aufgabentyp": [
+          "uebung",
+          "reflexion"
+        ],
+        "lernprodukt": "Lernstandsrückmeldung",
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
         "zeitanteil": 15
@@ -379,6 +450,10 @@
           "act.observe",
           "act.describe"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Frage oder Phänomen",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -394,6 +469,10 @@
           "act.investigate",
           "act.observe"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Erkundungsbefunde",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 32,
@@ -413,6 +492,10 @@
           "act.listen_watch",
           "act.read"
         ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "geklärtes Konzept",
         "ziel": "konzept-gesichert",
         "rolle": "sicherung",
         "zeitanteil": 23,
@@ -436,6 +519,10 @@
           "act.execute_procedure",
           "act.judge"
         ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Anwendung auf neue Situation",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 25,
@@ -455,6 +542,11 @@
           "act.give_feedback",
           "act.present"
         ],
+        "aufgabentyp": [
+          "reflexion",
+          "uebung"
+        ],
+        "lernprodukt": "Lernstandsrückmeldung",
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -479,6 +571,10 @@
           "act.read",
           "act.ask"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "erschlossener Problemfall",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -496,6 +592,10 @@
           "act.negotiate",
           "act.explore"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Hypothesen und Lernfragen",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 30,
@@ -517,6 +617,10 @@
           "act.read",
           "act.justify"
         ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "Synthese der Erkenntnisse",
         "ziel": "konzept-gesichert",
         "rolle": "sicherung",
         "zeitanteil": 25,
@@ -541,6 +645,10 @@
           "act.execute_procedure",
           "act.judge"
         ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "gelöster neuer Problemfall",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 23,
@@ -559,6 +667,10 @@
           "act.monitor_adjust",
           "act.give_feedback"
         ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Prozessreflexion",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 10,
@@ -587,6 +699,11 @@
           "act.recall",
           "act.ask"
         ],
+        "aufgabentyp": [
+          "konfrontation",
+          "uebung"
+        ],
+        "lernprodukt": "abgerufenes Vorwissen",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -602,6 +719,10 @@
           "act.observe",
           "act.explain"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "nachvollzogenes Modell",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 25,
@@ -619,6 +740,10 @@
         "handlung": [
           "act.execute_procedure"
         ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "geübte Aufgaben mit Rückmeldung",
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 35,
@@ -639,6 +764,11 @@
           "act.ask",
           "act.explain"
         ],
+        "aufgabentyp": [
+          "uebung",
+          "reflexion"
+        ],
+        "lernprodukt": "Lernstandsrückmeldung",
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -653,6 +783,10 @@
           "act.execute_procedure",
           "act.recall"
         ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "selbstständig gelöste Aufgaben",
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 20,
@@ -682,6 +816,10 @@
           "act.describe",
           "act.negotiate"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "gesammelte Perspektiven",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12
@@ -701,6 +839,10 @@
           "act.present",
           "act.negotiate"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Teamergebnis",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 50,
@@ -722,6 +864,11 @@
           "act.ask",
           "act.give_feedback"
         ],
+        "aufgabentyp": [
+          "vertiefung",
+          "uebung"
+        ],
+        "lernprodukt": "gegenseitig erklärte Inhalte",
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 25,
@@ -742,6 +889,10 @@
           "act.monitor_adjust",
           "act.give_feedback"
         ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Rückmeldung zu Ergebnis und Zusammenarbeit",
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
         "zeitanteil": 13
@@ -767,6 +918,10 @@
           "act.plan",
           "act.read"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "geklärter Auftrag mit Kriterien",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 10
@@ -785,6 +940,10 @@
           "act.compare",
           "act.listen_watch"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "erschlossene Muster und Techniken",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 22,
@@ -806,6 +965,11 @@
           "act.perform_artistic",
           "act.plan"
         ],
+        "aufgabentyp": [
+          "transfer",
+          "vertiefung"
+        ],
+        "lernprodukt": "eigener Entwurf",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 48,
@@ -828,6 +992,11 @@
           "act.present",
           "act.judge"
         ],
+        "aufgabentyp": [
+          "reflexion",
+          "vertiefung"
+        ],
+        "lernprodukt": "überarbeitetes Produkt",
         "ziel": "lernen-reflektiert",
         "rolle": "sicherung",
         "zeitanteil": 20,
@@ -861,6 +1030,10 @@
           "act.plan",
           "act.negotiate"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Problemstellung und Projektidee",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -878,6 +1051,10 @@
           "act.read",
           "act.negotiate"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Projektplan und Rechercheergebnisse",
         "ziel": "konzept-gesichert",
         "rolle": "haupt",
         "zeitanteil": 28,
@@ -900,6 +1077,10 @@
           "act.investigate",
           "act.perform_artistic"
         ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Projektprodukt und Präsentation",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 48,
@@ -919,6 +1100,10 @@
           "act.give_feedback",
           "act.judge"
         ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Projektreflexion",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 12,
@@ -948,6 +1133,10 @@
           "act.ask",
           "act.describe"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "erste Position zur Streitfrage",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -967,6 +1156,10 @@
           "act.listen_watch",
           "act.compare"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Sachwissen und Argumente",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 28,
@@ -989,6 +1182,10 @@
           "act.judge",
           "act.compare"
         ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "abgewogene Positionen",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 45,
@@ -1008,6 +1205,11 @@
           "act.justify",
           "act.monitor_adjust"
         ],
+        "aufgabentyp": [
+          "reflexion",
+          "transfer"
+        ],
+        "lernprodukt": "begründetes Urteil",
         "ziel": "lernen-reflektiert",
         "rolle": "sicherung",
         "zeitanteil": 15,
@@ -1036,6 +1238,10 @@
           "act.observe",
           "act.ask"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Bewegungsvorstellung",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12
@@ -1051,6 +1257,10 @@
           "act.listen_watch",
           "act.perform_movement"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "nachvollzogene Bewegung",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 18,
@@ -1069,6 +1279,10 @@
           "act.perform_movement",
           "act.give_feedback"
         ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "geübte Bewegung",
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 40,
@@ -1087,6 +1301,10 @@
           "act.perform_movement",
           "act.perform_artistic"
         ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Bewegung in Spiel- oder Gestaltungsform",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 20,
@@ -1105,6 +1323,10 @@
           "act.give_feedback",
           "act.judge"
         ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Auswertung",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 10,
@@ -1128,6 +1350,10 @@
         "handlung": [
           "act.perform_movement"
         ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "aufgewärmter Körper",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 15
@@ -1142,6 +1368,10 @@
         "handlung": [
           "act.perform_movement"
         ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "absolvierte Belastung",
         "ziel": "leistung-trainiert",
         "rolle": "haupt",
         "zeitanteil": 45,
@@ -1158,6 +1388,10 @@
         "handlung": [
           "act.perform_movement"
         ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Spiel- oder Wettkampfleistung",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 25,
@@ -1175,6 +1409,10 @@
           "act.monitor_adjust",
           "act.give_feedback"
         ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Belastungsauswertung",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 15
@@ -1202,6 +1440,11 @@
           "act.ask",
           "act.investigate"
         ],
+        "aufgabentyp": [
+          "konfrontation",
+          "erarbeitung"
+        ],
+        "lernprodukt": "analysierter Auftrag",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 10
@@ -1218,6 +1461,10 @@
           "act.negotiate",
           "act.judge"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Arbeitsplan mit Entscheidung",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 20,
@@ -1238,6 +1485,11 @@
           "act.create",
           "act.perform_movement"
         ],
+        "aufgabentyp": [
+          "transfer",
+          "uebung"
+        ],
+        "lernprodukt": "ausgeführter Auftrag",
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 45,
@@ -1258,6 +1510,10 @@
           "act.judge",
           "act.observe"
         ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Kontrollergebnis",
         "ziel": "lernstand-diagnostiziert",
         "rolle": "sicherung",
         "zeitanteil": 13,
@@ -1278,6 +1534,10 @@
           "act.give_feedback",
           "act.present"
         ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Bewertung des Vorgehens",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 12,
@@ -1301,6 +1561,10 @@
           "act.describe",
           "act.explain"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Frage und Vermutung",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 10,
@@ -1320,6 +1584,10 @@
           "act.plan",
           "act.investigate"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Versuchsplan",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 15,
@@ -1344,6 +1612,10 @@
           "act.observe",
           "act.execute_procedure"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Beobachtungen und Messwerte",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 40,
@@ -1373,6 +1645,10 @@
           "act.compare",
           "act.present"
         ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "gedeutetes Ergebnis",
         "ziel": "erstwissen-ungesichert",
         "rolle": "sicherung",
         "zeitanteil": 25,
@@ -1398,6 +1674,11 @@
           "act.present",
           "act.monitor_adjust"
         ],
+        "aufgabentyp": [
+          "vertiefung",
+          "reflexion"
+        ],
+        "lernprodukt": "gesichertes Ergebnis",
         "ziel": "wissen-konsolidiert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -1421,6 +1702,10 @@
           "act.listen_watch",
           "act.read"
         ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Redemittel zur Situation",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12,
@@ -1440,6 +1725,10 @@
           "act.listen_watch",
           "act.execute_procedure"
         ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "nachgesprochene Muster",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 15,
@@ -1465,6 +1754,10 @@
           "act.present",
           "act.ask"
         ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "gelenkt geübte Äußerungen",
         "ziel": "wissen-konsolidiert",
         "rolle": "haupt",
         "zeitanteil": 30,
@@ -1491,6 +1784,10 @@
           "act.describe",
           "act.ask"
         ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "freie Äußerung in der Situation",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 30,
@@ -1518,6 +1815,10 @@
           "act.give_feedback",
           "act.monitor_adjust"
         ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Rückmeldung zur Sprechleistung",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 13

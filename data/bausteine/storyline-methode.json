@@ -26,10 +26,20 @@
     "anwendung"
   ],
   "handlung": [
-    "act.create",
-    "act.investigate",
-    "act.monitor_adjust"
+    "act.create"
   ],
+  "handlungNeben": [
+    "act.explain",
+    "act.explore",
+    "act.negotiate",
+    "act.plan",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv"

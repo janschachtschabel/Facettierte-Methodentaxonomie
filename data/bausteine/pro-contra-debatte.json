@@ -26,9 +26,20 @@
     "anwendung"
   ],
   "handlung": [
+    "act.justify",
+    "act.present"
+  ],
+  "handlungNeben": [
+    "act.ask",
     "act.give_feedback",
+    "act.listen_watch",
     "act.read"
   ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

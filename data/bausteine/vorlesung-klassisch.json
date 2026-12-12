@@ -26,6 +26,14 @@
   "handlung": [
     "act.listen_watch"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "passiv"
   ],

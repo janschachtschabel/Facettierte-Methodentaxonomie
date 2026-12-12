@@ -26,9 +26,19 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.negotiate",
+    "act.justify",
+    "act.negotiate"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare",
+    "act.present",
     "act.read"
   ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

@@ -22,9 +22,16 @@
     "diagnose"
   ],
   "handlung": [
-    "act.give_feedback",
-    "act.judge"
+    "act.give_feedback"
   ],
+  "handlungNeben": [
+    "act.judge",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

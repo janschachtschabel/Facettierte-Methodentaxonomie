@@ -27,11 +27,18 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.analyse",
-    "act.create",
-    "act.present",
-    "act.read"
+    "act.read",
+    "act.create"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

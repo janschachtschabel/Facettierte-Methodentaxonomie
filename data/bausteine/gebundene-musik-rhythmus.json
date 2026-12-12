@@ -30,8 +30,17 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.perform_artistic"
+    "act.perform_artistic",
+    "act.perform_movement"
   ],
+  "handlungNeben": [
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "aktiv"

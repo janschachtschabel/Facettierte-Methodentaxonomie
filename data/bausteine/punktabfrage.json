@@ -25,9 +25,17 @@
     "orientierung"
   ],
   "handlung": [
-    "act.judge",
-    "act.compare"
+    "act.judge"
   ],
+  "handlungNeben": [
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

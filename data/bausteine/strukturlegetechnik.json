@@ -30,6 +30,16 @@
     "act.analyse",
     "act.justify"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

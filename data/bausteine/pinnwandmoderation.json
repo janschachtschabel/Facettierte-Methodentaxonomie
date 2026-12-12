@@ -28,9 +28,20 @@
     "diagnose"
   ],
   "handlung": [
-    "act.analyse",
-    "act.create"
+    "act.analyse"
   ],
+  "handlungNeben": [
+    "act.create",
+    "act.judge",
+    "act.negotiate",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

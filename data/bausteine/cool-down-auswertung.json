@@ -23,9 +23,17 @@
     "metakognition"
   ],
   "handlung": [
-    "act.monitor_adjust",
-    "act.perform_movement"
+    "act.perform_movement",
+    "act.monitor_adjust"
   ],
+  "handlungNeben": [
+    "act.describe",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

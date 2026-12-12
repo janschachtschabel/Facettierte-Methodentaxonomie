@@ -24,9 +24,19 @@
     "diagnose"
   ],
   "handlung": [
-    "act.observe",
     "act.perform_movement"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.give_feedback",
+    "act.monitor_adjust",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

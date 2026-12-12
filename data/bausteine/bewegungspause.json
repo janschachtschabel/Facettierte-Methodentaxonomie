@@ -24,6 +24,13 @@
   "handlung": [
     "act.perform_movement"
   ],
+  "handlungNeben": [
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

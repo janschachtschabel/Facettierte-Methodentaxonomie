@@ -25,10 +25,16 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.execute_procedure",
-    "act.recall",
-    "act.ask"
+    "act.execute_procedure"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

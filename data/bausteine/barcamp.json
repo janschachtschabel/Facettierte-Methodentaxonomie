@@ -26,10 +26,19 @@
     "anwendung"
   ],
   "handlung": [
-    "act.negotiate",
-    "act.plan",
-    "act.present"
+    "act.present",
+    "act.negotiate"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.listen_watch",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "interaktiv"
   ],

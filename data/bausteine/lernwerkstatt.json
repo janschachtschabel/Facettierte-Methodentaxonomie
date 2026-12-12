@@ -28,9 +28,18 @@
   ],
   "handlung": [
     "act.explore",
-    "act.investigate",
-    "act.monitor_adjust"
+    "act.investigate"
   ],
+  "handlungNeben": [
+    "act.create",
+    "act.describe",
+    "act.monitor_adjust",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "aktiv"

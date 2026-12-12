@@ -28,11 +28,21 @@
     "metakognition"
   ],
   "handlung": [
-    "act.monitor_adjust",
     "act.negotiate",
-    "act.perform_movement",
     "act.plan"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.execute_procedure",
+    "act.monitor_adjust",
+    "act.perform_movement"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "reflexion",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

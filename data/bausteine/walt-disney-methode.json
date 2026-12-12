@@ -27,9 +27,18 @@
   ],
   "handlung": [
     "act.create",
-    "act.judge",
-    "act.plan"
+    "act.plan",
+    "act.judge"
   ],
+  "handlungNeben": [
+    "act.explore"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

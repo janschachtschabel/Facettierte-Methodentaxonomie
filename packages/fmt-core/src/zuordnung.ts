@@ -1426,11 +1426,33 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentStepGebunden = false;
   /** Methods the current chain step names as typical (KettenSchritt.methoden); empty when it names none. */
   let currentStepMethoden: ReadonlySet<string> = new Set();
-  /** Learning actions the current chain step asks for (KettenSchritt.handlung); empty when it names none. */
+  /** Profile of the current chain step (Schrittpassung 2026-12-12): learning actions and task types it asks for. */
   let currentStepHandlung: ReadonlySet<string> = new Set();
-  /** The step asks for learning actions and the method, which names its own, shares none of them. */
-  const handlungFremd = (b: Baustein) =>
-    currentStepHandlung.size > 0 && Boolean(b.handlung?.length) && !b.handlung!.some((h) => currentStepHandlung.has(h));
+  let currentStepAufgabentyp: ReadonlySet<string> = new Set();
+  /** How the method's actions meet the step: core action fits (undefined), only a side action ('neben'), none ('fremd'). */
+  const handlungFremd = (b: Baustein): 'neben' | 'fremd' | undefined => {
+    if (!currentStepHandlung.size || !b.handlung?.length) return undefined;
+    if (b.handlung.some((h) => currentStepHandlung.has(h))) return undefined;
+    return b.handlungNeben?.some((h) => currentStepHandlung.has(h)) ? 'neben' : 'fremd';
+  };
+  /**
+   * Schrittpassung (2026-12-12): a specialised method has its occasion in a main step whose learning actions are its core
+   * actions and whose task type it serves (Fishbowl in „Kontrovers diskutieren“), as a typical method of the step has.
+   */
+  const anlassImSchritt = (b: Baustein) =>
+    currentStepRole === 'haupt' &&
+    currentStepHandlung.size > 0 &&
+    currentStepAufgabentyp.size > 0 &&
+    Boolean(b.handlung?.length) &&
+    b.handlung!.some((h) => currentStepHandlung.has(h)) &&
+    Boolean(b.aufgabentyp?.some((t) => currentStepAufgabentyp.has(t)));
+  const aufgabentypFremd = (b: Baustein) =>
+    currentStepAufgabentyp.size > 0 && Boolean(b.aufgabentyp?.length) && !b.aufgabentyp!.some((t) => currentStepAufgabentyp.has(t));
+  /** A social form, tool or aid does not carry a step of its own that asks for learning actions (main or securing step). */
+  const rahmenImSchritt = (b: Baustein) =>
+    currentStepHandlung.size > 0 &&
+    (currentStepRole === 'haupt' || currentStepRole === 'sicherung') &&
+    (b.schrittklasse === 'sozialform' || b.schrittklasse === 'werkzeug' || b.schrittklasse === 'hilfe');
   /** Place of a method in the step's list of typical methods: 0 for the first, below 1 for the others, 1 when unlisted. */
   const stepMethodenRang = (kennung: string) => {
     const i = [...currentStepMethoden].indexOf(kennung);
@@ -1446,13 +1468,19 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentPruefMindestMin = 0;
   const mentionDetector = createMentionDetector(data);
   type Ranked = { b: Baustein; hard: number[]; soft: number; vorn?: boolean };
-  const order = (items: Ranked[], tolerance?: number): Baustein[] =>
-    pickOrder(
+  const order = (items: Ranked[], tolerance?: number): Baustein[] => {
+    if ((globalThis as any).__DBG && currentStepIndex >= 0) {
+      const s = [...items].sort((x, y) => { for (let i = 0; i < Math.max(x.hard.length, y.hard.length); i++) { const d = (x.hard[i] ?? 0) - (y.hard[i] ?? 0); if (d) return d; } return x.soft - y.soft; }).slice(0, 8);
+      console.error('STEP', currentStepIndex, currentStepRole, [...currentStepHandlung].join(','));
+      for (const x of s) console.error('  ', x.b.kennung, x.hard.join(''), x.soft.toFixed(2));
+    }
+    return pickOrder(
       items.map((x) => ({ item: x.b, id: x.b.kennung, hard: x.hard, soft: x.soft, ...(x.vorn ? { vorn: true } : {}) })),
       currentSeed,
       currentVariante,
       tolerance
     );
+  };
   const needsUnaskedTech = (b: Baustein) =>
     !currentTechAsked && (Boolean(b.internet) || setztKiEin(b) || (techRank.get(b.technik) ?? 0) >= (techRank.get('t-geteilt') ?? 2));
 
@@ -1608,7 +1636,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // At the first main step without a method of the outside order (learning action), such a method comes first
         // among those equal in all tiers above.
         // A whole arrangement (reichweite r3, e.g. Stationenlernen) is no phase to be pulled in this way.
-        currentBevorzugtOffen && (bevorzugtRang(a, b.kennung) === 0 || (rang.get(b.reichweite) ?? 0) > 2 || fachfremd(b)) ? 1 : 0,
+        currentBevorzugtOffen && (bevorzugtRang(a, b.kennung) === 0 || (rang.get(b.reichweite) ?? 0) > 2 || fachfremd(b) || handlungFremd(b) === 'fremd') ? 1 : 0,
         // Test 300: a step that names its typical methods (experiment, speaking) takes one of them before other methods
         // that fit equally; a named method is a wish.
         // Graded by the order of the list: the first typical method comes before the later ones.
@@ -1630,7 +1658,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
               : 'fremd',
         textRelevance: currentSemanticScores.get(b.kennung) ?? 0,
         // A typical method of the chain step (experiment, speaking) has its occasion in the step.
-        spezialisiertOhneAnlass: Boolean(b.spezialisiert) && !genanntHier && !currentStepMethoden.has(b.kennung),
+        spezialisiertOhneAnlass: Boolean(b.spezialisiert) && !genanntHier && !currentStepMethoden.has(b.kennung) && !anlassImSchritt(b),
         evidence: rankingGrade(b.evidenz),
         draft: b.status !== 'kuratiert',
         functionPosition: wantedFunctions.length
@@ -1649,9 +1677,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         begleitziel,
         // A method of another subject area is no near equivalent: the outside order does not lift it over the subject's own
         // methods (WLO-Realtest 2026-12-11: Freihandexperiment opened politics lessons).
-        bevorzugt: fachfremd(b) ? 0 : bevorzugtRang(a, b.kennung),
-        // What the step asks the learners to do (S1): a named or typical method of the step is exempt.
-        handlungFremd: !genanntHier && !currentStepMethoden.has(b.kennung) && handlungFremd(b),
+        // Nor where the method does nothing the step asks of the learners (Schrittpassung 2026-12-12).
+        bevorzugt: fachfremd(b) || handlungFremd(b) === 'fremd' ? 0 : bevorzugtRang(a, b.kennung),
+        // What the step asks the learners to do (Schrittpassung): a named or typical method of the step is exempt.
+        handlungFremd: !genanntHier && !currentStepMethoden.has(b.kennung) ? handlungFremd(b) : undefined,
+        aufgabentypFremd: !genanntHier && !currentStepMethoden.has(b.kennung) && aufgabentypFremd(b),
+        rahmenImSchritt: !genanntHier && !currentStepMethoden.has(b.kennung) && rahmenImSchritt(b),
         taxonomiePassung: taxonomieSoftScore(b, a)
       })
     };
@@ -2408,6 +2439,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentStepGebunden = gebunden(step);
       currentStepMethoden = new Set(step.methoden || []);
       currentStepHandlung = new Set(step.handlung || []);
+      currentStepAufgabentyp = new Set(step.aufgabentyp || []);
       const bevorzugtListe = list(a.bevorzugt);
       currentBevorzugtOffen =
         step.rolle === 'haupt' &&
@@ -2489,6 +2521,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const primaryCands = filteredPrimary.length ? filteredPrimary : rawPrimaryCands;
       const zurueckgestellt = filteredPrimary.length ? rawPrimaryCands.filter((c) => !filteredPrimary.includes(c)) : [];
       const fallbackCands = rawFallbackCands;
+      if ((globalThis as any).__DBG) console.error('PRIMARY', idx, primaryCands.slice(0, 8).map((c) => c.kennung + ':' + phaseAndContextPenalty(blocks.get(c.kennung)!).toFixed(1)).join(' '), '| raus', rawPrimaryCands.filter((c) => !primaryCands.includes(c)).slice(0,6).map((c) => c.kennung).join(' '));
       const isCheck = (b: Baustein) => b.lernfunktion[0] === 'diagnose';
       const passtZeit = (b: Baustein) => hardCap == null || b.dauerMin <= hardCap;
       // Few methods carry psychomotorik, and after Tor D2 only vier-stufen-methode of them names nawi-technik (it does not
@@ -2590,6 +2623,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         Boolean(b.spezialisiert) &&
         !currentMentions.has(b.kennung) &&
         !currentStepMethoden.has(b.kennung) &&
+        !anlassImSchritt(b) &&
         (currentSemanticScores.get(b.kennung) ?? 0) < SPEZIAL_ANLASS_SCORE;
       const geordnetAnlass = [
         ...geordnet.filter((b) => !stark(b) && !spezialOhneAnlass(b)),
@@ -2646,6 +2680,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             onlyMandatory
           );
           const j = judge(teile.concat(n));
+          if ((globalThis as any).__DBG) console.error('  TRY', idx, b.kennung, j.fehler ? 'FEHLER ' + String(j.fehler).slice(0, 120) : j.zustand.has(step.ziel) ? 'ok' : 'ziel fehlt');
           if (j.fehler) continue;
           if (j.zustand.has(step.ziel)) {
             if (!passtMindest(n)) {
@@ -2699,6 +2734,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     currentStepIndex = -1;
     currentStepMethoden = new Set();
     currentStepHandlung = new Set();
+    currentStepAufgabentyp = new Set();
     currentStepRole = '';
     currentStepGebunden = false;
     currentBevorzugtOffen = false;
@@ -3777,6 +3813,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentStepIndex = -1;
       currentStepMethoden = new Set();
       currentStepHandlung = new Set();
+    currentStepAufgabentyp = new Set();
       currentSeed = '';
       currentVariante = 0;
       currentTechAsked = false;

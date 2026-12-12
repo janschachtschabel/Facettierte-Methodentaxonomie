@@ -26,10 +26,21 @@
     "metakognition"
   ],
   "handlung": [
-    "act.compare",
+    "act.explore",
+    "act.describe",
+    "act.compare"
+  ],
+  "handlungNeben": [
     "act.create",
+    "act.explain",
+    "act.give_feedback",
     "act.monitor_adjust"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

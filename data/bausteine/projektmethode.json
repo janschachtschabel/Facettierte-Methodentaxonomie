@@ -26,11 +26,18 @@
     "anwendung"
   ],
   "handlung": [
-    "act.create",
     "act.plan",
+    "act.create"
+  ],
+  "handlungNeben": [
     "act.monitor_adjust",
+    "act.negotiate",
     "act.present"
   ],
+  "aufgabentyp": [
+    "transfer"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv"

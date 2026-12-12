@@ -27,10 +27,19 @@
     "diagnose"
   ],
   "handlung": [
-    "act.give_feedback",
     "act.listen_watch",
     "act.recall"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.give_feedback",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "aktiv",
     "konstruktiv"

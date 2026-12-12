@@ -22,10 +22,16 @@
     "verstehen",
     "konsolidierung"
   ],
-  "handlung": [
+  "handlung": [],
+  "handlungNeben": [
     "act.explain",
+    "act.justify",
     "act.listen_watch"
   ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "aktiv"
   ],

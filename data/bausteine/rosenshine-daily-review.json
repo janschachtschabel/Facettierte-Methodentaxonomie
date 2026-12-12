@@ -26,6 +26,15 @@
   "handlung": [
     "act.recall"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

@@ -29,10 +29,19 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.execute_procedure",
     "act.observe",
-    "act.explain"
+    "act.execute_procedure"
   ],
+  "handlungNeben": [
+    "act.explain",
+    "act.give_feedback",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

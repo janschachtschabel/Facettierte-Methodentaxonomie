@@ -22,10 +22,17 @@
     "anwendung"
   ],
   "handlung": [
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
     "act.give_feedback",
-    "act.listen_watch",
+    "act.observe",
     "act.perform_artistic"
   ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "interaktiv"

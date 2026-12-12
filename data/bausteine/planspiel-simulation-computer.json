@@ -33,9 +33,18 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.investigate",
-    "act.judge"
+    "act.investigate"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.explore",
+    "act.judge",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -25,9 +25,16 @@
   ],
   "handlung": [
     "act.recall",
-    "act.execute_procedure",
-    "act.give_feedback"
+    "act.execute_procedure"
   ],
+  "handlungNeben": [
+    "act.give_feedback",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

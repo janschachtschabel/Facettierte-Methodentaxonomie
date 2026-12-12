@@ -24,8 +24,16 @@
     "orientierung"
   ],
   "handlung": [
-    "act.create"
+    "act.explore"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

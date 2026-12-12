@@ -27,10 +27,19 @@
     "metakognition"
   ],
   "handlung": [
+    "act.plan"
+  ],
+  "handlungNeben": [
+    "act.ask",
     "act.create",
-    "act.plan",
+    "act.investigate",
+    "act.monitor_adjust",
     "act.present"
   ],
+  "aufgabentyp": [
+    "transfer"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv"

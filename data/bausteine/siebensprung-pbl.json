@@ -24,11 +24,21 @@
     "anwendung"
   ],
   "handlung": [
-    "act.analyse",
-    "act.ask",
-    "act.explain",
-    "act.read"
+    "act.analyse"
   ],
+  "handlungNeben": [
+    "act.explain",
+    "act.explore",
+    "act.judge",
+    "act.negotiate",
+    "act.plan",
+    "act.read",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

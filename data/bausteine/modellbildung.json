@@ -25,10 +25,19 @@
   ],
   "handlung": [
     "act.create",
-    "act.explain",
-    "act.investigate",
-    "act.judge"
+    "act.investigate"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain",
+    "act.judge",
+    "act.justify",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

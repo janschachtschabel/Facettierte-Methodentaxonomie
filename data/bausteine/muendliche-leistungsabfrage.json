@@ -23,8 +23,16 @@
     "diagnose"
   ],
   "handlung": [
-    "act.explain"
+    "act.recall"
   ],
+  "handlungNeben": [
+    "act.explain",
+    "act.give_feedback"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "interaktiv"

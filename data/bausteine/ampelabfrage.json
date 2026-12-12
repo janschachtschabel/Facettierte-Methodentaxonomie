@@ -24,9 +24,15 @@
     "diagnose"
   ],
   "handlung": [
-    "act.judge",
     "act.monitor_adjust"
   ],
+  "handlungNeben": [
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

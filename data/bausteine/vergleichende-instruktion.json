@@ -25,8 +25,17 @@
   ],
   "handlung": [
     "act.compare",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.judge",
     "act.listen_watch"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

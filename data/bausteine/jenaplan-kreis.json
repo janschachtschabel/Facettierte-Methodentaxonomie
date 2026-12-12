@@ -25,11 +25,18 @@
     "verstehen",
     "metakognition"
   ],
-  "handlung": [
+  "handlung": [],
+  "handlungNeben": [
     "act.execute_procedure",
+    "act.explore",
     "act.negotiate",
     "act.present"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "reflexion"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "interaktiv",
     "konstruktiv"

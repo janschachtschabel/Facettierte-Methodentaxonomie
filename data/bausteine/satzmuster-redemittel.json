@@ -21,10 +21,12 @@
     "verstehen",
     "anwendung"
   ],
-  "handlung": [
-    "act.describe",
-    "act.explain"
+  "handlung": [],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
   ],
+  "schrittklasse": "hilfe",
   "engagement": [
     "aktiv"
   ],

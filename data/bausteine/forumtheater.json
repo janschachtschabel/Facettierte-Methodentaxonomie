@@ -28,9 +28,18 @@
   ],
   "handlung": [
     "act.perform_artistic",
-    "act.observe",
-    "act.judge"
+    "act.explore"
   ],
+  "handlungNeben": [
+    "act.judge",
+    "act.negotiate",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

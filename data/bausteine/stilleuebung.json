@@ -23,9 +23,16 @@
     "orientierung"
   ],
   "handlung": [
-    "act.observe",
+    "act.observe"
+  ],
+  "handlungNeben": [
+    "act.describe",
     "act.listen_watch"
   ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

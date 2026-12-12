@@ -26,10 +26,18 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.investigate",
-    "act.observe",
-    "act.justify"
+    "act.investigate"
   ],
+  "handlungNeben": [
+    "act.explain",
+    "act.justify",
+    "act.observe",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

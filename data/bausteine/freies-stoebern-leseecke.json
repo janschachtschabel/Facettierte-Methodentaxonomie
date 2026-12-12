@@ -27,6 +27,13 @@
   "handlung": [
     "act.read"
   ],
+  "handlungNeben": [
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

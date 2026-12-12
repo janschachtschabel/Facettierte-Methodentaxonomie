@@ -31,11 +31,18 @@
     "metakognition"
   ],
   "handlung": [
-    "act.ask",
-    "act.explain",
-    "act.read",
-    "act.recall"
+    "act.read"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.ask",
+    "act.describe",
+    "act.explain"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

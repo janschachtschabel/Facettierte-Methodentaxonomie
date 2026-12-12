@@ -25,9 +25,18 @@
   ],
   "handlung": [
     "act.investigate",
-    "act.observe",
-    "act.describe"
+    "act.observe"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.describe",
+    "act.explain"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

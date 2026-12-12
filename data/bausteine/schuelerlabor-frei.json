@@ -24,10 +24,20 @@
     "verstehen"
   ],
   "handlung": [
+    "act.investigate",
+    "act.plan"
+  ],
+  "handlungNeben": [
     "act.ask",
-    "act.plan",
+    "act.compare",
+    "act.execute_procedure",
     "act.present"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

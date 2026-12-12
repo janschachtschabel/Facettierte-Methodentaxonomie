@@ -25,10 +25,16 @@
     "orientierung",
     "verstehen"
   ],
-  "handlung": [
+  "handlung": [],
+  "handlungNeben": [
     "act.ask",
     "act.explain"
   ],
+  "aufgabentyp": [
+    "konfrontation",
+    "vertiefung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "interaktiv"
   ],

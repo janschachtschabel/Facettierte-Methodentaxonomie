@@ -24,10 +24,18 @@
     "anwendung"
   ],
   "handlung": [
-    "act.create",
-    "act.execute_procedure",
-    "act.investigate"
+    "act.explore"
   ],
+  "handlungNeben": [
+    "act.create",
+    "act.investigate",
+    "act.monitor_adjust",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "aktiv",
     "konstruktiv"

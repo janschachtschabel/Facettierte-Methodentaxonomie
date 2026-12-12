@@ -27,8 +27,17 @@
     "metakognition"
   ],
   "handlung": [
-    "act.create"
+    "act.explore"
   ],
+  "handlungNeben": [
+    "act.create",
+    "act.judge",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

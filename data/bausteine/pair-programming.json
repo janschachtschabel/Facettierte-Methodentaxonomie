@@ -26,9 +26,19 @@
     "anwendung"
   ],
   "handlung": [
-    "act.listen_watch",
-    "act.monitor_adjust"
+    "act.execute_procedure"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.listen_watch",
+    "act.monitor_adjust",
+    "act.negotiate",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

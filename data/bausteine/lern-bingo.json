@@ -25,6 +25,14 @@
   "handlung": [
     "act.recall"
   ],
+  "handlungNeben": [
+    "act.justify",
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

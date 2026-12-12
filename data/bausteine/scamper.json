@@ -25,8 +25,17 @@
   ],
   "handlung": [
     "act.create",
+    "act.explore"
+  ],
+  "handlungNeben": [
     "act.judge"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

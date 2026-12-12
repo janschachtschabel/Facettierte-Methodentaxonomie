@@ -27,10 +27,17 @@
     "metakognition"
   ],
   "handlung": [
-    "act.judge",
-    "act.justify",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.judge"
   ],
+  "handlungNeben": [
+    "act.create",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

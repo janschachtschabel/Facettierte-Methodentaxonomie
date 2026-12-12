@@ -26,11 +26,19 @@
     "anwendung"
   ],
   "handlung": [
-    "act.create",
-    "act.judge",
     "act.negotiate",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.present",
     "act.read"
   ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

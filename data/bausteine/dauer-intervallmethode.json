@@ -26,9 +26,16 @@
     "anwendung"
   ],
   "handlung": [
-    "act.monitor_adjust",
     "act.perform_movement"
   ],
+  "handlungNeben": [
+    "act.monitor_adjust",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

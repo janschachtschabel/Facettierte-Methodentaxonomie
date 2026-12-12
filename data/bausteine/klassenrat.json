@@ -26,9 +26,19 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.judge",
     "act.negotiate"
   ],
+  "handlungNeben": [
+    "act.describe",
+    "act.justify",
+    "act.monitor_adjust",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

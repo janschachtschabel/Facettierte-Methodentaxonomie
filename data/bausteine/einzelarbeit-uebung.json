@@ -24,9 +24,17 @@
     "konsolidierung",
     "verstehen"
   ],
-  "handlung": [
-    "act.execute_procedure"
+  "handlung": [],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.monitor_adjust",
+    "act.read"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "aktiv",
     "konstruktiv"

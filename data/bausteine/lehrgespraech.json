@@ -26,9 +26,20 @@
     "erwerb"
   ],
   "handlung": [
-    "act.explain",
-    "act.justify"
+    "act.explain"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.ask",
+    "act.compare",
+    "act.describe",
+    "act.listen_watch",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

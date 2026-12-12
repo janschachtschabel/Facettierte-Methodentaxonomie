@@ -25,9 +25,17 @@
     "verstehen"
   ],
   "handlung": [
-    "act.explain",
-    "act.justify"
+    "act.explain"
   ],
+  "handlungNeben": [
+    "act.justify",
+    "act.listen_watch",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

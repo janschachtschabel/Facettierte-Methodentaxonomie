@@ -24,9 +24,16 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.create",
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.compare",
     "act.recall"
   ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

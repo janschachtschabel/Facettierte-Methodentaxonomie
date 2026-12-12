@@ -26,9 +26,18 @@
     "verstehen"
   ],
   "handlung": [
-    "act.explain",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.monitor_adjust",
+    "act.read",
     "act.recall"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

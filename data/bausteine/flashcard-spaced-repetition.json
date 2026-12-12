@@ -23,9 +23,17 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.monitor_adjust",
     "act.recall"
   ],
+  "handlungNeben": [
+    "act.create",
+    "act.judge",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

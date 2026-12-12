@@ -25,10 +25,20 @@
     "metakognition"
   ],
   "handlung": [
-    "act.analyse",
-    "act.ask",
-    "act.judge"
+    "act.analyse"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.describe",
+    "act.judge",
+    "act.listen_watch",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

@@ -27,6 +27,11 @@
   "handlung": [
     "act.listen_watch"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "passiv"
   ],

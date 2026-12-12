@@ -25,9 +25,19 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.analyse",
-    "act.describe"
+    "act.analyse"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.create",
+    "act.describe",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

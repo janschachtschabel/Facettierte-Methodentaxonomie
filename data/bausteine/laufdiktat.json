@@ -24,10 +24,17 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.monitor_adjust",
-    "act.read",
     "act.recall"
   ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.monitor_adjust",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

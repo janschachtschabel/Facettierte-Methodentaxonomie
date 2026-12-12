@@ -24,11 +24,22 @@
     "erwerb"
   ],
   "handlung": [
-    "act.investigate",
-    "act.observe",
-    "act.compare",
-    "act.judge"
+    "act.investigate"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare",
+    "act.describe",
+    "act.explain",
+    "act.judge",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

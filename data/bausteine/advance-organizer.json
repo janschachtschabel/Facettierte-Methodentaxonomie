@@ -24,10 +24,17 @@
     "orientierung",
     "erwerb"
   ],
-  "handlung": [
+  "handlung": [],
+  "handlungNeben": [
+    "act.ask",
     "act.listen_watch",
-    "act.observe"
+    "act.read",
+    "act.recall"
   ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "hilfe",
   "engagement": [
     "aktiv"
   ],

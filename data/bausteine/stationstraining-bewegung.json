@@ -25,9 +25,17 @@
     "anwendung"
   ],
   "handlung": [
-    "act.give_feedback",
     "act.perform_movement"
   ],
+  "handlungNeben": [
+    "act.give_feedback",
+    "act.monitor_adjust",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

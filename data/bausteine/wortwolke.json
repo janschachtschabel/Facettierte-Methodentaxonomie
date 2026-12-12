@@ -29,6 +29,13 @@
   "handlung": [
     "act.recall"
   ],
+  "handlungNeben": [
+    "act.analyse"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

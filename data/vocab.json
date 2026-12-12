@@ -847,6 +847,9 @@
         {
           "id": "problem-erschlossen",
           "label": "Problem erschlossen",
+          "impliziert": [
+            "vorwissen-aktiviert"
+          ],
           "lesart": {
             "wissen": "Problem erschlossen",
             "bewegung": "Bewegungsaufgabe verstanden",
@@ -872,6 +875,9 @@
         {
           "id": "erstwissen-ungesichert",
           "label": "Erstwissen erworben, ungesichert",
+          "impliziert": [
+            "vorwissen-aktiviert"
+          ],
           "lesart": {
             "wissen": "Erstwissen, ungesichert",
             "bewegung": "Grobform gelingt",

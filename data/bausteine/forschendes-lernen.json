@@ -26,11 +26,19 @@
     "anwendung"
   ],
   "handlung": [
-    "act.ask",
     "act.investigate",
-    "act.plan",
+    "act.plan"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.ask",
     "act.present"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

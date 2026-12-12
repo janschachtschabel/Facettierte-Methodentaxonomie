@@ -28,9 +28,19 @@
     "anwendung"
   ],
   "handlung": [
+    "act.present",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.ask",
     "act.give_feedback",
     "act.read"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "passiv",
     "aktiv"

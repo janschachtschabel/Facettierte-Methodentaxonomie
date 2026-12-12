@@ -1,0 +1,5622 @@
+{
+  "titel": "Schrittpassung der Methoden (Entwurf)",
+  "beschreibung": "Kernhandlungen (was Lernende in der Methode hauptsächlich tun), Nebenhandlungen, Aufgabentyp nach Leisen und Klasse (methode, grossform, sozialform, werkzeug, hilfe) je Methode. Zwei unabhängige Modellkodierungen (Fable 5.2, Sonnet 5.5), kern = Schnittmenge; Uneinigkeiten von Claude entschieden. Grundlage für das Matching je Kettenschritt. Übereinstimmung: Klasse 329/346, Krippendorff-Alpha Kern 0,79.",
+  "status": "entwurf",
+  "stand": "2026-12-12",
+  "vokabulare": {
+    "handlung": "data/fmt4/vokabulare/actions.json",
+    "aufgabentyp": [
+      "konfrontation",
+      "erarbeitung",
+      "vertiefung",
+      "uebung",
+      "transfer",
+      "reflexion"
+    ],
+    "klasse": [
+      "methode",
+      "grossform",
+      "sozialform",
+      "werkzeug",
+      "hilfe"
+    ]
+  },
+  "methoden": {
+    "abc-liste": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.compare"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "abrufquiz": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.compare",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "advance-organizer": {
+      "klasse": "hilfe",
+      "kern": [],
+      "neben": [
+        "act.ask",
+        "act.listen_watch",
+        "act.read",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "aesthetische-forschung": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore",
+        "act.create",
+        "act.investigate"
+      ],
+      "neben": [
+        "act.ask",
+        "act.describe",
+        "act.monitor_adjust",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "aktives-zuhoeren": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [
+        "act.ask",
+        "act.describe",
+        "act.explain",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "aktuelle-stunde": {
+      "klasse": "methode",
+      "kern": [
+        "act.present"
+      ],
+      "neben": [
+        "act.ask",
+        "act.describe",
+        "act.explain",
+        "act.judge",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "amerikanische-debatte": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify",
+        "act.present"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "ampelabfrage": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "ampelspiel": {
+      "klasse": "methode",
+      "kern": [
+        "act.judge",
+        "act.justify"
+      ],
+      "neben": [],
+      "aufgabentyp": [
+        "konfrontation",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "analogiebildung": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain",
+        "act.compare"
+      ],
+      "neben": [
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "ankerfall": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.ask"
+      ],
+      "neben": [
+        "act.describe",
+        "act.plan",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "argumentationsmap": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.justify"
+      ],
+      "neben": [
+        "act.create",
+        "act.give_feedback",
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "aufwaermen": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.explore"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "autogrammjagd": {
+      "klasse": "methode",
+      "kern": [
+        "act.ask",
+        "act.recall"
+      ],
+      "neben": [
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "barcamp": {
+      "klasse": "grossform",
+      "kern": [
+        "act.present",
+        "act.negotiate"
+      ],
+      "neben": [
+        "act.ask",
+        "act.listen_watch",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "belehrbarer-ki-agent": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain"
+      ],
+      "neben": [
+        "act.ask",
+        "act.monitor_adjust",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "beobachtungsbogen": {
+      "klasse": "werkzeug",
+      "kern": [],
+      "neben": [
+        "act.give_feedback",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "reflexion"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "bestimmungsuebung": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.compare",
+        "act.describe",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "bewegungspause": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "bisoziation": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore",
+        "act.create"
+      ],
+      "neben": [
+        "act.describe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "black-box-experiment": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate"
+      ],
+      "neben": [
+        "act.compare",
+        "act.create",
+        "act.justify",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "blended-learning": {
+      "klasse": "grossform",
+      "kern": [
+        "act.read",
+        "act.listen_watch"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.explain",
+        "act.monitor_adjust",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "blitz-anwendung": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.compare",
+        "act.explain",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "blitzlicht": {
+      "klasse": "methode",
+      "kern": [
+        "act.describe",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.ask",
+        "act.give_feedback",
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "brain-dump": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.compare",
+        "act.create",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "brainstorming": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "brainwriting-635": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.explore"
+      ],
+      "neben": [
+        "act.judge",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "british-parliamentary-debate": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify",
+        "act.present"
+      ],
+      "neben": [
+        "act.ask",
+        "act.give_feedback",
+        "act.judge",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "buddy-book": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.compare",
+        "act.describe",
+        "act.explain",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "case-based-learning": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.judge"
+      ],
+      "neben": [
+        "act.justify",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "catwoe-analyse": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse"
+      ],
+      "neben": [
+        "act.compare",
+        "act.describe",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "chorsprechen": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.listen_watch",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "clustering-schreiben": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "cocktail-party": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [
+        "act.explain",
+        "act.listen_watch",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "cognitive-apprenticeship": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe",
+        "act.execute_procedure",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.compare",
+        "act.explain",
+        "act.explore"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "collective-notebook": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.explain",
+        "act.give_feedback",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "computerunterstuetztes-lernen": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "concept-cartoon": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify"
+      ],
+      "neben": [
+        "act.ask",
+        "act.judge",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "concept-mapping": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.create"
+      ],
+      "neben": [
+        "act.compare",
+        "act.explain",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "cool-down-auswertung": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_movement",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.describe",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "cooperatives-offenes-lernen": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.give_feedback",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "cornell-methode": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.ask",
+        "act.create",
+        "act.describe",
+        "act.listen_watch",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "daltonplan": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.execute_procedure"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "darstellungswechsel": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain"
+      ],
+      "neben": [
+        "act.compare",
+        "act.create",
+        "act.execute_procedure"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "dauer-intervallmethode": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "deduktives-erlaeutern": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "deliberation": {
+      "klasse": "methode",
+      "kern": [
+        "act.judge",
+        "act.negotiate",
+        "act.justify"
+      ],
+      "neben": [
+        "act.compare",
+        "act.present",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "demonstration-nachmachen": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe",
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "demonstrationsexperiment": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe"
+      ],
+      "neben": [
+        "act.ask",
+        "act.describe",
+        "act.explain",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "design-thinking": {
+      "klasse": "grossform",
+      "kern": [
+        "act.explore",
+        "act.create"
+      ],
+      "neben": [
+        "act.investigate",
+        "act.judge",
+        "act.monitor_adjust",
+        "act.observe",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "dialogisches-lernen": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore",
+        "act.describe",
+        "act.compare"
+      ],
+      "neben": [
+        "act.create",
+        "act.explain",
+        "act.give_feedback",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "differenzielles-lernen": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_movement",
+        "act.explore"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "digitale-messwerterfassung": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.execute_procedure",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "diktat-klassisch": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.listen_watch",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "dilemmadiskussion": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify",
+        "act.judge"
+      ],
+      "neben": [
+        "act.ask",
+        "act.compare",
+        "act.listen_watch",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "direkte-instruktion": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "drei-schritt-interview": {
+      "klasse": "methode",
+      "kern": [
+        "act.ask"
+      ],
+      "neben": [
+        "act.describe",
+        "act.explain",
+        "act.give_feedback",
+        "act.listen_watch",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "drei-stufen-lektion": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall",
+        "act.observe"
+      ],
+      "neben": [
+        "act.describe",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "dual-praxismodul": {
+      "klasse": "grossform",
+      "kern": [
+        "act.observe"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.describe",
+        "act.execute_procedure",
+        "act.monitor_adjust",
+        "act.plan",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "dynamische-urteilsbildung": {
+      "klasse": "methode",
+      "kern": [
+        "act.judge",
+        "act.justify"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.ask",
+        "act.compare",
+        "act.describe"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "e-portfolio-kurs": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.create",
+        "act.give_feedback",
+        "act.judge",
+        "act.justify",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "ecriture-automatique": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore",
+        "act.create"
+      ],
+      "neben": [
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "eduscrum": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.create",
+        "act.give_feedback",
+        "act.negotiate",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "egg-race": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.plan"
+      ],
+      "neben": [
+        "act.explain",
+        "act.explore",
+        "act.investigate",
+        "act.monitor_adjust",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "einzelarbeit-uebung": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [
+        "act.execute_procedure",
+        "act.monitor_adjust",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "elevator-pitch": {
+      "klasse": "methode",
+      "kern": [
+        "act.present"
+      ],
+      "neben": [
+        "act.explain",
+        "act.give_feedback",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "entdeckendes-lernen": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.explain",
+        "act.investigate"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "entry-ticket": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "epochenunterricht": {
+      "klasse": "grossform",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.investigate",
+        "act.monitor_adjust",
+        "act.read",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "erfindungsaufgabe": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.explain",
+        "act.explore",
+        "act.judge",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "erklaervideo": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [
+        "act.ask",
+        "act.describe",
+        "act.explain",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "erlebnispaedagogik": {
+      "klasse": "methode",
+      "kern": [
+        "act.negotiate",
+        "act.plan"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.execute_procedure",
+        "act.monitor_adjust",
+        "act.perform_movement"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "reflexion",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "erotematik": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain"
+      ],
+      "neben": [
+        "act.justify",
+        "act.listen_watch",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "eselsbruecken-mnemonik": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.compare",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "exit-ticket": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.explain",
+        "act.judge",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "exkursion": {
+      "klasse": "grossform",
+      "kern": [
+        "act.observe",
+        "act.investigate"
+      ],
+      "neben": [
+        "act.ask",
+        "act.describe",
+        "act.explore",
+        "act.plan",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "exkursionsfuehrung-rezeptiv": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [
+        "act.ask",
+        "act.describe",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "experiment": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate"
+      ],
+      "neben": [
+        "act.explain",
+        "act.justify",
+        "act.observe",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "experteninterview": {
+      "klasse": "methode",
+      "kern": [
+        "act.ask"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.investigate",
+        "act.judge",
+        "act.listen_watch",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "fall-simulation-osce": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.monitor_adjust",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "transfer",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "fallstudie": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.judge"
+      ],
+      "neben": [
+        "act.compare",
+        "act.create",
+        "act.justify",
+        "act.plan",
+        "act.present",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "fantasiereise": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [
+        "act.describe",
+        "act.explore"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "fehleranalyse": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.explain"
+      ],
+      "neben": [
+        "act.create",
+        "act.execute_procedure",
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "feynman-methode": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.describe",
+        "act.read",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "fishbowl": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify"
+      ],
+      "neben": [
+        "act.judge",
+        "act.negotiate",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "flashcard-spaced-repetition": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.create",
+        "act.judge",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "flipped": {
+      "klasse": "grossform",
+      "kern": [
+        "act.recall",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.ask",
+        "act.listen_watch",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "forschendes-lernen": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate",
+        "act.plan"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.ask",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "forumtheater": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic",
+        "act.explore"
+      ],
+      "neben": [
+        "act.judge",
+        "act.negotiate",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "fragenzirkel": {
+      "klasse": "methode",
+      "kern": [
+        "act.ask"
+      ],
+      "neben": [
+        "act.judge",
+        "act.negotiate",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "freewriting": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore"
+      ],
+      "neben": [
+        "act.create",
+        "act.judge",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "freiarbeit": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.explore",
+        "act.monitor_adjust",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "freiday-genius-hour": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan"
+      ],
+      "neben": [
+        "act.ask",
+        "act.create",
+        "act.investigate",
+        "act.monitor_adjust",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "freie-internetrecherche": {
+      "klasse": "methode",
+      "kern": [
+        "act.read"
+      ],
+      "neben": [
+        "act.describe",
+        "act.explore"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "freies-stoebern-leseecke": {
+      "klasse": "methode",
+      "kern": [
+        "act.read"
+      ],
+      "neben": [
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "freihandexperiment": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe"
+      ],
+      "neben": [
+        "act.ask",
+        "act.describe",
+        "act.execute_procedure",
+        "act.explain",
+        "act.explore"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "freinet-druckerei": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.monitor_adjust",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "freispiel-primar": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore"
+      ],
+      "neben": [
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "fuenf-e-zyklus": {
+      "klasse": "grossform",
+      "kern": [
+        "act.explore",
+        "act.explain"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.judge",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "fuenf-finger-feedback": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "galeriemethode": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.observe",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gamification": {
+      "klasse": "hilfe",
+      "kern": [],
+      "neben": [
+        "act.execute_procedure",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "gebundene-musik-rhythmus": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic",
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gedankenexperiment": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gemeinschaftliche-wissenskonstruktion": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain",
+        "act.ask",
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.create",
+        "act.judge",
+        "act.justify",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gerichtssimulation": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic",
+        "act.justify",
+        "act.judge"
+      ],
+      "neben": [
+        "act.ask",
+        "act.compare",
+        "act.negotiate",
+        "act.observe",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gespraechskreis": {
+      "klasse": "methode",
+      "kern": [
+        "act.describe"
+      ],
+      "neben": [
+        "act.listen_watch",
+        "act.monitor_adjust",
+        "act.negotiate",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gestaltungsaufgabe-gruppen": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.negotiate",
+        "act.plan",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "godly-play": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [
+        "act.ask",
+        "act.create",
+        "act.explain",
+        "act.explore"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gradual-release": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.listen_watch",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gruppen-karussell": {
+      "klasse": "methode",
+      "kern": [
+        "act.present",
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.compare",
+        "act.create",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gruppenarbeit-klassisch": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [
+        "act.compare",
+        "act.negotiate",
+        "act.present",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gruppenbildung-zufall": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gruppenpuzzle": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain"
+      ],
+      "neben": [
+        "act.listen_watch",
+        "act.negotiate",
+        "act.read",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gruppenrallye": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure",
+        "act.explain"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.listen_watch",
+        "act.monitor_adjust",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "gruppenturnier": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.explain",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "handlungsorientiertes-projekt": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan",
+        "act.create"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.monitor_adjust",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "heimexperiment": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate",
+        "act.observe"
+      ],
+      "neben": [
+        "act.compare",
+        "act.describe",
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "herausforderung-projekt": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.describe",
+        "act.execute_procedure",
+        "act.negotiate",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "impulsreferat": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "induktives-entdecken": {
+      "klasse": "methode",
+      "kern": [
+        "act.compare",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.explain",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "interaktives-whiteboard": {
+      "klasse": "werkzeug",
+      "kern": [],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.create",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "jenaplan-kreis": {
+      "klasse": "grossform",
+      "kern": [],
+      "neben": [
+        "act.execute_procedure",
+        "act.explore",
+        "act.negotiate",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "reflexion"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "jeux-dramatiques": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic",
+        "act.explore"
+      ],
+      "neben": [
+        "act.describe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "juniorfirma-schuelerfirma": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan",
+        "act.create"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.monitor_adjust",
+        "act.negotiate",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "just-in-time-teaching": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.read",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kanban-lernboard": {
+      "klasse": "werkzeug",
+      "kern": [
+        "act.plan",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "karikatur-bildanalyse": {
+      "klasse": "methode",
+      "kern": [
+        "act.describe",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.compare",
+        "act.judge",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "karteikarten-leitner": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.create",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kartierung": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate",
+        "act.observe"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.create",
+        "act.describe",
+        "act.explain",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "ki-chat": {
+      "klasse": "werkzeug",
+      "kern": [],
+      "neben": [
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "ki-lernbegleiter-adaptiv": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.ask",
+        "act.monitor_adjust",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "ki-prompt-werkstatt": {
+      "klasse": "methode",
+      "kern": [
+        "act.judge"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.ask",
+        "act.compare",
+        "act.create",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "ki-simulationsdialog": {
+      "klasse": "methode",
+      "kern": [
+        "act.ask"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.judge",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "ki-textfeedback": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust",
+        "act.judge"
+      ],
+      "neben": [
+        "act.create",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "ki-tutor": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.ask",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kj-methode": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse"
+      ],
+      "neben": [
+        "act.compare",
+        "act.create",
+        "act.describe",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "klanggeschichte": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic",
+        "act.create"
+      ],
+      "neben": [
+        "act.explore",
+        "act.justify",
+        "act.listen_watch",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "klassen-glossar": {
+      "klasse": "hilfe",
+      "kern": [],
+      "neben": [
+        "act.create",
+        "act.describe",
+        "act.explain",
+        "act.read",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "klassenarbeit-summativ": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.explain",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "transfer",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "klassendiskussion": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify"
+      ],
+      "neben": [
+        "act.ask",
+        "act.compare",
+        "act.judge",
+        "act.listen_watch",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "klassenmusizieren": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic"
+      ],
+      "neben": [
+        "act.listen_watch",
+        "act.monitor_adjust",
+        "act.perform_movement"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "klassenrat": {
+      "klasse": "methode",
+      "kern": [
+        "act.negotiate"
+      ],
+      "neben": [
+        "act.describe",
+        "act.justify",
+        "act.monitor_adjust",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "klassenspaziergang": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [
+        "act.explain",
+        "act.listen_watch",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kofferpacken": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kollegiale-fallberatung": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse"
+      ],
+      "neben": [
+        "act.ask",
+        "act.describe",
+        "act.judge",
+        "act.listen_watch",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kompetenzraster-checkliste": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.compare",
+        "act.judge",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kompetenzraster-diagnose": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.judge",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kooperatives-skript": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.create",
+        "act.explain",
+        "act.give_feedback",
+        "act.listen_watch",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kraftfeldanalyse": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.judge"
+      ],
+      "neben": [
+        "act.create",
+        "act.justify",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kreatives-schreiben": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.judge",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kriteriales-rubric": {
+      "klasse": "hilfe",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.judge",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kriteriengeleitete-beobachtung": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.describe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kugellager": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [
+        "act.explain",
+        "act.listen_watch",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "kwl-methode": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall",
+        "act.ask"
+      ],
+      "neben": [
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "laborfuehrerschein": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.explain",
+        "act.give_feedback",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "laufdiktat": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.monitor_adjust",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lautes-denken": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch",
+        "act.observe"
+      ],
+      "neben": [
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lautleseverfahren": {
+      "klasse": "methode",
+      "kern": [
+        "act.read"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.listen_watch",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lehrervortrag": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lehrfilm-rezeption": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch",
+        "act.observe"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.describe",
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lehrgang": {
+      "klasse": "grossform",
+      "kern": [
+        "act.listen_watch",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lehrgespraech": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.ask",
+        "act.compare",
+        "act.describe",
+        "act.listen_watch",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lehrkunst": {
+      "klasse": "grossform",
+      "kern": [
+        "act.explain"
+      ],
+      "neben": [
+        "act.ask",
+        "act.explore",
+        "act.negotiate",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "leittextmethode": {
+      "klasse": "methode",
+      "kern": [
+        "act.plan",
+        "act.execute_procedure",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.judge",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lern-bingo": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.justify",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernbuero": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.execute_procedure"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernen-am-modell": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.explain",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernen-durch-lehren": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.plan",
+        "act.present",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernentwicklungsgespraech": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust",
+        "act.plan"
+      ],
+      "neben": [
+        "act.describe",
+        "act.judge",
+        "act.justify",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernfeld-curriculum": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.create",
+        "act.execute_procedure",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernplakat": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.present"
+      ],
+      "neben": [
+        "act.explain",
+        "act.plan",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernpodcast-hoeren": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [
+        "act.ask",
+        "act.describe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernportfolio": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.create",
+        "act.describe",
+        "act.judge",
+        "act.justify",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernprodukt-galerie": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.judge",
+        "act.monitor_adjust",
+        "act.observe",
+        "act.present",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernspiel": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lerntagebuch": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.describe",
+        "act.explain",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lerntempo-duett": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [
+        "act.compare",
+        "act.execute_procedure",
+        "act.explain",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "lerntheke": {
+      "klasse": "grossform",
+      "kern": [
+        "act.execute_procedure",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.judge",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernvertrag": {
+      "klasse": "methode",
+      "kern": [
+        "act.plan",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.judge",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lernwerkstatt": {
+      "klasse": "grossform",
+      "kern": [
+        "act.explore",
+        "act.investigate"
+      ],
+      "neben": [
+        "act.create",
+        "act.describe",
+        "act.monitor_adjust",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "lesetagebuch": {
+      "klasse": "methode",
+      "kern": [
+        "act.read",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.create",
+        "act.give_feedback",
+        "act.judge",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "literaturkreis": {
+      "klasse": "methode",
+      "kern": [
+        "act.read"
+      ],
+      "neben": [
+        "act.ask",
+        "act.compare",
+        "act.describe",
+        "act.explain",
+        "act.negotiate",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "live-abstimmung": {
+      "klasse": "methode",
+      "kern": [
+        "act.judge"
+      ],
+      "neben": [
+        "act.justify",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "loci-methode": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.create"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "loesungsbeispiele": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.justify",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "makerspace-tueftelwerkstatt": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.explore"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.observe",
+        "act.plan",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "markt-der-moeglichkeiten": {
+      "klasse": "methode",
+      "kern": [
+        "act.present"
+      ],
+      "neben": [
+        "act.ask",
+        "act.create",
+        "act.give_feedback",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "marshmallow-challenge": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.explore",
+        "act.monitor_adjust",
+        "act.negotiate",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "mastery-learning-bloom": {
+      "klasse": "grossform",
+      "kern": [
+        "act.execute_procedure",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "mathekonferenz": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain",
+        "act.compare"
+      ],
+      "neben": [
+        "act.ask",
+        "act.judge",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "meldekette": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [
+        "act.explain",
+        "act.justify",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "messreihe-auswertung": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.create",
+        "act.execute_procedure",
+        "act.explain",
+        "act.justify",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "methode-66": {
+      "klasse": "sozialform",
+      "kern": [
+        "act.negotiate"
+      ],
+      "neben": [
+        "act.explore",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation",
+        "vertiefung"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "methodische-uebungsreihe": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "microlearning-impuls": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.read",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "microlearning-spaced": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.listen_watch",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "microteaching": {
+      "klasse": "methode",
+      "kern": [
+        "act.present"
+      ],
+      "neben": [
+        "act.explain",
+        "act.give_feedback",
+        "act.monitor_adjust",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "transfer",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "mind-mapping": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse"
+      ],
+      "neben": [
+        "act.compare",
+        "act.create",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "model-united-nations": {
+      "klasse": "methode",
+      "kern": [
+        "act.negotiate",
+        "act.justify"
+      ],
+      "neben": [
+        "act.create",
+        "act.present",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "modellbildung": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.investigate"
+      ],
+      "neben": [
+        "act.compare",
+        "act.explain",
+        "act.judge",
+        "act.justify",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "modellexperiment": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.describe",
+        "act.explain",
+        "act.judge",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "mooc-kursformat": {
+      "klasse": "grossform",
+      "kern": [
+        "act.listen_watch",
+        "act.recall"
+      ],
+      "neben": [
+        "act.ask",
+        "act.give_feedback",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "morphologischer-kasten": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.create"
+      ],
+      "neben": [
+        "act.explore",
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "muendliche-leistungsabfrage": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.explain",
+        "act.give_feedback"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "multiple-choice-test": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "murmelgruppe": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [
+        "act.ask",
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "museumsgang": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.ask",
+        "act.compare",
+        "act.monitor_adjust",
+        "act.observe",
+        "act.present",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "mystery-methode": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.justify"
+      ],
+      "neben": [
+        "act.compare",
+        "act.create",
+        "act.monitor_adjust",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "netzplantechnik-projekt": {
+      "klasse": "methode",
+      "kern": [
+        "act.plan"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.create"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "nominal-group-technique": {
+      "klasse": "methode",
+      "kern": [
+        "act.judge"
+      ],
+      "neben": [
+        "act.ask",
+        "act.create",
+        "act.explore",
+        "act.negotiate",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "numbered-heads-together": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain",
+        "act.present"
+      ],
+      "neben": [
+        "act.justify",
+        "act.negotiate",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "one-minute-paper": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.ask",
+        "act.judge",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "open-space": {
+      "klasse": "grossform",
+      "kern": [
+        "act.negotiate",
+        "act.plan"
+      ],
+      "neben": [
+        "act.ask",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "osborn-checkliste": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.explore"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "pair-programming": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.compare",
+        "act.listen_watch",
+        "act.monitor_adjust",
+        "act.negotiate",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "papiercomputer": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.judge",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "parlamentssimulation": {
+      "klasse": "methode",
+      "kern": [
+        "act.negotiate",
+        "act.justify"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.plan",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "partnerarbeit": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [
+        "act.compare",
+        "act.give_feedback",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "partnerpuzzle": {
+      "klasse": "methode",
+      "kern": [
+        "act.read",
+        "act.explain"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.ask",
+        "act.describe",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "pecha-kucha": {
+      "klasse": "methode",
+      "kern": [
+        "act.present"
+      ],
+      "neben": [
+        "act.create",
+        "act.give_feedback",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "peer-assessment": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback",
+        "act.judge"
+      ],
+      "neben": [
+        "act.compare",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "peer-feedback-rubric": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback",
+        "act.judge"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "peer-instruction": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.explain",
+        "act.judge",
+        "act.monitor_adjust",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "peer-tutoring": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure",
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.explain",
+        "act.monitor_adjust",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "pinnwandmoderation": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse"
+      ],
+      "neben": [
+        "act.create",
+        "act.judge",
+        "act.negotiate",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "placemat": {
+      "klasse": "methode",
+      "kern": [
+        "act.negotiate"
+      ],
+      "neben": [
+        "act.compare",
+        "act.explain",
+        "act.present",
+        "act.read",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "planspiel": {
+      "klasse": "methode",
+      "kern": [
+        "act.negotiate"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.judge",
+        "act.justify",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "planspiel-simulation-computer": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.explore",
+        "act.judge",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "podcast-produktion": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.explain",
+        "act.give_feedback",
+        "act.investigate",
+        "act.plan",
+        "act.present",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "podiumsdiskussion": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.ask",
+        "act.listen_watch",
+        "act.negotiate",
+        "act.perform_artistic",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "pomodoro-lernzyklus": {
+      "klasse": "hilfe",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "positionslinie": {
+      "klasse": "methode",
+      "kern": [
+        "act.judge",
+        "act.justify"
+      ],
+      "neben": [
+        "act.compare",
+        "act.explain",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "poster-session": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.present"
+      ],
+      "neben": [
+        "act.ask",
+        "act.give_feedback",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "praxisauftrag-arbeitsplatz": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.create",
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "pro-contra-debatte": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify",
+        "act.present"
+      ],
+      "neben": [
+        "act.ask",
+        "act.give_feedback",
+        "act.listen_watch",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "problemorientiertes-lernen": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.ask",
+        "act.explain",
+        "act.negotiate",
+        "act.plan",
+        "act.read",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "productive-failure": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore",
+        "act.compare"
+      ],
+      "neben": [
+        "act.create",
+        "act.explain",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "produktives-lernen": {
+      "klasse": "grossform",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.ask",
+        "act.create",
+        "act.describe",
+        "act.execute_procedure",
+        "act.investigate",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "programmierte-unterweisung": {
+      "klasse": "methode",
+      "kern": [
+        "act.read",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "projektmethode": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan",
+        "act.create"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.negotiate",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "provokationstechnik": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore",
+        "act.create"
+      ],
+      "neben": [
+        "act.analyse"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "punktabfrage": {
+      "klasse": "methode",
+      "kern": [
+        "act.judge"
+      ],
+      "neben": [
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "quellenkritik-faktencheck": {
+      "klasse": "methode",
+      "kern": [
+        "act.judge",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.compare",
+        "act.justify",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "redestabrunde": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [
+        "act.describe",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "referat": {
+      "klasse": "methode",
+      "kern": [
+        "act.present",
+        "act.explain"
+      ],
+      "neben": [
+        "act.ask",
+        "act.give_feedback",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "reflexionsprompt": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.describe",
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "relevanzbaum": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse"
+      ],
+      "neben": [
+        "act.create",
+        "act.judge",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "reverse-brainstorming": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore",
+        "act.create"
+      ],
+      "neben": [
+        "act.judge",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "reziprokes-lesen": {
+      "klasse": "methode",
+      "kern": [
+        "act.read"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.ask",
+        "act.describe",
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "rollenspiel": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.describe",
+        "act.judge",
+        "act.negotiate",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "rosenshine-daily-review": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.compare",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "satzmuster-redemittel": {
+      "klasse": "hilfe",
+      "kern": [],
+      "neben": [],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "scaffolding-hilfen": {
+      "klasse": "hilfe",
+      "kern": [],
+      "neben": [
+        "act.execute_procedure",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "scamper": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.explore"
+      ],
+      "neben": [
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "schneeball-verfahren": {
+      "klasse": "methode",
+      "kern": [
+        "act.negotiate"
+      ],
+      "neben": [
+        "act.compare",
+        "act.create",
+        "act.explore",
+        "act.judge",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "schnitzeljagd": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.describe",
+        "act.explore",
+        "act.negotiate",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "schreiben-mit-schreibrahmen": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.give_feedback",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "schreibgespraech": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify"
+      ],
+      "neben": [
+        "act.ask",
+        "act.compare",
+        "act.explain",
+        "act.give_feedback",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "schreibkonferenz": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.ask",
+        "act.create",
+        "act.listen_watch",
+        "act.present",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "schuelercoaching": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust",
+        "act.plan"
+      ],
+      "neben": [
+        "act.describe",
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "schuelerlabor-frei": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate",
+        "act.plan"
+      ],
+      "neben": [
+        "act.ask",
+        "act.compare",
+        "act.execute_procedure",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "sechs-denkhuete": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.judge"
+      ],
+      "neben": [
+        "act.justify",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "selbstevaluation-bogen": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.judge",
+        "act.justify",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "selbstorganisiertes-lernen": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.create",
+        "act.explain",
+        "act.negotiate",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "serious-game": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore",
+        "act.observe"
+      ],
+      "neben": [
+        "act.compare",
+        "act.describe",
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "service-learning": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan"
+      ],
+      "neben": [
+        "act.create",
+        "act.execute_procedure",
+        "act.explore",
+        "act.monitor_adjust",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "siebensprung-pbl": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse"
+      ],
+      "neben": [
+        "act.explain",
+        "act.explore",
+        "act.judge",
+        "act.negotiate",
+        "act.plan",
+        "act.read",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "simulation-globale": {
+      "klasse": "grossform",
+      "kern": [
+        "act.create",
+        "act.perform_artistic"
+      ],
+      "neben": [
+        "act.describe",
+        "act.execute_procedure",
+        "act.negotiate",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "sketchnotes": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.explain",
+        "act.listen_watch",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "sokratisches-gespraech": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.justify"
+      ],
+      "neben": [
+        "act.ask",
+        "act.explain",
+        "act.monitor_adjust",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "sos-modell": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.compare"
+      ],
+      "neben": [
+        "act.create",
+        "act.explain",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "soziometrie-aufstellung": {
+      "klasse": "methode",
+      "kern": [
+        "act.judge"
+      ],
+      "neben": [
+        "act.explore",
+        "act.justify",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "spielform-zielspiel": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.monitor_adjust",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "spiral-wiederholung": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.compare",
+        "act.execute_procedure",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "sportmotorischer-test": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.compare",
+        "act.give_feedback",
+        "act.monitor_adjust",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "sprachvergleich": {
+      "klasse": "methode",
+      "kern": [
+        "act.compare"
+      ],
+      "neben": [
+        "act.describe",
+        "act.explain",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "sq3r-lesemethode": {
+      "klasse": "methode",
+      "kern": [
+        "act.read",
+        "act.recall"
+      ],
+      "neben": [
+        "act.ask",
+        "act.describe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "standbild": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.create",
+        "act.describe",
+        "act.justify",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "station-rotation-blended": {
+      "klasse": "grossform",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.listen_watch",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "stationenlernen": {
+      "klasse": "grossform",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "stationstraining-bewegung": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.monitor_adjust",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "stegreiftheater": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.describe",
+        "act.explore",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "stilleuebung": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe"
+      ],
+      "neben": [
+        "act.describe",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "stop-motion-erklaerfilm": {
+      "klasse": "methode",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.explain",
+        "act.give_feedback",
+        "act.plan",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "storyline-methode": {
+      "klasse": "grossform",
+      "kern": [
+        "act.create"
+      ],
+      "neben": [
+        "act.explain",
+        "act.explore",
+        "act.negotiate",
+        "act.plan",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "storytelling": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [
+        "act.explain",
+        "act.explore"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "strukturierte-gruppenreflexion": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.judge",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "strukturierte-kontroverse": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify",
+        "act.negotiate"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.present",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "strukturlegetechnik": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.justify"
+      ],
+      "neben": [
+        "act.compare",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "stummer-impuls": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe",
+        "act.ask"
+      ],
+      "neben": [
+        "act.describe",
+        "act.explore"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "supervision-gruppe": {
+      "klasse": "methode",
+      "kern": [
+        "act.describe",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.negotiate",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "survey-feedback": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.judge",
+        "act.monitor_adjust",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "switch-rollentausch": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic"
+      ],
+      "neben": [
+        "act.compare",
+        "act.judge",
+        "act.justify",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "swot-analyse": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.judge"
+      ],
+      "neben": [
+        "act.compare",
+        "act.justify",
+        "act.plan",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "synektik": {
+      "klasse": "methode",
+      "kern": [
+        "act.explore",
+        "act.create"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.describe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "szenario-technik": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse",
+        "act.create",
+        "act.justify"
+      ],
+      "neben": [
+        "act.plan",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "szenische-interpretation": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.create",
+        "act.describe",
+        "act.explore",
+        "act.judge",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "tafelabschrift-abschreiben": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.listen_watch",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "tafelbild-entwicklung": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.create",
+        "act.describe",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "tandem-lernen": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.execute_procedure",
+        "act.explore",
+        "act.listen_watch",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "team-based-learning": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall",
+        "act.negotiate",
+        "act.justify"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.monitor_adjust",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "teil-ganz-ueben": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_artistic",
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "text-exzerpieren": {
+      "klasse": "methode",
+      "kern": [
+        "act.read",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.compare",
+        "act.create",
+        "act.describe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "textlupe": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.ask",
+        "act.create",
+        "act.monitor_adjust",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "thinking-at-the-edge": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.create",
+        "act.describe",
+        "act.give_feedback",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "reflexion",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "tps": {
+      "klasse": "methode",
+      "kern": [
+        "act.explain"
+      ],
+      "neben": [
+        "act.compare",
+        "act.present",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "training-sozialer-fertigkeiten": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.observe",
+        "act.perform_artistic"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "transferaufgabe": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.compare",
+        "act.explain",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "transferauftrag-variation": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.compare",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "uebung-variation": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.explore",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "umfrage": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate",
+        "act.create"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.judge",
+        "act.plan",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "unangeleitete-gruppenarbeit": {
+      "klasse": "sozialform",
+      "kern": [],
+      "neben": [
+        "act.compare",
+        "act.negotiate",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "ursache-wirkungs-diagramm": {
+      "klasse": "methode",
+      "kern": [
+        "act.analyse"
+      ],
+      "neben": [
+        "act.ask",
+        "act.explain",
+        "act.judge",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "vbe": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify",
+        "act.observe",
+        "act.explain"
+      ],
+      "neben": [
+        "act.compare",
+        "act.describe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "vergleichende-instruktion": {
+      "klasse": "methode",
+      "kern": [
+        "act.compare",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.judge",
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "verschachteltes-ueben": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure",
+        "act.justify"
+      ],
+      "neben": [
+        "act.compare",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "versuchsplanung": {
+      "klasse": "methode",
+      "kern": [
+        "act.plan",
+        "act.justify"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.explain",
+        "act.monitor_adjust",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "versuchsprotokoll": {
+      "klasse": "methode",
+      "kern": [
+        "act.describe"
+      ],
+      "neben": [
+        "act.explain",
+        "act.investigate",
+        "act.justify",
+        "act.observe",
+        "act.plan"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "videoprojekt": {
+      "klasse": "methode",
+      "kern": [
+        "act.plan",
+        "act.create"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.present",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "vier-ecken-methode": {
+      "klasse": "methode",
+      "kern": [
+        "act.judge",
+        "act.justify"
+      ],
+      "neben": [
+        "act.compare",
+        "act.explain",
+        "act.negotiate",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "vier-stufen-methode": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.explain",
+        "act.give_feedback",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "vokabeltest-kurzkontrolle": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "vorfuehrung-rueckmeldung": {
+      "klasse": "methode",
+      "kern": [
+        "act.present"
+      ],
+      "neben": [
+        "act.give_feedback",
+        "act.observe",
+        "act.perform_artistic"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "vorhersage-aufgabe": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify"
+      ],
+      "neben": [
+        "act.compare",
+        "act.describe",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "vorlesen-lesung": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [],
+      "aufgabentyp": [
+        "erarbeitung",
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "vorlesung-klassisch": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch"
+      ],
+      "neben": [
+        "act.ask",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "vortrag-prompts": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch",
+        "act.explain"
+      ],
+      "neben": [
+        "act.monitor_adjust",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "votum-ei": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.judge",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "waldpaedagogik": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe"
+      ],
+      "neben": [
+        "act.describe",
+        "act.execute_procedure",
+        "act.explore",
+        "act.investigate"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "walt-disney-methode": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.plan",
+        "act.judge"
+      ],
+      "neben": [
+        "act.explore"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "wandzeitung": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.present"
+      ],
+      "neben": [
+        "act.describe",
+        "act.give_feedback",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "webquest": {
+      "klasse": "methode",
+      "kern": [
+        "act.read",
+        "act.create"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "werkstattunterricht": {
+      "klasse": "grossform",
+      "kern": [
+        "act.explore"
+      ],
+      "neben": [
+        "act.create",
+        "act.investigate",
+        "act.monitor_adjust",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "wiki-kollaboration": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.explain",
+        "act.investigate",
+        "act.monitor_adjust",
+        "act.read"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "wirbelgruppe": {
+      "klasse": "methode",
+      "kern": [
+        "act.justify",
+        "act.negotiate"
+      ],
+      "neben": [
+        "act.compare",
+        "act.explain",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "wochenplanarbeit": {
+      "klasse": "grossform",
+      "kern": [
+        "act.plan",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.execute_procedure"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "woerterwiese": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.compare",
+        "act.create",
+        "act.describe",
+        "act.explain",
+        "act.explore"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "world-cafe": {
+      "klasse": "methode",
+      "kern": [
+        "act.negotiate"
+      ],
+      "neben": [
+        "act.compare",
+        "act.create",
+        "act.describe",
+        "act.explore",
+        "act.justify",
+        "act.listen_watch",
+        "act.present"
+      ],
+      "aufgabentyp": [
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "wortwolke": {
+      "klasse": "methode",
+      "kern": [
+        "act.recall"
+      ],
+      "neben": [
+        "act.analyse"
+      ],
+      "aufgabentyp": [
+        "konfrontation"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "zickzack-dialog": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure",
+        "act.explain"
+      ],
+      "neben": [
+        "act.ask",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "uebung"
+      ],
+      "herkunft": "entschieden",
+      "entschieden_von": "claude"
+    },
+    "zielscheiben-feedback": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.judge",
+        "act.monitor_adjust",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "zielsetzung-planungsbogen": {
+      "klasse": "methode",
+      "kern": [
+        "act.plan",
+        "act.monitor_adjust"
+      ],
+      "neben": [
+        "act.compare",
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "zukunftskonferenz": {
+      "klasse": "grossform",
+      "kern": [
+        "act.analyse",
+        "act.plan"
+      ],
+      "neben": [
+        "act.create",
+        "act.describe",
+        "act.negotiate",
+        "act.present",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "zukunftswerkstatt": {
+      "klasse": "grossform",
+      "kern": [
+        "act.create",
+        "act.plan"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.judge",
+        "act.negotiate"
+      ],
+      "aufgabentyp": [
+        "transfer",
+        "vertiefung"
+      ],
+      "herkunft": "zwei_modelle"
+    },
+    "zwei-sterne-ein-wunsch": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.judge",
+        "act.monitor_adjust"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "zwei_modelle"
+    }
+  }
+}

@@ -28,11 +28,20 @@
     "verstehen"
   ],
   "handlung": [
-    "act.explore",
-    "act.create",
     "act.perform_artistic",
-    "act.justify"
+    "act.create"
   ],
+  "handlungNeben": [
+    "act.explore",
+    "act.justify",
+    "act.listen_watch",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

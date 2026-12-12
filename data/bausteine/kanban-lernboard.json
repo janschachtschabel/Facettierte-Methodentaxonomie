@@ -27,9 +27,17 @@
     "anwendung"
   ],
   "handlung": [
-    "act.monitor_adjust",
-    "act.plan"
+    "act.plan",
+    "act.monitor_adjust"
   ],
+  "handlungNeben": [
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "reflexion"
+  ],
+  "schrittklasse": "werkzeug",
   "engagement": [
     "interaktiv",
     "konstruktiv"

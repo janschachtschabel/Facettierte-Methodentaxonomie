@@ -23,10 +23,19 @@
     "anwendung"
   ],
   "handlung": [
-    "act.justify",
-    "act.judge",
-    "act.listen_watch"
+    "act.justify"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.compare",
+    "act.judge",
+    "act.listen_watch",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "aktiv"

@@ -25,9 +25,18 @@
     "metakognition"
   ],
   "handlung": [
-    "act.create",
-    "act.describe"
+    "act.create"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.describe",
+    "act.explain",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

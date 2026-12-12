@@ -44,8 +44,15 @@ export interface SoftScoreParts {
   bevorzugt?: number;
   /** Method is an occasion-bound specialist format without a matching trigger/mention/approach in the request. */
   spezialisiertOhneAnlass?: boolean;
-  /** The chain step asks for learning actions and the method offers none of them (WLO-Realtest 2026-12-11, S1). */
-  handlungFremd?: boolean;
+  /**
+   * Schrittpassung (2026-12-12): the chain step asks for learning actions and the method's core actions
+   * (Baustein.handlung) share none of them. 'neben': only a side action of the method fits; 'fremd': none fits.
+   */
+  handlungFremd?: 'neben' | 'fremd';
+  /** The step names task types (Leisen) and the method serves none of them. */
+  aufgabentypFremd?: boolean;
+  /** A social form, tool or aid (Baustein.schrittklasse) would fill a step that asks for learning actions on its own. */
+  rahmenImSchritt?: boolean;
   /** Combined soft adjustment from extended taxonomy facets (weltbezug, repraesentation, feedback, steuerung, sequenz, rolle, aufgabe AFB/context). Negative = better fit. */
   taxonomiePassung?: number;
 }
@@ -73,7 +80,9 @@ export const SOFT_WEIGHTS = {
   begleitziel: -0.5,
   bevorzugt: -5,
   spezialisiertOhneAnlass: 4.0,
-  handlungFremd: Number(process.env.FMT_HANDLUNG_W ?? 2.5)
+  handlungFremd: Number(process.env.FMT_SP_HANDLUNG ?? 2.5),
+  aufgabentypFremd: Number(process.env.FMT_SP_AUFGABE ?? 1.5),
+  rahmenImSchritt: Number(process.env.FMT_SP_RAHMEN ?? 3)
 } as const;
 
 /**
@@ -113,6 +122,8 @@ export interface SoftScoreTrace {
     bevorzugt: number;
     spezialisiertOhneAnlass: number;
     handlungFremd: number;
+    aufgabentypFremd: number;
+    rahmenImSchritt: number;
     taxonomiePassung: number;
   };
 }
@@ -139,7 +150,9 @@ export function explainSoftScore(p: SoftScoreParts): SoftScoreTrace {
     begleitziel: p.begleitziel ? w.begleitziel : 0,
     bevorzugt: (p.bevorzugt ?? 0) * w.bevorzugt,
     spezialisiertOhneAnlass: p.spezialisiertOhneAnlass ? w.spezialisiertOhneAnlass : 0,
-    handlungFremd: p.handlungFremd ? w.handlungFremd : 0,
+    handlungFremd: p.handlungFremd === 'fremd' ? w.handlungFremd : p.handlungFremd === 'neben' ? w.handlungFremd / 2 : 0,
+    aufgabentypFremd: p.aufgabentypFremd ? w.aufgabentypFremd : 0,
+    rahmenImSchritt: p.rahmenImSchritt ? w.rahmenImSchritt : 0,
     taxonomiePassung: p.taxonomiePassung ?? 0
   };
   const gesamt = Object.values(beitraege).reduce((sum, v) => sum + v, 0);

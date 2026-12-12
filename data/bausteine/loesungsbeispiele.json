@@ -29,9 +29,17 @@
   ],
   "handlung": [
     "act.analyse",
-    "act.execute_procedure",
-    "act.justify"
+    "act.execute_procedure"
   ],
+  "handlungNeben": [
+    "act.justify",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

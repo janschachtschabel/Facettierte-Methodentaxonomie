@@ -24,11 +24,20 @@
     "metakognition"
   ],
   "handlung": [
-    "act.create",
-    "act.monitor_adjust",
     "act.plan",
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.give_feedback",
+    "act.negotiate",
     "act.present"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "interaktiv",
     "konstruktiv"

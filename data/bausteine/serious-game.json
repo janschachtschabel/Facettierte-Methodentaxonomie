@@ -26,10 +26,19 @@
   ],
   "handlung": [
     "act.explore",
-    "act.observe",
+    "act.observe"
+  ],
+  "handlungNeben": [
     "act.compare",
+    "act.describe",
     "act.judge"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

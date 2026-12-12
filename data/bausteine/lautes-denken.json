@@ -24,8 +24,16 @@
     "verstehen"
   ],
   "handlung": [
-    "act.listen_watch"
+    "act.listen_watch",
+    "act.observe"
   ],
+  "handlungNeben": [
+    "act.explain"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "passiv",
     "aktiv"

@@ -26,9 +26,19 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.create",
-    "act.explain"
+    "act.create"
   ],
+  "handlungNeben": [
+    "act.explain",
+    "act.listen_watch",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

@@ -25,10 +25,16 @@
     "diagnose",
     "metakognition"
   ],
-  "handlung": [
+  "handlung": [],
+  "handlungNeben": [
     "act.give_feedback",
     "act.observe"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "reflexion"
+  ],
+  "schrittklasse": "werkzeug",
   "engagement": [
     "aktiv",
     "interaktiv"

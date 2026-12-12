@@ -25,10 +25,18 @@
     "verstehen"
   ],
   "handlung": [
-    "act.analyse",
     "act.compare",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.explain",
     "act.justify"
   ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

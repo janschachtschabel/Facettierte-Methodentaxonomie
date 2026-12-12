@@ -20,9 +20,20 @@
     "problemloesen"
   ],
   "handlung": [
+    "act.create"
+  ],
+  "handlungNeben": [
     "act.give_feedback",
+    "act.negotiate",
+    "act.plan",
     "act.present"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

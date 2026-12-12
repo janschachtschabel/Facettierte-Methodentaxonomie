@@ -24,10 +24,21 @@
     "metakognition"
   ],
   "handlung": [
+    "act.explore",
     "act.create",
-    "act.investigate",
+    "act.investigate"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.describe",
+    "act.monitor_adjust",
     "act.present"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

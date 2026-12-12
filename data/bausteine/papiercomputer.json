@@ -27,9 +27,17 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.analyse",
-    "act.judge"
+    "act.analyse"
   ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.judge",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

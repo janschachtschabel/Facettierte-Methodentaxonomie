@@ -30,6 +30,14 @@
     "act.execute_procedure",
     "act.justify"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

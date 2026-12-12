@@ -28,6 +28,16 @@
   "handlung": [
     "act.perform_movement"
   ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.monitor_adjust",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "interaktiv"

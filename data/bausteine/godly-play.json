@@ -28,10 +28,19 @@
     "metakognition"
   ],
   "handlung": [
-    "act.ask",
-    "act.create",
     "act.listen_watch"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.create",
+    "act.explain",
+    "act.explore"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

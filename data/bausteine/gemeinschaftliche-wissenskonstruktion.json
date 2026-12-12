@@ -27,9 +27,20 @@
   ],
   "handlung": [
     "act.explain",
-    "act.give_feedback",
+    "act.ask",
+    "act.give_feedback"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.judge",
+    "act.justify",
     "act.monitor_adjust"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

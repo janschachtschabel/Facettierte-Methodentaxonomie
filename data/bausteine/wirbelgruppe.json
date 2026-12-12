@@ -23,9 +23,18 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.explain",
+    "act.justify",
     "act.negotiate"
   ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

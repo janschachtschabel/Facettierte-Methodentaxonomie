@@ -26,10 +26,20 @@
   ],
   "handlung": [
     "act.investigate",
-    "act.observe",
-    "act.create",
-    "act.analyse"
+    "act.observe"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.create",
+    "act.describe",
+    "act.explain",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

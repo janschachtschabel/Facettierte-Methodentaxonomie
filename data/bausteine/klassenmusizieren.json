@@ -26,6 +26,15 @@
   "handlung": [
     "act.perform_artistic"
   ],
+  "handlungNeben": [
+    "act.listen_watch",
+    "act.monitor_adjust",
+    "act.perform_movement"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "interaktiv"

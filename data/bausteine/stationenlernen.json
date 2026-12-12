@@ -29,10 +29,17 @@
     "anwendung"
   ],
   "handlung": [
-    "act.execute_procedure",
-    "act.investigate",
-    "act.monitor_adjust"
+    "act.execute_procedure"
   ],
+  "handlungNeben": [
+    "act.monitor_adjust",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "aktiv"
   ],

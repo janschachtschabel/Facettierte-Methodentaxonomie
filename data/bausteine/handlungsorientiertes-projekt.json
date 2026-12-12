@@ -26,9 +26,19 @@
     "verstehen"
   ],
   "handlung": [
-    "act.create",
+    "act.plan",
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.monitor_adjust",
     "act.present"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -29,9 +29,21 @@
     "metakognition"
   ],
   "handlung": [
-    "act.analyse",
     "act.perform_artistic"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.describe",
+    "act.judge",
+    "act.negotiate",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

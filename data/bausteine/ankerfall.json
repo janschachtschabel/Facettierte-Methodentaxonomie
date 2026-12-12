@@ -26,9 +26,17 @@
   ],
   "handlung": [
     "act.analyse",
-    "act.justify",
     "act.ask"
   ],
+  "handlungNeben": [
+    "act.describe",
+    "act.plan",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

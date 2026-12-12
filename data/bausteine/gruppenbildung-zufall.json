@@ -23,6 +23,12 @@
   "lernfunktion": [
     "orientierung"
   ],
+  "handlung": [],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "aktiv"
   ],

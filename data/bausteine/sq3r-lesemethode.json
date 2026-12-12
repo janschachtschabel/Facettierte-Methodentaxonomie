@@ -28,10 +28,17 @@
     "verstehen"
   ],
   "handlung": [
-    "act.ask",
     "act.read",
     "act.recall"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.describe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

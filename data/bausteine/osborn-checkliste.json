@@ -24,8 +24,19 @@
     "orientierung"
   ],
   "handlung": [
-    "act.create"
+    "act.create",
+    "act.explore"
   ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

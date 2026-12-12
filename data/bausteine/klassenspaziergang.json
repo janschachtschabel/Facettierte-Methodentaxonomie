@@ -23,9 +23,18 @@
     "konsolidierung",
     "verstehen"
   ],
-  "handlung": [
-    "act.explain"
+  "handlung": [],
+  "handlungNeben": [
+    "act.explain",
+    "act.listen_watch",
+    "act.negotiate"
   ],
+  "aufgabentyp": [
+    "konfrontation",
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "interaktiv"
   ],

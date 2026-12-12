@@ -29,6 +29,15 @@
   "handlung": [
     "act.execute_procedure"
   ],
+  "handlungNeben": [
+    "act.listen_watch",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "aktiv"

@@ -23,6 +23,16 @@
   "handlung": [
     "act.compare"
   ],
+  "handlungNeben": [
+    "act.describe",
+    "act.explain",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

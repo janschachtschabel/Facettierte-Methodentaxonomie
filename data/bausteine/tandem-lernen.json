@@ -38,9 +38,18 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.explain",
     "act.give_feedback"
   ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.explore",
+    "act.listen_watch",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

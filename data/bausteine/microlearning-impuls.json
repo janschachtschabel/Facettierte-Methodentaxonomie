@@ -26,9 +26,18 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.listen_watch",
+    "act.listen_watch"
+  ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.read",
     "act.recall"
   ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

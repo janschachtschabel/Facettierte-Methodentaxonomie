@@ -26,11 +26,21 @@
     "anwendung"
   ],
   "handlung": [
-    "act.read",
-    "act.ask",
-    "act.explain",
-    "act.negotiate"
+    "act.read"
   ],
+  "handlungNeben": [
+    "act.ask",
+    "act.compare",
+    "act.describe",
+    "act.explain",
+    "act.negotiate",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

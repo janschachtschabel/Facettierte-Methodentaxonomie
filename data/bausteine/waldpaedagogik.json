@@ -32,9 +32,18 @@
     "orientierung"
   ],
   "handlung": [
-    "act.investigate",
     "act.observe"
   ],
+  "handlungNeben": [
+    "act.describe",
+    "act.execute_procedure",
+    "act.explore",
+    "act.investigate"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

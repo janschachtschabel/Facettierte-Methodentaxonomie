@@ -27,6 +27,16 @@
     "act.monitor_adjust",
     "act.plan"
   ],
+  "handlungNeben": [
+    "act.describe",
+    "act.judge",
+    "act.justify",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],
