@@ -25,6 +25,19 @@
     "orientierung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.negotiate"
+  ],
+  "handlungNeben": [
+    "act.explore",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation",
+    "vertiefung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "interaktiv"
   ],

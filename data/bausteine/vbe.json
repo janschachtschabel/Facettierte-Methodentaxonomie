@@ -23,6 +23,20 @@
     "orientierung",
     "verstehen"
   ],
+  "handlung": [
+    "act.justify",
+    "act.observe",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.describe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

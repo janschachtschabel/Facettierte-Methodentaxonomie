@@ -28,6 +28,20 @@
     "orientierung",
     "metakognition"
   ],
+  "handlung": [
+    "act.judge",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain",
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

@@ -26,6 +26,20 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.perform_artistic",
+    "act.explore"
+  ],
+  "handlungNeben": [
+    "act.judge",
+    "act.negotiate",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

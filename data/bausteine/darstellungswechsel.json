@@ -19,6 +19,19 @@
   "lernfunktion": [
     "verstehen"
   ],
+  "handlung": [
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.create",
+    "act.execute_procedure"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

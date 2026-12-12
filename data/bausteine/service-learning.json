@@ -27,6 +27,21 @@
     "problemloesen",
     "metakognition"
   ],
+  "handlung": [
+    "act.plan"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.execute_procedure",
+    "act.explore",
+    "act.monitor_adjust",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "transfer"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "interaktiv",
     "konstruktiv"

@@ -21,6 +21,17 @@
   "lernfunktion": [
     "erwerb"
   ],
+  "handlung": [
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.listen_watch",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "passiv",
     "aktiv"

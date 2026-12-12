@@ -25,6 +25,20 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.create",
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.give_feedback",
+    "act.observe",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

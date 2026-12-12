@@ -28,6 +28,21 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.create",
+    "act.explore"
+  ],
+  "handlungNeben": [
+    "act.monitor_adjust",
+    "act.observe",
+    "act.plan",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

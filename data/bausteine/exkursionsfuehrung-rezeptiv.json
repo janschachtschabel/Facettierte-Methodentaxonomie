@@ -24,6 +24,18 @@
     "orientierung",
     "erwerb"
   ],
+  "handlung": [
+    "act.listen_watch"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.describe",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "passiv",
     "aktiv"

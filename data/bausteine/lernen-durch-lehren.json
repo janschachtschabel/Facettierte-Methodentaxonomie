@@ -25,6 +25,20 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.give_feedback",
+    "act.plan",
+    "act.present",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

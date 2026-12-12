@@ -27,6 +27,19 @@
     "konsolidierung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.perform_movement",
+    "act.explore"
+  ],
+  "handlungNeben": [
+    "act.monitor_adjust",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "aktiv"

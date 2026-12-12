@@ -94,5 +94,20 @@ Zieltypen mit geordneten Lernfunktionen und Zielzuständen (nach Oser & Baeriswy
 | `s3` | Gelenkt üben |  |  |
 | `s4` | Frei anwenden |  |  |
 | `s5` | Rückmeldung geben und reflektieren |  |  |
+| `erfahrung` | Erfahrung reflektieren (Impuls – Erfahrungen äußern – austauschen – einordnen) |  |  |
+| `er1` | Impuls aufnehmen und an eigene Erfahrungen anknüpfen |  |  |
+| `er2` | Eigene Erfahrungen und Sichtweisen äußern und austauschen |  |  |
+| `er3` | Einordnen, Perspektiven vergleichen und deuten |  |  |
+| `er4` | Konsequenzen für das eigene Handeln ableiten |  |  |
+| `simulation` | Simulieren (Szenario einführen – Rollen einarbeiten – Spielen – Auswerten) |  |  |
+| `si1` | Szenario, Rollen und Regeln einführen |  |  |
+| `si2` | Rollen einarbeiten und Vorgehen planen |  |  |
+| `si3` | Simulation spielen |  |  |
+| `si4` | Rollen verlassen, auswerten und auf die Wirklichkeit übertragen |  |  |
+| `rezeption` | Werk oder Text erschließen (Erwartung – Begegnung – Verstehen sichern – Deuten – Anschluss) |  |  |
+| `re1` | Erwartungen aufbauen und vorentlasten |  |  |
+| `re2` | Werk oder Text wahrnehmen: lesen, hören, betrachten |  |  |
+| `re3` | Verstehen sichern und deuten |  |  |
+| `re4` | Persönlichen Bezug herstellen und anschließen |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

@@ -22,6 +22,20 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.compare",
+    "act.judge",
+    "act.listen_watch",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "aktiv"

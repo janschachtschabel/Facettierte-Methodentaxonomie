@@ -24,6 +24,17 @@
     "orientierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.explore"
+  ],
+  "handlungNeben": [
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

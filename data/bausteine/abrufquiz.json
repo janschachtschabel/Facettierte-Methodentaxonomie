@@ -26,6 +26,17 @@
     "konsolidierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.recall"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

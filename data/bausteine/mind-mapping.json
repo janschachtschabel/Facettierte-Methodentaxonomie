@@ -25,6 +25,19 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.create",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

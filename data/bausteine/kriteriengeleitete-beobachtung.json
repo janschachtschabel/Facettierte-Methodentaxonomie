@@ -23,6 +23,18 @@
     "erwerb",
     "verstehen"
   ],
+  "handlung": [
+    "act.observe"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare",
+    "act.describe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

@@ -30,6 +30,22 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.explain",
+    "act.give_feedback",
+    "act.investigate",
+    "act.plan",
+    "act.present",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -23,6 +23,19 @@
     "erwerb",
     "verstehen"
   ],
+  "handlung": [
+    "act.observe",
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.explain",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

@@ -26,6 +26,20 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.explore",
+    "act.compare"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.explain",
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

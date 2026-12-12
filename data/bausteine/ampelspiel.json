@@ -25,6 +25,15 @@
     "diagnose",
     "verstehen"
   ],
+  "handlung": [
+    "act.judge",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "interaktiv"

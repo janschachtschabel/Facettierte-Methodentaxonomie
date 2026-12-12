@@ -25,6 +25,21 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.explain",
+    "act.explore",
+    "act.negotiate",
+    "act.plan",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv"

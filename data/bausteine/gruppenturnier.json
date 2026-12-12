@@ -24,6 +24,18 @@
   "lernfunktion": [
     "konsolidierung"
   ],
+  "handlung": [
+    "act.recall"
+  ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.explain",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

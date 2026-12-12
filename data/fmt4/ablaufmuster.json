@@ -927,7 +927,15 @@
             "einstellungen",
             "konzepte"
           ],
-          "nachweis": true
+          "nachweis": true,
+          "methoden": [
+            "fishbowl",
+            "pro-contra-debatte",
+            "dynamische-urteilsbildung",
+            "podiumsdiskussion",
+            "deliberation",
+            "dilemmadiskussion"
+          ]
         },
         {
           "id": "u4",
@@ -2006,6 +2014,276 @@
         "Wochenplan",
         "adaptiv (systemgesteuert)"
       ],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.experience_reflection",
+      "label": "Erfahrungen reflektieren",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette erfahrung, Entwurf 2026-12-12)",
+      "kette_2_1": "erfahrung",
+      "zielart": [
+        "erfahrung"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "er1",
+          "label": "Impuls aufnehmen und an eigene Erfahrungen anknüpfen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true
+        },
+        {
+          "id": "er2",
+          "label": "Eigene Erfahrungen und Sichtweisen äußern und austauschen",
+          "funktionen": [
+            "verstehen",
+            "orientierung"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 38,
+          "pflicht": true,
+          "wissensart": [
+            "einstellungen",
+            "konzepte"
+          ],
+          "methoden": [
+            "drei-schritt-interview",
+            "storytelling"
+          ]
+        },
+        {
+          "id": "er3",
+          "label": "Einordnen, Perspektiven vergleichen und deuten",
+          "funktionen": [
+            "verstehen",
+            "metakognition"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "wissensart": [
+            "einstellungen",
+            "konzepte"
+          ],
+          "methoden": [
+            "schneeball-verfahren",
+            "fishbowl"
+          ]
+        },
+        {
+          "id": "er4",
+          "label": "Konsequenzen für das eigene Handeln ableiten",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "sicherung",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "wissensart": [
+            "einstellungen",
+            "konzepte"
+          ],
+          "nachweis": true,
+          "methoden": [
+            "selbstevaluation-bogen",
+            "one-minute-paper",
+            "strukturierte-gruppenreflexion"
+          ]
+        }
+      ],
+      "nachweis": {
+        "ereignis": "er4"
+      },
+      "soll_4_0": [
+        "Entwurf aus dem WLO-Realtest (Schrittpassung 2026-12-12); verwandt mit sequence.experiential_cycle"
+      ],
+      "varianten": [],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.simulation_game",
+      "label": "Simulation und Planspiel",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette simulation, Entwurf 2026-12-12)",
+      "kette_2_1": "simulation",
+      "zielart": [
+        "simulation"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "si1",
+          "label": "Szenario, Rollen und Regeln einführen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "problem-erschlossen",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "si2",
+          "label": "Rollen einarbeiten und Vorgehen planen",
+          "funktionen": [
+            "erwerb",
+            "verstehen"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 22,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "einstellungen"
+          ]
+        },
+        {
+          "id": "si3",
+          "label": "Simulation spielen",
+          "funktionen": [
+            "anwendung",
+            "problemloesen"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 43,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "einstellungen",
+            "prozeduren"
+          ],
+          "methoden": [
+            "planspiel",
+            "rollenspiel",
+            "parlamentssimulation",
+            "gerichtssimulation",
+            "simulation-globale"
+          ]
+        },
+        {
+          "id": "si4",
+          "label": "Rollen verlassen, auswerten und auf die Wirklichkeit übertragen",
+          "funktionen": [
+            "metakognition",
+            "verstehen"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "sicherung",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "einstellungen"
+          ],
+          "nachweis": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "si4"
+      },
+      "soll_4_0": [
+        "Entwurf aus dem WLO-Realtest (Schrittpassung 2026-12-12); verwandt mit sequence.experiential_cycle"
+      ],
+      "varianten": [],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.work_reception",
+      "label": "Werk oder Text erschließen",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette rezeption, Entwurf 2026-12-12)",
+      "kette_2_1": "rezeption",
+      "zielart": [
+        "rezeption"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "re1",
+          "label": "Erwartungen aufbauen und vorentlasten",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "re2",
+          "label": "Werk oder Text wahrnehmen: lesen, hören, betrachten",
+          "funktionen": [
+            "erwerb"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "fakten"
+          ],
+          "methoden": [
+            "vorlesen-lesung",
+            "reziprokes-lesen",
+            "sq3r-lesemethode"
+          ]
+        },
+        {
+          "id": "re3",
+          "label": "Verstehen sichern und deuten",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "haupt",
+          "zeitanteil": 38,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "einstellungen"
+          ],
+          "methoden": [
+            "szenische-interpretation",
+            "standbild",
+            "lesetagebuch"
+          ]
+        },
+        {
+          "id": "re4",
+          "label": "Persönlichen Bezug herstellen und anschließen",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "sicherung",
+          "zeitanteil": 22,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "einstellungen"
+          ],
+          "nachweis": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "re4"
+      },
+      "soll_4_0": [
+        "Entwurf aus dem WLO-Realtest (Schrittpassung 2026-12-12); verwandt mit sequence.text_media_analysis"
+      ],
+      "varianten": [],
       "zeitanteile": "Startwerte, nicht kalibriert"
     }
   ]

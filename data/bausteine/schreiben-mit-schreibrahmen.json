@@ -22,6 +22,19 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.give_feedback",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

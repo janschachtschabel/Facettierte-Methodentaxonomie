@@ -30,6 +30,20 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.describe",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.judge",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

@@ -23,6 +23,17 @@
   "lernfunktion": [
     "konsolidierung"
   ],
+  "handlung": [
+    "act.recall"
+  ],
+  "handlungNeben": [
+    "act.create"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

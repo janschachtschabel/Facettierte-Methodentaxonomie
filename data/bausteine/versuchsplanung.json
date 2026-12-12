@@ -24,6 +24,22 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.plan",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.explain",
+    "act.monitor_adjust",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

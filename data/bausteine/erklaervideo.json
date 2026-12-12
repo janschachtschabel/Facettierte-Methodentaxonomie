@@ -25,6 +25,19 @@
     "erwerb",
     "verstehen"
   ],
+  "handlung": [
+    "act.listen_watch"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.describe",
+    "act.explain",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

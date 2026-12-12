@@ -23,6 +23,20 @@
   "lernfunktion": [
     "diagnose"
   ],
+  "handlung": [
+    "act.perform_movement"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.give_feedback",
+    "act.monitor_adjust",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

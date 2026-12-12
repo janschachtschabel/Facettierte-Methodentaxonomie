@@ -22,6 +22,21 @@
     "konsolidierung",
     "metakognition"
   ],
+  "handlung": [
+    "act.give_feedback",
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.create",
+    "act.listen_watch",
+    "act.present",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

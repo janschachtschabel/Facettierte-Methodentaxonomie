@@ -23,6 +23,20 @@
     "erwerb",
     "anwendung"
   ],
+  "handlung": [
+    "act.recall",
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.listen_watch",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "aktiv",
     "interaktiv"

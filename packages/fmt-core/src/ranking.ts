@@ -44,6 +44,13 @@ export interface SoftScoreParts {
   bevorzugt?: number;
   /** Method is an occasion-bound specialist format without a matching trigger/mention/approach in the request. */
   spezialisiertOhneAnlass?: boolean;
+  /**
+   * Schrittpassung (2026-12-12): the chain step asks for learning actions and the method's core actions
+   * (Baustein.handlung) share none of them. 'neben': only a side action of the method fits; 'fremd': none fits.
+   */
+  handlungFremd?: 'neben' | 'fremd';
+  /** The step names task types (Leisen) and the method serves none of them. */
+  aufgabentypFremd?: boolean;
   /** Combined soft adjustment from extended taxonomy facets (weltbezug, repraesentation, feedback, steuerung, sequenz, rolle, aufgabe AFB/context). Negative = better fit. */
   taxonomiePassung?: number;
 }
@@ -70,7 +77,11 @@ export const SOFT_WEIGHTS = {
   ohnePraxisImHauptschritt: 2.5,
   begleitziel: -0.5,
   bevorzugt: -5,
-  spezialisiertOhneAnlass: 4.0
+  spezialisiertOhneAnlass: 4.0,
+  // Schrittpassung (2026-12-12), kalibriert am Phasenurteil (Stufen 1,5/2,5/5): 5 gewann knapp. A penalty for social
+  // forms, tools and aids in work steps lost in the blind judgement (Partnerarbeit as securing step was judged fitting).
+  handlungFremd: 5,
+  aufgabentypFremd: 3
 } as const;
 
 /**
@@ -109,6 +120,8 @@ export interface SoftScoreTrace {
     begleitziel: number;
     bevorzugt: number;
     spezialisiertOhneAnlass: number;
+    handlungFremd: number;
+    aufgabentypFremd: number;
     taxonomiePassung: number;
   };
 }
@@ -135,6 +148,8 @@ export function explainSoftScore(p: SoftScoreParts): SoftScoreTrace {
     begleitziel: p.begleitziel ? w.begleitziel : 0,
     bevorzugt: (p.bevorzugt ?? 0) * w.bevorzugt,
     spezialisiertOhneAnlass: p.spezialisiertOhneAnlass ? w.spezialisiertOhneAnlass : 0,
+    handlungFremd: p.handlungFremd === 'fremd' ? w.handlungFremd : p.handlungFremd === 'neben' ? w.handlungFremd / 2 : 0,
+    aufgabentypFremd: p.aufgabentypFremd ? w.aufgabentypFremd : 0,
     taxonomiePassung: p.taxonomiePassung ?? 0
   };
   const gesamt = Object.values(beitraege).reduce((sum, v) => sum + v, 0);

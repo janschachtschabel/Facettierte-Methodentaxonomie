@@ -25,6 +25,18 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.listen_watch",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv",

@@ -24,6 +24,18 @@
   "lernfunktion": [
     "orientierung"
   ],
+  "handlung": [
+    "act.judge"
+  ],
+  "handlungNeben": [
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

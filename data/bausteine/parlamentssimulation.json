@@ -26,6 +26,20 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.negotiate",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.plan",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

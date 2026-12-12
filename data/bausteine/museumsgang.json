@@ -28,6 +28,22 @@
     "verstehen",
     "diagnose"
   ],
+  "handlung": [
+    "act.give_feedback"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.compare",
+    "act.monitor_adjust",
+    "act.observe",
+    "act.present",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "interaktiv"

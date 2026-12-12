@@ -25,6 +25,17 @@
     "orientierung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.recall"
+  ],
+  "handlungNeben": [
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

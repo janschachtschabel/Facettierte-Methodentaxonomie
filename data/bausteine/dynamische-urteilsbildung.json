@@ -24,6 +24,21 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.judge",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.ask",
+    "act.compare",
+    "act.describe"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

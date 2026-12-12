@@ -24,6 +24,17 @@
     "diagnose",
     "metakognition"
   ],
+  "handlung": [
+    "act.give_feedback"
+  ],
+  "handlungNeben": [
+    "act.judge",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

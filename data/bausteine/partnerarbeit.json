@@ -23,6 +23,17 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [],
+  "handlungNeben": [
+    "act.compare",
+    "act.give_feedback",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "interaktiv"
   ],

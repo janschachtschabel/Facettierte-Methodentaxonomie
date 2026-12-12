@@ -26,6 +26,22 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.ask",
+    "act.listen_watch",
+    "act.negotiate",
+    "act.perform_artistic",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "aktiv"

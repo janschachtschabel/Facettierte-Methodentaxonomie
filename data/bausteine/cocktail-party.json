@@ -26,6 +26,17 @@
     "orientierung",
     "konsolidierung"
   ],
+  "handlung": [],
+  "handlungNeben": [
+    "act.explain",
+    "act.listen_watch",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "uebung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "interaktiv",
     "aktiv"

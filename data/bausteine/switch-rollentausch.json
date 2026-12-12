@@ -25,6 +25,19 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.perform_artistic"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.judge",
+    "act.justify",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

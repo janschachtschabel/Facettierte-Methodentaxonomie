@@ -26,6 +26,17 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare",
+    "act.create",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "werkzeug",
   "engagement": [
     "interaktiv",
     "konstruktiv"

@@ -254,6 +254,9 @@ const KURZMETHODE_BIS_MIN = 15;
 /** Ab diesem Textbezug (semantische Nähe 0–1) hat eine spezialisierte Methode einen Anlass im Text. */
 const SPEZIAL_ANLASS_SCORE = 0.3;
 
+/** Chains that let learners explore or try before instruction (PS-I). */
+const ERKUNDEN_ZUERST = new Set(['fuenf-e', 'problemloesen', 'pbl-siebensprung']);
+
 export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatcher {
   // Rule knowledge as data (FMT 4.1): situation signals and the values that carry weights, compiled once.
   const leseSignale = compileSituationssignale(data.schemes);
@@ -967,6 +970,23 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       () => 'sprechen'
     ],
     ['zielart', /\bfaktenwissen\b/, () => 'fakten'],
+    // Schrittpassung (2026-12-12, Entwurf): goal kinds without a chain so far (WLO-Realtest: 31 of 470 plans). A planning
+    // game or simulation game, reading or viewing a work, and reflecting one's own experience.
+    [
+      'zielart',
+      /\bplanspiel\w*|\bsimulationsspiel\w*|\b(?:unternehmens|wirtschafts|konferenz|verhandlungs)spiel\w*|\bmodel\s+united\s+nations\b|\b(?:parlaments|gerichts)simulation\w*|\b(?:angeleitet\w*\s+)?rollenspiel\w*\s+zu[mr]\s/,
+      () => 'simulation'
+    ],
+    [
+      'zielart',
+      /\b(?:werk|bild|kunst)betrachtung\w*|\brezeption\w*|\b(?:jugend)?lekture\b|\bjugendroman\w*|\bkapitel\s+\d+\s+lesen\b|\bliterarisch\w*\s+lernen\b|\b(?:kunstwerk|gemalde|gedicht|roman|kurzgeschichte|marchen|jugendbuch|ganzschrift|lektu?re|musikstuck|hoerspiel|horspiel)\w*\s+(?:\w+\s+){0,3}?(?:erschl|rezipier|betracht|anhor|deut|interpretier|lesen\b)\w*/,
+      () => 'rezeption'
+    ],
+    [
+      'zielart',
+      /\beigene\w*\s+(?:erfahrung|erlebnis|gefuhl|starke|haltung)\w*\s+(?:\w+\s+){0,3}?(?:reflekt|austausch|teil|erkund|benenn|wahrnehm|einschatz)\w*|\b(?:personliche|eigene)\w*\s+(?:erfahrung|erlebnis)\w*\s+(?:\w+\s+){0,4}?(?:reflekt|austausch|teil|wort)\w*|\berfahrung\w*\s+(?:\w+\s+)?(?:austausch|teilen|reflekt)\w*|\bgefuhle\w*\s+(?:\w+\s+){0,3}?benenn\w*|\bassoziation\w*\s+(?:\w+\s+){0,8}?(?:hinterfrag|reflekt)\w*|\bim\s+eigenen\s+erleben\b|\bselbst(?:reflexion|erkundung|einschatzung|wahrnehmung)\w*|\bsozial\w*[-\s]+(?:emotional\w*\s+)?lernen\b|\b(?:sich|einander|gegenseitig)\s+(?:\w+\s+)?kennenlernen\b|\bkennenlern(?:spiel|runde|ubung|phase|aktivitat)\w*|\bklassengemeinschaft\w*/,
+      () => 'erfahrung'
+    ],
     // Debate words only: plain "diskutieren" or "Diskussion" describe a moment in any lesson, not its goal.
     [
       'zielart',
@@ -1426,6 +1446,21 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentStepGebunden = false;
   /** Methods the current chain step names as typical (KettenSchritt.methoden); empty when it names none. */
   let currentStepMethoden: ReadonlySet<string> = new Set();
+  /** Profile of the current chain step (Schrittpassung 2026-12-12): learning actions and task types it asks for. */
+  let currentStepHandlung: ReadonlySet<string> = new Set();
+  let currentStepAufgabentyp: ReadonlySet<string> = new Set();
+  /** How the method's actions meet the step: core action fits (undefined), only a side action ('neben'), none ('fremd'). */
+  // Only in the work steps (main and securing): an opening or closing step is open to many actions, and there the
+  // phase judgement found the methods fitting already (Phasenurteil 2026-12-12: rand 62 % „passt“).
+  const arbeitsSchritt = () => currentStepRole === 'haupt' || currentStepRole === 'sicherung';
+  const handlungFremd = (b: Baustein): 'neben' | 'fremd' | undefined => {
+    if (!arbeitsSchritt() || !currentStepHandlung.size || !b.handlung?.length) return undefined;
+    if (b.handlung.some((h) => currentStepHandlung.has(h))) return undefined;
+    return b.handlungNeben?.some((h) => currentStepHandlung.has(h)) ? 'neben' : 'fremd';
+  };
+  const aufgabentypFremd = (b: Baustein) =>
+    arbeitsSchritt() &&
+    currentStepAufgabentyp.size > 0 && Boolean(b.aufgabentyp?.length) && !b.aufgabentyp!.some((t) => currentStepAufgabentyp.has(t));
   /** Place of a method in the step's list of typical methods: 0 for the first, below 1 for the others, 1 when unlisted. */
   const stepMethodenRang = (kennung: string) => {
     const i = [...currentStepMethoden].indexOf(kennung);
@@ -1603,7 +1638,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // At the first main step without a method of the outside order (learning action), such a method comes first
         // among those equal in all tiers above.
         // A whole arrangement (reichweite r3, e.g. Stationenlernen) is no phase to be pulled in this way.
-        currentBevorzugtOffen && (bevorzugtRang(a, b.kennung) === 0 || (rang.get(b.reichweite) ?? 0) > 2 || fachfremd(b)) ? 1 : 0,
+        currentBevorzugtOffen && (bevorzugtRang(a, b.kennung) === 0 || (rang.get(b.reichweite) ?? 0) > 2 || fachfremd(b) || handlungFremd(b) === 'fremd') ? 1 : 0,
         // Test 300: a step that names its typical methods (experiment, speaking) takes one of them before other methods
         // that fit equally; a named method is a wish.
         // Graded by the order of the list: the first typical method comes before the later ones.
@@ -1644,7 +1679,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         begleitziel,
         // A method of another subject area is no near equivalent: the outside order does not lift it over the subject's own
         // methods (WLO-Realtest 2026-12-11: Freihandexperiment opened politics lessons).
-        bevorzugt: fachfremd(b) ? 0 : bevorzugtRang(a, b.kennung),
+        // Nor where the method does nothing the step asks of the learners (Schrittpassung 2026-12-12).
+        bevorzugt: fachfremd(b) || handlungFremd(b) === 'fremd' ? 0 : bevorzugtRang(a, b.kennung),
+        // What the step asks the learners to do (Schrittpassung): a named or typical method of the step is exempt.
+        handlungFremd: !genanntHier && !currentStepMethoden.has(b.kennung) ? handlungFremd(b) : undefined,
+        aufgabentypFremd: !genanntHier && !currentStepMethoden.has(b.kennung) && aufgabentypFremd(b),
         taxonomiePassung: taxonomieSoftScore(b, a)
       })
     };
@@ -2400,6 +2439,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentStepRole = step.id === checkStepId ? 'pruefung' : step.rolle || '';
       currentStepGebunden = gebunden(step);
       currentStepMethoden = new Set(step.methoden || []);
+      currentStepHandlung = new Set(step.handlung || []);
+      currentStepAufgabentyp = new Set(step.aufgabentyp || []);
       const bevorzugtListe = list(a.bevorzugt);
       currentBevorzugtOffen =
         step.rolle === 'haupt' &&
@@ -2690,6 +2731,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
 
     currentStepIndex = -1;
     currentStepMethoden = new Set();
+    currentStepHandlung = new Set();
+    currentStepAufgabentyp = new Set();
     currentStepRole = '';
     currentStepGebunden = false;
     currentBevorzugtOffen = false;
@@ -3630,6 +3673,26 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           );
         }
       }
+      // PS-I-Regel (Schrittpassung 2026-12-12, Sinha & Kapur 2021): erst erkunden, dann erklären hilft beim konzeptuellen
+      // Lernen ab der Sekundarstufe, nicht in der Grundschule. Dort wird eine Erkunden-zuerst-Kette (5E, Problemlösen, PBL),
+      // die nur aus der Zielart folgt, zum Konzeptaufbau. Als Ablauf oder Vorgehen gewünscht („forschend“, „untersuchen“,
+      // „5E“, „PBL“, Feld zieltyp) bleibt sie (Lesetest: 7 Grundschulfälle mit „untersuchen“ verloren sonst das Erkunden).
+      if (
+        wahl &&
+        ERKUNDEN_ZUERST.has(wahl.kette.id) &&
+        a.bildungsstufe === 'primar' &&
+        wahl.grund === 'zielart'
+      ) {
+        const konzept = data.ketten.find((k) => k.id === 'konzeptaufbau');
+        if (konzept) {
+          zielAnnahmen.push({
+            feld: 'zieltyp',
+            wert: 'konzeptaufbau',
+            grund: `In der Grundschule Konzeptaufbau statt „${wahl.kette.label}“: Erkunden vor dem Erklären hilft dort nachweislich wenig.`
+          });
+          wahl = { kette: konzept, grund: wahl.grund };
+        }
+      }
       // Other chains for the stated goal kind, for the caller to choose from.
       const art = normZielart(given(a.zielart) && !a.zieltyp ? String(a.zielart) : undefined);
       let ketten: Funktionskette[] = wahl
@@ -3767,6 +3830,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentAnchorStep = new Map();
       currentStepIndex = -1;
       currentStepMethoden = new Set();
+      currentStepHandlung = new Set();
+    currentStepAufgabentyp = new Set();
       currentSeed = '';
       currentVariante = 0;
       currentTechAsked = false;

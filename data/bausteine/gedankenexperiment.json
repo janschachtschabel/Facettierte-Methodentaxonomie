@@ -23,6 +23,19 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare",
+    "act.explain"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

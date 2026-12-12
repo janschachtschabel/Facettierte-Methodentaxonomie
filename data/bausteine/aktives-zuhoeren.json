@@ -25,6 +25,20 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.listen_watch"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.describe",
+    "act.explain",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

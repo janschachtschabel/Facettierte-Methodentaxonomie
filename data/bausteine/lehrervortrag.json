@@ -21,6 +21,16 @@
   "lernfunktion": [
     "erwerb"
   ],
+  "handlung": [
+    "act.listen_watch"
+  ],
+  "handlungNeben": [
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "passiv"
   ],

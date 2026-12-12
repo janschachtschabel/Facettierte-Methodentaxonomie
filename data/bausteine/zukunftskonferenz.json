@@ -25,6 +25,23 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.plan"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.describe",
+    "act.negotiate",
+    "act.present",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "interaktiv"
   ],

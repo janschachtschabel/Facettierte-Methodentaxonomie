@@ -25,6 +25,21 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.recall"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.create",
+    "act.describe",
+    "act.listen_watch",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

@@ -29,6 +29,16 @@
     "problemloesen",
     "konsolidierung"
   ],
+  "handlung": [],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "hilfe",
   "engagement": [
     "konstruktiv"
   ],

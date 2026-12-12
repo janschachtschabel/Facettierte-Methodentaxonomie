@@ -26,6 +26,18 @@
     "metakognition",
     "diagnose"
   ],
+  "handlung": [
+    "act.recall",
+    "act.ask"
+  ],
+  "handlungNeben": [
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

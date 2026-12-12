@@ -27,6 +27,21 @@
     "problemloesen",
     "metakognition"
   ],
+  "handlung": [
+    "act.justify",
+    "act.judge"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.compare",
+    "act.listen_watch",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

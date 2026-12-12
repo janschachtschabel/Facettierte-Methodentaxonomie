@@ -66,7 +66,7 @@ describe('FMT Unified Server: REST API, Caching, Linked Data & Content Negotiati
     expect(meta.arten.map((a: { id: string }) => a.id)).toEqual(['bauweise', 'beitrag', 'bedarf', 'eignung', 'einordnung']);
     expect(meta.merkmale.map((m: { feld: string }) => m.feld)).toContain('raumbedarf');
     expect(meta.raumtypen.map((r: { id: string }) => r.id)).toEqual(expect.arrayContaining(['klassenraum', 'draussen', 'fachraum']));
-    expect(meta.zielarten).toHaveLength(9);
+    expect(meta.zielarten).toHaveLength(12);
   });
 
   it('/meta liefert die Planungsprofile mit Begriffen und Modulen (Fix-Welle D, Punkt 6)', async () => {

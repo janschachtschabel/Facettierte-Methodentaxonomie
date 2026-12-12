@@ -26,6 +26,21 @@
     "metakognition",
     "diagnose"
   ],
+  "handlung": [
+    "act.present"
+  ],
+  "handlungNeben": [
+    "act.explain",
+    "act.give_feedback",
+    "act.monitor_adjust",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "transfer",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

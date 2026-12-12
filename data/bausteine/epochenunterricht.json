@@ -26,6 +26,20 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.investigate",
+    "act.monitor_adjust",
+    "act.read",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "aktiv"

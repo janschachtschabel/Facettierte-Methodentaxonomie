@@ -25,6 +25,20 @@
     "diagnose",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.give_feedback",
+    "act.monitor_adjust",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "transfer",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

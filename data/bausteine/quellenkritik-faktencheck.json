@@ -30,6 +30,19 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.judge",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.justify",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

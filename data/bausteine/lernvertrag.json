@@ -25,6 +25,19 @@
     "orientierung",
     "metakognition"
   ],
+  "handlung": [
+    "act.plan",
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.judge",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

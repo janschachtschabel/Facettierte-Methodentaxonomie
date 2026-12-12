@@ -26,6 +26,20 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.explain",
+    "act.monitor_adjust",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

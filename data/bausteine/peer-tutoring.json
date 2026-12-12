@@ -25,6 +25,19 @@
     "konsolidierung",
     "verstehen"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.give_feedback"
+  ],
+  "handlungNeben": [
+    "act.explain",
+    "act.monitor_adjust",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "interaktiv"

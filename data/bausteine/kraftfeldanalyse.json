@@ -26,6 +26,19 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.judge"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.justify",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

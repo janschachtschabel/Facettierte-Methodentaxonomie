@@ -23,6 +23,22 @@
     "anwendung",
     "verstehen"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.execute_procedure",
+    "act.explain",
+    "act.justify",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

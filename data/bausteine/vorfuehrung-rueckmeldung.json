@@ -28,6 +28,20 @@
     "anwendung",
     "diagnose"
   ],
+  "handlung": [
+    "act.present"
+  ],
+  "handlungNeben": [
+    "act.give_feedback",
+    "act.observe",
+    "act.perform_artistic"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "transfer",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "interaktiv"

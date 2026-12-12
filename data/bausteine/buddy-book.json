@@ -24,6 +24,19 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.describe",
+    "act.explain",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

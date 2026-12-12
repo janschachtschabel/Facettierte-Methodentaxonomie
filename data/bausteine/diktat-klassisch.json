@@ -30,6 +30,17 @@
   "lernfunktion": [
     "diagnose"
   ],
+  "handlung": [
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.listen_watch",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

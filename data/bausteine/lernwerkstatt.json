@@ -26,6 +26,20 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.explore",
+    "act.investigate"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.describe",
+    "act.monitor_adjust",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "aktiv"

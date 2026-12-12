@@ -226,7 +226,7 @@ describe("Prüfstand je Eintrag: Karte", () => {
     });
     expect(
       await within(region).findByText(
-        `${gesamt.length} Aussagen: ${aktiv} aktiv, ${gesamt.length - aktiv} Vorschläge`,
+        `${gesamt.length} Aussagen: ${aktiv} aktiv, ${gesamt.length - aktiv} ${gesamt.length - aktiv === 1 ? 'Vorschlag' : 'Vorschläge'}`,
       ),
     ).toBeTruthy();
     expect(region.textContent).toContain(

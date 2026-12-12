@@ -24,6 +24,20 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.give_feedback",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

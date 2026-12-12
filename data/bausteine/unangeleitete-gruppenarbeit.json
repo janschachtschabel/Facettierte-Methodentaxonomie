@@ -23,6 +23,17 @@
     "anwendung",
     "problemloesen"
   ],
+  "handlung": [],
+  "handlungNeben": [
+    "act.compare",
+    "act.negotiate",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "aktiv",
     "interaktiv"

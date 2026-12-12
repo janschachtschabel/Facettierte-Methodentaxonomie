@@ -35,12 +35,12 @@ afterAll(async () => {
 });
 
 describe('Ablaufmuster und Ansätze über REST und MCP', () => {
-  it('GET /api/ablaufmuster: 24 Muster mit Schritten, Regeln, Klartext aus den Vokabularen und Methodennamen', async () => {
+  it('GET /api/ablaufmuster: 27 Muster mit Schritten, Regeln, Klartext aus den Vokabularen und Methodennamen', async () => {
     const r = await app.inject({ method: 'GET', url: '/api/ablaufmuster' });
     expect(r.statusCode).toBe(200);
     const j = r.json();
-    expect(j.muster).toHaveLength(24);
-    expect(j.muster.filter((m: { imBaukasten: boolean }) => m.imBaukasten)).toHaveLength(16);
+    expect(j.muster).toHaveLength(27);
+    expect(j.muster.filter((m: { imBaukasten: boolean }) => m.imBaukasten)).toHaveLength(19);
     expect(j.regeln.length).toBe(3);
     const fuenfE = j.muster.find((m: { id: string }) => m.id === 'sequence.inquiry_5e');
     expect(fuenfE.schritte[0].funktionen[0].label).not.toBe(fuenfE.schritte[0].funktionen[0].id);
@@ -73,7 +73,7 @@ describe('Ablaufmuster und Ansätze über REST und MCP', () => {
     const { resources } = await client.listResources();
     expect(resources.map((r) => r.uri)).toEqual(expect.arrayContaining(['fmt://sequence-patterns', 'fmt://approaches']));
     const m = JSON.parse(((await client.readResource({ uri: 'fmt://sequence-patterns' })).contents[0] as { text: string }).text);
-    expect(m.muster).toHaveLength(24);
+    expect(m.muster).toHaveLength(27);
     const a = JSON.parse(((await client.readResource({ uri: 'fmt://approaches' })).contents[0] as { text: string }).text);
     expect(a.ansaetze).toHaveLength(50);
   });

@@ -26,6 +26,18 @@
     "orientierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.judge"
+  ],
+  "handlungNeben": [
+    "act.explore",
+    "act.justify",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "interaktiv"

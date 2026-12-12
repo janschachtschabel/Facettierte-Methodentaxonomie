@@ -25,6 +25,20 @@
     "anwendung",
     "diagnose"
   ],
+  "handlung": [
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.describe",
+    "act.judge",
+    "act.justify",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

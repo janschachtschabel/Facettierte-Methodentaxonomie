@@ -24,6 +24,19 @@
     "erwerb",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.recall",
+    "act.observe"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

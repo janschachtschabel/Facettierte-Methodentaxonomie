@@ -23,6 +23,19 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.explore"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.investigate",
+    "act.monitor_adjust",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "aktiv",
     "konstruktiv"

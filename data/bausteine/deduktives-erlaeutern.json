@@ -24,6 +24,20 @@
     "erwerb",
     "anwendung"
   ],
+  "handlung": [
+    "act.listen_watch",
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

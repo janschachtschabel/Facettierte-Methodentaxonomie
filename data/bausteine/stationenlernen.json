@@ -28,6 +28,18 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.monitor_adjust",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "aktiv"
   ],

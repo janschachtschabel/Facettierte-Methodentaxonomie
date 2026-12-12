@@ -26,6 +26,21 @@
     "erwerb",
     "diagnose"
   ],
+  "handlung": [
+    "act.recall"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare",
+    "act.create",
+    "act.describe",
+    "act.explain",
+    "act.explore"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

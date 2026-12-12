@@ -24,6 +24,20 @@
     "konsolidierung",
     "verstehen"
   ],
+  "handlung": [
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare",
+    "act.explore",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

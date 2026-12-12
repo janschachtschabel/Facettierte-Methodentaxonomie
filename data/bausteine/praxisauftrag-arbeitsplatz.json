@@ -25,6 +25,19 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

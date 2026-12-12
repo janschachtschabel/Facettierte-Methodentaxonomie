@@ -28,6 +28,21 @@
     "anwendung",
     "verstehen"
   ],
+  "handlung": [
+    "act.perform_artistic"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.describe",
+    "act.explore",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

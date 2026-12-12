@@ -28,6 +28,22 @@
     "diagnose",
     "problemloesen"
   ],
+  "handlung": [
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare",
+    "act.explain",
+    "act.judge",
+    "act.monitor_adjust",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

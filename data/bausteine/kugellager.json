@@ -27,6 +27,17 @@
     "orientierung",
     "verstehen"
   ],
+  "handlung": [],
+  "handlungNeben": [
+    "act.explain",
+    "act.listen_watch",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "sozialform",
   "engagement": [
     "interaktiv"
   ],

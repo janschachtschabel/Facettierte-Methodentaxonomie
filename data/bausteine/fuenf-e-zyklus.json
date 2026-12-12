@@ -26,6 +26,20 @@
     "anwendung",
     "diagnose"
   ],
+  "handlung": [
+    "act.explore",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.judge",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv"

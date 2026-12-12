@@ -26,6 +26,22 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.negotiate"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.create",
+    "act.describe",
+    "act.explore",
+    "act.justify",
+    "act.listen_watch",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

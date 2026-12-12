@@ -22,6 +22,19 @@
     "problemloesen",
     "verstehen"
   ],
+  "handlung": [
+    "act.ask"
+  ],
+  "handlungNeben": [
+    "act.judge",
+    "act.negotiate",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

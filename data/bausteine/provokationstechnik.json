@@ -25,6 +25,18 @@
     "orientierung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.explore",
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.analyse"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

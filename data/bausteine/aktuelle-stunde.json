@@ -23,6 +23,22 @@
     "orientierung",
     "verstehen"
   ],
+  "handlung": [
+    "act.present"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.describe",
+    "act.explain",
+    "act.judge",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

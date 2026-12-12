@@ -26,6 +26,21 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.read",
+    "act.listen_watch"
+  ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.explain",
+    "act.monitor_adjust",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv"

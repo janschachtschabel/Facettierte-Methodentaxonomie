@@ -21,6 +21,12 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "hilfe",
   "engagement": [
     "aktiv"
   ],

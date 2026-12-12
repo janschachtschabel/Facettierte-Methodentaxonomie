@@ -22,9 +22,12 @@ const BAUSTEINE = path.join(ROOT, 'data', 'bausteine');
 const facette = new Map(FACETTEN.map((f) => [f.id, f]));
 
 /** Reihenfolge der Felder im erzeugten Baustein (stabil, lesbar). */
+const SCHRITTPASSUNG_PFAD = path.join(ROOT, 'data', 'entwurf', 'schrittpassung.json');
+const SCHRITTPASSUNG = fs.existsSync(SCHRITTPASSUNG_PFAD) ? JSON.parse(fs.readFileSync(SCHRITTPASSUNG_PFAD, 'utf8')) : undefined;
+
 const FELDORDNUNG = [
   'kennung', 'name', 'alternativname', 'eintragsart', 'status', 'kurzbeschreibung', 'piktogramm', 'ansatz', 'fachbereich', 'fachbereichUngeeignet',
-  'faecher', 'spezialisiert', 'kategorie', 'reichweite', 'lernfunktion', 'engagement', 'weltbezug', 'anleitung', 'steuerung', 'adaptivitaet',
+  'faecher', 'spezialisiert', 'kategorie', 'reichweite', 'lernfunktion', 'handlung', 'handlungNeben', 'aufgabentyp', 'schrittklasse', 'engagement', 'weltbezug', 'anleitung', 'steuerung', 'adaptivitaet',
   'interaktion', 'repraesentation', 'raumzeit', 'rolle', 'feedback', 'aufgabe', 'sequenz', 'lernzielniveau', 'vorbedingung', 'nachbedingung',
   'ungeeignetBeiStufe', 'ungeeignetBeiVorwissen', 'eignungsgrund', 'einsatzposition', 'exposition', 'familie', 'anlass', 'anlassUnpassend',
   'kanal', 'mindestKlasse', 'schulgepraegt', 'geraetearbeit', 'dauerMin', 'dauerMax', 'gruppeMin', 'gruppeMax', 'teamMin', 'teamMax',
@@ -65,6 +68,15 @@ export function projiziere21(p, opt = {}) {
     if (a.grund) eignungsgrund[l.grund || (l.ungeeignet ? 'fachbereich' : feld)] = a.grund;
   }
   if (Object.keys(eignungsgrund).length) b.eignungsgrund = eignungsgrund;
+  // Schrittpassung (Entwurf, data/entwurf/schrittpassung.json): Kern-/Nebenhandlungen, Aufgabentyp und Klasse je Methode
+  // für das Matching je Kettenschritt. Keine 2.1-Entsprechung: im Rundlauf des Verlusttests bleiben sie weg.
+  const sp = !opt.nurHerkunft21 ? SCHRITTPASSUNG?.methoden?.[p.kennung] : undefined;
+  if (sp) {
+    b.handlung = sp.kern;
+    if (sp.neben.length) b.handlungNeben = sp.neben;
+    if (sp.aufgabentyp.length) b.aufgabentyp = sp.aufgabentyp;
+    b.schrittklasse = sp.klasse;
+  }
 
   for (const [feld, pfad] of Object.entries(AUSFUEHRUNG)) {
     let o = p.ausfuehrung;

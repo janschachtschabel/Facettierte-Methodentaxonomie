@@ -26,6 +26,18 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.plan"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.create"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

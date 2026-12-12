@@ -28,6 +28,17 @@
     "orientierung",
     "metakognition"
   ],
+  "handlung": [
+    "act.listen_watch"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.explore"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "passiv",
     "aktiv"

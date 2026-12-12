@@ -26,6 +26,21 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.ask"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare",
+    "act.investigate",
+    "act.judge",
+    "act.listen_watch",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

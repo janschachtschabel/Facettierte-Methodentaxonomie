@@ -24,6 +24,19 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.present",
+    "act.give_feedback"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.create",
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

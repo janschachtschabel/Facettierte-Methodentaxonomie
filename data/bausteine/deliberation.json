@@ -25,6 +25,21 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.judge",
+    "act.negotiate",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.present",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

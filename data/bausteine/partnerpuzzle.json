@@ -24,6 +24,20 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.read",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.ask",
+    "act.describe",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

@@ -23,6 +23,16 @@
   "lernfunktion": [
     "orientierung"
   ],
+  "handlung": [
+    "act.perform_movement"
+  ],
+  "handlungNeben": [
+    "act.explore"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

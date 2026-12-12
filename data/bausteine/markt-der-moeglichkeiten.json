@@ -26,6 +26,20 @@
     "anwendung",
     "verstehen"
   ],
+  "handlung": [
+    "act.present"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.create",
+    "act.give_feedback",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

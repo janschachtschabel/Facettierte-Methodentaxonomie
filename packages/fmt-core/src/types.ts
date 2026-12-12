@@ -309,6 +309,15 @@ export interface KettenSchritt {
    */
   entfaelltBisMin?: number;
   /**
+   * Step profile (Schrittpassung 2026-12-12, after Leisen): learning actions (vocabulary actions, e.g. act.judge) the step
+   * asks of the learners. A method whose core actions (Baustein.handlung) share none of them ranks after those that do.
+   */
+  handlung?: string[];
+  /** Task types of the step after Leisen (konfrontation, erarbeitung, vertiefung, uebung, transfer, reflexion). */
+  aufgabentyp?: string[];
+  /** What the learners have produced at the end of the step (learning product, short phrase). */
+  lernprodukt?: string;
+  /**
    * Methods that typically fill this step (Test 300: the experiment and the speaking chain). Among the methods that fit
    * the step, these come first; the list excludes nothing.
    */
@@ -403,6 +412,14 @@ export interface Baustein {
   dqr?: string[];
   ki?: boolean;
   lernfunktion: string[];
+  /** Core learning actions of the method (Schrittpassung, draft data/entwurf/schrittpassung.json). */
+  handlung?: string[];
+  /** Side learning actions of the method (Schrittpassung). */
+  handlungNeben?: string[];
+  /** Task types after Leisen the method serves (Schrittpassung). */
+  aufgabentyp?: string[];
+  /** Kind of element for step matching: methode, grossform, sozialform, werkzeug or hilfe (Schrittpassung). */
+  schrittklasse?: string;
   engagement: string[];
   weltbezug: string[];
   anleitung: string[];

@@ -24,6 +24,19 @@
     "orientierung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.ask"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.plan",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

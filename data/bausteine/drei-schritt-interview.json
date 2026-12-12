@@ -27,6 +27,21 @@
     "orientierung",
     "verstehen"
   ],
+  "handlung": [
+    "act.ask"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.explain",
+    "act.give_feedback",
+    "act.listen_watch",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

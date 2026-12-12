@@ -22,6 +22,19 @@
     "problemloesen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.justify",
+    "act.negotiate"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

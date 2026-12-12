@@ -24,6 +24,19 @@
     "verstehen",
     "metakognition"
   ],
+  "handlung": [
+    "act.investigate"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.create",
+    "act.justify",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

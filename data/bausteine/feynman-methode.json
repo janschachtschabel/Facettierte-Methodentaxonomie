@@ -25,6 +25,21 @@
     "konsolidierung",
     "metakognition"
   ],
+  "handlung": [
+    "act.explain",
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.read",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

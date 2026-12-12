@@ -847,6 +847,9 @@
         {
           "id": "problem-erschlossen",
           "label": "Problem erschlossen",
+          "impliziert": [
+            "vorwissen-aktiviert"
+          ],
           "lesart": {
             "wissen": "Problem erschlossen",
             "bewegung": "Bewegungsaufgabe verstanden",
@@ -872,6 +875,9 @@
         {
           "id": "erstwissen-ungesichert",
           "label": "Erstwissen erworben, ungesichert",
+          "impliziert": [
+            "vorwissen-aktiviert"
+          ],
           "lesart": {
             "wissen": "Erstwissen, ungesichert",
             "bewegung": "Grobform gelingt",
@@ -1752,6 +1758,33 @@
             "praktisch"
           ],
           "lesart": "handlung"
+        },
+        {
+          "id": "erfahrung",
+          "label": "Erfahrungen und Haltungen reflektieren (Entwurf)",
+          "wissensart": [
+            "einstellungen",
+            "konzepte"
+          ],
+          "lesart": "wissen"
+        },
+        {
+          "id": "simulation",
+          "label": "In Simulation und Planspiel handeln (Entwurf)",
+          "wissensart": [
+            "konzepte",
+            "einstellungen"
+          ],
+          "lesart": "wissen"
+        },
+        {
+          "id": "rezeption",
+          "label": "Werke und Texte erschließen (Entwurf)",
+          "wissensart": [
+            "konzepte",
+            "einstellungen"
+          ],
+          "lesart": "wissen"
         }
       ]
     },

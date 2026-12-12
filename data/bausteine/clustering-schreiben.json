@@ -26,6 +26,17 @@
   "lernfunktion": [
     "orientierung"
   ],
+  "handlung": [
+    "act.explore"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

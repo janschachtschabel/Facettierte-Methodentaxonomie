@@ -23,6 +23,21 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.create",
+    "act.investigate"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain",
+    "act.judge",
+    "act.justify",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

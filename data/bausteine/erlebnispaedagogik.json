@@ -27,6 +27,22 @@
     "problemloesen",
     "metakognition"
   ],
+  "handlung": [
+    "act.negotiate",
+    "act.plan"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.execute_procedure",
+    "act.monitor_adjust",
+    "act.perform_movement"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "reflexion",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

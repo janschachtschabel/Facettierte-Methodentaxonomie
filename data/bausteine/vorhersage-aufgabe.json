@@ -25,6 +25,18 @@
     "orientierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.describe",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

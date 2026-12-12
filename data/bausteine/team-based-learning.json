@@ -24,6 +24,21 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.recall",
+    "act.negotiate",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.give_feedback",
+    "act.monitor_adjust",
+    "act.read"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

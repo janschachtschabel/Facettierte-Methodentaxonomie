@@ -27,6 +27,21 @@
     "anwendung",
     "verstehen"
   ],
+  "handlung": [
+    "act.perform_artistic",
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.explore",
+    "act.justify",
+    "act.listen_watch",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

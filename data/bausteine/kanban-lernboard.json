@@ -26,6 +26,18 @@
     "metakognition",
     "anwendung"
   ],
+  "handlung": [
+    "act.plan",
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "reflexion"
+  ],
+  "schrittklasse": "werkzeug",
   "engagement": [
     "interaktiv",
     "konstruktiv"

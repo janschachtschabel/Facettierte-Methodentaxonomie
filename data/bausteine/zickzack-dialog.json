@@ -23,6 +23,18 @@
     "konsolidierung",
     "anwendung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv"
   ],

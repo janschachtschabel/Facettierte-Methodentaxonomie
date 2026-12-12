@@ -26,6 +26,19 @@
     "konsolidierung",
     "erwerb"
   ],
+  "handlung": [
+    "act.perform_artistic",
+    "act.perform_movement"
+  ],
+  "handlungNeben": [
+    "act.monitor_adjust",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

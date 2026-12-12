@@ -38,6 +38,21 @@
     "problemloesen",
     "verstehen"
   ],
+  "handlung": [
+    "act.create",
+    "act.perform_artistic"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.execute_procedure",
+    "act.negotiate",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "uebung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv"

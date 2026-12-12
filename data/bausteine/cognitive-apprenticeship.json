@@ -23,6 +23,22 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.observe",
+    "act.execute_procedure",
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain",
+    "act.explore"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

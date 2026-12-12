@@ -25,6 +25,22 @@
     "problemloesen",
     "anwendung"
   ],
+  "handlung": [
+    "act.explore",
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.investigate",
+    "act.judge",
+    "act.monitor_adjust",
+    "act.observe",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "interaktiv",
     "konstruktiv"

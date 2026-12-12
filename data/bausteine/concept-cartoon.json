@@ -26,6 +26,18 @@
     "orientierung",
     "diagnose"
   ],
+  "handlung": [
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.judge",
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

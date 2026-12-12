@@ -26,6 +26,19 @@
     "anwendung",
     "orientierung"
   ],
+  "handlung": [
+    "act.negotiate",
+    "act.plan"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.present"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "interaktiv"
   ],

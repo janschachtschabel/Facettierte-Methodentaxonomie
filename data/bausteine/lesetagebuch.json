@@ -25,6 +25,20 @@
     "metakognition",
     "anwendung"
   ],
+  "handlung": [
+    "act.read",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.give_feedback",
+    "act.judge",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv"
   ],

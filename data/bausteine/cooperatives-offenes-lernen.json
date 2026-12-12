@@ -25,6 +25,20 @@
     "anwendung",
     "metakognition"
   ],
+  "handlung": [
+    "act.plan",
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.give_feedback",
+    "act.negotiate"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv"

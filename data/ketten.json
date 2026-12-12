@@ -12,6 +12,16 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.describe",
+          "act.ask",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "sichtbare Vorstellungen und Fragen",
         "ziel": "fehlvorstellungen-sichtbar",
         "rolle": "rand",
         "zeitanteil": 12
@@ -22,6 +32,19 @@
         "funktion": [
           "verstehen"
         ],
+        "handlung": [
+          "act.explain",
+          "act.read",
+          "act.listen_watch",
+          "act.analyse",
+          "act.compare",
+          "act.observe",
+          "act.investigate"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "erklärtes Konzept mit Beispielen",
         "ziel": "konzept-gesichert",
         "rolle": "haupt",
         "zeitanteil": 35,
@@ -35,6 +58,17 @@
         "funktion": [
           "konsolidierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.explain",
+          "act.describe",
+          "act.compare"
+        ],
+        "aufgabentyp": [
+          "vertiefung",
+          "uebung"
+        ],
+        "lernprodukt": "gesicherte Kernaussagen",
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 15,
@@ -49,6 +83,19 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.explain",
+          "act.justify",
+          "act.create",
+          "act.compare",
+          "act.execute_procedure",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "gelöste Anwendungsaufgabe",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 28,
@@ -62,6 +109,14 @@
         "funktion": [
           "metakognition"
         ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Einschätzung des eigenen Verständnisses",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 10,
@@ -89,6 +144,16 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.ask",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "konfrontation",
+          "uebung"
+        ],
+        "lernprodukt": "aktivierte Vorkenntnisse",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -99,6 +164,16 @@
         "funktion": [
           "erwerb"
         ],
+        "handlung": [
+          "act.listen_watch",
+          "act.observe",
+          "act.explain",
+          "act.read"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "nachvollzogenes Lösungsbeispiel",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 25,
@@ -112,6 +187,13 @@
         "funktion": [
           "konsolidierung"
         ],
+        "handlung": [
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "bearbeitete Übungsaufgaben",
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 45,
@@ -125,6 +207,14 @@
         "funktion": [
           "konsolidierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "abgerufene und gemischte Aufgaben",
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 20,
@@ -150,6 +240,16 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.ask",
+          "act.read",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "verstandene Problemstellung",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -160,6 +260,17 @@
         "funktion": [
           "problemloesen"
         ],
+        "handlung": [
+          "act.explore",
+          "act.investigate",
+          "act.plan",
+          "act.create",
+          "act.analyse"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "eigene Lösungsansätze",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 33,
@@ -174,6 +285,16 @@
         "funktion": [
           "verstehen"
         ],
+        "handlung": [
+          "act.compare",
+          "act.explain",
+          "act.justify",
+          "act.listen_watch"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "verglichene Lösungen und Prinzip",
         "ziel": "konzept-gesichert",
         "rolle": "sicherung",
         "zeitanteil": 25,
@@ -189,6 +310,19 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.explain",
+          "act.justify",
+          "act.create",
+          "act.compare",
+          "act.execute_procedure",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "gelöster neuer Fall",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 30,
@@ -212,6 +346,15 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.ask",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "aktivierte Vorkenntnisse",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12
@@ -222,6 +365,17 @@
         "funktion": [
           "erwerb"
         ],
+        "handlung": [
+          "act.read",
+          "act.listen_watch",
+          "act.observe",
+          "act.explain",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "erfasste Fakten",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 40,
@@ -235,6 +389,13 @@
         "funktion": [
           "konsolidierung"
         ],
+        "handlung": [
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "abgerufenes Wissen",
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 33,
@@ -248,6 +409,16 @@
         "funktion": [
           "diagnose"
         ],
+        "handlung": [
+          "act.recall",
+          "act.monitor_adjust",
+          "act.give_feedback"
+        ],
+        "aufgabentyp": [
+          "uebung",
+          "reflexion"
+        ],
+        "lernprodukt": "Lernstandsrückmeldung",
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
         "zeitanteil": 15
@@ -273,6 +444,16 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.ask",
+          "act.recall",
+          "act.observe",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Frage oder Phänomen",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -283,6 +464,15 @@
         "funktion": [
           "problemloesen"
         ],
+        "handlung": [
+          "act.explore",
+          "act.investigate",
+          "act.observe"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Erkundungsbefunde",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 32,
@@ -296,6 +486,16 @@
         "funktion": [
           "verstehen"
         ],
+        "handlung": [
+          "act.explain",
+          "act.compare",
+          "act.listen_watch",
+          "act.read"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "geklärtes Konzept",
         "ziel": "konzept-gesichert",
         "rolle": "sicherung",
         "zeitanteil": 23,
@@ -310,6 +510,19 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.explain",
+          "act.justify",
+          "act.create",
+          "act.compare",
+          "act.execute_procedure",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Anwendung auf neue Situation",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 25,
@@ -323,6 +536,17 @@
         "funktion": [
           "diagnose"
         ],
+        "handlung": [
+          "act.recall",
+          "act.monitor_adjust",
+          "act.give_feedback",
+          "act.present"
+        ],
+        "aufgabentyp": [
+          "reflexion",
+          "uebung"
+        ],
+        "lernprodukt": "Lernstandsrückmeldung",
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -342,6 +566,15 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.read",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "erschlossener Problemfall",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -352,6 +585,17 @@
         "funktion": [
           "problemloesen"
         ],
+        "handlung": [
+          "act.ask",
+          "act.plan",
+          "act.analyse",
+          "act.negotiate",
+          "act.explore"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Hypothesen und Lernfragen",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 30,
@@ -366,6 +610,17 @@
         "funktion": [
           "verstehen"
         ],
+        "handlung": [
+          "act.explain",
+          "act.compare",
+          "act.present",
+          "act.read",
+          "act.justify"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "Synthese der Erkenntnisse",
         "ziel": "konzept-gesichert",
         "rolle": "sicherung",
         "zeitanteil": 25,
@@ -381,6 +636,19 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.explain",
+          "act.justify",
+          "act.create",
+          "act.compare",
+          "act.execute_procedure",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "gelöster neuer Problemfall",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 23,
@@ -395,6 +663,14 @@
         "funktion": [
           "metakognition"
         ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Prozessreflexion",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 10,
@@ -419,6 +695,15 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "konfrontation",
+          "uebung"
+        ],
+        "lernprodukt": "abgerufenes Vorwissen",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -429,6 +714,15 @@
         "funktion": [
           "erwerb"
         ],
+        "handlung": [
+          "act.listen_watch",
+          "act.observe",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "nachvollzogenes Modell",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 25,
@@ -443,6 +737,13 @@
         "funktion": [
           "konsolidierung"
         ],
+        "handlung": [
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "geübte Aufgaben mit Rückmeldung",
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 35,
@@ -457,6 +758,17 @@
         "funktion": [
           "diagnose"
         ],
+        "handlung": [
+          "act.recall",
+          "act.monitor_adjust",
+          "act.ask",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "uebung",
+          "reflexion"
+        ],
+        "lernprodukt": "Lernstandsrückmeldung",
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -467,6 +779,14 @@
         "funktion": [
           "konsolidierung"
         ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "selbstständig gelöste Aufgaben",
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 20,
@@ -490,6 +810,16 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.recall",
+          "act.ask",
+          "act.describe",
+          "act.negotiate"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "gesammelte Perspektiven",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12
@@ -501,6 +831,18 @@
           "erwerb",
           "verstehen"
         ],
+        "handlung": [
+          "act.read",
+          "act.explain",
+          "act.analyse",
+          "act.investigate",
+          "act.present",
+          "act.negotiate"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Teamergebnis",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 50,
@@ -516,6 +858,17 @@
         "funktion": [
           "konsolidierung"
         ],
+        "handlung": [
+          "act.explain",
+          "act.recall",
+          "act.ask",
+          "act.give_feedback"
+        ],
+        "aufgabentyp": [
+          "vertiefung",
+          "uebung"
+        ],
+        "lernprodukt": "gegenseitig erklärte Inhalte",
         "ziel": "wissen-konsolidiert",
         "rolle": "sicherung",
         "zeitanteil": 25,
@@ -532,6 +885,14 @@
           "diagnose",
           "metakognition"
         ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Rückmeldung zu Ergebnis und Zusammenarbeit",
         "ziel": "lernstand-diagnostiziert",
         "rolle": "rand",
         "zeitanteil": 13
@@ -551,6 +912,16 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.ask",
+          "act.plan",
+          "act.read"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "geklärter Auftrag mit Kriterien",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 10
@@ -562,6 +933,17 @@
           "erwerb",
           "verstehen"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.read",
+          "act.observe",
+          "act.compare",
+          "act.listen_watch"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "erschlossene Muster und Techniken",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 22,
@@ -578,6 +960,16 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.create",
+          "act.perform_artistic",
+          "act.plan"
+        ],
+        "aufgabentyp": [
+          "transfer",
+          "vertiefung"
+        ],
+        "lernprodukt": "eigener Entwurf",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 48,
@@ -594,6 +986,17 @@
           "metakognition",
           "diagnose"
         ],
+        "handlung": [
+          "act.give_feedback",
+          "act.monitor_adjust",
+          "act.present",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "reflexion",
+          "vertiefung"
+        ],
+        "lernprodukt": "überarbeitetes Produkt",
         "ziel": "lernen-reflektiert",
         "rolle": "sicherung",
         "zeitanteil": 20,
@@ -621,6 +1024,16 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.ask",
+          "act.plan",
+          "act.negotiate"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Problemstellung und Projektidee",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -632,6 +1045,16 @@
           "verstehen",
           "erwerb"
         ],
+        "handlung": [
+          "act.plan",
+          "act.investigate",
+          "act.read",
+          "act.negotiate"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Projektplan und Rechercheergebnisse",
         "ziel": "konzept-gesichert",
         "rolle": "haupt",
         "zeitanteil": 28,
@@ -647,6 +1070,17 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.create",
+          "act.present",
+          "act.execute_procedure",
+          "act.investigate",
+          "act.perform_artistic"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Projektprodukt und Präsentation",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 48,
@@ -661,6 +1095,15 @@
         "funktion": [
           "metakognition"
         ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Projektreflexion",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 12,
@@ -684,6 +1127,16 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.judge",
+          "act.justify",
+          "act.ask",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "erste Position zur Streitfrage",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 12
@@ -695,6 +1148,18 @@
           "erwerb",
           "verstehen"
         ],
+        "handlung": [
+          "act.read",
+          "act.analyse",
+          "act.investigate",
+          "act.explain",
+          "act.listen_watch",
+          "act.compare"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Sachwissen und Argumente",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 28,
@@ -711,12 +1176,30 @@
           "problemloesen",
           "verstehen"
         ],
+        "handlung": [
+          "act.justify",
+          "act.negotiate",
+          "act.judge",
+          "act.compare"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "abgewogene Positionen",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 45,
         "wissensart": [
           "einstellungen",
           "konzepte"
+        ],
+        "methoden": [
+          "fishbowl",
+          "pro-contra-debatte",
+          "dynamische-urteilsbildung",
+          "podiumsdiskussion",
+          "deliberation",
+          "dilemmadiskussion"
         ]
       },
       {
@@ -725,6 +1208,16 @@
         "funktion": [
           "metakognition"
         ],
+        "handlung": [
+          "act.judge",
+          "act.justify",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "reflexion",
+          "transfer"
+        ],
+        "lernprodukt": "begründetes Urteil",
         "ziel": "lernen-reflektiert",
         "rolle": "sicherung",
         "zeitanteil": 15,
@@ -748,6 +1241,15 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.perform_movement",
+          "act.observe",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Bewegungsvorstellung",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12
@@ -758,6 +1260,15 @@
         "funktion": [
           "erwerb"
         ],
+        "handlung": [
+          "act.observe",
+          "act.listen_watch",
+          "act.perform_movement"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "nachvollzogene Bewegung",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 18,
@@ -772,6 +1283,14 @@
           "konsolidierung",
           "anwendung"
         ],
+        "handlung": [
+          "act.perform_movement",
+          "act.give_feedback"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "geübte Bewegung",
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 40,
@@ -786,6 +1305,15 @@
           "anwendung",
           "problemloesen"
         ],
+        "handlung": [
+          "act.perform_movement",
+          "act.perform_artistic",
+          "act.present"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Bewegung in Spiel- oder Gestaltungsform",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 20,
@@ -799,6 +1327,15 @@
         "funktion": [
           "metakognition"
         ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Auswertung",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 10,
@@ -819,6 +1356,14 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.perform_movement"
+        ],
+        "aufgabentyp": [
+          "konfrontation",
+          "uebung"
+        ],
+        "lernprodukt": "aufgewärmter Körper",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 15
@@ -830,6 +1375,13 @@
           "konsolidierung",
           "anwendung"
         ],
+        "handlung": [
+          "act.perform_movement"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "absolvierte Belastung",
         "ziel": "leistung-trainiert",
         "rolle": "haupt",
         "zeitanteil": 45,
@@ -843,6 +1395,13 @@
         "funktion": [
           "anwendung"
         ],
+        "handlung": [
+          "act.perform_movement"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Spiel- oder Wettkampfleistung",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 25,
@@ -856,6 +1415,14 @@
         "funktion": [
           "metakognition"
         ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Belastungsauswertung",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 15
@@ -877,6 +1444,17 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.read",
+          "act.ask",
+          "act.investigate"
+        ],
+        "aufgabentyp": [
+          "konfrontation",
+          "erarbeitung"
+        ],
+        "lernprodukt": "analysierter Auftrag",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 10
@@ -888,6 +1466,15 @@
           "problemloesen",
           "verstehen"
         ],
+        "handlung": [
+          "act.plan",
+          "act.negotiate",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Arbeitsplan mit Entscheidung",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 20,
@@ -903,6 +1490,16 @@
           "anwendung",
           "konsolidierung"
         ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.create",
+          "act.perform_movement"
+        ],
+        "aufgabentyp": [
+          "transfer",
+          "uebung"
+        ],
+        "lernprodukt": "ausgeführter Auftrag",
         "ziel": "prozedur-gelaeufig",
         "rolle": "haupt",
         "zeitanteil": 45,
@@ -917,6 +1514,16 @@
         "funktion": [
           "diagnose"
         ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback",
+          "act.judge",
+          "act.observe"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Kontrollergebnis",
         "ziel": "lernstand-diagnostiziert",
         "rolle": "sicherung",
         "zeitanteil": 13,
@@ -931,6 +1538,16 @@
         "funktion": [
           "metakognition"
         ],
+        "handlung": [
+          "act.judge",
+          "act.monitor_adjust",
+          "act.give_feedback",
+          "act.present"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Bewertung des Vorgehens",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 12,
@@ -948,6 +1565,16 @@
         "funktion": [
           "orientierung"
         ],
+        "handlung": [
+          "act.ask",
+          "act.observe",
+          "act.describe",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Frage und Vermutung",
         "ziel": "problem-erschlossen",
         "rolle": "rand",
         "zeitanteil": 10,
@@ -963,6 +1590,14 @@
           "problemloesen",
           "anwendung"
         ],
+        "handlung": [
+          "act.plan",
+          "act.investigate"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Versuchsplan",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 15,
@@ -982,6 +1617,15 @@
           "problemloesen",
           "verstehen"
         ],
+        "handlung": [
+          "act.investigate",
+          "act.observe",
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Beobachtungen und Messwerte",
         "ziel": "loesungsversuche",
         "rolle": "haupt",
         "zeitanteil": 40,
@@ -1005,6 +1649,16 @@
           "verstehen",
           "anwendung"
         ],
+        "handlung": [
+          "act.analyse",
+          "act.explain",
+          "act.compare",
+          "act.present"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "gedeutetes Ergebnis",
         "ziel": "erstwissen-ungesichert",
         "rolle": "sicherung",
         "zeitanteil": 25,
@@ -1024,6 +1678,17 @@
           "konsolidierung",
           "diagnose"
         ],
+        "handlung": [
+          "act.recall",
+          "act.explain",
+          "act.present",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "vertiefung",
+          "reflexion"
+        ],
+        "lernprodukt": "gesichertes Ergebnis",
         "ziel": "wissen-konsolidiert",
         "rolle": "rand",
         "zeitanteil": 10
@@ -1041,6 +1706,16 @@
           "orientierung",
           "verstehen"
         ],
+        "handlung": [
+          "act.ask",
+          "act.recall",
+          "act.listen_watch",
+          "act.read"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Redemittel zur Situation",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
         "zeitanteil": 12,
@@ -1056,6 +1731,14 @@
         "funktion": [
           "erwerb"
         ],
+        "handlung": [
+          "act.listen_watch",
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "nachgesprochene Muster",
         "ziel": "erstwissen-ungesichert",
         "rolle": "haupt",
         "zeitanteil": 15,
@@ -1076,6 +1759,15 @@
           "konsolidierung",
           "anwendung"
         ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.present",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "gelenkt geübte Äußerungen",
         "ziel": "wissen-konsolidiert",
         "rolle": "haupt",
         "zeitanteil": 30,
@@ -1095,6 +1787,17 @@
         "funktion": [
           "anwendung"
         ],
+        "handlung": [
+          "act.present",
+          "act.negotiate",
+          "act.explain",
+          "act.describe",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "freie Äußerung in der Situation",
         "ziel": "transfer-gezeigt",
         "rolle": "haupt",
         "zeitanteil": 30,
@@ -1118,9 +1821,370 @@
           "metakognition",
           "diagnose"
         ],
+        "handlung": [
+          "act.give_feedback",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Rückmeldung zur Sprechleistung",
         "ziel": "lernen-reflektiert",
         "rolle": "rand",
         "zeitanteil": 13
+      }
+    ]
+  },
+  {
+    "id": "erfahrung",
+    "label": "Erfahrung reflektieren (Impuls – Erfahrungen äußern – austauschen – einordnen)",
+    "zielart": [
+      "erfahrung"
+    ],
+    "status": "entwurf",
+    "quelle": "Entwurf (Schrittpassung 2026-12-12): Lücke aus dem WLO-Realtest, 31 von 470 Plänen ohne passende Kette",
+    "schritte": [
+      {
+        "id": "er1",
+        "label": "Impuls aufnehmen und an eigene Erfahrungen anknüpfen",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.describe",
+          "act.observe",
+          "act.listen_watch"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "erinnerte Erfahrungen",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 12
+      },
+      {
+        "id": "er2",
+        "label": "Eigene Erfahrungen und Sichtweisen äußern und austauschen",
+        "funktion": [
+          "verstehen",
+          "orientierung"
+        ],
+        "handlung": [
+          "act.describe",
+          "act.explain",
+          "act.listen_watch",
+          "act.ask",
+          "act.present"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "geteilte Erfahrungen und Sichtweisen",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 38,
+        "wissensart": [
+          "einstellungen",
+          "konzepte"
+        ],
+        "methoden": [
+          "drei-schritt-interview",
+          "storytelling"
+        ]
+      },
+      {
+        "id": "er3",
+        "label": "Einordnen, Perspektiven vergleichen und deuten",
+        "funktion": [
+          "verstehen",
+          "metakognition"
+        ],
+        "handlung": [
+          "act.compare",
+          "act.analyse",
+          "act.explain",
+          "act.negotiate",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "eingeordnete Erfahrungen",
+        "ziel": "konzept-gesichert",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "einstellungen",
+          "konzepte"
+        ],
+        "methoden": [
+          "schneeball-verfahren",
+          "fishbowl"
+        ]
+      },
+      {
+        "id": "er4",
+        "label": "Konsequenzen für das eigene Handeln ableiten",
+        "funktion": [
+          "metakognition"
+        ],
+        "handlung": [
+          "act.plan",
+          "act.judge",
+          "act.monitor_adjust",
+          "act.justify"
+        ],
+        "aufgabentyp": [
+          "reflexion",
+          "transfer"
+        ],
+        "lernprodukt": "persönliche Konsequenz oder Vereinbarung",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 20,
+        "wissensart": [
+          "einstellungen",
+          "konzepte"
+        ],
+        "methoden": [
+          "selbstevaluation-bogen",
+          "one-minute-paper",
+          "strukturierte-gruppenreflexion"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "simulation",
+    "label": "Simulieren (Szenario einführen – Rollen einarbeiten – Spielen – Auswerten)",
+    "zielart": [
+      "simulation"
+    ],
+    "status": "entwurf",
+    "quelle": "Entwurf (Schrittpassung 2026-12-12): Lücke aus dem WLO-Realtest, 31 von 470 Plänen ohne passende Kette",
+    "schritte": [
+      {
+        "id": "si1",
+        "label": "Szenario, Rollen und Regeln einführen",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.read",
+          "act.listen_watch",
+          "act.ask",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "verstandenes Szenario",
+        "ziel": "problem-erschlossen",
+        "rolle": "rand",
+        "zeitanteil": 10
+      },
+      {
+        "id": "si2",
+        "label": "Rollen einarbeiten und Vorgehen planen",
+        "funktion": [
+          "erwerb",
+          "verstehen"
+        ],
+        "handlung": [
+          "act.read",
+          "act.analyse",
+          "act.plan",
+          "act.negotiate"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Rollenkarte und Strategie",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 22,
+        "wissensart": [
+          "konzepte",
+          "einstellungen"
+        ]
+      },
+      {
+        "id": "si3",
+        "label": "Simulation spielen",
+        "funktion": [
+          "anwendung",
+          "problemloesen"
+        ],
+        "handlung": [
+          "act.negotiate",
+          "act.perform_artistic",
+          "act.justify",
+          "act.plan",
+          "act.execute_procedure",
+          "act.present"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Spielverlauf und Entscheidungen",
+        "ziel": "transfer-gezeigt",
+        "rolle": "haupt",
+        "zeitanteil": 43,
+        "wissensart": [
+          "konzepte",
+          "einstellungen",
+          "prozeduren"
+        ],
+        "methoden": [
+          "planspiel",
+          "rollenspiel",
+          "parlamentssimulation",
+          "gerichtssimulation",
+          "simulation-globale"
+        ]
+      },
+      {
+        "id": "si4",
+        "label": "Rollen verlassen, auswerten und auf die Wirklichkeit übertragen",
+        "funktion": [
+          "metakognition",
+          "verstehen"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.compare",
+          "act.judge",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "reflexion",
+          "vertiefung"
+        ],
+        "lernprodukt": "Auswertung mit Realitätsbezug",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 25,
+        "wissensart": [
+          "konzepte",
+          "einstellungen"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rezeption",
+    "label": "Werk oder Text erschließen (Erwartung – Begegnung – Verstehen sichern – Deuten – Anschluss)",
+    "zielart": [
+      "rezeption"
+    ],
+    "status": "entwurf",
+    "quelle": "Entwurf (Schrittpassung 2026-12-12): Lücke aus dem WLO-Realtest, 31 von 470 Plänen ohne passende Kette",
+    "schritte": [
+      {
+        "id": "re1",
+        "label": "Erwartungen aufbauen und vorentlasten",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.ask",
+          "act.describe",
+          "act.observe"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Erwartungen und Vorwissen",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 10
+      },
+      {
+        "id": "re2",
+        "label": "Werk oder Text wahrnehmen: lesen, hören, betrachten",
+        "funktion": [
+          "erwerb"
+        ],
+        "handlung": [
+          "act.read",
+          "act.listen_watch",
+          "act.observe",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "erste Eindrücke und Notizen",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "konzepte",
+          "fakten"
+        ],
+        "methoden": [
+          "vorlesen-lesung",
+          "reziprokes-lesen",
+          "sq3r-lesemethode"
+        ]
+      },
+      {
+        "id": "re3",
+        "label": "Verstehen sichern und deuten",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.analyse",
+          "act.explain",
+          "act.describe",
+          "act.compare",
+          "act.justify"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "gesicherte Deutung",
+        "ziel": "konzept-gesichert",
+        "rolle": "haupt",
+        "zeitanteil": 38,
+        "wissensart": [
+          "konzepte",
+          "einstellungen"
+        ],
+        "methoden": [
+          "szenische-interpretation",
+          "standbild",
+          "lesetagebuch"
+        ]
+      },
+      {
+        "id": "re4",
+        "label": "Persönlichen Bezug herstellen und anschließen",
+        "funktion": [
+          "metakognition"
+        ],
+        "handlung": [
+          "act.judge",
+          "act.explain",
+          "act.present",
+          "act.create"
+        ],
+        "aufgabentyp": [
+          "reflexion",
+          "transfer"
+        ],
+        "lernprodukt": "persönliche Stellungnahme oder Anschlussprodukt",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 22,
+        "wissensart": [
+          "konzepte",
+          "einstellungen"
+        ]
       }
     ]
   }

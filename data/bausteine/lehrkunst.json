@@ -24,6 +24,19 @@
     "verstehen",
     "problemloesen"
   ],
+  "handlung": [
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.explore",
+    "act.negotiate",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv"
