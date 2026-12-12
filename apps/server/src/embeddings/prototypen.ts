@@ -47,6 +47,21 @@ export const ZIELART_PROTOTYPEN: Array<{ code: string; label: string; text: stri
     code: 'handlung',
     label: 'Berufliche Handlung & Kommunikation',
     text: 'berufliche Handlung Arbeitsauftrag Lernfeld Kundengespräch Beratungsgespräch Verkaufsgespräch Pflege Fallbearbeitung planen ausführen kontrollieren Rollenspiel Praxis Alltagssituation Dialog'
+  },
+  {
+    code: 'erfahrung',
+    label: 'Erfahrung & Reflexion',
+    text: 'eigene Erfahrungen austauschen Erlebnisse teilen Gefühle benennen sich selbst wahrnehmen Selbstreflexion Haltung Werte soziales Lernen Klassengemeinschaft einander kennenlernen persönliche Stärken Achtsamkeit'
+  },
+  {
+    code: 'simulation',
+    label: 'Simulation & Planspiel',
+    text: 'Planspiel Simulation Rollen übernehmen Szenario durchspielen Verhandlung Konferenz simulieren Parlament Gericht Model United Nations Unternehmensspiel Entscheidungen im Spiel treffen auswerten'
+  },
+  {
+    code: 'rezeption',
+    label: 'Werke erschließen',
+    text: 'Lektüre lesen Roman Gedicht Kurzgeschichte Jugendbuch Kunstwerk Gemälde Bildbetrachtung Film Musikstück hören deuten interpretieren erschließen literarisches Lernen Werk betrachten'
   }
 ];
 

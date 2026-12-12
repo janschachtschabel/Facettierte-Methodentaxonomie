@@ -5,28 +5,40 @@
  *   npx tsx scripts/wlo-testsatz/messung.mts <label> [paare-ausgabe.jsonl]
  * Ergebnis: evaluation/wlo-real/<label>.json (Kennzahlen, Fehler-IDs, App-Pläne je Fall).
  * Paare: je Fall Eingabe und zwei Abläufe A/B (Lehrkraft und App, Reihenfolge per festem Zufall), ohne Herkunft.
- * Ohne E5 (Wortregeln wie im 300er-Test): so ist die Messung überall wiederholbar.
+ * Ohne E5 (Wortregeln wie im 300er-Test): so ist die Messung überall wiederholbar. Mit FMT_MESSUNG_E5=1 lädt sie
+ * E5 aus FMT_E5_MODEL_DIR (Standard models/multilingual-e5-small) und wartet darauf, wie im Betrieb.
+ * FMT_MESSUNG_FAELLE wählt die Falldatei unter apps/server/test/wlo-real (pruefsatz.json, frischsatz.json).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildApp } from '../../apps/server/src/app.js';
+import { ladeE5 } from '../../apps/server/src/embeddings/e5-laden.js';
+import { loadCatalogStore } from '../../apps/server/src/catalog-store.js';
 import { eingabeText, ladeFaelleReal, pruefeReal, type PlanAntwort } from '../../apps/server/test/wlo-real/pruefe.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const label = process.argv[2] || 'messung';
 const paareDatei = process.argv[3];
 
+const mitE5 = process.env.FMT_MESSUNG_E5 === '1';
+let e5: Awaited<ReturnType<typeof ladeE5>> = null;
+if (mitE5) {
+  const store = loadCatalogStore(path.join(ROOT, 'dist-data'));
+  e5 = await ladeE5(path.join(ROOT, 'dist-data'), store.data, process.env, undefined, store.suchkern.data);
+  if (!e5) throw new Error('E5 nicht geladen: Modell unter FMT_E5_MODEL_DIR fehlt');
+  console.error(`E5 geladen: ${e5.modelId}`);
+}
 const app = await buildApp({
   distDataDir: path.join(ROOT, 'dist-data'),
-  e5: null,
+  e5,
   config: {
     port: 0, host: '127.0.0.1', corsOrigin: '*', llmBaseUrl: '', llmModel: '', llmApiKey: '', llmAllowByok: false,
     llmRateLimitPerMin: 100000, llmTimeoutMs: 5000, llmCacheMax: 100, llmCacheTtlMs: 60000
   } as never
 });
 
-const faelle = ladeFaelleReal();
+const faelle = ladeFaelleReal(process.env.FMT_MESSUNG_FAELLE || 'faelle.json');
 const plaene: Array<PlanAntwort & { thematischeTabelle?: Array<Record<string, unknown>> }> = [];
 for (const f of faelle) {
   const r = await app.inject({ method: 'POST', url: '/api/v1/plan', payload: { text: eingabeText(f), umfang: 'kompakt' } });
