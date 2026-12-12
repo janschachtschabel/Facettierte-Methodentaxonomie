@@ -147,7 +147,9 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
   if (!t.trim()) return { engine: 'regeln' };
   const extern = Boolean(e.e5Zielart?.length || (e.e5Methods && Object.keys(e.e5Methods).length));
   const e5 = !extern && !e.vorgegeben && store.e5 ? await store.e5.analyse(t) : null;
-  const extZielart = e.e5Zielart ?? e5?.zielart;
+  // E5 guesses the goal kind only from outside (the user's LLM via e5Zielart): the server's own whole-text guess chose
+  // worse chains in the WLO sets (dev 184 → 169/278 fitting, blind 15:19 against without it, 2026-12-12).
+  const extZielart = e.e5Zielart;
   const extMethods = e.e5Methods ?? e5?.methods;
   const engine: Textsignale['engine'] = extern ? 'extern' : e5 ? 'e5' : store.model2vec ? 'model2vec' : 'regeln';
   let zielart: string | undefined;
@@ -208,7 +210,7 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
       } else if (isStrictZielart && second && second[1] >= 0.815 && second[0] !== 'urteilen' && second[0] !== 'gestalten') {
         inferred = second[0];
       }
-    } else if (!inferred && store.model2vec) {
+    } else if (!inferred && store.model2vec && !e5) {
       const zHits = store.model2vec.classifyZielart(t).filter((h) => isPhysContext || (h.code !== 'bewegung' && h.code !== 'kondition'));
       const top = zHits[0];
       const second = zHits[1];

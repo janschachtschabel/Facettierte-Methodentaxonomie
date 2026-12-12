@@ -47,13 +47,13 @@ describe('E5 im Server', () => {
     expect(meta.embeddingsModel).toBe('fake-e5');
   });
 
-  it('nimmt die Zielart von E5, wenn keine Wortregel greift', async () => {
+  it('rät die Zielart nicht aus E5, wenn keine Wortregel greift (WLO-Blindurteil 2026-12-12)', async () => {
     // Without per-sentence thresholds the whole text is encoded exactly once.
     app.fmtStore.e5Schwellen = {};
     const vorher = e5.aufrufe;
     const r = await plan({ text: 'Klasse 7, 45 Minuten: Wir befassen uns mit dem Thema Wasser.' });
     expect(e5.aufrufe).toBe(vorher + 1);
-    expect(r.erkannteKriterien.zielart).toBe('gestalten');
+    expect(r.erkannteKriterien.zielart).not.toBe('gestalten');
     app.fmtStore.e5Schwellen = { ...E5_SCHWELLEN_STANDARD };
   });
 
@@ -74,7 +74,7 @@ describe('E5 im Server', () => {
     expect(res.statusCode).toBe(200);
     const j = res.json();
     expect(j.engine).toBe('e5');
-    expect(j.zielart).toBe('gestalten');
+    expect(j.zielart).toBeUndefined();
     expect(j.semanticScores['design-thinking']).toBeGreaterThan(0);
   });
 
