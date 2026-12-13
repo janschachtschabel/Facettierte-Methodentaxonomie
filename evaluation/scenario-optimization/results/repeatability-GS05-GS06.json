@@ -1,0 +1,251 @@
+{
+  "run_id": "repeatability-2026-12-13-b",
+  "cases": [
+    {
+      "scenario_id": "GS05",
+      "identical": true,
+      "baseline": {
+        "chain_id": "konzeptaufbau",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "freihandexperiment",
+            "dauerMin": 5,
+            "kettenschritt": "k1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "darstellungswechsel",
+            "dauerMin": 21,
+            "kettenschritt": "k2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "abrufquiz",
+            "dauerMin": 10,
+            "kettenschritt": "k3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 9,
+            "kettenschritt": "k4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 8,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "freihandexperiment",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "darstellungswechsel",
+            "minutes": 21,
+            "status": "entwurf"
+          },
+          {
+            "id": "abrufquiz",
+            "minutes": 10,
+            "status": "kuratiert"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "konzeptaufbau",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "freihandexperiment",
+            "dauerMin": 5,
+            "kettenschritt": "k1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "darstellungswechsel",
+            "dauerMin": 21,
+            "kettenschritt": "k2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "abrufquiz",
+            "dauerMin": 10,
+            "kettenschritt": "k3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 9,
+            "kettenschritt": "k4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 8,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "freihandexperiment",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "darstellungswechsel",
+            "minutes": 21,
+            "status": "entwurf"
+          },
+          {
+            "id": "abrufquiz",
+            "minutes": 10,
+            "status": "kuratiert"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    },
+    {
+      "scenario_id": "GS06",
+      "identical": true,
+      "baseline": {
+        "chain_id": "problemloesen",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "freihandexperiment",
+            "dauerMin": 5,
+            "kettenschritt": "q1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "entdeckendes-lernen",
+            "dauerMin": 22,
+            "kettenschritt": "q2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "argumentationsmap",
+            "dauerMin": 25,
+            "kettenschritt": "q3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 8,
+            "kettenschritt": "q4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "freihandexperiment",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "entdeckendes-lernen",
+            "minutes": 22,
+            "status": "entwurf"
+          },
+          {
+            "id": "argumentationsmap",
+            "minutes": 25,
+            "status": "entwurf"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 8,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 60
+      },
+      "replay": {
+        "chain_id": "problemloesen",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "freihandexperiment",
+            "dauerMin": 5,
+            "kettenschritt": "q1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "entdeckendes-lernen",
+            "dauerMin": 22,
+            "kettenschritt": "q2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "argumentationsmap",
+            "dauerMin": 25,
+            "kettenschritt": "q3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 8,
+            "kettenschritt": "q4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "freihandexperiment",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "entdeckendes-lernen",
+            "minutes": 22,
+            "status": "entwurf"
+          },
+          {
+            "id": "argumentationsmap",
+            "minutes": 25,
+            "status": "entwurf"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 8,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 60
+      }
+    }
+  ]
+}
