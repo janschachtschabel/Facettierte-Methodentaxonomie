@@ -1,0 +1,738 @@
+{
+  "benchmark_id": "FMT-GOLD-SCENARIO-PILOT-20",
+  "version": "0.1.0",
+  "created_at": "2026-12-13",
+  "source": {
+    "repo": "janschachtschabel/Facettierte-Methodentaxonomie",
+    "branch": "main",
+    "catalog": "FMT 4.x via connected method database tools"
+  },
+  "purpose": "20 Szenariofamilien mit fachlich-didaktischem Erwartungsprofil als vorläufige Goldreferenz; nicht eine einzige kanonische Methodenlösung.",
+  "gold_policy": {
+    "multiple_valid_solutions": true,
+    "method_ids_not_prescribed": true,
+    "hard_constraints_separate": true,
+    "ratings": "Noch nicht fachlich doppelt bewertet; Goldprofile sind redaktionelle Hypothesen und benötigen Expertenreview.",
+    "split": "Alle 20 zunächst development/calibration; noch kein unabhängiger Holdout."
+  },
+  "cases": [
+    {
+      "id": "GS01",
+      "title": "Brüche verstehen",
+      "input": {
+        "bildungsstufe": "primar",
+        "fachbereich": "mathe-informatik",
+        "zeitMin": 45,
+        "gruppe": 20,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 3. Klasse soll Bruchteile als gleich große Teile eines Ganzen verstehen, Brüche an Streifen und Kreisen darstellen und Zähler und Nenner erklären. Die Kinder arbeiten mit Papierstreifen und vergleichen ihre Darstellungen."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "handelndes Teilen in gleich große Teile",
+          "Wechsel enaktiv–ikonisch–symbolisch",
+          "Begriffe Zähler und Nenner fachlich sichern",
+          "Transfer auf neue Bruchdarstellung"
+        ],
+        "hard_guardrails": [
+          "Papierstreifen oder Kreismodelle",
+          "Gleich große Teile als Invariante sichtbar",
+          "Keine rein verbale Einführung ohne Anschauung"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS02",
+      "title": "Schriftliche Division mit Rest",
+      "input": {
+        "bildungsstufe": "primar",
+        "fachbereich": "mathe-informatik",
+        "zeitMin": 45,
+        "gruppe": 24,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 4. Klasse soll die schriftliche Division mit Rest verstehen und an Sachaufgaben anwenden. Die Lernenden erklären Rechenwege, erkennen typische Fehler und führen die Probe durch."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "an einem nachvollziehbaren Beispiel den Algorithmus rekonstruieren",
+          "Stellenwertverständnis und Restdeutung",
+          "Fehleranalyse an einem fehlerhaften Rechenweg",
+          "Sachaufgabe und Probe"
+        ],
+        "hard_guardrails": [
+          "Stellenwertmaterial oder strukturierte Stellenwerttafel",
+          "Rest darf nicht nur mechanisch stehen bleiben",
+          "Probe muss Quotient und Rest einbeziehen"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS03",
+      "title": "Wortarten unterscheiden",
+      "input": {
+        "bildungsstufe": "primar",
+        "fachbereich": "sprachen",
+        "zeitMin": 45,
+        "gruppe": 22,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 3. Klasse unterscheidet Nomen, Verben und Adjektive in kurzen Texten. Die Kinder entdecken Merkmale, ordnen Wörter begründet zu und formulieren eigene Beispielsätze."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Kontrastbeispiele und Sprachproben untersuchen",
+          "Wortarten mit diagnostischen Fragen unterscheiden",
+          "Begründete Zuordnung im Text",
+          "Eigene Beispielsätze"
+        ],
+        "hard_guardrails": [
+          "Wortartmerkmale statt bloßer Farbmarkierung",
+          "Transfer von isolierten Wörtern in Satzkontexte"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS04",
+      "title": "Lesestrategien Sachtext",
+      "input": {
+        "bildungsstufe": "primar",
+        "fachbereich": "sprachen",
+        "zeitMin": 45,
+        "gruppe": 23,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 4. Klasse erschließt einen Sachtext über Bienen. Die Kinder markieren Schlüsselbegriffe, versehen Abschnitte mit Zwischenüberschriften und fassen zentrale Informationen in eigenen Worten zusammen."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Leseziel und Vorwissen aktivieren",
+          "abschnittsweises Lesen mit Schlüsselbegriffen",
+          "Zwischenüberschriften aus Sinnabschnitten ableiten",
+          "Zusammenfassung mit eigenen Worten"
+        ],
+        "hard_guardrails": [
+          "Textabschnitte und Markierauftrag",
+          "Lesestrategien explizit modellieren oder erinnern",
+          "Zusammenfassung muss Sinnzusammenhang wahren"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS05",
+      "title": "Wasserkreislauf",
+      "input": {
+        "bildungsstufe": "primar",
+        "fachbereich": "nawi-technik",
+        "zeitMin": 45,
+        "gruppe": 21,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 4. Klasse erklärt Verdunstung, Kondensation und Niederschlag im Wasserkreislauf. Die Kinder beobachten ein einfaches Modell, ordnen Prozesskarten und erklären den Kreislauf mit einem beschrifteten Schaubild."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Phänomen beobachten und Vermutungen formulieren",
+          "Modellbeobachtung mit Prozessbegriffen verbinden",
+          "Karten in kausale Reihenfolge bringen",
+          "Schaubild erklären und Modellgrenzen benennen"
+        ],
+        "hard_guardrails": [
+          "Wasserkreislaufmodell oder Bildimpuls",
+          "Verdunstung/Kondensation/Niederschlag korrekt",
+          "Beobachtung von Erklärung unterscheiden"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS06",
+      "title": "Stromkreis experimentell",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "nawi-technik",
+        "zeitMin": 60,
+        "gruppe": 24,
+        "raum": "fachraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 6. Klasse untersucht in Gruppen, unter welchen Bedingungen eine Glühlampe in einem einfachen Stromkreis leuchtet. Die Lernenden formulieren Vermutungen, bauen sichere Schaltungen, variieren jeweils eine Bedingung und halten Beobachtungen fest."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Problemfrage und Vermutungen",
+          "sicherer Aufbau eines geschlossenen Stromkreises",
+          "kontrollierte Variation einzelner Bedingungen",
+          "Beobachtung dokumentieren und Regel ableiten"
+        ],
+        "hard_guardrails": [
+          "Batterie/Leitungen/Lämpchen mit Kleinspannung",
+          "Sicherheitsregeln",
+          "Variablenkontrolle statt ungerichtetem Probieren"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS07",
+      "title": "Fotosynthese erklären",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "nawi-technik",
+        "zeitMin": 45,
+        "gruppe": 26,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 7. Klasse erklärt Fotosynthese und die Bedeutung von Licht, Wasser und Kohlenstoffdioxid. Die Lernenden erschließen ein Schaubild, bringen Prozesskarten in eine Reihenfolge und prüfen ihre Erklärung an einem Fall."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Ausgangsvorstellungen aktivieren",
+          "Stoffe und Energie im Prozess unterscheiden",
+          "Schaubild und Prozesskarten verknüpfen",
+          "Erklärung auf eine Pflanzensituation übertragen"
+        ],
+        "hard_guardrails": [
+          "fachlich korrekte Stoffbilanz",
+          "Licht als Energiequelle nicht als Stoff behandeln",
+          "keine bloße Auswendig-Reihenfolge"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS08",
+      "title": "Argumentativer Kommentar",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "sprachen",
+        "zeitMin": 90,
+        "gruppe": 25,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 8. Klasse Deutsch verfasst einen argumentativen Kommentar zur Frage, ob Hausaufgaben abgeschafft werden sollten. Die Lernenden entwickeln eine These, stützen sie mit Argumenten und Beispielen, berücksichtigen einen Einwand und überarbeiten den Text anhand von Kriterien."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Position und Adressat klären",
+          "Argumente mit Belegen entwickeln",
+          "Gegenargument fair aufnehmen und entkräften",
+          "Text verfassen und kriterial überarbeiten"
+        ],
+        "hard_guardrails": [
+          "Schreibprozess mit Planungs-, Schreib- und Überarbeitungsphase",
+          "Rubrik mit Inhalt, Argumentation und Kohärenz",
+          "Peer-Feedback konkret und kriterienbezogen"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS09",
+      "title": "Quellenkritik Geschichte",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "gesellschaft",
+        "zeitMin": 45,
+        "gruppe": 24,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 8. Klasse Geschichte untersucht zwei widersprüchliche historische Quellen zur Industrialisierung. Die Lernenden bestimmen Urheber, Perspektive und Entstehungskontext, vergleichen Aussagen und formulieren eine quellenkritische Einschätzung."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Quellenart, Urheber, Zeit und Adressat bestimmen",
+          "Aussagen und Perspektiven vergleichen",
+          "Kontextwissen zur Einordnung nutzen",
+          "begründetes quellenkritisches Urteil"
+        ],
+        "hard_guardrails": [
+          "Quellen müssen tatsächlich widersprüchlich sein",
+          "Quellenkritik nicht mit Inhaltszusammenfassung verwechseln"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS10",
+      "title": "Französisch Rollenspiel",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "sprachen",
+        "zeitMin": 45,
+        "gruppe": 24,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 7. Klasse Französisch übt eine Situation im Café. Die Lernenden fragen Speisen und Getränke nach, bestellen, reagieren höflich und führen in wechselnden Rollen ein kurzes Gespräch. Satzstarter stehen zur Verfügung."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "sprachliches Modell und Redemittel",
+          "gelenkte Übung in Rollen",
+          "kommunikative Rollenspiele mit Rollenwechsel",
+          "kurze Rückmeldung zu Verständlichkeit und Höflichkeit"
+        ],
+        "hard_guardrails": [
+          "Satzstarter und Wortschatzstützen",
+          "möglichst hohe Sprechzeit aller",
+          "kommunikative Funktion statt fehlerfreie Reproduktion allein"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS11",
+      "title": "Prozentrechnung anwenden",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "mathe-informatik",
+        "zeitMin": 45,
+        "gruppe": 26,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 7. Klasse bestimmt Grundwert, Prozentwert und Prozentsatz in Rabatt- und Preisaufgaben. Die Lernenden wählen passende Rechenwege, begründen die Zuordnung und prüfen Ergebnisse auf Plausibilität."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Begriffe an einem alltagsnahen Beispiel klären",
+          "Größen in einer Aufgabe identifizieren",
+          "Rechenweg passend auswählen und begründen",
+          "Ergebnis mit Überschlag/Plausibilität prüfen"
+        ],
+        "hard_guardrails": [
+          "Zuordnung Grundwert/Prozentwert/Prozentsatz",
+          "nicht nur Formeltraining",
+          "mehrere Aufgabentypen"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS12",
+      "title": "Ökosystem Nahrungsnetz",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "nawi-technik",
+        "zeitMin": 45,
+        "gruppe": 24,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 7. Klasse erstellt aus Karten ein Nahrungsnetz für einen See. Die Lernenden unterscheiden Produzenten, Konsumenten und Destruenten und erklären Folgen, wenn eine Art stark zurückgeht."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Organismen und Rollen zuordnen",
+          "Nahrungsbeziehungen als gerichtete Beziehungen darstellen",
+          "Netz statt linearer Nahrungskette",
+          "Folgen einer Populationsänderung begründen"
+        ],
+        "hard_guardrails": [
+          "Karten und Pfeile mit eindeutiger Bedeutung",
+          "Destruenten integrieren",
+          "Systemische Wechselwirkungen statt Einbahnkausalität"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS13",
+      "title": "Politische Urteilsbildung",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "gesellschaft",
+        "zeitMin": 90,
+        "gruppe": 27,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 9. Klasse beurteilt die Einführung eines autofreien Stadtzentrums. Die Lernenden analysieren Interessen verschiedener Gruppen, prüfen Argumente und Daten, entwickeln ein begründetes Sachurteil und reflektieren Zielkonflikte."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Kontroverse und Urteilskriterien klären",
+          "Akteursperspektiven und Daten erschließen",
+          "strukturierte Kontroverse mit Bezugnahme",
+          "abwägendes Sachurteil anhand transparenter Kriterien"
+        ],
+        "hard_guardrails": [
+          "kontroverse Daten/Quellen",
+          "faire Redeanteile",
+          "Sachurteil von persönlicher Präferenz unterscheiden"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS14",
+      "title": "Kunst Bildkomposition",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "aesthetik",
+        "zeitMin": 90,
+        "gruppe": 22,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 8. Klasse gestaltet eine Collage zum Thema Identität. Die Lernenden untersuchen Bildkompositionen, erproben Kontraste und Perspektiven, erstellen einen eigenen Entwurf und erläutern gestalterische Entscheidungen."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Bildbeispiele analysieren",
+          "Gestaltungsmittel erproben",
+          "eigene Collage planen und gestalten",
+          "Werkbetrachtung und begründete Reflexion"
+        ],
+        "hard_guardrails": [
+          "Materialien und Arbeitszeit für eigenes Produkt",
+          "Gestaltungsentscheidungen begründen",
+          "nicht nur Gruppenprodukt ohne individuelle Gestaltung"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS15",
+      "title": "Sport Volleyball",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "sport",
+        "zeitMin": 45,
+        "gruppe": 24,
+        "raum": "sporthalle",
+        "maxTechnik": "t-keine",
+        "text": "Eine 7. Klasse verbessert das obere Zuspiel im Volleyball. Die Lernenden üben zunächst ohne Ball, dann paarweise mit kontrollierten Zuspielen und wenden die Technik in einer vereinfachten Spielform an."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Bewegungsvorstellung und Demonstration",
+          "progressive Übungsreihe",
+          "hohe individuelle Ballkontaktzeit",
+          "Anwendung in vereinfachter Spielsituation"
+        ],
+        "hard_guardrails": [
+          "Sporthalle/Netz/Bälle",
+          "Sicherheitsabstände und Belastungssteuerung",
+          "Rückmeldung zu Bewegungsmerkmalen"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS16",
+      "title": "Chemie Stofftrennung",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "nawi-technik",
+        "zeitMin": 60,
+        "gruppe": 24,
+        "raum": "fachraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 8. Klasse trennt ein Gemisch aus Sand, Salz und Wasser. Die Lernenden planen Filtration und Eindampfen, führen die Schritte unter Sicherheitsregeln durch und erklären die genutzten Stoffeigenschaften."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Trennproblem und Stoffeigenschaften klären",
+          "Versuchsplanung begründen",
+          "Filtrieren und Eindampfen sicher durchführen",
+          "Beobachtungen und Trennprinzip erklären"
+        ],
+        "hard_guardrails": [
+          "Fachraum und sichere Ausstattung",
+          "Sicherheitsregeln/Schutzbrille",
+          "Eindampfen nur unter geeigneter Aufsicht und Ausstattung"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS17",
+      "title": "Englisch Mediation",
+      "input": {
+        "bildungsstufe": "sek1",
+        "fachbereich": "sprachen",
+        "zeitMin": 45,
+        "gruppe": 25,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 9. Klasse vermittelt einer englischsprachigen Austauschgruppe die wichtigsten Informationen aus einer deutschen Schulankündigung. Die Lernenden wählen adressatengerechte Inhalte aus, formulieren sie verständlich auf Englisch und prüfen den Zweck."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Adressat und Zweck klären",
+          "relevante Informationen auswählen",
+          "sinngemäß und adressatengerecht auf Englisch vermitteln",
+          "Ergebnis auf Vollständigkeit und Verständlichkeit prüfen"
+        ],
+        "hard_guardrails": [
+          "keine wortwörtliche Übersetzung",
+          "Adressatenorientierung als Kernkriterium",
+          "Originaltext mit relevanten Informationen"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS18",
+      "title": "Berufliche Kundenreklamation",
+      "input": {
+        "bildungsstufe": "berufsbildung",
+        "fachbereich": "beruf-praxis",
+        "zeitMin": 90,
+        "gruppe": 20,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Auszubildende im ersten Ausbildungsjahr Einzelhandel bearbeiten einen Reklamationsfall. Sie klären Kundenanliegen, prüfen Belege und rechtliche Rahmenbedingungen, entwickeln eine kundenorientierte Lösung und reflektieren ihr Gespräch."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "vollständigen beruflichen Handlungsprozess abbilden",
+          "Fallinformationen und Rechtsgrundlagen prüfen",
+          "Kundengespräch lösungsorientiert führen",
+          "Entscheidung dokumentieren und reflektieren"
+        ],
+        "hard_guardrails": [
+          "authentischer, aber anonymisierter Fall",
+          "rechtliche Aussagen aktuell und korrekt",
+          "Kommunikation und Fachentscheidung getrennt bewerten"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS19",
+      "title": "Statistik Daten interpretieren",
+      "input": {
+        "bildungsstufe": "sek2",
+        "fachbereich": "mathe-informatik",
+        "zeitMin": 90,
+        "gruppe": 24,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 11. Klasse interpretiert Datensätze zu Mediennutzung Jugendlicher. Die Lernenden wählen Lage- und Streuungsmaße, vergleichen Darstellungen, erkennen irreführende Visualisierungen und formulieren begründete Aussagen."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Datensatz und Fragestellung prüfen",
+          "passende Lage-/Streuungsmaße begründet auswählen",
+          "Visualisierungen kritisch vergleichen",
+          "Aussagen mit Unsicherheit und Grenzen formulieren"
+        ],
+        "hard_guardrails": [
+          "authentischer Datensatz",
+          "Median/Mittelwert/Streuung korrekt interpretieren",
+          "Korrelation nicht als Kausalität ausgeben"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    },
+    {
+      "id": "GS20",
+      "title": "Ethik Dilemma",
+      "input": {
+        "bildungsstufe": "sek2",
+        "fachbereich": "gesellschaft",
+        "zeitMin": 45,
+        "gruppe": 22,
+        "raum": "klassenraum",
+        "maxTechnik": "t-keine",
+        "text": "Eine 11. Klasse diskutiert ein Dilemma zur Verteilung knapper medizinischer Ressourcen. Die Lernenden unterscheiden Fakten und Werturteile, entwickeln Kriterien, prüfen Perspektiven und begründen ein eigenes Urteil respektvoll im Diskurs."
+      },
+      "gold_profile": {
+        "required_learning_evidence": [
+          "Dilemma und Faktenbasis klären",
+          "normative Kriterien explizieren",
+          "Perspektiven und Einwände prüfen",
+          "begründetes, revidierbares Urteil"
+        ],
+        "hard_guardrails": [
+          "kein vorgegebenes moralisches Ergebnis",
+          "Gesprächsregeln und Schutz vor persönlicher Bloßstellung",
+          "Argumente statt Mehrheitsabstimmung bewerten"
+        ],
+        "acceptable_phase_logic": "Mehrere unterschiedliche Phasenfolgen sind zulässig, sofern die Lernhandlungen und das Lernziel sichtbar verbunden sind.",
+        "primary_dimensions": [
+          "fachliche_richtigkeit",
+          "lernzielpassung",
+          "methodische_passung",
+          "phasenlogik",
+          "zeitplausibilitaet",
+          "diagnose_und_feedback",
+          "praxistauglichkeit"
+        ]
+      }
+    }
+  ]
+}
