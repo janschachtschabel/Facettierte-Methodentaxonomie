@@ -1,0 +1,407 @@
+{
+  "run_id": "elaboration-20-2026-12-13",
+  "cases": [
+    {
+      "scenario_id": "GS05",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 1.35,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "fehlvorstellungen-sichtbar",
+            "vorwissen-aktiviert",
+            "problem-erschlossen",
+            "konzept-gesichert",
+            "erstwissen-ungesichert",
+            "wissen-konsolidiert",
+            "lernstand-diagnostiziert",
+            "prozedur-gelaeufig",
+            "transfer-gezeigt"
+          ],
+          "dauerMin": 45,
+          "reichweite": "r3",
+          "wiederkehr": [
+            {
+              "anzahl": 3,
+              "baustein": "numbered-heads-together"
+            }
+          ],
+          "dauerAusserhalbMin": 24
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Biologie – Wasserkreislauf\n\n- **Gesamtdauer:** 45 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Wasserkreislauf\n- **Bereich:** Biologie – Wasserkreislauf\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden erklären Verdunstung, Kondensation und Niederschlag als zusammenhängende Prozesse und stellen den Wasserkreislauf korrekt dar.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Freihandexperiment“ zu Biologie – Wasserkreislauf an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben | Erarbeiten Biologie – Wasserkreislauf mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen | Freihandexperiment · Plenum lehrergeleitet, Partner | Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze) |\n| 21 min | Konzept generieren oder darbieten und sichern | Leitet „Darstellungswechsel (Darstellungen vernetzen)“ zu Biologie – Wasserkreislauf an: Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term | Erarbeiten Biologie – Wasserkreislauf mittels Darstellungswechsel (Darstellungen vernetzen): Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht | Darstellungswechsel (Darstellungen vernetzen) · Partner, Plenum lehrergeleitet | Aufgabenkarte mit der Ausgangsdarstellung, Leere Vorlage für die zweite Darstellung |\n| 10 min | Konsolidieren | Leitet „Abrufquiz (ohne Notendruck)“ zu Biologie – Wasserkreislauf an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Biologie – Wasserkreislauf mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Biologie – Wasserkreislauf an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Biologie – Wasserkreislauf mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (24 min) | Wiederkehr in Folgestunden (3× à 8 min) | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Biologie – Wasserkreislauf an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Biologie – Wasserkreislauf mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n\n### Durchführung Phase für Phase\n#### 1. Vorwissen und Fehlvorstellungen sichtbar machen – Freihandexperiment (5 min)\n- **Methodisches Vorgehen:** Methode „Freihandexperiment“ am Thema Biologie – Wasserkreislauf: 1. Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben 2. Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen 3. Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen 4. Erklärungsversuche sammeln und als Frage oder Vermutung für die weitere Arbeit festhalten (Kernkomponente: Alltagsgegenstände statt Geräteaufbau)\n- **Tätigkeit der Lehrkraft:** Leitet „Freihandexperiment“ zu Biologie – Wasserkreislauf an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Biologie – Wasserkreislauf mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen\n- **Materialien & OER:** Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze)\n#### 2. Konzept generieren oder darbieten und sichern – Darstellungswechsel (Darstellungen vernetzen) (21 min)\n- **Methodisches Vorgehen:** Methode „Darstellungswechsel (Darstellungen vernetzen)“ am Thema Biologie – Wasserkreislauf: 1. Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term 2. Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz 3. Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht 4. Im Plenum zwei Lösungen vergleichen und die Erklärung in Fachsprache festhalten (Kernkomponente: Mindestens zwei Darstellungen desselben Sachverhalts)\n- **Tätigkeit der Lehrkraft:** Leitet „Darstellungswechsel (Darstellungen vernetzen)“ zu Biologie – Wasserkreislauf an: Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Biologie – Wasserkreislauf mittels Darstellungswechsel (Darstellungen vernetzen): Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht\n- **Materialien & OER:** Aufgabenkarte mit der Ausgangsdarstellung, Leere Vorlage für die zweite Darstellung\n#### 3. Konsolidieren – Abrufquiz (ohne Notendruck) (10 min)\n- **Methodisches Vorgehen:** Methode „Abrufquiz (ohne Notendruck)“ am Thema Biologie – Wasserkreislauf: 1. Drei bis acht Fragen ohne Hilfsmittel beantworten 2. Lösungen vergleichen 3. Lücken notieren 4. Nach einigen Tagen mit gemischten Fragen wiederholen (Kernkomponente: Abruf aus dem Gedächtnis)\n- **Tätigkeit der Lehrkraft:** Leitet „Abrufquiz (ohne Notendruck)“ zu Biologie – Wasserkreislauf an: Drei bis acht Fragen ohne Hilfsmittel beantworten\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Biologie – Wasserkreislauf mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren\n- **Materialien & OER:** Fragen auf Papier oder im Quizsystem\n#### 4. Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n- **Methodisches Vorgehen:** Methode „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ am Thema Biologie – Wasserkreislauf: 1. Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen 2. Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem 3. Lösungsweg an einer Schülerlösung exemplarisch sichern (Kernkomponente: Leicht veränderter Kontext statt bloßer Kopie des Beispiels)\n- **Tätigkeit der Lehrkraft:** Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Biologie – Wasserkreislauf an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Biologie – Wasserkreislauf mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern\n- **Materialien & OER:** Kurze Anwendungsaufgabe zum gerade erklärten Inhalt\n#### 5. Wiederkehr in Folgestunden (3× à 8 min) – Numbered Heads Together (Nummerierte Köpfe) (in Folgestunden, 24 min)\n- **Methodisches Vorgehen:** Methode „Numbered Heads Together (Nummerierte Köpfe)“ am Thema Biologie – Wasserkreislauf: 1. Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. 2. Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. 3. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. (Kernkomponente: Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können)\n- **Tätigkeit der Lehrkraft:** Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Biologie – Wasserkreislauf an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Biologie – Wasserkreislauf mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.\n- **Materialien & OER:** Aufgabenkarte/Tafel, Würfel oder Zufallszahl\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Konsolidieren – Abrufquiz (ohne Notendruck) (10 min)\n- **Wiederkehr in Folgestunden:** Numbered Heads Together (Nummerierte Köpfe) (3× à 8 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Vorwissen und Fehlvorstellungen sichtbar machen",
+            "durationMin": 5,
+            "methodId": "freihandexperiment",
+            "methodName": "Freihandexperiment",
+            "methodProcedure": "Methode „Freihandexperiment“ am Thema Biologie – Wasserkreislauf: 1. Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben 2. Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen 3. Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen 4. Erklärungsversuche sammeln und als Frage oder Vermutung für die weitere Arbeit festhalten (Kernkomponente: Alltagsgegenstände statt Geräteaufbau)",
+            "teacherAction": "Leitet „Freihandexperiment“ zu Biologie – Wasserkreislauf an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben",
+            "learnerAction": "Erarbeiten Biologie – Wasserkreislauf mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze)"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Konzept generieren oder darbieten und sichern",
+            "durationMin": 21,
+            "methodId": "darstellungswechsel",
+            "methodName": "Darstellungswechsel (Darstellungen vernetzen)",
+            "methodProcedure": "Methode „Darstellungswechsel (Darstellungen vernetzen)“ am Thema Biologie – Wasserkreislauf: 1. Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term 2. Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz 3. Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht 4. Im Plenum zwei Lösungen vergleichen und die Erklärung in Fachsprache festhalten (Kernkomponente: Mindestens zwei Darstellungen desselben Sachverhalts)",
+            "teacherAction": "Leitet „Darstellungswechsel (Darstellungen vernetzen)“ zu Biologie – Wasserkreislauf an: Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term",
+            "learnerAction": "Erarbeiten Biologie – Wasserkreislauf mittels Darstellungswechsel (Darstellungen vernetzen): Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabenkarte mit der Ausgangsdarstellung, Leere Vorlage für die zweite Darstellung"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Konsolidieren",
+            "durationMin": 10,
+            "methodId": "abrufquiz",
+            "methodName": "Abrufquiz (ohne Notendruck)",
+            "methodProcedure": "Methode „Abrufquiz (ohne Notendruck)“ am Thema Biologie – Wasserkreislauf: 1. Drei bis acht Fragen ohne Hilfsmittel beantworten 2. Lösungen vergleichen 3. Lücken notieren 4. Nach einigen Tagen mit gemischten Fragen wiederholen (Kernkomponente: Abruf aus dem Gedächtnis)",
+            "teacherAction": "Leitet „Abrufquiz (ohne Notendruck)“ zu Biologie – Wasserkreislauf an: Drei bis acht Fragen ohne Hilfsmittel beantworten",
+            "learnerAction": "Erarbeiten Biologie – Wasserkreislauf mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren",
+            "groupAdaptations": {},
+            "materialsAndOer": "Fragen auf Papier oder im Quizsystem"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Transfer",
+            "durationMin": 9,
+            "methodId": "blitz-anwendung",
+            "methodName": "Kurztransfer-Aufgabe (Near-Transfer-Sprint)",
+            "methodProcedure": "Methode „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ am Thema Biologie – Wasserkreislauf: 1. Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen 2. Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem 3. Lösungsweg an einer Schülerlösung exemplarisch sichern (Kernkomponente: Leicht veränderter Kontext statt bloßer Kopie des Beispiels)",
+            "teacherAction": "Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Biologie – Wasserkreislauf an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen",
+            "learnerAction": "Erarbeiten Biologie – Wasserkreislauf mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern",
+            "groupAdaptations": {},
+            "materialsAndOer": "Kurze Anwendungsaufgabe zum gerade erklärten Inhalt"
+          },
+          {
+            "key": "step-4",
+            "orderLabel": "5",
+            "phaseLabel": "Wiederkehr in Folgestunden (3× à 8 min)",
+            "durationMin": 0,
+            "methodId": "numbered-heads-together",
+            "methodName": "Numbered Heads Together (Nummerierte Köpfe)",
+            "methodProcedure": "Methode „Numbered Heads Together (Nummerierte Köpfe)“ am Thema Biologie – Wasserkreislauf: 1. Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. 2. Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. 3. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. (Kernkomponente: Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können)",
+            "teacherAction": "Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Biologie – Wasserkreislauf an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.",
+            "learnerAction": "Erarbeiten Biologie – Wasserkreislauf mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabenkarte/Tafel, Würfel oder Zufallszahl",
+            "wiederkehr": true,
+            "dauerAusserhalbMin": 24
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Wasserkreislauf\n- **Bereich:** Biologie – Wasserkreislauf\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden erklären Verdunstung, Kondensation und Niederschlag als zusammenhängende Prozesse und stellen den Wasserkreislauf korrekt dar.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Freihandexperiment“ zu Biologie – Wasserkreislauf an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben | Erarbeiten Biologie – Wasserkreislauf mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen | Freihandexperiment · Plenum lehrergeleitet, Partner | Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze) |\n| 21 min | Konzept generieren oder darbieten und sichern | Leitet „Darstellungswechsel (Darstellungen vernetzen)“ zu Biologie – Wasserkreislauf an: Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term | Erarbeiten Biologie – Wasserkreislauf mittels Darstellungswechsel (Darstellungen vernetzen): Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht | Darstellungswechsel (Darstellungen vernetzen) · Partner, Plenum lehrergeleitet | Aufgabenkarte mit der Ausgangsdarstellung, Leere Vorlage für die zweite Darstellung |\n| 10 min | Konsolidieren | Leitet „Abrufquiz (ohne Notendruck)“ zu Biologie – Wasserkreislauf an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Biologie – Wasserkreislauf mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Biologie – Wasserkreislauf an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Biologie – Wasserkreislauf mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (24 min) | Wiederkehr in Folgestunden (3× à 8 min) | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Biologie – Wasserkreislauf an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Biologie – Wasserkreislauf mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Konsolidieren – Abrufquiz (ohne Notendruck) (10 min)\n- **Wiederkehr in Folgestunden:** Numbered Heads Together (Nummerierte Köpfe) (3× à 8 min, außerhalb der 45 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Biologie · THEMA: Wasserkreislauf · GESAMTDAUER: 45 min\nBildungsstufe: Primarstufe · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden erklären Verdunstung, Kondensation und Niederschlag als zusammenhängende Prozesse und stellen den Wasserkreislauf korrekt dar.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Vorwissen und Fehlvorstellungen sichtbar machen\",\"dauerMin\":5,\"methode\":\"Freihandexperiment\"},{\"order\":\"2\",\"phase\":\"Konzept generieren oder darbieten und sichern\",\"dauerMin\":21,\"methode\":\"Darstellungswechsel (Darstellungen vernetzen)\"},{\"order\":\"3\",\"phase\":\"Konsolidieren\",\"dauerMin\":10,\"methode\":\"Abrufquiz (ohne Notendruck)\"},{\"order\":\"4\",\"phase\":\"Transfer\",\"dauerMin\":9,\"methode\":\"Kurztransfer-Aufgabe (Near-Transfer-Sprint)\"},{\"order\":\"5\",\"phase\":\"Wiederkehr in Folgestunden (3× à 8 min)\",\"dauerMin\":0,\"methode\":\"Numbered Heads Together (Nummerierte Köpfe)\"}]\nPrüfstatus: Formal gültig (45 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Wasserkreislauf\n- **Bereich:** Biologie – Wasserkreislauf\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden erklären Verdunstung, Kondensation und Niederschlag als zusammenhängende Prozesse und stellen den Wasserkreislauf korrekt dar.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Freihandexperiment“ zu Biologie – Wasserkreislauf an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben | Erarbeiten Biologie – Wasserkreislauf mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen | Freihandexperiment · Plenum lehrergeleitet, Partner | Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze) |\n| 21 min | Konzept generieren oder darbieten und sichern | Leitet „Darstellungswechsel (Darstellungen vernetzen)“ zu Biologie – Wasserkreislauf an: Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term | Erarbeiten Biologie – Wasserkreislauf mittels Darstellungswechsel (Darstellungen vernetzen): Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht | Darstellungswechsel (Darstellungen vernetzen) · Partner, Plenum lehrergeleitet | Aufgabenkarte mit der Ausgangsdarstellung, Leere Vorlage für die zweite Darstellung |\n| 10 min | Konsolidieren | Leitet „Abrufquiz (ohne Notendruck)“ zu Biologie – Wasserkreislauf an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Biologie – Wasserkreislauf mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Biologie – Wasserkreislauf an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Biologie – Wasserkreislauf mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (24 min) | Wiederkehr in Folgestunden (3× à 8 min) | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Biologie – Wasserkreislauf an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Biologie – Wasserkreislauf mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Konsolidieren – Abrufquiz (ohne Notendruck) (10 min)\n- **Wiederkehr in Folgestunden:** Numbered Heads Together (Nummerierte Köpfe) (3× à 8 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"freihandexperiment\",\"name\":\"Freihandexperiment\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende oder Lehrkraft zeigen mit Alltagsgegenständen und ohne Geräteaufbau in wenigen Minuten ein Phänomen, das die Klasse genau beschreibt und zu erklären versucht.\",\"problem\":\"Ein Phänomen soll ohne Rüstzeit und Gerätebarriere unmittelbar erlebt werden, damit eine Frage entsteht, die den Unterricht trägt.\",\"durchfuehrung\":[\"Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben\",\"Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen\",\"Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen\",\"Erklärungsversuche sammeln und als Frage oder Vermutung für die weitere Arbeit festhalten\"],\"material\":[\"Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze)\"],\"kernkomponente\":[\"Alltagsgegenstände statt Geräteaufbau\",\"Ein deutlich sichtbares, oft überraschendes Phänomen\",\"Erst beschreiben, dann Erklärungsversuche sammeln\"],\"qualitaetsrisiko\":[\"Verblüffung ohne fachliche Klärung: der Effekt bleibt als Zaubertrick in Erinnerung\",\"Das Phänomen ist physikalisch komplexer, als es aussieht, und wird mit einer verkürzten oder falschen Erklärung abgeschlossen\",\"Der Versuch ist von hinten nicht zu sehen\"],\"evidenz\":[{\"grad\":\"C\",\"evidenzBezug\":\"methode\",\"befund\":\"Verbreitete fachdidaktische Praxis; keine kontrollierte Studie zur Methode selbst. Demonstrationen fördern Verständnis vor allem dann, wenn Lernende vorher vorhersagen und danach deuten.\",\"quelle\":\"Hilscher 2004; Crouch et al. 2004\",\"geltung\":\"Physik- und Chemieunterricht, deutschsprachige Fachdidaktik; Befund zu Demonstrationen aus der Hochschulphysik\"}],\"quellen\":[{\"titel\":\"Wikipedia: Freihandexperiment\",\"url\":\"https://de.wikipedia.org/wiki/Freihandexperiment\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Hilscher (Hrsg.) (2004): Physikalische Freihandexperimente. Aulis\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Kircher, Girwidz & Häußler (Hrsg.) (2015): Physikdidaktik. Theorie und Praxis. Springer\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"darstellungswechsel\",\"name\":\"Darstellungswechsel (Darstellungen vernetzen)\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende übertragen einen Sachverhalt zwischen gegenständlicher, bildlicher, symbolischer und sprachlicher Darstellung und erklären, welcher Teil der einen Darstellung welchem Teil der anderen entspricht.\",\"problem\":\"Lernende rechnen oder benennen richtig, verstehen aber nicht, was Rechnung oder Fachwort bedeuten; die Bedeutung zeigt sich erst im Wechsel zwischen den Darstellungen.\",\"durchfuehrung\":[\"Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term\",\"Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz\",\"Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht\",\"Im Plenum zwei Lösungen vergleichen und die Erklärung in Fachsprache festhalten\"],\"material\":[\"Aufgabenkarte mit der Ausgangsdarstellung\",\"Leere Vorlage für die zweite Darstellung\"],\"kernkomponente\":[\"Mindestens zwei Darstellungen desselben Sachverhalts\",\"Lernende erklären in Worten, was in den Darstellungen einander entspricht\"],\"qualitaetsrisiko\":[\"Lernende übertragen mechanisch, ohne die Entsprechungen zu erklären\"],\"evidenz\":[{\"grad\":\"C\",\"evidenzBezug\":\"methode\",\"befund\":\"Quasi-experimentelle Studie in Mathematik; der Regelsatz der FMT 2.0 nennt keine Richtung des Befunds.\",\"quelle\":\"Prediger & Wessel 2018\",\"geltung\":\"Mathematik; Einzelstudie; Wortlaut aus dem Regelsatz der FMT 2.0 („quasi-experimentell, Mathematik“), Original nicht geöffnet\"},{\"grad\":\"C\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Sprachsensible Unterrichtsansätze schneiden nicht schlechter ab als Kontrollunterricht; die Evidenz ist methodisch dünn, eine Meta-Analyse war nicht möglich.\",\"quelle\":\"Höfler et al. 2024\",\"geltung\":\"Systematisches Review mit 55 Studien; Effektstärken fehlen\"}],\"quellen\":[{\"titel\":\"Leisen (2013): Handbuch Sprachförderung im Fach\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Prediger & Wessel (2018)\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"abrufquiz\",\"name\":\"Abrufquiz (ohne Notendruck)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kurzes, unbenotetes Abrufen von Wissen aus dem Gedächtnis mit unmittelbarer Rückmeldung zur Festigung.\",\"problem\":\"Gelerntes wird schnell vergessen, und erneutes Lesen täuscht Sicherheit vor.\",\"durchfuehrung\":[\"Drei bis acht Fragen ohne Hilfsmittel beantworten\",\"Lösungen vergleichen\",\"Lücken notieren\",\"Nach einigen Tagen mit gemischten Fragen wiederholen\"],\"material\":[\"Fragen auf Papier oder im Quizsystem\"],\"kernkomponente\":[\"Abruf aus dem Gedächtnis\",\"Geringe Bewertungsrelevanz\",\"Rückmeldung\"],\"qualitaetsrisiko\":[\"Wiedererkennen statt Abruf\",\"Notendruck\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Testing-Effekt g ≈ 0,50–0,61; im regulären Unterricht g ≈ 0,50\",\"quelle\":\"Rowland 2014; Adesope et al. 2017; Yang et al. 2021\",\"geltung\":\"Labor und regulärer Unterricht, Schule und Hochschule; international\"},{\"grad\":\"A\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Verteilte Wiederholung verbessert das Behalten gegenüber massierter\",\"quelle\":\"Cepeda et al. 2006; Dunlosky et al. 2013\",\"geltung\":\"Überwiegend Labor und Hochschule, USA\"}],\"quellen\":[{\"titel\":\"Wikipedia (en): Testing effect\",\"url\":\"https://en.wikipedia.org/wiki/Testing_effect\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Yang et al. (2021): Testing boosts classroom learning (Psychological Bulletin)\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"blitz-anwendung\",\"name\":\"Kurztransfer-Aufgabe (Near-Transfer-Sprint)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kompakte 5–10-minütige Anwendungsaufgabe direkt im Anschluss an eine Erklärung, um ein neues Prinzip sofort auf einen leicht veränderten Fall zu übertragen.\",\"problem\":\"Zwischen Verstehen einer Erklärung und eigenständigem Anwenden klafft oft eine Lücke, die erst bei der Hausaufgabe auffällt.\",\"durchfuehrung\":[\"Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen\",\"Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem\",\"Lösungsweg an einer Schülerlösung exemplarisch sichern\"],\"material\":[\"Kurze Anwendungsaufgabe zum gerade erklärten Inhalt\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Leicht veränderter Kontext statt bloßer Kopie des Beispiels\"],\"qualitaetsrisiko\":[\"Zu großer Transfersprung überfordert ohne Zwischengerüst\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul-, Berufs- und Hochschulbereich\",\"umstritten\":\"Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Lerntransfer\",\"url\":\"https://de.wikipedia.org/wiki/Lerntransfer\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"numbered-heads-together\",\"name\":\"Numbered Heads Together (Nummerierte Köpfe)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kooperative Kurzmethode nach Kagan: Teams erarbeiten gemeinsam eine Antwort, alle Gruppenmitglieder erhalten Nummern und eine zufällig gezogene Nummer präsentiert für das Team.\",\"problem\":\"In klassischer Gruppenarbeit übernehmen wenige Leistungsstarke das Reden, während andere passiv bleiben.\",\"durchfuehrung\":[\"Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.\",\"Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann.\",\"Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.\"],\"material\":[\"Aufgabenkarte/Tafel\",\"Würfel oder Zufallszahl\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können\",\"Kurze „Köpfe zusammen“-Beratung vor dem Aufruf\"],\"qualitaetsrisiko\":[\"Wird die Nummer vor der Beratung genannt, arbeiten die übrigen Teammitglieder nicht mit.\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Strukturierte kooperative Abrufverfahren mit individueller Verantwortlichkeit steigern aktive Beteiligung und Aufgabenleistung auch bei leistungsschwächeren Lernenden.\",\"quelle\":\"Slavin (1995); Maheady et al. (2006)\",\"geltung\":\"Primar- und Sekundarstufe, besonders in heterogenen Klassen.\"}],\"quellen\":[{\"titel\":\"Wikipedia: Kooperatives Lernen\",\"url\":\"https://de.wikipedia.org/wiki/Kooperatives_Lernen\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    },
+    {
+      "scenario_id": "GS06",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 0.65,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "fehlvorstellungen-sichtbar",
+            "vorwissen-aktiviert",
+            "problem-erschlossen",
+            "konzept-gesichert",
+            "erstwissen-ungesichert",
+            "loesungsversuche",
+            "prozedur-gelaeufig",
+            "transfer-gezeigt"
+          ],
+          "dauerMin": 60,
+          "reichweite": "r3",
+          "wiederkehr": []
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Physik – Stromkreis experimentell\n\n- **Gesamtdauer:** 60 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Stromkreis experimentell\n- **Bereich:** Physik – Stromkreis experimentell\n- **Dauer:** 60 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden planen und führen einen sicheren Versuch zum einfachen Stromkreis durch, variieren Bedingungen kontrolliert und erklären ihre Beobachtungen.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Problem erschließen | Leitet „Freihandexperiment“ zu Physik – Stromkreis experimentell an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben | Erarbeiten Physik – Stromkreis experimentell mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen | Freihandexperiment · Plenum lehrergeleitet, Partner | Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze) |\n| 22 min | Lösungsversuche | Leitet „Geleitet-entdeckendes Lernen“ zu Physik – Stromkreis experimentell an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Physik – Stromkreis experimentell mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 25 min | Vergleich und Instruktion | Leitet „Argumentationsmap“ zu Physik – Stromkreis experimentell an: Streitfrage oder Text vorgeben; die These als ganzen Satz oben notieren | Erarbeiten Physik – Stromkreis experimentell mittels Argumentationsmap: Stützende Argumente und Einwände sammeln und als Kästen unter die These setzen Zu jedem Argument Belege und Gegeneinwände auf der nächsten Ebene ergänzen | Argumentationsmap · Einzel, Partner | Großes Papier (A3) oder Kartenmaterial, Zwei Stiftfarben für stützende Aussagen und Einwände, Ggf. Ausgangstext oder Materialsammlung |\n| 8 min | Anwendung auf neue Fälle | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Physik – Stromkreis experimentell an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Physik – Stromkreis experimentell mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n\n### Durchführung Phase für Phase\n#### 1. Problem erschließen – Freihandexperiment (5 min)\n- **Methodisches Vorgehen:** Methode „Freihandexperiment“ am Thema Physik – Stromkreis experimentell: 1. Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben 2. Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen 3. Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen 4. Erklärungsversuche sammeln und als Frage oder Vermutung für die weitere Arbeit festhalten (Kernkomponente: Alltagsgegenstände statt Geräteaufbau)\n- **Tätigkeit der Lehrkraft:** Leitet „Freihandexperiment“ zu Physik – Stromkreis experimentell an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Physik – Stromkreis experimentell mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen\n- **Materialien & OER:** Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze)\n#### 2. Lösungsversuche – Geleitet-entdeckendes Lernen (22 min)\n- **Methodisches Vorgehen:** Methode „Geleitet-entdeckendes Lernen“ am Thema Physik – Stromkreis experimentell: 1. Klares Erkundungsproblem und strukturiertes Material bereitstellen 2. Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten 3. Entdeckungen im Plenum vergleichen und prüfen 4. Zentrale Erkenntnis explizit festhalten (Kernkomponente: Passende Strukturhilfen und Rückmeldung während der Erkundung)\n- **Tätigkeit der Lehrkraft:** Leitet „Geleitet-entdeckendes Lernen“ zu Physik – Stromkreis experimentell an: Klares Erkundungsproblem und strukturiertes Material bereitstellen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Physik – Stromkreis experimentell mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen\n- **Materialien & OER:** Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen\n#### 3. Vergleich und Instruktion – Argumentationsmap (25 min)\n- **Methodisches Vorgehen:** Methode „Argumentationsmap“ am Thema Physik – Stromkreis experimentell: 1. Streitfrage oder Text vorgeben; die These als ganzen Satz oben notieren 2. Stützende Argumente und Einwände sammeln und als Kästen unter die These setzen 3. Zu jedem Argument Belege und Gegeneinwände auf der nächsten Ebene ergänzen 4. Jede Verbindung prüfen und stillschweigende Annahmen ergänzen 5. Maps mit einem anderen Paar tauschen, die schwächste Verbindung markieren und überarbeiten 6. Auf Grundlage der Map ein begründetes Urteil zur These formulieren (Kernkomponente: Eine klar formulierte These als Wurzel des Baums)\n- **Tätigkeit der Lehrkraft:** Leitet „Argumentationsmap“ zu Physik – Stromkreis experimentell an: Streitfrage oder Text vorgeben; die These als ganzen Satz oben notieren\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Physik – Stromkreis experimentell mittels Argumentationsmap: Stützende Argumente und Einwände sammeln und als Kästen unter die These setzen Zu jedem Argument Belege und Gegeneinwände auf der nächsten Ebene ergänzen\n- **Materialien & OER:** Großes Papier (A3) oder Kartenmaterial, Zwei Stiftfarben für stützende Aussagen und Einwände, Ggf. Ausgangstext oder Materialsammlung\n#### 4. Anwendung auf neue Fälle – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (8 min)\n- **Methodisches Vorgehen:** Methode „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ am Thema Physik – Stromkreis experimentell: 1. Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen 2. Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem 3. Lösungsweg an einer Schülerlösung exemplarisch sichern (Kernkomponente: Leicht veränderter Kontext statt bloßer Kopie des Beispiels)\n- **Tätigkeit der Lehrkraft:** Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Physik – Stromkreis experimentell an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Physik – Stromkreis experimentell mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern\n- **Materialien & OER:** Kurze Anwendungsaufgabe zum gerade erklärten Inhalt\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Vergleich und Instruktion – Argumentationsmap (25 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Anwendung auf neue Fälle – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (8 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Problem erschließen",
+            "durationMin": 5,
+            "methodId": "freihandexperiment",
+            "methodName": "Freihandexperiment",
+            "methodProcedure": "Methode „Freihandexperiment“ am Thema Physik – Stromkreis experimentell: 1. Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben 2. Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen 3. Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen 4. Erklärungsversuche sammeln und als Frage oder Vermutung für die weitere Arbeit festhalten (Kernkomponente: Alltagsgegenstände statt Geräteaufbau)",
+            "teacherAction": "Leitet „Freihandexperiment“ zu Physik – Stromkreis experimentell an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben",
+            "learnerAction": "Erarbeiten Physik – Stromkreis experimentell mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze)"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Lösungsversuche",
+            "durationMin": 22,
+            "methodId": "entdeckendes-lernen",
+            "methodName": "Geleitet-entdeckendes Lernen",
+            "methodProcedure": "Methode „Geleitet-entdeckendes Lernen“ am Thema Physik – Stromkreis experimentell: 1. Klares Erkundungsproblem und strukturiertes Material bereitstellen 2. Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten 3. Entdeckungen im Plenum vergleichen und prüfen 4. Zentrale Erkenntnis explizit festhalten (Kernkomponente: Passende Strukturhilfen und Rückmeldung während der Erkundung)",
+            "teacherAction": "Leitet „Geleitet-entdeckendes Lernen“ zu Physik – Stromkreis experimentell an: Klares Erkundungsproblem und strukturiertes Material bereitstellen",
+            "learnerAction": "Erarbeiten Physik – Stromkreis experimentell mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Vergleich und Instruktion",
+            "durationMin": 25,
+            "methodId": "argumentationsmap",
+            "methodName": "Argumentationsmap",
+            "methodProcedure": "Methode „Argumentationsmap“ am Thema Physik – Stromkreis experimentell: 1. Streitfrage oder Text vorgeben; die These als ganzen Satz oben notieren 2. Stützende Argumente und Einwände sammeln und als Kästen unter die These setzen 3. Zu jedem Argument Belege und Gegeneinwände auf der nächsten Ebene ergänzen 4. Jede Verbindung prüfen und stillschweigende Annahmen ergänzen 5. Maps mit einem anderen Paar tauschen, die schwächste Verbindung markieren und überarbeiten 6. Auf Grundlage der Map ein begründetes Urteil zur These formulieren (Kernkomponente: Eine klar formulierte These als Wurzel des Baums)",
+            "teacherAction": "Leitet „Argumentationsmap“ zu Physik – Stromkreis experimentell an: Streitfrage oder Text vorgeben; die These als ganzen Satz oben notieren",
+            "learnerAction": "Erarbeiten Physik – Stromkreis experimentell mittels Argumentationsmap: Stützende Argumente und Einwände sammeln und als Kästen unter die These setzen Zu jedem Argument Belege und Gegeneinwände auf der nächsten Ebene ergänzen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Großes Papier (A3) oder Kartenmaterial, Zwei Stiftfarben für stützende Aussagen und Einwände, Ggf. Ausgangstext oder Materialsammlung"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Anwendung auf neue Fälle",
+            "durationMin": 8,
+            "methodId": "blitz-anwendung",
+            "methodName": "Kurztransfer-Aufgabe (Near-Transfer-Sprint)",
+            "methodProcedure": "Methode „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ am Thema Physik – Stromkreis experimentell: 1. Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen 2. Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem 3. Lösungsweg an einer Schülerlösung exemplarisch sichern (Kernkomponente: Leicht veränderter Kontext statt bloßer Kopie des Beispiels)",
+            "teacherAction": "Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Physik – Stromkreis experimentell an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen",
+            "learnerAction": "Erarbeiten Physik – Stromkreis experimentell mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern",
+            "groupAdaptations": {},
+            "materialsAndOer": "Kurze Anwendungsaufgabe zum gerade erklärten Inhalt"
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Stromkreis experimentell\n- **Bereich:** Physik – Stromkreis experimentell\n- **Dauer:** 60 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden planen und führen einen sicheren Versuch zum einfachen Stromkreis durch, variieren Bedingungen kontrolliert und erklären ihre Beobachtungen.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Problem erschließen | Leitet „Freihandexperiment“ zu Physik – Stromkreis experimentell an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben | Erarbeiten Physik – Stromkreis experimentell mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen | Freihandexperiment · Plenum lehrergeleitet, Partner | Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze) |\n| 22 min | Lösungsversuche | Leitet „Geleitet-entdeckendes Lernen“ zu Physik – Stromkreis experimentell an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Physik – Stromkreis experimentell mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 25 min | Vergleich und Instruktion | Leitet „Argumentationsmap“ zu Physik – Stromkreis experimentell an: Streitfrage oder Text vorgeben; die These als ganzen Satz oben notieren | Erarbeiten Physik – Stromkreis experimentell mittels Argumentationsmap: Stützende Argumente und Einwände sammeln und als Kästen unter die These setzen Zu jedem Argument Belege und Gegeneinwände auf der nächsten Ebene ergänzen | Argumentationsmap · Einzel, Partner | Großes Papier (A3) oder Kartenmaterial, Zwei Stiftfarben für stützende Aussagen und Einwände, Ggf. Ausgangstext oder Materialsammlung |\n| 8 min | Anwendung auf neue Fälle | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Physik – Stromkreis experimentell an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Physik – Stromkreis experimentell mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Vergleich und Instruktion – Argumentationsmap (25 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Anwendung auf neue Fälle – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (8 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Physik · THEMA: Stromkreis experimentell · GESAMTDAUER: 60 min\nBildungsstufe: Sekundarstufe I · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden planen und führen einen sicheren Versuch zum einfachen Stromkreis durch, variieren Bedingungen kontrolliert und erklären ihre Beobachtungen.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Problem erschließen\",\"dauerMin\":5,\"methode\":\"Freihandexperiment\"},{\"order\":\"2\",\"phase\":\"Lösungsversuche\",\"dauerMin\":22,\"methode\":\"Geleitet-entdeckendes Lernen\"},{\"order\":\"3\",\"phase\":\"Vergleich und Instruktion\",\"dauerMin\":25,\"methode\":\"Argumentationsmap\"},{\"order\":\"4\",\"phase\":\"Anwendung auf neue Fälle\",\"dauerMin\":8,\"methode\":\"Kurztransfer-Aufgabe (Near-Transfer-Sprint)\"}]\nPrüfstatus: Formal gültig (60 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Stromkreis experimentell\n- **Bereich:** Physik – Stromkreis experimentell\n- **Dauer:** 60 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden planen und führen einen sicheren Versuch zum einfachen Stromkreis durch, variieren Bedingungen kontrolliert und erklären ihre Beobachtungen.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Problem erschließen | Leitet „Freihandexperiment“ zu Physik – Stromkreis experimentell an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben | Erarbeiten Physik – Stromkreis experimentell mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen | Freihandexperiment · Plenum lehrergeleitet, Partner | Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze) |\n| 22 min | Lösungsversuche | Leitet „Geleitet-entdeckendes Lernen“ zu Physik – Stromkreis experimentell an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Physik – Stromkreis experimentell mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 25 min | Vergleich und Instruktion | Leitet „Argumentationsmap“ zu Physik – Stromkreis experimentell an: Streitfrage oder Text vorgeben; die These als ganzen Satz oben notieren | Erarbeiten Physik – Stromkreis experimentell mittels Argumentationsmap: Stützende Argumente und Einwände sammeln und als Kästen unter die These setzen Zu jedem Argument Belege und Gegeneinwände auf der nächsten Ebene ergänzen | Argumentationsmap · Einzel, Partner | Großes Papier (A3) oder Kartenmaterial, Zwei Stiftfarben für stützende Aussagen und Einwände, Ggf. Ausgangstext oder Materialsammlung |\n| 8 min | Anwendung auf neue Fälle | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Physik – Stromkreis experimentell an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Physik – Stromkreis experimentell mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Vergleich und Instruktion – Argumentationsmap (25 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Anwendung auf neue Fälle – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (8 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"freihandexperiment\",\"name\":\"Freihandexperiment\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende oder Lehrkraft zeigen mit Alltagsgegenständen und ohne Geräteaufbau in wenigen Minuten ein Phänomen, das die Klasse genau beschreibt und zu erklären versucht.\",\"problem\":\"Ein Phänomen soll ohne Rüstzeit und Gerätebarriere unmittelbar erlebt werden, damit eine Frage entsteht, die den Unterricht trägt.\",\"durchfuehrung\":[\"Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben\",\"Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen\",\"Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen\",\"Erklärungsversuche sammeln und als Frage oder Vermutung für die weitere Arbeit festhalten\"],\"material\":[\"Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze)\"],\"kernkomponente\":[\"Alltagsgegenstände statt Geräteaufbau\",\"Ein deutlich sichtbares, oft überraschendes Phänomen\",\"Erst beschreiben, dann Erklärungsversuche sammeln\"],\"qualitaetsrisiko\":[\"Verblüffung ohne fachliche Klärung: der Effekt bleibt als Zaubertrick in Erinnerung\",\"Das Phänomen ist physikalisch komplexer, als es aussieht, und wird mit einer verkürzten oder falschen Erklärung abgeschlossen\",\"Der Versuch ist von hinten nicht zu sehen\"],\"evidenz\":[{\"grad\":\"C\",\"evidenzBezug\":\"methode\",\"befund\":\"Verbreitete fachdidaktische Praxis; keine kontrollierte Studie zur Methode selbst. Demonstrationen fördern Verständnis vor allem dann, wenn Lernende vorher vorhersagen und danach deuten.\",\"quelle\":\"Hilscher 2004; Crouch et al. 2004\",\"geltung\":\"Physik- und Chemieunterricht, deutschsprachige Fachdidaktik; Befund zu Demonstrationen aus der Hochschulphysik\"}],\"quellen\":[{\"titel\":\"Wikipedia: Freihandexperiment\",\"url\":\"https://de.wikipedia.org/wiki/Freihandexperiment\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Hilscher (Hrsg.) (2004): Physikalische Freihandexperimente. Aulis\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Kircher, Girwidz & Häußler (Hrsg.) (2015): Physikdidaktik. Theorie und Praxis. Springer\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"entdeckendes-lernen\",\"name\":\"Geleitet-entdeckendes Lernen\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende erkunden ein vorbereitetes Problem- oder Materialfeld eigenständig mit gezielten Hinweisen, Strukturhilfen und abschließender Systematisierung.\",\"problem\":\"Eigene Erkenntnisprozesse sollen gefördert werden, ohne Novizen durch unangeleitetes Suchen zu überfordern.\",\"durchfuehrung\":[\"Klares Erkundungsproblem und strukturiertes Material bereitstellen\",\"Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten\",\"Entdeckungen im Plenum vergleichen und prüfen\",\"Zentrale Erkenntnis explizit festhalten\"],\"material\":[\"Vorbereitetes Problem- oder Materialfeld zum Thema\",\"Impulsfragen oder gestufte Hilfen\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Passende Strukturhilfen und Rückmeldung während der Erkundung\",\"Explizite Sicherung der entdeckten Regel/Struktur\"],\"qualitaetsrisiko\":[\"Ohne Anleitung sinkt die Wirksamkeit deutlich unter explizite Instruktion (Alfieri et al. 2011)\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Geleitet-entdeckendes Lernen mit Hilfen übertrifft sowohl unangeleitetes Entdecken als auch reinen Vortrag (d ≈ 0,30).\",\"quelle\":\"Alfieri et al. 2011; Lazonder & Harmsen 2016\",\"geltung\":\"Schule und Hochschule, insb. MINT\",\"umstritten\":\"Abgrenzung zu direkter Instruktion bei geringem Vorwissen (Sweller et al. 2024)\"}],\"quellen\":[{\"titel\":\"Wikipedia: Entdeckendes Lernen\",\"url\":\"https://de.wikipedia.org/wiki/Entdeckendes_Lernen\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"argumentationsmap\",\"name\":\"Argumentationsmap\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende stellen eine These mit stützenden Argumenten, Einwänden und Belegen als Baumdiagramm dar und prüfen, ob jede Verbindung die Aussage darüber wirklich stützt oder angreift.\",\"problem\":\"In Texten und Diskussionen bleibt unklar, welche Aussage welche stützt; Gründe, Belege und Einwände werden bloß aufgezählt statt aufeinander bezogen.\",\"durchfuehrung\":[\"Streitfrage oder Text vorgeben; die These als ganzen Satz oben notieren\",\"Stützende Argumente und Einwände sammeln und als Kästen unter die These setzen\",\"Zu jedem Argument Belege und Gegeneinwände auf der nächsten Ebene ergänzen\",\"Jede Verbindung prüfen und stillschweigende Annahmen ergänzen\",\"Maps mit einem anderen Paar tauschen, die schwächste Verbindung markieren und überarbeiten\",\"Auf Grundlage der Map ein begründetes Urteil zur These formulieren\"],\"material\":[\"Großes Papier (A3) oder Kartenmaterial\",\"Zwei Stiftfarben für stützende Aussagen und Einwände\",\"Ggf. Ausgangstext oder Materialsammlung\"],\"kernkomponente\":[\"Eine klar formulierte These als Wurzel des Baums\",\"Jeder Kasten enthält genau eine Aussage als ganzen Satz; Linien bedeuten nur „stützt“ oder „spricht dagegen“\",\"Prüfung jeder Verbindung: Folgt das Obere aus dem Unteren, und welche Annahme wird stillschweigend mitgedacht?\"],\"qualitaetsrisiko\":[\"Stichwortsammlung in zwei Spalten statt ganzer Aussagen mit geprüften Verbindungen\",\"Belege werden als eigene Argumente neben statt unter die Aussage gesetzt, die sie stützen\",\"Die Map bleibt Selbstzweck, ohne abschließendes Urteil oder Weiterarbeit\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Kurse mit regelmäßigem Argument Mapping zeigen in quasi-experimentellen Studien deutlichere Zuwächse im analytischen und kritischen Denken als Vergleichskurse.\",\"quelle\":\"van Gelder 2005; Harrell 2011; Cullen et al. 2018\",\"geltung\":\"Überwiegend Hochschule (Philosophie, kritisches Denken), mehrwöchiges angeleitetes Üben mit Rückmeldung\",\"umstritten\":\"Meist quasi-experimentell ohne Zufallszuteilung; für die Schule und für eine einzelne Einheit gibt es kaum kontrollierte Studien\"}],\"quellen\":[{\"titel\":\"Wikipedia (englisch): Argument map\",\"url\":\"https://en.wikipedia.org/wiki/Argument_map\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Toulmin, S. E. (1958): The Uses of Argument. Cambridge University Press\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"van Gelder, T. (2005): Teaching critical thinking: Some lessons from cognitive science. College Teaching 53(1)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Davies, M. (2011): Concept mapping, mind mapping and argument mapping: What are the differences and do they matter? Higher Education 62(3)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Harrell, M. (2011): Argument diagramming and critical thinking in introductory philosophy. Higher Education Research & Development 30(3)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Cullen, S., Fan, J., van der Brugge, E. & Elga, A. (2018): Improving analytical reasoning and argument understanding: A quasi-experimental field study of argument visualization. npj Science of Learning 3\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"blitz-anwendung\",\"name\":\"Kurztransfer-Aufgabe (Near-Transfer-Sprint)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kompakte 5–10-minütige Anwendungsaufgabe direkt im Anschluss an eine Erklärung, um ein neues Prinzip sofort auf einen leicht veränderten Fall zu übertragen.\",\"problem\":\"Zwischen Verstehen einer Erklärung und eigenständigem Anwenden klafft oft eine Lücke, die erst bei der Hausaufgabe auffällt.\",\"durchfuehrung\":[\"Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen\",\"Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem\",\"Lösungsweg an einer Schülerlösung exemplarisch sichern\"],\"material\":[\"Kurze Anwendungsaufgabe zum gerade erklärten Inhalt\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Leicht veränderter Kontext statt bloßer Kopie des Beispiels\"],\"qualitaetsrisiko\":[\"Zu großer Transfersprung überfordert ohne Zwischengerüst\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul-, Berufs- und Hochschulbereich\",\"umstritten\":\"Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Lerntransfer\",\"url\":\"https://de.wikipedia.org/wiki/Lerntransfer\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    }
+  ]
+}
