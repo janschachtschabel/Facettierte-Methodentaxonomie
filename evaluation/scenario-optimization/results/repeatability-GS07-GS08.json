@@ -1,0 +1,251 @@
+{
+  "run_id": "repeatability-2026-12-13-b",
+  "cases": [
+    {
+      "scenario_id": "GS07",
+      "identical": true,
+      "baseline": {
+        "chain_id": "konzeptaufbau",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "vorhersage-aufgabe",
+            "dauerMin": 5,
+            "kettenschritt": "k1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "darstellungswechsel",
+            "dauerMin": 21,
+            "kettenschritt": "k2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "abrufquiz",
+            "dauerMin": 10,
+            "kettenschritt": "k3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 9,
+            "kettenschritt": "k4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 8,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "vorhersage-aufgabe",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "darstellungswechsel",
+            "minutes": 21,
+            "status": "entwurf"
+          },
+          {
+            "id": "abrufquiz",
+            "minutes": 10,
+            "status": "kuratiert"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "konzeptaufbau",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "vorhersage-aufgabe",
+            "dauerMin": 5,
+            "kettenschritt": "k1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "darstellungswechsel",
+            "dauerMin": 21,
+            "kettenschritt": "k2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "abrufquiz",
+            "dauerMin": 10,
+            "kettenschritt": "k3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 9,
+            "kettenschritt": "k4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 8,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "vorhersage-aufgabe",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "darstellungswechsel",
+            "minutes": 21,
+            "status": "entwurf"
+          },
+          {
+            "id": "abrufquiz",
+            "minutes": 10,
+            "status": "kuratiert"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    },
+    {
+      "scenario_id": "GS08",
+      "identical": true,
+      "baseline": {
+        "chain_id": "produktion",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "pd1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "partnerarbeit",
+            "dauerMin": 20,
+            "kettenschritt": "pd2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "lernplakat",
+            "dauerMin": 50,
+            "kettenschritt": "pd3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "selbstevaluation-bogen",
+            "dauerMin": 15,
+            "kettenschritt": "pd4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "partnerarbeit",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "lernplakat",
+            "minutes": 50,
+            "status": "entwurf"
+          },
+          {
+            "id": "selbstevaluation-bogen",
+            "minutes": 15,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 90
+      },
+      "replay": {
+        "chain_id": "produktion",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "pd1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "partnerarbeit",
+            "dauerMin": 20,
+            "kettenschritt": "pd2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "lernplakat",
+            "dauerMin": 50,
+            "kettenschritt": "pd3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "selbstevaluation-bogen",
+            "dauerMin": 15,
+            "kettenschritt": "pd4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "partnerarbeit",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "lernplakat",
+            "minutes": 50,
+            "status": "entwurf"
+          },
+          {
+            "id": "selbstevaluation-bogen",
+            "minutes": 15,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 90
+      }
+    }
+  ]
+}
