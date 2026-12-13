@@ -20,3 +20,8 @@ Vage, widersprüchliche oder sicherheitskritische Edge Cases erhalten keine erzw
 5. Phasenfolge: Schritt-ID-Übereinstimmung, normalisierte Edit-Distanz, Pflichtschritt-Abdeckung und strukturelle Gültigkeit.
 
 Die 300 Szenarien sind Entwicklungs-/Kalibrierungsdaten und wegen früherer Nutzung kein unabhängiger Holdout.
+
+## Reproduzierbare Prüfung und Baseline
+- Gold-Validierung: `node scripts/process-planning/validate_gold_300.mjs`
+- Prozess-only Baseline nach `npm run build:data`: `npx tsx scripts/process-planning/evaluate_process_300.mts baseline`
+- Der Baseline-Runner verwirft Methodenkennungen und Methodendetails vor dem Speichern; nur Ansatz-, Muster-, Ketten- und Strukturinformationen bleiben erhalten.
