@@ -1,0 +1,382 @@
+{
+  "run_id": "elaboration-20-2026-12-13",
+  "cases": [
+    {
+      "scenario_id": "GS13",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 2.01,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "problem-erschlossen",
+            "vorwissen-aktiviert",
+            "konzept-gesichert",
+            "erstwissen-ungesichert",
+            "transfer-gezeigt",
+            "lernen-reflektiert",
+            "lernstand-diagnostiziert"
+          ],
+          "dauerMin": 90,
+          "reichweite": "r3",
+          "wiederkehr": []
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Politik – Politische Urteilsbildung\n\n- **Gesamtdauer:** 90 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Politische Urteilsbildung\n- **Bereich:** Politik – Politische Urteilsbildung\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden analysieren Interessen und Daten zur Verkehrspolitik, wägen Argumente ab und formulieren ein kriteriengeleitetes Sachurteil.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 10 min | Streitfrage erschließen und erste Position beziehen | Leitet „Aktuelle Stunde“ zu Politik – Politische Urteilsbildung an: Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle | Erarbeiten Politik – Politische Urteilsbildung mittels Aktuelle Stunde: Sie fassen die Nachricht in wenigen Minuten zusammen (wer, was, wo, wann, warum) und nennen die Quelle Sie ordnen die Nachricht ein: Hintergrund, Betroffene, Bezug zum Unterricht oder zur eigenen Lebenswelt | Aktuelle Stunde · Plenum lernendengeleitet | Terminliste mit den Zuständigen, Leitfragen-Karte für Zusammenfassung und Einordnung, Optional Projektion für Schlagzeile, Bild oder Karte |\n| 26 min | Sachwissen und Argumente erarbeiten | Leitet „Relevanzbaumanalyse“ zu Politik – Politische Urteilsbildung an: Oberziel oder Kernproblem an die Spitze setzen | Erarbeiten Politik – Politische Urteilsbildung mittels Relevanzbaumanalyse: Auf Ebene 2 Hauptbereiche und auf Ebene 3 konkrete Teilmaßnahmen verzweigen Äste nach Relevanz oder Dringlichkeit gewichten | Relevanzbaumanalyse · Partner, Kleingruppe kooperativ strukturiert | Gesamtziel oder Problem als Ausgangspunkt, Baum-Vorlage |\n| 41 min | Kontrovers diskutieren und abwägen | Leitet „Fishbowl-Diskussion“ zu Politik – Politische Urteilsbildung an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen | Erarbeiten Politik – Politische Urteilsbildung mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein | Fishbowl-Diskussion · Plenum lernendengeleitet | Stuhlkreise, Beobachtungskarten |\n| 13 min | Urteil begründen und reflektieren | Leitet „Bewertungsraster (Rubric-Selbsteinschätzung)“ zu Politik – Politische Urteilsbildung an: Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen | Erarbeiten Politik – Politische Urteilsbildung mittels Bewertungsraster (Rubric-Selbsteinschätzung): Zwischenstand eigenständig im Raster verorten Nächsten konkreten Entwicklungsschritt markieren | Bewertungsraster (Rubric-Selbsteinschätzung) · Einzel, Partner | Bewertungsraster (Rubric) mit Stufenbeschreibungen |\n\n### Durchführung Phase für Phase\n#### 1. Streitfrage erschließen und erste Position beziehen – Aktuelle Stunde (10 min)\n- **Methodisches Vorgehen:** Methode „Aktuelle Stunde“ am Thema Politik – Politische Urteilsbildung: 1. Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle 2. Sie fassen die Nachricht in wenigen Minuten zusammen (wer, was, wo, wann, warum) und nennen die Quelle 3. Sie ordnen die Nachricht ein: Hintergrund, Betroffene, Bezug zum Unterricht oder zur eigenen Lebenswelt 4. Sie stellen der Klasse eine Gesprächsfrage und leiten das kurze Gespräch 5. Die Lehrkraft ergänzt oder berichtigt Sachverhalte und hält offene Fragen für den Unterricht fest (Kernkomponente: Festes, wiederkehrendes Zeitfenster mit rotierender Zuständigkeit)\n- **Tätigkeit der Lehrkraft:** Leitet „Aktuelle Stunde“ zu Politik – Politische Urteilsbildung an: Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Politik – Politische Urteilsbildung mittels Aktuelle Stunde: Sie fassen die Nachricht in wenigen Minuten zusammen (wer, was, wo, wann, warum) und nennen die Quelle Sie ordnen die Nachricht ein: Hintergrund, Betroffene, Bezug zum Unterricht oder zur eigenen Lebenswelt\n- **Materialien & OER:** Terminliste mit den Zuständigen, Leitfragen-Karte für Zusammenfassung und Einordnung, Optional Projektion für Schlagzeile, Bild oder Karte\n#### 2. Sachwissen und Argumente erarbeiten – Relevanzbaumanalyse (26 min)\n- **Methodisches Vorgehen:** Methode „Relevanzbaumanalyse“ am Thema Politik – Politische Urteilsbildung: 1. Oberziel oder Kernproblem an die Spitze setzen 2. Auf Ebene 2 Hauptbereiche und auf Ebene 3 konkrete Teilmaßnahmen verzweigen 3. Äste nach Relevanz oder Dringlichkeit gewichten (Kernkomponente: Saubere Zerlegung in Ebenen ohne Vermischung)\n- **Tätigkeit der Lehrkraft:** Leitet „Relevanzbaumanalyse“ zu Politik – Politische Urteilsbildung an: Oberziel oder Kernproblem an die Spitze setzen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Politik – Politische Urteilsbildung mittels Relevanzbaumanalyse: Auf Ebene 2 Hauptbereiche und auf Ebene 3 konkrete Teilmaßnahmen verzweigen Äste nach Relevanz oder Dringlichkeit gewichten\n- **Materialien & OER:** Gesamtziel oder Problem als Ausgangspunkt, Baum-Vorlage\n#### 3. Kontrovers diskutieren und abwägen – Fishbowl-Diskussion (41 min)\n- **Methodisches Vorgehen:** Methode „Fishbowl-Diskussion“ am Thema Politik – Politische Urteilsbildung: 1. Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen 2. Streitfrage und Beobachtungsaufträge für den Außenkreis klären 3. Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein 4. Gesprächsverlauf und inhaltliche Ergebnisse gemeinsam auswerten (Kernkomponente: Kleiner Innenkreis (4–6 Stühle) und beobachtender Außenkreis)\n- **Tätigkeit der Lehrkraft:** Leitet „Fishbowl-Diskussion“ zu Politik – Politische Urteilsbildung an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Politik – Politische Urteilsbildung mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein\n- **Materialien & OER:** Stuhlkreise, Beobachtungskarten\n#### 4. Urteil begründen und reflektieren – Bewertungsraster (Rubric-Selbsteinschätzung) (13 min)\n- **Methodisches Vorgehen:** Methode „Bewertungsraster (Rubric-Selbsteinschätzung)“ am Thema Politik – Politische Urteilsbildung: 1. Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen 2. Zwischenstand eigenständig im Raster verorten 3. Nächsten konkreten Entwicklungsschritt markieren (Kernkomponente: Transparenz des Rasters bereits vor der Aufgabenbearbeitung)\n- **Tätigkeit der Lehrkraft:** Leitet „Bewertungsraster (Rubric-Selbsteinschätzung)“ zu Politik – Politische Urteilsbildung an: Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Politik – Politische Urteilsbildung mittels Bewertungsraster (Rubric-Selbsteinschätzung): Zwischenstand eigenständig im Raster verorten Nächsten konkreten Entwicklungsschritt markieren\n- **Materialien & OER:** Bewertungsraster (Rubric) mit Stufenbeschreibungen\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Urteil begründen und reflektieren – Bewertungsraster (Rubric-Selbsteinschätzung) (13 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Urteil begründen und reflektieren – Bewertungsraster (Rubric-Selbsteinschätzung) (13 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Streitfrage erschließen und erste Position beziehen",
+            "durationMin": 10,
+            "methodId": "aktuelle-stunde",
+            "methodName": "Aktuelle Stunde",
+            "methodProcedure": "Methode „Aktuelle Stunde“ am Thema Politik – Politische Urteilsbildung: 1. Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle 2. Sie fassen die Nachricht in wenigen Minuten zusammen (wer, was, wo, wann, warum) und nennen die Quelle 3. Sie ordnen die Nachricht ein: Hintergrund, Betroffene, Bezug zum Unterricht oder zur eigenen Lebenswelt 4. Sie stellen der Klasse eine Gesprächsfrage und leiten das kurze Gespräch 5. Die Lehrkraft ergänzt oder berichtigt Sachverhalte und hält offene Fragen für den Unterricht fest (Kernkomponente: Festes, wiederkehrendes Zeitfenster mit rotierender Zuständigkeit)",
+            "teacherAction": "Leitet „Aktuelle Stunde“ zu Politik – Politische Urteilsbildung an: Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle",
+            "learnerAction": "Erarbeiten Politik – Politische Urteilsbildung mittels Aktuelle Stunde: Sie fassen die Nachricht in wenigen Minuten zusammen (wer, was, wo, wann, warum) und nennen die Quelle Sie ordnen die Nachricht ein: Hintergrund, Betroffene, Bezug zum Unterricht oder zur eigenen Lebenswelt",
+            "groupAdaptations": {},
+            "materialsAndOer": "Terminliste mit den Zuständigen, Leitfragen-Karte für Zusammenfassung und Einordnung, Optional Projektion für Schlagzeile, Bild oder Karte"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Sachwissen und Argumente erarbeiten",
+            "durationMin": 26,
+            "methodId": "relevanzbaum",
+            "methodName": "Relevanzbaumanalyse",
+            "methodProcedure": "Methode „Relevanzbaumanalyse“ am Thema Politik – Politische Urteilsbildung: 1. Oberziel oder Kernproblem an die Spitze setzen 2. Auf Ebene 2 Hauptbereiche und auf Ebene 3 konkrete Teilmaßnahmen verzweigen 3. Äste nach Relevanz oder Dringlichkeit gewichten (Kernkomponente: Saubere Zerlegung in Ebenen ohne Vermischung)",
+            "teacherAction": "Leitet „Relevanzbaumanalyse“ zu Politik – Politische Urteilsbildung an: Oberziel oder Kernproblem an die Spitze setzen",
+            "learnerAction": "Erarbeiten Politik – Politische Urteilsbildung mittels Relevanzbaumanalyse: Auf Ebene 2 Hauptbereiche und auf Ebene 3 konkrete Teilmaßnahmen verzweigen Äste nach Relevanz oder Dringlichkeit gewichten",
+            "groupAdaptations": {},
+            "materialsAndOer": "Gesamtziel oder Problem als Ausgangspunkt, Baum-Vorlage"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Kontrovers diskutieren und abwägen",
+            "durationMin": 41,
+            "methodId": "fishbowl",
+            "methodName": "Fishbowl-Diskussion",
+            "methodProcedure": "Methode „Fishbowl-Diskussion“ am Thema Politik – Politische Urteilsbildung: 1. Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen 2. Streitfrage und Beobachtungsaufträge für den Außenkreis klären 3. Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein 4. Gesprächsverlauf und inhaltliche Ergebnisse gemeinsam auswerten (Kernkomponente: Kleiner Innenkreis (4–6 Stühle) und beobachtender Außenkreis)",
+            "teacherAction": "Leitet „Fishbowl-Diskussion“ zu Politik – Politische Urteilsbildung an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen",
+            "learnerAction": "Erarbeiten Politik – Politische Urteilsbildung mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein",
+            "groupAdaptations": {},
+            "materialsAndOer": "Stuhlkreise, Beobachtungskarten"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Urteil begründen und reflektieren",
+            "durationMin": 13,
+            "methodId": "kriteriales-rubric",
+            "methodName": "Bewertungsraster (Rubric-Selbsteinschätzung)",
+            "methodProcedure": "Methode „Bewertungsraster (Rubric-Selbsteinschätzung)“ am Thema Politik – Politische Urteilsbildung: 1. Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen 2. Zwischenstand eigenständig im Raster verorten 3. Nächsten konkreten Entwicklungsschritt markieren (Kernkomponente: Transparenz des Rasters bereits vor der Aufgabenbearbeitung)",
+            "teacherAction": "Leitet „Bewertungsraster (Rubric-Selbsteinschätzung)“ zu Politik – Politische Urteilsbildung an: Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen",
+            "learnerAction": "Erarbeiten Politik – Politische Urteilsbildung mittels Bewertungsraster (Rubric-Selbsteinschätzung): Zwischenstand eigenständig im Raster verorten Nächsten konkreten Entwicklungsschritt markieren",
+            "groupAdaptations": {},
+            "materialsAndOer": "Bewertungsraster (Rubric) mit Stufenbeschreibungen"
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Politische Urteilsbildung\n- **Bereich:** Politik – Politische Urteilsbildung\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden analysieren Interessen und Daten zur Verkehrspolitik, wägen Argumente ab und formulieren ein kriteriengeleitetes Sachurteil.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 10 min | Streitfrage erschließen und erste Position beziehen | Leitet „Aktuelle Stunde“ zu Politik – Politische Urteilsbildung an: Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle | Erarbeiten Politik – Politische Urteilsbildung mittels Aktuelle Stunde: Sie fassen die Nachricht in wenigen Minuten zusammen (wer, was, wo, wann, warum) und nennen die Quelle Sie ordnen die Nachricht ein: Hintergrund, Betroffene, Bezug zum Unterricht oder zur eigenen Lebenswelt | Aktuelle Stunde · Plenum lernendengeleitet | Terminliste mit den Zuständigen, Leitfragen-Karte für Zusammenfassung und Einordnung, Optional Projektion für Schlagzeile, Bild oder Karte |\n| 26 min | Sachwissen und Argumente erarbeiten | Leitet „Relevanzbaumanalyse“ zu Politik – Politische Urteilsbildung an: Oberziel oder Kernproblem an die Spitze setzen | Erarbeiten Politik – Politische Urteilsbildung mittels Relevanzbaumanalyse: Auf Ebene 2 Hauptbereiche und auf Ebene 3 konkrete Teilmaßnahmen verzweigen Äste nach Relevanz oder Dringlichkeit gewichten | Relevanzbaumanalyse · Partner, Kleingruppe kooperativ strukturiert | Gesamtziel oder Problem als Ausgangspunkt, Baum-Vorlage |\n| 41 min | Kontrovers diskutieren und abwägen | Leitet „Fishbowl-Diskussion“ zu Politik – Politische Urteilsbildung an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen | Erarbeiten Politik – Politische Urteilsbildung mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein | Fishbowl-Diskussion · Plenum lernendengeleitet | Stuhlkreise, Beobachtungskarten |\n| 13 min | Urteil begründen und reflektieren | Leitet „Bewertungsraster (Rubric-Selbsteinschätzung)“ zu Politik – Politische Urteilsbildung an: Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen | Erarbeiten Politik – Politische Urteilsbildung mittels Bewertungsraster (Rubric-Selbsteinschätzung): Zwischenstand eigenständig im Raster verorten Nächsten konkreten Entwicklungsschritt markieren | Bewertungsraster (Rubric-Selbsteinschätzung) · Einzel, Partner | Bewertungsraster (Rubric) mit Stufenbeschreibungen |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Urteil begründen und reflektieren – Bewertungsraster (Rubric-Selbsteinschätzung) (13 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Urteil begründen und reflektieren – Bewertungsraster (Rubric-Selbsteinschätzung) (13 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Politik · THEMA: Politische Urteilsbildung · GESAMTDAUER: 90 min\nBildungsstufe: Sekundarstufe I · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden analysieren Interessen und Daten zur Verkehrspolitik, wägen Argumente ab und formulieren ein kriteriengeleitetes Sachurteil.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Streitfrage erschließen und erste Position beziehen\",\"dauerMin\":10,\"methode\":\"Aktuelle Stunde\"},{\"order\":\"2\",\"phase\":\"Sachwissen und Argumente erarbeiten\",\"dauerMin\":26,\"methode\":\"Relevanzbaumanalyse\"},{\"order\":\"3\",\"phase\":\"Kontrovers diskutieren und abwägen\",\"dauerMin\":41,\"methode\":\"Fishbowl-Diskussion\"},{\"order\":\"4\",\"phase\":\"Urteil begründen und reflektieren\",\"dauerMin\":13,\"methode\":\"Bewertungsraster (Rubric-Selbsteinschätzung)\"}]\nPrüfstatus: Formal gültig (90 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Politische Urteilsbildung\n- **Bereich:** Politik – Politische Urteilsbildung\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden analysieren Interessen und Daten zur Verkehrspolitik, wägen Argumente ab und formulieren ein kriteriengeleitetes Sachurteil.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 10 min | Streitfrage erschließen und erste Position beziehen | Leitet „Aktuelle Stunde“ zu Politik – Politische Urteilsbildung an: Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle | Erarbeiten Politik – Politische Urteilsbildung mittels Aktuelle Stunde: Sie fassen die Nachricht in wenigen Minuten zusammen (wer, was, wo, wann, warum) und nennen die Quelle Sie ordnen die Nachricht ein: Hintergrund, Betroffene, Bezug zum Unterricht oder zur eigenen Lebenswelt | Aktuelle Stunde · Plenum lernendengeleitet | Terminliste mit den Zuständigen, Leitfragen-Karte für Zusammenfassung und Einordnung, Optional Projektion für Schlagzeile, Bild oder Karte |\n| 26 min | Sachwissen und Argumente erarbeiten | Leitet „Relevanzbaumanalyse“ zu Politik – Politische Urteilsbildung an: Oberziel oder Kernproblem an die Spitze setzen | Erarbeiten Politik – Politische Urteilsbildung mittels Relevanzbaumanalyse: Auf Ebene 2 Hauptbereiche und auf Ebene 3 konkrete Teilmaßnahmen verzweigen Äste nach Relevanz oder Dringlichkeit gewichten | Relevanzbaumanalyse · Partner, Kleingruppe kooperativ strukturiert | Gesamtziel oder Problem als Ausgangspunkt, Baum-Vorlage |\n| 41 min | Kontrovers diskutieren und abwägen | Leitet „Fishbowl-Diskussion“ zu Politik – Politische Urteilsbildung an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen | Erarbeiten Politik – Politische Urteilsbildung mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein | Fishbowl-Diskussion · Plenum lernendengeleitet | Stuhlkreise, Beobachtungskarten |\n| 13 min | Urteil begründen und reflektieren | Leitet „Bewertungsraster (Rubric-Selbsteinschätzung)“ zu Politik – Politische Urteilsbildung an: Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen | Erarbeiten Politik – Politische Urteilsbildung mittels Bewertungsraster (Rubric-Selbsteinschätzung): Zwischenstand eigenständig im Raster verorten Nächsten konkreten Entwicklungsschritt markieren | Bewertungsraster (Rubric-Selbsteinschätzung) · Einzel, Partner | Bewertungsraster (Rubric) mit Stufenbeschreibungen |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Urteil begründen und reflektieren – Bewertungsraster (Rubric-Selbsteinschätzung) (13 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Urteil begründen und reflektieren – Bewertungsraster (Rubric-Selbsteinschätzung) (13 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"aktuelle-stunde\",\"name\":\"Aktuelle Stunde\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende stellen reihum in einem festen, wiederkehrenden Zeitfenster eine selbst gewählte aktuelle Nachricht vor, ordnen sie ein und leiten ein kurzes Gespräch der Klasse dazu.\",\"problem\":\"Das Tagesgeschehen kommt im Fachunterricht kaum vor, und Lernende üben selten, Nachrichten auszuwählen, zusammenzufassen und einzuordnen.\",\"durchfuehrung\":[\"Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle\",\"Sie fassen die Nachricht in wenigen Minuten zusammen (wer, was, wo, wann, warum) und nennen die Quelle\",\"Sie ordnen die Nachricht ein: Hintergrund, Betroffene, Bezug zum Unterricht oder zur eigenen Lebenswelt\",\"Sie stellen der Klasse eine Gesprächsfrage und leiten das kurze Gespräch\",\"Die Lehrkraft ergänzt oder berichtigt Sachverhalte und hält offene Fragen für den Unterricht fest\"],\"material\":[\"Terminliste mit den Zuständigen\",\"Leitfragen-Karte für Zusammenfassung und Einordnung\",\"Optional Projektion für Schlagzeile, Bild oder Karte\"],\"kernkomponente\":[\"Festes, wiederkehrendes Zeitfenster mit rotierender Zuständigkeit\",\"Nachricht wird zusammengefasst und eingeordnet, nicht nur vorgelesen\",\"Die vorstellende Person leitet das Anschlussgespräch\"],\"qualitaetsrisiko\":[\"Nachricht wird nur nacherzählt, Einordnung und Gespräch entfallen\",\"Auswahl bleibt bei Sensations- und Unglücksmeldungen\",\"Belastende Nachrichten werden ohne Auffangen besprochen\"],\"evidenz\":[{\"grad\":\"C\",\"evidenzBezug\":\"methode\",\"befund\":\"Verbreitete Praxis im Politik- und Sachunterricht; keine kontrollierte Studie zur Methode selbst.\",\"quelle\":\"Praxisberichte aus Politik- und Sachunterricht; keine Wirksamkeitsstudie bekannt\",\"geltung\":\"Schule und Berufsschule, DACH\"},{\"grad\":\"C\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Ein offenes Gesprächsklima zu politischen und gesellschaftlichen Streitfragen hängt in den internationalen Vergleichsstudien mit höherem politischem Wissen und höherer Beteiligungsbereitschaft zusammen; die Befunde sind korrelativ.\",\"quelle\":\"Torney-Purta et al. 2001 (IEA Civic Education Study); Schulz et al. 2018 (ICCS 2016)\",\"geltung\":\"Sekundarstufe I, international\"}],\"quellen\":[{\"titel\":\"Sander, W. & Pohl, K. (Hrsg.) (2022): Handbuch politische Bildung. 5. Auflage. Wochenschau Verlag\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Wehling, H.-G. (1977): Konsens à la Beutelsbach? In: Schiele, S. & Schneider, H. (Hrsg.): Das Konsensproblem in der politischen Bildung. Klett\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Bundeszentrale für politische Bildung (bpb): Lernen & Methoden\",\"url\":\"https://www.bpb.de/lernen/\",\"quelltyp\":\"institution\"}]},{\"kennung\":\"relevanzbaum\",\"name\":\"Relevanzbaumanalyse\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Ein komplexes Gesamtziel wird hierarchisch in Teilziele, Teilprobleme und konkrete Maßnahmen aufgegliedert und nach Wichtigkeit gewichtet.\",\"problem\":\"Große Fragestellungen wirken unübersichtlich, solange sie nicht in bearbeitbare Teilfragen zerlegt sind.\",\"durchfuehrung\":[\"Oberziel oder Kernproblem an die Spitze setzen\",\"Auf Ebene 2 Hauptbereiche und auf Ebene 3 konkrete Teilmaßnahmen verzweigen\",\"Äste nach Relevanz oder Dringlichkeit gewichten\"],\"material\":[\"Gesamtziel oder Problem als Ausgangspunkt\",\"Baum-Vorlage\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Saubere Zerlegung in Ebenen ohne Vermischung\"],\"qualitaetsrisiko\":[\"Unvollständige Aufgliederung blendet wichtige Teilaspekte aus\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Relevanzbaumanalyse\",\"url\":\"https://de.wikipedia.org/wiki/Relevanzbaumanalyse\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"fishbowl\",\"name\":\"Fishbowl-Diskussion\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Ein kleiner Innenkreis diskutiert kontrovers, während der Außenkreis beobachtet und über einen freien Stuhl oder Antippen einwechseln kann.\",\"problem\":\"In großen Klassen oder Seminaren zerfasern Plenumsdiskussionen, oder es sprechen immer dieselben drei Personen.\",\"durchfuehrung\":[\"Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen\",\"Streitfrage und Beobachtungsaufträge für den Außenkreis klären\",\"Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein\",\"Gesprächsverlauf und inhaltliche Ergebnisse gemeinsam auswerten\"],\"material\":[\"Stuhlkreise\",\"Beobachtungskarten\"],\"raumhinweis\":\"Freie Fläche für zwei Stuhlkreise\",\"kernkomponente\":[\"Kleiner Innenkreis (4–6 Stühle) und beobachtender Außenkreis\",\"Klare Einwechselregel (freier Stuhl oder Antippen)\",\"Beobachtungsaufträge für den Außenkreis\"],\"qualitaetsrisiko\":[\"Außenkreis schaltet ab, wenn Einwechsel- oder Beobachtungsregeln fehlen\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Standardmethode der politischen Bildung und Hochschuldidaktik; keine isolierte Meta-Analyse\",\"quelle\":\"bpb Methodenkoffer; Mattes 2011\",\"geltung\":\"Sekundarstufe, Hochschule, Erwachsenenbildung, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Fishbowl (Diskussionsmethode)\",\"url\":\"https://de.wikipedia.org/wiki/Fishbowl_(Diskussionsmethode)\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Bundeszentrale für politische Bildung (bpb): Lernen & Methoden\",\"url\":\"https://www.bpb.de/lernen/\",\"quelltyp\":\"institution\"}]},{\"kennung\":\"kriteriales-rubric\",\"name\":\"Bewertungsraster (Rubric-Selbsteinschätzung)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Stufenweise beschriebene Qualitätskriterien (Rubric) machen Erwartungen vorab transparent und steuern Selbst- und Fremdeinschätzung.\",\"problem\":\"Unklare Bewertungsmaßstäbe verunsichern Lernende und verhindern gezieltes Verbessern.\",\"durchfuehrung\":[\"Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen\",\"Zwischenstand eigenständig im Raster verorten\",\"Nächsten konkreten Entwicklungsschritt markieren\"],\"material\":[\"Bewertungsraster (Rubric) mit Stufenbeschreibungen\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Transparenz des Rasters bereits vor der Aufgabenbearbeitung\"],\"qualitaetsrisiko\":[\"Abhaken von Checklisten statt echtem Qualitätsverständnis\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung\"}],\"quellen\":[{\"titel\":\"Wikipedia (en): Rubric (academic)\",\"url\":\"https://en.wikipedia.org/wiki/Rubric_(academic)\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    },
+    {
+      "scenario_id": "GS14",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 0.56,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "problem-erschlossen",
+            "vorwissen-aktiviert",
+            "erstwissen-ungesichert",
+            "transfer-gezeigt",
+            "lernen-reflektiert",
+            "lernstand-diagnostiziert"
+          ],
+          "dauerMin": 90,
+          "reichweite": "r3",
+          "wiederkehr": []
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Kunst – Kunst Bildkomposition\n\n- **Gesamtdauer:** 90 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Kunst Bildkomposition\n- **Bereich:** Kunst – Kunst Bildkomposition\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden gestalten eine Collage zum Thema Identität, setzen Komposition, Kontraste und Perspektive bewusst ein und erläutern ihre Gestaltungsentscheidungen.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 8 min | Auftrag, Anlass und Kriterien klären | Leitet „Positionslinie (Meinungsbarometer)“ zu Kunst – Kunst Bildkomposition an: Zwei Pole im Raum markieren und These vorlesen | Erarbeiten Kunst – Kunst Bildkomposition mittels Positionslinie (Meinungsbarometer): Alle stellen sich schweigend entsprechend ihrer Zustimmung auf der Linie auf Einzelne Stimmen von den Polen und aus der Mitte befragen | Positionslinie (Meinungsbarometer) · Plenum lehrergeleitet, Partner | Zwei Pol-Karten oder Kreppband |\n| 21 min | Vorbilder, Muster und Techniken erschließen | Leitet „Mind Mapping“ zu Kunst – Kunst Bildkomposition an: Zentralthema in die Blattmitte setzen | Erarbeiten Kunst – Kunst Bildkomposition mittels Mind Mapping: Hauptäste als Oberkategorien anlegen Unterbegriffe, Beispiele und Symbole ergänzen | Mind Mapping · Einzel, Partner | Querformatiges Papier und Farbstifte (oder Mindmap-Tool) |\n| 45 min | Entwerfen und ausarbeiten | Leitet „Gestaltungsaufgabe in Gruppen“ zu Kunst – Kunst Bildkomposition an: Gestaltungsauftrag, Kriterien und Material vorstellen | Erarbeiten Kunst – Kunst Bildkomposition mittels Gestaltungsaufgabe in Gruppen: Gruppen sammeln Ideen, entscheiden sich für eine und verteilen die Aufgaben Gruppen setzen ihren Entwurf um; die Lehrkraft berät | Gestaltungsaufgabe in Gruppen · Kleingruppe kooperativ strukturiert | Auftragskarte mit Kriterien, Gestaltungsmaterial je nach Auftrag |\n| 16 min | Rückmeldung einholen, überarbeiten und reflektieren | Leitet „Diagnosebogen & Kompetenzraster-Check“ zu Kunst – Kunst Bildkomposition an: Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten | Erarbeiten Kunst – Kunst Bildkomposition mittels Diagnosebogen & Kompetenzraster-Check: Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen | Diagnosebogen & Kompetenzraster-Check · Einzel | Diagnosebogen mit Musterlösung und Materialverweisen |\n\n### Durchführung Phase für Phase\n#### 1. Auftrag, Anlass und Kriterien klären – Positionslinie (Meinungsbarometer) (8 min)\n- **Methodisches Vorgehen:** Methode „Positionslinie (Meinungsbarometer)“ am Thema Kunst – Kunst Bildkomposition: 1. Zwei Pole im Raum markieren und These vorlesen 2. Alle stellen sich schweigend entsprechend ihrer Zustimmung auf der Linie auf 3. Einzelne Stimmen von den Polen und aus der Mitte befragen 4. Optional Linie falten, sodass Gegenpole kurz miteinander sprechen (Kernkomponente: Klare, zugespitzte These mit zwei Polen)\n- **Tätigkeit der Lehrkraft:** Leitet „Positionslinie (Meinungsbarometer)“ zu Kunst – Kunst Bildkomposition an: Zwei Pole im Raum markieren und These vorlesen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Kunst – Kunst Bildkomposition mittels Positionslinie (Meinungsbarometer): Alle stellen sich schweigend entsprechend ihrer Zustimmung auf der Linie auf Einzelne Stimmen von den Polen und aus der Mitte befragen\n- **Materialien & OER:** Zwei Pol-Karten oder Kreppband\n#### 2. Vorbilder, Muster und Techniken erschließen – Mind Mapping (21 min)\n- **Methodisches Vorgehen:** Methode „Mind Mapping“ am Thema Kunst – Kunst Bildkomposition: 1. Zentralthema in die Blattmitte setzen 2. Hauptäste als Oberkategorien anlegen 3. Unterbegriffe, Beispiele und Symbole ergänzen 4. Struktur im Partnerabgleich auf Vollständigkeit prüfen (Kernkomponente: Zentralbegriff in der Mitte)\n- **Tätigkeit der Lehrkraft:** Leitet „Mind Mapping“ zu Kunst – Kunst Bildkomposition an: Zentralthema in die Blattmitte setzen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Kunst – Kunst Bildkomposition mittels Mind Mapping: Hauptäste als Oberkategorien anlegen Unterbegriffe, Beispiele und Symbole ergänzen\n- **Materialien & OER:** Querformatiges Papier und Farbstifte (oder Mindmap-Tool)\n#### 3. Entwerfen und ausarbeiten – Gestaltungsaufgabe in Gruppen (45 min)\n- **Methodisches Vorgehen:** Methode „Gestaltungsaufgabe in Gruppen“ am Thema Kunst – Kunst Bildkomposition: 1. Gestaltungsauftrag, Kriterien und Material vorstellen 2. Gruppen sammeln Ideen, entscheiden sich für eine und verteilen die Aufgaben 3. Gruppen setzen ihren Entwurf um; die Lehrkraft berät 4. Produkte ausstellen oder vorführen; Gruppen geben sich Rückmeldung an den Kriterien 5. Jede Gruppe benennt, was sie bei einer Überarbeitung ändern würde (Kernkomponente: Gestaltungsauftrag mit offenen Lösungen und klaren Kriterien)\n- **Tätigkeit der Lehrkraft:** Leitet „Gestaltungsaufgabe in Gruppen“ zu Kunst – Kunst Bildkomposition an: Gestaltungsauftrag, Kriterien und Material vorstellen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Kunst – Kunst Bildkomposition mittels Gestaltungsaufgabe in Gruppen: Gruppen sammeln Ideen, entscheiden sich für eine und verteilen die Aufgaben Gruppen setzen ihren Entwurf um; die Lehrkraft berät\n- **Materialien & OER:** Auftragskarte mit Kriterien, Gestaltungsmaterial je nach Auftrag\n#### 4. Rückmeldung einholen, überarbeiten und reflektieren – Diagnosebogen & Kompetenzraster-Check (16 min)\n- **Methodisches Vorgehen:** Methode „Diagnosebogen & Kompetenzraster-Check“ am Thema Kunst – Kunst Bildkomposition: 1. Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten 2. Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren 3. Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen (Kernkomponente: Konkrete „Ich kann“-Beschreibungen)\n- **Tätigkeit der Lehrkraft:** Leitet „Diagnosebogen & Kompetenzraster-Check“ zu Kunst – Kunst Bildkomposition an: Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Kunst – Kunst Bildkomposition mittels Diagnosebogen & Kompetenzraster-Check: Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen\n- **Materialien & OER:** Diagnosebogen mit Musterlösung und Materialverweisen\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Prüfschritt:** Rückmeldung einholen, überarbeiten und reflektieren – Diagnosebogen & Kompetenzraster-Check (16 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Rückmeldung einholen, überarbeiten und reflektieren – Diagnosebogen & Kompetenzraster-Check (16 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Auftrag, Anlass und Kriterien klären",
+            "durationMin": 8,
+            "methodId": "positionslinie",
+            "methodName": "Positionslinie (Meinungsbarometer)",
+            "methodProcedure": "Methode „Positionslinie (Meinungsbarometer)“ am Thema Kunst – Kunst Bildkomposition: 1. Zwei Pole im Raum markieren und These vorlesen 2. Alle stellen sich schweigend entsprechend ihrer Zustimmung auf der Linie auf 3. Einzelne Stimmen von den Polen und aus der Mitte befragen 4. Optional Linie falten, sodass Gegenpole kurz miteinander sprechen (Kernkomponente: Klare, zugespitzte These mit zwei Polen)",
+            "teacherAction": "Leitet „Positionslinie (Meinungsbarometer)“ zu Kunst – Kunst Bildkomposition an: Zwei Pole im Raum markieren und These vorlesen",
+            "learnerAction": "Erarbeiten Kunst – Kunst Bildkomposition mittels Positionslinie (Meinungsbarometer): Alle stellen sich schweigend entsprechend ihrer Zustimmung auf der Linie auf Einzelne Stimmen von den Polen und aus der Mitte befragen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Zwei Pol-Karten oder Kreppband"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Vorbilder, Muster und Techniken erschließen",
+            "durationMin": 21,
+            "methodId": "mind-mapping",
+            "methodName": "Mind Mapping",
+            "methodProcedure": "Methode „Mind Mapping“ am Thema Kunst – Kunst Bildkomposition: 1. Zentralthema in die Blattmitte setzen 2. Hauptäste als Oberkategorien anlegen 3. Unterbegriffe, Beispiele und Symbole ergänzen 4. Struktur im Partnerabgleich auf Vollständigkeit prüfen (Kernkomponente: Zentralbegriff in der Mitte)",
+            "teacherAction": "Leitet „Mind Mapping“ zu Kunst – Kunst Bildkomposition an: Zentralthema in die Blattmitte setzen",
+            "learnerAction": "Erarbeiten Kunst – Kunst Bildkomposition mittels Mind Mapping: Hauptäste als Oberkategorien anlegen Unterbegriffe, Beispiele und Symbole ergänzen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Querformatiges Papier und Farbstifte (oder Mindmap-Tool)"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Entwerfen und ausarbeiten",
+            "durationMin": 45,
+            "methodId": "gestaltungsaufgabe-gruppen",
+            "methodName": "Gestaltungsaufgabe in Gruppen",
+            "methodProcedure": "Methode „Gestaltungsaufgabe in Gruppen“ am Thema Kunst – Kunst Bildkomposition: 1. Gestaltungsauftrag, Kriterien und Material vorstellen 2. Gruppen sammeln Ideen, entscheiden sich für eine und verteilen die Aufgaben 3. Gruppen setzen ihren Entwurf um; die Lehrkraft berät 4. Produkte ausstellen oder vorführen; Gruppen geben sich Rückmeldung an den Kriterien 5. Jede Gruppe benennt, was sie bei einer Überarbeitung ändern würde (Kernkomponente: Gestaltungsauftrag mit offenen Lösungen und klaren Kriterien)",
+            "teacherAction": "Leitet „Gestaltungsaufgabe in Gruppen“ zu Kunst – Kunst Bildkomposition an: Gestaltungsauftrag, Kriterien und Material vorstellen",
+            "learnerAction": "Erarbeiten Kunst – Kunst Bildkomposition mittels Gestaltungsaufgabe in Gruppen: Gruppen sammeln Ideen, entscheiden sich für eine und verteilen die Aufgaben Gruppen setzen ihren Entwurf um; die Lehrkraft berät",
+            "groupAdaptations": {},
+            "materialsAndOer": "Auftragskarte mit Kriterien, Gestaltungsmaterial je nach Auftrag"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Rückmeldung einholen, überarbeiten und reflektieren",
+            "durationMin": 16,
+            "methodId": "kompetenzraster-diagnose",
+            "methodName": "Diagnosebogen & Kompetenzraster-Check",
+            "methodProcedure": "Methode „Diagnosebogen & Kompetenzraster-Check“ am Thema Kunst – Kunst Bildkomposition: 1. Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten 2. Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren 3. Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen (Kernkomponente: Konkrete „Ich kann“-Beschreibungen)",
+            "teacherAction": "Leitet „Diagnosebogen & Kompetenzraster-Check“ zu Kunst – Kunst Bildkomposition an: Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten",
+            "learnerAction": "Erarbeiten Kunst – Kunst Bildkomposition mittels Diagnosebogen & Kompetenzraster-Check: Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Diagnosebogen mit Musterlösung und Materialverweisen"
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Kunst Bildkomposition\n- **Bereich:** Kunst – Kunst Bildkomposition\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden gestalten eine Collage zum Thema Identität, setzen Komposition, Kontraste und Perspektive bewusst ein und erläutern ihre Gestaltungsentscheidungen.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 8 min | Auftrag, Anlass und Kriterien klären | Leitet „Positionslinie (Meinungsbarometer)“ zu Kunst – Kunst Bildkomposition an: Zwei Pole im Raum markieren und These vorlesen | Erarbeiten Kunst – Kunst Bildkomposition mittels Positionslinie (Meinungsbarometer): Alle stellen sich schweigend entsprechend ihrer Zustimmung auf der Linie auf Einzelne Stimmen von den Polen und aus der Mitte befragen | Positionslinie (Meinungsbarometer) · Plenum lehrergeleitet, Partner | Zwei Pol-Karten oder Kreppband |\n| 21 min | Vorbilder, Muster und Techniken erschließen | Leitet „Mind Mapping“ zu Kunst – Kunst Bildkomposition an: Zentralthema in die Blattmitte setzen | Erarbeiten Kunst – Kunst Bildkomposition mittels Mind Mapping: Hauptäste als Oberkategorien anlegen Unterbegriffe, Beispiele und Symbole ergänzen | Mind Mapping · Einzel, Partner | Querformatiges Papier und Farbstifte (oder Mindmap-Tool) |\n| 45 min | Entwerfen und ausarbeiten | Leitet „Gestaltungsaufgabe in Gruppen“ zu Kunst – Kunst Bildkomposition an: Gestaltungsauftrag, Kriterien und Material vorstellen | Erarbeiten Kunst – Kunst Bildkomposition mittels Gestaltungsaufgabe in Gruppen: Gruppen sammeln Ideen, entscheiden sich für eine und verteilen die Aufgaben Gruppen setzen ihren Entwurf um; die Lehrkraft berät | Gestaltungsaufgabe in Gruppen · Kleingruppe kooperativ strukturiert | Auftragskarte mit Kriterien, Gestaltungsmaterial je nach Auftrag |\n| 16 min | Rückmeldung einholen, überarbeiten und reflektieren | Leitet „Diagnosebogen & Kompetenzraster-Check“ zu Kunst – Kunst Bildkomposition an: Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten | Erarbeiten Kunst – Kunst Bildkomposition mittels Diagnosebogen & Kompetenzraster-Check: Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen | Diagnosebogen & Kompetenzraster-Check · Einzel | Diagnosebogen mit Musterlösung und Materialverweisen |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Prüfschritt:** Rückmeldung einholen, überarbeiten und reflektieren – Diagnosebogen & Kompetenzraster-Check (16 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Rückmeldung einholen, überarbeiten und reflektieren – Diagnosebogen & Kompetenzraster-Check (16 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Kunst · THEMA: Kunst Bildkomposition · GESAMTDAUER: 90 min\nBildungsstufe: Sekundarstufe I · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden gestalten eine Collage zum Thema Identität, setzen Komposition, Kontraste und Perspektive bewusst ein und erläutern ihre Gestaltungsentscheidungen.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Auftrag, Anlass und Kriterien klären\",\"dauerMin\":8,\"methode\":\"Positionslinie (Meinungsbarometer)\"},{\"order\":\"2\",\"phase\":\"Vorbilder, Muster und Techniken erschließen\",\"dauerMin\":21,\"methode\":\"Mind Mapping\"},{\"order\":\"3\",\"phase\":\"Entwerfen und ausarbeiten\",\"dauerMin\":45,\"methode\":\"Gestaltungsaufgabe in Gruppen\"},{\"order\":\"4\",\"phase\":\"Rückmeldung einholen, überarbeiten und reflektieren\",\"dauerMin\":16,\"methode\":\"Diagnosebogen & Kompetenzraster-Check\"}]\nPrüfstatus: Formal gültig (90 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Kunst Bildkomposition\n- **Bereich:** Kunst – Kunst Bildkomposition\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden gestalten eine Collage zum Thema Identität, setzen Komposition, Kontraste und Perspektive bewusst ein und erläutern ihre Gestaltungsentscheidungen.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 8 min | Auftrag, Anlass und Kriterien klären | Leitet „Positionslinie (Meinungsbarometer)“ zu Kunst – Kunst Bildkomposition an: Zwei Pole im Raum markieren und These vorlesen | Erarbeiten Kunst – Kunst Bildkomposition mittels Positionslinie (Meinungsbarometer): Alle stellen sich schweigend entsprechend ihrer Zustimmung auf der Linie auf Einzelne Stimmen von den Polen und aus der Mitte befragen | Positionslinie (Meinungsbarometer) · Plenum lehrergeleitet, Partner | Zwei Pol-Karten oder Kreppband |\n| 21 min | Vorbilder, Muster und Techniken erschließen | Leitet „Mind Mapping“ zu Kunst – Kunst Bildkomposition an: Zentralthema in die Blattmitte setzen | Erarbeiten Kunst – Kunst Bildkomposition mittels Mind Mapping: Hauptäste als Oberkategorien anlegen Unterbegriffe, Beispiele und Symbole ergänzen | Mind Mapping · Einzel, Partner | Querformatiges Papier und Farbstifte (oder Mindmap-Tool) |\n| 45 min | Entwerfen und ausarbeiten | Leitet „Gestaltungsaufgabe in Gruppen“ zu Kunst – Kunst Bildkomposition an: Gestaltungsauftrag, Kriterien und Material vorstellen | Erarbeiten Kunst – Kunst Bildkomposition mittels Gestaltungsaufgabe in Gruppen: Gruppen sammeln Ideen, entscheiden sich für eine und verteilen die Aufgaben Gruppen setzen ihren Entwurf um; die Lehrkraft berät | Gestaltungsaufgabe in Gruppen · Kleingruppe kooperativ strukturiert | Auftragskarte mit Kriterien, Gestaltungsmaterial je nach Auftrag |\n| 16 min | Rückmeldung einholen, überarbeiten und reflektieren | Leitet „Diagnosebogen & Kompetenzraster-Check“ zu Kunst – Kunst Bildkomposition an: Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten | Erarbeiten Kunst – Kunst Bildkomposition mittels Diagnosebogen & Kompetenzraster-Check: Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen | Diagnosebogen & Kompetenzraster-Check · Einzel | Diagnosebogen mit Musterlösung und Materialverweisen |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Prüfschritt:** Rückmeldung einholen, überarbeiten und reflektieren – Diagnosebogen & Kompetenzraster-Check (16 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Rückmeldung einholen, überarbeiten und reflektieren – Diagnosebogen & Kompetenzraster-Check (16 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"positionslinie\",\"name\":\"Positionslinie (Meinungsbarometer)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende ordnen sich entlang einer gedachten Linie zwischen zwei Polen („stimme voll zu“ – „lehne völlig ab“) ein und erläutern ihren Standpunkt im Gespräch.\",\"problem\":\"Vor einer Vertiefung soll das Meinungsspektrum abgestuft und ohne bloßes Schwarz-Weiß sichtbar werden.\",\"durchfuehrung\":[\"Zwei Pole im Raum markieren und These vorlesen\",\"Alle stellen sich schweigend entsprechend ihrer Zustimmung auf der Linie auf\",\"Einzelne Stimmen von den Polen und aus der Mitte befragen\",\"Optional Linie falten, sodass Gegenpole kurz miteinander sprechen\"],\"material\":[\"Zwei Pol-Karten oder Kreppband\"],\"raumhinweis\":\"Freie Linie im Raum\",\"kernkomponente\":[\"Klare, zugespitzte These mit zwei Polen\",\"Aufrufen verschiedener Positionen inkl. der Mitte\",\"Optional: Falten der Linie zum Zweiergespräch der Gegenpole\"],\"qualitaetsrisiko\":[\"Unreflektiertes Ausweichen in die unverbindliche Mitte\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Standardmethode der politischen Bildung und Wertebildung\",\"quelle\":\"bpb Methodenkoffer; Mattes 2011\",\"geltung\":\"Sekundarstufe und Erwachsenenbildung, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Liste der Unterrichtsmethoden\",\"url\":\"https://de.wikipedia.org/wiki/Liste_der_Unterrichtsmethoden\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Bundeszentrale für politische Bildung (bpb): Lernen & Methoden\",\"url\":\"https://www.bpb.de/lernen/\",\"quelltyp\":\"institution\"}]},{\"kennung\":\"mind-mapping\",\"name\":\"Mind Mapping\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Radiale, grafische Strukturierung von Begriffen, Ästen und Symbolen rund um ein Zentralthema zur Übersicht, Ideenordnung oder Wiederholung.\",\"problem\":\"Lineare Mitschriften verschleiern oft Ober- und Unterbegriffe eines Themenfelds.\",\"durchfuehrung\":[\"Zentralthema in die Blattmitte setzen\",\"Hauptäste als Oberkategorien anlegen\",\"Unterbegriffe, Beispiele und Symbole ergänzen\",\"Struktur im Partnerabgleich auf Vollständigkeit prüfen\"],\"material\":[\"Querformatiges Papier und Farbstifte (oder Mindmap-Tool)\"],\"kernkomponente\":[\"Zentralbegriff in der Mitte\",\"Gegliederte Haupt- und Unteräste\",\"Knappe Schlüsselbegriffe und visuelle Marker\"],\"qualitaetsrisiko\":[\"Dekorative Gestaltung ersetzt fachliches Durchdenken\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Weit verbreitetes Organisationswerkzeug; empirische Vorteile kleiner und uneinheitlicher als bei Concept Mapping\",\"quelle\":\"Buzan 1993; Farrand et al. 2002\",\"geltung\":\"Schule und Hochschule; Nutzen hängt an aktiver Strukturierung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Mindmap\",\"url\":\"https://de.wikipedia.org/wiki/Mindmap\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"gestaltungsaufgabe-gruppen\",\"name\":\"Gestaltungsaufgabe in Gruppen\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Kleingruppen setzen einen offenen Gestaltungsauftrag mit klaren Kriterien als gemeinsames Produkt um, etwa Bild, Collage, Modell, Szene oder Klangstück, und stellen es zur Rückmeldung aus.\",\"problem\":\"Gestalterische Aufgaben verlangen Ideen, Entscheidungen und Ausführung; allein fehlen oft Ideen, in losen Gruppen arbeitet nur ein Teil mit.\",\"durchfuehrung\":[\"Gestaltungsauftrag, Kriterien und Material vorstellen\",\"Gruppen sammeln Ideen, entscheiden sich für eine und verteilen die Aufgaben\",\"Gruppen setzen ihren Entwurf um; die Lehrkraft berät\",\"Produkte ausstellen oder vorführen; Gruppen geben sich Rückmeldung an den Kriterien\",\"Jede Gruppe benennt, was sie bei einer Überarbeitung ändern würde\"],\"material\":[\"Auftragskarte mit Kriterien\",\"Gestaltungsmaterial je nach Auftrag\"],\"raumhinweis\":\"Arbeitstische für Gruppen; je nach Material Kunst- oder Werkraum\",\"kernkomponente\":[\"Gestaltungsauftrag mit offenen Lösungen und klaren Kriterien\",\"Verteilte Aufgaben, für die jedes Mitglied einsteht\",\"Ausstellung oder Vorführung mit Rückmeldung an den Kriterien\"],\"qualitaetsrisiko\":[\"Eine Person gestaltet, die anderen schauen zu\"],\"evidenz\":[{\"grad\":\"C\",\"evidenzBezug\":\"methode\",\"befund\":\"Keine methodenspezifische Evidenz; für die fachinternen Ziele ästhetischer Praxis fehlen Wirkungsnachweise fast ganz.\",\"quelle\":\"keine methodenspezifische Quelle; FMT 2.0, Taxonomie (Recherche C)\",\"geltung\":\"Kunst, Musik und Darstellendes Spiel; Angabe „keine methodenspezifische“ aus dem Regelsatz der FMT 2.0\"},{\"grad\":\"C\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Strukturiertes kooperatives Lernen mit verteilten Aufgaben und individueller Verantwortung wirkt positiv auf Leistung.\",\"quelle\":\"Kyndt et al. 2013; Johnson, Johnson & Stanne 2000\",\"geltung\":\"Kooperatives Lernen allgemein, überwiegend fachliche Leistung; für gestalterische Ziele nicht geprüft\"}],\"quellen\":[{\"titel\":\"Kyndt et al. (2013): A meta-analysis of the effects of face-to-face cooperative learning. Educational Research Review 10\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Wikipedia: Kooperatives Lernen\",\"url\":\"https://de.wikipedia.org/wiki/Kooperatives_Lernen\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"kompetenzraster-diagnose\",\"name\":\"Diagnosebogen & Kompetenzraster-Check\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende schätzen ihr Können vor oder während einer Einheit anhand konkreter Kompetenzstufen ein und prüfen ihre Einschätzung an kurzen Beispielaufgaben.\",\"problem\":\"Reine Selbsteinschätzungen sind oft ungenau; Lernende brauchen konkrete Ankeraufgaben, um ihren Übungsbedarf zu erkennen.\",\"durchfuehrung\":[\"Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten\",\"Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren\",\"Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen\"],\"material\":[\"Diagnosebogen mit Musterlösung und Materialverweisen\"],\"kernkomponente\":[\"Konkrete „Ich kann“-Beschreibungen\",\"Mindestens eine Kurzaufgabe pro Zeile zur Selbstprüfung\",\"Verweis auf passende Übungsmaterialien\"],\"qualitaetsrisiko\":[\"Reines Ankreuzen ohne Aufgabenprüfung und ohne anschließende Förderung\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Kriteriengeleitete Selbsteinschätzung mit Verankerung fördert Selbstregulation und Leistung leicht bis mittel\",\"quelle\":\"Panadero, Brown & Strijbos 2016\",\"geltung\":\"Schule und Hochschule, international\"}],\"quellen\":[{\"titel\":\"Wikipedia: Kompetenzraster\",\"url\":\"https://de.wikipedia.org/wiki/Kompetenzraster\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Panadero, Brown & Strijbos (2016): Self-assessment\",\"quelltyp\":\"fachliteratur\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    }
+  ]
+}
