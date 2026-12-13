@@ -1,0 +1,405 @@
+{
+  "run_id": "elaboration-20-2026-12-13",
+  "cases": [
+    {
+      "scenario_id": "GS03",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 3.04,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "lernstand-diagnostiziert",
+            "fehlvorstellungen-sichtbar",
+            "vorwissen-aktiviert",
+            "konzept-gesichert",
+            "erstwissen-ungesichert",
+            "loesungsversuche",
+            "wissen-konsolidiert",
+            "prozedur-gelaeufig",
+            "transfer-gezeigt"
+          ],
+          "dauerMin": 45,
+          "reichweite": "r3",
+          "wiederkehr": [
+            {
+              "anzahl": 3,
+              "baustein": "brain-dump"
+            }
+          ],
+          "dauerAusserhalbMin": 15
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Deutsch – Wortarten unterscheiden\n\n- **Gesamtdauer:** 45 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Wortarten unterscheiden\n- **Bereich:** Deutsch – Wortarten unterscheiden\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden unterscheiden Nomen, Verben und Adjektive anhand sprachlicher Merkmale, begründen Zuordnungen und bilden eigene Beispielsätze.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Ampelspiel (Positionierung mit Rot–Gelb–Grün)“ zu Deutsch – Wortarten unterscheiden an: Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch) | Erarbeiten Deutsch – Wortarten unterscheiden mittels Ampelspiel (Positionierung mit Rot–Gelb–Grün): Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch | Ampelspiel (Positionierung mit Rot–Gelb–Grün) · Plenum lehrergeleitet | Rot-, Gelb- und Grün-Karten (oder farbige Becher) je Person, 3–6 vorbereitete Thesen oder Fachfragen |\n| 20 min | Konzept generieren oder darbieten und sichern | Leitet „Induktive Beispielreihe“ zu Deutsch – Wortarten unterscheiden an: Gezielte Sammlung aus Positiv- und Negativbeispielen vorlegen | Erarbeiten Deutsch – Wortarten unterscheiden mittels Induktive Beispielreihe: Gemeinsamkeiten und Unterschiede in Partnerarbeit untersuchen Hypothese zur Regel formulieren | Induktive Beispielreihe · Partner, Plenum lehrergeleitet | Kontrastierte Beispielreihe zum Thema |\n| 11 min | Konsolidieren | Leitet „Strukturierte Partnerarbeit“ zu Deutsch – Wortarten unterscheiden an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen | Erarbeiten Deutsch – Wortarten unterscheiden mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen | Strukturierte Partnerarbeit · Partner | Klar umrissene Aufgabe zum Thema |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Deutsch – Wortarten unterscheiden an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Deutsch – Wortarten unterscheiden mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Freier Abruf (Brain Dump)“ zu Deutsch – Wortarten unterscheiden an: Hefte schließen; 3–5 min alles Wichtige zum letzten Thema frei notieren oder skizzieren | Erarbeiten Deutsch – Wortarten unterscheiden mittels Freier Abruf (Brain Dump): Mit dem Sitznachbarn oder den Unterlagen vergleichen Vergessene Schlüsselpunkte in anderer Farbe ergänzen | Freier Abruf (Brain Dump) · Einzel, Partner | Leeres Blatt Papier |\n\n### Durchführung Phase für Phase\n#### 1. Vorwissen und Fehlvorstellungen sichtbar machen – Ampelspiel (Positionierung mit Rot–Gelb–Grün) (5 min)\n- **Methodisches Vorgehen:** Methode „Ampelspiel (Positionierung mit Rot–Gelb–Grün)“ am Thema Deutsch – Wortarten unterscheiden: 1. Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch) 2. Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben 3. Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch 4. Je eine Person aus Rot, Gelb und Grün begründet ihre Entscheidung; danach optional erneute Abstimmung (Kernkomponente: Gleichzeitiges Hochhalten der Farbkarte verhindert Mitläufereffekte)\n- **Tätigkeit der Lehrkraft:** Leitet „Ampelspiel (Positionierung mit Rot–Gelb–Grün)“ zu Deutsch – Wortarten unterscheiden an: Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch)\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Wortarten unterscheiden mittels Ampelspiel (Positionierung mit Rot–Gelb–Grün): Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch\n- **Materialien & OER:** Rot-, Gelb- und Grün-Karten (oder farbige Becher) je Person, 3–6 vorbereitete Thesen oder Fachfragen\n#### 2. Konzept generieren oder darbieten und sichern – Induktive Beispielreihe (20 min)\n- **Methodisches Vorgehen:** Methode „Induktive Beispielreihe“ am Thema Deutsch – Wortarten unterscheiden: 1. Gezielte Sammlung aus Positiv- und Negativbeispielen vorlegen 2. Gemeinsamkeiten und Unterschiede in Partnerarbeit untersuchen 3. Hypothese zur Regel formulieren 4. Regel an neuen Testfällen überprüfen und präzisieren (Kernkomponente: Kontrastierung von Positiv- und Negativbeispielen)\n- **Tätigkeit der Lehrkraft:** Leitet „Induktive Beispielreihe“ zu Deutsch – Wortarten unterscheiden an: Gezielte Sammlung aus Positiv- und Negativbeispielen vorlegen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Wortarten unterscheiden mittels Induktive Beispielreihe: Gemeinsamkeiten und Unterschiede in Partnerarbeit untersuchen Hypothese zur Regel formulieren\n- **Materialien & OER:** Kontrastierte Beispielreihe zum Thema\n#### 3. Konsolidieren – Strukturierte Partnerarbeit (11 min)\n- **Methodisches Vorgehen:** Methode „Strukturierte Partnerarbeit“ am Thema Deutsch – Wortarten unterscheiden: 1. Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen 2. Beide bearbeiten oder prüfen abwechselnd die Aufgabe 3. Unterschiede begründen und Lösung abgleichen (Kernkomponente: Klare Rollen- oder Wechselstruktur für beide Partner)\n- **Tätigkeit der Lehrkraft:** Leitet „Strukturierte Partnerarbeit“ zu Deutsch – Wortarten unterscheiden an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Wortarten unterscheiden mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen\n- **Materialien & OER:** Klar umrissene Aufgabe zum Thema\n#### 4. Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n- **Methodisches Vorgehen:** Methode „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ am Thema Deutsch – Wortarten unterscheiden: 1. Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen 2. Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem 3. Lösungsweg an einer Schülerlösung exemplarisch sichern (Kernkomponente: Leicht veränderter Kontext statt bloßer Kopie des Beispiels)\n- **Tätigkeit der Lehrkraft:** Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Deutsch – Wortarten unterscheiden an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Wortarten unterscheiden mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern\n- **Materialien & OER:** Kurze Anwendungsaufgabe zum gerade erklärten Inhalt\n#### 5. Wiederkehr in Folgestunden (3× à 5 min) – Freier Abruf (Brain Dump) (in Folgestunden, 15 min)\n- **Methodisches Vorgehen:** Methode „Freier Abruf (Brain Dump)“ am Thema Deutsch – Wortarten unterscheiden: 1. Hefte schließen; 3–5 min alles Wichtige zum letzten Thema frei notieren oder skizzieren 2. Mit dem Sitznachbarn oder den Unterlagen vergleichen 3. Vergessene Schlüsselpunkte in anderer Farbe ergänzen (Kernkomponente: Abruf strikt ohne Unterlagen)\n- **Tätigkeit der Lehrkraft:** Leitet „Freier Abruf (Brain Dump)“ zu Deutsch – Wortarten unterscheiden an: Hefte schließen; 3–5 min alles Wichtige zum letzten Thema frei notieren oder skizzieren\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Wortarten unterscheiden mittels Freier Abruf (Brain Dump): Mit dem Sitznachbarn oder den Unterlagen vergleichen Vergessene Schlüsselpunkte in anderer Farbe ergänzen\n- **Materialien & OER:** Leeres Blatt Papier\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Konsolidieren – Strukturierte Partnerarbeit (11 min)\n- **Wiederkehr in Folgestunden:** Freier Abruf (Brain Dump) (3× à 5 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Vorwissen und Fehlvorstellungen sichtbar machen",
+            "durationMin": 5,
+            "methodId": "ampelspiel",
+            "methodName": "Ampelspiel (Positionierung mit Rot–Gelb–Grün)",
+            "methodProcedure": "Methode „Ampelspiel (Positionierung mit Rot–Gelb–Grün)“ am Thema Deutsch – Wortarten unterscheiden: 1. Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch) 2. Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben 3. Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch 4. Je eine Person aus Rot, Gelb und Grün begründet ihre Entscheidung; danach optional erneute Abstimmung (Kernkomponente: Gleichzeitiges Hochhalten der Farbkarte verhindert Mitläufereffekte)",
+            "teacherAction": "Leitet „Ampelspiel (Positionierung mit Rot–Gelb–Grün)“ zu Deutsch – Wortarten unterscheiden an: Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch)",
+            "learnerAction": "Erarbeiten Deutsch – Wortarten unterscheiden mittels Ampelspiel (Positionierung mit Rot–Gelb–Grün): Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch",
+            "groupAdaptations": {},
+            "materialsAndOer": "Rot-, Gelb- und Grün-Karten (oder farbige Becher) je Person, 3–6 vorbereitete Thesen oder Fachfragen"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Konzept generieren oder darbieten und sichern",
+            "durationMin": 20,
+            "methodId": "induktives-entdecken",
+            "methodName": "Induktive Beispielreihe",
+            "methodProcedure": "Methode „Induktive Beispielreihe“ am Thema Deutsch – Wortarten unterscheiden: 1. Gezielte Sammlung aus Positiv- und Negativbeispielen vorlegen 2. Gemeinsamkeiten und Unterschiede in Partnerarbeit untersuchen 3. Hypothese zur Regel formulieren 4. Regel an neuen Testfällen überprüfen und präzisieren (Kernkomponente: Kontrastierung von Positiv- und Negativbeispielen)",
+            "teacherAction": "Leitet „Induktive Beispielreihe“ zu Deutsch – Wortarten unterscheiden an: Gezielte Sammlung aus Positiv- und Negativbeispielen vorlegen",
+            "learnerAction": "Erarbeiten Deutsch – Wortarten unterscheiden mittels Induktive Beispielreihe: Gemeinsamkeiten und Unterschiede in Partnerarbeit untersuchen Hypothese zur Regel formulieren",
+            "groupAdaptations": {},
+            "materialsAndOer": "Kontrastierte Beispielreihe zum Thema"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Konsolidieren",
+            "durationMin": 11,
+            "methodId": "partnerarbeit",
+            "methodName": "Strukturierte Partnerarbeit",
+            "methodProcedure": "Methode „Strukturierte Partnerarbeit“ am Thema Deutsch – Wortarten unterscheiden: 1. Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen 2. Beide bearbeiten oder prüfen abwechselnd die Aufgabe 3. Unterschiede begründen und Lösung abgleichen (Kernkomponente: Klare Rollen- oder Wechselstruktur für beide Partner)",
+            "teacherAction": "Leitet „Strukturierte Partnerarbeit“ zu Deutsch – Wortarten unterscheiden an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen",
+            "learnerAction": "Erarbeiten Deutsch – Wortarten unterscheiden mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Klar umrissene Aufgabe zum Thema"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Transfer",
+            "durationMin": 9,
+            "methodId": "blitz-anwendung",
+            "methodName": "Kurztransfer-Aufgabe (Near-Transfer-Sprint)",
+            "methodProcedure": "Methode „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ am Thema Deutsch – Wortarten unterscheiden: 1. Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen 2. Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem 3. Lösungsweg an einer Schülerlösung exemplarisch sichern (Kernkomponente: Leicht veränderter Kontext statt bloßer Kopie des Beispiels)",
+            "teacherAction": "Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Deutsch – Wortarten unterscheiden an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen",
+            "learnerAction": "Erarbeiten Deutsch – Wortarten unterscheiden mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern",
+            "groupAdaptations": {},
+            "materialsAndOer": "Kurze Anwendungsaufgabe zum gerade erklärten Inhalt"
+          },
+          {
+            "key": "step-4",
+            "orderLabel": "5",
+            "phaseLabel": "Wiederkehr in Folgestunden (3× à 5 min)",
+            "durationMin": 0,
+            "methodId": "brain-dump",
+            "methodName": "Freier Abruf (Brain Dump)",
+            "methodProcedure": "Methode „Freier Abruf (Brain Dump)“ am Thema Deutsch – Wortarten unterscheiden: 1. Hefte schließen; 3–5 min alles Wichtige zum letzten Thema frei notieren oder skizzieren 2. Mit dem Sitznachbarn oder den Unterlagen vergleichen 3. Vergessene Schlüsselpunkte in anderer Farbe ergänzen (Kernkomponente: Abruf strikt ohne Unterlagen)",
+            "teacherAction": "Leitet „Freier Abruf (Brain Dump)“ zu Deutsch – Wortarten unterscheiden an: Hefte schließen; 3–5 min alles Wichtige zum letzten Thema frei notieren oder skizzieren",
+            "learnerAction": "Erarbeiten Deutsch – Wortarten unterscheiden mittels Freier Abruf (Brain Dump): Mit dem Sitznachbarn oder den Unterlagen vergleichen Vergessene Schlüsselpunkte in anderer Farbe ergänzen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Leeres Blatt Papier",
+            "wiederkehr": true,
+            "dauerAusserhalbMin": 15
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Wortarten unterscheiden\n- **Bereich:** Deutsch – Wortarten unterscheiden\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden unterscheiden Nomen, Verben und Adjektive anhand sprachlicher Merkmale, begründen Zuordnungen und bilden eigene Beispielsätze.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Ampelspiel (Positionierung mit Rot–Gelb–Grün)“ zu Deutsch – Wortarten unterscheiden an: Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch) | Erarbeiten Deutsch – Wortarten unterscheiden mittels Ampelspiel (Positionierung mit Rot–Gelb–Grün): Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch | Ampelspiel (Positionierung mit Rot–Gelb–Grün) · Plenum lehrergeleitet | Rot-, Gelb- und Grün-Karten (oder farbige Becher) je Person, 3–6 vorbereitete Thesen oder Fachfragen |\n| 20 min | Konzept generieren oder darbieten und sichern | Leitet „Induktive Beispielreihe“ zu Deutsch – Wortarten unterscheiden an: Gezielte Sammlung aus Positiv- und Negativbeispielen vorlegen | Erarbeiten Deutsch – Wortarten unterscheiden mittels Induktive Beispielreihe: Gemeinsamkeiten und Unterschiede in Partnerarbeit untersuchen Hypothese zur Regel formulieren | Induktive Beispielreihe · Partner, Plenum lehrergeleitet | Kontrastierte Beispielreihe zum Thema |\n| 11 min | Konsolidieren | Leitet „Strukturierte Partnerarbeit“ zu Deutsch – Wortarten unterscheiden an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen | Erarbeiten Deutsch – Wortarten unterscheiden mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen | Strukturierte Partnerarbeit · Partner | Klar umrissene Aufgabe zum Thema |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Deutsch – Wortarten unterscheiden an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Deutsch – Wortarten unterscheiden mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Freier Abruf (Brain Dump)“ zu Deutsch – Wortarten unterscheiden an: Hefte schließen; 3–5 min alles Wichtige zum letzten Thema frei notieren oder skizzieren | Erarbeiten Deutsch – Wortarten unterscheiden mittels Freier Abruf (Brain Dump): Mit dem Sitznachbarn oder den Unterlagen vergleichen Vergessene Schlüsselpunkte in anderer Farbe ergänzen | Freier Abruf (Brain Dump) · Einzel, Partner | Leeres Blatt Papier |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Konsolidieren – Strukturierte Partnerarbeit (11 min)\n- **Wiederkehr in Folgestunden:** Freier Abruf (Brain Dump) (3× à 5 min, außerhalb der 45 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Deutsch · THEMA: Wortarten unterscheiden · GESAMTDAUER: 45 min\nBildungsstufe: Primarstufe · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden unterscheiden Nomen, Verben und Adjektive anhand sprachlicher Merkmale, begründen Zuordnungen und bilden eigene Beispielsätze.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Vorwissen und Fehlvorstellungen sichtbar machen\",\"dauerMin\":5,\"methode\":\"Ampelspiel (Positionierung mit Rot–Gelb–Grün)\"},{\"order\":\"2\",\"phase\":\"Konzept generieren oder darbieten und sichern\",\"dauerMin\":20,\"methode\":\"Induktive Beispielreihe\"},{\"order\":\"3\",\"phase\":\"Konsolidieren\",\"dauerMin\":11,\"methode\":\"Strukturierte Partnerarbeit\"},{\"order\":\"4\",\"phase\":\"Transfer\",\"dauerMin\":9,\"methode\":\"Kurztransfer-Aufgabe (Near-Transfer-Sprint)\"},{\"order\":\"5\",\"phase\":\"Wiederkehr in Folgestunden (3× à 5 min)\",\"dauerMin\":0,\"methode\":\"Freier Abruf (Brain Dump)\"}]\nPrüfstatus: Formal gültig (45 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Wortarten unterscheiden\n- **Bereich:** Deutsch – Wortarten unterscheiden\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden unterscheiden Nomen, Verben und Adjektive anhand sprachlicher Merkmale, begründen Zuordnungen und bilden eigene Beispielsätze.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Ampelspiel (Positionierung mit Rot–Gelb–Grün)“ zu Deutsch – Wortarten unterscheiden an: Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch) | Erarbeiten Deutsch – Wortarten unterscheiden mittels Ampelspiel (Positionierung mit Rot–Gelb–Grün): Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch | Ampelspiel (Positionierung mit Rot–Gelb–Grün) · Plenum lehrergeleitet | Rot-, Gelb- und Grün-Karten (oder farbige Becher) je Person, 3–6 vorbereitete Thesen oder Fachfragen |\n| 20 min | Konzept generieren oder darbieten und sichern | Leitet „Induktive Beispielreihe“ zu Deutsch – Wortarten unterscheiden an: Gezielte Sammlung aus Positiv- und Negativbeispielen vorlegen | Erarbeiten Deutsch – Wortarten unterscheiden mittels Induktive Beispielreihe: Gemeinsamkeiten und Unterschiede in Partnerarbeit untersuchen Hypothese zur Regel formulieren | Induktive Beispielreihe · Partner, Plenum lehrergeleitet | Kontrastierte Beispielreihe zum Thema |\n| 11 min | Konsolidieren | Leitet „Strukturierte Partnerarbeit“ zu Deutsch – Wortarten unterscheiden an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen | Erarbeiten Deutsch – Wortarten unterscheiden mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen | Strukturierte Partnerarbeit · Partner | Klar umrissene Aufgabe zum Thema |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Deutsch – Wortarten unterscheiden an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Deutsch – Wortarten unterscheiden mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Freier Abruf (Brain Dump)“ zu Deutsch – Wortarten unterscheiden an: Hefte schließen; 3–5 min alles Wichtige zum letzten Thema frei notieren oder skizzieren | Erarbeiten Deutsch – Wortarten unterscheiden mittels Freier Abruf (Brain Dump): Mit dem Sitznachbarn oder den Unterlagen vergleichen Vergessene Schlüsselpunkte in anderer Farbe ergänzen | Freier Abruf (Brain Dump) · Einzel, Partner | Leeres Blatt Papier |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Konsolidieren – Strukturierte Partnerarbeit (11 min)\n- **Wiederkehr in Folgestunden:** Freier Abruf (Brain Dump) (3× à 5 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"ampelspiel\",\"name\":\"Ampelspiel (Positionierung mit Rot–Gelb–Grün)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Schnelle Urteils- und Positionierungsmethode, bei der Lernende zu Thesen oder Fallbeispielen gleichzeitig mit roten, gelben oder grünen Karten Stellung beziehen und ihre Einschätzung anschließend begründen.\",\"problem\":\"Bei offenen Plenumsfragen melden sich oft nur wenige Wortführer, während das Meinungs- oder Verständnisbild der Klasse unsichtbar bleibt.\",\"durchfuehrung\":[\"Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch)\",\"Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben\",\"Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch\",\"Je eine Person aus Rot, Gelb und Grün begründet ihre Entscheidung; danach optional erneute Abstimmung\"],\"material\":[\"Rot-, Gelb- und Grün-Karten (oder farbige Becher) je Person\",\"3–6 vorbereitete Thesen oder Fachfragen\"],\"kernkomponente\":[\"Gleichzeitiges Hochhalten der Farbkarte verhindert Mitläufereffekte\",\"Gezieltes Aufrufen unterschiedlicher Farben zur Argumentation\"],\"qualitaetsrisiko\":[\"Ausweichen auf Gelb bei jeder Aussage, wenn Begründungen nicht eingefordert werden\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"prinzip\",\"befund\":\"All-Student-Response-Systeme (gleichzeitige Rückmeldung aller Lernenden) stärken formative Diagnose und Beteiligung\",\"quelle\":\"Wiliam 2011 (Embedded Formative Assessment)\",\"geltung\":\"Schule, fächerübergreifend\"}],\"quellen\":[{\"titel\":\"ZUM Deutsch Lernen: Ampelspiel\",\"url\":\"https://deutsch-lernen.zum.de/wiki/Ampelspiel\",\"quelltyp\":\"oer\",\"lizenz\":\"CC BY 4.0\"}]},{\"kennung\":\"induktives-entdecken\",\"name\":\"Induktive Beispielreihe\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Aus sorgfältig kontrastierten Einzelbeispielen erschließen Lernende eigenständig die zugrunde liegende Regel oder Struktur.\",\"problem\":\"Regeln sollen nicht nur auswendig gelernt, sondern als Muster aus konkreten Fällen selbst entdeckt werden.\",\"durchfuehrung\":[\"Gezielte Sammlung aus Positiv- und Negativbeispielen vorlegen\",\"Gemeinsamkeiten und Unterschiede in Partnerarbeit untersuchen\",\"Hypothese zur Regel formulieren\",\"Regel an neuen Testfällen überprüfen und präzisieren\"],\"material\":[\"Kontrastierte Beispielreihe zum Thema\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Kontrastierung von Positiv- und Negativbeispielen\",\"Explizite Überprüfung der abgeleiteten Regel\"],\"qualitaetsrisiko\":[\"Fehlerhafte Verallgemeinerung bleibt unkorrigiert ohne Abschluss-Sicherung\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Induktion (Denken)\",\"url\":\"https://de.wikipedia.org/wiki/Induktion_(Denken)\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"partnerarbeit\",\"name\":\"Strukturierte Partnerarbeit\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Zwei Lernende lösen eine klar umrissene Aufgabe gemeinsam, vergleichen Lösungswege und prüfen sich gegenseitig.\",\"problem\":\"Alle Lernenden sollen gleichzeitig aktiv sprechen, vergleichen und Rückmeldung erhalten.\",\"durchfuehrung\":[\"Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen\",\"Beide bearbeiten oder prüfen abwechselnd die Aufgabe\",\"Unterschiede begründen und Lösung abgleichen\"],\"material\":[\"Klar umrissene Aufgabe zum Thema\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Klare Rollen- oder Wechselstruktur für beide Partner\",\"Wechselseitiges Begründen statt bloßem Abschreiben\"],\"qualitaetsrisiko\":[\"Dominanz einer Person bei unstrukturierter Aufgabe\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Partnerarbeit\",\"url\":\"https://de.wikipedia.org/wiki/Partnerarbeit\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"blitz-anwendung\",\"name\":\"Kurztransfer-Aufgabe (Near-Transfer-Sprint)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kompakte 5–10-minütige Anwendungsaufgabe direkt im Anschluss an eine Erklärung, um ein neues Prinzip sofort auf einen leicht veränderten Fall zu übertragen.\",\"problem\":\"Zwischen Verstehen einer Erklärung und eigenständigem Anwenden klafft oft eine Lücke, die erst bei der Hausaufgabe auffällt.\",\"durchfuehrung\":[\"Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen\",\"Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem\",\"Lösungsweg an einer Schülerlösung exemplarisch sichern\"],\"material\":[\"Kurze Anwendungsaufgabe zum gerade erklärten Inhalt\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Leicht veränderter Kontext statt bloßer Kopie des Beispiels\"],\"qualitaetsrisiko\":[\"Zu großer Transfersprung überfordert ohne Zwischengerüst\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul-, Berufs- und Hochschulbereich\",\"umstritten\":\"Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Lerntransfer\",\"url\":\"https://de.wikipedia.org/wiki/Lerntransfer\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"brain-dump\",\"name\":\"Freier Abruf (Brain Dump)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende schreiben ohne Hilfsmittel in drei bis fünf Minuten alles auf, was sie zu einem Thema behalten haben, und gleichen danach gezielt Lücken mit den Unterlagen ab.\",\"problem\":\"Lernende überschätzen beim bloßen Nachlesen, wie viel sie tatsächlich noch abrufen können.\",\"durchfuehrung\":[\"Hefte schließen; 3–5 min alles Wichtige zum letzten Thema frei notieren oder skizzieren\",\"Mit dem Sitznachbarn oder den Unterlagen vergleichen\",\"Vergessene Schlüsselpunkte in anderer Farbe ergänzen\"],\"material\":[\"Leeres Blatt Papier\"],\"kernkomponente\":[\"Abruf strikt ohne Unterlagen\",\"Nachfolgender Lückenabgleich mit Notizen oder Partner\"],\"qualitaetsrisiko\":[\"Ohne anschließenden Abgleich bleiben Lücken und Fehler unentdeckt\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Freier Abruf erzielt im Vergleich zu Wiedererkennen und Wiederlesen besonders starke Testing-Effekte (g ≈ 0,60–0,80)\",\"quelle\":\"Rowland 2014; Adesope et al. 2017; Yang et al. 2021\",\"geltung\":\"Labor und Unterricht, Schule und Hochschule, international\"}],\"quellen\":[{\"titel\":\"Wikipedia (en): Testing effect\",\"url\":\"https://en.wikipedia.org/wiki/Testing_effect\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Rowland (2014); Agarwal & Bain (2019): Powerful Teaching\",\"quelltyp\":\"fachliteratur\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    },
+    {
+      "scenario_id": "GS04",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 0.87,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "erstwissen-ungesichert",
+            "vorwissen-aktiviert",
+            "konzept-gesichert",
+            "fehlvorstellungen-sichtbar",
+            "lernen-reflektiert",
+            "lernstand-diagnostiziert"
+          ],
+          "dauerMin": 45,
+          "reichweite": "r3",
+          "wiederkehr": []
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Deutsch – Lesestrategien Sachtext\n\n- **Gesamtdauer:** 45 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Lesestrategien Sachtext\n- **Bereich:** Deutsch – Lesestrategien Sachtext\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden erschließen einen Sachtext mit Lesestrategien, identifizieren zentrale Informationen und fassen Abschnitte in eigenen Worten zusammen.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Erwartungen aufbauen und vorentlasten | Leitet „Vorlesen / Lehrervorlesung (rezeptiv)“ zu Deutsch – Lesestrategien Sachtext an: Kurzen situativen Rahmen geben | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Vorlesen / Lehrervorlesung (rezeptiv): Textabschnitt ausdrucksstark und ohne Unterbrechung vorlesen Kurze Nachklangpause; danach idealerweise aktive Anschlussmethode (z. B. Murmelgruppe) | Vorlesen / Lehrervorlesung (rezeptiv) · Plenum lehrergeleitet | Vorlesetext / Buch |\n| 13 min | Werk oder Text wahrnehmen: lesen, hören, betrachten | Leitet „Wörterwiese“ zu Deutsch – Lesestrategien Sachtext an: Thema, Bildimpuls oder Überschrift in der Mitte der Tafel/Pinwand sichtbar machen | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Wörterwiese: Lernende notieren oder kleben passende Wörter, Assoziationen und bekannte Fachbegriffe als „Wörterwiese“ auf Gemeinsam unbekannte Schlüsselbegriffe ergänzen, mit Symbolen/Skizzen verknüpfen und nach Oberbegriffen gruppieren | Wörterwiese · Plenum lehrergeleitet, Kleingruppe kooperativ strukturiert | Tafel, Packpapier oder Wortkarten, Stifte, ggf. Bildkarten |\n| 17 min | Verstehen sichern und deuten | Leitet „Produktive Fehleranalyse (Fehlersuche)“ zu Deutsch – Lesestrategien Sachtext an: Anonymisierte oder vorbereitete fehlerhafte Lösung präsentieren | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Produktive Fehleranalyse (Fehlersuche): Lernende markieren den Fehler und erklären, welcher Denkfehler dahintersteckt Korrekte Lösung ausarbeiten und Merkregel formulieren | Produktive Fehleranalyse (Fehlersuche) · Einzel, Partner, Plenum lehrergeleitet | Fehlerhafte Lösungsbeispiele |\n| 10 min | Persönlichen Bezug herstellen und anschließen | Leitet „Bewertungsraster (Rubric-Selbsteinschätzung)“ zu Deutsch – Lesestrategien Sachtext an: Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Bewertungsraster (Rubric-Selbsteinschätzung): Zwischenstand eigenständig im Raster verorten Nächsten konkreten Entwicklungsschritt markieren | Bewertungsraster (Rubric-Selbsteinschätzung) · Einzel, Partner | Bewertungsraster (Rubric) mit Stufenbeschreibungen |\n\n### Durchführung Phase für Phase\n#### 1. Erwartungen aufbauen und vorentlasten – Vorlesen / Lehrervorlesung (rezeptiv) (5 min)\n- **Methodisches Vorgehen:** Methode „Vorlesen / Lehrervorlesung (rezeptiv)“ am Thema Deutsch – Lesestrategien Sachtext: 1. Kurzen situativen Rahmen geben 2. Textabschnitt ausdrucksstark und ohne Unterbrechung vorlesen 3. Kurze Nachklangpause; danach idealerweise aktive Anschlussmethode (z. B. Murmelgruppe) (Kernkomponente: Betontes, temposensibles Vorlesen mit kurzen Spannungspausen)\n- **Tätigkeit der Lehrkraft:** Leitet „Vorlesen / Lehrervorlesung (rezeptiv)“ zu Deutsch – Lesestrategien Sachtext an: Kurzen situativen Rahmen geben\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Lesestrategien Sachtext mittels Vorlesen / Lehrervorlesung (rezeptiv): Textabschnitt ausdrucksstark und ohne Unterbrechung vorlesen Kurze Nachklangpause; danach idealerweise aktive Anschlussmethode (z. B. Murmelgruppe)\n- **Materialien & OER:** Vorlesetext / Buch\n#### 2. Werk oder Text wahrnehmen: lesen, hören, betrachten – Wörterwiese (13 min)\n- **Methodisches Vorgehen:** Methode „Wörterwiese“ am Thema Deutsch – Lesestrategien Sachtext: 1. Thema, Bildimpuls oder Überschrift in der Mitte der Tafel/Pinwand sichtbar machen 2. Lernende notieren oder kleben passende Wörter, Assoziationen und bekannte Fachbegriffe als „Wörterwiese“ auf 3. Gemeinsam unbekannte Schlüsselbegriffe ergänzen, mit Symbolen/Skizzen verknüpfen und nach Oberbegriffen gruppieren 4. Wörterwiese während der anschließenden Hör-, Lese- oder Erarbeitungsphase als sichtbare Sprachhilfe hängen lassen (Kernkomponente: Niedrigschwellige Sammlung bekannter und neuer Schlüsselwörter)\n- **Tätigkeit der Lehrkraft:** Leitet „Wörterwiese“ zu Deutsch – Lesestrategien Sachtext an: Thema, Bildimpuls oder Überschrift in der Mitte der Tafel/Pinwand sichtbar machen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Lesestrategien Sachtext mittels Wörterwiese: Lernende notieren oder kleben passende Wörter, Assoziationen und bekannte Fachbegriffe als „Wörterwiese“ auf Gemeinsam unbekannte Schlüsselbegriffe ergänzen, mit Symbolen/Skizzen verknüpfen und nach Oberbegriffen gruppieren\n- **Materialien & OER:** Tafel, Packpapier oder Wortkarten, Stifte, ggf. Bildkarten\n#### 3. Verstehen sichern und deuten – Produktive Fehleranalyse (Fehlersuche) (17 min)\n- **Methodisches Vorgehen:** Methode „Produktive Fehleranalyse (Fehlersuche)“ am Thema Deutsch – Lesestrategien Sachtext: 1. Anonymisierte oder vorbereitete fehlerhafte Lösung präsentieren 2. Lernende markieren den Fehler und erklären, welcher Denkfehler dahintersteckt 3. Korrekte Lösung ausarbeiten und Merkregel formulieren (Kernkomponente: Authentischer, verbreiteter Denkfehler)\n- **Tätigkeit der Lehrkraft:** Leitet „Produktive Fehleranalyse (Fehlersuche)“ zu Deutsch – Lesestrategien Sachtext an: Anonymisierte oder vorbereitete fehlerhafte Lösung präsentieren\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Lesestrategien Sachtext mittels Produktive Fehleranalyse (Fehlersuche): Lernende markieren den Fehler und erklären, welcher Denkfehler dahintersteckt Korrekte Lösung ausarbeiten und Merkregel formulieren\n- **Materialien & OER:** Fehlerhafte Lösungsbeispiele\n#### 4. Persönlichen Bezug herstellen und anschließen – Bewertungsraster (Rubric-Selbsteinschätzung) (10 min)\n- **Methodisches Vorgehen:** Methode „Bewertungsraster (Rubric-Selbsteinschätzung)“ am Thema Deutsch – Lesestrategien Sachtext: 1. Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen 2. Zwischenstand eigenständig im Raster verorten 3. Nächsten konkreten Entwicklungsschritt markieren (Kernkomponente: Transparenz des Rasters bereits vor der Aufgabenbearbeitung)\n- **Tätigkeit der Lehrkraft:** Leitet „Bewertungsraster (Rubric-Selbsteinschätzung)“ zu Deutsch – Lesestrategien Sachtext an: Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Lesestrategien Sachtext mittels Bewertungsraster (Rubric-Selbsteinschätzung): Zwischenstand eigenständig im Raster verorten Nächsten konkreten Entwicklungsschritt markieren\n- **Materialien & OER:** Bewertungsraster (Rubric) mit Stufenbeschreibungen\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Persönlichen Bezug herstellen und anschließen – Bewertungsraster (Rubric-Selbsteinschätzung) (10 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Persönlichen Bezug herstellen und anschließen – Bewertungsraster (Rubric-Selbsteinschätzung) (10 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Erwartungen aufbauen und vorentlasten",
+            "durationMin": 5,
+            "methodId": "vorlesen-lesung",
+            "methodName": "Vorlesen / Lehrervorlesung (rezeptiv)",
+            "methodProcedure": "Methode „Vorlesen / Lehrervorlesung (rezeptiv)“ am Thema Deutsch – Lesestrategien Sachtext: 1. Kurzen situativen Rahmen geben 2. Textabschnitt ausdrucksstark und ohne Unterbrechung vorlesen 3. Kurze Nachklangpause; danach idealerweise aktive Anschlussmethode (z. B. Murmelgruppe) (Kernkomponente: Betontes, temposensibles Vorlesen mit kurzen Spannungspausen)",
+            "teacherAction": "Leitet „Vorlesen / Lehrervorlesung (rezeptiv)“ zu Deutsch – Lesestrategien Sachtext an: Kurzen situativen Rahmen geben",
+            "learnerAction": "Erarbeiten Deutsch – Lesestrategien Sachtext mittels Vorlesen / Lehrervorlesung (rezeptiv): Textabschnitt ausdrucksstark und ohne Unterbrechung vorlesen Kurze Nachklangpause; danach idealerweise aktive Anschlussmethode (z. B. Murmelgruppe)",
+            "groupAdaptations": {},
+            "materialsAndOer": "Vorlesetext / Buch"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Werk oder Text wahrnehmen: lesen, hören, betrachten",
+            "durationMin": 13,
+            "methodId": "woerterwiese",
+            "methodName": "Wörterwiese",
+            "methodProcedure": "Methode „Wörterwiese“ am Thema Deutsch – Lesestrategien Sachtext: 1. Thema, Bildimpuls oder Überschrift in der Mitte der Tafel/Pinwand sichtbar machen 2. Lernende notieren oder kleben passende Wörter, Assoziationen und bekannte Fachbegriffe als „Wörterwiese“ auf 3. Gemeinsam unbekannte Schlüsselbegriffe ergänzen, mit Symbolen/Skizzen verknüpfen und nach Oberbegriffen gruppieren 4. Wörterwiese während der anschließenden Hör-, Lese- oder Erarbeitungsphase als sichtbare Sprachhilfe hängen lassen (Kernkomponente: Niedrigschwellige Sammlung bekannter und neuer Schlüsselwörter)",
+            "teacherAction": "Leitet „Wörterwiese“ zu Deutsch – Lesestrategien Sachtext an: Thema, Bildimpuls oder Überschrift in der Mitte der Tafel/Pinwand sichtbar machen",
+            "learnerAction": "Erarbeiten Deutsch – Lesestrategien Sachtext mittels Wörterwiese: Lernende notieren oder kleben passende Wörter, Assoziationen und bekannte Fachbegriffe als „Wörterwiese“ auf Gemeinsam unbekannte Schlüsselbegriffe ergänzen, mit Symbolen/Skizzen verknüpfen und nach Oberbegriffen gruppieren",
+            "groupAdaptations": {},
+            "materialsAndOer": "Tafel, Packpapier oder Wortkarten, Stifte, ggf. Bildkarten"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Verstehen sichern und deuten",
+            "durationMin": 17,
+            "methodId": "fehleranalyse",
+            "methodName": "Produktive Fehleranalyse (Fehlersuche)",
+            "methodProcedure": "Methode „Produktive Fehleranalyse (Fehlersuche)“ am Thema Deutsch – Lesestrategien Sachtext: 1. Anonymisierte oder vorbereitete fehlerhafte Lösung präsentieren 2. Lernende markieren den Fehler und erklären, welcher Denkfehler dahintersteckt 3. Korrekte Lösung ausarbeiten und Merkregel formulieren (Kernkomponente: Authentischer, verbreiteter Denkfehler)",
+            "teacherAction": "Leitet „Produktive Fehleranalyse (Fehlersuche)“ zu Deutsch – Lesestrategien Sachtext an: Anonymisierte oder vorbereitete fehlerhafte Lösung präsentieren",
+            "learnerAction": "Erarbeiten Deutsch – Lesestrategien Sachtext mittels Produktive Fehleranalyse (Fehlersuche): Lernende markieren den Fehler und erklären, welcher Denkfehler dahintersteckt Korrekte Lösung ausarbeiten und Merkregel formulieren",
+            "groupAdaptations": {},
+            "materialsAndOer": "Fehlerhafte Lösungsbeispiele"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Persönlichen Bezug herstellen und anschließen",
+            "durationMin": 10,
+            "methodId": "kriteriales-rubric",
+            "methodName": "Bewertungsraster (Rubric-Selbsteinschätzung)",
+            "methodProcedure": "Methode „Bewertungsraster (Rubric-Selbsteinschätzung)“ am Thema Deutsch – Lesestrategien Sachtext: 1. Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen 2. Zwischenstand eigenständig im Raster verorten 3. Nächsten konkreten Entwicklungsschritt markieren (Kernkomponente: Transparenz des Rasters bereits vor der Aufgabenbearbeitung)",
+            "teacherAction": "Leitet „Bewertungsraster (Rubric-Selbsteinschätzung)“ zu Deutsch – Lesestrategien Sachtext an: Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen",
+            "learnerAction": "Erarbeiten Deutsch – Lesestrategien Sachtext mittels Bewertungsraster (Rubric-Selbsteinschätzung): Zwischenstand eigenständig im Raster verorten Nächsten konkreten Entwicklungsschritt markieren",
+            "groupAdaptations": {},
+            "materialsAndOer": "Bewertungsraster (Rubric) mit Stufenbeschreibungen"
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Lesestrategien Sachtext\n- **Bereich:** Deutsch – Lesestrategien Sachtext\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden erschließen einen Sachtext mit Lesestrategien, identifizieren zentrale Informationen und fassen Abschnitte in eigenen Worten zusammen.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Erwartungen aufbauen und vorentlasten | Leitet „Vorlesen / Lehrervorlesung (rezeptiv)“ zu Deutsch – Lesestrategien Sachtext an: Kurzen situativen Rahmen geben | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Vorlesen / Lehrervorlesung (rezeptiv): Textabschnitt ausdrucksstark und ohne Unterbrechung vorlesen Kurze Nachklangpause; danach idealerweise aktive Anschlussmethode (z. B. Murmelgruppe) | Vorlesen / Lehrervorlesung (rezeptiv) · Plenum lehrergeleitet | Vorlesetext / Buch |\n| 13 min | Werk oder Text wahrnehmen: lesen, hören, betrachten | Leitet „Wörterwiese“ zu Deutsch – Lesestrategien Sachtext an: Thema, Bildimpuls oder Überschrift in der Mitte der Tafel/Pinwand sichtbar machen | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Wörterwiese: Lernende notieren oder kleben passende Wörter, Assoziationen und bekannte Fachbegriffe als „Wörterwiese“ auf Gemeinsam unbekannte Schlüsselbegriffe ergänzen, mit Symbolen/Skizzen verknüpfen und nach Oberbegriffen gruppieren | Wörterwiese · Plenum lehrergeleitet, Kleingruppe kooperativ strukturiert | Tafel, Packpapier oder Wortkarten, Stifte, ggf. Bildkarten |\n| 17 min | Verstehen sichern und deuten | Leitet „Produktive Fehleranalyse (Fehlersuche)“ zu Deutsch – Lesestrategien Sachtext an: Anonymisierte oder vorbereitete fehlerhafte Lösung präsentieren | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Produktive Fehleranalyse (Fehlersuche): Lernende markieren den Fehler und erklären, welcher Denkfehler dahintersteckt Korrekte Lösung ausarbeiten und Merkregel formulieren | Produktive Fehleranalyse (Fehlersuche) · Einzel, Partner, Plenum lehrergeleitet | Fehlerhafte Lösungsbeispiele |\n| 10 min | Persönlichen Bezug herstellen und anschließen | Leitet „Bewertungsraster (Rubric-Selbsteinschätzung)“ zu Deutsch – Lesestrategien Sachtext an: Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Bewertungsraster (Rubric-Selbsteinschätzung): Zwischenstand eigenständig im Raster verorten Nächsten konkreten Entwicklungsschritt markieren | Bewertungsraster (Rubric-Selbsteinschätzung) · Einzel, Partner | Bewertungsraster (Rubric) mit Stufenbeschreibungen |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Persönlichen Bezug herstellen und anschließen – Bewertungsraster (Rubric-Selbsteinschätzung) (10 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Persönlichen Bezug herstellen und anschließen – Bewertungsraster (Rubric-Selbsteinschätzung) (10 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Deutsch · THEMA: Lesestrategien Sachtext · GESAMTDAUER: 45 min\nBildungsstufe: Primarstufe · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden erschließen einen Sachtext mit Lesestrategien, identifizieren zentrale Informationen und fassen Abschnitte in eigenen Worten zusammen.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Erwartungen aufbauen und vorentlasten\",\"dauerMin\":5,\"methode\":\"Vorlesen / Lehrervorlesung (rezeptiv)\"},{\"order\":\"2\",\"phase\":\"Werk oder Text wahrnehmen: lesen, hören, betrachten\",\"dauerMin\":13,\"methode\":\"Wörterwiese\"},{\"order\":\"3\",\"phase\":\"Verstehen sichern und deuten\",\"dauerMin\":17,\"methode\":\"Produktive Fehleranalyse (Fehlersuche)\"},{\"order\":\"4\",\"phase\":\"Persönlichen Bezug herstellen und anschließen\",\"dauerMin\":10,\"methode\":\"Bewertungsraster (Rubric-Selbsteinschätzung)\"}]\nPrüfstatus: Formal gültig (45 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Lesestrategien Sachtext\n- **Bereich:** Deutsch – Lesestrategien Sachtext\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden erschließen einen Sachtext mit Lesestrategien, identifizieren zentrale Informationen und fassen Abschnitte in eigenen Worten zusammen.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Erwartungen aufbauen und vorentlasten | Leitet „Vorlesen / Lehrervorlesung (rezeptiv)“ zu Deutsch – Lesestrategien Sachtext an: Kurzen situativen Rahmen geben | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Vorlesen / Lehrervorlesung (rezeptiv): Textabschnitt ausdrucksstark und ohne Unterbrechung vorlesen Kurze Nachklangpause; danach idealerweise aktive Anschlussmethode (z. B. Murmelgruppe) | Vorlesen / Lehrervorlesung (rezeptiv) · Plenum lehrergeleitet | Vorlesetext / Buch |\n| 13 min | Werk oder Text wahrnehmen: lesen, hören, betrachten | Leitet „Wörterwiese“ zu Deutsch – Lesestrategien Sachtext an: Thema, Bildimpuls oder Überschrift in der Mitte der Tafel/Pinwand sichtbar machen | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Wörterwiese: Lernende notieren oder kleben passende Wörter, Assoziationen und bekannte Fachbegriffe als „Wörterwiese“ auf Gemeinsam unbekannte Schlüsselbegriffe ergänzen, mit Symbolen/Skizzen verknüpfen und nach Oberbegriffen gruppieren | Wörterwiese · Plenum lehrergeleitet, Kleingruppe kooperativ strukturiert | Tafel, Packpapier oder Wortkarten, Stifte, ggf. Bildkarten |\n| 17 min | Verstehen sichern und deuten | Leitet „Produktive Fehleranalyse (Fehlersuche)“ zu Deutsch – Lesestrategien Sachtext an: Anonymisierte oder vorbereitete fehlerhafte Lösung präsentieren | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Produktive Fehleranalyse (Fehlersuche): Lernende markieren den Fehler und erklären, welcher Denkfehler dahintersteckt Korrekte Lösung ausarbeiten und Merkregel formulieren | Produktive Fehleranalyse (Fehlersuche) · Einzel, Partner, Plenum lehrergeleitet | Fehlerhafte Lösungsbeispiele |\n| 10 min | Persönlichen Bezug herstellen und anschließen | Leitet „Bewertungsraster (Rubric-Selbsteinschätzung)“ zu Deutsch – Lesestrategien Sachtext an: Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen | Erarbeiten Deutsch – Lesestrategien Sachtext mittels Bewertungsraster (Rubric-Selbsteinschätzung): Zwischenstand eigenständig im Raster verorten Nächsten konkreten Entwicklungsschritt markieren | Bewertungsraster (Rubric-Selbsteinschätzung) · Einzel, Partner | Bewertungsraster (Rubric) mit Stufenbeschreibungen |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Persönlichen Bezug herstellen und anschließen – Bewertungsraster (Rubric-Selbsteinschätzung) (10 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Persönlichen Bezug herstellen und anschließen – Bewertungsraster (Rubric-Selbsteinschätzung) (10 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"vorlesen-lesung\",\"name\":\"Vorlesen / Lehrervorlesung (rezeptiv)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Ausdrucksstarkes Vorlesen eines literarischen, historischen oder erzählenden Textes durch die Lehrkraft bei konzentriertem Zuhören.\",\"problem\":\"Komplexe oder atmosphärisch dichte Texte erschließen sich schwächeren Lesenden über das Zuhören leichter.\",\"durchfuehrung\":[\"Kurzen situativen Rahmen geben\",\"Textabschnitt ausdrucksstark und ohne Unterbrechung vorlesen\",\"Kurze Nachklangpause; danach idealerweise aktive Anschlussmethode (z. B. Murmelgruppe)\"],\"material\":[\"Vorlesetext / Buch\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Betontes, temposensibles Vorlesen mit kurzen Spannungspausen\"],\"qualitaetsrisiko\":[\"Bei > 15–20 min ohne Anschlussaktivität sinkt Aufmerksamkeit stark (Regel R-08)\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Regelmäßiges Vorlesen fördert Hörverstehen, Wortschatz und Lesemotivation, besonders in Primarstufe und Sek I.\",\"quelle\":\"Mol & Bus 2011; Stiftung Lesen\",\"geltung\":\"Allgemeinbildende & berufliche Schulen, Hochschulen\",\"umstritten\":\"Rezeptives Zuhören allein sichert kein tiefes Textverständnis ohne anschließende Verarbeitung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Vorlesen\",\"url\":\"https://de.wikipedia.org/wiki/Vorlesen\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"woerterwiese\",\"name\":\"Wörterwiese\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende sammeln, ordnen und verknüpfen Schlüsselbegriffe zu einem neuen Thema oder Hör-/Lesetext visuell auf einer gemeinsamen Fläche zur sprachsensiblen Vorwissensaktivierung.\",\"problem\":\"Fach- und Bildungssprache überfordert Lernende (insbesondere mit DaZ oder geringem Vorwissen), wenn zentrale Begriffe vor einem Text oder Thema nicht gemeinsam vorentlastet werden.\",\"durchfuehrung\":[\"Thema, Bildimpuls oder Überschrift in der Mitte der Tafel/Pinwand sichtbar machen\",\"Lernende notieren oder kleben passende Wörter, Assoziationen und bekannte Fachbegriffe als „Wörterwiese“ auf\",\"Gemeinsam unbekannte Schlüsselbegriffe ergänzen, mit Symbolen/Skizzen verknüpfen und nach Oberbegriffen gruppieren\",\"Wörterwiese während der anschließenden Hör-, Lese- oder Erarbeitungsphase als sichtbare Sprachhilfe hängen lassen\"],\"material\":[\"Tafel, Packpapier oder Wortkarten\",\"Stifte, ggf. Bildkarten\"],\"raumhinweis\":\"Klassenraum mit gut sichtbarer Wand- oder Tafelfläche\",\"kernkomponente\":[\"Niedrigschwellige Sammlung bekannter und neuer Schlüsselwörter\",\"Sichtbares Clustern und Klären von Wortbedeutungen vor der Text-/Facharbeit\"],\"qualitaetsrisiko\":[\"Begriffe werden bloß unverbunden gesammelt, ohne Bedeutungen zu klären oder später aufzugreifen\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Vorwissensaktivierung und explizite Wortschatz-Vorentlastung verbessern das Text- und Fachverständnis besonders bei sprachlich heterogenen Lerngruppen\",\"quelle\":\"Marzano 2004; Lesaux et al. 2010; Beck, McKeown & Kucan 2013\",\"geltung\":\"Sprachsensibler Fach- und Sprachunterricht in Primar- und Sekundarstufe; für das Format Wörterwiese speziell keine eigene Einzelstudie\"}],\"quellen\":[{\"titel\":\"ZUM Deutsch-Lernen: Wörterwiese\",\"url\":\"https://deutsch-lernen.zum.de/wiki/W%C3%B6rterwiese\",\"quelltyp\":\"oer\",\"lizenz\":\"CC BY 4.0\"}]},{\"kennung\":\"fehleranalyse\",\"name\":\"Produktive Fehleranalyse (Fehlersuche)\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende untersuchen absichtlich fehlerhafte Lösungsbeispiele oder typische Schülerfehler, erklären die Ursache des Fehlers und korrigieren ihn fachlich.\",\"problem\":\"Hartnäckige typische Fehler kehren trotz richtiger Beispiele immer wieder.\",\"durchfuehrung\":[\"Anonymisierte oder vorbereitete fehlerhafte Lösung präsentieren\",\"Lernende markieren den Fehler und erklären, welcher Denkfehler dahintersteckt\",\"Korrekte Lösung ausarbeiten und Merkregel formulieren\"],\"material\":[\"Fehlerhafte Lösungsbeispiele\"],\"kernkomponente\":[\"Authentischer, verbreiteter Denkfehler\",\"Begründung, warum der Fehler entsteht\",\"Fachlich korrekte Lösung im Kontrast\"],\"qualitaetsrisiko\":[\"Bloßstellen einzelner Lernender statt anonymisierter Fehlerkultur\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Lernen aus fehlerhaften Lösungsbeispielen fördert Fehlererkennung und Konzeptverständnis, v. a. bei Lernenden mit Grundwissen\",\"quelle\":\"Barbieri et al. 2023; Große & Renkl 2007\",\"geltung\":\"Mathematik und MINT, Schule und Hochschule\"}],\"quellen\":[{\"titel\":\"Wikipedia: Fehlerkultur\",\"url\":\"https://de.wikipedia.org/wiki/Fehlerkultur\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Barbieri et al. (2023); Loibl & Leuders (2019)\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"kriteriales-rubric\",\"name\":\"Bewertungsraster (Rubric-Selbsteinschätzung)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Stufenweise beschriebene Qualitätskriterien (Rubric) machen Erwartungen vorab transparent und steuern Selbst- und Fremdeinschätzung.\",\"problem\":\"Unklare Bewertungsmaßstäbe verunsichern Lernende und verhindern gezieltes Verbessern.\",\"durchfuehrung\":[\"Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen\",\"Zwischenstand eigenständig im Raster verorten\",\"Nächsten konkreten Entwicklungsschritt markieren\"],\"material\":[\"Bewertungsraster (Rubric) mit Stufenbeschreibungen\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Transparenz des Rasters bereits vor der Aufgabenbearbeitung\"],\"qualitaetsrisiko\":[\"Abhaken von Checklisten statt echtem Qualitätsverständnis\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung\"}],\"quellen\":[{\"titel\":\"Wikipedia (en): Rubric (academic)\",\"url\":\"https://en.wikipedia.org/wiki/Rubric_(academic)\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    }
+  ]
+}
