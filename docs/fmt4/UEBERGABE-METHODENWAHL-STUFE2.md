@@ -94,3 +94,32 @@ Zielvariable $Y = \text{GoldAcceptable} \in \{0, 1\}$.
 - [ranking.ts](../../packages/fmt-core/src/ranking.ts): Sparsames, statistisch signifikantes 3-Parameter-Upgrade aktiviert (`EQUIVALENCE_TOLERANCE = 0,25`, `fachbereichPasst = −1,5`, `draft = 1,2`; Exact-1 **`+3,5 Pp`**, 95 %-KI **`[+0,8, +6,2] Pp`**, Unsuitable-1 `2,7 % → 1,9 %`).
 - [ketten.json](../../data/ketten.json) & [ablaufmuster.json](../../data/fmt4/ablaufmuster.json): Vollständig synchronisiert (`des3 -> loesungsversuche`, alle `nachweis`-Ereignisse gepflegt → `register.test.ts` + `kern.test.ts` **`13/13` grün**).
 
+---
+
+## 6. Vollständiges Audit aller 65 FMT-4.1-Methodenfacetten (`data/fmt4/facetten.json`)
+
+Eine Nachprüfung direkt auf den kanonischen FMT-4.1-Profilen (`data/fmt4/methoden/*.json`, `346` Methoden) zeigt: Es existieren **65 registrierte `methoden_facetten`** (`64` aktiv, `1` nur als FMT-3-Vorschlag `workflow.repetition`, `0` leer) – nicht nur die 18 auf `data/bausteine/*.json` projizierten Felder!
+
+### Top-15 aller 65 Methodenfacetten nach $U(\text{Gold} \mid X)$ (`n = 5.437` Schritt-Kandidaten-Paare)
+
+| Rang | FMT-4.1-Facette | Abdeckung (346) | Cramér's $V$ | $U(\text{Gold} \mid X)$ | In `ranking.ts` genutzt? |
+|---:|---|---:|---:|---:|---|
+| 1 | `classification.oeh_planning_tool` | `309/346` | `0,297` | `8,25 %`\* | **Nein** *(viele Einzelkategorien)* |
+| 2 | `feedback.participants` | `136/346` | `0,252` | `6,55 %` | **Nein** *(ungenutztes Potenzial!)* |
+| 3 | `feedback.follow_up` | `88/346` | `0,231` | `5,22 %` | **Nein** *(ungenutztes Potenzial!)* |
+| 4 | `cooperation.condition` | `60/346` | `0,180` | `3,52 %` | **Nein** *(ungenutztes Potenzial!)* |
+| 5 | `task.reference_practice` | `75/346` | `0,172` | `3,48 %` | **Nein** *(ungenutztes Potenzial!)* |
+| 6 | `performance.action` (F03) | `345/346` | `0,157` | `2,81 %` | Ja (`handlungFremd`) |
+| 7 | `method.approach` | `346/346` | `0,158` | `2,55 %` | Ja (`ansatzMiss`) |
+| 8 | `method.purpose` | `346/346` | `0,142` | `2,26 %` | Ja (`functionPosition`) |
+| 9 | `education.sector` | `98/346` | `0,117` | `1,77 %` | Teilweise (hart) |
+| 10 | `method.specialized` | `84/346` | `0,123` | `1,60 %` | Ja (`spezialisiertOhneAnlass`) |
+| 11 | `sequencing.blocking` | `180/346` | `0,111` | `1,20 %` | **Nein** *(ungenutzt!)* |
+| 12 | `learning_state.produces` | `336/346` | `0,101` | `1,10 %` | Ja (Kettenbindung) |
+| 13 | `subject.area` | `346/346` | `0,106` | `1,09 %` | Ja (`fachbereich`) |
+| 14 | `activity.grouping` | `346/346` | `0,102` | `1,08 %` | Ja (Sozialform) |
+| 15 | `engagement.icap` | `346/346` | `0,099` | `1,00 %` | Teilweise |
+
+*\*Hinweis: Facetten mit hoher Kategorienzahl (z. B. `oeh_planning_tool`) haben unkorrigiert höhere rohe Entropieanteile. Entscheidend ist der strukturelle Befund: Über **35 der 64 aktiven FMT-4.1-Methodenfacetten** (u. a. `feedback.participants`, `feedback.follow_up`, `cooperation.condition`, `task.reference_practice`, `sequencing.blocking`, `assessment.function`, `task.structure`, `task.solution_path`, `differentiation.object`, `support.function`) liegen bereits in `data/fmt4/methoden/*.json` vor, werden aber im aktuellen 2.1-Projektions-Ranking (`ranking.ts`) noch gar nicht ausgelesen.*
+
+
