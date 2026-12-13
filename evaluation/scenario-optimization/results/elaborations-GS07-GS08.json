@@ -1,0 +1,405 @@
+{
+  "run_id": "elaboration-20-2026-12-13",
+  "cases": [
+    {
+      "scenario_id": "GS07",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 7.14,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "vorwissen-aktiviert",
+            "fehlvorstellungen-sichtbar",
+            "konzept-gesichert",
+            "erstwissen-ungesichert",
+            "wissen-konsolidiert",
+            "lernstand-diagnostiziert",
+            "prozedur-gelaeufig",
+            "transfer-gezeigt"
+          ],
+          "dauerMin": 45,
+          "reichweite": "r3",
+          "wiederkehr": [
+            {
+              "anzahl": 3,
+              "baustein": "numbered-heads-together"
+            }
+          ],
+          "dauerAusserhalbMin": 24
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Biologie – Fotosynthese erklären\n\n- **Gesamtdauer:** 45 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Fotosynthese erklären\n- **Bereich:** Biologie – Fotosynthese erklären\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden erklären die Fotosynthese mit Stoffen und Energie, rekonstruieren den Prozess und wenden das Modell auf veränderte Bedingungen an.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Vorhersage-Aufgabe (Vermuten vor dem Erklären)“ zu Biologie – Fotosynthese erklären an: Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?) | Erarbeiten Biologie – Fotosynthese erklären mittels Vorhersage-Aufgabe (Vermuten vor dem Erklären): Jede Person notiert Vorhersage und Begründung Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen | Vorhersage-Aufgabe (Vermuten vor dem Erklären) · Einzel, Plenum lehrergeleitet | Bild, Versuch oder Situationsbeschreibung, Zettel |\n| 21 min | Konzept generieren oder darbieten und sichern | Leitet „Darstellungswechsel (Darstellungen vernetzen)“ zu Biologie – Fotosynthese erklären an: Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term | Erarbeiten Biologie – Fotosynthese erklären mittels Darstellungswechsel (Darstellungen vernetzen): Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht | Darstellungswechsel (Darstellungen vernetzen) · Partner, Plenum lehrergeleitet | Aufgabenkarte mit der Ausgangsdarstellung, Leere Vorlage für die zweite Darstellung |\n| 10 min | Konsolidieren | Leitet „Abrufquiz (ohne Notendruck)“ zu Biologie – Fotosynthese erklären an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Biologie – Fotosynthese erklären mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Biologie – Fotosynthese erklären an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Biologie – Fotosynthese erklären mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (24 min) | Wiederkehr in Folgestunden (3× à 8 min) | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Biologie – Fotosynthese erklären an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Biologie – Fotosynthese erklären mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n\n### Durchführung Phase für Phase\n#### 1. Vorwissen und Fehlvorstellungen sichtbar machen – Vorhersage-Aufgabe (Vermuten vor dem Erklären) (5 min)\n- **Methodisches Vorgehen:** Methode „Vorhersage-Aufgabe (Vermuten vor dem Erklären)“ am Thema Biologie – Fotosynthese erklären: 1. Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?) 2. Jede Person notiert Vorhersage und Begründung 3. Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen 4. Später in der Stunde auflösen und an die Vorhersagen anknüpfen (Kernkomponente: Vorhersage schriftlich und vor jeder Erklärung)\n- **Tätigkeit der Lehrkraft:** Leitet „Vorhersage-Aufgabe (Vermuten vor dem Erklären)“ zu Biologie – Fotosynthese erklären an: Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?)\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Biologie – Fotosynthese erklären mittels Vorhersage-Aufgabe (Vermuten vor dem Erklären): Jede Person notiert Vorhersage und Begründung Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen\n- **Materialien & OER:** Bild, Versuch oder Situationsbeschreibung, Zettel\n#### 2. Konzept generieren oder darbieten und sichern – Darstellungswechsel (Darstellungen vernetzen) (21 min)\n- **Methodisches Vorgehen:** Methode „Darstellungswechsel (Darstellungen vernetzen)“ am Thema Biologie – Fotosynthese erklären: 1. Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term 2. Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz 3. Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht 4. Im Plenum zwei Lösungen vergleichen und die Erklärung in Fachsprache festhalten (Kernkomponente: Mindestens zwei Darstellungen desselben Sachverhalts)\n- **Tätigkeit der Lehrkraft:** Leitet „Darstellungswechsel (Darstellungen vernetzen)“ zu Biologie – Fotosynthese erklären an: Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Biologie – Fotosynthese erklären mittels Darstellungswechsel (Darstellungen vernetzen): Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht\n- **Materialien & OER:** Aufgabenkarte mit der Ausgangsdarstellung, Leere Vorlage für die zweite Darstellung\n#### 3. Konsolidieren – Abrufquiz (ohne Notendruck) (10 min)\n- **Methodisches Vorgehen:** Methode „Abrufquiz (ohne Notendruck)“ am Thema Biologie – Fotosynthese erklären: 1. Drei bis acht Fragen ohne Hilfsmittel beantworten 2. Lösungen vergleichen 3. Lücken notieren 4. Nach einigen Tagen mit gemischten Fragen wiederholen (Kernkomponente: Abruf aus dem Gedächtnis)\n- **Tätigkeit der Lehrkraft:** Leitet „Abrufquiz (ohne Notendruck)“ zu Biologie – Fotosynthese erklären an: Drei bis acht Fragen ohne Hilfsmittel beantworten\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Biologie – Fotosynthese erklären mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren\n- **Materialien & OER:** Fragen auf Papier oder im Quizsystem\n#### 4. Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n- **Methodisches Vorgehen:** Methode „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ am Thema Biologie – Fotosynthese erklären: 1. Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen 2. Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem 3. Lösungsweg an einer Schülerlösung exemplarisch sichern (Kernkomponente: Leicht veränderter Kontext statt bloßer Kopie des Beispiels)\n- **Tätigkeit der Lehrkraft:** Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Biologie – Fotosynthese erklären an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Biologie – Fotosynthese erklären mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern\n- **Materialien & OER:** Kurze Anwendungsaufgabe zum gerade erklärten Inhalt\n#### 5. Wiederkehr in Folgestunden (3× à 8 min) – Numbered Heads Together (Nummerierte Köpfe) (in Folgestunden, 24 min)\n- **Methodisches Vorgehen:** Methode „Numbered Heads Together (Nummerierte Köpfe)“ am Thema Biologie – Fotosynthese erklären: 1. Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. 2. Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. 3. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. (Kernkomponente: Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können)\n- **Tätigkeit der Lehrkraft:** Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Biologie – Fotosynthese erklären an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Biologie – Fotosynthese erklären mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.\n- **Materialien & OER:** Aufgabenkarte/Tafel, Würfel oder Zufallszahl\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Konsolidieren – Abrufquiz (ohne Notendruck) (10 min)\n- **Wiederkehr in Folgestunden:** Numbered Heads Together (Nummerierte Köpfe) (3× à 8 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Vorwissen und Fehlvorstellungen sichtbar machen",
+            "durationMin": 5,
+            "methodId": "vorhersage-aufgabe",
+            "methodName": "Vorhersage-Aufgabe (Vermuten vor dem Erklären)",
+            "methodProcedure": "Methode „Vorhersage-Aufgabe (Vermuten vor dem Erklären)“ am Thema Biologie – Fotosynthese erklären: 1. Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?) 2. Jede Person notiert Vorhersage und Begründung 3. Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen 4. Später in der Stunde auflösen und an die Vorhersagen anknüpfen (Kernkomponente: Vorhersage schriftlich und vor jeder Erklärung)",
+            "teacherAction": "Leitet „Vorhersage-Aufgabe (Vermuten vor dem Erklären)“ zu Biologie – Fotosynthese erklären an: Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?)",
+            "learnerAction": "Erarbeiten Biologie – Fotosynthese erklären mittels Vorhersage-Aufgabe (Vermuten vor dem Erklären): Jede Person notiert Vorhersage und Begründung Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Bild, Versuch oder Situationsbeschreibung, Zettel"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Konzept generieren oder darbieten und sichern",
+            "durationMin": 21,
+            "methodId": "darstellungswechsel",
+            "methodName": "Darstellungswechsel (Darstellungen vernetzen)",
+            "methodProcedure": "Methode „Darstellungswechsel (Darstellungen vernetzen)“ am Thema Biologie – Fotosynthese erklären: 1. Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term 2. Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz 3. Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht 4. Im Plenum zwei Lösungen vergleichen und die Erklärung in Fachsprache festhalten (Kernkomponente: Mindestens zwei Darstellungen desselben Sachverhalts)",
+            "teacherAction": "Leitet „Darstellungswechsel (Darstellungen vernetzen)“ zu Biologie – Fotosynthese erklären an: Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term",
+            "learnerAction": "Erarbeiten Biologie – Fotosynthese erklären mittels Darstellungswechsel (Darstellungen vernetzen): Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabenkarte mit der Ausgangsdarstellung, Leere Vorlage für die zweite Darstellung"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Konsolidieren",
+            "durationMin": 10,
+            "methodId": "abrufquiz",
+            "methodName": "Abrufquiz (ohne Notendruck)",
+            "methodProcedure": "Methode „Abrufquiz (ohne Notendruck)“ am Thema Biologie – Fotosynthese erklären: 1. Drei bis acht Fragen ohne Hilfsmittel beantworten 2. Lösungen vergleichen 3. Lücken notieren 4. Nach einigen Tagen mit gemischten Fragen wiederholen (Kernkomponente: Abruf aus dem Gedächtnis)",
+            "teacherAction": "Leitet „Abrufquiz (ohne Notendruck)“ zu Biologie – Fotosynthese erklären an: Drei bis acht Fragen ohne Hilfsmittel beantworten",
+            "learnerAction": "Erarbeiten Biologie – Fotosynthese erklären mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren",
+            "groupAdaptations": {},
+            "materialsAndOer": "Fragen auf Papier oder im Quizsystem"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Transfer",
+            "durationMin": 9,
+            "methodId": "blitz-anwendung",
+            "methodName": "Kurztransfer-Aufgabe (Near-Transfer-Sprint)",
+            "methodProcedure": "Methode „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ am Thema Biologie – Fotosynthese erklären: 1. Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen 2. Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem 3. Lösungsweg an einer Schülerlösung exemplarisch sichern (Kernkomponente: Leicht veränderter Kontext statt bloßer Kopie des Beispiels)",
+            "teacherAction": "Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Biologie – Fotosynthese erklären an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen",
+            "learnerAction": "Erarbeiten Biologie – Fotosynthese erklären mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern",
+            "groupAdaptations": {},
+            "materialsAndOer": "Kurze Anwendungsaufgabe zum gerade erklärten Inhalt"
+          },
+          {
+            "key": "step-4",
+            "orderLabel": "5",
+            "phaseLabel": "Wiederkehr in Folgestunden (3× à 8 min)",
+            "durationMin": 0,
+            "methodId": "numbered-heads-together",
+            "methodName": "Numbered Heads Together (Nummerierte Köpfe)",
+            "methodProcedure": "Methode „Numbered Heads Together (Nummerierte Köpfe)“ am Thema Biologie – Fotosynthese erklären: 1. Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. 2. Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. 3. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. (Kernkomponente: Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können)",
+            "teacherAction": "Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Biologie – Fotosynthese erklären an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.",
+            "learnerAction": "Erarbeiten Biologie – Fotosynthese erklären mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabenkarte/Tafel, Würfel oder Zufallszahl",
+            "wiederkehr": true,
+            "dauerAusserhalbMin": 24
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Fotosynthese erklären\n- **Bereich:** Biologie – Fotosynthese erklären\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden erklären die Fotosynthese mit Stoffen und Energie, rekonstruieren den Prozess und wenden das Modell auf veränderte Bedingungen an.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Vorhersage-Aufgabe (Vermuten vor dem Erklären)“ zu Biologie – Fotosynthese erklären an: Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?) | Erarbeiten Biologie – Fotosynthese erklären mittels Vorhersage-Aufgabe (Vermuten vor dem Erklären): Jede Person notiert Vorhersage und Begründung Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen | Vorhersage-Aufgabe (Vermuten vor dem Erklären) · Einzel, Plenum lehrergeleitet | Bild, Versuch oder Situationsbeschreibung, Zettel |\n| 21 min | Konzept generieren oder darbieten und sichern | Leitet „Darstellungswechsel (Darstellungen vernetzen)“ zu Biologie – Fotosynthese erklären an: Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term | Erarbeiten Biologie – Fotosynthese erklären mittels Darstellungswechsel (Darstellungen vernetzen): Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht | Darstellungswechsel (Darstellungen vernetzen) · Partner, Plenum lehrergeleitet | Aufgabenkarte mit der Ausgangsdarstellung, Leere Vorlage für die zweite Darstellung |\n| 10 min | Konsolidieren | Leitet „Abrufquiz (ohne Notendruck)“ zu Biologie – Fotosynthese erklären an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Biologie – Fotosynthese erklären mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Biologie – Fotosynthese erklären an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Biologie – Fotosynthese erklären mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (24 min) | Wiederkehr in Folgestunden (3× à 8 min) | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Biologie – Fotosynthese erklären an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Biologie – Fotosynthese erklären mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Konsolidieren – Abrufquiz (ohne Notendruck) (10 min)\n- **Wiederkehr in Folgestunden:** Numbered Heads Together (Nummerierte Köpfe) (3× à 8 min, außerhalb der 45 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Biologie · THEMA: Fotosynthese erklären · GESAMTDAUER: 45 min\nBildungsstufe: Sekundarstufe I · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden erklären die Fotosynthese mit Stoffen und Energie, rekonstruieren den Prozess und wenden das Modell auf veränderte Bedingungen an.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Vorwissen und Fehlvorstellungen sichtbar machen\",\"dauerMin\":5,\"methode\":\"Vorhersage-Aufgabe (Vermuten vor dem Erklären)\"},{\"order\":\"2\",\"phase\":\"Konzept generieren oder darbieten und sichern\",\"dauerMin\":21,\"methode\":\"Darstellungswechsel (Darstellungen vernetzen)\"},{\"order\":\"3\",\"phase\":\"Konsolidieren\",\"dauerMin\":10,\"methode\":\"Abrufquiz (ohne Notendruck)\"},{\"order\":\"4\",\"phase\":\"Transfer\",\"dauerMin\":9,\"methode\":\"Kurztransfer-Aufgabe (Near-Transfer-Sprint)\"},{\"order\":\"5\",\"phase\":\"Wiederkehr in Folgestunden (3× à 8 min)\",\"dauerMin\":0,\"methode\":\"Numbered Heads Together (Nummerierte Köpfe)\"}]\nPrüfstatus: Formal gültig (45 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Fotosynthese erklären\n- **Bereich:** Biologie – Fotosynthese erklären\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden erklären die Fotosynthese mit Stoffen und Energie, rekonstruieren den Prozess und wenden das Modell auf veränderte Bedingungen an.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Vorhersage-Aufgabe (Vermuten vor dem Erklären)“ zu Biologie – Fotosynthese erklären an: Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?) | Erarbeiten Biologie – Fotosynthese erklären mittels Vorhersage-Aufgabe (Vermuten vor dem Erklären): Jede Person notiert Vorhersage und Begründung Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen | Vorhersage-Aufgabe (Vermuten vor dem Erklären) · Einzel, Plenum lehrergeleitet | Bild, Versuch oder Situationsbeschreibung, Zettel |\n| 21 min | Konzept generieren oder darbieten und sichern | Leitet „Darstellungswechsel (Darstellungen vernetzen)“ zu Biologie – Fotosynthese erklären an: Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term | Erarbeiten Biologie – Fotosynthese erklären mittels Darstellungswechsel (Darstellungen vernetzen): Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht | Darstellungswechsel (Darstellungen vernetzen) · Partner, Plenum lehrergeleitet | Aufgabenkarte mit der Ausgangsdarstellung, Leere Vorlage für die zweite Darstellung |\n| 10 min | Konsolidieren | Leitet „Abrufquiz (ohne Notendruck)“ zu Biologie – Fotosynthese erklären an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Biologie – Fotosynthese erklären mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Biologie – Fotosynthese erklären an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Biologie – Fotosynthese erklären mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (24 min) | Wiederkehr in Folgestunden (3× à 8 min) | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Biologie – Fotosynthese erklären an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Biologie – Fotosynthese erklären mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Konsolidieren – Abrufquiz (ohne Notendruck) (10 min)\n- **Wiederkehr in Folgestunden:** Numbered Heads Together (Nummerierte Köpfe) (3× à 8 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"vorhersage-aufgabe\",\"name\":\"Vorhersage-Aufgabe (Vermuten vor dem Erklären)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende sagen zu einer Situation oder einem Versuch schriftlich voraus, was passiert, und begründen kurz; die Vorhersagen machen Vorstellungen sichtbar, an die die Stunde anknüpft.\",\"problem\":\"Fehlvorstellungen bleiben verborgen, wenn die Erklärung vor dem eigenen Nachdenken kommt.\",\"durchfuehrung\":[\"Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?)\",\"Jede Person notiert Vorhersage und Begründung\",\"Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen\",\"Später in der Stunde auflösen und an die Vorhersagen anknüpfen\"],\"material\":[\"Bild, Versuch oder Situationsbeschreibung\",\"Zettel\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Vorhersage schriftlich und vor jeder Erklärung\",\"Später ausdrücklich an die Vorhersagen anknüpfen\"],\"qualitaetsrisiko\":[\"Vorhersagen werden gesammelt, aber nie aufgegriffen\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Vorhersagen vor Demonstrationen (Predict-Observe-Explain) verbessern das konzeptuelle Verständnis gegenüber bloßem Zuschauen.\",\"quelle\":\"Crouch et al. 2004; White & Gunstone 1992\",\"geltung\":\"Naturwissenschaften Sek I bis Hochschule, übertragbar auf andere Fächer\",\"umstritten\":\"Effekt hängt davon ab, dass die Auflösung an die Vorhersagen anknüpft\"}],\"quellen\":[{\"titel\":\"Crouch, C. H. et al. (2004): Classroom demonstrations: Learning tools or entertainment? American Journal of Physics 72(6)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"White, R. & Gunstone, R. (1992): Probing Understanding. Falmer Press\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"darstellungswechsel\",\"name\":\"Darstellungswechsel (Darstellungen vernetzen)\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende übertragen einen Sachverhalt zwischen gegenständlicher, bildlicher, symbolischer und sprachlicher Darstellung und erklären, welcher Teil der einen Darstellung welchem Teil der anderen entspricht.\",\"problem\":\"Lernende rechnen oder benennen richtig, verstehen aber nicht, was Rechnung oder Fachwort bedeuten; die Bedeutung zeigt sich erst im Wechsel zwischen den Darstellungen.\",\"durchfuehrung\":[\"Sachverhalt in einer Darstellung vorgeben, etwa als Bild, Tabelle, Handlung oder Term\",\"Paare übertragen ihn in eine zweite Darstellung, etwa vom Bild in eine Rechnung oder in einen Satz\",\"Paare schreiben auf, welcher Teil der einen Darstellung welchem Teil der anderen entspricht\",\"Im Plenum zwei Lösungen vergleichen und die Erklärung in Fachsprache festhalten\"],\"material\":[\"Aufgabenkarte mit der Ausgangsdarstellung\",\"Leere Vorlage für die zweite Darstellung\"],\"kernkomponente\":[\"Mindestens zwei Darstellungen desselben Sachverhalts\",\"Lernende erklären in Worten, was in den Darstellungen einander entspricht\"],\"qualitaetsrisiko\":[\"Lernende übertragen mechanisch, ohne die Entsprechungen zu erklären\"],\"evidenz\":[{\"grad\":\"C\",\"evidenzBezug\":\"methode\",\"befund\":\"Quasi-experimentelle Studie in Mathematik; der Regelsatz der FMT 2.0 nennt keine Richtung des Befunds.\",\"quelle\":\"Prediger & Wessel 2018\",\"geltung\":\"Mathematik; Einzelstudie; Wortlaut aus dem Regelsatz der FMT 2.0 („quasi-experimentell, Mathematik“), Original nicht geöffnet\"},{\"grad\":\"C\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Sprachsensible Unterrichtsansätze schneiden nicht schlechter ab als Kontrollunterricht; die Evidenz ist methodisch dünn, eine Meta-Analyse war nicht möglich.\",\"quelle\":\"Höfler et al. 2024\",\"geltung\":\"Systematisches Review mit 55 Studien; Effektstärken fehlen\"}],\"quellen\":[{\"titel\":\"Leisen (2013): Handbuch Sprachförderung im Fach\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Prediger & Wessel (2018)\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"abrufquiz\",\"name\":\"Abrufquiz (ohne Notendruck)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kurzes, unbenotetes Abrufen von Wissen aus dem Gedächtnis mit unmittelbarer Rückmeldung zur Festigung.\",\"problem\":\"Gelerntes wird schnell vergessen, und erneutes Lesen täuscht Sicherheit vor.\",\"durchfuehrung\":[\"Drei bis acht Fragen ohne Hilfsmittel beantworten\",\"Lösungen vergleichen\",\"Lücken notieren\",\"Nach einigen Tagen mit gemischten Fragen wiederholen\"],\"material\":[\"Fragen auf Papier oder im Quizsystem\"],\"kernkomponente\":[\"Abruf aus dem Gedächtnis\",\"Geringe Bewertungsrelevanz\",\"Rückmeldung\"],\"qualitaetsrisiko\":[\"Wiedererkennen statt Abruf\",\"Notendruck\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Testing-Effekt g ≈ 0,50–0,61; im regulären Unterricht g ≈ 0,50\",\"quelle\":\"Rowland 2014; Adesope et al. 2017; Yang et al. 2021\",\"geltung\":\"Labor und regulärer Unterricht, Schule und Hochschule; international\"},{\"grad\":\"A\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Verteilte Wiederholung verbessert das Behalten gegenüber massierter\",\"quelle\":\"Cepeda et al. 2006; Dunlosky et al. 2013\",\"geltung\":\"Überwiegend Labor und Hochschule, USA\"}],\"quellen\":[{\"titel\":\"Wikipedia (en): Testing effect\",\"url\":\"https://en.wikipedia.org/wiki/Testing_effect\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Yang et al. (2021): Testing boosts classroom learning (Psychological Bulletin)\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"blitz-anwendung\",\"name\":\"Kurztransfer-Aufgabe (Near-Transfer-Sprint)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kompakte 5–10-minütige Anwendungsaufgabe direkt im Anschluss an eine Erklärung, um ein neues Prinzip sofort auf einen leicht veränderten Fall zu übertragen.\",\"problem\":\"Zwischen Verstehen einer Erklärung und eigenständigem Anwenden klafft oft eine Lücke, die erst bei der Hausaufgabe auffällt.\",\"durchfuehrung\":[\"Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen\",\"Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem\",\"Lösungsweg an einer Schülerlösung exemplarisch sichern\"],\"material\":[\"Kurze Anwendungsaufgabe zum gerade erklärten Inhalt\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Leicht veränderter Kontext statt bloßer Kopie des Beispiels\"],\"qualitaetsrisiko\":[\"Zu großer Transfersprung überfordert ohne Zwischengerüst\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul-, Berufs- und Hochschulbereich\",\"umstritten\":\"Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Lerntransfer\",\"url\":\"https://de.wikipedia.org/wiki/Lerntransfer\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"numbered-heads-together\",\"name\":\"Numbered Heads Together (Nummerierte Köpfe)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kooperative Kurzmethode nach Kagan: Teams erarbeiten gemeinsam eine Antwort, alle Gruppenmitglieder erhalten Nummern und eine zufällig gezogene Nummer präsentiert für das Team.\",\"problem\":\"In klassischer Gruppenarbeit übernehmen wenige Leistungsstarke das Reden, während andere passiv bleiben.\",\"durchfuehrung\":[\"Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.\",\"Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann.\",\"Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.\"],\"material\":[\"Aufgabenkarte/Tafel\",\"Würfel oder Zufallszahl\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können\",\"Kurze „Köpfe zusammen“-Beratung vor dem Aufruf\"],\"qualitaetsrisiko\":[\"Wird die Nummer vor der Beratung genannt, arbeiten die übrigen Teammitglieder nicht mit.\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Strukturierte kooperative Abrufverfahren mit individueller Verantwortlichkeit steigern aktive Beteiligung und Aufgabenleistung auch bei leistungsschwächeren Lernenden.\",\"quelle\":\"Slavin (1995); Maheady et al. (2006)\",\"geltung\":\"Primar- und Sekundarstufe, besonders in heterogenen Klassen.\"}],\"quellen\":[{\"titel\":\"Wikipedia: Kooperatives Lernen\",\"url\":\"https://de.wikipedia.org/wiki/Kooperatives_Lernen\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    },
+    {
+      "scenario_id": "GS08",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 0.65,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "problem-erschlossen",
+            "vorwissen-aktiviert",
+            "wissen-konsolidiert",
+            "erstwissen-ungesichert",
+            "transfer-gezeigt",
+            "lernstand-diagnostiziert",
+            "lernen-reflektiert"
+          ],
+          "dauerMin": 90,
+          "reichweite": "r3",
+          "wiederkehr": []
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Deutsch – Argumentativer Kommentar\n\n- **Gesamtdauer:** 90 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Argumentativer Kommentar\n- **Bereich:** Deutsch – Argumentativer Kommentar\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden verfassen einen argumentativen Kommentar mit klarer These, begründeten Argumenten und Belegen, behandeln einen Einwand und überarbeiten den Text kriteriengeleitet.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Auftrag, Anlass und Kriterien klären | Leitet „Stummer Impuls (Provokation)“ zu Deutsch – Argumentativer Kommentar an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Deutsch – Argumentativer Kommentar mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 20 min | Vorbilder, Muster und Techniken erschließen | Leitet „Strukturierte Partnerarbeit“ zu Deutsch – Argumentativer Kommentar an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen | Erarbeiten Deutsch – Argumentativer Kommentar mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen | Strukturierte Partnerarbeit · Partner | Klar umrissene Aufgabe zum Thema |\n| 50 min | Entwerfen und ausarbeiten | Leitet „Lernplakat & Posterpräsentation“ zu Deutsch – Argumentativer Kommentar an: Inhaltliche Leitfragen und Plakatkriterien klären | Erarbeiten Deutsch – Argumentativer Kommentar mittels Lernplakat & Posterpräsentation: Im Team erst Gliederung skizzieren, dann Plakat arbeitsteilig gestalten Ergebnisse vorstellen (z. B. im Museumsgang) und Fragen beantworten | Lernplakat & Posterpräsentation · Kleingruppe kooperativ strukturiert | Flipchart-/Tonpapier, Dicke Marker, Bild-/Datenmaterial |\n| 15 min | Rückmeldung einholen, überarbeiten und reflektieren | Leitet „Selbstevaluation & Lernprozess-Bilanz“ zu Deutsch – Argumentativer Kommentar an: Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg) | Erarbeiten Deutsch – Argumentativer Kommentar mittels Selbstevaluation & Lernprozess-Bilanz: Eine hilfreiche Lernstrategie und eine offene Frage notieren Nächsten konkreten Übungsschritt planen | Selbstevaluation & Lernprozess-Bilanz · Einzel | Selbstevaluationsbogen mit Kriterien |\n\n### Durchführung Phase für Phase\n#### 1. Auftrag, Anlass und Kriterien klären – Stummer Impuls (Provokation) (5 min)\n- **Methodisches Vorgehen:** Methode „Stummer Impuls (Provokation)“ am Thema Deutsch – Argumentativer Kommentar: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)\n- **Tätigkeit der Lehrkraft:** Leitet „Stummer Impuls (Provokation)“ zu Deutsch – Argumentativer Kommentar an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Argumentativer Kommentar mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\n- **Materialien & OER:** Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\n#### 2. Vorbilder, Muster und Techniken erschließen – Strukturierte Partnerarbeit (20 min)\n- **Methodisches Vorgehen:** Methode „Strukturierte Partnerarbeit“ am Thema Deutsch – Argumentativer Kommentar: 1. Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen 2. Beide bearbeiten oder prüfen abwechselnd die Aufgabe 3. Unterschiede begründen und Lösung abgleichen (Kernkomponente: Klare Rollen- oder Wechselstruktur für beide Partner)\n- **Tätigkeit der Lehrkraft:** Leitet „Strukturierte Partnerarbeit“ zu Deutsch – Argumentativer Kommentar an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Argumentativer Kommentar mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen\n- **Materialien & OER:** Klar umrissene Aufgabe zum Thema\n#### 3. Entwerfen und ausarbeiten – Lernplakat & Posterpräsentation (50 min)\n- **Methodisches Vorgehen:** Methode „Lernplakat & Posterpräsentation“ am Thema Deutsch – Argumentativer Kommentar: 1. Inhaltliche Leitfragen und Plakatkriterien klären 2. Im Team erst Gliederung skizzieren, dann Plakat arbeitsteilig gestalten 3. Ergebnisse vorstellen (z. B. im Museumsgang) und Fragen beantworten (Kernkomponente: Klare inhaltliche und gestalterische Kriterien vorab)\n- **Tätigkeit der Lehrkraft:** Leitet „Lernplakat & Posterpräsentation“ zu Deutsch – Argumentativer Kommentar an: Inhaltliche Leitfragen und Plakatkriterien klären\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Argumentativer Kommentar mittels Lernplakat & Posterpräsentation: Im Team erst Gliederung skizzieren, dann Plakat arbeitsteilig gestalten Ergebnisse vorstellen (z. B. im Museumsgang) und Fragen beantworten\n- **Materialien & OER:** Flipchart-/Tonpapier, Dicke Marker, Bild-/Datenmaterial\n#### 4. Rückmeldung einholen, überarbeiten und reflektieren – Selbstevaluation & Lernprozess-Bilanz (15 min)\n- **Methodisches Vorgehen:** Methode „Selbstevaluation & Lernprozess-Bilanz“ am Thema Deutsch – Argumentativer Kommentar: 1. Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg) 2. Eine hilfreiche Lernstrategie und eine offene Frage notieren 3. Nächsten konkreten Übungsschritt planen (Kernkomponente: Selbsteinschätzung immer an konkreter Aufgabe oder Beispiel belegen)\n- **Tätigkeit der Lehrkraft:** Leitet „Selbstevaluation & Lernprozess-Bilanz“ zu Deutsch – Argumentativer Kommentar an: Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg)\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Deutsch – Argumentativer Kommentar mittels Selbstevaluation & Lernprozess-Bilanz: Eine hilfreiche Lernstrategie und eine offene Frage notieren Nächsten konkreten Übungsschritt planen\n- **Materialien & OER:** Selbstevaluationsbogen mit Kriterien\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Prüfschritt:** Rückmeldung einholen, überarbeiten und reflektieren – Selbstevaluation & Lernprozess-Bilanz (15 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Rückmeldung einholen, überarbeiten und reflektieren – Selbstevaluation & Lernprozess-Bilanz (15 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Auftrag, Anlass und Kriterien klären",
+            "durationMin": 5,
+            "methodId": "stummer-impuls",
+            "methodName": "Stummer Impuls (Provokation)",
+            "methodProcedure": "Methode „Stummer Impuls (Provokation)“ am Thema Deutsch – Argumentativer Kommentar: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)",
+            "teacherAction": "Leitet „Stummer Impuls (Provokation)“ zu Deutsch – Argumentativer Kommentar an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen",
+            "learnerAction": "Erarbeiten Deutsch – Argumentativer Kommentar mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln",
+            "groupAdaptations": {},
+            "materialsAndOer": "Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Vorbilder, Muster und Techniken erschließen",
+            "durationMin": 20,
+            "methodId": "partnerarbeit",
+            "methodName": "Strukturierte Partnerarbeit",
+            "methodProcedure": "Methode „Strukturierte Partnerarbeit“ am Thema Deutsch – Argumentativer Kommentar: 1. Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen 2. Beide bearbeiten oder prüfen abwechselnd die Aufgabe 3. Unterschiede begründen und Lösung abgleichen (Kernkomponente: Klare Rollen- oder Wechselstruktur für beide Partner)",
+            "teacherAction": "Leitet „Strukturierte Partnerarbeit“ zu Deutsch – Argumentativer Kommentar an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen",
+            "learnerAction": "Erarbeiten Deutsch – Argumentativer Kommentar mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Klar umrissene Aufgabe zum Thema"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Entwerfen und ausarbeiten",
+            "durationMin": 50,
+            "methodId": "lernplakat",
+            "methodName": "Lernplakat & Posterpräsentation",
+            "methodProcedure": "Methode „Lernplakat & Posterpräsentation“ am Thema Deutsch – Argumentativer Kommentar: 1. Inhaltliche Leitfragen und Plakatkriterien klären 2. Im Team erst Gliederung skizzieren, dann Plakat arbeitsteilig gestalten 3. Ergebnisse vorstellen (z. B. im Museumsgang) und Fragen beantworten (Kernkomponente: Klare inhaltliche und gestalterische Kriterien vorab)",
+            "teacherAction": "Leitet „Lernplakat & Posterpräsentation“ zu Deutsch – Argumentativer Kommentar an: Inhaltliche Leitfragen und Plakatkriterien klären",
+            "learnerAction": "Erarbeiten Deutsch – Argumentativer Kommentar mittels Lernplakat & Posterpräsentation: Im Team erst Gliederung skizzieren, dann Plakat arbeitsteilig gestalten Ergebnisse vorstellen (z. B. im Museumsgang) und Fragen beantworten",
+            "groupAdaptations": {},
+            "materialsAndOer": "Flipchart-/Tonpapier, Dicke Marker, Bild-/Datenmaterial"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Rückmeldung einholen, überarbeiten und reflektieren",
+            "durationMin": 15,
+            "methodId": "selbstevaluation-bogen",
+            "methodName": "Selbstevaluation & Lernprozess-Bilanz",
+            "methodProcedure": "Methode „Selbstevaluation & Lernprozess-Bilanz“ am Thema Deutsch – Argumentativer Kommentar: 1. Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg) 2. Eine hilfreiche Lernstrategie und eine offene Frage notieren 3. Nächsten konkreten Übungsschritt planen (Kernkomponente: Selbsteinschätzung immer an konkreter Aufgabe oder Beispiel belegen)",
+            "teacherAction": "Leitet „Selbstevaluation & Lernprozess-Bilanz“ zu Deutsch – Argumentativer Kommentar an: Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg)",
+            "learnerAction": "Erarbeiten Deutsch – Argumentativer Kommentar mittels Selbstevaluation & Lernprozess-Bilanz: Eine hilfreiche Lernstrategie und eine offene Frage notieren Nächsten konkreten Übungsschritt planen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Selbstevaluationsbogen mit Kriterien"
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Argumentativer Kommentar\n- **Bereich:** Deutsch – Argumentativer Kommentar\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden verfassen einen argumentativen Kommentar mit klarer These, begründeten Argumenten und Belegen, behandeln einen Einwand und überarbeiten den Text kriteriengeleitet.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Auftrag, Anlass und Kriterien klären | Leitet „Stummer Impuls (Provokation)“ zu Deutsch – Argumentativer Kommentar an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Deutsch – Argumentativer Kommentar mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 20 min | Vorbilder, Muster und Techniken erschließen | Leitet „Strukturierte Partnerarbeit“ zu Deutsch – Argumentativer Kommentar an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen | Erarbeiten Deutsch – Argumentativer Kommentar mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen | Strukturierte Partnerarbeit · Partner | Klar umrissene Aufgabe zum Thema |\n| 50 min | Entwerfen und ausarbeiten | Leitet „Lernplakat & Posterpräsentation“ zu Deutsch – Argumentativer Kommentar an: Inhaltliche Leitfragen und Plakatkriterien klären | Erarbeiten Deutsch – Argumentativer Kommentar mittels Lernplakat & Posterpräsentation: Im Team erst Gliederung skizzieren, dann Plakat arbeitsteilig gestalten Ergebnisse vorstellen (z. B. im Museumsgang) und Fragen beantworten | Lernplakat & Posterpräsentation · Kleingruppe kooperativ strukturiert | Flipchart-/Tonpapier, Dicke Marker, Bild-/Datenmaterial |\n| 15 min | Rückmeldung einholen, überarbeiten und reflektieren | Leitet „Selbstevaluation & Lernprozess-Bilanz“ zu Deutsch – Argumentativer Kommentar an: Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg) | Erarbeiten Deutsch – Argumentativer Kommentar mittels Selbstevaluation & Lernprozess-Bilanz: Eine hilfreiche Lernstrategie und eine offene Frage notieren Nächsten konkreten Übungsschritt planen | Selbstevaluation & Lernprozess-Bilanz · Einzel | Selbstevaluationsbogen mit Kriterien |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Prüfschritt:** Rückmeldung einholen, überarbeiten und reflektieren – Selbstevaluation & Lernprozess-Bilanz (15 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Rückmeldung einholen, überarbeiten und reflektieren – Selbstevaluation & Lernprozess-Bilanz (15 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Deutsch · THEMA: Argumentativer Kommentar · GESAMTDAUER: 90 min\nBildungsstufe: Sekundarstufe I · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden verfassen einen argumentativen Kommentar mit klarer These, begründeten Argumenten und Belegen, behandeln einen Einwand und überarbeiten den Text kriteriengeleitet.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Auftrag, Anlass und Kriterien klären\",\"dauerMin\":5,\"methode\":\"Stummer Impuls (Provokation)\"},{\"order\":\"2\",\"phase\":\"Vorbilder, Muster und Techniken erschließen\",\"dauerMin\":20,\"methode\":\"Strukturierte Partnerarbeit\"},{\"order\":\"3\",\"phase\":\"Entwerfen und ausarbeiten\",\"dauerMin\":50,\"methode\":\"Lernplakat & Posterpräsentation\"},{\"order\":\"4\",\"phase\":\"Rückmeldung einholen, überarbeiten und reflektieren\",\"dauerMin\":15,\"methode\":\"Selbstevaluation & Lernprozess-Bilanz\"}]\nPrüfstatus: Formal gültig (90 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Argumentativer Kommentar\n- **Bereich:** Deutsch – Argumentativer Kommentar\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden verfassen einen argumentativen Kommentar mit klarer These, begründeten Argumenten und Belegen, behandeln einen Einwand und überarbeiten den Text kriteriengeleitet.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Auftrag, Anlass und Kriterien klären | Leitet „Stummer Impuls (Provokation)“ zu Deutsch – Argumentativer Kommentar an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Deutsch – Argumentativer Kommentar mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 20 min | Vorbilder, Muster und Techniken erschließen | Leitet „Strukturierte Partnerarbeit“ zu Deutsch – Argumentativer Kommentar an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen | Erarbeiten Deutsch – Argumentativer Kommentar mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen | Strukturierte Partnerarbeit · Partner | Klar umrissene Aufgabe zum Thema |\n| 50 min | Entwerfen und ausarbeiten | Leitet „Lernplakat & Posterpräsentation“ zu Deutsch – Argumentativer Kommentar an: Inhaltliche Leitfragen und Plakatkriterien klären | Erarbeiten Deutsch – Argumentativer Kommentar mittels Lernplakat & Posterpräsentation: Im Team erst Gliederung skizzieren, dann Plakat arbeitsteilig gestalten Ergebnisse vorstellen (z. B. im Museumsgang) und Fragen beantworten | Lernplakat & Posterpräsentation · Kleingruppe kooperativ strukturiert | Flipchart-/Tonpapier, Dicke Marker, Bild-/Datenmaterial |\n| 15 min | Rückmeldung einholen, überarbeiten und reflektieren | Leitet „Selbstevaluation & Lernprozess-Bilanz“ zu Deutsch – Argumentativer Kommentar an: Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg) | Erarbeiten Deutsch – Argumentativer Kommentar mittels Selbstevaluation & Lernprozess-Bilanz: Eine hilfreiche Lernstrategie und eine offene Frage notieren Nächsten konkreten Übungsschritt planen | Selbstevaluation & Lernprozess-Bilanz · Einzel | Selbstevaluationsbogen mit Kriterien |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Prüfschritt:** Rückmeldung einholen, überarbeiten und reflektieren – Selbstevaluation & Lernprozess-Bilanz (15 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Rückmeldung einholen, überarbeiten und reflektieren – Selbstevaluation & Lernprozess-Bilanz (15 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"stummer-impuls\",\"name\":\"Stummer Impuls (Provokation)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Ein aussagekräftiges Bild, Objekt, Zitat oder Datenrätsel wird ohne Kommentar präsentiert und löst eigenständige Beobachtungen, Fragen und Hypothesen aus.\",\"problem\":\"Lehrkraftfragen zum Stundeneinstieg engen den Blick oft zu früh ein und verhindern eigene Fragen der Lernenden.\",\"durchfuehrung\":[\"Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\",\"Stille Beobachtungszeit geben (30–60 s)\",\"Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\"],\"material\":[\"Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\"],\"kernkomponente\":[\"Kognitiv anregender, nicht trivialer Impuls\",\"Aushalten von Stille und eigener Beobachtungszeit\",\"Sammeln von Beobachtungen und Fragen vor der Deutung\"],\"qualitaetsrisiko\":[\"Impuls bleibt rätselhaft ohne klare Überleitung ins Stundenthema\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Klassische Einstiegstechnik der allgemeinen Didaktik (u. a. Grell & Grell, Meyer)\",\"quelle\":\"Meyer 1987; Mattes 2011\",\"geltung\":\"Alle Bildungsstufen, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Unterrichtseinstieg\",\"url\":\"https://de.wikipedia.org/wiki/Unterrichtseinstieg\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"partnerarbeit\",\"name\":\"Strukturierte Partnerarbeit\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Zwei Lernende lösen eine klar umrissene Aufgabe gemeinsam, vergleichen Lösungswege und prüfen sich gegenseitig.\",\"problem\":\"Alle Lernenden sollen gleichzeitig aktiv sprechen, vergleichen und Rückmeldung erhalten.\",\"durchfuehrung\":[\"Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen\",\"Beide bearbeiten oder prüfen abwechselnd die Aufgabe\",\"Unterschiede begründen und Lösung abgleichen\"],\"material\":[\"Klar umrissene Aufgabe zum Thema\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Klare Rollen- oder Wechselstruktur für beide Partner\",\"Wechselseitiges Begründen statt bloßem Abschreiben\"],\"qualitaetsrisiko\":[\"Dominanz einer Person bei unstrukturierter Aufgabe\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Partnerarbeit\",\"url\":\"https://de.wikipedia.org/wiki/Partnerarbeit\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"lernplakat\",\"name\":\"Lernplakat & Posterpräsentation\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Kleingruppen verdichten ein Teilthema visuell-textlich auf einem Plakat und präsentieren oder verteidigen die Kernaussagen vor anderen Gruppen.\",\"problem\":\"Arbeitsergebnisse von Gruppen bleiben oft unsichtbar oder erschöpfen sich in abgelesenen Textblättern.\",\"durchfuehrung\":[\"Inhaltliche Leitfragen und Plakatkriterien klären\",\"Im Team erst Gliederung skizzieren, dann Plakat arbeitsteilig gestalten\",\"Ergebnisse vorstellen (z. B. im Museumsgang) und Fragen beantworten\"],\"material\":[\"Flipchart-/Tonpapier\",\"Dicke Marker\",\"Bild-/Datenmaterial\"],\"raumhinweis\":\"Gruppentische\",\"kernkomponente\":[\"Klare inhaltliche und gestalterische Kriterien vorab\",\"Stichpunkte und Visualisierung statt Fließtext\",\"Präsentation mit Rückfragen oder Museumsgang\"],\"qualitaetsrisiko\":[\"80 % der Zeit fließt in Überschriften-Schönschrift statt Facharbeit\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Alltagsmethode in allen Schulformen; Wirksamkeit hängt an fachlicher Verdichtung und klaren Kriterien\",\"quelle\":\"Mattes 2011\",\"geltung\":\"Primar bis Hochschule, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Plakat\",\"url\":\"https://de.wikipedia.org/wiki/Plakat\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"selbstevaluation-bogen\",\"name\":\"Selbstevaluation & Lernprozess-Bilanz\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende überprüfen am Ende einer Einheit anhand klarer Kriterien ihren eigenen Lernfortschritt, wirksame Strategien und verbleibende Lücken.\",\"problem\":\"Ohne bewusste Bilanzierung bleibt unklar, was bereits sicher sitzt und wie erfolgreich gelernt wurde.\",\"durchfuehrung\":[\"Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg)\",\"Eine hilfreiche Lernstrategie und eine offene Frage notieren\",\"Nächsten konkreten Übungsschritt planen\"],\"material\":[\"Selbstevaluationsbogen mit Kriterien\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Selbsteinschätzung immer an konkreter Aufgabe oder Beispiel belegen\"],\"qualitaetsrisiko\":[\"Fehleinschätzung (Dunning-Kruger) ohne Abgleich mit einer Testaufgabe\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Selbstevaluation\",\"url\":\"https://de.wikipedia.org/wiki/Selbstevaluation\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    }
+  ]
+}
