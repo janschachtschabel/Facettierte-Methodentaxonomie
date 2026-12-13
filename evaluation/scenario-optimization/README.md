@@ -10,7 +10,7 @@ Infrastructure pilot, 2026-12-13. No new scenarios have been generated and no ne
 
 1. Prepare gold/scenarios.json using schemas/gold-scenario.schema.json.
 2. Keep validation IDs in gold/split.json. The validator checks disjointness and completeness.
-3. Define discrete candidate levels in experiments/parameter-space.json. Each factor has a stable dotted path, a baseline, and 2–5 candidate levels.
+3. Define discrete candidate levels in experiments/parameter-space.json. Use exact source symbols, not imaginary runtime config keys.
 4. Run python scripts/scenario-optimization/validate_gold.py.
 5. Generate a pairwise covering design with python scripts/scenario-optimization/create_design.py --max-runs 40. This creates a design, not generator output.
 6. Connect the design to the existing plan endpoint/runner. For every scenario × variant, write one JSONL record as described below.
@@ -23,7 +23,7 @@ One JSON object per line:
     {
       "scenario_id": "GS-MAT-001",
       "variant_id": "baseline",
-      "config": {"ranking.textDistance": 1.5},
+      "config": {"SOFT_WEIGHTS.textDistance": 1.5},
       "ratings": {
         "didaktische_passung": 4,
         "methodische_passung": 3,
@@ -47,6 +47,17 @@ Ratings are ordinal 1–5. The analysis reports paired differences, wins/ties/lo
 - Keep validation cases inaccessible to tuning and inspect them only once after selecting a candidate.
 - Human-review a stratified subset and measure judge agreement.
 - Report dimensions separately. Hard constraints are guardrails, not compensable score components.
+
+## Implementation boundary
+
+The current matcher exposes ranking weights as exported constants in packages/fmt-core/src/ranking.ts. They are not yet runtime-injectable configuration. The example factor file therefore records source symbols and marks injection as required. Before generator runs, add a test-only parameter seam (or construct matcher instances with injected ranking settings) and prove that the baseline configuration reproduces the unmodified matcher. Do not edit production defaults as part of the experiment.
+
+## Tests
+
+Run the stdlib-only tooling tests from the script directory:
+
+    cd scripts/scenario-optimization
+    python -m unittest -v
 
 ## Interpretation
 
