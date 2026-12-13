@@ -1,0 +1,881 @@
+{
+  "benchmark": "FMT-METHOD-PILOT-20",
+  "version": 1,
+  "source": {
+    "repository": "janschachtschabel/Facettierte-Methodentaxonomie",
+    "branch": "main",
+    "directory": "data/fmt4/methoden",
+    "selection": "erste 20 Einträge in alphabetischer Dateireihenfolge",
+    "snapshotDate": "2026-12-13"
+  },
+  "purpose": "Einzelfall-Benchmark: pro Methode eine natürlich formulierte Lehrkraftanfrage, bei der die Methode eine plausible, aber nicht erzwungene Lösung ist.",
+  "limitations": [
+    "Die Fälle sind neu entworfene Testanfragen, keine empirisch erhobenen Lehrkraftanfragen.",
+    "Die target_method-Kennung ist eine Prüfhypothese und darf dem Generator/Judge nicht als Prompt-Anweisung gegeben werden.",
+    "Profilmetadaten und Status wurden aus dem Quellprofil übernommen; Szenarioqualität ist noch nicht bewertet.",
+    "Die produktive Laufzeitintegration der FMT-4.1-Methodenprofile ist vor einem Generatorlauf zu verifizieren."
+  ],
+  "cases": [
+    {
+      "method": "abc-liste",
+      "prompt": "Plane für eine 7. Klasse Biologie (24 Lernende, Klassenraum) einen 10-minütigen Einstieg in das Thema Ökosystem Wald. Die Lernenden sollen ihr Vorwissen aktivieren; anschließend sollen die genannten Begriffe fachlich geordnet werden.",
+      "context": {
+        "grade": "7",
+        "subject": "Biologie",
+        "topic": "Ökosystem Wald",
+        "minutes": 10,
+        "learners": 24,
+        "space": "Klassenraum"
+      },
+      "expected": [
+        "individueller oder paarweiser Abruf von Begriffen entlang A–Z",
+        "anschließende fachliche Sortierung und Klärung statt bloßer Sammlung"
+      ],
+      "guardrails": [
+        "Schreibfähigkeit voraussetzen oder Alternative bereitstellen"
+      ],
+      "failure_modes": [
+        "Begriffsraten ohne Bedeutungsprüfung"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 5,
+          "max": 12
+        },
+        "groupSize": {
+          "min": 1,
+          "max": 300
+        },
+        "preparationMinutes": 2,
+        "hardConstraintCount": 4,
+        "assertionCount": 50,
+        "reviewCounts": {
+          "entwurf": 41,
+          "unreviewed": 2,
+          "freigegeben": 7
+        }
+      }
+    },
+    {
+      "method": "abrufquiz",
+      "prompt": "Entwirf eine 8-minütige formative Übungsphase für eine 8. Klasse Englisch (26 Lernende) zu unregelmäßigen Verben. Es geht um Abruf aus dem Gedächtnis ohne Notendruck und um unmittelbare Rückmeldung.",
+      "context": {
+        "grade": "8",
+        "subject": "Englisch",
+        "topic": "Irregular verbs",
+        "minutes": 8,
+        "learners": 26,
+        "space": "Klassenraum"
+      },
+      "expected": [
+        "Fragen ohne Hilfsmittel beantworten",
+        "Lösung vergleichen und Wissenslücken notieren",
+        "keine Benotung; Abruf statt Wiedererkennen"
+      ],
+      "guardrails": [
+        "kein Notendruck",
+        "schriftliche oder gleichwertige barrierearme Antwortmöglichkeit"
+      ],
+      "failure_modes": [
+        "Wiedererkennen statt Abruf",
+        "Notendruck"
+      ],
+      "profile": {
+        "status": "kuratiert",
+        "durationMinutes": {
+          "min": 5,
+          "max": 10
+        },
+        "groupSize": {
+          "min": 1,
+          "max": 300
+        },
+        "preparationMinutes": 15,
+        "hardConstraintCount": 5,
+        "assertionCount": 57,
+        "reviewCounts": {
+          "entwurf": 0,
+          "unreviewed": 5,
+          "freigegeben": 4
+        }
+      }
+    },
+    {
+      "method": "advance-organizer",
+      "prompt": "Plane für eine 9. Klasse Geschichte (25 Lernende) den Einstieg in eine Unterrichtsreihe zur Industrialisierung. In 20 Minuten sollen die Lernenden eine übersichtliche Struktur erhalten und Vorwissen mit den kommenden Inhalten verknüpfen.",
+      "context": {
+        "grade": "9",
+        "subject": "Geschichte",
+        "topic": "Industrialisierung",
+        "minutes": 20,
+        "learners": 25,
+        "space": "Klassenraum"
+      },
+      "expected": [
+        "übersichtliche Strukturkarte mit wenigen tragenden Begriffen",
+        "Vorwissen/Ankerbegriffe aktivieren",
+        "späteren Rückbezug auf die Strukturkarte vorsehen"
+      ],
+      "guardrails": [
+        "keine überladene Grafik",
+        "Vorbereitung/Materialbedarf realistisch ausweisen"
+      ],
+      "failure_modes": [
+        "überladene Grafik ohne Rückbezug"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 10,
+          "max": 25
+        },
+        "groupSize": {
+          "min": 1,
+          "max": 300
+        },
+        "preparationMinutes": 45,
+        "hardConstraintCount": 2,
+        "assertionCount": 46,
+        "reviewCounts": {
+          "entwurf": 38,
+          "unreviewed": 3,
+          "freigegeben": 5
+        }
+      }
+    },
+    {
+      "method": "aesthetische-forschung",
+      "prompt": "Entwickle eine mehrwöchige Unterrichtssequenz Kunst für eine 9. Klasse (24 Lernende): Die Jugendlichen erforschen einen selbst gewählten Alltagsgegenstand mit künstlerischen, alltäglichen und wissenschaftlichen Zugängen. Insgesamt stehen vier Termine à 45 Minuten zur Verfügung.",
+      "context": {
+        "grade": "9",
+        "subject": "Kunst",
+        "topic": "Alltagsgegenstände erforschen",
+        "minutes": 180,
+        "learners": 24,
+        "space": "Kunstraum"
+      },
+      "expected": [
+        "eigene Forschungsfrage und Forschungsbuch",
+        "mehrere Zugänge/Erkundungsverfahren",
+        "Zwischengespräche und abschließende Präsentation/Auswertung"
+      ],
+      "guardrails": [
+        "mindestens zwei Termine",
+        "Zeitangabe als Gesamtzeit der Sequenz behandeln, nicht als Einzelstunde"
+      ],
+      "failure_modes": [
+        "Sammeln ohne Zwischengespräche und Auswertung"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 180,
+          "max": 900
+        },
+        "groupSize": {
+          "min": 1,
+          "max": 35
+        },
+        "preparationMinutes": 30,
+        "hardConstraintCount": 2,
+        "assertionCount": 68,
+        "reviewCounts": {
+          "entwurf": 52,
+          "unreviewed": 10,
+          "freigegeben": 6
+        }
+      }
+    },
+    {
+      "method": "aktives-zuhoeren",
+      "prompt": "Plane eine 15-minütige Übung für eine 9. Klasse Ethik (24 Lernende) zum Thema Streit und Missverständnisse. In Tandems sollen Lernende erst zuhören und die Aussage des Gegenübers sinngemäß wiedergeben, bevor sie selbst antworten.",
+      "context": {
+        "grade": "9",
+        "subject": "Ethik",
+        "topic": "Streit und Missverständnisse",
+        "minutes": 15,
+        "learners": 24,
+        "space": "Klassenraum"
+      },
+      "expected": [
+        "klarer Rollenwechsel Sprecher/Zuhörer",
+        "Paraphrase mit Rückfrage und Bestätigung",
+        "erst danach eigene Stellungnahme"
+      ],
+      "guardrails": [
+        "Gesprächsregeln und freiwillige neutrale Gesprächsanlässe"
+      ],
+      "failure_modes": [
+        "mechanisches Nachplappern statt sinngetreuer Wiedergabe"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 8,
+          "max": 20
+        },
+        "groupSize": {
+          "min": 2,
+          "max": 35
+        },
+        "preparationMinutes": 5,
+        "hardConstraintCount": 2,
+        "assertionCount": 57,
+        "reviewCounts": {
+          "entwurf": 43,
+          "unreviewed": 6,
+          "freigegeben": 7
+        }
+      }
+    },
+    {
+      "method": "aktuelle-stunde",
+      "prompt": "Gestalte für eine 8. Klasse Sozialkunde (25 Lernende) eine 15-minütige aktuelle Stunde. Lernende sollen eine altersgerechte Nachricht vorstellen, sie einordnen und ein kurzes Klassengespräch führen.",
+      "context": {
+        "grade": "8",
+        "subject": "Sozialkunde",
+        "topic": "aktuelle Nachrichten",
+        "minutes": 15,
+        "learners": 25,
+        "space": "Klassenraum"
+      },
+      "expected": [
+        "kurze Nachrichtenvorstellung",
+        "Einordnung anhand nachvollziehbarer Kriterien",
+        "moderiertes Gespräch statt bloßer Nacherzählung"
+      ],
+      "guardrails": [
+        "Nachrichtenquelle vorab prüfen",
+        "belastende Inhalte vermeiden oder pädagogisch auffangen"
+      ],
+      "failure_modes": [
+        "bloße Nacherzählung",
+        "Sensationsauswahl",
+        "belastende Nachricht ohne Auffangen"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 10,
+          "max": 20
+        },
+        "groupSize": {
+          "min": 8,
+          "max": 35
+        },
+        "preparationMinutes": 5,
+        "hardConstraintCount": 2,
+        "assertionCount": 52,
+        "reviewCounts": {
+          "entwurf": 37,
+          "unreviewed": 10,
+          "freigegeben": 4
+        }
+      }
+    },
+    {
+      "method": "amerikanische-debatte",
+      "prompt": "Plane eine 35-minütige Debatte für eine 10. Klasse Politik (24 Lernende) zur Frage, ob die Stadt den Autoverkehr im Zentrum stark einschränken soll. Zwei größere Gruppen vertreten Pro und Contra; Argumente sollen aufeinander Bezug nehmen.",
+      "context": {
+        "grade": "10",
+        "subject": "Politik",
+        "topic": "Verkehrswende in der Stadt",
+        "minutes": 35,
+        "learners": 24,
+        "space": "Klassenraum mit freier Frontfläche"
+      },
+      "expected": [
+        "Pro-/Contra-Gruppen und geregelte Redewechsel",
+        "neue Argumente oder Entkräftung vorheriger Beiträge",
+        "abschließende Auswertung der Argumentqualität"
+      ],
+      "guardrails": [
+        "Vorwissen und Argumentationsregeln vorab sichern",
+        "faire Redeanteile"
+      ],
+      "failure_modes": [
+        "aneinandergereihte vorbereitete Statements ohne Bezugnahme"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 20,
+          "max": 40
+        },
+        "groupSize": {
+          "min": 10,
+          "max": 35
+        },
+        "preparationMinutes": 10,
+        "hardConstraintCount": 4,
+        "assertionCount": 46,
+        "reviewCounts": {
+          "entwurf": 36,
+          "unreviewed": 3,
+          "freigegeben": 7
+        }
+      }
+    },
+    {
+      "method": "ampelabfrage",
+      "prompt": "Plane einen 3-minütigen Verständnisscheck in einer 5. Klasse Mathematik (25 Lernende) nach der Einführung von Brüchen. Die Lehrkraft muss schnell sehen, wer den Unterschied zwischen Zähler und Nenner verstanden hat.",
+      "context": {
+        "grade": "5",
+        "subject": "Mathematik",
+        "topic": "Zähler und Nenner",
+        "minutes": 3,
+        "learners": 25,
+        "space": "Klassenraum"
+      },
+      "expected": [
+        "gleichzeitige Rückmeldung aller Lernenden per Karte/Fingerzeichen",
+        "klare Frage mit eindeutig interpretierbaren Antwortoptionen",
+        "kurze Reaktion auf gelbe/rote Rückmeldungen"
+      ],
+      "guardrails": [
+        "nicht nur Freiwillige befragen"
+      ],
+      "failure_modes": [
+        "soziale Erwünschtheit oder Verstehensillusion"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 1,
+          "max": 4
+        },
+        "groupSize": {
+          "min": 4,
+          "max": 100
+        },
+        "preparationMinutes": 1,
+        "hardConstraintCount": 2,
+        "assertionCount": 46,
+        "reviewCounts": {
+          "entwurf": 36,
+          "unreviewed": 5,
+          "freigegeben": 5
+        }
+      }
+    },
+    {
+      "method": "ampelspiel",
+      "prompt": "Entwickle für eine 7. Klasse Biologie (24 Lernende) eine 10-minütige Positionierungsphase zum Thema Ökosystem: Die Lernenden bewerten mehrere Aussagen mit Rot, Gelb oder Grün und begründen ihre Einschätzung.",
+      "context": {
+        "grade": "7",
+        "subject": "Biologie",
+        "topic": "Ökosysteme und Nahrungsketten",
+        "minutes": 10,
+        "learners": 24,
+        "space": "Klassenraum"
+      },
+      "expected": [
+        "mehrere fachlich gehaltvolle Thesen",
+        "gleichzeitige Positionierung",
+        "Begründung und Klärung widersprüchlicher Einschätzungen"
+      ],
+      "guardrails": [
+        "Gelb nicht als ausweichende Standardantwort akzeptieren"
+      ],
+      "failure_modes": [
+        "Positionierung ohne Begründung"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 5,
+          "max": 15
+        },
+        "groupSize": {
+          "min": 4,
+          "max": 200
+        },
+        "preparationMinutes": 10,
+        "hardConstraintCount": 2,
+        "assertionCount": 54,
+        "reviewCounts": {
+          "entwurf": 44,
+          "unreviewed": 3,
+          "freigegeben": 6
+        }
+      }
+    },
+    {
+      "method": "analogiebildung",
+      "prompt": "Plane für eine 6. Klasse Naturwissenschaften (24 Lernende) eine 20-minütige Erarbeitungsphase zum elektrischen Stromkreis. Die Lernenden sollen einen neuen Sachverhalt mithilfe eines vertrauten Vergleichs erklären und anschließend prüfen, wo der Vergleich nicht mehr passt.",
+      "context": {
+        "grade": "6",
+        "subject": "Naturwissenschaften",
+        "topic": "einfacher Stromkreis",
+        "minutes": 20,
+        "learners": 24,
+        "space": "Klassenraum"
+      },
+      "expected": [
+        "vertrauten Vergleichsbereich aktivieren",
+        "Elemente der Analogie systematisch zuordnen",
+        "Grenzen der Analogie explizit markieren und in Fachsprache zurückübersetzen"
+      ],
+      "guardrails": [
+        "keine Analogie als wörtliche Erklärung darstellen"
+      ],
+      "failure_modes": [
+        "Fehlvorstellung durch unmarkierte Analogiegrenzen"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 15,
+          "max": 30
+        },
+        "groupSize": {
+          "min": 1,
+          "max": 35
+        },
+        "preparationMinutes": 10,
+        "hardConstraintCount": 3,
+        "assertionCount": 52,
+        "reviewCounts": {
+          "entwurf": 41,
+          "unreviewed": 6,
+          "freigegeben": 5
+        }
+      }
+    },
+    {
+      "method": "ankerfall",
+      "prompt": "Plane für eine 11. Klasse im beruflichen Lernfeld Einzelhandel (22 Lernende) eine 35-minütige problemorientierte Einstiegsphase: Ein authentischer Kundenfall zu einer fehlerhaften Reklamation soll die Leitfragen für die folgende Unterrichtseinheit hervorbringen.",
+      "context": {
+        "grade": "11",
+        "subject": "Berufliche Bildung / Einzelhandel",
+        "topic": "Reklamation und Kundenkommunikation",
+        "minutes": 35,
+        "learners": 22,
+        "space": "Klassenraum"
+      },
+      "expected": [
+        "reichhaltiger authentischer Fall",
+        "Lernende identifizieren Problem und offene Fragen",
+        "Fall leitet konkrete Arbeitsfragen ab und bleibt später anschlussfähig"
+      ],
+      "guardrails": [
+        "Fall nicht nur dekorativ einsetzen",
+        "keine personenbezogenen Echtdaten"
+      ],
+      "failure_modes": [
+        "Fall bleibt bloße Illustration"
+      ],
+      "profile": {
+        "status": "kuratiert",
+        "durationMinutes": {
+          "min": 15,
+          "max": 45
+        },
+        "groupSize": {
+          "min": 5,
+          "max": 35
+        },
+        "preparationMinutes": 60,
+        "hardConstraintCount": 2,
+        "assertionCount": 49,
+        "reviewCounts": {
+          "entwurf": 0,
+          "unreviewed": 6,
+          "freigegeben": 4
+        }
+      }
+    },
+    {
+      "method": "argumentationsmap",
+      "prompt": "Plane eine 35-minütige Schreibvorbereitung für eine 9. Klasse Deutsch (25 Lernende) zur Frage, ob Smartphones an Schulen in Pausen erlaubt sein sollten. Die Lernenden sollen These, Argumente, Einwände und Belege als nachvollziehbare Argumentationsstruktur ordnen.",
+      "context": {
+        "grade": "9",
+        "subject": "Deutsch",
+        "topic": "argumentatives Schreiben: Smartphones in Pausen",
+        "minutes": 35,
+        "learners": 25,
+        "space": "Klassenraum"
+      },
+      "expected": [
+        "These als vollständige Aussage",
+        "stützende Argumente und Gegenargumente mit Belegen",
+        "Verbindungen auf Tragfähigkeit prüfen und in ein begründetes Urteil überführen"
+      ],
+      "guardrails": [
+        "Schreibmaterial und klare Strukturhilfe"
+      ],
+      "failure_modes": [
+        "bloße Stichwortliste ohne geprüfte Begründungsbeziehungen"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 25,
+          "max": 45
+        },
+        "groupSize": {
+          "min": 2,
+          "max": 35
+        },
+        "preparationMinutes": 15,
+        "hardConstraintCount": 5,
+        "assertionCount": 63,
+        "reviewCounts": {
+          "entwurf": 49,
+          "unreviewed": 8,
+          "freigegeben": 6
+        }
+      }
+    },
+    {
+      "method": "aufwaermen",
+      "prompt": "Plane für eine 7. Klasse Sport (24 Lernende) ein 8-minütiges Aufwärmen vor einer Volleyballstunde. Es soll allgemein aktivieren und zunehmend auf die Bewegungsanforderungen der Stunde vorbereiten.",
+      "context": {
+        "grade": "7",
+        "subject": "Sport",
+        "topic": "Volleyball",
+        "minutes": 8,
+        "learners": 24,
+        "space": "Sporthalle"
+      },
+      "expected": [
+        "allgemeine Aktivierung und spezifische Vorbereitung",
+        "dynamische Mobilisation und volleyballnahe Bewegung",
+        "klare zeitliche Begrenzung"
+      ],
+      "guardrails": [
+        "Bewegungsfläche und sichere Abstände",
+        "Belastung alters- und leistungsangemessen"
+      ],
+      "failure_modes": [
+        "zu lang oder ohne Bezug zum Stundenschwerpunkt",
+        "statisches Dehnen als Hauptteil"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 5,
+          "max": 12
+        },
+        "groupSize": {
+          "min": 4,
+          "max": 35
+        },
+        "preparationMinutes": 5,
+        "hardConstraintCount": 3,
+        "assertionCount": 42,
+        "reviewCounts": {
+          "entwurf": 33,
+          "unreviewed": 3,
+          "freigegeben": 5
+        }
+      }
+    },
+    {
+      "method": "autogrammjagd",
+      "prompt": "Entwirf eine 15-minütige Englisch-Aktivität für eine 6. Klasse (24 Lernende) zum Wortschatz rund um hobbies. Lernende bewegen sich mit einem Suchraster im Raum, befragen Mitschülerinnen und Mitschüler und sammeln zu Antworten kurze sprachliche Belege.",
+      "context": {
+        "grade": "6",
+        "subject": "Englisch",
+        "topic": "hobbies and free time",
+        "minutes": 15,
+        "learners": 24,
+        "space": "Klassenraum mit Bewegungsfläche"
+      },
+      "expected": [
+        "Suchraster mit fachlich passenden Aussagen/Fragen",
+        "mehrere echte Kurzgespräche",
+        "Unterschrift nur zusammen mit sprachlichem Beleg"
+      ],
+      "guardrails": [
+        "Bewegungswege freihalten",
+        "sprachliche Satzstarter anbieten"
+      ],
+      "failure_modes": [
+        "mechanisches Unterschriftensammeln ohne Gespräch"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 10,
+          "max": 20
+        },
+        "groupSize": {
+          "min": 8,
+          "max": 36
+        },
+        "preparationMinutes": 10,
+        "hardConstraintCount": 5,
+        "assertionCount": 48,
+        "reviewCounts": {
+          "entwurf": 37,
+          "unreviewed": 4,
+          "freigegeben": 7
+        }
+      }
+    },
+    {
+      "method": "barcamp",
+      "prompt": "Konzipiere einen 180-minütigen Barcamp-Lernblock für 24 Lernende der gymnasialen Oberstufe zum Thema Klimaanpassung in Kommunen. Die Gruppe soll Sessions selbst vorschlagen, auswählen, durchführen und Ergebnisse gemeinsam dokumentieren.",
+      "context": {
+        "grade": "11/12",
+        "subject": "fächerübergreifend",
+        "topic": "kommunale Klimaanpassung",
+        "minutes": 180,
+        "learners": 24,
+        "space": "mehrere Lernräume"
+      },
+      "expected": [
+        "Sessionplanung mit Lernenden",
+        "parallel oder nacheinander organisierte Sessions",
+        "gemeinsame Ergebnissicherung und Dokumentation"
+      ],
+      "guardrails": [
+        "Mindeststruktur und Zeitplan",
+        "fachliche Quellenbasis und Moderationsunterstützung"
+      ],
+      "failure_modes": [
+        "anekdotische Sessions ohne fachliche Tiefe"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 90,
+          "max": 300
+        },
+        "groupSize": {
+          "min": 12,
+          "max": 120
+        },
+        "preparationMinutes": 25,
+        "hardConstraintCount": 5,
+        "assertionCount": 60,
+        "reviewCounts": {
+          "entwurf": 51,
+          "unreviewed": 5,
+          "freigegeben": 4
+        }
+      }
+    },
+    {
+      "method": "belehrbarer-ki-agent",
+      "prompt": "Plane eine 25-minütige Lernphase für eine 10. Klasse Biologie (24 Lernende) zum Thema Fotosynthese. Die Lernenden sollen einem KI-Agenten den Prozess erklären, auf gezielte Rückfragen reagieren und anschließend ihr Verständnis ohne KI überprüfen.",
+      "context": {
+        "grade": "10",
+        "subject": "Biologie",
+        "topic": "Fotosynthese",
+        "minutes": 25,
+        "learners": 24,
+        "space": "Klassenraum mit Einzelgeräten"
+      },
+      "expected": [
+        "KI nimmt explizit die Rolle eines lernenden Gegenübers ein",
+        "Lernende erklären selbst und korrigieren Missverständnisse",
+        "abschließende fachliche Prüfung ohne KI"
+      ],
+      "guardrails": [
+        "KI-Zugang und Internet erforderlich",
+        "keine personenbezogenen Daten",
+        "Fachfehler der KI durch Lehrkraft/Material absichern"
+      ],
+      "failure_modes": [
+        "KI gibt fertige Erklärungen statt nachzufragen",
+        "unbemerkte Fachfehler"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 15,
+          "max": 35
+        },
+        "groupSize": {
+          "min": 1,
+          "max": 35
+        },
+        "preparationMinutes": 20,
+        "hardConstraintCount": 6,
+        "assertionCount": 60,
+        "reviewCounts": {
+          "entwurf": 47,
+          "unreviewed": 4,
+          "freigegeben": 9
+        }
+      }
+    },
+    {
+      "method": "beobachtungsbogen",
+      "prompt": "Plane eine 30-minütige Experimentierphase für eine 8. Klasse Chemie (24 Lernende) zum Thema Löslichkeit. Die Lehrkraft soll mit einem kurzen Beobachtungsbogen Fachverständnis, Vorgehensweisen und Unterstützungsbedarf erfassen und gezielt rückmelden.",
+      "context": {
+        "grade": "8",
+        "subject": "Chemie",
+        "topic": "Löslichkeit",
+        "minutes": 30,
+        "learners": 24,
+        "space": "Chemieraum"
+      },
+      "expected": [
+        "vorab 3–5 beobachtbare Kriterien",
+        "strukturierte Kurznotizen während der Arbeit",
+        "situative Lernhilfe und Rückmeldung in der Sicherung"
+      ],
+      "guardrails": [
+        "Bogen schlank halten",
+        "Sicherheitsregeln im Experiment beachten"
+      ],
+      "failure_modes": [
+        "zu viele Kriterien lenken vom Lernen ab"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 10,
+          "max": 45
+        },
+        "groupSize": {
+          "min": 2,
+          "max": 35
+        },
+        "preparationMinutes": 15,
+        "hardConstraintCount": 4,
+        "assertionCount": 53,
+        "reviewCounts": {
+          "entwurf": 39,
+          "unreviewed": 6,
+          "freigegeben": 8
+        }
+      }
+    },
+    {
+      "method": "bestimmungsuebung",
+      "prompt": "Plane für eine 6. Klasse Biologie (24 Lernende) eine 30-minütige Bestimmungsübung im Schulgarten. Partner bestimmen drei bis fünf Blätter mit einem altersgerechten Bestimmungsschlüssel und begründen ihre Zuordnung anhand sichtbarer Merkmale.",
+      "context": {
+        "grade": "6",
+        "subject": "Biologie",
+        "topic": "Blätter heimischer Bäume",
+        "minutes": 30,
+        "learners": 24,
+        "space": "Schulgarten"
+      },
+      "expected": [
+        "altersgerechter Schlüssel wird an einem Beispiel eingeführt",
+        "Partner bestimmen reale Objekte",
+        "Merkmale werden als Begründung dokumentiert und unsichere Fälle gemeinsam geklärt"
+      ],
+      "guardrails": [
+        "Außenort erforderlich",
+        "Schlüssel muss zur Stufe passen",
+        "keine Pflanzen beschädigen"
+      ],
+      "failure_modes": [
+        "Raten statt Merkmalsprüfung",
+        "zu komplexer Schlüssel"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 15,
+          "max": 40
+        },
+        "groupSize": {
+          "min": 2,
+          "max": 32
+        },
+        "preparationMinutes": 20,
+        "hardConstraintCount": 5,
+        "assertionCount": 62,
+        "reviewCounts": {
+          "entwurf": 48,
+          "unreviewed": 8,
+          "freigegeben": 6
+        }
+      }
+    },
+    {
+      "method": "bewegungspause",
+      "prompt": "Plane eine 3-minütige Bewegungspause für eine 5. Klasse Mathematik (25 Lernende) nach 25 Minuten Sitzarbeit. Sie soll ohne Körperkontakt am Platz möglich sein und einen ruhigen Übergang zurück zur Bruchaufgabe haben.",
+      "context": {
+        "grade": "5",
+        "subject": "Mathematik",
+        "topic": "Bruchrechnung",
+        "minutes": 3,
+        "learners": 25,
+        "space": "enger Klassenraum"
+      },
+      "expected": [
+        "kurze angeleitete Bewegungssequenz",
+        "Alternative im Sitzen",
+        "eindeutiges Abschluss-/Rückkehrsignal"
+      ],
+      "guardrails": [
+        "keine Körperkontakt- oder Vorführpflicht",
+        "Platzbedarf minimal"
+      ],
+      "failure_modes": [
+        "Rückkehr dauert länger als die Pause",
+        "Bloßstellung einzelner Lernender"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 2,
+          "max": 5
+        },
+        "groupSize": {
+          "min": 2,
+          "max": 200
+        },
+        "preparationMinutes": 2,
+        "hardConstraintCount": 2,
+        "assertionCount": 32,
+        "reviewCounts": {
+          "entwurf": 27,
+          "unreviewed": 2,
+          "freigegeben": 3
+        }
+      }
+    },
+    {
+      "method": "bisoziation",
+      "prompt": "Plane für eine 8. Klasse Deutsch (24 Lernende) eine 12-minütige kreative Schreibanbahnung zum Thema 'Eine Stadt im Jahr 2050'. Ein zufälliges Bild oder Wort soll mit der Zukunftsfrage verknüpft werden; anschließend sollen brauchbare Ideen fachlich und erzählerisch gefiltert werden.",
+      "context": {
+        "grade": "8",
+        "subject": "Deutsch",
+        "topic": "kreatives Schreiben: Stadt 2050",
+        "minutes": 12,
+        "learners": 24,
+        "space": "Klassenraum"
+      },
+      "expected": [
+        "sichtbare Ausgangsfrage",
+        "Zufallsimpuls und Sammlung seiner Merkmale",
+        "Übertragung auf das Thema und Auswahl tragfähiger Ideen"
+      ],
+      "guardrails": [
+        "kurze Schreib-/Notizmöglichkeit"
+      ],
+      "failure_modes": [
+        "beliebige Assoziation ohne Filterung"
+      ],
+      "profile": {
+        "status": "entwurf",
+        "durationMinutes": {
+          "min": 8,
+          "max": 15
+        },
+        "groupSize": {
+          "min": 2,
+          "max": 35
+        },
+        "preparationMinutes": 5,
+        "hardConstraintCount": 4,
+        "assertionCount": 52,
+        "reviewCounts": {
+          "entwurf": 43,
+          "unreviewed": 2,
+          "freigegeben": 6
+        }
+      }
+    }
+  ]
+}
