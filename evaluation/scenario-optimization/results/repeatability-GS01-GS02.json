@@ -1,0 +1,277 @@
+{
+  "run_id": "repeatability-2026-12-13-b",
+  "cases": [
+    {
+      "scenario_id": "GS01",
+      "identical": true,
+      "baseline": {
+        "chain_id": "konzeptaufbau",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "tps",
+            "dauerMin": 5,
+            "kettenschritt": "k1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "lehrgespraech",
+            "dauerMin": 15,
+            "kettenschritt": "k2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 16,
+            "kettenschritt": "k3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 9,
+            "kettenschritt": "k4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "abrufquiz",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "tps",
+            "minutes": 5,
+            "status": "kuratiert"
+          },
+          {
+            "id": "lehrgespraech",
+            "minutes": 15,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 16,
+            "status": "entwurf"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "abrufquiz",
+            "minutes": 0,
+            "status": "kuratiert"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "konzeptaufbau",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "tps",
+            "dauerMin": 5,
+            "kettenschritt": "k1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "lehrgespraech",
+            "dauerMin": 15,
+            "kettenschritt": "k2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 16,
+            "kettenschritt": "k3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 9,
+            "kettenschritt": "k4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "abrufquiz",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "tps",
+            "minutes": 5,
+            "status": "kuratiert"
+          },
+          {
+            "id": "lehrgespraech",
+            "minutes": 15,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 16,
+            "status": "entwurf"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "abrufquiz",
+            "minutes": 0,
+            "status": "kuratiert"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    },
+    {
+      "scenario_id": "GS02",
+      "identical": true,
+      "baseline": {
+        "chain_id": "prozedur",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "rosenshine-daily-review",
+            "dauerMin": 5,
+            "kettenschritt": "p1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "deduktives-erlaeutern",
+            "dauerMin": 15,
+            "kettenschritt": "p2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "peer-tutoring",
+            "dauerMin": 20,
+            "kettenschritt": "p3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "einzelarbeit-uebung",
+            "dauerMin": 5,
+            "kettenschritt": "p4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 8,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "rosenshine-daily-review",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "deduktives-erlaeutern",
+            "minutes": 15,
+            "status": "entwurf"
+          },
+          {
+            "id": "peer-tutoring",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "einzelarbeit-uebung",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "prozedur",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "rosenshine-daily-review",
+            "dauerMin": 5,
+            "kettenschritt": "p1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "deduktives-erlaeutern",
+            "dauerMin": 15,
+            "kettenschritt": "p2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "peer-tutoring",
+            "dauerMin": 20,
+            "kettenschritt": "p3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "einzelarbeit-uebung",
+            "dauerMin": 5,
+            "kettenschritt": "p4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 8,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "rosenshine-daily-review",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "deduktives-erlaeutern",
+            "minutes": 15,
+            "status": "entwurf"
+          },
+          {
+            "id": "peer-tutoring",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "einzelarbeit-uebung",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    }
+  ]
+}
