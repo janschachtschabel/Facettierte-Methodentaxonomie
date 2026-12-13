@@ -73,7 +73,7 @@ def main():
     args = p.parse_args()
     result = build_design(load(args.space), args.max_runs, args.seed)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{result['method']}: {result['selected_runs']} variants; uncovered pairs={result['uncovered_pair_assignments']}; wrote {args.out}")
 
 
