@@ -28,8 +28,7 @@ def build_design(spec, max_runs=40, seed=20261213):
     baseline = tuple(f.get("baseline", vals[0]) for f, vals in zip(factors, levels))
     candidates = list(itertools.product(*levels))
     if len(candidates) <= max_runs:
-        selected, uncovered = candidates, set()
-        method = "full_factorial"
+        selected, uncovered, method = candidates, set(), "full_factorial"
     else:
         rng = random.Random(seed)
         universe = {
@@ -52,18 +51,15 @@ def build_design(spec, max_runs=40, seed=20261213):
             selected.append(best)
             uncovered -= coverage(best)
         method = "greedy_pairwise_covering"
-    rows = []
-    for index, row in enumerate(selected):
-        rows.append({
-            "variant_id": "baseline" if row == baseline else f"v{index:03d}",
-            "is_baseline": row == baseline,
-            "values": {f["path"]: value for f, value in zip(factors, row)}
-        })
+    rows = [{
+        "variant_id": "baseline" if row == baseline else f"v{index:03d}",
+        "is_baseline": row == baseline,
+        "values": {f["source_symbol"]: value for f, value in zip(factors, row)}
+    } for index, row in enumerate(selected)]
     return {
         "seed": seed, "method": method, "factor_names": names,
         "candidate_combinations": len(candidates), "max_runs": max_runs,
-        "selected_runs": len(rows),
-        "uncovered_pair_assignments": len(uncovered),
+        "selected_runs": len(rows), "uncovered_pair_assignments": len(uncovered),
         "variants": rows
     }
 
