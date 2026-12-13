@@ -1,0 +1,8 @@
+{
+  "factors": [
+    {"name": "textDistance", "path": "ranking.textDistance", "baseline": 1.5, "levels": [1.0, 1.5, 2.0]},
+    {"name": "fachbereichFremd", "path": "ranking.fachbereichFremd", "baseline": 5, "levels": [3, 5, 7]},
+    {"name": "spezialisiertOhneAnlass", "path": "ranking.spezialisiertOhneAnlass", "baseline": 4.0, "levels": [2.0, 4.0, 6.0]},
+    {"name": "equivalenceTolerance", "path": "ranking.equivalenceTolerance", "baseline": 0.75, "levels": [0.25, 0.5, 0.75, 1.0]}
+  ]
+}
