@@ -1,0 +1,225 @@
+{
+  "run_id": "repeatability-2026-12-13-b",
+  "cases": [
+    {
+      "scenario_id": "GS13",
+      "identical": true,
+      "baseline": {
+        "chain_id": "urteilsbildung",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "aktuelle-stunde",
+            "dauerMin": 10,
+            "kettenschritt": "u1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "relevanzbaum",
+            "dauerMin": 26,
+            "kettenschritt": "u2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "fishbowl",
+            "dauerMin": 41,
+            "kettenschritt": "u3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "kriteriales-rubric",
+            "dauerMin": 13,
+            "kettenschritt": "u4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "aktuelle-stunde",
+            "minutes": 10,
+            "status": "entwurf"
+          },
+          {
+            "id": "relevanzbaum",
+            "minutes": 26,
+            "status": "entwurf"
+          },
+          {
+            "id": "fishbowl",
+            "minutes": 41,
+            "status": "entwurf"
+          },
+          {
+            "id": "kriteriales-rubric",
+            "minutes": 13,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 90
+      },
+      "replay": {
+        "chain_id": "urteilsbildung",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "aktuelle-stunde",
+            "dauerMin": 10,
+            "kettenschritt": "u1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "relevanzbaum",
+            "dauerMin": 26,
+            "kettenschritt": "u2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "fishbowl",
+            "dauerMin": 41,
+            "kettenschritt": "u3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "kriteriales-rubric",
+            "dauerMin": 13,
+            "kettenschritt": "u4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "aktuelle-stunde",
+            "minutes": 10,
+            "status": "entwurf"
+          },
+          {
+            "id": "relevanzbaum",
+            "minutes": 26,
+            "status": "entwurf"
+          },
+          {
+            "id": "fishbowl",
+            "minutes": 41,
+            "status": "entwurf"
+          },
+          {
+            "id": "kriteriales-rubric",
+            "minutes": 13,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 90
+      }
+    },
+    {
+      "scenario_id": "GS14",
+      "identical": true,
+      "baseline": {
+        "chain_id": "produktion",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "positionslinie",
+            "dauerMin": 8,
+            "kettenschritt": "pd1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "mind-mapping",
+            "dauerMin": 21,
+            "kettenschritt": "pd2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "gestaltungsaufgabe-gruppen",
+            "dauerMin": 45,
+            "kettenschritt": "pd3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "kompetenzraster-diagnose",
+            "dauerMin": 16,
+            "kettenschritt": "pd4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "positionslinie",
+            "minutes": 8,
+            "status": "entwurf"
+          },
+          {
+            "id": "mind-mapping",
+            "minutes": 21,
+            "status": "entwurf"
+          },
+          {
+            "id": "gestaltungsaufgabe-gruppen",
+            "minutes": 45,
+            "status": "entwurf"
+          },
+          {
+            "id": "kompetenzraster-diagnose",
+            "minutes": 16,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 90
+      },
+      "replay": {
+        "chain_id": "produktion",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "positionslinie",
+            "dauerMin": 8,
+            "kettenschritt": "pd1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "mind-mapping",
+            "dauerMin": 21,
+            "kettenschritt": "pd2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "gestaltungsaufgabe-gruppen",
+            "dauerMin": 45,
+            "kettenschritt": "pd3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "kompetenzraster-diagnose",
+            "dauerMin": 16,
+            "kettenschritt": "pd4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "positionslinie",
+            "minutes": 8,
+            "status": "entwurf"
+          },
+          {
+            "id": "mind-mapping",
+            "minutes": 21,
+            "status": "entwurf"
+          },
+          {
+            "id": "gestaltungsaufgabe-gruppen",
+            "minutes": 45,
+            "status": "entwurf"
+          },
+          {
+            "id": "kompetenzraster-diagnose",
+            "minutes": 16,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 90
+      }
+    }
+  ]
+}
