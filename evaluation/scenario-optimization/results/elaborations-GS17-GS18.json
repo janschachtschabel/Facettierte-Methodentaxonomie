@@ -1,0 +1,407 @@
+{
+  "run_id": "elaboration-20-2026-12-13",
+  "cases": [
+    {
+      "scenario_id": "GS17",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 1.83,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "erstwissen-ungesichert",
+            "vorwissen-aktiviert",
+            "konzept-gesichert",
+            "prozedur-gelaeufig",
+            "wissen-konsolidiert",
+            "lernstand-diagnostiziert"
+          ],
+          "dauerMin": 45,
+          "reichweite": "r3",
+          "wiederkehr": [
+            {
+              "anzahl": 3,
+              "baustein": "abrufquiz"
+            }
+          ],
+          "dauerAusserhalbMin": 15
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Englisch – Englisch Mediation\n\n- **Gesamtdauer:** 45 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Englisch Mediation\n- **Bereich:** Englisch – Englisch Mediation\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden wählen für eine englischsprachige Zielgruppe relevante Informationen aus einem deutschen Text aus, vermitteln sie sinngemäß und prüfen Adressatenbezug und Verständlichkeit.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Impulsreferat (Kurzinput)“ zu Englisch – Englisch Mediation an: Zentrale Leitfrage oder These an den Anfang stellen | Erarbeiten Englisch – Englisch Mediation mittels Impulsreferat (Kurzinput): Kernbegriffe oder Daten knapp präsentieren Direkt in Arbeitsauftrag oder Austausch überleiten | Impulsreferat (Kurzinput) · Plenum lehrergeleitet | 1–3 Kernfolien oder Tafelbild |\n| 15 min | Modellieren und erklären | Leitet „Strukturiertes Textmarkieren & Exzerpieren“ zu Englisch – Englisch Mediation an: Leitfrage zum Sachtext klären und Text zunächst überfliegend in Sinnabschnitte gliedern | Erarbeiten Englisch – Englisch Mediation mittels Strukturiertes Textmarkieren & Exzerpieren: Pro Abschnitt nur zentrale Schlüsselbegriffe markieren und eine kurze Randüberschrift notieren Kernaussagen aus den Randnotizen als knappes Exzerpt in eigenen Worten festhalten (inkl. Quellenangabe) | Strukturiertes Textmarkieren & Exzerpieren · Einzel, Partner | Sachtext mit breitem Notizrand, Textmarker / Bleistift, Exzerpt-Vorlage |\n| 20 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Englisch – Englisch Mediation an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Englisch – Englisch Mediation mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 5 min | Verteilt und verschachtelt wiederholen | Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Englisch – Englisch Mediation an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen | Erarbeiten Englisch – Englisch Mediation mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern | Strukturierte Einzelarbeit (Stillarbeit) · Einzel | Aufgabe oder Text für die Einzelarbeit |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Abrufquiz (ohne Notendruck)“ zu Englisch – Englisch Mediation an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Englisch – Englisch Mediation mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n\n### Durchführung Phase für Phase\n#### 1. Vorwissen aktivieren – Impulsreferat (Kurzinput) (5 min)\n- **Methodisches Vorgehen:** Methode „Impulsreferat (Kurzinput)“ am Thema Englisch – Englisch Mediation: 1. Zentrale Leitfrage oder These an den Anfang stellen 2. Kernbegriffe oder Daten knapp präsentieren 3. Direkt in Arbeitsauftrag oder Austausch überleiten (Kernkomponente: Strikte Zeitbegrenzung (5–10 min))\n- **Tätigkeit der Lehrkraft:** Leitet „Impulsreferat (Kurzinput)“ zu Englisch – Englisch Mediation an: Zentrale Leitfrage oder These an den Anfang stellen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Englisch – Englisch Mediation mittels Impulsreferat (Kurzinput): Kernbegriffe oder Daten knapp präsentieren Direkt in Arbeitsauftrag oder Austausch überleiten\n- **Materialien & OER:** 1–3 Kernfolien oder Tafelbild\n#### 2. Modellieren und erklären – Strukturiertes Textmarkieren & Exzerpieren (15 min)\n- **Methodisches Vorgehen:** Methode „Strukturiertes Textmarkieren & Exzerpieren“ am Thema Englisch – Englisch Mediation: 1. Leitfrage zum Sachtext klären und Text zunächst überfliegend in Sinnabschnitte gliedern 2. Pro Abschnitt nur zentrale Schlüsselbegriffe markieren und eine kurze Randüberschrift notieren 3. Kernaussagen aus den Randnotizen als knappes Exzerpt in eigenen Worten festhalten (inkl. Quellenangabe) 4. Mit Partnerperson vergleichen: Welche zentralen Aussagen fehlen oder wurden doppelt genannt? (Kernkomponente: Klare Such- bzw. Leitfrage steuert die Auswahl relevanter Textstellen)\n- **Tätigkeit der Lehrkraft:** Leitet „Strukturiertes Textmarkieren & Exzerpieren“ zu Englisch – Englisch Mediation an: Leitfrage zum Sachtext klären und Text zunächst überfliegend in Sinnabschnitte gliedern\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Englisch – Englisch Mediation mittels Strukturiertes Textmarkieren & Exzerpieren: Pro Abschnitt nur zentrale Schlüsselbegriffe markieren und eine kurze Randüberschrift notieren Kernaussagen aus den Randnotizen als knappes Exzerpt in eigenen Worten festhalten (inkl. Quellenangabe)\n- **Materialien & OER:** Sachtext mit breitem Notizrand, Textmarker / Bleistift, Exzerpt-Vorlage\n#### 3. Geleitete, dann selbstständige Übung – Peer-Tutoring (20 min)\n- **Methodisches Vorgehen:** Methode „Peer-Tutoring“ am Thema Englisch – Englisch Mediation: 1. Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben 2. Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben 3. Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine 4. Auf Signal nach etwa zehn Minuten die Rollen tauschen 5. Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf (Kernkomponente: Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit)\n- **Tätigkeit der Lehrkraft:** Leitet „Peer-Tutoring“ zu Englisch – Englisch Mediation an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Englisch – Englisch Mediation mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine\n- **Materialien & OER:** Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel\n#### 4. Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Methodisches Vorgehen:** Methode „Strukturierte Einzelarbeit (Stillarbeit)“ am Thema Englisch – Englisch Mediation: 1. Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen 2. Störungsfreie Einzelarbeitsphase einhalten 3. Selbstkontrolle oder Übergang in Partnerabgleich sichern (Kernkomponente: Geschützte individuelle Denk- und Übungszeit)\n- **Tätigkeit der Lehrkraft:** Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Englisch – Englisch Mediation an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Englisch – Englisch Mediation mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern\n- **Materialien & OER:** Aufgabe oder Text für die Einzelarbeit\n#### 5. Wiederkehr in Folgestunden (3× à 5 min) – Abrufquiz (ohne Notendruck) (in Folgestunden, 15 min)\n- **Methodisches Vorgehen:** Methode „Abrufquiz (ohne Notendruck)“ am Thema Englisch – Englisch Mediation: 1. Drei bis acht Fragen ohne Hilfsmittel beantworten 2. Lösungen vergleichen 3. Lücken notieren 4. Nach einigen Tagen mit gemischten Fragen wiederholen (Kernkomponente: Abruf aus dem Gedächtnis)\n- **Tätigkeit der Lehrkraft:** Leitet „Abrufquiz (ohne Notendruck)“ zu Englisch – Englisch Mediation an: Drei bis acht Fragen ohne Hilfsmittel beantworten\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Englisch – Englisch Mediation mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren\n- **Materialien & OER:** Fragen auf Papier oder im Quizsystem\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Wiederkehr in Folgestunden:** Abrufquiz (ohne Notendruck) (3× à 5 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Vorwissen aktivieren",
+            "durationMin": 5,
+            "methodId": "impulsreferat",
+            "methodName": "Impulsreferat (Kurzinput)",
+            "methodProcedure": "Methode „Impulsreferat (Kurzinput)“ am Thema Englisch – Englisch Mediation: 1. Zentrale Leitfrage oder These an den Anfang stellen 2. Kernbegriffe oder Daten knapp präsentieren 3. Direkt in Arbeitsauftrag oder Austausch überleiten (Kernkomponente: Strikte Zeitbegrenzung (5–10 min))",
+            "teacherAction": "Leitet „Impulsreferat (Kurzinput)“ zu Englisch – Englisch Mediation an: Zentrale Leitfrage oder These an den Anfang stellen",
+            "learnerAction": "Erarbeiten Englisch – Englisch Mediation mittels Impulsreferat (Kurzinput): Kernbegriffe oder Daten knapp präsentieren Direkt in Arbeitsauftrag oder Austausch überleiten",
+            "groupAdaptations": {},
+            "materialsAndOer": "1–3 Kernfolien oder Tafelbild"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Modellieren und erklären",
+            "durationMin": 15,
+            "methodId": "text-exzerpieren",
+            "methodName": "Strukturiertes Textmarkieren & Exzerpieren",
+            "methodProcedure": "Methode „Strukturiertes Textmarkieren & Exzerpieren“ am Thema Englisch – Englisch Mediation: 1. Leitfrage zum Sachtext klären und Text zunächst überfliegend in Sinnabschnitte gliedern 2. Pro Abschnitt nur zentrale Schlüsselbegriffe markieren und eine kurze Randüberschrift notieren 3. Kernaussagen aus den Randnotizen als knappes Exzerpt in eigenen Worten festhalten (inkl. Quellenangabe) 4. Mit Partnerperson vergleichen: Welche zentralen Aussagen fehlen oder wurden doppelt genannt? (Kernkomponente: Klare Such- bzw. Leitfrage steuert die Auswahl relevanter Textstellen)",
+            "teacherAction": "Leitet „Strukturiertes Textmarkieren & Exzerpieren“ zu Englisch – Englisch Mediation an: Leitfrage zum Sachtext klären und Text zunächst überfliegend in Sinnabschnitte gliedern",
+            "learnerAction": "Erarbeiten Englisch – Englisch Mediation mittels Strukturiertes Textmarkieren & Exzerpieren: Pro Abschnitt nur zentrale Schlüsselbegriffe markieren und eine kurze Randüberschrift notieren Kernaussagen aus den Randnotizen als knappes Exzerpt in eigenen Worten festhalten (inkl. Quellenangabe)",
+            "groupAdaptations": {},
+            "materialsAndOer": "Sachtext mit breitem Notizrand, Textmarker / Bleistift, Exzerpt-Vorlage"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Geleitete, dann selbstständige Übung",
+            "durationMin": 20,
+            "methodId": "peer-tutoring",
+            "methodName": "Peer-Tutoring",
+            "methodProcedure": "Methode „Peer-Tutoring“ am Thema Englisch – Englisch Mediation: 1. Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben 2. Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben 3. Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine 4. Auf Signal nach etwa zehn Minuten die Rollen tauschen 5. Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf (Kernkomponente: Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit)",
+            "teacherAction": "Leitet „Peer-Tutoring“ zu Englisch – Englisch Mediation an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben",
+            "learnerAction": "Erarbeiten Englisch – Englisch Mediation mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Verteilt und verschachtelt wiederholen",
+            "durationMin": 5,
+            "methodId": "einzelarbeit-uebung",
+            "methodName": "Strukturierte Einzelarbeit (Stillarbeit)",
+            "methodProcedure": "Methode „Strukturierte Einzelarbeit (Stillarbeit)“ am Thema Englisch – Englisch Mediation: 1. Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen 2. Störungsfreie Einzelarbeitsphase einhalten 3. Selbstkontrolle oder Übergang in Partnerabgleich sichern (Kernkomponente: Geschützte individuelle Denk- und Übungszeit)",
+            "teacherAction": "Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Englisch – Englisch Mediation an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen",
+            "learnerAction": "Erarbeiten Englisch – Englisch Mediation mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabe oder Text für die Einzelarbeit"
+          },
+          {
+            "key": "step-4",
+            "orderLabel": "5",
+            "phaseLabel": "Wiederkehr in Folgestunden (3× à 5 min)",
+            "durationMin": 0,
+            "methodId": "abrufquiz",
+            "methodName": "Abrufquiz (ohne Notendruck)",
+            "methodProcedure": "Methode „Abrufquiz (ohne Notendruck)“ am Thema Englisch – Englisch Mediation: 1. Drei bis acht Fragen ohne Hilfsmittel beantworten 2. Lösungen vergleichen 3. Lücken notieren 4. Nach einigen Tagen mit gemischten Fragen wiederholen (Kernkomponente: Abruf aus dem Gedächtnis)",
+            "teacherAction": "Leitet „Abrufquiz (ohne Notendruck)“ zu Englisch – Englisch Mediation an: Drei bis acht Fragen ohne Hilfsmittel beantworten",
+            "learnerAction": "Erarbeiten Englisch – Englisch Mediation mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren",
+            "groupAdaptations": {},
+            "materialsAndOer": "Fragen auf Papier oder im Quizsystem",
+            "wiederkehr": true,
+            "dauerAusserhalbMin": 15
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Englisch Mediation\n- **Bereich:** Englisch – Englisch Mediation\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden wählen für eine englischsprachige Zielgruppe relevante Informationen aus einem deutschen Text aus, vermitteln sie sinngemäß und prüfen Adressatenbezug und Verständlichkeit.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Impulsreferat (Kurzinput)“ zu Englisch – Englisch Mediation an: Zentrale Leitfrage oder These an den Anfang stellen | Erarbeiten Englisch – Englisch Mediation mittels Impulsreferat (Kurzinput): Kernbegriffe oder Daten knapp präsentieren Direkt in Arbeitsauftrag oder Austausch überleiten | Impulsreferat (Kurzinput) · Plenum lehrergeleitet | 1–3 Kernfolien oder Tafelbild |\n| 15 min | Modellieren und erklären | Leitet „Strukturiertes Textmarkieren & Exzerpieren“ zu Englisch – Englisch Mediation an: Leitfrage zum Sachtext klären und Text zunächst überfliegend in Sinnabschnitte gliedern | Erarbeiten Englisch – Englisch Mediation mittels Strukturiertes Textmarkieren & Exzerpieren: Pro Abschnitt nur zentrale Schlüsselbegriffe markieren und eine kurze Randüberschrift notieren Kernaussagen aus den Randnotizen als knappes Exzerpt in eigenen Worten festhalten (inkl. Quellenangabe) | Strukturiertes Textmarkieren & Exzerpieren · Einzel, Partner | Sachtext mit breitem Notizrand, Textmarker / Bleistift, Exzerpt-Vorlage |\n| 20 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Englisch – Englisch Mediation an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Englisch – Englisch Mediation mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 5 min | Verteilt und verschachtelt wiederholen | Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Englisch – Englisch Mediation an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen | Erarbeiten Englisch – Englisch Mediation mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern | Strukturierte Einzelarbeit (Stillarbeit) · Einzel | Aufgabe oder Text für die Einzelarbeit |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Abrufquiz (ohne Notendruck)“ zu Englisch – Englisch Mediation an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Englisch – Englisch Mediation mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Wiederkehr in Folgestunden:** Abrufquiz (ohne Notendruck) (3× à 5 min, außerhalb der 45 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Englisch · THEMA: Englisch Mediation · GESAMTDAUER: 45 min\nBildungsstufe: Sekundarstufe I · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden wählen für eine englischsprachige Zielgruppe relevante Informationen aus einem deutschen Text aus, vermitteln sie sinngemäß und prüfen Adressatenbezug und Verständlichkeit.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Vorwissen aktivieren\",\"dauerMin\":5,\"methode\":\"Impulsreferat (Kurzinput)\"},{\"order\":\"2\",\"phase\":\"Modellieren und erklären\",\"dauerMin\":15,\"methode\":\"Strukturiertes Textmarkieren & Exzerpieren\"},{\"order\":\"3\",\"phase\":\"Geleitete, dann selbstständige Übung\",\"dauerMin\":20,\"methode\":\"Peer-Tutoring\"},{\"order\":\"4\",\"phase\":\"Verteilt und verschachtelt wiederholen\",\"dauerMin\":5,\"methode\":\"Strukturierte Einzelarbeit (Stillarbeit)\"},{\"order\":\"5\",\"phase\":\"Wiederkehr in Folgestunden (3× à 5 min)\",\"dauerMin\":0,\"methode\":\"Abrufquiz (ohne Notendruck)\"}]\nPrüfstatus: Formal gültig (45 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Englisch Mediation\n- **Bereich:** Englisch – Englisch Mediation\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden wählen für eine englischsprachige Zielgruppe relevante Informationen aus einem deutschen Text aus, vermitteln sie sinngemäß und prüfen Adressatenbezug und Verständlichkeit.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Impulsreferat (Kurzinput)“ zu Englisch – Englisch Mediation an: Zentrale Leitfrage oder These an den Anfang stellen | Erarbeiten Englisch – Englisch Mediation mittels Impulsreferat (Kurzinput): Kernbegriffe oder Daten knapp präsentieren Direkt in Arbeitsauftrag oder Austausch überleiten | Impulsreferat (Kurzinput) · Plenum lehrergeleitet | 1–3 Kernfolien oder Tafelbild |\n| 15 min | Modellieren und erklären | Leitet „Strukturiertes Textmarkieren & Exzerpieren“ zu Englisch – Englisch Mediation an: Leitfrage zum Sachtext klären und Text zunächst überfliegend in Sinnabschnitte gliedern | Erarbeiten Englisch – Englisch Mediation mittels Strukturiertes Textmarkieren & Exzerpieren: Pro Abschnitt nur zentrale Schlüsselbegriffe markieren und eine kurze Randüberschrift notieren Kernaussagen aus den Randnotizen als knappes Exzerpt in eigenen Worten festhalten (inkl. Quellenangabe) | Strukturiertes Textmarkieren & Exzerpieren · Einzel, Partner | Sachtext mit breitem Notizrand, Textmarker / Bleistift, Exzerpt-Vorlage |\n| 20 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Englisch – Englisch Mediation an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Englisch – Englisch Mediation mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 5 min | Verteilt und verschachtelt wiederholen | Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Englisch – Englisch Mediation an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen | Erarbeiten Englisch – Englisch Mediation mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern | Strukturierte Einzelarbeit (Stillarbeit) · Einzel | Aufgabe oder Text für die Einzelarbeit |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Abrufquiz (ohne Notendruck)“ zu Englisch – Englisch Mediation an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Englisch – Englisch Mediation mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Wiederkehr in Folgestunden:** Abrufquiz (ohne Notendruck) (3× à 5 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"impulsreferat\",\"name\":\"Impulsreferat (Kurzinput)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Knapper, zugespitzter Kurzvortrag von maximal 5 bis 10 Minuten als thematischer Anstoß für anschließende Eigenarbeit oder Diskussion.\",\"problem\":\"Eine Gruppe braucht einen gemeinsamen fachlichen Startpunkt, ohne die Unterrichtszeit mit einem langen Vortrag zu füllen.\",\"durchfuehrung\":[\"Zentrale Leitfrage oder These an den Anfang stellen\",\"Kernbegriffe oder Daten knapp präsentieren\",\"Direkt in Arbeitsauftrag oder Austausch überleiten\"],\"material\":[\"1–3 Kernfolien oder Tafelbild\"],\"kernkomponente\":[\"Strikte Zeitbegrenzung (5–10 min)\",\"Zuspitzung auf eine Leitfrage oder These\"],\"qualitaetsrisiko\":[\"Ausweiten zum langen Monolog\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Praxistradition der Hochschul- und Erwachsenendidaktik; knappe Segmentierung entspricht Aufmerksamkeitsbefunden\",\"quelle\":\"Meyer 1987; Mattes 2011\",\"geltung\":\"Allgemeindidaktische Praxisempfehlung, keine isolierte Meta-Analyse\"}],\"quellen\":[{\"titel\":\"Wikipedia: Referat (Vortrag)\",\"url\":\"https://de.wikipedia.org/wiki/Referat_(Vortrag)\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Bundeszentrale für politische Bildung (bpb): Lernen & Methoden\",\"url\":\"https://www.bpb.de/lernen/\",\"quelltyp\":\"institution\"}]},{\"kennung\":\"text-exzerpieren\",\"name\":\"Strukturiertes Textmarkieren & Exzerpieren\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Systematische Texterschließungsmethode, bei der Lernende Sachtexte unter einer Leitfrage abschnittsweise gliedern, gezielt Schlüsselbegriffe markieren, Randnotizen formulieren und ein eigenständiges Exzerpt verfassen.\",\"problem\":\"Unangeleitetes Markieren führt oft zu komplett bunt eingefärbten Textseiten ohne tiefes Textverständnis.\",\"durchfuehrung\":[\"Leitfrage zum Sachtext klären und Text zunächst überfliegend in Sinnabschnitte gliedern\",\"Pro Abschnitt nur zentrale Schlüsselbegriffe markieren und eine kurze Randüberschrift notieren\",\"Kernaussagen aus den Randnotizen als knappes Exzerpt in eigenen Worten festhalten (inkl. Quellenangabe)\",\"Mit Partnerperson vergleichen: Welche zentralen Aussagen fehlen oder wurden doppelt genannt?\"],\"material\":[\"Sachtext mit breitem Notizrand\",\"Textmarker / Bleistift\",\"Exzerpt-Vorlage\"],\"kernkomponente\":[\"Klare Such- bzw. Leitfrage steuert die Auswahl relevanter Textstellen\",\"Maximal 10–15 % Schlüsselwörter markieren statt ganzer Absätze\",\"Abschnittsüberschriften und Exzerpt konsequent in eigenen Worten formulieren\"],\"qualitaetsrisiko\":[\"Übermäßiges Markieren ganzer Sätze und bloßes Abschreiben statt eigenen Formulierens\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Unangeleitetes Markieren hat geringen Nutzen; strukturiertes Zusammenfassen in eigenen Worten fördert Textverstehen nachweislich\",\"quelle\":\"Dunlosky et al. 2013; Fiorella & Mayer 2016\",\"geltung\":\"Sachtextarbeit, Sekundarstufe und Hochschule\"}],\"quellen\":[{\"titel\":\"Herr Kalt: Informationen sinnvoll zusammenfassen\",\"url\":\"https://herr-kalt.de/arbeitsmethoden/informationen-sinnvoll-zusammenfassen\",\"quelltyp\":\"oer\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Wikipedia: Exzerpt\",\"url\":\"https://de.wikipedia.org/wiki/Exzerpt\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"peer-tutoring\",\"name\":\"Peer-Tutoring\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende üben einen bereits eingeführten Stoff in festen Tutor-Tutand-Paaren: Eine Person stellt die Aufgaben und korrigiert nach einer festen Routine, die andere antwortet, dann wechseln die Rollen.\",\"problem\":\"In der Übungsphase kommt die einzelne Person im Klassenverband selten zu Wort und erhält kaum sofortige Rückmeldung auf ihre Antworten.\",\"durchfuehrung\":[\"Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben\",\"Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben\",\"Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine\",\"Auf Signal nach etwa zehn Minuten die Rollen tauschen\",\"Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf\"],\"material\":[\"Aufgabenkarten oder Aufgabenblatt mit Lösungen\",\"Karte mit der Korrekturroutine\",\"Timer oder Signal für den Rollenwechsel\"],\"raumhinweis\":\"Paare sitzen nebeneinander oder gegenüber; die Lehrkraft geht herum und hört zu\",\"kernkomponente\":[\"Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit\",\"Eingeübte Korrekturroutine: Fehler benennen, richtige Lösung zeigen, Aufgabe erneut lösen lassen\",\"Aufgaben mit Lösungen in der Hand der tutorierenden Person\"],\"qualitaetsrisiko\":[\"Tutorin oder Tutor sagt die Lösung vor, statt die Aufgabe nach der Korrektur erneut lösen zu lassen\",\"Dauerhaft feste Rollen (stark hilft schwach) ohne Rollenwechsel beschämen und nehmen der stärkeren Person Übungszeit\",\"Aufgaben ohne eindeutige Lösung überfordern die Korrektur durch Gleichaltrige\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Metaanalysen finden kleine bis mittlere positive Effekte auf die Leistung der Tutanden (Cohen, Kulik & Kulik 1982: etwa 0,40 Standardabweichungen) und kleinere, ebenfalls positive Effekte für die Tutorinnen und Tutoren (etwa 0,33). Strukturierte Programme mit Rollenwechsel wie CWPT und PALS sind in kontrollierten Studien belegt.\",\"quelle\":\"Cohen, Kulik & Kulik 1982; Leung 2015; Greenwood, Delquadri & Hall 1989; Fuchs et al. 1997\",\"geltung\":\"Vor allem Lesen, Rechtschreiben und Mathematik in Primarstufe und Sekundarstufe I; strukturierte, vorab trainierte Programme\",\"umstritten\":\"Effekte hängen an Struktur, Training und Aufgabenart; für offene, wenig strukturierte Paararbeit gelten sie nicht\"}],\"quellen\":[{\"titel\":\"Cohen, P. A., Kulik, J. A. & Kulik, C.-L. C. (1982): Educational outcomes of tutoring: A meta-analysis of findings. American Educational Research Journal 19(2)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Greenwood, C. R., Delquadri, J. C. & Hall, R. V. (1989): Longitudinal effects of classwide peer tutoring. Journal of Educational Psychology 81(3)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Fuchs, D., Fuchs, L. S., Mathes, P. G. & Simmons, D. C. (1997): Peer-Assisted Learning Strategies: Making classrooms more responsive to diversity. American Educational Research Journal 34(1)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Topping, K. J. (1996): The effectiveness of peer tutoring in further and higher education: A typology and review of the literature. Higher Education 32(3)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Leung, K. C. (2015): Preliminary empirical model of crucial determinants of best practice for peer tutoring on academic achievement. Journal of Educational Psychology 107(2)\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"einzelarbeit-uebung\",\"name\":\"Strukturierte Einzelarbeit (Stillarbeit)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Ruhige, zeitlich begrenzte Einzelphase zur konzentrierten Verarbeitung, Textlektüre oder individuellen Übung mit Lösungskontrolle.\",\"problem\":\"Ohne ruhige individuelle Verarbeitungszeit fehlt die Grundlage für fruchtbare Gespräche und sicheres Üben.\",\"durchfuehrung\":[\"Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen\",\"Störungsfreie Einzelarbeitsphase einhalten\",\"Selbstkontrolle oder Übergang in Partnerabgleich sichern\"],\"material\":[\"Aufgabe oder Text für die Einzelarbeit\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Geschützte individuelle Denk- und Übungszeit\",\"Klare Rückmelde- oder Kontrollmöglichkeit\"],\"qualitaetsrisiko\":[\"Unbemerkte Fehlkonzepte verfestigen sich ohne Kontrollschritt\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Einzelarbeit\",\"url\":\"https://de.wikipedia.org/wiki/Einzelarbeit\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"abrufquiz\",\"name\":\"Abrufquiz (ohne Notendruck)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kurzes, unbenotetes Abrufen von Wissen aus dem Gedächtnis mit unmittelbarer Rückmeldung zur Festigung.\",\"problem\":\"Gelerntes wird schnell vergessen, und erneutes Lesen täuscht Sicherheit vor.\",\"durchfuehrung\":[\"Drei bis acht Fragen ohne Hilfsmittel beantworten\",\"Lösungen vergleichen\",\"Lücken notieren\",\"Nach einigen Tagen mit gemischten Fragen wiederholen\"],\"material\":[\"Fragen auf Papier oder im Quizsystem\"],\"kernkomponente\":[\"Abruf aus dem Gedächtnis\",\"Geringe Bewertungsrelevanz\",\"Rückmeldung\"],\"qualitaetsrisiko\":[\"Wiedererkennen statt Abruf\",\"Notendruck\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Testing-Effekt g ≈ 0,50–0,61; im regulären Unterricht g ≈ 0,50\",\"quelle\":\"Rowland 2014; Adesope et al. 2017; Yang et al. 2021\",\"geltung\":\"Labor und regulärer Unterricht, Schule und Hochschule; international\"},{\"grad\":\"A\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Verteilte Wiederholung verbessert das Behalten gegenüber massierter\",\"quelle\":\"Cepeda et al. 2006; Dunlosky et al. 2013\",\"geltung\":\"Überwiegend Labor und Hochschule, USA\"}],\"quellen\":[{\"titel\":\"Wikipedia (en): Testing effect\",\"url\":\"https://en.wikipedia.org/wiki/Testing_effect\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Yang et al. (2021): Testing boosts classroom learning (Psychological Bulletin)\",\"quelltyp\":\"fachliteratur\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    },
+    {
+      "scenario_id": "GS18",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 0.69,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "problem-erschlossen",
+            "vorwissen-aktiviert",
+            "konzept-gesichert",
+            "erstwissen-ungesichert",
+            "loesungsversuche",
+            "prozedur-gelaeufig",
+            "lernen-reflektiert",
+            "lernstand-diagnostiziert"
+          ],
+          "dauerMin": 90,
+          "reichweite": "r3",
+          "wiederkehr": []
+        },
+        "ausarbeitung": "# Unterrichtsentwurf mit Lernsituation: Einzelhandel – Berufliche Kundenreklamation\n\n- **Gesamtdauer:** 90 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Berufliche Kundenreklamation\n- **Bereich:** Einzelhandel – Berufliche Kundenreklamation\n- **Dauer:** 90 min (Lernsituation)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Berufliche Bildung · Auszubildende\n- **Dokument:** Unterrichtsentwurf mit Lernsituation\n\n## 2. Lernvoraussetzungen der Auszubildenden\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Auszubildenden bearbeiten eine Reklamation entlang der vollständigen Handlung, prüfen rechtliche Rahmenbedingungen, führen ein Kundengespräch und bewerten die Lösung.\n- **Begleitziele:** keine\n\n## 4. Einordnung in das Lernfeld\nLernfeld nicht angegeben.\n\n## 5. Verlaufsplan der Lernsituation\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Auszubildenden | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Auftrag analysieren, informieren | Leitet „Stummer Impuls (Provokation)“ zu Einzelhandel – Berufliche Kundenreklamation an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 28 min | Planen und entscheiden | Leitet „Geleitet-entdeckendes Lernen“ zu Einzelhandel – Berufliche Kundenreklamation an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 40 min | Ausführen | Leitet „Lösungsbeispiele mit Fading“ zu Einzelhandel – Berufliche Kundenreklamation an: Vollständig gelöstes Beispiel durcharbeiten | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Lösungsbeispiele mit Fading: Lösungsschritte begründen Beispiele mit ausgelassenen Schritten ergänzen | Lösungsbeispiele mit Fading · Einzel, Partner | Beispielserie mit schrittweise ausgeblendeten Lösungsschritten |\n| 12 min | Kontrollieren | Leitet „Diagnosebogen & Kompetenzraster-Check“ zu Einzelhandel – Berufliche Kundenreklamation an: Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Diagnosebogen & Kompetenzraster-Check: Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen | Diagnosebogen & Kompetenzraster-Check · Einzel | Diagnosebogen mit Musterlösung und Materialverweisen |\n| 5 min | Bewerten und reflektieren | Leitet „One-Minute-Paper“ zu Einzelhandel – Berufliche Kundenreklamation an: Zwei Leitfragen einblenden | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels One-Minute-Paper: Lernende antworten 2 min anonym oder namentlich auf Zettel/Formular Lehrkraft sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde | One-Minute-Paper · Einzel | Karteikarten oder digitales Kurzformular |\n\n### Durchführung Phase für Phase\n#### 1. Auftrag analysieren, informieren – Stummer Impuls (Provokation) (5 min)\n- **Methodisches Vorgehen:** Methode „Stummer Impuls (Provokation)“ am Thema Einzelhandel – Berufliche Kundenreklamation: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)\n- **Tätigkeit der Lehrkraft:** Leitet „Stummer Impuls (Provokation)“ zu Einzelhandel – Berufliche Kundenreklamation an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\n- **Tätigkeit der Auszubildenden:** Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\n- **Materialien & OER:** Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\n#### 2. Planen und entscheiden – Geleitet-entdeckendes Lernen (28 min)\n- **Methodisches Vorgehen:** Methode „Geleitet-entdeckendes Lernen“ am Thema Einzelhandel – Berufliche Kundenreklamation: 1. Klares Erkundungsproblem und strukturiertes Material bereitstellen 2. Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten 3. Entdeckungen im Plenum vergleichen und prüfen 4. Zentrale Erkenntnis explizit festhalten (Kernkomponente: Passende Strukturhilfen und Rückmeldung während der Erkundung)\n- **Tätigkeit der Lehrkraft:** Leitet „Geleitet-entdeckendes Lernen“ zu Einzelhandel – Berufliche Kundenreklamation an: Klares Erkundungsproblem und strukturiertes Material bereitstellen\n- **Tätigkeit der Auszubildenden:** Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen\n- **Materialien & OER:** Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen\n#### 3. Ausführen – Lösungsbeispiele mit Fading (40 min)\n- **Methodisches Vorgehen:** Methode „Lösungsbeispiele mit Fading“ am Thema Einzelhandel – Berufliche Kundenreklamation: 1. Vollständig gelöstes Beispiel durcharbeiten 2. Lösungsschritte begründen 3. Beispiele mit ausgelassenen Schritten ergänzen 4. Aufgaben ohne Hilfe lösen (Kernkomponente: Vollständige Lösung)\n- **Tätigkeit der Lehrkraft:** Leitet „Lösungsbeispiele mit Fading“ zu Einzelhandel – Berufliche Kundenreklamation an: Vollständig gelöstes Beispiel durcharbeiten\n- **Tätigkeit der Auszubildenden:** Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Lösungsbeispiele mit Fading: Lösungsschritte begründen Beispiele mit ausgelassenen Schritten ergänzen\n- **Materialien & OER:** Beispielserie mit schrittweise ausgeblendeten Lösungsschritten\n#### 4. Kontrollieren – Diagnosebogen & Kompetenzraster-Check (12 min)\n- **Methodisches Vorgehen:** Methode „Diagnosebogen & Kompetenzraster-Check“ am Thema Einzelhandel – Berufliche Kundenreklamation: 1. Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten 2. Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren 3. Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen (Kernkomponente: Konkrete „Ich kann“-Beschreibungen)\n- **Tätigkeit der Lehrkraft:** Leitet „Diagnosebogen & Kompetenzraster-Check“ zu Einzelhandel – Berufliche Kundenreklamation an: Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten\n- **Tätigkeit der Auszubildenden:** Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Diagnosebogen & Kompetenzraster-Check: Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen\n- **Materialien & OER:** Diagnosebogen mit Musterlösung und Materialverweisen\n#### 5. Bewerten und reflektieren – One-Minute-Paper (5 min)\n- **Methodisches Vorgehen:** Methode „One-Minute-Paper“ am Thema Einzelhandel – Berufliche Kundenreklamation: 1. Zwei Leitfragen einblenden 2. Lernende antworten 2 min anonym oder namentlich auf Zettel/Formular 3. Lehrkraft sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde (Kernkomponente: Kernpunkt + unklarster Punkt (Muddiest Point))\n- **Tätigkeit der Lehrkraft:** Leitet „One-Minute-Paper“ zu Einzelhandel – Berufliche Kundenreklamation an: Zwei Leitfragen einblenden\n- **Tätigkeit der Auszubildenden:** Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels One-Minute-Paper: Lernende antworten 2 min anonym oder namentlich auf Zettel/Formular Lehrkraft sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde\n- **Materialien & OER:** Karteikarten oder digitales Kurzformular\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Prüfschritt:** Kontrollieren – Diagnosebogen & Kompetenzraster-Check (12 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Bewerten und reflektieren – One-Minute-Paper (5 min)\n\n## Module (Unterrichtsentwurf mit Lernsituation)\n\n### Handlungssituation\n_auszufüllen_\n\n### Phasen der vollständigen Handlung\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Auftrag analysieren, informieren",
+            "durationMin": 5,
+            "methodId": "stummer-impuls",
+            "methodName": "Stummer Impuls (Provokation)",
+            "methodProcedure": "Methode „Stummer Impuls (Provokation)“ am Thema Einzelhandel – Berufliche Kundenreklamation: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)",
+            "teacherAction": "Leitet „Stummer Impuls (Provokation)“ zu Einzelhandel – Berufliche Kundenreklamation an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen",
+            "learnerAction": "Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln",
+            "groupAdaptations": {},
+            "materialsAndOer": "Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Planen und entscheiden",
+            "durationMin": 28,
+            "methodId": "entdeckendes-lernen",
+            "methodName": "Geleitet-entdeckendes Lernen",
+            "methodProcedure": "Methode „Geleitet-entdeckendes Lernen“ am Thema Einzelhandel – Berufliche Kundenreklamation: 1. Klares Erkundungsproblem und strukturiertes Material bereitstellen 2. Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten 3. Entdeckungen im Plenum vergleichen und prüfen 4. Zentrale Erkenntnis explizit festhalten (Kernkomponente: Passende Strukturhilfen und Rückmeldung während der Erkundung)",
+            "teacherAction": "Leitet „Geleitet-entdeckendes Lernen“ zu Einzelhandel – Berufliche Kundenreklamation an: Klares Erkundungsproblem und strukturiertes Material bereitstellen",
+            "learnerAction": "Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Ausführen",
+            "durationMin": 40,
+            "methodId": "loesungsbeispiele",
+            "methodName": "Lösungsbeispiele mit Fading",
+            "methodProcedure": "Methode „Lösungsbeispiele mit Fading“ am Thema Einzelhandel – Berufliche Kundenreklamation: 1. Vollständig gelöstes Beispiel durcharbeiten 2. Lösungsschritte begründen 3. Beispiele mit ausgelassenen Schritten ergänzen 4. Aufgaben ohne Hilfe lösen (Kernkomponente: Vollständige Lösung)",
+            "teacherAction": "Leitet „Lösungsbeispiele mit Fading“ zu Einzelhandel – Berufliche Kundenreklamation an: Vollständig gelöstes Beispiel durcharbeiten",
+            "learnerAction": "Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Lösungsbeispiele mit Fading: Lösungsschritte begründen Beispiele mit ausgelassenen Schritten ergänzen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Beispielserie mit schrittweise ausgeblendeten Lösungsschritten"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Kontrollieren",
+            "durationMin": 12,
+            "methodId": "kompetenzraster-diagnose",
+            "methodName": "Diagnosebogen & Kompetenzraster-Check",
+            "methodProcedure": "Methode „Diagnosebogen & Kompetenzraster-Check“ am Thema Einzelhandel – Berufliche Kundenreklamation: 1. Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten 2. Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren 3. Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen (Kernkomponente: Konkrete „Ich kann“-Beschreibungen)",
+            "teacherAction": "Leitet „Diagnosebogen & Kompetenzraster-Check“ zu Einzelhandel – Berufliche Kundenreklamation an: Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten",
+            "learnerAction": "Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Diagnosebogen & Kompetenzraster-Check: Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Diagnosebogen mit Musterlösung und Materialverweisen"
+          },
+          {
+            "key": "step-4",
+            "orderLabel": "5",
+            "phaseLabel": "Bewerten und reflektieren",
+            "durationMin": 5,
+            "methodId": "one-minute-paper",
+            "methodName": "One-Minute-Paper",
+            "methodProcedure": "Methode „One-Minute-Paper“ am Thema Einzelhandel – Berufliche Kundenreklamation: 1. Zwei Leitfragen einblenden 2. Lernende antworten 2 min anonym oder namentlich auf Zettel/Formular 3. Lehrkraft sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde (Kernkomponente: Kernpunkt + unklarster Punkt (Muddiest Point))",
+            "teacherAction": "Leitet „One-Minute-Paper“ zu Einzelhandel – Berufliche Kundenreklamation an: Zwei Leitfragen einblenden",
+            "learnerAction": "Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels One-Minute-Paper: Lernende antworten 2 min anonym oder namentlich auf Zettel/Formular Lehrkraft sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde",
+            "groupAdaptations": {},
+            "materialsAndOer": "Karteikarten oder digitales Kurzformular"
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "berufsschule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf mit Lernsituation",
+            "einheit": "Lernsituation",
+            "groessereEinheit": "Lernfeld",
+            "lehrende": "Lehrkraft",
+            "lernende": "Auszubildende"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Auszubildenden",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Berufliche Kundenreklamation\n- **Bereich:** Einzelhandel – Berufliche Kundenreklamation\n- **Dauer:** 90 min (Lernsituation)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Berufliche Bildung · Auszubildende\n- **Dokument:** Unterrichtsentwurf mit Lernsituation"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Auszubildenden",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Auszubildenden bearbeiten eine Reklamation entlang der vollständigen Handlung, prüfen rechtliche Rahmenbedingungen, führen ein Kundengespräch und bewerten die Lösung.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in das Lernfeld",
+              "inhalt": "Lernfeld nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Lernsituation",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Auszubildenden | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Auftrag analysieren, informieren | Leitet „Stummer Impuls (Provokation)“ zu Einzelhandel – Berufliche Kundenreklamation an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 28 min | Planen und entscheiden | Leitet „Geleitet-entdeckendes Lernen“ zu Einzelhandel – Berufliche Kundenreklamation an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 40 min | Ausführen | Leitet „Lösungsbeispiele mit Fading“ zu Einzelhandel – Berufliche Kundenreklamation an: Vollständig gelöstes Beispiel durcharbeiten | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Lösungsbeispiele mit Fading: Lösungsschritte begründen Beispiele mit ausgelassenen Schritten ergänzen | Lösungsbeispiele mit Fading · Einzel, Partner | Beispielserie mit schrittweise ausgeblendeten Lösungsschritten |\n| 12 min | Kontrollieren | Leitet „Diagnosebogen & Kompetenzraster-Check“ zu Einzelhandel – Berufliche Kundenreklamation an: Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Diagnosebogen & Kompetenzraster-Check: Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen | Diagnosebogen & Kompetenzraster-Check · Einzel | Diagnosebogen mit Musterlösung und Materialverweisen |\n| 5 min | Bewerten und reflektieren | Leitet „One-Minute-Paper“ zu Einzelhandel – Berufliche Kundenreklamation an: Zwei Leitfragen einblenden | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels One-Minute-Paper: Lernende antworten 2 min anonym oder namentlich auf Zettel/Formular Lehrkraft sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde | One-Minute-Paper · Einzel | Karteikarten oder digitales Kurzformular |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Prüfschritt:** Kontrollieren – Diagnosebogen & Kompetenzraster-Check (12 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Bewerten und reflektieren – One-Minute-Paper (5 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "handlungssituation",
+              "name": "Handlungssituation",
+              "inhalt": ""
+            },
+            {
+              "id": "phasen-vollstaendige-handlung",
+              "name": "Phasen der vollständigen Handlung",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf mit Lernsituation) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Berufsschule · Lehrende: Lehrkraft · Lernende: Auszubildende · Einheit: Lernsituation · größere Einheit: Lernfeld. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Auszubildenden | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Auszubildenden\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in das Lernfeld\n5. ## Verlaufsplan der Lernsituation\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Handlungssituation, Phasen der vollständigen Handlung (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Einzelhandel · THEMA: Berufliche Kundenreklamation · GESAMTDAUER: 90 min\nBildungsstufe: Berufliche Bildung · Planungsprofil: Berufsschule · Lehrende: Lehrkraft · Lernende: Auszubildende · Einheit: Lernsituation · größere Einheit: Lernfeld\nLernziele:\nDie Auszubildenden bearbeiten eine Reklamation entlang der vollständigen Handlung, prüfen rechtliche Rahmenbedingungen, führen ein Kundengespräch und bewerten die Lösung.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Auftrag analysieren, informieren\",\"dauerMin\":5,\"methode\":\"Stummer Impuls (Provokation)\"},{\"order\":\"2\",\"phase\":\"Planen und entscheiden\",\"dauerMin\":28,\"methode\":\"Geleitet-entdeckendes Lernen\"},{\"order\":\"3\",\"phase\":\"Ausführen\",\"dauerMin\":40,\"methode\":\"Lösungsbeispiele mit Fading\"},{\"order\":\"4\",\"phase\":\"Kontrollieren\",\"dauerMin\":12,\"methode\":\"Diagnosebogen & Kompetenzraster-Check\"},{\"order\":\"5\",\"phase\":\"Bewerten und reflektieren\",\"dauerMin\":5,\"methode\":\"One-Minute-Paper\"}]\nPrüfstatus: Formal gültig (90 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Berufliche Kundenreklamation\n- **Bereich:** Einzelhandel – Berufliche Kundenreklamation\n- **Dauer:** 90 min (Lernsituation)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Berufliche Bildung · Auszubildende\n- **Dokument:** Unterrichtsentwurf mit Lernsituation\n\n## 2. Lernvoraussetzungen der Auszubildenden\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Auszubildenden bearbeiten eine Reklamation entlang der vollständigen Handlung, prüfen rechtliche Rahmenbedingungen, führen ein Kundengespräch und bewerten die Lösung.\n- **Begleitziele:** keine\n\n## 4. Einordnung in das Lernfeld\nLernfeld nicht angegeben.\n\n## 5. Verlaufsplan der Lernsituation\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Auszubildenden | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Auftrag analysieren, informieren | Leitet „Stummer Impuls (Provokation)“ zu Einzelhandel – Berufliche Kundenreklamation an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 28 min | Planen und entscheiden | Leitet „Geleitet-entdeckendes Lernen“ zu Einzelhandel – Berufliche Kundenreklamation an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 40 min | Ausführen | Leitet „Lösungsbeispiele mit Fading“ zu Einzelhandel – Berufliche Kundenreklamation an: Vollständig gelöstes Beispiel durcharbeiten | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Lösungsbeispiele mit Fading: Lösungsschritte begründen Beispiele mit ausgelassenen Schritten ergänzen | Lösungsbeispiele mit Fading · Einzel, Partner | Beispielserie mit schrittweise ausgeblendeten Lösungsschritten |\n| 12 min | Kontrollieren | Leitet „Diagnosebogen & Kompetenzraster-Check“ zu Einzelhandel – Berufliche Kundenreklamation an: Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels Diagnosebogen & Kompetenzraster-Check: Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen | Diagnosebogen & Kompetenzraster-Check · Einzel | Diagnosebogen mit Musterlösung und Materialverweisen |\n| 5 min | Bewerten und reflektieren | Leitet „One-Minute-Paper“ zu Einzelhandel – Berufliche Kundenreklamation an: Zwei Leitfragen einblenden | Erarbeiten Einzelhandel – Berufliche Kundenreklamation mittels One-Minute-Paper: Lernende antworten 2 min anonym oder namentlich auf Zettel/Formular Lehrkraft sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde | One-Minute-Paper · Einzel | Karteikarten oder digitales Kurzformular |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Prüfschritt:** Kontrollieren – Diagnosebogen & Kompetenzraster-Check (12 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Bewerten und reflektieren – One-Minute-Paper (5 min)\n\n## Module (Unterrichtsentwurf mit Lernsituation)\n\n### Handlungssituation\n_auszufüllen_\n\n### Phasen der vollständigen Handlung\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"stummer-impuls\",\"name\":\"Stummer Impuls (Provokation)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Ein aussagekräftiges Bild, Objekt, Zitat oder Datenrätsel wird ohne Kommentar präsentiert und löst eigenständige Beobachtungen, Fragen und Hypothesen aus.\",\"problem\":\"Lehrkraftfragen zum Stundeneinstieg engen den Blick oft zu früh ein und verhindern eigene Fragen der Lernenden.\",\"durchfuehrung\":[\"Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\",\"Stille Beobachtungszeit geben (30–60 s)\",\"Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\"],\"material\":[\"Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\"],\"kernkomponente\":[\"Kognitiv anregender, nicht trivialer Impuls\",\"Aushalten von Stille und eigener Beobachtungszeit\",\"Sammeln von Beobachtungen und Fragen vor der Deutung\"],\"qualitaetsrisiko\":[\"Impuls bleibt rätselhaft ohne klare Überleitung ins Stundenthema\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Klassische Einstiegstechnik der allgemeinen Didaktik (u. a. Grell & Grell, Meyer)\",\"quelle\":\"Meyer 1987; Mattes 2011\",\"geltung\":\"Alle Bildungsstufen, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Unterrichtseinstieg\",\"url\":\"https://de.wikipedia.org/wiki/Unterrichtseinstieg\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"entdeckendes-lernen\",\"name\":\"Geleitet-entdeckendes Lernen\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende erkunden ein vorbereitetes Problem- oder Materialfeld eigenständig mit gezielten Hinweisen, Strukturhilfen und abschließender Systematisierung.\",\"problem\":\"Eigene Erkenntnisprozesse sollen gefördert werden, ohne Novizen durch unangeleitetes Suchen zu überfordern.\",\"durchfuehrung\":[\"Klares Erkundungsproblem und strukturiertes Material bereitstellen\",\"Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten\",\"Entdeckungen im Plenum vergleichen und prüfen\",\"Zentrale Erkenntnis explizit festhalten\"],\"material\":[\"Vorbereitetes Problem- oder Materialfeld zum Thema\",\"Impulsfragen oder gestufte Hilfen\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Passende Strukturhilfen und Rückmeldung während der Erkundung\",\"Explizite Sicherung der entdeckten Regel/Struktur\"],\"qualitaetsrisiko\":[\"Ohne Anleitung sinkt die Wirksamkeit deutlich unter explizite Instruktion (Alfieri et al. 2011)\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Geleitet-entdeckendes Lernen mit Hilfen übertrifft sowohl unangeleitetes Entdecken als auch reinen Vortrag (d ≈ 0,30).\",\"quelle\":\"Alfieri et al. 2011; Lazonder & Harmsen 2016\",\"geltung\":\"Schule und Hochschule, insb. MINT\",\"umstritten\":\"Abgrenzung zu direkter Instruktion bei geringem Vorwissen (Sweller et al. 2024)\"}],\"quellen\":[{\"titel\":\"Wikipedia: Entdeckendes Lernen\",\"url\":\"https://de.wikipedia.org/wiki/Entdeckendes_Lernen\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"loesungsbeispiele\",\"name\":\"Lösungsbeispiele mit Fading\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Novizen analysieren vollständig ausgearbeitete Lösungswege und übernehmen schrittweise ausgeblendete Teilschritte (Fading).\",\"problem\":\"Problemlösen überfordert Anfänger, weil die Suche nach dem Lösungsweg die Aufmerksamkeit bindet.\",\"durchfuehrung\":[\"Vollständig gelöstes Beispiel durcharbeiten\",\"Lösungsschritte begründen\",\"Beispiele mit ausgelassenen Schritten ergänzen\",\"Aufgaben ohne Hilfe lösen\"],\"material\":[\"Beispielserie mit schrittweise ausgeblendeten Lösungsschritten\"],\"kernkomponente\":[\"Vollständige Lösung\",\"Selbsterklärung\",\"Schrittweises Ausblenden\"],\"qualitaetsrisiko\":[\"Expertise-Reversal\",\"Überfliegen ohne Prompts\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Lösungsbeispiele g ≈ 0,48 auf Mathematikleistung\",\"quelle\":\"Barbieri et al. 2023\",\"geltung\":\"Mathematik, Primarstufe bis Hochschule\",\"umstritten\":\"Selbsterklärungsprompts wirkten dort als negativer Moderator; die Selbsterklärungsforschung findet positive Effekte (Bisra et al. 2018)\"},{\"grad\":\"A\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Expertise-Reversal: Der Vorteil starker Anleitung kehrt sich mit wachsendem Vorwissen um\",\"quelle\":\"Kalyuga et al. 2003; Tetzlaff et al. 2025\",\"geltung\":\"Schule und Hochschule, überwiegend MINT; international\"}],\"quellen\":[{\"titel\":\"Wikipedia: Lernen aus Lösungsbeispielen\",\"url\":\"https://de.wikipedia.org/wiki/Lernen_aus_L%C3%B6sungsbeispielen\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Barbieri et al. (2023): Worked Examples Meta-Analysis\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"kompetenzraster-diagnose\",\"name\":\"Diagnosebogen & Kompetenzraster-Check\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende schätzen ihr Können vor oder während einer Einheit anhand konkreter Kompetenzstufen ein und prüfen ihre Einschätzung an kurzen Beispielaufgaben.\",\"problem\":\"Reine Selbsteinschätzungen sind oft ungenau; Lernende brauchen konkrete Ankeraufgaben, um ihren Übungsbedarf zu erkennen.\",\"durchfuehrung\":[\"Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten\",\"Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren\",\"Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen\"],\"material\":[\"Diagnosebogen mit Musterlösung und Materialverweisen\"],\"kernkomponente\":[\"Konkrete „Ich kann“-Beschreibungen\",\"Mindestens eine Kurzaufgabe pro Zeile zur Selbstprüfung\",\"Verweis auf passende Übungsmaterialien\"],\"qualitaetsrisiko\":[\"Reines Ankreuzen ohne Aufgabenprüfung und ohne anschließende Förderung\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Kriteriengeleitete Selbsteinschätzung mit Verankerung fördert Selbstregulation und Leistung leicht bis mittel\",\"quelle\":\"Panadero, Brown & Strijbos 2016\",\"geltung\":\"Schule und Hochschule, international\"}],\"quellen\":[{\"titel\":\"Wikipedia: Kompetenzraster\",\"url\":\"https://de.wikipedia.org/wiki/Kompetenzraster\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Panadero, Brown & Strijbos (2016): Self-assessment\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"one-minute-paper\",\"name\":\"One-Minute-Paper\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Am Ende einer Sitzung beantworten alle in ein bis zwei Minuten schriftlich zwei Fragen: „Was war heute am wichtigsten?“ und „Welche Frage bleibt offen?“.\",\"problem\":\"Lehrkräfte erfahren in großen Kursen nicht, welche Verständnisfragen nach der Sitzung offen geblieben sind.\",\"durchfuehrung\":[\"Zwei Leitfragen einblenden\",\"Lernende antworten 2 min anonym oder namentlich auf Zettel/Formular\",\"Lehrkraft sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde\"],\"material\":[\"Karteikarten oder digitales Kurzformular\"],\"kernkomponente\":[\"Kernpunkt + unklarster Punkt (Muddiest Point)\",\"Sichtbares Aufgreifen der offenen Fragen zu Beginn der Folgestunde\"],\"qualitaetsrisiko\":[\"Zettel werden eingesammelt, aber nicht ausgewertet\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Weit verbreitete Classroom Assessment Technique in Hochschulen; kleine positive Effekte auf Verstehen und Kurszufriedenheit in Einzelstudien\",\"quelle\":\"Angelo & Cross 1993; Stead 2005\",\"geltung\":\"Hochschule und Sek II, international\"}],\"quellen\":[{\"titel\":\"Wikipedia: One-Minute-Paper\",\"url\":\"https://de.wikipedia.org/wiki/One-Minute-Paper\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Angelo & Cross (1993): Classroom Assessment Techniques\",\"quelltyp\":\"fachliteratur\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    }
+  ]
+}
