@@ -26,7 +26,14 @@
         "gruppe": 20,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 3. Klasse soll Bruchteile als gleich große Teile eines Ganzen verstehen, Brüche an Streifen und Kreisen darstellen und Zähler und Nenner erklären. Die Kinder arbeiten mit Papierstreifen und vergleichen ihre Darstellungen."
+        "text": "Eine 3. Klasse soll Bruchteile als gleich große Teile eines Ganzen verstehen, Brüche an Streifen und Kreisen darstellen und Zähler und Nenner erklären. Die Kinder arbeiten mit Papierstreifen und vergleichen ihre Darstellungen.",
+        "fach": "Mathematik",
+        "thema": "Brüche verstehen",
+        "lernziele": "Die Lernenden erklären Zähler und Nenner, stellen einfache Brüche an gleich großen Teilen dar und begründen die Gleichheit der Teile.",
+        "zielart": "konzepte",
+        "lernzielniveau": "verstehen",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -62,7 +69,14 @@
         "gruppe": 24,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 4. Klasse soll die schriftliche Division mit Rest verstehen und an Sachaufgaben anwenden. Die Lernenden erklären Rechenwege, erkennen typische Fehler und führen die Probe durch."
+        "text": "Eine 4. Klasse soll die schriftliche Division mit Rest verstehen und an Sachaufgaben anwenden. Die Lernenden erklären Rechenwege, erkennen typische Fehler und führen die Probe durch.",
+        "fach": "Mathematik",
+        "thema": "Schriftliche Division mit Rest",
+        "lernziele": "Die Lernenden führen die schriftliche Division mit Rest verständnisbasiert aus, deuten den Rest im Sachkontext und prüfen das Ergebnis.",
+        "zielart": "prozeduren",
+        "lernzielniveau": "anwenden",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -98,7 +112,14 @@
         "gruppe": 22,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 3. Klasse unterscheidet Nomen, Verben und Adjektive in kurzen Texten. Die Kinder entdecken Merkmale, ordnen Wörter begründet zu und formulieren eigene Beispielsätze."
+        "text": "Eine 3. Klasse unterscheidet Nomen, Verben und Adjektive in kurzen Texten. Die Kinder entdecken Merkmale, ordnen Wörter begründet zu und formulieren eigene Beispielsätze.",
+        "fach": "Deutsch",
+        "thema": "Wortarten unterscheiden",
+        "lernziele": "Die Lernenden unterscheiden Nomen, Verben und Adjektive anhand sprachlicher Merkmale, begründen Zuordnungen und bilden eigene Beispielsätze.",
+        "zielart": "konzepte",
+        "lernzielniveau": "verstehen",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -133,7 +154,14 @@
         "gruppe": 23,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 4. Klasse erschließt einen Sachtext über Bienen. Die Kinder markieren Schlüsselbegriffe, versehen Abschnitte mit Zwischenüberschriften und fassen zentrale Informationen in eigenen Worten zusammen."
+        "text": "Eine 4. Klasse erschließt einen Sachtext über Bienen. Die Kinder markieren Schlüsselbegriffe, versehen Abschnitte mit Zwischenüberschriften und fassen zentrale Informationen in eigenen Worten zusammen.",
+        "fach": "Deutsch",
+        "thema": "Lesestrategien Sachtext",
+        "lernziele": "Die Lernenden erschließen einen Sachtext mit Lesestrategien, identifizieren zentrale Informationen und fassen Abschnitte in eigenen Worten zusammen.",
+        "zielart": "rezeption",
+        "lernzielniveau": "analysieren",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -169,7 +197,14 @@
         "gruppe": 21,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 4. Klasse erklärt Verdunstung, Kondensation und Niederschlag im Wasserkreislauf. Die Kinder beobachten ein einfaches Modell, ordnen Prozesskarten und erklären den Kreislauf mit einem beschrifteten Schaubild."
+        "text": "Eine 4. Klasse erklärt Verdunstung, Kondensation und Niederschlag im Wasserkreislauf. Die Kinder beobachten ein einfaches Modell, ordnen Prozesskarten und erklären den Kreislauf mit einem beschrifteten Schaubild.",
+        "fach": "Biologie",
+        "thema": "Wasserkreislauf",
+        "lernziele": "Die Lernenden erklären Verdunstung, Kondensation und Niederschlag als zusammenhängende Prozesse und stellen den Wasserkreislauf korrekt dar.",
+        "zielart": "konzepte",
+        "lernzielniveau": "verstehen",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -205,7 +240,14 @@
         "gruppe": 24,
         "raum": "fachraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 6. Klasse untersucht in Gruppen, unter welchen Bedingungen eine Glühlampe in einem einfachen Stromkreis leuchtet. Die Lernenden formulieren Vermutungen, bauen sichere Schaltungen, variieren jeweils eine Bedingung und halten Beobachtungen fest."
+        "text": "Eine 6. Klasse untersucht in Gruppen, unter welchen Bedingungen eine Glühlampe in einem einfachen Stromkreis leuchtet. Die Lernenden formulieren Vermutungen, bauen sichere Schaltungen, variieren jeweils eine Bedingung und halten Beobachtungen fest.",
+        "fach": "Physik",
+        "thema": "Stromkreis experimentell",
+        "lernziele": "Die Lernenden planen und führen einen sicheren Versuch zum einfachen Stromkreis durch, variieren Bedingungen kontrolliert und erklären ihre Beobachtungen.",
+        "zielart": "problemloesen",
+        "lernzielniveau": "anwenden",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -241,7 +283,14 @@
         "gruppe": 26,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 7. Klasse erklärt Fotosynthese und die Bedeutung von Licht, Wasser und Kohlenstoffdioxid. Die Lernenden erschließen ein Schaubild, bringen Prozesskarten in eine Reihenfolge und prüfen ihre Erklärung an einem Fall."
+        "text": "Eine 7. Klasse erklärt Fotosynthese und die Bedeutung von Licht, Wasser und Kohlenstoffdioxid. Die Lernenden erschließen ein Schaubild, bringen Prozesskarten in eine Reihenfolge und prüfen ihre Erklärung an einem Fall.",
+        "fach": "Biologie",
+        "thema": "Fotosynthese erklären",
+        "lernziele": "Die Lernenden erklären die Fotosynthese mit Stoffen und Energie, rekonstruieren den Prozess und wenden das Modell auf veränderte Bedingungen an.",
+        "zielart": "konzepte",
+        "lernzielniveau": "verstehen",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -277,7 +326,14 @@
         "gruppe": 25,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 8. Klasse Deutsch verfasst einen argumentativen Kommentar zur Frage, ob Hausaufgaben abgeschafft werden sollten. Die Lernenden entwickeln eine These, stützen sie mit Argumenten und Beispielen, berücksichtigen einen Einwand und überarbeiten den Text anhand von Kriterien."
+        "text": "Eine 8. Klasse Deutsch verfasst einen argumentativen Kommentar zur Frage, ob Hausaufgaben abgeschafft werden sollten. Die Lernenden entwickeln eine These, stützen sie mit Argumenten und Beispielen, berücksichtigen einen Einwand und überarbeiten den Text anhand von Kriterien.",
+        "fach": "Deutsch",
+        "thema": "Argumentativer Kommentar",
+        "lernziele": "Die Lernenden verfassen einen argumentativen Kommentar mit klarer These, begründeten Argumenten und Belegen, behandeln einen Einwand und überarbeiten den Text kriteriengeleitet.",
+        "zielart": "gestalten",
+        "lernzielniveau": "erschaffen",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -313,7 +369,14 @@
         "gruppe": 24,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 8. Klasse Geschichte untersucht zwei widersprüchliche historische Quellen zur Industrialisierung. Die Lernenden bestimmen Urheber, Perspektive und Entstehungskontext, vergleichen Aussagen und formulieren eine quellenkritische Einschätzung."
+        "text": "Eine 8. Klasse Geschichte untersucht zwei widersprüchliche historische Quellen zur Industrialisierung. Die Lernenden bestimmen Urheber, Perspektive und Entstehungskontext, vergleichen Aussagen und formulieren eine quellenkritische Einschätzung.",
+        "fach": "Geschichte",
+        "thema": "Quellenkritik Geschichte",
+        "lernziele": "Die Lernenden analysieren Urheber, Perspektive und Entstehungskontext historischer Quellen, vergleichen Aussagen und begründen ein quellenkritisches Urteil.",
+        "zielart": "urteilen",
+        "lernzielniveau": "bewerten",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -348,7 +411,14 @@
         "gruppe": 24,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 7. Klasse Französisch übt eine Situation im Café. Die Lernenden fragen Speisen und Getränke nach, bestellen, reagieren höflich und führen in wechselnden Rollen ein kurzes Gespräch. Satzstarter stehen zur Verfügung."
+        "text": "Eine 7. Klasse Französisch übt eine Situation im Café. Die Lernenden fragen Speisen und Getränke nach, bestellen, reagieren höflich und führen in wechselnden Rollen ein kurzes Gespräch. Satzstarter stehen zur Verfügung.",
+        "fach": "Französisch",
+        "thema": "Französisch Rollenspiel",
+        "lernziele": "Die Lernenden führen ein kurzes französisches Cafégespräch, fragen nach, bestellen höflich, reagieren angemessen und wechseln die Gesprächsrollen.",
+        "zielart": "prozeduren",
+        "lernzielniveau": "anwenden",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -384,7 +454,14 @@
         "gruppe": 26,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 7. Klasse bestimmt Grundwert, Prozentwert und Prozentsatz in Rabatt- und Preisaufgaben. Die Lernenden wählen passende Rechenwege, begründen die Zuordnung und prüfen Ergebnisse auf Plausibilität."
+        "text": "Eine 7. Klasse bestimmt Grundwert, Prozentwert und Prozentsatz in Rabatt- und Preisaufgaben. Die Lernenden wählen passende Rechenwege, begründen die Zuordnung und prüfen Ergebnisse auf Plausibilität.",
+        "fach": "Mathematik",
+        "thema": "Prozentrechnung anwenden",
+        "lernziele": "Die Lernenden bestimmen Grundwert, Prozentwert und Prozentsatz in Sachaufgaben, wählen und begründen Rechenwege und prüfen Ergebnisse.",
+        "zielart": "prozeduren",
+        "lernzielniveau": "anwenden",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -420,7 +497,14 @@
         "gruppe": 24,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 7. Klasse erstellt aus Karten ein Nahrungsnetz für einen See. Die Lernenden unterscheiden Produzenten, Konsumenten und Destruenten und erklären Folgen, wenn eine Art stark zurückgeht."
+        "text": "Eine 7. Klasse erstellt aus Karten ein Nahrungsnetz für einen See. Die Lernenden unterscheiden Produzenten, Konsumenten und Destruenten und erklären Folgen, wenn eine Art stark zurückgeht.",
+        "fach": "Biologie",
+        "thema": "Ökosystem Nahrungsnetz",
+        "lernziele": "Die Lernenden erstellen ein Nahrungsnetz, unterscheiden Produzenten, Konsumenten und Destruenten und erklären Folgen einer Veränderung im Ökosystem.",
+        "zielart": "konzepte",
+        "lernzielniveau": "analysieren",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -456,7 +540,14 @@
         "gruppe": 27,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 9. Klasse beurteilt die Einführung eines autofreien Stadtzentrums. Die Lernenden analysieren Interessen verschiedener Gruppen, prüfen Argumente und Daten, entwickeln ein begründetes Sachurteil und reflektieren Zielkonflikte."
+        "text": "Eine 9. Klasse beurteilt die Einführung eines autofreien Stadtzentrums. Die Lernenden analysieren Interessen verschiedener Gruppen, prüfen Argumente und Daten, entwickeln ein begründetes Sachurteil und reflektieren Zielkonflikte.",
+        "fach": "Politik",
+        "thema": "Politische Urteilsbildung",
+        "lernziele": "Die Lernenden analysieren Interessen und Daten zur Verkehrspolitik, wägen Argumente ab und formulieren ein kriteriengeleitetes Sachurteil.",
+        "zielart": "urteilen",
+        "lernzielniveau": "bewerten",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -492,7 +583,14 @@
         "gruppe": 22,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 8. Klasse gestaltet eine Collage zum Thema Identität. Die Lernenden untersuchen Bildkompositionen, erproben Kontraste und Perspektiven, erstellen einen eigenen Entwurf und erläutern gestalterische Entscheidungen."
+        "text": "Eine 8. Klasse gestaltet eine Collage zum Thema Identität. Die Lernenden untersuchen Bildkompositionen, erproben Kontraste und Perspektiven, erstellen einen eigenen Entwurf und erläutern gestalterische Entscheidungen.",
+        "fach": "Kunst",
+        "thema": "Kunst Bildkomposition",
+        "lernziele": "Die Lernenden gestalten eine Collage zum Thema Identität, setzen Komposition, Kontraste und Perspektive bewusst ein und erläutern ihre Gestaltungsentscheidungen.",
+        "zielart": "gestalten",
+        "lernzielniveau": "erschaffen",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -528,7 +626,14 @@
         "gruppe": 24,
         "raum": "sporthalle",
         "maxTechnik": "t-keine",
-        "text": "Eine 7. Klasse verbessert das obere Zuspiel im Volleyball. Die Lernenden üben zunächst ohne Ball, dann paarweise mit kontrollierten Zuspielen und wenden die Technik in einer vereinfachten Spielform an."
+        "text": "Eine 7. Klasse verbessert das obere Zuspiel im Volleyball. Die Lernenden üben zunächst ohne Ball, dann paarweise mit kontrollierten Zuspielen und wenden die Technik in einer vereinfachten Spielform an.",
+        "fach": "Sport",
+        "thema": "Sport Volleyball",
+        "lernziele": "Die Lernenden verbessern das obere Zuspiel im Volleyball, wenden technische Bewegungsmerkmale in Übungs- und Spielsituationen an und nutzen Rückmeldung.",
+        "zielart": "bewegung",
+        "lernzielniveau": "anwenden",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -564,7 +669,14 @@
         "gruppe": 24,
         "raum": "fachraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 8. Klasse trennt ein Gemisch aus Sand, Salz und Wasser. Die Lernenden planen Filtration und Eindampfen, führen die Schritte unter Sicherheitsregeln durch und erklären die genutzten Stoffeigenschaften."
+        "text": "Eine 8. Klasse trennt ein Gemisch aus Sand, Salz und Wasser. Die Lernenden planen Filtration und Eindampfen, führen die Schritte unter Sicherheitsregeln durch und erklären die genutzten Stoffeigenschaften.",
+        "fach": "Chemie",
+        "thema": "Chemie Stofftrennung",
+        "lernziele": "Die Lernenden planen und führen Filtration und Eindampfen sicher durch, erklären die genutzten Stoffeigenschaften und beurteilen die Trennverfahren.",
+        "zielart": "prozeduren",
+        "lernzielniveau": "anwenden",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -600,7 +712,14 @@
         "gruppe": 25,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 9. Klasse vermittelt einer englischsprachigen Austauschgruppe die wichtigsten Informationen aus einer deutschen Schulankündigung. Die Lernenden wählen adressatengerechte Inhalte aus, formulieren sie verständlich auf Englisch und prüfen den Zweck."
+        "text": "Eine 9. Klasse vermittelt einer englischsprachigen Austauschgruppe die wichtigsten Informationen aus einer deutschen Schulankündigung. Die Lernenden wählen adressatengerechte Inhalte aus, formulieren sie verständlich auf Englisch und prüfen den Zweck.",
+        "fach": "Englisch",
+        "thema": "Englisch Mediation",
+        "lernziele": "Die Lernenden wählen für eine englischsprachige Zielgruppe relevante Informationen aus einem deutschen Text aus, vermitteln sie sinngemäß und prüfen Adressatenbezug und Verständlichkeit.",
+        "zielart": "prozeduren",
+        "lernzielniveau": "anwenden",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -636,7 +755,14 @@
         "gruppe": 20,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Auszubildende im ersten Ausbildungsjahr Einzelhandel bearbeiten einen Reklamationsfall. Sie klären Kundenanliegen, prüfen Belege und rechtliche Rahmenbedingungen, entwickeln eine kundenorientierte Lösung und reflektieren ihr Gespräch."
+        "text": "Auszubildende im ersten Ausbildungsjahr Einzelhandel bearbeiten einen Reklamationsfall. Sie klären Kundenanliegen, prüfen Belege und rechtliche Rahmenbedingungen, entwickeln eine kundenorientierte Lösung und reflektieren ihr Gespräch.",
+        "fach": "Einzelhandel",
+        "thema": "Berufliche Kundenreklamation",
+        "lernziele": "Die Auszubildenden bearbeiten eine Reklamation entlang der vollständigen Handlung, prüfen rechtliche Rahmenbedingungen, führen ein Kundengespräch und bewerten die Lösung.",
+        "zielart": "handlung",
+        "lernzielniveau": "anwenden",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -672,7 +798,14 @@
         "gruppe": 24,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 11. Klasse interpretiert Datensätze zu Mediennutzung Jugendlicher. Die Lernenden wählen Lage- und Streuungsmaße, vergleichen Darstellungen, erkennen irreführende Visualisierungen und formulieren begründete Aussagen."
+        "text": "Eine 11. Klasse interpretiert Datensätze zu Mediennutzung Jugendlicher. Die Lernenden wählen Lage- und Streuungsmaße, vergleichen Darstellungen, erkennen irreführende Visualisierungen und formulieren begründete Aussagen.",
+        "fach": "Mathematik",
+        "thema": "Statistik Daten interpretieren",
+        "lernziele": "Die Lernenden wählen und berechnen geeignete Lage- und Streuungsmaße, vergleichen Visualisierungen und interpretieren Daten unter Beachtung ihrer Grenzen.",
+        "zielart": "problemloesen",
+        "lernzielniveau": "analysieren",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
@@ -708,7 +841,14 @@
         "gruppe": 22,
         "raum": "klassenraum",
         "maxTechnik": "t-keine",
-        "text": "Eine 11. Klasse diskutiert ein Dilemma zur Verteilung knapper medizinischer Ressourcen. Die Lernenden unterscheiden Fakten und Werturteile, entwickeln Kriterien, prüfen Perspektiven und begründen ein eigenes Urteil respektvoll im Diskurs."
+        "text": "Eine 11. Klasse diskutiert ein Dilemma zur Verteilung knapper medizinischer Ressourcen. Die Lernenden unterscheiden Fakten und Werturteile, entwickeln Kriterien, prüfen Perspektiven und begründen ein eigenes Urteil respektvoll im Diskurs.",
+        "fach": "Ethik",
+        "thema": "Ethik Dilemma",
+        "lernziele": "Die Lernenden beurteilen ein ethisches Dilemma, explizieren normative Kriterien, prüfen Perspektiven und begründen ein eigenes Urteil im argumentativen Diskurs.",
+        "zielart": "urteilen",
+        "lernzielniveau": "bewerten",
+        "didaktischerAnsatz": "Aus Lernziel und Fachinhalt ableiten; keine Methode vorgeben.",
+        "includeWloOer": false
       },
       "gold_profile": {
         "required_learning_evidence": [
