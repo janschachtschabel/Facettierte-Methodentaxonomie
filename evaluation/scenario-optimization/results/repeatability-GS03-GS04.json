@@ -1,0 +1,251 @@
+{
+  "run_id": "repeatability-2026-12-13-b",
+  "cases": [
+    {
+      "scenario_id": "GS03",
+      "identical": true,
+      "baseline": {
+        "chain_id": "konzeptaufbau",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "ampelspiel",
+            "dauerMin": 5,
+            "kettenschritt": "k1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "induktives-entdecken",
+            "dauerMin": 20,
+            "kettenschritt": "k2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "partnerarbeit",
+            "dauerMin": 11,
+            "kettenschritt": "k3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 9,
+            "kettenschritt": "k4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "brain-dump",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "ampelspiel",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "induktives-entdecken",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "partnerarbeit",
+            "minutes": 11,
+            "status": "entwurf"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "brain-dump",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "konzeptaufbau",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "ampelspiel",
+            "dauerMin": 5,
+            "kettenschritt": "k1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "induktives-entdecken",
+            "dauerMin": 20,
+            "kettenschritt": "k2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "partnerarbeit",
+            "dauerMin": 11,
+            "kettenschritt": "k3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 9,
+            "kettenschritt": "k4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "brain-dump",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "ampelspiel",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "induktives-entdecken",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "partnerarbeit",
+            "minutes": 11,
+            "status": "entwurf"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "brain-dump",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    },
+    {
+      "scenario_id": "GS04",
+      "identical": true,
+      "baseline": {
+        "chain_id": "rezeption",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "vorlesen-lesung",
+            "dauerMin": 5,
+            "kettenschritt": "re1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "woerterwiese",
+            "dauerMin": 13,
+            "kettenschritt": "re2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "fehleranalyse",
+            "dauerMin": 17,
+            "kettenschritt": "re3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "kriteriales-rubric",
+            "dauerMin": 10,
+            "kettenschritt": "re4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "vorlesen-lesung",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "woerterwiese",
+            "minutes": 13,
+            "status": "entwurf"
+          },
+          {
+            "id": "fehleranalyse",
+            "minutes": 17,
+            "status": "entwurf"
+          },
+          {
+            "id": "kriteriales-rubric",
+            "minutes": 10,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "rezeption",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "vorlesen-lesung",
+            "dauerMin": 5,
+            "kettenschritt": "re1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "woerterwiese",
+            "dauerMin": 13,
+            "kettenschritt": "re2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "fehleranalyse",
+            "dauerMin": 17,
+            "kettenschritt": "re3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "kriteriales-rubric",
+            "dauerMin": 10,
+            "kettenschritt": "re4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "vorlesen-lesung",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "woerterwiese",
+            "minutes": 13,
+            "status": "entwurf"
+          },
+          {
+            "id": "fehleranalyse",
+            "minutes": 17,
+            "status": "entwurf"
+          },
+          {
+            "id": "kriteriales-rubric",
+            "minutes": 10,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    }
+  ]
+}
