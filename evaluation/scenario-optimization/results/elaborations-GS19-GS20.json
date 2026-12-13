@@ -1,0 +1,383 @@
+{
+  "run_id": "elaboration-20-2026-12-13",
+  "cases": [
+    {
+      "scenario_id": "GS19",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 1.71,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "problem-erschlossen",
+            "vorwissen-aktiviert",
+            "konzept-gesichert",
+            "erstwissen-ungesichert",
+            "loesungsversuche",
+            "fehlvorstellungen-sichtbar",
+            "transfer-gezeigt"
+          ],
+          "dauerMin": 90,
+          "reichweite": "r3",
+          "wiederkehr": []
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Mathematik – Statistik Daten interpretieren\n\n- **Gesamtdauer:** 90 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Statistik Daten interpretieren\n- **Bereich:** Mathematik – Statistik Daten interpretieren\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe II · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden wählen und berechnen geeignete Lage- und Streuungsmaße, vergleichen Visualisierungen und interpretieren Daten unter Beachtung ihrer Grenzen.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Problem erschließen | Leitet „Stummer Impuls (Provokation)“ zu Mathematik – Statistik Daten interpretieren an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 36 min | Lösungsversuche | Leitet „Geleitet-entdeckendes Lernen“ zu Mathematik – Statistik Daten interpretieren an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 22 min | Vergleich und Instruktion | Leitet „Strukturlegetechnik“ zu Mathematik – Statistik Daten interpretieren an: Kartenset (Begriffe + Relationspfeile wie „führt zu“, „ist Teil von“) austeilen | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Strukturlegetechnik: Im Tandem oder Kleinteam Anordnung legen, diskutieren und umbauen Lösungen im Museumsgang oder mit Vorlage vergleichen und abfotografieren/übertragen | Strukturlegetechnik · Partner, Kleingruppe kooperativ strukturiert | Zugeschnittene Begriffs- und Relationskarten je Gruppe |\n| 27 min | Anwendung auf neue Fälle | Leitet „Transferaufgabe“ zu Mathematik – Statistik Daten interpretieren an: Eine oder mehrere Aufgaben mit neuem Fall oder veränderter Ausgangslage stellen, gestuft nach Schwierigkeit | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Transferaufgabe: Lernende bearbeiten die Aufgaben einzeln oder im Tandem Lösungswege im Tandem oder Plenum vergleichen und an einer Schülerlösung sichern | Transferaufgabe · Einzel, Partner | Transferaufgaben zum Thema, gestuft nach Schwierigkeit |\n\n### Durchführung Phase für Phase\n#### 1. Problem erschließen – Stummer Impuls (Provokation) (5 min)\n- **Methodisches Vorgehen:** Methode „Stummer Impuls (Provokation)“ am Thema Mathematik – Statistik Daten interpretieren: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)\n- **Tätigkeit der Lehrkraft:** Leitet „Stummer Impuls (Provokation)“ zu Mathematik – Statistik Daten interpretieren an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Statistik Daten interpretieren mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\n- **Materialien & OER:** Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\n#### 2. Lösungsversuche – Geleitet-entdeckendes Lernen (36 min)\n- **Methodisches Vorgehen:** Methode „Geleitet-entdeckendes Lernen“ am Thema Mathematik – Statistik Daten interpretieren: 1. Klares Erkundungsproblem und strukturiertes Material bereitstellen 2. Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten 3. Entdeckungen im Plenum vergleichen und prüfen 4. Zentrale Erkenntnis explizit festhalten (Kernkomponente: Passende Strukturhilfen und Rückmeldung während der Erkundung)\n- **Tätigkeit der Lehrkraft:** Leitet „Geleitet-entdeckendes Lernen“ zu Mathematik – Statistik Daten interpretieren an: Klares Erkundungsproblem und strukturiertes Material bereitstellen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Statistik Daten interpretieren mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen\n- **Materialien & OER:** Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen\n#### 3. Vergleich und Instruktion – Strukturlegetechnik (22 min)\n- **Methodisches Vorgehen:** Methode „Strukturlegetechnik“ am Thema Mathematik – Statistik Daten interpretieren: 1. Kartenset (Begriffe + Relationspfeile wie „führt zu“, „ist Teil von“) austeilen 2. Im Tandem oder Kleinteam Anordnung legen, diskutieren und umbauen 3. Lösungen im Museumsgang oder mit Vorlage vergleichen und abfotografieren/übertragen (Kernkomponente: Bewegliche Begriffs- und Relationskarten)\n- **Tätigkeit der Lehrkraft:** Leitet „Strukturlegetechnik“ zu Mathematik – Statistik Daten interpretieren an: Kartenset (Begriffe + Relationspfeile wie „führt zu“, „ist Teil von“) austeilen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Statistik Daten interpretieren mittels Strukturlegetechnik: Im Tandem oder Kleinteam Anordnung legen, diskutieren und umbauen Lösungen im Museumsgang oder mit Vorlage vergleichen und abfotografieren/übertragen\n- **Materialien & OER:** Zugeschnittene Begriffs- und Relationskarten je Gruppe\n#### 4. Anwendung auf neue Fälle – Transferaufgabe (27 min)\n- **Methodisches Vorgehen:** Methode „Transferaufgabe“ am Thema Mathematik – Statistik Daten interpretieren: 1. Eine oder mehrere Aufgaben mit neuem Fall oder veränderter Ausgangslage stellen, gestuft nach Schwierigkeit 2. Lernende bearbeiten die Aufgaben einzeln oder im Tandem 3. Lösungswege im Tandem oder Plenum vergleichen und an einer Schülerlösung sichern (Kernkomponente: Neuer Fall oder veränderte Ausgangslage statt Wiederholung des Beispiels)\n- **Tätigkeit der Lehrkraft:** Leitet „Transferaufgabe“ zu Mathematik – Statistik Daten interpretieren an: Eine oder mehrere Aufgaben mit neuem Fall oder veränderter Ausgangslage stellen, gestuft nach Schwierigkeit\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Statistik Daten interpretieren mittels Transferaufgabe: Lernende bearbeiten die Aufgaben einzeln oder im Tandem Lösungswege im Tandem oder Plenum vergleichen und an einer Schülerlösung sichern\n- **Materialien & OER:** Transferaufgaben zum Thema, gestuft nach Schwierigkeit\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Vergleich und Instruktion – Strukturlegetechnik (22 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Anwendung auf neue Fälle – Transferaufgabe (27 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Problem erschließen",
+            "durationMin": 5,
+            "methodId": "stummer-impuls",
+            "methodName": "Stummer Impuls (Provokation)",
+            "methodProcedure": "Methode „Stummer Impuls (Provokation)“ am Thema Mathematik – Statistik Daten interpretieren: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)",
+            "teacherAction": "Leitet „Stummer Impuls (Provokation)“ zu Mathematik – Statistik Daten interpretieren an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen",
+            "learnerAction": "Erarbeiten Mathematik – Statistik Daten interpretieren mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln",
+            "groupAdaptations": {},
+            "materialsAndOer": "Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Lösungsversuche",
+            "durationMin": 36,
+            "methodId": "entdeckendes-lernen",
+            "methodName": "Geleitet-entdeckendes Lernen",
+            "methodProcedure": "Methode „Geleitet-entdeckendes Lernen“ am Thema Mathematik – Statistik Daten interpretieren: 1. Klares Erkundungsproblem und strukturiertes Material bereitstellen 2. Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten 3. Entdeckungen im Plenum vergleichen und prüfen 4. Zentrale Erkenntnis explizit festhalten (Kernkomponente: Passende Strukturhilfen und Rückmeldung während der Erkundung)",
+            "teacherAction": "Leitet „Geleitet-entdeckendes Lernen“ zu Mathematik – Statistik Daten interpretieren an: Klares Erkundungsproblem und strukturiertes Material bereitstellen",
+            "learnerAction": "Erarbeiten Mathematik – Statistik Daten interpretieren mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Vergleich und Instruktion",
+            "durationMin": 22,
+            "methodId": "strukturlegetechnik",
+            "methodName": "Strukturlegetechnik",
+            "methodProcedure": "Methode „Strukturlegetechnik“ am Thema Mathematik – Statistik Daten interpretieren: 1. Kartenset (Begriffe + Relationspfeile wie „führt zu“, „ist Teil von“) austeilen 2. Im Tandem oder Kleinteam Anordnung legen, diskutieren und umbauen 3. Lösungen im Museumsgang oder mit Vorlage vergleichen und abfotografieren/übertragen (Kernkomponente: Bewegliche Begriffs- und Relationskarten)",
+            "teacherAction": "Leitet „Strukturlegetechnik“ zu Mathematik – Statistik Daten interpretieren an: Kartenset (Begriffe + Relationspfeile wie „führt zu“, „ist Teil von“) austeilen",
+            "learnerAction": "Erarbeiten Mathematik – Statistik Daten interpretieren mittels Strukturlegetechnik: Im Tandem oder Kleinteam Anordnung legen, diskutieren und umbauen Lösungen im Museumsgang oder mit Vorlage vergleichen und abfotografieren/übertragen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Zugeschnittene Begriffs- und Relationskarten je Gruppe"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Anwendung auf neue Fälle",
+            "durationMin": 27,
+            "methodId": "transferaufgabe",
+            "methodName": "Transferaufgabe",
+            "methodProcedure": "Methode „Transferaufgabe“ am Thema Mathematik – Statistik Daten interpretieren: 1. Eine oder mehrere Aufgaben mit neuem Fall oder veränderter Ausgangslage stellen, gestuft nach Schwierigkeit 2. Lernende bearbeiten die Aufgaben einzeln oder im Tandem 3. Lösungswege im Tandem oder Plenum vergleichen und an einer Schülerlösung sichern (Kernkomponente: Neuer Fall oder veränderte Ausgangslage statt Wiederholung des Beispiels)",
+            "teacherAction": "Leitet „Transferaufgabe“ zu Mathematik – Statistik Daten interpretieren an: Eine oder mehrere Aufgaben mit neuem Fall oder veränderter Ausgangslage stellen, gestuft nach Schwierigkeit",
+            "learnerAction": "Erarbeiten Mathematik – Statistik Daten interpretieren mittels Transferaufgabe: Lernende bearbeiten die Aufgaben einzeln oder im Tandem Lösungswege im Tandem oder Plenum vergleichen und an einer Schülerlösung sichern",
+            "groupAdaptations": {},
+            "materialsAndOer": "Transferaufgaben zum Thema, gestuft nach Schwierigkeit"
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Statistik Daten interpretieren\n- **Bereich:** Mathematik – Statistik Daten interpretieren\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe II · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden wählen und berechnen geeignete Lage- und Streuungsmaße, vergleichen Visualisierungen und interpretieren Daten unter Beachtung ihrer Grenzen.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Problem erschließen | Leitet „Stummer Impuls (Provokation)“ zu Mathematik – Statistik Daten interpretieren an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 36 min | Lösungsversuche | Leitet „Geleitet-entdeckendes Lernen“ zu Mathematik – Statistik Daten interpretieren an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 22 min | Vergleich und Instruktion | Leitet „Strukturlegetechnik“ zu Mathematik – Statistik Daten interpretieren an: Kartenset (Begriffe + Relationspfeile wie „führt zu“, „ist Teil von“) austeilen | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Strukturlegetechnik: Im Tandem oder Kleinteam Anordnung legen, diskutieren und umbauen Lösungen im Museumsgang oder mit Vorlage vergleichen und abfotografieren/übertragen | Strukturlegetechnik · Partner, Kleingruppe kooperativ strukturiert | Zugeschnittene Begriffs- und Relationskarten je Gruppe |\n| 27 min | Anwendung auf neue Fälle | Leitet „Transferaufgabe“ zu Mathematik – Statistik Daten interpretieren an: Eine oder mehrere Aufgaben mit neuem Fall oder veränderter Ausgangslage stellen, gestuft nach Schwierigkeit | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Transferaufgabe: Lernende bearbeiten die Aufgaben einzeln oder im Tandem Lösungswege im Tandem oder Plenum vergleichen und an einer Schülerlösung sichern | Transferaufgabe · Einzel, Partner | Transferaufgaben zum Thema, gestuft nach Schwierigkeit |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Vergleich und Instruktion – Strukturlegetechnik (22 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Anwendung auf neue Fälle – Transferaufgabe (27 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Mathematik · THEMA: Statistik Daten interpretieren · GESAMTDAUER: 90 min\nBildungsstufe: Sekundarstufe II · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden wählen und berechnen geeignete Lage- und Streuungsmaße, vergleichen Visualisierungen und interpretieren Daten unter Beachtung ihrer Grenzen.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Problem erschließen\",\"dauerMin\":5,\"methode\":\"Stummer Impuls (Provokation)\"},{\"order\":\"2\",\"phase\":\"Lösungsversuche\",\"dauerMin\":36,\"methode\":\"Geleitet-entdeckendes Lernen\"},{\"order\":\"3\",\"phase\":\"Vergleich und Instruktion\",\"dauerMin\":22,\"methode\":\"Strukturlegetechnik\"},{\"order\":\"4\",\"phase\":\"Anwendung auf neue Fälle\",\"dauerMin\":27,\"methode\":\"Transferaufgabe\"}]\nPrüfstatus: Formal gültig (90 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Statistik Daten interpretieren\n- **Bereich:** Mathematik – Statistik Daten interpretieren\n- **Dauer:** 90 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe II · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden wählen und berechnen geeignete Lage- und Streuungsmaße, vergleichen Visualisierungen und interpretieren Daten unter Beachtung ihrer Grenzen.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Problem erschließen | Leitet „Stummer Impuls (Provokation)“ zu Mathematik – Statistik Daten interpretieren an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 36 min | Lösungsversuche | Leitet „Geleitet-entdeckendes Lernen“ zu Mathematik – Statistik Daten interpretieren an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 22 min | Vergleich und Instruktion | Leitet „Strukturlegetechnik“ zu Mathematik – Statistik Daten interpretieren an: Kartenset (Begriffe + Relationspfeile wie „führt zu“, „ist Teil von“) austeilen | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Strukturlegetechnik: Im Tandem oder Kleinteam Anordnung legen, diskutieren und umbauen Lösungen im Museumsgang oder mit Vorlage vergleichen und abfotografieren/übertragen | Strukturlegetechnik · Partner, Kleingruppe kooperativ strukturiert | Zugeschnittene Begriffs- und Relationskarten je Gruppe |\n| 27 min | Anwendung auf neue Fälle | Leitet „Transferaufgabe“ zu Mathematik – Statistik Daten interpretieren an: Eine oder mehrere Aufgaben mit neuem Fall oder veränderter Ausgangslage stellen, gestuft nach Schwierigkeit | Erarbeiten Mathematik – Statistik Daten interpretieren mittels Transferaufgabe: Lernende bearbeiten die Aufgaben einzeln oder im Tandem Lösungswege im Tandem oder Plenum vergleichen und an einer Schülerlösung sichern | Transferaufgabe · Einzel, Partner | Transferaufgaben zum Thema, gestuft nach Schwierigkeit |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Vergleich und Instruktion – Strukturlegetechnik (22 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Anwendung auf neue Fälle – Transferaufgabe (27 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"stummer-impuls\",\"name\":\"Stummer Impuls (Provokation)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Ein aussagekräftiges Bild, Objekt, Zitat oder Datenrätsel wird ohne Kommentar präsentiert und löst eigenständige Beobachtungen, Fragen und Hypothesen aus.\",\"problem\":\"Lehrkraftfragen zum Stundeneinstieg engen den Blick oft zu früh ein und verhindern eigene Fragen der Lernenden.\",\"durchfuehrung\":[\"Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\",\"Stille Beobachtungszeit geben (30–60 s)\",\"Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\"],\"material\":[\"Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\"],\"kernkomponente\":[\"Kognitiv anregender, nicht trivialer Impuls\",\"Aushalten von Stille und eigener Beobachtungszeit\",\"Sammeln von Beobachtungen und Fragen vor der Deutung\"],\"qualitaetsrisiko\":[\"Impuls bleibt rätselhaft ohne klare Überleitung ins Stundenthema\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Klassische Einstiegstechnik der allgemeinen Didaktik (u. a. Grell & Grell, Meyer)\",\"quelle\":\"Meyer 1987; Mattes 2011\",\"geltung\":\"Alle Bildungsstufen, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Unterrichtseinstieg\",\"url\":\"https://de.wikipedia.org/wiki/Unterrichtseinstieg\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"entdeckendes-lernen\",\"name\":\"Geleitet-entdeckendes Lernen\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende erkunden ein vorbereitetes Problem- oder Materialfeld eigenständig mit gezielten Hinweisen, Strukturhilfen und abschließender Systematisierung.\",\"problem\":\"Eigene Erkenntnisprozesse sollen gefördert werden, ohne Novizen durch unangeleitetes Suchen zu überfordern.\",\"durchfuehrung\":[\"Klares Erkundungsproblem und strukturiertes Material bereitstellen\",\"Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten\",\"Entdeckungen im Plenum vergleichen und prüfen\",\"Zentrale Erkenntnis explizit festhalten\"],\"material\":[\"Vorbereitetes Problem- oder Materialfeld zum Thema\",\"Impulsfragen oder gestufte Hilfen\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Passende Strukturhilfen und Rückmeldung während der Erkundung\",\"Explizite Sicherung der entdeckten Regel/Struktur\"],\"qualitaetsrisiko\":[\"Ohne Anleitung sinkt die Wirksamkeit deutlich unter explizite Instruktion (Alfieri et al. 2011)\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Geleitet-entdeckendes Lernen mit Hilfen übertrifft sowohl unangeleitetes Entdecken als auch reinen Vortrag (d ≈ 0,30).\",\"quelle\":\"Alfieri et al. 2011; Lazonder & Harmsen 2016\",\"geltung\":\"Schule und Hochschule, insb. MINT\",\"umstritten\":\"Abgrenzung zu direkter Instruktion bei geringem Vorwissen (Sweller et al. 2024)\"}],\"quellen\":[{\"titel\":\"Wikipedia: Entdeckendes Lernen\",\"url\":\"https://de.wikipedia.org/wiki/Entdeckendes_Lernen\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"strukturlegetechnik\",\"name\":\"Strukturlegetechnik\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende legen vorgegebene Begriffs- und Pfeilkarten auf dem Tisch zu einem fachlichen Wirkungs- oder Begriffsgefüge zusammen und begründen ihre Anordnung.\",\"problem\":\"Beim freien Zeichnen scheuen Lernende Korrekturen, während bewegliche Karten zum probeweisen Umordnen einladen.\",\"durchfuehrung\":[\"Kartenset (Begriffe + Relationspfeile wie „führt zu“, „ist Teil von“) austeilen\",\"Im Tandem oder Kleinteam Anordnung legen, diskutieren und umbauen\",\"Lösungen im Museumsgang oder mit Vorlage vergleichen und abfotografieren/übertragen\"],\"material\":[\"Zugeschnittene Begriffs- und Relationskarten je Gruppe\"],\"kernkomponente\":[\"Bewegliche Begriffs- und Relationskarten\",\"Begründetes Aushandeln der Anordnung im Team\",\"Festhalten und Vergleichen der gelegten Struktur\"],\"qualitaetsrisiko\":[\"Zu viele Karten (> 20) überfordern den Arbeitsplatz und das Arbeitsgedächtnis\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Entwickelt in der psychologischen Wissensdiagnostik (Scheele & Groeben); stützt aktive Relationsbildung\",\"quelle\":\"Scheele & Groeben 1988; Wahl 2013\",\"geltung\":\"Schule und Hochschule, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Strukturlegetechnik\",\"url\":\"https://de.wikipedia.org/wiki/Strukturlegetechnik\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"transferaufgabe\",\"name\":\"Transferaufgabe\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende lösen in Einzel- oder Partnerarbeit eine oder mehrere Aufgaben, die das Gelernte auf einen neuen Fall, ein neues Beispiel oder eine veränderte Ausgangslage übertragen; Lösungen werden verglichen und gesichert.\",\"problem\":\"Nach der Erarbeitung fehlt oft eine eigene Arbeitsphase, in der Lernende das Neue selbstständig auf einen anderen Fall übertragen; ein Kurztransfer von fünf Minuten reicht dafür nicht.\",\"durchfuehrung\":[\"Eine oder mehrere Aufgaben mit neuem Fall oder veränderter Ausgangslage stellen, gestuft nach Schwierigkeit\",\"Lernende bearbeiten die Aufgaben einzeln oder im Tandem\",\"Lösungswege im Tandem oder Plenum vergleichen und an einer Schülerlösung sichern\"],\"material\":[\"Transferaufgaben zum Thema, gestuft nach Schwierigkeit\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Neuer Fall oder veränderte Ausgangslage statt Wiederholung des Beispiels\"],\"qualitaetsrisiko\":[\"Aufgaben wiederholen nur das Beispiel und verlangen keinen Transfer\",\"Zu großer Transfersprung überfordert ohne gestufte Hilfen\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul-, Berufs- und Hochschulbereich\",\"umstritten\":\"Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Lerntransfer\",\"url\":\"https://de.wikipedia.org/wiki/Lerntransfer\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    },
+    {
+      "scenario_id": "GS20",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 0.86,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "problem-erschlossen",
+            "vorwissen-aktiviert",
+            "fehlvorstellungen-sichtbar",
+            "erstwissen-ungesichert",
+            "transfer-gezeigt",
+            "konzept-gesichert",
+            "lernen-reflektiert"
+          ],
+          "dauerMin": 45,
+          "reichweite": "r3",
+          "wiederkehr": []
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Ethik – Ethik Dilemma\n\n- **Gesamtdauer:** 45 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Ethik Dilemma\n- **Bereich:** Ethik – Ethik Dilemma\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe II · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden beurteilen ein ethisches Dilemma, explizieren normative Kriterien, prüfen Perspektiven und begründen ein eigenes Urteil im argumentativen Diskurs.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Streitfrage erschließen und erste Position beziehen | Leitet „Stummer Impuls (Provokation)“ zu Ethik – Ethik Dilemma an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Ethik – Ethik Dilemma mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 13 min | Sachwissen und Argumente erarbeiten | Leitet „Erotematik (Fragend-entwickelnder Impuls)“ zu Ethik – Ethik Dilemma an: Offene Problem- oder Warum-Frage stellen | Erarbeiten Ethik – Ethik Dilemma mittels Erotematik (Fragend-entwickelnder Impuls): Wartezeit (Wait Time ≥ 3 Sekunden) konsequent einhalten Antworten an andere Lernende weitergeben (Ping-Pong vermeiden) | Erotematik (Fragend-entwickelnder Impuls) · Plenum lehrergeleitet | Vorbereitete Fragenfolge der Lehrkraft |\n| 20 min | Kontrovers diskutieren und abwägen | Leitet „Fishbowl-Diskussion“ zu Ethik – Ethik Dilemma an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen | Erarbeiten Ethik – Ethik Dilemma mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein | Fishbowl-Diskussion · Plenum lernendengeleitet | Stuhlkreise, Beobachtungskarten |\n| 7 min | Urteil begründen und reflektieren | Leitet „Blitzlicht-Runde“ zu Ethik – Ethik Dilemma an: Präzise Blitzlicht-Frage oder Satzanfang nennen | Erarbeiten Ethik – Ethik Dilemma mittels Blitzlicht-Runde: Reihum äußert jede Person maximal 1–2 Sätze (ohne Kommentierung) Wiederkehrende Punkte kurz bündeln | Blitzlicht-Runde · Plenum lehrergeleitet | Kein Material nötig (optional Gesprächsstein) |\n\n### Durchführung Phase für Phase\n#### 1. Streitfrage erschließen und erste Position beziehen – Stummer Impuls (Provokation) (5 min)\n- **Methodisches Vorgehen:** Methode „Stummer Impuls (Provokation)“ am Thema Ethik – Ethik Dilemma: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)\n- **Tätigkeit der Lehrkraft:** Leitet „Stummer Impuls (Provokation)“ zu Ethik – Ethik Dilemma an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Ethik – Ethik Dilemma mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\n- **Materialien & OER:** Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\n#### 2. Sachwissen und Argumente erarbeiten – Erotematik (Fragend-entwickelnder Impuls) (13 min)\n- **Methodisches Vorgehen:** Methode „Erotematik (Fragend-entwickelnder Impuls)“ am Thema Ethik – Ethik Dilemma: 1. Offene Problem- oder Warum-Frage stellen 2. Wartezeit (Wait Time ≥ 3 Sekunden) konsequent einhalten 3. Antworten an andere Lernende weitergeben (Ping-Pong vermeiden) 4. Gemeinsames Zwischenfazit festhalten (Kernkomponente: Bewusste Wartezeit nach jeder Frage)\n- **Tätigkeit der Lehrkraft:** Leitet „Erotematik (Fragend-entwickelnder Impuls)“ zu Ethik – Ethik Dilemma an: Offene Problem- oder Warum-Frage stellen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Ethik – Ethik Dilemma mittels Erotematik (Fragend-entwickelnder Impuls): Wartezeit (Wait Time ≥ 3 Sekunden) konsequent einhalten Antworten an andere Lernende weitergeben (Ping-Pong vermeiden)\n- **Materialien & OER:** Vorbereitete Fragenfolge der Lehrkraft\n#### 3. Kontrovers diskutieren und abwägen – Fishbowl-Diskussion (20 min)\n- **Methodisches Vorgehen:** Methode „Fishbowl-Diskussion“ am Thema Ethik – Ethik Dilemma: 1. Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen 2. Streitfrage und Beobachtungsaufträge für den Außenkreis klären 3. Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein 4. Gesprächsverlauf und inhaltliche Ergebnisse gemeinsam auswerten (Kernkomponente: Kleiner Innenkreis (4–6 Stühle) und beobachtender Außenkreis)\n- **Tätigkeit der Lehrkraft:** Leitet „Fishbowl-Diskussion“ zu Ethik – Ethik Dilemma an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Ethik – Ethik Dilemma mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein\n- **Materialien & OER:** Stuhlkreise, Beobachtungskarten\n#### 4. Urteil begründen und reflektieren – Blitzlicht-Runde (7 min)\n- **Methodisches Vorgehen:** Methode „Blitzlicht-Runde“ am Thema Ethik – Ethik Dilemma: 1. Präzise Blitzlicht-Frage oder Satzanfang nennen 2. Reihum äußert jede Person maximal 1–2 Sätze (ohne Kommentierung) 3. Wiederkehrende Punkte kurz bündeln (Kernkomponente: Maximal 1–2 Sätze pro Person)\n- **Tätigkeit der Lehrkraft:** Leitet „Blitzlicht-Runde“ zu Ethik – Ethik Dilemma an: Präzise Blitzlicht-Frage oder Satzanfang nennen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Ethik – Ethik Dilemma mittels Blitzlicht-Runde: Reihum äußert jede Person maximal 1–2 Sätze (ohne Kommentierung) Wiederkehrende Punkte kurz bündeln\n- **Materialien & OER:** Kein Material nötig (optional Gesprächsstein)\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Urteil begründen und reflektieren – Blitzlicht-Runde (7 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Urteil begründen und reflektieren – Blitzlicht-Runde (7 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Streitfrage erschließen und erste Position beziehen",
+            "durationMin": 5,
+            "methodId": "stummer-impuls",
+            "methodName": "Stummer Impuls (Provokation)",
+            "methodProcedure": "Methode „Stummer Impuls (Provokation)“ am Thema Ethik – Ethik Dilemma: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)",
+            "teacherAction": "Leitet „Stummer Impuls (Provokation)“ zu Ethik – Ethik Dilemma an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen",
+            "learnerAction": "Erarbeiten Ethik – Ethik Dilemma mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln",
+            "groupAdaptations": {},
+            "materialsAndOer": "Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Sachwissen und Argumente erarbeiten",
+            "durationMin": 13,
+            "methodId": "erotematik",
+            "methodName": "Erotematik (Fragend-entwickelnder Impuls)",
+            "methodProcedure": "Methode „Erotematik (Fragend-entwickelnder Impuls)“ am Thema Ethik – Ethik Dilemma: 1. Offene Problem- oder Warum-Frage stellen 2. Wartezeit (Wait Time ≥ 3 Sekunden) konsequent einhalten 3. Antworten an andere Lernende weitergeben (Ping-Pong vermeiden) 4. Gemeinsames Zwischenfazit festhalten (Kernkomponente: Bewusste Wartezeit nach jeder Frage)",
+            "teacherAction": "Leitet „Erotematik (Fragend-entwickelnder Impuls)“ zu Ethik – Ethik Dilemma an: Offene Problem- oder Warum-Frage stellen",
+            "learnerAction": "Erarbeiten Ethik – Ethik Dilemma mittels Erotematik (Fragend-entwickelnder Impuls): Wartezeit (Wait Time ≥ 3 Sekunden) konsequent einhalten Antworten an andere Lernende weitergeben (Ping-Pong vermeiden)",
+            "groupAdaptations": {},
+            "materialsAndOer": "Vorbereitete Fragenfolge der Lehrkraft"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Kontrovers diskutieren und abwägen",
+            "durationMin": 20,
+            "methodId": "fishbowl",
+            "methodName": "Fishbowl-Diskussion",
+            "methodProcedure": "Methode „Fishbowl-Diskussion“ am Thema Ethik – Ethik Dilemma: 1. Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen 2. Streitfrage und Beobachtungsaufträge für den Außenkreis klären 3. Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein 4. Gesprächsverlauf und inhaltliche Ergebnisse gemeinsam auswerten (Kernkomponente: Kleiner Innenkreis (4–6 Stühle) und beobachtender Außenkreis)",
+            "teacherAction": "Leitet „Fishbowl-Diskussion“ zu Ethik – Ethik Dilemma an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen",
+            "learnerAction": "Erarbeiten Ethik – Ethik Dilemma mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein",
+            "groupAdaptations": {},
+            "materialsAndOer": "Stuhlkreise, Beobachtungskarten"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Urteil begründen und reflektieren",
+            "durationMin": 7,
+            "methodId": "blitzlicht",
+            "methodName": "Blitzlicht-Runde",
+            "methodProcedure": "Methode „Blitzlicht-Runde“ am Thema Ethik – Ethik Dilemma: 1. Präzise Blitzlicht-Frage oder Satzanfang nennen 2. Reihum äußert jede Person maximal 1–2 Sätze (ohne Kommentierung) 3. Wiederkehrende Punkte kurz bündeln (Kernkomponente: Maximal 1–2 Sätze pro Person)",
+            "teacherAction": "Leitet „Blitzlicht-Runde“ zu Ethik – Ethik Dilemma an: Präzise Blitzlicht-Frage oder Satzanfang nennen",
+            "learnerAction": "Erarbeiten Ethik – Ethik Dilemma mittels Blitzlicht-Runde: Reihum äußert jede Person maximal 1–2 Sätze (ohne Kommentierung) Wiederkehrende Punkte kurz bündeln",
+            "groupAdaptations": {},
+            "materialsAndOer": "Kein Material nötig (optional Gesprächsstein)"
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Ethik Dilemma\n- **Bereich:** Ethik – Ethik Dilemma\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe II · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden beurteilen ein ethisches Dilemma, explizieren normative Kriterien, prüfen Perspektiven und begründen ein eigenes Urteil im argumentativen Diskurs.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Streitfrage erschließen und erste Position beziehen | Leitet „Stummer Impuls (Provokation)“ zu Ethik – Ethik Dilemma an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Ethik – Ethik Dilemma mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 13 min | Sachwissen und Argumente erarbeiten | Leitet „Erotematik (Fragend-entwickelnder Impuls)“ zu Ethik – Ethik Dilemma an: Offene Problem- oder Warum-Frage stellen | Erarbeiten Ethik – Ethik Dilemma mittels Erotematik (Fragend-entwickelnder Impuls): Wartezeit (Wait Time ≥ 3 Sekunden) konsequent einhalten Antworten an andere Lernende weitergeben (Ping-Pong vermeiden) | Erotematik (Fragend-entwickelnder Impuls) · Plenum lehrergeleitet | Vorbereitete Fragenfolge der Lehrkraft |\n| 20 min | Kontrovers diskutieren und abwägen | Leitet „Fishbowl-Diskussion“ zu Ethik – Ethik Dilemma an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen | Erarbeiten Ethik – Ethik Dilemma mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein | Fishbowl-Diskussion · Plenum lernendengeleitet | Stuhlkreise, Beobachtungskarten |\n| 7 min | Urteil begründen und reflektieren | Leitet „Blitzlicht-Runde“ zu Ethik – Ethik Dilemma an: Präzise Blitzlicht-Frage oder Satzanfang nennen | Erarbeiten Ethik – Ethik Dilemma mittels Blitzlicht-Runde: Reihum äußert jede Person maximal 1–2 Sätze (ohne Kommentierung) Wiederkehrende Punkte kurz bündeln | Blitzlicht-Runde · Plenum lehrergeleitet | Kein Material nötig (optional Gesprächsstein) |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Urteil begründen und reflektieren – Blitzlicht-Runde (7 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Urteil begründen und reflektieren – Blitzlicht-Runde (7 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Ethik · THEMA: Ethik Dilemma · GESAMTDAUER: 45 min\nBildungsstufe: Sekundarstufe II · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden beurteilen ein ethisches Dilemma, explizieren normative Kriterien, prüfen Perspektiven und begründen ein eigenes Urteil im argumentativen Diskurs.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Streitfrage erschließen und erste Position beziehen\",\"dauerMin\":5,\"methode\":\"Stummer Impuls (Provokation)\"},{\"order\":\"2\",\"phase\":\"Sachwissen und Argumente erarbeiten\",\"dauerMin\":13,\"methode\":\"Erotematik (Fragend-entwickelnder Impuls)\"},{\"order\":\"3\",\"phase\":\"Kontrovers diskutieren und abwägen\",\"dauerMin\":20,\"methode\":\"Fishbowl-Diskussion\"},{\"order\":\"4\",\"phase\":\"Urteil begründen und reflektieren\",\"dauerMin\":7,\"methode\":\"Blitzlicht-Runde\"}]\nPrüfstatus: Formal gültig (45 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Ethik Dilemma\n- **Bereich:** Ethik – Ethik Dilemma\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe II · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden beurteilen ein ethisches Dilemma, explizieren normative Kriterien, prüfen Perspektiven und begründen ein eigenes Urteil im argumentativen Diskurs.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Streitfrage erschließen und erste Position beziehen | Leitet „Stummer Impuls (Provokation)“ zu Ethik – Ethik Dilemma an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Ethik – Ethik Dilemma mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 13 min | Sachwissen und Argumente erarbeiten | Leitet „Erotematik (Fragend-entwickelnder Impuls)“ zu Ethik – Ethik Dilemma an: Offene Problem- oder Warum-Frage stellen | Erarbeiten Ethik – Ethik Dilemma mittels Erotematik (Fragend-entwickelnder Impuls): Wartezeit (Wait Time ≥ 3 Sekunden) konsequent einhalten Antworten an andere Lernende weitergeben (Ping-Pong vermeiden) | Erotematik (Fragend-entwickelnder Impuls) · Plenum lehrergeleitet | Vorbereitete Fragenfolge der Lehrkraft |\n| 20 min | Kontrovers diskutieren und abwägen | Leitet „Fishbowl-Diskussion“ zu Ethik – Ethik Dilemma an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen | Erarbeiten Ethik – Ethik Dilemma mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein | Fishbowl-Diskussion · Plenum lernendengeleitet | Stuhlkreise, Beobachtungskarten |\n| 7 min | Urteil begründen und reflektieren | Leitet „Blitzlicht-Runde“ zu Ethik – Ethik Dilemma an: Präzise Blitzlicht-Frage oder Satzanfang nennen | Erarbeiten Ethik – Ethik Dilemma mittels Blitzlicht-Runde: Reihum äußert jede Person maximal 1–2 Sätze (ohne Kommentierung) Wiederkehrende Punkte kurz bündeln | Blitzlicht-Runde · Plenum lehrergeleitet | Kein Material nötig (optional Gesprächsstein) |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Urteil begründen und reflektieren – Blitzlicht-Runde (7 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Urteil begründen und reflektieren – Blitzlicht-Runde (7 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"stummer-impuls\",\"name\":\"Stummer Impuls (Provokation)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Ein aussagekräftiges Bild, Objekt, Zitat oder Datenrätsel wird ohne Kommentar präsentiert und löst eigenständige Beobachtungen, Fragen und Hypothesen aus.\",\"problem\":\"Lehrkraftfragen zum Stundeneinstieg engen den Blick oft zu früh ein und verhindern eigene Fragen der Lernenden.\",\"durchfuehrung\":[\"Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\",\"Stille Beobachtungszeit geben (30–60 s)\",\"Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\"],\"material\":[\"Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\"],\"kernkomponente\":[\"Kognitiv anregender, nicht trivialer Impuls\",\"Aushalten von Stille und eigener Beobachtungszeit\",\"Sammeln von Beobachtungen und Fragen vor der Deutung\"],\"qualitaetsrisiko\":[\"Impuls bleibt rätselhaft ohne klare Überleitung ins Stundenthema\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Klassische Einstiegstechnik der allgemeinen Didaktik (u. a. Grell & Grell, Meyer)\",\"quelle\":\"Meyer 1987; Mattes 2011\",\"geltung\":\"Alle Bildungsstufen, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Unterrichtseinstieg\",\"url\":\"https://de.wikipedia.org/wiki/Unterrichtseinstieg\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"erotematik\",\"name\":\"Erotematik (Fragend-entwickelnder Impuls)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Gezielte Folge von offenen Denk- und Anschlussfragen, die Lernende schrittweise zur eigenen Ableitung eines Zusammenhangs führt.\",\"problem\":\"Statt fertige Antworten vorzugeben sollen Lernende gedanklich aktiv Schritt für Schritt mitdenken.\",\"durchfuehrung\":[\"Offene Problem- oder Warum-Frage stellen\",\"Wartezeit (Wait Time ≥ 3 Sekunden) konsequent einhalten\",\"Antworten an andere Lernende weitergeben (Ping-Pong vermeiden)\",\"Gemeinsames Zwischenfazit festhalten\"],\"material\":[\"Vorbereitete Fragenfolge der Lehrkraft\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Bewusste Wartezeit nach jeder Frage\",\"Begründungs- statt reiner Ratefragen\"],\"qualitaetsrisiko\":[\"Osterhasenpädagogik (Erraten der Wunsch-Antwort)\",\"Dominanz weniger Schnellmeldender\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Erotematik\",\"url\":\"https://de.wikipedia.org/wiki/Erotematik\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"fishbowl\",\"name\":\"Fishbowl-Diskussion\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Ein kleiner Innenkreis diskutiert kontrovers, während der Außenkreis beobachtet und über einen freien Stuhl oder Antippen einwechseln kann.\",\"problem\":\"In großen Klassen oder Seminaren zerfasern Plenumsdiskussionen, oder es sprechen immer dieselben drei Personen.\",\"durchfuehrung\":[\"Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen\",\"Streitfrage und Beobachtungsaufträge für den Außenkreis klären\",\"Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein\",\"Gesprächsverlauf und inhaltliche Ergebnisse gemeinsam auswerten\"],\"material\":[\"Stuhlkreise\",\"Beobachtungskarten\"],\"raumhinweis\":\"Freie Fläche für zwei Stuhlkreise\",\"kernkomponente\":[\"Kleiner Innenkreis (4–6 Stühle) und beobachtender Außenkreis\",\"Klare Einwechselregel (freier Stuhl oder Antippen)\",\"Beobachtungsaufträge für den Außenkreis\"],\"qualitaetsrisiko\":[\"Außenkreis schaltet ab, wenn Einwechsel- oder Beobachtungsregeln fehlen\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Standardmethode der politischen Bildung und Hochschuldidaktik; keine isolierte Meta-Analyse\",\"quelle\":\"bpb Methodenkoffer; Mattes 2011\",\"geltung\":\"Sekundarstufe, Hochschule, Erwachsenenbildung, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Fishbowl (Diskussionsmethode)\",\"url\":\"https://de.wikipedia.org/wiki/Fishbowl_(Diskussionsmethode)\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Bundeszentrale für politische Bildung (bpb): Lernen & Methoden\",\"url\":\"https://www.bpb.de/lernen/\",\"quelltyp\":\"institution\"}]},{\"kennung\":\"blitzlicht\",\"name\":\"Blitzlicht-Runde\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Schnelle, unkommentierte Reihum-Abfrage, bei der jede Person in ein bis zwei Sätzen ihren Eindruck, Lernstand oder eine Frage nennt.\",\"problem\":\"Stimmung, offene Fragen oder ein erster Lernstand sollen von wirklich allen kurz hörbar werden.\",\"durchfuehrung\":[\"Präzise Blitzlicht-Frage oder Satzanfang nennen\",\"Reihum äußert jede Person maximal 1–2 Sätze (ohne Kommentierung)\",\"Wiederkehrende Punkte kurz bündeln\"],\"material\":[\"Kein Material nötig (optional Gesprächsstein)\"],\"kernkomponente\":[\"Maximal 1–2 Sätze pro Person\",\"Keine sofortige Diskussion der Einzelbeiträge\",\"Präzise Satzergänzung oder Leitfrage\"],\"qualitaetsrisiko\":[\"Zieht sich in großen Gruppen und wird repetitiv\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Standard-Kurzmethode der Gruppenpädagogik und Erwachsenenbildung\",\"quelle\":\"bpb Methodenkoffer; Meyer 1987\",\"geltung\":\"Alle Bildungsstufen, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Blitzlicht-Methode\",\"url\":\"https://de.wikipedia.org/wiki/Blitzlicht-Methode\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Bundeszentrale für politische Bildung (bpb): Lernen & Methoden\",\"url\":\"https://www.bpb.de/lernen/\",\"quelltyp\":\"institution\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    }
+  ]
+}
