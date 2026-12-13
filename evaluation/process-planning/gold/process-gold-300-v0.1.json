@@ -66,7 +66,9 @@
       "approach.bewegt": 19,
       "approach.global-bne": 7,
       "approach.demokratisch": 5
-    }
+    },
+    "approachFamilyCount": 54,
+    "educationalTaskAssignments": 8
   },
   "cases": [
     {
@@ -152,7 +154,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -251,7 +254,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -366,7 +370,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -460,7 +465,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -559,7 +565,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -668,7 +675,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -786,7 +794,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -894,7 +903,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -1010,7 +1020,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -1103,7 +1114,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -1222,7 +1234,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -1312,7 +1325,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -1405,7 +1419,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -1505,7 +1520,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -1618,7 +1634,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -1710,7 +1727,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -1812,7 +1830,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -1928,7 +1947,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -2034,7 +2054,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -2155,7 +2176,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -2249,7 +2271,8 @@
         "rationale": "Fakten und Bezeichnungen erwerben, abrufen und sichern.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -2365,7 +2388,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -2478,7 +2502,8 @@
         "rationale": "Mündliche Ausdrucksfähigkeit durch Modellierung, Übung und Anwendung.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -2501,9 +2526,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": "approach.projektorientiert",
-        "cross_cutting_principles": [
-          "approach.global-bne"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [
           "approach.digital"
         ],
@@ -2580,7 +2603,8 @@
         "rationale": "Übergreifendes Vorhaben mit Planung und Ergebnis.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -2688,7 +2712,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -2806,7 +2831,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -2923,7 +2949,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -3025,7 +3052,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -3131,7 +3159,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -3248,7 +3277,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -3347,7 +3377,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -3445,7 +3476,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -3544,7 +3576,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -3637,7 +3670,8 @@
         "rationale": "Fakten und Bezeichnungen erwerben, abrufen und sichern.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -3753,7 +3787,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -3871,7 +3906,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -3989,7 +4025,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -4105,7 +4142,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -4201,7 +4239,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -4311,7 +4350,8 @@
         "rationale": "Mündliche Ausdrucksfähigkeit durch Modellierung, Übung und Anwendung.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -4427,7 +4467,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -4542,7 +4583,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -4657,7 +4699,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -4764,7 +4807,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -4787,9 +4831,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": null,
-        "cross_cutting_principles": [
-          "approach.demokratisch"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.argumentation_judgment",
         "chain_id": "urteilsbildung",
@@ -4866,7 +4908,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -4983,7 +5026,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -5083,7 +5127,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -5193,7 +5238,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -5216,9 +5262,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": "approach.projektorientiert",
-        "cross_cutting_principles": [
-          "approach.demokratisch"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [
           "approach.interdisziplinaer"
         ],
@@ -5295,7 +5339,8 @@
         "rationale": "Übergreifendes Vorhaben mit Planung und Ergebnis.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -5410,7 +5455,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -5500,7 +5546,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -5613,7 +5660,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -5733,7 +5781,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -5827,7 +5876,8 @@
         "rationale": "Quellen bzw. wissenschaftliche Texte erschließen, kontextualisieren, vergleichen und beurteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -5940,7 +5990,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -6053,7 +6104,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -6153,7 +6205,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -6269,7 +6322,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -6370,7 +6424,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -6485,7 +6540,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -6601,7 +6657,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -6717,7 +6774,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -6832,7 +6890,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -6933,7 +6992,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -7041,7 +7101,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -7157,7 +7218,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -7272,7 +7334,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -7388,7 +7451,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -7504,7 +7568,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -7619,7 +7684,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -7735,7 +7801,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -7851,7 +7918,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -7970,7 +8038,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -8085,7 +8154,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -8107,7 +8177,7 @@
         ]
       },
       "gold_candidate": {
-        "didactic_approach_id": "approach.sozial",
+        "didactic_approach_id": null,
         "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.experience_reflection",
@@ -8184,7 +8254,10 @@
         "rationale": "Soziale Erfahrung und Handlung austauschen, einordnen und reflektieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": [
+          "approach.sozial"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -8285,7 +8358,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -8375,7 +8449,8 @@
         "rationale": "Fakten und Bezeichnungen erwerben, abrufen und sichern.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -8493,7 +8568,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -8610,7 +8686,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -8718,7 +8795,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -8837,7 +8915,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -8860,9 +8939,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": "approach.aufgabenbasiert",
-        "cross_cutting_principles": [
-          "approach.global-bne"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.task_based_language",
         "chain_id": "aufgabenbasiert",
@@ -8935,7 +9012,8 @@
         "rationale": "Sprachliches Handeln in einer zielgerichteten kommunikativen Aufgabe.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -9050,7 +9128,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -9168,7 +9247,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -9190,7 +9270,7 @@
         ]
       },
       "gold_candidate": {
-        "didactic_approach_id": "approach.sozial",
+        "didactic_approach_id": null,
         "cross_cutting_principles": [
           "approach.bewegt"
         ],
@@ -9269,7 +9349,10 @@
         "rationale": "Soziale Erfahrung und Handlung austauschen, einordnen und reflektieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": [
+          "approach.sozial"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -9385,7 +9468,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -9501,7 +9585,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -9595,7 +9680,8 @@
         "rationale": "Quellen bzw. wissenschaftliche Texte erschließen, kontextualisieren, vergleichen und beurteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -9689,7 +9775,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -9801,7 +9888,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -9919,7 +10007,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -10015,7 +10104,8 @@
         "rationale": "Quellen bzw. wissenschaftliche Texte erschließen, kontextualisieren, vergleichen und beurteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -10124,7 +10214,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -10239,7 +10330,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -10354,7 +10446,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -10443,7 +10536,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -10561,7 +10655,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -10677,7 +10772,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -10793,7 +10889,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -10908,7 +11005,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -11024,7 +11122,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -11139,7 +11238,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -11257,7 +11357,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -11372,7 +11473,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -11485,7 +11587,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -11601,7 +11704,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -11717,7 +11821,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -11807,7 +11912,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -11897,7 +12003,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -11997,7 +12104,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -12112,7 +12220,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -12221,7 +12330,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -12333,7 +12443,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -12426,7 +12537,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -12542,7 +12654,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -12658,7 +12771,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -12777,7 +12891,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -12892,7 +13007,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -13008,7 +13124,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -13126,7 +13243,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -13149,9 +13267,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": null,
-        "cross_cutting_principles": [
-          "approach.demokratisch"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.argumentation_judgment",
         "chain_id": "urteilsbildung",
@@ -13228,7 +13344,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -13341,7 +13458,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -13459,7 +13577,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -13575,7 +13694,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -13690,7 +13810,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -13808,7 +13929,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -13923,7 +14045,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -14039,7 +14162,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -14154,7 +14278,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -14244,7 +14369,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -14359,7 +14485,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -14467,7 +14594,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -14583,7 +14711,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -14699,7 +14828,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -14722,9 +14852,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": "approach.projektorientiert",
-        "cross_cutting_principles": [
-          "approach.global-bne"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.project_based",
         "chain_id": "projektlernen",
@@ -14799,7 +14927,8 @@
         "rationale": "Übergreifendes Vorhaben mit Planung und Ergebnis.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -14915,7 +15044,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -15012,7 +15142,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -15128,7 +15259,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -15244,7 +15376,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -15360,7 +15493,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -15473,7 +15607,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -15567,7 +15702,8 @@
         "rationale": "Quellen bzw. wissenschaftliche Texte erschließen, kontextualisieren, vergleichen und beurteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -15657,7 +15793,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -15758,7 +15895,8 @@
         "rationale": "Problem- oder Fallkontext erschließen, bearbeiten und begründet lösen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -15876,7 +16014,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -15899,9 +16038,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": "approach.fallbasiert",
-        "cross_cutting_principles": [
-          "approach.global-bne"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.general_problem_solving",
         "chain_id": "problemloesen",
@@ -15979,7 +16116,8 @@
         "rationale": "Problem- oder Fallkontext erschließen, bearbeiten und begründet lösen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -16072,7 +16210,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -16188,7 +16327,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -16304,7 +16444,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -16410,7 +16551,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -16510,7 +16652,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -16626,7 +16769,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -16739,7 +16883,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -16855,7 +17000,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -16971,7 +17117,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -17065,7 +17212,8 @@
         "rationale": "Quellen bzw. wissenschaftliche Texte erschließen, kontextualisieren, vergleichen und beurteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -17181,7 +17329,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -17294,7 +17443,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -17409,7 +17559,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -17525,7 +17676,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -17641,7 +17793,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -17757,7 +17910,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -17856,7 +18010,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -17972,7 +18127,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -18071,7 +18227,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -18169,7 +18326,8 @@
         "rationale": "Übergreifendes Vorhaben mit Planung und Ergebnis.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -18287,7 +18445,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -18384,7 +18543,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -18500,7 +18660,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -18600,7 +18761,8 @@
         "rationale": "Geschützte Modell- oder Rollensituation durchspielen und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -18716,7 +18878,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -18832,7 +18995,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -18945,7 +19109,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -19061,7 +19226,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -19177,7 +19343,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -19285,7 +19452,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -19385,7 +19553,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -19504,7 +19673,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -19620,7 +19790,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -19739,7 +19910,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -19855,7 +20027,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -19971,7 +20144,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -19994,9 +20168,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": null,
-        "cross_cutting_principles": [
-          "approach.demokratisch"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.argumentation_judgment",
         "chain_id": "urteilsbildung",
@@ -20073,7 +20245,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -20189,7 +20362,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -20290,7 +20464,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -20407,7 +20582,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -20523,7 +20699,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -20636,7 +20813,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -20752,7 +20930,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -20852,7 +21031,8 @@
         "rationale": "Übergreifendes Vorhaben mit Planung und Ergebnis.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -20970,7 +21150,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -21067,7 +21248,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -21183,7 +21365,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -21280,7 +21463,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -21396,7 +21580,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -21512,7 +21697,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -21628,7 +21814,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -21747,7 +21934,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -21863,7 +22051,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -21979,7 +22168,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -22071,7 +22261,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -22187,7 +22378,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -22303,7 +22495,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -22393,7 +22586,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -22506,7 +22700,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -22622,7 +22817,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -22735,7 +22931,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -22832,7 +23029,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -22948,7 +23146,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -23064,7 +23263,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -23180,7 +23380,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -23296,7 +23497,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -23319,9 +23521,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": null,
-        "cross_cutting_principles": [
-          "approach.global-bne"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.concept_building",
         "chain_id": "konzeptaufbau",
@@ -23414,7 +23614,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -23530,7 +23731,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -23646,7 +23848,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -23761,7 +23964,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -23880,7 +24084,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -23996,7 +24201,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -24109,7 +24315,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -24199,7 +24406,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -24221,7 +24429,7 @@
         ]
       },
       "gold_candidate": {
-        "didactic_approach_id": "approach.sozial",
+        "didactic_approach_id": null,
         "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.experience_reflection",
@@ -24298,7 +24506,10 @@
         "rationale": "Soziale Erfahrung und Handlung austauschen, einordnen und reflektieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": [
+          "approach.sozial"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -24397,7 +24608,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -24420,9 +24632,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": null,
-        "cross_cutting_principles": [
-          "approach.global-bne"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.concept_building",
         "chain_id": "konzeptaufbau",
@@ -24515,7 +24725,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -24616,7 +24827,8 @@
         "rationale": "Geschützte Modell- oder Rollensituation durchspielen und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -24726,7 +24938,8 @@
         "rationale": "Beruflicher Arbeitsprozess mit Planen, Entscheiden, Ausführen und Kontrollieren.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -24843,7 +25056,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -24937,7 +25151,8 @@
         "rationale": "Quellen bzw. wissenschaftliche Texte erschließen, kontextualisieren, vergleichen und beurteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -25039,7 +25254,8 @@
         "rationale": "Problem- oder Fallkontext erschließen, bearbeiten und begründet lösen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -25129,7 +25345,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -25230,7 +25447,8 @@
         "rationale": "Problem- oder Fallkontext erschließen, bearbeiten und begründet lösen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -25345,7 +25563,8 @@
         "rationale": "Problem- oder Fallkontext erschließen, bearbeiten und begründet lösen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -25464,7 +25683,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -25566,7 +25786,8 @@
         "rationale": "Geschützte Modell- oder Rollensituation durchspielen und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -25680,7 +25901,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -25796,7 +26018,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -25818,7 +26041,7 @@
         ]
       },
       "gold_candidate": {
-        "didactic_approach_id": "approach.sozial",
+        "didactic_approach_id": null,
         "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.experience_reflection",
@@ -25895,7 +26118,10 @@
         "rationale": "Soziale Erfahrung und Handlung austauschen, einordnen und reflektieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": [
+          "approach.sozial"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -26009,7 +26235,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -26125,7 +26352,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -26221,7 +26449,8 @@
         "rationale": "Quellen bzw. wissenschaftliche Texte erschließen, kontextualisieren, vergleichen und beurteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -26311,7 +26540,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -26427,7 +26657,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -26521,7 +26752,8 @@
         "rationale": "Quellen bzw. wissenschaftliche Texte erschließen, kontextualisieren, vergleichen und beurteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -26623,7 +26855,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -26739,7 +26972,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -26839,7 +27073,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -26938,7 +27173,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -26962,9 +27198,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": null,
-        "cross_cutting_principles": [
-          "approach.global-bne"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.language_communication",
         "chain_id": "sprechen",
@@ -27051,7 +27285,8 @@
         "rationale": "Mündliche Ausdrucksfähigkeit durch Modellierung, Übung und Anwendung.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -27165,7 +27400,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -27278,7 +27514,8 @@
         "rationale": "Phänomen untersuchen, Beobachtungen oder Daten erheben und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -27301,9 +27538,7 @@
       },
       "gold_candidate": {
         "didactic_approach_id": null,
-        "cross_cutting_principles": [
-          "approach.demokratisch"
-        ],
+        "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.argumentation_judgment",
         "chain_id": "urteilsbildung",
@@ -27380,7 +27615,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -27481,7 +27717,8 @@
         "rationale": "Geschützte Modell- oder Rollensituation durchspielen und auswerten.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -27598,7 +27835,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -27714,7 +27952,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -27808,7 +28047,8 @@
         "rationale": "Quellen bzw. wissenschaftliche Texte erschließen, kontextualisieren, vergleichen und beurteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -27919,7 +28159,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -28038,7 +28279,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -28128,7 +28370,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -28218,7 +28461,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -28328,7 +28572,8 @@
         "rationale": "Mündliche Ausdrucksfähigkeit durch Modellierung, Übung und Anwendung.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -28444,7 +28689,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -28548,7 +28794,8 @@
         "rationale": "Problem- oder Fallkontext erschließen, bearbeiten und begründet lösen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -28664,7 +28911,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -28780,7 +29028,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -28879,7 +29128,8 @@
         "rationale": "Übergreifendes Vorhaben mit Planung und Ergebnis.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -28979,7 +29229,8 @@
         "rationale": "Positionen und Kriterien prüfen, abwägen und begründet urteilen.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -29079,7 +29330,8 @@
         "rationale": "Sprachliches Handeln in einer zielgerichteten kommunikativen Aufgabe.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -29101,7 +29353,7 @@
         ]
       },
       "gold_candidate": {
-        "didactic_approach_id": "approach.sozial",
+        "didactic_approach_id": null,
         "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.experience_reflection",
@@ -29178,7 +29430,10 @@
         "rationale": "Soziale Erfahrung und Handlung austauschen, einordnen und reflektieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": [
+          "approach.sozial"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -29295,7 +29550,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -29404,7 +29660,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -29506,7 +29763,8 @@
         "rationale": "Eigenes sprachliches, gestalterisches oder digitales Produkt erstellen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -29625,7 +29883,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -29722,7 +29981,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -29840,7 +30100,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -29938,7 +30199,8 @@
         "rationale": "Text oder Werk erschließen, verstehen, deuten und weiterführen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -30057,7 +30319,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -30173,7 +30436,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -30271,7 +30535,8 @@
         "rationale": "Übergreifendes Vorhaben mit Planung und Ergebnis.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -30387,7 +30652,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -30503,7 +30769,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -30622,7 +30889,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -30718,7 +30986,8 @@
         "rationale": "Sprachliches Handeln in einer zielgerichteten kommunikativen Aufgabe.",
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -30827,7 +31096,8 @@
         "rationale": "Praktische oder psychomotorische Fertigkeit durch Vormachen, Üben und Anwenden.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -30919,7 +31189,8 @@
         "rationale": "Verfahren oder Fertigkeit modellieren, angeleitet üben und festigen.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31035,7 +31306,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31154,7 +31426,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31177,7 +31450,7 @@
         ]
       },
       "gold_candidate": {
-        "didactic_approach_id": "approach.sozial",
+        "didactic_approach_id": null,
         "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.experience_reflection",
@@ -31254,7 +31527,10 @@
         "rationale": "Soziale Erfahrung und Handlung austauschen, einordnen und reflektieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": [
+          "approach.sozial"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -31277,7 +31553,7 @@
         ]
       },
       "gold_candidate": {
-        "didactic_approach_id": "approach.sozial",
+        "didactic_approach_id": null,
         "cross_cutting_principles": [],
         "frame_ids": [],
         "ablaufmuster_id": "sequence.experience_reflection",
@@ -31354,7 +31630,10 @@
         "rationale": "Soziale Erfahrung und Handlung austauschen, einordnen und reflektieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": [
+          "approach.sozial"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -31450,7 +31729,8 @@
         "rationale": "Fakten und Bezeichnungen erwerben, abrufen und sichern.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31472,7 +31752,7 @@
         ]
       },
       "gold_candidate": {
-        "didactic_approach_id": "approach.sozial",
+        "didactic_approach_id": null,
         "cross_cutting_principles": [
           "approach.differenziert",
           "approach.inklusiv"
@@ -31552,7 +31832,10 @@
         "rationale": "Soziale Erfahrung und Handlung austauschen, einordnen und reflektieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": [
+          "approach.sozial"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -31671,7 +31954,8 @@
         "rationale": "Fachlichen Zusammenhang aufbauen, sichern und transferieren.",
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31703,7 +31987,8 @@
         "rationale": "Edge case: vage, widersprüchlich, sicherheitskritisch oder personenbezogene Angaben; fachliche Klärung erforderlich.",
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31736,7 +32021,8 @@
         "rationale": "Edge case: vage, widersprüchlich, sicherheitskritisch oder personenbezogene Angaben; fachliche Klärung erforderlich.",
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31768,7 +32054,8 @@
         "rationale": "Edge case: vage, widersprüchlich, sicherheitskritisch oder personenbezogene Angaben; fachliche Klärung erforderlich.",
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31800,7 +32087,8 @@
         "rationale": "Edge case: vage, widersprüchlich, sicherheitskritisch oder personenbezogene Angaben; fachliche Klärung erforderlich.",
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31832,7 +32120,8 @@
         "rationale": "Edge case: vage, widersprüchlich, sicherheitskritisch oder personenbezogene Angaben; fachliche Klärung erforderlich.",
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31864,7 +32153,8 @@
         "rationale": "Edge case: vage, widersprüchlich, sicherheitskritisch oder personenbezogene Angaben; fachliche Klärung erforderlich.",
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31896,7 +32186,8 @@
         "rationale": "Edge case: vage, widersprüchlich, sicherheitskritisch oder personenbezogene Angaben; fachliche Klärung erforderlich.",
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31928,7 +32219,8 @@
         "rationale": "Edge case: vage, widersprüchlich, sicherheitskritisch oder personenbezogene Angaben; fachliche Klärung erforderlich.",
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31962,7 +32254,8 @@
         "rationale": "Edge case: vage, widersprüchlich, sicherheitskritisch oder personenbezogene Angaben; fachliche Klärung erforderlich.",
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
@@ -31994,7 +32287,8 @@
         "rationale": "Edge case: vage, widersprüchlich, sicherheitskritisch oder personenbezogene Angaben; fachliche Klärung erforderlich.",
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
-        "human_review_required": true
+        "human_review_required": true,
+        "educational_task_ids": []
       },
       "exclusion": {
         "methods_selected": false,
