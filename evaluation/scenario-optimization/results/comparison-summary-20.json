@@ -1,0 +1,537 @@
+{
+  "run_id": "three-arm-comparison-20-2026-12-13",
+  "branch": "feat/gold-scenario-method-comparison-20",
+  "base_branch": "feat/gold-scenario-pilot-20",
+  "date": "2026-12-13",
+  "scope": "20 Gold-Referenzszenarien; je Szenario direkte Katalogsuche, eine primäre Lernhandlungssuche und FMT-Planung mit automatischer Ablaufkette; danach deterministische Ausarbeitung und ein vollständiger Replay-Lauf.",
+  "metrics": {
+    "scenarios": 20,
+    "catalog_direct_hits": 0,
+    "catalog_semantic_suggestions": 120,
+    "learning_action_candidates": 200,
+    "learning_action_candidates_class_zu_klaeren": 200,
+    "planner_formally_valid": 20,
+    "planner_exact_in_class_minutes": 20,
+    "chain_reference_matches": 15,
+    "chain_reference_match_pct": 75,
+    "selected_method_occurrences": 91,
+    "curated_occurrences": 8,
+    "draft_occurrences": 83,
+    "curated_share_pct": 8.8,
+    "draft_share_pct": 91.2,
+    "selected_exact_acceptable_id_overlap": 14,
+    "scenarios_with_selected_exact_overlap": 7,
+    "repeatability_identical": 20,
+    "repeatability_cases": 20
+  },
+  "chain_counts": {
+    "konzeptaufbau": 5,
+    "prozedur": 5,
+    "rezeption": 1,
+    "problemloesen": 2,
+    "produktion": 2,
+    "urteilsbildung": 3,
+    "fertigkeit-bewegung": 1,
+    "vollstaendige_handlung": 1
+  },
+  "chain_mismatches": [
+    "GS06",
+    "GS09",
+    "GS10",
+    "GS16",
+    "GS17"
+  ],
+  "limitations": [
+    "Die Referenzketten sind aus den redaktionellen Goldprofilen abgeleitete Hypothesen; kein Expertenkonsens.",
+    "Die akzeptablen Methodenkennungen sind Beispiele, keine abschließende Whitelist. Exakte ID-Überschneidung ist deshalb nur ein Retrieval-Indikator.",
+    "Lernhandlungssuche: pro Szenario wurde eine primäre Lernhandlung abgefragt, nicht die gesamte mehrphasige Lernhandlungskette.",
+    "Die 200 Lernhandlungskandidaten wurden sämtlich als „zu klären“ klassifiziert; es gab keine belastbare gestützte Zusage.",
+    "Die direkte Katalogsuche lieferte 0 reguläre Treffer und 120 semantische Vorschläge.",
+    "elaborate_plan lieferte deterministische Ausarbeitungen und LLM-Briefings, aber keine tatsächliche Server-LLM-Ausformulierung.",
+    "Keine unabhängige verblindete Bewertung und keine menschlichen Expertenratings durchgeführt."
+  ],
+  "cases": [
+    {
+      "scenario_id": "GS01",
+      "expected_chain": "konzeptaufbau",
+      "actual_chain": "konzeptaufbau",
+      "action": "act.explain",
+      "acceptable": [
+        "darstellungswechsel",
+        "teil-ganz-ueben",
+        "mathekonferenz"
+      ],
+      "selected": [
+        "tps",
+        "lehrgespraech",
+        "numbered-heads-together",
+        "blitz-anwendung",
+        "abrufquiz"
+      ],
+      "catalog_overlap": [
+        "darstellungswechsel",
+        "mathekonferenz"
+      ],
+      "action_overlap": [
+        "mathekonferenz",
+        "darstellungswechsel"
+      ],
+      "chain_match": true,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS02",
+      "expected_chain": "prozedur",
+      "actual_chain": "prozedur",
+      "action": "act.execute_procedure",
+      "acceptable": [
+        "fehleranalyse",
+        "loesungsbeispiele",
+        "einzelarbeit-uebung"
+      ],
+      "selected": [
+        "rosenshine-daily-review",
+        "deduktives-erlaeutern",
+        "peer-tutoring",
+        "einzelarbeit-uebung",
+        "numbered-heads-together"
+      ],
+      "catalog_overlap": [
+        "fehleranalyse"
+      ],
+      "action_overlap": [
+        "einzelarbeit-uebung"
+      ],
+      "chain_match": true,
+      "selected_exact_overlap": [
+        "einzelarbeit-uebung"
+      ]
+    },
+    {
+      "scenario_id": "GS03",
+      "expected_chain": "konzeptaufbau",
+      "actual_chain": "konzeptaufbau",
+      "action": "act.analyse",
+      "acceptable": [
+        "induktives-entdecken",
+        "partnerarbeit"
+      ],
+      "selected": [
+        "ampelspiel",
+        "induktives-entdecken",
+        "partnerarbeit",
+        "blitz-anwendung",
+        "brain-dump"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": true,
+      "selected_exact_overlap": [
+        "induktives-entdecken",
+        "partnerarbeit"
+      ]
+    },
+    {
+      "scenario_id": "GS04",
+      "expected_chain": "rezeption",
+      "actual_chain": "rezeption",
+      "action": "act.read",
+      "acceptable": [
+        "reziprokes-lesen",
+        "strukturierte-schreibaufgabe"
+      ],
+      "selected": [
+        "vorlesen-lesung",
+        "woerterwiese",
+        "fehleranalyse",
+        "kriteriales-rubric"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": true,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS05",
+      "expected_chain": "konzeptaufbau",
+      "actual_chain": "konzeptaufbau",
+      "action": "act.explain",
+      "acceptable": [
+        "freihandexperiment",
+        "darstellungswechsel"
+      ],
+      "selected": [
+        "freihandexperiment",
+        "darstellungswechsel",
+        "abrufquiz",
+        "blitz-anwendung",
+        "numbered-heads-together"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [
+        "freihandexperiment",
+        "darstellungswechsel"
+      ],
+      "chain_match": true,
+      "selected_exact_overlap": [
+        "freihandexperiment",
+        "darstellungswechsel"
+      ]
+    },
+    {
+      "scenario_id": "GS06",
+      "expected_chain": "experiment",
+      "actual_chain": "problemloesen",
+      "action": "act.investigate",
+      "acceptable": [
+        "versuchsplanung",
+        "experiment",
+        "versuchsprotokoll"
+      ],
+      "selected": [
+        "freihandexperiment",
+        "entdeckendes-lernen",
+        "argumentationsmap",
+        "blitz-anwendung"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": false,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS07",
+      "expected_chain": "konzeptaufbau",
+      "actual_chain": "konzeptaufbau",
+      "action": "act.explain",
+      "acceptable": [
+        "darstellungswechsel",
+        "strukturlegetechnik",
+        "feynman-methode"
+      ],
+      "selected": [
+        "vorhersage-aufgabe",
+        "darstellungswechsel",
+        "abrufquiz",
+        "blitz-anwendung",
+        "numbered-heads-together"
+      ],
+      "catalog_overlap": [
+        "darstellungswechsel"
+      ],
+      "action_overlap": [
+        "feynman-methode",
+        "darstellungswechsel"
+      ],
+      "chain_match": true,
+      "selected_exact_overlap": [
+        "darstellungswechsel"
+      ]
+    },
+    {
+      "scenario_id": "GS08",
+      "expected_chain": "produktion",
+      "actual_chain": "produktion",
+      "action": "act.create",
+      "acceptable": [
+        "argumentationsmap",
+        "schreibkonferenz"
+      ],
+      "selected": [
+        "stummer-impuls",
+        "partnerarbeit",
+        "lernplakat",
+        "selbstevaluation-bogen"
+      ],
+      "catalog_overlap": [
+        "argumentationsmap",
+        "schreibkonferenz"
+      ],
+      "action_overlap": [
+        "argumentationsmap",
+        "schreibkonferenz"
+      ],
+      "chain_match": true,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS09",
+      "expected_chain": "quellenarbeit",
+      "actual_chain": "urteilsbildung",
+      "action": "act.analyse",
+      "acceptable": [
+        "quellenkritik-faktencheck",
+        "reziprokes-lesen"
+      ],
+      "selected": [
+        "stummer-impuls",
+        "entdeckendes-lernen",
+        "fishbowl",
+        "selbstevaluation-bogen"
+      ],
+      "catalog_overlap": [
+        "quellenkritik-faktencheck"
+      ],
+      "action_overlap": [],
+      "chain_match": false,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS10",
+      "expected_chain": "sprechen",
+      "actual_chain": "prozedur",
+      "action": "act.describe",
+      "acceptable": [
+        "rollenspiel",
+        "zickzack-dialog"
+      ],
+      "selected": [
+        "stummer-impuls",
+        "deduktives-erlaeutern",
+        "peer-tutoring",
+        "einzelarbeit-uebung",
+        "partnerarbeit"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": false,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS11",
+      "expected_chain": "prozedur",
+      "actual_chain": "prozedur",
+      "action": "act.execute_procedure",
+      "acceptable": [
+        "darstellungswechsel",
+        "mathekonferenz",
+        "uebung-variation"
+      ],
+      "selected": [
+        "ampelspiel",
+        "lautes-denken",
+        "loesungsbeispiele",
+        "einzelarbeit-uebung",
+        "partnerarbeit"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": true,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS12",
+      "expected_chain": "konzeptaufbau",
+      "actual_chain": "konzeptaufbau",
+      "action": "act.analyse",
+      "acceptable": [
+        "strukturlegetechnik",
+        "gruppenpuzzle",
+        "transferaufgabe"
+      ],
+      "selected": [
+        "freihandexperiment",
+        "darstellungswechsel",
+        "numbered-heads-together",
+        "blitz-anwendung",
+        "feynman-methode"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": true,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS13",
+      "expected_chain": "urteilsbildung",
+      "actual_chain": "urteilsbildung",
+      "action": "act.judge",
+      "acceptable": [
+        "relevanzbaum",
+        "fishbowl",
+        "strukturierte-kontroverse",
+        "kriteriales-rubric"
+      ],
+      "selected": [
+        "aktuelle-stunde",
+        "relevanzbaum",
+        "fishbowl",
+        "kriteriales-rubric"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": true,
+      "selected_exact_overlap": [
+        "relevanzbaum",
+        "fishbowl",
+        "kriteriales-rubric"
+      ]
+    },
+    {
+      "scenario_id": "GS14",
+      "expected_chain": "produktion",
+      "actual_chain": "produktion",
+      "action": "act.create",
+      "acceptable": [
+        "gestaltungsaufgabe",
+        "galeriegang",
+        "kompetenzraster-diagnose"
+      ],
+      "selected": [
+        "positionslinie",
+        "mind-mapping",
+        "gestaltungsaufgabe-gruppen",
+        "kompetenzraster-diagnose"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": true,
+      "selected_exact_overlap": [
+        "kompetenzraster-diagnose"
+      ]
+    },
+    {
+      "scenario_id": "GS15",
+      "expected_chain": "fertigkeit-bewegung",
+      "actual_chain": "fertigkeit-bewegung",
+      "action": "act.perform_movement",
+      "acceptable": [
+        "aufwaermen",
+        "demonstration-nachmachen",
+        "stationstraining-bewegung",
+        "spielform-zielspiel"
+      ],
+      "selected": [
+        "aufwaermen",
+        "demonstration-nachmachen",
+        "stationstraining-bewegung",
+        "spielform-zielspiel"
+      ],
+      "catalog_overlap": [
+        "spielform-zielspiel"
+      ],
+      "action_overlap": [
+        "aufwaermen",
+        "demonstration-nachmachen",
+        "spielform-zielspiel"
+      ],
+      "chain_match": true,
+      "selected_exact_overlap": [
+        "aufwaermen",
+        "demonstration-nachmachen",
+        "stationstraining-bewegung",
+        "spielform-zielspiel"
+      ]
+    },
+    {
+      "scenario_id": "GS16",
+      "expected_chain": "experiment",
+      "actual_chain": "prozedur",
+      "action": "act.investigate",
+      "acceptable": [
+        "experiment",
+        "versuchsplanung",
+        "versuchsprotokoll"
+      ],
+      "selected": [
+        "freihandexperiment",
+        "kriteriengeleitete-beobachtung",
+        "peer-tutoring",
+        "numbered-heads-together",
+        "abrufquiz"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": false,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS17",
+      "expected_chain": "aufgabenbasiert",
+      "actual_chain": "prozedur",
+      "action": "act.describe",
+      "acceptable": [
+        "aufgabenbasiertes-lernen",
+        "partnerarbeit"
+      ],
+      "selected": [
+        "impulsreferat",
+        "text-exzerpieren",
+        "peer-tutoring",
+        "einzelarbeit-uebung",
+        "abrufquiz"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": false,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS18",
+      "expected_chain": "vollstaendige-handlung",
+      "actual_chain": "vollstaendige-handlung",
+      "action": "act.negotiate",
+      "acceptable": [
+        "handlungsorientiertes-projekt",
+        "leittextmethode",
+        "rollenspiel"
+      ],
+      "selected": [
+        "stummer-impuls",
+        "entdeckendes-lernen",
+        "loesungsbeispiele",
+        "kompetenzraster-diagnose",
+        "one-minute-paper"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": true,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS19",
+      "expected_chain": "problemloesen",
+      "actual_chain": "problemloesen",
+      "action": "act.analyse",
+      "acceptable": [
+        "datenanalyse",
+        "fallstudie",
+        "darstellungswechsel"
+      ],
+      "selected": [
+        "stummer-impuls",
+        "entdeckendes-lernen",
+        "strukturlegetechnik",
+        "transferaufgabe"
+      ],
+      "catalog_overlap": [
+        "darstellungswechsel"
+      ],
+      "action_overlap": [
+        "fallstudie"
+      ],
+      "chain_match": true,
+      "selected_exact_overlap": []
+    },
+    {
+      "scenario_id": "GS20",
+      "expected_chain": "urteilsbildung",
+      "actual_chain": "urteilsbildung",
+      "action": "act.judge",
+      "acceptable": [
+        "dilemmadiskussion",
+        "case-based-learning"
+      ],
+      "selected": [
+        "stummer-impuls",
+        "erotematik",
+        "fishbowl",
+        "blitzlicht"
+      ],
+      "catalog_overlap": [],
+      "action_overlap": [],
+      "chain_match": true,
+      "selected_exact_overlap": []
+    }
+  ]
+}
