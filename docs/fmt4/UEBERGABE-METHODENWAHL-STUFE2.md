@@ -120,6 +120,27 @@ Eine Nachprüfung direkt auf den kanonischen FMT-4.1-Profilen (`data/fmt4/method
 | 14 | `activity.grouping` | `346/346` | `0,102` | `1,08 %` | Ja (Sozialform) |
 | 15 | `engagement.icap` | `346/346` | `0,099` | `1,00 %` | Teilweise |
 
-*\*Hinweis: Facetten mit hoher Kategorienzahl (z. B. `oeh_planning_tool`) haben unkorrigiert höhere rohe Entropieanteile. Entscheidend ist der strukturelle Befund: Über **35 der 64 aktiven FMT-4.1-Methodenfacetten** (u. a. `feedback.participants`, `feedback.follow_up`, `cooperation.condition`, `task.reference_practice`, `sequencing.blocking`, `assessment.function`, `task.structure`, `task.solution_path`, `differentiation.object`, `support.function`) liegen bereits in `data/fmt4/methoden/*.json` vor, werden aber im aktuellen 2.1-Projektions-Ranking (`ranking.ts`) noch gar nicht ausgelesen.*
+*\*Hinweis: Facetten mit sehr vielen Einzelkategorien (wie `oeh_planning_tool` mit 68, `feedback.participants` mit 87, `feedback.follow_up` mit 69, `cooperation.condition` mit 51 und `task.reference_practice` mit 50 einzigartigen JSON-Strings/URIs) haben unkorrigiert höhere rohe Entropiewerte (Kardinalitäts-Artefakt).*
+
+### 6.2 Empirischer Einzeln- & Kombinationstest aller 8 niedrig-kardinalen unangebundenen Facetten (`n = 259` Schritte)
+
+Getestet auf Basis des aktivierten `ranking.ts` (`Exact-1 = 29,3 %`, `Acc-1 = 71,0 %`, `Uns-1 = 1,9 %`, `MRR = 0,440`):
+
+| Test-Variante | Exact-1 | Acceptable-1 | Unsuitable-1 | MRR | Urteil |
+|---|---:|---:|---:|---:|---|
+| **Basis (`ranking.ts` upgraded)** | `29,3 %` (`76`) | `71,0 %` (`184`) | `1,9 %` (`5`) | `0,440` | Referenz |
+| `+ support.function` (`guidance`/`scaffold`) | **`29,7 %`** (`77`) | **`72,2 %`** (`187`, **`+1,2 Pp`**) | `1,9 %` (`5`) | `0,441` | Leicht positiv (Kandidat für Binnendiff.) |
+| `+ feedback.level` (Hattie/Timperley) | **`29,7 %`** (`77`) | **`71,8 %`** (`186`, **`+0,8 Pp`**) | `1,9 %` (`5`) | `0,441` | Leicht positiv |
+| `+ sequencing.blocking` (`verschachtelt`) | `29,3 %` (`76`) | `71,0 %` (`184`) | **`1,2 %`** (`3`, **`−0,7 Pp`**) | **`0,442`** | Senkt Fehlgriffe (5 → 3) |
+| `+ method.action_level` (`block`/`einheit`) | `29,3 %` (`76`) | `71,0 %` (`184`) | `1,9 %` (`5`) | `0,440` | Neutral (schon hart abgefangen) |
+| `+ task.context` (`simulation`/`fall`/`auth.`) | `29,3 %` (`76`) | `71,0 %` (`184`) | `1,9 %` (`5`) | `0,440` | Neutral |
+| `+ differentiation.object` | `29,0 %` (`75`) | `70,7 %` (`183`) | `1,5 %` (`4`) | `0,437` | Neutral/Rauschen |
+| `+ education.sector` | `29,3 %` (`76`) | `70,3 %` (`182`) | `2,7 %` (`7`) | `0,441` | Negativ (`−0,7 Pp` Acc) |
+| `+ feedback.information` | `28,2 %` (`73`) | `70,3 %` (`182`) | `1,9 %` (`5`) | `0,435` | Negativ (`−1,1 Pp` Ex) |
+| **Top-3 kombiniert** (`support`+`fbLevel`+`blocking`) | `28,2 %` (`73`) | `71,8 %` (`186`) | `1,5 %` (`4`) | `0,433` | Nicht signifikant (`95 %-KI [-1,2, +3,1]`) |
+| **Alle 8 kombiniert** | `27,0 %` (`70`) | `69,9 %` (`181`) | `3,1 %` (`8`) | `0,426` | **Kontraproduktiv** (`−1,2 Pp` Acc, `−2,3 Pp` Ex) |
+
+**Fazit:** Wir verschenken im aktuellen `ranking.ts` **nichts Wesentliches**! Alle 8 unangebundenen Facetten wurden getestet: `support.function`, `feedback.level` und `sequencing.blocking` zeigen einzeln kleine positive Tendenzen (`+0,8` bis `+1,2 Pp` Acc-1 bzw. `−0,7 Pp` Unsuitable), erreichen aber weder einzeln noch kombiniert statistische Signifikanz und bleiben daher bewusst als dokumentierte Kandidaten für gezielte Binnendifferenzierung statt als globale `SOFT_WEIGHTS`-Erweiterung.
+
 
 
