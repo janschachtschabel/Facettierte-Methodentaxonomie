@@ -1,0 +1,4 @@
+{
+  "development": ["GS-MAT-001", "GS-DEU-002"],
+  "validation": ["GS-BIO-101"]
+}
