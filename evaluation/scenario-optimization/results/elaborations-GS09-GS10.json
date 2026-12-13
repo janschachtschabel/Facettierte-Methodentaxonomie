@@ -1,0 +1,404 @@
+{
+  "run_id": "elaboration-20-2026-12-13",
+  "cases": [
+    {
+      "scenario_id": "GS09",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 0.62,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "problem-erschlossen",
+            "vorwissen-aktiviert",
+            "konzept-gesichert",
+            "erstwissen-ungesichert",
+            "loesungsversuche",
+            "transfer-gezeigt",
+            "lernstand-diagnostiziert",
+            "lernen-reflektiert"
+          ],
+          "dauerMin": 45,
+          "reichweite": "r3",
+          "wiederkehr": []
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Geschichte – Quellenkritik Geschichte\n\n- **Gesamtdauer:** 45 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Quellenkritik Geschichte\n- **Bereich:** Geschichte – Quellenkritik Geschichte\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden analysieren Urheber, Perspektive und Entstehungskontext historischer Quellen, vergleichen Aussagen und begründen ein quellenkritisches Urteil.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Streitfrage erschließen und erste Position beziehen | Leitet „Stummer Impuls (Provokation)“ zu Geschichte – Quellenkritik Geschichte an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 15 min | Sachwissen und Argumente erarbeiten | Leitet „Geleitet-entdeckendes Lernen“ zu Geschichte – Quellenkritik Geschichte an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 20 min | Kontrovers diskutieren und abwägen | Leitet „Fishbowl-Diskussion“ zu Geschichte – Quellenkritik Geschichte an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein | Fishbowl-Diskussion · Plenum lernendengeleitet | Stuhlkreise, Beobachtungskarten |\n| 5 min | Urteil begründen und reflektieren | Leitet „Selbstevaluation & Lernprozess-Bilanz“ zu Geschichte – Quellenkritik Geschichte an: Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg) | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Selbstevaluation & Lernprozess-Bilanz: Eine hilfreiche Lernstrategie und eine offene Frage notieren Nächsten konkreten Übungsschritt planen | Selbstevaluation & Lernprozess-Bilanz · Einzel | Selbstevaluationsbogen mit Kriterien |\n\n### Durchführung Phase für Phase\n#### 1. Streitfrage erschließen und erste Position beziehen – Stummer Impuls (Provokation) (5 min)\n- **Methodisches Vorgehen:** Methode „Stummer Impuls (Provokation)“ am Thema Geschichte – Quellenkritik Geschichte: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)\n- **Tätigkeit der Lehrkraft:** Leitet „Stummer Impuls (Provokation)“ zu Geschichte – Quellenkritik Geschichte an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Geschichte – Quellenkritik Geschichte mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\n- **Materialien & OER:** Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\n#### 2. Sachwissen und Argumente erarbeiten – Geleitet-entdeckendes Lernen (15 min)\n- **Methodisches Vorgehen:** Methode „Geleitet-entdeckendes Lernen“ am Thema Geschichte – Quellenkritik Geschichte: 1. Klares Erkundungsproblem und strukturiertes Material bereitstellen 2. Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten 3. Entdeckungen im Plenum vergleichen und prüfen 4. Zentrale Erkenntnis explizit festhalten (Kernkomponente: Passende Strukturhilfen und Rückmeldung während der Erkundung)\n- **Tätigkeit der Lehrkraft:** Leitet „Geleitet-entdeckendes Lernen“ zu Geschichte – Quellenkritik Geschichte an: Klares Erkundungsproblem und strukturiertes Material bereitstellen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Geschichte – Quellenkritik Geschichte mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen\n- **Materialien & OER:** Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen\n#### 3. Kontrovers diskutieren und abwägen – Fishbowl-Diskussion (20 min)\n- **Methodisches Vorgehen:** Methode „Fishbowl-Diskussion“ am Thema Geschichte – Quellenkritik Geschichte: 1. Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen 2. Streitfrage und Beobachtungsaufträge für den Außenkreis klären 3. Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein 4. Gesprächsverlauf und inhaltliche Ergebnisse gemeinsam auswerten (Kernkomponente: Kleiner Innenkreis (4–6 Stühle) und beobachtender Außenkreis)\n- **Tätigkeit der Lehrkraft:** Leitet „Fishbowl-Diskussion“ zu Geschichte – Quellenkritik Geschichte an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Geschichte – Quellenkritik Geschichte mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein\n- **Materialien & OER:** Stuhlkreise, Beobachtungskarten\n#### 4. Urteil begründen und reflektieren – Selbstevaluation & Lernprozess-Bilanz (5 min)\n- **Methodisches Vorgehen:** Methode „Selbstevaluation & Lernprozess-Bilanz“ am Thema Geschichte – Quellenkritik Geschichte: 1. Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg) 2. Eine hilfreiche Lernstrategie und eine offene Frage notieren 3. Nächsten konkreten Übungsschritt planen (Kernkomponente: Selbsteinschätzung immer an konkreter Aufgabe oder Beispiel belegen)\n- **Tätigkeit der Lehrkraft:** Leitet „Selbstevaluation & Lernprozess-Bilanz“ zu Geschichte – Quellenkritik Geschichte an: Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg)\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Geschichte – Quellenkritik Geschichte mittels Selbstevaluation & Lernprozess-Bilanz: Eine hilfreiche Lernstrategie und eine offene Frage notieren Nächsten konkreten Übungsschritt planen\n- **Materialien & OER:** Selbstevaluationsbogen mit Kriterien\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Urteil begründen und reflektieren – Selbstevaluation & Lernprozess-Bilanz (5 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Urteil begründen und reflektieren – Selbstevaluation & Lernprozess-Bilanz (5 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Streitfrage erschließen und erste Position beziehen",
+            "durationMin": 5,
+            "methodId": "stummer-impuls",
+            "methodName": "Stummer Impuls (Provokation)",
+            "methodProcedure": "Methode „Stummer Impuls (Provokation)“ am Thema Geschichte – Quellenkritik Geschichte: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)",
+            "teacherAction": "Leitet „Stummer Impuls (Provokation)“ zu Geschichte – Quellenkritik Geschichte an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen",
+            "learnerAction": "Erarbeiten Geschichte – Quellenkritik Geschichte mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln",
+            "groupAdaptations": {},
+            "materialsAndOer": "Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Sachwissen und Argumente erarbeiten",
+            "durationMin": 15,
+            "methodId": "entdeckendes-lernen",
+            "methodName": "Geleitet-entdeckendes Lernen",
+            "methodProcedure": "Methode „Geleitet-entdeckendes Lernen“ am Thema Geschichte – Quellenkritik Geschichte: 1. Klares Erkundungsproblem und strukturiertes Material bereitstellen 2. Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten 3. Entdeckungen im Plenum vergleichen und prüfen 4. Zentrale Erkenntnis explizit festhalten (Kernkomponente: Passende Strukturhilfen und Rückmeldung während der Erkundung)",
+            "teacherAction": "Leitet „Geleitet-entdeckendes Lernen“ zu Geschichte – Quellenkritik Geschichte an: Klares Erkundungsproblem und strukturiertes Material bereitstellen",
+            "learnerAction": "Erarbeiten Geschichte – Quellenkritik Geschichte mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Kontrovers diskutieren und abwägen",
+            "durationMin": 20,
+            "methodId": "fishbowl",
+            "methodName": "Fishbowl-Diskussion",
+            "methodProcedure": "Methode „Fishbowl-Diskussion“ am Thema Geschichte – Quellenkritik Geschichte: 1. Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen 2. Streitfrage und Beobachtungsaufträge für den Außenkreis klären 3. Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein 4. Gesprächsverlauf und inhaltliche Ergebnisse gemeinsam auswerten (Kernkomponente: Kleiner Innenkreis (4–6 Stühle) und beobachtender Außenkreis)",
+            "teacherAction": "Leitet „Fishbowl-Diskussion“ zu Geschichte – Quellenkritik Geschichte an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen",
+            "learnerAction": "Erarbeiten Geschichte – Quellenkritik Geschichte mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein",
+            "groupAdaptations": {},
+            "materialsAndOer": "Stuhlkreise, Beobachtungskarten"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Urteil begründen und reflektieren",
+            "durationMin": 5,
+            "methodId": "selbstevaluation-bogen",
+            "methodName": "Selbstevaluation & Lernprozess-Bilanz",
+            "methodProcedure": "Methode „Selbstevaluation & Lernprozess-Bilanz“ am Thema Geschichte – Quellenkritik Geschichte: 1. Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg) 2. Eine hilfreiche Lernstrategie und eine offene Frage notieren 3. Nächsten konkreten Übungsschritt planen (Kernkomponente: Selbsteinschätzung immer an konkreter Aufgabe oder Beispiel belegen)",
+            "teacherAction": "Leitet „Selbstevaluation & Lernprozess-Bilanz“ zu Geschichte – Quellenkritik Geschichte an: Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg)",
+            "learnerAction": "Erarbeiten Geschichte – Quellenkritik Geschichte mittels Selbstevaluation & Lernprozess-Bilanz: Eine hilfreiche Lernstrategie und eine offene Frage notieren Nächsten konkreten Übungsschritt planen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Selbstevaluationsbogen mit Kriterien"
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Quellenkritik Geschichte\n- **Bereich:** Geschichte – Quellenkritik Geschichte\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden analysieren Urheber, Perspektive und Entstehungskontext historischer Quellen, vergleichen Aussagen und begründen ein quellenkritisches Urteil.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Streitfrage erschließen und erste Position beziehen | Leitet „Stummer Impuls (Provokation)“ zu Geschichte – Quellenkritik Geschichte an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 15 min | Sachwissen und Argumente erarbeiten | Leitet „Geleitet-entdeckendes Lernen“ zu Geschichte – Quellenkritik Geschichte an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 20 min | Kontrovers diskutieren und abwägen | Leitet „Fishbowl-Diskussion“ zu Geschichte – Quellenkritik Geschichte an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein | Fishbowl-Diskussion · Plenum lernendengeleitet | Stuhlkreise, Beobachtungskarten |\n| 5 min | Urteil begründen und reflektieren | Leitet „Selbstevaluation & Lernprozess-Bilanz“ zu Geschichte – Quellenkritik Geschichte an: Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg) | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Selbstevaluation & Lernprozess-Bilanz: Eine hilfreiche Lernstrategie und eine offene Frage notieren Nächsten konkreten Übungsschritt planen | Selbstevaluation & Lernprozess-Bilanz · Einzel | Selbstevaluationsbogen mit Kriterien |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Urteil begründen und reflektieren – Selbstevaluation & Lernprozess-Bilanz (5 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Urteil begründen und reflektieren – Selbstevaluation & Lernprozess-Bilanz (5 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Geschichte · THEMA: Quellenkritik Geschichte · GESAMTDAUER: 45 min\nBildungsstufe: Sekundarstufe I · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden analysieren Urheber, Perspektive und Entstehungskontext historischer Quellen, vergleichen Aussagen und begründen ein quellenkritisches Urteil.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Streitfrage erschließen und erste Position beziehen\",\"dauerMin\":5,\"methode\":\"Stummer Impuls (Provokation)\"},{\"order\":\"2\",\"phase\":\"Sachwissen und Argumente erarbeiten\",\"dauerMin\":15,\"methode\":\"Geleitet-entdeckendes Lernen\"},{\"order\":\"3\",\"phase\":\"Kontrovers diskutieren und abwägen\",\"dauerMin\":20,\"methode\":\"Fishbowl-Diskussion\"},{\"order\":\"4\",\"phase\":\"Urteil begründen und reflektieren\",\"dauerMin\":5,\"methode\":\"Selbstevaluation & Lernprozess-Bilanz\"}]\nPrüfstatus: Formal gültig (45 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Quellenkritik Geschichte\n- **Bereich:** Geschichte – Quellenkritik Geschichte\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden analysieren Urheber, Perspektive und Entstehungskontext historischer Quellen, vergleichen Aussagen und begründen ein quellenkritisches Urteil.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Streitfrage erschließen und erste Position beziehen | Leitet „Stummer Impuls (Provokation)“ zu Geschichte – Quellenkritik Geschichte an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 15 min | Sachwissen und Argumente erarbeiten | Leitet „Geleitet-entdeckendes Lernen“ zu Geschichte – Quellenkritik Geschichte an: Klares Erkundungsproblem und strukturiertes Material bereitstellen | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Geleitet-entdeckendes Lernen: Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten Entdeckungen im Plenum vergleichen und prüfen | Geleitet-entdeckendes Lernen · Partner, Kleingruppe kooperativ strukturiert | Vorbereitetes Problem- oder Materialfeld zum Thema, Impulsfragen oder gestufte Hilfen |\n| 20 min | Kontrovers diskutieren und abwägen | Leitet „Fishbowl-Diskussion“ zu Geschichte – Quellenkritik Geschichte an: Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Fishbowl-Diskussion: Streitfrage und Beobachtungsaufträge für den Außenkreis klären Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein | Fishbowl-Diskussion · Plenum lernendengeleitet | Stuhlkreise, Beobachtungskarten |\n| 5 min | Urteil begründen und reflektieren | Leitet „Selbstevaluation & Lernprozess-Bilanz“ zu Geschichte – Quellenkritik Geschichte an: Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg) | Erarbeiten Geschichte – Quellenkritik Geschichte mittels Selbstevaluation & Lernprozess-Bilanz: Eine hilfreiche Lernstrategie und eine offene Frage notieren Nächsten konkreten Übungsschritt planen | Selbstevaluation & Lernprozess-Bilanz · Einzel | Selbstevaluationsbogen mit Kriterien |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Urteil begründen und reflektieren – Selbstevaluation & Lernprozess-Bilanz (5 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Urteil begründen und reflektieren – Selbstevaluation & Lernprozess-Bilanz (5 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"stummer-impuls\",\"name\":\"Stummer Impuls (Provokation)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Ein aussagekräftiges Bild, Objekt, Zitat oder Datenrätsel wird ohne Kommentar präsentiert und löst eigenständige Beobachtungen, Fragen und Hypothesen aus.\",\"problem\":\"Lehrkraftfragen zum Stundeneinstieg engen den Blick oft zu früh ein und verhindern eigene Fragen der Lernenden.\",\"durchfuehrung\":[\"Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\",\"Stille Beobachtungszeit geben (30–60 s)\",\"Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\"],\"material\":[\"Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\"],\"kernkomponente\":[\"Kognitiv anregender, nicht trivialer Impuls\",\"Aushalten von Stille und eigener Beobachtungszeit\",\"Sammeln von Beobachtungen und Fragen vor der Deutung\"],\"qualitaetsrisiko\":[\"Impuls bleibt rätselhaft ohne klare Überleitung ins Stundenthema\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Klassische Einstiegstechnik der allgemeinen Didaktik (u. a. Grell & Grell, Meyer)\",\"quelle\":\"Meyer 1987; Mattes 2011\",\"geltung\":\"Alle Bildungsstufen, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Unterrichtseinstieg\",\"url\":\"https://de.wikipedia.org/wiki/Unterrichtseinstieg\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"entdeckendes-lernen\",\"name\":\"Geleitet-entdeckendes Lernen\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende erkunden ein vorbereitetes Problem- oder Materialfeld eigenständig mit gezielten Hinweisen, Strukturhilfen und abschließender Systematisierung.\",\"problem\":\"Eigene Erkenntnisprozesse sollen gefördert werden, ohne Novizen durch unangeleitetes Suchen zu überfordern.\",\"durchfuehrung\":[\"Klares Erkundungsproblem und strukturiertes Material bereitstellen\",\"Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten\",\"Entdeckungen im Plenum vergleichen und prüfen\",\"Zentrale Erkenntnis explizit festhalten\"],\"material\":[\"Vorbereitetes Problem- oder Materialfeld zum Thema\",\"Impulsfragen oder gestufte Hilfen\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Passende Strukturhilfen und Rückmeldung während der Erkundung\",\"Explizite Sicherung der entdeckten Regel/Struktur\"],\"qualitaetsrisiko\":[\"Ohne Anleitung sinkt die Wirksamkeit deutlich unter explizite Instruktion (Alfieri et al. 2011)\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Geleitet-entdeckendes Lernen mit Hilfen übertrifft sowohl unangeleitetes Entdecken als auch reinen Vortrag (d ≈ 0,30).\",\"quelle\":\"Alfieri et al. 2011; Lazonder & Harmsen 2016\",\"geltung\":\"Schule und Hochschule, insb. MINT\",\"umstritten\":\"Abgrenzung zu direkter Instruktion bei geringem Vorwissen (Sweller et al. 2024)\"}],\"quellen\":[{\"titel\":\"Wikipedia: Entdeckendes Lernen\",\"url\":\"https://de.wikipedia.org/wiki/Entdeckendes_Lernen\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"fishbowl\",\"name\":\"Fishbowl-Diskussion\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Ein kleiner Innenkreis diskutiert kontrovers, während der Außenkreis beobachtet und über einen freien Stuhl oder Antippen einwechseln kann.\",\"problem\":\"In großen Klassen oder Seminaren zerfasern Plenumsdiskussionen, oder es sprechen immer dieselben drei Personen.\",\"durchfuehrung\":[\"Innenkreis (z. B. 4 besetzte + 1 freier Stuhl) und Außenkreis stellen\",\"Streitfrage und Beobachtungsaufträge für den Außenkreis klären\",\"Innenkreis diskutiert; Außenkreis wechselt über den freien Stuhl ein\",\"Gesprächsverlauf und inhaltliche Ergebnisse gemeinsam auswerten\"],\"material\":[\"Stuhlkreise\",\"Beobachtungskarten\"],\"raumhinweis\":\"Freie Fläche für zwei Stuhlkreise\",\"kernkomponente\":[\"Kleiner Innenkreis (4–6 Stühle) und beobachtender Außenkreis\",\"Klare Einwechselregel (freier Stuhl oder Antippen)\",\"Beobachtungsaufträge für den Außenkreis\"],\"qualitaetsrisiko\":[\"Außenkreis schaltet ab, wenn Einwechsel- oder Beobachtungsregeln fehlen\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Standardmethode der politischen Bildung und Hochschuldidaktik; keine isolierte Meta-Analyse\",\"quelle\":\"bpb Methodenkoffer; Mattes 2011\",\"geltung\":\"Sekundarstufe, Hochschule, Erwachsenenbildung, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Fishbowl (Diskussionsmethode)\",\"url\":\"https://de.wikipedia.org/wiki/Fishbowl_(Diskussionsmethode)\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Bundeszentrale für politische Bildung (bpb): Lernen & Methoden\",\"url\":\"https://www.bpb.de/lernen/\",\"quelltyp\":\"institution\"}]},{\"kennung\":\"selbstevaluation-bogen\",\"name\":\"Selbstevaluation & Lernprozess-Bilanz\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende überprüfen am Ende einer Einheit anhand klarer Kriterien ihren eigenen Lernfortschritt, wirksame Strategien und verbleibende Lücken.\",\"problem\":\"Ohne bewusste Bilanzierung bleibt unklar, was bereits sicher sitzt und wie erfolgreich gelernt wurde.\",\"durchfuehrung\":[\"Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg)\",\"Eine hilfreiche Lernstrategie und eine offene Frage notieren\",\"Nächsten konkreten Übungsschritt planen\"],\"material\":[\"Selbstevaluationsbogen mit Kriterien\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Selbsteinschätzung immer an konkreter Aufgabe oder Beispiel belegen\"],\"qualitaetsrisiko\":[\"Fehleinschätzung (Dunning-Kruger) ohne Abgleich mit einer Testaufgabe\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Selbstevaluation\",\"url\":\"https://de.wikipedia.org/wiki/Selbstevaluation\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    },
+    {
+      "scenario_id": "GS10",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 3.32,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "problem-erschlossen",
+            "vorwissen-aktiviert",
+            "konzept-gesichert",
+            "erstwissen-ungesichert",
+            "prozedur-gelaeufig",
+            "wissen-konsolidiert"
+          ],
+          "dauerMin": 45,
+          "reichweite": "r3",
+          "wiederkehr": [
+            {
+              "anzahl": 3,
+              "baustein": "partnerarbeit"
+            }
+          ],
+          "dauerAusserhalbMin": 15
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Französisch – Französisch Rollenspiel\n\n- **Gesamtdauer:** 45 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Französisch Rollenspiel\n- **Bereich:** Französisch – Französisch Rollenspiel\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden führen ein kurzes französisches Cafégespräch, fragen nach, bestellen höflich, reagieren angemessen und wechseln die Gesprächsrollen.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Stummer Impuls (Provokation)“ zu Französisch – Französisch Rollenspiel an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Französisch – Französisch Rollenspiel mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 15 min | Modellieren und erklären | Leitet „Deduktive Regelvermittlung“ zu Französisch – Französisch Rollenspiel an: Regel oder Gesetzmäßigkeit präzise formulieren | Erarbeiten Französisch – Französisch Rollenspiel mittels Deduktive Regelvermittlung: Typisches Beispiel und Gegenbeispiel erläutern Lernende wenden Regel auf gestufte Fälle an | Deduktive Regelvermittlung · Plenum lehrergeleitet, Einzel | Regel und Beispielreihe zur Anwendung |\n| 20 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Französisch – Französisch Rollenspiel an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Französisch – Französisch Rollenspiel mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 5 min | Verteilt und verschachtelt wiederholen | Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Französisch – Französisch Rollenspiel an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen | Erarbeiten Französisch – Französisch Rollenspiel mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern | Strukturierte Einzelarbeit (Stillarbeit) · Einzel | Aufgabe oder Text für die Einzelarbeit |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Strukturierte Partnerarbeit“ zu Französisch – Französisch Rollenspiel an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen | Erarbeiten Französisch – Französisch Rollenspiel mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen | Strukturierte Partnerarbeit · Partner | Klar umrissene Aufgabe zum Thema |\n\n### Durchführung Phase für Phase\n#### 1. Vorwissen aktivieren – Stummer Impuls (Provokation) (5 min)\n- **Methodisches Vorgehen:** Methode „Stummer Impuls (Provokation)“ am Thema Französisch – Französisch Rollenspiel: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)\n- **Tätigkeit der Lehrkraft:** Leitet „Stummer Impuls (Provokation)“ zu Französisch – Französisch Rollenspiel an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Französisch – Französisch Rollenspiel mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\n- **Materialien & OER:** Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\n#### 2. Modellieren und erklären – Deduktive Regelvermittlung (15 min)\n- **Methodisches Vorgehen:** Methode „Deduktive Regelvermittlung“ am Thema Französisch – Französisch Rollenspiel: 1. Regel oder Gesetzmäßigkeit präzise formulieren 2. Typisches Beispiel und Gegenbeispiel erläutern 3. Lernende wenden Regel auf gestufte Fälle an 4. Grenz- und Sonderfälle gemeinsam prüfen (Kernkomponente: Eindeutige Formulierung der Regel vor der Übung)\n- **Tätigkeit der Lehrkraft:** Leitet „Deduktive Regelvermittlung“ zu Französisch – Französisch Rollenspiel an: Regel oder Gesetzmäßigkeit präzise formulieren\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Französisch – Französisch Rollenspiel mittels Deduktive Regelvermittlung: Typisches Beispiel und Gegenbeispiel erläutern Lernende wenden Regel auf gestufte Fälle an\n- **Materialien & OER:** Regel und Beispielreihe zur Anwendung\n#### 3. Geleitete, dann selbstständige Übung – Peer-Tutoring (20 min)\n- **Methodisches Vorgehen:** Methode „Peer-Tutoring“ am Thema Französisch – Französisch Rollenspiel: 1. Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben 2. Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben 3. Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine 4. Auf Signal nach etwa zehn Minuten die Rollen tauschen 5. Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf (Kernkomponente: Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit)\n- **Tätigkeit der Lehrkraft:** Leitet „Peer-Tutoring“ zu Französisch – Französisch Rollenspiel an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Französisch – Französisch Rollenspiel mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine\n- **Materialien & OER:** Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel\n#### 4. Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Methodisches Vorgehen:** Methode „Strukturierte Einzelarbeit (Stillarbeit)“ am Thema Französisch – Französisch Rollenspiel: 1. Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen 2. Störungsfreie Einzelarbeitsphase einhalten 3. Selbstkontrolle oder Übergang in Partnerabgleich sichern (Kernkomponente: Geschützte individuelle Denk- und Übungszeit)\n- **Tätigkeit der Lehrkraft:** Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Französisch – Französisch Rollenspiel an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Französisch – Französisch Rollenspiel mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern\n- **Materialien & OER:** Aufgabe oder Text für die Einzelarbeit\n#### 5. Wiederkehr in Folgestunden (3× à 5 min) – Strukturierte Partnerarbeit (in Folgestunden, 15 min)\n- **Methodisches Vorgehen:** Methode „Strukturierte Partnerarbeit“ am Thema Französisch – Französisch Rollenspiel: 1. Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen 2. Beide bearbeiten oder prüfen abwechselnd die Aufgabe 3. Unterschiede begründen und Lösung abgleichen (Kernkomponente: Klare Rollen- oder Wechselstruktur für beide Partner)\n- **Tätigkeit der Lehrkraft:** Leitet „Strukturierte Partnerarbeit“ zu Französisch – Französisch Rollenspiel an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Französisch – Französisch Rollenspiel mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen\n- **Materialien & OER:** Klar umrissene Aufgabe zum Thema\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Wiederkehr in Folgestunden:** Strukturierte Partnerarbeit (3× à 5 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Vorwissen aktivieren",
+            "durationMin": 5,
+            "methodId": "stummer-impuls",
+            "methodName": "Stummer Impuls (Provokation)",
+            "methodProcedure": "Methode „Stummer Impuls (Provokation)“ am Thema Französisch – Französisch Rollenspiel: 1. Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen 2. Stille Beobachtungszeit geben (30–60 s) 3. Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln (Kernkomponente: Kognitiv anregender, nicht trivialer Impuls)",
+            "teacherAction": "Leitet „Stummer Impuls (Provokation)“ zu Französisch – Französisch Rollenspiel an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen",
+            "learnerAction": "Erarbeiten Französisch – Französisch Rollenspiel mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln",
+            "groupAdaptations": {},
+            "materialsAndOer": "Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Modellieren und erklären",
+            "durationMin": 15,
+            "methodId": "deduktives-erlaeutern",
+            "methodName": "Deduktive Regelvermittlung",
+            "methodProcedure": "Methode „Deduktive Regelvermittlung“ am Thema Französisch – Französisch Rollenspiel: 1. Regel oder Gesetzmäßigkeit präzise formulieren 2. Typisches Beispiel und Gegenbeispiel erläutern 3. Lernende wenden Regel auf gestufte Fälle an 4. Grenz- und Sonderfälle gemeinsam prüfen (Kernkomponente: Eindeutige Formulierung der Regel vor der Übung)",
+            "teacherAction": "Leitet „Deduktive Regelvermittlung“ zu Französisch – Französisch Rollenspiel an: Regel oder Gesetzmäßigkeit präzise formulieren",
+            "learnerAction": "Erarbeiten Französisch – Französisch Rollenspiel mittels Deduktive Regelvermittlung: Typisches Beispiel und Gegenbeispiel erläutern Lernende wenden Regel auf gestufte Fälle an",
+            "groupAdaptations": {},
+            "materialsAndOer": "Regel und Beispielreihe zur Anwendung"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Geleitete, dann selbstständige Übung",
+            "durationMin": 20,
+            "methodId": "peer-tutoring",
+            "methodName": "Peer-Tutoring",
+            "methodProcedure": "Methode „Peer-Tutoring“ am Thema Französisch – Französisch Rollenspiel: 1. Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben 2. Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben 3. Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine 4. Auf Signal nach etwa zehn Minuten die Rollen tauschen 5. Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf (Kernkomponente: Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit)",
+            "teacherAction": "Leitet „Peer-Tutoring“ zu Französisch – Französisch Rollenspiel an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben",
+            "learnerAction": "Erarbeiten Französisch – Französisch Rollenspiel mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Verteilt und verschachtelt wiederholen",
+            "durationMin": 5,
+            "methodId": "einzelarbeit-uebung",
+            "methodName": "Strukturierte Einzelarbeit (Stillarbeit)",
+            "methodProcedure": "Methode „Strukturierte Einzelarbeit (Stillarbeit)“ am Thema Französisch – Französisch Rollenspiel: 1. Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen 2. Störungsfreie Einzelarbeitsphase einhalten 3. Selbstkontrolle oder Übergang in Partnerabgleich sichern (Kernkomponente: Geschützte individuelle Denk- und Übungszeit)",
+            "teacherAction": "Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Französisch – Französisch Rollenspiel an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen",
+            "learnerAction": "Erarbeiten Französisch – Französisch Rollenspiel mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabe oder Text für die Einzelarbeit"
+          },
+          {
+            "key": "step-4",
+            "orderLabel": "5",
+            "phaseLabel": "Wiederkehr in Folgestunden (3× à 5 min)",
+            "durationMin": 0,
+            "methodId": "partnerarbeit",
+            "methodName": "Strukturierte Partnerarbeit",
+            "methodProcedure": "Methode „Strukturierte Partnerarbeit“ am Thema Französisch – Französisch Rollenspiel: 1. Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen 2. Beide bearbeiten oder prüfen abwechselnd die Aufgabe 3. Unterschiede begründen und Lösung abgleichen (Kernkomponente: Klare Rollen- oder Wechselstruktur für beide Partner)",
+            "teacherAction": "Leitet „Strukturierte Partnerarbeit“ zu Französisch – Französisch Rollenspiel an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen",
+            "learnerAction": "Erarbeiten Französisch – Französisch Rollenspiel mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Klar umrissene Aufgabe zum Thema",
+            "wiederkehr": true,
+            "dauerAusserhalbMin": 15
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Französisch Rollenspiel\n- **Bereich:** Französisch – Französisch Rollenspiel\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden führen ein kurzes französisches Cafégespräch, fragen nach, bestellen höflich, reagieren angemessen und wechseln die Gesprächsrollen.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Stummer Impuls (Provokation)“ zu Französisch – Französisch Rollenspiel an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Französisch – Französisch Rollenspiel mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 15 min | Modellieren und erklären | Leitet „Deduktive Regelvermittlung“ zu Französisch – Französisch Rollenspiel an: Regel oder Gesetzmäßigkeit präzise formulieren | Erarbeiten Französisch – Französisch Rollenspiel mittels Deduktive Regelvermittlung: Typisches Beispiel und Gegenbeispiel erläutern Lernende wenden Regel auf gestufte Fälle an | Deduktive Regelvermittlung · Plenum lehrergeleitet, Einzel | Regel und Beispielreihe zur Anwendung |\n| 20 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Französisch – Französisch Rollenspiel an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Französisch – Französisch Rollenspiel mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 5 min | Verteilt und verschachtelt wiederholen | Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Französisch – Französisch Rollenspiel an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen | Erarbeiten Französisch – Französisch Rollenspiel mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern | Strukturierte Einzelarbeit (Stillarbeit) · Einzel | Aufgabe oder Text für die Einzelarbeit |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Strukturierte Partnerarbeit“ zu Französisch – Französisch Rollenspiel an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen | Erarbeiten Französisch – Französisch Rollenspiel mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen | Strukturierte Partnerarbeit · Partner | Klar umrissene Aufgabe zum Thema |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Wiederkehr in Folgestunden:** Strukturierte Partnerarbeit (3× à 5 min, außerhalb der 45 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Französisch · THEMA: Französisch Rollenspiel · GESAMTDAUER: 45 min\nBildungsstufe: Sekundarstufe I · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden führen ein kurzes französisches Cafégespräch, fragen nach, bestellen höflich, reagieren angemessen und wechseln die Gesprächsrollen.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Vorwissen aktivieren\",\"dauerMin\":5,\"methode\":\"Stummer Impuls (Provokation)\"},{\"order\":\"2\",\"phase\":\"Modellieren und erklären\",\"dauerMin\":15,\"methode\":\"Deduktive Regelvermittlung\"},{\"order\":\"3\",\"phase\":\"Geleitete, dann selbstständige Übung\",\"dauerMin\":20,\"methode\":\"Peer-Tutoring\"},{\"order\":\"4\",\"phase\":\"Verteilt und verschachtelt wiederholen\",\"dauerMin\":5,\"methode\":\"Strukturierte Einzelarbeit (Stillarbeit)\"},{\"order\":\"5\",\"phase\":\"Wiederkehr in Folgestunden (3× à 5 min)\",\"dauerMin\":0,\"methode\":\"Strukturierte Partnerarbeit\"}]\nPrüfstatus: Formal gültig (45 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Französisch Rollenspiel\n- **Bereich:** Französisch – Französisch Rollenspiel\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden führen ein kurzes französisches Cafégespräch, fragen nach, bestellen höflich, reagieren angemessen und wechseln die Gesprächsrollen.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Stummer Impuls (Provokation)“ zu Französisch – Französisch Rollenspiel an: Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen | Erarbeiten Französisch – Französisch Rollenspiel mittels Stummer Impuls (Provokation): Stille Beobachtungszeit geben (30–60 s) Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln | Stummer Impuls (Provokation) · Plenum lernendengeleitet, Einzel | Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm |\n| 15 min | Modellieren und erklären | Leitet „Deduktive Regelvermittlung“ zu Französisch – Französisch Rollenspiel an: Regel oder Gesetzmäßigkeit präzise formulieren | Erarbeiten Französisch – Französisch Rollenspiel mittels Deduktive Regelvermittlung: Typisches Beispiel und Gegenbeispiel erläutern Lernende wenden Regel auf gestufte Fälle an | Deduktive Regelvermittlung · Plenum lehrergeleitet, Einzel | Regel und Beispielreihe zur Anwendung |\n| 20 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Französisch – Französisch Rollenspiel an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Französisch – Französisch Rollenspiel mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 5 min | Verteilt und verschachtelt wiederholen | Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Französisch – Französisch Rollenspiel an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen | Erarbeiten Französisch – Französisch Rollenspiel mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern | Strukturierte Einzelarbeit (Stillarbeit) · Einzel | Aufgabe oder Text für die Einzelarbeit |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Strukturierte Partnerarbeit“ zu Französisch – Französisch Rollenspiel an: Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen | Erarbeiten Französisch – Französisch Rollenspiel mittels Strukturierte Partnerarbeit: Beide bearbeiten oder prüfen abwechselnd die Aufgabe Unterschiede begründen und Lösung abgleichen | Strukturierte Partnerarbeit · Partner | Klar umrissene Aufgabe zum Thema |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Wiederkehr in Folgestunden:** Strukturierte Partnerarbeit (3× à 5 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"stummer-impuls\",\"name\":\"Stummer Impuls (Provokation)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Ein aussagekräftiges Bild, Objekt, Zitat oder Datenrätsel wird ohne Kommentar präsentiert und löst eigenständige Beobachtungen, Fragen und Hypothesen aus.\",\"problem\":\"Lehrkraftfragen zum Stundeneinstieg engen den Blick oft zu früh ein und verhindern eigene Fragen der Lernenden.\",\"durchfuehrung\":[\"Bild, Gegenstand, Karikatur oder widersprüchliche Grafik kommentarlos zeigen\",\"Stille Beobachtungszeit geben (30–60 s)\",\"Spontane Beobachtungen, Assoziationen und Fragen sammeln und zur Stundenfrage bündeln\"],\"material\":[\"Ausdrucksstarkes Bild, Realobjekt, Karikatur oder Diagramm\"],\"kernkomponente\":[\"Kognitiv anregender, nicht trivialer Impuls\",\"Aushalten von Stille und eigener Beobachtungszeit\",\"Sammeln von Beobachtungen und Fragen vor der Deutung\"],\"qualitaetsrisiko\":[\"Impuls bleibt rätselhaft ohne klare Überleitung ins Stundenthema\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Klassische Einstiegstechnik der allgemeinen Didaktik (u. a. Grell & Grell, Meyer)\",\"quelle\":\"Meyer 1987; Mattes 2011\",\"geltung\":\"Alle Bildungsstufen, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Unterrichtseinstieg\",\"url\":\"https://de.wikipedia.org/wiki/Unterrichtseinstieg\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"deduktives-erlaeutern\",\"name\":\"Deduktive Regelvermittlung\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Allgemeines Prinzip oder Regel wird zuerst klar formuliert und anschließend systematisch auf konkrete Anwendungsfälle übertragen.\",\"problem\":\"Eine klare Regel oder Definition soll zeitökonomisch eingeführt und unmittelbar korrekt angewendet werden.\",\"durchfuehrung\":[\"Regel oder Gesetzmäßigkeit präzise formulieren\",\"Typisches Beispiel und Gegenbeispiel erläutern\",\"Lernende wenden Regel auf gestufte Fälle an\",\"Grenz- und Sonderfälle gemeinsam prüfen\"],\"material\":[\"Regel und Beispielreihe zur Anwendung\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Eindeutige Formulierung der Regel vor der Übung\",\"Abgrenzung über Gegenbeispiele\"],\"qualitaetsrisiko\":[\"Träges Regelwissen ohne tieferes Begriffsverständnis\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Deduktiv\",\"url\":\"https://de.wikipedia.org/wiki/Deduktiv\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"peer-tutoring\",\"name\":\"Peer-Tutoring\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende üben einen bereits eingeführten Stoff in festen Tutor-Tutand-Paaren: Eine Person stellt die Aufgaben und korrigiert nach einer festen Routine, die andere antwortet, dann wechseln die Rollen.\",\"problem\":\"In der Übungsphase kommt die einzelne Person im Klassenverband selten zu Wort und erhält kaum sofortige Rückmeldung auf ihre Antworten.\",\"durchfuehrung\":[\"Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben\",\"Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben\",\"Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine\",\"Auf Signal nach etwa zehn Minuten die Rollen tauschen\",\"Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf\"],\"material\":[\"Aufgabenkarten oder Aufgabenblatt mit Lösungen\",\"Karte mit der Korrekturroutine\",\"Timer oder Signal für den Rollenwechsel\"],\"raumhinweis\":\"Paare sitzen nebeneinander oder gegenüber; die Lehrkraft geht herum und hört zu\",\"kernkomponente\":[\"Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit\",\"Eingeübte Korrekturroutine: Fehler benennen, richtige Lösung zeigen, Aufgabe erneut lösen lassen\",\"Aufgaben mit Lösungen in der Hand der tutorierenden Person\"],\"qualitaetsrisiko\":[\"Tutorin oder Tutor sagt die Lösung vor, statt die Aufgabe nach der Korrektur erneut lösen zu lassen\",\"Dauerhaft feste Rollen (stark hilft schwach) ohne Rollenwechsel beschämen und nehmen der stärkeren Person Übungszeit\",\"Aufgaben ohne eindeutige Lösung überfordern die Korrektur durch Gleichaltrige\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Metaanalysen finden kleine bis mittlere positive Effekte auf die Leistung der Tutanden (Cohen, Kulik & Kulik 1982: etwa 0,40 Standardabweichungen) und kleinere, ebenfalls positive Effekte für die Tutorinnen und Tutoren (etwa 0,33). Strukturierte Programme mit Rollenwechsel wie CWPT und PALS sind in kontrollierten Studien belegt.\",\"quelle\":\"Cohen, Kulik & Kulik 1982; Leung 2015; Greenwood, Delquadri & Hall 1989; Fuchs et al. 1997\",\"geltung\":\"Vor allem Lesen, Rechtschreiben und Mathematik in Primarstufe und Sekundarstufe I; strukturierte, vorab trainierte Programme\",\"umstritten\":\"Effekte hängen an Struktur, Training und Aufgabenart; für offene, wenig strukturierte Paararbeit gelten sie nicht\"}],\"quellen\":[{\"titel\":\"Cohen, P. A., Kulik, J. A. & Kulik, C.-L. C. (1982): Educational outcomes of tutoring: A meta-analysis of findings. American Educational Research Journal 19(2)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Greenwood, C. R., Delquadri, J. C. & Hall, R. V. (1989): Longitudinal effects of classwide peer tutoring. Journal of Educational Psychology 81(3)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Fuchs, D., Fuchs, L. S., Mathes, P. G. & Simmons, D. C. (1997): Peer-Assisted Learning Strategies: Making classrooms more responsive to diversity. American Educational Research Journal 34(1)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Topping, K. J. (1996): The effectiveness of peer tutoring in further and higher education: A typology and review of the literature. Higher Education 32(3)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Leung, K. C. (2015): Preliminary empirical model of crucial determinants of best practice for peer tutoring on academic achievement. Journal of Educational Psychology 107(2)\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"einzelarbeit-uebung\",\"name\":\"Strukturierte Einzelarbeit (Stillarbeit)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Ruhige, zeitlich begrenzte Einzelphase zur konzentrierten Verarbeitung, Textlektüre oder individuellen Übung mit Lösungskontrolle.\",\"problem\":\"Ohne ruhige individuelle Verarbeitungszeit fehlt die Grundlage für fruchtbare Gespräche und sicheres Üben.\",\"durchfuehrung\":[\"Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen\",\"Störungsfreie Einzelarbeitsphase einhalten\",\"Selbstkontrolle oder Übergang in Partnerabgleich sichern\"],\"material\":[\"Aufgabe oder Text für die Einzelarbeit\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Geschützte individuelle Denk- und Übungszeit\",\"Klare Rückmelde- oder Kontrollmöglichkeit\"],\"qualitaetsrisiko\":[\"Unbemerkte Fehlkonzepte verfestigen sich ohne Kontrollschritt\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Einzelarbeit\",\"url\":\"https://de.wikipedia.org/wiki/Einzelarbeit\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"partnerarbeit\",\"name\":\"Strukturierte Partnerarbeit\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Zwei Lernende lösen eine klar umrissene Aufgabe gemeinsam, vergleichen Lösungswege und prüfen sich gegenseitig.\",\"problem\":\"Alle Lernenden sollen gleichzeitig aktiv sprechen, vergleichen und Rückmeldung erhalten.\",\"durchfuehrung\":[\"Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen\",\"Beide bearbeiten oder prüfen abwechselnd die Aufgabe\",\"Unterschiede begründen und Lösung abgleichen\"],\"material\":[\"Klar umrissene Aufgabe zum Thema\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Klare Rollen- oder Wechselstruktur für beide Partner\",\"Wechselseitiges Begründen statt bloßem Abschreiben\"],\"qualitaetsrisiko\":[\"Dominanz einer Person bei unstrukturierter Aufgabe\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Partnerarbeit\",\"url\":\"https://de.wikipedia.org/wiki/Partnerarbeit\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    }
+  ]
+}
