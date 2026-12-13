@@ -1,0 +1,791 @@
+{
+  "benchmark_id": "FMT-GOLD-SCENARIO-PILOT-20",
+  "run_id": "baseline-2026-12-13-a",
+  "timestamp": "2026-12-13",
+  "engine": "hybrid-bm25-trigram",
+  "generator": "FMT_Methodendatenbank_V4 plan_scenario (deterministic planner; no server-side LLM generation)",
+  "input_contract": "Each call supplied explicit fach and thema in addition to text, grade, subject-area, duration, group size, room, and t-keine.",
+  "metrics": {
+    "cases": 20,
+    "grade_recognition": "20/20",
+    "subject_area_recognition": "20/20",
+    "explicit_fach_thema": "20/20",
+    "formal_validity": "20/20",
+    "exact_in_class_duration": "20/20",
+    "missing_mandatory_goal": "5/20",
+    "rule_warnings": 7,
+    "safety_warnings": 3,
+    "additional_appointment_warnings": 4,
+    "method_occurrences": 101,
+    "unique_method_ids": 52,
+    "curated_occurrences": 10,
+    "draft_occurrences": 91,
+    "curated_share_pct": 9.9,
+    "draft_share_pct": 90.1
+  },
+  "repeatability": {
+    "identical_method_and_duration_signatures": 2,
+    "total_repeated_cases": 2,
+    "scope": "Two scenarios (GS01, GS13) were run twice; both signatures matched exactly. Not yet a 20-case repeated-run test."
+  },
+  "first_pass_review": {
+    "reviewer": "single-model, non-blind diagnostic review by ChatGPT; not expert-approved gold ratings",
+    "scale": "1-5 method/sequence fit; 1=major mismatch, 5=strong fit",
+    "mean": 3.325,
+    "scores": [
+      {
+        "scenario_id": "GS01",
+        "provisional_fit": 3.5,
+        "diagnosis": "Keine explizite enaktive Teil-Ganz-Erkundung; zentrale Konzeptphase im Plenum."
+      },
+      {
+        "scenario_id": "GS02",
+        "provisional_fit": 4,
+        "diagnosis": "Fehleranalyse und Übung passen; Stellenwertmodell/Probe müssen im LLM-Ausbau explizit ergänzt werden."
+      },
+      {
+        "scenario_id": "GS03",
+        "provisional_fit": 4,
+        "diagnosis": "Kontrastbeispiele und Zuordnung plausibel; Sprachproben und eigene Satzproduktion absichern."
+      },
+      {
+        "scenario_id": "GS04",
+        "provisional_fit": 2.5,
+        "diagnosis": "Lesestrategien, reziprokes Lesen und Zusammenfassung fehlen als explizite Kernhandlungen."
+      },
+      {
+        "scenario_id": "GS05",
+        "provisional_fit": 3.5,
+        "diagnosis": "Modellbeobachtung und Darstellungswechsel passen; Kausalität der Prozesskette muss konkret werden."
+      },
+      {
+        "scenario_id": "GS06",
+        "provisional_fit": 4.5,
+        "diagnosis": "Experimentierlogik stark; Sicherheitshinweis ist vorhanden und muss konkret umgesetzt werden."
+      },
+      {
+        "scenario_id": "GS07",
+        "provisional_fit": 4,
+        "diagnosis": "Fachlich plausible Konzeptfolge; Stoff- und Energiefluss muss im konkreten Material sauber unterschieden werden."
+      },
+      {
+        "scenario_id": "GS08",
+        "provisional_fit": 3.5,
+        "diagnosis": "Argumentationsmap, Schreibplanung und echte Textrevision sind nicht klar abgebildet."
+      },
+      {
+        "scenario_id": "GS09",
+        "provisional_fit": 3,
+        "diagnosis": "Quellenarbeit ist erkennbar, aber Urheber-/Kontextprüfung und Belegführung müssen explizit werden."
+      },
+      {
+        "scenario_id": "GS10",
+        "provisional_fit": 2,
+        "diagnosis": "Rollenspiel/kommunikative freie Anwendung fehlt trotz explizitem Rollenspielziel."
+      },
+      {
+        "scenario_id": "GS11",
+        "provisional_fit": 3.5,
+        "diagnosis": "Plausible Konzept- und Übungsfolge; Identifikation der jeweils gesuchten Prozentgröße prüfen."
+      },
+      {
+        "scenario_id": "GS12",
+        "provisional_fit": 3.5,
+        "diagnosis": "Darstellung und Transfer passen; echtes vernetztes Beziehungsmodell und Destruenten absichern."
+      },
+      {
+        "scenario_id": "GS13",
+        "provisional_fit": 4.5,
+        "diagnosis": "Sehr gute Strukturpassung; Daten-/Quellenqualität und Urteilsmaßstäbe konkretisieren."
+      },
+      {
+        "scenario_id": "GS14",
+        "provisional_fit": 3.5,
+        "diagnosis": "Gestaltungsprodukt ist enthalten; individuelle künstlerische Entscheidung könnte in Gruppenformat verschwinden."
+      },
+      {
+        "scenario_id": "GS15",
+        "provisional_fit": 4.5,
+        "diagnosis": "Sehr gute motorische Progression; Technikmerkmale und individuelle Rückmeldung explizit machen."
+      },
+      {
+        "scenario_id": "GS16",
+        "provisional_fit": 2.5,
+        "diagnosis": "Der geplante reale Trennversuch Filtration/Eindampfen wird nicht klar abgebildet; Sicherheitsanforderungen bleiben kritisch."
+      },
+      {
+        "scenario_id": "GS17",
+        "provisional_fit": 2.5,
+        "diagnosis": "Adressatenbezogene Sprachmittlung und Auswahl relevanter Informationen sind nicht als Kernhandlung sichtbar."
+      },
+      {
+        "scenario_id": "GS18",
+        "provisional_fit": 2,
+        "diagnosis": "Vollständige berufliche Handlung, rechtliche Prüfung und Kundengespräch fehlen als explizite Schritte."
+      },
+      {
+        "scenario_id": "GS19",
+        "provisional_fit": 3,
+        "diagnosis": "Datenanalyse und Kennwertwahl werden nicht als fachliche Kernhandlung sichtbar."
+      },
+      {
+        "scenario_id": "GS20",
+        "provisional_fit": 2.5,
+        "diagnosis": "Ethische Kriterienprüfung, Perspektivenabwägung und Dilemmadiskussion fehlen als expliziter Diskurskern."
+      }
+    ],
+    "limitations": [
+      "Scores are screening annotations, not independent gold labels or evidence of learning effectiveness.",
+      "No human expert ratings collected yet.",
+      "No full LLM elaboration was generated in this run; measured output is the FMT deterministic method/sequence proposal.",
+      "A valid plan and exact time sum do not imply didactic quality."
+    ]
+  },
+  "cases": [
+    {
+      "scenario_id": "GS01",
+      "selected_methods": [
+        {
+          "id": "tps",
+          "minutes": 5,
+          "catalog_status": "kuratiert"
+        },
+        {
+          "id": "lehrgespraech",
+          "minutes": 15,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "numbered-heads-together",
+          "minutes": 16,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "blitz-anwendung",
+          "minutes": 9,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "kofferpacken",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 3.5,
+      "diagnosis": "Keine explizite enaktive Teil-Ganz-Erkundung; zentrale Konzeptphase im Plenum."
+    },
+    {
+      "scenario_id": "GS02",
+      "selected_methods": [
+        {
+          "id": "erotematik",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "fehleranalyse",
+          "minutes": 19,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "einzelarbeit-uebung",
+          "minutes": 12,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "blitz-anwendung",
+          "minutes": 9,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "numbered-heads-together",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 4,
+      "diagnosis": "Fehleranalyse und Übung passen; Stellenwertmodell/Probe müssen im LLM-Ausbau explizit ergänzt werden."
+    },
+    {
+      "scenario_id": "GS03",
+      "selected_methods": [
+        {
+          "id": "ampelspiel",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "induktives-entdecken",
+          "minutes": 20,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "partnerarbeit",
+          "minutes": 11,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "blitz-anwendung",
+          "minutes": 9,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "brain-dump",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 4,
+      "diagnosis": "Kontrastbeispiele und Zuordnung plausibel; Sprachproben und eigene Satzproduktion absichern."
+    },
+    {
+      "scenario_id": "GS04",
+      "selected_methods": [
+        {
+          "id": "rosenshine-daily-review",
+          "minutes": 8,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "lehrgespraech",
+          "minutes": 15,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "abrufquiz",
+          "minutes": 10,
+          "catalog_status": "kuratiert"
+        },
+        {
+          "id": "blitz-anwendung",
+          "minutes": 12,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "brain-dump",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 2.5,
+      "diagnosis": "Lesestrategien, reziprokes Lesen und Zusammenfassung fehlen als explizite Kernhandlungen."
+    },
+    {
+      "scenario_id": "GS05",
+      "selected_methods": [
+        {
+          "id": "freihandexperiment",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "darstellungswechsel",
+          "minutes": 21,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "abrufquiz",
+          "minutes": 10,
+          "catalog_status": "kuratiert"
+        },
+        {
+          "id": "blitz-anwendung",
+          "minutes": 9,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "numbered-heads-together",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 3.5,
+      "diagnosis": "Modellbeobachtung und Darstellungswechsel passen; Kausalität der Prozesskette muss konkret werden."
+    },
+    {
+      "scenario_id": "GS06",
+      "selected_methods": [
+        {
+          "id": "freihandexperiment",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "kriteriengeleitete-beobachtung",
+          "minutes": 15,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "entdeckendes-lernen",
+          "minutes": 20,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "feynman-methode",
+          "minutes": 10,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "blitz-anwendung",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "brain-dump",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 4.5,
+      "diagnosis": "Experimentierlogik stark; Sicherheitshinweis ist vorhanden und muss konkret umgesetzt werden."
+    },
+    {
+      "scenario_id": "GS07",
+      "selected_methods": [
+        {
+          "id": "vorhersage-aufgabe",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "darstellungswechsel",
+          "minutes": 19,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "numbered-heads-together",
+          "minutes": 12,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "blitz-anwendung",
+          "minutes": 9,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "kofferpacken",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 4,
+      "diagnosis": "Fachlich plausible Konzeptfolge; Stoff- und Energiefluss muss im konkreten Material sauber unterschieden werden."
+    },
+    {
+      "scenario_id": "GS08",
+      "selected_methods": [
+        {
+          "id": "kwl-methode",
+          "minutes": 8,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "gruppenarbeit-klassisch",
+          "minutes": 35,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "numbered-heads-together",
+          "minutes": 13,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "transferaufgabe",
+          "minutes": 29,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "reflexionsprompt",
+          "minutes": 5,
+          "catalog_status": "kuratiert"
+        },
+        {
+          "id": "partnerarbeit",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 3.5,
+      "diagnosis": "Argumentationsmap, Schreibplanung und echte Textrevision sind nicht klar abgebildet."
+    },
+    {
+      "scenario_id": "GS09",
+      "selected_methods": [
+        {
+          "id": "stummer-impuls",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "reziprokes-lesen",
+          "minutes": 30,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "meldekette",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "blitz-anwendung",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 3,
+      "diagnosis": "Quellenarbeit ist erkennbar, aber Urheber-/Kontextprüfung und Belegführung müssen explizit werden."
+    },
+    {
+      "scenario_id": "GS10",
+      "selected_methods": [
+        {
+          "id": "stummer-impuls",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "deduktives-erlaeutern",
+          "minutes": 15,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "peer-tutoring",
+          "minutes": 20,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "einzelarbeit-uebung",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "partnerarbeit",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 2,
+      "diagnosis": "Rollenspiel/kommunikative freie Anwendung fehlt trotz explizitem Rollenspielziel."
+    },
+    {
+      "scenario_id": "GS11",
+      "selected_methods": [
+        {
+          "id": "vorhersage-aufgabe",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "entdeckendes-lernen",
+          "minutes": 15,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "mathekonferenz",
+          "minutes": 15,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "blitz-anwendung",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "abrufquiz",
+          "minutes": 5,
+          "catalog_status": "kuratiert"
+        }
+      ],
+      "provisional_fit": 3.5,
+      "diagnosis": "Plausible Konzept- und Übungsfolge; Identifikation der jeweils gesuchten Prozentgröße prüfen."
+    },
+    {
+      "scenario_id": "GS12",
+      "selected_methods": [
+        {
+          "id": "freihandexperiment",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "darstellungswechsel",
+          "minutes": 19,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "numbered-heads-together",
+          "minutes": 12,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "blitz-anwendung",
+          "minutes": 9,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "feynman-methode",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 3.5,
+      "diagnosis": "Darstellung und Transfer passen; echtes vernetztes Beziehungsmodell und Destruenten absichern."
+    },
+    {
+      "scenario_id": "GS13",
+      "selected_methods": [
+        {
+          "id": "aktuelle-stunde",
+          "minutes": 10,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "relevanzbaum",
+          "minutes": 26,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "fishbowl",
+          "minutes": 41,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "kriteriales-rubric",
+          "minutes": 13,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 4.5,
+      "diagnosis": "Sehr gute Strukturpassung; Daten-/Quellenqualität und Urteilsmaßstäbe konkretisieren."
+    },
+    {
+      "scenario_id": "GS14",
+      "selected_methods": [
+        {
+          "id": "positionslinie",
+          "minutes": 8,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "mind-mapping",
+          "minutes": 21,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "gestaltungsaufgabe-gruppen",
+          "minutes": 45,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "kompetenzraster-diagnose",
+          "minutes": 16,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 3.5,
+      "diagnosis": "Gestaltungsprodukt ist enthalten; individuelle künstlerische Entscheidung könnte in Gruppenformat verschwinden."
+    },
+    {
+      "scenario_id": "GS15",
+      "selected_methods": [
+        {
+          "id": "aufwaermen",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "demonstration-nachmachen",
+          "minutes": 10,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "stationstraining-bewegung",
+          "minutes": 20,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "spielform-zielspiel",
+          "minutes": 10,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 4.5,
+      "diagnosis": "Sehr gute motorische Progression; Technikmerkmale und individuelle Rückmeldung explizit machen."
+    },
+    {
+      "scenario_id": "GS16",
+      "selected_methods": [
+        {
+          "id": "freihandexperiment",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "lernen-am-modell",
+          "minutes": 20,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "numbered-heads-together",
+          "minutes": 12,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "transferaufgabe",
+          "minutes": 18,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "votum-ei",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "feynman-methode",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 2.5,
+      "diagnosis": "Der geplante reale Trennversuch Filtration/Eindampfen wird nicht klar abgebildet; Sicherheitsanforderungen bleiben kritisch."
+    },
+    {
+      "scenario_id": "GS17",
+      "selected_methods": [
+        {
+          "id": "impulsreferat",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "entdeckendes-lernen",
+          "minutes": 16,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "feynman-methode",
+          "minutes": 10,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "blitz-anwendung",
+          "minutes": 9,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "exit-ticket",
+          "minutes": 5,
+          "catalog_status": "kuratiert"
+        }
+      ],
+      "provisional_fit": 2.5,
+      "diagnosis": "Adressatenbezogene Sprachmittlung und Auswahl relevanter Informationen sind nicht als Kernhandlung sichtbar."
+    },
+    {
+      "scenario_id": "GS18",
+      "selected_methods": [
+        {
+          "id": "entry-ticket",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "thinking-at-the-edge",
+          "minutes": 38,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "abrufquiz",
+          "minutes": 10,
+          "catalog_status": "kuratiert"
+        },
+        {
+          "id": "transferaufgabe",
+          "minutes": 32,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "one-minute-paper",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "feynman-methode",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 2,
+      "diagnosis": "Vollständige berufliche Handlung, rechtliche Prüfung und Kundengespräch fehlen als explizite Schritte."
+    },
+    {
+      "scenario_id": "GS19",
+      "selected_methods": [
+        {
+          "id": "kwl-methode",
+          "minutes": 8,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "induktives-entdecken",
+          "minutes": 35,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "lerntempo-duett",
+          "minutes": 15,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "transferaufgabe",
+          "minutes": 27,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "selbstevaluation-bogen",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "abrufquiz",
+          "minutes": 0,
+          "catalog_status": "kuratiert"
+        }
+      ],
+      "provisional_fit": 3,
+      "diagnosis": "Datenanalyse und Kennwertwahl werden nicht als fachliche Kernhandlung sichtbar."
+    },
+    {
+      "scenario_id": "GS20",
+      "selected_methods": [
+        {
+          "id": "erotematik",
+          "minutes": 5,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "kooperatives-skript",
+          "minutes": 25,
+          "catalog_status": "entwurf"
+        },
+        {
+          "id": "abrufquiz",
+          "minutes": 10,
+          "catalog_status": "kuratiert"
+        },
+        {
+          "id": "exit-ticket",
+          "minutes": 5,
+          "catalog_status": "kuratiert"
+        },
+        {
+          "id": "partnerarbeit",
+          "minutes": 0,
+          "catalog_status": "entwurf"
+        }
+      ],
+      "provisional_fit": 2.5,
+      "diagnosis": "Ethische Kriterienprüfung, Perspektivenabwägung und Dilemmadiskussion fehlen als expliziter Diskurskern."
+    }
+  ]
+}
