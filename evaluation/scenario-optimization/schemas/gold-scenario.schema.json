@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FMT scenario gold case",
+  "type": "object",
+  "required": ["id", "input", "hard_requirements", "quality_expectations", "allowed_alternatives"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "input": {"type": "object", "description": "Original teacher request and structured input parameters."},
+    "hard_requirements": {"type": "array", "items": {"type": "string"}},
+    "quality_expectations": {"type": "object", "description": "Expected pedagogical properties, not one mandatory phase sequence."},
+    "allowed_alternatives": {"type": "array", "items": {"type": "string"}},
+    "provenance": {"type": "object"},
+    "split": {"enum": ["development", "validation"]}
+  },
+  "additionalProperties": false
+}
