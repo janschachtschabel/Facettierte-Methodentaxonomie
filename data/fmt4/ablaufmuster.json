@@ -1451,9 +1451,9 @@
     {
       "id": "sequence.text_media_analysis",
       "label": "Text- und Medienanalyse",
-      "status": "entwurf",
-      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
-      "kette_2_1": null,
+      "status": "aktiv",
+      "planer": "aktiv über Kette text-medienanalyse (kalibriert auf 300er-Golddatensatz)",
+      "kette_2_1": "text-medienanalyse",
       "zielart": [],
       "ansatz": [],
       "ereignisse": [
@@ -1528,9 +1528,9 @@
     {
       "id": "sequence.diagnostic_support",
       "label": "Diagnostizieren und fördern",
-      "status": "entwurf",
-      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
-      "kette_2_1": null,
+      "status": "aktiv",
+      "planer": "aktiv über Kette diagnostizieren-foerdern (kalibriert auf 300er-Golddatensatz)",
+      "kette_2_1": "diagnostizieren-foerdern",
       "zielart": [],
       "ansatz": [],
       "ereignisse": [
@@ -1742,9 +1742,9 @@
     {
       "id": "sequence.play_based",
       "label": "Spielbasiert lernen",
-      "status": "entwurf",
-      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
-      "kette_2_1": null,
+      "status": "aktiv",
+      "planer": "aktiv über Kette spielbasiert (kalibriert auf 300er-Golddatensatz)",
+      "kette_2_1": "spielbasiert",
       "zielart": [],
       "ansatz": [],
       "ereignisse": [
@@ -1859,9 +1859,9 @@
     {
       "id": "sequence.design_cycle",
       "label": "Entwerfen, bauen, testen, verbessern",
-      "status": "entwurf",
-      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
-      "kette_2_1": null,
+      "status": "aktiv",
+      "planer": "aktiv über Kette design-zyklus (kalibriert auf 300er-Golddatensatz)",
+      "kette_2_1": "design-zyklus",
       "zielart": [],
       "ansatz": [],
       "ereignisse": [
@@ -2481,6 +2481,255 @@
       ],
       "varianten": [],
       "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.exam_preparation",
+      "label": "Prüfungs- und Klassenarbeitsvorbereitung",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – neu identifiziert im 300er-Golddatensatz (#10)",
+      "kette_2_1": null,
+      "zielart": [
+        "prozeduren",
+        "konzepte"
+      ],
+      "ansatz": [
+        "diagnose-feedback"
+      ],
+      "ereignisse": [
+        {
+          "id": "ex1",
+          "label": "Anforderungen klären",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "ex2",
+          "label": "Lernstand diagnostizieren",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "haupt",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "ex3",
+          "label": "Lücken gezielt schließen",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "haupt",
+          "zeitanteil": 50,
+          "pflicht": true
+        },
+        {
+          "id": "ex4",
+          "label": "Probeabruf und Sicherheit",
+          "funktionen": [
+            "diagnose",
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "sicherung",
+          "zeitanteil": 20,
+          "pflicht": true
+        }
+      ]
+    },
+    {
+      "id": "sequence.peer_review_feedback",
+      "label": "Peer-Review und kollegiale Überarbeitung",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – neu identifiziert im 300er-Golddatensatz (#238)",
+      "kette_2_1": null,
+      "zielart": [
+        "urteilen",
+        "gestalten"
+      ],
+      "ansatz": [
+        "kooperativ",
+        "diagnose-feedback"
+      ],
+      "ereignisse": [
+        {
+          "id": "pr1",
+          "label": "Begutachtungskriterien klären",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true
+        },
+        {
+          "id": "pr2",
+          "label": "Sichtung fremder Entwürfe",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true
+        },
+        {
+          "id": "pr3",
+          "label": "Kriteriengeleitetes Peer-Feedback",
+          "funktionen": [
+            "diagnose",
+            "anwendung"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "haupt",
+          "zeitanteil": 35,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "pr4",
+          "label": "Revisionsplan ableiten",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "sicherung",
+          "zeitanteil": 20,
+          "pflicht": true
+        }
+      ]
+    },
+    {
+      "id": "sequence.flipped_qa_consolidation",
+      "label": "Flipped Q&A und synchrone Vertiefung",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – neu identifiziert im 300er-Golddatensatz (#256)",
+      "kette_2_1": null,
+      "zielart": [
+        "konzepte",
+        "prozeduren"
+      ],
+      "ansatz": [
+        "digital-ki"
+      ],
+      "ereignisse": [
+        {
+          "id": "fl1",
+          "label": "Verständnisfragen aus asynchronem Input erheben",
+          "funktionen": [
+            "diagnose",
+            "orientierung"
+          ],
+          "erzeugt": "fehlvorstellungen-sichtbar",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true
+        },
+        {
+          "id": "fl2",
+          "label": "Gezielte Klärung im Plenum",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true
+        },
+        {
+          "id": "fl3",
+          "label": "Anwendung und Vertiefung",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 45,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "fl4",
+          "label": "Sicherung und Ausblick",
+          "funktionen": [
+            "konsolidierung",
+            "metakognition"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 15,
+          "pflicht": true
+        }
+      ]
+    },
+    {
+      "id": "sequence.sel_regulation_training",
+      "label": "Sozial-emotionales Selbstregulationstraining",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – neu identifiziert im 300er-Golddatensatz (#287)",
+      "kette_2_1": null,
+      "zielart": [
+        "erfahrung"
+      ],
+      "ansatz": [
+        "reflexion"
+      ],
+      "ereignisse": [
+        {
+          "id": "se1",
+          "label": "Emotions- und Auslöserwahrnehmung",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 20,
+          "pflicht": true
+        },
+        {
+          "id": "se2",
+          "label": "Koregulation und Modellieren von Strategien",
+          "funktionen": [
+            "erwerb"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true
+        },
+        {
+          "id": "se3",
+          "label": "Geschütztes Verhaltenstraining",
+          "funktionen": [
+            "anwendung",
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "haupt",
+          "zeitanteil": 40,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "se4",
+          "label": "Kurzreflexion und Vereinbarung",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "sicherung",
+          "zeitanteil": 15,
+          "pflicht": true
+        }
+      ]
     }
   ]
 }

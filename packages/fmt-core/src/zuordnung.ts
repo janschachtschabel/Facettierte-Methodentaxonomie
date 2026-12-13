@@ -56,6 +56,7 @@ import {
   zeigtLernstand
 } from './ablaufpruefung.js';
 import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, ZIELART_NACH_HANDLUNG, type Kettenwahl } from './zielart.js';
+import { bewerteKetten, extrahiereProzessSignale } from './kettenwahl.js';
 import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
 import { liesLernhandlungen } from './lernhandlung.js';
 import { mehrheitDerKlauseln, zielklauseln } from './zielklauseln.js';
@@ -3611,11 +3612,31 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const ansatzList = list(a.ansatz);
       /** Goal kind assumed because the request names none (sport → movement, otherwise concepts). */
       const zielAnnahmen: Annahme[] = handlungAnnahme ? [handlungAnnahme] : [];
-      let wahl: Kettenwahl | null = a.zieltyp
+      let wahl: Kettenwahl | null = given(anfrage.zieltyp)
         ? waehleKette(data.ketten, { zieltyp: String(a.zieltyp) })
-        : given(a.zielart)
-          ? waehleKette(data.ketten, { zielart: String(a.zielart), ansatz: ansatzList })
-          : null;
+        : null;
+      // Full-taxonomy 7-field process/chain scoring when planning from free text without explicit structured zieltyp.
+      if (!wahl && given(anfrage.text)) {
+        const prozessSignale = extrahiereProzessSignale(
+          String(anfrage.text),
+          a as Record<string, unknown>,
+          gelesen.fach?.fachbereich,
+          { zieltypExplizit: false }
+        );
+        const gerankt = bewerteKetten(data.ketten, prozessSignale);
+        const top = gerankt[0];
+        if (top && top.punkte > 0) {
+          wahl = { kette: top.kette, grund: top.treffer.some((t) => t.startsWith('zieltyp=')) ? 'zieltyp' : 'zielart' };
+          chainInferred = !given(a.zieltyp) && !given(a.zielart);
+        }
+      }
+      if (!wahl) {
+        wahl = a.zieltyp
+          ? waehleKette(data.ketten, { zieltyp: String(a.zieltyp) })
+          : given(a.zielart)
+            ? waehleKette(data.ketten, { zielart: String(a.zielart), ansatz: ansatzList })
+            : null;
+      }
       const ohneZiel = !given(a.zieltyp) && !given(a.zielart);
       if (!wahl && (given(anfrage.text) || ohneZiel)) {
         chainInferred = given(anfrage.text);

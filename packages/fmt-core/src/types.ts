@@ -331,6 +331,30 @@ export interface Funktionskette {
   zielart?: string[];
   /** Approaches (vocab ansatz) that pick this chain among those of one goal kind. */
   ansatz?: string[];
+  /** Minimum recommended lesson duration in minutes (Zeit/Rhythmisierung). */
+  mindestZeitMin?: number;
+  /** Recommended duration range [min, max] in minutes. */
+  empfohlenZeitMin?: [number, number];
+  /** Subject areas (vocab fachbereich) where this chain is typical. */
+  fachbereiche?: string[];
+  /** Education levels (vocab bildungsstufe) where this chain is typical. */
+  bildungsstufen?: string[];
+  /** Education levels where this chain is unsuitable without explicit request. */
+  ungeeignetBeiStufe?: string[];
+  /** Room types (vocab raumtyp) that strongly support this chain. */
+  raeume?: string[];
+  /** Cognitive sequencing polarity (CLT / Productive Failure). */
+  sequenzlogik?: 'i-ps' | 'ps-i' | 'zyklisch';
+  /** Typical guidance levels (vocab anleitung). */
+  anleitung?: string[];
+  /** Didactic basis model (Oser & Baeriswyl). */
+  basismodell?: string;
+  /** Typical lesson position (Hamburger Modell). */
+  stundenstellung?: string[];
+  /** Primary learner actions (F03) signaling this chain. */
+  kernHandlungen?: string[];
+  /** Preferred proof/assessment forms (Constructive Alignment / Backwash). */
+  nachweis?: string[];
   /** Evidence basis of the step sequence (FMT 2.0); a chain without it is a setting of the data. */
   grundlage?: Grundlage;
   /** Source of the chain, shown with its basis. */

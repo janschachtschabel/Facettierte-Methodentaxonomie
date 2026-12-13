@@ -122,6 +122,46 @@
         "zeitanteil": 10,
         "entfaelltBisMin": 50
       }
+    ],
+    "mindestZeitMin": 30,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "nawi-technik",
+      "gesellschaft",
+      "mathe-informatik",
+      "sprachen",
+      "beruf-praxis",
+      "aesthetik"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "sequenzlogik": "i-ps",
+    "anleitung": [
+      "geleitet",
+      "explizit"
+    ],
+    "basismodell": "konzeptbildung",
+    "stundenstellung": [
+      "einfuehrung",
+      "erarbeitung"
+    ],
+    "kernHandlungen": [
+      "act.explain",
+      "act.compare",
+      "act.structure"
+    ],
+    "nachweis": [
+      "schriftlich",
+      "muendlich"
     ]
   },
   {
@@ -222,6 +262,45 @@
           "prozeduren"
         ]
       }
+    ],
+    "mindestZeitMin": 20,
+    "empfohlenZeitMin": [
+      30,
+      90
+    ],
+    "fachbereiche": [
+      "mathe-informatik",
+      "sprachen",
+      "beruf-praxis",
+      "nawi-technik",
+      "aesthetik"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "sequenzlogik": "i-ps",
+    "anleitung": [
+      "explizit",
+      "geleitet"
+    ],
+    "basismodell": "fertigkeit",
+    "stundenstellung": [
+      "uebung",
+      "einfuehrung",
+      "wiederholung"
+    ],
+    "kernHandlungen": [
+      "act.execute_procedure",
+      "act.practice"
+    ],
+    "nachweis": [
+      "schriftlich",
+      "praktisch"
     ]
   },
   {
@@ -331,6 +410,44 @@
           "prozeduren"
         ]
       }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "mathe-informatik",
+      "nawi-technik",
+      "gesellschaft",
+      "beruf-praxis"
+    ],
+    "bildungsstufen": [
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule"
+    ],
+    "ungeeignetBeiStufe": [
+      "primar"
+    ],
+    "sequenzlogik": "ps-i",
+    "anleitung": [
+      "geleitet",
+      "offen"
+    ],
+    "basismodell": "problemloesen",
+    "stundenstellung": [
+      "erarbeitung",
+      "vertiefung"
+    ],
+    "kernHandlungen": [
+      "act.solve_problem",
+      "act.plan"
+    ],
+    "nachweis": [
+      "schriftlich",
+      "produkt"
     ]
   },
   {
@@ -423,6 +540,42 @@
         "rolle": "rand",
         "zeitanteil": 15
       }
+    ],
+    "mindestZeitMin": 15,
+    "empfohlenZeitMin": [
+      15,
+      45
+    ],
+    "fachbereiche": [
+      "sprachen",
+      "nawi-technik",
+      "gesellschaft",
+      "mathe-informatik"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "erwachsenenbildung"
+    ],
+    "sequenzlogik": "i-ps",
+    "anleitung": [
+      "explizit",
+      "geleitet"
+    ],
+    "basismodell": "wissenserwerb",
+    "stundenstellung": [
+      "wiederholung",
+      "uebung",
+      "einfuehrung"
+    ],
+    "kernHandlungen": [
+      "act.recall",
+      "act.memorize"
+    ],
+    "nachweis": [
+      "schriftlich",
+      "muendlich"
     ]
   },
   {
@@ -551,6 +704,39 @@
         "rolle": "rand",
         "zeitanteil": 10
       }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "nawi-technik",
+      "mathe-informatik",
+      "gesellschaft"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2"
+    ],
+    "sequenzlogik": "ps-i",
+    "anleitung": [
+      "geleitet"
+    ],
+    "basismodell": "konzeptbildung",
+    "stundenstellung": [
+      "einfuehrung",
+      "erarbeitung"
+    ],
+    "kernHandlungen": [
+      "act.explore",
+      "act.investigate",
+      "act.explain"
+    ],
+    "nachweis": [
+      "schriftlich",
+      "muendlich"
     ]
   },
   {
@@ -676,6 +862,44 @@
         "zeitanteil": 10,
         "entfaelltBisMin": 50
       }
+    ],
+    "mindestZeitMin": 60,
+    "empfohlenZeitMin": [
+      90,
+      180
+    ],
+    "fachbereiche": [
+      "beruf-praxis",
+      "nawi-technik",
+      "gesellschaft"
+    ],
+    "bildungsstufen": [
+      "sek2",
+      "hochschule",
+      "berufsbildung",
+      "erwachsenenbildung"
+    ],
+    "ungeeignetBeiStufe": [
+      "primar",
+      "sek1"
+    ],
+    "sequenzlogik": "ps-i",
+    "anleitung": [
+      "offen",
+      "geleitet"
+    ],
+    "basismodell": "problemloesen",
+    "stundenstellung": [
+      "erarbeitung",
+      "projekt"
+    ],
+    "kernHandlungen": [
+      "act.solve_problem",
+      "act.analyse_case"
+    ],
+    "nachweis": [
+      "muendlich",
+      "produkt"
     ]
   },
   {
@@ -795,6 +1019,44 @@
           "konzepte"
         ]
       }
+    ],
+    "mindestZeitMin": 20,
+    "empfohlenZeitMin": [
+      30,
+      90
+    ],
+    "fachbereiche": [
+      "mathe-informatik",
+      "sprachen",
+      "beruf-praxis",
+      "nawi-technik",
+      "gesellschaft"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "sequenzlogik": "i-ps",
+    "anleitung": [
+      "explizit"
+    ],
+    "basismodell": "konzeptbildung",
+    "stundenstellung": [
+      "einfuehrung",
+      "unterweisung"
+    ],
+    "kernHandlungen": [
+      "act.listen_watch",
+      "act.execute_procedure",
+      "act.safety_instruct"
+    ],
+    "nachweis": [
+      "schriftlich",
+      "praktisch"
     ]
   },
   {
@@ -897,6 +1159,41 @@
         "rolle": "rand",
         "zeitanteil": 13
       }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "gesellschaft",
+      "sprachen",
+      "nawi-technik",
+      "mathe-informatik"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet"
+    ],
+    "basismodell": "konzeptbildung",
+    "stundenstellung": [
+      "erarbeitung",
+      "vertiefung"
+    ],
+    "kernHandlungen": [
+      "act.collaborate",
+      "act.explain"
+    ],
+    "nachweis": [
+      "muendlich",
+      "produkt"
     ]
   },
   {
@@ -1006,6 +1303,49 @@
           "psychomotorik"
         ]
       }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      45,
+      135
+    ],
+    "fachbereiche": [
+      "aesthetik",
+      "sprachen",
+      "mathe-informatik",
+      "nawi-technik"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "raeume": [
+      "werkraum",
+      "computerraum",
+      "fachraum"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet",
+      "offen"
+    ],
+    "basismodell": "gestaltung",
+    "stundenstellung": [
+      "erarbeitung",
+      "produktion"
+    ],
+    "kernHandlungen": [
+      "act.create",
+      "act.write_product",
+      "act.program"
+    ],
+    "nachweis": [
+      "produkt",
+      "praktisch"
     ]
   },
   {
@@ -1109,6 +1449,45 @@
         "zeitanteil": 12,
         "entfaelltBisMin": 50
       }
+    ],
+    "mindestZeitMin": 90,
+    "empfohlenZeitMin": [
+      120,
+      540
+    ],
+    "fachbereiche": [
+      "nawi-technik",
+      "gesellschaft",
+      "aesthetik",
+      "mathe-informatik",
+      "beruf-praxis",
+      "sprachen"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "offen",
+      "geleitet"
+    ],
+    "basismodell": "projekt",
+    "stundenstellung": [
+      "projekt"
+    ],
+    "kernHandlungen": [
+      "act.plan",
+      "act.create",
+      "act.present"
+    ],
+    "nachweis": [
+      "produkt",
+      "muendlich"
     ]
   },
   {
@@ -1226,6 +1605,43 @@
           "konzepte"
         ]
       }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "gesellschaft",
+      "sprachen",
+      "beruf-praxis",
+      "nawi-technik"
+    ],
+    "bildungsstufen": [
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet",
+      "offen"
+    ],
+    "basismodell": "urteilsbildung",
+    "stundenstellung": [
+      "erarbeitung",
+      "vertiefung"
+    ],
+    "kernHandlungen": [
+      "act.judge",
+      "act.justify",
+      "act.debate"
+    ],
+    "nachweis": [
+      "muendlich",
+      "schriftlich"
     ]
   },
   {
@@ -1341,6 +1757,43 @@
         "zeitanteil": 10,
         "entfaelltBisMin": 50
       }
+    ],
+    "mindestZeitMin": 30,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "sport",
+      "aesthetik",
+      "beruf-praxis"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "erwachsenenbildung"
+    ],
+    "raeume": [
+      "bewegungsraum",
+      "draussen"
+    ],
+    "sequenzlogik": "i-ps",
+    "anleitung": [
+      "explizit",
+      "geleitet"
+    ],
+    "basismodell": "fertigkeit",
+    "stundenstellung": [
+      "einfuehrung",
+      "uebung"
+    ],
+    "kernHandlungen": [
+      "act.perform_movement"
+    ],
+    "nachweis": [
+      "praktisch"
     ]
   },
   {
@@ -1427,6 +1880,38 @@
         "rolle": "rand",
         "zeitanteil": 15
       }
+    ],
+    "mindestZeitMin": 30,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "sport"
+    ],
+    "bildungsstufen": [
+      "sek1",
+      "sek2",
+      "erwachsenenbildung"
+    ],
+    "raeume": [
+      "bewegungsraum",
+      "draussen"
+    ],
+    "sequenzlogik": "i-ps",
+    "anleitung": [
+      "explizit",
+      "geleitet"
+    ],
+    "basismodell": "training",
+    "stundenstellung": [
+      "uebung"
+    ],
+    "kernHandlungen": [
+      "act.train_conditioning"
+    ],
+    "nachweis": [
+      "praktisch"
     ]
   },
   {
@@ -1553,6 +2038,47 @@
         "zeitanteil": 12,
         "entfaelltBisMin": 50
       }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      45,
+      180
+    ],
+    "fachbereiche": [
+      "beruf-praxis",
+      "nawi-technik"
+    ],
+    "bildungsstufen": [
+      "berufsbildung",
+      "sek1",
+      "erwachsenenbildung"
+    ],
+    "ungeeignetBeiStufe": [
+      "primar"
+    ],
+    "raeume": [
+      "werkraum",
+      "lehrkueche",
+      "fachraum"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet",
+      "offen"
+    ],
+    "basismodell": "handlung",
+    "stundenstellung": [
+      "erarbeitung",
+      "produktion",
+      "uebung"
+    ],
+    "kernHandlungen": [
+      "act.complete_action",
+      "act.plan"
+    ],
+    "nachweis": [
+      "praktisch",
+      "produkt"
     ]
   },
   {
@@ -1693,6 +2219,43 @@
         "rolle": "rand",
         "zeitanteil": 10
       }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "nawi-technik"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule"
+    ],
+    "raeume": [
+      "fachraum",
+      "labor",
+      "draussen"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet",
+      "offen"
+    ],
+    "basismodell": "forschen",
+    "stundenstellung": [
+      "erarbeitung"
+    ],
+    "kernHandlungen": [
+      "act.investigate",
+      "act.experiment"
+    ],
+    "nachweis": [
+      "praktisch",
+      "schriftlich"
     ]
   },
   {
@@ -1833,6 +2396,38 @@
         "rolle": "rand",
         "zeitanteil": 13
       }
+    ],
+    "mindestZeitMin": 30,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "sprachen"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "sequenzlogik": "i-ps",
+    "anleitung": [
+      "geleitet"
+    ],
+    "basismodell": "kommunikation",
+    "stundenstellung": [
+      "uebung",
+      "erarbeitung"
+    ],
+    "kernHandlungen": [
+      "act.speak_dialogue",
+      "act.communicate"
+    ],
+    "nachweis": [
+      "muendlich"
     ]
   },
   {
@@ -1954,6 +2549,41 @@
           "strukturierte-gruppenreflexion"
         ]
       }
+    ],
+    "mindestZeitMin": 30,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "gesellschaft",
+      "aesthetik",
+      "beruf-praxis",
+      "sport"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet",
+      "offen"
+    ],
+    "basismodell": "eigenerfahrung",
+    "stundenstellung": [
+      "erarbeitung",
+      "reflexion"
+    ],
+    "kernHandlungen": [
+      "act.experience_reflect"
+    ],
+    "nachweis": [
+      "muendlich"
     ]
   },
   {
@@ -2071,6 +2701,44 @@
           "einstellungen"
         ]
       }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      60,
+      180
+    ],
+    "fachbereiche": [
+      "gesellschaft",
+      "beruf-praxis",
+      "sprachen",
+      "mathe-informatik"
+    ],
+    "bildungsstufen": [
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "ungeeignetBeiStufe": [
+      "primar"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet",
+      "offen"
+    ],
+    "basismodell": "eigenerfahrung",
+    "stundenstellung": [
+      "erarbeitung",
+      "vertiefung"
+    ],
+    "kernHandlungen": [
+      "act.simulate_role"
+    ],
+    "nachweis": [
+      "muendlich",
+      "praktisch"
     ]
   },
   {
@@ -2186,6 +2854,37 @@
           "einstellungen"
         ]
       }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "sprachen",
+      "aesthetik",
+      "gesellschaft"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "hochschule"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet"
+    ],
+    "basismodell": "rezeption",
+    "stundenstellung": [
+      "erarbeitung"
+    ],
+    "kernHandlungen": [
+      "act.receive_work"
+    ],
+    "nachweis": [
+      "muendlich",
+      "schriftlich"
     ]
   },
   {
@@ -2304,6 +3003,40 @@
           "zickzack-dialog"
         ]
       }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "sprachen"
+    ],
+    "bildungsstufen": [
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet",
+      "offen"
+    ],
+    "basismodell": "kommunikation",
+    "stundenstellung": [
+      "erarbeitung",
+      "vertiefung"
+    ],
+    "kernHandlungen": [
+      "act.mediate_language",
+      "act.task_language"
+    ],
+    "nachweis": [
+      "muendlich",
+      "schriftlich",
+      "produkt"
     ]
   },
   {
@@ -2419,6 +3152,576 @@
           "pro-contra-debatte"
         ]
       }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "gesellschaft"
+    ],
+    "bildungsstufen": [
+      "sek1",
+      "sek2",
+      "hochschule"
+    ],
+    "ungeeignetBeiStufe": [
+      "primar"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet"
+    ],
+    "basismodell": "rezeption",
+    "stundenstellung": [
+      "erarbeitung"
+    ],
+    "kernHandlungen": [
+      "act.source_work"
+    ],
+    "nachweis": [
+      "schriftlich",
+      "muendlich"
+    ]
+  },
+  {
+    "id": "text-medienanalyse",
+    "label": "Text- und Medienanalyse",
+    "zielart": [
+      "rezeption",
+      "konzepte"
+    ],
+    "ansatz": [
+      "textarbeit"
+    ],
+    "schritte": [
+      {
+        "id": "tma1",
+        "label": "Kontext und Leitfrage klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Leitfrage und Kontext",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 10
+      },
+      {
+        "id": "tma2",
+        "label": "Erstes Erschließen",
+        "funktion": [
+          "erwerb"
+        ],
+        "handlung": [
+          "act.read",
+          "act.observe"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Erstverständnis",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 20,
+        "wissensart": [
+          "konzepte"
+        ]
+      },
+      {
+        "id": "tma3",
+        "label": "Analysieren nach Kriterien",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.analyse",
+          "act.compare"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "kriteriengeleitete Analyse",
+        "ziel": "konzept-gesichert",
+        "rolle": "haupt",
+        "zeitanteil": 35,
+        "wissensart": [
+          "konzepte"
+        ]
+      },
+      {
+        "id": "tma4",
+        "label": "Deuten und Urteil begründen",
+        "funktion": [
+          "anwendung"
+        ],
+        "handlung": [
+          "act.justify",
+          "act.judge",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "begründete Deutung",
+        "ziel": "transfer-gezeigt",
+        "rolle": "haupt",
+        "zeitanteil": 25,
+        "wissensart": [
+          "konzepte",
+          "einstellungen"
+        ]
+      },
+      {
+        "id": "tma5",
+        "label": "Ergebnisse sichern und reflektieren",
+        "funktion": [
+          "metakognition",
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "gesicherte Ergebnisse",
+        "ziel": "lernen-reflektiert",
+        "rolle": "rand",
+        "zeitanteil": 10,
+        "entfaelltBisMin": 50
+      }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      45,
+      90
+    ],
+    "fachbereiche": [
+      "sprachen",
+      "gesellschaft",
+      "aesthetik"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "hochschule"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet"
+    ],
+    "basismodell": "rezeption",
+    "stundenstellung": [
+      "erarbeitung"
+    ],
+    "kernHandlungen": [
+      "act.analyse_text_media"
+    ],
+    "nachweis": [
+      "schriftlich",
+      "muendlich"
+    ]
+  },
+  {
+    "id": "diagnostizieren-foerdern",
+    "label": "Diagnostizieren und fördern",
+    "zielart": [
+      "prozeduren",
+      "konzepte"
+    ],
+    "ansatz": [
+      "diagnose-feedback"
+    ],
+    "schritte": [
+      {
+        "id": "dif1",
+        "label": "Lernstand erheben",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "diagnose"
+        ],
+        "lernprodukt": "Lernstandsdiagnose",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "rand",
+        "zeitanteil": 15
+      },
+      {
+        "id": "dif2",
+        "label": "Fehler und Bedarf auswerten",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.analyse",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "erkannte Lücken und Ziele",
+        "ziel": "fehlvorstellungen-sichtbar",
+        "rolle": "haupt",
+        "zeitanteil": 15,
+        "wissensart": [
+          "konzepte",
+          "prozeduren"
+        ]
+      },
+      {
+        "id": "dif3",
+        "label": "Gezielt unterstützen und üben",
+        "funktion": [
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.practice"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "bearbeitete Förderaufgaben",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "haupt",
+        "zeitanteil": 50,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "dif4",
+        "label": "Lernfortschritt erneut prüfen",
+        "funktion": [
+          "diagnose",
+          "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "sicherung"
+        ],
+        "lernprodukt": "überprüfter Lernfortschritt",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "sicherung",
+        "zeitanteil": 20
+      }
+    ],
+    "mindestZeitMin": 30,
+    "empfohlenZeitMin": [
+      30,
+      90
+    ],
+    "fachbereiche": [
+      "mathe-informatik",
+      "sprachen",
+      "nawi-technik",
+      "gesellschaft"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "erwachsenenbildung"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "explizit",
+      "geleitet"
+    ],
+    "basismodell": "diagnose",
+    "stundenstellung": [
+      "diagnose",
+      "pruefung",
+      "wiederholung"
+    ],
+    "kernHandlungen": [
+      "act.diagnose_support"
+    ],
+    "nachweis": [
+      "schriftlich"
+    ]
+  },
+  {
+    "id": "spielbasiert",
+    "label": "Spielbasiert lernen",
+    "zielart": [
+      "fakten",
+      "prozeduren"
+    ],
+    "ansatz": [
+      "spielbasiert"
+    ],
+    "schritte": [
+      {
+        "id": "spi1",
+        "label": "Spiel rahmen und Regeln klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "geklärter Spielrahmen",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 15
+      },
+      {
+        "id": "spi2",
+        "label": "Spielen und handelnd üben",
+        "funktion": [
+          "anwendung",
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.practice",
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "geübte Spielhandlungen",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "haupt",
+        "zeitanteil": 60,
+        "wissensart": [
+          "fakten",
+          "prozeduren"
+        ]
+      },
+      {
+        "id": "spi3",
+        "label": "Erlebtes versprachlichen und sichern",
+        "funktion": [
+          "metakognition",
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.describe",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "versprachlichte Erkenntnisse",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 25
+      }
+    ],
+    "mindestZeitMin": 30,
+    "empfohlenZeitMin": [
+      30,
+      60
+    ],
+    "fachbereiche": [
+      "sprachen",
+      "mathe-informatik",
+      "sport",
+      "aesthetik"
+    ],
+    "bildungsstufen": [
+      "primar"
+    ],
+    "ungeeignetBeiStufe": [
+      "sek2",
+      "hochschule",
+      "berufsbildung"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet"
+    ],
+    "basismodell": "eigenerfahrung",
+    "stundenstellung": [
+      "uebung",
+      "einfuehrung"
+    ],
+    "kernHandlungen": [
+      "act.play_learn"
+    ],
+    "nachweis": [
+      "praktisch",
+      "muendlich"
+    ]
+  },
+  {
+    "id": "design-zyklus",
+    "label": "Entwerfen, bauen, testen, verbessern",
+    "zielart": [
+      "gestalten",
+      "problemloesen"
+    ],
+    "ansatz": [
+      "kreativ",
+      "problemorientiert"
+    ],
+    "schritte": [
+      {
+        "id": "des1",
+        "label": "Anforderungen klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.analyse"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Anforderungskriterien",
+        "ziel": "problem-erschlossen",
+        "rolle": "rand",
+        "zeitanteil": 10
+      },
+      {
+        "id": "des2",
+        "label": "Entwerfen",
+        "funktion": [
+          "problemloesen"
+        ],
+        "handlung": [
+          "act.plan",
+          "act.create"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Entwurfsskizze",
+        "ziel": "loesungsversuche",
+        "rolle": "haupt",
+        "zeitanteil": 20,
+        "wissensart": [
+          "konzepte",
+          "prozeduren"
+        ]
+      },
+      {
+        "id": "des3",
+        "label": "Bauen / Prototyp erstellen",
+        "funktion": [
+          "anwendung"
+        ],
+        "handlung": [
+          "act.create",
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Prototyp / Werkstück",
+        "ziel": "produkt-entstanden",
+        "rolle": "haupt",
+        "zeitanteil": 35,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "des4",
+        "label": "Gegen Kriterien testen",
+        "funktion": [
+          "diagnose",
+          "verstehen"
+        ],
+        "handlung": [
+          "act.investigate",
+          "act.evaluate"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "Testergebnis",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "sicherung",
+        "zeitanteil": 20
+      },
+      {
+        "id": "des5",
+        "label": "Verbessern und begründen",
+        "funktion": [
+          "anwendung",
+          "metakognition"
+        ],
+        "handlung": [
+          "act.justify",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "optimierter Entwurf",
+        "ziel": "transfer-gezeigt",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "entfaelltBisMin": 50
+      }
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      60,
+      180
+    ],
+    "fachbereiche": [
+      "nawi-technik",
+      "mathe-informatik",
+      "aesthetik",
+      "beruf-praxis"
+    ],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule"
+    ],
+    "raeume": [
+      "werkraum",
+      "computerraum",
+      "fachraum"
+    ],
+    "sequenzlogik": "zyklisch",
+    "anleitung": [
+      "geleitet",
+      "offen"
+    ],
+    "basismodell": "problemloesen",
+    "stundenstellung": [
+      "erarbeitung",
+      "produktion"
+    ],
+    "kernHandlungen": [
+      "act.design_iterate"
+    ],
+    "nachweis": [
+      "produkt",
+      "praktisch"
     ]
   }
 ]

@@ -29,6 +29,7 @@ export * from './gruppe.js';
 export { raumBietet, raumFehlt, nutztRaum, schriftFehlt, setztKiEin, ungedeckterBedarf, mehrTechnikAls } from './bedarf.js';
 export type { BedarfLuecke } from './bedarf.js';
 export * from './zielart.js';
+export * from './kettenwahl.js';
 export * from './niveau.js';
 export { explainSoftScore, softScore, SOFT_WEIGHTS } from './ranking.js';
 export type { SoftScoreParts, SoftScoreTrace } from './ranking.js';
