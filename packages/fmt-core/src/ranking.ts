@@ -94,10 +94,10 @@ export const SOFT_WEIGHTS: SoftWeights = {
   techUnasked: 3,
   textDistance: 1.5,
   evidence: { A: 0, B: 0.5, C: 1, none: 1.5 },
-  draft: 0.5,
+  draft: 1.2,
   functionPosition: 0.3,
   vorbereitungPerMin: 0.005,
-  fachbereichPasst: -0.5,
+  fachbereichPasst: -1.5,
   fachbereichFremd: 5,
   mentioned: -10,
   raumUngenutztHaupt: 4,
@@ -125,8 +125,8 @@ export function rankingGrade(
   return (['A', 'B', 'C'] as const).find((g) => grades.includes(g)) || null;
 }
 
-/** Candidates within this distance of the best soft score count as equivalent. */
-export const EQUIVALENCE_TOLERANCE = 0.75;
+/** Candidates within this distance of the best soft score count as equivalent (calibrated on Stage 2 Method Gold: +3.5 Pp Exact-1, 95% CI [+0.8, +6.2] Pp). */
+export const EQUIVALENCE_TOLERANCE = 0.25;
 
 export interface SoftScoreTrace {
   gesamt: number;

@@ -31,8 +31,7 @@
           ],
           "erzeugt": "fehlvorstellungen-sichtbar",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true
+          "zeitanteil": 12
         },
         {
           "id": "k2",
@@ -42,11 +41,7 @@
           ],
           "erzeugt": "konzept-gesichert",
           "rolle": "haupt",
-          "zeitanteil": 35,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte"
-          ]
+          "zeitanteil": 35
         },
         {
           "id": "k3",
@@ -56,11 +51,7 @@
           ],
           "erzeugt": "wissen-konsolidiert",
           "rolle": "sicherung",
-          "zeitanteil": 15,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte"
-          ]
+          "zeitanteil": 15
         },
         {
           "id": "k4",
@@ -72,10 +63,6 @@
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
           "zeitanteil": 28,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte"
-          ],
           "nachweis": true
         },
         {
@@ -86,8 +73,7 @@
           ],
           "erzeugt": "lernen-reflektiert",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         }
       ],
       "nachweis": {
@@ -124,8 +110,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         },
         {
           "id": "p2",
@@ -135,11 +120,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren"
-          ]
+          "zeitanteil": 25
         },
         {
           "id": "p3",
@@ -149,11 +130,7 @@
           ],
           "erzeugt": "prozedur-gelaeufig",
           "rolle": "haupt",
-          "zeitanteil": 45,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren"
-          ]
+          "zeitanteil": 45
         },
         {
           "id": "p4",
@@ -164,10 +141,6 @@
           "erzeugt": "wissen-konsolidiert",
           "rolle": "sicherung",
           "zeitanteil": 20,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren"
-          ],
           "nachweis": true
         }
       ],
@@ -206,8 +179,7 @@
           ],
           "erzeugt": "problem-erschlossen",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true
+          "zeitanteil": 12
         },
         {
           "id": "q2",
@@ -217,12 +189,7 @@
           ],
           "erzeugt": "loesungsversuche",
           "rolle": "haupt",
-          "zeitanteil": 33,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "prozeduren"
-          ]
+          "zeitanteil": 33
         },
         {
           "id": "q3",
@@ -232,12 +199,7 @@
           ],
           "erzeugt": "konzept-gesichert",
           "rolle": "sicherung",
-          "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "prozeduren"
-          ]
+          "zeitanteil": 25
         },
         {
           "id": "q4",
@@ -249,11 +211,6 @@
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
           "zeitanteil": 30,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "prozeduren"
-          ],
           "nachweis": true
         }
       ],
@@ -289,8 +246,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true
+          "zeitanteil": 12
         },
         {
           "id": "f2",
@@ -300,11 +256,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 40,
-          "pflicht": true,
-          "wissensart": [
-            "fakten"
-          ]
+          "zeitanteil": 40
         },
         {
           "id": "f3",
@@ -314,11 +266,7 @@
           ],
           "erzeugt": "wissen-konsolidiert",
           "rolle": "sicherung",
-          "zeitanteil": 33,
-          "pflicht": true,
-          "wissensart": [
-            "fakten"
-          ]
+          "zeitanteil": 33
         },
         {
           "id": "f4",
@@ -329,7 +277,6 @@
           "erzeugt": "lernstand-diagnostiziert",
           "rolle": "rand",
           "zeitanteil": 15,
-          "pflicht": true,
           "nachweis": true
         }
       ],
@@ -364,8 +311,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         },
         {
           "id": "e2",
@@ -375,11 +321,7 @@
           ],
           "erzeugt": "loesungsversuche",
           "rolle": "haupt",
-          "zeitanteil": 32,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte"
-          ]
+          "zeitanteil": 32
         },
         {
           "id": "e3",
@@ -389,11 +331,7 @@
           ],
           "erzeugt": "konzept-gesichert",
           "rolle": "sicherung",
-          "zeitanteil": 23,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte"
-          ]
+          "zeitanteil": 23
         },
         {
           "id": "e4",
@@ -404,11 +342,7 @@
           ],
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
-          "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte"
-          ]
+          "zeitanteil": 25
         },
         {
           "id": "e5",
@@ -419,7 +353,6 @@
           "erzeugt": "lernstand-diagnostiziert",
           "rolle": "rand",
           "zeitanteil": 10,
-          "pflicht": true,
           "nachweis": true
         }
       ],
@@ -453,8 +386,7 @@
           ],
           "erzeugt": "problem-erschlossen",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true
+          "zeitanteil": 12
         },
         {
           "id": "pbl2",
@@ -464,12 +396,7 @@
           ],
           "erzeugt": "loesungsversuche",
           "rolle": "haupt",
-          "zeitanteil": 30,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "prozeduren"
-          ]
+          "zeitanteil": 30
         },
         {
           "id": "pbl3",
@@ -479,12 +406,7 @@
           ],
           "erzeugt": "konzept-gesichert",
           "rolle": "sicherung",
-          "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "prozeduren"
-          ]
+          "zeitanteil": 25
         },
         {
           "id": "pbl4",
@@ -496,11 +418,6 @@
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
           "zeitanteil": 23,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "prozeduren"
-          ],
           "nachweis": true
         },
         {
@@ -511,8 +428,7 @@
           ],
           "erzeugt": "lernen-reflektiert",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         }
       ],
       "nachweis": {
@@ -551,8 +467,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         },
         {
           "id": "di2",
@@ -562,12 +477,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "konzepte"
-          ]
+          "zeitanteil": 25
         },
         {
           "id": "di3",
@@ -577,12 +487,7 @@
           ],
           "erzeugt": "prozedur-gelaeufig",
           "rolle": "haupt",
-          "zeitanteil": 35,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "konzepte"
-          ]
+          "zeitanteil": 35
         },
         {
           "id": "di4",
@@ -593,7 +498,6 @@
           "erzeugt": "lernstand-diagnostiziert",
           "rolle": "rand",
           "zeitanteil": 10,
-          "pflicht": true,
           "nachweis": true
         },
         {
@@ -604,12 +508,7 @@
           ],
           "erzeugt": "wissen-konsolidiert",
           "rolle": "sicherung",
-          "zeitanteil": 20,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "konzepte"
-          ]
+          "zeitanteil": 20
         }
       ],
       "nachweis": {
@@ -641,8 +540,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true
+          "zeitanteil": 12
         },
         {
           "id": "ko2",
@@ -653,13 +551,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 50,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "fakten",
-            "prozeduren"
-          ]
+          "zeitanteil": 50
         },
         {
           "id": "ko3",
@@ -669,13 +561,7 @@
           ],
           "erzeugt": "wissen-konsolidiert",
           "rolle": "sicherung",
-          "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "fakten",
-            "prozeduren"
-          ]
+          "zeitanteil": 25
         },
         {
           "id": "ko4",
@@ -687,7 +573,6 @@
           "erzeugt": "lernstand-diagnostiziert",
           "rolle": "rand",
           "zeitanteil": 13,
-          "pflicht": true,
           "nachweis": true
         }
       ],
@@ -721,8 +606,7 @@
           ],
           "erzeugt": "problem-erschlossen",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         },
         {
           "id": "pd2",
@@ -733,13 +617,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 22,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "konzepte",
-            "psychomotorik"
-          ]
+          "zeitanteil": 22
         },
         {
           "id": "pd3",
@@ -750,13 +628,7 @@
           ],
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
-          "zeitanteil": 48,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "konzepte",
-            "psychomotorik"
-          ]
+          "zeitanteil": 48
         },
         {
           "id": "pd4",
@@ -768,12 +640,6 @@
           "erzeugt": "lernen-reflektiert",
           "rolle": "sicherung",
           "zeitanteil": 20,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "konzepte",
-            "psychomotorik"
-          ],
           "nachweis": true
         }
       ],
@@ -809,8 +675,7 @@
           ],
           "erzeugt": "problem-erschlossen",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true
+          "zeitanteil": 12
         },
         {
           "id": "pr2",
@@ -821,12 +686,7 @@
           ],
           "erzeugt": "konzept-gesichert",
           "rolle": "haupt",
-          "zeitanteil": 28,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "prozeduren"
-          ]
+          "zeitanteil": 28
         },
         {
           "id": "pr3",
@@ -838,11 +698,6 @@
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
           "zeitanteil": 48,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "prozeduren"
-          ],
           "nachweis": true
         },
         {
@@ -853,8 +708,7 @@
           ],
           "erzeugt": "lernen-reflektiert",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true
+          "zeitanteil": 12
         }
       ],
       "nachweis": {
@@ -892,8 +746,7 @@
           ],
           "erzeugt": "problem-erschlossen",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true
+          "zeitanteil": 12
         },
         {
           "id": "u2",
@@ -904,12 +757,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 28,
-          "pflicht": true,
-          "wissensart": [
-            "einstellungen",
-            "konzepte"
-          ]
+          "zeitanteil": 28
         },
         {
           "id": "u3",
@@ -922,20 +770,7 @@
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
           "zeitanteil": 45,
-          "pflicht": true,
-          "wissensart": [
-            "einstellungen",
-            "konzepte"
-          ],
-          "nachweis": true,
-          "methoden": [
-            "fishbowl",
-            "pro-contra-debatte",
-            "dynamische-urteilsbildung",
-            "podiumsdiskussion",
-            "deliberation",
-            "dilemmadiskussion"
-          ]
+          "nachweis": true
         },
         {
           "id": "u4",
@@ -945,12 +780,7 @@
           ],
           "erzeugt": "lernen-reflektiert",
           "rolle": "sicherung",
-          "zeitanteil": 15,
-          "pflicht": true,
-          "wissensart": [
-            "einstellungen",
-            "konzepte"
-          ]
+          "zeitanteil": 15
         }
       ],
       "nachweis": {
@@ -985,8 +815,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true
+          "zeitanteil": 12
         },
         {
           "id": "b2",
@@ -996,11 +825,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 18,
-          "pflicht": true,
-          "wissensart": [
-            "psychomotorik"
-          ]
+          "zeitanteil": 18
         },
         {
           "id": "b3",
@@ -1011,11 +836,7 @@
           ],
           "erzeugt": "prozedur-gelaeufig",
           "rolle": "haupt",
-          "zeitanteil": 40,
-          "pflicht": true,
-          "wissensart": [
-            "psychomotorik"
-          ]
+          "zeitanteil": 40
         },
         {
           "id": "b4",
@@ -1027,10 +848,6 @@
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
           "zeitanteil": 20,
-          "pflicht": true,
-          "wissensart": [
-            "psychomotorik"
-          ],
           "nachweis": true
         },
         {
@@ -1041,8 +858,7 @@
           ],
           "erzeugt": "lernen-reflektiert",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         }
       ],
       "nachweis": {
@@ -1074,8 +890,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 15,
-          "pflicht": true
+          "zeitanteil": 15
         },
         {
           "id": "t2",
@@ -1086,11 +901,7 @@
           ],
           "erzeugt": "leistung-trainiert",
           "rolle": "haupt",
-          "zeitanteil": 45,
-          "pflicht": true,
-          "wissensart": [
-            "psychomotorik"
-          ]
+          "zeitanteil": 45
         },
         {
           "id": "t3",
@@ -1101,10 +912,6 @@
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
           "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "psychomotorik"
-          ],
           "nachweis": true
         },
         {
@@ -1115,8 +922,7 @@
           ],
           "erzeugt": "lernen-reflektiert",
           "rolle": "rand",
-          "zeitanteil": 15,
-          "pflicht": true
+          "zeitanteil": 15
         }
       ],
       "nachweis": {
@@ -1146,8 +952,7 @@
           ],
           "erzeugt": "problem-erschlossen",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         },
         {
           "id": "h2",
@@ -1158,12 +963,7 @@
           ],
           "erzeugt": "loesungsversuche",
           "rolle": "haupt",
-          "zeitanteil": 20,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "konzepte"
-          ]
+          "zeitanteil": 20
         },
         {
           "id": "h3",
@@ -1174,12 +974,7 @@
           ],
           "erzeugt": "prozedur-gelaeufig",
           "rolle": "haupt",
-          "zeitanteil": 45,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "psychomotorik"
-          ]
+          "zeitanteil": 45
         },
         {
           "id": "h4",
@@ -1190,11 +985,6 @@
           "erzeugt": "lernstand-diagnostiziert",
           "rolle": "sicherung",
           "zeitanteil": 13,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "psychomotorik"
-          ],
           "nachweis": true
         },
         {
@@ -1205,8 +995,7 @@
           ],
           "erzeugt": "lernen-reflektiert",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true
+          "zeitanteil": 12
         }
       ],
       "nachweis": {
@@ -1241,12 +1030,7 @@
           ],
           "erzeugt": "problem-erschlossen",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true,
-          "methoden": [
-            "freihandexperiment",
-            "stummer-impuls"
-          ]
+          "zeitanteil": 10
         },
         {
           "id": "x2",
@@ -1257,15 +1041,7 @@
           ],
           "erzeugt": "loesungsversuche",
           "rolle": "haupt",
-          "zeitanteil": 15,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "konzepte"
-          ],
-          "methoden": [
-            "versuchsplanung"
-          ]
+          "zeitanteil": 15
         },
         {
           "id": "x3",
@@ -1277,20 +1053,7 @@
           ],
           "erzeugt": "loesungsversuche",
           "rolle": "haupt",
-          "zeitanteil": 40,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "prozeduren"
-          ],
-          "methoden": [
-            "experiment",
-            "heimexperiment",
-            "digitale-messwerterfassung",
-            "black-box-experiment",
-            "egg-race",
-            "entdeckendes-lernen"
-          ]
+          "zeitanteil": 40
         },
         {
           "id": "x4",
@@ -1301,16 +1064,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "sicherung",
-          "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "prozeduren"
-          ],
-          "methoden": [
-            "messreihe-auswertung",
-            "versuchsprotokoll"
-          ]
+          "zeitanteil": 25
         },
         {
           "id": "x5",
@@ -1322,7 +1076,6 @@
           "erzeugt": "wissen-konsolidiert",
           "rolle": "rand",
           "zeitanteil": 10,
-          "pflicht": true,
           "nachweis": true
         }
       ],
@@ -1354,13 +1107,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true,
-          "methoden": [
-            "kugellager",
-            "drei-schritt-interview",
-            "cocktail-party"
-          ]
+          "zeitanteil": 12
         },
         {
           "id": "s2",
@@ -1370,17 +1117,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 15,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "psychomotorik",
-            "fakten"
-          ],
-          "methoden": [
-            "chorsprechen",
-            "lernen-am-modell"
-          ]
+          "zeitanteil": 15
         },
         {
           "id": "s3",
@@ -1391,17 +1128,7 @@
           ],
           "erzeugt": "wissen-konsolidiert",
           "rolle": "haupt",
-          "zeitanteil": 30,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "fakten",
-            "konzepte"
-          ],
-          "methoden": [
-            "zickzack-dialog",
-            "elevator-pitch"
-          ]
+          "zeitanteil": 30
         },
         {
           "id": "s4",
@@ -1411,20 +1138,7 @@
           ],
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
-          "zeitanteil": 30,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "konzepte",
-            "einstellungen"
-          ],
-          "methoden": [
-            "rollenspiel",
-            "stegreiftheater",
-            "switch-rollentausch",
-            "tandem-lernen",
-            "simulation-globale"
-          ]
+          "zeitanteil": 30
         },
         {
           "id": "s5",
@@ -1436,7 +1150,6 @@
           "erzeugt": "lernen-reflektiert",
           "rolle": "rand",
           "zeitanteil": 13,
-          "pflicht": true,
           "nachweis": true
         }
       ],
@@ -1465,8 +1178,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         },
         {
           "id": "tma2",
@@ -1476,8 +1188,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 20,
-          "pflicht": true
+          "zeitanteil": 20
         },
         {
           "id": "tma3",
@@ -1487,8 +1198,7 @@
           ],
           "erzeugt": "konzept-gesichert",
           "rolle": "haupt",
-          "zeitanteil": 30,
-          "pflicht": true
+          "zeitanteil": 35
         },
         {
           "id": "tma4",
@@ -1499,19 +1209,18 @@
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
           "zeitanteil": 25,
-          "pflicht": true,
           "nachweis": true
         },
         {
           "id": "tma5",
           "label": "Ergebnisse sichern und reflektieren",
           "funktionen": [
-            "metakognition"
+            "metakognition",
+            "konsolidierung"
           ],
           "erzeugt": "lernen-reflektiert",
           "rolle": "rand",
-          "zeitanteil": 15,
-          "pflicht": true
+          "zeitanteil": 10
         }
       ],
       "nachweis": {
@@ -1543,7 +1252,6 @@
           "erzeugt": "lernstand-diagnostiziert",
           "rolle": "rand",
           "zeitanteil": 15,
-          "pflicht": true,
           "nachweis": true
         },
         {
@@ -1554,8 +1262,7 @@
           ],
           "erzeugt": "fehlvorstellungen-sichtbar",
           "rolle": "haupt",
-          "zeitanteil": 15,
-          "pflicht": true
+          "zeitanteil": 15
         },
         {
           "id": "dif3",
@@ -1565,19 +1272,18 @@
           ],
           "erzeugt": "wissen-konsolidiert",
           "rolle": "haupt",
-          "zeitanteil": 45,
-          "pflicht": true
+          "zeitanteil": 50
         },
         {
           "id": "dif4",
           "label": "Lernfortschritt erneut prüfen",
           "funktionen": [
-            "diagnose"
+            "diagnose",
+            "metakognition"
           ],
           "erzeugt": "lernstand-diagnostiziert",
           "rolle": "sicherung",
-          "zeitanteil": 25,
-          "pflicht": true,
+          "zeitanteil": 20,
           "nachweis": true
         }
       ],
@@ -1750,36 +1456,35 @@
       "ereignisse": [
         {
           "id": "spi1",
-          "label": "Spiel rahmen",
+          "label": "Spiel rahmen und Regeln klären",
           "funktionen": [
             "orientierung"
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 15,
-          "pflicht": true
+          "zeitanteil": 15
         },
         {
           "id": "spi2",
-          "label": "Spielen",
+          "label": "Spielen und handelnd üben",
           "funktionen": [
-            "anwendung"
+            "anwendung",
+            "konsolidierung"
           ],
-          "erzeugt": "leistung-trainiert",
+          "erzeugt": "wissen-konsolidiert",
           "rolle": "haupt",
-          "zeitanteil": 60,
-          "pflicht": true
+          "zeitanteil": 60
         },
         {
           "id": "spi3",
-          "label": "Erlebtes versprachlichen und reflektieren",
+          "label": "Erlebtes versprachlichen und sichern",
           "funktionen": [
-            "metakognition"
+            "metakognition",
+            "konsolidierung"
           ],
           "erzeugt": "lernen-reflektiert",
           "rolle": "sicherung",
           "zeitanteil": 25,
-          "pflicht": true,
           "nachweis": true
         }
       ],
@@ -1873,8 +1578,7 @@
           ],
           "erzeugt": "problem-erschlossen",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         },
         {
           "id": "des2",
@@ -1884,30 +1588,28 @@
           ],
           "erzeugt": "loesungsversuche",
           "rolle": "haupt",
-          "zeitanteil": 20,
-          "pflicht": true
+          "zeitanteil": 20
         },
         {
           "id": "des3",
-          "label": "Bauen",
+          "label": "Bauen / Prototyp erstellen",
           "funktionen": [
             "anwendung"
           ],
-          "erzeugt": "leistung-trainiert",
+          "erzeugt": "loesungsversuche",
           "rolle": "haupt",
-          "zeitanteil": 35,
-          "pflicht": true
+          "zeitanteil": 35
         },
         {
           "id": "des4",
           "label": "Gegen Kriterien testen",
           "funktionen": [
-            "diagnose"
+            "diagnose",
+            "verstehen"
           ],
           "erzeugt": "lernstand-diagnostiziert",
           "rolle": "sicherung",
           "zeitanteil": 20,
-          "pflicht": true,
           "nachweis": true
         },
         {
@@ -1919,8 +1621,7 @@
           ],
           "erzeugt": "transfer-gezeigt",
           "rolle": "rand",
-          "zeitanteil": 15,
-          "pflicht": true
+          "zeitanteil": 15
         }
       ],
       "nachweis": {
@@ -2035,8 +1736,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 12,
-          "pflicht": true
+          "zeitanteil": 12
         },
         {
           "id": "er2",
@@ -2047,16 +1747,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 38,
-          "pflicht": true,
-          "wissensart": [
-            "einstellungen",
-            "konzepte"
-          ],
-          "methoden": [
-            "drei-schritt-interview",
-            "storytelling"
-          ]
+          "zeitanteil": 38
         },
         {
           "id": "er3",
@@ -2067,16 +1758,7 @@
           ],
           "erzeugt": "konzept-gesichert",
           "rolle": "haupt",
-          "zeitanteil": 30,
-          "pflicht": true,
-          "wissensart": [
-            "einstellungen",
-            "konzepte"
-          ],
-          "methoden": [
-            "schneeball-verfahren",
-            "fishbowl"
-          ]
+          "zeitanteil": 30
         },
         {
           "id": "er4",
@@ -2087,17 +1769,7 @@
           "erzeugt": "lernen-reflektiert",
           "rolle": "sicherung",
           "zeitanteil": 20,
-          "pflicht": true,
-          "wissensart": [
-            "einstellungen",
-            "konzepte"
-          ],
-          "nachweis": true,
-          "methoden": [
-            "selbstevaluation-bogen",
-            "one-minute-paper",
-            "strukturierte-gruppenreflexion"
-          ]
+          "nachweis": true
         }
       ],
       "nachweis": {
@@ -2128,8 +1800,7 @@
           ],
           "erzeugt": "problem-erschlossen",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         },
         {
           "id": "si2",
@@ -2140,12 +1811,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 22,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "einstellungen"
-          ]
+          "zeitanteil": 22
         },
         {
           "id": "si3",
@@ -2156,20 +1822,7 @@
           ],
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
-          "zeitanteil": 43,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "einstellungen",
-            "prozeduren"
-          ],
-          "methoden": [
-            "planspiel",
-            "rollenspiel",
-            "parlamentssimulation",
-            "gerichtssimulation",
-            "simulation-globale"
-          ]
+          "zeitanteil": 43
         },
         {
           "id": "si4",
@@ -2181,11 +1834,6 @@
           "erzeugt": "lernen-reflektiert",
           "rolle": "sicherung",
           "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "einstellungen"
-          ],
           "nachweis": true
         }
       ],
@@ -2217,8 +1865,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 10,
-          "pflicht": true
+          "zeitanteil": 10
         },
         {
           "id": "re2",
@@ -2228,17 +1875,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 30,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "fakten"
-          ],
-          "methoden": [
-            "vorlesen-lesung",
-            "reziprokes-lesen",
-            "sq3r-lesemethode"
-          ]
+          "zeitanteil": 30
         },
         {
           "id": "re3",
@@ -2248,17 +1885,7 @@
           ],
           "erzeugt": "konzept-gesichert",
           "rolle": "haupt",
-          "zeitanteil": 38,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "einstellungen"
-          ],
-          "methoden": [
-            "szenische-interpretation",
-            "standbild",
-            "lesetagebuch"
-          ]
+          "zeitanteil": 38
         },
         {
           "id": "re4",
@@ -2269,11 +1896,6 @@
           "erzeugt": "lernen-reflektiert",
           "rolle": "sicherung",
           "zeitanteil": 22,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "einstellungen"
-          ],
           "nachweis": true
         }
       ],
@@ -2305,12 +1927,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 15,
-          "pflicht": true,
-          "methoden": [
-            "woerterwiese",
-            "brainstorming"
-          ]
+          "zeitanteil": 15
         },
         {
           "id": "tb2",
@@ -2321,16 +1938,7 @@
           ],
           "erzeugt": "loesungsversuche",
           "rolle": "haupt",
-          "zeitanteil": 35,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "konzepte"
-          ],
-          "methoden": [
-            "mystery-methode",
-            "world-cafe"
-          ]
+          "zeitanteil": 35
         },
         {
           "id": "tb3",
@@ -2341,16 +1949,6 @@
           "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
           "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "konzepte"
-          ],
-          "methoden": [
-            "galeriemethode",
-            "poster-session",
-            "lernprodukt-galerie"
-          ],
           "nachweis": true
         },
         {
@@ -2362,17 +1960,7 @@
           ],
           "erzeugt": "wissen-konsolidiert",
           "rolle": "sicherung",
-          "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "prozeduren",
-            "fakten"
-          ],
-          "methoden": [
-            "uebung-variation",
-            "lerntempo-duett",
-            "zickzack-dialog"
-          ]
+          "zeitanteil": 25
         }
       ],
       "nachweis": {
@@ -2404,11 +1992,7 @@
           ],
           "erzeugt": "problem-erschlossen",
           "rolle": "rand",
-          "zeitanteil": 15,
-          "pflicht": true,
-          "methoden": [
-            "stummer-impuls"
-          ]
+          "zeitanteil": 15
         },
         {
           "id": "qa2",
@@ -2419,18 +2003,7 @@
           ],
           "erzeugt": "erstwissen-ungesichert",
           "rolle": "haupt",
-          "zeitanteil": 30,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "fakten"
-          ],
-          "methoden": [
-            "text-exzerpieren",
-            "sq3r-lesemethode",
-            "reziprokes-lesen",
-            "gruppenpuzzle"
-          ]
+          "zeitanteil": 30
         },
         {
           "id": "qa3",
@@ -2440,15 +2013,7 @@
           ],
           "erzeugt": "konzept-gesichert",
           "rolle": "haupt",
-          "zeitanteil": 30,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte"
-          ],
-          "methoden": [
-            "partnerpuzzle",
-            "mystery-methode"
-          ]
+          "zeitanteil": 30
         },
         {
           "id": "qa4",
@@ -2460,16 +2025,6 @@
           "erzeugt": "transfer-gezeigt",
           "rolle": "sicherung",
           "zeitanteil": 25,
-          "pflicht": true,
-          "wissensart": [
-            "konzepte",
-            "einstellungen"
-          ],
-          "methoden": [
-            "dynamische-urteilsbildung",
-            "karikatur-bildanalyse",
-            "pro-contra-debatte"
-          ],
           "nachweis": true
         }
       ],
@@ -2540,9 +2095,14 @@
           "erzeugt": "lernen-reflektiert",
           "rolle": "sicherung",
           "zeitanteil": 20,
-          "pflicht": true
+          "pflicht": true,
+          "nachweis": true
         }
-      ]
+      ],
+      "nachweis": {
+        "ereignis": "ex4",
+        "begruendung": "Abschluss-/Anwendungsereignis der Entwurfssequenz."
+      }
     },
     {
       "id": "sequence.peer_review_feedback",
@@ -2603,9 +2163,14 @@
           "erzeugt": "lernen-reflektiert",
           "rolle": "sicherung",
           "zeitanteil": 20,
-          "pflicht": true
+          "pflicht": true,
+          "nachweis": true
         }
-      ]
+      ],
+      "nachweis": {
+        "ereignis": "pr4",
+        "begruendung": "Abschluss-/Anwendungsereignis der Entwurfssequenz."
+      }
     },
     {
       "id": "sequence.flipped_qa_consolidation",
@@ -2666,9 +2231,14 @@
           "erzeugt": "wissen-konsolidiert",
           "rolle": "sicherung",
           "zeitanteil": 15,
-          "pflicht": true
+          "pflicht": true,
+          "nachweis": true
         }
-      ]
+      ],
+      "nachweis": {
+        "ereignis": "fl4",
+        "begruendung": "Abschluss-/Anwendungsereignis der Entwurfssequenz."
+      }
     },
     {
       "id": "sequence.sel_regulation_training",
@@ -2727,9 +2297,14 @@
           "erzeugt": "lernen-reflektiert",
           "rolle": "sicherung",
           "zeitanteil": 15,
-          "pflicht": true
+          "pflicht": true,
+          "nachweis": true
         }
-      ]
+      ],
+      "nachweis": {
+        "ereignis": "se4",
+        "begruendung": "Abschluss-/Anwendungsereignis der Entwurfssequenz."
+      }
     }
   ]
 }

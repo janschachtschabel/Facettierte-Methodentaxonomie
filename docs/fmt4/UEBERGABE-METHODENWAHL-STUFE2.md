@@ -78,7 +78,19 @@ Zielvariable $Y = \text{GoldAcceptable} \in \{0, 1\}$.
 2. **Warum die 3 sparsamen Parameter (`tol = 0,25`, `fachbereichPasst = −1,5`, `draft = 1,2`) signifikant wirken:**
    Im bisherigen `ranking.ts` waren `fachbereichPasst` (`−0,5`) und `draft` (`+0,5`) jeweils **kleiner als `EQUIVALENCE_TOLERANCE = 0,75`**! Dadurch würfelte der deterministische Hash fachlich passende (`32 %` Gold-Quote) und kuratierte (`38 %` Gold-Quote) Methoden zufällig hinter generische Entwurfsmethoden (`20 %`). Mit dem 3-Parameter-Upgrade steigt Exact-1 signifikant um **`+3,5 Pp`** (`95 %-KI [+0,8, +6,2] Pp`) und Unsuitable-1 fällt auf **`1,9 %`**.
 3. **Wo der nächste große Hebel in Stufe 2 liegt (`71 % → 85 %+`):**
-   Nicht im weiteren Feintuning der 17 `SOFT_WEIGHTS`-Konstanten (CV zeigt Overfitting ab >3–4 Parametern), sondern in:
-   - **Semantischem `e5-fp32`-Re-Ranking** innerhalb der Top-5-Kandidaten pro Schritt (`textRelevance` wurde hier ohne E5 gemessen und hat dennoch `31 %` vs. `20 %` Gold-Quote!),
-   - **Kuratierung der Top-Entwurfsprofile** (`kuratiert` hat fast die doppelte Gold-Quote von `entwurf`: `38 %` vs. `20 %`),
-   - **Schärfung der F03-Lernhandlungen** an den 346 Methodenprofilen (`handlungFremd`: `24 %` vs. `9 %`).
+   Nicht im weiteren Feintuning der 17 `SOFT_WEIGHTS`-Konstanten (CV zeigt Overfitting ab >3–4 Parametern) und auch **nicht** in globalem Szenario-`e5-fp32`-Cosine pro Schritt:
+   - **Live-E5-fp32-Test auf den 259 Goldschritten (Überprüfung):** Globales Szenario-E5 (`textDistance = 1,5` bzw. `3,0`) verschlechterte Acc-1 sogar um **`−1,5 Pp` bis `−4,2 Pp`** (`71,0 % → 69,5 % / 66,8 %`), weil ein globaler Szenario-Vektor in *jedem* Schritt dieselben thematischen Methoden nach oben zieht statt schrittfunktionsspezifischer Methoden (bestätigt exakt die E5-Ablation vom 2026-12-12).
+   - **Volltaxonomie-Audit über alle 18 Methodenfacetten (`n = 5.437` Paare, 100 % Abdeckung auf 16/18 Facetten):**
+     - **`reichweite = r3` (Großmethoden):** Im Hauptschritt nur **`3 %` Gold-Quote** (`r1: 22 %`, `r2: 21 %`) — wird von `zuordnung.ts` bereits sauber im harten Tier abgefangen.
+     - **`ICAP_engagement` (Chi & Wylie 2014):** Empirisch bestätigt (`konstruktiv: 24 %`, `aktiv: 22 %`, `passiv: 15 %`; im Hauptschritt `aktiv: 27 %`, `konstruktiv: 21 %`, `passiv: 17 %`). Ein pauschaler `passiv`-Malus im Hauptschritt kostet jedoch `−0,3 Pp` Exact-1, da `passiv` in Modellierungs-/Instruktionsschritten (`p2`, `d2`) legitim ist.
+     - **`feedback = formativ`:** **`57 %` Gold-Quote** (`n = 42`) — stärkstes Qualitätsmerkmal für formative Kontrollpunkte (Hattie / Wiliam).
+     - **`sequenz = problem-vor-instruktion` (`30 %`) & `verteilt` (`28 %`)** vs. `instruktion-vor-problem` (`21 %`).
+   - **Echte nächste Hebel für Stufe 2 (`71 % → 85 %+`):** (a) **Kuratierung der Top-Entwurfsprofile** (`kuratiert: 38 %` vs. `entwurf: 20 %`), (b) **schärfere F03-Lernhandlungen** an den 346 Methodenprofilen (`handlungFremd: 24 %` vs. `9 %`), und (c) falls Embeddings in Stufe 2 genutzt werden, nur **schrittfunktions-konditioniertes E5** (`Szenario + Schrittfunktion`), niemals nur der globale Szenariotext.
+
+---
+
+## 5. Übernommene Produktionsänderungen (`ketten-fix`)
+
+- [ranking.ts](../../packages/fmt-core/src/ranking.ts): Sparsames, statistisch signifikantes 3-Parameter-Upgrade aktiviert (`EQUIVALENCE_TOLERANCE = 0,25`, `fachbereichPasst = −1,5`, `draft = 1,2`; Exact-1 **`+3,5 Pp`**, 95 %-KI **`[+0,8, +6,2] Pp`**, Unsuitable-1 `2,7 % → 1,9 %`).
+- [ketten.json](../../data/ketten.json) & [ablaufmuster.json](../../data/fmt4/ablaufmuster.json): Vollständig synchronisiert (`des3 -> loesungsversuche`, alle `nachweis`-Ereignisse gepflegt → `register.test.ts` + `kern.test.ts` **`13/13` grün**).
+
