@@ -1,0 +1,273 @@
+{
+  "run_id": "repeatability-2026-12-13-b",
+  "cases": [
+    {
+      "scenario_id": "GS17",
+      "identical": true,
+      "baseline": {
+        "chain_id": "prozedur",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "impulsreferat",
+            "dauerMin": 5,
+            "kettenschritt": "p1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "text-exzerpieren",
+            "dauerMin": 15,
+            "kettenschritt": "p2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "peer-tutoring",
+            "dauerMin": 20,
+            "kettenschritt": "p3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "einzelarbeit-uebung",
+            "dauerMin": 5,
+            "kettenschritt": "p4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "abrufquiz",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "impulsreferat",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "text-exzerpieren",
+            "minutes": 15,
+            "status": "entwurf"
+          },
+          {
+            "id": "peer-tutoring",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "einzelarbeit-uebung",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "abrufquiz",
+            "minutes": 0,
+            "status": "kuratiert"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "prozedur",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "impulsreferat",
+            "dauerMin": 5,
+            "kettenschritt": "p1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "text-exzerpieren",
+            "dauerMin": 15,
+            "kettenschritt": "p2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "peer-tutoring",
+            "dauerMin": 20,
+            "kettenschritt": "p3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "einzelarbeit-uebung",
+            "dauerMin": 5,
+            "kettenschritt": "p4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "abrufquiz",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "impulsreferat",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "text-exzerpieren",
+            "minutes": 15,
+            "status": "entwurf"
+          },
+          {
+            "id": "peer-tutoring",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "einzelarbeit-uebung",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "abrufquiz",
+            "minutes": 0,
+            "status": "kuratiert"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    },
+    {
+      "scenario_id": "GS18",
+      "identical": true,
+      "baseline": {
+        "chain_id": "vollstaendige-handlung",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "h1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "entdeckendes-lernen",
+            "dauerMin": 28,
+            "kettenschritt": "h2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "loesungsbeispiele",
+            "dauerMin": 40,
+            "kettenschritt": "h3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "kompetenzraster-diagnose",
+            "dauerMin": 12,
+            "kettenschritt": "h4"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "one-minute-paper",
+            "dauerMin": 5,
+            "kettenschritt": "h5"
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "entdeckendes-lernen",
+            "minutes": 28,
+            "status": "entwurf"
+          },
+          {
+            "id": "loesungsbeispiele",
+            "minutes": 40,
+            "status": "kuratiert"
+          },
+          {
+            "id": "kompetenzraster-diagnose",
+            "minutes": 12,
+            "status": "entwurf"
+          },
+          {
+            "id": "one-minute-paper",
+            "minutes": 5,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 90
+      },
+      "replay": {
+        "chain_id": "vollstaendige-handlung",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "h1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "entdeckendes-lernen",
+            "dauerMin": 28,
+            "kettenschritt": "h2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "loesungsbeispiele",
+            "dauerMin": 40,
+            "kettenschritt": "h3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "kompetenzraster-diagnose",
+            "dauerMin": 12,
+            "kettenschritt": "h4"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "one-minute-paper",
+            "dauerMin": 5,
+            "kettenschritt": "h5"
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "entdeckendes-lernen",
+            "minutes": 28,
+            "status": "entwurf"
+          },
+          {
+            "id": "loesungsbeispiele",
+            "minutes": 40,
+            "status": "kuratiert"
+          },
+          {
+            "id": "kompetenzraster-diagnose",
+            "minutes": 12,
+            "status": "entwurf"
+          },
+          {
+            "id": "one-minute-paper",
+            "minutes": 5,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 90
+      }
+    }
+  ]
+}
