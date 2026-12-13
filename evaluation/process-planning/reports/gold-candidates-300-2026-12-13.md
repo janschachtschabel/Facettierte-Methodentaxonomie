@@ -4,7 +4,7 @@ Stand: 2026-12-13
 
 ## Umfang
 - 300 Szenarien; 178 mit vorläufiger Kette; 122 ohne Kette und mit Klärungsbedarf.
-- 54 Primärzuordnungen zu didaktischen Ansatzfamilien; Prinzipien, Bildungsaufgaben und Rahmen sind separat annotiert.
+- 54 Primärzuordnungen zu didaktischen Ansatzfamilien; Prinzipien, Bildungsaufgaben und Rahmen separat.
 - Keine Methodenkennungen, Methodenprofile oder Methodenrankings in den Gold-Daten.
 - Alle Labels sind regelbasierte Kandidaten und fachlich ungeprüft; menschliche Prüfung ist für alle 300 Fälle erforderlich.
 - Alte Gutachtenbewertungen wurden nicht als Prozess-Gold verwendet.
@@ -48,7 +48,11 @@ Stand: 2026-12-13
 - approach.anschaulich: 8
 
 ## Bildungsaufgaben
+- approach.global-bne: 9
 - approach.sozial: 8
+- approach.demokratisch: 6
+- approach.interkulturell: 1
+- approach.berufsorientiert: 1
 
 ## Rahmen
 - approach.digital: 25
@@ -61,6 +65,3 @@ Stand: 2026-12-13
 - niedrig: 122
 
 Die Verteilungen sind ein Audit der regelbasierten Vorannotation, keine Aussage über die wahre Verteilung didaktischer Prozesslogiken. Fachliche Zweitbewertung ist Voraussetzung für v1.0.
-
-## Nächster Schritt
-Nach fachlicher Adjudikation den aktuellen Planner mit einem prozess-only Runner gegen den eingefrorenen Goldstandard messen. Die Baseline-Datei speichert keine ausgewählten Methodenkennungen.

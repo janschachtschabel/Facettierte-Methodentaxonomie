@@ -46,7 +46,11 @@
       "approach.bewegt": 19
     },
     "educationalTasks": {
-      "approach.sozial": 8
+      "approach.global-bne": 9,
+      "approach.demokratisch": 6,
+      "approach.sozial": 8,
+      "approach.interkulturell": 1,
+      "approach.berufsorientiert": 1
     },
     "frames": {
       "approach.digital": 25,
@@ -71,25 +75,6 @@
       "simulation": 4,
       "vollstaendige-handlung": 1,
       "pbl-siebensprung": 1
-    },
-    "patterns": {
-      "sequence.procedure_skill": 23,
-      "sequence.work_reception": 12,
-      "sequence.scientific_inquiry": 24,
-      "sequence.creative_production": 13,
-      "sequence.psychomotor_skill": 17,
-      "sequence.concept_building": 31,
-      "sequence.argumentation_judgment": 12,
-      "sequence.retrieval_facts": 4,
-      "sequence.language_communication": 4,
-      "sequence.project_based": 7,
-      "sequence.source_work": 9,
-      "sequence.experience_reflection": 8,
-      "sequence.task_based_language": 3,
-      "sequence.general_problem_solving": 5,
-      "sequence.simulation_game": 4,
-      "sequence.vocational_complete_action": 1,
-      "sequence.problem_based_learning": 1
     },
     "confidence": {
       "mittel": 125,
@@ -2295,7 +2280,9 @@
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.global-bne"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -4180,7 +4167,9 @@
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.demokratisch"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -4527,7 +4516,9 @@
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.demokratisch"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -6688,7 +6679,9 @@
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.global-bne"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -9592,7 +9585,9 @@
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.demokratisch"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -10419,7 +10414,9 @@
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.global-bne"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -11188,7 +11185,9 @@
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.global-bne"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -14141,7 +14140,9 @@
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.demokratisch"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -16082,7 +16083,9 @@
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.global-bne"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -16857,7 +16860,9 @@
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.global-bne"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -19165,7 +19170,9 @@
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.global-bne"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -19495,7 +19502,9 @@
         "confidence": "hoch",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.demokratisch"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -20317,7 +20326,9 @@
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.interkulturell"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -20455,7 +20466,9 @@
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.global-bne"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -22433,7 +22446,9 @@
         "confidence": "mittel",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.berufsorientiert"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
@@ -22806,7 +22821,10 @@
         "confidence": "niedrig",
         "annotation_status": "draft_rule_based_unreviewed",
         "human_review_required": true,
-        "educational_task_ids": []
+        "educational_task_ids": [
+          "approach.global-bne",
+          "approach.demokratisch"
+        ]
       },
       "exclusion": {
         "methods_selected": false,
