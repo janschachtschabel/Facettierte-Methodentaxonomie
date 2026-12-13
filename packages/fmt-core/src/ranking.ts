@@ -55,7 +55,35 @@ export interface SoftScoreParts {
   taxonomiePassung?: number;
 }
 
-export const SOFT_WEIGHTS = {
+export type SoftWeights = {
+  ansatzMiss: number;
+  softFilterMiss: number;
+  variety: number;
+  overBudgetPer5Min: number;
+  overBudgetMax: number;
+  underBudgetPer10Min: number;
+  underBudgetMax: number;
+  techUnasked: number;
+  textDistance: number;
+  evidence: { A: number; B: number; C: number; none: number };
+  draft: number;
+  functionPosition: number;
+  vorbereitungPerMin: number;
+  fachbereichPasst: number;
+  fachbereichFremd: number;
+  mentioned: number;
+  raumUngenutztHaupt: number;
+  raumUngenutztRand: number;
+  ohnePraxisImHauptschritt: number;
+  begleitziel: number;
+  bevorzugt: number;
+  spezialisiertOhneAnlass: number;
+  handlungFremd: number;
+  aufgabentypFremd: number;
+  taxonomiePassungScale: number;
+};
+
+export const SOFT_WEIGHTS: SoftWeights = {
   ansatzMiss: 3,
   softFilterMiss: 2,
   variety: 2,
@@ -81,8 +109,9 @@ export const SOFT_WEIGHTS = {
   // Schrittpassung (2026-12-12), kalibriert am Phasenurteil (Stufen 1,5/2,5/5): 5 gewann knapp. A penalty for social
   // forms, tools and aids in work steps lost in the blind judgement (Partnerarbeit as securing step was judged fitting).
   handlungFremd: 5,
-  aufgabentypFremd: 3
-} as const;
+  aufgabentypFremd: 3,
+  taxonomiePassungScale: 1
+};
 
 /**
  * Evidence grade as it counts for ranking: a grade A that is only derived from the underlying principle, or that
@@ -127,8 +156,10 @@ export interface SoftScoreTrace {
 }
 
 /** Transparent breakdown of softScore() into individual, inspectable contributions (lower is better). */
-export function explainSoftScore(p: SoftScoreParts): SoftScoreTrace {
-  const w = SOFT_WEIGHTS;
+export function explainSoftScore(p: SoftScoreParts, overrides?: Partial<SoftWeights>): SoftScoreTrace {
+  const w: SoftWeights = overrides
+    ? { ...SOFT_WEIGHTS, ...overrides, evidence: overrides.evidence ? { ...SOFT_WEIGHTS.evidence, ...overrides.evidence } : SOFT_WEIGHTS.evidence }
+    : SOFT_WEIGHTS;
   const beitraege: SoftScoreTrace['beitraege'] = {
     ansatzMiss: p.ansatzMiss ? w.ansatzMiss : 0,
     softFilterMisses: p.softFilterMisses * w.softFilterMiss,
@@ -150,15 +181,15 @@ export function explainSoftScore(p: SoftScoreParts): SoftScoreTrace {
     spezialisiertOhneAnlass: p.spezialisiertOhneAnlass ? w.spezialisiertOhneAnlass : 0,
     handlungFremd: p.handlungFremd === 'fremd' ? w.handlungFremd : p.handlungFremd === 'neben' ? w.handlungFremd / 2 : 0,
     aufgabentypFremd: p.aufgabentypFremd ? w.aufgabentypFremd : 0,
-    taxonomiePassung: p.taxonomiePassung ?? 0
+    taxonomiePassung: (p.taxonomiePassung ?? 0) * w.taxonomiePassungScale
   };
   const gesamt = Object.values(beitraege).reduce((sum, v) => sum + v, 0);
   return { gesamt, beitraege };
 }
 
 /** Lower is better. */
-export function softScore(p: SoftScoreParts): number {
-  return explainSoftScore(p).gesamt;
+export function softScore(p: SoftScoreParts, overrides?: Partial<SoftWeights>): number {
+  return explainSoftScore(p, overrides).gesamt;
 }
 
 /** 32-bit FNV-1a mapped to [0, 1). Stable across platforms and runs. */

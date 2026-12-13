@@ -28,7 +28,7 @@ import { detectMatrixTraitsFromText } from './differentiationMatrix.js';
 import { teilgruppeOhneSchrift } from './adaptScenario.js';
 import { createMentionDetector } from './mentions.js';
 import { createSubjectDetector, type DetectedSubject } from './fach.js';
-import { pickOrder, rankingGrade, softScore } from './ranking.js';
+import { EQUIVALENCE_TOLERANCE, pickOrder, rankingGrade, softScore, type SoftScoreParts, type SoftWeights } from './ranking.js';
 import {
   anspruchsbandAusNiveau,
   bandPassungScore,
@@ -258,7 +258,22 @@ const SPEZIAL_ANLASS_SCORE = 0.3;
 /** Chains that let learners explore or try before instruction (PS-I). */
 const ERKUNDEN_ZUERST = new Set(['fuenf-e', 'problemloesen', 'pbl-siebensprung']);
 
-export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatcher {
+export interface StepCandidateTrace {
+  stepIndex: number;
+  stepRole: string;
+  candidates: Array<{ id: string; b: Baustein; hard: number[]; soft: number; parts: SoftScoreParts; vorn?: boolean }>;
+}
+
+export interface MatcherOptions {
+  /** Optional test/calibration override for Stage 2 method ranking weights (production defaults untouched when omitted). */
+  rankingWeights?: Partial<SoftWeights>;
+  /** Optional override for equivalence band tolerance (default EQUIVALENCE_TOLERANCE = 0.75). */
+  equivalenceTolerance?: number;
+  /** Optional observer invoked per chain step with all admissible candidates and their SoftScoreParts. */
+  onStepCandidates?: (trace: StepCandidateTrace) => void;
+}
+
+export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpts?: MatcherOptions): FmtMatcher {
   // Rule knowledge as data (FMT 4.1): situation signals and the values that carry weights, compiled once.
   const leseSignale = compileSituationssignale(data.schemes);
   const regelwerte = regelWerte(data.schemes);
@@ -1489,14 +1504,30 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   /** Minutes a check method should fill in the current step (graded test as the lesson); 0 otherwise. */
   let currentPruefMindestMin = 0;
   const mentionDetector = createMentionDetector(data);
-  type Ranked = { b: Baustein; hard: number[]; soft: number; vorn?: boolean };
-  const order = (items: Ranked[], tolerance?: number): Baustein[] =>
-    pickOrder(
+  type Ranked = { b: Baustein; hard: number[]; soft: number; parts?: SoftScoreParts; vorn?: boolean };
+  const order = (items: Ranked[], tolerance?: number): Baustein[] => {
+    const effTol = tolerance ?? matcherOpts?.equivalenceTolerance ?? EQUIVALENCE_TOLERANCE;
+    if (matcherOpts?.onStepCandidates && currentStepIndex >= 0 && items.length) {
+      matcherOpts.onStepCandidates({
+        stepIndex: currentStepIndex,
+        stepRole: currentStepRole || 'haupt',
+        candidates: items.map((x) => ({
+          id: x.b.kennung,
+          b: x.b,
+          hard: x.hard,
+          soft: x.soft,
+          parts: x.parts!,
+          ...(x.vorn ? { vorn: true } : {})
+        }))
+      });
+    }
+    return pickOrder(
       items.map((x) => ({ item: x.b, id: x.b.kennung, hard: x.hard, soft: x.soft, ...(x.vorn ? { vorn: true } : {}) })),
       currentSeed,
       currentVariante,
-      tolerance
+      effTol
     );
+  };
   const needsUnaskedTech = (b: Baustein) =>
     !currentTechAsked && (Boolean(b.internet) || setztKiEin(b) || (techRank.get(b.technik) ?? 0) >= (techRank.get('t-geteilt') ?? 2));
 
@@ -1658,48 +1689,54 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // Graded by the order of the list: the first typical method comes before the later ones.
         currentStepMethoden.size && !genanntHier ? stepMethodenRang(b.kennung) : 0
       ],
-      soft: softScore({
-        ansatzMiss: !currentGuessedAnsatz && misses(list(a.ansatz), b.ansatz) === 1,
-        softFilterMisses: softFilterMisses + (currentGuessedAnsatz ? misses(list(a.ansatz), b.ansatz) * 0.5 : 0),
-        variety: varietyPenalty,
-        overBudgetMin: maxStepMin != null ? b.dauerMin - maxStepMin : 0,
-        underBudgetMin: maxStepMin != null ? maxStepMin - b.dauerMax : 0,
-        techUnasked: needsUnaskedTech(b),
-        fachbereich: !currentArea
-          ? 'neutral'
-          : areaFits(b)
-            ? 'passt'
-            : !b.fachbereich || b.fachbereich.includes('uebergreifend')
-              ? 'neutral'
-              : 'fremd',
-        textRelevance: currentSemanticScores.get(b.kennung) ?? 0,
-        // A typical method of the chain step (experiment, speaking) has its occasion in the step.
-        spezialisiertOhneAnlass: Boolean(b.spezialisiert) && !genanntHier && !currentStepMethoden.has(b.kennung),
-        evidence: rankingGrade(b.evidenz),
-        draft: b.status !== 'kuratiert',
-        functionPosition: wantedFunctions.length
-          ? wantedFunctions.indexOf(b.lernfunktion[0]) + 1 || wantedFunctions.length + 1
-          : 0,
-        vorbereitungMin: b.vorbereitungMin,
-        // Room need orders: in a room that offers more than a classroom, a method that uses it comes first.
-        // In a bound step the knowledge type decides (Bindung); the room orders the other steps and single phases.
-        raumUngenutzt: !currentStepGebunden && raumUngenutzt(b) ? (currentStepRole === 'haupt' ? 'haupt' : 'rand') : undefined,
-        // Kept from praxisFremd (Abbau Zeile 2): in such a room a main step prefers movement or hands-on work, also when bound,
-        // because a room need does not tell a demonstration from a talk (r2-x-draussen-45, n04).
-        // A single phase (no chain step) counts like a main step.
-        ohnePraxisImHauptschritt: (currentStepRole === 'haupt' || currentStepIndex < 0) && raumBesonders().length > 0 && !praxisMethode(b),
-        // A named method gets its bonus at the step reserved for it, not at an earlier step it could also serve.
-        mentioned: genanntHier,
-        begleitziel,
-        // A method of another subject area is no near equivalent: the outside order does not lift it over the subject's own
-        // methods (WLO-Realtest 2026-12-11: Freihandexperiment opened politics lessons).
-        // Nor where the method does nothing the step asks of the learners (Schrittpassung 2026-12-12).
-        bevorzugt: fachfremd(b) || handlungFremd(b) === 'fremd' ? 0 : bevorzugtRang(a, b.kennung),
-        // What the step asks the learners to do (Schrittpassung): a named or typical method of the step is exempt.
-        handlungFremd: !genanntHier && !currentStepMethoden.has(b.kennung) ? handlungFremd(b) : undefined,
-        aufgabentypFremd: !genanntHier && !currentStepMethoden.has(b.kennung) && aufgabentypFremd(b),
-        taxonomiePassung: taxonomieSoftScore(b, a)
-      })
+      parts: (() => {
+        const p: SoftScoreParts = {
+          ansatzMiss: !currentGuessedAnsatz && misses(list(a.ansatz), b.ansatz) === 1,
+          softFilterMisses: softFilterMisses + (currentGuessedAnsatz ? misses(list(a.ansatz), b.ansatz) * 0.5 : 0),
+          variety: varietyPenalty,
+          overBudgetMin: maxStepMin != null ? b.dauerMin - maxStepMin : 0,
+          underBudgetMin: maxStepMin != null ? maxStepMin - b.dauerMax : 0,
+          techUnasked: needsUnaskedTech(b),
+          fachbereich: !currentArea
+            ? 'neutral'
+            : areaFits(b)
+              ? 'passt'
+              : !b.fachbereich || b.fachbereich.includes('uebergreifend')
+                ? 'neutral'
+                : 'fremd',
+          textRelevance: currentSemanticScores.get(b.kennung) ?? 0,
+          // A typical method of the chain step (experiment, speaking) has its occasion in the step.
+          spezialisiertOhneAnlass: Boolean(b.spezialisiert) && !genanntHier && !currentStepMethoden.has(b.kennung),
+          evidence: rankingGrade(b.evidenz),
+          draft: b.status !== 'kuratiert',
+          functionPosition: wantedFunctions.length
+            ? wantedFunctions.indexOf(b.lernfunktion[0]) + 1 || wantedFunctions.length + 1
+            : 0,
+          vorbereitungMin: b.vorbereitungMin,
+          // Room need orders: in a room that offers more than a classroom, a method that uses it comes first.
+          // In a bound step the knowledge type decides (Bindung); the room orders the other steps and single phases.
+          raumUngenutzt: !currentStepGebunden && raumUngenutzt(b) ? (currentStepRole === 'haupt' ? 'haupt' : 'rand') : undefined,
+          // Kept from praxisFremd (Abbau Zeile 2): in such a room a main step prefers movement or hands-on work, also when bound,
+          // because a room need does not tell a demonstration from a talk (r2-x-draussen-45, n04).
+          // A single phase (no chain step) counts like a main step.
+          ohnePraxisImHauptschritt: (currentStepRole === 'haupt' || currentStepIndex < 0) && raumBesonders().length > 0 && !praxisMethode(b),
+          // A named method gets its bonus at the step reserved for it, not at an earlier step it could also serve.
+          mentioned: genanntHier,
+          begleitziel,
+          // A method of another subject area is no near equivalent: the outside order does not lift it over the subject's own
+          // methods (WLO-Realtest 2026-12-11: Freihandexperiment opened politics lessons).
+          // Nor where the method does nothing the step asks of the learners (Schrittpassung 2026-12-12).
+          bevorzugt: fachfremd(b) || handlungFremd(b) === 'fremd' ? 0 : bevorzugtRang(a, b.kennung),
+          // What the step asks the learners to do (Schrittpassung): a named or typical method of the step is exempt.
+          handlungFremd: !genanntHier && !currentStepMethoden.has(b.kennung) ? handlungFremd(b) : undefined,
+          aufgabentypFremd: !genanntHier && !currentStepMethoden.has(b.kennung) && aufgabentypFremd(b),
+          taxonomiePassung: taxonomieSoftScore(b, a)
+        };
+        return p;
+      })(),
+      get soft() {
+        return softScore(this.parts!, matcherOpts?.rankingWeights);
+      }
     };
   }
 

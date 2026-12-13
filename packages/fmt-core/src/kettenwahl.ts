@@ -49,7 +49,14 @@ export interface ProzessSignale {
   situationssignale: string[];
 
   // 3. Didaktik & Kognition
+  /** Only genuine approach families (art='approach_family') steering chain selection. */
   ansatz: string[];
+  /** Cross-cutting principles (art='principle', e.g. inklusiv, differenziert, sprachsensibel) for Stage 2/method ranking. */
+  querschnittsPrinzipien?: string[];
+  /** Educational tasks (art='education_task', e.g. global-bne, demokratisch) for Stage 3/briefing. */
+  bildungsaufgaben?: string[];
+  /** Contextual frames (art='frame', e.g. digital, hybrid-blended) for Stage 2/context filtering. */
+  rahmen?: string[];
   anleitung: string[];
   /** Parsed grade level (1..13) when mentioned or inferred from situationssignale.klasse (Kipppunkt Kl. 1-5 vs. 6+). */
   klasse?: number;
@@ -236,6 +243,38 @@ const STELLUNG_MUSTER: Array<[string, RegExp]> = [
   ['einfuehrung', /\b(?:einfuehrung|erste\s+schritte|neu\s+einfuehren|einstieg\s+in|grundlagen|kennenlernen)\b/]
 ];
 
+/**
+ * 4-way approach separation derived from `data/fmt4/ansatzregister.json`:
+ * only `approach_family` steers Stage 1 (macro chain selection); `principle`, `education_task` and `frame`
+ * are preserved separately for Stage 2 (method selection / differentiation) and Stage 3 (briefing).
+ */
+const ANSATZ_PRINZIPIEN = new Set([
+  'bewegt', 'anschaulich', 'exemplarisch', 'induktiv', 'deduktiv', 'differenziert',
+  'inklusiv', 'sprachsensibel', 'mehrsprachig', 'konstruktivistisch', 'kompetenzorientiert'
+]);
+const ANSATZ_BILDUNGSAUFGABEN = new Set([
+  'interkulturell', 'global-bne', 'demokratisch', 'sozial', 'berufsorientiert'
+]);
+const ANSATZ_RAHMEN = new Set([
+  'faecheruebergreifend', 'interdisziplinaer', 'dual', 'digital', 'hybrid-blended',
+  'mobil', 'gamebasiert-escape-room', 'ki-gestuetzt', 'waldorf', 'jenaplan'
+]);
+
+export function trenneAnsaetze(codes: readonly string[]) {
+  const familien: string[] = [];
+  const prinzipien: string[] = [];
+  const bildungsaufgaben: string[] = [];
+  const rahmen: string[] = [];
+  for (const raw of codes) {
+    const c = raw.replace(/^approach\./, '');
+    if (ANSATZ_PRINZIPIEN.has(c)) prinzipien.push(c);
+    else if (ANSATZ_BILDUNGSAUFGABEN.has(c)) bildungsaufgaben.push(c);
+    else if (ANSATZ_RAHMEN.has(c)) rahmen.push(c);
+    else familien.push(c);
+  }
+  return { familien, prinzipien, bildungsaufgaben, rahmen };
+}
+
 /** Extracts grade number (1..13) from German class expressions like "4. Klasse", "Kl. 7", "Q1/12. Klasse". */
 function leseKlasse(folded: string, signalKlasse?: number): number | undefined {
   if (signalKlasse != null) return signalKlasse;
@@ -313,6 +352,8 @@ export function extrahiereProzessSignale(
   let raum = kriterien.raum ? String(kriterien.raum) : undefined;
   if (!raum && /\bsimulationsraum\b/.test(rawFolded)) raum = 'simulationsraum';
 
+  const { familien, prinzipien, bildungsaufgaben, rahmen } = trenneAnsaetze(listOf(kriterien.ansatz));
+
   return {
     zieltyp: kriterien.zieltyp ? String(kriterien.zieltyp) : undefined,
     zieltypExplizit: opts?.zieltypExplizit ?? false,
@@ -325,7 +366,10 @@ export function extrahiereProzessSignale(
     handlungFmt: [...listOf(kriterien.handlung), ...listOf(kriterien.handlung2)],
     kernHandlungen,
     situationssignale,
-    ansatz: listOf(kriterien.ansatz),
+    ansatz: familien,
+    querschnittsPrinzipien: prinzipien,
+    bildungsaufgaben,
+    rahmen,
     anleitung: listOf(kriterien.anleitung),
     klasse,
     hatHoheElementinteraktivitaet,

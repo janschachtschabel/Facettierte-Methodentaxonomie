@@ -1,0 +1,84 @@
+# Übergabe Stufe 2: Vermessung der Methodenwahl innerhalb gewählter Abläufe (`ketten-fix`)
+
+**Datum:** 2026-12-13  
+**Branch:** `ketten-fix`  
+**Golddatensatz:** [method-gold-60-v1.0.json](../../evaluation/method-selection/gold/method-gold-60-v1.0.json)  
+**Vorgelagerte Stufe 1 (Kettenwahl):** [UEBERGABE-KETTENWAHL-300.md](./UEBERGABE-KETTENWAHL-300.md)
+
+---
+
+## 1. Ziel & Methodik (streng analog zu Stufe 1)
+
+Nach der Isolierung und Optimierung von **Stufe 1 (Kettenwahl: `42,3 % → 69,9 %` Live-Exact, `75,6 % → 91,0 %` Live-Acceptable, `18/20` auf dem ungesehenen Holdout)** wurde nach demselben Prinzip **Stufe 2 (Methodenwahl pro Kettenschritt)** vermessen:
+
+1. **Test-only Injektion & Schritt-Observer:**
+   - [ranking.ts](../../packages/fmt-core/src/ranking.ts): `explainSoftScore(p, overrides)` und `softScore(p, overrides)` akzeptieren jetzt optionale `Partial<SoftWeights>` (Produktionsdefaults bleiben 100 % unverändert).
+   - [zuordnung.ts](../../packages/fmt-core/src/zuordnung.ts): `createMatcher(data, validator, matcherOpts?)` unterstützt `rankingWeights`, `equivalenceTolerance` und `onStepCandidates` zum Auslesen aller zulässigen Kandidaten inkl. aller 21 `SoftScoreParts` je Kettenschritt.
+2. **Blinder Stufe-2-Methoden-Golddatensatz (`FMT-METHOD-SELECTION-60`):**
+   - **60 geschichtete Szenarien** (`GS01–GS20` + 40 geschichtete `Q300`-Fälle über **24/25 aktive Ketten** und alle 6 Bildungsstufen) = **`259` eindeutige `(Szenario, Kettenschritt)`-Entscheidungen** (`5.437` Schritt-Kandidaten-Paare).
+   - Für jeden Schritt wurden die zulässigen Katalog-Kandidaten alphabetisch gemischt (**ohne Scores/Ränge** — 100 % blind) von 6 parallelen didaktischen LLM-Annotatoren bewertet (`gold_primary_method`, `gold_acceptable_methods` [3–5], `gold_unsuitable_methods` [1–3], `rationale`). **0 ungültige Katalog-IDs.**
+
+---
+
+## 2. Baseline vs. Optimierungen (`n = 259` Schritte)
+
+| Variante | Exact-1 | Acceptable-1 | Unsuitable-1 | Top-3 Acceptable | MRR | Hauptschritt Acc-1 |
+|---|---:|---:|---:|---:|---:|---:|
+| **Baseline (`SOFT_WEIGHTS`, `tol = 0,75`)** | `25,9 %` (`67`) | `68,7 %` (`178`) | `2,7 %` (`7`) | **`89,6 %`** | `0,414` | `68,8 %` |
+| Nur `tol = 0,25` | `26,6 %` (`69`) | `67,2 %` (`174`) | `2,7 %` (`7`) | `89,6 %` | `0,422` | — |
+| Nur `fachbereichPasst = −1,5` | `28,2 %` (`73`) | `69,9 %` (`181`) | `2,7 %` (`7`) | `89,6 %` | `0,433` | — |
+| Nur `draft = 1,2` | `26,6 %` (`69`) | `69,1 %` (`179`) | `3,1 %` (`8`) | `89,6 %` | `0,420` | — |
+| **Sparsames 3-Parameter-Upgrade** (`tol=0,25`, `fachPasst=−1,5`, `draft=1,2`) | **`29,3 %`** (`76`, **`+3,5 Pp`**) | **`71,0 %`** (`184`, **`+2,3 Pp`**) | **`1,9 %`** (`5`, **`−0,8 Pp`**) | **`89,6 %`** | **`0,440`** | — |
+| 17-Parameter-Sweep (5-Fold CV Out-of-Sample) | `26,3 %` (`68`) | `69,1 %` (`179`, `+0,4 Pp`) | `4,2 %` (`11`) | — | — | — |
+| 17-Parameter-Sweep (Full-Set, overfitted) | `30,9 %` (`80`) | `74,1 %` (`192`) | `1,9 %` (`5`) | `89,6 %` | `0,448` | `75,2 %` |
+
+**Gepaarter Bootstrap-Signifikanztest (`B = 5.000`, `n = 259`):**
+- **Baseline → Sparsames 3-Parameter-Upgrade:**
+  - **Exact-1 Lift:** **`+3,5 Pp`**, **95 %-KI `[+0,8, +6,2] Pp`** (**statistisch signifikant!**)
+  - **Acceptable-1 Lift:** **`+2,3 Pp`**, 95 %-KI `[-1,5, +6,2] Pp`
+  - **Unsuitable-1:** `2,7 % → 1,9 %` (`−0,8 Pp`)
+- **Baseline → 17-Parameter-Sweep (Out-of-Sample 5-Fold CV):** `+0,4 Pp`, 95 %-KI `[-3,9, +4,6] Pp` — **klares Zeichen für Overfitting bei zu vielen gleichzeitig optimierten Konstanten!**
+
+---
+
+## 3. Vollständige 20-Parameter-Statistik-Tabelle (Stufe 2, `n = 5.437` Schritt-Kandidaten-Paare)
+
+Zielvariable $Y = \text{GoldAcceptable} \in \{0, 1\}$.
+
+| Rang | Ranking-Parameter | Cramér's $V$ | Erklärte Entropie $U(Y \mid X)$ | Gold-Quote je Ausprägung | Ablation $\Delta\text{Acc-1}$ |
+|---:|---|---:|---:|---|---:|
+| 1 | **`fachbereich`** | **`0,209`** | **`5,26 %`** | `passt: 32 %` · `neutral: 22 %` · `fremd: 4 %` | **`−3,1 Pp`** (`fachPasst`) |
+| 2 | **`hardTierBest`** (Harte Eignungsstufe) | **`0,212`** | **`4,21 %`** | `tier0: 33 %` · `tier1+: 15 %` | hartes Gate |
+| 3 | **`spezialisiertOhneAnlass`** | **`0,146`** | **`2,32 %`** | `nein: 24 %` · `ja: 11 %` | **`−3,1 Pp`** |
+| 4 | **`handlungFremd`** (F03-Schrittpassung) | **`0,144`** | **`2,24 %`** | `passt: 24 %` · `neben: 13 %` · `fremd: 9 %` | **`−2,7 Pp`** |
+| 5 | **`variety`** (Wiederholungs-Malus) | `0,101` | **`1,04 %`** | `neu: 24 %` · `repeat: 15 %` | **`−3,4 Pp`** |
+| 6 | **`functionPosition`** (Primärfunktion) | `0,100` | **`1,00 %`** | `pos1: 24 %` · `pos2+: 16 %` | **`−1,9 Pp`** |
+| 7 | **`overBudget`** (Mindestdauer > Schrittzeit) | `0,096` | `0,92 %` | `ok: 24 %` · `over: 16 %` | Guardrail |
+| 8 | **`aufgabentypFremd`** (Leisen) | `0,090` | `0,88 %` | `passt: 23 %` · `fremd: 12 %` | **`−1,1 Pp`** |
+| 9 | **`draft`** (`kuratiert` vs. `entwurf`) | `0,099` | `0,83 %` | **`kuratiert: 38 %`** · `entwurf: 20 %` | **`−3,1 Pp`** |
+| 10 | **`techUnasked`** (Technik ohne Anfrage) | `0,078` | `0,80 %` | `nein: 22 %` · `ja: 4 %` | Guardrail |
+| 11 | **`textRelevance`** (Semantik / Textbezug) | `0,080` | `0,57 %` | `hoch: 31 %` · `mittel: 28 %` · `niedrig: 20 %` | **`−2,3 Pp`** |
+| 12 | **`generischerFueller`** | `0,054` | `0,26 %` | `nein: 20 %` · `ja: 30 %` *(in Randphasen oft ok!)* | `−0,4 Pp` |
+| 13 | **`ohnePraxisImHauptschritt`** | `0,043` | `0,21 %` | `nein: 21 %` · `ja: 12 %` | `−1,1 Pp` |
+| 14 | **`ansatzMiss`** | `0,035` | `0,12 %` | `ok: 22 %` · `miss: 18 %` | `−1,9 Pp` |
+| 15 | **`taxonomiePassung`** (7 Zusatzfacetten) | `0,035` | `0,12 %` | `bonus: 22 %` · `neutral: 20 %` · `malus: 18 %` | `−0,7 Pp` |
+| 16 | **`evidence`** (Grad A/B/C) | `0,026` | `0,06 %` | `A: 24 %` · `B: 21 %` · `C: 20 %` | — |
+| 17 | **`softFilterMisses`** | `0,019` | `0,04 %` | `0: 22 %` · `1: 21 %` · `2+: 17 %` | `−1,5 Pp` |
+| 18 | **`raumUngenutzt`** | `0,017` | `0,03 %` | `ok: 21 %` · `rand: 19 %` | `0,0 Pp` |
+| 19 | **`underBudget`** | `0,008` | `0,01 %` | `ok: 21 %` · `under: 22 %` | — |
+| 20 | **`eintragsart`** | `0,000` | `0,00 %` | `methode: 21 %` *(nur Methoden in Kandidaten)* | `0,0 Pp` |
+| — | **`EQUIVALENCE_TOLERANCE`** (`0,75 → 0,25`) | — | — | entscheidet, ob Hash gute Signale überschreibt | **`−3,4 Pp`** |
+
+---
+
+## 4. Drei zentrale Erkenntnisse für die Weiterentwicklung
+
+1. **Stufe 1 war der Hauptengpass – Stufe 2 ist strukturell bereits überraschend stark:**
+   Sobald die richtige Kette gewählt ist, stehen bereits **`89,6 %`** der didaktisch guten Methoden in den **Top-3** und nur **`2,7 %`** der Top-1-Wahlen sind ungeeignet.
+2. **Warum die 3 sparsamen Parameter (`tol = 0,25`, `fachbereichPasst = −1,5`, `draft = 1,2`) signifikant wirken:**
+   Im bisherigen `ranking.ts` waren `fachbereichPasst` (`−0,5`) und `draft` (`+0,5`) jeweils **kleiner als `EQUIVALENCE_TOLERANCE = 0,75`**! Dadurch würfelte der deterministische Hash fachlich passende (`32 %` Gold-Quote) und kuratierte (`38 %` Gold-Quote) Methoden zufällig hinter generische Entwurfsmethoden (`20 %`). Mit dem 3-Parameter-Upgrade steigt Exact-1 signifikant um **`+3,5 Pp`** (`95 %-KI [+0,8, +6,2] Pp`) und Unsuitable-1 fällt auf **`1,9 %`**.
+3. **Wo der nächste große Hebel in Stufe 2 liegt (`71 % → 85 %+`):**
+   Nicht im weiteren Feintuning der 17 `SOFT_WEIGHTS`-Konstanten (CV zeigt Overfitting ab >3–4 Parametern), sondern in:
+   - **Semantischem `e5-fp32`-Re-Ranking** innerhalb der Top-5-Kandidaten pro Schritt (`textRelevance` wurde hier ohne E5 gemessen und hat dennoch `31 %` vs. `20 %` Gold-Quote!),
+   - **Kuratierung der Top-Entwurfsprofile** (`kuratiert` hat fast die doppelte Gold-Quote von `entwurf`: `38 %` vs. `20 %`),
+   - **Schärfung der F03-Lernhandlungen** an den 346 Methodenprofilen (`handlungFremd`: `24 %` vs. `9 %`).
