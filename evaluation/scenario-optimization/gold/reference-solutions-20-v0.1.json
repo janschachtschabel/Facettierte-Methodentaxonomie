@@ -1,0 +1,839 @@
+{
+  "benchmark_id": "FMT-GOLD-SCENARIO-PILOT-20",
+  "version": "0.1.0",
+  "policy": "Referenzlösungen sind Zielprofile und zulässige Alternativen, keine einzige verbindliche Methodenfolge. Phasendauern sind Startentwürfe und können durch Fachreview angepasst werden.",
+  "solutions": [
+    {
+      "scenario_id": "GS01",
+      "phases": [
+        {
+          "phase": "Vorwissen und Fehlvorstellungen",
+          "minutes": 5,
+          "method_family": "Think-Pair-Share / diagnostischer Impuls",
+          "required_learner_evidence": "Vorstellungen zu halb, Viertel und Gleichheit explizit machen"
+        },
+        {
+          "phase": "Enaktive Erkundung",
+          "minutes": 15,
+          "method_family": "Darstellungswechsel / Teil-Ganz-Üben",
+          "required_learner_evidence": "Papierstreifen in gleich große Teile teilen und Brüche herstellen"
+        },
+        {
+          "phase": "Darstellungen vernetzen",
+          "minutes": 12,
+          "method_family": "Darstellungswechsel",
+          "required_learner_evidence": "Material, Bild und Bruchschreibweise aufeinander beziehen"
+        },
+        {
+          "phase": "Begründen und sichern",
+          "minutes": 13,
+          "method_family": "Mathekonferenz / Partnererklärung",
+          "required_learner_evidence": "Erklären, warum Teile gleich groß sein müssen; Exit-Aufgabe"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "darstellungswechsel",
+        "teil-ganz-ueben",
+        "mathekonferenz"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS02",
+      "phases": [
+        {
+          "phase": "Fehlerdiagnose",
+          "minutes": 5,
+          "method_family": "Fehleranalyse",
+          "required_learner_evidence": "Fehlerhaften Divisionsweg prüfen und Fehlvorstellung lokalisieren"
+        },
+        {
+          "phase": "Algorithmus verstehen",
+          "minutes": 12,
+          "method_family": "Lösungsbeispiele mit Fading",
+          "required_learner_evidence": "Stellenwertschritte am Beispiel sichtbar machen"
+        },
+        {
+          "phase": "Gemeinsam üben",
+          "minutes": 13,
+          "method_family": "Geleitete Übung",
+          "required_learner_evidence": "Rechenschritte mit Begründung ausführen"
+        },
+        {
+          "phase": "Fehler korrigieren und transferieren",
+          "minutes": 10,
+          "method_family": "Fehleranalyse / Sachaufgabe",
+          "required_learner_evidence": "Fehler begründet korrigieren und Rest im Kontext deuten"
+        },
+        {
+          "phase": "Sicherung",
+          "minutes": 5,
+          "method_family": "Exit-Ticket",
+          "required_learner_evidence": "Probe durchführen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "fehleranalyse",
+        "loesungsbeispiele",
+        "einzelarbeit-uebung"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS03",
+      "phases": [
+        {
+          "phase": "Sprachliches Phänomen",
+          "minutes": 5,
+          "method_family": "Sprachbeispiel / Impuls",
+          "required_learner_evidence": "Unterschiedliche Wörter im Satz vergleichen"
+        },
+        {
+          "phase": "Regel entdecken",
+          "minutes": 12,
+          "method_family": "Induktives Entdecken",
+          "required_learner_evidence": "Merkmale von Nomen, Verben und Adjektiven an Kontrastbeispielen erschließen"
+        },
+        {
+          "phase": "Ordnen und begründen",
+          "minutes": 12,
+          "method_family": "Sortieraufgabe / Partnerarbeit",
+          "required_learner_evidence": "Wörter mit diagnostischen Fragen zuordnen"
+        },
+        {
+          "phase": "Transfer",
+          "minutes": 11,
+          "method_family": "Sprachproduktion",
+          "required_learner_evidence": "Eigene Sätze bilden und Wortarten begründen"
+        },
+        {
+          "phase": "Sicherung",
+          "minutes": 5,
+          "method_family": "Kurzdiagnose",
+          "required_learner_evidence": "Neue Beispiele zuordnen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "induktives-entdecken",
+        "partnerarbeit"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS04",
+      "phases": [
+        {
+          "phase": "Leseziel aktivieren",
+          "minutes": 5,
+          "method_family": "Impuls / Vorwissen",
+          "required_learner_evidence": "Lesefrage zum Sachtext klären"
+        },
+        {
+          "phase": "Strategie modellieren",
+          "minutes": 8,
+          "method_family": "Lautes Denken / Lehrgespräch",
+          "required_learner_evidence": "Abschnittsweise Schlüsselbegriffe und Sinnabschnitte markieren"
+        },
+        {
+          "phase": "Kooperativ erschließen",
+          "minutes": 15,
+          "method_family": "Reziprokes Lesen",
+          "required_learner_evidence": "Abschnitte zusammenfassen, Fragen stellen und klären"
+        },
+        {
+          "phase": "Zusammenfassen",
+          "minutes": 12,
+          "method_family": "Strukturierte Schreibaufgabe",
+          "required_learner_evidence": "Zwischenüberschriften und Zusammenfassung in eigenen Worten erstellen"
+        },
+        {
+          "phase": "Sicherung",
+          "minutes": 5,
+          "method_family": "Peer-Feedback / Exit",
+          "required_learner_evidence": "Kernaussage mit Textbeleg prüfen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "reziprokes-lesen",
+        "strukturierte-schreibaufgabe"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS05",
+      "phases": [
+        {
+          "phase": "Vorhersage",
+          "minutes": 5,
+          "method_family": "Vorhersage-Aufgabe",
+          "required_learner_evidence": "Vermutung zu Wasser an kalter Oberfläche äußern"
+        },
+        {
+          "phase": "Modell beobachten",
+          "minutes": 15,
+          "method_family": "Geleitetes Experiment",
+          "required_learner_evidence": "Beobachtungen am Wasserkreislaufmodell protokollieren"
+        },
+        {
+          "phase": "Prozess rekonstruieren",
+          "minutes": 10,
+          "method_family": "Karten ordnen",
+          "required_learner_evidence": "Verdunstung, Kondensation und Niederschlag kausal ordnen"
+        },
+        {
+          "phase": "Darstellen und erklären",
+          "minutes": 10,
+          "method_family": "Darstellungswechsel",
+          "required_learner_evidence": "Schaubild beschriften und Prozess in eigenen Worten erklären"
+        },
+        {
+          "phase": "Sicherung",
+          "minutes": 5,
+          "method_family": "Exit-Ticket",
+          "required_learner_evidence": "Begriffe und Kreislaufbeziehungen prüfen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "freihandexperiment",
+        "darstellungswechsel"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS06",
+      "phases": [
+        {
+          "phase": "Problem und Vermutung",
+          "minutes": 5,
+          "method_family": "Freihandexperiment / Impuls",
+          "required_learner_evidence": "Bedingung für leuchtende Lampe vermuten"
+        },
+        {
+          "phase": "Versuch planen",
+          "minutes": 10,
+          "method_family": "Versuchsplanung",
+          "required_learner_evidence": "Variablen und sichere Versuchsanordnung festlegen"
+        },
+        {
+          "phase": "Durchführen und beobachten",
+          "minutes": 20,
+          "method_family": "Geleitetes Experiment in Kleingruppen",
+          "required_learner_evidence": "Jeweils eine Bedingung variieren und Beobachtung protokollieren"
+        },
+        {
+          "phase": "Auswerten und deuten",
+          "minutes": 15,
+          "method_family": "Versuchsprotokoll / Gruppenvergleich",
+          "required_learner_evidence": "Geschlossenen Stromkreis aus Befunden erklären"
+        },
+        {
+          "phase": "Sichern",
+          "minutes": 10,
+          "method_family": "Feynman-Erklärung / Transfer",
+          "required_learner_evidence": "Schaltung vorhersagen und Sicherheitsregeln reflektieren"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "versuchsplanung",
+        "experiment",
+        "versuchsprotokoll"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS07",
+      "phases": [
+        {
+          "phase": "Vorwissen und Hypothese",
+          "minutes": 5,
+          "method_family": "Vorhersage-Aufgabe",
+          "required_learner_evidence": "Was benötigt eine Pflanze? Was entsteht?"
+        },
+        {
+          "phase": "Modell erschließen",
+          "minutes": 15,
+          "method_family": "Darstellungswechsel",
+          "required_learner_evidence": "Schaubild zu Stoffen und Energie auswerten"
+        },
+        {
+          "phase": "Prozess rekonstruieren",
+          "minutes": 12,
+          "method_family": "Strukturlegetechnik",
+          "required_learner_evidence": "Karten zu Stoffen, Bedingungen und Produkten verknüpfen"
+        },
+        {
+          "phase": "Erklären",
+          "minutes": 8,
+          "method_family": "Feynman-Methode / Partnererklärung",
+          "required_learner_evidence": "Fotosynthese fachsprachlich erklären"
+        },
+        {
+          "phase": "Transfer",
+          "minutes": 5,
+          "method_family": "Anwendungsfall",
+          "required_learner_evidence": "Folgen veränderter Licht- oder CO2-Bedingungen vorhersagen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "darstellungswechsel",
+        "strukturlegetechnik",
+        "feynman-methode"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS08",
+      "phases": [
+        {
+          "phase": "Schreibanlass und Position",
+          "minutes": 8,
+          "method_family": "Kontroverser Impuls",
+          "required_learner_evidence": "Fragestellung und Adressat klären"
+        },
+        {
+          "phase": "Argumente entwickeln",
+          "minutes": 15,
+          "method_family": "Argumentationsmap",
+          "required_learner_evidence": "These, Gründe, Beispiele und Einwände ordnen"
+        },
+        {
+          "phase": "Schreibplan",
+          "minutes": 10,
+          "method_family": "Schreibkonferenz / Planungsbogen",
+          "required_learner_evidence": "Argumentationsgang und Belege festlegen"
+        },
+        {
+          "phase": "Entwurf schreiben",
+          "minutes": 25,
+          "method_family": "Individuelle Schreibphase",
+          "required_learner_evidence": "Kommentar adressatenbezogen verfassen"
+        },
+        {
+          "phase": "Überarbeiten",
+          "minutes": 22,
+          "method_family": "Peer-Feedback / Schreibkonferenz",
+          "required_learner_evidence": "Kriteriengeleitet Rückmeldung geben und Text revidieren"
+        },
+        {
+          "phase": "Reflexion",
+          "minutes": 10,
+          "method_family": "Selbstevaluation",
+          "required_learner_evidence": "Änderungen und Qualität begründen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "argumentationsmap",
+        "schreibkonferenz"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS09",
+      "phases": [
+        {
+          "phase": "Quelle und Frage",
+          "minutes": 5,
+          "method_family": "Stummer Impuls",
+          "required_learner_evidence": "Widerspruch der Quellen als Frage formulieren"
+        },
+        {
+          "phase": "Quellen erschließen",
+          "minutes": 12,
+          "method_family": "Quellenanalyse",
+          "required_learner_evidence": "Urheber, Zeit, Adressat und Perspektive bestimmen"
+        },
+        {
+          "phase": "Vergleichen und kontextualisieren",
+          "minutes": 15,
+          "method_family": "Quellenarbeit",
+          "required_learner_evidence": "Aussagen mit Kontextwissen abgleichen"
+        },
+        {
+          "phase": "Urteil begründen",
+          "minutes": 10,
+          "method_family": "Strukturierte Kontroverse / Urteil",
+          "required_learner_evidence": "Aussagekraft und Grenzen mit Belegen bewerten"
+        },
+        {
+          "phase": "Sicherung",
+          "minutes": 3,
+          "method_family": "Exit-Ticket",
+          "required_learner_evidence": "Ein quellenkritisches Urteil formulieren"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "quellenkritik-faktencheck",
+        "reziprokes-lesen"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS10",
+      "phases": [
+        {
+          "phase": "Situation und Redemittel",
+          "minutes": 5,
+          "method_family": "Sprechsituation klären",
+          "required_learner_evidence": "Kommunikatives Ziel und Schlüsselwortschatz aktivieren"
+        },
+        {
+          "phase": "Vorbilddialog",
+          "minutes": 8,
+          "method_family": "Modellieren",
+          "required_learner_evidence": "Dialog hören/lesen und Redemittel erkennen"
+        },
+        {
+          "phase": "Gelenkt üben",
+          "minutes": 10,
+          "method_family": "Zickzack-Dialog / Partnerübung",
+          "required_learner_evidence": "Bestellmuster mit wechselnden Rollen einüben"
+        },
+        {
+          "phase": "Freie Anwendung",
+          "minutes": 15,
+          "method_family": "Rollenspiel",
+          "required_learner_evidence": "Cafégespräch mit wechselnden Rollen führen"
+        },
+        {
+          "phase": "Feedback",
+          "minutes": 7,
+          "method_family": "Peer-Feedback",
+          "required_learner_evidence": "Verständlichkeit, Höflichkeit und Gesprächsstrategien prüfen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "rollenspiel",
+        "zickzack-dialog"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS11",
+      "phases": [
+        {
+          "phase": "Problemimpuls",
+          "minutes": 5,
+          "method_family": "Vorhersage-Aufgabe",
+          "required_learner_evidence": "Rabattpreis schätzen und Größen benennen"
+        },
+        {
+          "phase": "Zusammenhänge verstehen",
+          "minutes": 10,
+          "method_family": "Darstellungswechsel",
+          "required_learner_evidence": "Grundwert, Prozentwert und Prozentsatz visualisieren"
+        },
+        {
+          "phase": "Rechenwege vergleichen",
+          "minutes": 12,
+          "method_family": "Mathekonferenz",
+          "required_learner_evidence": "Strategien für verschiedene Aufgabentypen begründen"
+        },
+        {
+          "phase": "Anwenden",
+          "minutes": 13,
+          "method_family": "Übungsvariation",
+          "required_learner_evidence": "Aufgaben mit wechselnder gesuchter Größe lösen"
+        },
+        {
+          "phase": "Sicherung",
+          "minutes": 5,
+          "method_family": "Abrufquiz / Exit-Ticket",
+          "required_learner_evidence": "Begriffe und Plausibilität prüfen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "darstellungswechsel",
+        "mathekonferenz",
+        "uebung-variation"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS12",
+      "phases": [
+        {
+          "phase": "Ökosystemimpuls",
+          "minutes": 5,
+          "method_family": "Vorhersage-Aufgabe",
+          "required_learner_evidence": "Folgen des Ausfalls einer Art vermuten"
+        },
+        {
+          "phase": "Nahrungsnetz bauen",
+          "minutes": 15,
+          "method_family": "Strukturlegetechnik",
+          "required_learner_evidence": "Artenkarten mit gerichteten Beziehungen verknüpfen"
+        },
+        {
+          "phase": "System verstehen",
+          "minutes": 10,
+          "method_family": "Gruppenpuzzle / Fallvariation",
+          "required_learner_evidence": "Rollen der Organismen erklären und Netz verändern"
+        },
+        {
+          "phase": "Folgen ableiten",
+          "minutes": 10,
+          "method_family": "Transferaufgabe",
+          "required_learner_evidence": "Populationsänderung im Netz begründen"
+        },
+        {
+          "phase": "Sicherung",
+          "minutes": 5,
+          "method_family": "Feynman-Methode",
+          "required_learner_evidence": "Netz und Destruenten erklären"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "strukturlegetechnik",
+        "gruppenpuzzle",
+        "transferaufgabe"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS13",
+      "phases": [
+        {
+          "phase": "Streitfrage und Position",
+          "minutes": 10,
+          "method_family": "Aktuelle Stunde / Positionslinie",
+          "required_learner_evidence": "Kontroverse und erste Position klären"
+        },
+        {
+          "phase": "Sachwissen und Interessen",
+          "minutes": 15,
+          "method_family": "Relevanzbaum / Gruppenrecherche",
+          "required_learner_evidence": "Akteure, Interessen und Daten erschließen"
+        },
+        {
+          "phase": "Argumente vorbereiten",
+          "minutes": 15,
+          "method_family": "Argumentationsmap",
+          "required_learner_evidence": "Kriterien und Belege für Urteil sammeln"
+        },
+        {
+          "phase": "Kontroverse",
+          "minutes": 30,
+          "method_family": "Fishbowl / strukturierte Kontroverse",
+          "required_learner_evidence": "Argumente aufgreifen, abwägen und Perspektiven prüfen"
+        },
+        {
+          "phase": "Urteil",
+          "minutes": 15,
+          "method_family": "Kriteriales Rubric",
+          "required_learner_evidence": "Sachurteil anhand Kriterien begründen"
+        },
+        {
+          "phase": "Reflexion",
+          "minutes": 5,
+          "method_family": "Exit-Ticket",
+          "required_learner_evidence": "Zielkonflikt und mögliche Revision benennen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "relevanzbaum",
+        "fishbowl",
+        "strukturierte-kontroverse",
+        "kriteriales-rubric"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS14",
+      "phases": [
+        {
+          "phase": "Bildimpuls",
+          "minutes": 10,
+          "method_family": "Bildanalyse",
+          "required_learner_evidence": "Kompositionsmittel in Beispielen identifizieren"
+        },
+        {
+          "phase": "Gestaltungsmittel erproben",
+          "minutes": 15,
+          "method_family": "Werkstatt / Experimentieren",
+          "required_learner_evidence": "Kontraste, Perspektiven und Ausschnitte ausprobieren"
+        },
+        {
+          "phase": "Entwurf und Gestaltung",
+          "minutes": 40,
+          "method_family": "Gestaltungsaufgabe",
+          "required_learner_evidence": "Individuelle Collage mit bewussten Kompositionsentscheidungen erstellen"
+        },
+        {
+          "phase": "Werkbetrachtung",
+          "minutes": 15,
+          "method_family": "Galeriegang / Peer-Feedback",
+          "required_learner_evidence": "Gestaltungsentscheidungen erläutern und Rückmeldung nutzen"
+        },
+        {
+          "phase": "Reflexion",
+          "minutes": 10,
+          "method_family": "Selbstevaluation",
+          "required_learner_evidence": "Produkt und Prozess anhand Kriterien reflektieren"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "gestaltungsaufgabe",
+        "galeriegang",
+        "kompetenzraster-diagnose"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS15",
+      "phases": [
+        {
+          "phase": "Aktivieren",
+          "minutes": 5,
+          "method_family": "Aufwärmen",
+          "required_learner_evidence": "Körper und Bewegungskoordination vorbereiten"
+        },
+        {
+          "phase": "Bewegungsvorstellung",
+          "minutes": 8,
+          "method_family": "Demonstration und Nachmachen",
+          "required_learner_evidence": "Technikmerkmale des oberen Zuspiels erkennen"
+        },
+        {
+          "phase": "Üben",
+          "minutes": 15,
+          "method_family": "Stationstraining Bewegung",
+          "required_learner_evidence": "Progressiv üben, viele Ballkontakte, gezielte Rückmeldung"
+        },
+        {
+          "phase": "Anwenden",
+          "minutes": 12,
+          "method_family": "Spielform / Zielspiel",
+          "required_learner_evidence": "Zuspiel in vereinfachter Spielsituation anwenden"
+        },
+        {
+          "phase": "Feedback",
+          "minutes": 5,
+          "method_family": "Beobachtungsbogen",
+          "required_learner_evidence": "Ein Technikmerkmal benennen und nächsten Übungsschritt festlegen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "aufwaermen",
+        "demonstration-nachmachen",
+        "stationstraining-bewegung",
+        "spielform-zielspiel"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS16",
+      "phases": [
+        {
+          "phase": "Trennproblem",
+          "minutes": 5,
+          "method_family": "Problemimpuls",
+          "required_learner_evidence": "Trennverfahren aus Stoffeigenschaften ableiten"
+        },
+        {
+          "phase": "Versuchsplanung",
+          "minutes": 10,
+          "method_family": "Versuchsplanung",
+          "required_learner_evidence": "Filtration und Eindampfen planen und begründen"
+        },
+        {
+          "phase": "Experimentieren",
+          "minutes": 25,
+          "method_family": "Geleitetes Experiment",
+          "required_learner_evidence": "Filtrieren und Salzlösung unter Aufsicht eindampfen"
+        },
+        {
+          "phase": "Auswerten",
+          "minutes": 10,
+          "method_family": "Versuchsprotokoll",
+          "required_learner_evidence": "Beobachtungen und Trennprinzip erklären"
+        },
+        {
+          "phase": "Sicherung",
+          "minutes": 10,
+          "method_family": "Fachgespräch / Transfer",
+          "required_learner_evidence": "Verfahren auf ein weiteres Gemisch übertragen und sicher aufräumen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "experiment",
+        "versuchsplanung",
+        "versuchsprotokoll"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS17",
+      "phases": [
+        {
+          "phase": "Adressat und Zweck",
+          "minutes": 5,
+          "method_family": "Aufgabenbasierte Sprachmittlung",
+          "required_learner_evidence": "Informationsbedarf der Austauschgruppe klären"
+        },
+        {
+          "phase": "Ausgangstext erschließen",
+          "minutes": 8,
+          "method_family": "Leseverstehen",
+          "required_learner_evidence": "Relevante Informationen markieren"
+        },
+        {
+          "phase": "Auswählen und strukturieren",
+          "minutes": 12,
+          "method_family": "Mediation-Planung",
+          "required_learner_evidence": "Wichtiges von Unwichtigem trennen und Reihenfolge festlegen"
+        },
+        {
+          "phase": "Sprachmitteln",
+          "minutes": 15,
+          "method_family": "Aufgabenbasierte Partnerarbeit",
+          "required_learner_evidence": "Informationen sinngemäß und adressatengerecht auf Englisch vermitteln"
+        },
+        {
+          "phase": "Prüfen",
+          "minutes": 5,
+          "method_family": "Peer-Feedback",
+          "required_learner_evidence": "Vollständigkeit, Verständlichkeit und Zweck prüfen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "aufgabenbasiertes-lernen",
+        "partnerarbeit"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS18",
+      "phases": [
+        {
+          "phase": "Fall erschließen",
+          "minutes": 10,
+          "method_family": "Fallstudie",
+          "required_learner_evidence": "Kundenanliegen, Belege und Problem bestimmen"
+        },
+        {
+          "phase": "Informieren und planen",
+          "minutes": 15,
+          "method_family": "Leittextmethode",
+          "required_learner_evidence": "Rechtsgrundlagen und Handlungsmöglichkeiten prüfen"
+        },
+        {
+          "phase": "Entscheiden",
+          "minutes": 10,
+          "method_family": "Entscheidungsaufgabe",
+          "required_learner_evidence": "Lösung auswählen und begründen"
+        },
+        {
+          "phase": "Ausführen",
+          "minutes": 20,
+          "method_family": "Rollenspiel / Simulation",
+          "required_learner_evidence": "Kundengespräch führen und Lösung kommunizieren"
+        },
+        {
+          "phase": "Kontrollieren und bewerten",
+          "minutes": 20,
+          "method_family": "Beobachtungsbogen / Fallauswertung",
+          "required_learner_evidence": "Ergebnis, Rechtmäßigkeit und Servicequalität prüfen"
+        },
+        {
+          "phase": "Reflexion",
+          "minutes": 15,
+          "method_family": "Vollständige Handlung",
+          "required_learner_evidence": "Handlungsprozess und Verbesserungen reflektieren"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "handlungsorientiertes-projekt",
+        "leittextmethode",
+        "rollenspiel"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS19",
+      "phases": [
+        {
+          "phase": "Fragestellung und Daten",
+          "minutes": 10,
+          "method_family": "Datenimpuls",
+          "required_learner_evidence": "Datensatz, Variablen und Fragestellung prüfen"
+        },
+        {
+          "phase": "Kennwerte wählen",
+          "minutes": 15,
+          "method_family": "Entdeckendes Lernen",
+          "required_learner_evidence": "Lage- und Streuungsmaße passend auswählen"
+        },
+        {
+          "phase": "Berechnen und vergleichen",
+          "minutes": 20,
+          "method_family": "Kooperative Datenanalyse",
+          "required_learner_evidence": "Kennwerte berechnen und Gruppen vergleichen"
+        },
+        {
+          "phase": "Visualisierungen prüfen",
+          "minutes": 15,
+          "method_family": "Darstellungsvergleich",
+          "required_learner_evidence": "Skalen und Diagramme kritisch beurteilen"
+        },
+        {
+          "phase": "Interpretieren",
+          "minutes": 20,
+          "method_family": "Fallbasierte Auswertung",
+          "required_learner_evidence": "Aussagen mit Daten und Unsicherheit begründen"
+        },
+        {
+          "phase": "Reflexion",
+          "minutes": 10,
+          "method_family": "Selbstevaluation",
+          "required_learner_evidence": "Grenzen der Aussagekraft benennen"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "datenanalyse",
+        "fallstudie",
+        "darstellungswechsel"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    },
+    {
+      "scenario_id": "GS20",
+      "phases": [
+        {
+          "phase": "Dilemma und Fakten",
+          "minutes": 5,
+          "method_family": "Dilemmaimpuls",
+          "required_learner_evidence": "Sachverhalt und Entscheidungskonflikt verstehen"
+        },
+        {
+          "phase": "Individuelle Kriterien",
+          "minutes": 8,
+          "method_family": "Stille Reflexion",
+          "required_learner_evidence": "Wertmaßstäbe und erste Position festhalten"
+        },
+        {
+          "phase": "Perspektiven prüfen",
+          "minutes": 10,
+          "method_family": "Perspektivenanalyse",
+          "required_learner_evidence": "Betroffene, Folgen und Prinzipien vergleichen"
+        },
+        {
+          "phase": "Diskurs",
+          "minutes": 17,
+          "method_family": "Dilemmadiskussion",
+          "required_learner_evidence": "Begründungen, Einwände und Revision ermöglichen"
+        },
+        {
+          "phase": "Urteil und Reflexion",
+          "minutes": 5,
+          "method_family": "Exit-Ticket",
+          "required_learner_evidence": "Vorläufiges Urteil und tragendes Kriterium festhalten"
+        }
+      ],
+      "acceptable_fmt_method_ids": [
+        "dilemmadiskussion",
+        "case-based-learning"
+      ],
+      "quality_guardrails": "Die im Goldprofil genannten Handlungen müssen sichtbar werden; ein ähnlicher Methodenname allein genügt nicht."
+    }
+  ]
+}

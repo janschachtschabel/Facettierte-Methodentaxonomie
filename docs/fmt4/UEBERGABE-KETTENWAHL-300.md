@@ -224,7 +224,52 @@ Der Vergleich der 7 Interdependenz-Bereiche und 5 Grundtopologien mit `matcher.l
 | **Iteration 6 (28 Parameter, Full-Set, `n=293`)** | **`73,7 %`** (`216/293`) | **`93,5 %`** (`274/293`) | **`81,9 %`** | **`86,7 %`** | Overfitting-Gap nur `1,0 Pp` Exact / `0,0 Pp` Acc |
 | **Iteration 6 Live-App End-to-End (`/api/v1/plan` + `e5-fp32`)** | **`69,9 %`** (`195/279`) | **`91,0 %`** (`254/279`) | — | — | **`+27,6 Pp` Exact / `+15,4 Pp` Acc** (`299/300` Pläne, `0` Abstürze) |
 
-### 8.3 Wichtige empirische Erkenntnis aus der 28-Parameter-Ablation
-- **Top-Treiber in der Leave-One-Feature-Out-Ablation:** `kernHandlung` (`−12,3 Pp`), `zieltypText` (`−3,4 Pp`), `spezialistOhneAnlass` (`−2,4 Pp`), `raumMatch` (`−1,7 Pp`), `fachbereichMatch` (`−1,0 Pp`), `ansatzMatch` (`−1,0 Pp` Exact / `−1,7 Pp` Acc), `stundenstellungMatch` (`−0,7 Pp`), `handlungFmtMatch` (FMT-F03 nativ, `−0,7 Pp`), `zeitOptimal` (`−0,7 Pp`), `cltSequenz` (`−0,3 Pp`), `zeitZuKurz` (`−0,3 Pp`), `fachbereichFremd` (`−0,3 Pp`).
-- **Methodischer Befund zu breiten vs. spezifischen Signalen:** Breite Anker (`fachanker-nawi-technik`, pauschaler Kl.-1–5-Bonus, generisches `lernfunktion`-Matching) wirken als Rauschen, wenn sie Spezialketten pauschal aufwerten — der 5-Fold-Sweep regelt diese Gewichte automatisch auf `0` und zeigt, dass sie als **Ausschluss-/Grenzbedingungen (Kipppunkte)** und **fachspezifische Schranken** statt als pauschale Pluspunkte wirken müssen.
+### 8.3 Vollständige Statistik-Tabelle aller 28 getesteten Parameter (`n = 300`, Stand `ketten-fix`)
+
+| Rang | Taxonomie-Merkmal | Bereich (7 Felder) | Abdeckung (`n=300`) | Cramér's $V$ | Erklärte Entropie $U(Y \mid X)$ | Gewicht $w$ | Ablation $\Delta\text{Exact}$ |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 1 | **`kernHandlung`** (F03, domänenspez.) | 2. Fachlogik | `200/300 (67 %)` | **`0,804`** | **`58,0 %`** | `3,5` | **`−12,3 Pp`** |
+| 2 | **`fachbereich`** | 2. Fachlogik | `287/300 (96 %)` | **`0,637`** | **`31,7 %`** | `0,9 / −4,2` | **`−1,0 / −0,3 Pp`** |
+| 3 | **`situationssignale`** (FMT 4.1 `vocab.json`) | 2. Fachlogik | `225/300 (75 %)` | `0,395` | **`31,2 %`** | `0,0` *(Gating)* | `0,0 Pp` |
+| 4 | **`ansatz`** (F09) | 3. Didaktik | `186/300 (62 %)` | `0,406` | **`21,1 %`** | `1,1` | **`−1,0 Pp`** (`−1,7` Acc) |
+| 5 | **`raum`** | 6. Kontext | `73/300 (24 %)` | **`0,570`** | **`16,4 %`** | `0,9` | **`−1,7 Pp`** |
+| 6 | **`handlungFmt`** (F03 nativ, `matcher.lesen`) | 2. Fachlogik | `85/300 (28 %)` | **`0,562`** | **`14,3 %`** | `1,2` | **`−0,7 Pp`** |
+| 7 | **`bildungsstufe`** | 4. Lernende | `299/300 (100 %)` | `0,390` | **`13,2 %`** | `0,7 / −4,8` | `0,0 Pp` *(Guardrail)* |
+| 8 | **`lernfunktion`** (F04 → `schritte[].funktion`) | 1. Ziele | `159/300 (53 %)` | `0,423` | **`12,1 %`** | `0,0` | `0,0 Pp` |
+| 9 | **`stundenstellung`** (Hamburger Modell) | 1. Ziele | `63/300 (21 %)` | **`0,578`** | **`11,0 %`** | `1,2` | **`−0,7 Pp`** |
+| 10 | **`zielart`** (F01) | 1. Ziele | `55/300 (18 %)` | **`0,811`** | **`10,7 %`** | `1,0` | `0,0 Pp` |
+| 11 | **`klasseBucket`** (Kipppunkt Kl. 1–5 vs. 6+) | 3. Didaktik/CLT | `196/300 (65 %)` | `0,383` | **`10,4 %`** | `0,0` *(CLT-Guard)* | `0,0 Pp` |
+| 12 | **`zieltyp`** (Freitext / explizit) | 1. Ziele | `32/300 (11 %)` | **`1,000`** | **`10,1 %`** | `4,0 / 7,5` | **`−3,4 Pp`** |
+| 13 | **`zeitBucket`** (`mindestZeitMin` / `empfohlen`) | 6. Kontext | `298/300 (99 %)` | `0,386` | **`8,0 %`** | `−2,0 / +0,5` | **`−0,3 / −0,7 Pp`** |
+| 14 | **`gruppeBucket`** (`gruppeEmpfohlen`) | 5. Soziales | `279/300 (93 %)` | `0,312` | **`6,7 %`** | `0,6` | `0,0 Pp` |
+| 15 | **`anleitung`** (F11) | 3. Didaktik | `77/300 (26 %)` | **`0,668`** | **`5,5 %`** | `0,8` | `0,0 Pp` |
+| 16 | **`hatHeterogenitaet`** (LRS/DaZ/ADHS/Inklusion) | 4. Lernende | `23/300 (8 %)` | `0,350` | `2,1 %` | CLT `0,35×` | Trennt von Diagnose! |
+| 17 | **`modus`** (Synchronität `online`/`hybrid`) | 6. Kontext | `27/300 (9 %)` | `0,347` | `2,1 %` | `−2,5` | `0,0 Pp` *(Guardrail)* |
+| 18 | **`interaktion`** | 5. Soziales | `5/300 (2 %)` | `1,000` | `1,6 %` | `0,6` | `0,0 Pp` |
+| 19 | **`ohneSchrift`** / `schrift-gering` | 4. Lernende | `9/300 (3 %)` | `0,331` | `1,4 %` | `0,3` | `0,0 Pp` |
+| 20 | **`termine`** (mehrteilig/Block) | 6. Kontext | `5/300 (2 %)` | `1,000` | `1,2 %` | `0,3` | `0,0 Pp` |
+| 21 | **`hatHoheElementinteraktivitaet`** (CLT) | 3. Didaktik/CLT | `3/300 (1 %)` | `0,438` | `1,1 %` | `1,6` (`cltSequenz`) | **`−0,3 Pp`** |
+| 22 | **`hatDiagnoseBedarf`** (Lernstand/Förderung) | 4. Lernende | `2/300 (1 %)` | `0,357` | `0,7 %` | `1,4× stellung` | Guard gegen Fehl-Diagnose |
+| 23 | **`explizitErkunden`** (PS-I-Freigabe) | 3. Didaktik/CLT | `3/300 (1 %)` | `0,253` | `0,7 %` | `1,6` (`cltSequenz`) | hebt PS-I-Sperre auf |
+| 24 | **`liefert`** | 1. Ziele | `3/300 (1 %)` | `0,282` | `0,7 %` | — | erfasst |
+| 25 | **`vorwissen`** (`gering` / `hoch`) | 4. Lernende | `2/300 (1 %)` | `1,000` | `0,7 %` | `1,6` (`cltSequenz`) | Expertise Reversal |
+| 26 | **`sprachniveau`** | 4. Lernende | `2/300 (1 %)` | `1,000` | `0,7 %` | — | erfasst |
+| 27 | **`ohneInternet`** | 6. Kontext | `2/300 (1 %)` | `0,131` | `0,3 %` | — | erfasst |
+| 28 | **`nachweis`** *(erst in `zuordnung.ts`, 0 % in `lesen`)* | 1. Ziele | `0/300` (`lesen`) / `68/300` (`plan`) | `0,757` (`plan`) | `10,6 %` (`plan`) | `0,8` | aktiv in Live-API |
+| — | **`spezialistOhneAnlass`** (Gating) | 7. Topologie | aktiv auf 15 Spezialketten | — | — | `−2,5` | **`−2,4 Pp`** (`−1,7` Acc) |
+| — | **`e5Semantik`** (E5-Kettenprototypen) | 2. Fachlogik | `300/300` | — | — | `0,0` | hilft nur bei Methoden! |
+
+- **Methodischer Befund zu breiten vs. spezifischen Signalen:** Breite Anker (`fachanker-nawi-technik`, pauschaler Kl.-1–5-Bonus, generisches `lernfunktion`-Matching) wirken als Rauschen, wenn sie Spezialketten pauschal aufwerten — der 5-Fold-Sweep regelt diese Gewichte automatisch auf `0` und zeigt, dass sie als **Ausschluss-/Grenzbedingungen (Kipppunkte)** statt als pauschale Pluspunkte wirken müssen.
+
+---
+
+## 9. Verifikation gegen die Parallel-Branches vom 2026-12-13
+
+| Prüfung | Quelle | Ergebnis auf `ketten-fix` | Bewertung |
+|---|---|---|---|
+| **1. Unabhängiger 20-Szenarien-Holdout (`GS01–GS20`)** | `feat/gold-scenario-method-comparison-20` (`evaluation/scenario-optimization/gold/scenarios-20-v0.1.json`) | **`18/20 (90,0 %)` Exact** (`19/20 = 95,0 %` inkl. `GS04 → text-medienanalyse`) vs. `main` **`15/20 (75,0 %)`**; **5/5** alte `main`-Fehlschläge (`GS06`, `GS09`, `GS10`, `GS16`, `GS17`) behoben; **20/20** deterministisch | **Lohnt voll** — ins Repo übernommen; deckte fehlende Akzent-Faltung (*Café*) & `fachraum-nawi` generisch auf |
+| **2. Ansatz-4-fach-Trennung & Agreement `v0.1` vs `v1.0`** | `feat/gold-scenario-method-comparison-20` (`c83ed8b`, `process-gold-300-v0.1.json`) | **`76,4 %` Acceptable Agreement** (`136/178`), `42,7 %` Exact (`76/178`); 4-fach-Trennung (`ansatzfamilie` vs. Prinzip/Bildungsaufgabe/Rahmen) bestätigt Filter in `kettenwahl.ts` | **Lohnt konzeptionell** — `v1.0` ist didaktisch deutlich präziser als die regelbasierte `v0.1` |
+| **3. Prozess-only Runner (`evaluate_process_300.mts`)** | `feat/gold-scenario-method-comparison-20` (`706d6dd`) | Original hatte Bug (`withChain: 0` wegen `arr.name`-Suche); nach 1-Zeilen-Fix auf `p.ablauf?.kette` sauber nutzbar (`295/300` formal gültig) | **Lohnt nach Bugfix** — repariert in `scripts/process-planning/evaluate_process_300.mts` übernommen |
+| **4. Gepaarter Bootstrap-Signifikanztest (`B=5.000`, `n=293`)** | Methodik aus `feat/scenario-optimization-pilot` (`analyze_effects.py`) | **Exact:** **`+46,8 Pp`** (`95 %-KI [+40,3, +53,6] Pp`, `149 Win / 12 Loss / 132 Tie`) · **Acceptable:** **`+39,9 Pp`** (`95 %-KI [+34,1, +46,1] Pp`, `123 Win / 6 Loss / 164 Tie`) | **Lohnt voll** — liefert harten statistischen Signifikanznachweis ($p < 0{,}0001$) |
+
 
