@@ -1,0 +1,426 @@
+{
+  "run_id": "elaboration-20-2026-12-13",
+  "cases": [
+    {
+      "scenario_id": "GS01",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 4.87,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "fehlvorstellungen-sichtbar",
+            "vorwissen-aktiviert",
+            "konzept-gesichert",
+            "erstwissen-ungesichert",
+            "lernstand-diagnostiziert",
+            "wissen-konsolidiert",
+            "prozedur-gelaeufig",
+            "transfer-gezeigt"
+          ],
+          "dauerMin": 45,
+          "reichweite": "r3",
+          "wiederkehr": [
+            {
+              "anzahl": 3,
+              "baustein": "abrufquiz"
+            }
+          ],
+          "dauerAusserhalbMin": 15
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Mathematik – Brüche verstehen\n\n- **Gesamtdauer:** 45 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Brüche verstehen\n- **Bereich:** Mathematik – Brüche verstehen\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden erklären Zähler und Nenner, stellen einfache Brüche an gleich großen Teilen dar und begründen die Gleichheit der Teile.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Think-Pair-Share“ zu Mathematik – Brüche verstehen an: Frage stellen; alle denken allein und notieren | Erarbeiten Mathematik – Brüche verstehen mittels Think-Pair-Share: Austausch zu zweit Zufällig gewählte Tandems stellen vor | Think-Pair-Share · Einzel, Partner, Plenum lehrergeleitet | Eine anspruchsvolle Frage |\n| 15 min | Konzept generieren oder darbieten und sichern | Leitet „Fragend-entwickelndes Unterrichtsgespräch“ zu Mathematik – Brüche verstehen an: Offenen Denkanstoß oder Phänomen einbringen | Erarbeiten Mathematik – Brüche verstehen mittels Fragend-entwickelndes Unterrichtsgespräch: Wartezeit lassen und verschiedene Beiträge sammeln Beiträge durch Rückfragen vertiefen und kontrastieren | Fragend-entwickelndes Unterrichtsgespräch · Plenum lehrergeleitet | Tafel oder Flipchart zur Mitschrift |\n| 16 min | Konsolidieren | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Mathematik – Brüche verstehen an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Mathematik – Brüche verstehen mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Mathematik – Brüche verstehen an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Mathematik – Brüche verstehen mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Abrufquiz (ohne Notendruck)“ zu Mathematik – Brüche verstehen an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Mathematik – Brüche verstehen mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n\n### Durchführung Phase für Phase\n#### 1. Vorwissen und Fehlvorstellungen sichtbar machen – Think-Pair-Share (5 min)\n- **Methodisches Vorgehen:** Methode „Think-Pair-Share“ am Thema Mathematik – Brüche verstehen: 1. Frage stellen; alle denken allein und notieren 2. Austausch zu zweit 3. Zufällig gewählte Tandems stellen vor (Kernkomponente: Individuelle Denkzeit)\n- **Tätigkeit der Lehrkraft:** Leitet „Think-Pair-Share“ zu Mathematik – Brüche verstehen an: Frage stellen; alle denken allein und notieren\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Brüche verstehen mittels Think-Pair-Share: Austausch zu zweit Zufällig gewählte Tandems stellen vor\n- **Materialien & OER:** Eine anspruchsvolle Frage\n#### 2. Konzept generieren oder darbieten und sichern – Fragend-entwickelndes Unterrichtsgespräch (15 min)\n- **Methodisches Vorgehen:** Methode „Fragend-entwickelndes Unterrichtsgespräch“ am Thema Mathematik – Brüche verstehen: 1. Offenen Denkanstoß oder Phänomen einbringen 2. Wartezeit lassen und verschiedene Beiträge sammeln 3. Beiträge durch Rückfragen vertiefen und kontrastieren 4. Gemeinsam erarbeitetes Ergebnis festhalten (Kernkomponente: Ausreichende Wartezeit nach Fragen (3–5 s))\n- **Tätigkeit der Lehrkraft:** Leitet „Fragend-entwickelndes Unterrichtsgespräch“ zu Mathematik – Brüche verstehen an: Offenen Denkanstoß oder Phänomen einbringen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Brüche verstehen mittels Fragend-entwickelndes Unterrichtsgespräch: Wartezeit lassen und verschiedene Beiträge sammeln Beiträge durch Rückfragen vertiefen und kontrastieren\n- **Materialien & OER:** Tafel oder Flipchart zur Mitschrift\n#### 3. Konsolidieren – Numbered Heads Together (Nummerierte Köpfe) (16 min)\n- **Methodisches Vorgehen:** Methode „Numbered Heads Together (Nummerierte Köpfe)“ am Thema Mathematik – Brüche verstehen: 1. Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. 2. Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. 3. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. (Kernkomponente: Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können)\n- **Tätigkeit der Lehrkraft:** Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Mathematik – Brüche verstehen an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Brüche verstehen mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.\n- **Materialien & OER:** Aufgabenkarte/Tafel, Würfel oder Zufallszahl\n#### 4. Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n- **Methodisches Vorgehen:** Methode „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ am Thema Mathematik – Brüche verstehen: 1. Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen 2. Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem 3. Lösungsweg an einer Schülerlösung exemplarisch sichern (Kernkomponente: Leicht veränderter Kontext statt bloßer Kopie des Beispiels)\n- **Tätigkeit der Lehrkraft:** Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Mathematik – Brüche verstehen an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Brüche verstehen mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern\n- **Materialien & OER:** Kurze Anwendungsaufgabe zum gerade erklärten Inhalt\n#### 5. Wiederkehr in Folgestunden (3× à 5 min) – Abrufquiz (ohne Notendruck) (in Folgestunden, 15 min)\n- **Methodisches Vorgehen:** Methode „Abrufquiz (ohne Notendruck)“ am Thema Mathematik – Brüche verstehen: 1. Drei bis acht Fragen ohne Hilfsmittel beantworten 2. Lösungen vergleichen 3. Lücken notieren 4. Nach einigen Tagen mit gemischten Fragen wiederholen (Kernkomponente: Abruf aus dem Gedächtnis)\n- **Tätigkeit der Lehrkraft:** Leitet „Abrufquiz (ohne Notendruck)“ zu Mathematik – Brüche verstehen an: Drei bis acht Fragen ohne Hilfsmittel beantworten\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Brüche verstehen mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren\n- **Materialien & OER:** Fragen auf Papier oder im Quizsystem\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Konsolidieren – Numbered Heads Together (Nummerierte Köpfe) (16 min)\n- **Wiederkehr in Folgestunden:** Abrufquiz (ohne Notendruck) (3× à 5 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Vorwissen und Fehlvorstellungen sichtbar machen",
+            "durationMin": 5,
+            "methodId": "tps",
+            "methodName": "Think-Pair-Share",
+            "methodProcedure": "Methode „Think-Pair-Share“ am Thema Mathematik – Brüche verstehen: 1. Frage stellen; alle denken allein und notieren 2. Austausch zu zweit 3. Zufällig gewählte Tandems stellen vor (Kernkomponente: Individuelle Denkzeit)",
+            "teacherAction": "Leitet „Think-Pair-Share“ zu Mathematik – Brüche verstehen an: Frage stellen; alle denken allein und notieren",
+            "learnerAction": "Erarbeiten Mathematik – Brüche verstehen mittels Think-Pair-Share: Austausch zu zweit Zufällig gewählte Tandems stellen vor",
+            "groupAdaptations": {},
+            "materialsAndOer": "Eine anspruchsvolle Frage"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Konzept generieren oder darbieten und sichern",
+            "durationMin": 15,
+            "methodId": "lehrgespraech",
+            "methodName": "Fragend-entwickelndes Unterrichtsgespräch",
+            "methodProcedure": "Methode „Fragend-entwickelndes Unterrichtsgespräch“ am Thema Mathematik – Brüche verstehen: 1. Offenen Denkanstoß oder Phänomen einbringen 2. Wartezeit lassen und verschiedene Beiträge sammeln 3. Beiträge durch Rückfragen vertiefen und kontrastieren 4. Gemeinsam erarbeitetes Ergebnis festhalten (Kernkomponente: Ausreichende Wartezeit nach Fragen (3–5 s))",
+            "teacherAction": "Leitet „Fragend-entwickelndes Unterrichtsgespräch“ zu Mathematik – Brüche verstehen an: Offenen Denkanstoß oder Phänomen einbringen",
+            "learnerAction": "Erarbeiten Mathematik – Brüche verstehen mittels Fragend-entwickelndes Unterrichtsgespräch: Wartezeit lassen und verschiedene Beiträge sammeln Beiträge durch Rückfragen vertiefen und kontrastieren",
+            "groupAdaptations": {},
+            "materialsAndOer": "Tafel oder Flipchart zur Mitschrift"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Konsolidieren",
+            "durationMin": 16,
+            "methodId": "numbered-heads-together",
+            "methodName": "Numbered Heads Together (Nummerierte Köpfe)",
+            "methodProcedure": "Methode „Numbered Heads Together (Nummerierte Köpfe)“ am Thema Mathematik – Brüche verstehen: 1. Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. 2. Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. 3. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. (Kernkomponente: Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können)",
+            "teacherAction": "Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Mathematik – Brüche verstehen an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.",
+            "learnerAction": "Erarbeiten Mathematik – Brüche verstehen mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabenkarte/Tafel, Würfel oder Zufallszahl"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Transfer",
+            "durationMin": 9,
+            "methodId": "blitz-anwendung",
+            "methodName": "Kurztransfer-Aufgabe (Near-Transfer-Sprint)",
+            "methodProcedure": "Methode „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ am Thema Mathematik – Brüche verstehen: 1. Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen 2. Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem 3. Lösungsweg an einer Schülerlösung exemplarisch sichern (Kernkomponente: Leicht veränderter Kontext statt bloßer Kopie des Beispiels)",
+            "teacherAction": "Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Mathematik – Brüche verstehen an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen",
+            "learnerAction": "Erarbeiten Mathematik – Brüche verstehen mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern",
+            "groupAdaptations": {},
+            "materialsAndOer": "Kurze Anwendungsaufgabe zum gerade erklärten Inhalt"
+          },
+          {
+            "key": "step-4",
+            "orderLabel": "5",
+            "phaseLabel": "Wiederkehr in Folgestunden (3× à 5 min)",
+            "durationMin": 0,
+            "methodId": "abrufquiz",
+            "methodName": "Abrufquiz (ohne Notendruck)",
+            "methodProcedure": "Methode „Abrufquiz (ohne Notendruck)“ am Thema Mathematik – Brüche verstehen: 1. Drei bis acht Fragen ohne Hilfsmittel beantworten 2. Lösungen vergleichen 3. Lücken notieren 4. Nach einigen Tagen mit gemischten Fragen wiederholen (Kernkomponente: Abruf aus dem Gedächtnis)",
+            "teacherAction": "Leitet „Abrufquiz (ohne Notendruck)“ zu Mathematik – Brüche verstehen an: Drei bis acht Fragen ohne Hilfsmittel beantworten",
+            "learnerAction": "Erarbeiten Mathematik – Brüche verstehen mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren",
+            "groupAdaptations": {},
+            "materialsAndOer": "Fragen auf Papier oder im Quizsystem",
+            "wiederkehr": true,
+            "dauerAusserhalbMin": 15
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Brüche verstehen\n- **Bereich:** Mathematik – Brüche verstehen\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden erklären Zähler und Nenner, stellen einfache Brüche an gleich großen Teilen dar und begründen die Gleichheit der Teile.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Think-Pair-Share“ zu Mathematik – Brüche verstehen an: Frage stellen; alle denken allein und notieren | Erarbeiten Mathematik – Brüche verstehen mittels Think-Pair-Share: Austausch zu zweit Zufällig gewählte Tandems stellen vor | Think-Pair-Share · Einzel, Partner, Plenum lehrergeleitet | Eine anspruchsvolle Frage |\n| 15 min | Konzept generieren oder darbieten und sichern | Leitet „Fragend-entwickelndes Unterrichtsgespräch“ zu Mathematik – Brüche verstehen an: Offenen Denkanstoß oder Phänomen einbringen | Erarbeiten Mathematik – Brüche verstehen mittels Fragend-entwickelndes Unterrichtsgespräch: Wartezeit lassen und verschiedene Beiträge sammeln Beiträge durch Rückfragen vertiefen und kontrastieren | Fragend-entwickelndes Unterrichtsgespräch · Plenum lehrergeleitet | Tafel oder Flipchart zur Mitschrift |\n| 16 min | Konsolidieren | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Mathematik – Brüche verstehen an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Mathematik – Brüche verstehen mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Mathematik – Brüche verstehen an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Mathematik – Brüche verstehen mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Abrufquiz (ohne Notendruck)“ zu Mathematik – Brüche verstehen an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Mathematik – Brüche verstehen mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Konsolidieren – Numbered Heads Together (Nummerierte Köpfe) (16 min)\n- **Wiederkehr in Folgestunden:** Abrufquiz (ohne Notendruck) (3× à 5 min, außerhalb der 45 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Mathematik · THEMA: Brüche verstehen · GESAMTDAUER: 45 min\nBildungsstufe: Primarstufe · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden erklären Zähler und Nenner, stellen einfache Brüche an gleich großen Teilen dar und begründen die Gleichheit der Teile.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Vorwissen und Fehlvorstellungen sichtbar machen\",\"dauerMin\":5,\"methode\":\"Think-Pair-Share\"},{\"order\":\"2\",\"phase\":\"Konzept generieren oder darbieten und sichern\",\"dauerMin\":15,\"methode\":\"Fragend-entwickelndes Unterrichtsgespräch\"},{\"order\":\"3\",\"phase\":\"Konsolidieren\",\"dauerMin\":16,\"methode\":\"Numbered Heads Together (Nummerierte Köpfe)\"},{\"order\":\"4\",\"phase\":\"Transfer\",\"dauerMin\":9,\"methode\":\"Kurztransfer-Aufgabe (Near-Transfer-Sprint)\"},{\"order\":\"5\",\"phase\":\"Wiederkehr in Folgestunden (3× à 5 min)\",\"dauerMin\":0,\"methode\":\"Abrufquiz (ohne Notendruck)\"}]\nPrüfstatus: Formal gültig (45 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Brüche verstehen\n- **Bereich:** Mathematik – Brüche verstehen\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden erklären Zähler und Nenner, stellen einfache Brüche an gleich großen Teilen dar und begründen die Gleichheit der Teile.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen und Fehlvorstellungen sichtbar machen | Leitet „Think-Pair-Share“ zu Mathematik – Brüche verstehen an: Frage stellen; alle denken allein und notieren | Erarbeiten Mathematik – Brüche verstehen mittels Think-Pair-Share: Austausch zu zweit Zufällig gewählte Tandems stellen vor | Think-Pair-Share · Einzel, Partner, Plenum lehrergeleitet | Eine anspruchsvolle Frage |\n| 15 min | Konzept generieren oder darbieten und sichern | Leitet „Fragend-entwickelndes Unterrichtsgespräch“ zu Mathematik – Brüche verstehen an: Offenen Denkanstoß oder Phänomen einbringen | Erarbeiten Mathematik – Brüche verstehen mittels Fragend-entwickelndes Unterrichtsgespräch: Wartezeit lassen und verschiedene Beiträge sammeln Beiträge durch Rückfragen vertiefen und kontrastieren | Fragend-entwickelndes Unterrichtsgespräch · Plenum lehrergeleitet | Tafel oder Flipchart zur Mitschrift |\n| 16 min | Konsolidieren | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Mathematik – Brüche verstehen an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Mathematik – Brüche verstehen mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n| 9 min | Transfer | Leitet „Kurztransfer-Aufgabe (Near-Transfer-Sprint)“ zu Mathematik – Brüche verstehen an: Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen | Erarbeiten Mathematik – Brüche verstehen mittels Kurztransfer-Aufgabe (Near-Transfer-Sprint): Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem Lösungsweg an einer Schülerlösung exemplarisch sichern | Kurztransfer-Aufgabe (Near-Transfer-Sprint) · Einzel, Partner | Kurze Anwendungsaufgabe zum gerade erklärten Inhalt |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Abrufquiz (ohne Notendruck)“ zu Mathematik – Brüche verstehen an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Mathematik – Brüche verstehen mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Konsolidieren – Numbered Heads Together (Nummerierte Köpfe) (16 min)\n- **Wiederkehr in Folgestunden:** Abrufquiz (ohne Notendruck) (3× à 5 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Transfer – Kurztransfer-Aufgabe (Near-Transfer-Sprint) (9 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"tps\",\"name\":\"Think-Pair-Share\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Dreischritt aus individueller Denkzeit, strukturiertem Partneraustausch und exemplarischer Vorstellung im Plenum.\",\"problem\":\"Auf Fragen im Plenum antworten immer dieselben wenigen.\",\"durchfuehrung\":[\"Frage stellen; alle denken allein und notieren\",\"Austausch zu zweit\",\"Zufällig gewählte Tandems stellen vor\"],\"material\":[\"Eine anspruchsvolle Frage\"],\"kernkomponente\":[\"Individuelle Denkzeit\",\"Verbindlicher Austausch\",\"Rechenschaft im Plenum\"],\"qualitaetsrisiko\":[\"Partnerphase ohne Auftrag zerfällt\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Keine belastbare methodenspezifische Wirkungsevidenz; der Mechanismus (Denkzeit, Peer-Diskussion) ist durch Peer Instruction gestützt\",\"quelle\":\"Crouch & Mazur 2001\",\"geltung\":\"Hochschulphysik, ein Standort\"}],\"quellen\":[{\"titel\":\"Wikipedia: Think-pair-share\",\"url\":\"https://de.wikipedia.org/wiki/Think-pair-share\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"lehrgespraech\",\"name\":\"Fragend-entwickelndes Unterrichtsgespräch\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Gelenktes Gespräch im Plenum, in dem die Lehrkraft durch gestufte Impulse und Rückfragen gemeinsam mit der Klasse Zusammenhänge erschließt.\",\"problem\":\"Neue Zusammenhänge sollen im Klassenverband entwickelt werden, indem an Schülerbeiträge unmittelbar angeknüpft wird.\",\"durchfuehrung\":[\"Offenen Denkanstoß oder Phänomen einbringen\",\"Wartezeit lassen und verschiedene Beiträge sammeln\",\"Beiträge durch Rückfragen vertiefen und kontrastieren\",\"Gemeinsam erarbeitetes Ergebnis festhalten\"],\"material\":[\"Tafel oder Flipchart zur Mitschrift\"],\"kernkomponente\":[\"Ausreichende Wartezeit nach Fragen (3–5 s)\",\"Nachfragen nach Begründungen statt Stichwortraten\",\"Sichtbare Ergebnissicherung\"],\"qualitaetsrisiko\":[\"Nur wenige leistungsstarke Lernende tragen das Gespräch\",\"Engführendes Stichwortraten\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Klassische Grundform im deutschsprachigen Unterricht; Wirksamkeit hängt stark an Gesprächsqualität und kognitiver Aktivierung\",\"quelle\":\"Aebli 1983; Praetorius et al. 2018\",\"geltung\":\"Allgemeindidaktik und Unterrichtsqualitätsforschung, DACH\"}],\"quellen\":[{\"titel\":\"Wikipedia: Unterrichtsgespräch\",\"url\":\"https://de.wikipedia.org/wiki/Unterrichtsgespr%C3%A4ch\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Meyer (1987): Unterrichtsmethoden\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"numbered-heads-together\",\"name\":\"Numbered Heads Together (Nummerierte Köpfe)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kooperative Kurzmethode nach Kagan: Teams erarbeiten gemeinsam eine Antwort, alle Gruppenmitglieder erhalten Nummern und eine zufällig gezogene Nummer präsentiert für das Team.\",\"problem\":\"In klassischer Gruppenarbeit übernehmen wenige Leistungsstarke das Reden, während andere passiv bleiben.\",\"durchfuehrung\":[\"Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.\",\"Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann.\",\"Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.\"],\"material\":[\"Aufgabenkarte/Tafel\",\"Würfel oder Zufallszahl\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können\",\"Kurze „Köpfe zusammen“-Beratung vor dem Aufruf\"],\"qualitaetsrisiko\":[\"Wird die Nummer vor der Beratung genannt, arbeiten die übrigen Teammitglieder nicht mit.\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Strukturierte kooperative Abrufverfahren mit individueller Verantwortlichkeit steigern aktive Beteiligung und Aufgabenleistung auch bei leistungsschwächeren Lernenden.\",\"quelle\":\"Slavin (1995); Maheady et al. (2006)\",\"geltung\":\"Primar- und Sekundarstufe, besonders in heterogenen Klassen.\"}],\"quellen\":[{\"titel\":\"Wikipedia: Kooperatives Lernen\",\"url\":\"https://de.wikipedia.org/wiki/Kooperatives_Lernen\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"blitz-anwendung\",\"name\":\"Kurztransfer-Aufgabe (Near-Transfer-Sprint)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kompakte 5–10-minütige Anwendungsaufgabe direkt im Anschluss an eine Erklärung, um ein neues Prinzip sofort auf einen leicht veränderten Fall zu übertragen.\",\"problem\":\"Zwischen Verstehen einer Erklärung und eigenständigem Anwenden klafft oft eine Lücke, die erst bei der Hausaufgabe auffällt.\",\"durchfuehrung\":[\"Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen\",\"Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem\",\"Lösungsweg an einer Schülerlösung exemplarisch sichern\"],\"material\":[\"Kurze Anwendungsaufgabe zum gerade erklärten Inhalt\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Leicht veränderter Kontext statt bloßer Kopie des Beispiels\"],\"qualitaetsrisiko\":[\"Zu großer Transfersprung überfordert ohne Zwischengerüst\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul-, Berufs- und Hochschulbereich\",\"umstritten\":\"Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Lerntransfer\",\"url\":\"https://de.wikipedia.org/wiki/Lerntransfer\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"abrufquiz\",\"name\":\"Abrufquiz (ohne Notendruck)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kurzes, unbenotetes Abrufen von Wissen aus dem Gedächtnis mit unmittelbarer Rückmeldung zur Festigung.\",\"problem\":\"Gelerntes wird schnell vergessen, und erneutes Lesen täuscht Sicherheit vor.\",\"durchfuehrung\":[\"Drei bis acht Fragen ohne Hilfsmittel beantworten\",\"Lösungen vergleichen\",\"Lücken notieren\",\"Nach einigen Tagen mit gemischten Fragen wiederholen\"],\"material\":[\"Fragen auf Papier oder im Quizsystem\"],\"kernkomponente\":[\"Abruf aus dem Gedächtnis\",\"Geringe Bewertungsrelevanz\",\"Rückmeldung\"],\"qualitaetsrisiko\":[\"Wiedererkennen statt Abruf\",\"Notendruck\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Testing-Effekt g ≈ 0,50–0,61; im regulären Unterricht g ≈ 0,50\",\"quelle\":\"Rowland 2014; Adesope et al. 2017; Yang et al. 2021\",\"geltung\":\"Labor und regulärer Unterricht, Schule und Hochschule; international\"},{\"grad\":\"A\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Verteilte Wiederholung verbessert das Behalten gegenüber massierter\",\"quelle\":\"Cepeda et al. 2006; Dunlosky et al. 2013\",\"geltung\":\"Überwiegend Labor und Hochschule, USA\"}],\"quellen\":[{\"titel\":\"Wikipedia (en): Testing effect\",\"url\":\"https://en.wikipedia.org/wiki/Testing_effect\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Yang et al. (2021): Testing boosts classroom learning (Psychological Bulletin)\",\"quelltyp\":\"fachliteratur\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    },
+    {
+      "scenario_id": "GS02",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 4.33,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "fehlvorstellungen-sichtbar",
+            "vorwissen-aktiviert",
+            "lernstand-diagnostiziert",
+            "konzept-gesichert",
+            "erstwissen-ungesichert",
+            "prozedur-gelaeufig",
+            "wissen-konsolidiert"
+          ],
+          "dauerMin": 45,
+          "reichweite": "r3",
+          "wiederkehr": [
+            {
+              "anzahl": 3,
+              "baustein": "numbered-heads-together"
+            }
+          ],
+          "dauerAusserhalbMin": 24
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Mathematik – Schriftliche Division mit Rest\n\n- **Gesamtdauer:** 45 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Schriftliche Division mit Rest\n- **Bereich:** Mathematik – Schriftliche Division mit Rest\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden führen die schriftliche Division mit Rest verständnisbasiert aus, deuten den Rest im Sachkontext und prüfen das Ergebnis.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)“ zu Mathematik – Schriftliche Division mit Rest an: 3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen. | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Daily Review (Täglicher Abruf-Einstieg nach Rosenshine): Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards. Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen. | Daily Review (Täglicher Abruf-Einstieg nach Rosenshine) · Einzel, Plenum lehrergeleitet | Tafel/Folie mit 3–5 Fragen, Heft oder Mini-Whiteboard |\n| 15 min | Modellieren und erklären | Leitet „Deduktive Regelvermittlung“ zu Mathematik – Schriftliche Division mit Rest an: Regel oder Gesetzmäßigkeit präzise formulieren | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Deduktive Regelvermittlung: Typisches Beispiel und Gegenbeispiel erläutern Lernende wenden Regel auf gestufte Fälle an | Deduktive Regelvermittlung · Plenum lehrergeleitet, Einzel | Regel und Beispielreihe zur Anwendung |\n| 20 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Mathematik – Schriftliche Division mit Rest an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 5 min | Verteilt und verschachtelt wiederholen | Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Mathematik – Schriftliche Division mit Rest an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern | Strukturierte Einzelarbeit (Stillarbeit) · Einzel | Aufgabe oder Text für die Einzelarbeit |\n| in Folgestunden (24 min) | Wiederkehr in Folgestunden (3× à 8 min) | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Mathematik – Schriftliche Division mit Rest an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n\n### Durchführung Phase für Phase\n#### 1. Vorwissen aktivieren – Daily Review (Täglicher Abruf-Einstieg nach Rosenshine) (5 min)\n- **Methodisches Vorgehen:** Methode „Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)“ am Thema Mathematik – Schriftliche Division mit Rest: 1. 3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen. 2. Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards. 3. Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen. (Kernkomponente: Aktiver Abruf ohne Nachschlagen statt bloßem Vorlesen)\n- **Tätigkeit der Lehrkraft:** Leitet „Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)“ zu Mathematik – Schriftliche Division mit Rest an: 3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen.\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Daily Review (Täglicher Abruf-Einstieg nach Rosenshine): Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards. Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen.\n- **Materialien & OER:** Tafel/Folie mit 3–5 Fragen, Heft oder Mini-Whiteboard\n#### 2. Modellieren und erklären – Deduktive Regelvermittlung (15 min)\n- **Methodisches Vorgehen:** Methode „Deduktive Regelvermittlung“ am Thema Mathematik – Schriftliche Division mit Rest: 1. Regel oder Gesetzmäßigkeit präzise formulieren 2. Typisches Beispiel und Gegenbeispiel erläutern 3. Lernende wenden Regel auf gestufte Fälle an 4. Grenz- und Sonderfälle gemeinsam prüfen (Kernkomponente: Eindeutige Formulierung der Regel vor der Übung)\n- **Tätigkeit der Lehrkraft:** Leitet „Deduktive Regelvermittlung“ zu Mathematik – Schriftliche Division mit Rest an: Regel oder Gesetzmäßigkeit präzise formulieren\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Deduktive Regelvermittlung: Typisches Beispiel und Gegenbeispiel erläutern Lernende wenden Regel auf gestufte Fälle an\n- **Materialien & OER:** Regel und Beispielreihe zur Anwendung\n#### 3. Geleitete, dann selbstständige Übung – Peer-Tutoring (20 min)\n- **Methodisches Vorgehen:** Methode „Peer-Tutoring“ am Thema Mathematik – Schriftliche Division mit Rest: 1. Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben 2. Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben 3. Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine 4. Auf Signal nach etwa zehn Minuten die Rollen tauschen 5. Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf (Kernkomponente: Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit)\n- **Tätigkeit der Lehrkraft:** Leitet „Peer-Tutoring“ zu Mathematik – Schriftliche Division mit Rest an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine\n- **Materialien & OER:** Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel\n#### 4. Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Methodisches Vorgehen:** Methode „Strukturierte Einzelarbeit (Stillarbeit)“ am Thema Mathematik – Schriftliche Division mit Rest: 1. Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen 2. Störungsfreie Einzelarbeitsphase einhalten 3. Selbstkontrolle oder Übergang in Partnerabgleich sichern (Kernkomponente: Geschützte individuelle Denk- und Übungszeit)\n- **Tätigkeit der Lehrkraft:** Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Mathematik – Schriftliche Division mit Rest an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern\n- **Materialien & OER:** Aufgabe oder Text für die Einzelarbeit\n#### 5. Wiederkehr in Folgestunden (3× à 8 min) – Numbered Heads Together (Nummerierte Köpfe) (in Folgestunden, 24 min)\n- **Methodisches Vorgehen:** Methode „Numbered Heads Together (Nummerierte Köpfe)“ am Thema Mathematik – Schriftliche Division mit Rest: 1. Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. 2. Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. 3. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. (Kernkomponente: Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können)\n- **Tätigkeit der Lehrkraft:** Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Mathematik – Schriftliche Division mit Rest an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.\n- **Materialien & OER:** Aufgabenkarte/Tafel, Würfel oder Zufallszahl\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Wiederkehr in Folgestunden:** Numbered Heads Together (Nummerierte Köpfe) (3× à 8 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Vorwissen aktivieren",
+            "durationMin": 5,
+            "methodId": "rosenshine-daily-review",
+            "methodName": "Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)",
+            "methodProcedure": "Methode „Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)“ am Thema Mathematik – Schriftliche Division mit Rest: 1. 3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen. 2. Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards. 3. Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen. (Kernkomponente: Aktiver Abruf ohne Nachschlagen statt bloßem Vorlesen)",
+            "teacherAction": "Leitet „Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)“ zu Mathematik – Schriftliche Division mit Rest an: 3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen.",
+            "learnerAction": "Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Daily Review (Täglicher Abruf-Einstieg nach Rosenshine): Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards. Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen.",
+            "groupAdaptations": {},
+            "materialsAndOer": "Tafel/Folie mit 3–5 Fragen, Heft oder Mini-Whiteboard"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Modellieren und erklären",
+            "durationMin": 15,
+            "methodId": "deduktives-erlaeutern",
+            "methodName": "Deduktive Regelvermittlung",
+            "methodProcedure": "Methode „Deduktive Regelvermittlung“ am Thema Mathematik – Schriftliche Division mit Rest: 1. Regel oder Gesetzmäßigkeit präzise formulieren 2. Typisches Beispiel und Gegenbeispiel erläutern 3. Lernende wenden Regel auf gestufte Fälle an 4. Grenz- und Sonderfälle gemeinsam prüfen (Kernkomponente: Eindeutige Formulierung der Regel vor der Übung)",
+            "teacherAction": "Leitet „Deduktive Regelvermittlung“ zu Mathematik – Schriftliche Division mit Rest an: Regel oder Gesetzmäßigkeit präzise formulieren",
+            "learnerAction": "Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Deduktive Regelvermittlung: Typisches Beispiel und Gegenbeispiel erläutern Lernende wenden Regel auf gestufte Fälle an",
+            "groupAdaptations": {},
+            "materialsAndOer": "Regel und Beispielreihe zur Anwendung"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Geleitete, dann selbstständige Übung",
+            "durationMin": 20,
+            "methodId": "peer-tutoring",
+            "methodName": "Peer-Tutoring",
+            "methodProcedure": "Methode „Peer-Tutoring“ am Thema Mathematik – Schriftliche Division mit Rest: 1. Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben 2. Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben 3. Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine 4. Auf Signal nach etwa zehn Minuten die Rollen tauschen 5. Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf (Kernkomponente: Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit)",
+            "teacherAction": "Leitet „Peer-Tutoring“ zu Mathematik – Schriftliche Division mit Rest an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben",
+            "learnerAction": "Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Verteilt und verschachtelt wiederholen",
+            "durationMin": 5,
+            "methodId": "einzelarbeit-uebung",
+            "methodName": "Strukturierte Einzelarbeit (Stillarbeit)",
+            "methodProcedure": "Methode „Strukturierte Einzelarbeit (Stillarbeit)“ am Thema Mathematik – Schriftliche Division mit Rest: 1. Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen 2. Störungsfreie Einzelarbeitsphase einhalten 3. Selbstkontrolle oder Übergang in Partnerabgleich sichern (Kernkomponente: Geschützte individuelle Denk- und Übungszeit)",
+            "teacherAction": "Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Mathematik – Schriftliche Division mit Rest an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen",
+            "learnerAction": "Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabe oder Text für die Einzelarbeit"
+          },
+          {
+            "key": "step-4",
+            "orderLabel": "5",
+            "phaseLabel": "Wiederkehr in Folgestunden (3× à 8 min)",
+            "durationMin": 0,
+            "methodId": "numbered-heads-together",
+            "methodName": "Numbered Heads Together (Nummerierte Köpfe)",
+            "methodProcedure": "Methode „Numbered Heads Together (Nummerierte Köpfe)“ am Thema Mathematik – Schriftliche Division mit Rest: 1. Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. 2. Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. 3. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. (Kernkomponente: Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können)",
+            "teacherAction": "Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Mathematik – Schriftliche Division mit Rest an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.",
+            "learnerAction": "Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabenkarte/Tafel, Würfel oder Zufallszahl",
+            "wiederkehr": true,
+            "dauerAusserhalbMin": 24
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Schriftliche Division mit Rest\n- **Bereich:** Mathematik – Schriftliche Division mit Rest\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden führen die schriftliche Division mit Rest verständnisbasiert aus, deuten den Rest im Sachkontext und prüfen das Ergebnis.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)“ zu Mathematik – Schriftliche Division mit Rest an: 3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen. | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Daily Review (Täglicher Abruf-Einstieg nach Rosenshine): Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards. Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen. | Daily Review (Täglicher Abruf-Einstieg nach Rosenshine) · Einzel, Plenum lehrergeleitet | Tafel/Folie mit 3–5 Fragen, Heft oder Mini-Whiteboard |\n| 15 min | Modellieren und erklären | Leitet „Deduktive Regelvermittlung“ zu Mathematik – Schriftliche Division mit Rest an: Regel oder Gesetzmäßigkeit präzise formulieren | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Deduktive Regelvermittlung: Typisches Beispiel und Gegenbeispiel erläutern Lernende wenden Regel auf gestufte Fälle an | Deduktive Regelvermittlung · Plenum lehrergeleitet, Einzel | Regel und Beispielreihe zur Anwendung |\n| 20 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Mathematik – Schriftliche Division mit Rest an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 5 min | Verteilt und verschachtelt wiederholen | Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Mathematik – Schriftliche Division mit Rest an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern | Strukturierte Einzelarbeit (Stillarbeit) · Einzel | Aufgabe oder Text für die Einzelarbeit |\n| in Folgestunden (24 min) | Wiederkehr in Folgestunden (3× à 8 min) | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Mathematik – Schriftliche Division mit Rest an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Wiederkehr in Folgestunden:** Numbered Heads Together (Nummerierte Köpfe) (3× à 8 min, außerhalb der 45 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Mathematik · THEMA: Schriftliche Division mit Rest · GESAMTDAUER: 45 min\nBildungsstufe: Primarstufe · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden führen die schriftliche Division mit Rest verständnisbasiert aus, deuten den Rest im Sachkontext und prüfen das Ergebnis.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Vorwissen aktivieren\",\"dauerMin\":5,\"methode\":\"Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)\"},{\"order\":\"2\",\"phase\":\"Modellieren und erklären\",\"dauerMin\":15,\"methode\":\"Deduktive Regelvermittlung\"},{\"order\":\"3\",\"phase\":\"Geleitete, dann selbstständige Übung\",\"dauerMin\":20,\"methode\":\"Peer-Tutoring\"},{\"order\":\"4\",\"phase\":\"Verteilt und verschachtelt wiederholen\",\"dauerMin\":5,\"methode\":\"Strukturierte Einzelarbeit (Stillarbeit)\"},{\"order\":\"5\",\"phase\":\"Wiederkehr in Folgestunden (3× à 8 min)\",\"dauerMin\":0,\"methode\":\"Numbered Heads Together (Nummerierte Köpfe)\"}]\nPrüfstatus: Formal gültig (45 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Schriftliche Division mit Rest\n- **Bereich:** Mathematik – Schriftliche Division mit Rest\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Primarstufe · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden führen die schriftliche Division mit Rest verständnisbasiert aus, deuten den Rest im Sachkontext und prüfen das Ergebnis.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)“ zu Mathematik – Schriftliche Division mit Rest an: 3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen. | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Daily Review (Täglicher Abruf-Einstieg nach Rosenshine): Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards. Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen. | Daily Review (Täglicher Abruf-Einstieg nach Rosenshine) · Einzel, Plenum lehrergeleitet | Tafel/Folie mit 3–5 Fragen, Heft oder Mini-Whiteboard |\n| 15 min | Modellieren und erklären | Leitet „Deduktive Regelvermittlung“ zu Mathematik – Schriftliche Division mit Rest an: Regel oder Gesetzmäßigkeit präzise formulieren | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Deduktive Regelvermittlung: Typisches Beispiel und Gegenbeispiel erläutern Lernende wenden Regel auf gestufte Fälle an | Deduktive Regelvermittlung · Plenum lehrergeleitet, Einzel | Regel und Beispielreihe zur Anwendung |\n| 20 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Mathematik – Schriftliche Division mit Rest an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 5 min | Verteilt und verschachtelt wiederholen | Leitet „Strukturierte Einzelarbeit (Stillarbeit)“ zu Mathematik – Schriftliche Division mit Rest an: Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Strukturierte Einzelarbeit (Stillarbeit): Störungsfreie Einzelarbeitsphase einhalten Selbstkontrolle oder Übergang in Partnerabgleich sichern | Strukturierte Einzelarbeit (Stillarbeit) · Einzel | Aufgabe oder Text für die Einzelarbeit |\n| in Folgestunden (24 min) | Wiederkehr in Folgestunden (3× à 8 min) | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Mathematik – Schriftliche Division mit Rest an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Mathematik – Schriftliche Division mit Rest mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n- **Wiederkehr in Folgestunden:** Numbered Heads Together (Nummerierte Köpfe) (3× à 8 min, außerhalb der 45 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Verteilt und verschachtelt wiederholen – Strukturierte Einzelarbeit (Stillarbeit) (5 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"rosenshine-daily-review\",\"name\":\"Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Fünf- bis achtminütiger strukturierter Stundenbeginn, der zentrales Vorwissen der letzten Stunden aktiv abruft, bevor neuer Stoff anknüpft.\",\"problem\":\"Neues Wissen wird schlecht verankert, wenn Voraussetzungen der Vorstunden nicht im Arbeitsgedächtnis aktiviert sind.\",\"durchfuehrung\":[\"3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen.\",\"Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards.\",\"Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen.\"],\"material\":[\"Tafel/Folie mit 3–5 Fragen\",\"Heft oder Mini-Whiteboard\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Aktiver Abruf ohne Nachschlagen statt bloßem Vorlesen\",\"Sofortige Korrektur häufiger Lücken vor dem Neulernen\"],\"qualitaetsrisiko\":[\"Bei zu langen Besprechungen verdrängt der Review die Hauptphase der Stunde.\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Regelmäßiger kurzer Abruf zu Stundenbeginn stärkt Langzeitbehalten und reduziert kognitive Überlastung beim Anknüpfen neuen Wissens.\",\"quelle\":\"Rosenshine (2012): Principles of Instruction; Roediger & Karpicke (2006)\",\"geltung\":\"Allgemeinbildende Schule und Hochschule, besonders bei aufbauenden Fächern.\"}],\"quellen\":[{\"titel\":\"Wikipedia: Direct Instruction\",\"url\":\"https://en.wikipedia.org/wiki/Direct_instruction\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Wikipedia: Testing Effect\",\"url\":\"https://en.wikipedia.org/wiki/Testing_effect\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"deduktives-erlaeutern\",\"name\":\"Deduktive Regelvermittlung\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Allgemeines Prinzip oder Regel wird zuerst klar formuliert und anschließend systematisch auf konkrete Anwendungsfälle übertragen.\",\"problem\":\"Eine klare Regel oder Definition soll zeitökonomisch eingeführt und unmittelbar korrekt angewendet werden.\",\"durchfuehrung\":[\"Regel oder Gesetzmäßigkeit präzise formulieren\",\"Typisches Beispiel und Gegenbeispiel erläutern\",\"Lernende wenden Regel auf gestufte Fälle an\",\"Grenz- und Sonderfälle gemeinsam prüfen\"],\"material\":[\"Regel und Beispielreihe zur Anwendung\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Eindeutige Formulierung der Regel vor der Übung\",\"Abgrenzung über Gegenbeispiele\"],\"qualitaetsrisiko\":[\"Träges Regelwissen ohne tieferes Begriffsverständnis\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Deduktiv\",\"url\":\"https://de.wikipedia.org/wiki/Deduktiv\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"peer-tutoring\",\"name\":\"Peer-Tutoring\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende üben einen bereits eingeführten Stoff in festen Tutor-Tutand-Paaren: Eine Person stellt die Aufgaben und korrigiert nach einer festen Routine, die andere antwortet, dann wechseln die Rollen.\",\"problem\":\"In der Übungsphase kommt die einzelne Person im Klassenverband selten zu Wort und erhält kaum sofortige Rückmeldung auf ihre Antworten.\",\"durchfuehrung\":[\"Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben\",\"Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben\",\"Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine\",\"Auf Signal nach etwa zehn Minuten die Rollen tauschen\",\"Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf\"],\"material\":[\"Aufgabenkarten oder Aufgabenblatt mit Lösungen\",\"Karte mit der Korrekturroutine\",\"Timer oder Signal für den Rollenwechsel\"],\"raumhinweis\":\"Paare sitzen nebeneinander oder gegenüber; die Lehrkraft geht herum und hört zu\",\"kernkomponente\":[\"Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit\",\"Eingeübte Korrekturroutine: Fehler benennen, richtige Lösung zeigen, Aufgabe erneut lösen lassen\",\"Aufgaben mit Lösungen in der Hand der tutorierenden Person\"],\"qualitaetsrisiko\":[\"Tutorin oder Tutor sagt die Lösung vor, statt die Aufgabe nach der Korrektur erneut lösen zu lassen\",\"Dauerhaft feste Rollen (stark hilft schwach) ohne Rollenwechsel beschämen und nehmen der stärkeren Person Übungszeit\",\"Aufgaben ohne eindeutige Lösung überfordern die Korrektur durch Gleichaltrige\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Metaanalysen finden kleine bis mittlere positive Effekte auf die Leistung der Tutanden (Cohen, Kulik & Kulik 1982: etwa 0,40 Standardabweichungen) und kleinere, ebenfalls positive Effekte für die Tutorinnen und Tutoren (etwa 0,33). Strukturierte Programme mit Rollenwechsel wie CWPT und PALS sind in kontrollierten Studien belegt.\",\"quelle\":\"Cohen, Kulik & Kulik 1982; Leung 2015; Greenwood, Delquadri & Hall 1989; Fuchs et al. 1997\",\"geltung\":\"Vor allem Lesen, Rechtschreiben und Mathematik in Primarstufe und Sekundarstufe I; strukturierte, vorab trainierte Programme\",\"umstritten\":\"Effekte hängen an Struktur, Training und Aufgabenart; für offene, wenig strukturierte Paararbeit gelten sie nicht\"}],\"quellen\":[{\"titel\":\"Cohen, P. A., Kulik, J. A. & Kulik, C.-L. C. (1982): Educational outcomes of tutoring: A meta-analysis of findings. American Educational Research Journal 19(2)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Greenwood, C. R., Delquadri, J. C. & Hall, R. V. (1989): Longitudinal effects of classwide peer tutoring. Journal of Educational Psychology 81(3)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Fuchs, D., Fuchs, L. S., Mathes, P. G. & Simmons, D. C. (1997): Peer-Assisted Learning Strategies: Making classrooms more responsive to diversity. American Educational Research Journal 34(1)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Topping, K. J. (1996): The effectiveness of peer tutoring in further and higher education: A typology and review of the literature. Higher Education 32(3)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Leung, K. C. (2015): Preliminary empirical model of crucial determinants of best practice for peer tutoring on academic achievement. Journal of Educational Psychology 107(2)\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"einzelarbeit-uebung\",\"name\":\"Strukturierte Einzelarbeit (Stillarbeit)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Ruhige, zeitlich begrenzte Einzelphase zur konzentrierten Verarbeitung, Textlektüre oder individuellen Übung mit Lösungskontrolle.\",\"problem\":\"Ohne ruhige individuelle Verarbeitungszeit fehlt die Grundlage für fruchtbare Gespräche und sicheres Üben.\",\"durchfuehrung\":[\"Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen\",\"Störungsfreie Einzelarbeitsphase einhalten\",\"Selbstkontrolle oder Übergang in Partnerabgleich sichern\"],\"material\":[\"Aufgabe oder Text für die Einzelarbeit\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Geschützte individuelle Denk- und Übungszeit\",\"Klare Rückmelde- oder Kontrollmöglichkeit\"],\"qualitaetsrisiko\":[\"Unbemerkte Fehlkonzepte verfestigen sich ohne Kontrollschritt\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul- und Hochschulunterricht\",\"umstritten\":\"Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Einzelarbeit\",\"url\":\"https://de.wikipedia.org/wiki/Einzelarbeit\",\"lizenz\":\"CC BY-SA 4.0\",\"quelltyp\":\"wikipedia\"}]},{\"kennung\":\"numbered-heads-together\",\"name\":\"Numbered Heads Together (Nummerierte Köpfe)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kooperative Kurzmethode nach Kagan: Teams erarbeiten gemeinsam eine Antwort, alle Gruppenmitglieder erhalten Nummern und eine zufällig gezogene Nummer präsentiert für das Team.\",\"problem\":\"In klassischer Gruppenarbeit übernehmen wenige Leistungsstarke das Reden, während andere passiv bleiben.\",\"durchfuehrung\":[\"Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.\",\"Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann.\",\"Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.\"],\"material\":[\"Aufgabenkarte/Tafel\",\"Würfel oder Zufallszahl\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können\",\"Kurze „Köpfe zusammen“-Beratung vor dem Aufruf\"],\"qualitaetsrisiko\":[\"Wird die Nummer vor der Beratung genannt, arbeiten die übrigen Teammitglieder nicht mit.\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Strukturierte kooperative Abrufverfahren mit individueller Verantwortlichkeit steigern aktive Beteiligung und Aufgabenleistung auch bei leistungsschwächeren Lernenden.\",\"quelle\":\"Slavin (1995); Maheady et al. (2006)\",\"geltung\":\"Primar- und Sekundarstufe, besonders in heterogenen Klassen.\"}],\"quellen\":[{\"titel\":\"Wikipedia: Kooperatives Lernen\",\"url\":\"https://de.wikipedia.org/wiki/Kooperatives_Lernen\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    }
+  ]
+}
