@@ -1,0 +1,403 @@
+{
+  "run_id": "elaboration-20-2026-12-13",
+  "cases": [
+    {
+      "scenario_id": "GS15",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 0.87,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "vorwissen-aktiviert",
+            "prozedur-gelaeufig",
+            "erstwissen-ungesichert",
+            "leistung-trainiert",
+            "wissen-konsolidiert",
+            "transfer-gezeigt"
+          ],
+          "dauerMin": 45,
+          "reichweite": "r3",
+          "wiederkehr": []
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Sport – Sport Volleyball\n\n- **Gesamtdauer:** 45 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Sport Volleyball\n- **Bereich:** Sport – Sport Volleyball\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden verbessern das obere Zuspiel im Volleyball, wenden technische Bewegungsmerkmale in Übungs- und Spielsituationen an und nutzen Rückmeldung.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Einstimmen und Bewegungsvorstellung aktivieren | Leitet „Aufwärmen / Aufwärmspiel“ zu Sport – Sport Volleyball an: Kleines Lauf- oder Fangspiel zur Erhöhung der Körpertemperatur | Erarbeiten Sport – Sport Volleyball mittels Aufwärmen / Aufwärmspiel: Mobilisation der Gelenke, die der Schwerpunkt belastet Zwei bis drei spezielle Bewegungen, die auf die Technik der Stunde hinführen | Aufwärmen / Aufwärmspiel · Plenum lehrergeleitet, Partner | Ggf. Musik, Markierungen |\n| 10 min | Vormachen und erklären | Leitet „Bewegungsdemonstration & Angeleitetes Nachmachen“ zu Sport – Sport Volleyball an: Maximal 2 Beobachtungspunkte benennen | Erarbeiten Sport – Sport Volleyball mittels Bewegungsdemonstration & Angeleitetes Nachmachen: Bewegung aus gut sichtbarer Perspektive vormachen Lernende erproben sofort selbst und erhalten gezieltes Bewegungsfeedback | Bewegungsdemonstration & Angeleitetes Nachmachen · Plenum lehrergeleitet, Einzel | Geräte oder Sportgeräte für den vorgeführten Ablauf |\n| 20 min | Üben mit Rückmeldung | Leitet „Zirkel- & Bewegungstraining (Motorische Stationen)“ zu Sport – Sport Volleyball an: Stationen mit klaren Aufgabenkarten und Sicherheitsregeln aufbauen | Erarbeiten Sport – Sport Volleyball mittels Zirkel- & Bewegungstraining (Motorische Stationen): Kurze Demonstration der Ausführungsqualität Getaktete Übungs- und Wechselintervalle in Kleingruppen | Zirkel- & Bewegungstraining (Motorische Stationen) · Partner, Kleingruppe kooperativ strukturiert | Stationskarten, Sport-/Übungsgeräte, Timer |\n| 10 min | Anwenden in Spiel-, Gestaltungs- oder Ernstform | Leitet „Spielform / Zielspiel (Anwenden im Spiel)“ zu Sport – Sport Volleyball an: Spielform mit einer Regel wählen, die die geübte Technik belohnt (z. B. Punkt nur nach Pass) | Erarbeiten Sport – Sport Volleyball mittels Spielform / Zielspiel (Anwenden im Spiel): Kleine Teams und kleines Feld, damit alle oft am Ball sind Kurz spielen, unterbrechen, eine Beobachtung rückmelden, weiterspielen | Spielform / Zielspiel (Anwenden im Spiel) · Kleingruppe kooperativ strukturiert | Bälle oder Spielgeräte, Markierungshütchen, Leibchen |\n\n### Durchführung Phase für Phase\n#### 1. Einstimmen und Bewegungsvorstellung aktivieren – Aufwärmen / Aufwärmspiel (5 min)\n- **Methodisches Vorgehen:** Methode „Aufwärmen / Aufwärmspiel“ am Thema Sport – Sport Volleyball: 1. Kleines Lauf- oder Fangspiel zur Erhöhung der Körpertemperatur 2. Mobilisation der Gelenke, die der Schwerpunkt belastet 3. Zwei bis drei spezielle Bewegungen, die auf die Technik der Stunde hinführen 4. Kurz ankündigen, was heute geübt wird (Kernkomponente: Vom allgemeinen zum speziellen, auf den Schwerpunkt bezogenen Aufwärmen)\n- **Tätigkeit der Lehrkraft:** Leitet „Aufwärmen / Aufwärmspiel“ zu Sport – Sport Volleyball an: Kleines Lauf- oder Fangspiel zur Erhöhung der Körpertemperatur\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Sport – Sport Volleyball mittels Aufwärmen / Aufwärmspiel: Mobilisation der Gelenke, die der Schwerpunkt belastet Zwei bis drei spezielle Bewegungen, die auf die Technik der Stunde hinführen\n- **Materialien & OER:** Ggf. Musik, Markierungen\n#### 2. Vormachen und erklären – Bewegungsdemonstration & Angeleitetes Nachmachen (10 min)\n- **Methodisches Vorgehen:** Methode „Bewegungsdemonstration & Angeleitetes Nachmachen“ am Thema Sport – Sport Volleyball: 1. Maximal 2 Beobachtungspunkte benennen 2. Bewegung aus gut sichtbarer Perspektive vormachen 3. Lernende erproben sofort selbst und erhalten gezieltes Bewegungsfeedback (Kernkomponente: Reduktion auf 1–2 präzise Bewegungsmerkmale)\n- **Tätigkeit der Lehrkraft:** Leitet „Bewegungsdemonstration & Angeleitetes Nachmachen“ zu Sport – Sport Volleyball an: Maximal 2 Beobachtungspunkte benennen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Sport – Sport Volleyball mittels Bewegungsdemonstration & Angeleitetes Nachmachen: Bewegung aus gut sichtbarer Perspektive vormachen Lernende erproben sofort selbst und erhalten gezieltes Bewegungsfeedback\n- **Materialien & OER:** Geräte oder Sportgeräte für den vorgeführten Ablauf\n#### 3. Üben mit Rückmeldung – Zirkel- & Bewegungstraining (Motorische Stationen) (20 min)\n- **Methodisches Vorgehen:** Methode „Zirkel- & Bewegungstraining (Motorische Stationen)“ am Thema Sport – Sport Volleyball: 1. Stationen mit klaren Aufgabenkarten und Sicherheitsregeln aufbauen 2. Kurze Demonstration der Ausführungsqualität 3. Getaktete Übungs- und Wechselintervalle in Kleingruppen 4. Gemeinsame Auswertung von Belastung und Technik (Kernkomponente: Klare Belastungs- und Wechselzeiten mit Ausführungsfokus)\n- **Tätigkeit der Lehrkraft:** Leitet „Zirkel- & Bewegungstraining (Motorische Stationen)“ zu Sport – Sport Volleyball an: Stationen mit klaren Aufgabenkarten und Sicherheitsregeln aufbauen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Sport – Sport Volleyball mittels Zirkel- & Bewegungstraining (Motorische Stationen): Kurze Demonstration der Ausführungsqualität Getaktete Übungs- und Wechselintervalle in Kleingruppen\n- **Materialien & OER:** Stationskarten, Sport-/Übungsgeräte, Timer\n#### 4. Anwenden in Spiel-, Gestaltungs- oder Ernstform – Spielform / Zielspiel (Anwenden im Spiel) (10 min)\n- **Methodisches Vorgehen:** Methode „Spielform / Zielspiel (Anwenden im Spiel)“ am Thema Sport – Sport Volleyball: 1. Spielform mit einer Regel wählen, die die geübte Technik belohnt (z. B. Punkt nur nach Pass) 2. Kleine Teams und kleines Feld, damit alle oft am Ball sind 3. Kurz spielen, unterbrechen, eine Beobachtung rückmelden, weiterspielen 4. Abschließend kurz klären, wann die Technik im Spiel gelungen ist (Kernkomponente: Spielregel, die die geübte Technik belohnt)\n- **Tätigkeit der Lehrkraft:** Leitet „Spielform / Zielspiel (Anwenden im Spiel)“ zu Sport – Sport Volleyball an: Spielform mit einer Regel wählen, die die geübte Technik belohnt (z. B. Punkt nur nach Pass)\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Sport – Sport Volleyball mittels Spielform / Zielspiel (Anwenden im Spiel): Kleine Teams und kleines Feld, damit alle oft am Ball sind Kurz spielen, unterbrechen, eine Beobachtung rückmelden, weiterspielen\n- **Materialien & OER:** Bälle oder Spielgeräte, Markierungshütchen, Leibchen\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- Kein eigener Prüfschritt im Ablauf.\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Anwenden in Spiel-, Gestaltungs- oder Ernstform – Spielform / Zielspiel (Anwenden im Spiel) (10 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Einstimmen und Bewegungsvorstellung aktivieren",
+            "durationMin": 5,
+            "methodId": "aufwaermen",
+            "methodName": "Aufwärmen / Aufwärmspiel",
+            "methodProcedure": "Methode „Aufwärmen / Aufwärmspiel“ am Thema Sport – Sport Volleyball: 1. Kleines Lauf- oder Fangspiel zur Erhöhung der Körpertemperatur 2. Mobilisation der Gelenke, die der Schwerpunkt belastet 3. Zwei bis drei spezielle Bewegungen, die auf die Technik der Stunde hinführen 4. Kurz ankündigen, was heute geübt wird (Kernkomponente: Vom allgemeinen zum speziellen, auf den Schwerpunkt bezogenen Aufwärmen)",
+            "teacherAction": "Leitet „Aufwärmen / Aufwärmspiel“ zu Sport – Sport Volleyball an: Kleines Lauf- oder Fangspiel zur Erhöhung der Körpertemperatur",
+            "learnerAction": "Erarbeiten Sport – Sport Volleyball mittels Aufwärmen / Aufwärmspiel: Mobilisation der Gelenke, die der Schwerpunkt belastet Zwei bis drei spezielle Bewegungen, die auf die Technik der Stunde hinführen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Ggf. Musik, Markierungen"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Vormachen und erklären",
+            "durationMin": 10,
+            "methodId": "demonstration-nachmachen",
+            "methodName": "Bewegungsdemonstration & Angeleitetes Nachmachen",
+            "methodProcedure": "Methode „Bewegungsdemonstration & Angeleitetes Nachmachen“ am Thema Sport – Sport Volleyball: 1. Maximal 2 Beobachtungspunkte benennen 2. Bewegung aus gut sichtbarer Perspektive vormachen 3. Lernende erproben sofort selbst und erhalten gezieltes Bewegungsfeedback (Kernkomponente: Reduktion auf 1–2 präzise Bewegungsmerkmale)",
+            "teacherAction": "Leitet „Bewegungsdemonstration & Angeleitetes Nachmachen“ zu Sport – Sport Volleyball an: Maximal 2 Beobachtungspunkte benennen",
+            "learnerAction": "Erarbeiten Sport – Sport Volleyball mittels Bewegungsdemonstration & Angeleitetes Nachmachen: Bewegung aus gut sichtbarer Perspektive vormachen Lernende erproben sofort selbst und erhalten gezieltes Bewegungsfeedback",
+            "groupAdaptations": {},
+            "materialsAndOer": "Geräte oder Sportgeräte für den vorgeführten Ablauf"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Üben mit Rückmeldung",
+            "durationMin": 20,
+            "methodId": "stationstraining-bewegung",
+            "methodName": "Zirkel- & Bewegungstraining (Motorische Stationen)",
+            "methodProcedure": "Methode „Zirkel- & Bewegungstraining (Motorische Stationen)“ am Thema Sport – Sport Volleyball: 1. Stationen mit klaren Aufgabenkarten und Sicherheitsregeln aufbauen 2. Kurze Demonstration der Ausführungsqualität 3. Getaktete Übungs- und Wechselintervalle in Kleingruppen 4. Gemeinsame Auswertung von Belastung und Technik (Kernkomponente: Klare Belastungs- und Wechselzeiten mit Ausführungsfokus)",
+            "teacherAction": "Leitet „Zirkel- & Bewegungstraining (Motorische Stationen)“ zu Sport – Sport Volleyball an: Stationen mit klaren Aufgabenkarten und Sicherheitsregeln aufbauen",
+            "learnerAction": "Erarbeiten Sport – Sport Volleyball mittels Zirkel- & Bewegungstraining (Motorische Stationen): Kurze Demonstration der Ausführungsqualität Getaktete Übungs- und Wechselintervalle in Kleingruppen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Stationskarten, Sport-/Übungsgeräte, Timer"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Anwenden in Spiel-, Gestaltungs- oder Ernstform",
+            "durationMin": 10,
+            "methodId": "spielform-zielspiel",
+            "methodName": "Spielform / Zielspiel (Anwenden im Spiel)",
+            "methodProcedure": "Methode „Spielform / Zielspiel (Anwenden im Spiel)“ am Thema Sport – Sport Volleyball: 1. Spielform mit einer Regel wählen, die die geübte Technik belohnt (z. B. Punkt nur nach Pass) 2. Kleine Teams und kleines Feld, damit alle oft am Ball sind 3. Kurz spielen, unterbrechen, eine Beobachtung rückmelden, weiterspielen 4. Abschließend kurz klären, wann die Technik im Spiel gelungen ist (Kernkomponente: Spielregel, die die geübte Technik belohnt)",
+            "teacherAction": "Leitet „Spielform / Zielspiel (Anwenden im Spiel)“ zu Sport – Sport Volleyball an: Spielform mit einer Regel wählen, die die geübte Technik belohnt (z. B. Punkt nur nach Pass)",
+            "learnerAction": "Erarbeiten Sport – Sport Volleyball mittels Spielform / Zielspiel (Anwenden im Spiel): Kleine Teams und kleines Feld, damit alle oft am Ball sind Kurz spielen, unterbrechen, eine Beobachtung rückmelden, weiterspielen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Bälle oder Spielgeräte, Markierungshütchen, Leibchen"
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Sport Volleyball\n- **Bereich:** Sport – Sport Volleyball\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden verbessern das obere Zuspiel im Volleyball, wenden technische Bewegungsmerkmale in Übungs- und Spielsituationen an und nutzen Rückmeldung.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Einstimmen und Bewegungsvorstellung aktivieren | Leitet „Aufwärmen / Aufwärmspiel“ zu Sport – Sport Volleyball an: Kleines Lauf- oder Fangspiel zur Erhöhung der Körpertemperatur | Erarbeiten Sport – Sport Volleyball mittels Aufwärmen / Aufwärmspiel: Mobilisation der Gelenke, die der Schwerpunkt belastet Zwei bis drei spezielle Bewegungen, die auf die Technik der Stunde hinführen | Aufwärmen / Aufwärmspiel · Plenum lehrergeleitet, Partner | Ggf. Musik, Markierungen |\n| 10 min | Vormachen und erklären | Leitet „Bewegungsdemonstration & Angeleitetes Nachmachen“ zu Sport – Sport Volleyball an: Maximal 2 Beobachtungspunkte benennen | Erarbeiten Sport – Sport Volleyball mittels Bewegungsdemonstration & Angeleitetes Nachmachen: Bewegung aus gut sichtbarer Perspektive vormachen Lernende erproben sofort selbst und erhalten gezieltes Bewegungsfeedback | Bewegungsdemonstration & Angeleitetes Nachmachen · Plenum lehrergeleitet, Einzel | Geräte oder Sportgeräte für den vorgeführten Ablauf |\n| 20 min | Üben mit Rückmeldung | Leitet „Zirkel- & Bewegungstraining (Motorische Stationen)“ zu Sport – Sport Volleyball an: Stationen mit klaren Aufgabenkarten und Sicherheitsregeln aufbauen | Erarbeiten Sport – Sport Volleyball mittels Zirkel- & Bewegungstraining (Motorische Stationen): Kurze Demonstration der Ausführungsqualität Getaktete Übungs- und Wechselintervalle in Kleingruppen | Zirkel- & Bewegungstraining (Motorische Stationen) · Partner, Kleingruppe kooperativ strukturiert | Stationskarten, Sport-/Übungsgeräte, Timer |\n| 10 min | Anwenden in Spiel-, Gestaltungs- oder Ernstform | Leitet „Spielform / Zielspiel (Anwenden im Spiel)“ zu Sport – Sport Volleyball an: Spielform mit einer Regel wählen, die die geübte Technik belohnt (z. B. Punkt nur nach Pass) | Erarbeiten Sport – Sport Volleyball mittels Spielform / Zielspiel (Anwenden im Spiel): Kleine Teams und kleines Feld, damit alle oft am Ball sind Kurz spielen, unterbrechen, eine Beobachtung rückmelden, weiterspielen | Spielform / Zielspiel (Anwenden im Spiel) · Kleingruppe kooperativ strukturiert | Bälle oder Spielgeräte, Markierungshütchen, Leibchen |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- Kein eigener Prüfschritt im Ablauf."
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Anwenden in Spiel-, Gestaltungs- oder Ernstform – Spielform / Zielspiel (Anwenden im Spiel) (10 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Sport · THEMA: Sport Volleyball · GESAMTDAUER: 45 min\nBildungsstufe: Sekundarstufe I · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden verbessern das obere Zuspiel im Volleyball, wenden technische Bewegungsmerkmale in Übungs- und Spielsituationen an und nutzen Rückmeldung.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Einstimmen und Bewegungsvorstellung aktivieren\",\"dauerMin\":5,\"methode\":\"Aufwärmen / Aufwärmspiel\"},{\"order\":\"2\",\"phase\":\"Vormachen und erklären\",\"dauerMin\":10,\"methode\":\"Bewegungsdemonstration & Angeleitetes Nachmachen\"},{\"order\":\"3\",\"phase\":\"Üben mit Rückmeldung\",\"dauerMin\":20,\"methode\":\"Zirkel- & Bewegungstraining (Motorische Stationen)\"},{\"order\":\"4\",\"phase\":\"Anwenden in Spiel-, Gestaltungs- oder Ernstform\",\"dauerMin\":10,\"methode\":\"Spielform / Zielspiel (Anwenden im Spiel)\"}]\nPrüfstatus: Formal gültig (45 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Sport Volleyball\n- **Bereich:** Sport – Sport Volleyball\n- **Dauer:** 45 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden verbessern das obere Zuspiel im Volleyball, wenden technische Bewegungsmerkmale in Übungs- und Spielsituationen an und nutzen Rückmeldung.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Einstimmen und Bewegungsvorstellung aktivieren | Leitet „Aufwärmen / Aufwärmspiel“ zu Sport – Sport Volleyball an: Kleines Lauf- oder Fangspiel zur Erhöhung der Körpertemperatur | Erarbeiten Sport – Sport Volleyball mittels Aufwärmen / Aufwärmspiel: Mobilisation der Gelenke, die der Schwerpunkt belastet Zwei bis drei spezielle Bewegungen, die auf die Technik der Stunde hinführen | Aufwärmen / Aufwärmspiel · Plenum lehrergeleitet, Partner | Ggf. Musik, Markierungen |\n| 10 min | Vormachen und erklären | Leitet „Bewegungsdemonstration & Angeleitetes Nachmachen“ zu Sport – Sport Volleyball an: Maximal 2 Beobachtungspunkte benennen | Erarbeiten Sport – Sport Volleyball mittels Bewegungsdemonstration & Angeleitetes Nachmachen: Bewegung aus gut sichtbarer Perspektive vormachen Lernende erproben sofort selbst und erhalten gezieltes Bewegungsfeedback | Bewegungsdemonstration & Angeleitetes Nachmachen · Plenum lehrergeleitet, Einzel | Geräte oder Sportgeräte für den vorgeführten Ablauf |\n| 20 min | Üben mit Rückmeldung | Leitet „Zirkel- & Bewegungstraining (Motorische Stationen)“ zu Sport – Sport Volleyball an: Stationen mit klaren Aufgabenkarten und Sicherheitsregeln aufbauen | Erarbeiten Sport – Sport Volleyball mittels Zirkel- & Bewegungstraining (Motorische Stationen): Kurze Demonstration der Ausführungsqualität Getaktete Übungs- und Wechselintervalle in Kleingruppen | Zirkel- & Bewegungstraining (Motorische Stationen) · Partner, Kleingruppe kooperativ strukturiert | Stationskarten, Sport-/Übungsgeräte, Timer |\n| 10 min | Anwenden in Spiel-, Gestaltungs- oder Ernstform | Leitet „Spielform / Zielspiel (Anwenden im Spiel)“ zu Sport – Sport Volleyball an: Spielform mit einer Regel wählen, die die geübte Technik belohnt (z. B. Punkt nur nach Pass) | Erarbeiten Sport – Sport Volleyball mittels Spielform / Zielspiel (Anwenden im Spiel): Kleine Teams und kleines Feld, damit alle oft am Ball sind Kurz spielen, unterbrechen, eine Beobachtung rückmelden, weiterspielen | Spielform / Zielspiel (Anwenden im Spiel) · Kleingruppe kooperativ strukturiert | Bälle oder Spielgeräte, Markierungshütchen, Leibchen |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- Kein eigener Prüfschritt im Ablauf.\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Anwenden in Spiel-, Gestaltungs- oder Ernstform – Spielform / Zielspiel (Anwenden im Spiel) (10 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"aufwaermen\",\"name\":\"Aufwärmen / Aufwärmspiel\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Allgemeines und spezielles Aufwärmen mit kleinem Spiel, Mobilisation und Bewegungen, die auf den Schwerpunkt der Stunde vorbereiten.\",\"problem\":\"Ohne Vorbereitung steigt das Verletzungsrisiko, und die Lernenden sind körperlich und gedanklich noch nicht beim Thema.\",\"durchfuehrung\":[\"Kleines Lauf- oder Fangspiel zur Erhöhung der Körpertemperatur\",\"Mobilisation der Gelenke, die der Schwerpunkt belastet\",\"Zwei bis drei spezielle Bewegungen, die auf die Technik der Stunde hinführen\",\"Kurz ankündigen, was heute geübt wird\"],\"material\":[\"Ggf. Musik\",\"Markierungen\"],\"raumhinweis\":\"Sporthalle, Sportplatz oder Außengelände\",\"kernkomponente\":[\"Vom allgemeinen zum speziellen, auf den Schwerpunkt bezogenen Aufwärmen\"],\"qualitaetsrisiko\":[\"Zu lang und ohne Bezug zum Stundenschwerpunkt\",\"Statisches Dehnen statt dynamischer Mobilisation vor schnellkräftigen Belastungen\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"programm\",\"befund\":\"Strukturierte Aufwärmprogramme senken das Verletzungsrisiko im Jugend- und Vereinssport deutlich.\",\"quelle\":\"Herman et al. 2012 (Systematic Review); Soligard et al. 2008 (FIFA 11+)\",\"geltung\":\"Sportunterricht und Vereinssport, Jugendliche und Erwachsene\",\"umstritten\":\"Leistungseffekte hängen von Art und Dauer des Aufwärmens ab\"}],\"quellen\":[{\"titel\":\"Weineck, J. (2019): Optimales Training. Spitta\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Wikipedia: Aufwärmen\",\"url\":\"https://de.wikipedia.org/wiki/Aufw%C3%A4rmen\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"demonstration-nachmachen\",\"name\":\"Bewegungsdemonstration & Angeleitetes Nachmachen\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Präzise Vorführung eines Bewegungs- oder Handlungsablaufs in Real- und Zeitlupe mit fokussierten Beobachtungspunkten und sofortigem Nachvollzug.\",\"problem\":\"Komplexe motorische Abläufe (Sport, Musik, Labor, Kunst) lassen sich sprachlich allein nicht präzise vermitteln.\",\"durchfuehrung\":[\"Maximal 2 Beobachtungspunkte benennen\",\"Bewegung aus gut sichtbarer Perspektive vormachen\",\"Lernende erproben sofort selbst und erhalten gezieltes Bewegungsfeedback\"],\"material\":[\"Geräte oder Sportgeräte für den vorgeführten Ablauf\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Reduktion auf 1–2 präzise Bewegungsmerkmale\"],\"qualitaetsrisiko\":[\"Informationsüberlastung durch zu viele Korrekturhinweise gleichzeitig\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul-, Berufs- und Hochschulbereich\",\"umstritten\":\"Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Bewegungslernen\",\"url\":\"https://de.wikipedia.org/wiki/Bewegungslernen\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"stationstraining-bewegung\",\"name\":\"Zirkel- & Bewegungstraining (Motorische Stationen)\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Zeitlich getakteter Durchlauf durch differenzierte Bewegungs- oder Fertigkeitsstationen mit unmittelbarer Selbst- und Partnerkorrektur.\",\"problem\":\"Hohe aktive Bewegungs- und Übungszeit für alle Lernenden gleichzeitig ist im Frontalbetrieb kaum erreichbar.\",\"durchfuehrung\":[\"Stationen mit klaren Aufgabenkarten und Sicherheitsregeln aufbauen\",\"Kurze Demonstration der Ausführungsqualität\",\"Getaktete Übungs- und Wechselintervalle in Kleingruppen\",\"Gemeinsame Auswertung von Belastung und Technik\"],\"material\":[\"Stationskarten\",\"Sport-/Übungsgeräte\",\"Timer\"],\"raumhinweis\":\"Sporthalle oder Fachraum\",\"kernkomponente\":[\"Klare Belastungs- und Wechselzeiten mit Ausführungsfokus\"],\"qualitaetsrisiko\":[\"Unsaubere Technik unter Zeitdruck ohne Korrekturschleife\"],\"evidenz\":[{\"grad\":\"C\",\"befund\":\"Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.\",\"quelle\":\"Meyer 1987; Mühlhausen 2023\",\"geltung\":\"Deutschsprachiger Schul-, Berufs- und Hochschulbereich\",\"umstritten\":\"Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung\"}],\"quellen\":[{\"titel\":\"Wikipedia: Zirkeltraining\",\"url\":\"https://de.wikipedia.org/wiki/Zirkeltraining\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"spielform-zielspiel\",\"name\":\"Spielform / Zielspiel (Anwenden im Spiel)\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Kurze, vereinfachte Spielform, in der die geübte Technik oder Taktik unter Spielbedingungen angewendet wird (z. B. 3 gegen 3 auf kleinem Feld mit Zusatzregel).\",\"problem\":\"Geübte Bewegungen werden isoliert beherrscht, aber im Spiel unter Zeit- und Gegnerdruck nicht abgerufen.\",\"durchfuehrung\":[\"Spielform mit einer Regel wählen, die die geübte Technik belohnt (z. B. Punkt nur nach Pass)\",\"Kleine Teams und kleines Feld, damit alle oft am Ball sind\",\"Kurz spielen, unterbrechen, eine Beobachtung rückmelden, weiterspielen\",\"Abschließend kurz klären, wann die Technik im Spiel gelungen ist\"],\"material\":[\"Bälle oder Spielgeräte\",\"Markierungshütchen\",\"Leibchen\"],\"raumhinweis\":\"Sporthalle, Sportplatz oder Außengelände\",\"kernkomponente\":[\"Spielregel, die die geübte Technik belohnt\",\"Kleine Teams, viele Aktionen je Person\"],\"qualitaetsrisiko\":[\"Freies Spiel ohne Bezug zur geübten Technik\",\"Wenige starke Spielende dominieren\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Spielgemäße Vermittlungsansätze (Teaching Games for Understanding) verbessern Spielverständnis und Entscheidungsverhalten bei vergleichbarem Technikerwerb.\",\"quelle\":\"Harvey & Jarrett 2014 (Review zu TGfU)\",\"geltung\":\"Sportunterricht Sek I und Sek II, Vereinssport\",\"umstritten\":\"Technikerwerb im Vergleich zu isoliertem Üben uneinheitlich\"}],\"quellen\":[{\"titel\":\"Größing, S. (2007): Einführung in die Sportdidaktik. Limpert\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Harvey, S. & Jarrett, K. (2014): A review of the game-centred approaches to teaching and coaching literature since 2006. Physical Education and Sport Pedagogy 19(3)\",\"quelltyp\":\"fachliteratur\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    },
+    {
+      "scenario_id": "GS16",
+      "source": "elaborate_plan deterministic (not server LLM)",
+      "result": {
+        "quelle": "deterministisch",
+        "dauerMs": 1.8,
+        "pruefung": {
+          "gueltig": true,
+          "meldungen": [],
+          "endzustand": [
+            "fehlvorstellungen-sichtbar",
+            "vorwissen-aktiviert",
+            "problem-erschlossen",
+            "erstwissen-ungesichert",
+            "prozedur-gelaeufig",
+            "wissen-konsolidiert",
+            "lernstand-diagnostiziert"
+          ],
+          "dauerMin": 60,
+          "reichweite": "r3",
+          "wiederkehr": [
+            {
+              "anzahl": 3,
+              "baustein": "abrufquiz"
+            }
+          ],
+          "dauerAusserhalbMin": 15
+        },
+        "ausarbeitung": "# Unterrichtsentwurf: Chemie – Chemie Stofftrennung\n\n- **Gesamtdauer:** 60 min · **Prüfstatus:** Gültig\n\n## 1. Rahmendaten\n- **Titel:** Chemie Stofftrennung\n- **Bereich:** Chemie – Chemie Stofftrennung\n- **Dauer:** 60 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden planen und führen Filtration und Eindampfen sicher durch, erklären die genutzten Stoffeigenschaften und beurteilen die Trennverfahren.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Freihandexperiment“ zu Chemie – Chemie Stofftrennung an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben | Erarbeiten Chemie – Chemie Stofftrennung mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen | Freihandexperiment · Plenum lehrergeleitet, Partner | Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze) |\n| 16 min | Modellieren und erklären | Leitet „Kriteriengeleitete Beobachtung“ zu Chemie – Chemie Stofftrennung an: Beobachtungsfrage klären und Kriterien festlegen | Erarbeiten Chemie – Chemie Stofftrennung mittels Kriteriengeleitete Beobachtung: Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten Beobachtungen als Zeichnung, Tabelle oder Text festhalten | Kriteriengeleitete Beobachtung · Einzel, Partner | Beobachtungsobjekt oder Vorgang (Original, Präparat oder Video), Beobachtungsbogen mit Kriterien, Bei Bedarf Lupe, Fernglas, Mikroskop oder Stoppuhr |\n| 27 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Chemie – Chemie Stofftrennung an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Chemie – Chemie Stofftrennung mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 12 min | Verteilt und verschachtelt wiederholen | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Chemie – Chemie Stofftrennung an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Chemie – Chemie Stofftrennung mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Abrufquiz (ohne Notendruck)“ zu Chemie – Chemie Stofftrennung an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Chemie – Chemie Stofftrennung mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n\n### Durchführung Phase für Phase\n#### 1. Vorwissen aktivieren – Freihandexperiment (5 min)\n- **Methodisches Vorgehen:** Methode „Freihandexperiment“ am Thema Chemie – Chemie Stofftrennung: 1. Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben 2. Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen 3. Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen 4. Erklärungsversuche sammeln und als Frage oder Vermutung für die weitere Arbeit festhalten (Kernkomponente: Alltagsgegenstände statt Geräteaufbau)\n- **Tätigkeit der Lehrkraft:** Leitet „Freihandexperiment“ zu Chemie – Chemie Stofftrennung an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Chemie – Chemie Stofftrennung mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen\n- **Materialien & OER:** Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze)\n#### 2. Modellieren und erklären – Kriteriengeleitete Beobachtung (16 min)\n- **Methodisches Vorgehen:** Methode „Kriteriengeleitete Beobachtung“ am Thema Chemie – Chemie Stofftrennung: 1. Beobachtungsfrage klären und Kriterien festlegen 2. Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten 3. Beobachtungen als Zeichnung, Tabelle oder Text festhalten 4. Protokolle vergleichen und Beobachtung von Deutung trennen 5. Befunde auf die Frage beziehen und deuten (Kernkomponente: Beobachtungsfrage)\n- **Tätigkeit der Lehrkraft:** Leitet „Kriteriengeleitete Beobachtung“ zu Chemie – Chemie Stofftrennung an: Beobachtungsfrage klären und Kriterien festlegen\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Chemie – Chemie Stofftrennung mittels Kriteriengeleitete Beobachtung: Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten Beobachtungen als Zeichnung, Tabelle oder Text festhalten\n- **Materialien & OER:** Beobachtungsobjekt oder Vorgang (Original, Präparat oder Video), Beobachtungsbogen mit Kriterien, Bei Bedarf Lupe, Fernglas, Mikroskop oder Stoppuhr\n#### 3. Geleitete, dann selbstständige Übung – Peer-Tutoring (27 min)\n- **Methodisches Vorgehen:** Methode „Peer-Tutoring“ am Thema Chemie – Chemie Stofftrennung: 1. Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben 2. Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben 3. Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine 4. Auf Signal nach etwa zehn Minuten die Rollen tauschen 5. Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf (Kernkomponente: Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit)\n- **Tätigkeit der Lehrkraft:** Leitet „Peer-Tutoring“ zu Chemie – Chemie Stofftrennung an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Chemie – Chemie Stofftrennung mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine\n- **Materialien & OER:** Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel\n#### 4. Verteilt und verschachtelt wiederholen – Numbered Heads Together (Nummerierte Köpfe) (12 min)\n- **Methodisches Vorgehen:** Methode „Numbered Heads Together (Nummerierte Köpfe)“ am Thema Chemie – Chemie Stofftrennung: 1. Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. 2. Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. 3. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. (Kernkomponente: Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können)\n- **Tätigkeit der Lehrkraft:** Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Chemie – Chemie Stofftrennung an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Chemie – Chemie Stofftrennung mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.\n- **Materialien & OER:** Aufgabenkarte/Tafel, Würfel oder Zufallszahl\n#### 5. Wiederkehr in Folgestunden (3× à 5 min) – Abrufquiz (ohne Notendruck) (in Folgestunden, 15 min)\n- **Methodisches Vorgehen:** Methode „Abrufquiz (ohne Notendruck)“ am Thema Chemie – Chemie Stofftrennung: 1. Drei bis acht Fragen ohne Hilfsmittel beantworten 2. Lösungen vergleichen 3. Lücken notieren 4. Nach einigen Tagen mit gemischten Fragen wiederholen (Kernkomponente: Abruf aus dem Gedächtnis)\n- **Tätigkeit der Lehrkraft:** Leitet „Abrufquiz (ohne Notendruck)“ zu Chemie – Chemie Stofftrennung an: Drei bis acht Fragen ohne Hilfsmittel beantworten\n- **Tätigkeit der Schülerinnen und Schüler:** Erarbeiten Chemie – Chemie Stofftrennung mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren\n- **Materialien & OER:** Fragen auf Papier oder im Quizsystem\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Verteilt und verschachtelt wiederholen – Numbered Heads Together (Nummerierte Köpfe) (12 min)\n- **Wiederkehr in Folgestunden:** Abrufquiz (ohne Notendruck) (3× à 5 min, außerhalb der 60 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Verteilt und verschachtelt wiederholen – Numbered Heads Together (Nummerierte Köpfe) (12 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_",
+        "thematischeTabelle": [
+          {
+            "key": "step-0",
+            "orderLabel": "1",
+            "phaseLabel": "Vorwissen aktivieren",
+            "durationMin": 5,
+            "methodId": "freihandexperiment",
+            "methodName": "Freihandexperiment",
+            "methodProcedure": "Methode „Freihandexperiment“ am Thema Chemie – Chemie Stofftrennung: 1. Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben 2. Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen 3. Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen 4. Erklärungsversuche sammeln und als Frage oder Vermutung für die weitere Arbeit festhalten (Kernkomponente: Alltagsgegenstände statt Geräteaufbau)",
+            "teacherAction": "Leitet „Freihandexperiment“ zu Chemie – Chemie Stofftrennung an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben",
+            "learnerAction": "Erarbeiten Chemie – Chemie Stofftrennung mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen",
+            "groupAdaptations": {},
+            "materialsAndOer": "Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze)"
+          },
+          {
+            "key": "step-1",
+            "orderLabel": "2",
+            "phaseLabel": "Modellieren und erklären",
+            "durationMin": 16,
+            "methodId": "kriteriengeleitete-beobachtung",
+            "methodName": "Kriteriengeleitete Beobachtung",
+            "methodProcedure": "Methode „Kriteriengeleitete Beobachtung“ am Thema Chemie – Chemie Stofftrennung: 1. Beobachtungsfrage klären und Kriterien festlegen 2. Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten 3. Beobachtungen als Zeichnung, Tabelle oder Text festhalten 4. Protokolle vergleichen und Beobachtung von Deutung trennen 5. Befunde auf die Frage beziehen und deuten (Kernkomponente: Beobachtungsfrage)",
+            "teacherAction": "Leitet „Kriteriengeleitete Beobachtung“ zu Chemie – Chemie Stofftrennung an: Beobachtungsfrage klären und Kriterien festlegen",
+            "learnerAction": "Erarbeiten Chemie – Chemie Stofftrennung mittels Kriteriengeleitete Beobachtung: Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten Beobachtungen als Zeichnung, Tabelle oder Text festhalten",
+            "groupAdaptations": {},
+            "materialsAndOer": "Beobachtungsobjekt oder Vorgang (Original, Präparat oder Video), Beobachtungsbogen mit Kriterien, Bei Bedarf Lupe, Fernglas, Mikroskop oder Stoppuhr"
+          },
+          {
+            "key": "step-2",
+            "orderLabel": "3",
+            "phaseLabel": "Geleitete, dann selbstständige Übung",
+            "durationMin": 27,
+            "methodId": "peer-tutoring",
+            "methodName": "Peer-Tutoring",
+            "methodProcedure": "Methode „Peer-Tutoring“ am Thema Chemie – Chemie Stofftrennung: 1. Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben 2. Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben 3. Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine 4. Auf Signal nach etwa zehn Minuten die Rollen tauschen 5. Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf (Kernkomponente: Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit)",
+            "teacherAction": "Leitet „Peer-Tutoring“ zu Chemie – Chemie Stofftrennung an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben",
+            "learnerAction": "Erarbeiten Chemie – Chemie Stofftrennung mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel"
+          },
+          {
+            "key": "step-3",
+            "orderLabel": "4",
+            "phaseLabel": "Verteilt und verschachtelt wiederholen",
+            "durationMin": 12,
+            "methodId": "numbered-heads-together",
+            "methodName": "Numbered Heads Together (Nummerierte Köpfe)",
+            "methodProcedure": "Methode „Numbered Heads Together (Nummerierte Köpfe)“ am Thema Chemie – Chemie Stofftrennung: 1. Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. 2. Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. 3. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. (Kernkomponente: Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können)",
+            "teacherAction": "Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Chemie – Chemie Stofftrennung an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.",
+            "learnerAction": "Erarbeiten Chemie – Chemie Stofftrennung mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.",
+            "groupAdaptations": {},
+            "materialsAndOer": "Aufgabenkarte/Tafel, Würfel oder Zufallszahl"
+          },
+          {
+            "key": "step-4",
+            "orderLabel": "5",
+            "phaseLabel": "Wiederkehr in Folgestunden (3× à 5 min)",
+            "durationMin": 0,
+            "methodId": "abrufquiz",
+            "methodName": "Abrufquiz (ohne Notendruck)",
+            "methodProcedure": "Methode „Abrufquiz (ohne Notendruck)“ am Thema Chemie – Chemie Stofftrennung: 1. Drei bis acht Fragen ohne Hilfsmittel beantworten 2. Lösungen vergleichen 3. Lücken notieren 4. Nach einigen Tagen mit gemischten Fragen wiederholen (Kernkomponente: Abruf aus dem Gedächtnis)",
+            "teacherAction": "Leitet „Abrufquiz (ohne Notendruck)“ zu Chemie – Chemie Stofftrennung an: Drei bis acht Fragen ohne Hilfsmittel beantworten",
+            "learnerAction": "Erarbeiten Chemie – Chemie Stofftrennung mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren",
+            "groupAdaptations": {},
+            "materialsAndOer": "Fragen auf Papier oder im Quizsystem",
+            "wiederkehr": true,
+            "dauerAusserhalbMin": 15
+          }
+        ],
+        "entwurf": {
+          "planungsprofil": {
+            "id": "schule",
+            "angenommen": false,
+            "dokument": "Unterrichtsentwurf",
+            "einheit": "Unterrichtsstunde",
+            "groessereEinheit": "Unterrichtsreihe",
+            "lehrende": "Lehrkraft",
+            "lernende": "Schülerinnen und Schüler"
+          },
+          "spalten": {
+            "zeit": "Zeit",
+            "phase": "Phase",
+            "lehrende": "Tätigkeit der Lehrkraft",
+            "lernende": "Tätigkeit der Schülerinnen und Schüler",
+            "methode": "Methode und Sozialform",
+            "medien": "Medien"
+          },
+          "kernfelder": [
+            {
+              "id": "rahmendaten",
+              "name": "Rahmendaten: Titel, Bereich, Dauer, Ort, Zielgruppe",
+              "titel": "Rahmendaten",
+              "inhalt": "- **Titel:** Chemie Stofftrennung\n- **Bereich:** Chemie – Chemie Stofftrennung\n- **Dauer:** 60 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf"
+            },
+            {
+              "id": "lernvoraussetzungen",
+              "name": "Lernvoraussetzungen",
+              "titel": "Lernvoraussetzungen der Schülerinnen und Schüler",
+              "inhalt": "- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben"
+            },
+            {
+              "id": "ziele",
+              "name": "Ziele oder Lernergebnisse",
+              "titel": "Ziele oder Lernergebnisse",
+              "inhalt": "- **Hauptziel:** Die Lernenden planen und führen Filtration und Eindampfen sicher durch, erklären die genutzten Stoffeigenschaften und beurteilen die Trennverfahren.\n- **Begleitziele:** keine"
+            },
+            {
+              "id": "einordnung",
+              "name": "Einordnung in die größere Einheit",
+              "titel": "Einordnung in die Unterrichtsreihe",
+              "inhalt": "Unterrichtsreihe nicht angegeben."
+            },
+            {
+              "id": "verlauf",
+              "name": "Verlaufsplan: Zeit, Phase, Tätigkeit, Methode und Sozialform, Medien",
+              "titel": "Verlaufsplan der Unterrichtsstunde",
+              "inhalt": "| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Freihandexperiment“ zu Chemie – Chemie Stofftrennung an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben | Erarbeiten Chemie – Chemie Stofftrennung mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen | Freihandexperiment · Plenum lehrergeleitet, Partner | Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze) |\n| 16 min | Modellieren und erklären | Leitet „Kriteriengeleitete Beobachtung“ zu Chemie – Chemie Stofftrennung an: Beobachtungsfrage klären und Kriterien festlegen | Erarbeiten Chemie – Chemie Stofftrennung mittels Kriteriengeleitete Beobachtung: Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten Beobachtungen als Zeichnung, Tabelle oder Text festhalten | Kriteriengeleitete Beobachtung · Einzel, Partner | Beobachtungsobjekt oder Vorgang (Original, Präparat oder Video), Beobachtungsbogen mit Kriterien, Bei Bedarf Lupe, Fernglas, Mikroskop oder Stoppuhr |\n| 27 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Chemie – Chemie Stofftrennung an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Chemie – Chemie Stofftrennung mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 12 min | Verteilt und verschachtelt wiederholen | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Chemie – Chemie Stofftrennung an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Chemie – Chemie Stofftrennung mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Abrufquiz (ohne Notendruck)“ zu Chemie – Chemie Stofftrennung an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Chemie – Chemie Stofftrennung mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |"
+            },
+            {
+              "id": "lernerfolg",
+              "name": "Sicherung und Kontrolle des Lernerfolgs",
+              "titel": "Sicherung und Kontrolle des Lernerfolgs",
+              "inhalt": "- **Sicherung:** Verteilt und verschachtelt wiederholen – Numbered Heads Together (Nummerierte Köpfe) (12 min)\n- **Wiederkehr in Folgestunden:** Abrufquiz (ohne Notendruck) (3× à 5 min, außerhalb der 60 min)"
+            },
+            {
+              "id": "reflexion",
+              "name": "Reflexion und Evaluation",
+              "titel": "Reflexion und Evaluation",
+              "inhalt": "- **Abschluss:** Verteilt und verschachtelt wiederholen – Numbered Heads Together (Nummerierte Köpfe) (12 min)"
+            }
+          ],
+          "module": [
+            {
+              "id": "sachanalyse",
+              "name": "Sachanalyse",
+              "inhalt": ""
+            },
+            {
+              "id": "didaktische-begruendung",
+              "name": "Didaktische Begründung",
+              "inhalt": ""
+            },
+            {
+              "id": "differenzierung",
+              "name": "Differenzierung",
+              "inhalt": ""
+            },
+            {
+              "id": "erwartungshorizont",
+              "name": "Erwartungshorizont",
+              "inhalt": ""
+            }
+          ]
+        },
+        "llmBriefing": {
+          "zweck": "Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren",
+          "ausfuehrungHinweis": "Nutze dieses vorab gefilterte Briefing direkt in deinem eigenen LLM (z. B. Claude, ChatGPT, Ollama), ohne weitere Katalog-Abfragen. Erfinde keine Methoden, Studien oder URLs außerhalb der enthaltenen FMT-Katalogdaten.",
+          "systemPrompt": "Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). Erstelle einen praxisfertigen, klar gegliederten deutschen Entwurf (Unterrichtsentwurf) im Markdown-Format (KEIN JSON, direkt lesbares Markdown!).\nBEGRIFFE DES PLANUNGSPROFILS: Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe. Spalten des Verlaufsplans: Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien.\nVERBINDLICHE STRUKTUR (sieben Kernfelder in dieser Reihenfolge, Inhalt aus dem mitgelieferten Entwurf):\n1. ## Rahmendaten\n2. ## Lernvoraussetzungen der Schülerinnen und Schüler\n3. ## Ziele oder Lernergebnisse\n4. ## Einordnung in die Unterrichtsreihe\n5. ## Verlaufsplan der Unterrichtsstunde\n6. ## Sicherung und Kontrolle des Lernerfolgs\n7. ## Reflexion und Evaluation\nDanach die Module zum Ausfüllen: Sachanalyse, Didaktische Begründung, Differenzierung, Erwartungshorizont (nur als Überschrift mit Platz, nichts erfinden).\nMETHODENTREUE: Setze im Verlaufsplan JEDE ausgewählte FMT-Methode um – übertrage ihre originalen Durchführungsschritte & Kernkomponenten explizit auf das konkrete Thema (inkl. Arbeitsimpulsen, Übergängen, Materialien und WLO-OER-Links mit exakter wwwurl). Binnendifferenzierung: Matrix-Empfehlungen mit dem Hinweis ausweisen, dass es sich um Werte der FMT-Punktematrix handelt, nicht um empirische Effektstärken.\nSTRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs. Übernimm die exakten Phasendauern (Summe = Gesamtdauer).\nLEITPLANKEN:\n- Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.\n- Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.\n- Kennzeichne, was übernommen und was erzeugt ist.\n- Beschreibe Gruppen, keine einzelnen Lernenden.",
+          "userPrompt": "AUSGESTALTUNG DES UNTERRICHTSENTWURFS (Markdown):\nFACH: Chemie · THEMA: Chemie Stofftrennung · GESAMTDAUER: 60 min\nBildungsstufe: Sekundarstufe I · Planungsprofil: Schule · Lehrende: Lehrkraft · Lernende: Schülerinnen und Schüler · Einheit: Unterrichtsstunde · größere Einheit: Unterrichtsreihe\nLernziele:\nDie Lernenden planen und führen Filtration und Eindampfen sicher durch, erklären die genutzten Stoffeigenschaften und beurteilen die Trennverfahren.\n\n\nPhasenfolge:\n[{\"order\":\"1\",\"phase\":\"Vorwissen aktivieren\",\"dauerMin\":5,\"methode\":\"Freihandexperiment\"},{\"order\":\"2\",\"phase\":\"Modellieren und erklären\",\"dauerMin\":16,\"methode\":\"Kriteriengeleitete Beobachtung\"},{\"order\":\"3\",\"phase\":\"Geleitete, dann selbstständige Übung\",\"dauerMin\":27,\"methode\":\"Peer-Tutoring\"},{\"order\":\"4\",\"phase\":\"Verteilt und verschachtelt wiederholen\",\"dauerMin\":12,\"methode\":\"Numbered Heads Together (Nummerierte Köpfe)\"},{\"order\":\"5\",\"phase\":\"Wiederkehr in Folgestunden (3× à 5 min)\",\"dauerMin\":0,\"methode\":\"Abrufquiz (ohne Notendruck)\"}]\nPrüfstatus: Formal gültig (60 min)\n\nEntwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n## 1. Rahmendaten\n- **Titel:** Chemie Stofftrennung\n- **Bereich:** Chemie – Chemie Stofftrennung\n- **Dauer:** 60 min (Unterrichtsstunde)\n- **Ort:** nicht angegeben\n- **Zielgruppe:** Sekundarstufe I · Schülerinnen und Schüler\n- **Dokument:** Unterrichtsentwurf\n\n## 2. Lernvoraussetzungen der Schülerinnen und Schüler\n- **Vorwissen:** nicht angegeben\n- **Sprachniveau:** nicht angegeben\n- **Teilgruppen:** keine angegeben\n\n## 3. Ziele oder Lernergebnisse\n- **Hauptziel:** Die Lernenden planen und führen Filtration und Eindampfen sicher durch, erklären die genutzten Stoffeigenschaften und beurteilen die Trennverfahren.\n- **Begleitziele:** keine\n\n## 4. Einordnung in die Unterrichtsreihe\nUnterrichtsreihe nicht angegeben.\n\n## 5. Verlaufsplan der Unterrichtsstunde\n| Zeit | Phase | Tätigkeit der Lehrkraft | Tätigkeit der Schülerinnen und Schüler | Methode und Sozialform | Medien |\n|---|---|---|---|---|---|\n| 5 min | Vorwissen aktivieren | Leitet „Freihandexperiment“ zu Chemie – Chemie Stofftrennung an: Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben | Erarbeiten Chemie – Chemie Stofftrennung mittels Freihandexperiment: Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen | Freihandexperiment · Plenum lehrergeleitet, Partner | Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze) |\n| 16 min | Modellieren und erklären | Leitet „Kriteriengeleitete Beobachtung“ zu Chemie – Chemie Stofftrennung an: Beobachtungsfrage klären und Kriterien festlegen | Erarbeiten Chemie – Chemie Stofftrennung mittels Kriteriengeleitete Beobachtung: Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten Beobachtungen als Zeichnung, Tabelle oder Text festhalten | Kriteriengeleitete Beobachtung · Einzel, Partner | Beobachtungsobjekt oder Vorgang (Original, Präparat oder Video), Beobachtungsbogen mit Kriterien, Bei Bedarf Lupe, Fernglas, Mikroskop oder Stoppuhr |\n| 27 min | Geleitete, dann selbstständige Übung | Leitet „Peer-Tutoring“ zu Chemie – Chemie Stofftrennung an: Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben | Erarbeiten Chemie – Chemie Stofftrennung mittels Peer-Tutoring: Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine | Peer-Tutoring · Partner | Aufgabenkarten oder Aufgabenblatt mit Lösungen, Karte mit der Korrekturroutine, Timer oder Signal für den Rollenwechsel |\n| 12 min | Verteilt und verschachtelt wiederholen | Leitet „Numbered Heads Together (Nummerierte Köpfe)“ zu Chemie – Chemie Stofftrennung an: Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen. | Erarbeiten Chemie – Chemie Stofftrennung mittels Numbered Heads Together (Nummerierte Köpfe): Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann. Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung. | Numbered Heads Together (Nummerierte Köpfe) · Kleingruppe kooperativ strukturiert, Plenum lehrergeleitet | Aufgabenkarte/Tafel, Würfel oder Zufallszahl |\n| in Folgestunden (15 min) | Wiederkehr in Folgestunden (3× à 5 min) | Leitet „Abrufquiz (ohne Notendruck)“ zu Chemie – Chemie Stofftrennung an: Drei bis acht Fragen ohne Hilfsmittel beantworten | Erarbeiten Chemie – Chemie Stofftrennung mittels Abrufquiz (ohne Notendruck): Lösungen vergleichen Lücken notieren | Abrufquiz (ohne Notendruck) · Einzel | Fragen auf Papier oder im Quizsystem |\n\n## 6. Sicherung und Kontrolle des Lernerfolgs\n- **Sicherung:** Verteilt und verschachtelt wiederholen – Numbered Heads Together (Nummerierte Köpfe) (12 min)\n- **Wiederkehr in Folgestunden:** Abrufquiz (ohne Notendruck) (3× à 5 min, außerhalb der 60 min)\n\n## 7. Reflexion und Evaluation\n- **Abschluss:** Verteilt und verschachtelt wiederholen – Numbered Heads Together (Nummerierte Köpfe) (12 min)\n\n## Module (Unterrichtsentwurf)\n\n### Sachanalyse\n_auszufüllen_\n\n### Didaktische Begründung\n_auszufüllen_\n\n### Differenzierung\n_auszufüllen_\n\n### Erwartungshorizont\n_auszufüllen_\n\nFMT-Katalogdaten (Durchführung, Kernkomponenten, Risiken, Evidenz, Quellen):\n[{\"kennung\":\"freihandexperiment\",\"name\":\"Freihandexperiment\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Lernende oder Lehrkraft zeigen mit Alltagsgegenständen und ohne Geräteaufbau in wenigen Minuten ein Phänomen, das die Klasse genau beschreibt und zu erklären versucht.\",\"problem\":\"Ein Phänomen soll ohne Rüstzeit und Gerätebarriere unmittelbar erlebt werden, damit eine Frage entsteht, die den Unterricht trägt.\",\"durchfuehrung\":[\"Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben\",\"Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen\",\"Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen\",\"Erklärungsversuche sammeln und als Frage oder Vermutung für die weitere Arbeit festhalten\"],\"material\":[\"Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze)\"],\"kernkomponente\":[\"Alltagsgegenstände statt Geräteaufbau\",\"Ein deutlich sichtbares, oft überraschendes Phänomen\",\"Erst beschreiben, dann Erklärungsversuche sammeln\"],\"qualitaetsrisiko\":[\"Verblüffung ohne fachliche Klärung: der Effekt bleibt als Zaubertrick in Erinnerung\",\"Das Phänomen ist physikalisch komplexer, als es aussieht, und wird mit einer verkürzten oder falschen Erklärung abgeschlossen\",\"Der Versuch ist von hinten nicht zu sehen\"],\"evidenz\":[{\"grad\":\"C\",\"evidenzBezug\":\"methode\",\"befund\":\"Verbreitete fachdidaktische Praxis; keine kontrollierte Studie zur Methode selbst. Demonstrationen fördern Verständnis vor allem dann, wenn Lernende vorher vorhersagen und danach deuten.\",\"quelle\":\"Hilscher 2004; Crouch et al. 2004\",\"geltung\":\"Physik- und Chemieunterricht, deutschsprachige Fachdidaktik; Befund zu Demonstrationen aus der Hochschulphysik\"}],\"quellen\":[{\"titel\":\"Wikipedia: Freihandexperiment\",\"url\":\"https://de.wikipedia.org/wiki/Freihandexperiment\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Hilscher (Hrsg.) (2004): Physikalische Freihandexperimente. Aulis\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Kircher, Girwidz & Häußler (Hrsg.) (2015): Physikdidaktik. Theorie und Praxis. Springer\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"kriteriengeleitete-beobachtung\",\"name\":\"Kriteriengeleitete Beobachtung\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende beobachten ein Objekt oder einen Vorgang nach vorab festgelegten Kriterien, halten die Beobachtungen fest und trennen sie von der Deutung, um belastbare Befunde zu einer Frage zu gewinnen.\",\"problem\":\"Lernende sehen ohne Auftrag das Auffällige statt des fachlich Wichtigen und vermischen, was sie wahrnehmen, mit dem, was sie vermuten.\",\"durchfuehrung\":[\"Beobachtungsfrage klären und Kriterien festlegen\",\"Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten\",\"Beobachtungen als Zeichnung, Tabelle oder Text festhalten\",\"Protokolle vergleichen und Beobachtung von Deutung trennen\",\"Befunde auf die Frage beziehen und deuten\"],\"material\":[\"Beobachtungsobjekt oder Vorgang (Original, Präparat oder Video)\",\"Beobachtungsbogen mit Kriterien\",\"Bei Bedarf Lupe, Fernglas, Mikroskop oder Stoppuhr\"],\"kernkomponente\":[\"Beobachtungsfrage\",\"Vorab festgelegte Beobachtungskriterien\",\"Protokoll mit Zeichnung, Tabelle oder Text\",\"Trennung von Beobachtung und Deutung\"],\"qualitaetsrisiko\":[\"Ungerichtetes Anschauen ohne Frage und Kriterien\",\"Deutungen stehen als Beobachtung im Protokoll\",\"Zu viele Kriterien auf einmal überfordern die Wahrnehmung\"],\"evidenz\":[{\"grad\":\"C\",\"evidenzBezug\":\"methode\",\"befund\":\"Beobachten ist als eigene Erkenntnismethode in Kompetenzmodellen beschrieben; die Beobachtungsleistung hängt stark vom Vorwissen ab. Keine kontrollierte Studie zur Unterrichtsmethode selbst\",\"quelle\":\"Wellnitz & Mayer 2013; Kohlhauf, Rutke & Neuhaus 2011\",\"geltung\":\"Biologieunterricht und frühe naturwissenschaftliche Bildung, deutschsprachiger Raum\"}],\"quellen\":[{\"titel\":\"Wikipedia: Beobachtung\",\"url\":\"https://de.wikipedia.org/wiki/Beobachtung\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Wellnitz & Mayer (2013): Erkenntnismethoden in der Biologie. Entwicklung und Evaluation eines Kompetenzmodells. Zeitschrift für Didaktik der Naturwissenschaften 19\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Kohlhauf, Rutke & Neuhaus (2011): Influence of Previous Knowledge, Language Skills and Domain-specific Interest on Observation Competency. Journal of Science Education and Technology 20\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"peer-tutoring\",\"name\":\"Peer-Tutoring\",\"reichweite\":\"r2\",\"kurzbeschreibung\":\"Lernende üben einen bereits eingeführten Stoff in festen Tutor-Tutand-Paaren: Eine Person stellt die Aufgaben und korrigiert nach einer festen Routine, die andere antwortet, dann wechseln die Rollen.\",\"problem\":\"In der Übungsphase kommt die einzelne Person im Klassenverband selten zu Wort und erhält kaum sofortige Rückmeldung auf ihre Antworten.\",\"durchfuehrung\":[\"Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben\",\"Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben\",\"Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine\",\"Auf Signal nach etwa zehn Minuten die Rollen tauschen\",\"Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf\"],\"material\":[\"Aufgabenkarten oder Aufgabenblatt mit Lösungen\",\"Karte mit der Korrekturroutine\",\"Timer oder Signal für den Rollenwechsel\"],\"raumhinweis\":\"Paare sitzen nebeneinander oder gegenüber; die Lehrkraft geht herum und hört zu\",\"kernkomponente\":[\"Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit\",\"Eingeübte Korrekturroutine: Fehler benennen, richtige Lösung zeigen, Aufgabe erneut lösen lassen\",\"Aufgaben mit Lösungen in der Hand der tutorierenden Person\"],\"qualitaetsrisiko\":[\"Tutorin oder Tutor sagt die Lösung vor, statt die Aufgabe nach der Korrektur erneut lösen zu lassen\",\"Dauerhaft feste Rollen (stark hilft schwach) ohne Rollenwechsel beschämen und nehmen der stärkeren Person Übungszeit\",\"Aufgaben ohne eindeutige Lösung überfordern die Korrektur durch Gleichaltrige\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Metaanalysen finden kleine bis mittlere positive Effekte auf die Leistung der Tutanden (Cohen, Kulik & Kulik 1982: etwa 0,40 Standardabweichungen) und kleinere, ebenfalls positive Effekte für die Tutorinnen und Tutoren (etwa 0,33). Strukturierte Programme mit Rollenwechsel wie CWPT und PALS sind in kontrollierten Studien belegt.\",\"quelle\":\"Cohen, Kulik & Kulik 1982; Leung 2015; Greenwood, Delquadri & Hall 1989; Fuchs et al. 1997\",\"geltung\":\"Vor allem Lesen, Rechtschreiben und Mathematik in Primarstufe und Sekundarstufe I; strukturierte, vorab trainierte Programme\",\"umstritten\":\"Effekte hängen an Struktur, Training und Aufgabenart; für offene, wenig strukturierte Paararbeit gelten sie nicht\"}],\"quellen\":[{\"titel\":\"Cohen, P. A., Kulik, J. A. & Kulik, C.-L. C. (1982): Educational outcomes of tutoring: A meta-analysis of findings. American Educational Research Journal 19(2)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Greenwood, C. R., Delquadri, J. C. & Hall, R. V. (1989): Longitudinal effects of classwide peer tutoring. Journal of Educational Psychology 81(3)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Fuchs, D., Fuchs, L. S., Mathes, P. G. & Simmons, D. C. (1997): Peer-Assisted Learning Strategies: Making classrooms more responsive to diversity. American Educational Research Journal 34(1)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Topping, K. J. (1996): The effectiveness of peer tutoring in further and higher education: A typology and review of the literature. Higher Education 32(3)\",\"quelltyp\":\"fachliteratur\"},{\"titel\":\"Leung, K. C. (2015): Preliminary empirical model of crucial determinants of best practice for peer tutoring on academic achievement. Journal of Educational Psychology 107(2)\",\"quelltyp\":\"fachliteratur\"}]},{\"kennung\":\"numbered-heads-together\",\"name\":\"Numbered Heads Together (Nummerierte Köpfe)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kooperative Kurzmethode nach Kagan: Teams erarbeiten gemeinsam eine Antwort, alle Gruppenmitglieder erhalten Nummern und eine zufällig gezogene Nummer präsentiert für das Team.\",\"problem\":\"In klassischer Gruppenarbeit übernehmen wenige Leistungsstarke das Reden, während andere passiv bleiben.\",\"durchfuehrung\":[\"Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.\",\"Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann.\",\"Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung.\"],\"material\":[\"Aufgabenkarte/Tafel\",\"Würfel oder Zufallszahl\"],\"raumhinweis\":\"Klassenraum\",\"kernkomponente\":[\"Zufällige Auswahl der Nummer sichert, dass alle im Team die Lösung erklären können\",\"Kurze „Köpfe zusammen“-Beratung vor dem Aufruf\"],\"qualitaetsrisiko\":[\"Wird die Nummer vor der Beratung genannt, arbeiten die übrigen Teammitglieder nicht mit.\"],\"evidenz\":[{\"grad\":\"B\",\"evidenzBezug\":\"methode\",\"befund\":\"Strukturierte kooperative Abrufverfahren mit individueller Verantwortlichkeit steigern aktive Beteiligung und Aufgabenleistung auch bei leistungsschwächeren Lernenden.\",\"quelle\":\"Slavin (1995); Maheady et al. (2006)\",\"geltung\":\"Primar- und Sekundarstufe, besonders in heterogenen Klassen.\"}],\"quellen\":[{\"titel\":\"Wikipedia: Kooperatives Lernen\",\"url\":\"https://de.wikipedia.org/wiki/Kooperatives_Lernen\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"}]},{\"kennung\":\"abrufquiz\",\"name\":\"Abrufquiz (ohne Notendruck)\",\"reichweite\":\"r1\",\"kurzbeschreibung\":\"Kurzes, unbenotetes Abrufen von Wissen aus dem Gedächtnis mit unmittelbarer Rückmeldung zur Festigung.\",\"problem\":\"Gelerntes wird schnell vergessen, und erneutes Lesen täuscht Sicherheit vor.\",\"durchfuehrung\":[\"Drei bis acht Fragen ohne Hilfsmittel beantworten\",\"Lösungen vergleichen\",\"Lücken notieren\",\"Nach einigen Tagen mit gemischten Fragen wiederholen\"],\"material\":[\"Fragen auf Papier oder im Quizsystem\"],\"kernkomponente\":[\"Abruf aus dem Gedächtnis\",\"Geringe Bewertungsrelevanz\",\"Rückmeldung\"],\"qualitaetsrisiko\":[\"Wiedererkennen statt Abruf\",\"Notendruck\"],\"evidenz\":[{\"grad\":\"A\",\"evidenzBezug\":\"methode\",\"befund\":\"Testing-Effekt g ≈ 0,50–0,61; im regulären Unterricht g ≈ 0,50\",\"quelle\":\"Rowland 2014; Adesope et al. 2017; Yang et al. 2021\",\"geltung\":\"Labor und regulärer Unterricht, Schule und Hochschule; international\"},{\"grad\":\"A\",\"evidenzBezug\":\"prinzip\",\"befund\":\"Verteilte Wiederholung verbessert das Behalten gegenüber massierter\",\"quelle\":\"Cepeda et al. 2006; Dunlosky et al. 2013\",\"geltung\":\"Überwiegend Labor und Hochschule, USA\"}],\"quellen\":[{\"titel\":\"Wikipedia (en): Testing effect\",\"url\":\"https://en.wikipedia.org/wiki/Testing_effect\",\"quelltyp\":\"wikipedia\",\"lizenz\":\"CC BY-SA 4.0\"},{\"titel\":\"Yang et al. (2021): Testing boosts classroom learning (Psychological Bulletin)\",\"quelltyp\":\"fachliteratur\"}]}]",
+          "jsonMode": false,
+          "maxTokens": 3200,
+          "leitplanken": [
+            "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+            "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+            "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+            "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft.",
+            "Methoden, Reihenfolge und Kernkomponenten sind vorgegeben und werden nicht geändert.",
+            "Aussagen zur Wirksamkeit stammen nur aus dem Katalog, mit Grad, Geltung und Bezug.",
+            "Kennzeichne, was übernommen und was erzeugt ist.",
+            "Beschreibe Gruppen, keine einzelnen Lernenden."
+          ]
+        },
+        "leitplanken": [
+          "Der Prüfer ist ein struktureller Filter – ein gültiger Ablauf ist kein Qualitätsurteil über die Durchführung.",
+          "Jede Regelmeldung weist aus, ob sie formal, empirisch belegt [E], gefolgert [S] oder gesetzt [A] ist.",
+          "Werte hoch-inferenter Facetten (A1, D1) sind didaktische Einschätzungen, keine objektiven Tatsachen.",
+          "Evidenzbefunde gelten immer nur mit ihrer genannten Geltung und Gegenposition; die didaktische Entscheidung bleibt bei der Lehrkraft."
+        ],
+        "ablaufvorlage": "Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da."
+      }
+    }
+  ]
+}
