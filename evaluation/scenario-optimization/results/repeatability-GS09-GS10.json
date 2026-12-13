@@ -1,0 +1,251 @@
+{
+  "run_id": "repeatability-2026-12-13-b",
+  "cases": [
+    {
+      "scenario_id": "GS09",
+      "identical": true,
+      "baseline": {
+        "chain_id": "urteilsbildung",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "u1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "entdeckendes-lernen",
+            "dauerMin": 15,
+            "kettenschritt": "u2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "fishbowl",
+            "dauerMin": 20,
+            "kettenschritt": "u3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "selbstevaluation-bogen",
+            "dauerMin": 5,
+            "kettenschritt": "u4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "entdeckendes-lernen",
+            "minutes": 15,
+            "status": "entwurf"
+          },
+          {
+            "id": "fishbowl",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "selbstevaluation-bogen",
+            "minutes": 5,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "urteilsbildung",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "u1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "entdeckendes-lernen",
+            "dauerMin": 15,
+            "kettenschritt": "u2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "fishbowl",
+            "dauerMin": 20,
+            "kettenschritt": "u3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "selbstevaluation-bogen",
+            "dauerMin": 5,
+            "kettenschritt": "u4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "entdeckendes-lernen",
+            "minutes": 15,
+            "status": "entwurf"
+          },
+          {
+            "id": "fishbowl",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "selbstevaluation-bogen",
+            "minutes": 5,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    },
+    {
+      "scenario_id": "GS10",
+      "identical": true,
+      "baseline": {
+        "chain_id": "prozedur",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "p1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "deduktives-erlaeutern",
+            "dauerMin": 15,
+            "kettenschritt": "p2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "peer-tutoring",
+            "dauerMin": 20,
+            "kettenschritt": "p3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "einzelarbeit-uebung",
+            "dauerMin": 5,
+            "kettenschritt": "p4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "partnerarbeit",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "deduktives-erlaeutern",
+            "minutes": 15,
+            "status": "entwurf"
+          },
+          {
+            "id": "peer-tutoring",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "einzelarbeit-uebung",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "partnerarbeit",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "prozedur",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "p1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "deduktives-erlaeutern",
+            "dauerMin": 15,
+            "kettenschritt": "p2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "peer-tutoring",
+            "dauerMin": 20,
+            "kettenschritt": "p3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "einzelarbeit-uebung",
+            "dauerMin": 5,
+            "kettenschritt": "p4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "partnerarbeit",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "deduktives-erlaeutern",
+            "minutes": 15,
+            "status": "entwurf"
+          },
+          {
+            "id": "peer-tutoring",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "einzelarbeit-uebung",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "partnerarbeit",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    }
+  ]
+}
