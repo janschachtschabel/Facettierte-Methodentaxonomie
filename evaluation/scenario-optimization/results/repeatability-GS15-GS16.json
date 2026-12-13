@@ -1,0 +1,251 @@
+{
+  "run_id": "repeatability-2026-12-13-b",
+  "cases": [
+    {
+      "scenario_id": "GS15",
+      "identical": true,
+      "baseline": {
+        "chain_id": "fertigkeit-bewegung",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "aufwaermen",
+            "dauerMin": 5,
+            "kettenschritt": "b1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "demonstration-nachmachen",
+            "dauerMin": 10,
+            "kettenschritt": "b2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "stationstraining-bewegung",
+            "dauerMin": 20,
+            "kettenschritt": "b3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "spielform-zielspiel",
+            "dauerMin": 10,
+            "kettenschritt": "b4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "aufwaermen",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "demonstration-nachmachen",
+            "minutes": 10,
+            "status": "entwurf"
+          },
+          {
+            "id": "stationstraining-bewegung",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "spielform-zielspiel",
+            "minutes": 10,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "fertigkeit-bewegung",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "aufwaermen",
+            "dauerMin": 5,
+            "kettenschritt": "b1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "demonstration-nachmachen",
+            "dauerMin": 10,
+            "kettenschritt": "b2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "stationstraining-bewegung",
+            "dauerMin": 20,
+            "kettenschritt": "b3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "spielform-zielspiel",
+            "dauerMin": 10,
+            "kettenschritt": "b4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "aufwaermen",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "demonstration-nachmachen",
+            "minutes": 10,
+            "status": "entwurf"
+          },
+          {
+            "id": "stationstraining-bewegung",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "spielform-zielspiel",
+            "minutes": 10,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    },
+    {
+      "scenario_id": "GS16",
+      "identical": true,
+      "baseline": {
+        "chain_id": "prozedur",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "freihandexperiment",
+            "dauerMin": 5,
+            "kettenschritt": "p1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "kriteriengeleitete-beobachtung",
+            "dauerMin": 16,
+            "kettenschritt": "p2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "peer-tutoring",
+            "dauerMin": 27,
+            "kettenschritt": "p3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 12,
+            "kettenschritt": "p4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "abrufquiz",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "freihandexperiment",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "kriteriengeleitete-beobachtung",
+            "minutes": 16,
+            "status": "entwurf"
+          },
+          {
+            "id": "peer-tutoring",
+            "minutes": 27,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 12,
+            "status": "entwurf"
+          },
+          {
+            "id": "abrufquiz",
+            "minutes": 0,
+            "status": "kuratiert"
+          }
+        ],
+        "valid": true,
+        "minutes": 60
+      },
+      "replay": {
+        "chain_id": "prozedur",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "freihandexperiment",
+            "dauerMin": 5,
+            "kettenschritt": "p1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "kriteriengeleitete-beobachtung",
+            "dauerMin": 16,
+            "kettenschritt": "p2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "peer-tutoring",
+            "dauerMin": 27,
+            "kettenschritt": "p3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 12,
+            "kettenschritt": "p4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "abrufquiz",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "freihandexperiment",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "kriteriengeleitete-beobachtung",
+            "minutes": 16,
+            "status": "entwurf"
+          },
+          {
+            "id": "peer-tutoring",
+            "minutes": 27,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 12,
+            "status": "entwurf"
+          },
+          {
+            "id": "abrufquiz",
+            "minutes": 0,
+            "status": "kuratiert"
+          }
+        ],
+        "valid": true,
+        "minutes": 60
+      }
+    }
+  ]
+}
