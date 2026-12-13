@@ -1,0 +1,225 @@
+{
+  "run_id": "repeatability-2026-12-13-b",
+  "cases": [
+    {
+      "scenario_id": "GS19",
+      "identical": true,
+      "baseline": {
+        "chain_id": "problemloesen",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "q1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "entdeckendes-lernen",
+            "dauerMin": 36,
+            "kettenschritt": "q2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "strukturlegetechnik",
+            "dauerMin": 22,
+            "kettenschritt": "q3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "transferaufgabe",
+            "dauerMin": 27,
+            "kettenschritt": "q4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "entdeckendes-lernen",
+            "minutes": 36,
+            "status": "entwurf"
+          },
+          {
+            "id": "strukturlegetechnik",
+            "minutes": 22,
+            "status": "entwurf"
+          },
+          {
+            "id": "transferaufgabe",
+            "minutes": 27,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 90
+      },
+      "replay": {
+        "chain_id": "problemloesen",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "q1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "entdeckendes-lernen",
+            "dauerMin": 36,
+            "kettenschritt": "q2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "strukturlegetechnik",
+            "dauerMin": 22,
+            "kettenschritt": "q3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "transferaufgabe",
+            "dauerMin": 27,
+            "kettenschritt": "q4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "entdeckendes-lernen",
+            "minutes": 36,
+            "status": "entwurf"
+          },
+          {
+            "id": "strukturlegetechnik",
+            "minutes": 22,
+            "status": "entwurf"
+          },
+          {
+            "id": "transferaufgabe",
+            "minutes": 27,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 90
+      }
+    },
+    {
+      "scenario_id": "GS20",
+      "identical": true,
+      "baseline": {
+        "chain_id": "urteilsbildung",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "u1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "erotematik",
+            "dauerMin": 13,
+            "kettenschritt": "u2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "fishbowl",
+            "dauerMin": 20,
+            "kettenschritt": "u3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitzlicht",
+            "dauerMin": 7,
+            "kettenschritt": "u4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "erotematik",
+            "minutes": 13,
+            "status": "entwurf"
+          },
+          {
+            "id": "fishbowl",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "blitzlicht",
+            "minutes": 7,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "urteilsbildung",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "stummer-impuls",
+            "dauerMin": 5,
+            "kettenschritt": "u1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "erotematik",
+            "dauerMin": 13,
+            "kettenschritt": "u2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "fishbowl",
+            "dauerMin": 20,
+            "kettenschritt": "u3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitzlicht",
+            "dauerMin": 7,
+            "kettenschritt": "u4"
+          }
+        ],
+        "methods": [
+          {
+            "id": "stummer-impuls",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "erotematik",
+            "minutes": 13,
+            "status": "entwurf"
+          },
+          {
+            "id": "fishbowl",
+            "minutes": 20,
+            "status": "entwurf"
+          },
+          {
+            "id": "blitzlicht",
+            "minutes": 7,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    }
+  ]
+}
