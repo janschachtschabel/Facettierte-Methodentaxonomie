@@ -355,6 +355,18 @@ export interface Funktionskette {
   kernHandlungen?: string[];
   /** Preferred proof/assessment forms (Constructive Alignment / Backwash). */
   nachweis?: string[];
+  /** Macro topology archetype (5 basic topologies + domain cycle). */
+  topologie?: 'i-ps' | 'ps-i' | 'sandwich' | 'ganzaufgabe-4cid' | 'adaptiv-verzweigt' | 'zyklus';
+  /** FMT 4.1 situation signals (from data/vocab.json `situationssignal`) that indicate this chain. */
+  situationssignale?: string[];
+  /** Recommended group-size range [min, max] for this chain. */
+  gruppeEmpfohlen?: [number, number];
+  /** Delivery modes unsuitable for this chain (e.g. ['online'] for lab/movement chains). */
+  modiUngeeignet?: string[];
+  /** True when the chain works well without reading/writing (ohneSchrift / schrift-gering). */
+  ohneSchriftGeeignet?: boolean;
+  /** True for domain-specific cycles (penalized when subject does not match); false/omitted for domain-general chains. */
+  domaenenSpezifisch?: boolean;
   /** Evidence basis of the step sequence (FMT 2.0); a chain without it is a setting of the data. */
   grundlage?: Grundlage;
   /** Source of the chain, shown with its basis. */

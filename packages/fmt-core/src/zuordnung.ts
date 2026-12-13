@@ -3617,11 +3617,21 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         : null;
       // Full-taxonomy 7-field process/chain scoring when planning from free text without explicit structured zieltyp.
       if (!wahl && given(anfrage.text)) {
+        const sitScheme = data.schemes.find((sc) => sc.id === 'situationssignal');
+        const sitCtx = leseSignale({
+          text: fold(String(anfrage.text)),
+          felder: a as Record<string, unknown>,
+          bereich: String(a.fachbereich || gelesen.fach?.fachbereich || ''),
+          kettePruefung: false,
+          technikNichtGefragt: false,
+          schrittWissensart: []
+        });
+        const aktiveSit = (sitScheme?.werte || []).map((w) => w.id).filter((id) => sitCtx.gilt(id));
         const prozessSignale = extrahiereProzessSignale(
           String(anfrage.text),
           a as Record<string, unknown>,
           gelesen.fach?.fachbereich,
-          { zieltypExplizit: false }
+          { zieltypExplizit: false, situationssignale: aktiveSit, klasse: sitCtx.klasse }
         );
         const gerankt = bewerteKetten(data.ketten, prozessSignale);
         const top = gerankt[0];

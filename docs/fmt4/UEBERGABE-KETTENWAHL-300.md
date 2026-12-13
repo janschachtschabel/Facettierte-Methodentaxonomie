@@ -199,3 +199,32 @@ $$S(k, s) = S_{\text{Ziele}} + S_{\text{Fachlogik}} + S_{\text{Didaktik/CLT}} + 
 - **`fachbereichFremd` (Fachsystematik):** **`−1,4 Pp`** (`63,5 % → 62,1 %`)
 - **`ansatzMatch` (Didaktischer Ansatz):** **`−1,0 Pp`** (`63,5 % → 62,5 %`)
 - **`zeitZuKurz` (`mindestZeitMin`):** **`−0,4 Pp`** (`63,5 % → 63,1 %`)
+
+---
+
+## 8. Iteration 6: Ausbau auf 28 Taxonomie-Parameter & 5-Fold-CV (`ketten-fix`)
+
+### 8.1 Was in Iteration 5 noch fehlte (Audit gegen alle 7 Bereiche & 5 Grundtopologien)
+Der Vergleich der 7 Interdependenz-Bereiche und 5 Grundtopologien mit `matcher.lesen()` und `data/vocab.json` zeigte, dass zahlreiche bereits existierende FMT-4.1-Parameter in Iteration 5 noch gar nicht in `bewerteKetten()` einflossen:
+- **Feld 1 (Ziele):** `lernfunktion` (F04, `155/293` Szenarien, Abgleich gegen `schritte[].funktion`), `liefert`
+- **Feld 2 (Fachlogik):** native FMT-F03-`handlung` (`84/293` Szenarien), 33 datengetriebene `situationssignale` aus `data/vocab.json`, saubere Trennung **`domaenenSpezifisch`** (nur echte Fachzyklen wie `experiment`, `quellenarbeit`, `sprechen`, `aufgabenbasiert`, `fertigkeit-bewegung`, `kondition-training`, `vollstaendige-handlung` erhalten `fachfremd`-Malus — domänenübergreifende Ketten wie `prozedur` funktionieren in Jura, Buchführung, Geografie genauso wie in Mathe!)
+- **Feld 3 (Didaktik & Kognition):** Klassenstufen-Kipppunkt (`klasse` Kl. 1–5 vs. Kl. 6+/Sek II/Hochschule, Expertise Reversal), Guard gegen falsches `ansatz=diagnose-feedback` bei bloßem „erkennen“
+- **Feld 4 (Lernende):** saubere Trennung zwischen **Heterogenität** („diagnostizierte LRS/ADHS“) und echtem **Diagnosebedarf** (`Lernstand`/`Übergangsdiagnose`), `ohneSchrift` / `schrift-gering` (`ohneSchriftGeeignet`)
+- **Feld 5 (Soziales & Lehrkraft):** `gruppe` (`278/293` Szenarien vs. `gruppeEmpfohlen`), `interaktion`
+- **Feld 6 (Kontext & Ressourcen):** `modus` / Synchronität (`online`, `hybrid`, `asynchron` vs. `modiUngeeignet`), `termine` (mehrteilig/Block), `simulationsraum`
+- **Feld 7 (Topologie & Laufzeit):** explizite `topologie` (`i-ps`, `ps-i`, `sandwich`, `ganzaufgabe-4cid`, `adaptiv-verzweigt`, `zyklus`) auf allen 25 Ketten; bereinigtes Spezialisten-Gating (auch `stundenstellung` und `situationssignale` zählen als positiver Anlass).
+
+### 8.2 Messergebnisse Iteration 6 (strenge 5-fache Kreuzvalidierung & Live-App)
+
+| Messung | Exact Chain Match | Acceptable Match | Top-2 | Top-3 | Delta vs. `main` (`937aff5`) |
+|---|---:|---:|---:|---:|---|
+| **Baseline `main` (`937aff5` + `e5-fp32`)** | `42,3 %` (`118/279`) | `75,6 %` (`211/279`) | — | — | Ausgangsbasis |
+| **Iteration 5 (13 Parameter, Live-API)** | `58,1 %` (`162/279`) | `81,7 %` (`228/279`) | — | — | `+15,8 Pp` Exact / `+6,1 Pp` Acc |
+| **Iteration 6 (28 Parameter, 5-Fold CV Out-of-Sample, `n=293`)** | **`72,7 %`** (`213/293`) | **`93,5 %`** (`274/293`) | — | — | **`+30,4 Pp` Exact / `+17,9 Pp` Acc** |
+| **Iteration 6 (28 Parameter, Full-Set, `n=293`)** | **`73,7 %`** (`216/293`) | **`93,5 %`** (`274/293`) | **`81,9 %`** | **`86,7 %`** | Overfitting-Gap nur `1,0 Pp` Exact / `0,0 Pp` Acc |
+| **Iteration 6 Live-App End-to-End (`/api/v1/plan` + `e5-fp32`)** | **`69,9 %`** (`195/279`) | **`91,0 %`** (`254/279`) | — | — | **`+27,6 Pp` Exact / `+15,4 Pp` Acc** (`299/300` Pläne, `0` Abstürze) |
+
+### 8.3 Wichtige empirische Erkenntnis aus der 28-Parameter-Ablation
+- **Top-Treiber in der Leave-One-Feature-Out-Ablation:** `kernHandlung` (`−12,3 Pp`), `zieltypText` (`−3,4 Pp`), `spezialistOhneAnlass` (`−2,4 Pp`), `raumMatch` (`−1,7 Pp`), `fachbereichMatch` (`−1,0 Pp`), `ansatzMatch` (`−1,0 Pp` Exact / `−1,7 Pp` Acc), `stundenstellungMatch` (`−0,7 Pp`), `handlungFmtMatch` (FMT-F03 nativ, `−0,7 Pp`), `zeitOptimal` (`−0,7 Pp`), `cltSequenz` (`−0,3 Pp`), `zeitZuKurz` (`−0,3 Pp`), `fachbereichFremd` (`−0,3 Pp`).
+- **Methodischer Befund zu breiten vs. spezifischen Signalen:** Breite Anker (`fachanker-nawi-technik`, pauschaler Kl.-1–5-Bonus, generisches `lernfunktion`-Matching) wirken als Rauschen, wenn sie Spezialketten pauschal aufwerten — der 5-Fold-Sweep regelt diese Gewichte automatisch auf `0` und zeigt, dass sie als **Ausschluss-/Grenzbedingungen (Kipppunkte)** und **fachspezifische Schranken** statt als pauschale Pluspunkte wirken müssen.
+

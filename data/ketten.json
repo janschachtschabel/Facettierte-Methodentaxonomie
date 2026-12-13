@@ -162,7 +162,16 @@
     "nachweis": [
       "schriftlich",
       "muendlich"
-    ]
+    ],
+    "topologie": "sandwich",
+    "domaenenSpezifisch": false,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      6,
+      120
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false
   },
   {
     "id": "prozedur",
@@ -273,7 +282,8 @@
       "sprachen",
       "beruf-praxis",
       "nawi-technik",
-      "aesthetik"
+      "aesthetik",
+      "gesellschaft"
     ],
     "bildungsstufen": [
       "primar",
@@ -301,7 +311,18 @@
     "nachweis": [
       "schriftlich",
       "praktisch"
-    ]
+    ],
+    "topologie": "i-ps",
+    "domaenenSpezifisch": false,
+    "situationssignale": [
+      "latein"
+    ],
+    "gruppeEmpfohlen": [
+      1,
+      80
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false
   },
   {
     "id": "problemloesen",
@@ -423,14 +444,14 @@
       "beruf-praxis"
     ],
     "bildungsstufen": [
+      "primar",
       "sek1",
       "sek2",
       "berufsbildung",
-      "hochschule"
+      "hochschule",
+      "erwachsenenbildung"
     ],
-    "ungeeignetBeiStufe": [
-      "primar"
-    ],
+    "ungeeignetBeiStufe": [],
     "sequenzlogik": "ps-i",
     "anleitung": [
       "geleitet",
@@ -448,7 +469,16 @@
     "nachweis": [
       "schriftlich",
       "produkt"
-    ]
+    ],
+    "topologie": "ps-i",
+    "domaenenSpezifisch": false,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      4,
+      40
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false
   },
   {
     "id": "faktenwissen",
@@ -576,7 +606,16 @@
     "nachweis": [
       "schriftlich",
       "muendlich"
-    ]
+    ],
+    "topologie": "i-ps",
+    "domaenenSpezifisch": false,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      1,
+      100
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false
   },
   {
     "id": "fuenf-e",
@@ -713,12 +752,15 @@
     "fachbereiche": [
       "nawi-technik",
       "mathe-informatik",
-      "gesellschaft"
+      "gesellschaft",
+      "aesthetik"
     ],
     "bildungsstufen": [
       "primar",
       "sek1",
-      "sek2"
+      "sek2",
+      "hochschule",
+      "erwachsenenbildung"
     ],
     "sequenzlogik": "ps-i",
     "anleitung": [
@@ -737,7 +779,16 @@
     "nachweis": [
       "schriftlich",
       "muendlich"
-    ]
+    ],
+    "topologie": "ps-i",
+    "domaenenSpezifisch": false,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      6,
+      35
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "pbl-siebensprung",
@@ -900,7 +951,16 @@
     "nachweis": [
       "muendlich",
       "produkt"
-    ]
+    ],
+    "topologie": "ps-i",
+    "domaenenSpezifisch": false,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      6,
+      30
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false
   },
   {
     "id": "direkte-instruktion",
@@ -1057,7 +1117,19 @@
     "nachweis": [
       "schriftlich",
       "praktisch"
-    ]
+    ],
+    "topologie": "i-ps",
+    "domaenenSpezifisch": false,
+    "situationssignale": [
+      "maschinensicherheit",
+      "gefahrstoff"
+    ],
+    "gruppeEmpfohlen": [
+      1,
+      120
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "kooperatives-lernen",
@@ -1194,7 +1266,16 @@
     "nachweis": [
       "muendlich",
       "produkt"
-    ]
+    ],
+    "topologie": "sandwich",
+    "domaenenSpezifisch": false,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      8,
+      40
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false
   },
   {
     "id": "produktion",
@@ -1346,7 +1427,21 @@
     "nachweis": [
       "produkt",
       "praktisch"
-    ]
+    ],
+    "topologie": "zyklus",
+    "domaenenSpezifisch": false,
+    "situationssignale": [
+      "kreativ",
+      "programmieren",
+      "medienproduktion",
+      "perspektivkonstruktion"
+    ],
+    "gruppeEmpfohlen": [
+      4,
+      35
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "projektlernen",
@@ -1488,7 +1583,16 @@
     "nachweis": [
       "produkt",
       "muendlich"
-    ]
+    ],
+    "topologie": "ganzaufgabe-4cid",
+    "domaenenSpezifisch": false,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      6,
+      40
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false
   },
   {
     "id": "urteilsbildung",
@@ -1642,7 +1746,19 @@
     "nachweis": [
       "muendlich",
       "schriftlich"
-    ]
+    ],
+    "topologie": "zyklus",
+    "domaenenSpezifisch": false,
+    "situationssignale": [
+      "debatte",
+      "kontroverse"
+    ],
+    "gruppeEmpfohlen": [
+      8,
+      45
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false
   },
   {
     "id": "fertigkeit-bewegung",
@@ -1794,7 +1910,21 @@
     ],
     "nachweis": [
       "praktisch"
-    ]
+    ],
+    "topologie": "i-ps",
+    "domaenenSpezifisch": true,
+    "situationssignale": [
+      "praktisch-motorisch"
+    ],
+    "gruppeEmpfohlen": [
+      4,
+      35
+    ],
+    "modiUngeeignet": [
+      "online",
+      "asynchron"
+    ],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "kondition-training",
@@ -1912,7 +2042,19 @@
     ],
     "nachweis": [
       "praktisch"
-    ]
+    ],
+    "topologie": "i-ps",
+    "domaenenSpezifisch": true,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      4,
+      35
+    ],
+    "modiUngeeignet": [
+      "online",
+      "asynchron"
+    ],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "vollstaendige-handlung",
@@ -2046,11 +2188,13 @@
     ],
     "fachbereiche": [
       "beruf-praxis",
-      "nawi-technik"
+      "nawi-technik",
+      "gesellschaft"
     ],
     "bildungsstufen": [
       "berufsbildung",
       "sek1",
+      "sek2",
       "erwachsenenbildung"
     ],
     "ungeeignetBeiStufe": [
@@ -2079,7 +2223,18 @@
     "nachweis": [
       "praktisch",
       "produkt"
-    ]
+    ],
+    "topologie": "ganzaufgabe-4cid",
+    "domaenenSpezifisch": true,
+    "situationssignale": [
+      "praxis-handwerk"
+    ],
+    "gruppeEmpfohlen": [
+      4,
+      30
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "experiment",
@@ -2226,7 +2381,8 @@
       90
     ],
     "fachbereiche": [
-      "nawi-technik"
+      "nawi-technik",
+      "gesellschaft"
     ],
     "bildungsstufen": [
       "primar",
@@ -2256,7 +2412,19 @@
     "nachweis": [
       "praktisch",
       "schriftlich"
-    ]
+    ],
+    "topologie": "zyklus",
+    "domaenenSpezifisch": true,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      4,
+      32
+    ],
+    "modiUngeeignet": [
+      "online",
+      "asynchron"
+    ],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "sprechen",
@@ -2428,7 +2596,18 @@
     ],
     "nachweis": [
       "muendlich"
-    ]
+    ],
+    "topologie": "i-ps",
+    "domaenenSpezifisch": true,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      4,
+      32
+    ],
+    "modiUngeeignet": [
+      "asynchron"
+    ],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "erfahrung",
@@ -2584,7 +2763,21 @@
     ],
     "nachweis": [
       "muendlich"
-    ]
+    ],
+    "topologie": "zyklus",
+    "domaenenSpezifisch": false,
+    "situationssignale": [
+      "sensibel",
+      "theater"
+    ],
+    "gruppeEmpfohlen": [
+      4,
+      35
+    ],
+    "modiUngeeignet": [
+      "asynchron"
+    ],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "simulation",
@@ -2739,7 +2932,25 @@
     "nachweis": [
       "muendlich",
       "praktisch"
-    ]
+    ],
+    "raeume": [
+      "simulationsraum",
+      "fachraum"
+    ],
+    "topologie": "zyklus",
+    "domaenenSpezifisch": false,
+    "situationssignale": [
+      "beratungskontext",
+      "theater"
+    ],
+    "gruppeEmpfohlen": [
+      6,
+      35
+    ],
+    "modiUngeeignet": [
+      "asynchron"
+    ],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "rezeption",
@@ -2885,7 +3096,18 @@
     "nachweis": [
       "muendlich",
       "schriftlich"
-    ]
+    ],
+    "topologie": "zyklus",
+    "domaenenSpezifisch": false,
+    "situationssignale": [
+      "fachanker-aesthetik"
+    ],
+    "gruppeEmpfohlen": [
+      4,
+      50
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "aufgabenbasiert",
@@ -3037,7 +3259,16 @@
       "muendlich",
       "schriftlich",
       "produkt"
-    ]
+    ],
+    "topologie": "ps-i",
+    "domaenenSpezifisch": true,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      6,
+      35
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false
   },
   {
     "id": "quellenarbeit",
@@ -3183,7 +3414,18 @@
     "nachweis": [
       "schriftlich",
       "muendlich"
-    ]
+    ],
+    "topologie": "zyklus",
+    "domaenenSpezifisch": true,
+    "situationssignale": [
+      "karikatur"
+    ],
+    "gruppeEmpfohlen": [
+      6,
+      40
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false
   },
   {
     "id": "text-medienanalyse",
@@ -3330,7 +3572,18 @@
     "nachweis": [
       "schriftlich",
       "muendlich"
-    ]
+    ],
+    "topologie": "zyklus",
+    "domaenenSpezifisch": false,
+    "situationssignale": [
+      "karikatur"
+    ],
+    "gruppeEmpfohlen": [
+      6,
+      45
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false
   },
   {
     "id": "diagnostizieren-foerdern",
@@ -3459,7 +3712,16 @@
     ],
     "nachweis": [
       "schriftlich"
-    ]
+    ],
+    "topologie": "adaptiv-verzweigt",
+    "domaenenSpezifisch": false,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      1,
+      30
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "spielbasiert",
@@ -3545,7 +3807,8 @@
       "aesthetik"
     ],
     "bildungsstufen": [
-      "primar"
+      "primar",
+      "sek1"
     ],
     "ungeeignetBeiStufe": [
       "sek2",
@@ -3567,7 +3830,18 @@
     "nachweis": [
       "praktisch",
       "muendlich"
-    ]
+    ],
+    "topologie": "zyklus",
+    "domaenenSpezifisch": false,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      4,
+      30
+    ],
+    "modiUngeeignet": [
+      "asynchron"
+    ],
+    "ohneSchriftGeeignet": true
   },
   {
     "id": "design-zyklus",
@@ -3722,6 +3996,17 @@
     "nachweis": [
       "produkt",
       "praktisch"
-    ]
+    ],
+    "topologie": "ganzaufgabe-4cid",
+    "domaenenSpezifisch": false,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      4,
+      32
+    ],
+    "modiUngeeignet": [
+      "asynchron"
+    ],
+    "ohneSchriftGeeignet": true
   }
 ]
