@@ -1,0 +1,277 @@
+{
+  "run_id": "repeatability-2026-12-13-b",
+  "cases": [
+    {
+      "scenario_id": "GS11",
+      "identical": true,
+      "baseline": {
+        "chain_id": "prozedur",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "ampelspiel",
+            "dauerMin": 5,
+            "kettenschritt": "p1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "lautes-denken",
+            "dauerMin": 11,
+            "kettenschritt": "p2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "loesungsbeispiele",
+            "dauerMin": 20,
+            "kettenschritt": "p3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "einzelarbeit-uebung",
+            "dauerMin": 9,
+            "kettenschritt": "p4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "partnerarbeit",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "ampelspiel",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "lautes-denken",
+            "minutes": 11,
+            "status": "entwurf"
+          },
+          {
+            "id": "loesungsbeispiele",
+            "minutes": 20,
+            "status": "kuratiert"
+          },
+          {
+            "id": "einzelarbeit-uebung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "partnerarbeit",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "prozedur",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "ampelspiel",
+            "dauerMin": 5,
+            "kettenschritt": "p1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "lautes-denken",
+            "dauerMin": 11,
+            "kettenschritt": "p2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "loesungsbeispiele",
+            "dauerMin": 20,
+            "kettenschritt": "p3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "einzelarbeit-uebung",
+            "dauerMin": 9,
+            "kettenschritt": "p4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "partnerarbeit",
+            "dauerMin": 5,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "ampelspiel",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "lautes-denken",
+            "minutes": 11,
+            "status": "entwurf"
+          },
+          {
+            "id": "loesungsbeispiele",
+            "minutes": 20,
+            "status": "kuratiert"
+          },
+          {
+            "id": "einzelarbeit-uebung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "partnerarbeit",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    },
+    {
+      "scenario_id": "GS12",
+      "identical": true,
+      "baseline": {
+        "chain_id": "konzeptaufbau",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "freihandexperiment",
+            "dauerMin": 5,
+            "kettenschritt": "k1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "darstellungswechsel",
+            "dauerMin": 19,
+            "kettenschritt": "k2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 12,
+            "kettenschritt": "k3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 9,
+            "kettenschritt": "k4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "feynman-methode",
+            "dauerMin": 10,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "freihandexperiment",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "darstellungswechsel",
+            "minutes": 19,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 12,
+            "status": "entwurf"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "feynman-methode",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      },
+      "replay": {
+        "chain_id": "konzeptaufbau",
+        "steps": [
+          {
+            "typ": "Einsatz",
+            "baustein": "freihandexperiment",
+            "dauerMin": 5,
+            "kettenschritt": "k1"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "darstellungswechsel",
+            "dauerMin": 19,
+            "kettenschritt": "k2"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "numbered-heads-together",
+            "dauerMin": 12,
+            "kettenschritt": "k3"
+          },
+          {
+            "typ": "Einsatz",
+            "baustein": "blitz-anwendung",
+            "dauerMin": 9,
+            "kettenschritt": "k4"
+          },
+          {
+            "typ": "Wiederkehr",
+            "baustein": "feynman-methode",
+            "dauerMin": 10,
+            "anzahl": 3,
+            "abstand": "P2D",
+            "ausserhalbBudget": true
+          }
+        ],
+        "methods": [
+          {
+            "id": "freihandexperiment",
+            "minutes": 5,
+            "status": "entwurf"
+          },
+          {
+            "id": "darstellungswechsel",
+            "minutes": 19,
+            "status": "entwurf"
+          },
+          {
+            "id": "numbered-heads-together",
+            "minutes": 12,
+            "status": "entwurf"
+          },
+          {
+            "id": "blitz-anwendung",
+            "minutes": 9,
+            "status": "entwurf"
+          },
+          {
+            "id": "feynman-methode",
+            "minutes": 0,
+            "status": "entwurf"
+          }
+        ],
+        "valid": true,
+        "minutes": 45
+      }
+    }
+  ]
+}
