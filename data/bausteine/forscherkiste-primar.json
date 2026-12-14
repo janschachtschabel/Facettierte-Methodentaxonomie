@@ -1,0 +1,129 @@
+{
+  "kennung": "forscherkiste-primar",
+  "name": "Forscherkiste (Geführtes Kinderexperiment)",
+  "alternativname": [
+    "Kinderexperiment",
+    "Wasserwannen-Versuch",
+    "Experimentierstation Primar"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder in der Grundschule prüfen eine einfache Vermutung handelnd mit vorbereiteten Materialien aus der Forscherkiste (z. B. Wasserwanne, Batterie/Lampe), beobachten genau und halten Ergebnisse bildlich fest.",
+  "ansatz": [
+    "forschend"
+  ],
+  "fachbereich": [
+    "nawi-technik"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "verstehen",
+    "anwendung",
+    "problemloesen"
+  ],
+  "handlung": [
+    "act.investigate",
+    "act.observe",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.describe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "kleingruppe-kooperativ",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft"
+  ],
+  "feedbackEbene": [
+    "prozessebene",
+    "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.scaffold",
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "konzepte"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "konzept-gesichert",
+    "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 4,
+  "gruppeMax": 30,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum mit Gruppentischen",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Textlastige Sekundarstufen-Methoden überfordern Grundschulkinder beim Experimentieren; sie brauchen klare Sicherheitsregeln, anschauliche Materialien und einfache Beobachtungsaufträge.",
+  "durchfuehrung": [
+    "Forscherfrage gemeinsam klären und Vermutungen per Handzeichen/Bildkarte sammeln",
+    "Kinder testen in kleinen Gruppen mit dem Material aus der Forscherkiste unter klaren Sicherheitsregeln",
+    "Beobachtungen zeichnerisch oder mündlich festhalten und im Kreis mit den Vermutungen vergleichen"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Vorbereitete Forscherkisten (Alltagsmaterialien, z. B. Wasserwanne, Kabel, Batterien)"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

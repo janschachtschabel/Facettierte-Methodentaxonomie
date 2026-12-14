@@ -1,0 +1,132 @@
+{
+  "kennung": "bewegungsparcours-primar",
+  "name": "Schonraum-Bewegungsparcours",
+  "alternativname": [
+    "Bewegungsparcours",
+    "Fahrradparcours",
+    "Motorik-Stationen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder üben Bewegungs- oder Verkehrsfertigkeiten (z. B. Balancieren, Werfen, Radfahren im Schonraum) an klar markierten Stationen mit kurzer Vormachphase und individueller Rückmeldung.",
+  "ansatz": [
+    "uebung",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "sport",
+    "nawi-technik",
+    "aesthetik"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "anwendung",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.perform_movement",
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "selbst",
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit",
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "coach",
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft"
+  ],
+  "feedbackEbene": [
+    "prozessebene",
+    "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "psychomotorik",
+    "prozeduren"
+  ],
+  "lernzielniveau": [
+    "anwenden"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "prozedur-gelaeufig",
+    "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 4,
+  "gruppeMax": 32,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "bewegungsraum",
+    "draussen"
+  ],
+  "raumhinweis": "Sporthalle oder Schulhof/draußen",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Praktische Bewegungs- und Verkehrserziehung auf dem Schulhof oder in der Halle lässt sich nicht durch kognitive Klassenraum-Methoden abbilden.",
+  "durchfuehrung": [
+    "Stationen und Sicherheitsregeln kurz vormachen und ablaufen",
+    "Kinder durchlaufen den Parcours im eigenen Tempo mit wechselnden Schwierigkeitsstufen",
+    "Kurze gezielte Bewegungsrückmeldung und gemeinsame Abschlussrunde"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Hütchen, Seile, Matten oder Fahrräder/Roller je nach Aufgabe"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

@@ -1,0 +1,127 @@
+{
+  "kennung": "lautlesetandem",
+  "name": "Lautlesetandem (Partnerlesen)",
+  "alternativname": [
+    "Lautleseverfahren",
+    "Partnerlesen",
+    "Lesetandem"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Zwei Kinder (Sportler und Trainer) lesen einen kurzen Text halblaut synchron oder im Wechsel; bei Stockungen hilft der Partner nach festem Signal, wodurch Leseflüssigkeit und Differenzierung gelingen.",
+  "ansatz": [
+    "kooperativ",
+    "uebung"
+  ],
+  "fachbereich": [
+    "sprachen"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "konsolidierung",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.read",
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.give_feedback"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "peer",
+    "unmittelbar"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene",
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.scaffold",
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "prozeduren"
+  ],
+  "lernzielniveau": [
+    "anwenden"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "prozedur-gelaeufig"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 2,
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 32,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Bei großer Leistungsheterogenität im Lesen (Kl. 2–6) verpufft reines Stilllesen; Kinder brauchen strukturiertes, ermutigendes Lautlesetraining.",
+  "durchfuehrung": [
+    "Paare aus stärkerem (Trainer) und schwächerem Kind (Sportler) bilden und Handzeichen klären",
+    "Gemeinsames halblautes Mitlesen, nach Handzeichen liest der Sportler allein weiter",
+    "Bei Lesefehler kurze Korrekturhilfe, danach gemeinsames Weiterlesen und kurzes Lob"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Gestufte Lesetexte oder kurze Sachtexte"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

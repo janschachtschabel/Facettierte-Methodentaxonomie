@@ -1,0 +1,117 @@
+{
+  "kennung": "daumen-feedback-primar",
+  "name": "Daumen- und Smiley-Feedback",
+  "alternativname": [
+    "Daumenprobe",
+    "Smiley-Rückmeldung",
+    "Daumen-Feedback"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder zeigen per Daumen hoch/quer/runter oder Smiley-Kärtchen blitzschnell ihr Verständnis und Befinden – komplett lesefrei, schamarm und ideal für Reflexion und Lernstands-Check in Kl. 1–4.",
+  "ansatz": [
+    "diagnose-feedback"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "metakognition",
+    "diagnose"
+  ],
+  "handlung": [
+    "act.monitor_adjust",
+    "act.give_feedback"
+  ],
+  "handlungNeben": [
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "selbst"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "formativ",
+    "unmittelbar"
+  ],
+  "feedbackEbene": [
+    "selbstregulationsebene"
+  ],
+  "supportFunction": [
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "metakognitiv"
+  ],
+  "lernzielniveau": [
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "lernen-reflektiert",
+    "lernstand-diagnostiziert"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 3,
+  "dauerMax": 8,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 0,
+  "raumhinweis": "Klassenraum oder Sitzkreis",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Schriftliche Selbstevaluationsbögen und Kriterien-Rubrics überfordern Kinder in Kl. 1–2 am Stundenende.",
+  "durchfuehrung": [
+    "Eine einfache Reflexionsfrage mündlich stellen (z. B. „Wie sicher fühlst du dich heute?“)",
+    "Alle Kinder zeigen gleichzeitig per Daumen oder Smiley-Karte ihre Einschätzung",
+    "Lehrkraft greift 2–3 Rückmeldungen wertschätzend auf und merkt sich Förderbedarf"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Keine (Handzeichen) oder Smiley-Kärtchen"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

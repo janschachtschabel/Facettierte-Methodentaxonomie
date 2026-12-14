@@ -1,0 +1,128 @@
+{
+  "kennung": "musik-bewegung-hoeren",
+  "name": "Hör- und Bewegungsaufgabe",
+  "alternativname": [
+    "Bewegtes Musikhören",
+    "Klang-Bewegung-Zuordnung",
+    "Musik in Bewegung umsetzen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder hören kurze Musikabschnitte aktiv an und setzen Tempo, Dynamik oder Charakter direkt in Bewegung, Gesten oder Bildzuordnung um – ohne Schrift und ohne abstrakte Analyse.",
+  "ansatz": [
+    "erfahrungsbasiert",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "aesthetik"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "verstehen",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.listen_watch",
+    "act.perform_movement",
+    "act.describe"
+  ],
+  "handlungNeben": [
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "selbst"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "plenum-lernendengeleitet",
+    "einzel"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "psychomotorik"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "konzept-gesichert",
+    "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 4,
+  "gruppeMax": 30,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum oder Musikraum mit Bewegungsfläche",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "In Musik Kl. 1–4 verfehlen schriftliche Analysemethoden und Fehleranalysen den sinnlich-bewegten Zugang zu Musikstücken.",
+  "durchfuehrung": [
+    "Hörfokus kindgerecht anbahnen (z. B. „Welches Tier hörst du? Wie bewegt es sich?“)",
+    "Kurzes Hörbeispiel abspielen; Kinder setzen das Gehörte direkt in Bewegung oder zeigen passende Bildkarten",
+    "Gemeinsam vergleichen, woran man die Musik erkannt hat (laut/leise, schnell/langsam, hoch/tief)"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Audio-Hörbeispiele, ggf. Tier-/Bildkarten"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

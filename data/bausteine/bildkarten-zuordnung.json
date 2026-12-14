@@ -1,0 +1,129 @@
+{
+  "kennung": "bildkarten-zuordnung",
+  "name": "Bildkarten-Zuordnung und Legekreis",
+  "alternativname": [
+    "Bildkarten-Sortieren",
+    "Legekreis",
+    "Wort-Bild-Zuordnung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder ordnen Bild- oder Symbolkarten im Kreis oder am Tisch Kategorien, Reihenfolgen oder Begriffen zu und begründen ihre Auswahl mündlich – ideal ohne Lesezwang und für DaZ.",
+  "ansatz": [
+    "instruktion",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "orientierung",
+    "verstehen",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.compare",
+    "act.describe",
+    "act.recall"
+  ],
+  "handlungNeben": [
+    "act.explain"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "plenum-lernendengeleitet",
+    "partner"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "moderator",
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "fakten"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "vorwissen-aktiviert",
+    "konzept-gesichert",
+    "wissen-konsolidiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 8,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum oder Sitzkreis",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Begriffsbildung, Kategorisierung und Sicherung in Kl. 1–4 sowie mit DaZ-Kindern scheitern an textlastigen Arbeitsblättern.",
+  "durchfuehrung": [
+    "Bild- oder Symbolkarten austeilen und Kategorien bzw. Mitte des Legekreises benennen",
+    "Kinder ordnen Karten einzeln, im Tandem oder im Sitzkreis begründet zu",
+    "Gemeinsames Prüfen des gelegten Bildes und mündliche Sicherung der Kernbegriffe"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Bildkarten, Symbolkarten oder Legekreis-Segmente"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

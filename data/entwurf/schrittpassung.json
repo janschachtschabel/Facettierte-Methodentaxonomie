@@ -5620,6 +5620,166 @@
         "reflexion"
       ],
       "herkunft": "zwei_modelle"
+    },
+    "materialarbeit-enaktiv": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure",
+        "act.explain",
+        "act.investigate"
+      ],
+      "neben": [
+        "act.describe",
+        "act.compare"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "ketten-fix:neu_4_1"
+    },
+    "silben-rhythmus-klatschen": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure",
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.listen_watch",
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "uebung"
+      ],
+      "herkunft": "ketten-fix:neu_4_1"
+    },
+    "lautlesetandem": {
+      "klasse": "methode",
+      "kern": [
+        "act.read",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.give_feedback"
+      ],
+      "aufgabentyp": [
+        "uebung",
+        "vertiefung"
+      ],
+      "herkunft": "ketten-fix:neu_4_1"
+    },
+    "bildkarten-zuordnung": {
+      "klasse": "methode",
+      "kern": [
+        "act.compare",
+        "act.describe",
+        "act.recall"
+      ],
+      "neben": [
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "konfrontation",
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "ketten-fix:neu_4_1"
+    },
+    "forscherkiste-primar": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate",
+        "act.observe",
+        "act.explain"
+      ],
+      "neben": [
+        "act.compare",
+        "act.describe"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "ketten-fix:neu_4_1"
+    },
+    "bewegungsparcours-primar": {
+      "klasse": "methode",
+      "kern": [
+        "act.perform_movement",
+        "act.execute_procedure"
+      ],
+      "neben": [
+        "act.observe"
+      ],
+      "aufgabentyp": [
+        "uebung",
+        "transfer"
+      ],
+      "herkunft": "ketten-fix:neu_4_1"
+    },
+    "daumen-feedback-primar": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust",
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.recall"
+      ],
+      "aufgabentyp": [
+        "reflexion"
+      ],
+      "herkunft": "ketten-fix:neu_4_1"
+    },
+    "musik-bewegung-hoeren": {
+      "klasse": "methode",
+      "kern": [
+        "act.listen_watch",
+        "act.perform_movement",
+        "act.describe"
+      ],
+      "neben": [
+        "act.compare"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "transfer"
+      ],
+      "herkunft": "ketten-fix:neu_4_1"
+    },
+    "expose-peer-review": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback",
+        "act.judge",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.read",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "vertiefung",
+        "transfer"
+      ],
+      "herkunft": "ketten-fix:neu_4_1"
+    },
+    "praxistraining-schamfrei": {
+      "klasse": "methode",
+      "kern": [
+        "act.execute_procedure",
+        "act.create"
+      ],
+      "neben": [
+        "act.read",
+        "act.give_feedback"
+      ],
+      "aufgabentyp": [
+        "uebung",
+        "transfer"
+      ],
+      "herkunft": "ketten-fix:neu_4_1"
     }
   }
 }

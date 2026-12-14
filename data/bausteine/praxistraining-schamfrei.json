@@ -1,0 +1,131 @@
+{
+  "kennung": "praxistraining-schamfrei",
+  "name": "Schamfreies Alltags- und Praxistraining im Tandem",
+  "alternativname": [
+    "Alltagstraining",
+    "Schamfreies Praxistraining",
+    "Grundbildungs-Tandem"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Erwachsene oder Auszubildende erproben alltags- oder berufsnahe Aufgaben (z. B. Formulare, Gespräche, Arbeitsschritte) im geschützten Tandem mit Musterhilfen – ohne Bloßstellung vor der Gruppe.",
+  "ansatz": [
+    "uebung",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "anwendung",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.read",
+    "act.give_feedback"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "selbst"
+  ],
+  "anleitung": [
+    "geleitet",
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "partner",
+    "einzel"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "peer"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene",
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.scaffold",
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "authentisch"
+  ],
+  "lernzielniveau": [
+    "anwenden"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "prozedur-gelaeufig",
+    "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 9,
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 2,
+  "gruppeMax": 25,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Seminarraum oder Werkstatt",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "In Grundbildungs-, Alphabetisierungs- und DaZ-Kursen erzeugen öffentliche Referate oder Plenumsabfragen Scham und Rückzug; geschützte Tandem-Praxis mit Scaffolds ermöglicht sicheres Üben.",
+  "durchfuehrung": [
+    "Alltagsnahes Beispiel gemeinsam am Muster durchgehen und Hilfekarten bereitstellen",
+    "Teilnehmende bearbeiten eigene praxisnahe Fälle im geschützten Tandem oder einzeln mit individueller Lernbegleitung",
+    "Freiwillige Sicherung zentraler Tipps ohne verpflichtendes Vorführen vor der Gruppe"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Authentische Alltagsmaterialien (z. B. Formulare, Bildkarten, Satzstarter)"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

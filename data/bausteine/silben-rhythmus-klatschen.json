@@ -1,0 +1,127 @@
+{
+  "kennung": "silben-rhythmus-klatschen",
+  "name": "Silben- und Rhythmusklatschen",
+  "alternativname": [
+    "Silbenklatschen",
+    "Reim- und Silbenspiel",
+    "Rhythmusklatschen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder gliedern Wörter, Reime oder Notenwerte durch gemeinsames Klatschen, Sprechen und Bewegen und trainieren phonologische bzw. rhythmische Bewusstheit ohne Schrift.",
+  "ansatz": [
+    "uebung",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "sprachen",
+    "aesthetik"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "orientierung",
+    "erwerb",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.perform_movement"
+  ],
+  "handlungNeben": [
+    "act.listen_watch",
+    "act.recall"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "selbst"
+  ],
+  "anleitung": [
+    "explizit",
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "psychomotorik"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "vorwissen-aktiviert",
+    "prozedur-gelaeufig"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum oder Sitzkreis",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Für phonologische Bewusstheit im Anfangsunterricht und elementares Rhythmusgefühl in Musik fehlen lesefreie, bewegte Übungsformen.",
+  "durchfuehrung": [
+    "Lehrkraft spricht und klatscht ein Beispielwort oder einen Rhythmus langsam vor",
+    "Klasse oder Kleingruppe klatscht gemeinsam im Chor und variiert Tempo/Körperpercussion",
+    "Einzelne Kinder oder Tandems finden eigene Wörter/Rhythmen und lassen die Gruppe mitklatschen"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Bildkarten (optional), keine Schrift erforderlich"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

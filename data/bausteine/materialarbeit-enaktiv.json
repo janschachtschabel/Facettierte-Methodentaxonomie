@@ -1,0 +1,135 @@
+{
+  "kennung": "materialarbeit-enaktiv",
+  "name": "Handlungsorientierte Materialarbeit (Schüttelbox & Legeplättchen)",
+  "alternativname": [
+    "Schüttelbox",
+    "Legeplättchen-Arbeit",
+    "Enaktive Materialarbeit",
+    "Rechenmaterial-Übung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder erkunden und üben mathematische oder sachkundliche Zusammenhänge handelnd mit konkretem Legematerial (Schüttelbox, Wendeplättchen, Rechenstreifen) ohne Lese- oder Schreibhürde.",
+  "ansatz": [
+    "uebung",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "mathe-informatik",
+    "nawi-technik"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.explain",
+    "act.investigate"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv",
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet",
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "coach",
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene",
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.scaffold",
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "konzept-gesichert",
+    "prozedur-gelaeufig"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Im Anfangsunterricht (Kl. 1–2) überfordern abstrakt-symbolische Arbeitsblätter; tragfähige Vorstellungen entstehen erst durch enaktives Handeln am Material.",
+  "durchfuehrung": [
+    "Material (z. B. Schüttelbox, Wendeplättchen) kurz vormachen und Auftrag mündlich klären",
+    "Kinder legen, zerlegen oder sortieren selbstständig oder im Tandem am eigenen Material",
+    "Ausgewählte Kinder zeigen ihre Lege-Ergebnisse und verbalisieren sie mit Satzstartern"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Schüttelboxen, Wendeplättchen, Steckwürfel oder Streifenmaterial"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

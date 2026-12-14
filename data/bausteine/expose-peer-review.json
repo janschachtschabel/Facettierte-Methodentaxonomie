@@ -1,0 +1,137 @@
+{
+  "kennung": "expose-peer-review",
+  "name": "Kriteriengeleitetes Exposé- & Text-Peer-Review",
+  "alternativname": [
+    "Exposé-Peer-Review",
+    "Kolloquiums-Peer-Review",
+    "Wissenschaftliches Peer-Feedback"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Studierende oder Oberstufen-Lernende begutachten fremde Exposés, Forschungsdesigns oder Textentwürfe anhand klarer wissenschaftlicher Kriterien und formulieren konkrete Revisionsvorschläge.",
+  "ansatz": [
+    "kooperativ",
+    "diagnose-feedback"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "diagnose",
+    "anwendung",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.give_feedback",
+    "act.judge",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.read",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "vertiefung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "interaktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet",
+    "offen"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "moderator",
+    "coach"
+  ],
+  "feedback": [
+    "peer",
+    "formativ"
+  ],
+  "feedbackEbene": [
+    "prozessebene",
+    "selbstregulationsebene"
+  ],
+  "supportFunction": [
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "metakognitiv"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert",
+    "konzept-gesichert"
+  ],
+  "nachbedingung": [
+    "lernstand-diagnostiziert",
+    "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 10,
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 4,
+  "gruppeMax": 40,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Seminarraum oder Online-Breakout-Räume",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "In Hochschul-Kolloquien und Schreibseminaren wirken schulische Vortrags- und Quiz-Methoden fehl am Platz; es braucht strukturierte wissenschaftliche Begutachtung auf Augenhöhe.",
+  "durchfuehrung": [
+    "Qualitätskriterien (Forschungsfrage, Methode, Stringenz) kurz abstimmen",
+    "Tandems oder Trios sichten fremde Exposés/Entwürfe und annotieren Stärken sowie Lücken",
+    "Strukturiertes mündliches/schriftliches Peer-Feedback geben und konkreten Revisionsplan festhalten"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Exposés/Entwürfe der Teilnehmenden, Kriterienleitfaden"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

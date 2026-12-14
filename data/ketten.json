@@ -4133,6 +4133,7 @@
         "rolle": "haupt",
         "zeitanteil": 35,
         "typischeMethoden": [
+          "expose-peer-review",
           "peer-feedback-rubric",
           "peer-assessment",
           "textlupe",
