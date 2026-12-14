@@ -148,6 +148,10 @@ export async function applyHybridStepReranking(opts: {
         // Strict stage & subject guardrails (zero Primar-in-Sek or Musik-in-BWL leaks!)
         if (stufe && (b.ungeeignetBeiStufe || []).includes(stufe)) return;
         if (stufe === 'primar' && id === 'concept-mapping') return;
+        // Never replace a hands-on experiment execution with a pure verbal plenary discussion
+        const HANDS_ON_EXP = new Set(['experiment', 'freihandexperiment', 'schuelerexperiment', 'laborversuch', 'demonstrationsexperiment', 'feldprotokoll-kartierung']);
+        const VERBAL_TALK = new Set(['klassendiskussion', 'plenumsdiskussion', 'podiumsdiskussion', 'fishbowl', 'sokratisches-gespraech', 'debatte']);
+        if (HANDS_ON_EXP.has(curId) && VERBAL_TALK.has(id)) return;
         const fbs = b.fachbereich || [];
         if (fach && fbs.length > 0 && !fbs.includes(fach) && !fbs.includes('uebergreifend')) return;
         if (ruleMeta && bestHard && ruleMeta.hard.join(',') !== bestHard) return;

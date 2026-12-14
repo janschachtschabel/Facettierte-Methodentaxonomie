@@ -174,3 +174,45 @@ Um die Lücke zwischen dem ersten Live-LLM-free-Stand (`3,14`) und dem 3-Säulen
 - `#180` (Bio Enzymatik): Im Schritt „Durchführen“ der Kette `experiment` darf der Reranker ein Kern-Experiment (`experiment`) nicht durch `klassendiskussion` ersetzen (Lernfunktions-/Durchführungs-Schutz).
 - `#148` (Kunst LK): Szenarien mit expliziter eigener Gestaltungs-/Skizzenproduktion sollten `produktion` statt reiner `text-medienanalyse` erhalten.
 - E50-Feinschliff für Nichtleser (Kl. 1/2, Alphabetisierung) und Sehbehinderung (taktile/akustische Hilfen statt generischer `Satzbaukarten`).
+
+
+---
+
+## 8. Phase 7: Vollständiger 300-Szenarien-Live-Lauf (LLM-free v2, `jina-reranker-v2` + E5-Union + Produkt-Anker + Zielgruppen-E50)
+
+Nach den drei generischen Nachschärfungen (Experiment-Durchführungsschutz in `hybrid-rerank.ts`, Skizzen-Produktionssignal in `kettenwahl.ts`, Erwachsenen-/Nichtleser-Scaffolds in `api.ts`) wurde der komplette **300-Szenarien-Test** im **100 % LLM-free-Modus** generiert (`299/300 = 99,7 %` valide, `654 ms/Plan`, `229` Jina-Swaps davon `125` aus `e5-union`, `94` aus `regel`, `10` aus `produkt-anker`, `37` E50-Profile, `13` 2-Block-Splits, **`0` Doppel-Vorträge**) und in **10 parallelen blinden FMT-Judge-v2-Batches** (`1–300`) bewertet:
+
+### Gesamtvergleich über alle 300 Szenarien
+
+| Metrik (n = 300, Blinder FMT-Judge-v2) | Baseline (`8de4964`) | **Live LLM-free v2 (`ketten-fix-v2-sprint`)** | Delta |
+|---|---:|---:|---:|
+| **Gesamt-Schulnote (Ø)** | `2,57` | **`2,37`** | **−0,20** |
+| Passung (Ø) | `2,69` | **`2,49`** | **−0,20** |
+| Struktur (Ø) | `2,56` | **`2,35`** | **−0,21** |
+| Umsetzbarkeit (Ø) | `2,26` | **`2,23`** | **−0,03** |
+| Inklusion (Ø) | `2,52` | **`2,34`** | **−0,18** |
+| Anteil Note 1–2 (`≤ 2,5`) | `157 / 300 (52,3 %)` | **`202 / 300 (67,3 %)`** | **+15,0 Pp** |
+| Anteil Note 3 (`2,51–3,5`) | `117 / 300` | **`77 / 300`** | −40 |
+| Anteil Note 4 (`3,51–4,5`) | `26 / 300` | **`20 / 300`** | −6 |
+| Anteil Note 5–6 (`> 4,5`) | `0 / 300` | `1 / 300` (`#295`: 10-Min.-Unmöglichkeitsfall) | +1 |
+| `kette_passt` | `285 / 300 (95,0 %)` | **`286 / 300 (95,3 %)`** | +0,3 Pp |
+| Stufenverstöße | `4 / 300 (1,3 %)` | **`2 / 300 (0,7 %)`** | **−50 %** |
+| Doppel-Vorträge | — | **`0 / 300`** | — |
+| Formale Validität (`FmtValidator`) | `299 / 300 (99,7 %)` | **`299 / 300 (99,7 %)`** | ±0 |
+
+### Verbesserung über alle Bildungsstufen (0 Regressionen)
+
+| Bildungsstufe | n | Baseline (`8de4964`) | **Live LLM-free v2** | Delta |
+|---|---:|---:|---:|---:|
+| Erwachsenenbildung | 20 | `2,81` | **`2,33`** | **−0,48** |
+| Sekundarstufe II | 51 | `2,63` | **`2,40`** | **−0,23** |
+| Unbekannt / Offen | 1 | `2,50` | **`2,28`** | **−0,22** |
+| Sekundarstufe I | 98 | `2,58` | **`2,38`** | **−0,20** |
+| Berufsbildung | 39 | `2,36` | **`2,20`** | **−0,16** |
+| Primarstufe | 51 | `2,54` | **`2,39`** | **−0,15** |
+| Hochschule | 40 | `2,63` | **`2,49`** | **−0,14** |
+
+### Konkrete nächste Hebel aus den verbleibenden Ausreißern (für den Weg unter `2,0`)
+1. **Strikte Fachbereichs-Bindung für `live-coding-uebung` / `heimexperiment` / `freies-forschen-schuelerlabor`:** `#51` (Mathe Bruchrechnung erhielt `live-coding-uebung` via E5-Union), `#173` (`heimexperiment` im Präsenz-Labor), `#234` (`freies-forschen-schuelerlabor` im Uni-Praktikum).
+2. **Aktive Durchführungs-Bindung in `experiment` (`x3`) und `sport`:** Regelengine-Kandidaten in `x3` dürfen nicht auf `klassendiskussion` / `unterrichtsgespraech` abfallen (`#173`, `#180`, `#65`).
+3. **Unmöglichkeits-/Überforderungs-Wächter (`#295`, `#296`) & Förderschule-Lernen-E50 (`#288`):** Klare Rückmeldekarte bei unmöglicher Vorgabe (`10 Min.` / `Kl. 1 Erörterung`) sowie automatische E50-Aktivierung bei `Förderschule Lernen` (`#288`).

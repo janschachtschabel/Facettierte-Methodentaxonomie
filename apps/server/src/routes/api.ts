@@ -489,11 +489,24 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
         const parts: string[] = [];
         const isFirst = idx === 0;
         const isLast = idx === total - 1;
+        const istNichtleser = /\b(?:nichtleser|alphabetisierung|keine\s+lese|ohne\s+schrift|erstklaess|1\.\s*klasse|klasse\s*1\b)/i.test(text || '');
         if (traitCats.has('sprachkompetenz') || traitCats.has('ausdrucksfaehigkeit')) {
           parts.push(
-            isFirst ? 'Visuelle Vorentlastung (Piktogramme/Bilder) und zentrale Fachbegriffe kurz klären'
-              : isLast ? 'Spracharme Sicherung (Bildkarten, Daumen-Feedback oder kurze Satzstarter)'
-              : 'Redemittel- und Satzbaukarten sowie Partner-Check ohne Plenumsdruck bereitstellen'
+            istNichtleser
+              ? isLast
+                ? 'Lesefreie Ergebnissicherung über Bild-/Piktogramm-Karten oder kurzes Vormachen'
+                : 'Lesefreie Piktogramme, Vormachen und kurze mündliche Schritt-für-Schritt-Impulse ohne Lesetext'
+              : istErwachsenOderBeruf
+                ? isFirst
+                  ? 'Zentrale Fachbegriffe und Ablauf visuell vorentlasten (Praxis-Glossar)'
+                  : isLast
+                    ? 'Praxisnahe Kurz-Sicherung mit Fachbegriff-Checkliste statt freiem Plenumsvortrag'
+                    : 'Gesprächs-/Arbeitsleitfaden mit Fachbegriff-Hilfen und Partner-Abgleich ohne Plenumsdruck'
+                : isFirst
+                  ? 'Visuelle Vorentlastung (Piktogramme/Bilder) und zentrale Fachbegriffe kurz klären'
+                  : isLast
+                    ? 'Spracharme Sicherung (Bildkarten, Daumen-Feedback oder kurze Satzstarter)'
+                    : 'Redemittel- und Satzbaukarten sowie Partner-Check ohne Plenumsdruck bereitstellen'
           );
         }
         if (traitCats.has('foerderbedarf-sprache')) {
