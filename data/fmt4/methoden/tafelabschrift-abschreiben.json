@@ -378,6 +378,15 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 3,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "regel": "Längeres Abschreiben von der Tafel setzt flüssige Schreibmotorik voraus und ist für Klasse 1 und 2 ungeeignet."
     }
   ],
   "komposition": {

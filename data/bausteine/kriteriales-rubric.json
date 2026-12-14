@@ -107,9 +107,19 @@
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
   ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Kriteriale Bewertungsraster mit mehrstufigen Niveaubeschreibungen setzen abstrakte Metakognition und Lesekompetenz ab Klasse 5 voraus.",
+      "grundlage": "S"
+    }
+  },
   "familie": [
     "kriterienraster"
   ],
+  "mindestKlasse": 5,
   "dauerMin": 8,
   "dauerMax": 15,
   "gruppeMin": 2,

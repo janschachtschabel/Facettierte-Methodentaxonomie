@@ -587,6 +587,39 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 5,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "regel": "Eigenständige Recherche, strukturierter Vortrag und Leitfragen-Moderation setzen Lesekompetenz, Vortragssicherheit und schamfreie Rahmenbedingungen ab Sekundarstufe voraus."
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "sensibel",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "grund": {
+        "text": "Eigenständige Recherche, strukturierter Vortrag und Leitfragen-Moderation setzen Lesekompetenz, Vortragssicherheit und schamfreie Rahmenbedingungen ab Sekundarstufe voraus.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "schrift-gering",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "grund": {
+        "text": "Eigenständige Recherche, strukturierter Vortrag und Leitfragen-Moderation setzen Lesekompetenz, Vortragssicherheit und schamfreie Rahmenbedingungen ab Sekundarstufe voraus.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

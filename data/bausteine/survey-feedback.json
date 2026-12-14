@@ -114,8 +114,15 @@
     "stufe": {
       "text": "Schriftliche/digitale Fragebogen-Evaluationen sind für Grundschulklassen ungeeignet.",
       "grundlage": "S"
+    },
+    "anlassUnpassend": {
+      "text": "Schriftliche Umfrage-Rückmeldungen sind bei geringer Schriftsprachkompetenz (Alphabetisierung / ohne Schrift) ungeeignet.",
+      "grundlage": "S"
     }
   },
+  "anlassUnpassend": [
+    "schrift-gering"
+  ],
   "dauerMin": 15,
   "dauerMax": 30,
   "gruppeMin": 2,

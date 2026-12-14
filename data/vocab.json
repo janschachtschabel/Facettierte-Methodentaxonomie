@@ -2151,7 +2151,7 @@
           "id": "schrift-gering",
           "label": "Sehr geringe Schriftsprache",
           "definition": "Kaum alphabetisiert, einfache Sprache oder starke Leseschwierigkeiten.",
-          "muster": "(?:kaum\\s+alphabet|nicht\\s+alphabet|analphabet|\\ba1\\b|förderschule\\s+(?:lernen|geistige)|einfache[a-zäöüß]*\\s+sprache|leseproblem|leseschwierig|stark[a-zäöüß]*\\s+lrs)",
+          "muster": "(?:kaum\\s+alphabet|nicht\\s+alphabet|analphabet|alphabetisierung|\\ba1\\b|förderschule\\s+(?:lernen|geistige)|einfache[a-zäöüß]*\\s+sprache|leseproblem|leseschwierig|stark[a-zäöüß]*\\s+lrs)",
           "gewicht": 3.2
         },
         {

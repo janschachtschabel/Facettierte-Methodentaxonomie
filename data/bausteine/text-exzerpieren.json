@@ -110,10 +110,19 @@
   "nachbedingung": [
     "konzept-gesichert"
   ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Systematisches Exzerpieren längerer Fachtexte gehört in die Sekundarstufe und Hochschule, nicht in die Grundschule.",
+      "grundlage": "S"
+    }
+  },
   "anlassUnpassend": [
     "schrift-gering"
   ],
-  "mindestKlasse": 3,
+  "mindestKlasse": 6,
   "dauerMin": 15,
   "dauerMax": 40,
   "gruppeMin": 1,

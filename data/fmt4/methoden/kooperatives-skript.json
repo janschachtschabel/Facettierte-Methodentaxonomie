@@ -620,6 +620,28 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN107"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Feste kooperative Textverarbeitungsskripte (Dansereau) setzen flüssiges Lesen und Metakognition ab Klasse 5 voraus.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 5,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "regel": "Feste kooperative Textverarbeitungsskripte (Dansereau) setzen flüssiges Lesen und Metakognition ab Klasse 5 voraus."
     }
   ],
   "komposition": {

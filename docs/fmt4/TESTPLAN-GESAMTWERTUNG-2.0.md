@@ -104,3 +104,30 @@ Die 300er-Auswertung zeigt deutliche Abdeckungs- und Passungslücken in drei Bil
    - **Ketten-Passung (`kette_passt`):** **`≥ 94 %`**
    - **Holdout `GS01–GS20`:** **`≥ 18/20 (90 %)`**, **`20/20` deterministisch**
 3. Vollständige Dokumentation in `docs/fmt4/` und PR-Vorbereitung von `ketten-fix` nach `main`.
+
+---
+
+## 2. Durchgeführte Umsetzung & Gate-2-Ergebnis (`2026-12-14`, `ketten-fix`)
+
+Alle 6 Pakete (Daten-Guardrails in 18 kanonischen Methodenprofilen, `alphabetisierung` in `data/vocab.json`, altersgerechte Input-Zeitdeckelung in `zeitverteilung.ts`, aktiver Raum-/Technik-Bonus & Inklusions-/DaZ-Signale in `zuordnung.ts`, Fach-Sperren für `freihandexperiment`/`netzplantechnik`/`daily-review`, sowie 26. aktive Kette `peer-review-feedback` mit Schritt-IDs `prf1..prf4`) wurden umgesetzt, mit `13/13` FMT-4-Tests verifiziert und im neuen **300-Szenarien-Live-Lauf (`/api/v1/plan` + `e5-fp32` + 10 parallele LLM-Judge-v2-Batches)** gemessen:
+
+| Kennzahl (`n = 300`) | Vor Paketen 1–6 (`05f88c8`) | Nach Paketen 1–6 (Gate 2) | Delta |
+|---|---:|---:|---:|
+| **Gesamt-Schulnote (Ø)** | `2,60` | **`2,58`** | `−0,02` |
+| **Primarstufe Ø (`n = 51`)** | `3,10` (`12` SV) | **`2,84`** (`10` SV) | **`−0,26`** |
+| **Hochschule Ø (`n = 40`)** | `2,68` (`1` SV) | **`2,63`** (**`0` SV**) | `−0,05` |
+| **Sek I Ø (`n = 98`)** | `2,53` (`3` SV) | **`2,49`** (`2` SV) | `−0,04` |
+| **Berufsbildung Ø (`n = 39`)** | `2,28` | **`2,26`** | `−0,02` |
+| **Note 5–6 (schwere Ausreißer)** | `8` (`7×5`, `1×6`) | **`1`** (`1×5`, **`0×6`**) | **`−87,5 %`!** |
+| **Note 1 (sehr gut)** | `15` | **`19`** | **`+4`** |
+| **Ketten-Passung (`kette_passt`)** | `281/300 (93,7 %)` | **`284/300 (94,7 %)`** | **`+1,0 Pp`** |
+| **Formal gültige Pläne** | `297/300 (99,0 %)` | **`298/300 (99,3 %)`** | `+1` |
+| **Stufenverstöße gesamt** | `17` | **`13`** (`0` in Sek II, HS, EB!) | `−4` |
+| **Pacing-/Zeit-Fälle (`≥ 3,0`)** | `32` | **`18`** | **`−44 %`!** |
+| **Generische Methoden-Cluster (`≥ 3,0`)** | `25` | **`16`** | **`−36 %`!** |
+
+### Nächster Schritt für den Sprung unter Ø `2,20`
+Die strukturelle Basis steht (`94,7 %` Ketten-Passung, `99,3 %` formal gültig, nur noch **1** Note 5 und **0** Note 6 von 300 Plänen!). Für den nächsten Qualitätssprung (`2,58 → ~2,15`) braucht es keinen weiteren Scoring-Code mehr, sondern **Katalog-Ausbau & Kuratierung**:
+1. **Primarstufe Kl. 1–2 (`10/13` verbleibende SV):** 8–10 echte enaktive/lesefreie Grundschul-Methoden (z. B. *Schüttelbox*, *Lautlesetandem*, *Silbenklatschen*, *Bewegungsparcours*) neu anlegen, damit `fehleranalyse` / `zwei-sterne-ein-wunsch` / `black-box-experiment` nicht als Notlösung in Kl. 1–2 nachrücken.
+2. **Kuratierung der Top-20 Entwurfsmethoden** (`kuratiert`: `38 %` Gold-Quote vs. `entwurf`: `20 %`).
+

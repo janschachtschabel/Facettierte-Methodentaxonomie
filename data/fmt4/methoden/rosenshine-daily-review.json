@@ -556,6 +556,19 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN167"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "hochschule",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket5",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Schulische 5-Minuten-Tageswiederholung (Rosenshine) wirkt in Hochschulseminaren und Master-Kolloquien verschult.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

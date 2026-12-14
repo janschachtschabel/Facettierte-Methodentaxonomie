@@ -26,7 +26,8 @@ export function phaseBudgets(
   steps: Array<{ funktion: string[]; zeitanteil?: number }>,
   budget: number,
   floors: Array<number | undefined> = [],
-  minStep = MIN_STEP
+  minStep = MIN_STEP,
+  caps: Array<number | undefined> = []
 ): number[] {
   const n = steps.length;
   if (!n) return [];
@@ -37,14 +38,17 @@ export function phaseBudgets(
   const out = [...floor];
   let rest = budget - out.reduce((a, b) => a + b, 0);
   if (rest <= 0) return out;
-  // Target = proportional share; hand out the remaining minutes to the steps furthest below their target.
+  // Target = proportional share; hand out the remaining minutes to the steps furthest below their target (respecting optional caps).
   const target = weights.map((w) => (budget * w) / totalWeight);
   while (rest > 0) {
     let pick = -1;
-    let gap = 0;
+    let gap = -Infinity;
     for (let i = 0; i < n; i++) {
-      if (target[i] - out[i] > gap) {
-        gap = target[i] - out[i];
+      const cap = caps[i];
+      if (cap != null && out[i] >= cap) continue;
+      const g = target[i] - out[i];
+      if (g > gap) {
+        gap = g;
         pick = i;
       }
     }

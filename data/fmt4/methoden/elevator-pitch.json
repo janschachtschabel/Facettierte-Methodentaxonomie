@@ -585,6 +585,15 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN056"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 8,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "regel": "Verdichtete Kurzpräsentation unter Zeitdruck verlangt fortgeschrittene Sprach- und Präsentationssicherheit ab Klasse 8."
     }
   ],
   "komposition": {

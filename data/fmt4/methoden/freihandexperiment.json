@@ -519,6 +519,58 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "gesellschaft",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket5",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Freihandexperimente sind eine naturwissenschaftlich-technische Erkenntnismethode und gehören nicht in Geografie-Faktenwissen, Verkehrstraining, Sprachen oder Sport.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": "sprachen",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket5",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Freihandexperimente sind eine naturwissenschaftlich-technische Erkenntnismethode und gehören nicht in Geografie-Faktenwissen, Verkehrstraining, Sprachen oder Sport.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": "aesthetik",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket5",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Freihandexperimente sind eine naturwissenschaftlich-technische Erkenntnismethode und gehören nicht in Geografie-Faktenwissen, Verkehrstraining, Sprachen oder Sport.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": "sport",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket5",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Freihandexperimente sind eine naturwissenschaftlich-technische Erkenntnismethode und gehören nicht in Geografie-Faktenwissen, Verkehrstraining, Sprachen oder Sport.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

@@ -2107,9 +2107,9 @@
     {
       "id": "sequence.peer_review_feedback",
       "label": "Peer-Review und kollegiale Überarbeitung",
-      "status": "entwurf",
-      "planer": "noch nicht aktiv – neu identifiziert im 300er-Golddatensatz (#238)",
-      "kette_2_1": null,
+      "status": "aktiv",
+      "planer": "aktiv über data/ketten.json (peer-review-feedback, Paket 6)",
+      "kette_2_1": "peer-review-feedback",
       "zielart": [
         "urteilen",
         "gestalten"
@@ -2120,7 +2120,7 @@
       ],
       "ereignisse": [
         {
-          "id": "pr1",
+          "id": "prf1",
           "label": "Begutachtungskriterien klären",
           "funktionen": [
             "orientierung"
@@ -2131,7 +2131,7 @@
           "pflicht": true
         },
         {
-          "id": "pr2",
+          "id": "prf2",
           "label": "Sichtung fremder Entwürfe",
           "funktionen": [
             "verstehen"
@@ -2142,7 +2142,7 @@
           "pflicht": true
         },
         {
-          "id": "pr3",
+          "id": "prf3",
           "label": "Kriteriengeleitetes Peer-Feedback",
           "funktionen": [
             "diagnose",
@@ -2155,7 +2155,7 @@
           "nachweis": true
         },
         {
-          "id": "pr4",
+          "id": "prf4",
           "label": "Revisionsplan ableiten",
           "funktionen": [
             "metakognition"
@@ -2168,7 +2168,7 @@
         }
       ],
       "nachweis": {
-        "ereignis": "pr4",
+        "ereignis": "prf4",
         "begruendung": "Abschluss-/Anwendungsereignis der Entwurfssequenz."
       }
     },

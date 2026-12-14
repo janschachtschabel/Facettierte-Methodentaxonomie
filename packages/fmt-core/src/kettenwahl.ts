@@ -225,6 +225,8 @@ const HANDLUNG_MUSTER: Array<[string, RegExp, number]> = [
   ['act.experience_reflect', /\b(?:erfahrung\w*|selbsterfahrung|reflexion\w*(?!\s+am\s+spiegel)|retrospektive|teambuilding|vertrauen|konflikt\w*|cybermobbing|mobbing|klassengemeinschaft|achtsamkeit|stressbewaeltigung|elternabend|familienbildung|wut|frustration|perspektivwechsel|empathie|soziales\s+lernen|zivilcourage|erinnerungskultur|stolpersteine|teilen\s+und\s+fairness)\b/, 1.25],
   // Problem solving / PBL / Case study
   ['act.solve_problem', /\b(?:problemloes\w*|knobelei|knobelaufgabe|sachaufgaben\s+.*loesen|pbl|siebensprung|fallvignette|optimierungsproblem|modellier\w*\s+problem|komplex\w*\s+fallproblem|fallbasiert\w*\s+lernen|schuldenfallen|validierung\s+von\s+simulationsergebnissen)\b/, 1.25],
+  // Peer-Review / Kolloquium / Exposé feedback (Paket 6)
+  ['act.peer_review', /\b(?:peer[- ]?review\w*|kolloquium.*expose\w*|expose\w*.*(?:review|begutacht|feedback)|kollegiale\w*\s+(?:ueberarbeitung|begutachtung))\b/, 1.4],
   // Project / pitch / business canvas
   ['act.project_build', /\b(?:projektdoppelstunde|projektwoche|projektarbeit|business\s+model\s+canvas|entwickeln\s+und\s+pitchen|startup\s+entwickeln)\b/, 1.3],
   // Fact recall / vocabulary / memorization
@@ -401,7 +403,7 @@ export function bewerteKetten(
     'experiment', 'quellenarbeit', 'simulation', 'aufgabenbasiert', 'pbl-siebensprung',
     'projektlernen', 'kondition-training', 'spielbasiert', 'design-zyklus',
     'text-medienanalyse', 'diagnostizieren-foerdern', 'problemloesen', 'fuenf-e',
-    'kooperatives-lernen', 'faktenwissen'
+    'kooperatives-lernen', 'faktenwissen', 'peer-review-feedback'
   ]);
   const results: KettenBewertung[] = [];
 

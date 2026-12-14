@@ -523,6 +523,28 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Das Ishikawa-/Ursache-Wirkungs-Diagramm verlangt abstrakte Systemanalyse und Kategorisierung ab Sekundarstufe.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 6,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "regel": "Das Ishikawa-/Ursache-Wirkungs-Diagramm verlangt abstrakte Systemanalyse und Kategorisierung ab Sekundarstufe."
     }
   ],
   "komposition": {

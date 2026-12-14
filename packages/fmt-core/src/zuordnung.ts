@@ -1825,6 +1825,24 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
     if (fbEb.includes('selbstregulationsebene')) delta -= 0.3;
     else if (fbEb.includes('prozessebene') && currentStepRole === 'haupt') delta -= 0.15;
 
+    // 3c. Paket 3 (Active room & tech usage when explicitly requested) & Paket 4 (Cross-cutting inclusion/heterogeneity in Stage 2)
+    if (currentStepRole === 'haupt' && currentTechAsked && !a.ohneInternet) {
+      const nutztTechnik = (techRank.get(b.technik) ?? 0) >= (techRank.get('t-geteilt') ?? 2) || Boolean(b.internet) || setztKiEin(b);
+      if (nutztTechnik) delta -= 0.9;
+    }
+    if (currentSituation.raum === 'computerraum' && b.kennung === 'redestabrunde') {
+      delta += 1.0;
+    }
+    if (raw) {
+      const hatSprachOderFoerder = /\b(?:daz|lrs|dyskalkulie|foerderbedarf|forderbedarf|inklusi\w*|geistige\s+entwicklung|einfache\w*\s+sprache|sprachfoerder\w*|sprachforder\w*)\b/.test(raw);
+      if (hatSprachOderFoerder) {
+        if (sup.includes('support.scaffold') || sup.includes('support.guidance')) delta -= 0.35;
+        if (rep.includes('enaktiv') || rep.includes('ikonisch')) delta -= 0.25;
+        const istEinfuehrung = /\b(?:einfuhrung|einstieg|neu\s+einfuhren|erste\s+schritte|anfangsunterricht)\b/.test(raw);
+        if (istEinfuehrung && b.kennung === 'verschachteltes-ueben') delta += 1.5;
+      }
+    }
+
     // 4. steuerung / F17 (organisation & lernweg vs. structure/autonomy cues)
     if (st) {
       const anl = list(a.anleitung);
@@ -2490,7 +2508,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
       const others = steps.reduce((x, _st, i) => x + (i === checkAt ? 0 : Math.max(minStep, floors[i] ?? 0)), 0);
       if (need && need + others <= totalBudget - reserveRec) floors[checkAt] = need;
     }
-    const budgets = totalBudget != null ? phaseBudgets(steps, totalBudget - reserveRec, floors, minStep) : null;
+    // Paket 2: Age-aware receptive/instructional caps (Primar Kl. 1-4 <= 10-15m; Sandwich-Prinzip <= 20m) so active practice gets enough time.
+    const stepCaps = steps.map((st) => {
+      const istReinerErwerb = st.funktion.length > 0 && st.funktion.every((f) => f === 'erwerb');
+      if (!istReinerErwerb) return undefined;
+      if (a.bildungsstufe === 'primar') return totalBudget != null && totalBudget <= 60 ? 10 : 15;
+      if (a.bildungsstufe === 'sek1' || a.bildungsstufe === 'sek2' || a.bildungsstufe === 'berufsbildung') return 20;
+      return undefined;
+    });
+    const budgets = totalBudget != null ? phaseBudgets(steps, totalBudget - reserveRec, floors, minStep, stepCaps) : null;
     const anchoredAt = new Map<string, string>();
 
     steps.forEach((step, idx) => {

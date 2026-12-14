@@ -110,6 +110,16 @@
   "nachbedingung": [
     "konzept-gesichert"
   ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das Ishikawa-/Ursache-Wirkungs-Diagramm verlangt abstrakte Systemanalyse und Kategorisierung ab Sekundarstufe.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 6,
   "dauerMin": 20,
   "dauerMax": 40,
   "gruppeMin": 2,

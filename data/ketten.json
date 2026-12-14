@@ -4009,5 +4009,155 @@
       "asynchron"
     ],
     "ohneSchriftGeeignet": true
+  },
+  {
+    "id": "peer-review-feedback",
+    "label": "Peer-Review und kollegiale Überarbeitung",
+    "zielart": [
+      "urteilen",
+      "gestalten"
+    ],
+    "ansatz": [
+      "diagnose-feedback",
+      "peer-gestuetzt"
+    ],
+    "mindestZeitMin": 45,
+    "empfohlenZeitMin": [
+      60,
+      120
+    ],
+    "fachbereiche": [
+      "sprachen",
+      "gesellschaft",
+      "mathe-informatik",
+      "nawi-technik",
+      "aesthetik",
+      "beruf-praxis"
+    ],
+    "bildungsstufen": [
+      "sek1",
+      "sek2",
+      "hochschule",
+      "berufsbildung",
+      "erwachsenenbildung"
+    ],
+    "ungeeignetBeiStufe": [
+      "primar"
+    ],
+    "raeume": [],
+    "sequenzlogik": "zyklisch",
+    "topologie": "zyklus",
+    "domaenenSpezifisch": false,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      4,
+      40
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false,
+    "anleitung": [
+      "geleitet",
+      "offen"
+    ],
+    "basismodell": "kriteriengeleitete-ueberarbeitung",
+    "stundenstellung": [
+      "uebung",
+      "projekt",
+      "diagnose"
+    ],
+    "kernHandlungen": [
+      "act.peer_review"
+    ],
+    "nachweis": [
+      "text",
+      "praesentation",
+      "produkt"
+    ],
+    "schritte": [
+      {
+        "id": "prf1",
+        "label": "Begutachtungskriterien klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.explain",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "gemeinsames Kriterienraster",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 15
+      },
+      {
+        "id": "prf2",
+        "label": "Sichtung fremder Entwürfe",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.read",
+          "act.analyse",
+          "act.compare"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "annotierter Entwurf",
+        "ziel": "konzept-gesichert",
+        "rolle": "haupt",
+        "zeitanteil": 30
+      },
+      {
+        "id": "prf3",
+        "label": "Kriteriengeleitetes Peer-Feedback",
+        "funktion": [
+          "diagnose",
+          "anwendung"
+        ],
+        "handlung": [
+          "act.give_feedback",
+          "act.judge",
+          "act.justify"
+        ],
+        "aufgabentyp": [
+          "vertiefung",
+          "transfer"
+        ],
+        "lernprodukt": "schriftliche/mündliche Rückmeldung",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "haupt",
+        "zeitanteil": 35,
+        "typischeMethoden": [
+          "peer-feedback-rubric",
+          "peer-assessment",
+          "textlupe",
+          "kollegiale-fallberatung",
+          "schreibkonferenz"
+        ]
+      },
+      {
+        "id": "prf4",
+        "label": "Revisionsplan ableiten",
+        "funktion": [
+          "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.plan"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "konkreter Überarbeitungsplan",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 20
+      }
+    ]
   }
 ]

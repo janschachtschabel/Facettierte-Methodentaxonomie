@@ -116,8 +116,17 @@
     "stufe": {
       "text": "Eigenständige Schülerreferate mit Quellenarbeit überfordern die Grundschule.",
       "grundlage": "S"
+    },
+    "anlassUnpassend": {
+      "text": "Eigenständige Recherche, strukturierter Vortrag und Leitfragen-Moderation setzen Lesekompetenz, Vortragssicherheit und schamfreie Rahmenbedingungen ab Sekundarstufe voraus.",
+      "grundlage": "S"
     }
   },
+  "anlassUnpassend": [
+    "sensibel",
+    "schrift-gering"
+  ],
+  "mindestKlasse": 5,
   "dauerMin": 15,
   "dauerMax": 35,
   "gruppeMin": 2,

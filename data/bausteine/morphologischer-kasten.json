@@ -126,6 +126,7 @@
   "anlass": [
     "kreativ"
   ],
+  "mindestKlasse": 6,
   "dauerMin": 25,
   "dauerMax": 45,
   "gruppeMin": 2,

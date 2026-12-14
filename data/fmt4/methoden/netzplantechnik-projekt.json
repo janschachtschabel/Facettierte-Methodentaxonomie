@@ -570,6 +570,67 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek1",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Netzplantechnik (kritischer Pfad, Pufferzeiten) ist eine Methode der Oberstufe, Berufsbildung und Hochschule.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 10,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "regel": "Netzplantechnik (kritischer Pfad, Pufferzeiten) ist eine Methode der Oberstufe, Berufsbildung und Hochschule."
+    },
+    {
+      "facette": "subject.area",
+      "wert": "sprachen",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket5",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Netzplantechnik dient komplexer Projekt-/Ablaufplanung in Technik, Wirtschaft und Management.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": "aesthetik",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket5",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Netzplantechnik dient komplexer Projekt-/Ablaufplanung in Technik, Wirtschaft und Management.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": "sport",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket5",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Netzplantechnik dient komplexer Projekt-/Ablaufplanung in Technik, Wirtschaft und Management.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {
