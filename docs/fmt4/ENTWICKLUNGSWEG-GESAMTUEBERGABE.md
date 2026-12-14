@@ -125,3 +125,52 @@ Empfohlene Test-Matrix gegen den **259-Schritte-Golddatensatz (`method-gold-60-v
 1. Je Kandidatenmodell den vorvalidierten `Top-12`-Pool auf allen `259` Gold-Schritten (`evaluation/method-selection/gold/method-gold-60-v1.0.json`) mit Query `"{stepLabel} ({lernprodukt}) – {szenarioText}"` gegen `"{name}: {kurz}"` bewerten.
 2. Messen: **`Acc-1`** (Ziel `≥ 80 %`, aktuell `72,2 %`), **`Exact-1`** (aktuell `29,3 %`), **`Uns-1`** (Ziel `≤ 1,5 %`), **p95-Latenz je Plan** (Ziel `≤ 400 ms` auf CPU) und **RAM-Bedarf**.
 3. Nur das Modell übernehmen, das auf `method-gold-60` signifikant gewinnt (`95 %-Bootstrap-KI > 0`) und im 300er-Live-Lauf `0` neue Stufenverstöße erzeugt.
+
+
+---
+
+## 7. Phase 6: Die 3 zusätzlichen LLM-free-Hebel & Head-to-Head-Benchmark (`Jina` vs. `BGE-m3`)
+
+Um die Lücke zwischen dem ersten Live-LLM-free-Stand (`3,14`) und dem 3-Säulen-LLM-Pilot (`1,84`) ohne Cloud-API weiter zu schließen, wurden 3 weitere rein deterministisch/lokale Hebel implementiert und auf denselben 20 harten Problem-Szenarien (`PILOT_IDS`) live und blind durch **FMT-Judge-v2** evaluiert:
+
+1. **Idee 1 — Echte E5-Semantik-Union + Head-to-Head deutscher ONNX-Cross-Encoder (`apps/server/src/llm/hybrid-rerank.ts`):**
+   - Der Kandidatenpool je Kettenschritt wurde von `Top-12 Regelengine` auf **`Top-12 Regelengine ∪ Top-20 E5-Semantik (e5.analyse(text).methods) ∪ Produkt-Anker`** erweitert — weiterhin vollständig abgesichert durch Stufen-, Fachbereichs-, Zeit-, Lernfunktions- und `FmtValidator`-Gates.
+   - Head-to-Head-Vergleich zweier mehrsprachiger/deutscher ONNX-Cross-Encoder (`onnxruntime-node`, lokal ohne Cloud-LLM):
+
+   | Metrik (n = 20, 100 % LLM-free) | `jina-reranker-v2-base-multilingual` (Default) | `BAAI/bge-reranker-v2-m3` |
+   |---|---:|---:|
+   | Modellgröße (quantisiertes ONNX) | **266,6 MB** | 544,3 MB |
+   | Ladezeit | **1.695 ms** | 2.543 ms |
+   | Ø Latenz pro `/api/v1/plan`-Request | **750 ms** | 1.355 ms |
+   | Formale Validität (`FmtValidator`) | **20 / 20 (100 %)** | 20 / 20 (100 %) |
+   | Sanity 1 (Verkaufsgespräch → `rollenskript-leitfaden`) | `0.308` vs `0.062` (5,0×) | `0.344` vs `0.000` |
+   | Sanity 2 (Architektur Pin-Up → `studio-pinup-kritik`) | **`0.559` vs `0.183` (3,1×)** | `0.177` vs `0.010` |
+   | Akzeptierte Swaps (`regel` / `e5-union` / `produkt-anker`) | **19 (`5` / `6` / `8`)** | 13 (`6` / `2` / `5`) |
+   | Treffer auf Spezialisten (`live-coding`, `vier-stufen`, `praxistraining-schamfrei`) | **alle getroffen** | verpasst `#84`, `#275`, `#286` |
+
+   **Fazit Idee 1:** `jina-reranker-v2-base-multilingual` ist **halb so groß**, **1,8× schneller** und kalibriert im Deutschen deutlich besser (19 vs. 13 produktive Swaps; `6` Swaps kamen direkt über die neue **E5-Union**).
+
+2. **Idee 2 — Zielgruppen- & phasenspezifische E50-Scaffolds (`apps/server/src/routes/api.ts`):**
+   - Schul-/Förderschul-Wording wird in `berufsbildung`, `hochschule` und `erwachsenenbildung` gefiltert (`0` Adult-School-Wording-Leaks bei 33 generierten Phasen-Scaffolds über `7/20` E50-Szenarien).
+   - `buildPhaseScaffold(...)` ordnet konkrete, funktional auf Einstieg / Erarbeitung-Übung / Sicherung und die erkannten Teilgruppen-Traits zugeschnittene Differenzierungshinweise direkt den einzelnen Phasen zu.
+   - **Wirkung:** `Inklusion` verbessert sich von **`3,38` (Baseline) → `3,10` (v1) → `2,50` (v2)** (**−0,88 Notenpunkte**).
+
+3. **Idee 3 — Generische Kernprodukt-Anker (`CORE_PRODUCT_ANCHORS`) + Ketten-Feinschliff (`kettenwahl.ts`):**
+   - 9 generische Produkt-Anker (SQL/Coding, Pin-Up, Retrospektive, Bodenprofil/Kartierung, Sicherheitsunterweisung, Verkaufsgespräch, Skizze, Essay/Exposé, UK/Talker/Alltagspraxis) injizieren passende Katalog-Spezialisten in den vorvalidierten Reranker-Pool (`8` der `19` Jina-Swaps kamen direkt aus den Produkt-Ankern, u. a. `#59 live-coding-uebung + pair-programming`, `#84 live-coding-uebung`, `#241 studio-pinup-kritik`, `#248 feldprotokoll-kartierung`, `#275 praxisunterweisung-visuell + vier-stufen-methode`, `#280 agile-retrospektive`, `#286 praxistraining-schamfrei`).
+   - In `kettenwahl.ts` wurden Signale für `sql-abfragen` (`act.execute_procedure`) und `diagnostizieren und aufarbeiten` (`act.diagnose_support`) ergänzt (`GS01–GS20` bleibt stabil bei `18/20`, `20/20` deterministisch; `kette_passt` im 20er-Live-Set: **`19/20 = 95 %`**).
+
+### Gesamtprogression (Blinder FMT-Judge-v2 auf denselben 20 harten Problem-Szenarien)
+
+| Ausbaustufe | Modus | Gesamt (Ø) | Passung | Struktur | Umsetzbarkeit | Inklusion | Note 1–2 (`<=2,5`) | Stufenverstöße |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Baseline (`8de4964`) | Regelengine + E5 | `3,29` | `3,45` | `3,08` | `2,81` | `3,38` | `4 / 20` | `2` |
+| Live LLM-free v1 (`0835fef`) | Top-12 Rule + Jina + Basis-E50 | `3,14` | `3,42` | `2,96` | `2,68` | `3,10` | `3 / 20` | `2` |
+| **Live LLM-free v2 (Ideen 1–3)** | **E5-Union + Produkt-Anker + Jina + Zielgruppen-E50** | **`2,61`** (**−0,68**) | **`2,67`** | **`2,70`** | **`2,48`** | **`2,50`** | **`9 / 20`** (`5× <= 2,0`) | **`0`** |
+| Ziel-Korridor (3-Säulen-Pilot) | + Optionales Cloud-LLM (BYOK/Server) | `1,84` | `1,90` | `1,85` | `1,90` | `1,65` | `18 / 20` | `0` |
+
+**Größte Einzelsprünge (Baseline → Live LLM-free v2):** `#84` SQL (`3,70 → 1,48`, **−2,22**), `#286` Alphabetisierung (`4,10 → 2,40`, **−1,70**), `#59` Programmieren (`3,20 → 1,73`, **−1,47**), `#191` Verkaufsgespräch (`4,30 → 2,90`, **−1,40**), `#280` Retrospektive (`3,30 → 1,90`, **−1,40**), `#275` Sicherheitsunterweisung (`4,30 → 2,98`, **−1,32**), `#241` Architektur Pin-Up (`3,50 → 2,40`, **−1,10**).
+
+**Verbleibende bekannte Restpunkte für den nächsten Mini-Sprint:**
+- `#180` (Bio Enzymatik): Im Schritt „Durchführen“ der Kette `experiment` darf der Reranker ein Kern-Experiment (`experiment`) nicht durch `klassendiskussion` ersetzen (Lernfunktions-/Durchführungs-Schutz).
+- `#148` (Kunst LK): Szenarien mit expliziter eigener Gestaltungs-/Skizzenproduktion sollten `produktion` statt reiner `text-medienanalyse` erhalten.
+- E50-Feinschliff für Nichtleser (Kl. 1/2, Alphabetisierung) und Sehbehinderung (taktile/akustische Hilfen statt generischer `Satzbaukarten`).

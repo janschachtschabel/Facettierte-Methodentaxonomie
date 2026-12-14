@@ -470,35 +470,67 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
               plan,
               data: store.data,
               validator: store.validator,
-              localReranker: rerankPref === 'llm' ? store.reranker : store.reranker,
+              e5: store.e5,
+              localReranker: store.reranker,
               llmConfig: config,
               useLlm: rerankPref === 'llm' || Boolean(b.useLlmRerank)
             })
-          : { modus: 'deterministic' as const, modell: 'fmt4-rules-only', gepruefteSchritte: 0, verbesserteSchritte: [] };
-      // Fix 2 (E50-Binnendifferenzierung): attach deterministic E50 scaffolds at plan AND per-step level
+          : { modus: 'deterministic' as const, modell: 'fmt4-rules-only', e5UnionAktiv: false, produktAnkerAktiv: [], gepruefteSchritte: 0, verbesserteSchritte: [] };
+      // Fix 2 + Idee 2 (Zielgruppen- & phasenspezifische E50-Scaffolds ohne schulfremde Sonderpädagogik-Etiketten in BS/HS/EB)
       const arrTeile = ((plan as any).maschinenlesbar?.arrangement?.ablauf?.teile || []).filter((t: any) => t.typ === 'Einsatz');
+      const erkannteStufe = String((plan as any).erkannteKriterien?.bildungsstufe || '');
+      const istErwachsenOderBeruf = erkannteStufe === 'erwachsenenbildung' || erkannteStufe === 'berufsbildung' || erkannteStufe === 'hochschule';
       const e50Det = detectMatrixTraitsFromText(text);
+      const cleanRecs = (e50Det.matrixScore?.topRecommendations || []).filter((r) =>
+        istErwachsenOderBeruf ? !/sonderpädagog|förderlehr|schulbegleit|nachteilsausgleich/i.test(r.name) : true
+      );
+      const traitCats = new Set(e50Det.signals.map((s) => s.categoryId));
+      const buildPhaseScaffold = (idx: number, total: number, bausteinId: string): string => {
+        const parts: string[] = [];
+        const isFirst = idx === 0;
+        const isLast = idx === total - 1;
+        if (traitCats.has('sprachkompetenz') || traitCats.has('ausdrucksfaehigkeit')) {
+          parts.push(
+            isFirst ? 'Visuelle Vorentlastung (Piktogramme/Bilder) und zentrale Fachbegriffe kurz klären'
+              : isLast ? 'Spracharme Sicherung (Bildkarten, Daumen-Feedback oder kurze Satzstarter)'
+              : 'Redemittel- und Satzbaukarten sowie Partner-Check ohne Plenumsdruck bereitstellen'
+          );
+        }
+        if (traitCats.has('foerderbedarf-sprache')) {
+          parts.push(isLast ? 'Sprachfreie Rückmeldung ohne Zeitdruck (Symbole / UK-Talker)' : 'Lesefreie Bildsymbole und erweiterte Wartezeit für UK/Talker einplanen');
+        }
+        if (traitCats.has('foerderbedarf-sehen')) {
+          parts.push('Kontrastreiche Großdruck-Vorlagen / Audio- bzw. verbale Beschreibung aller visuellen Inhalte');
+        }
+        if (traitCats.has('foerderbedarf-hoeren')) {
+          parts.push('Visuelle Schritt-für-Schritt-Anleitung, Blickkontakt und Gebärden-/Schriftbegleitung sichern');
+        }
+        if (traitCats.has('foerderbedarf-koerperlich')) {
+          parts.push('Ergonomische Hilfsmittel / vergrößerte Arbeitsvorlagen und barrierefreie Partner-Unterstützung');
+        }
+        if (traitCats.has('strukturierung') || traitCats.has('engagement')) {
+          parts.push(isFirst ? 'Klare visuelle Zeit- und Ablaufstruktur am Startpunkt' : 'In kurze, klar getaktete Mikroschritte mit sichtbarer Checkliste gliedern');
+        }
+        if (!parts.length && cleanRecs.length) {
+          parts.push(cleanRecs[idx % Math.min(cleanRecs.length, 4)].name);
+        }
+        return parts.slice(0, 2).join(' · ');
+      };
       const e50 = e50Det.matrixScore
         ? {
             erkannteMerkmale: e50Det.signals.map((s) => ({ kategorie: s.categoryId, merkmal: s.label, ausloeser: s.trigger })),
             didaktischesProfil: e50Det.matrixScore.didacticProfile,
-            empfohleneMassnahmen: e50Det.matrixScore.topRecommendations.slice(0, 5).map((r) => ({
+            empfohleneMassnahmen: cleanRecs.slice(0, 5).map((r) => ({
               id: r.id,
               name: r.name,
               kategorie: r.kategorieName,
               relevanz: r.relevanz
             })),
-            phasenScaffolds: arrTeile.map((t: any, idx: number) => {
-              const topRecs = e50Det.matrixScore!.topRecommendations;
-              const pick = topRecs[idx % Math.min(topRecs.length, 4)] || topRecs[0];
-              const second = topRecs[(idx + 1) % Math.min(topRecs.length, 4)];
-              const massnahmen = [pick?.name, second && second.id !== pick?.id ? second.name : null].filter(Boolean);
-              return {
-                schritt: t.kettenschritt || `phase_${idx + 1}`,
-                baustein: t.baustein,
-                differenzierung: massnahmen.join(' · ')
-              };
-            }),
+            phasenScaffolds: arrTeile.map((t: any, idx: number) => ({
+              schritt: t.kettenschritt || `phase_${idx + 1}`,
+              baustein: t.baustein,
+              differenzierung: buildPhaseScaffold(idx, arrTeile.length, t.baustein)
+            })),
             vermeiden: [
               ...e50Det.matrixScore.ausgeschlossen.slice(0, 4).map((r) => ({ id: r.id, name: r.name, grund: 'Zugangsausschluss (E50)' })),
               ...e50Det.matrixScore.avoidMeasures.slice(0, 3).map((r) => ({ id: r.id, name: r.name, grund: 'Matrix-Empfehlung: vermeiden' }))
