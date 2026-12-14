@@ -599,7 +599,7 @@ const MATRIX_TRAIT_RULES: Array<{
   personaHint?: string;
 }> = [
   {
-    re: /\b(?:daz|deutsch als zweitsprache|sprachsensib\w*|geringe\s+sprach\w*|wenig\s+deutsch|mehrsprachig\w*|nicht-?muttersprach\w*)\b|\b(?:sprachfoerder\w*|sprachförder\w*)(?!\s+(?:im\s+kita|in\s+der\s+kita|als\s+thema))/i,
+    re: /\b(?:daz|deutsch als zweitsprache|sprachsensib\w*|geringe[rn]?\s+(?:sprach|deutsch)\w*|wenig\s+deutsch|sprachbarriere\w*|mehrsprachig\w*|nicht-?muttersprach\w*)\b|\b(?:sprachfoerder\w*|sprachförder\w*)(?!\s+(?:im\s+kita|in\s+der\s+kita|als\s+thema))/i,
     personaHint: 'languageAndCulture',
     traits: [
       // DaZ is second-language acquisition, not a special need (no foerderbedarf-sprache).
@@ -608,11 +608,27 @@ const MATRIX_TRAIT_RULES: Array<{
     ]
   },
   {
-    re: /\b(?:lrs|legasthen\w*|lese-?rechtschreib\w*|leseschw[aä]ch\w*)/i,
+    re: /\b(?:lrs|legasthen\w*|lese-?rechtschreib\w*|leseschw[aä]ch\w*|kaum\s+lese\w*|geringe[rn]?\s+lese\w*|alphabetisierung\w*|nicht\s+lesen)/i,
     personaHint: 'foerderLernen',
     traits: [
       { categoryId: 'ausdrucksfaehigkeit', valueId: 'ausdrucksfaehigkeit-eingeschraenkt', label: 'LRS / Lese-Rechtschreib-Unterstützung' },
       { categoryId: 'foerderbedarf-sprache', valueId: 'foerderbedarf-sprache-gelegentlich', label: 'Sprach-/Leseunterstützung' }
+    ]
+  },
+  {
+    re: /\b(?:unterst[uü]tzte[rn]?\s+kommunikation|talker|sprachausgabeger[aä]t|nicht-?sprechend\w*|uk[- ]?(?:nutzer|kinder|lernende|sch[uü]ler))/i,
+    personaHint: 'foerderLernen',
+    traits: [
+      { categoryId: 'foerderbedarf-sprache', valueId: 'foerderbedarf-sprache-umfassend', label: 'Unterstützte Kommunikation (UK / Talker)' },
+      { categoryId: 'denkverarbeitung', valueId: 'denkverarbeitung-langsam', label: 'Erweiterte Warte- & Antwortzeit ohne Zeitdruck' }
+    ]
+  },
+  {
+    re: /\b(?:dyskalkulie|rechenschw[aä]che)/i,
+    personaHint: 'foerderLernen',
+    traits: [
+      { categoryId: 'foerderbedarf-lernen', valueId: 'foerderbedarf-lernen-gelegentlich', label: 'Dyskalkulie / Enaktive Anschauungshilfen' },
+      { categoryId: 'strukturierung', valueId: 'strukturierung-stark', label: 'Kleinschrittige Strukturierung & Rechenmaterial' }
     ]
   },
   {
@@ -633,7 +649,7 @@ const MATRIX_TRAIT_RULES: Array<{
     ]
   },
   {
-    re: /\b(?:f[oö]rderbedarf\s+lernen|lernschwach\w*|lernschwierig\w*|inklusion|inklusiv\w*|langsames?\s+(?:lern)?tempo)/i,
+    re: /\b(?:f[oö]rderbedarf\s+lernen|geistige\s+entwicklung|fsp\s+(?:lernen|ge|geistig)|lernschwach\w*|lernschwierig\w*|inklusion|inklusiv\w*|langsames?\s+(?:lern)?tempo)/i,
     personaHint: 'foerderLernen',
     traits: [
       { categoryId: 'foerderbedarf-lernen', valueId: 'foerderbedarf-lernen-umfassend', label: 'Förderbedarf Lernen' },
@@ -650,7 +666,7 @@ const MATRIX_TRAIT_RULES: Array<{
     ]
   },
   {
-    re: /\b(?:h[oö]rbeeintr[aä]cht\w*|schwerh[oö]rig\w*|geh[oö]rlos\w*)/i,
+    re: /\b(?:h[oö]rbeeintr[aä]cht\w*|schwerh[oö]rig\w*|geh[oö]rlos\w*|f[oö]rderschule\s+h[oö]ren|geb[aä]rden\w*)/i,
     traits: [
       { categoryId: 'foerderbedarf-hoeren', valueId: 'foerderbedarf-hoeren-beeintraechtigung', label: 'Hörbeeinträchtigung (visuelle Sicherung)' }
     ]
@@ -662,7 +678,7 @@ const MATRIX_TRAIT_RULES: Array<{
     ]
   },
   {
-    re: new RegExp(String.raw`\b(?:k[oö]rperlich\w*\s+beeintr|motorisch\w*\s+(?:einschr|schwierig|problem|schw[aä]ch)|feinmotorisch\w*\s+(?:schwierig|problem|einschr|schw[aä]ch))|${ROLLSTUHL_LERNENDE}`, 'i'),
+    re: new RegExp(String.raw`\b(?:k[oö]rperlich\w*\s+beeintr|motorisch\w*\s+(?:einschr|schwierig|problem|schw[aä]ch|beeintr)|feinmotorisch\w*\s+(?:schwierig|problem|einschr|schw[aä]ch|beeintr))|${ROLLSTUHL_LERNENDE}`, 'i'),
     traits: [
       { categoryId: 'foerderbedarf-koerperlich', valueId: 'foerderbedarf-koerperlich-deutlich', label: 'Barrierefreie Bewegungs- & Raumgestaltung' }
     ]

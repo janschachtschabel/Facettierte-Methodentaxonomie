@@ -8,6 +8,7 @@ import {
   QUICK_LEARNER_GROUP_PROFILES,
   istHilfe,
   getDifferentiationMetaSummary,
+  detectMatrixTraitsFromText,
   scoreDifferentiationMatrix,
   type AdaptScenarioInput,
   type Arrangement,
@@ -458,7 +459,31 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
         umfang: body?.umfang === 'kompakt' ? 'kompakt' : 'voll'
       });
       // As plan_scenario: the sequence is an unchecked template (rule K9, D5); no note on a failed match.
-      return 'fehler' in plan && typeof plan.fehler === 'string' ? plan : { ...plan, ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS };
+      if ('fehler' in plan && typeof plan.fehler === 'string') return plan;
+      // Fix 2 (E50-Binnendifferenzierung): attach deterministic E50 scaffolds whenever inclusion/DaZ/heterogeneity cues appear
+      const e50Det = detectMatrixTraitsFromText(text);
+      const e50 = e50Det.matrixScore
+        ? {
+            erkannteMerkmale: e50Det.signals.map((s) => ({ kategorie: s.categoryId, merkmal: s.label, ausloeser: s.trigger })),
+            didaktischesProfil: e50Det.matrixScore.didacticProfile,
+            empfohleneMassnahmen: e50Det.matrixScore.topRecommendations.slice(0, 5).map((r) => ({
+              id: r.id,
+              name: r.name,
+              kategorie: r.kategorieName,
+              relevanz: r.relevanz
+            })),
+            vermeiden: [
+              ...e50Det.matrixScore.ausgeschlossen.slice(0, 4).map((r) => ({ id: r.id, name: r.name, grund: 'Zugangsausschluss (E50)' })),
+              ...e50Det.matrixScore.avoidMeasures.slice(0, 3).map((r) => ({ id: r.id, name: r.name, grund: 'Matrix-Empfehlung: vermeiden' }))
+            ],
+            hinweis: 'Werte der heuristischen FMT-Differenzierungsmatrix (E50), keine empirischen Effektstärken.'
+          }
+        : undefined;
+      return {
+        ...plan,
+        ...(e50 ? { binnendifferenzierungE50: e50 } : {}),
+        ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS
+      };
     } catch (e) {
       // Only requests the caller can fix become 400; anything else stays a server error.
       if (e instanceof FmtRequestError) return reply.code(400).send({ fehler: e.message });

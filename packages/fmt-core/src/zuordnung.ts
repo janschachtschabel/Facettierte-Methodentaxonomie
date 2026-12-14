@@ -2580,7 +2580,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
         (b.fachbereich || []).length > 0 &&
         !areaFits(b) &&
         !(b.fachbereich || []).includes('uebergreifend');
-      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b);
+      // Fix 3 (Anti-Doppel-Input / Sandwich-Prinzip): avoid two consecutive frontal/receptive input phases
+      const FRONTAL_INPUT = new Set(['vorlesung-klassisch', 'lehrervortrag', 'vortrag-prompts', 'deduktives-erlaeutern']);
+      const prevNode = teile.length > 0 ? teile[teile.length - 1] : null;
+      const prevWasFrontal = prevNode?.typ === 'Einsatz' && FRONTAL_INPUT.has(prevNode.baustein);
+      const doppelInputMalus = (b: Baustein) =>
+        prevWasFrontal && FRONTAL_INPUT.has(b.kennung) && !currentMentions.has(b.kennung) ? 4.0 : 0;
+      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b) + doppelInputMalus(b);
       const rawPrimaryCands = candidates(step.funktion, 3, a, used, step.ziel, stepCap, penaltyHere, hardCap, step);
       const filteredPrimary = rawPrimaryCands.filter((c) => {
         const cb = blocks.get(c.kennung)!;
@@ -3069,11 +3075,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
         )
         ? 'Hinweis zur Altersangemessenheit: Die genannte Aufgabenform (z. B. wissenschaftliche Quellenanalyse oder Erörterung) liegt deutlich über dem typischen Anspruch der Primarstufe — Aufgabe stark vereinfachen oder mündlich/bildgestützt anleiten.'
         : '';
+    const blockRhythmisierungHinweis =
+      given(a.zeitMin) && Number(a.zeitMin) > 120
+        ? `Binnenrhythmisierung (${Number(a.zeitMin)} Min.): Bei Blöcken über 120 Min. den Ablauf in 2 Teilblöcke mit Zwischensicherung und Bewegungspause gliedern (max. 20 Min. rezeptiver Input am Stück).`
+        : '';
     const annahmen = [
       ...(currentTechAsked ? [] : ['Keine Angabe zur Ausstattung: Methoden ohne Internet, KI und Einzelgeräte werden bevorzugt.']),
       ...bindungsAnnahmen,
       ...(hauptphaseAnnahme ? [hauptphaseAnnahme] : []),
       ...(teilsitzungHinweis ? [teilsitzungHinweis] : []),
+      ...(blockRhythmisierungHinweis ? [blockRhythmisierungHinweis] : []),
       ...(altersUeberforderungHinweis ? [altersUeberforderungHinweis] : []),
       ...(freiMin
         ? [
