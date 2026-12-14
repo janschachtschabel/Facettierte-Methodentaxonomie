@@ -245,3 +245,26 @@ Die systematische Analyse aller 30 Ausreißer (`≥ 3,3`) aus dem 300er-Lauf erg
 ### Verifikation auf dem 16er-Ausreißer-Cluster (100 % LLM-free, `13/13` Unit-Tests, `18/20` Holdout `GS01–GS20`)
 - **Pattern-Leaks:** `16/16` valide · **`0` Heimexperiment-Leaks** · **`0` Live-Coding-Leaks** · **`0` Verbal-Talk in `x3`/`b3`** · **`0` Schülerlabor in HS** · **`5/16` E50 aktiv**.
 - **Blinde FMT-Judge-v2-Nachmessung (n = 16 Ausreißer):** **Ø `3,73 → 2,83`** (**−0,90 Notenpunkte**), u. a. `#107` (`3,90 → 1,60`), `#65` (`3,98 → 1,90`), `#15` (`3,58 → 1,60`), `#51` (`4,32 → 2,40`), `#29` (`3,60 → 2,00`), `#180` (`3,30 → 2,28`), plus nachgelagerte Stufenverstoß-Eliminierung in `#48` (`spielform-zielspiel → vorfuehrung-rueckmeldung`) und `#56` (`x3: experiment`).
+
+
+---
+
+## 10. Phase 9: Hebel 1 — Generische Pacing-, Input-Deckel- & Phasen-Balance-Engine (verifiziert & integriert)
+
+Aus der 300er-Kritikanalyse (`146/189` Kritiken betrafen Zeitverteilung, `43/189` Frontal-Überlänge) wurden 4 rein generische, validator-gesicherte Pacing-Regeln implementiert (`packages/fmt-core/src/zuordnung.ts` + `apps/server/src/llm/hybrid-rerank.ts`):
+
+1. **AVIVA-/Sandwich-Input-Deckel:** Rezeptive/frontale Phasen (`lehrervortrag`, `vorlesung-klassisch`, `vortrag-prompts`, `deduktives-erlaeutern`, `erklaervideo`) werden außerhalb der Hochschule auf `≤ 20 Min.` (Primar `≤ 12 Min.`) gedeckelt; eingesparte Minuten fließen automatisch in die aktiven Mittelphasen.
+2. **Abschluss-/Reflexions-Deckel (`≤ 120 Min.`):** Reine Abschluss-/Diagnose-/Metakognitionsphasen (`!konsolidierung`) schlucken max. `22 %` (`≤ 15 Min.`); finale Übungsphasen wie `verschachteltes-ueben` bleiben unberührt.
+3. **Gesprächs-Deckel & Blockseminar-Füllung (`> 120 Min.`):** Überlange Plenumsgespräche (`sokratisches-gespraech` `72m → 40m`) werden in aktive Feld-/Arbeitsphasen umgeschichtet; Blockseminare (`≥ 150 Min.`) füllen ihr Zeitbudget sauber auf (`#264: 215/360m → 360/360m`).
+4. **Didaktische Zusatzphasen-Platzierung (`zuordnung.ts`):** `mentioned`-Vorträge/Erklärvideos werden nicht mehr ans Stundenende oder direkt nach Sport-`aufwaermen` gesetzt und erhalten `kettenschritt: 'zusatz'`.
+
+### Blinder A/B-Test (FMT-Judge-v2, n = 20: 15 Pacing-Fälle + 5 starke Kontrollen)
+- **Validität:** `20/20 (100 %)` · **Non-HS Frontal > 20 Min.:** **`0`** · **Unit-Tests:** `13/13` grün.
+- **Gesamt (n = 20):** **`2,77 → 2,63` (`−0,14`)**
+- **Auf den 11 tatsächlich veränderten Szenarien:** **`3,02 → 2,65` (`−0,37` Notenpunkte; bereinigt um Kontroll-Drift `−0,49`)**:
+  - `#264` (Blockseminar Scrum `360m`): **`3,50 → 2,58` (`−0,92`)**
+  - `#168` (Woyzeck Gerichtsprozess `90m`): **`3,33 → 2,53` (`−0,80`)**
+  - `#248` (Uni Geländetag `180m`): **`3,53 → 2,73` (`−0,80`)**
+  - `#232` (Statistik-Vorlesung `90m`): **`2,73 → 2,03` (`−0,70`)**
+  - `#191` (Verkaufsgespräch `90m`): **`2,60 → 2,00` (`−0,60`)**
+  - `#156` (Podiumsdiskussion `90m`): **`3,10 → 2,80` (`−0,30`)**

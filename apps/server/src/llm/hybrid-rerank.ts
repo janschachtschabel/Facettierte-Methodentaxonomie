@@ -289,5 +289,145 @@ export async function applyHybridStepReranking(opts: {
     }
   }
 
+  // Hebel 1 (Generic Pacing, Input-Cap & Phase-Balance Engine — 100% taxonomy/duration driven, validator-gated)
+  const zeitBudget = Number(arr.kontext?.zeitbudgetMin || 0);
+  const einsatzIndices = teile.map((x, idx) => (x?.typ === 'Einsatz' ? idx : -1)).filter((idx) => idx >= 0);
+  if (zeitBudget >= 30 && einsatzIndices.length >= 2) {
+    const RECEPTIVE_IDS = new Set(['vorlesung-klassisch', 'lehrervortrag', 'vortrag-prompts', 'deduktives-erlaeutern', 'erklaervideo']);
+    const LONG_TALK_IDS = new Set(['sokratisches-gespraech', 'klassendiskussion', 'plenumsdiskussion']);
+    const isReceptive = (id: string, b?: Baustein) =>
+      RECEPTIVE_IDS.has(id) ||
+      Boolean(b && (b.interaktion || [])[0] === 'plenum-lehrergeleitet' && (b.rolle || []).includes('instrukteur'));
+    const backup = teile.map((x) => (x?.typ === 'Einsatz' ? x.dauerMin : undefined));
+    let changedPacing = false;
+
+    const redistribute = (fromIdx: number, freed: number) => {
+      if (freed <= 0) return;
+      const targets = einsatzIndices.filter((idx) => {
+        if (idx === fromIdx) return false;
+        const n = teile[idx];
+        const b = byId.get(n.baustein);
+        if (!b || isReceptive(n.baustein, b)) return false;
+        if (idx === einsatzIndices[0] && einsatzIndices.length >= 3) return false;
+        if (idx === einsatzIndices[einsatzIndices.length - 1] && einsatzIndices.length >= 3) return false;
+        return Number(n.dauerMin || b.dauerMin) < b.dauerMax;
+      });
+      let rem = freed;
+      while (rem > 0 && targets.length > 0) {
+        let progressed = false;
+        for (const idx of targets) {
+          if (rem <= 0) break;
+          const n = teile[idx];
+          const b = byId.get(n.baustein)!;
+          const cur = Number(n.dauerMin || b.dauerMin);
+          if (cur < b.dauerMax) {
+            n.dauerMin = cur + 1;
+            rem--;
+            progressed = true;
+          }
+        }
+        if (!progressed) break;
+      }
+      if (rem > 0) teile[fromIdx].dauerMin = Number(teile[fromIdx].dauerMin || 0) + rem;
+    };
+
+    // 1. AVIVA / Sandwich Input Cap: receptive/frontal input <= 20m (Primar <= 12m), except Hochschule
+    if (stufe !== 'hochschule') {
+      const inputCap = stufe === 'primar' ? 12 : 20;
+      for (const idx of einsatzIndices) {
+        const n = teile[idx];
+        const b = byId.get(n.baustein);
+        if (!b || !isReceptive(n.baustein, b)) continue;
+        const cap = Math.max(b.dauerMin, Math.min(inputCap, Math.round(zeitBudget * 0.25)));
+        const cur = Number(n.dauerMin || b.dauerMin);
+        if (cur > cap) {
+          n.dauerMin = cap;
+          redistribute(idx, cur - cap);
+          changedPacing = true;
+        }
+      }
+    }
+
+    // 2. Closing / Reflection Cap in <= 120m lessons with >= 3 steps: avoid closing/reflection swallowing > 22% (max 15m)
+    //    (Never cap a genuine final independent-practice/transfer phase such as `verschachteltes-ueben`!)
+    if (zeitBudget <= 120 && einsatzIndices.length >= 3) {
+      const lastIdx = einsatzIndices[einsatzIndices.length - 1];
+      const n = teile[lastIdx];
+      const b = byId.get(n.baustein);
+      const bFn = new Set(b?.lernfunktion || []);
+      const isClosingOrReflection = b && (bFn.has('metakognition') || bFn.has('diagnose') || bFn.has('sicherung')) && !bFn.has('konsolidierung');
+      if (isClosingOrReflection) {
+        const closeCap = Math.max(b.dauerMin, Math.min(15, Math.round(zeitBudget * 0.22)));
+        const cur = Number(n.dauerMin || b.dauerMin);
+        if (cur > closeCap) {
+          n.dauerMin = closeCap;
+          redistribute(lastIdx, cur - closeCap);
+          changedPacing = true;
+        }
+      }
+    }
+
+    // 3. Long verbal discussion cap in > 120m lessons (e.g. 72m Sokratisches Gespräch -> <= 35m)
+    if (zeitBudget > 120) {
+      for (const idx of einsatzIndices) {
+        const n = teile[idx];
+        const b = byId.get(n.baustein);
+        if (!b || !LONG_TALK_IDS.has(n.baustein)) continue;
+        const cap = Math.max(b.dauerMin, 35);
+        const cur = Number(n.dauerMin || b.dauerMin);
+        if (cur > cap) {
+          n.dauerMin = cap;
+          redistribute(idx, cur - cap);
+          changedPacing = true;
+        }
+      }
+    }
+
+    // 4. Multi-hour block seminar budget fill (>= 150m): gently expand active steps if < 82% of budget is used
+    if (zeitBudget >= 150) {
+      const totalNow = einsatzIndices.reduce((s, idx) => s + Number(teile[idx].dauerMin || 0), 0);
+      if (totalNow < Math.round(zeitBudget * 0.82)) {
+        let gap = Math.round(zeitBudget * 0.90) - totalNow;
+        const active = einsatzIndices.filter((idx) => {
+          const b = byId.get(teile[idx].baustein);
+          return b && !isReceptive(teile[idx].baustein, b);
+        });
+        while (gap > 0 && active.length > 0) {
+          let progressed = false;
+          for (const idx of active) {
+            if (gap <= 0) break;
+            const b = byId.get(teile[idx].baustein)!;
+            const cur = Number(teile[idx].dauerMin || b.dauerMin);
+            if (cur < b.dauerMax) {
+              teile[idx].dauerMin = cur + 1;
+              gap--;
+              changedPacing = true;
+              progressed = true;
+            }
+          }
+          if (!progressed) break;
+        }
+      }
+    }
+
+    // Strict FmtValidator rollback guard: never introduce a single validator error!
+    if (changedPacing) {
+      const check = validator.validate(arr);
+      if (check.meldungen.some((m) => m.schwere === 'Fehler')) {
+        backup.forEach((d, idx) => {
+          if (d != null && teile[idx]?.typ === 'Einsatz') teile[idx].dauerMin = d;
+        });
+      }
+    }
+  }
+
+  // Re-validate arrangement after swaps & pacing rebalance so `pruefung` stays 100% truthful
+  const finalPruefung = validator.validate(arr);
+  plan.pruefung = {
+    gueltig: finalPruefung.gueltig,
+    dauerMin: finalPruefung.dauerMin,
+    meldungen: finalPruefung.meldungen
+  };
+
   return report;
 }

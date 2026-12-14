@@ -2950,7 +2950,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
         nichtVerankert.push({ baustein: b.kennung, grund: 'Reichweite größer als ein einzelner Ablauf' });
         continue;
       }
-      const node = fill({ typ: 'Einsatz', baustein: b.kennung, dauerMin: b.dauerMin }, b, true);
+      const node = fill({ typ: 'Einsatz', baustein: b.kennung, dauerMin: b.dauerMin, kettenschritt: 'zusatz' }, b, true);
       if (totalBudget != null && minTotal(teile) + (node.dauerMin || 0) > totalBudget) {
         if (!hauptphaseGesetzt && alsHauptphase(b, node, totalBudget)) {
           hauptphaseGesetzt = true;
@@ -2959,19 +2959,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
         nichtVerankert.push({ baustein: b.kennung, grund: `Zeitbudget reicht nicht (braucht mindestens ${b.dauerMin} min zusätzlich)` });
         continue;
       }
-      const FRONTAL_ZUSATZ = new Set(['vorlesung-klassisch', 'lehrervortrag', 'vortrag-prompts', 'deduktives-erlaeutern']);
+      const FRONTAL_ZUSATZ = new Set(['vorlesung-klassisch', 'lehrervortrag', 'vortrag-prompts', 'deduktives-erlaeutern', 'erklaervideo']);
       let placed = false;
-      // Fix 3 (Anti-Doppel-Input): if a mentioned frontal lecture would sit next to an unmentioned frontal lecture,
-      // prefer a non-adjacent position first, or replace the generic frontal block instead of stacking 50 min of lecture.
+      // Fix 3 (Anti-Doppel-Input) + Hebel 1 (Didaktische Zusatzphasen-Platzierung):
+      // - Never place a passive frontal/video input at the very end of a lesson or directly after sport warm-up.
+      // - Prefer non-adjacent positions to existing frontal inputs.
       const isFrontalNode = (n?: ArrangementNode) => n?.typ === 'Einsatz' && FRONTAL_ZUSATZ.has(n.baustein);
       const tryPlaceAt = (pos: number, allowAdjacentFrontal: boolean): boolean => {
-        if (teile[pos - 1].typ === 'Wiederkehr') return false;
-        if (!allowAdjacentFrontal && FRONTAL_ZUSATZ.has(b.kennung) && (isFrontalNode(teile[pos - 1]) || isFrontalNode(teile[pos]))) {
-          return false;
+        const before = teile[pos - 1];
+        if (before.typ === 'Wiederkehr') return false;
+        if (!allowAdjacentFrontal && FRONTAL_ZUSATZ.has(b.kennung)) {
+          if (pos === teile.length && teile.length >= 2) return false;
+          if (before.typ === 'Einsatz' && before.baustein === 'aufwaermen') return false;
+          if (isFrontalNode(before) || isFrontalNode(teile[pos])) return false;
         }
         const trial = [...teile.slice(0, pos), node, ...teile.slice(pos)];
         if (judge(trial).fehler === 0) {
-          const before = teile[pos - 1];
           teile.splice(pos, 0, node);
           recordUsed(b.kennung);
           const prev = before.typ === 'Einsatz' ? blocks.get(before.baustein)?.name : undefined;
