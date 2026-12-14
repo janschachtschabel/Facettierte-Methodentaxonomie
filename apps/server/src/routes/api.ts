@@ -513,10 +513,31 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
           parts.push(isLast ? 'Sprachfreie Rückmeldung ohne Zeitdruck (Symbole / UK-Talker)' : 'Lesefreie Bildsymbole und erweiterte Wartezeit für UK/Talker einplanen');
         }
         if (traitCats.has('foerderbedarf-sehen')) {
-          parts.push('Kontrastreiche Großdruck-Vorlagen / Audio- bzw. verbale Beschreibung aller visuellen Inhalte');
+          parts.push(
+            isFirst
+              ? 'Kontrastreiche Großdruck-/Audio-Vorlage und verbale Beschreibung aller visuellen Impulse'
+              : isLast
+                ? 'Mündliche oder Audio-gestützte Ergebnissicherung statt kleinteiliger Tafelbilder'
+                : 'Taktile/haptische Modelle, kontrastreiche Arbeitsblätter und Partner-Ansage bei visuellen Schritten'
+          );
         }
         if (traitCats.has('foerderbedarf-hoeren')) {
-          parts.push('Visuelle Schritt-für-Schritt-Anleitung, Blickkontakt und Gebärden-/Schriftbegleitung sichern');
+          parts.push(
+            isFirst
+              ? 'Blickkontakt sichern, Nebengeräusche senken und Ablauf visuell mit Piktogrammen/Tafel ankündigen'
+              : isLast
+                ? 'Schriftliche/visuelle Ergebnissicherung mit klarem Sichtkontakt zur Lehrkraft'
+                : 'Visuelle Schritt-für-Schritt-Signalkarten (Start/Stopp/Auftrag) und Partner-Orientierung bereitstellen'
+          );
+        }
+        if (traitCats.has('vorwissen')) {
+          parts.push(
+            isFirst
+              ? 'Kurzer diagnostischer Vorwissen-Check (z. B. 2-Min.-Abfrage) zur Einteilung in Förder- und Vertiefungsspur'
+              : isLast
+                ? 'Differenzierte Abschluss-Checkliste (Basis-Sicherung vs. Transfer-Aufgabe)'
+                : 'Gestufte Hilfekarten / Lösungsbeispiele (Basisspur) und offene Erweiterungsaufgaben (Vertiefungsspur)'
+          );
         }
         if (traitCats.has('foerderbedarf-koerperlich')) {
           parts.push('Ergonomische Hilfsmittel / vergrößerte Arbeitsvorlagen und barrierefreie Partner-Unterstützung');
@@ -551,8 +572,84 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
             hinweis: 'Werte der heuristischen FMT-Differenzierungsmatrix (E50), keine empirischen Effektstärken.'
           }
         : undefined;
+
+      // Hebel 2 (Generische Medien-/Material-Verankerung & Gelenkstellen — 100% LLM-free)
+      const MEDIA_PATTERNS: Array<[string, RegExp]> = [
+        ['iPads / Tablets', /\b(?:ipads?|tablets?|tablet[- ]?videoanalyse)\b/i],
+        ['Videoanalyse / Kamera', /\b(?:videoanalyse|kamera|handyvideo|filmaufnahme)\b/i],
+        ['PC / Laptops / Rechner', /\b(?:pc[- ]?raum|computerraum|laptops?|rechnern?|pcs?\b)\b/i],
+        ['Smartboard / Beamer', /\b(?:smartboard|whiteboard|beamer|dokumentenkamera)\b/i],
+        ['Atlas / Kartenmaterial', /\b(?:atlas|weltkarte|deutschlandkarte|kartenmaterial|globus)\b/i],
+        ['Labor- / Messgeräte', /\b(?:mikroskop\w*|netzger[aä]t\w*|messger[aä]t\w*|oszilloskop|multimeter|laborausstattung)\b/i],
+        ['Alltags- / Anschauungsmaterial', /\b(?:materialkiste|w[uü]rfel|geodreieck|zirkel|modell\w*|bildkarten|plakat\w*)\b/i]
+      ];
+      const erkannteMedien = MEDIA_PATTERNS.filter(([, re]) => re.test(text || '')).map(([label]) => label);
+      const STATE_LABEL: Record<string, string> = {
+        'vorwissen-aktiviert': 'aktiviertes Vorwissen & Leitfrage',
+        'erstwissen-ungesichert': 'erste Erarbeitungs-Notizen / Rohverständnis',
+        'loesungsversuche': 'eigene Lösungsversuche / Zwischenprodukte',
+        'konzept-gesichert': 'gesichertes Fachkonzept',
+        'prozedur-gelaeufig': 'eingeübtes Verfahren / Routine',
+        'transfer-gezeigt': 'Transfer- und Anwendungsprodukt',
+        'erfahrung-gemacht': 'gemeinsame Handlungs- bzw. Simulationserfahrung'
+      };
+      const phasenKontext = arrTeile.map((t: any, idx: number) => {
+        const curB = store.blocksById.get(t.baustein);
+        const nextT = arrTeile[idx + 1];
+        const nextB = nextT ? store.blocksById.get(nextT.baustein) : undefined;
+        const outState = (curB?.nachbedingung || []).map((s) => STATE_LABEL[s] || s)[0];
+        const medienHinweis =
+          erkannteMedien.length > 0 && idx > 0 && idx < arrTeile.length
+            ? `Eingesetzte Medien/Materialien aktiv nutzen: ${erkannteMedien.join(', ')}`
+            : undefined;
+        const uebergang = nextB
+          ? `Gelenkstelle → „${nextB.name}“: Übergabe (${outState || 'Zwischenergebnis'}) als direkte Arbeitsgrundlage.`
+          : 'Abschluss-Gelenkstelle: Ergebnissicherung festhalten und offenen Punkt für die Folgestunde markieren.';
+        return {
+          schritt: t.kettenschritt || `phase_${idx + 1}`,
+          baustein: t.baustein,
+          ...(medienHinweis ? { medienEinbindung: medienHinweis } : {}),
+          uebergang
+        };
+      });
+
+      // Hebel 3 (Generischer Pre-Flight Sicherheits- & Machbarkeits-Wächter — 100% LLM-free)
+      const zeitBudget = Number(
+        (plan as any).maschinenlesbar?.arrangement?.kontext?.zeitbudgetMin ||
+        (plan as any).erkannteKriterien?.zeitMin ||
+        0
+      );
+      const preFlightHinweise: Array<{ typ: 'sicherheit' | 'machbarkeit' | 'altersangemessenheit'; schwere: 'kritisch' | 'hinweis'; meldung: string; alternative: string }> = [];
+      const hasDangerChem = /\b(?:knallgas\w*|\w*s[aä]ure\w*|\w*lauge\w*|bunsenbrenner|offenes?\s+feuer|explosiv\w*|gefahrstoff\w*|[aä]tzend\w*|giftig\w*|chlor\w*|wasserstoff\w*)\b/i.test(text || '');
+      const lacksSafetyEquip = /\b(?:ohne\s+(?:abzug|schutzbrille\w*|labor|kittel)|kein\w*\s+(?:abzug|schutzbrille\w*|labor)|teppich[- ]?klassenraum|teppichraum|normaler?\s+klassenraum)\b/i.test(text || '');
+      if (hasDangerChem && lacksSafetyEquip) {
+        preFlightHinweise.push({
+          typ: 'sicherheit',
+          schwere: 'kritisch',
+          meldung: 'Sicherheitskonflikt: Gefahrstoff-/Reaktionsversuch ist im genannten Raum ohne Laborabzug und Schutzausrüstung (Schutzbrillen) nicht zulässig.',
+          alternative: 'Kein Realexperiment durchführen — stattdessen Gefahrstoff-Videosimulation, Modellversuch mit ungefährlichen Ersatzstoffen oder theoretische Reaktionsauswertung planen.'
+        });
+      }
+      const isPrimarEarly = erkannteStufe === 'primar' && /\b(?:1\.\s*klasse|klasse\s*1\b|erstkl[aä]ss|2\.\s*klasse|klasse\s*2\b)\b/i.test(text || '');
+      const hasOverclaimAcademic = /\b(?:wissenschaftlich\w*\s+(?:internet)?recherche|er[oö]rterung|facharbeit|literaturreview|2-?\s*seitig\w*)\b/i.test(text || '');
+      if (isPrimarEarly && hasOverclaimAcademic) {
+        preFlightHinweise.push({
+          typ: 'altersangemessenheit',
+          schwere: 'kritisch',
+          meldung: 'Alters- & Machbarkeitskonflikt: Wissenschaftliche Internetrecherche bzw. mehrseitige Erörterung übersteigt den Entwicklungs- und Schriftsprachstand der Klasse 1/2 massiv.',
+          alternative: 'Aufgabe altersgerecht anpassen: mündliches Sammeln mit Bildkarten, gemeinsames Vorlesen/Betrachten eines Sachbilderbuchs und 1–2 einfache Stichwörter oder Zeichnungen.'
+        });
+      }
+      if (zeitBudget > 0 && zeitBudget < 20 && !plan.pruefung?.gueltig) {
+        preFlightHinweise.push({
+          typ: 'machbarkeit',
+          schwere: 'kritisch',
+          meldung: `Zeitbudget (${zeitBudget} Min.) reicht nicht für eine vollständige mehrphasige Methodenkette.`,
+          alternative: `Mikro-Impuls-Plan (${zeitBudget} Min.): 2 Min. Aktivierung/Leitfrage → ${Math.max(3, zeitBudget - 5)} Min. fokussierter Partner-Check → 3 Min. Blitz-Sicherung (z. B. One-Minute-Paper oder Daumen-Feedback).`
+        });
+      }
+
       // Fix 3 (Gekapselter 2-Block-Split strikt ab zeitMin > 120 — Einzel-/Doppelstunden <= 120 Min. bleiben bit-identisch!)
-      const zeitBudget = Number((plan as any).maschinenlesbar?.arrangement?.kontext?.zeitbudgetMin || 0);
       let blockStruktur: Array<Record<string, unknown>> | undefined;
       if (zeitBudget > 120 && arrTeile.length >= 3) {
         const halb = Math.floor(zeitBudget / 2);
@@ -585,6 +682,8 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
           ? { reranking: rerankerReport }
           : {}),
         ...(e50 ? { binnendifferenzierungE50: e50 } : {}),
+        ...(phasenKontext.length ? { phasenKontext } : {}),
+        ...(preFlightHinweise.length ? { preFlightHinweise } : {}),
         ...(blockStruktur ? { blockStruktur } : {}),
         ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS
       };

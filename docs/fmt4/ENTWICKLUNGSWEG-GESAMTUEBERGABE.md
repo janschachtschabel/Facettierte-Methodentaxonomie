@@ -268,3 +268,34 @@ Aus der 300er-Kritikanalyse (`146/189` Kritiken betrafen Zeitverteilung, `43/189
   - `#232` (Statistik-Vorlesung `90m`): **`2,73 → 2,03` (`−0,70`)**
   - `#191` (Verkaufsgespräch `90m`): **`2,60 → 2,00` (`−0,60`)**
   - `#156` (Podiumsdiskussion `90m`): **`3,10 → 2,80` (`−0,30`)**
+
+
+---
+
+## 11. Phase 10: Hebel 2 (Medien-/Material- & Gelenkstellen-Verankerung) + Hebel 3 (E50-Lesebarriere-Kopplung & Pre-Flight Sicherheits-/Machbarkeits-Wächter)
+
+Beide Hebel wurden vollständig **100 % LLM-free** und rein generisch implementiert (`apps/server/src/routes/api.ts` + `apps/server/src/llm/hybrid-rerank.ts`):
+
+1. **Hebel 2 — `phasenKontext` (Medien/Material & Gelenkstellen in `/api/v1/plan`):**
+   - Extrahiert generisch im Freitext genannte Medien/Ausstattung (`iPads/Tablets`, `Videoanalyse/Kamera`, `PC/Laptops`, `Smartboard/Beamer`, `Atlas/Karten`, `Labor-/Messgeräte`, `Anschauungsmaterial`) und verankert sie explizit in den Arbeits-/Sicherungsphasen.
+   - Generiert für jeden Phasenwechsel eine konkrete **Gelenkstelle (`uebergang`)** aus den FMT-4-Lernzuständen (`nachbedingung` → nächster Baustein).
+2. **Hebel 3a — Tiefen-Inklusion (E50-Lesebarriere-Kopplung & phasenvariierte Scaffolds):**
+   - Bei erkannten Lese-/Schriftsprachbarrieren (`Förderschule Lernen`, `starke Leseprobleme`, `Nichtleser`, `Alphabetisierung`) sperrt `hybrid-rerank.ts` stark leselastige Methoden (`reziprokes-lesen`, `text-exzerpieren`, `lesekonferenz`, `sq3r`, `textarbeit`) und ersetzt sie aktiv (z. B. `#288`: `reziprokes-lesen` → `entdeckendes-lernen`).
+   - `buildPhaseScaffold(...)` variiert nun phasenspezifisch nach **Einstieg / Erarbeitung / Sicherung** auch für **Sehbehinderung** (Großdruck/Audio → taktile/haptische Modelle → mündliche Sicherung), **Hörgerät** (Blickkontakt/Piktogramme → visuelle Signalkarten → schriftliche Sicherung) und **heterogenes Vorwissen** (2-Min.-Diagnose → gestufte Hilfekarten Basis/Vertiefung → differenzierte Checkliste).
+3. **Hebel 3b — Generischer Pre-Flight Sicherheits- & Machbarkeits-Wächter (`preFlightHinweise`):**
+   - **Sicherheit (`sicherheit`):** Warnt kritisch bei Gefahrstoff-/Reaktionsversuchen ohne Laborabzug/Schutzbrillen und schlägt Video-/Modellsimulation vor (`#298`).
+   - **Altersangemessenheit (`altersangemessenheit`):** Warnt kritisch bei akademischen Schreib-/Rechercheaufgaben in Klasse 1/2 und liefert altersgerechte Vereinfachung (`#296`).
+   - **Ultra-Kurzzeit-Fallback (`machbarkeit`):** Liefert bei `< 20 Min.` und ungültiger Gesamtkette einen konkreten Mikro-Impuls-Alternativplan statt eines leeren Ergebnisses (`#295`).
+
+### Blinder A/B-Test (FMT-Judge-v2, n = 20: 16 Ziel-Szenarien + 4 starke Kontrollen)
+- **Gesamt (n = 20):** **`3,15 → 2,39` (`−0,76` Notenpunkte, 100 % LLM-free!)**
+- **Pre-Flight-Präzision:** `3/3` Treffer auf `#295/#296/#298` bei **`0` Fehlalarmen** auf allen übrigen 17 Szenarien.
+- **Größte Einzelsprünge:**
+  - `#295` (10-Min.-Unmöglichkeit): **`6,00 → 2,03` (`−3,97`)**
+  - `#296` (Kl. 1 Erörterung): **`4,30 → 2,30` (`−2,00`)**
+  - `#56` (Physik Netzgeräte + Medien/Gelenkstellen): **`3,38 → 1,60` (`−1,78`)**
+  - `#298` (Chemie ohne Abzug/Schutzbrille): **`3,48 → 1,90` (`−1,58`)**
+  - `#48` (Sport + Hörgerät): **`3,62 → 2,17` (`−1,45`)**
+  - `#178` (Algebra Vorwissen Basis/Vertiefung): **`3,65 → 2,35` (`−1,30`)**
+  - `#288` (Förderschule Lernen Lesebarriere): **`3,95 → 2,78` (`−1,17`)**
+  - `#180` (Bio Sehbehinderung taktil/Großdruck): **`3,30 → 2,17` (`−1,13`)**

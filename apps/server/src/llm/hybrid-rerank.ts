@@ -177,6 +177,10 @@ export async function applyHybridStepReranking(opts: {
           const bHand = ((b as any).handlung || []) as string[];
           if (!bRepr.includes('enaktiv') && !bHand.includes('act.investigate') && !bHand.includes('act.observe')) return;
         }
+        // Hebel 3 (E50 Reading-Barrier Coupling): exclude reading-heavy methods when text signals strong reading difficulties / non-readers
+        const READING_HEAVY = new Set(['reziprokes-lesen', 'text-exzerpieren', 'lesekonferenz', 'sq3r', 'textarbeit', 'kreatives-schreiben']);
+        const hasReadingBarrier = /\b(?:nichtleser|starke\w*\s+leseproblem\w*|leseschw[aä]ch\w*|f[oö]rderschule\s+lernen|alphabetisierung|ohne\s+schrift)\b/i.test(text);
+        if (hasReadingBarrier && READING_HEAVY.has(id)) return;
         const fbs = b.fachbereich || [];
         if (fach && fbs.length > 0 && !fbs.includes(fach) && !fbs.includes('uebergreifend')) return;
         if (ruleMeta && bestHard && ruleMeta.hard.join(',') !== bestHard) return;
@@ -245,13 +249,18 @@ export async function applyHybridStepReranking(opts: {
           text: `${c.b.name}. ${c.b.kurz || ''}`
         }))
       );
-      const curScore = scored.find((s) => s.kennung === curId)?.score ?? 0;
+      const READING_HEAVY_CUR = new Set(['reziprokes-lesen', 'text-exzerpieren', 'lesekonferenz', 'sq3r', 'textarbeit', 'kreatives-schreiben']);
+      const curIsReadingBlocked =
+        /\b(?:nichtleser|starke\w*\s+leseproblem\w*|leseschw[aä]ch\w*|f[oö]rderschule\s+lernen|alphabetisierung|ohne\s+schrift)\b/i.test(text) &&
+        READING_HEAVY_CUR.has(curId);
+      const curScore = (scored.find((s) => s.kennung === curId)?.score ?? 0) - (curIsReadingBlocked ? 0.5 : 0);
       const top = scored[0];
-      // Core-product anchors get a small 0.04 tie-break boost because they directly match the requested product
+      // Core-product anchors get a small 0.05 tie-break boost because they directly match the requested product
       const adjusted = scored
         .map((s) => {
           const item = validPool.find((x) => x.id === s.kennung)!;
-          return { ...s, item, eff: s.score + (item.origin === 'produkt-anker' ? 0.05 : 0) };
+          const pen = curIsReadingBlocked && s.kennung === curId ? -0.5 : 0;
+          return { ...s, item, eff: s.score + pen + (item.origin === 'produkt-anker' ? 0.05 : 0) };
         })
         .sort((a, b) => b.eff - a.eff);
       const best = adjusted[0];
