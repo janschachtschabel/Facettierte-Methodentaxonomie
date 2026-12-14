@@ -107,22 +107,6 @@
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
-      "facette": "method.function",
-      "wert": "anwendung",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "kuratiert",
-      "quelle": "ketten-fix:neu_4_1_b2"
-    },
-    {
-      "facette": "method.function",
-      "wert": "konsolidierung",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "kuratiert",
-      "quelle": "ketten-fix:neu_4_1_b2"
-    },
-    {
       "facette": "engagement.icap",
       "wert": "interaktiv",
       "rolle": "angebot",

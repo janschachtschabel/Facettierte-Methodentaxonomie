@@ -19,9 +19,7 @@
   ],
   "reichweite": "r2",
   "lernfunktion": [
-    "metakognition",
-    "anwendung",
-    "konsolidierung"
+    "metakognition"
   ],
   "handlung": [
     "act.monitor_adjust",

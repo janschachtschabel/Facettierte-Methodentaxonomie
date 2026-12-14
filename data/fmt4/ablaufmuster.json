@@ -2059,7 +2059,7 @@
           ],
           "erzeugt": "vorwissen-aktiviert",
           "rolle": "rand",
-          "zeitanteil": 10,
+          "zeitanteil": 15,
           "pflicht": true
         },
         {
@@ -2070,7 +2070,7 @@
           ],
           "erzeugt": "lernstand-diagnostiziert",
           "rolle": "haupt",
-          "zeitanteil": 20,
+          "zeitanteil": 25,
           "pflicht": true,
           "nachweis": true
         },
@@ -2078,11 +2078,12 @@
           "id": "ex3",
           "label": "Lücken gezielt schließen",
           "funktionen": [
+            "anwendung",
             "konsolidierung"
           ],
-          "erzeugt": "wissen-konsolidiert",
+          "erzeugt": "transfer-gezeigt",
           "rolle": "haupt",
-          "zeitanteil": 50,
+          "zeitanteil": 35,
           "pflicht": true
         },
         {
@@ -2094,7 +2095,7 @@
           ],
           "erzeugt": "lernen-reflektiert",
           "rolle": "sicherung",
-          "zeitanteil": 20,
+          "zeitanteil": 25,
           "pflicht": true,
           "nachweis": true
         }

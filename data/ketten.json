@@ -4247,7 +4247,7 @@
         "lernprodukt": "geklärte Prüfungsanforderungen",
         "ziel": "vorwissen-aktiviert",
         "rolle": "rand",
-        "zeitanteil": 10,
+        "zeitanteil": 15,
         "methoden": [
           "advance-organizer",
           "ampelabfrage",
@@ -4270,7 +4270,7 @@
         "lernprodukt": "individuelles Stärken-/Lückenprofil",
         "ziel": "lernstand-diagnostiziert",
         "rolle": "haupt",
-        "zeitanteil": 20,
+        "zeitanteil": 25,
         "methoden": [
           "abrufquiz",
           "diagnose-aufgaben",
@@ -4282,6 +4282,7 @@
         "id": "ex3",
         "label": "Lücken gezielt schließen",
         "funktion": [
+          "anwendung",
           "konsolidierung"
         ],
         "handlung": [
@@ -4293,11 +4294,11 @@
           "vertiefung"
         ],
         "lernprodukt": "bearbeitete Übungsaufgaben",
-        "ziel": "wissen-konsolidiert",
+        "ziel": "transfer-gezeigt",
         "rolle": "haupt",
-        "zeitanteil": 50,
+        "zeitanteil": 35,
         "methoden": [
-          "stationenlernen",
+          "transferaufgabe",
           "einzelarbeit-uebung",
           "peer-tutoring",
           "loesungsbeispiele",
@@ -4322,7 +4323,7 @@
         "lernprodukt": "Probeabruf & Lernplan",
         "ziel": "lernen-reflektiert",
         "rolle": "sicherung",
-        "zeitanteil": 20,
+        "zeitanteil": 25,
         "methoden": [
           "abrufquiz",
           "exit-ticket",
