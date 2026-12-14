@@ -2040,9 +2040,9 @@
     {
       "id": "sequence.exam_preparation",
       "label": "Prüfungs- und Klassenarbeitsvorbereitung",
-      "status": "entwurf",
-      "planer": "noch nicht aktiv – neu identifiziert im 300er-Golddatensatz (#10)",
-      "kette_2_1": null,
+      "status": "aktiv",
+      "planer": "aktiv (als Kette pruefungsvorbereitung)",
+      "kette_2_1": "pruefungsvorbereitung",
       "zielart": [
         "prozeduren",
         "konzepte"
@@ -2175,9 +2175,9 @@
     {
       "id": "sequence.flipped_qa_consolidation",
       "label": "Flipped Q&A und synchrone Vertiefung",
-      "status": "entwurf",
-      "planer": "noch nicht aktiv – neu identifiziert im 300er-Golddatensatz (#256)",
-      "kette_2_1": null,
+      "status": "aktiv",
+      "planer": "aktiv (als Kette flipped-qa)",
+      "kette_2_1": "flipped-qa",
       "zielart": [
         "konzepte",
         "prozeduren"
@@ -2243,9 +2243,9 @@
     {
       "id": "sequence.sel_regulation_training",
       "label": "Sozial-emotionales Selbstregulationstraining",
-      "status": "entwurf",
-      "planer": "noch nicht aktiv – neu identifiziert im 300er-Golddatensatz (#287)",
-      "kette_2_1": null,
+      "status": "aktiv",
+      "planer": "aktiv (als Kette sel-regulation)",
+      "kette_2_1": "sel-regulation",
       "zielart": [
         "erfahrung"
       ],

@@ -227,6 +227,12 @@ const HANDLUNG_MUSTER: Array<[string, RegExp, number]> = [
   ['act.solve_problem', /\b(?:problemloes\w*|knobelei|knobelaufgabe|sachaufgaben\s+.*loesen|pbl|siebensprung|fallvignette|optimierungsproblem|modellier\w*\s+problem|komplex\w*\s+fallproblem|fallbasiert\w*\s+lernen|schuldenfallen|validierung\s+von\s+simulationsergebnissen)\b/, 1.25],
   // Peer-Review / Kolloquium / Exposé feedback (Paket 6)
   ['act.peer_review', /\b(?:peer[- ]?review\w*|kolloquium.*expose\w*|expose\w*.*(?:review|begutacht|feedback)|kollegiale\w*\s+(?:ueberarbeitung|begutachtung))\b/, 1.4],
+  // Exam & class-test preparation (v2 sprint)
+  ['act.exam_prep', /\b(?:pruefungsvorbereitung|klassenarbeitsvorbereitung|klausurvorbereitung|vorbereitung\s+auf\s+die\s+(?:klassenarbeit|klausur|pruefung|abschlusspruefung)|repetitorium\s+vor\s+der\s+klausur)\b/, 1.4],
+  // Flipped Classroom Q&A & synchronous consolidation (v2 sprint)
+  ['act.flipped_qa', /\b(?:flipped\s+classroom|inverted\s+classroom|vorab[- ]?(?:video|lektuere|input)|asynchron\w*\s+(?:video|input|lektuere)|q\s*&\s*a[- ]?(?:session|stunde|vertiefung))\b/, 1.4],
+  // Social-emotional self-regulation training (v2 sprint)
+  ['act.sel_regulate', /\b(?:selbstregulation\w*|emotionsregulation\w*|wutbewaeltigung|impulskontrolle|stopp[- ]?(?:strategie|regel)|sozial[- ]?emotional\w*\s+training|foerderschwerpunkt\s+(?:ese|emotional))\b/, 1.4],
   // Project / pitch / business canvas
   ['act.project_build', /\b(?:projektdoppelstunde|projektwoche|projektarbeit|business\s+model\s+canvas|entwickeln\s+und\s+pitchen|startup\s+entwickeln)\b/, 1.3],
   // Fact recall / vocabulary / memorization
@@ -403,7 +409,8 @@ export function bewerteKetten(
     'experiment', 'quellenarbeit', 'simulation', 'aufgabenbasiert', 'pbl-siebensprung',
     'projektlernen', 'kondition-training', 'spielbasiert', 'design-zyklus',
     'text-medienanalyse', 'diagnostizieren-foerdern', 'problemloesen', 'fuenf-e',
-    'kooperatives-lernen', 'faktenwissen', 'peer-review-feedback'
+    'kooperatives-lernen', 'faktenwissen', 'peer-review-feedback',
+    'pruefungsvorbereitung', 'flipped-qa', 'sel-regulation'
   ]);
   const results: KettenBewertung[] = [];
 

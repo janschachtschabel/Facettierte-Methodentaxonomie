@@ -3022,10 +3022,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
       // lessons <= 90 min so one phase doesn't swallow the entire double period before other phases get time).
       const hauptSchritt = (n: EinsatzNode) => steps.find((st) => st.id === n.kettenschritt)?.rolle === 'haupt';
       const bm = (n: EinsatzNode) => blocks.get(n.baustein)!;
-      const monolithSoftCap = plain.length >= 3 && budget <= 90 ? Math.round(budget * 0.42) : Infinity;
+      const stepCapOf = (n: EinsatzNode): number => {
+        const si = steps.findIndex((st) => st.id === n.kettenschritt);
+        return si >= 0 && stepCaps[si] != null ? stepCaps[si]! : Infinity;
+      };
+      // In single lessons (<= 50 min), keep any single phase <= 38% (~17 min) so later practice/transfer steps keep real time.
+      const monolithSoftCap = plain.length >= 3 && budget <= 90 ? Math.round(budget * (budget <= 50 ? 0.38 : 0.42)) : Infinity;
       const stufen: Array<{ max: (n: EinsatzNode, cur: number) => number; ziel: number }> = [
-        { max: (n, cur) => (hauptSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap)) : cur), ziel: budget },
-        { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap))), ziel: budget },
+        { max: (n, cur) => (hauptSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap, stepCapOf(n))) : cur), ziel: budget },
+        { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap, stepCapOf(n)))), ziel: budget },
+        { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, Math.min(obergrenze(bm(n)), stepCapOf(n)))), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n)))), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), bm(n).dauerMin + RAND_SPIEL)) : cur), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n), false))), ziel: budget },

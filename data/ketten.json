@@ -4185,5 +4185,440 @@
         "zeitanteil": 20
       }
     ]
+  },
+  {
+    "id": "pruefungsvorbereitung",
+    "label": "Prüfungs- und Klassenarbeitsvorbereitung",
+    "zielart": [],
+    "ansatz": [
+      "diagnose-feedback"
+    ],
+    "fachbereiche": [],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule"
+    ],
+    "zeitMinEmpfohlen": [
+      45,
+      135
+    ],
+    "sequenzlogik": "adaptiv",
+    "anleitung": [
+      "geleitet",
+      "explizit"
+    ],
+    "basismodell": "konzeptbildung",
+    "stundenstellung": [
+      "pruefung"
+    ],
+    "kernHandlungen": [
+      "act.exam_prep"
+    ],
+    "nachweis": [
+      "muendlich",
+      "praktisch"
+    ],
+    "topologie": "adaptiv",
+    "domaenenSpezifisch": true,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      2,
+      35
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false,
+    "schritte": [
+      {
+        "id": "ex1",
+        "label": "Anforderungen klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "geklärte Prüfungsanforderungen",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 10,
+        "methoden": [
+          "advance-organizer",
+          "ampelabfrage",
+          "lernziel-check"
+        ]
+      },
+      {
+        "id": "ex2",
+        "label": "Lernstand diagnostizieren",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.diagnose",
+          "act.analyse"
+        ],
+        "aufgabentyp": [
+          "diagnose"
+        ],
+        "lernprodukt": "individuelles Stärken-/Lückenprofil",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "haupt",
+        "zeitanteil": 20,
+        "methoden": [
+          "abrufquiz",
+          "diagnose-aufgaben",
+          "selbstevaluation-bogen",
+          "kompetenzraster-diagnose"
+        ]
+      },
+      {
+        "id": "ex3",
+        "label": "Lücken gezielt schließen",
+        "funktion": [
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.practice"
+        ],
+        "aufgabentyp": [
+          "uebung",
+          "vertiefung"
+        ],
+        "lernprodukt": "bearbeitete Übungsaufgaben",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "haupt",
+        "zeitanteil": 50,
+        "methoden": [
+          "stationenlernen",
+          "einzelarbeit-uebung",
+          "peer-tutoring",
+          "loesungsbeispiele",
+          "fehleranalyse"
+        ]
+      },
+      {
+        "id": "ex4",
+        "label": "Probeabruf und Sicherheit",
+        "funktion": [
+          "diagnose",
+          "metakognition"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "sicherung",
+          "reflexion"
+        ],
+        "lernprodukt": "Probeabruf & Lernplan",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 20,
+        "methoden": [
+          "abrufquiz",
+          "exit-ticket",
+          "one-minute-paper",
+          "daumen-feedback-primar"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flipped-qa",
+    "label": "Flipped Q&A und synchrone Vertiefung",
+    "zielart": [],
+    "ansatz": [
+      "digital-ki"
+    ],
+    "fachbereiche": [],
+    "bildungsstufen": [
+      "sek1",
+      "sek2",
+      "berufsbildung",
+      "hochschule",
+      "erwachsenenbildung"
+    ],
+    "zeitMinEmpfohlen": [
+      45,
+      120
+    ],
+    "sequenzlogik": "adaptiv",
+    "anleitung": [
+      "geleitet",
+      "explizit"
+    ],
+    "basismodell": "konzeptbildung",
+    "stundenstellung": [
+      "vertiefung"
+    ],
+    "kernHandlungen": [
+      "act.flipped_qa"
+    ],
+    "nachweis": [
+      "muendlich",
+      "praktisch"
+    ],
+    "topologie": "sandwich",
+    "domaenenSpezifisch": true,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      2,
+      35
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": false,
+    "schritte": [
+      {
+        "id": "fl1",
+        "label": "Verständnisfragen aus asynchronem Input erheben",
+        "funktion": [
+          "diagnose",
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.diagnose"
+        ],
+        "aufgabentyp": [
+          "konfrontation",
+          "diagnose"
+        ],
+        "lernprodukt": "gesammelte Verständnisfragen",
+        "ziel": "fehlvorstellungen-sichtbar",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "methoden": [
+          "wortwolke",
+          "abrufquiz",
+          "tps",
+          "one-minute-paper"
+        ]
+      },
+      {
+        "id": "fl2",
+        "label": "Gezielte Klärung im Plenum",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.explain",
+          "act.compare"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "geklärte Kernkonzepte",
+        "ziel": "konzept-gesichert",
+        "rolle": "haupt",
+        "zeitanteil": 25,
+        "methoden": [
+          "peer-instruction",
+          "vortrag-prompts",
+          "darstellungswechsel",
+          "poe-hoersaalexperiment"
+        ]
+      },
+      {
+        "id": "fl3",
+        "label": "Anwendung und Vertiefung",
+        "funktion": [
+          "anwendung"
+        ],
+        "handlung": [
+          "act.apply",
+          "act.solve_problem",
+          "act.create"
+        ],
+        "aufgabentyp": [
+          "transfer",
+          "uebung"
+        ],
+        "lernprodukt": "gelöste Vertiefungsaufgabe",
+        "ziel": "transfer-gezeigt",
+        "rolle": "haupt",
+        "zeitanteil": 45,
+        "methoden": [
+          "transferaufgabe",
+          "fallstudie",
+          "gruppenarbeit-klassisch",
+          "live-coding-uebung"
+        ]
+      },
+      {
+        "id": "fl4",
+        "label": "Sicherung und Ausblick",
+        "funktion": [
+          "konsolidierung",
+          "metakognition"
+        ],
+        "handlung": [
+          "act.summarize",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "sicherung",
+          "reflexion"
+        ],
+        "lernprodukt": "gesicherter Ausblick",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "sicherung",
+        "zeitanteil": 15,
+        "methoden": [
+          "brain-dump",
+          "exit-ticket",
+          "reflexionsprompt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sel-regulation",
+    "label": "Sozial-emotionales Selbstregulationstraining",
+    "zielart": [],
+    "ansatz": [
+      "erfahrungsbasiert"
+    ],
+    "fachbereiche": [],
+    "bildungsstufen": [
+      "primar",
+      "sek1",
+      "erwachsenenbildung"
+    ],
+    "zeitMinEmpfohlen": [
+      30,
+      90
+    ],
+    "sequenzlogik": "i-ps",
+    "anleitung": [
+      "geleitet",
+      "explizit"
+    ],
+    "basismodell": "erfahrungslernen",
+    "stundenstellung": [
+      "uebung"
+    ],
+    "kernHandlungen": [
+      "act.sel_regulate"
+    ],
+    "nachweis": [
+      "muendlich",
+      "praktisch"
+    ],
+    "topologie": "linear",
+    "domaenenSpezifisch": true,
+    "situationssignale": [],
+    "gruppeEmpfohlen": [
+      2,
+      35
+    ],
+    "modiUngeeignet": [],
+    "ohneSchriftGeeignet": true,
+    "schritte": [
+      {
+        "id": "se1",
+        "label": "Emotions- und Auslöserwahrnehmung",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.describe",
+          "act.observe"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "benannte Auslöser und Gefühle",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 20,
+        "methoden": [
+          "stummer-impuls",
+          "bildkarten-zuordnung",
+          "blitzlicht",
+          "ampelabfrage"
+        ]
+      },
+      {
+        "id": "se2",
+        "label": "Koregulation und Modellieren von Strategien",
+        "funktion": [
+          "erwerb"
+        ],
+        "handlung": [
+          "act.observe",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "modellierte Stopp-/Regulationsstrategie",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 25,
+        "methoden": [
+          "lernen-am-modell",
+          "lautes-denken",
+          "rollenskript-leitfaden"
+        ]
+      },
+      {
+        "id": "se3",
+        "label": "Geschütztes Verhaltenstraining",
+        "funktion": [
+          "anwendung",
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.practice",
+          "act.apply"
+        ],
+        "aufgabentyp": [
+          "uebung",
+          "transfer"
+        ],
+        "lernprodukt": "erprobtes Verhalten im geschützten Raum",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "haupt",
+        "zeitanteil": 40,
+        "methoden": [
+          "praxistraining-schamfrei",
+          "rollenspiel",
+          "partnerarbeit"
+        ]
+      },
+      {
+        "id": "se4",
+        "label": "Kurzreflexion und Vereinbarung",
+        "funktion": [
+          "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.give_feedback"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "persönliche Vereinbarung",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 15,
+        "methoden": [
+          "daumen-feedback-primar",
+          "debriefing-deroling",
+          "blitzlicht",
+          "reflexionsprompt"
+        ]
+      }
+    ]
   }
 ]

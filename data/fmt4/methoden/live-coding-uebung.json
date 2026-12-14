@@ -10,7 +10,7 @@
     "SQL-Praxisübung"
   ],
   "eintragsart": "methode",
-  "status": "entwurf",
+  "status": "aktiv",
   "beschreibung": {
     "kurz": "Die Lehrkraft entwickelt ein kurzes Code- oder Abfragebeispiel live und laut denkend (PRIMM: Predict–Run–Investigate–Modify–Make); danach modifizieren und erweitern Lernende den Code direkt am eigenen Rechner.",
     "problem": "Im Informatik- und PC-Raum-Unterricht verdrängen oft analoge Gesprächs- oder Textmethoden das eigentliche praktische Programmieren und Ausprobieren am Rechner.",
@@ -44,7 +44,7 @@
       "wert": "instruktion",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -52,7 +52,7 @@
       "wert": "uebung",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -60,7 +60,7 @@
       "wert": "kooperativ",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -68,7 +68,7 @@
       "wert": "mathe-informatik",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -76,7 +76,7 @@
       "wert": "r2",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -84,7 +84,7 @@
       "wert": "t-einzeln",
       "rolle": "bedingung",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2",
       "kraft": "hart"
     },
@@ -93,7 +93,7 @@
       "wert": false,
       "rolle": "bedingung",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2",
       "kraft": "hart"
     },
@@ -102,7 +102,7 @@
       "wert": false,
       "rolle": "bedingung",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2",
       "kraft": "hart"
     },
@@ -111,7 +111,7 @@
       "wert": "erwerb",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -119,7 +119,7 @@
       "wert": "verstehen",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -127,7 +127,7 @@
       "wert": "anwendung",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -135,7 +135,7 @@
       "wert": "konsolidierung",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -143,7 +143,7 @@
       "wert": "konstruktiv",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -151,7 +151,7 @@
       "wert": "aktiv",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -159,7 +159,7 @@
       "wert": "gegenstand",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -167,7 +167,7 @@
       "wert": "geleitet",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -175,7 +175,7 @@
       "wert": "explizit",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -186,7 +186,7 @@
       },
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -197,7 +197,7 @@
       },
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -208,7 +208,7 @@
       },
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -219,7 +219,7 @@
       },
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -230,7 +230,7 @@
       },
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -238,7 +238,7 @@
       "wert": "einzel",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -246,7 +246,7 @@
       "wert": "partner",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -254,7 +254,7 @@
       "wert": "symbolisch",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -262,7 +262,7 @@
       "wert": "enaktiv",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -270,7 +270,7 @@
       "wert": "praesenz",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -278,7 +278,7 @@
       "wert": "distanz",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -286,7 +286,7 @@
       "wert": "hybrid",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -294,7 +294,7 @@
       "wert": "coach",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -302,7 +302,7 @@
       "wert": "instrukteur",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -310,7 +310,7 @@
       "wert": "unmittelbar",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -318,7 +318,7 @@
       "wert": "selbstkontrolle",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -326,7 +326,7 @@
       "wert": "fb-lehrkraft",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -334,7 +334,7 @@
       "wert": "aufgabenebene",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -342,7 +342,7 @@
       "wert": "prozessebene",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -350,7 +350,7 @@
       "wert": "support.scaffold",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -358,7 +358,7 @@
       "wert": "support.guidance",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -366,7 +366,7 @@
       "wert": "prozeduren",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -374,7 +374,7 @@
       "wert": "konzepte",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -382,7 +382,7 @@
       "wert": "authentisch",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -390,7 +390,7 @@
       "wert": "verstehen",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -398,7 +398,7 @@
       "wert": "anwenden",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -406,7 +406,7 @@
       "wert": "erschaffen",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -414,7 +414,7 @@
       "wert": "prozedur-gelaeufig",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -422,7 +422,7 @@
       "wert": "transfer-gezeigt",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -430,7 +430,7 @@
       "wert": "primar",
       "rolle": "hinweis",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2",
       "eignung": "not_recommended",
       "grund": {
@@ -443,7 +443,7 @@
       "wert": 5,
       "rolle": "hinweis",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2",
       "regel": "Erst ab Klasse 5."
     },
@@ -452,7 +452,7 @@
       "wert": "computerraum",
       "rolle": "bedingung",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
@@ -460,7 +460,7 @@
       "wert": "schrift-gering",
       "rolle": "bedingung",
       "stand": "aktiv",
-      "review": "entwurf",
+      "review": "kuratiert",
       "quelle": "ketten-fix:scope_fix",
       "kraft": "hart",
       "grund": {
