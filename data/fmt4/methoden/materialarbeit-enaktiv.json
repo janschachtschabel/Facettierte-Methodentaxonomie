@@ -402,6 +402,45 @@
         "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
         "grundlage": "S"
       }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek1",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:scope_fix",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "berufsbildung",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:scope_fix",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "erwachsenenbildung",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:scope_fix",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

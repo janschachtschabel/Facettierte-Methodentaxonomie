@@ -94,11 +94,12 @@
   ],
   "ungeeignetBeiStufe": [
     "sek2",
-    "hochschule"
+    "hochschule",
+    "sek1"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
+      "text": "Bildkarten-Zuordnung ohne Lesehürde ist für Primarstufe und Alphabetisierung/DaZ konzipiert.",
       "grundlage": "S"
     }
   },

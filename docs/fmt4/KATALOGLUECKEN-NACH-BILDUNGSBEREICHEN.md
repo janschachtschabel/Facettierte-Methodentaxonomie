@@ -13,12 +13,12 @@
 |---|---:|---:|---|
 | **Aktive Ablaufketten (`data/ketten.json`)** | `21` | **`26`** | **`+5` aktiviert** (`text-medienanalyse`, `diagnostizieren-foerdern`, `spielbasiert`, `design-zyklus`, `peer-review-feedback`) |
 | **Ablaufmuster gesamt (`data/fmt4/ablaufmuster.json`)** | `29` (`21` aktiv, `8` Entwürfe) | **`33`** (`26` aktiv, `7` Entwürfe) | **`+4` neue Muster** (`peer-review-feedback` aktiv; `exam_preparation`, `flipped_qa_consolidation`, `sel_regulation_training` als Entwurf) |
-| **Methodenbausteine (`data/fmt4/methoden/`)** | `346` | **`362`** | **`+16` neue kanonische Profile** (`provenienz.neu_4_1`: Batch 1 `10`, Batch 2 `6`) |
-| **Gehärtete Bestandsprofile (Guardrails)** | `0` neue Sperren | **`24` Profile** | `20` Alters-/Stufen-/Schamfrei-Guardrails (Paket 1) + `4` Raum-/Barriere-/Literacy-Guardrails (Batch 2) |
+| **Methodenbausteine (`data/fmt4/methoden/`)** | `346` | **`363`** | **`+17` neue kanonische Profile** (`provenienz.neu_4_1`: Batch 1 `10`, Batch 2 `6`, Batch 3 `1` `poe-hoersaalexperiment`) |
+| **Gehärtete Bestandsprofile (Guardrails)** | `0` neue Sperren | **`24` Profile + `vocab.json`** | `20` Alters-/Stufen-/Schamfrei-Guardrails + `4` Raum-/Barriere-/Literacy-Guardrails + `gefahrstoff`/`hoerbeeintraechtigung`-Muster erweitert |
 | **Stufe-1-Holdout (`GS01–GS20`, ungesehen)** | `15/20 (75,0 %)` | **`18/20 (90,0 %)`** | **`+15,0 Pp`** (`19/20 = 95 %` didaktisch, `20/20` deterministisch) |
 | **Stufe-1-Bootstrap-Lift (`n = 293`)** | `42,3 %` Exact | **`72,7 %` CV / `69,9 %` Live** | **`+46,4 Pp` Exact** (`95 %-KI [+39,9; +53,2] Pp`) |
-| **300er-Live-Judge-v2 (Gate 2, vor Batch 1+2)** | `2,60` (`8` Note 5–6) | **`2,58`** (**`1` Note 5–6, `0×` Note 6**) | Primar `3,10 → 2,84`, Hochschule `2,68 → 2,63` (`0` SV), `kette_passt: 94,7 %` |
-| **FMT-4-Register- & Kerntests** | `13/13` | **`13/13`** | `dist-data/` konsistent (`362 blocks`, `77 SKOS schemes`) |
+| **300er-Live-Judge-v2 (`n = 300`, `e5-fp32`)** | `2,60` (`17` SV, `8` Note 5–6) | **`2,55`** (**`3` SV, `1` Note 5–6, `0×` Note 6**) | Primar `3,10 → 2,58` (`−0,52`, SV `12 → 2`), Inklusion `2,59 → 2,47`, Umsetzbarkeit `2,40 → 2,31`, Note 1–2: **`55,7 %`** |
+| **FMT-4-Register- & Kerntests** | `13/13` | **`13/13`** | `dist-data/` konsistent (`363 blocks`, `77 SKOS schemes`) |
 
 ---
 
@@ -204,37 +204,28 @@ Note `2,55`. Vier klare Lücken traten auf: (1) schamfreie Grundbildung/Alphabet
 
 ---
 
-## 4. Verifikation & Retest-Ergebnisse (`362` Bausteine, Stand `ketten-fix`)
+## 4. Verifikation & Finales 300er-Ergebnis (`363` Bausteine, Stand `ketten-fix`)
 
-Nach Einbau aller 16 neuen kanonischen Profile (`Batch 1 + 2`), aller 24 Guardrails sowie der `simulation`-Verknüpfung (`si2`/`si4`) wurden Projektion, Build, FMT-4-Tests, der ungesehene Holdout `GS01–GS20` und der vollständige **300-Szenarien-Live-Retest (`/api/v1/plan` + `e5-fp32`, `umfang: 'voll'`)** ausgeführt:
+Nach Einbau aller **17 neuen kanonischen Profile** (`Batch 1–3`, inkl. `poe-hoersaalexperiment`), aller **24 Guardrails**, der **`vocab.json`-Signalerweiterungen** (`gefahrstoff`: `säure|lauge|titration|chemielabor`; `hoerbeeintraechtigung`: `förderschule hören|gebärden`) sowie der **4 Scope-Bereinigungen** (aus dem ersten Delta-Judge-Durchlauf) wurden Build, FMT-4-Tests, Holdout `GS01–GS20` und die **300-Szenarien-Delta-Judge-v2-Gesamtbewertung** (`e5-fp32`) abgeschlossen:
 
-- **Build & Datenintegrität:** `dist-data/` (`v4.1.0`, `362 blocks`, `77 SKOS schemes`, Hash `9ef63d7f9f72`), **`13/13`** FMT-4-Tests (`register.test.ts` + `kern.test.ts`) grün.
-- **Holdout `GS01–GS20` (Regressionsprüfung):** **`18/20 (90,0 %)`** Exact (`19/20 = 95 %` didaktisch), **`20/20`** deterministisch, Paired-Bootstrap-Lift **`+46,4 Pp`** Exact (`95 %-KI [+39,9; +53,2] Pp`) — **0 Regressionen**.
-- **Formale Gültigkeit (300 Live-Szenarien):** **`297/300 (99,0 %)`** formal gültig.
-- **Organische Treffer der 16 neuen Methoden (trotz aktivem `+1,2`-Entwurfsmalus):** **`56` Treffer** im 300er-Korpus:
+| Kennzahl (`n = 300`, `e5-fp32`, Judge v2) | Baseline (`05f88c8`) | Gate 2 (`7b9ff8c`, 346 Bl.) | **Aktuell (`363` Bl., nach Scope-Fix)** | Gesamt-Delta |
+|---|---:|---:|---:|---:|
+| **Gesamt-Schulnote (Ø)** | `2,60` | `2,58` | **`2,55`** | **`−0,05`** |
+| **Passung / Struktur / Umsetzbarkeit / Inklusion** | `2,64 / 2,41 / 2,40 / 2,59` | `2,65 / 2,44 / 2,38 / 2,56` | **`2,64 / 2,47 / 2,31 / 2,47`** | Umsetzb. `−0,09`, Inkl. **`−0,12`** |
+| **Primarstufe Ø (`n = 51`)** | `3,10` (`12` SV) | `2,84` (`10` SV) | **`2,58` (`2` SV)** | **`−0,52`** (`−83 %` SV) |
+| **Sek I Ø (`n = 98`)** | `2,53` (`3` SV) | `2,49` (`2` SV) | **`2,48` (`1` SV)** | `−0,05` |
+| **Sek II Ø (`n = 51`)** | — | `2,66` (`0` SV) | **`2,66` (`0` SV)** | stabil (`0` SV) |
+| **Berufsbildung Ø (`n = 39`)** | `2,28` | `2,26` (`1` SV) | **`2,24` (`0` SV)** | `−0,04` (`0` SV) |
+| **Hochschule Ø (`n = 40`)** | `2,68` (`1` SV) | `2,63` (`0` SV) | `2,71` (`0` SV) | `0` SV |
+| **Erwachsenenbildung Ø (`n = 20`)** | `2,55` (`1` SV) | `2,78` (`0` SV) | `2,86` (`0` SV) | `0` SV |
+| **Stufenverstöße gesamt** | `17` | `13` | **`3`** | **`−82,4 %`** |
+| **Anteil Note 1–2 („gut/sehr gut“)** | — | `159/300 (53,0 %)` | **`167/300 (55,7 %)`** | **`+2,7 Pp`** |
+| **Ausreißer Note 5–6** | `8` | `1` (`0×` Note 6) | **`1`** (**`0×` Note 6**) | **`−87,5 %`** |
+| **Ketten-Passung (`kette_passt`)** | `281/300 (93,7 %)` | `284/300 (94,7 %)` | **`282/300 (94,0 %)`** | `+0,3 Pp` |
+| **Holdout `GS01–GS20` / FMT-4-Tests** | `15/20` | `18/20` / `13/13` | **`18/20 (90 %)` / `13/13`** | **`0` Regressionen** |
 
-| Batch | Methode (`kennung`) | Organische Treffer (`n = 300`) | Beispiel-Szenarien |
-|---|---|---:|---|
-| Batch 1 (Primar) | `materialarbeit-enaktiv` | **12** | `#1, #12, #16, #26, #32, #42, #46, #50, #51, #62, #105, #123` |
-| Batch 1 (EB/Praxis) | `praxistraining-schamfrei` | **12** | `#59, #64, #70, #102, #145, #233, #246, #270, #272, #276, #277, #283` |
-| Batch 1 (Primar) | `forscherkiste-primar` | **8** | `#3, #21, #24, #30, #34, #52, #77, #118` |
-| Batch 2 (EB/BS) | `praxisunterweisung-visuell` | **8** | `#55, #80, #186, #189, #212, #230, #257, #282` |
-| Batch 1 (Primar) | `bildkarten-zuordnung` | **5** | `#2, #33, #36, #84, #103` |
-| Batch 1 (Primar) | `silben-rhythmus-klatschen` | **2** | `#43, #117` |
-| Batch 1 (Primar) | `lautlesetandem` | **2** | `#13, #100` |
-| Batch 2 (Sim/BS/EB) | `debriefing-deroling` | **2** | `#212, #223` |
-| Batch 2 (IT/Sek/HS) | `live-coding-uebung` | **2** | `#274, #288` |
-| Batch 1 (Primar) | `musik-bewegung-hoeren` | **1** | `#67` |
-| Batch 1 (Hochschule) | `expose-peer-review` | **1** | `#191` |
-| Batch 2 (Sim/BS/EB) | `rollenskript-leitfaden` | **1** | `#273` |
-| Batch 1+2 (Spezial) | `bewegungsparcours-primar`, `daumen-feedback-primar`, `agile-retrospektive`, `studio-pinup-kritik` | **0** *(Entwurfsstatus)* | Fachlich sauber im Katalog; gewinnen nach Review-Freigabe (`status: entwurf → aktiv`, Wegfall des `+1,2`-Malus) deutlich an Boden. |
-
-- **Gezielte Vorher-/Nachher-Verbesserungen im 13er-Fokusset:**
-  - `#84` (Sek I Informatik/PC-Raum): `soziometrie-aufstellung` erfolgreich durch Guardrail eliminiert (`f1:bildkarten-zuordnung`).
-  - `#191` (Berufsbildung Simulation): `relevanzbaum` + `thinking-at-the-edge` verdrängt (`si4:expose-peer-review`).
-  - `#270` (Erwachsenenbildung Grundbildung/Sprachen): `kreatives-schreiben` ersetzt durch `praxistraining-schamfrei`.
-  - `#284` (Erwachsenenbildung Simulation): `ursache-wirkungs-diagramm` in `si2` ersetzt durch `schneeball-verfahren`.
-  - Offene Restfälle im 13er-Fokusset (für den nächsten Ausbauschritt vorgemerkt, vgl. Abschnitt 3 & 5): `#237` (Großvorlesungs-POE-Experiment, `valid=false`), `#238` (`beobachtungsbogen` als Hilfsmittel statt Hauptmethode in `prf3`), `#219` (`gefahrstoff`-Signal aus Freitext noch nicht in `erkannteKriterien` extrahiert), `#289` (`hoerbeeintraechtigung`-Signal aus Freitext noch nicht durchgängig extrahiert).
+- **Top-Einzelverbesserungen durch die neuen Methoden & Signale:** `#289` Förderschule Hören (`4,3 → 2,3`, `−2,0`), `#33` Primar (`3,5 → 1,6`, `−1,9`), `#12` Primar (`3,7 → 2,2`, `−1,5`), `#219` Chemie-Laboranten (`3,3 → 1,9`, `−1,4`), `#13` Primar (`2,8 → 1,5`, `−1,3`), `#270` Erwachsenenbildung (`3,5 → 2,2`, `−1,3`).
+- **Warum Scope-Disziplin entscheidend war:** Der erste Delta-Judge-Lauf deckte 4 Streuungs-Lecks auf (`praxisunterweisung-visuell` und `poe-hoersaalexperiment` mit zu breitem `uebergreifend`, `live-coding-uebung` ohne `schrift-gering`-Sperre, Primar-Methoden ohne `sek1`-Sperre). Durch die sofortige Eingrenzung fielen alle 15 Fehlzuordnungen weg und die Stufenverstöße sanken von `13` auf **`3`**.
 
 ---
 

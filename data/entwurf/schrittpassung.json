@@ -5881,6 +5881,24 @@
         "transfer"
       ],
       "herkunft": "ketten-fix:neu_4_1_b2"
+    },
+    "poe-hoersaalexperiment": {
+      "klasse": "methode",
+      "kern": [
+        "act.investigate",
+        "act.observe",
+        "act.explain",
+        "act.plan"
+      ],
+      "neben": [
+        "act.compare",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung"
+      ],
+      "herkunft": "ketten-fix:neu_4_1_b3"
     }
   }
 }

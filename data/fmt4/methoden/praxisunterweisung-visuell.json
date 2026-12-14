@@ -63,14 +63,6 @@
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
-      "facette": "subject.area",
-      "wert": "uebergreifend",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "ketten-fix:neu_4_1_b2"
-    },
-    {
       "facette": "method.granularity",
       "wert": "r2",
       "rolle": "angebot",
@@ -365,6 +357,45 @@
       "review": "entwurf",
       "quelle": "ketten-fix:neu_4_1_b2",
       "regel": "Erst ab Klasse 8."
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek1",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:scope_fix",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Betriebliche Sicherheits- und Praxisunterweisung ist auf Berufsbildung und betriebliche Erwachsenenbildung zugeschnitten.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek2",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:scope_fix",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Betriebliche Sicherheits- und Praxisunterweisung ist auf Berufsbildung und betriebliche Erwachsenenbildung zugeschnitten.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "hochschule",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:scope_fix",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Betriebliche Sicherheits- und Praxisunterweisung ist auf Berufsbildung und betriebliche Erwachsenenbildung zugeschnitten.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

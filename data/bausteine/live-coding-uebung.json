@@ -16,9 +16,7 @@
     "kooperativ"
   ],
   "fachbereich": [
-    "mathe-informatik",
-    "nawi-technik",
-    "beruf-praxis"
+    "mathe-informatik"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -112,8 +110,15 @@
     "stufe": {
       "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
       "grundlage": "S"
+    },
+    "anlassUnpassend": {
+      "text": "Live-Coding und Programmierübungen setzen sichere Schriftsprach- und Lesekompetenz voraus.",
+      "grundlage": "S"
     }
   },
+  "anlassUnpassend": [
+    "schrift-gering"
+  ],
   "mindestKlasse": 5,
   "dauerMin": 15,
   "dauerMax": 50,

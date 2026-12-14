@@ -415,6 +415,32 @@
       "review": "entwurf",
       "quelle": "ketten-fix:neu_4_1",
       "kraft": "hart"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek1",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:scope_fix",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Wissenschaftliches Exposé-Peer-Review ist auf Hochschule und Oberstufe zugeschnitten.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "berufsbildung",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:scope_fix",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Wissenschaftliches Exposé-Peer-Review ist auf Hochschule und Oberstufe zugeschnitten.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

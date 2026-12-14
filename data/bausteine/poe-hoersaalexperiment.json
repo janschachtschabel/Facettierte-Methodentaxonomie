@@ -1,0 +1,139 @@
+{
+  "kennung": "poe-hoersaalexperiment",
+  "name": "POE-Hörsaalexperiment (Predict–Observe–Explain mit Live-Voting)",
+  "alternativname": [
+    "Predict-Observe-Explain",
+    "POE-Demonstrationsversuch",
+    "Hörsaal-Experiment mit Abstimmung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "In großen Vorlesungen oder Klassen sagen alle Lernenden vor einem Demonstrationsversuch per Handzeichen oder Live-Voting das Ergebnis voraus (Predict), beobachten das Experiment fokussiert (Observe) und klären Diskrepanzen im Kurzgespräch und Plenum (Explain).",
+  "ansatz": [
+    "forschend",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "nawi-technik"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen",
+    "anwendung",
+    "diagnose"
+  ],
+  "handlung": [
+    "act.investigate",
+    "act.observe",
+    "act.explain",
+    "act.plan"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "interaktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet",
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "geteilt",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "hybrid"
+  ],
+  "rolle": [
+    "instrukteur",
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "formativ"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene",
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "authentisch"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "anwenden"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "erfahrung-gemacht",
+    "konzept-gesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Hörsaal-POE mit Live-Voting ist auf Sekundarstufe und Hochschule zugeschnitten.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 7,
+  "dauerMin": 15,
+  "dauerMax": 40,
+  "gruppeMin": 10,
+  "gruppeMax": 300,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Hörsaal, Fachraum oder großer Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Reine Demonstrationsversuche in Großvorlesungen bleiben oft passiv, während eigene Schülerexperimente bei >40 Teilnehmenden im Hörsaal organisatorisch unmöglich sind.",
+  "durchfuehrung": [
+    "Versuchsaufbau kurz zeigen und eine präzise Vorhersagefrage mit 3–4 typischen Fehlkonzept-Optionen stellen (Predict)",
+    "Abstimmung per Live-Voting/Handzeichen und 2-minütiger Nachbar-Austausch (Peer-Begründung)",
+    "Demonstrationsversuch durchführen (Observe) und das Ergebnis gemeinsam physikalisch/fachlich deuten (Explain)"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Demonstrationsaufbau, Beamer/Kamera, Live-Voting-Tool oder Abstimmkarten"
+  ],
+  "variante": [
+    "Ohne Technik mit farbigen Abstimmkarten (ABCD-Karten)"
+  ],
+  "hinweis": "Neuaufnahme (2026-12-14) für naturwissenschaftliche Großvorlesungen (bis 300 Teilnehmende) und Plenums-Demonstrationsversuche.",
+  "qualitaetsrisiko": [
+    "Versuch ohne vorherige Festlegung auf eine Vorhersage reduziert die kognitive Aktivierung"
+  ],
+  "evidenz": [],
+  "quellen": []
+}

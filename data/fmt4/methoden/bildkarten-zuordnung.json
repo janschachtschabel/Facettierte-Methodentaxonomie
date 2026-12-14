@@ -377,6 +377,19 @@
         "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
         "grundlage": "S"
       }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek1",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:scope_fix",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Bildkarten-Zuordnung ohne Lesehürde ist für Primarstufe und Alphabetisierung/DaZ konzipiert.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

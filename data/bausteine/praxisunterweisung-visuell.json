@@ -14,8 +14,7 @@
   ],
   "fachbereich": [
     "beruf-praxis",
-    "nawi-technik",
-    "uebergreifend"
+    "nawi-technik"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -91,11 +90,14 @@
     "prozedur-gelaeufig"
   ],
   "ungeeignetBeiStufe": [
-    "primar"
+    "primar",
+    "sek1",
+    "sek2",
+    "hochschule"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "text": "Betriebliche Sicherheits- und Praxisunterweisung ist auf Berufsbildung und betriebliche Erwachsenenbildung zugeschnitten.",
       "grundlage": "S"
     }
   },

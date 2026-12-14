@@ -1329,6 +1329,9 @@
           "prozeduren",
           "konzepte",
           "psychomotorik"
+        ],
+        "empfohleneBausteine": [
+          "live-coding-uebung"
         ]
       },
       {
@@ -1355,6 +1358,10 @@
           "prozeduren",
           "konzepte",
           "psychomotorik"
+        ],
+        "empfohleneBausteine": [
+          "live-coding-uebung",
+          "studio-pinup-kritik"
         ]
       },
       {
@@ -2287,7 +2294,8 @@
           "konzepte"
         ],
         "methoden": [
-          "versuchsplanung"
+          "versuchsplanung",
+          "poe-hoersaalexperiment"
         ]
       },
       {
@@ -2320,7 +2328,8 @@
           "digitale-messwerterfassung",
           "black-box-experiment",
           "egg-race",
-          "entdeckendes-lernen"
+          "entdeckendes-lernen",
+          "poe-hoersaalexperiment"
         ]
       },
       {
@@ -2666,7 +2675,8 @@
         ],
         "methoden": [
           "drei-schritt-interview",
-          "storytelling"
+          "storytelling",
+          "agile-retrospektive"
         ]
       },
       {
@@ -2696,7 +2706,8 @@
         ],
         "methoden": [
           "schneeball-verfahren",
-          "fishbowl"
+          "fishbowl",
+          "agile-retrospektive"
         ]
       },
       {
@@ -4117,7 +4128,10 @@
         "lernprodukt": "annotierter Entwurf",
         "ziel": "konzept-gesichert",
         "rolle": "haupt",
-        "zeitanteil": 30
+        "zeitanteil": 30,
+        "empfohleneBausteine": [
+          "expose-peer-review"
+        ]
       },
       {
         "id": "prf3",
@@ -4146,6 +4160,10 @@
           "textlupe",
           "kollegiale-fallberatung",
           "schreibkonferenz"
+        ],
+        "empfohleneBausteine": [
+          "expose-peer-review",
+          "studio-pinup-kritik"
         ]
       },
       {

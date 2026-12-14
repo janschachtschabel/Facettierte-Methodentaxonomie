@@ -72,22 +72,6 @@
       "quelle": "ketten-fix:neu_4_1_b2"
     },
     {
-      "facette": "subject.area",
-      "wert": "nawi-technik",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "ketten-fix:neu_4_1_b2"
-    },
-    {
-      "facette": "subject.area",
-      "wert": "beruf-praxis",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "ketten-fix:neu_4_1_b2"
-    },
-    {
       "facette": "method.granularity",
       "wert": "r2",
       "rolle": "angebot",
@@ -470,6 +454,19 @@
       "stand": "aktiv",
       "review": "entwurf",
       "quelle": "ketten-fix:neu_4_1_b2"
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "schrift-gering",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:scope_fix",
+      "kraft": "hart",
+      "grund": {
+        "text": "Live-Coding und Programmierübungen setzen sichere Schriftsprach- und Lesekompetenz voraus.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

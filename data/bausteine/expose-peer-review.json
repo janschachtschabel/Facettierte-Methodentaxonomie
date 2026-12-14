@@ -97,11 +97,13 @@
     "lernen-reflektiert"
   ],
   "ungeeignetBeiStufe": [
-    "primar"
+    "primar",
+    "sek1",
+    "berufsbildung"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "text": "Wissenschaftliches Exposé-Peer-Review ist auf Hochschule und Oberstufe zugeschnitten.",
       "grundlage": "S"
     }
   },

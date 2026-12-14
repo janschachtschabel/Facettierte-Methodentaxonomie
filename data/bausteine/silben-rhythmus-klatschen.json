@@ -92,11 +92,14 @@
   ],
   "ungeeignetBeiStufe": [
     "sek2",
-    "hochschule"
+    "hochschule",
+    "sek1",
+    "berufsbildung",
+    "erwachsenenbildung"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
+      "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
       "grundlage": "S"
     }
   },

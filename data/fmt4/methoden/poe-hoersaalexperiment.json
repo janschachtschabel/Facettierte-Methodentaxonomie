@@ -1,0 +1,433 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "poe-hoersaalexperiment",
+  "name": "POE-Hörsaalexperiment (Predict–Observe–Explain mit Live-Voting)",
+  "alternativnamen": [
+    "Predict-Observe-Explain",
+    "POE-Demonstrationsversuch",
+    "Hörsaal-Experiment mit Abstimmung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "In großen Vorlesungen oder Klassen sagen alle Lernenden vor einem Demonstrationsversuch per Handzeichen oder Live-Voting das Ergebnis voraus (Predict), beobachten das Experiment fokussiert (Observe) und klären Diskrepanzen im Kurzgespräch und Plenum (Explain).",
+    "problem": "Reine Demonstrationsversuche in Großvorlesungen bleiben oft passiv, während eigene Schülerexperimente bei >40 Teilnehmenden im Hörsaal organisatorisch unmöglich sind.",
+    "durchfuehrung": [
+      "Versuchsaufbau kurz zeigen und eine präzise Vorhersagefrage mit 3–4 typischen Fehlkonzept-Optionen stellen (Predict)",
+      "Abstimmung per Live-Voting/Handzeichen und 2-minütiger Nachbar-Austausch (Peer-Begründung)",
+      "Demonstrationsversuch durchführen (Observe) und das Ergebnis gemeinsam physikalisch/fachlich deuten (Explain)"
+    ],
+    "material": [
+      "Demonstrationsaufbau, Beamer/Kamera, Live-Voting-Tool oder Abstimmkarten"
+    ],
+    "varianten": [
+      "Ohne Technik mit farbigen Abstimmkarten (ABCD-Karten)"
+    ],
+    "hinweis": "Neuaufnahme (2026-12-14) für naturwissenschaftliche Großvorlesungen (bis 300 Teilnehmende) und Plenums-Demonstrationsversuche.",
+    "qualitaetsrisiken": [
+      "Versuch ohne vorherige Festlegung auf eine Vorhersage reduziert die kognitive Aktivierung"
+    ],
+    "raumhinweis": "Hörsaal, Fachraum oder großer Klassenraum"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 15,
+      "max": 40
+    },
+    "gruppe": {
+      "min": 10,
+      "max": 300
+    },
+    "vorbereitung_min": 15
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "forschend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "instruktion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "nawi-technik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.ai",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3",
+      "kraft": "hart"
+    },
+    {
+      "facette": "method.function",
+      "wert": "erwerb",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "method.function",
+      "wert": "anwendung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "method.function",
+      "wert": "diagnose",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "interaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "explizit",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lehrergeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "partner",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "enaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "hybrid",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "instrukteur",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "peer",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "prozessebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "support.function",
+      "wert": "support.guidance",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "authentisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "erfahrung-gemacht",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Hörsaal-POE mit Live-Voting ist auf Sekundarstufe und Hochschule zugeschnitten.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 7,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b3",
+      "regel": "Erst ab Klasse 7."
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": []
+  },
+  "evidenz": [],
+  "quellen": [],
+  "provenienz": {
+    "neu_4_1": {
+      "datum": "2026-12-14",
+      "anlass": "300-Szenarien-Benchmark (ketten-fix): Schließung der Großvorlesungs-Experiment-Lücke (#237)"
+    }
+  }
+}

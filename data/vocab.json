@@ -2042,7 +2042,7 @@
           "id": "gefahrstoff",
           "label": "Gefahrstoffe oder offene Flamme",
           "definition": "Die Stunde arbeitet mit Gefahrstoffen, Säuren oder offener Flamme.",
-          "muster": "(?:knallgas|schwefelsäure|salzsäure|h2so4|bunsenbrenner|gefahrstoff|verätz|offene\\s+flamme|giftig)",
+          "muster": "(?:knallgas|schwefelsäure|salzsäure|säure|lauge|titration|chemielabor|h2so4|bunsenbrenner|gefahrstoff|verätz|offene\\s+flamme|giftig)",
           "gewicht": 4.0
         },
         {
@@ -2066,7 +2066,7 @@
           "id": "hoerbeeintraechtigung",
           "label": "Hörbeeinträchtigung oder schlechte Akustik",
           "definition": "Lernende mit Hörbeeinträchtigung oder ein halliger Raum: rein auditive Darbietung meiden.",
-          "muster": "(?:hörbeeinträchtig|schwerhörig|gehörlos|hörgerät|ci-träger|schlechte[a-zäöüß]*\\s+(?:raum)?akustik|akustik\\s+(?:im\\s+raum\\s+)?(?:schlecht|schwierig|hallig))"
+          "muster": "(?:hörbeeinträchtig|schwerhörig|gehörlos|hörgerät|ci-träger|förderschule\\s+hören|förderschwerpunkt\\s+hören|gebärden|schlechte[a-zäöüß]*\\s+(?:raum)?akustik|akustik\\s+(?:im\\s+raum\\s+)?(?:schlecht|schwierig|hallig))"
         },
         {
           "id": "kein-pc-text",
