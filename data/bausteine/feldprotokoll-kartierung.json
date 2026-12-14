@@ -1,0 +1,155 @@
+{
+  "kennung": "feldprotokoll-kartierung",
+  "name": "Strukturiertes Feldprotokoll und Geländekartierung",
+  "alternativname": [
+    "Geländekartierung",
+    "Exkursionsprotokoll",
+    "Feldbeobachtung mit Kartierung",
+    "Freilanduntersuchung"
+  ],
+  "eintragsart": "methode",
+  "status": "aktiv",
+  "kurzbeschreibung": "Auf einer Exkursion oder im Gelände erfassen Lernende in Kleingruppen räumliche, ökologische oder städtebauliche Merkmale systematisch mit einem Feldprotokoll, Kartengrundlage und Foto-/Skizzen-Dokumentation und werten ihre Befunde vor Ort oder im Plenum aus.",
+  "ansatz": [
+    "forschend",
+    "erfahrungsbasiert",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "gesellschaft",
+    "nawi-technik",
+    "aesthetik"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen",
+    "anwendung",
+    "problemloesen"
+  ],
+  "handlung": [
+    "act.observe",
+    "act.investigate",
+    "act.analyse",
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "gesellschaft"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "geteilt",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "kleingruppe-kooperativ",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "coach",
+    "moderator"
+  ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene",
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "authentisch",
+    "konzepte"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "anwenden",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "erfahrung-gemacht",
+    "konzept-gesichert",
+    "loesungsversuche",
+    "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Systematische Geländekartierung mit Feldprotokoll ist ab Sekundarstufe und Hochschule konzipiert.",
+      "grundlage": "S"
+    },
+    "anlassUnpassend": {
+      "text": "Feldprotokoll und Kartierung setzen sichere Schriftsprachkompetenz voraus.",
+      "grundlage": "S"
+    }
+  },
+  "anlassUnpassend": [
+    "schrift-gering"
+  ],
+  "mindestKlasse": 6,
+  "dauerMin": 30,
+  "dauerMax": 120,
+  "gruppeMin": 2,
+  "gruppeMax": 60,
+  "vorbereitungMin": 20,
+  "raumbedarf": [
+    "draussen"
+  ],
+  "raumhinweis": "Gelände, Stadtteil, Biotop oder Schulhof (draußen)",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Auf Exkursionen ersetzen reine Gesprächsrunden oder unstrukturierte Gruppenarbeit keine systematische Gelände-Datenerhebung.",
+  "durchfuehrung": [
+    "Beobachtungsauftrag, Kartierlegende und Sicherheitsregeln am Startpunkt kurz klären",
+    "In Kleingruppen definierte Stationen/Transekte begehen, Merkmale kartieren, messen und im Feldprotokoll dokumentieren",
+    "Kurze Zwischen- und Abschlussauswertung der gesammelten Befunde im Plenum (Muster, Auffälligkeiten, Deutung)"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Klemmbretter, Kartengrundlage/Kartierlegende, Feldprotokollbögen, ggf. Messgeräte oder Smartphones"
+  ],
+  "variante": [
+    "Digitale Kartierung per GIS-/Karten-App",
+    "Arbeitsteilige Transekt-Kartierung"
+  ],
+  "hinweis": "Neuaufnahme (2026-12-14) für Exkursionen und Freilandarbeit in Geographie, Biologie, Stadtplanung und Architektur.",
+  "qualitaetsrisiko": [
+    "Zu offener Beobachtungsauftrag ohne klare Legende führt zu unvergleichbaren Ergebnissen"
+  ],
+  "evidenz": [],
+  "quellen": []
+}

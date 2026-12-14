@@ -206,7 +206,7 @@ const HANDLUNG_MUSTER: Array<[string, RegExp, number]> = [
   // Ethical / political / controversial judgment
   ['act.judge', /\b(?:urteilsbildung|sachurteil|werturteil|beurteilt|dilemma\w*|ethisch\w*|moralisch\w*|pro[- ]?und[- ]?contra|debatte|debattier\w*|stellungnahme|kontrovers\w*|streitfrage|position\s+beziehen|kritisch\w*\s+(?:beurteil|bewert|diskutier|hinterfrag|reflektier)|waegen\s+argumente\s+ab|zielkonflikt\w*|gerechtigkeit|freiheitsentziehend|todesstrafe|gentechnik|klimapolitik|sterbehilfe|tierethik|menschenrechte|abwaegen|bewerten|interessenkonflikt\w*|trolley[- ]?problem|kategorischer\s+imperativ|utilitarismus|szenarioanalyse|oekobilanz|lebenszyklusanalyse|streikrecht|verantwortung\s*\(|(?:smart\s+city|fiskalpolitik|atomkraft|kapitalismus)\s+vs\.?)\b/, 1.3],
   // Psychomotor movement skill
-  ['act.perform_movement', /\b(?:schwimm\w*|turnen|handstand|rolle\s+vorwaerts|sprung\w*|werfen\s+und\s+fangen|ballspiel|basketball|volleyball|fussball|badminton|leichtathletik|weitsprung|tanz\w*|choreografie|hip[- ]?hop|bodypercussion|radfahrtraining|parcours|balancier\w*|klettern|erste[- ]?hilfe|reanimation|lagerung\s+von\s+patienten|kinaesthetik|dribbeln|passen\s+und\s+fangen)\b/, 1.35],
+  ['act.perform_movement', /\b(?:schwimm\w*|turnen|handstand|rolle\s+vorwaerts|sprung\w*|werfen\s+und\s+fangen|ballspiel|basketball|volleyball|fussball|badminton|leichtathletik|weitsprung|tanz\w*|choreografie|hip[- ]?hop|bodypercussion|radfahr\w*|fahrradtraining|schonraum|parcours|balancier\w*|klettern|erste[- ]?hilfe|reanimation|lagerung\s+von\s+patienten|kinaesthetik|dribbeln|passen\s+und\s+fangen)\b/, 1.35],
   // Physical conditioning / endurance training
   ['act.train_conditioning', /\b(?:ausdauer\w*|krafttraining|kondition\w*|zirkeltraining|intervalltraining|pulsmessung|pulskurve|herzfrequenz|fitnesstraining|trainingslehre\s+praxis)\b/, 1.4],
   // Vocational complete action (Informieren–Planen–Entscheiden–Ausführen–Kontrollieren–Bewerten)
@@ -226,7 +226,7 @@ const HANDLUNG_MUSTER: Array<[string, RegExp, number]> = [
   // Problem solving / PBL / Case study
   ['act.solve_problem', /\b(?:problemloes\w*|knobelei|knobelaufgabe|sachaufgaben\s+.*loesen|pbl|siebensprung|fallvignette|optimierungsproblem|modellier\w*\s+problem|komplex\w*\s+fallproblem|fallbasiert\w*\s+lernen|schuldenfallen|validierung\s+von\s+simulationsergebnissen)\b/, 1.25],
   // Peer-Review / Kolloquium / Exposé feedback (Paket 6)
-  ['act.peer_review', /\b(?:peer[- ]?review\w*|kolloquium.*expose\w*|expose\w*.*(?:review|begutacht|feedback)|kollegiale\w*\s+(?:ueberarbeitung|begutachtung))\b/, 1.4],
+  ['act.peer_review', /\b(?:peer[- ]?review\w*|kolloquium.*expose\w*|expose\w*.*(?:review|begutacht|feedback)|kollegiale\w*\s+(?:ueberarbeitung|begutachtung)|zwischenkritik|pin[- ]?up|studio[- ]?kritik|entwurfs[- ]?kritik)\b/, 1.4],
   // Exam & class-test preparation (v2 sprint)
   ['act.exam_prep', /\b(?:pruefungsvorbereitung|klassenarbeitsvorbereitung|klausurvorbereitung|vorbereitung\s+auf\s+die\s+(?:klassenarbeit|klausur|pruefung|abschlusspruefung)|repetitorium\s+vor\s+der\s+klausur)\b/, 1.4],
   // Flipped Classroom Q&A & synchronous consolidation (v2 sprint)

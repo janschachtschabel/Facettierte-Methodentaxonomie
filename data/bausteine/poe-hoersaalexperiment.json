@@ -21,7 +21,8 @@
     "erwerb",
     "verstehen",
     "anwendung",
-    "diagnose"
+    "diagnose",
+    "problemloesen"
   ],
   "handlung": [
     "act.investigate",
@@ -96,7 +97,8 @@
   "vorbedingung": [],
   "nachbedingung": [
     "erfahrung-gemacht",
-    "konzept-gesichert"
+    "konzept-gesichert",
+    "loesungsversuche"
   ],
   "ungeeignetBeiStufe": [
     "primar"
@@ -110,7 +112,7 @@
   "mindestKlasse": 7,
   "dauerMin": 15,
   "dauerMax": 40,
-  "gruppeMin": 10,
+  "gruppeMin": 35,
   "gruppeMax": 300,
   "vorbereitungMin": 15,
   "raumhinweis": "Hörsaal, Fachraum oder großer Klassenraum",

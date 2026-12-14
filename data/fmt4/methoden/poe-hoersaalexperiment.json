@@ -36,7 +36,7 @@
       "max": 40
     },
     "gruppe": {
-      "min": 10,
+      "min": 35,
       "max": 300
     },
     "vorbereitung_min": 15
@@ -417,6 +417,22 @@
       "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b3",
       "regel": "Erst ab Klasse 7."
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "loesungsversuche",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "ketten-fix:v2_5gaps"
+    },
+    {
+      "facette": "method.function",
+      "wert": "problemloesen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "ketten-fix:v2_5gaps"
     }
   ],
   "komposition": {

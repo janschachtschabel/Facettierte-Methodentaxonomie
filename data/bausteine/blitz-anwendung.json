@@ -109,6 +109,15 @@
     "transfer-gezeigt",
     "prozedur-gelaeufig"
   ],
+  "eignungsgrund": {
+    "anlassUnpassend": {
+      "text": "Schnelle, rein lautsprachliche Tempo-Formate schließen Lernende mit Unterstützter Kommunikation (UK/Talker) aus.",
+      "grundlage": "S"
+    }
+  },
+  "anlassUnpassend": [
+    "uk-kommunikation"
+  ],
   "dauerMin": 5,
   "dauerMax": 12,
   "gruppeMin": 1,

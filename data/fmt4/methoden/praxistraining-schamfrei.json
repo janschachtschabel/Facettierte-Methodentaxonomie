@@ -389,6 +389,32 @@
       "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1",
       "regel": "Erst ab Klasse 9."
+    },
+    {
+      "facette": "education.sector",
+      "wert": "hochschule",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "ketten-fix:v2_scope",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Schamfreies Alltags- und Grundbildungstraining ist nicht für akademische Oberstufen- oder Hochschulseminare konzipiert.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek2",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "ketten-fix:v2_scope",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Schamfreies Alltags- und Grundbildungstraining ist nicht für akademische Oberstufen- oder Hochschulseminare konzipiert.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

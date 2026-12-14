@@ -89,7 +89,9 @@
     "analysieren",
     "bewerten"
   ],
-  "vorbedingung": [],
+  "vorbedingung": [
+    "erfahrung-gemacht"
+  ],
   "nachbedingung": [
     "lernen-reflektiert",
     "transfer-gezeigt"

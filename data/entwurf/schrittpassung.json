@@ -5899,6 +5899,25 @@
         "vertiefung"
       ],
       "herkunft": "ketten-fix:neu_4_1_b3"
+    },
+    "feldprotokoll-kartierung": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe",
+        "act.investigate",
+        "act.analyse",
+        "act.create"
+      ],
+      "neben": [
+        "act.compare",
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "vertiefung",
+        "transfer"
+      ],
+      "herkunft": "ketten-fix:v2_5gaps"
     }
   }
 }

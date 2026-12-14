@@ -382,6 +382,14 @@
       "review": "kuratiert",
       "quelle": "ketten-fix:neu_4_1_b2",
       "regel": "Erst ab Klasse 6."
+    },
+    {
+      "facette": "learning_state.requires",
+      "wert": "erfahrung-gemacht",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "ketten-fix:v2_scope"
     }
   ],
   "komposition": {

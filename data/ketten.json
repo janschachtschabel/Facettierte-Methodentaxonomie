@@ -3653,6 +3653,12 @@
         "wissensart": [
           "konzepte",
           "prozeduren"
+        ],
+        "methoden": [
+          "fehleranalyse",
+          "tps",
+          "bildkarten-zuordnung",
+          "darstellungswechsel"
         ]
       },
       {
@@ -3675,6 +3681,14 @@
         "wissensart": [
           "prozeduren",
           "konzepte"
+        ],
+        "methoden": [
+          "silben-rhythmus-klatschen",
+          "lautlesetandem",
+          "materialarbeit-enaktiv",
+          "peer-tutoring",
+          "einzelarbeit-uebung",
+          "loesungsbeispiele"
         ]
       },
       {

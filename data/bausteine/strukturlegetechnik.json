@@ -109,6 +109,16 @@
     "konzept-gesichert",
     "fehlvorstellungen-sichtbar"
   ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Abstrakte Strukturlegetechnik mit Begriffskarten und Relationspfeilen überfordert die Grundschule.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 5,
   "dauerMin": 20,
   "dauerMax": 40,
   "gruppeMin": 2,

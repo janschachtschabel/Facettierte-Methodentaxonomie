@@ -34,8 +34,8 @@
   },
   "ausfuehrung": {
     "dauer": {
-      "min": 10,
-      "max": 45
+      "min": 5,
+      "max": 15
     },
     "gruppe": {
       "min": 2,

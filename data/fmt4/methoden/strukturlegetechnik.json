@@ -529,6 +529,28 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN196"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "ketten-fix:v2_5gaps",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Abstrakte Strukturlegetechnik mit Begriffskarten und Relationspfeilen überfordert die Grundschule.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 5,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "ketten-fix:v2_5gaps",
+      "regel": "Erst ab Klasse 5."
     }
   ],
   "komposition": {

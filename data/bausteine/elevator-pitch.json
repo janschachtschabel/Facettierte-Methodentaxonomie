@@ -110,8 +110,15 @@
     "stufe": {
       "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
       "grundlage": "S"
+    },
+    "anlassUnpassend": {
+      "text": "Schnelle, rein lautsprachliche Tempo-Formate schließen Lernende mit Unterstützter Kommunikation (UK/Talker) aus.",
+      "grundlage": "S"
     }
   },
+  "anlassUnpassend": [
+    "uk-kommunikation"
+  ],
   "mindestKlasse": 8,
   "dauerMin": 10,
   "dauerMax": 20,

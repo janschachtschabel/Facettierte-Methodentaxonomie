@@ -95,11 +95,13 @@
     "transfer-gezeigt"
   ],
   "ungeeignetBeiStufe": [
-    "primar"
+    "primar",
+    "hochschule",
+    "sek2"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "text": "Schamfreies Alltags- und Grundbildungstraining ist nicht für akademische Oberstufen- oder Hochschulseminare konzipiert.",
       "grundlage": "S"
     }
   },

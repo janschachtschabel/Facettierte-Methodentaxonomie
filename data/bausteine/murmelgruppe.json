@@ -88,6 +88,15 @@
   "nachbedingung": [
     "vorwissen-aktiviert"
   ],
+  "eignungsgrund": {
+    "anlassUnpassend": {
+      "text": "Schnelle, rein lautsprachliche Tempo-Formate schließen Lernende mit Unterstützter Kommunikation (UK/Talker) aus.",
+      "grundlage": "S"
+    }
+  },
+  "anlassUnpassend": [
+    "uk-kommunikation"
+  ],
   "dauerMin": 3,
   "dauerMax": 8,
   "gruppeMin": 4,

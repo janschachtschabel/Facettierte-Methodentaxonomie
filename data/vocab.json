@@ -2069,6 +2069,12 @@
           "muster": "(?:hörbeeinträchtig|schwerhörig|gehörlos|hörgerät|ci-träger|förderschule\\s+hören|förderschwerpunkt\\s+hören|gebärden|schlechte[a-zäöüß]*\\s+(?:raum)?akustik|akustik\\s+(?:im\\s+raum\\s+)?(?:schlecht|schwierig|hallig))"
         },
         {
+          "id": "uk-kommunikation",
+          "label": "Unterstützte Kommunikation (UK / Talker)",
+          "definition": "Lernende nutzen Unterstützte Kommunikation (Talker, Gebärden, Bildsymbole): schnelle rein lautsprachliche Tempo-Methoden meiden.",
+          "muster": "(?:unterstützte[rn]?\\s+kommunikation|\\buk[- ]?(?:nutzer|kinder|lernende|schüler|hilfsmittel)|\\btalker\\b|nicht[- ]?sprechend|sprachausgabegerät)"
+        },
+        {
           "id": "kein-pc-text",
           "label": "Keine Rechner (im Text)",
           "definition": "Der Text schließt Rechner, Laptops oder Tablets aus.",
