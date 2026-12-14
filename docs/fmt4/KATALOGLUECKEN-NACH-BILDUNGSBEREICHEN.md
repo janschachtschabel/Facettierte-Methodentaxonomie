@@ -229,6 +229,26 @@ Nach Einbau aller **17 neuen kanonischen Profile** (`Batch 1–3`, inkl. `poe-ho
 
 ---
 
+## 4b. Vollständige Neuvermessung (`ketten-fix-v2-sprint`, `5ce1a8d`, `364` Bausteine, `29` aktive Ketten)
+
+Komplett frischer End-to-End-300-Szenarien-Volllauf (`/api/v1/plan` + `e5-fp32`, `10` parallele LLM-Judge-v2-Batches à `30` Szenarien, `wiederkehrSpaeter` sauber getrennt vom Stundenbudget):
+
+| Kennzahl (`n = 300`, frischer Volllauf) | Baseline (`05f88c8`) | Gate 2 (`7b9ff8c`, 346 Bl.) | **`ketten-fix-v2-sprint` (`5ce1a8d`, 364 Bl., 29 Ketten)** |
+|---|---:|---:|---:|
+| **Gesamt-Schulnote (Ø)** | `2,60` | `2,58` | **`2,57`** |
+| **Umsetzbarkeit / Inklusion / Struktur / Passung** | `2,40 / 2,59 / 2,41 / 2,64` | `2,38 / 2,56 / 2,44 / 2,65` | **`2,26` / `2,52` / `2,56` / `2,69`** |
+| **Formale Gültigkeit (`pruefung.gueltig`)** | — | `298/300 (99,3 %)` | **`299/300 (99,7 %)`** |
+| **Ketten-Passung (`kette_passt`)** | `281/300 (93,7 %)` | `284/300 (94,7 %)` | **`285/300 (95,0 %)`** |
+| **Ausreißer Note 5–6** | `8` | `1` (`0×` Note 6) | **`0` (`0×` Note 5, `0×` Note 6!)** |
+| **Stufenverstöße gesamt** | `17` | `13` | **`4`** (`0` in BS, HS, Sek II, EB) |
+| **Primarstufe Ø (`n = 51`)** | `3,10` (`12` SV) | `2,84` (`10` SV) | **`2,54` (`2` SV, `−0,56`)** |
+| **Berufsbildung (`n = 39`) / Sek I (`n = 98`)** | `2,28` / `2,53` | `2,26` / `2,49` | **`2,36` (`0` SV)** / **`2,58` (`2` SV)** |
+| **Hochschule (`n = 40`) / Sek II (`n = 51`) / EB (`n = 20`)** | `2,68` / — / `2,55` | `2,63` / `2,66` / `2,78` | **`2,63` (`0` SV)** / **`2,63` (`0` SV)** / **`2,81` (`0` SV)** |
+| **Top-Fächer / Ästhetik** | — | — | `mathe-informatik` **`2,28`**, `sport` **`2,42`**, `beruf-praxis` **`2,43`**, `aesthetik` **`2,62`** (`0` SV) |
+| **Holdout `GS01–GS20` / FMT-4-Tests** | `15/20` | `18/20` / `13/13` | **`18/20 (90,0 %)`** (`20/20` det.) / **`13/13`** |
+
+---
+
 ## 5. Übergabe-Hinweise für die Weiterentwicklung
 
 1. **Verbindliche FMT-4.1-Checkliste für jede neue Methode (`data/fmt4/methoden/<id>.json`):**
