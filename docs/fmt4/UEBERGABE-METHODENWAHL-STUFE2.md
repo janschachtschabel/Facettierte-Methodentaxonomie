@@ -142,6 +142,34 @@ Getestet auf Basis des aktivierten `ranking.ts` (`Exact-1 = 29,3 %`, `Acc-1 = 71
 
 **Übernahme (`ketten-fix`):** Die beiden saubersten, sanft kalibrierten Tie-Breaker **`support.function` (`−0,30` / `−0,18`)** und **`feedback.level` (`−0,30` / `−0,15`)** wurden über [projektion.mjs](../../scripts/fmt4/projektion.mjs) (`supportFunction`, `feedbackEbene`) und `taxonomieSoftScore()` in [zuordnung.ts](../../packages/fmt-core/src/zuordnung.ts) in die App integriert (**`+1,2 Pp` Acceptable-1: `71,0 % → 72,2 %`**, bei unverändertem Exact-1 `29,3 %` und Unsuitable-1 `1,9 %`).
 
+---
+
+## 7. End-to-End-300-Szenarien-Live-Test mit LLM Judge v2 (`ketten-fix`, Stand `05f88c8`)
+
+Alle **300 Szenarien** (`apps/server/test/qualitaet300/faelle.json`) wurden nach Integration aller Stufe-1- und Stufe-2-Verbesserungen live durch `/api/v1/plan` (`umfang: 'voll'`, **`e5-fp32` aktiv**) geschickt und vollständig durch 10 parallele **LLM-Judge-v2-Batches** (strenge deutsche Schulnotenskala `1,0`–`6,0`) bewertet:
+
+### 7.1 Gesamtergebnis (`n = 300`)
+
+| Kennzahl | Ergebnis (`ketten-fix` Live) |
+|---|---:|
+| **Gesamt-Schulnote (Ø)** | **`2,60`** |
+| **Umsetzbarkeit (Ø)** | **`2,40`** |
+| **Struktur & Phasenlogik (Ø)** | **`2,41`** |
+| **Inklusion & Differenzierung (Ø)** | **`2,59`** |
+| **Fach- & Methodenpassung (Ø)** | **`2,64`** |
+| **Ketten-Passung laut Judge (`kette_passt`)** | **`281/300 (93,7 %)`** |
+| **Formal gültige Pläne** | **`297/300 (99,0 %)`** (`299/300` Pläne erzeugt) |
+| **Note 1–2 (sehr gut / gut)** | **`160/300 (53,3 %)`** (`15×` 1 · `145×` 2) |
+| **Note 3 (befriedigend)** | `103/300 (34,3 %)` |
+| **Note 4 (ausreichend)** | `29/300 (9,7 %)` |
+| **Note 5–6 (mangelhaft / ungenügend)** | **`8/300 (2,7 %)`** (`7×` 5 · `1×` 6) |
+| **Stufenverstöße gesamt** | `17/300 (5,7 %)` *(davon 12 in Primarstufe Kl. 1–4!)* |
+
+### 7.2 Klar isolierte Rest-Baustelle für den nächsten Daten-Sprint
+- **Stufe 1 (Kettenwahl) ist praktisch gelöst:** `93,7 %` Ketten-Passung im blinden End-to-End-Judge (bestätigt `93,5 %` 5-Fold-CV und `18/20` bzw. `19/20` auf dem ungesehenen Holdout `GS01–GS20`).
+- **70 % der verbleibenden Stufenverstöße (`12/17`) und fast alle Noten `≥ 4,7`** entstehen durch **fehlende `ungeeignetBeiStufe: ["primar"]`- bzw. `mindestKlasse`-Einträge** an einzelnen Methodenprofilen (`referat`, `mystery-methode`, `ursache-wirkungs-diagramm`, `fishbowl`, `kriteriales-rubric`, `netzplantechnik`, `tafelbild-entwicklung` in Kl. 1–2) sowie fehlende `schamfrei`-Sperre für `referat` in Alphabetisierungskursen (`#274`). Das ist ein gezielter, rein datengetriebener Pflege-Sprint in `data/fmt4/methoden/*.json`.
+
+
 
 
 
