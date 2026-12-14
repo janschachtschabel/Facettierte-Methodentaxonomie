@@ -3,27 +3,25 @@
 **Stand:** 2026-12-14  
 **Branches:**
 - **`ketten-fix`** (`48d7787`): Stabiler Meilenstein (`26` aktive Ketten, `363` Bausteine, `2,55` Delta-Judge, `18/20` Holdout)
-- **`ketten-fix-v2-sprint`** *(aktueller Stand)*: Vollständiger Weiterbau (`29` aktive Ketten, `364` Bausteine aktiv/kuratiert, Fix 2 E50 live in `/api/v1/plan`, Fix 3 Anti-Doppel-Input & `> 120 Min.` Rhythmisierung, `299/300` formal gültig, `0×` Note 5–6)
+- **`ketten-fix-v2-sprint`** *(aktueller Stand, `619a37f`)*: Vollständiger Weiterbau (`29` aktive Ketten, `364` Bausteine aktiv/kuratiert, lokaler deutscher ONNX-Cross-Encoder `jina-reranker-v2` + E5-Semantik-Union + 9 Kernprodukt-Anker + Zielgruppen-/Phasen-E50 + Anti-Doppel-Input & `> 120 Min.` 2-Block-Split + 6 generische Ausreißer-Muster bereinigt; **300er-Live-Lauf LLM-free v2: `2,37` Ø, `67,3 %` Note 1–2, `299/300` valide, `2/300` SV, `0` Doppel-Vorträge**)
 
-**Zweck dieses Dokuments:** Nachvollziehbare, chronologische Gesamtdokumentation aller vier Entwicklungsphasen — von der isolierten Golddaten-Vermessung der Kettenwahl (Stufe 1) über die 65-Facetten-Kalibrierung der Methodenwahl (Stufe 2) und die Katalogschließung nach Bildungsbereichen bis zur Umsetzung & Evaluation der **3 Note-1-Architektur-Fixes** (inkl. deutschfähiger Reranker-Testmatrix).
+**Zweck dieses Dokuments:** Nachvollziehbare, chronologische Gesamtdokumentation aller Entwicklungsphasen — von der isolierten Golddaten-Vermessung der Kettenwahl (Stufe 1) über die 65-Facetten-Kalibrierung der Methodenwahl (Stufe 2) und die Katalogschließung nach Bildungsbereichen bis zur vollständigen Umsetzung, Vermessung (`2,57 → 2,37` auf 300 Szenarien, 100 % LLM-free) und generischen Ausreißer-Bereinigung (`3,73 → 2,83`).
 
 ---
 
-## Gesamtfortschritt über alle 4 Phasen (Kennzahlen-Übersicht)
+## Gesamtfortschritt über alle Phasen (Kennzahlen-Übersicht)
 
-| Kennzahl | Ausgangsstand `main` (`937aff5`) | Nach Phase 1+2 (`ketten-fix` Baseline) | Nach Phase 3 (`ketten-fix-v2-sprint`, `364` Bl., `29` Ketten) | **Phase 4 Pilot (3-Säulen-Prototyp, `n = 20` blind)** |
-|---|---:|---:|---:|---:|
-| **Stufe 1: Kettenwahl Exact (`n = 293`)** | `42,3 %` | `72,7 %` CV / `69,9 %` Live | **`+49,1 Pp` Bootstrap-Lift** (`+46,8 Pp` Acc) | — |
-| **Stufe 1: Ungesehener Holdout `GS01–GS20`** | `15/20 (75,0 %)` | `18/20 (90,0 %)` (`20/20` det.) | **`18/20 (90,0 %)`** (`19/20` did., `20/20` det.) | — |
-| **Stufe 2: Methoden-Gold (`259` Schritte)** | `68,7 %` Acc-1 (`2,7 %` Uns-1) | **`72,2 %` Acc-1** (`1,9 %` Uns-1, `89,6 %` Top-3) | **`72,2 %` Acc-1** | *(Ziel Gate C: `≥ 82 %`)* |
-| **Aktive Ketten / Bausteine** | `21` / `346` | `25` / `346` | **`29` / `364`** (`+18` neue kanonische Profile) | `29` / `364` |
-| **300er-Live: Formale Gültigkeit** | — | `298/300 (99,3 %)` | **`299/300 (99,7 %)`** | **`20/20 (100 %)`** |
-| **300er-Live: `kette_passt`** | `281/300 (93,7 %)` | `284/300 (94,7 %)` | **`285/300 (95,0 %)`** | `20/20 (100 %)` |
-| **300er-Live: Gesamt-Schulnote (Judge v2)** | `2,60` | `2,58` | **`2,57`** (frischer Volllauf) | **`3,30 → 1,84` (`−1,46` Lift!)** |
-| **300er-Live: Ausreißer Note 5–6** | `8` | `1` (`0×` Note 6) | **`0` (`0×` Note 5, `0×` Note 6!)** | **`0`** |
-| **300er-Live: Stufenverstöße** | `17` (`12` Primar) | `13` (`10` Primar) | **`4`** (`2` Primar, `0` BS/HS/Sek II/EB) | `2 → 1` |
-| **300er-Live: Primarstufe Ø (`n = 51`)** | `3,10` | `2,84` | **`2,54` (`−0,56`)** | **`2,63 → 1,68`** |
-| **E50-Differenzierung in `/api/v1/plan`** | nicht angeschlossen | nicht angeschlossen | **`36/300` live ausgespielt** *(Fix 2 umgesetzt)* | `8/20` aktiv (Inklusion `3,38 → 1,94`) |
+| Kennzahl | Ausgangsstand `main` (`937aff5`) | Nach Phase 1+2 (`ketten-fix`) | Nach Phase 3 (`8de4964`, `364` Bl.) | **Live LLM-free v2 (`ketten-fix-v2-sprint`, `n = 300`)** | **Ziel-Korridor (+ Cloud-LLM, `n = 20`)** |
+|---|---:|---:|---:|---:|---:|
+| **Stufe 1: Ungesehener Holdout `GS01–GS20`** | `15/20 (75,0 %)` | `18/20 (90,0 %)` | `18/20 (90,0 %)` | **`18/20 (90,0 %)`** (`20/20` det.) | — |
+| **Aktive Ketten / Bausteine** | `21` / `346` | `25` / `346` | `29` / `364` | **`29` / `364`** | `29` / `364` |
+| **300er-Live: Formale Gültigkeit** | — | `298/300 (99,3 %)` | `299/300 (99,7 %)` | **`299/300 (99,7 %)`** | `20/20 (100 %)` |
+| **300er-Live: `kette_passt`** | `281/300 (93,7 %)` | `284/300 (94,7 %)` | `285/300 (95,0 %)` | **`286/300 (95,3 %)`** | `20/20 (100 %)` |
+| **300er-Live: Gesamt-Schulnote (Judge v2)** | `2,60` | `2,58` | `2,57` | **`2,37`** (**−0,20**; Ausreißer-Cluster danach `3,73 → 2,83`) | `1,84` (`−1,46` auf 20er-Set) |
+| **300er-Live: Anteil Note 1–2 (`≤ 2,5`)** | — | — | `157/300 (52,3 %)` | **`202/300 (67,3 %)`** (**+15,0 Pp**) | `18/20 (90 %)` |
+| **300er-Live: Stufenverstöße** | `17` (`12` Primar) | `13` (`10` Primar) | `4` | **`2`** (**−50 %**; `0,7 %`) | `0–1` |
+| **300er-Live: Primarstufe / Erwachsenenbildung Ø** | `3,10` / — | `2,84` / — | `2,54` / `2,81` | **`2,39`** / **`2,33`** (**−0,48 EB**) | `1,68` |
+| **E50-Differenzierung in `/api/v1/plan`** | nicht angeschlossen | nicht angeschlossen | nicht angeschlossen | **`37/300` live + Phasen-Scaffolds** (`0` Doppel-Vorträge) | `8/20` aktiv |
 
 ---
 

@@ -89,3 +89,18 @@ Um den realen Mehrwert **vor** dem Code-Umbau zu messen, wurden die 3 Säulen al
 
 ### 4.3 Realistische Hochrechnung auf das gesamte 300er-Korpus
 Auf dem gesamten 300er-Korpus (in dem bereits `157/300` Pläne bei Note 1–2 liegen) ist durch die vollständige Umsetzung aller 3 Säulen eine Verbesserung von **`2,57` → `~1,65–1,80`** (mit **`≥ 80–85 %`** Note 1–2 und **`25–35 %`** Note 1) empirisch fundiert zu erwarten — bei **100 % Erhalt der deterministischen FMT-4-Validitätsgarantien**.
+
+
+---
+
+## 5. Verifizierte Produktiv-Ergebnisse (Stand `ketten-fix-v2-sprint`, 100 % LLM-free)
+
+Alle 3 Säulen wurden produktiv in `apps/server` und `packages/fmt-core` implementiert — sowohl für den **100 % LLM-free-Betrieb** (lokaler deutscher ONNX-Cross-Encoder `jina-reranker-v2-base-multilingual` + `Top-12 Regelengine ∪ Top-20 E5-Semantik ∪ 9 Kernprodukt-Anker` + strikte Taxonomie-Gates) als auch mit optionalem Cloud-LLM-Upgrade (`step-rerank.ts`).
+
+- **Head-to-Head deutscher ONNX-Reranker (20 Problem-Szenarien):** `jina-reranker-v2-base-multilingual` (`266,6 MB`, `750 ms/Plan`, `19` Swaps) schlägt `BAAI/bge-reranker-v2-m3` (`544,3 MB`, `1.355 ms/Plan`, `13` Swaps) klar in Größe, Latenz und Kalibrierung (`3,29 → 2,61`, `−0,68` ohne Cloud-LLM).
+- **Vollständiger 300-Szenarien-Live-Lauf (100 % LLM-free, blinder FMT-Judge-v2):**
+  - **Gesamt-Schulnote:** **`2,57 → 2,37`** (**−0,20**; Passung `2,69 → 2,49`, Struktur `2,56 → 2,35`, Umsetzbarkeit `2,26 → 2,23`, Inklusion `2,52 → 2,34`)
+  - **Anteil Note 1–2 (`≤ 2,5`):** **`52,3 % → 67,3 %`** (**+15,0 Pp**, `202/300`)
+  - **Stufenverstöße:** **`4 → 2`** (`0,7 %`) · **`kette_passt`:** **`286/300 (95,3 %)`** · **Validität:** **`299/300 (99,7 %)`** · **Doppel-Vorträge:** **`0/300`** · **Ø Latenz:** **`654 ms/Plan`**
+  - **Alle 7 Bildungsstufen verbessert** (Erwachsenenbildung `2,81 → 2,33`, Sek II `2,63 → 2,40`, Sek I `2,58 → 2,38`, Berufsbildung `2,36 → 2,20`, Primar `2,54 → 2,39`, Hochschule `2,63 → 2,49`).
+- **Nachgelagerte 6 generische Ausreißer-Fixes (`619a37f`):** Bereinigen `raumzeit`/`termine`/`technik`/`computerraum`/`gruppe`/Durchführungs-Leaks sowie fehlende Katalog-Stufen-Metadaten (`schuelerlabor-frei`, `poe-hoersaalexperiment`, `dauer-intervallmethode`) und senken das 16er-Ausreißer-Cluster blind von **`3,73 → 2,83`** (**−0,90**). Details siehe [ENTWICKLUNGSWEG-GESAMTUEBERGABE.md](./ENTWICKLUNGSWEG-GESAMTUEBERGABE.md).
