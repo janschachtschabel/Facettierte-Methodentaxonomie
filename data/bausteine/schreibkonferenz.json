@@ -76,12 +76,14 @@
   ],
   "feedback": [
     "peer",
-    "aufgabenebene",
-    "prozessebene",
     "fb-elaboriert",
     "formativ",
     "bn-kriterial",
     "unmittelbar"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene",
+    "prozessebene"
   ],
   "aufgabe": [
     "prozeduren",

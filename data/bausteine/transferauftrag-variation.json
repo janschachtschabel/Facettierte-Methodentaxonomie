@@ -73,9 +73,11 @@
     "selbstkontrolle",
     "peer",
     "unmittelbar",
-    "aufgabenebene",
     "formativ",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "psychomotorik",

@@ -77,10 +77,15 @@
   "feedback": [
     "fb-lehrkraft",
     "unmittelbar",
-    "aufgabenebene",
     "formativ",
     "fb-elaboriert",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.guidance"
   ],
   "aufgabe": [
     "prozeduren",

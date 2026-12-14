@@ -76,10 +76,12 @@
   "feedback": [
     "fb-lehrkraft",
     "unmittelbar",
-    "aufgabenebene",
     "fb-elaboriert",
     "formativ",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "fakten",

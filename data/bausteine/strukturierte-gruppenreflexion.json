@@ -67,10 +67,12 @@
     "peer",
     "selbstkontrolle",
     "unmittelbar",
-    "prozessebene",
-    "selbstregulationsebene",
     "formativ",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "prozessebene",
+    "selbstregulationsebene"
   ],
   "aufgabe": [
     "metakognitiv",

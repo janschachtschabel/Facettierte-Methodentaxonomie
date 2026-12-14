@@ -75,9 +75,14 @@
     "fb-lehrkraft",
     "selbstkontrolle",
     "unmittelbar",
-    "aufgabenebene",
     "formativ",
     "bn-individuell"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.guidance"
   ],
   "aufgabe": [
     "psychomotorik",

@@ -73,12 +73,14 @@
   "feedback": [
     "system",
     "unmittelbar",
-    "aufgabenebene",
     "fb-kr",
     "summativ",
     "formativ",
     "bn-kriterial",
     "bn-sozial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "fakten",

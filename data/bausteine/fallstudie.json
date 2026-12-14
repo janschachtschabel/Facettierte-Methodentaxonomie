@@ -85,10 +85,12 @@
   "feedback": [
     "peer",
     "fb-lehrkraft",
-    "prozessebene",
     "formativ",
     "unmittelbar",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "konzepte",

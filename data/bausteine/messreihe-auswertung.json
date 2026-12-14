@@ -78,8 +78,10 @@
   "feedback": [
     "selbstkontrolle",
     "fb-lehrkraft",
-    "prozessebene",
     "unmittelbar"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "prozeduren",

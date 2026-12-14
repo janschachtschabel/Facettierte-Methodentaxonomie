@@ -72,10 +72,12 @@
   "feedback": [
     "selbstkontrolle",
     "unmittelbar",
-    "selbstregulationsebene",
     "formativ",
     "bn-individuell",
     "fb-elaboriert"
+  ],
+  "feedbackEbene": [
+    "selbstregulationsebene"
   ],
   "aufgabe": [
     "metakognitiv",

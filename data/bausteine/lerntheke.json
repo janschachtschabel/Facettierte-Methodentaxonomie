@@ -79,9 +79,14 @@
   "feedback": [
     "selbstkontrolle",
     "fb-lehrkraft",
-    "unmittelbar",
+    "unmittelbar"
+  ],
+  "feedbackEbene": [
     "selbstregulationsebene",
     "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.access"
   ],
   "aufgabe": [
     "fakten",

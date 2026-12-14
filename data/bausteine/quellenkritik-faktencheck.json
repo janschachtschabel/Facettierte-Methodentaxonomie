@@ -88,6 +88,9 @@
     "bn-kriterial",
     "unmittelbar"
   ],
+  "supportFunction": [
+    "support.scaffold"
+  ],
   "aufgabe": [
     "prozeduren",
     "authentisch",

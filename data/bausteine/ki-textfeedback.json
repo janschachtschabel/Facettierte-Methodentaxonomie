@@ -81,11 +81,13 @@
     "system",
     "selbstkontrolle",
     "unmittelbar",
-    "aufgabenebene",
-    "prozessebene",
     "formativ",
     "fb-elaboriert",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene",
+    "prozessebene"
   ],
   "aufgabe": [
     "prozeduren",

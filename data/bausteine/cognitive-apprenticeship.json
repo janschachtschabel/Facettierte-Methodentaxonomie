@@ -89,6 +89,10 @@
     "bn-kriterial",
     "fb-lehrkraft"
   ],
+  "supportFunction": [
+    "support.guidance",
+    "support.scaffold"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte",

@@ -83,6 +83,9 @@
     "system",
     "unmittelbar"
   ],
+  "supportFunction": [
+    "support.scaffold"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",

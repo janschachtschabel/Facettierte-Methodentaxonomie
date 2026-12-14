@@ -73,9 +73,11 @@
   "feedback": [
     "peer",
     "unmittelbar",
-    "aufgabenebene",
     "fb-kcr",
     "bn-sozial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "fakten",

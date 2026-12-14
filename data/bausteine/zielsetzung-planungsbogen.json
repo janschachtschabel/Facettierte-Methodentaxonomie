@@ -68,9 +68,14 @@
   ],
   "feedback": [
     "selbstkontrolle",
-    "selbstregulationsebene",
     "formativ",
     "bn-individuell"
+  ],
+  "feedbackEbene": [
+    "selbstregulationsebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
   ],
   "aufgabe": [
     "metakognitiv",

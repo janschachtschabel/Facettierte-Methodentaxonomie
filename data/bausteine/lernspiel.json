@@ -76,10 +76,12 @@
     "peer",
     "selbstkontrolle",
     "unmittelbar",
-    "aufgabenebene",
     "fb-kcr",
     "formativ",
     "bn-sozial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "fakten",

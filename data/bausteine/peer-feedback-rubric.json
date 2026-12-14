@@ -79,11 +79,16 @@
   "feedback": [
     "peer",
     "unmittelbar",
-    "aufgabenebene",
-    "prozessebene",
     "formativ",
     "fb-elaboriert",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene",
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
   ],
   "aufgabe": [
     "konzepte",

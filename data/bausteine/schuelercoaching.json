@@ -79,10 +79,12 @@
   "feedback": [
     "fb-lehrkraft",
     "selbstkontrolle",
-    "selbstregulationsebene",
     "formativ",
     "bn-individuell",
     "unmittelbar"
+  ],
+  "feedbackEbene": [
+    "selbstregulationsebene"
   ],
   "aufgabe": [
     "metakognitiv",

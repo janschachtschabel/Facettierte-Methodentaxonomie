@@ -86,6 +86,9 @@
     "unmittelbar",
     "bn-kriterial"
   ],
+  "supportFunction": [
+    "support.scaffold"
+  ],
   "aufgabe": [
     "konzepte",
     "fall",

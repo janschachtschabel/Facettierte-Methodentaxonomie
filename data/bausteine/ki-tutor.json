@@ -76,10 +76,15 @@
   "feedback": [
     "system",
     "unmittelbar",
-    "prozessebene",
     "formativ",
     "fb-elaboriert",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
   ],
   "aufgabe": [
     "konzepte",

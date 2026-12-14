@@ -74,6 +74,9 @@
     "fb-lehrkraft",
     "unmittelbar"
   ],
+  "supportFunction": [
+    "support.scaffold"
+  ],
   "aufgabe": [
     "konzepte",
     "afb1",

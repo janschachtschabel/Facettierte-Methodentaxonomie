@@ -83,8 +83,10 @@
     "peer",
     "fb-lehrkraft",
     "unmittelbar",
-    "prozessebene",
     "fb-elaboriert"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "konzepte",

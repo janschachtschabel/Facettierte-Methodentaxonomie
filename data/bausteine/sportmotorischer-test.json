@@ -72,11 +72,13 @@
   "feedback": [
     "fb-lehrkraft",
     "verzoegert",
-    "aufgabenebene",
     "summativ",
     "diagnostisch",
     "bn-kriterial",
     "bn-individuell"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "psychomotorik",

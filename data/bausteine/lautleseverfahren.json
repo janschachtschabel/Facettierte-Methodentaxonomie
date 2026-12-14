@@ -74,10 +74,12 @@
   "feedback": [
     "peer",
     "unmittelbar",
-    "aufgabenebene",
     "fb-kcr",
     "formativ",
     "bn-individuell"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "prozeduren",

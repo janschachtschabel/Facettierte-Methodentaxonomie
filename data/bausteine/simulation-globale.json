@@ -101,9 +101,11 @@
     "peer",
     "fb-lehrkraft",
     "formativ",
-    "prozessebene",
     "unmittelbar",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "konzepte",

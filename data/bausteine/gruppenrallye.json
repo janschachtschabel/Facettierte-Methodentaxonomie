@@ -78,9 +78,11 @@
     "peer",
     "fb-lehrkraft",
     "verzoegert",
-    "aufgabenebene",
     "formativ",
     "bn-individuell"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "fakten",

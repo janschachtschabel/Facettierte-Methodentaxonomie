@@ -80,9 +80,11 @@
     "selbstkontrolle",
     "fb-lehrkraft",
     "verzoegert",
-    "selbstregulationsebene",
     "formativ",
     "bn-individuell"
+  ],
+  "feedbackEbene": [
+    "selbstregulationsebene"
   ],
   "aufgabe": [
     "metakognitiv",

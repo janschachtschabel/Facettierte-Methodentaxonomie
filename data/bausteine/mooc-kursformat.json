@@ -82,10 +82,12 @@
     "system",
     "peer",
     "unmittelbar",
-    "aufgabenebene",
     "fb-kcr",
     "formativ",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "fakten",

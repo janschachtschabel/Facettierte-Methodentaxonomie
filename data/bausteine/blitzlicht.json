@@ -79,8 +79,10 @@
     "fb-lehrkraft",
     "unmittelbar",
     "diagnostisch",
-    "selbstregulationsebene",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "selbstregulationsebene"
   ],
   "aufgabe": [
     "metakognitiv",

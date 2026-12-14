@@ -82,10 +82,12 @@
   "feedback": [
     "system",
     "unmittelbar",
-    "aufgabenebene",
     "fb-lehrkraft",
     "formativ",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "konzepte",

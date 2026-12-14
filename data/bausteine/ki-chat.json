@@ -63,8 +63,10 @@
   "feedback": [
     "system",
     "unmittelbar",
-    "aufgabenebene",
     "fb-kcr"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "lernzielniveau": [
     "analysieren"

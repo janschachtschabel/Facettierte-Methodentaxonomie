@@ -71,10 +71,12 @@
   "feedback": [
     "selbstkontrolle",
     "unmittelbar",
-    "selbstregulationsebene",
     "fb-elaboriert",
     "formativ",
     "bn-individuell"
+  ],
+  "feedbackEbene": [
+    "selbstregulationsebene"
   ],
   "aufgabe": [
     "konzepte",

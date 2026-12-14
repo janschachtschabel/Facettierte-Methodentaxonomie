@@ -75,9 +75,14 @@
     "peer",
     "fb-lehrkraft",
     "verzoegert",
-    "aufgabenebene",
     "formativ",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
   ],
   "aufgabe": [
     "prozeduren",

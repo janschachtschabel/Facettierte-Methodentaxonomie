@@ -462,6 +462,10 @@ export interface Baustein {
   steuerung?: Steuerungsprofil;
   adaptivitaet: string[];
   feedback: string[];
+  /** FMT 4.1 feedback.level (Hattie & Timperley: aufgabenebene, prozessebene, selbstregulationsebene). */
+  feedbackEbene?: string[];
+  /** FMT 4.1 support.function (support.guidance, support.scaffold, support.access). */
+  supportFunction?: string[];
   interaktion: string[];
   repraesentation: string[];
   raumzeit: string[];

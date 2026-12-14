@@ -70,11 +70,13 @@
   "feedback": [
     "fb-lehrkraft",
     "unmittelbar",
-    "aufgabenebene",
     "fb-kr",
     "summativ",
     "bn-kriterial",
     "bn-sozial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "fakten",

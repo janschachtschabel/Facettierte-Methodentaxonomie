@@ -73,10 +73,12 @@
     "peer",
     "fb-lehrkraft",
     "verzoegert",
-    "aufgabenebene",
     "formativ",
     "bn-kriterial",
     "fb-elaboriert"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "prozeduren",

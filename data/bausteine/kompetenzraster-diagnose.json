@@ -82,10 +82,12 @@
     "selbstkontrolle",
     "fb-lehrkraft",
     "unmittelbar",
-    "aufgabenebene",
     "diagnostisch",
     "bn-kriterial",
     "fb-kcr"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "konzepte",

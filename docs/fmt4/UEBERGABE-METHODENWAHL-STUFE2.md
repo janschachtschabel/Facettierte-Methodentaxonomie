@@ -140,7 +140,8 @@ Getestet auf Basis des aktivierten `ranking.ts` (`Exact-1 = 29,3 %`, `Acc-1 = 71
 | **Top-3 kombiniert** (`support`+`fbLevel`+`blocking`) | `28,2 %` (`73`) | `71,8 %` (`186`) | `1,5 %` (`4`) | `0,433` | Nicht signifikant (`95 %-KI [-1,2, +3,1]`) |
 | **Alle 8 kombiniert** | `27,0 %` (`70`) | `69,9 %` (`181`) | `3,1 %` (`8`) | `0,426` | **Kontraproduktiv** (`−1,2 Pp` Acc, `−2,3 Pp` Ex) |
 
-**Fazit:** Wir verschenken im aktuellen `ranking.ts` **nichts Wesentliches**! Alle 8 unangebundenen Facetten wurden getestet: `support.function`, `feedback.level` und `sequencing.blocking` zeigen einzeln kleine positive Tendenzen (`+0,8` bis `+1,2 Pp` Acc-1 bzw. `−0,7 Pp` Unsuitable), erreichen aber weder einzeln noch kombiniert statistische Signifikanz und bleiben daher bewusst als dokumentierte Kandidaten für gezielte Binnendifferenzierung statt als globale `SOFT_WEIGHTS`-Erweiterung.
+**Übernahme (`ketten-fix`):** Die beiden saubersten, sanft kalibrierten Tie-Breaker **`support.function` (`−0,30` / `−0,18`)** und **`feedback.level` (`−0,30` / `−0,15`)** wurden über [projektion.mjs](../../scripts/fmt4/projektion.mjs) (`supportFunction`, `feedbackEbene`) und `taxonomieSoftScore()` in [zuordnung.ts](../../packages/fmt-core/src/zuordnung.ts) in die App integriert (**`+1,2 Pp` Acceptable-1: `71,0 % → 72,2 %`**, bei unverändertem Exact-1 `29,3 %` und Unsuitable-1 `1,9 %`).
+
 
 
 

@@ -75,10 +75,12 @@
   "feedback": [
     "fb-lehrkraft",
     "verzoegert",
-    "selbstregulationsebene",
     "formativ",
     "diagnostisch",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "selbstregulationsebene"
   ],
   "aufgabe": [
     "konzepte",

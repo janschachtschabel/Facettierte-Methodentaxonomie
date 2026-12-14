@@ -80,8 +80,10 @@
     "selbstkontrolle",
     "fb-lehrkraft",
     "unmittelbar",
-    "aufgabenebene",
     "fb-kcr"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "prozeduren",

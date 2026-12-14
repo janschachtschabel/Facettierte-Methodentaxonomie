@@ -88,6 +88,9 @@
     "unmittelbar",
     "bn-kriterial"
   ],
+  "supportFunction": [
+    "support.guidance"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",

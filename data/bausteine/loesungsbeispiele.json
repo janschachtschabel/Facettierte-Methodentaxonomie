@@ -83,8 +83,13 @@
     "fb-lehrkraft",
     "system",
     "unmittelbar",
-    "aufgabenebene",
     "fb-kcr"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
   ],
   "aufgabe": [
     "prozeduren",

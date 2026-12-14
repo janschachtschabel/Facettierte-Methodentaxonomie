@@ -80,7 +80,9 @@
   "feedback": [
     "fb-lehrkraft",
     "peer",
-    "verzoegert",
+    "verzoegert"
+  ],
+  "feedbackEbene": [
     "aufgabenebene"
   ],
   "aufgabe": [

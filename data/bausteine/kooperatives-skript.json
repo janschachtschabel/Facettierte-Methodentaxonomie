@@ -80,7 +80,9 @@
   "feedback": [
     "peer",
     "bn-kriterial",
-    "unmittelbar",
+    "unmittelbar"
+  ],
+  "feedbackEbene": [
     "aufgabenebene"
   ],
   "aufgabe": [

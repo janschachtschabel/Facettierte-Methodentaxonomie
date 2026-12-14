@@ -79,10 +79,12 @@
   "feedback": [
     "fb-lehrkraft",
     "verzoegert",
-    "prozessebene",
     "fb-elaboriert",
     "diagnostisch",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "konzepte",

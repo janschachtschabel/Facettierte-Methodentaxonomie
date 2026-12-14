@@ -82,9 +82,11 @@
     "system",
     "selbstkontrolle",
     "unmittelbar",
-    "prozessebene",
     "formativ",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "konzepte",

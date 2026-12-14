@@ -1816,6 +1816,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
         delta -= 0.4;
       }
     }
+    // 3b. Gentle Stage-2 tie-breakers calibrated on Method Gold (+1.2 Pp Acc-1, 0 Exact-1/Unsuitable loss):
+    // FMT 4.1 support.function (guidance/scaffold) & feedback.level (Hattie & Timperley: selbstregulationsebene/prozessebene)
+    const sup = b.supportFunction || [];
+    if (sup.includes('support.guidance')) delta -= 0.3;
+    else if (sup.includes('support.scaffold')) delta -= 0.18;
+    const fbEb = b.feedbackEbene || [];
+    if (fbEb.includes('selbstregulationsebene')) delta -= 0.3;
+    else if (fbEb.includes('prozessebene') && currentStepRole === 'haupt') delta -= 0.15;
 
     // 4. steuerung / F17 (organisation & lernweg vs. structure/autonomy cues)
     if (st) {

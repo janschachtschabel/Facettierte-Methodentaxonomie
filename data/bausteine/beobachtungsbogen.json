@@ -77,8 +77,13 @@
     "peer",
     "unmittelbar",
     "formativ",
-    "bn-kriterial",
+    "bn-kriterial"
+  ],
+  "feedbackEbene": [
     "prozessebene"
+  ],
+  "supportFunction": [
+    "support.guidance"
   ],
   "aufgabe": [
     "metakognitiv",

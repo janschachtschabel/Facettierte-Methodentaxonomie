@@ -86,11 +86,13 @@
     "peer",
     "fb-lehrkraft",
     "verzoegert",
-    "selbstregulationsebene",
     "fb-elaboriert",
     "formativ",
     "bn-kriterial",
     "bn-individuell"
+  ],
+  "feedbackEbene": [
+    "selbstregulationsebene"
   ],
   "aufgabe": [
     "metakognitiv",

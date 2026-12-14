@@ -77,8 +77,10 @@
     "fb-lehrkraft",
     "peer",
     "unmittelbar",
-    "aufgabenebene",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "prozeduren",

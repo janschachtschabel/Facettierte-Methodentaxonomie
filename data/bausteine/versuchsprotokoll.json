@@ -77,8 +77,13 @@
   ],
   "feedback": [
     "fb-lehrkraft",
-    "verzoegert",
+    "verzoegert"
+  ],
+  "feedbackEbene": [
     "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
   ],
   "aufgabe": [
     "prozeduren",

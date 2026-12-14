@@ -79,6 +79,9 @@
     "formativ",
     "bn-kriterial"
   ],
+  "supportFunction": [
+    "support.scaffold"
+  ],
   "aufgabe": [
     "prozeduren",
     "fakten",

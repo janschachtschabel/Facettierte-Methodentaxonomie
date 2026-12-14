@@ -80,7 +80,9 @@
   ],
   "feedback": [
     "selbstkontrolle",
-    "unmittelbar",
+    "unmittelbar"
+  ],
+  "feedbackEbene": [
     "aufgabenebene"
   ],
   "aufgabe": [

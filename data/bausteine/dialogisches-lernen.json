@@ -81,10 +81,12 @@
   "feedback": [
     "fb-lehrkraft",
     "verzoegert",
-    "prozessebene",
     "fb-elaboriert",
     "formativ",
     "bn-individuell"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "konzepte",

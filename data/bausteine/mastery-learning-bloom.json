@@ -85,8 +85,13 @@
     "formativ",
     "bn-kriterial",
     "selbstkontrolle",
-    "unmittelbar",
+    "unmittelbar"
+  ],
+  "feedbackEbene": [
     "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.access"
   ],
   "aufgabe": [
     "konzepte",

@@ -75,9 +75,11 @@
   "feedback": [
     "fb-lehrkraft",
     "verzoegert",
-    "aufgabenebene",
     "diagnostisch",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "konzepte",

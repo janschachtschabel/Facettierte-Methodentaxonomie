@@ -77,8 +77,10 @@
     "selbstkontrolle",
     "system",
     "unmittelbar",
-    "aufgabenebene",
     "fb-kcr"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "fakten",

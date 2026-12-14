@@ -83,8 +83,13 @@
     "selbstkontrolle",
     "peer",
     "unmittelbar",
-    "prozessebene",
     "fb-elaboriert"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
   ],
   "aufgabe": [
     "konzepte",

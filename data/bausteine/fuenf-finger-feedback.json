@@ -72,11 +72,13 @@
     "moderator"
   ],
   "feedback": [
-    "prozessebene",
     "formativ",
     "peer",
     "unmittelbar",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "metakognitiv",

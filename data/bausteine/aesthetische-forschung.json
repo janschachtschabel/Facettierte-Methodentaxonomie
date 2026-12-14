@@ -85,9 +85,11 @@
     "fb-lehrkraft",
     "peer",
     "verzoegert",
-    "prozessebene",
     "formativ",
     "bn-individuell"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "prozeduren",

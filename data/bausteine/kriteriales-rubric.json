@@ -75,10 +75,15 @@
   "feedback": [
     "selbstkontrolle",
     "unmittelbar",
-    "prozessebene",
     "fb-elaboriert",
     "formativ",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
   ],
   "aufgabe": [
     "konzepte",

@@ -28,7 +28,7 @@ const SCHRITTPASSUNG = fs.existsSync(SCHRITTPASSUNG_PFAD) ? JSON.parse(fs.readFi
 const FELDORDNUNG = [
   'kennung', 'name', 'alternativname', 'eintragsart', 'status', 'kurzbeschreibung', 'piktogramm', 'ansatz', 'fachbereich', 'fachbereichUngeeignet',
   'faecher', 'spezialisiert', 'kategorie', 'reichweite', 'lernfunktion', 'handlung', 'handlungNeben', 'aufgabentyp', 'schrittklasse', 'engagement', 'weltbezug', 'anleitung', 'steuerung', 'adaptivitaet',
-  'interaktion', 'repraesentation', 'raumzeit', 'rolle', 'feedback', 'aufgabe', 'sequenz', 'lernzielniveau', 'vorbedingung', 'nachbedingung',
+  'interaktion', 'repraesentation', 'raumzeit', 'rolle', 'feedback', 'feedbackEbene', 'supportFunction', 'aufgabe', 'sequenz', 'lernzielniveau', 'vorbedingung', 'nachbedingung',
   'ungeeignetBeiStufe', 'ungeeignetBeiVorwissen', 'eignungsgrund', 'einsatzposition', 'exposition', 'familie', 'anlass', 'anlassUnpassend',
   'kanal', 'mindestKlasse', 'schulgepraegt', 'geraetearbeit', 'dauerMin', 'dauerMax', 'gruppeMin', 'gruppeMax', 'teamMin', 'teamMax',
   'vorbereitungMin', 'termineMin', 'raumbedarf', 'fachausstattungArt', 'raumhinweis', 'schriftbedarf', 'technik', 'internet', 'ki',
@@ -57,6 +57,14 @@ export function projiziere21(p, opt = {}) {
     if (opt.nurHerkunft21 && a.quelle !== 'fmt2.1') continue;
     if (a.facette === 'decision.authority') {
       if (a.wert && 'traeger' in a.wert) (b.steuerung ||= {})[a.wert.bereich] = a.wert.traeger;
+      continue;
+    }
+    if (!opt.nurHerkunft21 && a.facette === 'support.function') {
+      (b.supportFunction ||= []).push(a.wert);
+      continue;
+    }
+    if (!opt.nurHerkunft21 && a.facette === 'feedback.level') {
+      (b.feedbackEbene ||= []).push(a.wert);
       continue;
     }
     const f = facette.get(a.facette);

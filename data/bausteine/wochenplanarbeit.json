@@ -85,8 +85,10 @@
     "verzoegert",
     "formativ",
     "bn-individuell",
-    "aufgabenebene",
     "fb-elaboriert"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "fakten",

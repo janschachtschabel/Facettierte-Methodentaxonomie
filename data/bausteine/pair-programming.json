@@ -80,9 +80,11 @@
     "fb-lehrkraft",
     "system",
     "unmittelbar",
-    "prozessebene",
     "formativ",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "prozeduren",

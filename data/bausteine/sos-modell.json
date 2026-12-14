@@ -76,9 +76,11 @@
     "fb-lehrkraft",
     "peer",
     "formativ",
-    "aufgabenebene",
     "unmittelbar",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "konzepte",

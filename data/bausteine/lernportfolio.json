@@ -83,11 +83,13 @@
     "peer",
     "fb-lehrkraft",
     "verzoegert",
-    "selbstregulationsebene",
     "formativ",
     "summativ",
     "bn-individuell",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "selbstregulationsebene"
   ],
   "aufgabe": [
     "konzepte",

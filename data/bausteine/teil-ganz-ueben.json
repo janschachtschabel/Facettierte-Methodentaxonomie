@@ -78,9 +78,14 @@
   "feedback": [
     "fb-lehrkraft",
     "unmittelbar",
-    "aufgabenebene",
     "formativ",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
   ],
   "aufgabe": [
     "psychomotorik",

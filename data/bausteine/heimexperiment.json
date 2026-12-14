@@ -78,7 +78,9 @@
   ],
   "feedback": [
     "fb-lehrkraft",
-    "verzoegert",
+    "verzoegert"
+  ],
+  "feedbackEbene": [
     "aufgabenebene"
   ],
   "aufgabe": [

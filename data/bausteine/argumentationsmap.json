@@ -80,11 +80,13 @@
   "feedback": [
     "peer",
     "fb-lehrkraft",
-    "aufgabenebene",
     "fb-elaboriert",
     "formativ",
     "unmittelbar",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "konzepte",

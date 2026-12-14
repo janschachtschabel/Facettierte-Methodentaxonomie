@@ -71,7 +71,9 @@
   ],
   "feedback": [
     "fb-lehrkraft",
-    "unmittelbar",
+    "unmittelbar"
+  ],
+  "feedbackEbene": [
     "prozessebene"
   ],
   "aufgabe": [

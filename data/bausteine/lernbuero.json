@@ -88,9 +88,11 @@
     "bn-kriterial",
     "bn-individuell",
     "unmittelbar",
-    "selbstregulationsebene",
-    "aufgabenebene",
     "fb-elaboriert"
+  ],
+  "feedbackEbene": [
+    "selbstregulationsebene",
+    "aufgabenebene"
   ],
   "aufgabe": [
     "konzepte",

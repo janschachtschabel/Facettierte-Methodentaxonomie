@@ -77,10 +77,12 @@
   "feedback": [
     "fb-lehrkraft",
     "verzoegert",
-    "aufgabenebene",
     "fb-kr",
     "summativ",
     "bn-sozial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "prozeduren",

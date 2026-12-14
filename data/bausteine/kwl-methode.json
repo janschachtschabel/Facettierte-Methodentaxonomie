@@ -79,8 +79,13 @@
     "fb-lehrkraft",
     "diagnostisch",
     "bn-individuell",
-    "verzoegert",
+    "verzoegert"
+  ],
+  "feedbackEbene": [
     "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
   ],
   "aufgabe": [
     "konzepte",

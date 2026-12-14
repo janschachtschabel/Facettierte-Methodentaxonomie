@@ -80,8 +80,10 @@
   ],
   "feedback": [
     "peer",
-    "prozessebene",
     "unmittelbar"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "einstellungen",

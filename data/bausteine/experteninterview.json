@@ -82,9 +82,11 @@
   "feedback": [
     "fb-lehrkraft",
     "verzoegert",
-    "prozessebene",
     "formativ",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
   ],
   "aufgabe": [
     "fakten",

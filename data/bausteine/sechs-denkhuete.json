@@ -80,8 +80,13 @@
   "feedback": [
     "peer",
     "fb-lehrkraft",
-    "prozessebene",
     "unmittelbar"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.scaffold"
   ],
   "aufgabe": [
     "konzepte",

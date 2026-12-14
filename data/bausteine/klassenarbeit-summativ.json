@@ -71,11 +71,13 @@
   "feedback": [
     "fb-lehrkraft",
     "verzoegert",
-    "aufgabenebene",
     "fb-kr",
     "summativ",
     "bn-sozial",
     "bn-kriterial"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
   ],
   "aufgabe": [
     "konzepte",
