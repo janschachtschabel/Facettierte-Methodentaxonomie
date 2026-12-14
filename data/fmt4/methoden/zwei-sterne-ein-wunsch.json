@@ -541,6 +541,15 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 3,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:paket1",
+      "regel": "Kriteriengeleitetes Peer-Feedback (Two Stars and a Wish) setzt sprachliche Distanzierung und Kriterienbewusstsein ab Klasse 3 voraus."
     }
   ],
   "komposition": {

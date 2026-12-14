@@ -2,7 +2,7 @@
   "$schema": "../schemas/methode.schema.json",
   "schema_version": "4.0.0",
   "kennung": "materialarbeit-enaktiv",
-  "name": "Handlungsorientierte Materialarbeit (Schüttelbox & Legeplättchen)",
+  "name": "Handlungsorientierte Materialarbeit (Legematerial & Anschauung)",
   "alternativnamen": [
     "Schüttelbox",
     "Legeplättchen-Arbeit",
@@ -12,15 +12,15 @@
   "eintragsart": "methode",
   "status": "entwurf",
   "beschreibung": {
-    "kurz": "Kinder erkunden und üben mathematische oder sachkundliche Zusammenhänge handelnd mit konkretem Legematerial (Schüttelbox, Wendeplättchen, Rechenstreifen) ohne Lese- oder Schreibhürde.",
-    "problem": "Im Anfangsunterricht (Kl. 1–2) überfordern abstrakt-symbolische Arbeitsblätter; tragfähige Vorstellungen entstehen erst durch enaktives Handeln am Material.",
+    "kurz": "Kinder erkunden und üben mathematische Zusammenhänge handelnd mit konkretem Legematerial (Wendeplättchen, Rechenstreifen, Schüttelbox, Stellenwertmaterial) ohne Lese- oder Schreibhürde.",
+    "problem": "Im Grundschul-Mathematikunterricht überfordern rein abstrakt-symbolische Arbeitsblätter; tragfähige Zahl- und Operationsvorstellungen entstehen erst durch enaktives Handeln am Material.",
     "durchfuehrung": [
-      "Material (z. B. Schüttelbox, Wendeplättchen) kurz vormachen und Auftrag mündlich klären",
-      "Kinder legen, zerlegen oder sortieren selbstständig oder im Tandem am eigenen Material",
+      "Material (z. B. Wendeplättchen, Streifenmaterial, Stellenwerttafel) kurz vormachen und Auftrag mündlich klären",
+      "Kinder legen, zerlegen oder strukturieren selbstständig oder im Tandem am eigenen Material",
       "Ausgewählte Kinder zeigen ihre Lege-Ergebnisse und verbalisieren sie mit Satzstartern"
     ],
     "material": [
-      "Schüttelboxen, Wendeplättchen, Steckwürfel oder Streifenmaterial"
+      "Wendeplättchen, Rechenstreifen, Schüttelboxen oder Stellenwertmaterial"
     ],
     "varianten": [],
     "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
@@ -58,14 +58,6 @@
     {
       "facette": "subject.area",
       "wert": "mathe-informatik",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "ketten-fix:neu_4_1"
-    },
-    {
-      "facette": "subject.area",
-      "wert": "nawi-technik",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
