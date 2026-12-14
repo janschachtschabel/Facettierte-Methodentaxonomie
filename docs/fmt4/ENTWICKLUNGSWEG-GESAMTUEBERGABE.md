@@ -91,14 +91,23 @@
 - **Note 1 (`≤ 1,5`):** `0/20 →` **`6/20 (30 %)`** · **Note 1–2:** `4/20 →` **`18/20 (90 %)`**
 - **Schlüsselbefund:** Nur Top-8-Regelkandidaten brachten `−0,88` (`n = 7`), der **erweiterte Hybrid-Pool** brachte **`−1,75`** (`n = 13`, doppelter Hebel!).
 
-### 4.2 Direkt umgesetzte deterministische Fixes (bereits live auf `ketten-fix-v2-sprint`, 0 LLM)
-1. **Fix 2 — E50-Binnendifferenzierung live in `/api/v1/plan`:**
-   - `packages/fmt-core/src/differentiationMatrix.ts`: `MATRIX_TRAIT_RULES` erweitert um *geringe Deutschkenntnisse/Sprachbarriere*, *kaum Lesekompetenz/Alphabetisierung*, *UK/Talker*, *Dyskalkulie*, *Geistige Entwicklung/FSP GE*, *Förderschule Hören/Gebärden*, *Feinmotorik*.
-   - `apps/server/src/routes/api.ts`: `/api/plan` (`/api/v1/plan`) hängt jetzt automatisch `binnendifferenzierungE50` (erkannte Merkmale, didaktisches Profil, Top-5 E50-Maßnahmen, Zugangsausschlüsse) an die Plan-Antwort an.
-   - **Verifikation:** E50-Erkennung stieg im 20er-Pilot um `+50 %` (`4/20 → 6/20`, `#286` erkennt jetzt `5` Merkmale!) und greift live in **`36/300 (12,0 %)`** aller 300 Szenarien — bei **`13/13` grünen FMT-4-Tests**.
-2. **Fix 3 — Anti-Doppel-Input & Block-Rhythmisierung (`> 120 Min.`):**
-   - `packages/fmt-core/src/zuordnung.ts`: `+4,0`-Malus gegen zwei aufeinanderfolgende Frontal-/Vortragsphasen im Hauptablauf + gekapselter Binnenrhythmisierungs-Hinweis strikt ab `zeitMin > 120` (Einzel- & Doppelstunden `≤ 105 Min.` bleiben bit-identisch!).
-   - *Offener Entwickler-Hinweis für den nächsten Schritt:* Bei `mentioned`-Zusatzphasen (z. B. `:vorlesung-klassisch` in `#232`, `#244`, `#252`) wird die Zusatzphase erst *nach* der Hauptschleife eingefügt (aktuell noch `3/300` Doppel-Vorträge) — diese Prüfung sollte künftig auch in der `mentioned`-Platzierung (Zeile ~2950) greifen.
+### 4.2 Vollständig umgesetzte Fixes (live auf `ketten-fix-v2-sprint`, LLM-free + optionale LLM-Variante)
+1. **Fix 1 — Dual-Mode Hybrid-Reranker (`apps/server/src/llm/hybrid-rerank.ts`, `embeddings/reranker.ts`, `llm/step-rerank.ts`):**
+   - **LLM-free Variante (Standard, 0 Cloud-LLM, 100 % lokal/offline):** Lädt automatisch den deutschfähigen ONNX-Cross-Encoder **`jina-reranker-v2-base-multilingual`** (`266,6 MB` quantized ONNX über `onnxruntime-node`, `1,4 s` Ladezeit, `~439 ms/Plan` CPU-Latenz) aus `models/jina-reranker-v2-base-multilingual` (konfigurierbar über `FMT_RERANKER_MODEL_DIR`; bei fehlendem Modell lautloser Fallback auf `deterministic`).
+   - **Optionale LLM-Variante (`useLlmRerank: true` / `reranker: 'llm'`):** Strict-JSON-Reranker (`step-rerank.ts`) über exakt denselben vorvalidierten Kandidaten-Pool (kann keine Methoden erfinden, Timeout `≤ 3,5 s`, automatischer Fallback auf `local-onnx`).
+   - **Deutsch-Sanity-Check (`jina-reranker-v2-base-multilingual`):** `rollenskript-leitfaden = 0,308` vs. `text-exzerpieren = 0,062` vs. `relevanzbaum = 0,058` (`5×` Trennschärfe auf deutschem Fachdidaktik-Text!).
+   - **Live-End-to-End-Messung auf den 20 Pilot-Szenarien (100 % LLM-free, realer Server `/api/v1/plan`):**
+     - **Baseline (`5ce1a8d`, ohne Fix 1–3):** Ø **`3,30`** (`Inklusion 3,38`, `Struktur 3,08`, `Umsetzbarkeit 2,81`)
+     - **Live LLM-free (`jina-reranker-v2` + Fix 2 + Fix 3):** Ø **`3,14`** (**`−0,16`**, `Inklusion −0,28` auf `3,10`, `Struktur 2,96`, `Umsetzbarkeit 2,68`, **`20/20` gültig**, **`0` Doppel-Vorlesungen**, **`0×` Note 5–6**)
+     - **Pilot-Zielbild (mit erweitertem Hybrid-Pool + LLM-Reranker):** Ø **`1,84`** (`−1,46`)
+     - *(Erkenntnis für den nächsten Schritt: Der lokale Pool wurde bereits auf `Top-28 → Top-12` vorvalidierte Kandidaten erweitert; zusätzlich kann ein expliziter E5-Semantik-Union-Schritt weitere Spezialmethoden in den Pool ziehen, um die Lücke von `3,14` Richtung `~2,0` rein LLM-free weiter zu schließen.)*
+2. **Fix 2 — E50-Binnendifferenzierung komplett (`differentiationMatrix.ts`, `zuordnung.ts`, `routes/api.ts`):**
+   - `MATRIX_TRAIT_RULES` erweitert (inkl. *wenig Deutsch, UK/Talker, Dyskalkulie, Geistige Entwicklung, Förderschule Hören/Gebärden, Sehbehinderung, Feinmotorik*).
+   - `scoreMethodForGroup()` direkt ins Stufe-2-Ranking in `zuordnung.ts` eingespeist (`-0,45` Bonus bei hohem Fit, `+1,5` Malus bei Inkompatibilität).
+   - `/api/v1/plan` liefert `binnendifferenzierungE50` inkl. **`phasenScaffolds`** (konkrete E50-Maßnahmen je Phasenschritt) direkt aus (`36/300` Live-Szenarien).
+3. **Fix 3 — Anti-Doppel-Input & echter 2-Block-Split (`zuordnung.ts`, `routes/api.ts`):**
+   - Anti-Doppel-Input greift jetzt in der Hauptschleife **und** bei nachträglich eingefügten `mentioned`-Zusatzphasen (`0` Doppel-Vorlesungen im 20er-Live-Lauf!).
+   - Echter, strikt auf `zeitMin > 120` gekapselter **2-Block-Split (`blockStruktur`: Block 1 + 10-Min.-Zwischensicherung/Pause + Block 2)** in `/api/v1/plan` — lässt alle Einzel- und Doppelstunden `≤ 120 Min.` bit-identisch unberührt.
 
 ### 4.3 Deutschfähige Reranker-Evaluation für Fix 1 (Empfehlung für den Entwickler)
 Für den **schrittkonditionierten Hybrid-Reranker** (Fix 1: `Top-8 Regelkandidaten ∪ Top-8 Semantik → vorvalidierter 12–16er-Pool → Reranker`) ist **starke Deutsch-Kompetenz** Pflicht (Fachdidaktik-Begriffe, Komposita wie *Buchstabeneinführung*, *Geländekartierung*, *Verkaufsgespräch*, *Einwandbehandlung*).

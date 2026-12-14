@@ -474,7 +474,7 @@ export function scoreMethodForGroup(b: Baustein, matrixResult: MatrixScoreResult
   let fit = 0;
   const reasons: string[] = [];
   const wantGuidance = matrixResult.didacticProfile.preferredGuidance;
-  if (b.anleitung.includes(wantGuidance)) {
+  if ((b.anleitung || []).includes(wantGuidance)) {
     fit += 4;
     reasons.push(`passt zum Lenkungsbedarf (${wantGuidance})`);
   }
@@ -483,11 +483,11 @@ export function scoreMethodForGroup(b: Baustein, matrixResult: MatrixScoreResult
     fit += Math.min(4, bridge.hits);
     reasons.push(`FMT-Facetten-Brücke (${bridge.matchedLabels.slice(0, 2).join(', ')})`);
   }
-  if (matrixResult.didacticProfile.needsScaffolding && (b.adaptivitaet.includes('diff-prozess') || b.adaptivitaet.includes('diff-tempo'))) {
+  if (matrixResult.didacticProfile.needsScaffolding && ((b.adaptivitaet || []).includes('diff-prozess') || (b.adaptivitaet || []).includes('diff-tempo'))) {
     fit += 2;
     reasons.push('bietet Hilfestufen / Tempoanpassung');
   }
-  if (matrixResult.didacticProfile.benefitsFromEnrichment && (b.engagement.includes('konstruktiv') || b.engagement.includes('interaktiv'))) {
+  if (matrixResult.didacticProfile.benefitsFromEnrichment && ((b.engagement || []).includes('konstruktiv') || (b.engagement || []).includes('interaktiv'))) {
     fit += 2;
     reasons.push('ermöglicht vertiefende Konstruktion/Transfer');
   }
@@ -672,7 +672,7 @@ const MATRIX_TRAIT_RULES: Array<{
     ]
   },
   {
-    re: /\b(?:sehbeeintr[aä]cht\w*|sehbehindert\w*|blind\w*)/i,
+    re: /\b(?:sehbeeintr[aä]cht\w*|sehbehindert\w*|sehbehinderung\w*|blind\w*)/i,
     traits: [
       { categoryId: 'foerderbedarf-sehen', valueId: 'foerderbedarf-sehen-deutlich', label: 'Sehbeeinträchtigung (Kontrast / Audio)' }
     ]

@@ -31,6 +31,7 @@ import { KennungIndex, suchkern, fmt4 } from '@fmt/core';
 import { baueSuchkernBundle } from '@fmt/core/suchkern-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
 import type { E5Index } from './embeddings/e5-index.js';
+import type { LocalStepReranker } from './embeddings/reranker.js';
 import { E5_SCHWELLEN_STANDARD, type E5Schwelle } from './llm/textsignale.js';
 
 export interface HybridTextClassification {
@@ -63,6 +64,8 @@ export interface CatalogStore {
   model2vec: Model2VecClassifier | null;
   /** Contextual embedding (multilingual-e5-small over ONNX), loaded after start when the model is there; else null. */
   e5: E5Index | null;
+  /** Local German-capable ONNX Cross-Encoder (jina-reranker-v2-base-multilingual), LLM-free; null when absent. */
+  reranker: LocalStepReranker | null;
   /** Fields E5 may fill and their thresholds (llm/textsignale.ts); the measurement script sets others. */
   e5Schwellen: Record<string, E5Schwelle>;
   classifyText: (text: string) => HybridTextClassification;
@@ -439,6 +442,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     subjects,
     model2vec,
     e5: null,
+    reranker: null,
     e5Schwellen: { ...E5_SCHWELLEN_STANDARD },
     classifyText,
     blocksById,

@@ -1,5 +1,6 @@
 import type { E5Index } from './embeddings/e5-index.js';
 import { ladeE5 } from './embeddings/e5-laden.js';
+import { loadLocalCrossEncoder, type LocalStepReranker } from './embeddings/reranker.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import Fastify, { type FastifyInstance } from 'fastify';
@@ -35,6 +36,8 @@ export interface BuildAppOptions {
   logStream?: NodeJS.WritableStream;
   /** E5 index to use instead of loading the model in the background (tests); null turns E5 off. */
   e5?: E5Index | null;
+  /** Local German ONNX Cross-Encoder reranker (LLM-free); null turns local reranking off. */
+  reranker?: LocalStepReranker | null;
 }
 
 export async function buildApp(options: BuildAppOptions): Promise<FastifyInstance & { fmtStore: CatalogStore }> {
@@ -47,6 +50,19 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     void ladeE5(options.distDataDir, store.data, process.env, undefined, store.suchkern.data).then((index) => {
       store.e5 = index;
     });
+  if (options.reranker !== undefined) store.reranker = options.reranker;
+  else {
+    const rrDir = process.env.FMT_RERANKER_MODEL_DIR || path.resolve(options.distDataDir, '..', 'models', 'jina-reranker-v2-base-multilingual');
+    if (rrDir !== 'none') {
+      void loadLocalCrossEncoder(rrDir)
+        .then((rr) => {
+          store.reranker = rr;
+        })
+        .catch(() => {
+          store.reranker = null;
+        });
+    }
+  }
 
   const trustProxy =
     typeof config.trustProxy === 'number'

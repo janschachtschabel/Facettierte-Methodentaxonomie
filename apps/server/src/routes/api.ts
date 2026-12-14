@@ -1,3 +1,4 @@
+import { applyHybridStepReranking } from '../llm/hybrid-rerank.js';
 import { fachbereichAusFach } from '../kandidaten.js';
 import { textsignale } from '../llm/textsignale.js';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
@@ -460,7 +461,22 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       });
       // As plan_scenario: the sequence is an unchecked template (rule K9, D5); no note on a failed match.
       if ('fehler' in plan && typeof plan.fehler === 'string') return plan;
-      // Fix 2 (E50-Binnendifferenzierung): attach deterministic E50 scaffolds whenever inclusion/DaZ/heterogeneity cues appear
+      // Fix 1 (Hybrid Step Reranker: LLM-free local German ONNX Cross-Encoder OR optional LLM with fallback)
+      const rerankPref = typeof b.reranker === 'string' ? b.reranker : 'auto';
+      const rerankerReport =
+        rerankPref !== 'off'
+          ? await applyHybridStepReranking({
+              text,
+              plan,
+              data: store.data,
+              validator: store.validator,
+              localReranker: rerankPref === 'llm' ? store.reranker : store.reranker,
+              llmConfig: config,
+              useLlm: rerankPref === 'llm' || Boolean(b.useLlmRerank)
+            })
+          : { modus: 'deterministic' as const, modell: 'fmt4-rules-only', gepruefteSchritte: 0, verbesserteSchritte: [] };
+      // Fix 2 (E50-Binnendifferenzierung): attach deterministic E50 scaffolds at plan AND per-step level
+      const arrTeile = ((plan as any).maschinenlesbar?.arrangement?.ablauf?.teile || []).filter((t: any) => t.typ === 'Einsatz');
       const e50Det = detectMatrixTraitsFromText(text);
       const e50 = e50Det.matrixScore
         ? {
@@ -472,6 +488,17 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
               kategorie: r.kategorieName,
               relevanz: r.relevanz
             })),
+            phasenScaffolds: arrTeile.map((t: any, idx: number) => {
+              const topRecs = e50Det.matrixScore!.topRecommendations;
+              const pick = topRecs[idx % Math.min(topRecs.length, 4)] || topRecs[0];
+              const second = topRecs[(idx + 1) % Math.min(topRecs.length, 4)];
+              const massnahmen = [pick?.name, second && second.id !== pick?.id ? second.name : null].filter(Boolean);
+              return {
+                schritt: t.kettenschritt || `phase_${idx + 1}`,
+                baustein: t.baustein,
+                differenzierung: massnahmen.join(' · ')
+              };
+            }),
             vermeiden: [
               ...e50Det.matrixScore.ausgeschlossen.slice(0, 4).map((r) => ({ id: r.id, name: r.name, grund: 'Zugangsausschluss (E50)' })),
               ...e50Det.matrixScore.avoidMeasures.slice(0, 3).map((r) => ({ id: r.id, name: r.name, grund: 'Matrix-Empfehlung: vermeiden' }))
@@ -479,9 +506,39 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
             hinweis: 'Werte der heuristischen FMT-Differenzierungsmatrix (E50), keine empirischen Effektstärken.'
           }
         : undefined;
+      // Fix 3 (Gekapselter 2-Block-Split strikt ab zeitMin > 120 — Einzel-/Doppelstunden <= 120 Min. bleiben bit-identisch!)
+      const zeitBudget = Number((plan as any).maschinenlesbar?.arrangement?.kontext?.zeitbudgetMin || 0);
+      let blockStruktur: Array<Record<string, unknown>> | undefined;
+      if (zeitBudget > 120 && arrTeile.length >= 3) {
+        const halb = Math.floor(zeitBudget / 2);
+        const b1: any[] = [];
+        const b2: any[] = [];
+        let acc = 0;
+        for (let i = 0; i < arrTeile.length; i++) {
+          const t = arrTeile[i];
+          const dur = Number(t.dauerMin || 0);
+          if (b1.length === 0 || (acc + dur <= halb + 15 && i < arrTeile.length - 1)) {
+            b1.push({ schritt: t.kettenschritt || `phase_${i + 1}`, baustein: t.baustein, dauerMin: dur });
+            acc += dur;
+          } else {
+            b2.push({ schritt: t.kettenschritt || `phase_${i + 1}`, baustein: t.baustein, dauerMin: dur });
+          }
+        }
+        if (b1.length && b2.length) {
+          blockStruktur = [
+            { block: 1, titel: 'Block 1: Einstieg, Erarbeitung & erste Anwendung', dauerMin: b1.reduce((s, x) => s + x.dauerMin, 0), schritte: b1 },
+            { typ: 'pause', titel: 'Zwischensicherung & Bewegungspause', dauerMin: 10 },
+            { block: 2, titel: 'Block 2: Vertiefung, Transfer & Abschluss', dauerMin: b2.reduce((s, x) => s + x.dauerMin, 0), schritte: b2 }
+          ];
+        }
+      }
       return {
         ...plan,
+        ...(rerankerReport.modus !== 'deterministic' || rerankerReport.verbesserteSchritte.length
+          ? { reranking: rerankerReport }
+          : {}),
         ...(e50 ? { binnendifferenzierungE50: e50 } : {}),
+        ...(blockStruktur ? { blockStruktur } : {}),
         ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS
       };
     } catch (e) {

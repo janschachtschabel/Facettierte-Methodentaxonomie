@@ -24,7 +24,7 @@ import type {
 import type { FmtValidator } from './validate.js';
 import { begleitzielRegelmeldung, erstelleRegeln, lageRegelmeldungen, nachweisRegelmeldung, regelLageAus, sicherheitsRegelmeldung, textSicherheitsRegelmeldung } from './regeln.js';
 import { createSemanticClassifier } from './semantic.js';
-import { detectMatrixTraitsFromText } from './differentiationMatrix.js';
+import { detectMatrixTraitsFromText, scoreMethodForGroup } from './differentiationMatrix.js';
 import { teilgruppeOhneSchrift } from './adaptScenario.js';
 import { createMentionDetector } from './mentions.js';
 import { createSubjectDetector, type DetectedSubject } from './fach.js';
@@ -2516,6 +2516,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
       if (a.bildungsstufe === 'sek1' || a.bildungsstufe === 'sek2' || a.bildungsstufe === 'berufsbildung') return 20;
       return undefined;
     });
+    const currentE50 = currentRawText ? detectMatrixTraitsFromText(currentRawText).matrixScore : null;
     const budgets = totalBudget != null ? phaseBudgets(steps, totalBudget - reserveRec, floors, minStep, stepCaps) : null;
     const anchoredAt = new Map<string, string>();
 
@@ -2580,13 +2581,21 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
         (b.fachbereich || []).length > 0 &&
         !areaFits(b) &&
         !(b.fachbereich || []).includes('uebergreifend');
+      // Fix 2 (E50-Binnendifferenzierung in Stufe 2): boost E50-compatible methods & push down incompatible ones
+      const e50Penalty = (b: Baustein): number => {
+        if (!currentE50 || currentMentions.has(b.kennung)) return 0;
+        const fit = scoreMethodForGroup(b, currentE50).fit;
+        if (fit >= 4) return -0.45;
+        if (fit <= -2) return 1.5;
+        return 0;
+      };
       // Fix 3 (Anti-Doppel-Input / Sandwich-Prinzip): avoid two consecutive frontal/receptive input phases
       const FRONTAL_INPUT = new Set(['vorlesung-klassisch', 'lehrervortrag', 'vortrag-prompts', 'deduktives-erlaeutern']);
       const prevNode = teile.length > 0 ? teile[teile.length - 1] : null;
       const prevWasFrontal = prevNode?.typ === 'Einsatz' && FRONTAL_INPUT.has(prevNode.baustein);
       const doppelInputMalus = (b: Baustein) =>
         prevWasFrontal && FRONTAL_INPUT.has(b.kennung) && !currentMentions.has(b.kennung) ? 4.0 : 0;
-      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b) + doppelInputMalus(b);
+      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b) + doppelInputMalus(b) + e50Penalty(b);
       const rawPrimaryCands = candidates(step.funktion, 3, a, used, step.ziel, stepCap, penaltyHere, hardCap, step);
       const filteredPrimary = rawPrimaryCands.filter((c) => {
         const cb = blocks.get(c.kennung)!;
@@ -2950,9 +2959,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
         nichtVerankert.push({ baustein: b.kennung, grund: `Zeitbudget reicht nicht (braucht mindestens ${b.dauerMin} min zusätzlich)` });
         continue;
       }
+      const FRONTAL_ZUSATZ = new Set(['vorlesung-klassisch', 'lehrervortrag', 'vortrag-prompts', 'deduktives-erlaeutern']);
       let placed = false;
-      for (let pos = 1; pos <= teile.length && !placed; pos++) {
-        if (teile[pos - 1].typ === 'Wiederkehr') continue;
+      // Fix 3 (Anti-Doppel-Input): if a mentioned frontal lecture would sit next to an unmentioned frontal lecture,
+      // prefer a non-adjacent position first, or replace the generic frontal block instead of stacking 50 min of lecture.
+      const isFrontalNode = (n?: ArrangementNode) => n?.typ === 'Einsatz' && FRONTAL_ZUSATZ.has(n.baustein);
+      const tryPlaceAt = (pos: number, allowAdjacentFrontal: boolean): boolean => {
+        if (teile[pos - 1].typ === 'Wiederkehr') return false;
+        if (!allowAdjacentFrontal && FRONTAL_ZUSATZ.has(b.kennung) && (isFrontalNode(teile[pos - 1]) || isFrontalNode(teile[pos]))) {
+          return false;
+        }
         const trial = [...teile.slice(0, pos), node, ...teile.slice(pos)];
         if (judge(trial).fehler === 0) {
           const before = teile[pos - 1];
@@ -2969,9 +2985,31 @@ export function createMatcher(data: FmtData, validator: FmtValidator, matcherOpt
             slots: [],
             alternativen: []
           });
-          placed = true;
+          return true;
+        }
+        return false;
+      };
+      // Pass 1: non-adjacent to another frontal input
+      for (let pos = 1; pos <= teile.length && !placed; pos++) placed = tryPlaceAt(pos, false);
+      // Pass 2: if this is a mentioned frontal input and an unmentioned generic frontal input sits in teile, replace it
+      if (!placed && FRONTAL_ZUSATZ.has(b.kennung)) {
+        const repIdx = teile.findIndex((n) => n.typ === 'Einsatz' && FRONTAL_ZUSATZ.has(n.baustein) && !currentMentions.has(n.baustein));
+        if (repIdx >= 0) {
+          const oldNode = teile[repIdx] as EinsatzNode;
+          const replacedNode: EinsatzNode = { ...node, ...(oldNode.kettenschritt ? { kettenschritt: oldNode.kettenschritt } : {}) };
+          const trial = [...teile.slice(0, repIdx), replacedNode, ...teile.slice(repIdx + 1)];
+          if (judge(trial).fehler === 0) {
+            teile.splice(repIdx, 1, replacedNode);
+            recordUsed(b.kennung);
+            verankert.push({ baustein: b.kennung, schritt: oldNode.kettenschritt || 'Ersatz für generischen Vortrag' });
+            const si = schritte.findIndex((s) => s.schritt === oldNode.kettenschritt);
+            if (si >= 0) schritte[si] = { ...schritte[si], baustein: b.kennung, name: b.name };
+            placed = true;
+          }
         }
       }
+      // Pass 3: fallback to any valid position
+      for (let pos = 1; pos <= teile.length && !placed; pos++) placed = tryPlaceAt(pos, true);
       if (!placed) nichtVerankert.push({ baustein: b.kennung, grund: 'Voraussetzungen der Methode sind an keiner Stelle des Ablaufs erfüllt' });
     }
 
