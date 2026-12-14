@@ -2303,8 +2303,7 @@
         "label": "Durchführen und beobachten",
         "funktion": [
           "anwendung",
-          "problemloesen",
-          "verstehen"
+          "problemloesen"
         ],
         "handlung": [
           "act.investigate",

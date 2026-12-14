@@ -216,3 +216,34 @@ Nach den drei generischen Nachschärfungen (Experiment-Durchführungsschutz in `
 1. **Strikte Fachbereichs-Bindung für `live-coding-uebung` / `heimexperiment` / `freies-forschen-schuelerlabor`:** `#51` (Mathe Bruchrechnung erhielt `live-coding-uebung` via E5-Union), `#173` (`heimexperiment` im Präsenz-Labor), `#234` (`freies-forschen-schuelerlabor` im Uni-Praktikum).
 2. **Aktive Durchführungs-Bindung in `experiment` (`x3`) und `sport`:** Regelengine-Kandidaten in `x3` dürfen nicht auf `klassendiskussion` / `unterrichtsgespraech` abfallen (`#173`, `#180`, `#65`).
 3. **Unmöglichkeits-/Überforderungs-Wächter (`#295`, `#296`) & Förderschule-Lernen-E50 (`#288`):** Klare Rückmeldekarte bei unmöglicher Vorgabe (`10 Min.` / `Kl. 1 Erörterung`) sowie automatische E50-Aktivierung bei `Förderschule Lernen` (`#288`).
+
+
+---
+
+## 9. Phase 8: Generische Fehlermuster-Bereinigung aus den 300er-Ausreißern (ohne Einzelfixe)
+
+Die systematische Analyse aller 30 Ausreißer (`≥ 3,3`) aus dem 300er-Lauf ergab **6 rein generische, taxonomiebasierte Fehlermuster** (keine Szenario-IDs oder Einzelfixe):
+
+1. **Taxonomie-Gates im Reranker (`apps/server/src/llm/hybrid-rerank.ts`):**
+   - `e5-union`- und `produkt-anker`-Kandidaten prüfen nun strikt alle vorhandenen Katalog-Facetten gegen den Anfragekontext:
+     - `raumzeit` (keine `distanz`/`asynchron`-Bausteine wie `heimexperiment` in Präsenzstunden)
+     - `termineMin` (keine Mehrtermin-Bausteine in Einzelstunden)
+     - `technik` & `raumbedarf: computerraum` (kein PC-Baustein bei `ohne PC`/`t-keine` oder ohne digitalen Kontext)
+     - `gruppeMin` / `gruppeMax` (keine Partner-/Gruppenbausteine im Einzelunterricht)
+     - Durchführungs-Kohärenz in `x3` / `b3` (keine reinen Plenumsgespräche oder rein kreativen Schreibmethoden statt enaktiver/investigativer Durchführung).
+2. **Ketten-Stufen-Semantik (`data/fmt4/ablaufmuster.json` & `data/ketten.json`):**
+   - `x3` (*Durchführen und beobachten*) auf `["anwendung", "problemloesen"]` geschärft (ohne `"verstehen"`), sodass `lehrgespraech`/`klassendiskussion` nicht mehr als Versuchsdurchführung gelten.
+3. **Katalog-Stufen-Metadaten im FMT-4.0-Datenkern (`data/fmt4/methoden/*.json` → `projiziere21`):**
+   - `schuelerlabor-frei`: `not_recommended` für `hochschule`, `erwachsenenbildung`
+   - `poe-hoersaalexperiment`: `not_recommended` für `sek1`, `sek2`
+   - `dauer-intervallmethode`: `not_recommended` für `primar`
+4. **Generische E50-Auslöser (`packages/fmt-core/src/differentiationMatrix.ts`):**
+   - Ergänzt um `Förderschule Lernen` / `Leseschwäche`, `Hörgerät` / `Cochlea-Implantat`, `Prüfungsangst` / `Versagensangst`, `Vorwissenslücken` / `heterogene Vorkenntnisse`.
+5. **Physikalische Modellsimulation vs. soziales Rollenspiel (`packages/fmt-core/src/kettenwahl.ts`):**
+   - Würfel-/Zerfalls-/Modellsimulationen routen zu `act.experiment` statt `act.simulate_role`.
+6. **2-Block-Split-Guard (`apps/server/src/routes/api.ts`):**
+   - Block-Split mit 10-Min.-Pause nur noch, wenn beide Blöcke mindestens `30 Min.` umfassen (verhindert 5-Min.-Mini-Block vor Exkursionen).
+
+### Verifikation auf dem 16er-Ausreißer-Cluster (100 % LLM-free, `13/13` Unit-Tests, `18/20` Holdout `GS01–GS20`)
+- **Pattern-Leaks:** `16/16` valide · **`0` Heimexperiment-Leaks** · **`0` Live-Coding-Leaks** · **`0` Verbal-Talk in `x3`/`b3`** · **`0` Schülerlabor in HS** · **`5/16` E50 aktiv**.
+- **Blinde FMT-Judge-v2-Nachmessung (n = 16 Ausreißer):** **Ø `3,73 → 2,83`** (**−0,90 Notenpunkte**), u. a. `#107` (`3,90 → 1,60`), `#65` (`3,98 → 1,90`), `#15` (`3,58 → 1,60`), `#51` (`4,32 → 2,40`), `#29` (`3,60 → 2,00`), `#180` (`3,30 → 2,28`), plus nachgelagerte Stufenverstoß-Eliminierung in `#48` (`spielform-zielspiel → vorfuehrung-rueckmeldung`) und `#56` (`x3: experiment`).

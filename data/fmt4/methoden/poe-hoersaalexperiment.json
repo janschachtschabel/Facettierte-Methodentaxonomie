@@ -433,6 +433,32 @@
       "stand": "aktiv",
       "review": "kuratiert",
       "quelle": "ketten-fix:v2_5gaps"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek1",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "ketten-fix:v2-sprint",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Hörsaalexperiment ist für Hochschul-Großgruppen ausgelegt (sek1).",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek2",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "ketten-fix:v2-sprint",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Hörsaalexperiment ist für Hochschul-Großgruppen ausgelegt (sek2).",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

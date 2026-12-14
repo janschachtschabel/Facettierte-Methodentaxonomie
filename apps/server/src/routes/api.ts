@@ -569,11 +569,13 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
             b2.push({ schritt: t.kettenschritt || `phase_${i + 1}`, baustein: t.baustein, dauerMin: dur });
           }
         }
-        if (b1.length && b2.length) {
+        const b1Dur = b1.reduce((s, x) => s + x.dauerMin, 0);
+        const b2Dur = b2.reduce((s, x) => s + x.dauerMin, 0);
+        if (b1.length && b2.length && b1Dur >= 30 && b2Dur >= 30) {
           blockStruktur = [
-            { block: 1, titel: 'Block 1: Einstieg, Erarbeitung & erste Anwendung', dauerMin: b1.reduce((s, x) => s + x.dauerMin, 0), schritte: b1 },
+            { block: 1, titel: 'Block 1: Einstieg, Erarbeitung & erste Anwendung', dauerMin: b1Dur, schritte: b1 },
             { typ: 'pause', titel: 'Zwischensicherung & Bewegungspause', dauerMin: 10 },
-            { block: 2, titel: 'Block 2: Vertiefung, Transfer & Abschluss', dauerMin: b2.reduce((s, x) => s + x.dauerMin, 0), schritte: b2 }
+            { block: 2, titel: 'Block 2: Vertiefung, Transfer & Abschluss', dauerMin: b2Dur, schritte: b2 }
           ];
         }
       }

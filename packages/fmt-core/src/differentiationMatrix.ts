@@ -649,7 +649,7 @@ const MATRIX_TRAIT_RULES: Array<{
     ]
   },
   {
-    re: /\b(?:f[oö]rderbedarf\s+lernen|geistige\s+entwicklung|fsp\s+(?:lernen|ge|geistig)|lernschwach\w*|lernschwierig\w*|inklusion|inklusiv\w*|langsames?\s+(?:lern)?tempo)/i,
+    re: /\b(?:f[oö]rderbedarf\s+lernen|f[oö]rderschule\s+lernen|geistige\s+entwicklung|fsp\s+(?:lernen|ge|geistig)|lernschwach\w*|lernschwierig\w*|starke\w*\s+leseproblem\w*|leseschw[aä]ch\w*|inklusion|inklusiv\w*|langsames?\s+(?:lern)?tempo)/i,
     personaHint: 'foerderLernen',
     traits: [
       { categoryId: 'foerderbedarf-lernen', valueId: 'foerderbedarf-lernen-umfassend', label: 'Förderbedarf Lernen' },
@@ -666,7 +666,7 @@ const MATRIX_TRAIT_RULES: Array<{
     ]
   },
   {
-    re: /\b(?:h[oö]rbeeintr[aä]cht\w*|schwerh[oö]rig\w*|geh[oö]rlos\w*|f[oö]rderschule\s+h[oö]ren|geb[aä]rden\w*)/i,
+    re: /\b(?:h[oö]rbeeintr[aä]cht\w*|schwerh[oö]rig\w*|geh[oö]rlos\w*|h[oö]rger[aä]t\w*|cochlea[- ]?implantat|f[oö]rderschule\s+h[oö]ren|geb[aä]rden\w*)/i,
     traits: [
       { categoryId: 'foerderbedarf-hoeren', valueId: 'foerderbedarf-hoeren-beeintraechtigung', label: 'Hörbeeinträchtigung (visuelle Sicherung)' }
     ]
@@ -693,10 +693,18 @@ const MATRIX_TRAIT_RULES: Array<{
     ]
   },
   {
-    re: /\b(?:unmotiviert\w*|wenig\s+motivation|geringe\s+motivation|desinteress\w*|m[uü]de\s+klasse)/i,
+    re: /\b(?:unmotiviert\w*|wenig\s+motivation|geringe\s+motivation|desinteress\w*|m[uü]de\s+klasse|pr[uü]fungsangst|versagensangst|lernangst)/i,
     traits: [
-      { categoryId: 'engagement', valueId: 'engagement-gering', label: 'Geringe Ausgangsmotivation (Lebensweltbezug stärken)' },
-      { categoryId: 'interessen', valueId: 'interessen-desinteresse', label: 'Interesse aktivierend wecken' }
+      { categoryId: 'engagement', valueId: 'engagement-gering', label: 'Motivation & emotionale Sicherheit stärken (kleinschrittige Erfolgserlebnisse)' },
+      { categoryId: 'interessen', valueId: 'interessen-desinteresse', label: 'Interesse aktivierend wecken' },
+      { categoryId: 'strukturierung', valueId: 'strukturierung-stark', label: 'Entlastende, angstfreie Schrittstruktur' }
+    ]
+  },
+  {
+    re: /\b(?:vorwissensl[uü]cken|heterogene\w*\s+(?:vorkenntnis\w*|vorwissen|leistungsst[aä]nd\w*)|stark\s+unterschiedlich\w*\s+(?:vorwissen|vorkenntnis\w*))/i,
+    traits: [
+      { categoryId: 'vorwissen', valueId: 'vorwissen-heterogen', label: 'Heterogenes Vorwissen / gezielte Lückenschließung' },
+      { categoryId: 'strukturierung', valueId: 'strukturierung-mittel', label: 'Gestufte Hilfen & Differenzierungsschienen' }
     ]
   },
   // Learning styles: recognised so the answer can say why they are not evaluated (blocked category); negated mentions

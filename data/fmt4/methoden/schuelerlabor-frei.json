@@ -687,6 +687,32 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN172"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "hochschule",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "ketten-fix:v2-sprint",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Schülerlabor-Methode ist auf schulische Lerngruppen zugeschnitten und in hochschule nicht empfohlen.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "erwachsenenbildung",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "ketten-fix:v2-sprint",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Schülerlabor-Methode ist auf schulische Lerngruppen zugeschnitten und in erwachsenenbildung nicht empfohlen.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

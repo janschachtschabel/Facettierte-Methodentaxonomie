@@ -101,11 +101,13 @@
     "loesungsversuche"
   ],
   "ungeeignetBeiStufe": [
-    "primar"
+    "primar",
+    "sek1",
+    "sek2"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Hörsaal-POE mit Live-Voting ist auf Sekundarstufe und Hochschule zugeschnitten.",
+      "text": "Hörsaalexperiment ist für Hochschul-Großgruppen ausgelegt (sek2).",
       "grundlage": "S"
     }
   },

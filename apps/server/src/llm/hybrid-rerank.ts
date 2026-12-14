@@ -148,10 +148,35 @@ export async function applyHybridStepReranking(opts: {
         // Strict stage & subject guardrails (zero Primar-in-Sek or Musik-in-BWL leaks!)
         if (stufe && (b.ungeeignetBeiStufe || []).includes(stufe)) return;
         if (stufe === 'primar' && id === 'concept-mapping') return;
-        // Never replace a hands-on experiment execution with a pure verbal plenary discussion
+        // Generic taxonomy constraint gates (raumzeit, termine, technik, computerraum, gruppe, hands-on steps)
+        const kontext = arr.kontext || {};
+        const isDistanzAnfrage = kontext.raumzeit === 'distanz' || kontext.raumzeit === 'asynchron' || /\b(?:distanz|asynchron|hausaufgabe|zu\s+hause|heimarbeit)\b/i.test(text);
+        const bRz = (b as any).raumzeit as string[] | undefined;
+        if (!isDistanzAnfrage && bRz?.length && !bRz.includes('praesenz')) return;
+        if ((!kontext.termine || kontext.termine <= 1) && Number((b as any).termineMin || 1) > 1) return;
+        const noPc = kontext.maxTechnik === 't-keine' || /\b(?:ohne\s+(?:pc|computer|laptop|tablet|rechner|endgeraet)|kein\s+(?:pc|computer|rechner)|rein\s+analog)\b/i.test(text);
+        const bTech = String((b as any).technik || 't-keine');
+        const bRaum = ((b as any).raumbedarf || []) as string[];
+        if (noPc && (bTech !== 't-keine' || bRaum.includes('computerraum'))) return;
+        if (bRaum.includes('computerraum')) {
+          const hasDigitalContext = kontext.raum === 'computerraum' || /\b(?:pc|computer|rechner|laptop|tablet|programm\w*|code|coding|sql|python|html|css|scratch|software|datenbank|ide|digital\w*)\b/i.test(text);
+          if (!hasDigitalContext) return;
+        }
+        const gruppe = Number(kontext.gruppe || 0);
+        if (gruppe > 0) {
+          if (b.gruppeMin && gruppe < b.gruppeMin) return;
+          if (b.gruppeMax && gruppe > b.gruppeMax) return;
+        }
+        // Never replace a hands-on experiment or motor-skill execution step with a pure verbal plenary discussion
         const HANDS_ON_EXP = new Set(['experiment', 'freihandexperiment', 'schuelerexperiment', 'laborversuch', 'demonstrationsexperiment', 'feldprotokoll-kartierung']);
-        const VERBAL_TALK = new Set(['klassendiskussion', 'plenumsdiskussion', 'podiumsdiskussion', 'fishbowl', 'sokratisches-gespraech', 'debatte']);
-        if (HANDS_ON_EXP.has(curId) && VERBAL_TALK.has(id)) return;
+        const VERBAL_TALK = new Set(['klassendiskussion', 'lehrgespraech', 'plenumsdiskussion', 'podiumsdiskussion', 'fishbowl', 'sokratisches-gespraech', 'debatte', 'klassenspaziergang']);
+        if ((HANDS_ON_EXP.has(curId) || t.kettenschritt === 'x3' || t.kettenschritt === 'b3') && VERBAL_TALK.has(id)) return;
+        // For experiment execution step x3, require enactive or scientific-investigation character (no pure creative writing)
+        if (t.kettenschritt === 'x3') {
+          const bRepr = ((b as any).repraesentation || []) as string[];
+          const bHand = ((b as any).handlung || []) as string[];
+          if (!bRepr.includes('enaktiv') && !bHand.includes('act.investigate') && !bHand.includes('act.observe')) return;
+        }
         const fbs = b.fachbereich || [];
         if (fach && fbs.length > 0 && !fbs.includes(fach) && !fbs.includes('uebergreifend')) return;
         if (ruleMeta && bestHard && ruleMeta.hard.join(',') !== bestHard) return;
