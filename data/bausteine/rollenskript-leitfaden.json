@@ -1,0 +1,127 @@
+{
+  "kennung": "rollenskript-leitfaden",
+  "name": "Rollenskript und Gesprächsleitfaden erarbeiten",
+  "alternativname": [
+    "Gesprächsleitfaden",
+    "Rollenvorbereitung",
+    "Formulierungshilfen Rollenspiel"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende bereiten vor einem Simulations- oder Beratungsgespräch ihre Rolle mit klaren Zielen, Einwänden und sprachlichen Satzstartern vor – niedrigschwellig auch für das 1. Lehrjahr und DaZ.",
+  "ansatz": [
+    "erfahrungsbasiert",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "verstehen",
+    "erwerb"
+  ],
+  "handlung": [
+    "act.plan",
+    "act.create",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "andere",
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "hybrid"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "peer",
+    "unmittelbar"
+  ],
+  "feedbackEbene": [
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.scaffold",
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "simulation",
+    "authentisch"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "konzept-gesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 6,
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassen- oder Seminarraum",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Abstrakte Analysemethoden vor einem Rollenspiel überfordern Auszubildende und Erwachsene; sie brauchen praxisnahe Rollenkarten und sprachliche Gerüste.",
+  "durchfuehrung": [
+    "Ausgangssituation, Rollenziele und typische Gesprächsphasen kurz klären",
+    "In Kleingruppen oder Tandems Argumente, mögliche Einwände und hilfreiche Satzstarter notieren",
+    "Kurzer Probedurchlauf der Eröffnung vor dem eigentlichen Simulationsspiel"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Rollenkarten, Gesprächsleitfaden mit Satzstartern"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken in Erwachsenenbildung, Hochschule, Berufsbildung und Sek I.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

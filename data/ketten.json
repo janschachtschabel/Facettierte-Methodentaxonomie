@@ -2832,6 +2832,9 @@
         "wissensart": [
           "konzepte",
           "einstellungen"
+        ],
+        "typischeMethoden": [
+          "rollenskript-leitfaden"
         ]
       },
       {
@@ -2893,6 +2896,10 @@
         "wissensart": [
           "konzepte",
           "einstellungen"
+        ],
+        "typischeMethoden": [
+          "debriefing-deroling",
+          "strukturierte-gruppenreflexion"
         ]
       }
     ],

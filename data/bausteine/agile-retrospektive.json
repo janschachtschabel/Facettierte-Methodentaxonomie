@@ -1,0 +1,133 @@
+{
+  "kennung": "agile-retrospektive",
+  "name": "Moderierte Team-Retrospektive (Start–Stop–Continue / Sailboat)",
+  "alternativname": [
+    "Agile Retrospektive",
+    "Team-Retrospektive",
+    "Start-Stop-Continue",
+    "Sailboat-Retro"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Teams reflektieren strukturiert und moderiert eine Arbeitsphase (Was lief gut? Was bremst? Was ändern wir konkret?) und vereinbaren 1–2 überprüfbare Verbesserungsmaßnahmen – ohne Vortragscharakter.",
+  "ansatz": [
+    "erfahrungsbasiert",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "metakognition",
+    "verstehen",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.monitor_adjust",
+    "act.analyse",
+    "act.give_feedback"
+  ],
+  "handlungNeben": [
+    "act.plan",
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "interaktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "selbst",
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet",
+    "offen"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "kleingruppe-kooperativ",
+    "plenum-lernendengeleitet"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "hybrid"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "peer",
+    "formativ"
+  ],
+  "feedbackEbene": [
+    "prozessebene",
+    "selbstregulationsebene"
+  ],
+  "supportFunction": [
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "metakognitiv",
+    "authentisch"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "lernen-reflektiert",
+    "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 9,
+  "dauerMin": 15,
+  "dauerMax": 60,
+  "gruppeMin": 4,
+  "gruppeMax": 25,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Seminarraum oder Online-Whiteboard",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "In betrieblichem Coaching und Projektteams widersprechen frontale Vorträge dem Moderationsprinzip einer Retrospektive.",
+  "durchfuehrung": [
+    "Check-in und psychologische Sicherheit herstellen (Retrospective Prime Directive)",
+    "Daten sammeln in Stillarbeit (Karten zu Start/Stop/Continue oder Wind/Anker/Riff)",
+    "Cluster bilden, per Punktabfrage priorisieren und 1–2 konkrete Maßnahmen mit Verantwortlichen vereinbaren"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Moderationskarten/Post-its oder digitales Whiteboard, Klebepunkte"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken in Erwachsenenbildung, Hochschule, Berufsbildung und Sek I.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

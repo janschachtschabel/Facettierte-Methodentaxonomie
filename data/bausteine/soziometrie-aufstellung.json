@@ -98,6 +98,16 @@
     "vorwissen-aktiviert",
     "lernstand-diagnostiziert"
   ],
+  "eignungsgrund": {
+    "anlassUnpassend": {
+      "text": "Bewegungsintensive Aufstellungen im Raum sind im engen Computerraum und im Chemielabor sicherheits- und raumdidaktisch ungeeignet.",
+      "grundlage": "S"
+    }
+  },
+  "anlassUnpassend": [
+    "rechnerraum",
+    "gefahrstoff"
+  ],
   "dauerMin": 5,
   "dauerMax": 15,
   "gruppeMin": 6,

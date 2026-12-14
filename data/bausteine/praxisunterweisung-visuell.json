@@ -1,0 +1,127 @@
+{
+  "kennung": "praxisunterweisung-visuell",
+  "name": "Visuell-demonstrative Sicherheits- und Praxisunterweisung",
+  "alternativname": [
+    "Visuelle Sicherheitsunterweisung",
+    "Piktogramm-Unterweisung",
+    "Begehung und Vorführen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Sicherheitsregeln, Notfallabläufe oder Bedienschritte werden über Piktogramme, reale Demonstration vor Ort und direktes Nachmachen vermittelt – verständlich auch bei Sprachbarrieren und großen Gruppen.",
+  "ansatz": [
+    "instruktion"
+  ],
+  "fachbereich": [
+    "beruf-praxis",
+    "nawi-technik",
+    "uebergreifend"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.observe",
+    "act.execute_procedure",
+    "act.perform_movement"
+  ],
+  "handlungNeben": [
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz"
+  ],
+  "rolle": [
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene"
+  ],
+  "supportFunction": [
+    "support.scaffold",
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "authentisch"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "konzept-gesichert",
+    "prozedur-gelaeufig"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 8,
+  "dauerMin": 15,
+  "dauerMax": 40,
+  "gruppeMin": 2,
+  "gruppeMax": 60,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Werkstatt, Betrieb, Fachraum oder großer Raum",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Textlastige Skripte oder Vorträge versagen bei Sicherheitsunterweisungen in heterogenen Belegschaften mit geringer Deutschkompetenz.",
+  "durchfuehrung": [
+    "Zentrale Gefahrenpunkte und Piktogramme visuell zeigen und real am Objekt/Fluchtweg demonstrieren",
+    "Kritische Handgriffe schrittweise vormachen und in kurzen Check-Punkten gemeinsam nachvollziehen",
+    "Verständnis praktisch oder über Bildkarten-Zuordnung sichern (ohne schriftsprachliche Hürde)"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Piktogramm-Karten, reale Arbeits-/Sicherheitsausstattung"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken in Erwachsenenbildung, Hochschule, Berufsbildung und Sek I.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

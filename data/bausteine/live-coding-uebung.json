@@ -1,0 +1,145 @@
+{
+  "kennung": "live-coding-uebung",
+  "name": "Geführtes Live-Coding und Programmierübung am Rechner",
+  "alternativname": [
+    "Live-Coding",
+    "Programmierübung",
+    "Guided Coding",
+    "SQL-Praxisübung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Die Lehrkraft entwickelt ein kurzes Code- oder Abfragebeispiel live und laut denkend (PRIMM: Predict–Run–Investigate–Modify–Make); danach modifizieren und erweitern Lernende den Code direkt am eigenen Rechner.",
+  "ansatz": [
+    "instruktion",
+    "uebung",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "mathe-informatik",
+    "nawi-technik",
+    "beruf-praxis"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen",
+    "anwendung",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.create",
+    "act.execute_procedure",
+    "act.investigate"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.explain"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv",
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet",
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch",
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "hybrid"
+  ],
+  "rolle": [
+    "coach",
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "selbstkontrolle",
+    "fb-lehrkraft"
+  ],
+  "feedbackEbene": [
+    "aufgabenebene",
+    "prozessebene"
+  ],
+  "supportFunction": [
+    "support.scaffold",
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "konzepte",
+    "authentisch"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "erschaffen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "prozedur-gelaeufig",
+    "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 5,
+  "dauerMin": 15,
+  "dauerMax": 50,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "computerraum"
+  ],
+  "raumhinweis": "Computerraum oder BYOD-Raum",
+  "technik": "t-einzeln",
+  "internet": false,
+  "ki": false,
+  "problem": "Im Informatik- und PC-Raum-Unterricht verdrängen oft analoge Gesprächs- oder Textmethoden das eigentliche praktische Programmieren und Ausprobieren am Rechner.",
+  "durchfuehrung": [
+    "Kurzes lauffähiges Beispiel live zeigen; Lernende sagen vor dem Ausführen das Ergebnis voraus (Predict–Run)",
+    "Gemeinsam Struktur und Syntax klären (Investigate) und gezielt kleine Änderungen testen (Modify)",
+    "Eigenständige Erweiterungsaufgabe am Rechner (Make) mit gestuften Hilfekarten und kurzem Ergebnis-Check"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "PC-Arbeitsplätze / Laptops mit Entwicklungsumgebung (z. B. Scratch, Python, SQL, HTML/CSS)"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken in Erwachsenenbildung, Hochschule, Berufsbildung und Sek I.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

@@ -478,6 +478,30 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN185"
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "rechnerraum",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b2",
+      "grund": {
+        "text": "Bewegungsintensive Aufstellungen im Raum sind im engen Computerraum und im Chemielabor sicherheits- und raumdidaktisch ungeeignet.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "gefahrstoff",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b2",
+      "grund": {
+        "text": "Bewegungsintensive Aufstellungen im Raum sind im engen Computerraum und im Chemielabor sicherheits- und raumdidaktisch ungeeignet.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

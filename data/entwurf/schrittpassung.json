@@ -5780,6 +5780,107 @@
         "transfer"
       ],
       "herkunft": "ketten-fix:neu_4_1"
+    },
+    "debriefing-deroling": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust",
+        "act.give_feedback",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.explain",
+        "act.judge"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "transfer"
+      ],
+      "herkunft": "ketten-fix:neu_4_1_b2"
+    },
+    "rollenskript-leitfaden": {
+      "klasse": "methode",
+      "kern": [
+        "act.plan",
+        "act.create",
+        "act.analyse"
+      ],
+      "neben": [
+        "act.compare"
+      ],
+      "aufgabentyp": [
+        "erarbeitung"
+      ],
+      "herkunft": "ketten-fix:neu_4_1_b2"
+    },
+    "agile-retrospektive": {
+      "klasse": "methode",
+      "kern": [
+        "act.monitor_adjust",
+        "act.analyse",
+        "act.give_feedback"
+      ],
+      "neben": [
+        "act.plan",
+        "act.compare"
+      ],
+      "aufgabentyp": [
+        "reflexion",
+        "erarbeitung"
+      ],
+      "herkunft": "ketten-fix:neu_4_1_b2"
+    },
+    "praxisunterweisung-visuell": {
+      "klasse": "methode",
+      "kern": [
+        "act.observe",
+        "act.execute_procedure",
+        "act.perform_movement"
+      ],
+      "neben": [
+        "act.listen_watch"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung"
+      ],
+      "herkunft": "ketten-fix:neu_4_1_b2"
+    },
+    "studio-pinup-kritik": {
+      "klasse": "methode",
+      "kern": [
+        "act.give_feedback",
+        "act.judge",
+        "act.analyse",
+        "act.create"
+      ],
+      "neben": [
+        "act.compare",
+        "act.justify"
+      ],
+      "aufgabentyp": [
+        "vertiefung",
+        "reflexion"
+      ],
+      "herkunft": "ketten-fix:neu_4_1_b2"
+    },
+    "live-coding-uebung": {
+      "klasse": "methode",
+      "kern": [
+        "act.create",
+        "act.execute_procedure",
+        "act.investigate"
+      ],
+      "neben": [
+        "act.analyse",
+        "act.explain"
+      ],
+      "aufgabentyp": [
+        "erarbeitung",
+        "uebung",
+        "transfer"
+      ],
+      "herkunft": "ketten-fix:neu_4_1_b2"
     }
   }
 }

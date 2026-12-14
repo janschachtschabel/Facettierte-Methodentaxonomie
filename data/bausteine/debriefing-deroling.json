@@ -1,0 +1,133 @@
+{
+  "kennung": "debriefing-deroling",
+  "name": "Strukturiertes Debriefing und Deroling",
+  "alternativname": [
+    "Debriefing",
+    "Deroling",
+    "Simulationsauswertung",
+    "Rollenspiel-Auswertung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Nach einem Rollenspiel, Planspiel oder Simulationstraining legen Teilnehmende ihre Rollen bewusst ab (Deroling), reflektieren Gefühle und Beobachtungen und sichern den Transfer in die Praxis.",
+  "ansatz": [
+    "erfahrungsbasiert",
+    "diagnose-feedback"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "metakognition",
+    "anwendung",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.monitor_adjust",
+    "act.give_feedback",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.explain",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "interaktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "selbst",
+    "andere",
+    "gesellschaft"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "plenum-lernendengeleitet",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch",
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "hybrid"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "peer",
+    "formativ"
+  ],
+  "feedbackEbene": [
+    "prozessebene",
+    "selbstregulationsebene"
+  ],
+  "supportFunction": [
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "metakognitiv",
+    "simulation"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "lernen-reflektiert",
+    "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 6,
+  "dauerMin": 10,
+  "dauerMax": 35,
+  "gruppeMin": 4,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Seminar- oder Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Ohne gezieltes Deroling und praxisnahes Debriefing bleiben Emotionen in der Rolle hängen und der Transfer in reale Berufs- oder Alltagssituationen verpufft.",
+  "durchfuehrung": [
+    "Deroling: Rollenkärtchen ablegen, kurz aufstehen/Platz wechseln und bewusst aus der Rolle aussteigen",
+    "Beobachter- und Spielerperspektiven trennen: Was war wirksam? Wo gab es Wendepunkte?",
+    "Konkrete Handlungsregeln und Formulierungen für den Transfer in reale Situationen festhalten"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Beobachtungsleitfaden, Flipchart oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken in Erwachsenenbildung, Hochschule, Berufsbildung und Sek I.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

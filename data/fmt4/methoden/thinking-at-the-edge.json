@@ -562,6 +562,18 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "schrift-gering",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "ketten-fix:neu_4_1_b2",
+      "grund": {
+        "text": "Hochabstrakte sprachphilosophische Reflexionsmethode (Gendlin) ist für Primarstufe und geringe Schriftsprachkompetenz ungeeignet.",
+        "grundlage": "S"
+      }
     }
   ],
   "komposition": {

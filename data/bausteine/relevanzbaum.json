@@ -114,8 +114,15 @@
     "stufe": {
       "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
       "grundlage": "S"
+    },
+    "anlassUnpassend": {
+      "text": "Abstrakte mehrstufige Relevanzbaumanalyse überfordert Primarstufe sowie Lerngruppen mit geringen Deutsch-/Schriftsprachkenntnissen.",
+      "grundlage": "S"
     }
   },
+  "anlassUnpassend": [
+    "schrift-gering"
+  ],
   "dauerMin": 20,
   "dauerMax": 40,
   "gruppeMin": 2,

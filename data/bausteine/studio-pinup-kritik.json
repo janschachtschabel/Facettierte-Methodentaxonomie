@@ -1,0 +1,138 @@
+{
+  "kennung": "studio-pinup-kritik",
+  "name": "Studio-Zwischenkritik (Pin-Up mit Kriterien-Feedback)",
+  "alternativname": [
+    "Pin-Up",
+    "Entwurfs-Zwischenkritik",
+    "Studio-Critique",
+    "Atelier-Kritik"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Studierende oder Lernende hängen Entwürfe, Modelle oder Skizzen sichtbar auf (Pin-Up), stellen die Leitidee kurz vor und erhalten strukturiertes, kriteriengeleitetes Peer- und Lehrenden-Feedback zur Weiterentwicklung.",
+  "ansatz": [
+    "diagnose-feedback",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "aesthetik",
+    "nawi-technik",
+    "beruf-praxis"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "diagnose",
+    "anwendung",
+    "metakognition"
+  ],
+  "handlung": [
+    "act.give_feedback",
+    "act.judge",
+    "act.analyse",
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "vertiefung",
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "interaktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet",
+    "offen"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "interaktion": [
+    "plenum-lernendengeleitet",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "hybrid"
+  ],
+  "rolle": [
+    "coach",
+    "moderator"
+  ],
+  "feedback": [
+    "peer",
+    "formativ",
+    "fb-lehrkraft"
+  ],
+  "feedbackEbene": [
+    "prozessebene",
+    "selbstregulationsebene"
+  ],
+  "supportFunction": [
+    "support.guidance"
+  ],
+  "aufgabe": [
+    "authentisch",
+    "metakognitiv"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "lernstand-diagnostiziert",
+    "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 10,
+  "dauerMin": 15,
+  "dauerMax": 90,
+  "gruppeMin": 4,
+  "gruppeMax": 30,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Atelier, Entwurfsstudio oder Seminarraum",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "In Architektur-, Design- und Kunst-Studios ersetzen Vorträge keine produktive Zwischenkritik am sichtbaren Arbeitsstand.",
+  "durchfuehrung": [
+    "Alle Entwürfe/Modelle sichtbar an der Wand oder auf Tischen anordnen (Pin-Up)",
+    "Kurze 2–3-minütige Entwurfsvorstellung je Arbeit entlang der Leitfrage",
+    "Kriteriengeleitete Rückmeldung (Stärken, offene Fragen, nächste Iterationsschritte) im Plenum/Team sichern"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Entwürfe, Pläne, Modelle, Pinnwand/Magnetwand"
+  ],
+  "variante": [],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken in Erwachsenenbildung, Hochschule, Berufsbildung und Sek I.",
+  "qualitaetsrisiko": [],
+  "evidenz": [],
+  "quellen": []
+}

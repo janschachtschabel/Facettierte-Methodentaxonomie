@@ -103,8 +103,15 @@
     "stufe": {
       "text": "Ein Vortrag mit schriftlichen Selbsterklärungsprompts setzt sicheres Lesen und Schreiben voraus; im Grundschulalter tragen kurze Erklärungen im Gespräch besser.",
       "grundlage": "S"
+    },
+    "anlassUnpassend": {
+      "text": "Längerer mündlicher Vortrag stellt für Lernende mit Hörbeeinträchtigung ohne visuelle/handelnde Begleitung eine hohe Barriere dar.",
+      "grundlage": "S"
     }
   },
+  "anlassUnpassend": [
+    "hoerbeeintraechtigung"
+  ],
   "kanal": [
     "auditiv"
   ],

@@ -115,8 +115,15 @@
     "stufe": {
       "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
       "grundlage": "S"
+    },
+    "anlassUnpassend": {
+      "text": "Hochabstrakte sprachphilosophische Reflexionsmethode (Gendlin) ist für Primarstufe und geringe Schriftsprachkompetenz ungeeignet.",
+      "grundlage": "S"
     }
   },
+  "anlassUnpassend": [
+    "schrift-gering"
+  ],
   "dauerMin": 25,
   "dauerMax": 45,
   "gruppeMin": 2,
