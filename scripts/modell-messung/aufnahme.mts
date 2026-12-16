@@ -31,7 +31,7 @@ const tokenizer = new Tokenizer(
 );
 const onnxName = modus === 'einbettung' ? rest[3] || 'onnx/model.onnx' : rest[1] || 'onnx/model.onnx';
 const modellDatei = path.join(dir, onnxName);
-const session = await ort.InferenceSession.create(modellDatei, { graphOptimizationLevel: 'all', intraOpNumThreads: 4 });
+const session = await ort.InferenceSession.create(modellDatei, { graphOptimizationLevel: 'all', intraOpNumThreads: Number(process.env.FMT_THREADS) || 4 });
 const mitTypen = session.inputNames.includes('token_type_ids');
 const pruefsumme = crypto.createHash('sha256').update(fs.readFileSync(modellDatei)).digest('hex').slice(0, 16);
 const MAX = 512;
@@ -70,7 +70,8 @@ if (modus === 'reranker') {
   const scores: number[][] = [];
   const t0 = Date.now();
   let nPaare = 0;
-  for (const [si, s] of paare.schritte.entries()) {
+  // FMT_SCHRITTE / FMT_TEXTE: nur die ersten n (für eine Zeitmessung ohne Parallellast)
+  for (const [si, s] of paare.schritte.slice(0, Number(process.env.FMT_SCHRITTE) || undefined).entries()) {
     const zeile: number[] = [];
     for (let i = 0; i < s.pool.length; i += 16) {
       const teil = s.pool.slice(i, i + 16);
@@ -98,7 +99,10 @@ if (modus === 'reranker') {
 } else if (modus === 'einbettung') {
   const [pooling, praefix, aus] = rest;
   const e5 = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'evaluation/wlo-real/e5-aufnahme.json.gz'))).toString('utf8'));
-  const texte = [...new Set([...Object.keys(e5.vektoren), ...paare.queries, ...Object.values(paare.docs)])];
+  const texte = [...new Set([...Object.keys(e5.vektoren), ...paare.queries, ...Object.values(paare.docs)])].slice(
+    0,
+    Number(process.env.FMT_TEXTE) || undefined
+  );
   const outName = session.outputNames.includes('last_hidden_state') ? 'last_hidden_state' : session.outputNames[0];
   const vektoren: Record<string, string> = {};
   const t0 = Date.now();
