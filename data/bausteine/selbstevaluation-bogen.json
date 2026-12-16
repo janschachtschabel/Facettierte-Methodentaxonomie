@@ -104,6 +104,7 @@
   "familie": [
     "kriterienraster"
   ],
+  "mindestKlasse": 3,
   "dauerMin": 5,
   "dauerMax": 15,
   "gruppeMin": 1,

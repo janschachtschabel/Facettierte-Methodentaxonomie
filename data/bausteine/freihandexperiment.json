@@ -13,6 +13,12 @@
   "fachbereich": [
     "nawi-technik"
   ],
+  "fachbereichUngeeignet": [
+    "gesellschaft",
+    "sprachen",
+    "aesthetik",
+    "sport"
+  ],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2"
@@ -96,6 +102,12 @@
     "vorwissen-aktiviert",
     "fehlvorstellungen-sichtbar"
   ],
+  "eignungsgrund": {
+    "fachbereich": {
+      "text": "Freihandexperimente sind eine naturwissenschaftlich-technische Erkenntnismethode und gehören nicht in Geografie-Faktenwissen, Verkehrstraining, Sprachen oder Sport.",
+      "grundlage": "S"
+    }
+  },
   "anlassUnpassend": [
     "gefahrstoff"
   ],

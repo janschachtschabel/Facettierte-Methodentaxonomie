@@ -107,6 +107,16 @@
     "loesungsversuche",
     "transfer-gezeigt"
   ],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Schülerlabor-Methode ist auf schulische Lerngruppen zugeschnitten und in erwachsenenbildung nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 90,
   "dauerMax": 240,
   "gruppeMin": 1,

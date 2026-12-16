@@ -612,6 +612,16 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 6,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "regel": "Mehrdimensionale Zwicky-Box / Kombinationsmatrix verlangt abstrakte Merkmalszerlegung ab Sekundarstufe.",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {

@@ -2808,6 +2808,224 @@
           "je": "plan"
         }
       ]
+    },
+    "agile-retrospektive": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "bewegungsparcours-primar": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "gegenstand",
+          "herkunft": "ausstattung",
+          "je": "gruppe"
+        }
+      ]
+    },
+    "bildkarten-zuordnung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "gegenstand",
+          "herkunft": "thema",
+          "je": "gruppe",
+          "anforderung": [
+            "sprachlich-zugaenglich",
+            "teilbar-gleichwertig"
+          ]
+        }
+      ]
+    },
+    "daumen-feedback-primar": {
+      "bedarf": "keins",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "debriefing-deroling": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "expose-peer-review": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "lernprodukt"
+      ],
+      "plaetze": [
+        {
+          "schritt": 2,
+          "funktion": "gegenstand",
+          "herkunft": "lernprodukt",
+          "je": "person"
+        }
+      ]
+    },
+    "feldprotokoll-kartierung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "struktur",
+          "herkunft": "vorlage",
+          "je": "gruppe",
+          "anforderung": [
+            "bearbeitbar"
+          ]
+        }
+      ]
+    },
+    "forscherkiste-primar": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 2,
+          "funktion": "gegenstand",
+          "herkunft": "ausstattung",
+          "je": "gruppe"
+        }
+      ]
+    },
+    "live-coding-uebung": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "werkzeug"
+      ]
+    },
+    "materialarbeit-enaktiv": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 2,
+          "funktion": "gegenstand",
+          "herkunft": "ausstattung",
+          "je": "person"
+        }
+      ]
+    },
+    "musik-bewegung-hoeren": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 2,
+          "funktion": "gegenstand",
+          "herkunft": "thema",
+          "je": "plan",
+          "anforderung": [
+            "kurz"
+          ]
+        }
+      ]
+    },
+    "poe-hoersaalexperiment": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 4,
+          "funktion": "gegenstand",
+          "herkunft": "ausstattung",
+          "je": "plan"
+        }
+      ]
+    },
+    "praxistraining-schamfrei": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 2,
+          "funktion": "aufgabe",
+          "herkunft": "thema",
+          "je": "person",
+          "anforderung": [
+            "sprachlich-zugaenglich",
+            "gestuft"
+          ]
+        }
+      ]
+    },
+    "praxisunterweisung-visuell": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "ausstattung"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "information",
+          "herkunft": "ausstattung",
+          "je": "plan",
+          "anforderung": [
+            "sprachlich-zugaenglich"
+          ]
+        }
+      ]
+    },
+    "rollenskript-leitfaden": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "fall-rolle",
+          "herkunft": "thema",
+          "je": "gruppe",
+          "anforderung": [
+            "teilbar-gleichwertig"
+          ]
+        }
+      ]
+    },
+    "silben-rhythmus-klatschen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "studio-pinup-kritik": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "lernprodukt"
+      ],
+      "plaetze": [
+        {
+          "schritt": 1,
+          "funktion": "gegenstand",
+          "herkunft": "lernprodukt",
+          "je": "gruppe"
+        }
+      ]
     }
   }
 }

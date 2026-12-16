@@ -98,6 +98,15 @@
   "nachbedingung": [
     "leistung-trainiert"
   ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Systematisches Ausdauer-/Intervalltraining ist für die Primarstufe nicht empfohlen (primar).",
+      "grundlage": "S"
+    }
+  },
   "anlass": [
     "praxis-handwerk"
   ],

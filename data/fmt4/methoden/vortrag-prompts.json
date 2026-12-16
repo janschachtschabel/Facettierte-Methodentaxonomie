@@ -487,6 +487,16 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN218"
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "hoerbeeintraechtigung",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude",
+      "beleg": "Längerer mündlicher Vortrag stellt für Lernende mit Hörbeeinträchtigung ohne visuelle/handelnde Begleitung eine hohe Barriere dar."
     }
   ],
   "komposition": {

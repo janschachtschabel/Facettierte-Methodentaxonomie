@@ -1,0 +1,183 @@
+{
+  "kennung": "poe-hoersaalexperiment",
+  "name": "POE-Hörsaalexperiment (Predict–Observe–Explain mit Abstimmung)",
+  "alternativname": [
+    "POE-Demonstrationsversuch",
+    "Hörsaal-Experiment mit Abstimmung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "In Vorlesungen oder großen Klassen sagen alle Lernenden vor einem Demonstrationsversuch per Abstimmkarte oder Live-Voting das Ergebnis voraus (Predict), beobachten den Versuch gezielt (Observe) und klären Abweichungen im Nachbargespräch und im Plenum (Explain).",
+  "piktogramm": "experiment",
+  "ansatz": [
+    "forschend",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "nawi-technik"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-10"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "verstehen",
+    "diagnose",
+    "erwerb"
+  ],
+  "engagement": [
+    "interaktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet",
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "partner"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "instrukteur",
+    "moderator"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "prozessebene",
+    "fb-elaboriert",
+    "formativ",
+    "diagnostisch",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "problem-vor-instruktion",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "fehlvorstellungen-sichtbar",
+    "konzept-gesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Hörsaal-POE mit Live-Voting ist auf Sekundarstufe und Hochschule zugeschnitten.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 7,
+  "dauerMin": 15,
+  "dauerMax": 40,
+  "gruppeMin": 20,
+  "gruppeMax": 300,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Hörsaal, Fachraum oder großer Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Reine Demonstrationsversuche bleiben in großen Gruppen oft passiv, und eigene Schülerexperimente sind im Hörsaal oder mit sehr vielen Teilnehmenden organisatorisch kaum möglich.",
+  "durchfuehrung": [
+    "Versuchsaufbau kurz zeigen und eine präzise Vorhersagefrage mit 3–4 Antwortoptionen stellen, die typische Fehlvorstellungen abbilden (Predict)",
+    "Alle legen sich per Abstimmkarte oder Live-Voting fest und begründen ihre Wahl im zweiminütigen Nachbargespräch",
+    "Versuch gut sichtbar durchführen (Observe), Beobachtung mit den Vorhersagen vergleichen und fachlich erklären (Explain)"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "festlegung",
+      "name": "Alle legen sich vor dem Versuch auf eine Vorhersage fest"
+    },
+    {
+      "kennung": "fehlkonzept-optionen",
+      "name": "Antwortoptionen bilden typische Fehlvorstellungen ab"
+    },
+    {
+      "kennung": "abgleich",
+      "name": "Ausdrücklicher Abgleich von Vorhersage und Beobachtung"
+    }
+  ],
+  "material": [
+    "Demonstrationsaufbau, Beamer/Kamera, Live-Voting-Tool oder Abstimmkarten"
+  ],
+  "variante": [
+    "Ohne Technik mit farbigen Abstimmkarten (ABCD-Karten)",
+    "Zweite Abstimmung nach dem Nachbargespräch, vor dem Versuch (wie bei Peer Instruction)"
+  ],
+  "hinweis": "Neuaufnahme aus Branch ketten-fix-v2-sprint (2026-12-14) für naturwissenschaftliche Vorlesungen und Plenums-Demonstrationsversuche; am 2026-12-16 vervollständigt. Verwandt: Vorhersage-Aufgabe (Kurzform ohne Versuch) und Demonstrationsexperiment (ohne Vorhersage).",
+  "qualitaetsrisiko": [
+    "Vorhersage wird übersprungen",
+    "Explain-Phase wird übersprungen oder zu früh vorgezogen",
+    "Der Versuch ist von hinten nicht zu sehen"
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Vorhersagen vor Demonstrationsversuchen verbessern das konzeptuelle Verständnis gegenüber bloßem Zuschauen; Abstimmung mit anschließender Peer-Diskussion erhöht den Anteil richtiger Antworten.",
+      "quelle": "Crouch, Fagen, Callan & Mazur 2004; Crouch & Mazur 2001; White & Gunstone 1992",
+      "geltung": "Naturwissenschaften, vor allem Hochschulphysik; übertragbar auf Sekundarstufe",
+      "umstritten": "Befunde stammen überwiegend aus der Hochschulphysik; die Wirkung hängt an der Qualität der Vorhersagefrage"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Demonstrationsexperiment",
+      "url": "https://de.wikipedia.org/wiki/Demonstrationsexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Peer Instruction",
+      "url": "https://de.wikipedia.org/wiki/Peer_Instruction",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.68,
+    "y": 2.38
+  }
+}

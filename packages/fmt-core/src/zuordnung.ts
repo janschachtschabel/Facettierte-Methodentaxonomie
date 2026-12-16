@@ -2063,6 +2063,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     return 0;
   };
 
+  /**
+   * A method the data mark as unsuitable for the recognised stage is not planned unless the teacher names it; the step
+   * stays open instead (Kettenfix 2026-12-16: stage-bound new methods filled steps a suitable method could not reach).
+   */
+  const stufeAusgeschlossen = (b: Baustein, a: MatchRequest) =>
+    given(a.bildungsstufe) && (b.ungeeignetBeiStufe || []).includes(String(a.bildungsstufe)) && !currentMentions.has(b.kennung);
+
   function candidates(
     functions: string[],
     maxRang: number,
@@ -2081,7 +2088,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           (rang.get(b.reichweite) ?? 0) <= maxRang &&
           b.lernfunktion.some((f) => functions.includes(f)) &&
           (!schritt || traegt(b, schritt)) &&
-          !rahmen(b, a)
+          !rahmen(b, a) &&
+          !stufeAusgeschlossen(b, a)
       )
       .map((b) => {
         const reaches = !target || closure(b.nachbedingung || []).has(target);
@@ -2523,6 +2531,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
               (rang.get(b.reichweite) ?? 0) <= 3 &&
               traegt(b, step) &&
               !rahmen(b, a) &&
+              !stufeAusgeschlossen(b, a) &&
               closure(b.nachbedingung || []).has(step.ziel) &&
               !rawPrimaryCands.some((p) => p.kennung === b.kennung)
           )
@@ -2565,6 +2574,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                   areaFits(b) &&
                   praxisMethode(b) &&
                   !rahmen(b, a) &&
+                  !stufeAusgeschlossen(b, a) &&
                   closure(b.nachbedingung || []).has(step.ziel)
               )
               .map((b) => {

@@ -1,0 +1,176 @@
+{
+  "kennung": "silben-rhythmus-klatschen",
+  "name": "Silben- und Rhythmusklatschen",
+  "alternativname": [
+    "Silbenklatschen",
+    "Reim- und Silbenspiel",
+    "Rhythmusklatschen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder gliedern Wörter, Reime oder Notenwerte durch gemeinsames Klatschen, Sprechen und Bewegen und trainieren phonologische bzw. rhythmische Bewusstheit ohne Schrift.",
+  "piktogramm": "uebung",
+  "ansatz": [
+    "uebung",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "sprachen",
+    "aesthetik"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-3"
+  ],
+  "reichweite": "r1",
+  "lernfunktion": [
+    "konsolidierung",
+    "erwerb",
+    "orientierung"
+  ],
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "selbst"
+  ],
+  "anleitung": [
+    "explizit",
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "geteilt",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "instrukteur"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "psychomotorik",
+    "afb1",
+    "afb2",
+    "wohlstrukturiert",
+    "abstrakt"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "verteilt"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "vorwissen-aktiviert",
+    "prozedur-gelaeufig"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek1",
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum oder Sitzkreis",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Für phonologische Bewusstheit im Anfangsunterricht und elementares Rhythmusgefühl in Musik fehlen lesefreie, bewegte Übungsformen.",
+  "durchfuehrung": [
+    "Lehrkraft spricht und klatscht ein Beispielwort oder einen Rhythmus langsam vor",
+    "Klasse oder Kleingruppe klatscht gemeinsam im Chor und variiert Tempo/Körperpercussion",
+    "Einzelne Kinder oder Tandems finden eigene Wörter/Rhythmen und lassen die Gruppe mitklatschen"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "vormachen",
+      "name": "Langsames Vorsprechen und Vorklatschen durch die Lehrkraft"
+    },
+    {
+      "kennung": "koerper",
+      "name": "Gliederung über Klatschen und Bewegung, ohne Schrift"
+    }
+  ],
+  "material": [
+    "Bildkarten (optional), keine Schrift erforderlich"
+  ],
+  "variante": [
+    "Silbenbögen unter Bildkarten legen statt nur klatschen",
+    "Rhythmus-Echo: ein Kind klatscht vor, die Gruppe antwortet"
+  ],
+  "hinweis": "Neuaufnahme aus Branch ketten-fix-v2-sprint (2026-12-14) für Anfangsunterricht Deutsch und Musik in der Primarstufe; am 2026-12-16 vervollständigt. Eignet sich als kurzes, wiederkehrendes Ritual.",
+  "qualitaetsrisiko": [
+    "Einzelne Fehler gehen im Chor unter ohne kurze Stichproben",
+    "Unsichere Stimmen gehen im Gesamtklang unter, ohne dass es jemand bemerkt"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Training der phonologischen Bewusstheit wirkt positiv auf den Schriftspracherwerb, am stärksten zusammen mit Buchstaben; für Silbenklatschen selbst und für Rhythmusklatschen im Musikunterricht fehlen methodenspezifische Studien.",
+      "quelle": "Ehri et al. 2001 (Meta-Analyse, Reading Research Quarterly 36)",
+      "geltung": "Vorschule und Anfangsunterricht",
+      "umstritten": "Die Meta-Analyse betrifft vor allem Training auf Lautebene; Silbensegmentieren ist nur eine frühe Teilfähigkeit"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Phonologische Bewusstheit",
+      "url": "https://de.wikipedia.org/wiki/Phonologische_Bewusstheit",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Bodypercussion",
+      "url": "https://de.wikipedia.org/wiki/Bodypercussion",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.68,
+    "y": 1.55
+  }
+}

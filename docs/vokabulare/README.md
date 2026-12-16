@@ -72,7 +72,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `sequenzlogik__blockung` | Sequenzlogik – Blockung | 2 | FMT, Abbildung auf OEH (1) | `sequencing.blocking` | [Seite](sequenzlogik__blockung.md) · `/vocabs/sequenzlogik__blockung.ttl` |
 | `sequenzlogik__reihenfolge` | Sequenzlogik – Reihenfolge | 2 | FMT | `sequencing.order` | [Seite](sequenzlogik__reihenfolge.md) · `/vocabs/sequenzlogik__reihenfolge.ttl` |
 | `sequenzlogik__verteilung` | Sequenzlogik – Verteilung | 2 | FMT, Abbildung auf OEH (1) | `sequencing.spacing` | [Seite](sequenzlogik__verteilung.md) · `/vocabs/sequenzlogik__verteilung.ttl` |
-| `situationssignal` | Situationssignal | 33 | FMT | `selection.occasion`, `selection.excluded_occasion`, `scenario.occasion` | [Seite](situationssignal.md) · `/vocabs/situationssignal.ttl` |
+| `situationssignal` | Situationssignal | 34 | FMT | `selection.occasion`, `selection.excluded_occasion`, `scenario.occasion` | [Seite](situationssignal.md) · `/vocabs/situationssignal.ttl` |
 | `solution_path` | Vorgabe des Bearbeitungswegs | 3 | FMT | `task.solution_path` | [Seite](solution_path.md) · `/vocabs/solution_path.ttl` |
 | `sprachniveau` | Sprachniveau | 6 | FMT | – | [Seite](sprachniveau.md) · `/vocabs/sprachniveau.ttl` |
 | `steuerungsdimension` | Steuerungsdimension | 5 | FMT | `decision.authority` | [Seite](steuerungsdimension.md) · `/vocabs/steuerungsdimension.ttl` |

@@ -1,0 +1,199 @@
+{
+  "kennung": "feldprotokoll-kartierung",
+  "name": "Strukturiertes Feldprotokoll und Geländekartierung",
+  "alternativname": [
+    "Geländekartierung",
+    "Exkursionsprotokoll",
+    "Feldbeobachtung mit Kartierung",
+    "Freilanduntersuchung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Auf einer Exkursion oder im Gelände erfassen Lernende in Kleingruppen räumliche, ökologische oder städtebauliche Merkmale systematisch mit einem Feldprotokoll, Kartengrundlage und Foto-/Skizzen-Dokumentation und werten ihre Befunde vor Ort oder im Plenum aus.",
+  "piktogramm": "forschen",
+  "ansatz": [
+    "forschend",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "gesellschaft",
+    "nawi-technik"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen",
+    "anwendung",
+    "problemloesen"
+  ],
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "gesellschaft"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "geteilt",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "makro",
+    "diff-inhalt"
+  ],
+  "interaktion": [
+    "kleingruppe-kooperativ",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach",
+    "moderator"
+  ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "prozessebene",
+    "unmittelbar",
+    "verzoegert",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "afb3",
+    "wohlstrukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "anwenden",
+    "bewerten"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "konzept-gesichert",
+    "loesungsversuche",
+    "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Systematische Geländekartierung mit Feldprotokoll ist ab Sekundarstufe und Hochschule konzipiert.",
+      "grundlage": "S"
+    }
+  },
+  "anlassUnpassend": [
+    "schrift-gering"
+  ],
+  "mindestKlasse": 6,
+  "dauerMin": 30,
+  "dauerMax": 120,
+  "gruppeMin": 2,
+  "gruppeMax": 60,
+  "vorbereitungMin": 20,
+  "raumbedarf": [
+    "aussenort"
+  ],
+  "raumhinweis": "Gelände, Stadtteil, Biotop oder Schulhof (draußen)",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Auf Exkursionen ersetzen reine Gesprächsrunden oder unstrukturierte Gruppenarbeit keine systematische Gelände-Datenerhebung.",
+  "durchfuehrung": [
+    "Beobachtungsauftrag, Kartierlegende und Sicherheitsregeln am Startpunkt kurz klären",
+    "In Kleingruppen definierte Stationen/Transekte begehen, Merkmale kartieren, messen und im Feldprotokoll dokumentieren",
+    "Kurze Zwischen- und Abschlussauswertung der gesammelten Befunde im Plenum (Muster, Auffälligkeiten, Deutung)"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "legende",
+      "name": "Einheitliche Kartierlegende und Feldprotokollbogen"
+    },
+    {
+      "kennung": "erhebung",
+      "name": "Eigene Erhebung an festgelegten Stationen im Gelände"
+    },
+    {
+      "kennung": "auswertung",
+      "name": "Gemeinsame Auswertung der Befunde"
+    }
+  ],
+  "material": [
+    "Klemmbretter, Kartengrundlage/Kartierlegende, Feldprotokollbögen, ggf. Messgeräte oder Smartphones"
+  ],
+  "variante": [
+    "Digitale Kartierung per GIS-/Karten-App",
+    "Arbeitsteilige Transekt-Kartierung"
+  ],
+  "hinweis": "Neuaufnahme (2026-12-14) für Exkursionen und Freilandarbeit in Geographie, Biologie und Raum- bzw. Stadtplanung. Kürzere, an Stationen gebundene Form der Methode „Kartierung“ (die eine ganze Geländeaufnahme über mehrere Stunden beschreibt).",
+  "qualitaetsrisiko": [
+    "Ohne Beobachtungsauftrag verkommt der Rundgang zu unkonzentriertem Umherlaufen.",
+    "Deutungen stehen als Beobachtung im Protokoll",
+    "Ausflugscharakter ohne systematische fachliche Auswertung"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Etablierte Arbeitsweise der Geographie- und Biologiedidaktik im Gelände; keine kontrollierte Studie zur Methode selbst.",
+      "quelle": "Fachdidaktische Praxisliteratur (z. B. Rinschede 2007: Geographiedidaktik)",
+      "geltung": "Geographie- und Biologieunterricht der Sekundarstufen, Hochschul-Exkursionen; deutschsprachig",
+      "umstritten": "Ertrag hängt stark von klarer Legende und systematischer Auswertung ab"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Kartierung",
+      "url": "https://de.wikipedia.org/wiki/Kartierung",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Exkursion",
+      "url": "https://de.wikipedia.org/wiki/Exkursion",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.5,
+    "y": 2.3
+  }
+}

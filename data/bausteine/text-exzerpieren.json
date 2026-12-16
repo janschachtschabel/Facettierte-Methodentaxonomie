@@ -110,7 +110,7 @@
   "anlassUnpassend": [
     "schrift-gering"
   ],
-  "mindestKlasse": 3,
+  "mindestKlasse": 6,
   "dauerMin": 15,
   "dauerMax": 40,
   "gruppeMin": 1,

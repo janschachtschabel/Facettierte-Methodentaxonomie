@@ -108,6 +108,7 @@
       "grundlage": "S"
     }
   },
+  "mindestKlasse": 3,
   "dauerMin": 5,
   "dauerMax": 20,
   "gruppeMin": 1,

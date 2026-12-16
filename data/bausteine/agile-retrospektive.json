@@ -1,0 +1,182 @@
+{
+  "kennung": "agile-retrospektive",
+  "name": "Moderierte Team-Retrospektive (Start–Stop–Continue / Sailboat)",
+  "alternativname": [
+    "Agile Retrospektive",
+    "Team-Retrospektive",
+    "Start-Stop-Continue",
+    "Sailboat-Retro"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Teams reflektieren strukturiert und moderiert eine Arbeitsphase (Was lief gut? Was bremst? Was ändern wir konkret?) und vereinbaren 1–2 überprüfbare Verbesserungsmaßnahmen – ohne Vortragscharakter.",
+  "piktogramm": "reflexion",
+  "ansatz": [
+    "reflexion",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-4"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "metakognition"
+  ],
+  "engagement": [
+    "interaktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "selbst",
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lernende",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "kleingruppe-kooperativ",
+    "plenum-lernendengeleitet"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "peer",
+    "selbstkontrolle",
+    "verzoegert",
+    "prozessebene",
+    "selbstregulationsebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-individuell"
+  ],
+  "aufgabe": [
+    "metakognitiv",
+    "afb2",
+    "afb3",
+    "schlecht-strukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "verteilt"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 7,
+  "dauerMin": 15,
+  "dauerMax": 60,
+  "gruppeMin": 4,
+  "gruppeMax": 25,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Seminarraum oder Online-Whiteboard",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "In betrieblichem Coaching und Projektteams widersprechen frontale Vorträge dem Moderationsprinzip einer Retrospektive.",
+  "durchfuehrung": [
+    "Check-in und psychologische Sicherheit herstellen (Retrospective Prime Directive)",
+    "Daten sammeln in Stillarbeit (Karten zu Start/Stop/Continue oder Wind/Anker/Riff)",
+    "Cluster bilden, per Punktabfrage priorisieren und 1–2 konkrete Maßnahmen mit Verantwortlichen vereinbaren"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "sicherheit",
+      "name": "Gesprächsrahmen mit psychologischer Sicherheit (Retrospective Prime Directive)"
+    },
+    {
+      "kennung": "stille-sammlung",
+      "name": "Stille Einzelsammlung vor der gemeinsamen Diskussion"
+    },
+    {
+      "kennung": "massnahmen",
+      "name": "Ein bis zwei überprüfbare Maßnahmen mit Verantwortlichen"
+    }
+  ],
+  "material": [
+    "Moderationskarten/Post-its oder digitales Whiteboard, Klebepunkte"
+  ],
+  "variante": [
+    "Sailboat-Retro: Wind (was treibt an), Anker (was bremst), Riff (welche Risiken drohen)",
+    "Online mit digitalem Whiteboard und anonymer Kartensammlung"
+  ],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken in Erwachsenenbildung, Hochschule, Berufsbildung und Sek I.",
+  "qualitaetsrisiko": [
+    "Offenes Kleben erzeugt Mitläufereffekte: frühe Punkte ziehen weitere an",
+    "Feedback-Müdigkeit, wenn aus den Ergebnissen nichts folgt",
+    "Offene mündliche Runde hemmt ehrliche Kritik"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Etablierte Praxis agiler Teams; zur Methode selbst kaum kontrollierte Studien. Eine Metaanalyse zu Team-Debriefings (verwandtes Prinzip der strukturierten Rückschau) fand deutliche Leistungsvorteile gegenüber Teams ohne Debriefing.",
+      "quelle": "Derby & Larsen 2006; Tannenbaum & Cerasoli 2013",
+      "geltung": "Projekt- und Arbeitsteams, Hochschule, Erwachsenen- und Berufsbildung; in der Schule nur Praxisberichte",
+      "umstritten": "Übertragung der Debriefing-Befunde auf schulische Lerngruppen ungeprüft; Wirkung hängt an der Umsetzung der Maßnahmen"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Scrum (Abschnitt Sprint Retrospective)",
+      "url": "https://de.wikipedia.org/wiki/Scrum",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Derby, E. & Larsen, D. (2006): Agile Retrospectives. Making Good Teams Great. Pragmatic Bookshelf",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Tannenbaum, S. I. & Cerasoli, C. P. (2013): Do Team and Individual Debriefs Enhance Performance? A Meta-Analysis. Human Factors 55(1)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.7,
+    "y": 1.6
+  }
+}

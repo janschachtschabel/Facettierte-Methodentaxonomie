@@ -563,6 +563,30 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Kriteriale Bewertungsraster mit mehrstufigen Niveaubeschreibungen setzen abstrakte Metakognition und Lesekompetenz ab Klasse 5 voraus.",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 5,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "regel": "Kriteriale Bewertungsraster mit mehrstufigen Niveaubeschreibungen setzen abstrakte Metakognition und Lesekompetenz ab Klasse 5 voraus.",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {

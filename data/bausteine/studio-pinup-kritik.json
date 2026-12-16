@@ -1,0 +1,188 @@
+{
+  "kennung": "studio-pinup-kritik",
+  "name": "Studio-Zwischenkritik (Pin-Up mit Kriterien-Feedback)",
+  "alternativname": [
+    "Pin-Up",
+    "Entwurfs-Zwischenkritik",
+    "Studio-Critique",
+    "Atelier-Kritik"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Studierende oder Lernende hängen Entwürfe, Modelle oder Skizzen sichtbar auf (Pin-Up), stellen die Leitidee kurz vor und erhalten strukturiertes, kriteriengeleitetes Peer- und Lehrenden-Feedback zur Weiterentwicklung.",
+  "piktogramm": "feedback",
+  "ansatz": [
+    "diagnose-feedback",
+    "reflexion"
+  ],
+  "fachbereich": [
+    "aesthetik",
+    "nawi-technik",
+    "beruf-praxis"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/35-5",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-2"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "metakognition",
+    "diagnose",
+    "anwendung"
+  ],
+  "engagement": [
+    "interaktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach",
+    "moderator"
+  ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "prozessebene",
+    "selbstregulationsebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "metakognitiv",
+    "afb3",
+    "schlecht-strukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "problem-vor-instruktion",
+    "geblockt",
+    "verteilt"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
+  "vorbedingung": [
+    "loesungsversuche"
+  ],
+  "nachbedingung": [
+    "lernstand-diagnostiziert",
+    "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 10,
+  "dauerMin": 15,
+  "dauerMax": 90,
+  "gruppeMin": 4,
+  "gruppeMax": 30,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Atelier, Entwurfsstudio oder Seminarraum",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "In Architektur-, Design- und Kunststudios ersetzen Vorträge keine Zwischenkritik am sichtbaren Arbeitsstand; ohne Kriterien bleibt die Rückmeldung beliebig.",
+  "durchfuehrung": [
+    "Alle Entwürfe/Modelle sichtbar an der Wand oder auf Tischen anordnen (Pin-Up)",
+    "Kurze 2–3-minütige Entwurfsvorstellung je Arbeit entlang der Leitfrage",
+    "Kriteriengeleitete Rückmeldung (Stärken, offene Fragen, nächste Iterationsschritte) im Plenum/Team sichern"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "sichtbarer-stand",
+      "name": "Alle Arbeitsstände hängen sichtbar nebeneinander"
+    },
+    {
+      "kennung": "kriterien",
+      "name": "Rückmeldung entlang vorab bekannter Kriterien"
+    },
+    {
+      "kennung": "naechste-iteration",
+      "name": "Rückmeldung mündet in konkrete nächste Überarbeitungsschritte"
+    }
+  ],
+  "material": [
+    "Entwürfe, Pläne, Modelle, Pinnwand/Magnetwand"
+  ],
+  "variante": [
+    "Digitales Pin-up auf einer gemeinsamen Online-Pinnwand",
+    "Kritik in Kleingruppen mit festen Rollen (Vorstellen, Fragen, Protokoll), danach Plenum"
+  ],
+  "hinweis": "Neuaufnahme aus Branch ketten-fix-v2-sprint (2026-12-14) für Hochschul-Studios und gestalterische Fächer der Oberstufe und Berufsbildung; am 2026-12-16 vervollständigt.",
+  "qualitaetsrisiko": [
+    "Rückmeldung ohne Kriterien („war gut“)",
+    "Ausbleibender Lerneffekt, wenn keine Überarbeitungszeit nach dem Feedback folgt",
+    "Wenige Wortführende bestreiten das Gespräch, der Rest hört zu"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Die Studio-Kritik ist Kernform der Architektur- und Designausbildung; kriterienbezogenes Peer-Feedback verbessert Leistungen nachweislich, zur Pin-up-Form selbst fehlen kontrollierte Studien.",
+      "quelle": "Double, McGrane & Hopfenbeck 2020 (Meta-Analyse Peer Assessment)",
+      "geltung": "Hochschule und gestalterische Fächer",
+      "umstritten": "Öffentliche Kritik kann verunsichern; die Wirkung hängt an Kriterien und Gesprächskultur"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Peer Assessment",
+      "url": "https://de.wikipedia.org/wiki/Peer_Assessment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Double, K. S., McGrane, J. A. & Hopfenbeck, T. N. (2020): The Impact of Peer Assessment on Academic Performance. Educational Psychology Review 32",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.5,
+    "y": 2.38
+  }
+}

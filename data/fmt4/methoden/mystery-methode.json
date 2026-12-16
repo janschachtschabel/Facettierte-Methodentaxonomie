@@ -607,6 +607,30 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Komplexe Text- und Kärtchensynthese mit mehrstufigen Kausalketten überfordert die Grundschule und ersetzt kein handelndes Experiment.",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 5,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "regel": "Komplexe Text- und Kärtchensynthese mit mehrstufigen Kausalketten überfordert die Grundschule und ersetzt kein handelndes Experiment.",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {

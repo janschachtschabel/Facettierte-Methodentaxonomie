@@ -108,6 +108,16 @@
     "loesungsversuche",
     "konzept-gesichert"
   ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Komplexe Text- und Kärtchensynthese mit mehrstufigen Kausalketten überfordert die Grundschule und ersetzt kein handelndes Experiment.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 5,
   "schulgepraegt": true,
   "dauerMin": 35,
   "dauerMax": 60,

@@ -532,6 +532,16 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "schrift-gering",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude",
+      "beleg": "Abstrakte mehrstufige Relevanzbaumanalyse überfordert Primarstufe sowie Lerngruppen mit geringen Deutsch-/Schriftsprachkenntnissen."
     }
   ],
   "komposition": {

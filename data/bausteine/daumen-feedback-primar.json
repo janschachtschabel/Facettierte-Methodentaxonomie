@@ -1,0 +1,164 @@
+{
+  "kennung": "daumen-feedback-primar",
+  "name": "Daumen- und Smiley-Feedback",
+  "alternativname": [
+    "Daumenprobe",
+    "Smiley-Rückmeldung",
+    "Daumen-Feedback"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder zeigen per Daumen hoch/quer/runter oder Smiley-Kärtchen in wenigen Sekunden, wie sicher sie sich fühlen oder wie ihnen etwas gelungen ist – lesefrei und schnell; eine grobe Selbsteinschätzung für Reflexion und Verständnischeck in Kl. 1–4.",
+  "piktogramm": "feedback",
+  "ansatz": [
+    "diagnose-feedback",
+    "reflexion"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-4"
+  ],
+  "reichweite": "r1",
+  "lernfunktion": [
+    "metakognition",
+    "diagnose"
+  ],
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "selbst"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lernende"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "einzel"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "selbstkontrolle",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "selbstregulationsebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "metakognitiv",
+    "afb1",
+    "wohlstrukturiert"
+  ],
+  "lernzielniveau": [
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "lernen-reflektiert",
+    "lernstand-diagnostiziert"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "sek1",
+    "sek2",
+    "berufsbildung",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+      "grundlage": "S"
+    }
+  },
+  "kanal": [
+    "visuell"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 8,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 0,
+  "raumhinweis": "Klassenraum oder Sitzkreis",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Schriftliche Selbstevaluationsbögen und Kriterien-Rubrics überfordern Kinder in Kl. 1–2 am Stundenende.",
+  "durchfuehrung": [
+    "Eine einfache Reflexionsfrage mündlich stellen (z. B. „Wie sicher fühlst du dich heute?“)",
+    "Alle Kinder zeigen gleichzeitig per Daumen oder Smiley-Karte ihre Einschätzung",
+    "Lehrkraft greift 2–3 Rückmeldungen wertschätzend auf und merkt sich Förderbedarf"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "gleichzeitig-zeigen",
+      "name": "Alle zeigen gleichzeitig ein festes Handzeichen oder Kärtchen"
+    },
+    {
+      "kennung": "aufgreifen",
+      "name": "Lehrkraft greift Rückmeldungen auf und leitet Förderbedarf ab"
+    }
+  ],
+  "material": [
+    "Keine (Handzeichen) oder Smiley-Kärtchen"
+  ],
+  "variante": [
+    "Augen zu: alle zeigen gleichzeitig mit geschlossenen Augen, um Mitläufereffekte zu verringern",
+    "Smiley-Kärtchen verdeckt am Platz oder an einer Lernzielleiste ablegen"
+  ],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [
+    "Soziale Erwünschtheit (alle zeigen Grün) oder Verstehensillusion",
+    "Sozialer Konformitätsdruck oder unangenehme Bloßstellung bei sensiblen Fragen",
+    "Rückmeldungen bleiben folgenlos, weil die Lehrkraft sie nicht aufgreift"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Handzeichen zur Selbsteinschätzung gehören zur Praxis formativer Beurteilung; Selbstauskünfte weichen oft von der tatsächlichen Leistung ab und ersetzen keine inhaltliche Prüfaufgabe.",
+      "quelle": "Wiliam 2011",
+      "geltung": "Schule, international; für Kl. 1–4 nur Praxisberichte",
+      "umstritten": "Aussagekraft offener Handzeichen durch Mitläufereffekte begrenzt"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Formatives Assessment",
+      "url": "https://de.wikipedia.org/wiki/Formatives_Assessment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wiliam (2011): Embedded Formative Assessment",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.84,
+    "y": 0.9
+  }
+}

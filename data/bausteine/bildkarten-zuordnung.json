@@ -1,0 +1,182 @@
+{
+  "kennung": "bildkarten-zuordnung",
+  "name": "Bildkarten-Zuordnung und Legekreis",
+  "alternativname": [
+    "Bildkarten-Sortieren",
+    "Legekreis",
+    "Wort-Bild-Zuordnung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder ordnen Bild- oder Symbolkarten im Kreis oder am Tisch Kategorien, Reihenfolgen oder Begriffen zu und begründen ihre Zuordnung mündlich – ohne Lesezwang, daher auch für Kinder mit Deutsch als Zweitsprache geeignet.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "visualisierung",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend",
+    "sprachen"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "orientierung",
+    "verstehen",
+    "konsolidierung"
+  ],
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator",
+    "coach"
+  ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "fakten",
+    "afb1",
+    "afb2",
+    "wohlstrukturiert",
+    "abstrakt"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "vorwissen-aktiviert",
+    "konzept-gesichert",
+    "wissen-konsolidiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Bildkarten-Zuordnung ohne Lesehürde ist für Primarstufe und Alphabetisierung/DaZ konzipiert.",
+      "grundlage": "S"
+    }
+  },
+  "kanal": [
+    "visuell"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum oder Sitzkreis",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Begriffsbildung, Kategorisierung und Sicherung in Kl. 1–4 sowie mit DaZ-Kindern scheitern an textlastigen Arbeitsblättern.",
+  "durchfuehrung": [
+    "Bild- oder Symbolkarten austeilen und Kategorien bzw. Mitte des Legekreises benennen",
+    "Kinder ordnen Karten einzeln, im Tandem oder im Sitzkreis begründet zu",
+    "Gemeinsames Prüfen des gelegten Bildes und mündliche Sicherung der Kernbegriffe"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "bildkarten",
+      "name": "Bild- oder Symbolkarten statt Schrift als Träger der Begriffe"
+    },
+    {
+      "kennung": "muendliche-begruendung",
+      "name": "Mündliche Begründung jeder Zuordnung"
+    },
+    {
+      "kennung": "sicherung",
+      "name": "Gemeinsame Prüfung und Sicherung der Kernbegriffe"
+    }
+  ],
+  "material": [
+    "Bildkarten, Symbolkarten oder Legekreis-Segmente"
+  ],
+  "variante": [
+    "Legekreis: Karten um ein Mittelbild im Sitzkreis zu einer Geschichte oder einem Kreislauf legen",
+    "Wort-Bild-Zuordnung mit Wortkarten als Lesestufe"
+  ],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [
+    "Es bleibt beim Bild; die Rückübersetzung in die Fachsprache fehlt",
+    "Zu viele Karten (> 20) überfordern den Arbeitsplatz und das Arbeitsgedächtnis",
+    "Bleibt beim oberflächlichen Begriffsraten ohne Bedeutungsklärung"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Bildgestützte Begriffsarbeit folgt dem Prinzip enaktiver und ikonischer Darstellung (Bruner) und der Annahme doppelter Kodierung (Paivio); zur Methode selbst keine kontrollierten Studien.",
+      "quelle": "Bruner 1966; Paivio 1986",
+      "geltung": "Primarstufe, DaZ und Alphabetisierung; Prinzipien international",
+      "umstritten": "Lernwirkung hängt an der Rückbindung an Begriffe und Fachsprache"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: EIS-Prinzip",
+      "url": "https://de.wikipedia.org/wiki/EIS-Prinzip",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Dual-coding theory",
+      "url": "https://en.wikipedia.org/wiki/Dual-coding_theory",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.64,
+    "y": 1.9
+  }
+}

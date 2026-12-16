@@ -585,6 +585,27 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN056"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 8,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "regel": "Verdichtete Kurzpräsentation unter Zeitdruck verlangt fortgeschrittene Sprach- und Präsentationssicherheit ab Klasse 8.",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "uk-kommunikation",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude",
+      "beleg": "Schnelle, rein lautsprachliche Tempo-Formate schließen Lernende mit Unterstützter Kommunikation (UK/Talker) aus."
     }
   ],
   "komposition": {

@@ -1,0 +1,193 @@
+{
+  "kennung": "live-coding-uebung",
+  "name": "Geführtes Live-Coding und Programmierübung am Rechner",
+  "alternativname": [
+    "Live-Coding",
+    "Programmierübung",
+    "Guided Coding",
+    "SQL-Praxisübung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Die Lehrkraft entwickelt ein kurzes Code- oder Abfragebeispiel live und laut denkend (PRIMM: Predict–Run–Investigate–Modify–Make); danach modifizieren und erweitern Lernende den Code direkt am eigenen Rechner.",
+  "piktogramm": "digital",
+  "ansatz": [
+    "instruktion",
+    "uebung"
+  ],
+  "fachbereich": [
+    "mathe-informatik"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen",
+    "anwendung",
+    "konsolidierung"
+  ],
+  "engagement": [
+    "konstruktiv",
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet",
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "makro",
+    "diff-prozess"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch",
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach",
+    "instrukteur"
+  ],
+  "feedback": [
+    "selbstkontrolle",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "prozessebene",
+    "system",
+    "unmittelbar",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "konzepte",
+    "afb1",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "erschaffen"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "prozedur-gelaeufig",
+    "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "anlass": [
+    "programmieren"
+  ],
+  "anlassUnpassend": [
+    "schrift-gering"
+  ],
+  "mindestKlasse": 5,
+  "geraetearbeit": [
+    "rechnerarbeit"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 50,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Computerraum oder BYOD-Raum",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-einzeln",
+  "internet": false,
+  "ki": false,
+  "problem": "Im Informatik- und PC-Raum-Unterricht verdrängen oft analoge Gesprächs- oder Textmethoden das eigentliche praktische Programmieren und Ausprobieren am Rechner.",
+  "durchfuehrung": [
+    "Kurzes lauffähiges Beispiel live zeigen; Lernende sagen vor dem Ausführen das Ergebnis voraus (Predict–Run)",
+    "Gemeinsam Struktur und Syntax klären (Investigate) und gezielt kleine Änderungen testen (Modify)",
+    "Eigenständige Erweiterungsaufgabe am Rechner (Make) mit gestuften Hilfekarten und kurzem Ergebnis-Check"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "vorhersage",
+      "name": "Vorhersage vor dem Ausführen"
+    },
+    {
+      "kennung": "lautes-denken",
+      "name": "Lautes Denken beim Vorprogrammieren"
+    },
+    {
+      "kennung": "eigener-code",
+      "name": "Eigenes Ändern und Erweitern am Rechner"
+    }
+  ],
+  "material": [
+    "PC-Arbeitsplätze / Laptops mit Entwicklungsumgebung (z. B. Scratch, Python, SQL, HTML/CSS)"
+  ],
+  "variante": [
+    "Ohne Live-Teil: vorbereiteter Code als Predict-Run-Start",
+    "Modify und Make im Paar (vgl. Pair Programming)"
+  ],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken in Erwachsenenbildung, Hochschule, Berufsbildung und Sek I.",
+  "qualitaetsrisiko": [
+    "Live Coding ohne lautes Denken",
+    "Vorhersage wird übersprungen",
+    "Bedienung und Technik verbrauchen die Lernzeit"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "In einer quasi-experimentellen Studie (13 Schulen, 493 Lernende, 11–14 Jahre) schnitten PRIMM-Klassen im Nachtest besser ab als Kontrollklassen; weitere kontrollierte Studien fehlen.",
+      "quelle": "Sentance, Waite & Kallia 2019",
+      "geltung": "Informatikunterricht Sekundarstufe I, England"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Sentance, S., Waite, J. & Kallia, M. (2019): Teaching computer programming with PRIMM: a sociocultural perspective. Computer Science Education 29(2–3), 136–176 (frei zugängliche Manuskriptfassung)",
+      "url": "https://qmro.qmul.ac.uk/xmlui/bitstream/123456789/57800/2/Waite%20Teaching%20computer%20programming%202019%20Accepted.pdf",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.72,
+    "y": 2.3
+  }
+}

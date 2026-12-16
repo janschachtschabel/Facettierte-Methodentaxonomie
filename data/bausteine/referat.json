@@ -116,6 +116,11 @@
       "grundlage": "S"
     }
   },
+  "anlassUnpassend": [
+    "sensibel",
+    "schrift-gering"
+  ],
+  "mindestKlasse": 5,
   "dauerMin": 15,
   "dauerMax": 35,
   "gruppeMin": 2,
