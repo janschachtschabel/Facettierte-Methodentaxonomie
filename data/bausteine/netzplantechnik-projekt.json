@@ -16,6 +16,11 @@
     "beruf-praxis",
     "mathe-informatik"
   ],
+  "fachbereichUngeeignet": [
+    "sprachen",
+    "aesthetik",
+    "sport"
+  ],
   "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110",
@@ -107,14 +112,20 @@
     "lernen-reflektiert"
   ],
   "ungeeignetBeiStufe": [
-    "primar"
+    "primar",
+    "sek1"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "text": "Netzplantechnik (kritischer Pfad, Pufferzeiten) ist eine Methode der Oberstufe, Berufsbildung und Hochschule.",
+      "grundlage": "S"
+    },
+    "fachbereich": {
+      "text": "Netzplantechnik dient komplexer Projekt-/Ablaufplanung in Technik, Wirtschaft und Management.",
       "grundlage": "S"
     }
   },
+  "mindestKlasse": 10,
   "dauerMin": 30,
   "dauerMax": 50,
   "gruppeMin": 2,

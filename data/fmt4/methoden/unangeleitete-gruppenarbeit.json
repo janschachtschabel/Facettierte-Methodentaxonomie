@@ -426,6 +426,30 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN210"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Völlig unangeleitete Gruppenarbeit überfordert Grundschulkinder (Cognitive Load / Selbstregulation).",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 6,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "regel": "Völlig unangeleitete Gruppenarbeit überfordert Grundschulkinder (Cognitive Load / Selbstregulation).",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {

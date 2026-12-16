@@ -114,6 +114,9 @@
       "grundlage": "S"
     }
   },
+  "anlassUnpassend": [
+    "schrift-gering"
+  ],
   "dauerMin": 15,
   "dauerMax": 30,
   "gruppeMin": 2,

@@ -520,6 +520,20 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Systematisches Ausdauer-/Intervalltraining ist für die Primarstufe nicht empfohlen (primar).",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {

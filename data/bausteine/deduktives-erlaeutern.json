@@ -102,6 +102,7 @@
   "nachbedingung": [
     "konzept-gesichert"
   ],
+  "mindestKlasse": 3,
   "dauerMin": 15,
   "dauerMax": 35,
   "gruppeMin": 2,

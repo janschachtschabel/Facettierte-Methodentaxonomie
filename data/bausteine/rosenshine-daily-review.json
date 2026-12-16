@@ -98,6 +98,15 @@
     "lernstand-diagnostiziert",
     "fehlvorstellungen-sichtbar"
   ],
+  "ungeeignetBeiStufe": [
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Schulische 5-Minuten-Tageswiederholung (Rosenshine) wirkt in Hochschulseminaren und Master-Kolloquien verschult.",
+      "grundlage": "S"
+    }
+  },
   "einsatzposition": [
     "einstieg"
   ],

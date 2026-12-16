@@ -919,7 +919,10 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     e5Zielart: argsRecord.e5Zielart as Array<[string, number]> | undefined,
     e5Methods: argsRecord.e5Methods as Record<string, number> | undefined
   });
-  if (signale.zielart) matchReq.zielart = signale.zielart;
+  if (signale.zielart) {
+    matchReq.zielart = signale.zielart;
+    matchReq.zielartAusText = true;
+  }
   if (signale.semanticScores) matchReq.semanticScores = signale.semanticScores;
   if (signale.felder) Object.assign(matchReq, signale.felder);
   let matched = store.matcher.zuordnen(matchReq);

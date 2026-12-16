@@ -1,0 +1,177 @@
+{
+  "kennung": "forscherkiste-primar",
+  "name": "Forscherkiste (Geführtes Kinderexperiment)",
+  "alternativname": [
+    "Kinderexperiment",
+    "Wasserwannen-Versuch",
+    "Experimentierstation Primar"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder in der Grundschule prüfen eine einfache Vermutung handelnd mit vorbereiteten Materialien aus der Forscherkiste (z. B. Wasserwanne, Batterie/Lampe), beobachten genau und halten Ergebnisse bildlich fest.",
+  "piktogramm": "experiment",
+  "ansatz": [
+    "forschend"
+  ],
+  "fachbereich": [
+    "nawi-technik"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "verstehen",
+    "problemloesen",
+    "erwerb"
+  ],
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "kleingruppe-kooperativ",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "prozessebene",
+    "aufgabenebene",
+    "unmittelbar",
+    "fb-elaboriert",
+    "formativ",
+    "bn-individuell"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb1",
+    "afb2",
+    "wohlstrukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "problem-vor-instruktion",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "fehlvorstellungen-sichtbar",
+    "erstwissen-ungesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule",
+    "sek1",
+    "berufsbildung",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 4,
+  "gruppeMax": 30,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum mit Gruppentischen",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Textlastige Sekundarstufen-Methoden überfordern Grundschulkinder beim Experimentieren; sie brauchen klare Sicherheitsregeln, anschauliche Materialien und einfache Beobachtungsaufträge.",
+  "durchfuehrung": [
+    "Forscherfrage gemeinsam klären und Vermutungen per Handzeichen/Bildkarte sammeln",
+    "Kinder testen in kleinen Gruppen mit dem Material aus der Forscherkiste unter klaren Sicherheitsregeln",
+    "Beobachtungen zeichnerisch oder mündlich festhalten und im Kreis mit den Vermutungen vergleichen"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "vermutung",
+      "name": "Vermutung vor dem Versuch"
+    },
+    {
+      "kennung": "material",
+      "name": "Vorbereitetes, sicheres Material je Gruppe"
+    },
+    {
+      "kennung": "vergleich",
+      "name": "Vergleich von Beobachtung und Vermutung"
+    }
+  ],
+  "material": [
+    "Vorbereitete Forscherkisten (Alltagsmaterialien, z. B. Wasserwanne, Kabel, Batterien)"
+  ],
+  "variante": [
+    "Gleiche Forscherfrage mit unterschiedlichem Material an mehreren Tischen, Vergleich im Kreis"
+  ],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [
+    "Ratespiel statt systematischer Tests mit Vorhersage",
+    "Beobachtung und Deutung werden vermischt (z. B. „es entsteht Sauerstoff“ statt „es steigen Gasblasen auf“)",
+    "Auftrag ohne Sicherheitsunterweisung"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Geleitetes Forschen ist wirksamer als ungeleitetes (Meta-Analysen); zur Forscherkiste als Grundschulform gibt es keine eigene Wirksamkeitsstudie.",
+      "quelle": "Lazonder & Harmsen 2016; Alfieri et al. 2011",
+      "geltung": "Sachunterricht der Primarstufe; Befunde zum geleiteten Forschen überwiegend aus Schule allgemein"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Schülerexperiment",
+      "url": "https://de.wikipedia.org/wiki/Sch%C3%BClerexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Sachunterricht",
+      "url": "https://de.wikipedia.org/wiki/Sachunterricht",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.62,
+    "y": 2.4
+  }
+}

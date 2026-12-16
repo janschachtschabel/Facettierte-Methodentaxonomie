@@ -620,6 +620,16 @@
       "stand": "aktiv",
       "review": "freigegeben",
       "quelle": "freigabe:K41-FN107"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 5,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "regel": "Feste kooperative Textverarbeitungsskripte (Dansereau) setzen flüssiges Lesen und Metakognition ab Klasse 5 voraus.",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {

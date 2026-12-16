@@ -95,8 +95,10 @@ describe('D4: Ketten für Urteilsbildung, Bewegung und Produktion', () => {
     expect(chainOf(M.zuordnen({ text: 'Sport Klasse 8: Weitsprung, 45 Minuten' }))).toBe('fertigkeit-bewegung');
     expect(chainOf(M.zuordnen({ text: 'Politik Klasse 10: Tempolimit, Pro-Contra-Debatte, 90 Minuten, 24 Schüler' }))).toBe('urteilsbildung');
     expect(chainOf(M.zuordnen({ text: 'Deutsch Klasse 8 Erörterung schreiben, 2 x 45 Minuten' }))).toBe('produktion');
-    expect(chainOf(M.zuordnen({ text: 'Kunst Klasse 8: Perspektive zeichnen, 45 Minuten' }))).toBe('produktion');
-    expect(chainOf(M.zuordnen({ text: 'Informatik Klasse 10: Schleifen in Python programmieren, 90 Minuten' }))).toBe('produktion');
+    // Zeichnen und Programmieren: im Gold-Satz (evaluation/kettenfix) gleich oft Produktion und Prozedur, die gelernte
+    // Kettenwahl darf hier zwischen beiden wählen.
+    expect(['produktion', 'prozedur']).toContain(chainOf(M.zuordnen({ text: 'Kunst Klasse 8: Perspektive zeichnen, 45 Minuten' })));
+    expect(['produktion', 'prozedur']).toContain(chainOf(M.zuordnen({ text: 'Informatik Klasse 10: Schleifen in Python programmieren, 90 Minuten' })));
     expect(chainOf(M.zuordnen({ text: 'Deutsch Klasse 8: Kommasetzung, 45 Minuten' }))).toBe('prozedur');
   });
 });

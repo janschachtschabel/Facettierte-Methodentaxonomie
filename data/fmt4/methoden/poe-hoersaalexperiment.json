@@ -1,0 +1,920 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "poe-hoersaalexperiment",
+  "name": "POE-Hörsaalexperiment (Predict–Observe–Explain mit Abstimmung)",
+  "alternativnamen": [
+    "POE-Demonstrationsversuch",
+    "Hörsaal-Experiment mit Abstimmung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "In Vorlesungen oder großen Klassen sagen alle Lernenden vor einem Demonstrationsversuch per Abstimmkarte oder Live-Voting das Ergebnis voraus (Predict), beobachten den Versuch gezielt (Observe) und klären Abweichungen im Nachbargespräch und im Plenum (Explain).",
+    "problem": "Reine Demonstrationsversuche bleiben in großen Gruppen oft passiv, und eigene Schülerexperimente sind im Hörsaal oder mit sehr vielen Teilnehmenden organisatorisch kaum möglich.",
+    "durchfuehrung": [
+      "Versuchsaufbau kurz zeigen und eine präzise Vorhersagefrage mit 3–4 Antwortoptionen stellen, die typische Fehlvorstellungen abbilden (Predict)",
+      "Alle legen sich per Abstimmkarte oder Live-Voting fest und begründen ihre Wahl im zweiminütigen Nachbargespräch",
+      "Versuch gut sichtbar durchführen (Observe), Beobachtung mit den Vorhersagen vergleichen und fachlich erklären (Explain)"
+    ],
+    "material": [
+      "Demonstrationsaufbau, Beamer/Kamera, Live-Voting-Tool oder Abstimmkarten"
+    ],
+    "varianten": [
+      "Ohne Technik mit farbigen Abstimmkarten (ABCD-Karten)",
+      "Zweite Abstimmung nach dem Nachbargespräch, vor dem Versuch (wie bei Peer Instruction)"
+    ],
+    "hinweis": "Neuaufnahme aus Branch ketten-fix-v2-sprint (2026-12-14) für naturwissenschaftliche Vorlesungen und Plenums-Demonstrationsversuche; am 2026-12-16 vervollständigt. Verwandt: Vorhersage-Aufgabe (Kurzform ohne Versuch) und Demonstrationsexperiment (ohne Vorhersage).",
+    "qualitaetsrisiken": [
+      "Vorhersage wird übersprungen",
+      "Explain-Phase wird übersprungen oder zu früh vorgezogen",
+      "Der Versuch ist von hinten nicht zu sehen"
+    ],
+    "raumhinweis": "Hörsaal, Fachraum oder großer Klassenraum"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 15,
+      "max": 40
+    },
+    "gruppe": {
+      "min": 20,
+      "max": 300
+    },
+    "vorbereitung_min": 15
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "forschend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "instruktion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "nawi-technik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.literacy",
+      "wert": "liest",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.ai",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-4",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-2",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-10",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.function",
+      "wert": "diagnose",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.function",
+      "wert": "erwerb",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "interaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "explizit",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "peer",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "prozessebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.information",
+      "wert": "fb-elaboriert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "diagnostisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lehrergeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "partner",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "instrukteur",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "support.function",
+      "wert": "support.guidance",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.context",
+      "wert": "authentisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.reference_practice",
+      "wert": {
+        "kind": "context.actual",
+        "reference_practice": "naturwissenschaftliches Experiment",
+        "relevant_deviations": "von Lehrenden vorgeführt statt von Lernenden durchgeführt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "fmt3": {
+        "merkmal": "F49",
+        "status": "ki_geprueft"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "problem-vor-instruktion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "sequencing.blocking",
+      "wert": "geblockt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "sequencing.spacing",
+      "wert": "massiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.observe",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.justify",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.explain",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Hörsaal-POE mit Live-Voting ist auf Sekundarstufe und Hochschule zugeschnitten.",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 7,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "regel": "Erst ab Klasse 7.",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "rang": 1,
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "rang": 2,
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude",
+      "begruendung": "Format: Demonstrationsexperiment im Hörsaal",
+      "begruendung_von": "claude",
+      "begruendung_datum": "2026-12-16"
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "festlegung",
+        "name": "Alle legen sich vor dem Versuch auf eine Vorhersage fest"
+      },
+      {
+        "kennung": "fehlkonzept-optionen",
+        "name": "Antwortoptionen bilden typische Fehlvorstellungen ab"
+      },
+      {
+        "kennung": "abgleich",
+        "name": "Ausdrücklicher Abgleich von Vorhersage und Beobachtung"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Versuchsaufbau zeigen und Vorhersagefrage mit 3–4 Antwortoptionen stellen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.observe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "entscheidung:claude",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Alle legen sich per Abstimmkarte oder Live-Voting auf eine Vorhersage fest",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.justify"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "entscheidung:claude",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Begründungen im zweiminütigen Nachbargespräch austauschen, optional erneut abstimmen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.compare"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "entscheidung:claude",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Versuch gut sichtbar durchführen; alle beobachten gezielt",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.observe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "entscheidung:claude",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Beobachtung mit den Vorhersagen vergleichen und fachlich erklären; Lehrkraft sichert die Deutung",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.explain",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "entscheidung:claude",
+        "stand": "vorschlag"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "B",
+      "befund": "Vorhersagen vor Demonstrationsversuchen verbessern das konzeptuelle Verständnis gegenüber bloßem Zuschauen; Abstimmung mit anschließender Peer-Diskussion erhöht den Anteil richtiger Antworten.",
+      "quelle": "Crouch, Fagen, Callan & Mazur 2004; Crouch & Mazur 2001; White & Gunstone 1992",
+      "evidenzBezug": "prinzip",
+      "geltung": "Naturwissenschaften, vor allem Hochschulphysik; übertragbar auf Sekundarstufe",
+      "umstritten": "Befunde stammen überwiegend aus der Hochschulphysik; die Wirkung hängt an der Qualität der Vorhersagefrage",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Demonstrationsexperiment",
+      "url": "https://de.wikipedia.org/wiki/Demonstrationsexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Peer Instruction",
+      "url": "https://de.wikipedia.org/wiki/Peer_Instruction",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "provenienz": {
+    "neu_4_1": {
+      "datum": "2026-12-16",
+      "anlass": "300-Szenarien-Benchmark (ketten-fix): Schließung der Großvorlesungs-Experiment-Lücke (#237); vervollständigt 2026-12-16",
+      "freigabe": "Aufnahme aus Branch ketten-fix-v2-sprint, von Jan beauftragt 2026-12-16",
+      "vorbild": "demonstrationsexperiment, vorhersage-aufgabe, peer-instruction"
+    }
+  },
+  "darstellung": {
+    "piktogramm": "experiment",
+    "plot": {
+      "x": 0.68,
+      "y": 2.38
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 2,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Fachliche Prüfung durch Fachpersonen",
+        "Evidenz: methodenspezifische Quelle prüfen",
+        "Typisierung (Klasse, Zweck, Handlungsebene) fachlich freigeben"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "neuaufnahme_2026-12-16",
+        "pruefer": "KI (keine Fachperson); Aufnahme aus Branch ketten-fix-v2-sprint, von Jan beauftragt 2026-12-16",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.observe",
+            "act.justify",
+            "act.explain"
+          ],
+          "braucht": [],
+          "sozialform": [
+            "plenum (lehrergeleitet)",
+            "paar"
+          ],
+          "gruppe": {
+            "min": 20,
+            "max": 300
+          },
+          "dauer": {
+            "min": 15,
+            "typisch": 28
+          },
+          "granularitaet": "phase"
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "festlegung",
+            "name": "Alle legen sich vor dem Versuch auf eine Vorhersage fest",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "fehlkonzept-optionen",
+            "name": "Antwortoptionen bilden typische Fehlvorstellungen ab",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "abgleich",
+            "name": "Ausdrücklicher Abgleich von Vorhersage und Beobachtung",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernfunktion diagnose",
+            "Lernhandlung act.observe"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion verstehen",
+            "Lernfunktion diagnose",
+            "Lernhandlung act.observe"
+          ]
+        },
+        "dauer_typisch_min": 28,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
+      }
+    },
+    "entschieden_von": "claude"
+  }
+}

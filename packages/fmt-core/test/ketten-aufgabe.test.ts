@@ -22,7 +22,7 @@ const erreicht = (states: string[], ziel: string) => states.includes(ziel) || st
 describe('Typische Methoden der Kettenschritte', () => {
   const eintraege = D.ketten.flatMap((k) => k.schritte.flatMap((st) => (st.methoden || []).map((m) => ({ k: k.id, st, m }))));
   it('es gibt sie für Experimentieren, Sprechen üben, Urteilsbildung und die Entwurfsketten', () => {
-    expect(new Set(eintraege.map((e) => e.k))).toEqual(new Set(['experiment', 'sprechen', 'urteilsbildung', 'erfahrung', 'simulation', 'rezeption', 'aufgabenbasiert', 'quellenarbeit']));
+    expect(new Set(eintraege.map((e) => e.k))).toEqual(new Set(['experiment', 'sprechen', 'urteilsbildung', 'erfahrung', 'simulation', 'rezeption', 'aufgabenbasiert', 'quellenarbeit', 'text-medienanalyse', 'diagnostizieren-foerdern', 'spielbasiert', 'design-zyklus', 'peer-review-feedback', 'pruefungsvorbereitung', 'flipped-qa', 'sel-regulation', 'erkundung', 'recherche', 'auftakt']));
   });
   it.each(eintraege.map((e) => [`${e.k}/${e.st.id}/${e.m}`, e] as const))('%s füllt den Schritt und erreicht sein Ziel', (_n, { st, m }) => {
     const b = blocks.get(m);

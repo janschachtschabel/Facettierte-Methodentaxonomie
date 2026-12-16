@@ -107,6 +107,9 @@
     "transfer-gezeigt",
     "prozedur-gelaeufig"
   ],
+  "anlassUnpassend": [
+    "uk-kommunikation"
+  ],
   "dauerMin": 5,
   "dauerMax": 12,
   "gruppeMin": 1,

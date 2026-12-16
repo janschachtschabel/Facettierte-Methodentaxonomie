@@ -92,6 +92,16 @@
   "nachbedingung": [
     "loesungsversuche"
   ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Völlig unangeleitete Gruppenarbeit überfordert Grundschulkinder (Cognitive Load / Selbstregulation).",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 6,
   "dauerMin": 20,
   "dauerMax": 45,
   "gruppeMin": 1,

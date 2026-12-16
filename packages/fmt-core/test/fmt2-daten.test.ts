@@ -223,7 +223,7 @@ describe('FMT 2.0: Daten nach Durchsicht 2 (Tor D2)', () => {
     expect(b('world-cafe').raumbedarf).toEqual(['stellflaeche']);
     expect(b('vier-stufen-methode').fachbereich).toContain('nawi-technik');
     expect(b('vorfuehrung-rueckmeldung').fachbereich).toContain('sport');
-    expect(D.bausteine.filter((x) => x.fachbereichUngeeignet?.length).map((x) => x.kennung).sort()).toEqual(['bestimmungsuebung', 'diktat-klassisch', 'multiple-choice-test']);
+    expect(D.bausteine.filter((x) => x.fachbereichUngeeignet?.length).map((x) => x.kennung).sort()).toEqual(['bestimmungsuebung', 'diktat-klassisch', 'freihandexperiment', 'multiple-choice-test', 'netzplantechnik-projekt']);
   });
 
   it('geeignetBeiVorwissen wird nirgends mehr gelesen: kein Merkmal, kein Schemafeld; die Suche liest ungeeignetBeiVorwissen', async () => {

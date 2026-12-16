@@ -1,0 +1,772 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "daumen-feedback-primar",
+  "name": "Daumen- und Smiley-Feedback",
+  "alternativnamen": [
+    "Daumenprobe",
+    "Smiley-Rückmeldung",
+    "Daumen-Feedback"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Kinder zeigen per Daumen hoch/quer/runter oder Smiley-Kärtchen in wenigen Sekunden, wie sicher sie sich fühlen oder wie ihnen etwas gelungen ist – lesefrei und schnell; eine grobe Selbsteinschätzung für Reflexion und Verständnischeck in Kl. 1–4.",
+    "problem": "Schriftliche Selbstevaluationsbögen und Kriterien-Rubrics überfordern Kinder in Kl. 1–2 am Stundenende.",
+    "durchfuehrung": [
+      "Eine einfache Reflexionsfrage mündlich stellen (z. B. „Wie sicher fühlst du dich heute?“)",
+      "Alle Kinder zeigen gleichzeitig per Daumen oder Smiley-Karte ihre Einschätzung",
+      "Lehrkraft greift 2–3 Rückmeldungen wertschätzend auf und merkt sich Förderbedarf"
+    ],
+    "material": [
+      "Keine (Handzeichen) oder Smiley-Kärtchen"
+    ],
+    "varianten": [
+      "Augen zu: alle zeigen gleichzeitig mit geschlossenen Augen, um Mitläufereffekte zu verringern",
+      "Smiley-Kärtchen verdeckt am Platz oder an einer Lernzielleiste ablegen"
+    ],
+    "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+    "qualitaetsrisiken": [
+      "Soziale Erwünschtheit (alle zeigen Grün) oder Verstehensillusion",
+      "Sozialer Konformitätsdruck oder unangenehme Bloßstellung bei sensiblen Fragen",
+      "Rückmeldungen bleiben folgenlos, weil die Lehrkraft sie nicht aufgreift"
+    ],
+    "raumhinweis": "Klassenraum oder Sitzkreis"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 3,
+      "max": 8
+    },
+    "gruppe": {
+      "min": 2,
+      "max": 35
+    },
+    "vorbereitung_min": 0
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "diagnose-feedback",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "reflexion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.ai",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-4",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.function",
+      "wert": "metakognition",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.function",
+      "wert": "diagnose",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "selbst",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "explizit",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "selbstkontrolle",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "selbstregulationsebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.participants",
+      "wert": {
+        "source_ref": "lernende",
+        "recipient_ref": "lehrkraft",
+        "target_ref": "verstaendnis"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.follow_up",
+      "wert": {
+        "activity_ref": "anpassung",
+        "purpose": "Kinder mit Daumen runter gezielt unterstützen oder den Inhalt erneut aufgreifen"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "evidence.method",
+      "wert": "evidence.self_report",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lehrergeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "enaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "representation.channel",
+      "wert": "visuell",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "metakognitiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "bewerten",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "lernen-reflektiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "lernstand-diagnostiziert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.judge",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "hochschule",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in hochschule nicht empfohlen.",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek1",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek2",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "berufsbildung",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "erwachsenenbildung",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "rang": 1,
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "rang": 2,
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "gleichzeitig-zeigen",
+        "name": "Alle zeigen gleichzeitig ein festes Handzeichen oder Kärtchen"
+      },
+      {
+        "kennung": "aufgreifen",
+        "name": "Lehrkraft greift Rückmeldungen auf und leitet Förderbedarf ab"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Eine einfache Frage mündlich stellen (z. B. „Wie sicher fühlst du dich heute beim …?“)",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "entwurf",
+        "quelle": "entscheidung:claude",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Alle Kinder zeigen gleichzeitig per Daumen oder Smiley-Karte ihre Einschätzung",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.judge"
+        ],
+        "afb": 1,
+        "review": "entwurf",
+        "quelle": "entscheidung:claude",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Lehrkraft greift zwei bis drei Rückmeldungen wertschätzend auf und merkt sich Förderbedarf",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "entwurf",
+        "quelle": "entscheidung:claude",
+        "stand": "vorschlag"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Handzeichen zur Selbsteinschätzung gehören zur Praxis formativer Beurteilung; Selbstauskünfte weichen oft von der tatsächlichen Leistung ab und ersetzen keine inhaltliche Prüfaufgabe.",
+      "quelle": "Wiliam 2011",
+      "geltung": "Schule, international; für Kl. 1–4 nur Praxisberichte",
+      "umstritten": "Aussagekraft offener Handzeichen durch Mitläufereffekte begrenzt",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Formatives Assessment",
+      "url": "https://de.wikipedia.org/wiki/Formatives_Assessment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wiliam (2011): Embedded Formative Assessment",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "provenienz": {
+    "neu_4_1": {
+      "datum": "2026-12-16",
+      "anlass": "300-Szenarien-Benchmark (ketten-fix): Schließung von Kataloglücken in Primarstufe Kl. 1–4, Hochschule und Erwachsenenbildung (Erstaufnahme 2026-12-14); Profil vervollständigt und korrigiert 2026-12-16 (Reichweite r1, Beschreibung entschärft)",
+      "freigabe": "Aufnahme aus Branch ketten-fix-v2-sprint, von Jan beauftragt 2026-12-16",
+      "vorbild": "transferaufgabe (Aufbau des Profils)"
+    }
+  },
+  "darstellung": {
+    "piktogramm": "feedback",
+    "plot": {
+      "x": 0.84,
+      "y": 0.9
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 1,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Fachliche Prüfung durch Fachpersonen",
+        "Evidenz: methodenspezifische Quelle prüfen",
+        "Vorbedingung: kein Vorzustand nötig; learning_state.requires bewusst leer"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "neuaufnahme_2026-12-16",
+        "pruefer": "KI (keine Fachperson); Aufnahme aus Branch ketten-fix-v2-sprint, von Jan beauftragt 2026-12-16",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.judge"
+          ],
+          "braucht": [
+            "cap.hear_spoken",
+            "cap.see_visual"
+          ],
+          "sozialform": [
+            "plenum (lehrergeleitet)",
+            "einzeln"
+          ],
+          "gruppe": {
+            "min": 2,
+            "max": 35
+          },
+          "dauer": {
+            "min": 3,
+            "typisch": 4
+          },
+          "granularitaet": "activity"
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "gleichzeitig-zeigen",
+            "name": "Alle zeigen gleichzeitig ein festes Handzeichen oder Kärtchen",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "aufgreifen",
+            "name": "Lehrkraft greift Rückmeldungen auf und leitet Förderbedarf ab",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Kurzer formativer Check"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernstand lernen-reflektiert"
+          ]
+        },
+        "dauer_typisch_min": 4,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
+      }
+    },
+    "entschieden_von": "claude"
+  }
+}

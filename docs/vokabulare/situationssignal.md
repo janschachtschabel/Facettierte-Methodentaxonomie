@@ -11,6 +11,7 @@ Szenario (FMT 4.1): Merkmal der Anfrage, das der Kern aus Text und Feldern liest
 | `gefahrstoff-ungeschuetzt` | Gefahrstoffe ohne Schutzausstattung | Gefahrstoffe in einem Raum ohne Abzug oder Schutzbrillen. |  |
 | `maschinensicherheit` | Maschinen- und Arbeitssicherheit | Sicherheitsunterweisung an Maschinen; die Anleitung bleibt bei der Fachkraft. |  |
 | `hoerbeeintraechtigung` | Hörbeeinträchtigung oder schlechte Akustik | Lernende mit Hörbeeinträchtigung oder ein halliger Raum: rein auditive Darbietung meiden. |  |
+| `uk-kommunikation` | Unterstützte Kommunikation (UK / Talker) | Lernende nutzen Unterstützte Kommunikation (Talker, Gebärden, Bildsymbole): schnelle rein lautsprachliche Tempo-Methoden meiden. |  |
 | `kein-pc-text` | Keine Rechner (im Text) | Der Text schließt Rechner, Laptops oder Tablets aus. |  |
 | `kein-pc` | Keine Rechner | Für die Lernenden stehen keine Rechner zur Verfügung. |  |
 | `ohne-internet` | Ohne Internet | Die Anfrage schließt Internet aus. |  |

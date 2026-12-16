@@ -118,6 +118,7 @@
       "quelle": "Große & Renkl 2007; Barbieri et al. 2023"
     }
   },
+  "mindestKlasse": 3,
   "dauerMin": 15,
   "dauerMax": 30,
   "gruppeMin": 1,

@@ -1,0 +1,182 @@
+{
+  "kennung": "debriefing-deroling",
+  "name": "Strukturiertes Debriefing und Deroling",
+  "alternativname": [
+    "Debriefing",
+    "Deroling",
+    "Simulationsauswertung",
+    "Rollenspiel-Auswertung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Nach einem Rollenspiel, Planspiel oder Simulationstraining legen Teilnehmende ihre Rollen bewusst ab (Deroling), reflektieren Gefühle und Beobachtungen und sichern den Transfer in die Praxis.",
+  "piktogramm": "reflexion",
+  "ansatz": [
+    "reflexion",
+    "diagnose-feedback"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/36-3"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "metakognition"
+  ],
+  "engagement": [
+    "interaktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "selbst",
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "geteilt",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch",
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "peer",
+    "selbstkontrolle",
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene",
+    "selbstregulationsebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "metakognitiv",
+    "einstellungen",
+    "afb2",
+    "afb3",
+    "schlecht-strukturiert",
+    "simulation"
+  ],
+  "sequenz": [
+    "problem-vor-instruktion"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "lernen-reflektiert",
+    "konzept-gesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 6,
+  "dauerMin": 10,
+  "dauerMax": 35,
+  "gruppeMin": 4,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Seminar- oder Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Ohne gezieltes Deroling und praxisnahes Debriefing bleiben Emotionen in der Rolle hängen und der Transfer in reale Berufs- oder Alltagssituationen verpufft.",
+  "durchfuehrung": [
+    "Deroling: Rollenkärtchen ablegen, kurz aufstehen/Platz wechseln und bewusst aus der Rolle aussteigen",
+    "Beobachter- und Spielerperspektiven trennen: Was war wirksam? Wo gab es Wendepunkte?",
+    "Konkrete Handlungsregeln und Formulierungen für den Transfer in reale Situationen festhalten"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "deroling",
+      "name": "Bewusster Ausstieg aus der Rolle vor der Auswertung"
+    },
+    {
+      "kennung": "perspektiven",
+      "name": "Getrennte Auswertung von Spieler- und Beobachterperspektive"
+    },
+    {
+      "kennung": "transfer",
+      "name": "Festgehaltene Handlungsregeln für reale Situationen"
+    }
+  ],
+  "material": [
+    "Beobachtungsleitfaden, Flipchart oder Pinnwand"
+  ],
+  "variante": [
+    "Debriefing in drei Phasen: Reaktion (Gefühle) – Analyse – Transfer",
+    "Nach emotional belastenden Szenen zuerst nur Deroling, die Auswertung folgt später"
+  ],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken in Erwachsenenbildung, Hochschule, Berufsbildung und Sek I.",
+  "qualitaetsrisiko": [
+    "Belastende Rollen werden ohne Ausfühlung beendet",
+    "Die Auswertung entfällt aus Zeitmangel",
+    "Rollenspiel stellt Einzelne bloß"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Debriefing gilt in der Simulations- und Planspieldidaktik als zentral für den Lernertrag; eine Metaanalyse zu Debriefings in Arbeitsteams fand deutliche Leistungsvorteile. Zum Deroling liegen nur Praxisberichte vor.",
+      "quelle": "Lederman 1992; Tannenbaum & Cerasoli 2013",
+      "geltung": "Simulationstraining, Planspiel und Rollenspiel in Schule, Hochschule und Weiterbildung",
+      "umstritten": "Befunde stammen überwiegend aus Organisationen und Medizin; schulische Übertragung ungeprüft"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Rollenspiel (Pädagogik)",
+      "url": "https://de.wikipedia.org/wiki/Rollenspiel_(P%C3%A4dagogik)",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Debriefing",
+      "url": "https://en.wikipedia.org/wiki/Debriefing",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Lederman, L. C. (1992): Debriefing: Toward a Systematic Assessment of Theory and Practice. Simulation & Gaming 23(2)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.5,
+    "y": 2.4
+  }
+}

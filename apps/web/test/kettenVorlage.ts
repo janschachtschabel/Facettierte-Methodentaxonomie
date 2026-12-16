@@ -375,6 +375,89 @@ export function createChainPreset(zieltyp: string, bundle: CatalogBundle): Arran
     };
   }
 
+  // Entwurfsketten 2026-12-16: Abläufe, wie der Planer sie für 90 Minuten Sek I vorschlägt (gültig, ohne Warnung).
+  const entwurf2026: Record<string, ArrangementNode[]> = {
+    'text-medienanalyse': [
+      E('stummer-impuls', 5, { kettenschritt: 'tma1' }),
+      E('sq3r-lesemethode', 27, { kettenschritt: 'tma2' }),
+      E('partnerpuzzle', 27, { kettenschritt: 'tma3' }),
+      E('transferaufgabe', 26, { kettenschritt: 'tma4' }),
+      E('reflexionsprompt', 5, { kettenschritt: 'tma5' })
+    ],
+    'diagnostizieren-foerdern': [
+      E('kompetenzraster-diagnose', 15, { kettenschritt: 'dif1' }),
+      E('tps', 12, { kettenschritt: 'dif2' }),
+      E('kooperatives-skript', 45, { kettenschritt: 'dif3' }),
+      E('abrufquiz', 10, { kettenschritt: 'dif4' }),
+      { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 3, abstand: 'P2D', dauerMin: 6, ausserhalbBudget: true }
+    ],
+    spielbasiert: [
+      E('blitzlicht', 10, { kettenschritt: 'spi1' }),
+      E('kooperatives-skript', 45, { kettenschritt: 'spi2' }),
+      E('kompetenzraster-diagnose', 20, { kettenschritt: 'spi3' }),
+      { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 3, abstand: 'P2D', dauerMin: 6, ausserhalbBudget: true }
+    ],
+    'design-zyklus': [
+      E('stummer-impuls', 5, { kettenschritt: 'des1' }),
+      E('entdeckendes-lernen', 37, { kettenschritt: 'des2' }),
+      E('transferaufgabe', 34, { kettenschritt: 'des3' }),
+      E('peer-instruction', 9, { kettenschritt: 'des4' }),
+      E('zwei-sterne-ein-wunsch', 5, { kettenschritt: 'des5' })
+    ],
+    'peer-review-feedback': [
+      E('blitzlicht', 5, { kettenschritt: 'pr1x' }),
+      E('gruppenarbeit-klassisch', 53, { kettenschritt: 'pr2x' }),
+      E('zwei-sterne-ein-wunsch', 12, { kettenschritt: 'pr3x' }),
+      E('kompetenzraster-diagnose', 20, { kettenschritt: 'pr4x' })
+    ],
+    'pruefungsvorbereitung': [
+      E('advance-organizer', 20, { kettenschritt: 'pv1' }),
+      E('brain-dump', 10, { kettenschritt: 'pv2' }),
+      E('peer-tutoring', 30, { kettenschritt: 'pv3' }),
+      E('abrufquiz', 10, { kettenschritt: 'pv4' }),
+      { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 3, abstand: 'P2D', dauerMin: 6, ausserhalbBudget: true }
+    ],
+    'flipped-qa': [
+      E('kompetenzraster-checkliste', 16, { kettenschritt: 'fq1' }),
+      E('vortrag-prompts', 20, { kettenschritt: 'fq2' }),
+      E('transferaufgabe', 35, { kettenschritt: 'fq3' }),
+      E('brain-dump', 10, { kettenschritt: 'fq4' }),
+      { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 3, abstand: 'P2D', dauerMin: 6, ausserhalbBudget: true }
+    ],
+    'sel-regulation': [
+      E('blitzlicht', 10, { kettenschritt: 'sel1' }),
+      E('lernen-am-modell', 20, { kettenschritt: 'sel2' }),
+      E('verschachteltes-ueben', 40, { kettenschritt: 'sel3' }),
+      E('strukturierte-gruppenreflexion', 10, { kettenschritt: 'sel4' }),
+      { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 3, abstand: 'P2D', dauerMin: 6, ausserhalbBudget: true }
+    ],
+    erkundung: [
+      E('stummer-impuls', 10, { kettenschritt: 'ek1' }),
+      E('gradual-release', 25, { kettenschritt: 'ek2' }),
+      E('concept-mapping', 45, { kettenschritt: 'ek3' }),
+      E('blitzlicht', 8, { kettenschritt: 'ek4' })
+    ],
+    recherche: [
+      E('stummer-impuls', 5, { kettenschritt: 'rc1' }),
+      E('text-exzerpieren', 36, { kettenschritt: 'rc2' }),
+      E('analogiebildung', 18, { kettenschritt: 'rc3' }),
+      E('transferaufgabe', 31, { kettenschritt: 'rc4' })
+    ],
+    auftakt: [
+      E('soziometrie-aufstellung', 5, { kettenschritt: 'au1' }),
+      E('placemat', 15, { kettenschritt: 'au2' }),
+      E('advance-organizer', 20, { kettenschritt: 'au3' }),
+      E('dilemmadiskussion', 50, { kettenschritt: 'au4' })
+    ]
+  };
+  if (entwurf2026[zieltyp]) {
+    return {
+      ...base,
+      kontext: { bildungsstufe: 'sek1', vorwissen: 'mittel', zeitbudgetMin: 90 },
+      ablauf: { typ: 'Sequenz', teile: entwurf2026[zieltyp] }
+    };
+  }
+
   // faktenwissen or fallback
   return {
     ...base,

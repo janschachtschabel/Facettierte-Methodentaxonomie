@@ -20,7 +20,8 @@ export interface Qualitaetsfall {
     /** Expected mode; default 'ablauf'. */
     modus?: 'ablauf' | 'phase';
     /** Expected chain id. */
-    kette?: string;
+    /** Erwartete Kette; eine Liste, wenn der Gold-Satz (evaluation/kettenfix) mehrere gleich gut nennt. */
+    kette?: string | string[];
     /** Plan must end with a performance or learning check (lernstand-diagnostiziert in the last two phases). */
     leistungskontrolle?: boolean;
     /** The check step (chain step with lernstand-diagnostiziert or the added one) holds at least this share of the planned
@@ -188,7 +189,8 @@ export const QUALITAETSFAELLE: Qualitaetsfall[] = [
   {
     id: 'informatik-scratch-45',
     text: 'Informatik Klasse 8 Programmieren mit Scratch, 45 Minuten, Computerraum',
-    erwartet: { kette: 'produktion', kriterien: { maxTechnik: 't-einzeln' } }
+    // Programmieren: im Gold-Satz gleich oft Produktion und Prozedur (Scratch-Einstiege Prozedur).
+    erwartet: { kette: ['produktion', 'prozedur'], kriterien: { maxTechnik: 't-einzeln' } }
   },
   { id: 'hochschule-statistik-90', text: 'Hochschule Vorlesung Statistik: Hypothesentests, 180 Studierende, 90 Minuten', erwartet: {} },
   {

@@ -25,10 +25,10 @@ const REG = ladeMusterRegister(DATA);
 const A = musterAnsicht(REG, KONTEXT);
 
 describe('Ablaufmuster und Ansätze', () => {
-  it('29 Muster: 21 im Baukasten mit Kette (fünf davon Entwurf 2026-12-12), 8 Entwurf ohne Kette', () => {
-    expect(A.muster.length).toBe(29);
+  it('36 Muster: 32 im Baukasten mit Kette (Entwürfe 2026-12-12 und 2026-12-16), 4 Entwurf ohne Kette', () => {
+    expect(A.muster.length).toBe(36);
     const aktiv = A.muster.filter((m) => m.imBaukasten);
-    expect(aktiv.length).toBe(21);
+    expect(aktiv.length).toBe(32);
     expect(aktiv.every((m) => typeof m.kette === 'string')).toBe(true);
     expect(A.muster.filter((m) => !m.imBaukasten).every((m) => m.kette === undefined && m.status === 'entwurf')).toBe(true);
   });
@@ -78,7 +78,7 @@ describe('Ablaufmuster und Ansätze', () => {
     expect(A.arten.map((a) => a.id)).toEqual(['approach_family', 'principle', 'education_task', 'frame']);
     const sp = A.ansaetze.find((a) => a.id === 'approach.spielbasiert')!;
     expect(sp.artLabel).toBe('Ansatzfamilie');
-    expect(sp.muster).toEqual([{ id: 'sequence.play_based', label: 'Spielbasiert lernen', imBaukasten: false }]);
+    expect(sp.muster).toEqual([{ id: 'sequence.play_based', label: 'Spielbasiert lernen', imBaukasten: true }]);
     expect(sp.methoden.map((m) => m.kennung)).toEqual(['freispiel-primar', 'rollenspiel']);
     const ohne = musterAnsicht(REG, { label, methodeName: (k) => (k === 'rollenspiel' ? undefined : methodeName(k)) });
     expect(ohne.ansaetze.find((a) => a.id === 'approach.spielbasiert')!.methoden.map((m) => m.kennung)).toEqual(['freispiel-primar']);

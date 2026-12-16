@@ -1,0 +1,180 @@
+{
+  "kennung": "materialarbeit-enaktiv",
+  "name": "Handlungsorientierte Materialarbeit (Legematerial & Anschauung)",
+  "alternativname": [
+    "Schüttelbox",
+    "Legeplättchen-Arbeit",
+    "Enaktive Materialarbeit",
+    "Rechenmaterial-Übung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder erkunden und üben mathematische Zusammenhänge handelnd mit konkretem Legematerial (Wendeplättchen, Rechenstreifen, Schüttelbox, Stellenwertmaterial) ohne Lese- oder Schreibhürde.",
+  "piktogramm": "uebung",
+  "ansatz": [
+    "uebung",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "mathe-informatik"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-2"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen",
+    "konsolidierung"
+  ],
+  "engagement": [
+    "konstruktiv",
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet",
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach",
+    "instrukteur"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "prozessebene",
+    "unmittelbar",
+    "fb-elaboriert",
+    "formativ",
+    "bn-individuell"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb1",
+    "afb2",
+    "wohlstrukturiert",
+    "abstrakt"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "konzept-gesichert",
+    "prozedur-gelaeufig"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule",
+    "sek1",
+    "berufsbildung",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Im Grundschul-Mathematikunterricht überfordern rein abstrakt-symbolische Arbeitsblätter; tragfähige Zahl- und Operationsvorstellungen entstehen erst durch enaktives Handeln am Material.",
+  "durchfuehrung": [
+    "Material (z. B. Wendeplättchen, Streifenmaterial, Stellenwerttafel) kurz vormachen und Auftrag mündlich klären",
+    "Kinder legen, zerlegen oder strukturieren selbstständig oder im Tandem am eigenen Material",
+    "Ausgewählte Kinder zeigen ihre Lege-Ergebnisse und verbalisieren sie mit Satzstartern"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "material",
+      "name": "Eigenes Anschauungsmaterial für jedes Kind oder Tandem"
+    },
+    {
+      "kennung": "versprachlichen",
+      "name": "Versprachlichen der Handlung am Material"
+    }
+  ],
+  "material": [
+    "Wendeplättchen, Rechenstreifen, Schüttelboxen oder Stellenwertmaterial"
+  ],
+  "variante": [
+    "Vom Legen zum Zeichnen zum Notieren (Wechsel der Darstellungsebenen)",
+    "Partnerkontrolle: ein Kind legt, das andere beschreibt"
+  ],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [
+    "Oberflächliches Ausprobieren ohne begriffliche Sicherung",
+    "Lehrkraft wird zum Materialverwalter statt Lernbegleiter"
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Mathematikunterricht mit konkretem Material zeigt gegenüber rein symbolischem Unterricht kleine bis mittlere Effekte, abhängig von der Anleitung.",
+      "quelle": "Carbonneau, Marley & Selig 2013 (Meta-Analyse)",
+      "geltung": "Kindergarten bis Hochschule, überwiegend Primarstufe; international",
+      "umstritten": "Ohne Anleitung und Übergang zur symbolischen Ebene bleibt der Effekt gering"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: EIS-Prinzip",
+      "url": "https://de.wikipedia.org/wiki/EIS-Prinzip",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Handlungsorientierter Unterricht",
+      "url": "https://de.wikipedia.org/wiki/Handlungsorientierter_Unterricht",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.7,
+    "y": 2.2
+  }
+}

@@ -1,0 +1,877 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "rollenskript-leitfaden",
+  "name": "Rollenskript und Gesprächsleitfaden erarbeiten",
+  "alternativnamen": [
+    "Gesprächsleitfaden",
+    "Rollenvorbereitung",
+    "Formulierungshilfen Rollenspiel"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Lernende bereiten vor einem Rollenspiel oder Beratungsgespräch ihre Rolle mit Zielen, möglichen Einwänden und Satzstartern vor; niedrigschwellig auch für das erste Ausbildungsjahr und für DaZ-Lernende.",
+    "problem": "Abstrakte Analysemethoden vor einem Rollenspiel überfordern Auszubildende und Erwachsene; sie brauchen praxisnahe Rollenkarten und sprachliche Gerüste.",
+    "durchfuehrung": [
+      "Ausgangssituation, Rollenziele und typische Gesprächsphasen kurz klären",
+      "In Kleingruppen oder Tandems Argumente, mögliche Einwände und hilfreiche Satzstarter notieren",
+      "Kurzer Probedurchlauf der Eröffnung vor dem eigentlichen Simulationsspiel"
+    ],
+    "material": [
+      "Rollenkarten, Gesprächsleitfaden mit Satzstartern"
+    ],
+    "varianten": [
+      "Leitfaden mit Lücken statt fertiger Satzstarter, wenn die Gruppe sprachlich sicherer ist",
+      "Gegnerische Rolle vorbereiten lassen, um Einwände realistisch zu machen"
+    ],
+    "hinweis": "Neuaufnahme aus Branch ketten-fix-v2-sprint (2026-12-14) als Vorbereitungsphase vor Rollenspiel oder Simulation; am 2026-12-16 vervollständigt.",
+    "qualitaetsrisiken": [
+      "Mechanisches Ablesen von Satzanfängen ohne echte Verständnisklärung",
+      "Rollenblätter werden nacheinander vorgelesen, ohne dass ein Gespräch entsteht",
+      "Der Rahmen wird nie abgebaut und ersetzt das eigene Formulieren"
+    ],
+    "raumhinweis": "Klassen- oder Seminarraum"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 10,
+      "max": 25
+    },
+    "gruppe": {
+      "min": 2,
+      "max": 35
+    },
+    "vorbereitung_min": 10
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "spiel-simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "diskurs",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.literacy",
+      "wert": "liest",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.literacy",
+      "wert": "schreibt",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "requirements.ai",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-3",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.function",
+      "wert": "erwerb",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "interaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "andere",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "peer",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "prozessebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.information",
+      "wert": "fb-elaboriert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "partner",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "kleingruppe-kooperativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "distanz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "support.function",
+      "wert": "support.scaffold",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "support.function",
+      "wert": "support.guidance",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "prozeduren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.context",
+      "wert": "simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.selectable",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.reference_practice",
+      "wert": {
+        "kind": "context.simulated",
+        "reference_practice": "Beratungs-, Verkaufs- oder Konfliktgespräch",
+        "relevant_deviations": "Gespräch wird vorbereitet und geprobt, nicht real geführt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "fmt3": {
+        "merkmal": "F49",
+        "status": "ki_geprueft"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "instruktion-vor-problem",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "sequencing.blocking",
+      "wert": "geblockt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "sequencing.spacing",
+      "wert": "massiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "learning_state.requires",
+      "wert": "erstwissen-ungesichert",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "problem-erschlossen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "loesungsversuche",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.plan",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.justify",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 6,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "regel": "Erst ab Klasse 6.",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "rang": 1,
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "rang": 2,
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:neuaufnahme-2026-12-16",
+      "entschieden_von": "claude",
+      "freigegeben": "2026-12-16"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude",
+      "begruendung": "Format: Vorbereitung beruflicher Gespräche",
+      "begruendung_von": "claude",
+      "begruendung_datum": "2026-12-16"
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "rollenziel",
+        "name": "Klares Ziel der Rolle im Gespräch"
+      },
+      {
+        "kennung": "einwaende",
+        "name": "Mögliche Einwände des Gegenübers vorab durchdenken"
+      },
+      {
+        "kennung": "satzstarter",
+        "name": "Sprachliche Gerüste (Satzstarter) für Eröffnung und Einwände"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Ausgangssituation, Rollenziele und typische Gesprächsphasen kurz klären",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch",
+          "act.read"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "entscheidung:claude",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "In Kleingruppen oder Tandems Argumente, mögliche Einwände und Satzstarter auf der Rollenkarte notieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.justify"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "entscheidung:claude",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Eröffnung des Gesprächs kurz zu zweit proben und den Leitfaden anpassen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "entscheidung:claude",
+        "stand": "vorschlag"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "befund": "Vorbereitung mit Rollenkarten und Redemitteln ist verbreitete Praxis in Berufs- und Fremdsprachendidaktik; methodenspezifische Wirksamkeitsstudien fehlen.",
+      "quelle": "Wood, Bruner & Ross 1976 (Scaffolding)",
+      "evidenzBezug": "prinzip",
+      "geltung": "Berufliche Bildung, DaZ, Sekundarstufe",
+      "umstritten": "Zu enge Skripte können das freie Sprechen im Rollenspiel hemmen",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Rollenspiel (Pädagogik)",
+      "url": "https://de.wikipedia.org/wiki/Rollenspiel_(P%C3%A4dagogik)",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Scaffolding",
+      "url": "https://de.wikipedia.org/wiki/Scaffolding",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "provenienz": {
+    "neu_4_1": {
+      "datum": "2026-12-16",
+      "anlass": "300-Szenarien-Benchmark (ketten-fix): Schließung von Kataloglücken in Berufs- und Erwachsenenbildung; vervollständigt 2026-12-16",
+      "freigabe": "Aufnahme aus Branch ketten-fix-v2-sprint, von Jan beauftragt 2026-12-16",
+      "vorbild": "rollenspiel, satzmuster-redemittel"
+    }
+  },
+  "darstellung": {
+    "piktogramm": "rolle",
+    "plot": {
+      "x": 0.5,
+      "y": 2.38
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 2,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Fachliche Prüfung durch Fachpersonen",
+        "Evidenz: methodenspezifische Quelle prüfen",
+        "Typisierung (Klasse, Zweck, Handlungsebene) fachlich freigeben"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "neuaufnahme_2026-12-16",
+        "pruefer": "KI (keine Fachperson); Aufnahme aus Branch ketten-fix-v2-sprint, von Jan beauftragt 2026-12-16",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.plan",
+            "act.justify"
+          ],
+          "braucht": [],
+          "sozialform": [
+            "paar",
+            "kleingruppe (kooperativ)"
+          ],
+          "gruppe": {
+            "min": 2,
+            "max": 35
+          },
+          "dauer": {
+            "min": 10,
+            "typisch": 18
+          },
+          "granularitaet": "phase"
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "rollenziel",
+            "name": "Klares Ziel der Rolle im Gespräch",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "einwaende",
+            "name": "Mögliche Einwände des Gegenübers vorab durchdenken",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "satzstarter",
+            "name": "Sprachliche Gerüste (Satzstarter) für Eröffnung und Einwände",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernfunktion erwerb",
+            "Lernhandlung act.plan"
+          ],
+          "zweck.diskurs": [
+            "Lernfunktion verstehen",
+            "Lernfunktion erwerb",
+            "Lernhandlung act.plan"
+          ]
+        },
+        "dauer_typisch_min": 18,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
+      }
+    },
+    "entschieden_von": "claude"
+  }
+}

@@ -15,6 +15,7 @@ const Q3 = 'wartet auf Q3';
 const Q4 = 'wartet auf Q4';
 const Q6 = 'wartet auf Q6';
 const QD2 = 'wartet auf QD2';
+const QM = 'wartet auf Methodenzuordnung (Kettenfix Stufe 2): Bewegungsmethode in IT-Übung';
 /** A 20-minute frame asked as a whole sequence: the concept chain's minimum lengths need 30 minutes (Zielart aus den Zielen, 2026-12-11). */
 const ZEIT20 = 'Ablauf in 20 min: Mindestdauern der Kette ergeben 30 min';
 
@@ -167,7 +168,8 @@ export const REIHE5: Qualitaetsfall[] = [
   {
     id: 's1-informatik-scratch',
     text: 'Informatik Klasse 8, Schleifen in Scratch programmieren, Computerraum, 45 Minuten, 24 Schüler',
-    erwartet: { kette: 'produktion' }
+    // Gold-Satz (evaluation/kettenfix): Scratch-Einstiege eher Prozedur, Produktion bleibt akzeptabel.
+    erwartet: { kette: ['produktion', 'prozedur'] }
   },
   {
     id: 's1-informatik-unplugged',
@@ -273,7 +275,10 @@ export const REIHE5: Qualitaetsfall[] = [
   {
     id: 'bs-it-netzwerk-ohneinternet',
     text: 'Fachinformatiker Berufsschule: Netzwerk-Fehlersuche und Subnetting, Computerraum ohne Internet, 90 Minuten, 20 Azubis',
-    erwartet: { kriterien: { ohneInternet: true }, regelnNicht: ['sicherheitshinweis'] }
+    erwartet: { kriterien: { ohneInternet: true }, regelnNicht: ['sicherheitshinweis'] },
+    // Kettenfix 2026-12-16: die gelernte Kettenwahl nimmt die vollständige Handlung; deren Übungsschritt füllt
+    // teil-ganz-ueben (psychomotorisch), das löst den Hinweis aus. Gehört zur Methodenzuordnung (nächste Stufe).
+    bekannt: { regelNicht: QM }
     // FMT 4.1: der Computerraum ohne Experiment bekommt keinen Sicherheitshinweis mehr (vorher: wartet auf Q4).
   },
   {

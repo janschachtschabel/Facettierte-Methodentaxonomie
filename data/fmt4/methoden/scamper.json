@@ -530,6 +530,16 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 5,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "regel": "Die SCAMPER-Kreativitätstechnik (7 abstrakte Transformationsfragen) setzt ab Klasse 5 ein.",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {

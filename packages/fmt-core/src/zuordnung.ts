@@ -1,3 +1,4 @@
+import { modellDarf, modellKette } from './kettenmodell.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
   AblaufMatchResult,
@@ -71,6 +72,8 @@ const FRAME_WORDS = new Set(
     ' '
   )
 );
+/** Nur zum Messen (FMT_KETTENMODELL_ALLE=1): das Modell überstimmt jeden Grund der Regelkette. */
+const KETTENMODELL_ALLE = typeof process !== 'undefined' && process.env?.FMT_KETTENMODELL_ALLE === '1';
 const SLOT_CANDIDATES = 8;
 const RECURRENCE = { anzahl: 3, abstand: 'P2D' };
 /** Up to this budget a plan is one session (a double period plus breaks at most). */
@@ -626,7 +629,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   function check(input: MatchRequest): MatchRequest {
     const a = ohneGrossschreibung(input);
     Object.keys(a).forEach((key) => {
-      if (key === 'semanticScores' || key === 'niveau') return;
+      if (key === 'semanticScores' || key === 'niveau' || key === 'zielartAusText') return;
       const f = FIELDS.find((x) => x.feld === (key === 'lernort' ? 'raum' : key));
       if (!f) throw new FmtRequestError(`Unbekanntes Feld „${key}“. Erlaubt: ${FIELDS.map((x) => x.feld).join(', ')}.`);
       const fehler = pruefeFeld(key, a[key]);
@@ -2063,6 +2066,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     return 0;
   };
 
+  /**
+   * A method the data mark as unsuitable for the recognised stage is not planned unless the teacher names it; the step
+   * stays open instead (Kettenfix 2026-12-16: stage-bound new methods filled steps a suitable method could not reach).
+   */
+  const stufeAusgeschlossen = (b: Baustein, a: MatchRequest) =>
+    given(a.bildungsstufe) && (b.ungeeignetBeiStufe || []).includes(String(a.bildungsstufe)) && !currentMentions.has(b.kennung);
+
   function candidates(
     functions: string[],
     maxRang: number,
@@ -2081,7 +2091,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           (rang.get(b.reichweite) ?? 0) <= maxRang &&
           b.lernfunktion.some((f) => functions.includes(f)) &&
           (!schritt || traegt(b, schritt)) &&
-          !rahmen(b, a)
+          !rahmen(b, a) &&
+          !stufeAusgeschlossen(b, a)
       )
       .map((b) => {
         const reaches = !target || closure(b.nachbedingung || []).has(target);
@@ -2523,6 +2534,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
               (rang.get(b.reichweite) ?? 0) <= 3 &&
               traegt(b, step) &&
               !rahmen(b, a) &&
+              !stufeAusgeschlossen(b, a) &&
               closure(b.nachbedingung || []).has(step.ziel) &&
               !rawPrimaryCands.some((p) => p.kennung === b.kennung)
           )
@@ -2565,6 +2577,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                   areaFits(b) &&
                   praxisMethode(b) &&
                   !rahmen(b, a) &&
+                  !stufeAusgeschlossen(b, a) &&
                   closure(b.nachbedingung || []).has(step.ziel)
               )
               .map((b) => {
@@ -3616,6 +3629,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         : given(a.zielart)
           ? waehleKette(data.ketten, { zielart: String(a.zielart), ansatz: ansatzList })
           : null;
+      /** Woher die Regelkette kommt; die gelernte Kettenwahl überstimmt nur schwache Gründe (modellDarf). */
+      let regelGrund = wahl
+        ? a.zieltyp
+          ? given(anfrage.zieltyp) ? 'zieltyp' : 'zieltyp-text'
+          : given(anfrage.zielart) ? (anfrage.zielartAusText === true ? 'zielart-signal' : 'zielart') : 'zielart-leser'
+        : '';
       const ohneZiel = !given(a.zieltyp) && !given(a.zielart);
       if (!wahl && (given(anfrage.text) || ohneZiel)) {
         chainInferred = given(anfrage.text);
@@ -3628,6 +3647,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // Sport assumes movement only where learners can move: no room named, or the room offers space to move.
         const raumLage = baueSituation(a, data, currentSituationKontext);
         if (a.fachbereich === 'sport' && (!raumLage.raumGenannt || raumLage.bietet.has('bewegungsflaeche'))) {
+          regelGrund = 'sport';
           wahl = nimmAn(
             'bewegung',
             given(a.zielart)
@@ -3635,8 +3655,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
               : 'Keine Zielart angegeben: Bewegung angenommen, weil das Fach Sport ist.'
           );
         } else if (practising) {
+          regelGrund = 'uebung';
           wahl = waehleKette(data.ketten, { zielart: 'prozeduren', ansatz: ['uebung'] });
         } else if (verb) {
+          regelGrund = 'verb';
           wahl = waehleKette(data.ketten, verb);
           chainGuessed = Boolean(wahl);
         }
@@ -3651,11 +3673,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           VERB_CHAINS.some(([re, w]) => w.zielart === 'urteilen' && verneint(re)) || verneint(/\b(?:diskussion|diskutier|debatt)\w*/);
         // Not in primary school: Religion or Ethik lessons there mostly build concepts.
         if (!wahl && urteilsFach && a.bildungsstufe !== 'primar' && !given(a.zielart) && !zielAusText && !urteilenVerneint && (!ansatzList.length || currentGuessedAnsatz)) {
+          regelGrund = 'urteilsfach';
           wahl = nimmAn('urteilen', `Ziel Urteilsbildung angenommen, weil das Fach ${urteilsFach} ist.`);
         }
         // Vocational education in a practical room (workshop, teaching kitchen, specialist room) without another goal works on a
         // complete action (FMT 2.0, Paket D, D5); assumed and named.
         if (!wahl && a.bildungsstufe === 'berufsbildung' && PRAXISRAEUME.has(String(a.raum ?? '')) && !zielAusText) {
+          regelGrund = 'praxisraum';
           wahl = nimmAn(
             'handlung',
             `Keine Zielart angegeben: ${label('zielart', 'handlung')} angenommen, weil die Ausbildung im Praxisraum stattfindet.`
@@ -3665,10 +3689,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // from the text, the cooperative approach does not choose the chain on its own (WLO-Realtest 2026-12-11: 3 of 20
         // such plans fit). A stated approach still does.
         const kettenAnsatz = fromText('ansatz') ? ansatzList.filter((x) => x !== 'kooperativ') : ansatzList;
-        if (!wahl && kettenAnsatz.length) wahl = waehleKette(data.ketten, { ansatz: kettenAnsatz });
+        if (!wahl && kettenAnsatz.length) {
+          wahl = waehleKette(data.ketten, { ansatz: kettenAnsatz });
+          if (wahl) regelGrund = 'ansatz';
+        }
         // The learning action the text names ("die Lernenden sollen untersuchen") chooses the chain where nothing else
         // in the text does (Lesetest 2026-12-04); a stated action does so earlier, before the text's own signals.
         if (!wahl && nachHandlungText && !formAusText && !vollstaendigeHandlung && !uebenAusText) {
+          regelGrund = 'handlung';
           zielAnnahmen.push({
             feld: 'zielart',
             wert: nachHandlungText.zielart,
@@ -3677,6 +3705,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           wahl = waehleKette(data.ketten, { zielart: nachHandlungText.zielart, ansatz: nachHandlungText.ansatz ?? ansatzList });
         }
         if (!wahl) {
+          regelGrund = 'standard';
           // An old goal kind without a chain of its own (e.g. metakognitiv) was stated: say so instead of "none given".
           wahl = nimmAn(
             'konzepte',
@@ -3704,6 +3733,31 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             grund: `In der Grundschule Konzeptaufbau statt „${wahl.kette.label}“: Erkunden vor dem Erklären hilft dort nachweislich wenig.`
           });
           wahl = { kette: konzept, grund: wahl.grund };
+          regelGrund = 'ps-i';
+        }
+      }
+      // Gelernte Kettenwahl (Kettenfix 2026-12-16): wo die Kette aus dem Text erschlossen wird (keine genannte Kette, keine
+      // genannte Zielart; eine vom Server aus dem Text gelesene Zielart zählt als erschlossen), wählt das Modell eine andere
+      // Kette, wenn es sie mit Vorsprung vor der Regelkette sieht. Eine Kette, die der Rahmen nicht füllen kann, weicht wie
+      // eine aus einem Verb geratene dem Konzeptaufbau.
+      if (
+        data.kettenmodell &&
+        given(anfrage.text) &&
+        !given(anfrage.zieltyp) &&
+        (!given(anfrage.zielart) || anfrage.zielartAusText === true) &&
+        (KETTENMODELL_ALLE || modellDarf(data.kettenmodell, regelGrund, wahl?.kette.id))
+      ) {
+        const m = modellKette(data.kettenmodell, String(anfrage.text), lesen(String(anfrage.text)).kriterien, wahl?.kette.id);
+        const kette = m ? data.ketten.find((k) => k.id === m.kette) : undefined;
+        if (m && kette) {
+          zielAnnahmen.push({
+            feld: 'zieltyp',
+            wert: kette.id,
+            grund: `Ablauf „${kette.label}“ aus dem Text geschätzt (gelernte Kettenwahl, ${Math.round(m.p * 100)} %).`
+          });
+          wahl = { kette, grund: 'modell' };
+          chainGuessed = true;
+          regelGrund = `modell:${regelGrund}`;
         }
       }
       // Other chains for the stated goal kind, for the caller to choose from.
@@ -3734,6 +3788,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const zeitAngenommen = !given(a.zeitMin);
       if (zeitAngenommen) a.zeitMin = STANDARD_STUNDE_MIN;
       let res = ablauf(a, ketten[0]);
+      res.kettenGrund = regelGrund || undefined;
       const zeitAnnahme = `Keine Zeitangabe: eine Stunde von ${STANDARD_STUNDE_MIN} Minuten angenommen.`;
       if (zeitAngenommen) res.annahmen = [...(res.annahmen || []), zeitAnnahme];
       // A chain guessed from a verb that the frame cannot fill (e.g. too few people) gives way to the general concept chain.

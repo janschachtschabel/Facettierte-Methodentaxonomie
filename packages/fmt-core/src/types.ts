@@ -616,6 +616,8 @@ export interface FmtData {
   wfelder: WFeld[];
   arten: Aussageart[];
   merkmale: Merkmal[];
+  /** Learned chain choice from the text (data/kettenmodell.json, Kettenfix 2026-12-16); without it the rules choose. */
+  kettenmodell?: import('./kettenmodell.js').Kettenmodell;
   ketten: Funktionskette[];
   /** Fit rules (Passungsregeln). */
   regeln: Passungsregel[];
@@ -753,6 +755,8 @@ export interface MatchRequest {
   modus?: 'phase' | 'ablauf';
   zieltyp?: string;
   zielart?: string;
+  /** Set by the server when it read zielart from the text itself: the chain then still counts as inferred. */
+  zielartAusText?: boolean;
   ansatz?: string | string[];
   lernfunktion?: string | string[];
   anleitung?: string | string[];
@@ -907,6 +911,8 @@ export interface AblaufMatchResult extends MatchHead {
   modus: 'ablauf';
   hinweis?: string;
   kette?: { id: string; label: string };
+  /** Woher die Kette kommt (zieltyp, zielart-leser, verb, standard …; modell:… wenn die gelernte Kettenwahl sie gewählt hat). */
+  kettenGrund?: string;
   schritte?: AblaufSchrittResult[];
   offenSchritte?: string[];
   /** Why a chain step stayed open, e.g. no method delivers its learning state for the bound knowledge type. */
@@ -967,6 +973,7 @@ export interface CatalogBundle {
   wfelder: WFeld[];
   arten: Aussageart[];
   merkmale: Merkmal[];
+  kettenmodell?: import('./kettenmodell.js').Kettenmodell;
   ketten: Funktionskette[];
   regeln: Passungsregel[];
   teilgruppen: TeilgruppenRegelsatz;

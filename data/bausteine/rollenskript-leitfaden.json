@@ -1,0 +1,183 @@
+{
+  "kennung": "rollenskript-leitfaden",
+  "name": "Rollenskript und Gesprächsleitfaden erarbeiten",
+  "alternativname": [
+    "Gesprächsleitfaden",
+    "Rollenvorbereitung",
+    "Formulierungshilfen Rollenspiel"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende bereiten vor einem Rollenspiel oder Beratungsgespräch ihre Rolle mit Zielen, möglichen Einwänden und Satzstartern vor; niedrigschwellig auch für das erste Ausbildungsjahr und für DaZ-Lernende.",
+  "piktogramm": "rolle",
+  "ansatz": [
+    "spiel-simulation",
+    "diskurs"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-3"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "verstehen",
+    "erwerb"
+  ],
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "andere",
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "prozessebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "simulation"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
+  "vorbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "nachbedingung": [
+    "problem-erschlossen",
+    "loesungsversuche"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist auf andere Bildungsstufen zugeschnitten und in primar nicht empfohlen.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 6,
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassen- oder Seminarraum",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Abstrakte Analysemethoden vor einem Rollenspiel überfordern Auszubildende und Erwachsene; sie brauchen praxisnahe Rollenkarten und sprachliche Gerüste.",
+  "durchfuehrung": [
+    "Ausgangssituation, Rollenziele und typische Gesprächsphasen kurz klären",
+    "In Kleingruppen oder Tandems Argumente, mögliche Einwände und hilfreiche Satzstarter notieren",
+    "Kurzer Probedurchlauf der Eröffnung vor dem eigentlichen Simulationsspiel"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "rollenziel",
+      "name": "Klares Ziel der Rolle im Gespräch"
+    },
+    {
+      "kennung": "einwaende",
+      "name": "Mögliche Einwände des Gegenübers vorab durchdenken"
+    },
+    {
+      "kennung": "satzstarter",
+      "name": "Sprachliche Gerüste (Satzstarter) für Eröffnung und Einwände"
+    }
+  ],
+  "material": [
+    "Rollenkarten, Gesprächsleitfaden mit Satzstartern"
+  ],
+  "variante": [
+    "Leitfaden mit Lücken statt fertiger Satzstarter, wenn die Gruppe sprachlich sicherer ist",
+    "Gegnerische Rolle vorbereiten lassen, um Einwände realistisch zu machen"
+  ],
+  "hinweis": "Neuaufnahme aus Branch ketten-fix-v2-sprint (2026-12-14) als Vorbereitungsphase vor Rollenspiel oder Simulation; am 2026-12-16 vervollständigt.",
+  "qualitaetsrisiko": [
+    "Mechanisches Ablesen von Satzanfängen ohne echte Verständnisklärung",
+    "Rollenblätter werden nacheinander vorgelesen, ohne dass ein Gespräch entsteht",
+    "Der Rahmen wird nie abgebaut und ersetzt das eigene Formulieren"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Vorbereitung mit Rollenkarten und Redemitteln ist verbreitete Praxis in Berufs- und Fremdsprachendidaktik; methodenspezifische Wirksamkeitsstudien fehlen.",
+      "quelle": "Wood, Bruner & Ross 1976 (Scaffolding)",
+      "geltung": "Berufliche Bildung, DaZ, Sekundarstufe",
+      "umstritten": "Zu enge Skripte können das freie Sprechen im Rollenspiel hemmen"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Rollenspiel (Pädagogik)",
+      "url": "https://de.wikipedia.org/wiki/Rollenspiel_(P%C3%A4dagogik)",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Scaffolding",
+      "url": "https://de.wikipedia.org/wiki/Scaffolding",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.5,
+    "y": 2.38
+  }
+}

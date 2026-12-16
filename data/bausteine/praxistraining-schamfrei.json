@@ -1,0 +1,185 @@
+{
+  "kennung": "praxistraining-schamfrei",
+  "name": "Schamfreies Alltags- und Praxistraining im Tandem",
+  "alternativname": [
+    "Alltagstraining",
+    "Schamfreies Praxistraining",
+    "Grundbildungs-Tandem"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Erwachsene oder Auszubildende erproben alltags- oder berufsnahe Aufgaben (z. B. Formulare, Gespräche, Arbeitsschritte) im geschützten Tandem mit Musterhilfen – ohne Bloßstellung vor der Gruppe.",
+  "piktogramm": "uebung",
+  "ansatz": [
+    "uebung",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/28-5"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "konsolidierung",
+    "anwendung"
+  ],
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "selbst"
+  ],
+  "anleitung": [
+    "explizit",
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "mikro",
+    "diff-prozess"
+  ],
+  "interaktion": [
+    "partner",
+    "einzel"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "prozessebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-individuell"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "afb1",
+    "afb2",
+    "wohlstrukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "prozedur-gelaeufig",
+    "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek2",
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Schamfreies Alltags- und Grundbildungstraining ist nicht für akademische Oberstufen- oder Hochschulseminare konzipiert.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 9,
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 2,
+  "gruppeMax": 25,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Seminarraum oder Werkstatt",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "In Grundbildungs-, Alphabetisierungs- und DaZ-Kursen erzeugen Referate oder Abfragen vor der Gruppe Scham und Rückzug; geschütztes Üben im Tandem mit Musterhilfen macht Übung möglich.",
+  "durchfuehrung": [
+    "Alltagsnahes Beispiel gemeinsam am Muster durchgehen und Hilfekarten bereitstellen",
+    "Teilnehmende bearbeiten eigene praxisnahe Fälle im geschützten Tandem oder einzeln mit individueller Lernbegleitung",
+    "Freiwillige Sicherung zentraler Tipps ohne verpflichtendes Vorführen vor der Gruppe"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kein-vorfuehren",
+      "name": "Kein verpflichtendes Vorführen vor der Gruppe"
+    },
+    {
+      "kennung": "musterhilfen",
+      "name": "Muster, Hilfekarten und Satzstarter zum Nachschlagen"
+    },
+    {
+      "kennung": "alltagsfall",
+      "name": "Aufgaben aus Alltag oder Arbeitsleben der Teilnehmenden"
+    }
+  ],
+  "material": [
+    "Authentische Alltagsmaterialien (z. B. Formulare, Bildkarten, Satzstarter)"
+  ],
+  "variante": [
+    "Rollentausch im Tandem: einmal ausführen, einmal mit der Hilfekarte begleiten",
+    "Eigene Alltagsdokumente der Teilnehmenden (z. B. Briefe von Ämtern) als Fall, nur freiwillig"
+  ],
+  "hinweis": "Neuaufnahme aus Branch ketten-fix-v2-sprint (2026-12-14) für Grundbildung, Alphabetisierung, DaZ und Berufsvorbereitung; am 2026-12-16 vervollständigt.",
+  "qualitaetsrisiko": [
+    "Bloßstellung einzelner Lernender",
+    "Der Rahmen wird nie abgebaut und ersetzt das eigene Formulieren",
+    "Partnerphase ohne Auftrag zerfällt"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Praxisform aus Grundbildung, Alphabetisierung und DaZ; Scaffolding und geschützte Übungssettings gelten als förderlich, methodenspezifische Wirksamkeitsstudien fehlen.",
+      "quelle": "Wood, Bruner & Ross 1976 (Scaffolding)",
+      "geltung": "Erwachsenen- und Grundbildung, Berufsvorbereitung",
+      "umstritten": "Wirkung hängt am Abbau der Hilfen und an der Passung der Fälle"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Scaffolding",
+      "url": "https://de.wikipedia.org/wiki/Scaffolding",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Funktionaler Analphabetismus",
+      "url": "https://de.wikipedia.org/wiki/Funktionaler_Analphabetismus",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.68,
+    "y": 1.55
+  }
+}

@@ -417,6 +417,17 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "uk-kommunikation",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "kraft": "hart",
+      "entschieden_von": "claude",
+      "beleg": "Schnelle, rein lautsprachliche Tempo-Formate schließen Lernende mit Unterstützter Kommunikation (UK/Talker) aus."
     }
   ],
   "komposition": {

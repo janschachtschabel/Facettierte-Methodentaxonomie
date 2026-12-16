@@ -152,8 +152,12 @@ describe('Szenariotest 2026-11-27 (Server)', () => {
       expect(m.hinweise[0]).toBe(p.hinweise[0]);
     });
 
-    it('hs-vorlesung-statistik-250: die Warnung zur langen passiven Phase steht in den Hinweisen mit der Phase', () => {
-      expect(plan('hs-vorlesung-statistik-250').hinweise).toContainEqual(expect.stringMatching(/^Mehr als 20 Minuten am Stück im passiven Modus\. \(Prüfregel R-08, Phase „.+“: .+\)$/));
+    it('hs-vorlesung-statistik-250: die Warnung zur langen passiven Phase steht in den Hinweisen mit der Phase', async () => {
+      // Seit der gelernten Kettenwahl (Kettenfix 2026-12-16) kürzt die Kette die Vorlesung auf 20 Minuten; mit der
+      // früheren Problemlöse-Kette bleibt die lange Vorlesung stehen, an ihr prüft der Test die Form der Warnung.
+      expect(plan('hs-vorlesung-statistik-250').hinweise.some((h: string) => h.startsWith('Mehr als 20 Minuten'))).toBe(false);
+      const p = (await post('/api/v1/plan', { ...planAnfrage(szenario('hs-vorlesung-statistik-250')), zieltyp: 'problemloesen' })).json();
+      expect(p.hinweise).toContainEqual(expect.stringMatching(/^Mehr als 20 Minuten am Stück im passiven Modus\. \(Prüfregel R-08, Phase „.+“: .+\)$/));
     });
 
     it('integrationskurs-a2-arzt: die Warnung zum Sprachniveau steht je Methode einmal in den Hinweisen', () => {

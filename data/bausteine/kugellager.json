@@ -87,6 +87,9 @@
   "nachbedingung": [
     "vorwissen-aktiviert"
   ],
+  "anlassUnpassend": [
+    "uk-kommunikation"
+  ],
   "dauerMin": 8,
   "dauerMax": 15,
   "gruppeMin": 8,

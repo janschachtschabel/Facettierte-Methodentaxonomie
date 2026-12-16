@@ -1,0 +1,185 @@
+{
+  "kennung": "bewegungsparcours-primar",
+  "name": "Schonraum-Bewegungsparcours",
+  "alternativname": [
+    "Bewegungsparcours",
+    "Fahrradparcours",
+    "Motorik-Stationen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Kinder üben Bewegungs- oder Verkehrsfertigkeiten (z. B. Balancieren, Werfen, Radfahren im Schonraum) an klar markierten Stationen mit kurzer Vormachphase und individueller Rückmeldung.",
+  "piktogramm": "uebung",
+  "ansatz": [
+    "uebung",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "sport",
+    "gesellschaft"
+  ],
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-3"
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "anwendung",
+    "konsolidierung"
+  ],
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "selbst",
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit",
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "makro",
+    "diff-inhalt",
+    "diff-tempo"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach",
+    "instrukteur"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "prozessebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-individuell"
+  ],
+  "aufgabe": [
+    "psychomotorik",
+    "prozeduren",
+    "afb1",
+    "afb2",
+    "wohlstrukturiert",
+    "simulation"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "verschachtelt"
+  ],
+  "lernzielniveau": [
+    "anwenden"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "prozedur-gelaeufig"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "sek1",
+    "sek2",
+    "berufsbildung",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Methode ist spezifisch für die Primarstufe (Klasse 1–4) konzipiert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 4,
+  "gruppeMax": 32,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Sporthalle oder Schulhof/draußen",
+  "technik": "t-keine",
+  "internet": false,
+  "ki": false,
+  "problem": "Praktische Bewegungs- und Verkehrserziehung auf dem Schulhof oder in der Halle lässt sich nicht durch kognitive Klassenraum-Methoden abbilden.",
+  "durchfuehrung": [
+    "Stationen und Sicherheitsregeln kurz vormachen und ablaufen",
+    "Kinder durchlaufen den Parcours im eigenen Tempo mit wechselnden Schwierigkeitsstufen",
+    "Kurze gezielte Bewegungsrückmeldung und gemeinsame Abschlussrunde"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "markierte-stationen",
+      "name": "Klar markierte Stationen mit je einer Bewegungsaufgabe"
+    },
+    {
+      "kennung": "sicherheitsregeln",
+      "name": "Vorgemachte Sicherheitsregeln und Laufrichtung"
+    },
+    {
+      "kennung": "schwierigkeitsstufen",
+      "name": "Wählbare Schwierigkeitsstufen je Station"
+    }
+  ],
+  "material": [
+    "Hütchen, Seile, Matten oder Fahrräder/Roller je nach Aufgabe"
+  ],
+  "variante": [
+    "Fahrrad- oder Rollerparcours im Schonraum als Vorstufe der Radfahrausbildung",
+    "Bewegungslandschaft mit Großgeräten in der Halle"
+  ],
+  "hinweis": "Neuaufnahme (2026-12-14) zur Schließung gemessener Kataloglücken im 300-Szenarien-Benchmark.",
+  "qualitaetsrisiko": [
+    "Viel Wartezeit und wenige Aufgaben je Person bei zu großen Gruppen",
+    "Überforderung bei sicherheitskritischen Bewegungen ohne Grundabsicherung",
+    "Unklare Übergangsroutinen kosten wertvolle Lernzeit beim Stationswechsel."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Verbreitete Praxisform der Bewegungs- und Verkehrserziehung in der Grundschule; zur Parcoursform selbst fehlen spezifische Studien.",
+      "quelle": "Praxisbeschreibungen (keine methodenspezifische Studie)",
+      "geltung": "Primarstufe, DACH",
+      "umstritten": "Wirkung hängt an Übungszeit je Kind, Rückmeldung und Sicherheitsorganisation"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Verkehrserziehung",
+      "url": "https://de.wikipedia.org/wiki/Verkehrserziehung",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Psychomotorik",
+      "url": "https://de.wikipedia.org/wiki/Psychomotorik",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.7,
+    "y": 1.12
+  }
+}

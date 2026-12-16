@@ -2569,5 +2569,17 @@
     "id": "produktives-lernen",
     "grund": "a",
     "beleg": "Typisierung: strittiger Fall, von Claude als Ablaufgerüst entschieden (K41-TY…, 2026-12-11, docs/datenpflege/2026-12-11-strittige-faelle-entschieden.md)"
+  },
+  {
+    "id": "teilgruppen:lesen-reziprokes-lesen",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "Neue Methode bildkarten-zuordnung (Neuaufnahme 2026-12-16, lesefrei, ohne Raumwechsel) steht jetzt vor concept-mapping; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "teilgruppen:ohne-bewegung-gruppenpuzzle",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "Neue Methode bildkarten-zuordnung (Neuaufnahme 2026-12-16, lesefrei, ohne Raumwechsel) steht jetzt vor gruppen-karussell; die Abweichung kommt aus den Katalogdaten"
   }
 ]

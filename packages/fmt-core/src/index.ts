@@ -5,6 +5,8 @@ export type { FmtValidator } from './validate.js';
 export { createSearch, locate } from './suche.js';
 export type { FmtSearch } from './suche.js';
 export { createMatcher, FmtRequestError, ZAHL_GRENZEN, unbekannterWert, zahlFehler } from './zuordnung.js';
+export { kettenMerkmale, kettenWahrscheinlichkeiten, modellDarf, modellKette } from './kettenmodell.js';
+export type { Kettenmodell } from './kettenmodell.js';
 export type { FeldFehler, FmtMatcher, ZahlGrenze } from './zuordnung.js';
 export * from './differentiationMatrix.js';
 export * from './adaptScenario.js';

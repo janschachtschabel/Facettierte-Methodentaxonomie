@@ -110,6 +110,7 @@
       "grundlage": "S"
     }
   },
+  "mindestKlasse": 3,
   "schulgepraegt": true,
   "dauerMin": 5,
   "dauerMax": 12,

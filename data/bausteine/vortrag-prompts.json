@@ -103,6 +103,9 @@
       "grundlage": "S"
     }
   },
+  "anlassUnpassend": [
+    "hoerbeeintraechtigung"
+  ],
   "kanal": [
     "auditiv"
   ],

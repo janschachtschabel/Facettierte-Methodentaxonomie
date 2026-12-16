@@ -477,6 +477,16 @@
       "review": "freigegeben",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 3,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "regel": "Abstrakt-deduktive Regelvermittlung vor der Anschauung überfordert den Anfangsunterricht in Klasse 1 und 2.",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {

@@ -101,6 +101,16 @@
     "konzept-gesichert",
     "transfer-gezeigt"
   ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Innen-/Außenkreis-Diskussion mit Rollenwechsel und beobachtender Gesprächsführung setzt Diskursreife ab Sekundarstufe voraus.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 5,
   "dauerMin": 20,
   "dauerMax": 45,
   "gruppeMin": 12,

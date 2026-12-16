@@ -8,7 +8,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 
 | Kennung | Titel | Werte | Herkunft | genutzt von Facette | Seite · TTL |
 |---|---|---:|---|---|---|
-| `ablaufmuster` | Ablaufmuster (Zieltyp) | 21 | FMT | – | [Seite](ablaufmuster.md) · `/vocabs/ablaufmuster.ttl` |
+| `ablaufmuster` | Ablaufmuster (Zieltyp) | 32 | FMT | – | [Seite](ablaufmuster.md) · `/vocabs/ablaufmuster.ttl` |
 | `actions` | Handlungen: erster fachübergreifender Bestand | 22 | FMT | `performance.action` | [Seite](actions.md) · `/vocabs/actions.ttl` |
 | `adaptivitaet` | Adaptivität | 11 | FMT, Abbildung auf OEH (1) | – | [Seite](adaptivitaet.md) · `/vocabs/adaptivitaet.ttl` |
 | `adaptivitaet__differenzierung` | Adaptivität – Differenzierung | 3 | FMT | `differentiation.mode` | [Seite](adaptivitaet__differenzierung.md) · `/vocabs/adaptivitaet__differenzierung.ttl` |
@@ -47,7 +47,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `feedback__informationsgehalt` | Feedback & Bewertung – Informationsgehalt | 3 | FMT | `feedback.information` | [Seite](feedback__informationsgehalt.md) · `/vocabs/feedback__informationsgehalt.ttl` |
 | `feedback__quelle` | Feedback & Bewertung – Quelle | 4 | FMT | `feedback.source` | [Seite](feedback__quelle.md) · `/vocabs/feedback__quelle.ttl` |
 | `feedback__zeitpunkt` | Feedback & Bewertung – Zeitpunkt | 2 | FMT | `feedback.timing` | [Seite](feedback__zeitpunkt.md) · `/vocabs/feedback__zeitpunkt.ttl` |
-| `funktionskette` | Funktionskette | 113 | FMT, Abbildung auf OEH (4) | – | [Seite](funktionskette.md) · `/vocabs/funktionskette.ttl` |
+| `funktionskette` | Funktionskette | 169 | FMT, Abbildung auf OEH (4) | – | [Seite](funktionskette.md) · `/vocabs/funktionskette.ttl` |
 | `geraetearbeit` | Gerätearbeit der Lernenden | 3 | FMT | `requirements.learner_devices` | [Seite](geraetearbeit.md) · `/vocabs/geraetearbeit.ttl` |
 | `interaktion` | Interaktionsstruktur | 6 | FMT, Abbildung auf OEH (1) | `activity.grouping` | [Seite](interaktion.md) · `/vocabs/interaktion.ttl` |
 | `kanal` | Kanal | 3 | FMT | `representation.channel` | [Seite](kanal.md) · `/vocabs/kanal.ttl` |
@@ -72,7 +72,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `sequenzlogik__blockung` | Sequenzlogik – Blockung | 2 | FMT, Abbildung auf OEH (1) | `sequencing.blocking` | [Seite](sequenzlogik__blockung.md) · `/vocabs/sequenzlogik__blockung.ttl` |
 | `sequenzlogik__reihenfolge` | Sequenzlogik – Reihenfolge | 2 | FMT | `sequencing.order` | [Seite](sequenzlogik__reihenfolge.md) · `/vocabs/sequenzlogik__reihenfolge.ttl` |
 | `sequenzlogik__verteilung` | Sequenzlogik – Verteilung | 2 | FMT, Abbildung auf OEH (1) | `sequencing.spacing` | [Seite](sequenzlogik__verteilung.md) · `/vocabs/sequenzlogik__verteilung.ttl` |
-| `situationssignal` | Situationssignal | 33 | FMT | `selection.occasion`, `selection.excluded_occasion`, `scenario.occasion` | [Seite](situationssignal.md) · `/vocabs/situationssignal.ttl` |
+| `situationssignal` | Situationssignal | 34 | FMT | `selection.occasion`, `selection.excluded_occasion`, `scenario.occasion` | [Seite](situationssignal.md) · `/vocabs/situationssignal.ttl` |
 | `solution_path` | Vorgabe des Bearbeitungswegs | 3 | FMT | `task.solution_path` | [Seite](solution_path.md) · `/vocabs/solution_path.ttl` |
 | `sprachniveau` | Sprachniveau | 6 | FMT | – | [Seite](sprachniveau.md) · `/vocabs/sprachniveau.ttl` |
 | `steuerungsdimension` | Steuerungsdimension | 5 | FMT | `decision.authority` | [Seite](steuerungsdimension.md) · `/vocabs/steuerungsdimension.ttl` |

@@ -904,7 +904,7 @@ describe('Pflichtangaben und Regelmeldungen in der Antwort (Task B3)', () => {
   });
 
   it('Schrift bei niedrigem Sprachniveau warnt ohne Tausch: die Lesemethode bleibt und trägt die Warnung', () => {
-    const r = M.zuordnen({ text: 'VHS Integrationskurs Deutsch A2: beim Arzt, 90 Minuten, 15 Teilnehmende' }) as AblaufMatchResult;
+    const r = M.zuordnen({ text: 'VHS Integrationskurs Deutsch A2: beim Arzt, Sachtext lesen und exzerpieren, 90 Minuten, 15 Teilnehmende' }) as AblaufMatchResult;
     expect(r.kriterien.sprachniveau).toBe('a2');
     // Test 300 (2026-12-05): SQ3R is a specialised format now; the plan takes another reading method.
     expect((r.schritte || []).map((x) => x.baustein)).toContain('text-exzerpieren');

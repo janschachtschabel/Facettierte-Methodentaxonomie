@@ -98,6 +98,10 @@
     "vorwissen-aktiviert",
     "lernstand-diagnostiziert"
   ],
+  "anlassUnpassend": [
+    "rechnerraum",
+    "gefahrstoff"
+  ],
   "dauerMin": 5,
   "dauerMax": 15,
   "gruppeMin": 6,

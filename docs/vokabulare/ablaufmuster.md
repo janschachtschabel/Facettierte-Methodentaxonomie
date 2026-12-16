@@ -22,10 +22,21 @@ Vokabular „Ablaufmuster (Zieltyp)“ der Facettierten Methodentaxonomie.
 | `vollstaendige-handlung` | Vollständige berufliche Handlung |  |  |
 | `experiment` | Naturwissenschaftlich untersuchen |  |  |
 | `sprechen` | Kommunikativ handeln |  |  |
+| `text-medienanalyse` | Text- und Medienanalyse |  |  |
+| `diagnostizieren-foerdern` | Diagnostizieren und fördern |  |  |
+| `spielbasiert` | Spielbasiert lernen |  |  |
+| `design-zyklus` | Entwerfen, bauen, testen, verbessern |  |  |
 | `erfahrung` | Erfahrungen reflektieren |  |  |
 | `simulation` | Simulation und Planspiel |  |  |
 | `rezeption` | Werk oder Text erschließen |  |  |
 | `aufgabenbasiert` | Aufgabenbasiertes Sprachenlernen (TBLT) |  |  |
 | `quellenarbeit` | Quellenarbeit |  |  |
+| `peer-review-feedback` | Peer-Review und Überarbeitung |  |  |
+| `pruefungsvorbereitung` | Prüfungsvorbereitung |  |  |
+| `flipped-qa` | Flipped Classroom: Präsenzphase |  |  |
+| `sel-regulation` | Sozial-emotionales Training |  |  |
+| `erkundung` | Erkundung vor Ort |  |  |
+| `recherche` | Recherchieren |  |  |
+| `auftakt` | Auftakt einer Einheit |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._
