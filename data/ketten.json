@@ -1836,6 +1836,447 @@
     ]
   },
   {
+    "id": "text-medienanalyse",
+    "label": "Text- und Medienanalyse (Leitfrage – Erschließen – Analysieren – Deuten – Sichern)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); 29 Fälle als beste, 43 als auch gut (Sachtext-, Rede-, Bild-, Film- und Karikaturanalyse); Schritte nach dem Entwurf sequence.text_media_analysis",
+    "schritte": [
+      {
+        "id": "tma1",
+        "label": "Kontext und Leitfrage klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Leitfrage und Kontext",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 10,
+        "methoden": [
+          "stummer-impuls",
+          "karikatur-bildanalyse"
+        ]
+      },
+      {
+        "id": "tma2",
+        "label": "Erstes Erschließen",
+        "funktion": [
+          "erwerb"
+        ],
+        "handlung": [
+          "act.read",
+          "act.listen_watch",
+          "act.observe",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Erstverständnis",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 20,
+        "wissensart": [
+          "konzepte"
+        ],
+        "methoden": [
+          "sq3r-lesemethode",
+          "reziprokes-lesen"
+        ]
+      },
+      {
+        "id": "tma3",
+        "label": "Analysieren nach Kriterien",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.analyse",
+          "act.compare"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "kriteriengeleitete Analyse",
+        "ziel": "konzept-gesichert",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "konzepte"
+        ],
+        "methoden": [
+          "partnerpuzzle"
+        ]
+      },
+      {
+        "id": "tma4",
+        "label": "Deuten und Urteil begründen",
+        "funktion": [
+          "anwendung"
+        ],
+        "handlung": [
+          "act.judge",
+          "act.justify",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "begründete Deutung",
+        "ziel": "transfer-gezeigt",
+        "rolle": "haupt",
+        "zeitanteil": 25,
+        "wissensart": [
+          "konzepte",
+          "einstellungen"
+        ]
+      },
+      {
+        "id": "tma5",
+        "label": "Ergebnisse sichern und reflektieren",
+        "funktion": [
+          "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "gesicherte Ergebnisse",
+        "ziel": "lernen-reflektiert",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "methoden": [
+          "reflexionsprompt"
+        ],
+        "entfaelltBisMin": 50
+      }
+    ]
+  },
+  {
+    "id": "diagnostizieren-foerdern",
+    "label": "Diagnostizieren und fördern (Lernstand – Auswerten – Fördern – erneut prüfen)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); Förderstunden, Klausurrückgaben mit Überarbeitung, Einzelnachhilfe; Schritte nach dem Entwurf sequence.diagnostic_support",
+    "schritte": [
+      {
+        "id": "dif1",
+        "label": "Lernstand erheben",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "Diagnoseergebnis",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "methoden": [
+          "kompetenzraster-diagnose",
+          "ampelabfrage"
+        ]
+      },
+      {
+        "id": "dif2",
+        "label": "Fehler und Bedarf auswerten",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.analyse",
+          "act.compare",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "erkannte Fehlerquellen",
+        "ziel": "fehlvorstellungen-sichtbar",
+        "rolle": "haupt",
+        "zeitanteil": 15,
+        "wissensart": [
+          "konzepte",
+          "prozeduren"
+        ],
+        "methoden": [
+          "fehleranalyse"
+        ]
+      },
+      {
+        "id": "dif3",
+        "label": "Gezielt unterstützen und üben",
+        "funktion": [
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "gezielt geübte Aufgaben",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "haupt",
+        "zeitanteil": 45,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ],
+        "methoden": [
+          "peer-tutoring"
+        ]
+      },
+      {
+        "id": "dif4",
+        "label": "Lernfortschritt erneut prüfen",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.execute_procedure",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Vergleich vorher/nachher",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "sicherung",
+        "zeitanteil": 25,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ],
+        "methoden": [
+          "abrufquiz",
+          "selbstevaluation-bogen"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spielbasiert",
+    "label": "Spielbasiert lernen (Spiel rahmen – Spielen – Erlebtes versprachlichen)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); 15 Fälle als beste, 28 als auch gut (Lernspiele, Bewegungs- und Sprachspiele vor allem in der Primarstufe); Schritte nach dem Entwurf sequence.play_based",
+    "schritte": [
+      {
+        "id": "spi1",
+        "label": "Spiel rahmen und Regeln klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "verstandene Spielregeln",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 15
+      },
+      {
+        "id": "spi2",
+        "label": "Spielen und handelnd üben",
+        "funktion": [
+          "konsolidierung",
+          "anwendung"
+        ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.recall",
+          "act.perform_movement"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "gespielte Runden",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "haupt",
+        "zeitanteil": 60,
+        "wissensart": [
+          "prozeduren",
+          "fakten"
+        ],
+        "methoden": [
+          "lernspiel",
+          "lern-bingo",
+          "gruppenrallye",
+          "kofferpacken"
+        ]
+      },
+      {
+        "id": "spi3",
+        "label": "Erlebtes versprachlichen und sichern",
+        "funktion": [
+          "metakognition",
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.explain",
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "versprachlichtes Ergebnis",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 25,
+        "wissensart": [
+          "fakten",
+          "prozeduren"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "design-zyklus",
+    "label": "Entwerfen, bauen, testen, verbessern (Designzyklus)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); Konstruktions- und Prototypaufgaben (Brückenbau, Paper-Prototyping, Werken); Schritte nach dem Entwurf sequence.design_cycle",
+    "schritte": [
+      {
+        "id": "des1",
+        "label": "Aufgabe und Kriterien klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.analyse"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Kriterienliste",
+        "ziel": "problem-erschlossen",
+        "rolle": "rand",
+        "zeitanteil": 10,
+        "methoden": [
+          "stummer-impuls"
+        ]
+      },
+      {
+        "id": "des2",
+        "label": "Entwerfen",
+        "funktion": [
+          "problemloesen"
+        ],
+        "handlung": [
+          "act.plan",
+          "act.create"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Entwurf oder Skizze",
+        "ziel": "loesungsversuche",
+        "rolle": "haupt",
+        "zeitanteil": 20,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ],
+        "methoden": [
+          "morphologischer-kasten",
+          "walt-disney-methode"
+        ]
+      },
+      {
+        "id": "des3",
+        "label": "Bauen und Prototyp erstellen",
+        "funktion": [
+          "anwendung",
+          "problemloesen"
+        ],
+        "handlung": [
+          "act.create",
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "Prototyp",
+        "ziel": "transfer-gezeigt",
+        "rolle": "haupt",
+        "zeitanteil": 35,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ],
+        "methoden": [
+          "egg-race",
+          "makerspace-tueftelwerkstatt",
+          "design-thinking"
+        ]
+      },
+      {
+        "id": "des4",
+        "label": "Gegen Kriterien testen",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.investigate",
+          "act.observe",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "Testergebnis",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "sicherung",
+        "zeitanteil": 20,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "des5",
+        "label": "Verbessern und begründen",
+        "funktion": [
+          "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.justify"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "verbesserter Entwurf mit Begründung",
+        "ziel": "lernen-reflektiert",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "methoden": [
+          "zwei-sterne-ein-wunsch",
+          "reflexionsprompt"
+        ]
+      }
+    ]
+  },
+  {
     "id": "erfahrung",
     "label": "Erfahrung reflektieren (Impuls – Erfahrungen äußern – austauschen – einordnen)",
     "zielart": [
@@ -2417,6 +2858,720 @@
           "dynamische-urteilsbildung",
           "karikatur-bildanalyse",
           "pro-contra-debatte"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "peer-review-feedback",
+    "label": "Peer-Review und Überarbeitung (Kriterien – Sichten – Rückmelden – Revisionsplan)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); kollegiale Begutachtung von Entwürfen (Exposé, Text, Entwurfsmappe); Ablauf nach Topping 1998 und Nicol & Macfarlane-Dick 2006",
+    "schritte": [
+      {
+        "id": "pr1x",
+        "label": "Begutachtungskriterien klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.analyse"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Kriterienliste",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 15
+      },
+      {
+        "id": "pr2x",
+        "label": "Fremde Entwürfe sichten",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.read",
+          "act.analyse"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Notizen zum Entwurf",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "konzepte"
+        ]
+      },
+      {
+        "id": "pr3x",
+        "label": "Kriteriengeleitet rückmelden",
+        "funktion": [
+          "diagnose",
+          "metakognition"
+        ],
+        "handlung": [
+          "act.give_feedback",
+          "act.justify"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "schriftliches oder mündliches Peer-Feedback",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "haupt",
+        "zeitanteil": 35,
+        "wissensart": [
+          "konzepte",
+          "prozeduren"
+        ],
+        "methoden": [
+          "peer-feedback-rubric",
+          "zwei-sterne-ein-wunsch"
+        ]
+      },
+      {
+        "id": "pr4x",
+        "label": "Überarbeiten und Revision planen",
+        "funktion": [
+          "metakognition",
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.plan",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Revisionsplan oder überarbeiteter Abschnitt",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 20,
+        "wissensart": [
+          "konzepte",
+          "prozeduren"
+        ],
+        "methoden": [
+          "schreibkonferenz"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pruefungsvorbereitung",
+    "label": "Prüfungsvorbereitung (Erwartungen klären – Lernstand – Lücken schließen – Probeabruf)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); Wiederholung vor Klassenarbeit und Prüfung; Abruf und verteiltes Üben nach Dunlosky et al. 2013",
+    "schritte": [
+      {
+        "id": "pv1",
+        "label": "Prüfungserwartungen klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.read"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Übersicht über Prüfungsstoff und Aufgabenformate",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 10,
+        "methoden": [
+          "advance-organizer"
+        ]
+      },
+      {
+        "id": "pv2",
+        "label": "Lernstand diagnostizieren",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "eigene Lückenliste",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "haupt",
+        "zeitanteil": 15,
+        "wissensart": [
+          "fakten",
+          "prozeduren"
+        ]
+      },
+      {
+        "id": "pv3",
+        "label": "Lücken gezielt schließen",
+        "funktion": [
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.recall"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "bearbeitete Übungsaufgaben",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "haupt",
+        "zeitanteil": 50,
+        "wissensart": [
+          "prozeduren",
+          "fakten",
+          "konzepte"
+        ],
+        "methoden": [
+          "verschachteltes-ueben",
+          "peer-tutoring"
+        ]
+      },
+      {
+        "id": "pv4",
+        "label": "Probeabruf und Sicherheit",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Probeabruf mit Selbstkontrolle",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "sicherung",
+        "zeitanteil": 25,
+        "wissensart": [
+          "prozeduren",
+          "fakten"
+        ],
+        "methoden": [
+          "abrufquiz",
+          "multiple-choice-test"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flipped-qa",
+    "label": "Flipped Classroom: Präsenzphase (Fragen erheben – klären – anwenden – sichern)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); Präsenzphase nach asynchronem Input; Just-in-Time-Teaching nach Novak et al. 1999",
+    "schritte": [
+      {
+        "id": "fq1",
+        "label": "Verständnisfragen aus dem Input erheben",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Fragenliste",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "methoden": [
+          "live-abstimmung",
+          "just-in-time-teaching"
+        ]
+      },
+      {
+        "id": "fq2",
+        "label": "Gezielt klären",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "geklärte Fragen",
+        "ziel": "konzept-gesichert",
+        "rolle": "haupt",
+        "zeitanteil": 25,
+        "wissensart": [
+          "konzepte"
+        ],
+        "methoden": [
+          "peer-instruction",
+          "lehrgespraech"
+        ]
+      },
+      {
+        "id": "fq3",
+        "label": "Anwenden und vertiefen",
+        "funktion": [
+          "anwendung"
+        ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.analyse"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "bearbeitete Anwendungsaufgabe",
+        "ziel": "transfer-gezeigt",
+        "rolle": "haupt",
+        "zeitanteil": 45,
+        "wissensart": [
+          "konzepte",
+          "prozeduren"
+        ],
+        "methoden": [
+          "transferaufgabe",
+          "fallstudie",
+          "team-based-learning"
+        ]
+      },
+      {
+        "id": "fq4",
+        "label": "Sichern und Ausblick",
+        "funktion": [
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Zusammenfassung",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "sicherung",
+        "zeitanteil": 15,
+        "wissensart": [
+          "konzepte"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sel-regulation",
+    "label": "Sozial-emotionales Training (Wahrnehmen – Strategie modellieren – üben – vereinbaren)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); Selbstregulation und soziales Lernen (Förderschwerpunkt emotional-sozial, Klassenrat); Ablauf nach CASEL-SAFE-Prinzip (Durlak et al. 2011)",
+    "schritte": [
+      {
+        "id": "sel1",
+        "label": "Gefühle und Auslöser wahrnehmen",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.observe",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "benannte Gefühle und Auslöser",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "methoden": [
+          "blitzlicht"
+        ]
+      },
+      {
+        "id": "sel2",
+        "label": "Strategie modellieren",
+        "funktion": [
+          "erwerb"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Strategiekarte",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 25,
+        "wissensart": [
+          "prozeduren",
+          "einstellungen"
+        ],
+        "methoden": [
+          "lernen-am-modell"
+        ]
+      },
+      {
+        "id": "sel3",
+        "label": "Geschützt üben",
+        "funktion": [
+          "konsolidierung",
+          "anwendung"
+        ],
+        "handlung": [
+          "act.perform_movement",
+          "act.negotiate",
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "erprobte Strategie",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "haupt",
+        "zeitanteil": 40,
+        "wissensart": [
+          "prozeduren",
+          "einstellungen"
+        ]
+      },
+      {
+        "id": "sel4",
+        "label": "Kurz reflektieren und vereinbaren",
+        "funktion": [
+          "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Vereinbarung",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 20,
+        "wissensart": [
+          "einstellungen"
+        ],
+        "methoden": [
+          "strukturierte-gruppenreflexion",
+          "klassenrat"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "erkundung",
+    "label": "Erkundung vor Ort (Vorbereiten – Erkunden – Auswerten – Reflektieren)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); fehlende Kette für Exkursionen und Unterrichtsgänge (Gold: passt_keine); Ablauf nach Exkursionsdidaktik (Hemmer & Uphues 2009)",
+    "schritte": [
+      {
+        "id": "ek1",
+        "label": "Erkundung vorbereiten: Fragen und Aufträge",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.plan"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Beobachtungsaufträge",
+        "ziel": "problem-erschlossen",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "methoden": [
+          "stummer-impuls"
+        ]
+      },
+      {
+        "id": "ek2",
+        "label": "Vor Ort erkunden und festhalten",
+        "funktion": [
+          "erwerb"
+        ],
+        "handlung": [
+          "act.observe",
+          "act.investigate",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Feldnotizen",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 45,
+        "wissensart": [
+          "konzepte",
+          "fakten"
+        ],
+        "methoden": [
+          "exkursion",
+          "feldprotokoll-kartierung",
+          "experteninterview"
+        ]
+      },
+      {
+        "id": "ek3",
+        "label": "Befunde auswerten und ordnen",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.analyse",
+          "act.compare",
+          "act.present"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "geordnete Befunde",
+        "ziel": "konzept-gesichert",
+        "rolle": "sicherung",
+        "zeitanteil": 25,
+        "wissensart": [
+          "konzepte"
+        ],
+        "methoden": [
+          "concept-mapping"
+        ]
+      },
+      {
+        "id": "ek4",
+        "label": "Erkundung reflektieren",
+        "funktion": [
+          "metakognition"
+        ],
+        "handlung": [
+          "act.monitor_adjust",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "offene Fragen und Folgerungen",
+        "ziel": "lernen-reflektiert",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "methoden": [
+          "blitzlicht"
+        ],
+        "entfaelltBisMin": 50
+      }
+    ]
+  },
+  {
+    "id": "recherche",
+    "label": "Recherchieren (Frage – Suchen – Prüfen – Ordnen – Darstellen)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); fehlende Kette für Recherche- und Informationsstunden (Gold: passt_keine); Ablauf nach dem Big6-Modell (Eisenberg & Berkowitz 1990)",
+    "schritte": [
+      {
+        "id": "rc1",
+        "label": "Frage klären und Suchplan aufstellen",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.plan"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Recherchefrage und Suchbegriffe",
+        "ziel": "problem-erschlossen",
+        "rolle": "rand",
+        "zeitanteil": 15
+      },
+      {
+        "id": "rc2",
+        "label": "Informationen suchen",
+        "funktion": [
+          "erwerb"
+        ],
+        "handlung": [
+          "act.investigate",
+          "act.read"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Fundstellen",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "fakten",
+          "konzepte"
+        ],
+        "methoden": [
+          "webquest",
+          "text-exzerpieren"
+        ]
+      },
+      {
+        "id": "rc3",
+        "label": "Quellen prüfen und auswählen",
+        "funktion": [
+          "verstehen"
+        ],
+        "handlung": [
+          "act.judge",
+          "act.compare"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "geprüfte Quellen",
+        "ziel": "konzept-gesichert",
+        "rolle": "haupt",
+        "zeitanteil": 20,
+        "wissensart": [
+          "konzepte"
+        ]
+      },
+      {
+        "id": "rc4",
+        "label": "Ordnen und darstellen",
+        "funktion": [
+          "anwendung"
+        ],
+        "handlung": [
+          "act.create",
+          "act.present"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Ergebnisdarstellung",
+        "ziel": "transfer-gezeigt",
+        "rolle": "sicherung",
+        "zeitanteil": 35,
+        "wissensart": [
+          "konzepte",
+          "fakten"
+        ],
+        "methoden": [
+          "lernplakat",
+          "galeriemethode"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "auftakt",
+    "label": "Auftakt einer Einheit (Ankommen – Erwartungen – Überblick – Vorhaben planen)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-16): Lücke im Gold-Set (770 blind gelabelte Fälle: 300er und WLO); fehlende Kette für Einstiegs- und Orientierungsstunden einer Reihe oder eines Kurses (Gold: passt_keine); Advance Organizer nach Ausubel 1960",
+    "schritte": [
+      {
+        "id": "au1",
+        "label": "Ankommen und Vorwissen zeigen",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "sichtbares Vorwissen",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 20,
+        "methoden": [
+          "soziometrie-aufstellung",
+          "abc-liste",
+          "kwl-methode"
+        ]
+      },
+      {
+        "id": "au2",
+        "label": "Erwartungen und Fragen sammeln",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.ask",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Fragen- und Erwartungsliste",
+        "ziel": "fehlvorstellungen-sichtbar",
+        "rolle": "haupt",
+        "zeitanteil": 25,
+        "wissensart": [
+          "einstellungen",
+          "konzepte"
+        ],
+        "methoden": [
+          "placemat"
+        ]
+      },
+      {
+        "id": "au3",
+        "label": "Überblick über das Vorhaben",
+        "funktion": [
+          "erwerb"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.read"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Themenlandkarte",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "konzepte"
+        ],
+        "methoden": [
+          "advance-organizer"
+        ]
+      },
+      {
+        "id": "au4",
+        "label": "Vorhaben und Ziele vereinbaren",
+        "funktion": [
+          "metakognition"
+        ],
+        "handlung": [
+          "act.plan",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "Arbeitsplan oder Themenwahl",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 25,
+        "wissensart": [
+          "einstellungen"
         ]
       }
     ]

@@ -94,6 +94,27 @@ Zieltypen mit geordneten Lernfunktionen und Zielzuständen (nach Oser & Baeriswy
 | `s3` | Gelenkt üben |  |  |
 | `s4` | Frei anwenden |  |  |
 | `s5` | Rückmeldung geben und reflektieren |  |  |
+| `text-medienanalyse` | Text- und Medienanalyse (Leitfrage – Erschließen – Analysieren – Deuten – Sichern) |  |  |
+| `tma1` | Kontext und Leitfrage klären |  |  |
+| `tma2` | Erstes Erschließen |  |  |
+| `tma3` | Analysieren nach Kriterien |  |  |
+| `tma4` | Deuten und Urteil begründen |  |  |
+| `tma5` | Ergebnisse sichern und reflektieren |  |  |
+| `diagnostizieren-foerdern` | Diagnostizieren und fördern (Lernstand – Auswerten – Fördern – erneut prüfen) |  |  |
+| `dif1` | Lernstand erheben |  |  |
+| `dif2` | Fehler und Bedarf auswerten |  |  |
+| `dif3` | Gezielt unterstützen und üben |  |  |
+| `dif4` | Lernfortschritt erneut prüfen |  |  |
+| `spielbasiert` | Spielbasiert lernen (Spiel rahmen – Spielen – Erlebtes versprachlichen) |  |  |
+| `spi1` | Spiel rahmen und Regeln klären |  |  |
+| `spi2` | Spielen und handelnd üben |  |  |
+| `spi3` | Erlebtes versprachlichen und sichern |  |  |
+| `design-zyklus` | Entwerfen, bauen, testen, verbessern (Designzyklus) |  |  |
+| `des1` | Aufgabe und Kriterien klären |  |  |
+| `des2` | Entwerfen |  |  |
+| `des3` | Bauen und Prototyp erstellen |  |  |
+| `des4` | Gegen Kriterien testen |  |  |
+| `des5` | Verbessern und begründen |  |  |
 | `erfahrung` | Erfahrung reflektieren (Impuls – Erfahrungen äußern – austauschen – einordnen) |  |  |
 | `er1` | Impuls aufnehmen und an eigene Erfahrungen anknüpfen |  |  |
 | `er2` | Eigene Erfahrungen und Sichtweisen äußern und austauschen |  |  |
@@ -119,5 +140,40 @@ Zieltypen mit geordneten Lernfunktionen und Zielzuständen (nach Oser & Baeriswy
 | `qa2` | Quelle beschreiben und erschließen |  |  |
 | `qa3` | Analysieren, in den Kontext stellen und mit anderen Quellen vergleichen |  |  |
 | `qa4` | Deuten und Sach- oder Werturteil begründen |  |  |
+| `peer-review-feedback` | Peer-Review und Überarbeitung (Kriterien – Sichten – Rückmelden – Revisionsplan) |  |  |
+| `pr1x` | Begutachtungskriterien klären |  |  |
+| `pr2x` | Fremde Entwürfe sichten |  |  |
+| `pr3x` | Kriteriengeleitet rückmelden |  |  |
+| `pr4x` | Überarbeiten und Revision planen |  |  |
+| `pruefungsvorbereitung` | Prüfungsvorbereitung (Erwartungen klären – Lernstand – Lücken schließen – Probeabruf) |  |  |
+| `pv1` | Prüfungserwartungen klären |  |  |
+| `pv2` | Lernstand diagnostizieren |  |  |
+| `pv3` | Lücken gezielt schließen |  |  |
+| `pv4` | Probeabruf und Sicherheit |  |  |
+| `flipped-qa` | Flipped Classroom: Präsenzphase (Fragen erheben – klären – anwenden – sichern) |  |  |
+| `fq1` | Verständnisfragen aus dem Input erheben |  |  |
+| `fq2` | Gezielt klären |  |  |
+| `fq3` | Anwenden und vertiefen |  |  |
+| `fq4` | Sichern und Ausblick |  |  |
+| `sel-regulation` | Sozial-emotionales Training (Wahrnehmen – Strategie modellieren – üben – vereinbaren) |  |  |
+| `sel1` | Gefühle und Auslöser wahrnehmen |  |  |
+| `sel2` | Strategie modellieren |  |  |
+| `sel3` | Geschützt üben |  |  |
+| `sel4` | Kurz reflektieren und vereinbaren |  |  |
+| `erkundung` | Erkundung vor Ort (Vorbereiten – Erkunden – Auswerten – Reflektieren) |  |  |
+| `ek1` | Erkundung vorbereiten: Fragen und Aufträge |  |  |
+| `ek2` | Vor Ort erkunden und festhalten |  |  |
+| `ek3` | Befunde auswerten und ordnen |  |  |
+| `ek4` | Erkundung reflektieren |  |  |
+| `recherche` | Recherchieren (Frage – Suchen – Prüfen – Ordnen – Darstellen) |  |  |
+| `rc1` | Frage klären und Suchplan aufstellen |  |  |
+| `rc2` | Informationen suchen |  |  |
+| `rc3` | Quellen prüfen und auswählen |  |  |
+| `rc4` | Ordnen und darstellen |  |  |
+| `auftakt` | Auftakt einer Einheit (Ankommen – Erwartungen – Überblick – Vorhaben planen) |  |  |
+| `au1` | Ankommen und Vorwissen zeigen |  |  |
+| `au2` | Erwartungen und Fragen sammeln |  |  |
+| `au3` | Überblick über das Vorhaben |  |  |
+| `au4` | Vorhaben und Ziele vereinbaren |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._
