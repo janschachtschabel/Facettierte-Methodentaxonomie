@@ -66,16 +66,16 @@ export const SOFT_WEIGHTS = {
   techUnasked: 3,
   textDistance: 1.5,
   evidence: { A: 0, B: 0.5, C: 1, none: 1.5 },
-  draft: 0.5,
+  draft: 1.2,
   functionPosition: 0.3,
   vorbereitungPerMin: 0.005,
-  fachbereichPasst: -0.5,
+  fachbereichPasst: -1.5,
   fachbereichFremd: 5,
   mentioned: -10,
   raumUngenutztHaupt: 4,
   raumUngenutztRand: 1.5,
   ohnePraxisImHauptschritt: 2.5,
-  begleitziel: -0.5,
+  begleitziel: -0.2,
   bevorzugt: -5,
   spezialisiertOhneAnlass: 4.0,
   // Schrittpassung (2026-12-12), kalibriert am Phasenurteil (Stufen 1,5/2,5/5): 5 gewann knapp. A penalty for social
@@ -96,8 +96,14 @@ export function rankingGrade(
   return (['A', 'B', 'C'] as const).find((g) => grades.includes(g)) || null;
 }
 
-/** Candidates within this distance of the best soft score count as equivalent. */
-export const EQUIVALENCE_TOLERANCE = 0.75;
+/**
+ * Candidates within this distance of the best soft score count as equivalent. 0.25 with draft 1.2 and
+ * fachbereichPasst -1.5 (from ketten-fix-v2-sprint, calibrated on method-gold-60): blind 88:62 on 150 changed WLO plans
+ * (Kettenfix 2026-12-17, docs/qualitaet/2026-12-17-kettenfix-messungen.md).
+ */
+export const EQUIVALENCE_TOLERANCE = 0.25;
+/** Toleranz für einen anderen Vorschlag (variante > 0): weiter als früher (0,75), weil fachbereichPasst jetzt um 1 Punkt stärker trennt. */
+export const VARIANTEN_TOLERANZ = 1.5;
 
 export interface SoftScoreTrace {
   gesamt: number;
@@ -203,7 +209,10 @@ const compareHard = (a: number[], b: number[]) => {
  * hash still orders them among themselves). Everything else follows by soft score.
  * `tolerance: 0` gives a plain best-first list (used for single-phase proposals).
  */
-export function pickOrder<T>(items: Array<Rankable<T>>, seed: string, variante = 0, tolerance = EQUIVALENCE_TOLERANCE): T[] {
+export function pickOrder<T>(items: Array<Rankable<T>>, seed: string, variante = 0, toleranz?: number): T[] {
+  // „Anderer Vorschlag“ (variante > 0) sucht unter einem weiteren Kreis Gleichwertiger, sonst gäbe die enge Toleranz
+  // meist denselben Plan zurück.
+  const tolerance = toleranz ?? (variante > 0 ? VARIANTEN_TOLERANZ : EQUIVALENCE_TOLERANCE);
   const key = `${seed}#${variante}`;
   const plain = (a: Rankable<T>, b: Rankable<T>) =>
     compareHard(a.hard, b.hard) || a.soft - b.soft || stableHash(key, a.id) - stableHash(key, b.id) || a.id.localeCompare(b.id);
