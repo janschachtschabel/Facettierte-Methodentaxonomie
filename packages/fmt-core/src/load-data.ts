@@ -4,6 +4,7 @@ import type { OehSubjectCrosswalk } from './fach.js';
 import type { WloMaterialrollen } from './types.js';
 import type { MaterialAuszeichnung, MaterialVokabulare } from './materialentwurf.js';
 import type { QualitaetEntwurf } from './fmt4/qualitaet.js';
+import type { Kettenmodell } from './kettenmodell.js';
 import type { Arrangement, Aussageart, Baustein, FacetMeta, FmtData, FmtMeta, Funktionskette, Passungsregel, Merkmal, Scheme, PlanungsprofileRegelsatz, TeilgruppenRegelsatz, WFeld } from './types.js';
 
 export function loadFmtData(dataDir: string): FmtData {
@@ -52,6 +53,9 @@ export function loadFmtData(dataDir: string): FmtData {
   const qualitaetPfad = path.join(dataDir, 'entwurf', 'qualitaetshinweise.json');
   const qualitaetEntwurf = fs.existsSync(qualitaetPfad) ? readJson<QualitaetEntwurf>('entwurf/qualitaetshinweise.json') : undefined;
 
+  // Gelernte Kettenwahl (Kettenfix 2026-12-16), optional.
+  const kettenmodell = fs.existsSync(path.join(dataDir, 'kettenmodell.json')) ? readJson<Kettenmodell>('kettenmodell.json') : undefined;
+
   return {
     VERSION: meta.version,
     NS: meta.NS,
@@ -65,6 +69,7 @@ export function loadFmtData(dataDir: string): FmtData {
     arten: vocab.arten,
     merkmale: vocab.merkmale,
     ketten,
+    kettenmodell,
     regeln,
     teilgruppen,
     planungsprofile,

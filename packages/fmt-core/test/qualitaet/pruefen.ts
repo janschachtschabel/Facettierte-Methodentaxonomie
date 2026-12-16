@@ -70,7 +70,7 @@ export function pruefeFall(fall: Qualitaetsfall, M: FmtMatcher, D: FmtData): Fal
     const alle = einsaetze(r.arrangement.ablauf);
 
     add('gueltig', Boolean(r.pruefung?.gueltig) && (r.offen || []).length === 0, JSON.stringify(r.pruefung?.meldungen || r.offen));
-    if (e.kette) add('kette', r.kette?.id === e.kette, `erwartet ${e.kette}, erhalten ${r.kette?.id}`);
+    if (e.kette) add('kette', ([] as string[]).concat(e.kette).includes(r.kette?.id ?? ''), `erwartet ${e.kette}, erhalten ${r.kette?.id}`);
     if (e.ketteNicht) add('ketteNicht', r.kette?.id !== e.ketteNicht, `Kette ${r.kette?.id}`);
     if (e.schwach) {
       const gemeldet = new Set(((r as unknown as { schwachBesetzt?: Array<{ schritt: string }> }).schwachBesetzt || []).map((x) => x.schritt));

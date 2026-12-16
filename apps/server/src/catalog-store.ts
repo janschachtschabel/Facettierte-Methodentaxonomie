@@ -283,6 +283,11 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   const bundleJson = read('catalog.bundle.json');
   const bundle = JSON.parse(bundleJson) as CatalogBundle;
   const etag = `"${bundle.versionHash}"`;
+  // FMT_KETTENMODELL: "aus" plant ohne gelernte Kettenwahl (nur Regeln), ein Dateipfad lädt ein anderes Modell
+  // (Messungen, z. B. ein Holdout-Modell). Ohne Angabe gilt das Modell aus dem Katalog (data/kettenmodell.json).
+  const kmEinstellung = process.env.FMT_KETTENMODELL;
+  if (kmEinstellung === 'aus') bundle.kettenmodell = undefined;
+  else if (kmEinstellung) bundle.kettenmodell = JSON.parse(fs.readFileSync(kmEinstellung, 'utf8'));
 
   const data: FmtData = {
     VERSION: bundle.version,
@@ -297,6 +302,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     arten: bundle.arten,
     merkmale: bundle.merkmale,
     ketten: bundle.ketten,
+    kettenmodell: bundle.kettenmodell,
     regeln: bundle.regeln,
     teilgruppen: bundle.teilgruppen,
     planungsprofile: bundle.planungsprofile,

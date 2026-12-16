@@ -47,10 +47,11 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
     await app.close();
   });
 
-  it('B1: ohne Schrift – die Phase nennt den fehlenden Schriftbedarf der übrigen Methoden, REST wie MCP', async () => {
+  it('B1: ohne Schrift – der Plan nennt den fehlenden Schriftbedarf der übrigen Methoden, REST wie MCP', async () => {
+    // Seit der gelernten Kettenwahl (Kettenfix 2026-12-16) passt eine Kette in die 20 Minuten; vorher fiel der Plan
+    // auf eine Phase zurück. Der Hinweis gilt für beide Formen.
     const text = 'Deutsch Klasse 1, 22 Kinder, 20 Minuten, Bildergeschichte beschreiben, die Kinder können noch nicht lesen und schreiben';
     for (const p of [await rest({ text }), await mcp({ text })]) {
-      expect(p.modus).toBe('phase');
       expect(p.erkannteKriterien.ohneSchrift).toEqual(['lesen', 'schreiben']);
       expect(p.hinweise).toContainEqual(expect.stringMatching(/Für die übrigen Methoden ist kein Schriftbedarf angegeben; prüfe/));
     }
