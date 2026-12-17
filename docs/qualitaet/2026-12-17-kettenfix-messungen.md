@@ -94,6 +94,31 @@ Das Gold der Zielart ist fast nie wörtlich im Text belegt, sondern vom Gutachte
 
 Folgerung: Der Abstand zum Orakel liegt nicht in fehlenden Wortformen, sondern im Erschließen der Absicht aus dem ganzen Szenario. Ohne Sprachmodell ist die Kettenwahl damit nahe an dem, was der Text an der Oberfläche hergibt. Im MCP-Weg setzt das Sprachmodell des Nutzers Zielart und Lernhandlung selbst; dort wirkt der Orakelgewinn direkt.
 
+### 3.6 Zielart und Lernhandlung per Sprachmodell gelesen
+
+Ein kleines Sprachmodell (Claude Haiku) las für alle 770 Szenarien nur Zielart und Lernhandlung (Auftrag `evaluation/kettenfix/llm-lesen-AUFTRAG.md`, Werte und Definitionen wie im Parameter-Gold, Ergebnis `llm-lesen-haiku.jsonl`).
+
+| | Leser (Regeln) | Sprachmodell |
+|---|---:|---:|
+| Zielart richtig (alle 755 Fälle) | 16 % (30 % gelesen, davon 54 % richtig) | 76,6 % |
+| Lernhandlung, Schnitt mit Gold | 44 % | 85,5 % |
+
+Wirkung auf die Kettenwahl (akzeptable Kette laut Ketten-Gold):
+
+| Variante | CV (3 Faltungen) | Holdout p+f (trainiert auf q+w) |
+|---|---:|---:|
+| Kettenmodell wie main | 69,6 % | 66,3 % |
+| + Zielart vom Sprachmodell | 77,7 % | 74,9 % |
+| + Lernhandlung vom Sprachmodell | 74,9 % | 73,2 % |
+| + beides | 79,2 % | 79,0 % |
+| + beides aus dem Gold (Orakel) | 79,0 % | 75,3 % |
+
+Das Sprachmodell erreicht damit den Orakelgewinn aus 3.3. Werden die gelesenen Werte als Anfragefelder an die unveränderte Engine gegeben (wie im MCP-Weg, Zielart entscheidet dann per Regel, das Kettenmodell greift nicht), sind 76,2 % der Ketten auf allen vier Sätzen akzeptabel, ohne dass dafür etwas am Gold trainiert ist (Skript `plaene.mts` mit `FMT_LESEN`).
+
+Blindurteil der Pläne (Fable, 120 Pläne aus Prüf- und Frischsatz): 64:55 für die gelesenen Felder, p = 0,46. Der Vergleichsstand nutzt das Kettenmodell, das auf allen Gold-Fällen trainiert ist, und wählt auf diesen Fällen daher besser als auf neuen Texten; wo nur der Vergleichsstand die akzeptable Kette traf, gewann er 16:6, umgekehrt 9:3. Bei gleicher Kette gewannen die gelesenen Felder 25:15 (die Lernhandlung lenkt auch die Methodenwahl). Ein fairer Blindvergleich braucht ein Kettenmodell, das die gelesenen Werte als Merkmal nutzt und ohne die Prüffälle trainiert ist.
+
+Folgerung: Der Engpass der Kettenwahl ist das Erschließen der Absicht. Ein Sprachmodell leistet das gut; im KI-freien Weg (Baukasten) bleibt es beim Stand aus 3.5.
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold

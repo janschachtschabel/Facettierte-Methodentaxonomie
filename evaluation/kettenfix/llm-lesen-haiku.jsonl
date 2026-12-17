@@ -1,0 +1,770 @@
+{"fall": "p-76f0f64d", "zielart": "konzepte", "handlung": ["act.create", "act.explain"]}
+{"fall": "p-ddfa190b", "zielart": "erfahrung", "handlung": ["act.justify", "act.write"]}
+{"fall": "q-115", "zielart": "problemloesen", "handlung": ["act.create", "act.investigate"]}
+{"fall": "p-dbf88c53", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "f-e0df8b47", "zielart": "konzepte", "handlung": ["act.explain", "act.write"]}
+{"fall": "q-241", "zielart": "gestalten", "handlung": ["act.create", "act.give_feedback"]}
+{"fall": "f-029c8253", "zielart": "konzepte", "handlung": ["act.compare", "act.explain"]}
+{"fall": "q-105", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.create"]}
+{"fall": "q-186", "zielart": "handlung", "handlung": ["act.execute_procedure", "act.explain"]}
+{"fall": "q-170", "zielart": "simulation", "handlung": ["act.negotiate", "act.analyse"]}
+{"fall": "f-39178efe", "zielart": "bewegung", "handlung": ["act.explore", "act.perform_movement"]}
+{"fall": "p-07264267", "zielart": "fakten", "handlung": ["act.read", "act.recall"]}
+{"fall": "f-3a1746fe", "zielart": "prozeduren", "handlung": ["act.analyse", "act.compare"]}
+{"fall": "q-165", "zielart": "gestalten", "handlung": ["act.write", "act.give_feedback"]}
+{"fall": "q-242", "zielart": "urteilen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "f-abad4fc6", "zielart": "prozeduren", "handlung": ["act.observe", "act.execute_procedure"]}
+{"fall": "w-d99c590d", "zielart": "problemloesen", "handlung": ["act.investigate", "act.compare"]}
+{"fall": "w-ced3a1a6", "zielart": "fakten", "handlung": ["act.investigate", "act.recall"]}
+{"fall": "q-31", "zielart": "prozeduren", "handlung": ["act.write"]}
+{"fall": "w-83cc9600", "zielart": "konzepte", "handlung": ["act.execute_procedure", "act.explain"]}
+{"fall": "w-3e341f58", "zielart": "simulation", "handlung": ["act.negotiate", "act.monitor_adjust"]}
+{"fall": "w-e678ca21", "zielart": "konzepte", "handlung": ["act.investigate", "act.present"]}
+{"fall": "w-97973555", "zielart": "urteilen", "handlung": ["act.compare", "act.justify"]}
+{"fall": "p-dcb9b768", "zielart": "konzepte", "handlung": ["act.explain", "act.present"]}
+{"fall": "w-bc8b6f0e", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "f-d90aff23", "zielart": "fakten", "handlung": ["act.read", "act.recall"]}
+{"fall": "p-e7211c79", "zielart": "konzepte", "handlung": ["act.read", "act.judge"]}
+{"fall": "q-158", "zielart": "konzepte", "handlung": ["act.explain", "act.execute_procedure"]}
+{"fall": "w-3aee1254", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "w-bd5fbab3", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.investigate"]}
+{"fall": "q-261", "zielart": "konzepte", "handlung": ["act.analyse", "act.compare"]}
+{"fall": "q-193", "zielart": "handlung", "handlung": ["act.ask", "act.plan"]}
+{"fall": "q-279", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "f-3c146a5a", "zielart": "erfahrung", "handlung": ["act.justify", "act.explain"]}
+{"fall": "f-3a6cd9d4", "zielart": "konzepte", "handlung": ["act.explain", "act.create"]}
+{"fall": "q-269", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-cf0a26f4", "zielart": "gestalten", "handlung": ["act.create", "act.explore"]}
+{"fall": "f-5f38e5cc", "zielart": "konzepte", "handlung": ["act.investigate", "act.create"]}
+{"fall": "p-9c02c9e3", "zielart": "konzepte", "handlung": ["act.compare", "act.describe"]}
+{"fall": "q-46", "zielart": "konzepte", "handlung": ["act.explore", "act.describe"]}
+{"fall": "q-201", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.compare"]}
+{"fall": "w-c1fbeaa3", "zielart": "prozeduren", "handlung": ["act.explore", "act.execute_procedure"]}
+{"fall": "q-108", "zielart": "konzepte", "handlung": ["act.explain", "act.describe"]}
+{"fall": "p-be11ee0a", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "q-131", "zielart": "konzepte", "handlung": ["act.analyse", "act.describe"]}
+{"fall": "q-144", "zielart": "urteilen", "handlung": ["act.judge", "act.compare"]}
+{"fall": "q-98", "zielart": "problemloesen", "handlung": ["act.explore", "act.explain"]}
+{"fall": "f-0453a75c", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "q-233", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "w-3369d623", "zielart": "gestalten", "handlung": ["act.create", "act.explore"]}
+{"fall": "q-212", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.observe"]}
+{"fall": "f-04191598", "zielart": "konzepte", "handlung": ["act.read", "act.explain"]}
+{"fall": "f-b781ff92", "zielart": "gestalten", "handlung": ["act.investigate", "act.create"]}
+{"fall": "w-01c8cd60", "zielart": "konzepte", "handlung": ["act.read", "act.recall"]}
+{"fall": "p-09ec2329", "zielart": "urteilen", "handlung": ["act.analyse", "act.justify"]}
+{"fall": "p-51a5e464", "zielart": "urteilen", "handlung": ["act.justify", "act.present"]}
+{"fall": "p-dbf89962", "zielart": "urteilen", "handlung": ["act.investigate", "act.judge"]}
+{"fall": "p-254ef019", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "w-4c9bb4f4", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "p-7d29d0b3", "zielart": "fakten", "handlung": ["act.read", "act.recall"]}
+{"fall": "w-8014aa98", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.describe"]}
+{"fall": "p-b9ae79e9", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.describe"]}
+{"fall": "q-262", "zielart": "urteilen", "handlung": ["act.compare", "act.analyse"]}
+{"fall": "w-78bfe71b", "zielart": "konzepte", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "p-c4e5705b", "zielart": "konzepte", "handlung": ["act.explain", "act.describe"]}
+{"fall": "w-930ac4d8", "zielart": "konzepte", "handlung": ["act.explore", "act.monitor_adjust"]}
+{"fall": "p-deb42f11", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.explore"]}
+{"fall": "w-2c382e37", "zielart": "konzepte", "handlung": ["act.investigate", "act.analyse"]}
+{"fall": "q-100", "zielart": "konzepte", "handlung": ["act.explain", "act.write"]}
+{"fall": "q-270", "zielart": "gestalten", "handlung": ["act.write"]}
+{"fall": "f-590391e4", "zielart": "fakten", "handlung": ["act.describe", "act.present"]}
+{"fall": "w-c251d024", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "f-4d3b83c4", "zielart": "bewegung", "handlung": ["act.perform_movement", "act.explore"]}
+{"fall": "w-007a1a60", "zielart": "gestalten", "handlung": ["act.create", "act.present"]}
+{"fall": "f-16c2ceec", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.compare"]}
+{"fall": "q-238", "zielart": "urteilen", "handlung": ["act.give_feedback", "act.judge"]}
+{"fall": "w-df210621", "zielart": "konzepte", "handlung": ["act.explain", "act.describe"]}
+{"fall": "q-216", "zielart": "urteilen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "q-125", "zielart": "erfahrung", "handlung": ["act.justify", "act.describe"]}
+{"fall": "q-232", "zielart": "konzepte", "handlung": ["act.explain", "act.judge"]}
+{"fall": "w-44821670", "zielart": "konzepte", "handlung": ["act.explain", "act.analyse"]}
+{"fall": "f-e806e4d5", "zielart": "bewegung", "handlung": ["act.explore", "act.perform_movement"]}
+{"fall": "p-db41cfde", "zielart": "konzepte", "handlung": ["act.explain", "act.judge"]}
+{"fall": "w-8f6f5579", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "w-088e907d", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "f-dbe1657b", "zielart": "konzepte", "handlung": ["act.investigate", "act.judge"]}
+{"fall": "q-152", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "f-d3619ee0", "zielart": "simulation", "handlung": ["act.justify", "act.analyse"]}
+{"fall": "q-124", "zielart": "simulation", "handlung": ["act.negotiate", "act.explore"]}
+{"fall": "q-74", "zielart": "konzepte", "handlung": ["act.explain", "act.describe"]}
+{"fall": "f-d16bd636", "zielart": "prozeduren", "handlung": ["act.ask", "act.recall"]}
+{"fall": "f-305e941c", "zielart": "gestalten", "handlung": ["act.create", "act.explore"]}
+{"fall": "f-62d79474", "zielart": "bewegung", "handlung": ["act.perform_movement", "act.explore"]}
+{"fall": "f-92e2f5af", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "f-7dbd0df8", "zielart": "problemloesen", "handlung": ["act.plan", "act.judge"]}
+{"fall": "w-068b2344", "zielart": "prozeduren", "handlung": ["act.explore", "act.plan"]}
+{"fall": "q-227", "zielart": "rezeption", "handlung": ["act.read", "act.judge"]}
+{"fall": "q-30", "zielart": "konzepte", "handlung": ["act.compare"]}
+{"fall": "q-259", "zielart": "prozeduren", "handlung": ["act.listen_watch"]}
+{"fall": "q-126", "zielart": "prozeduren", "handlung": ["act.describe"]}
+{"fall": "f-c7629571", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "f-6f53d5d6", "zielart": "rezeption", "handlung": ["act.read", "act.explain"]}
+{"fall": "q-44", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "p-2d7a57a1", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "w-32f56e3c", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "q-213", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-283", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-d2e4553b", "zielart": "konzepte", "handlung": ["act.explain", "act.analyse"]}
+{"fall": "f-ea436261", "zielart": "konzepte", "handlung": ["act.compare", "act.justify"]}
+{"fall": "q-237", "zielart": "konzepte", "handlung": ["act.observe", "act.explain"]}
+{"fall": "q-168", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "w-a58afaf5", "zielart": "erfahrung", "handlung": ["act.describe", "act.listen_watch"]}
+{"fall": "w-08c362d1", "zielart": "konzepte", "handlung": ["act.explain", "act.create"]}
+{"fall": "q-6", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "w-c4695ac1", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "w-8016350c", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "q-87", "zielart": "fakten", "handlung": ["act.explain"]}
+{"fall": "f-e2a055ae", "zielart": "prozeduren", "handlung": ["act.create"]}
+{"fall": "w-e9143650", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-51", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-8", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "w-32313726", "zielart": "urteilen", "handlung": ["act.judge", "act.write"]}
+{"fall": "w-357fbafa", "zielart": "prozeduren", "handlung": ["act.create", "act.explain"]}
+{"fall": "p-42c12179", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "q-265", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "q-249", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-53704a33", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.monitor_adjust"]}
+{"fall": "p-a3e9a48f", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-24ed5777", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "q-99", "zielart": "prozeduren", "handlung": ["act.write"]}
+{"fall": "f-98434280", "zielart": "erfahrung", "handlung": ["act.write"]}
+{"fall": "f-3daf36a2", "zielart": "konzepte", "handlung": ["act.analyse"]}
+{"fall": "p-0adbd1d3", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "f-5a899374", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-22c4c687", "zielart": "konzepte", "handlung": ["act.explain", "act.analyse"]}
+{"fall": "p-ab4a1768", "zielart": "prozeduren", "handlung": ["act.create"]}
+{"fall": "q-263", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-136", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "q-4", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-23458665", "zielart": "konzepte", "handlung": ["act.describe"]}
+{"fall": "w-4f2e1649", "zielart": "problemloesen", "handlung": ["act.create", "act.analyse"]}
+{"fall": "q-222", "zielart": "prozeduren", "handlung": ["act.plan"]}
+{"fall": "f-64543c00", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.judge"]}
+{"fall": "p-e2178033", "zielart": "konzepte", "handlung": ["act.perform_movement", "act.explain"]}
+{"fall": "w-e9f99489", "zielart": "rezeption", "handlung": ["act.analyse"]}
+{"fall": "f-06607c06", "zielart": "problemloesen", "handlung": ["act.plan"]}
+{"fall": "q-16", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-68", "zielart": "erfahrung", "handlung": ["act.describe"]}
+{"fall": "q-112", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "q-229", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-4327217d", "zielart": "erfahrung", "handlung": ["act.judge", "act.plan"]}
+{"fall": "q-95", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "w-a2e837cd", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "f-78e40961", "zielart": "konzepte", "handlung": ["act.read", "act.compare"]}
+{"fall": "w-68bde880", "zielart": "problemloesen", "handlung": ["act.execute_procedure"]}
+{"fall": "p-49beb579", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "f-1af1d2bf", "zielart": "erfahrung", "handlung": ["act.describe"]}
+{"fall": "q-41", "zielart": "konzepte", "handlung": ["act.explain", "act.create"]}
+{"fall": "q-293", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-d4d7a4a3", "zielart": "rezeption", "handlung": ["act.analyse"]}
+{"fall": "q-26", "zielart": "problemloesen", "handlung": ["act.analyse"]}
+{"fall": "w-003aa19e", "zielart": "konzepte", "handlung": ["act.investigate"]}
+{"fall": "q-81", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-bc7083f2", "zielart": "konzepte", "handlung": ["act.investigate"]}
+{"fall": "q-27", "zielart": "prozeduren", "handlung": ["act.listen_watch"]}
+{"fall": "q-1", "zielart": "konzepte", "handlung": ["act.execute_procedure"]}
+{"fall": "f-1f0e19ac", "zielart": "problemloesen", "handlung": ["act.plan"]}
+{"fall": "w-cb1bc1af", "zielart": "urteilen", "handlung": ["act.judge", "act.create"]}
+{"fall": "p-5b77de1b", "zielart": "konzepte", "handlung": ["act.describe"]}
+{"fall": "q-235", "zielart": "konzepte", "handlung": ["act.analyse"]}
+{"fall": "w-136ef6c8", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-49c37e6f", "zielart": "erfahrung", "handlung": ["act.listen_watch"]}
+{"fall": "f-753ecc2d", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "w-4066b028", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.judge"]}
+{"fall": "f-d2ce8397", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "p-307b9e6c", "zielart": "konzepte", "handlung": ["act.explain", "act.justify"]}
+{"fall": "q-181", "zielart": "erfahrung", "handlung": ["act.explain"]}
+{"fall": "f-173c62a5", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "w-1f5140a5", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "w-a7114935", "zielart": "konzepte", "handlung": ["act.explain", "act.present"]}
+{"fall": "f-32f43e5a", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "w-4b118c79", "zielart": "konzepte", "handlung": ["act.analyse"]}
+{"fall": "p-d1ee9f78", "zielart": "konzepte", "handlung": ["act.compare"]}
+{"fall": "p-3035a1e6", "zielart": "erfahrung", "handlung": ["act.judge"]}
+{"fall": "p-89177b7b", "zielart": "prozeduren", "handlung": ["act.create", "act.judge"]}
+{"fall": "q-228", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "q-202", "zielart": "konzepte", "handlung": ["act.compare", "act.explain"]}
+{"fall": "f-8a17e807", "zielart": "konzepte", "handlung": ["act.explain", "act.judge"]}
+{"fall": "w-af12059d", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "q-78", "zielart": "urteilen", "handlung": ["act.compare"]}
+{"fall": "p-5db5e2f6", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "w-036fb682", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "w-46853420", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "w-9a29ab9e", "zielart": "simulation", "handlung": ["act.negotiate"]}
+{"fall": "q-129", "zielart": "rezeption", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "q-104", "zielart": "konzepte", "handlung": ["act.compare", "act.plan"]}
+{"fall": "q-39", "zielart": "erfahrung", "handlung": ["act.explore"]}
+{"fall": "w-3597a872", "zielart": "konzepte", "handlung": ["act.investigate", "act.judge"]}
+{"fall": "q-33", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "q-37", "zielart": "fakten", "handlung": ["act.recall", "act.perform_movement"]}
+{"fall": "f-bc7b83fe", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "w-09a2583e", "zielart": "rezeption", "handlung": ["act.read", "act.investigate"]}
+{"fall": "q-54", "zielart": "rezeption", "handlung": ["act.analyse"]}
+{"fall": "f-24a3cf12", "zielart": "konzepte", "handlung": ["act.explain", "act.listen_watch"]}
+{"fall": "q-135", "zielart": "problemloesen", "handlung": ["act.plan"]}
+{"fall": "f-7717cb30", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-aeb305ba", "zielart": "konzepte", "handlung": ["act.listen_watch", "act.analyse"]}
+{"fall": "q-141", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "q-145", "zielart": "konzepte", "handlung": ["act.compare", "act.create"]}
+{"fall": "w-8253a6f1", "zielart": "konzepte", "handlung": ["act.compare", "act.explain"]}
+{"fall": "w-548f5450", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "p-5dd05411", "zielart": "konzepte", "handlung": ["act.explain", "act.justify"]}
+{"fall": "f-68340501", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-16bdf85f", "zielart": "fakten", "handlung": ["act.observe", "act.describe"]}
+{"fall": "f-5fe81145", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "w-2408eb00", "zielart": "erfahrung", "handlung": ["act.read", "act.justify"]}
+{"fall": "w-b356644e", "zielart": "konzepte", "handlung": ["act.explain", "act.justify"]}
+{"fall": "q-96", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-236", "zielart": "handlung", "handlung": ["act.ask", "act.negotiate"]}
+{"fall": "q-28", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "p-3f1a0733", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "w-3f9e1f0f", "zielart": "urteilen", "handlung": ["act.compare", "act.judge"]}
+{"fall": "q-223", "zielart": "problemloesen", "handlung": ["act.plan"]}
+{"fall": "f-8d5a9d16", "zielart": "konzepte", "handlung": ["act.read", "act.explain"]}
+{"fall": "q-288", "zielart": "konzepte", "handlung": ["act.compare"]}
+{"fall": "q-234", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-f6fff6b0", "zielart": "erfahrung", "handlung": ["act.explore", "act.judge"]}
+{"fall": "q-194", "zielart": "prozeduren", "handlung": ["act.read", "act.execute_procedure"]}
+{"fall": "f-fa94b437", "zielart": "konzepte", "handlung": ["act.explain", "act.judge"]}
+{"fall": "q-29", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "q-297", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "q-254", "zielart": "rezeption", "handlung": ["act.analyse"]}
+{"fall": "q-71", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-173", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-93", "zielart": "kondition", "handlung": ["act.perform_movement"]}
+{"fall": "w-339d0873", "zielart": "konzepte", "handlung": ["act.explain", "act.write"]}
+{"fall": "w-b5f315d2", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "q-97", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "w-bd747ed1", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "q-47", "zielart": "rezeption", "handlung": ["act.read", "act.write"]}
+{"fall": "f-294d50e8", "zielart": "konzepte", "handlung": ["act.observe", "act.explain"]}
+{"fall": "f-5e35ed00", "zielart": "erfahrung", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "w-fd2fa6c4", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-2e9a674a", "zielart": "konzepte", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "w-0f46c2d5", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "f-1e8c808d", "zielart": "rezeption", "handlung": ["act.read", "act.compare"]}
+{"fall": "f-40d1c015", "zielart": "erfahrung", "handlung": ["act.describe", "act.justify"]}
+{"fall": "p-5e118a0b", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "q-187", "zielart": "handlung", "handlung": ["act.negotiate"]}
+{"fall": "p-da3768e6", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "q-226", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "p-69942dac", "zielart": "konzepte", "handlung": ["act.describe", "act.analyse"]}
+{"fall": "w-64f6d8e5", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "p-be52f12a", "zielart": "urteilen", "handlung": ["act.analyse", "act.give_feedback"]}
+{"fall": "q-142", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "q-9", "zielart": "erfahrung", "handlung": ["act.explore"]}
+{"fall": "w-7e7a7587", "zielart": "kondition", "handlung": ["act.perform_movement"]}
+{"fall": "w-bfe34b49", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "f-50b96834", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "p-1b4ae163", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-8e544cbf", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "f-81c2936e", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "q-130", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "q-52", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "w-a36b323f", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "q-36", "zielart": "fakten", "handlung": ["act.describe"]}
+{"fall": "f-01dc8521", "zielart": "konzepte", "handlung": ["act.translate", "act.explain"]}
+{"fall": "q-169", "zielart": "konzepte", "handlung": ["act.compare"]}
+{"fall": "w-53530a3d", "zielart": "gestalten", "handlung": ["act.plan", "act.present"]}
+{"fall": "p-808ede5d", "zielart": "konzepte", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "q-18", "zielart": "simulation", "handlung": ["act.ask"]}
+{"fall": "f-11c496b9", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "q-45", "zielart": "problemloesen", "handlung": ["act.negotiate"]}
+{"fall": "w-a1f2eee0", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "q-154", "zielart": "urteilen", "handlung": ["act.justify"]}
+{"fall": "q-285", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "f-63e14898", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "q-209", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-9cb82f19", "zielart": "urteilen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "w-bd486c55", "zielart": "prozeduren", "handlung": ["act.create", "act.explain"]}
+{"fall": "q-49", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "q-61", "zielart": "simulation", "handlung": ["act.ask"]}
+{"fall": "w-9a242208", "zielart": "konzepte", "handlung": ["act.observe", "act.create"]}
+{"fall": "w-9c9c45ad", "zielart": "urteilen", "handlung": ["act.judge", "act.create"]}
+{"fall": "q-294", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "p-87ae8e0b", "zielart": "konzepte", "handlung": ["act.explain", "act.plan"]}
+{"fall": "p-5327066a", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "q-208", "zielart": "rezeption", "handlung": ["act.read", "act.write"]}
+{"fall": "p-1470acef", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "q-137", "zielart": "rezeption", "handlung": ["act.analyse"]}
+{"fall": "w-c971a7d4", "zielart": "urteilen", "handlung": ["act.investigate", "act.justify"]}
+{"fall": "p-d72848b5", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "f-e960564b", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "f-58f782b0", "zielart": "erfahrung", "handlung": ["act.analyse", "act.describe"]}
+{"fall": "f-d876aca3", "zielart": "konzepte", "handlung": ["act.analyse"]}
+{"fall": "w-8340e1db", "zielart": "konzepte", "handlung": ["act.explain", "act.create"]}
+{"fall": "q-89", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-219", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.analyse"]}
+{"fall": "q-231", "zielart": "problemloesen", "handlung": ["act.analyse", "act.plan"]}
+{"fall": "f-c473393a", "zielart": "gestalten", "handlung": ["act.create", "act.explore"]}
+{"fall": "w-4e461752", "zielart": "urteilen", "handlung": ["act.judge", "act.create"]}
+{"fall": "q-133", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-9301db65", "zielart": "konzepte", "handlung": ["act.analyse", "act.create"]}
+{"fall": "q-224", "zielart": "handlung", "handlung": ["act.execute_procedure"]}
+{"fall": "q-244", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "q-113", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "q-55", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-bbc63d34", "zielart": "konzepte", "handlung": ["act.explain", "act.create"]}
+{"fall": "q-2", "zielart": "prozeduren", "handlung": ["act.read", "act.write"]}
+{"fall": "q-282", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "f-5106e2b7", "zielart": "urteilen", "handlung": ["act.judge", "act.compare"]}
+{"fall": "f-318ca9dd", "zielart": "konzepte", "handlung": ["act.compare", "act.create"]}
+{"fall": "w-41bba744", "zielart": "konzepte", "handlung": ["act.explain", "act.execute_procedure"]}
+{"fall": "q-34", "zielart": "fakten", "handlung": ["act.recall", "act.explore"]}
+{"fall": "q-172", "zielart": "problemloesen", "handlung": ["act.analyse"]}
+{"fall": "f-3acaec89", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "f-f538342b", "zielart": "erfahrung", "handlung": ["act.analyse"]}
+{"fall": "f-0a77d067", "zielart": "urteilen", "handlung": ["act.judge", "act.explore"]}
+{"fall": "q-118", "zielart": "konzepte", "handlung": ["act.compare"]}
+{"fall": "f-41a8e5dc", "zielart": "erfahrung", "handlung": ["act.describe", "act.create"]}
+{"fall": "q-277", "zielart": "handlung", "handlung": ["act.plan", "act.analyse"]}
+{"fall": "f-9e61e1c3", "zielart": "bewegung", "handlung": ["act.perform_movement", "act.explore"]}
+{"fall": "w-749b61b1", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "q-75", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "w-c79fe3b6", "zielart": "urteilen", "handlung": ["act.judge", "act.investigate"]}
+{"fall": "w-c3cd504d", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "w-2a5cadb3", "zielart": "erfahrung", "handlung": ["act.describe", "act.compare"]}
+{"fall": "f-568e1315", "zielart": "konzepte", "handlung": ["act.observe", "act.describe"]}
+{"fall": "q-178", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-b03c4bb0", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "w-218d8c96", "zielart": "konzepte", "handlung": ["act.investigate", "act.present"]}
+{"fall": "q-58", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "q-243", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.give_feedback"]}
+{"fall": "q-114", "zielart": "fakten", "handlung": ["act.recall", "act.listen_watch"]}
+{"fall": "q-300", "zielart": "konzepte", "handlung": ["act.explain", "act.execute_procedure"]}
+{"fall": "w-33fb4db8", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "f-6db5a30c", "zielart": "konzepte", "handlung": ["act.explain", "act.judge"]}
+{"fall": "w-1073bd3c", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "w-7f194616", "zielart": "konzepte", "handlung": ["act.explain", "act.judge"]}
+{"fall": "p-d53c1309", "zielart": "konzepte", "handlung": ["act.read", "act.explain"]}
+{"fall": "q-203", "zielart": "handlung", "handlung": ["act.analyse", "act.plan"]}
+{"fall": "w-b9da9f98", "zielart": "erfahrung", "handlung": ["act.describe", "act.judge"]}
+{"fall": "w-a21d4663", "zielart": "erfahrung", "handlung": ["act.compare", "act.describe"]}
+{"fall": "q-252", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "p-66576d94", "zielart": "erfahrung", "handlung": ["act.describe", "act.create"]}
+{"fall": "q-195", "zielart": "handlung", "handlung": ["act.execute_procedure"]}
+{"fall": "p-9083220d", "zielart": "konzepte", "handlung": ["act.explain", "act.present"]}
+{"fall": "p-53d48e7d", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "w-ae044e43", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "f-846c4c22", "zielart": "rezeption", "handlung": ["act.describe", "act.recall"]}
+{"fall": "q-214", "zielart": "handlung", "handlung": ["act.analyse", "act.execute_procedure"]}
+{"fall": "q-86", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-08fb06a6", "zielart": "gestalten", "handlung": ["act.create", "act.analyse"]}
+{"fall": "w-977aff98", "zielart": "gestalten", "handlung": ["act.perform_artistic", "act.create"]}
+{"fall": "f-04b390b0", "zielart": "konzepte", "handlung": ["act.explain", "act.listen_watch"]}
+{"fall": "w-720b98b3", "zielart": "urteilen", "handlung": ["act.judge", "act.read"]}
+{"fall": "w-860ef5d7", "zielart": "konzepte", "handlung": ["act.investigate", "act.write"]}
+{"fall": "q-176", "zielart": "problemloesen", "handlung": ["act.perform_movement"]}
+{"fall": "p-9f9b37c8", "zielart": "konzepte", "handlung": ["act.analyse", "act.describe"]}
+{"fall": "p-b971d360", "zielart": "konzepte", "handlung": ["act.explain", "act.negotiate"]}
+{"fall": "q-25", "zielart": "rezeption", "handlung": ["act.listen_watch", "act.perform_movement"]}
+{"fall": "q-17", "zielart": "gestalten", "handlung": ["act.write"]}
+{"fall": "p-293f57e3", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "q-174", "zielart": "konzepte", "handlung": ["act.explain", "act.analyse"]}
+{"fall": "f-e3625826", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "f-3e290bef", "zielart": "konzepte", "handlung": ["act.read", "act.create"]}
+{"fall": "q-102", "zielart": "simulation", "handlung": ["act.explore"]}
+{"fall": "w-0c7cbf43", "zielart": "gestalten", "handlung": ["act.create", "act.plan"]}
+{"fall": "q-67", "zielart": "konzepte", "handlung": ["act.compare"]}
+{"fall": "w-4ff6682d", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "q-206", "zielart": "handlung", "handlung": ["act.monitor_adjust", "act.execute_procedure"]}
+{"fall": "q-217", "zielart": "handlung", "handlung": ["act.perform_movement"]}
+{"fall": "q-70", "zielart": "prozeduren", "handlung": ["act.ask", "act.explain"]}
+{"fall": "q-162", "zielart": "urteilen", "handlung": ["act.judge", "act.read"]}
+{"fall": "q-48", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "f-9474fdb6", "zielart": "erfahrung", "handlung": ["act.describe", "act.justify"]}
+{"fall": "q-156", "zielart": "urteilen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "p-86fdbfd1", "zielart": "konzepte", "handlung": ["act.explain", "act.judge"]}
+{"fall": "q-257", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-196", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "w-5d810841", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "q-264", "zielart": "simulation", "handlung": ["act.explore"]}
+{"fall": "f-13fb2f60", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "w-2de4acda", "zielart": "konzepte", "handlung": ["act.explain", "act.write"]}
+{"fall": "q-284", "zielart": "problemloesen", "handlung": ["act.justify", "act.negotiate"]}
+{"fall": "q-21", "zielart": "fakten", "handlung": ["act.observe", "act.recall"]}
+{"fall": "f-300de814", "zielart": "urteilen", "handlung": ["act.judge", "act.explain"]}
+{"fall": "q-116", "zielart": "rezeption", "handlung": ["act.read", "act.perform_artistic"]}
+{"fall": "q-134", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "f-4abff22d", "zielart": "konzepte", "handlung": ["act.create", "act.plan"]}
+{"fall": "f-4c6f048c", "zielart": "konzepte", "handlung": ["act.listen_watch", "act.explain"]}
+{"fall": "q-5", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "q-258", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-180", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-6bf85c04", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "w-578184f1", "zielart": "konzepte", "handlung": ["act.listen_watch", "act.explain"]}
+{"fall": "w-6a80f9a0", "zielart": "konzepte", "handlung": ["act.compare"]}
+{"fall": "f-4c5a43f1", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "q-256", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "p-fcf7232d", "zielart": "rezeption", "handlung": ["act.listen_watch", "act.create"]}
+{"fall": "f-d80fd4ae", "zielart": "konzepte", "handlung": ["act.investigate", "act.compare"]}
+{"fall": "w-f82067d9", "zielart": "konzepte", "handlung": ["act.explore", "act.describe"]}
+{"fall": "w-7469f68b", "zielart": "konzepte", "handlung": ["act.explain", "act.analyse"]}
+{"fall": "q-160", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.monitor_adjust"]}
+{"fall": "q-76", "zielart": "prozeduren", "handlung": ["act.write"]}
+{"fall": "f-ab193976", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "f-5c551c65", "zielart": "gestalten", "handlung": ["act.plan", "act.analyse"]}
+{"fall": "q-272", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-91", "zielart": "gestalten", "handlung": ["act.create", "act.analyse"]}
+{"fall": "w-b36e8487", "zielart": "konzepte", "handlung": ["act.analyse", "act.compare"]}
+{"fall": "p-1e867c01", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.compare"]}
+{"fall": "q-290", "zielart": "fakten", "handlung": ["act.explore"]}
+{"fall": "p-4e251122", "zielart": "konzepte", "handlung": ["act.explain", "act.analyse"]}
+{"fall": "q-110", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "q-286", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-cc7bcc67", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "q-123", "zielart": "konzepte", "handlung": ["act.compare", "act.explain"]}
+{"fall": "q-35", "zielart": "konzepte", "handlung": ["act.execute_procedure", "act.explain"]}
+{"fall": "q-127", "zielart": "rezeption", "handlung": ["act.read", "act.translate"]}
+{"fall": "q-175", "zielart": "urteilen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "p-aba46656", "zielart": "gestalten", "handlung": ["act.create", "act.judge"]}
+{"fall": "w-b2193429", "zielart": "gestalten", "handlung": ["act.create", "act.present"]}
+{"fall": "p-cd0cb861", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-199", "zielart": "handlung", "handlung": ["act.execute_procedure"]}
+{"fall": "q-19", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "f-e91855ba", "zielart": "konzepte", "handlung": ["act.analyse", "act.write"]}
+{"fall": "q-32", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-d632df8f", "zielart": "problemloesen", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "w-8251492d", "zielart": "konzepte", "handlung": ["act.investigate", "act.present"]}
+{"fall": "w-1aa5f9cb", "zielart": "problemloesen", "handlung": ["act.compare", "act.justify"]}
+{"fall": "p-d313e754", "zielart": "konzepte", "handlung": ["act.analyse", "act.compare"]}
+{"fall": "f-1eb2eb3e", "zielart": "fakten", "handlung": ["act.investigate"]}
+{"fall": "w-8eed738c", "zielart": "konzepte", "handlung": ["act.compare", "act.explain"]}
+{"fall": "p-b655dc6d", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.compare"]}
+{"fall": "q-143", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "q-298", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "p-dd5738a4", "zielart": "handlung", "handlung": ["act.analyse", "act.investigate"]}
+{"fall": "w-f9ecc702", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "q-200", "zielart": "handlung", "handlung": ["act.execute_procedure"]}
+{"fall": "f-3bba6fd1", "zielart": "konzepte", "handlung": ["act.listen_watch", "act.explain"]}
+{"fall": "p-bab2f086", "zielart": "handlung", "handlung": ["act.create", "act.explain"]}
+{"fall": "q-188", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-151", "zielart": "urteilen", "handlung": ["act.judge", "act.compare"]}
+{"fall": "q-161", "zielart": "rezeption", "handlung": ["act.read", "act.compare"]}
+{"fall": "q-14", "zielart": "erfahrung", "handlung": ["act.describe", "act.negotiate"]}
+{"fall": "f-84e5601b", "zielart": "konzepte", "handlung": ["act.analyse", "act.create"]}
+{"fall": "f-92526ca9", "zielart": "rezeption", "handlung": ["act.read", "act.explain"]}
+{"fall": "q-85", "zielart": "gestalten", "handlung": ["act.perform_artistic", "act.analyse"]}
+{"fall": "w-064e9cbc", "zielart": "gestalten", "handlung": ["act.create", "act.execute_procedure"]}
+{"fall": "w-a9a96eb1", "zielart": "bewegung", "handlung": ["act.perform_movement", "act.create"]}
+{"fall": "q-211", "zielart": "simulation", "handlung": ["act.plan", "act.negotiate"]}
+{"fall": "q-287", "zielart": "erfahrung", "handlung": ["act.describe", "act.monitor_adjust"]}
+{"fall": "q-73", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-1ae3bdb9", "zielart": "simulation", "handlung": ["act.create", "act.present"]}
+{"fall": "p-04962dad", "zielart": "konzepte", "handlung": ["act.compare", "act.write"]}
+{"fall": "w-9cef8485", "zielart": "konzepte", "handlung": ["act.explain", "act.listen_watch"]}
+{"fall": "q-251", "zielart": "handlung", "handlung": ["act.ask", "act.give_feedback"]}
+{"fall": "w-b5b63278", "zielart": "konzepte", "handlung": ["act.explain", "act.describe"]}
+{"fall": "q-94", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "q-183", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "q-23", "zielart": "gestalten", "handlung": ["act.present"]}
+{"fall": "p-a2d1dc58", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "w-aa9cfa04", "zielart": "rezeption", "handlung": ["act.explore", "act.compare"]}
+{"fall": "q-177", "zielart": "simulation", "handlung": ["act.present", "act.judge"]}
+{"fall": "f-36dc0503", "zielart": "rezeption", "handlung": ["act.describe", "act.explore"]}
+{"fall": "w-3d4daf68", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "w-fc86b36a", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "f-edd813dd", "zielart": "konzepte", "handlung": ["act.write", "act.compare"]}
+{"fall": "q-121", "zielart": "konzepte", "handlung": ["act.explain", "act.analyse"]}
+{"fall": "q-109", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.plan"]}
+{"fall": "f-e7edda7e", "zielart": "erfahrung", "handlung": ["act.analyse", "act.plan"]}
+{"fall": "f-79d58bf5", "zielart": "konzepte", "handlung": ["act.explain", "act.listen_watch"]}
+{"fall": "q-185", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "q-140", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "w-ca47e579", "zielart": "urteilen", "handlung": ["act.judge", "act.create"]}
+{"fall": "f-73ff003b", "zielart": "urteilen", "handlung": ["act.justify", "act.judge"]}
+{"fall": "q-22", "zielart": "konzepte", "handlung": ["act.investigate"]}
+{"fall": "p-ff6c6e82", "zielart": "rezeption", "handlung": ["act.listen_watch", "act.read"]}
+{"fall": "f-c26b7398", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "q-82", "zielart": "prozeduren", "handlung": ["act.translate"]}
+{"fall": "q-266", "zielart": "fakten", "handlung": ["act.ask", "act.recall"]}
+{"fall": "q-150", "zielart": "kondition", "handlung": ["act.perform_movement", "act.analyse"]}
+{"fall": "f-cdf5d3f7", "zielart": "konzepte", "handlung": ["act.describe", "act.present"]}
+{"fall": "q-84", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-205", "zielart": "prozeduren", "handlung": ["act.create"]}
+{"fall": "q-13", "zielart": "prozeduren", "handlung": ["act.read"]}
+{"fall": "q-166", "zielart": "prozeduren", "handlung": ["act.investigate", "act.plan"]}
+{"fall": "q-148", "zielart": "rezeption", "handlung": ["act.analyse", "act.compare"]}
+{"fall": "f-24e17f4e", "zielart": "konzepte", "handlung": ["act.explain", "act.read"]}
+{"fall": "p-edd61946", "zielart": "konzepte", "handlung": ["act.compare", "act.analyse"]}
+{"fall": "p-7adb853f", "zielart": "konzepte", "handlung": ["act.explain", "act.justify"]}
+{"fall": "w-5f0d8335", "zielart": "urteilen", "handlung": ["act.judge", "act.investigate"]}
+{"fall": "f-d44e494e", "zielart": "simulation", "handlung": ["act.explore", "act.explain"]}
+{"fall": "f-2a73bfaf", "zielart": "fakten", "handlung": ["act.listen_watch", "act.recall"]}
+{"fall": "f-7bd3f5d2", "zielart": "urteilen", "handlung": ["act.judge", "act.investigate"]}
+{"fall": "w-0e9a2d1f", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "q-159", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.analyse"]}
+{"fall": "p-8b398661", "zielart": "konzepte", "handlung": ["act.explain", "act.create"]}
+{"fall": "q-245", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "q-198", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-157", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-4945c335", "zielart": "urteilen", "handlung": ["act.judge", "act.investigate"]}
+{"fall": "f-ed55cf80", "zielart": "urteilen", "handlung": ["act.judge", "act.explain"]}
+{"fall": "w-683e2f81", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "f-3ac40947", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.judge"]}
+{"fall": "q-62", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-3d5a0362", "zielart": "problemloesen", "handlung": ["act.create", "act.present"]}
+{"fall": "q-83", "zielart": "konzepte", "handlung": ["act.compare"]}
+{"fall": "f-5ae9338f", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "f-1c918c28", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "f-46f62472", "zielart": "konzepte", "handlung": ["act.explain", "act.analyse"]}
+{"fall": "f-9192a647", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "f-eb7ffbd7", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "q-204", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-9ad9122f", "zielart": "urteilen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "q-50", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-40", "zielart": "prozeduren", "handlung": ["act.present"]}
+{"fall": "q-276", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-802b0540", "zielart": "erfahrung", "handlung": ["act.describe", "act.compare"]}
+{"fall": "q-138", "zielart": "rezeption", "handlung": ["act.analyse"]}
+{"fall": "f-3786f42d", "zielart": "erfahrung", "handlung": ["act.describe", "act.explain"]}
+{"fall": "q-10", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "q-3", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "q-255", "zielart": "prozeduren", "handlung": ["act.analyse"]}
+{"fall": "p-942c3913", "zielart": "konzepte", "handlung": ["act.explain", "act.create"]}
+{"fall": "q-43", "zielart": "konzepte", "handlung": ["act.perform_movement"]}
+{"fall": "q-163", "zielart": "konzepte", "handlung": ["act.create"]}
+{"fall": "w-4cc1f70a", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.create"]}
+{"fall": "q-268", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.judge"]}
+{"fall": "w-1fea1854", "zielart": "konzepte", "handlung": ["act.investigate", "act.compare"]}
+{"fall": "q-191", "zielart": "handlung", "handlung": ["act.ask", "act.negotiate"]}
+{"fall": "p-e90e52d0", "zielart": "konzepte", "handlung": ["act.describe"]}
+{"fall": "w-800550f4", "zielart": "problemloesen", "handlung": ["act.create", "act.monitor_adjust"]}
+{"fall": "p-b143773c", "zielart": "urteilen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "f-e680f7ac", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-90", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "q-77", "zielart": "fakten", "handlung": ["act.describe"]}
+{"fall": "q-247", "zielart": "gestalten", "handlung": ["act.create", "act.present"]}
+{"fall": "w-716325e7", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "q-106", "zielart": "rezeption", "handlung": ["act.listen_watch", "act.analyse"]}
+{"fall": "q-239", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "p-6050cc2f", "zielart": "fakten", "handlung": ["act.read", "act.present"]}
+{"fall": "w-0389e442", "zielart": "urteilen", "handlung": ["act.judge", "act.explain"]}
+{"fall": "q-92", "zielart": "urteilen", "handlung": ["act.judge", "act.investigate"]}
+{"fall": "w-81b4d3b3", "zielart": "konzepte", "handlung": ["act.analyse", "act.compare"]}
+{"fall": "p-9edb7627", "zielart": "konzepte", "handlung": ["act.describe", "act.create"]}
+{"fall": "w-234e1b41", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "q-218", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "w-b4d43847", "zielart": "urteilen", "handlung": ["act.judge", "act.compare"]}
+{"fall": "f-21e619ad", "zielart": "urteilen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "w-2e1ed68a", "zielart": "konzepte", "handlung": ["act.explore", "act.investigate"]}
+{"fall": "q-20", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "q-225", "zielart": "handlung", "handlung": ["act.create"]}
+{"fall": "w-2346a307", "zielart": "problemloesen", "handlung": ["act.create", "act.explore"]}
+{"fall": "q-184", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "q-190", "zielart": "konzepte", "handlung": ["act.explain", "act.create"]}
+{"fall": "q-240", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-c4b6a17d", "zielart": "konzepte", "handlung": ["act.investigate", "act.ask"]}
+{"fall": "q-273", "zielart": "urteilen", "handlung": ["act.judge"]}
+{"fall": "w-736f8f64", "zielart": "konzepte", "handlung": ["act.explain", "act.judge"]}
+{"fall": "f-162a10fd", "zielart": "urteilen", "handlung": ["act.justify", "act.create"]}
+{"fall": "q-230", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-2d7e4389", "zielart": "konzepte", "handlung": ["act.explain", "act.create"]}
+{"fall": "w-048bfa61", "zielart": "rezeption", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "f-bec6a746", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "p-64c2d75a", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.explain"]}
+{"fall": "q-164", "zielart": "rezeption", "handlung": ["act.compare", "act.analyse"]}
+{"fall": "w-5bc6a55f", "zielart": "fakten", "handlung": ["act.describe", "act.present"]}
+{"fall": "p-2164a3b3", "zielart": "konzepte", "handlung": ["act.explain", "act.judge"]}
+{"fall": "w-5d490d2a", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "q-248", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-65f68fe2", "zielart": "rezeption", "handlung": ["act.compare", "act.explain"]}
+{"fall": "w-6571cf08", "zielart": "konzepte", "handlung": ["act.explain", "act.present"]}
+{"fall": "q-122", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-5d97b5d3", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.explain"]}
+{"fall": "q-7", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "w-47dd41ca", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "f-0e7c8949", "zielart": "konzepte", "handlung": ["act.investigate", "act.judge"]}
+{"fall": "q-132", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "f-13820b18", "zielart": "konzepte", "handlung": ["act.compare", "act.explain"]}
+{"fall": "f-246877a2", "zielart": "konzepte", "handlung": ["act.explain", "act.create"]}
+{"fall": "q-69", "zielart": "prozeduren", "handlung": ["act.translate"]}
+{"fall": "w-9dde48af", "zielart": "erfahrung", "handlung": ["act.create", "act.describe"]}
+{"fall": "f-4c5b1ae4", "zielart": "konzepte", "handlung": ["act.analyse", "act.justify"]}
+{"fall": "f-173fcf4d", "zielart": "urteilen", "handlung": ["act.compare", "act.judge"]}
+{"fall": "w-3ecdae08", "zielart": "erfahrung", "handlung": ["act.justify"]}
+{"fall": "w-f9144f19", "zielart": "erfahrung", "handlung": ["act.observe", "act.create"]}
+{"fall": "w-95ff6150", "zielart": "fakten", "handlung": ["act.investigate", "act.present"]}
+{"fall": "q-182", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "w-9c2e791c", "zielart": "erfahrung", "handlung": ["act.create", "act.judge"]}
+{"fall": "p-8e16a3d5", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "f-d9063400", "zielart": "fakten", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "q-15", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-e1d26f28", "zielart": "problemloesen", "handlung": ["act.compare", "act.judge"]}
+{"fall": "f-3b15d95e", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.investigate"]}
+{"fall": "p-8019bb58", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "w-b690d5d9", "zielart": "konzepte", "handlung": ["act.investigate", "act.describe"]}
+{"fall": "q-260", "zielart": "konzepte", "handlung": ["act.compare", "act.negotiate"]}
+{"fall": "p-5cfb4659", "zielart": "rezeption", "handlung": ["act.read", "act.compare"]}
+{"fall": "q-65", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "q-267", "zielart": "handlung", "handlung": ["act.give_feedback"]}
+{"fall": "q-250", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "f-52c123da", "zielart": "konzepte", "handlung": ["act.explain", "act.recall"]}
+{"fall": "q-289", "zielart": "fakten", "handlung": ["act.describe"]}
+{"fall": "f-ab68dd86", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "p-c9b1c0c7", "zielart": "urteilen", "handlung": ["act.compare", "act.judge"]}
+{"fall": "f-cf6508cf", "zielart": "urteilen", "handlung": ["act.judge", "act.compare"]}
+{"fall": "w-30779989", "zielart": "rezeption", "handlung": ["act.analyse", "act.investigate"]}
+{"fall": "p-87d2ca93", "zielart": "erfahrung", "handlung": ["act.ask", "act.describe"]}
+{"fall": "f-c645ca9c", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "w-f51b6962", "zielart": "konzepte", "handlung": ["act.compare", "act.explain"]}
+{"fall": "w-3e20a072", "zielart": "fakten", "handlung": ["act.investigate", "act.recall"]}
+{"fall": "p-14720240", "zielart": "fakten", "handlung": ["act.recall", "act.judge"]}
+{"fall": "p-5e2975d9", "zielart": "konzepte", "handlung": ["act.explain", "act.analyse"]}
+{"fall": "f-e70d9c90", "zielart": "erfahrung", "handlung": ["act.perform_movement", "act.give_feedback"]}
+{"fall": "p-39833a46", "zielart": "gestalten", "handlung": ["act.create", "act.present"]}
+{"fall": "w-548b097a", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "f-6e1b3388", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-11", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "p-9c9e06b8", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "p-bf4aa3b5", "zielart": "konzepte", "handlung": ["act.execute_procedure", "act.explain"]}
+{"fall": "q-119", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "q-274", "zielart": "prozeduren", "handlung": ["act.read", "act.write"]}
+{"fall": "w-06a3d231", "zielart": "handlung", "handlung": ["act.explain", "act.ask"]}
+{"fall": "f-a9a91a7d", "zielart": "urteilen", "handlung": ["act.investigate", "act.judge"]}
+{"fall": "w-503929ca", "zielart": "konzepte", "handlung": ["act.analyse", "act.create"]}
+{"fall": "p-a1d9b9b6", "zielart": "rezeption", "handlung": ["act.read", "act.describe"]}
+{"fall": "w-b6fa0c86", "zielart": "konzepte", "handlung": ["act.explore", "act.create"]}
+{"fall": "q-117", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "q-192", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-246", "zielart": "gestalten", "handlung": ["act.write"]}
+{"fall": "q-111", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-b0756074", "zielart": "urteilen", "handlung": ["act.investigate", "act.judge"]}
+{"fall": "p-9ff515c0", "zielart": "problemloesen", "handlung": ["act.plan", "act.analyse"]}
+{"fall": "p-0e5a8259", "zielart": "konzepte", "handlung": ["act.compare", "act.explain"]}
+{"fall": "q-128", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-147", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-101", "zielart": "konzepte", "handlung": ["act.observe", "act.describe"]}
+{"fall": "f-e2122c6c", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "p-ed4528b3", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "f-e6534470", "zielart": "rezeption", "handlung": ["act.describe", "act.create"]}
+{"fall": "q-271", "zielart": "handlung", "handlung": ["act.explore", "act.judge"]}
+{"fall": "w-0c9bb1d9", "zielart": "konzepte", "handlung": ["act.explain", "act.describe"]}
+{"fall": "q-57", "zielart": "gestalten", "handlung": ["act.write", "act.analyse"]}
+{"fall": "w-ba87121a", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "f-967836c8", "zielart": "urteilen", "handlung": ["act.judge", "act.explain"]}
+{"fall": "w-779d68db", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "f-9a4ef583", "zielart": "erfahrung", "handlung": ["act.justify", "act.explain"]}
+{"fall": "f-3096f333", "zielart": "prozeduren", "handlung": ["act.plan", "act.explain"]}
+{"fall": "w-2a042558", "zielart": "fakten", "handlung": ["act.compare", "act.justify"]}
+{"fall": "f-2bf1f98c", "zielart": "urteilen", "handlung": ["act.judge", "act.negotiate"]}
+{"fall": "w-3df88468", "zielart": "prozeduren", "handlung": ["act.read"]}
+{"fall": "p-e03394a8", "zielart": "erfahrung", "handlung": ["act.analyse", "act.plan"]}
+{"fall": "w-e7381048", "zielart": "gestalten", "handlung": ["act.create", "act.present"]}
+{"fall": "f-6ac4ca3a", "zielart": "bewegung", "handlung": ["act.perform_movement", "act.create"]}
+{"fall": "f-74ee5e4c", "zielart": "urteilen", "handlung": ["act.explore", "act.judge"]}
+{"fall": "q-281", "zielart": "fakten", "handlung": ["act.describe", "act.ask"]}
+{"fall": "f-9eca34e9", "zielart": "rezeption", "handlung": ["act.perform_artistic", "act.explain"]}
+{"fall": "w-e06fa8af", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "w-62d13200", "zielart": "rezeption", "handlung": ["act.read", "act.compare"]}
+{"fall": "f-a5ef8bb0", "zielart": "rezeption", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "f-32fb0df1", "zielart": "erfahrung", "handlung": ["act.recall", "act.explain"]}
+{"fall": "w-c9b70055", "zielart": "gestalten", "handlung": ["act.create", "act.write"]}
+{"fall": "p-a7be6ae7", "zielart": "bewegung", "handlung": ["act.perform_movement", "act.explore"]}
+{"fall": "q-107", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "w-997ebf34", "zielart": "rezeption", "handlung": ["act.analyse", "act.present"]}
+{"fall": "f-57ca1b8b", "zielart": "konzepte", "handlung": ["act.explain", "act.plan"]}
+{"fall": "q-295", "zielart": "fakten", "handlung": ["act.investigate", "act.present"]}
+{"fall": "f-0a36fa40", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.create"]}
+{"fall": "q-88", "zielart": "rezeption", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "f-e626fa1c", "zielart": "rezeption", "handlung": ["act.read", "act.investigate"]}
+{"fall": "w-c9149129", "zielart": "urteilen", "handlung": ["act.justify", "act.write"]}
+{"fall": "p-bb2b5357", "zielart": "problemloesen", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "f-f6bff805", "zielart": "konzepte", "handlung": ["act.explain", "act.describe"]}
+{"fall": "q-221", "zielart": "handlung", "handlung": ["act.negotiate", "act.explain"]}
+{"fall": "q-210", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-5627c394", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-fac2dec1", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "p-7dcdc03c", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "f-7d6ef3ac", "zielart": "konzepte", "handlung": ["act.investigate", "act.describe"]}
+{"fall": "w-7a23c688", "zielart": "fakten", "handlung": ["act.describe"]}
+{"fall": "f-434ff3b3", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "q-59", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-8c7a04a2", "zielart": "urteilen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "q-296", "zielart": "gestalten", "handlung": ["act.write", "act.investigate"]}
+{"fall": "w-ed4374f3", "zielart": "konzepte", "handlung": ["act.explain", "act.execute_procedure"]}
+{"fall": "f-10d85c53", "zielart": "gestalten", "handlung": ["act.create", "act.observe"]}
+{"fall": "q-153", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "q-60", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-42", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-278", "zielart": "erfahrung", "handlung": ["act.justify"]}
+{"fall": "q-189", "zielart": "handlung", "handlung": ["act.investigate", "act.analyse"]}
+{"fall": "w-13a6187a", "zielart": "konzepte", "handlung": ["act.explain", "act.justify"]}
+{"fall": "f-e59c2deb", "zielart": "konzepte", "handlung": ["act.explain", "act.read"]}
+{"fall": "q-66", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "q-253", "zielart": "gestalten", "handlung": ["act.create", "act.investigate"]}
+{"fall": "w-a767604f", "zielart": "fakten", "handlung": ["act.describe"]}
+{"fall": "w-6b4c5707", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.analyse"]}
+{"fall": "q-179", "zielart": "gestalten", "handlung": ["act.write"]}
+{"fall": "f-5c863b7b", "zielart": "simulation", "handlung": ["act.negotiate", "act.plan"]}
+{"fall": "p-cea2b59f", "zielart": "konzepte", "handlung": ["act.explore", "act.judge"]}
+{"fall": "q-280", "zielart": "erfahrung", "handlung": ["act.give_feedback"]}
+{"fall": "w-bfbf42e2", "zielart": "rezeption", "handlung": ["act.analyse", "act.investigate"]}
+{"fall": "q-56", "zielart": "konzepte", "handlung": ["act.investigate"]}
+{"fall": "q-79", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "f-2d279c0a", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "q-215", "zielart": "handlung", "handlung": ["act.plan", "act.create"]}
+{"fall": "f-bc09a954", "zielart": "urteilen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "q-275", "zielart": "fakten", "handlung": ["act.listen_watch", "act.recall"]}
+{"fall": "q-291", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "w-bf895ba8", "zielart": "urteilen", "handlung": ["act.judge", "act.investigate"]}
+{"fall": "f-a5cb6188", "zielart": "konzepte", "handlung": ["act.describe", "act.explain"]}
+{"fall": "f-d5b4984b", "zielart": "gestalten", "handlung": ["act.create", "act.explain"]}
+{"fall": "w-07fff502", "zielart": "erfahrung", "handlung": ["act.describe", "act.judge"]}
+{"fall": "w-ad15438c", "zielart": "konzepte", "handlung": ["act.explain", "act.listen_watch"]}
+{"fall": "q-292", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-120", "zielart": "gestalten", "handlung": ["act.create"]}
+{"fall": "f-c9b132a5", "zielart": "urteilen", "handlung": ["act.judge", "act.negotiate"]}
+{"fall": "p-1a6c15b1", "zielart": "konzepte", "handlung": ["act.describe", "act.listen_watch"]}
+{"fall": "w-8ff6e3b2", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "q-139", "zielart": "konzepte", "handlung": ["act.explain", "act.analyse"]}
+{"fall": "q-64", "zielart": "gestalten", "handlung": ["act.write"]}
+{"fall": "p-dee852ab", "zielart": "problemloesen", "handlung": ["act.plan", "act.explain"]}
+{"fall": "f-27989bd0", "zielart": "simulation", "handlung": ["act.negotiate", "act.justify"]}
+{"fall": "p-c56c5d11", "zielart": "konzepte", "handlung": ["act.explain", "act.explore"]}
+{"fall": "f-6c474197", "zielart": "konzepte", "handlung": ["act.explore", "act.create"]}
+{"fall": "f-e2521db8", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "q-80", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-2792e7e7", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "q-167", "zielart": "konzepte", "handlung": ["act.explore", "act.explain"]}
+{"fall": "f-5f2c1ae9", "zielart": "konzepte", "handlung": ["act.explain", "act.describe"]}
+{"fall": "w-427dfabd", "zielart": "konzepte", "handlung": ["act.explore", "act.create"]}
+{"fall": "q-63", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "q-72", "zielart": "konzepte", "handlung": ["act.investigate"]}
+{"fall": "w-2e2903cb", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.analyse"]}
+{"fall": "q-299", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-e1624b9e", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "f-320cfd17", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "p-52f676de", "zielart": "konzepte", "handlung": ["act.investigate", "act.justify"]}
+{"fall": "f-708f4f9b", "zielart": "konzepte", "handlung": ["act.plan", "act.explain"]}
+{"fall": "q-220", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "w-f8fb92e9", "zielart": "urteilen", "handlung": ["act.judge", "act.investigate"]}
+{"fall": "w-23d13a9d", "zielart": "erfahrung", "handlung": ["act.describe", "act.analyse"]}
+{"fall": "f-0077b1dc", "zielart": "konzepte", "handlung": ["act.explain", "act.explore"]}
+{"fall": "p-75eaf72e", "zielart": "konzepte", "handlung": ["act.explain", "act.explore"]}
+{"fall": "w-efcc4591", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "f-9e9cf04f", "zielart": "erfahrung", "handlung": ["act.perform_artistic", "act.explain"]}
+{"fall": "q-207", "zielart": "fakten", "handlung": ["act.describe", "act.execute_procedure"]}
+{"fall": "f-1c272028", "zielart": "fakten", "handlung": ["act.describe", "act.write"]}
+{"fall": "q-12", "zielart": "konzepte", "handlung": ["act.explore"]}
+{"fall": "f-eae4e845", "zielart": "handlung", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "q-197", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "q-149", "zielart": "rezeption", "handlung": ["act.analyse", "act.listen_watch"]}
+{"fall": "f-f6b9d406", "zielart": "problemloesen", "handlung": ["act.analyse", "act.plan"]}
+{"fall": "q-103", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "p-caa3bc24", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "q-38", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "p-52f090c9", "zielart": "gestalten", "handlung": ["act.plan", "act.create"]}
+{"fall": "q-146", "zielart": "konzepte", "handlung": ["act.compare", "act.explain"]}
+{"fall": "p-425087ad", "zielart": "konzepte", "handlung": ["act.explain", "act.analyse"]}
+{"fall": "w-cd691ed3", "zielart": "erfahrung", "handlung": ["act.justify", "act.present"]}
+{"fall": "p-fccfea40", "zielart": "konzepte", "handlung": ["act.explain", "act.judge"]}
+{"fall": "q-53", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "f-628e76fd", "zielart": "gestalten", "handlung": ["act.create", "act.compare"]}
+{"fall": "q-24", "zielart": "fakten", "handlung": ["act.investigate"]}
+{"fall": "f-6ab048f3", "zielart": "konzepte", "handlung": ["act.explore", "act.create"]}
+{"fall": "f-6923ac2c", "zielart": "erfahrung", "handlung": ["act.describe", "act.ask"]}
+{"fall": "q-171", "zielart": "konzepte", "handlung": ["act.compare", "act.explain"]}
+{"fall": "f-efb1f212", "zielart": "konzepte", "handlung": ["act.explain", "act.describe"]}
+{"fall": "q-155", "zielart": "rezeption", "handlung": ["act.analyse", "act.judge"]}
