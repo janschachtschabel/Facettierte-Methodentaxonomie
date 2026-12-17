@@ -6,10 +6,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HIER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const { eingabeText, ladeFaelleReal } = await import(path.join(HIER, 'apps/server/test/wlo-real/pruefe.ts'));
+const { eingabeText, ladeFaelleReal } = await import(pathToFileURL(path.join(HIER, 'apps/server/test/wlo-real/pruefe.ts')).href);
 const zeilen: string[] = [];
 const KUERZEL: Record<string, string> = { 'faelle.json': 'w', 'pruefsatz.json': 'p', 'frischsatz.json': 'f' };
 for (const datei of Object.keys(KUERZEL))
