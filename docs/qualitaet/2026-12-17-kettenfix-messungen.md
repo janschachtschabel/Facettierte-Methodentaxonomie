@@ -77,6 +77,23 @@ Auf dem Satz, an dem v2 entwickelt wurde, ist v2 gut, auf realen WLO-Plänen deu
 
 Als zusätzliche Merkmale im gelernten Kettenmodell (freies Modell, Basis CV 70,0 %, Holdout p+f trainiert auf q+w 66,3 %): v2-Gesamtpunkte je Kette 73,6 % / 68,7 %, alle sieben Felder 73,1 % / 66,0 %, einzelne Felder 69,9–72,9 % / 65,6–67,7 %. Der Gewinn im Holdout (+2,4 Punkte, 7 von 291 Fällen) liegt im Rauschen und stammt aus den Begriffslisten; übernommen wird nichts (`scripts/kettenmodell/v2_felder_test.py`).
 
+### 3.5 Zielart und Lernhandlung besser lesen
+
+Der Orakeltest (3.3) nennt Zielart (+8,5) und Lernhandlung (+4,5) als die Hebel. Lesegenauigkeit des Lesers gegen das Parameter-Gold (755 Fälle mit Zielart, 698 mit Lernhandlung):
+
+| Parameter | gelesen | richtig, wo gelesen | Gold nur erschlossen (Quelle e) |
+|---|---:|---:|---:|
+| Zielart | 30 % | 54 % | 96 % |
+| Lernhandlung (Schnittmenge) | 59 % | 74 % | 41 % |
+
+Das Gold der Zielart ist fast nie wörtlich im Text belegt, sondern vom Gutachter aus dem Ganzen erschlossen. Drei Versuche, das Lesen zu verbessern:
+
+1. **Gelernter Textleser** (TF-IDF über Wörter und Wortpaare, logistische Regression, trainiert auf dem Parameter-Gold): Zielart 56,6 % richtig gegen 39,5 % für die häufigste Klasse (`zielart_text.py`). Gestapelt als Merkmal im Kettenmodell (innere Kreuzvalidierung, damit kein Gold durchsickert): CV 70,0 → 70,3–70,6 %, Holdout p+f 66,3 → 66,0–67,7 % (`lesen_gelernt.py`). Kein belastbarer Gewinn: Das Kettenmodell nutzt dieselben Wörter schon direkt.
+2. **Nominalformen der Lernhandlung** (Vergleich, Analyse, Beurteilung, Untersuchung, Lektüre), nur wo der Leser nichts findet: 26 neue Lesungen, 20 davon im Gold. Kettenmodell CV 69,6 → 70,0 % (Mittel über drei Faltungen), Holdout unverändert 66,3 % (`lesen_nominal.py`). Breitere Wortformen (entwickeln, Präsentation, darstellen, diskutieren, kritisch) treffen das Gold nur zu 13–31 % und wurden nicht verwendet.
+3. Frühere Messungen ohne Gewinn: E5-Zielart-Rückfall (abgeschaltet, PR 80), E5-Textvektoren (4.6), Vokabularleser (3.3).
+
+Folgerung: Der Abstand zum Orakel liegt nicht in fehlenden Wortformen, sondern im Erschließen der Absicht aus dem ganzen Szenario. Ohne Sprachmodell ist die Kettenwahl damit nahe an dem, was der Text an der Oberfläche hergibt. Im MCP-Weg setzt das Sprachmodell des Nutzers Zielart und Lernhandlung selbst; dort wirkt der Orakelgewinn direkt.
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold
