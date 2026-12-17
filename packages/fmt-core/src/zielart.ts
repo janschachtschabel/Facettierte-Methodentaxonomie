@@ -46,7 +46,7 @@ export function lesart(data: Pick<FmtData, 'schemes'>, zustand: string, zielart?
 
 export interface Kettenwahl {
   kette: Funktionskette;
-  grund: 'zieltyp' | 'zielart' | 'ansatz' | 'angenommen' | 'modell';
+  grund: 'zieltyp' | 'zielart' | 'ansatz' | 'angenommen' | 'modell' | 'werte';
 }
 
 /** Chain choice by goal type, goal kind and wished approach; null when none fits (caller assumes konzepte). */

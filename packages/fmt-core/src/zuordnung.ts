@@ -1,4 +1,5 @@
 import { modellDarf, modellKette } from './kettenmodell.js';
+import { STUNDENMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
@@ -83,6 +84,20 @@ const KETTENMODELL_ALLE = typeof process !== 'undefined' && process.env?.FMT_KET
  * Nur für Messungen (scripts/modell-messung/methodengold.mts): ordnet die Kandidaten eines Kettenschritts vor der Wahl
  * um, z. B. nach einem Reranker. Im Betrieb nie gesetzt.
  */
+/** Bezeichnungen der Felder in der Begründung der wertebasierten Kettenwahl. */
+const FELD_BEZEICHNUNG: Record<string, string> = {
+  ausgangspunkt: 'Ausgangspunkt',
+  arbeitsgegenstand: 'Arbeitsgegenstand',
+  hauptarbeitsform: 'Arbeitsform',
+  stundenprodukt: 'Produkt',
+  stundenfunktion: 'Funktion',
+  sozialform: 'Sozialform',
+  vorlauf: 'Vorlauf',
+  zielart: 'Zielart',
+  handlung: 'Lernhandlung',
+  handlung2: 'Lernhandlung'
+};
+
 export const messHaken: {
   umordnen?: (ort: { text: string; kette: string; schritt: string }, kandidaten: Baustein[]) => Baustein[];
 } = {};
@@ -3886,12 +3901,43 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           regelGrund = 'ps-i';
         }
       }
+      // Wertebasierte Kettenwahl (Kettenfix 2026-12-17, Bericht 3.10/3.11): Sind mindestens drei Stundenmerkmale gesetzt
+      // (etwa vom Sprachmodell der Nutzenden gelesen oder im Baukasten gewählt), wählt eine feste Gewichtstabelle die Kette
+      // aus ihnen, der genannten Zielart und den genannten Lernhandlungen. Viele Werte dämpfen eine einzelne Fehlerkennung;
+      // die tragenden Werte werden genannt. Ein genannter Zieltyp bleibt; eine aus dem Text gelesene Zielart zählt nicht mit.
+      const werteWahl =
+        data.kettenwerte && !given(anfrage.zieltyp)
+          ? werteKette(
+            data.kettenwerte,
+            {
+              ...Object.fromEntries(STUNDENMERKMALE.map((m) => [m, given(anfrage[m]) ? String(anfrage[m]) : undefined])),
+              zielart: given(anfrage.zielart) && anfrage.zielartAusText !== true ? String(anfrage.zielart) : undefined,
+              handlung: given(anfrage.handlung) ? String(anfrage.handlung) : undefined,
+              handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined
+            },
+            (id) => chains.has(id)
+          )
+          : null;
+      const werteKetteGewaehlt = werteWahl ? chains.get(werteWahl.kette) : undefined;
+      if (werteWahl && werteKetteGewaehlt) {
+        const felder: Record<string, string> = { handlung: 'actions', handlung2: 'actions' };
+        const traeger = werteWahl.gruende.map((g) => `${FELD_BEZEICHNUNG[g.feld] ?? g.feld} „${label(felder[g.feld] ?? g.feld, g.wert)}“`);
+        zielAnnahmen.push({
+          feld: 'zieltyp',
+          wert: werteKetteGewaehlt.id,
+          grund: `Ablauf „${werteKetteGewaehlt.label}“ aus den Stundenmerkmalen gewählt (Gewichtstabelle, ${Math.round(werteWahl.p * 100)} %)${traeger.length ? `; tragend: ${traeger.join(', ')}` : ''}.`
+        });
+        wahl = { kette: werteKetteGewaehlt, grund: 'werte' };
+        chainGuessed = true;
+        regelGrund = 'werte';
+      }
       // Gelernte Kettenwahl (Kettenfix 2026-12-16): wo die Kette aus dem Text erschlossen wird (keine genannte Kette, keine
       // genannte Zielart; eine vom Server aus dem Text gelesene Zielart zählt als erschlossen), wählt das Modell eine andere
       // Kette, wenn es sie mit Vorsprung vor der Regelkette sieht. Eine Kette, die der Rahmen nicht füllen kann, weicht wie
       // eine aus einem Verb geratene dem Konzeptaufbau.
       if (
         data.kettenmodell &&
+        regelGrund !== 'werte' &&
         given(anfrage.text) &&
         !given(anfrage.zieltyp) &&
         (!given(anfrage.zielart) || anfrage.zielartAusText === true) &&

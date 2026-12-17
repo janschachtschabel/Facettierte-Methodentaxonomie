@@ -178,6 +178,8 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
       merkmale: bundle.merkmale,
       ketten: bundle.ketten,
       kettenmodell: bundle.kettenmodell,
+      methodenmodell: bundle.methodenmodell,
+      kettenwerte: bundle.kettenwerte,
       regeln: bundle.regeln,
       teilgruppen: bundle.teilgruppen,
       planungsprofile: bundle.planungsprofile,

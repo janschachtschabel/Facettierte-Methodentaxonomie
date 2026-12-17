@@ -620,6 +620,8 @@ export interface FmtData {
   kettenmodell?: import('./kettenmodell.js').Kettenmodell;
   /** Learned method order within a chain step (data/methodenmodell.json, Kettenfix 2026-12-17); without it the ranking alone orders. */
   methodenmodell?: import('./methodenmodell.js').Methodenmodell;
+  /** Chain choice from lesson features (data/kettenwerte.json, Kettenfix 2026-12-17); applies from three set features. */
+  kettenwerte?: import('./kettenwerte.js').Kettenwerte;
   ketten: Funktionskette[];
   /** Fit rules (Passungsregeln). */
   regeln: Passungsregel[];
@@ -977,6 +979,8 @@ export interface CatalogBundle {
   merkmale: Merkmal[];
   kettenmodell?: import('./kettenmodell.js').Kettenmodell;
   methodenmodell?: import('./methodenmodell.js').Methodenmodell;
+  /** Chain choice from lesson features (data/kettenwerte.json, Kettenfix 2026-12-17); applies from three set features. */
+  kettenwerte?: import('./kettenwerte.js').Kettenwerte;
   ketten: Funktionskette[];
   regeln: Passungsregel[];
   teilgruppen: TeilgruppenRegelsatz;

@@ -30,3 +30,36 @@ describe('Stundenmerkmale: Felder', () => {
     expect(() => M.zuordnen({ text: 'Mathematik, Klasse 7, 45 Minuten', sozialform: 'mondbasis' })).toThrow(/sozialform/);
   });
 });
+
+const kette = (r: any) => (r.modus === 'ablauf' ? r.kette?.id : undefined);
+const TEXT = 'Mathematik, Klasse 7, 45 Minuten. Thema: Bruchrechnung.';
+const DIAGNOSE = { ausgangspunkt: 'lernstand', stundenfunktion: 'diagnose', sozialform: 'einzeln', arbeitsgegenstand: 'aufgaben' };
+
+describe('Stundenmerkmale: Kettenwahl', () => {
+  it('ab drei Merkmalen wählt die Gewichtstabelle die Kette und nennt die tragenden Werte', () => {
+    const r: any = M.zuordnen({ text: TEXT, modus: 'ablauf', ...DIAGNOSE });
+    expect(kette(r)).toBe('diagnostizieren-foerdern');
+    expect(r.kettenGrund).toBe('werte');
+    const annahme = (r.annahmen || []).concat(r.pflichtangaben?.angenommen || []).find((x: any) => x.feld === 'zieltyp');
+    expect(annahme?.grund).toMatch(/Stundenmerkmal/);
+    expect(annahme?.grund).toMatch(/Diagnose|Lernstand/);
+  });
+
+  it('ein genannter Zieltyp bleibt', () => {
+    const r = M.zuordnen({ text: TEXT, modus: 'ablauf', zieltyp: 'prozedur', ...DIAGNOSE });
+    expect(kette(r)).toBe('prozedur');
+  });
+
+  it('mit zwei Merkmalen wählt die Tabelle nicht', () => {
+    const ohne = M.zuordnen({ text: TEXT, modus: 'ablauf' });
+    const zwei: any = M.zuordnen({ text: TEXT, modus: 'ablauf', ausgangspunkt: 'lernstand', stundenfunktion: 'diagnose' });
+    expect(kette(zwei)).toBe(kette(ohne));
+    expect(zwei.kettenGrund).not.toBe('werte');
+  });
+
+  it('ohne Gewichtstabelle bleibt die Regelwahl', () => {
+    const O = createMatcher({ ...D, kettenwerte: undefined }, createValidator(D));
+    const r: any = O.zuordnen({ text: TEXT, modus: 'ablauf', ...DIAGNOSE });
+    expect(r.kettenGrund).not.toBe('werte');
+  });
+});
