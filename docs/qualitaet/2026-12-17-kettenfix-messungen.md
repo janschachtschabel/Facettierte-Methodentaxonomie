@@ -195,6 +195,59 @@ Alle Parameter sind mäßig bis gut lesbar, Hauptarbeitsform und Funktion am sch
 
 **Reicht die Datenmenge?** Lernkurve (Holdout p+f): 117 Trainingsfälle 75,9 %, 235 78,1 %, 352 80,1 %, 470 80,4 %. Die Kurve flacht ab, aber zehn Ketten haben im Gold weniger als zehn Fälle (Flipped Q&A 5, direkte Instruktion 8, Diagnostizieren 3, aufgabenbasiert 6, Prüfungsvorbereitung 6, Design-Zyklus 4, SEL 3, Konditionstraining 2, PBL-Siebensprung 2, Peer-Review 2), und mehrere Werte sind selten (Ausgangspunkt Lernstand 9, Arbeitsgegenstand Produkte anderer 3, Organisation asynchron 1). Für sie sind gezielte zusätzliche Szenarien nötig, um Gewichte sauber zu schätzen.
 
+### 3.10 Gezielte Zusatzszenarien und geschärfte Wertelisten
+
+**Zusatzszenarien.** Zehn Ketten hatten unter 10 Gold-Fällen, einige Werte (lernstand, produkte-anderer, vorab-asynchron,
+funktion transfer/vertiefung/prüfung/diagnose) unter 10 Belegen. Der WLO-Pool ist erschöpft, deshalb schrieb Fable 190 kurze
+Szenarien zu 14 vorgegebenen Lagen (15 je seltener Kette, 10 je seltenem Wert; `evaluation/kettenfix/synth/`, als synthetisch
+gekennzeichnet, Präfix `s-`). Ein zweiter Fable-Durchlauf labelte die Kette blind (ohne Lage, gleicher Auftrag wie der Gold-Satz).
+Das Blindlabel trifft die beabsichtigte Kette in 10 von 10 Kettenlagen überwiegend (flipped, diagnose, peer-review, design,
+kondition, lernspiel 15/15 bzw. 10/10; direkte Instruktion 8/15, sonst Prozedur/Bewegung; SEL 7/15, sonst Erfahrung).
+Seltene Ketten haben jetzt 10–20 Gold-Fälle.
+
+| Kettenwahl auf den 190 Zusatzfällen (akzeptabel laut Blindlabel) | |
+|---|---|
+| main ohne Anfragefelder | 27,4 % |
+| main mit gelesener Zielart/Handlung als Feldern | 52,1 % |
+| Wertemodell Zielart+Handlung (nur auf echten Fällen trainiert) | 44,2 % |
+| Wertemodell + sechs neue Merkmale (nur auf echten Fällen trainiert) | 70,5 % |
+| dasselbe, Training mit der anderen Hälfte der Zusatzfälle | 87,2 % |
+
+Die neuen Merkmale tragen also auch Ketten, die im Training kaum vorkamen. Wo das Wertemodell trotz klarer Werte versagt
+(kondition 27 %, diagnose 40 %: Werte koerper/trainieren bzw. lernstand/diagnose korrekt gelesen), fehlen Trainingsfälle,
+nicht Lesbarkeit. Auf echten Fällen ändern die Zusatzfälle im Training nichts messbar (Holdout p+f 80,4 → 78,7 %,
+McNemar 6:11, p = 0,33).
+
+**Wertelisten Fassung 2.** Aus den Verwechslungen Haiku–Fable (einfuehrung/erarbeitung 34-mal, lesen-deuten/zuhoeren 13,
+keines/ergebnissicherung 16) wurden Abgrenzungen formuliert (`evaluation/kettenfix/llm/neue-merkmale-v2-AUFTRAG.md`):
+Merkmale gelten für die Hauptarbeit; organisation ist nur die Sozialform in der Stunde; neues Merkmal `vorlauf`
+(keiner | selbstlernphase), weil vorab-asynchron in Fassung 1 als Sozialform fast nie gelesen wurde (3 von 20 Flipped-Fällen).
+Alle 960 Fälle neu gelesen (Haiku), 200 davon von Fable.
+
+| Kappa Haiku–Fable (200 Fälle) | Fassung 1 | Fassung 2 |
+|---|---|---|
+| ausgangspunkt | 0,66 | 0,77 |
+| arbeitsgegenstand | 0,71 | 0,74 |
+| hauptarbeitsform | 0,57 | 0,72 |
+| produkt | 0,65 | 0,60 |
+| funktion | 0,50 | 0,72 |
+| organisation | 0,69 | 0,59 |
+| vorlauf | – | 1,00 (20/20 Flipped-Fälle erkannt) |
+
+Vorhersagekraft unverändert: Holdout p+f 80,4 % (Fassung 1) gegen 79,4 % (Fassung 2 + vorlauf), McNemar 28:31, p = 0,79;
+Kreuzvalidierung mit Zusatzfällen 84,1 gegen 81,3 %. Lesbarkeit und Vorhersagekraft laufen auseinander; Fassung 2 wird trotzdem
+übernommen, weil verlässlich lesbare Werte Voraussetzung für Erklärbarkeit und für die Auswahl durch Nutzende ohne LLM sind.
+
+**Ablation (Fassung 2).** Kein einzelnes Merkmal kostet beim Weglassen mehr als 1 Punkt (zielart 0,6; handlung 0,8;
+arbeitsgegenstand 1,0; produkt und organisation −0,6): die Merkmale sind redundant.
+
+**Robustheit gegen Einzelfehler.** Genau das macht sie wertvoll: Wird je Prüffall die Zielart falsch gelesen, fällt das Modell
+aus Zielart und Handlung von 75,6 auf 34,2 %, das Modell mit den sieben zusätzlichen Merkmalen nur von 79,4 auf 70,2 %. Ein
+zufälliger Fehlwert in irgendeinem der acht Merkmale kostet dieses Modell 1,0 Punkt. Viele, unterschiedlich gewichtete
+Parameter dämpfen Einzelfehlerkennungen.
+
+Skripte: `scripts/kettenmodell/synth_auswertung.py`, `scripts/kettenmodell/wertelisten_v2.py`.
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold

@@ -3,7 +3,7 @@
  *
  *   npx tsx scripts/kettenfix/plaene.mts <ausgabe.jsonl> [repo-wurzel]
  *
- * FAELLE=pf beschränkt auf Sätze (w WLO-Grundsatz, p Prüfsatz, f Frischsatz, q 300er).
+ * FAELLE=pf beschränkt auf Sätze (w WLO-Grundsatz, p Prüfsatz, f Frischsatz, q 300er, s synthetische Zusatzszenarien).
  * Mit einer zweiten Repo-Wurzel (z. B. einem git worktree) läuft derselbe Satz gegen jenen Stand. Varianten im selben
  * Stand laufen über Umgebungsschalter des Laufzeitcodes. Je Fall: Kette, Grund und die Zeilen der Stundentafel.
  */
@@ -34,6 +34,11 @@ for (const datei of Object.keys(KUERZEL))
   for (const f of ladeFaelleReal(datei)) faelle.push({ fall: `${KUERZEL[datei]}-${String(f.wlo_id).slice(0, 8)}`, text: eingabeText(f) });
 const q = JSON.parse(fs.readFileSync(path.join(HIER, 'apps/server/test/qualitaet300/faelle.json'), 'utf8')).faelle;
 for (const f of q) faelle.push({ fall: `q-${f.id}`, text: f.text });
+// s: gezielt geschriebene Zusatzszenarien für seltene Ketten und Werte (synthetisch, evaluation/kettenfix/synth).
+for (const z of fs.readFileSync(path.join(HIER, 'evaluation/kettenfix/synth/szenarien.jsonl'), 'utf8').split('\n').filter(Boolean)) {
+  const d = JSON.parse(z);
+  faelle.push({ fall: d.fall, text: d.text });
+}
 
 // FMT_LESEN=<jsonl>: je Fall vorab gelesene Kette (zieltyp), Zielart und Lernhandlung (z. B. von einem Sprachmodell) als Anfragefelder.
 const LESEN: Record<string, any> = {};
