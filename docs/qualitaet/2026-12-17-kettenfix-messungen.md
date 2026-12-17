@@ -330,6 +330,35 @@ Für 464 reale WLO-Szenarien liegen E5-Vektoren des ganzen Anfragetexts vor. Kre
 - Vorabprüfungen aus v2: der Altershinweis für die Primarstufe steht schon in main; der Hinweis „Mikro-Impuls“ unter 20 min betrifft keinen Fall der Gold-Sätze und ist eine feste Textvorlage. Nicht übernommen.
 - Der Befund desselben Branches, dass die Lernhandlungssuche (search_methods) alle Kandidaten als „zu klären“ führt, liegt an der ungeprüften Tätigkeitsangabe im Katalog. Das ist Datenkuration, keine Ranking-Frage, und bleibt offen.
 
+### 4.8 Brauchen Methoden die Stundenmerkmale?
+
+Für die 60 Szenarien des Methoden-Golds liegen die sieben Stundenmerkmale vor (Haiku, Fassung 2; 40 aus den Lesungen der Kettenwahl, 20 neu gelesen; `evaluation/method-selection/gold/stundenmerkmale-haiku.jsonl`). Bedingtes Logit je Kettenschritt wie in 4.2, gleiche Falten (`scripts/modell-messung/methoden_werte.py`). Acc-1 aller Methodenmerkmale: 56,4 %.
+
+| Variante | Acc-1 | gewinnt:verliert gegen 56,4 % (Schritte) | p (McNemar) |
+|---|---:|---:|---:|
+| Brücke über den SKOS-Bezug (Methode trägt den relatedMatch-Wert: Hauptarbeitsform → Handlung, Funktion → Lernfunktion, Sozialform → Interaktion, Vorlauf → Raum-Zeit) | 57,1 % | 15:13 | 0,85 |
+| gelernte Paare Stundenmerkmal × Methodenwert (Kategorie, erste Handlung, Interaktion, Lernfunktion) | 64,1 % | 37:17 | 0,01 |
+| nur Paare mit **Arbeitsgegenstand** | 65,3 % | 33:10 | < 0,01 |
+| nur Paare mit Hauptarbeitsform | 61,4 % | 25:12 | 0,05 |
+| nur Paare mit Ausgangspunkt | 59,8 % | 24:15 | 0,20 |
+| nur Paare mit Sozialform, Stundenprodukt, Stundenfunktion oder Vorlauf | 54,8–58,3 % | – | ≥ 0,46 |
+| Kontrolle: Stundenmerkmale zwischen Szenarien vertauscht (3 Läufe) | 44,4–51,7 % | – | – |
+
+Die Brücke über den bestehenden SKOS-Bezug bringt nichts, weil die Handlungspassung des Kettenschritts dieselbe Information schon trägt. Der Arbeitsgegenstand der Stunde dagegen trägt eigene Information für die Methodenwahl, die keine Methodenfacette abbildet; die Kontrolle mit vertauschten Werten fällt unter die Grundlinie, der Gewinn hängt also am Szenario. Die tragenden Paare sind allgemein und fachlich plausibel: Körper ↔ Bewegungshandlung, Versuch ↔ Experimentierkategorie und Problemlösen, Sprache ↔ darstellende Handlung, eigenes Produkt ↔ Gestalten und Rückmeldung. Folgerung: Methoden sollten einen Arbeitsgegenstand tragen (Werte der Liste `arbeitsgegenstand`), die Engine sollte ihn mit dem Arbeitsgegenstand der Stunde abgleichen. Das ist eine Datenerweiterung und braucht Freigabe; das Logit liegt unter der Engine (62,5 %), der Gewinn in der Engine ist erst noch zu messen.
+
+### 4.9 Rückwärtsanalyse der Methodenzuordnung
+
+Die Engine plant jedes Gold-Szenario mit der Gold-Kette; je Schritt werden ihre Wahl und die ersten 15 Kandidaten festgehalten (`scripts/modell-messung/methoden_rueckwaerts.mts`, Auswertung `methoden_rueckwaerts.py`). Von 259 Schritten sind 96 nicht akzeptabel besetzt:
+
+| Fehlwahl | Schritte |
+|---|---:|
+| akzeptable Methode auf Rang 2–3 der Engine (knapp) | 52 |
+| akzeptable Methode auf Rang 4–15 | 28 |
+| keine akzeptable Methode unter den ersten 15 | 13 |
+| Rang 1, später im Plan ersetzt | 3 |
+
+Was die knapp verfehlte akzeptable Methode von der gewählten unterscheidet (Vorzeichentest über 78 Schritte): Sie passt öfter mit ihrer **Kernhandlung** zum Schritt (21:7), ist kürzer (Mindestdauer ≤ 20 min, 15:3), zielt öfter auf „erschaffen“ (20:7) und lässt den Lernweg öfter bei den Lernenden (22:10). Die gewählte ist öfter lehrergeleitet (Plenum 24:11, Rolle Instrukteur 22:9) und gehört öfter zum Fachbereich Sprachen oder Gesellschaft, ohne dass das Szenario dazu gehört (13:3, 12:3). Auffällig: Die akzeptable Methode verfehlt öfter den **Aufgabentyp** des Schritts (15:1). Die Aufgabentypen an Schritten oder Methoden sind also zu eng; der Malus selbst ändert am Gold nichts (Gewicht 3, 1,5 und 0 geben dieselbe Wahl), weil die Reihenfolge vorher entschieden ist. In 13 Schritten fehlt jede akzeptable Methode unter den ersten 15, obwohl sie im Pool liegt; meist sind es lange Arbeitsformen (Experiment, Sechs Denkhüte, Lernwerkstatt) in Hauptschritten, die die Engine zugunsten kurzer allgemeiner Methoden übergeht, einmal eine Lernfunktion, die der Schritt nicht vorsieht.
+
 ## 5 Blind geprüfte Änderungen
 
 | Variante | Inhalt | Urteil (neu:alt) | Entscheidung |
