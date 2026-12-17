@@ -1,4 +1,5 @@
 import { modellDarf, modellKette } from './kettenmodell.js';
+import { modellUmordnen } from './methodenmodell.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
   AblaufMatchResult,
@@ -25,7 +26,8 @@ import type {
 import type { FmtValidator } from './validate.js';
 import { begleitzielRegelmeldung, erstelleRegeln, lageRegelmeldungen, nachweisRegelmeldung, regelLageAus, sicherheitsRegelmeldung, textSicherheitsRegelmeldung } from './regeln.js';
 import { createSemanticClassifier } from './semantic.js';
-import { detectMatrixTraitsFromText } from './differentiationMatrix.js';
+import { detectMatrixTraitsFromText, scoreMethodForGroup } from './differentiationMatrix.js';
+import type { MatrixScoreResult } from './differentiationMatrix.js';
 import { teilgruppeOhneSchrift } from './adaptScenario.js';
 import { createMentionDetector } from './mentions.js';
 import { createSubjectDetector, type DetectedSubject } from './fach.js';
@@ -73,8 +75,22 @@ const FRAME_WORDS = new Set(
   )
 );
 /** Nur zum Messen (FMT_KETTENMODELL_ALLE=1): das Modell überstimmt jeden Grund der Regelkette. */
+const E50_AUS = typeof process !== 'undefined' && process.env?.FMT_E50 === 'aus';
 const KETTENMODELL_ALLE = typeof process !== 'undefined' && process.env?.FMT_KETTENMODELL_ALLE === '1';
+/**
+ * Nur für Messungen (scripts/modell-messung/methodengold.mts): ordnet die Kandidaten eines Kettenschritts vor der Wahl
+ * um, z. B. nach einem Reranker. Im Betrieb nie gesetzt.
+ */
+export const messHaken: {
+  umordnen?: (ort: { text: string; kette: string; schritt: string }, kandidaten: Baustein[]) => Baustein[];
+} = {};
 const SLOT_CANDIDATES = 8;
+/** Kandidaten je Schritt, die das gelernte Methodenmodell umordnet (am Methoden-Gold gewählt). */
+const METHODENMODELL_K = 10;
+/** Sozialformen, in denen Lernende zusammenarbeiten (Hauptschritt einer kooperativen Kette). */
+const KOOPERATIVE_FORMEN = new Set(['partner', 'kleingruppe-kooperativ', 'kleingruppe-unstrukturiert']);
+/** Malus für eine zweite Darbietung der Lehrkraft direkt nach einer ersten (größer als die üblichen Kontextmali). */
+const DOPPEL_DARBIETUNG_MALUS = 4;
 const RECURRENCE = { anzahl: 3, abstand: 'P2D' };
 /** Up to this budget a plan is one session (a double period plus breaks at most). */
 const SINGLE_SESSION_MAX_MIN = 180;
@@ -1417,6 +1433,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   }
 
   let currentRawText = '';
+  /** Differenzierungsprofil der Lerngruppe aus dem Anfragetext (E50-Matrix), null ohne Signal. */
+  let currentE50: MatrixScoreResult | null = null;
   let currentSemanticScores = new Map<string, number>();
   let currentMentions = new Set<string>();
   /** Helps named in the request (eintragsart 'hilfe'): no wish for a phase, only a note (genannteHilfen). */
@@ -1470,6 +1488,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   // phase judgement found the methods fitting already (Phasenurteil 2026-12-12: rand 62 % „passt“).
   const arbeitsSchritt = () => currentStepRole === 'haupt' || currentStepRole === 'sicherung';
   const handlungFremd = (b: Baustein): 'neben' | 'fremd' | undefined => {
+    // Eine Kette mit kooperativem Ansatz verlangt im Hauptschritt Zusammenarbeit: eine Methode ohne Partner- oder
+    // Gruppenform tut dort nicht, was der Schritt verlangt (Kettenfix 2026-12-17: ein Vortrag füllte „Kooperative Erarbeitung“).
+    if (currentStepRole === 'haupt' && currentKetteAnsatz.includes('kooperativ') && !(b.interaktion || []).some((i) => KOOPERATIVE_FORMEN.has(i)))
+      return 'fremd';
     if (!arbeitsSchritt() || !currentStepHandlung.size || !b.handlung?.length) return undefined;
     if (b.handlung.some((h) => currentStepHandlung.has(h))) return undefined;
     return b.handlungNeben?.some((h) => currentStepHandlung.has(h)) ? 'neben' : 'fremd';
@@ -1486,6 +1508,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentBevorzugtOffen = false;
   /** Goal kinds of the chain being planned (empty outside a chain). */
   let currentKetteZielarten: string[] = [];
+  /** Ansatz der Kette, die gerade geplant wird (leer außerhalb einer Kette). */
+  let currentKetteAnsatz: string[] = [];
   /** Grade 1 or 2 named in the text and no writing goal (Runde 2, Vorschlag 5). */
   let currentSchreibanfang = false;
   /** Minutes a check method should fill in the current step (graded test as the lesson); 0 otherwise. */
@@ -1715,6 +1739,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
    * 6) rolle / FMT 3.0 F16 (moderator / coach / instrukteur)
    * 7) aufgabe / FMT 3.0 F10/F48 (AFB level vs. educational stage & fall/authentisch/simulation context)
    */
+  /**
+   * Ein ausdrücklich genanntes Merkmal (weltbezug, repraesentation, feedback, sequenz, rolle): Treffer und Fehlen
+   * zusammen wiegen mehr als der Abstand Entwurf zu kuratiert (SOFT_WEIGHTS.draft) plus Gleichwertigkeitstoleranz,
+   * sonst verdrängte eine kuratierte Methode ohne das genannte Merkmal einen passenden Entwurf (1,0 + 0,8 > 1,2 + 0,25 + Evidenzabstand).
+   */
+  const GENANNT_PASST = 1.5;
+  const GENANNT_FEHLT = 1.0;
   function taxonomieSoftScore(b: Baustein, a: MatchRequest): number {
     let delta = 0;
     const raw = fold(currentRawText || '');
@@ -1729,7 +1760,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // 1. weltbezug (explicit request field or contextual cues)
     const reqWb = list(a.weltbezug);
     if (reqWb.length) {
-      delta += reqWb.some((x) => wb.includes(x)) ? -0.4 : 0.35;
+      delta += reqWb.some((x) => wb.includes(x)) ? -GENANNT_PASST : GENANNT_FEHLT;
     } else if (raw) {
       if (/\b(?:empathie|gefuhl\w*|identitat|selbsteinschatz\w*|prufungsangst|eigene[rn]?\s+lernweg)\b/.test(raw) && wb.includes('selbst')) {
         delta -= 0.45;
@@ -1745,7 +1776,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // 2. repraesentation / F24 (explicit field, sensory inclusion, ohneSchrift, hands-on/visual cues)
     const reqRep = list(a.repraesentation);
     if (reqRep.length) {
-      delta += reqRep.some((x) => rep.includes(x)) ? -0.55 : 0.5;
+      delta += reqRep.some((x) => rep.includes(x)) ? -GENANNT_PASST : GENANNT_FEHLT;
     }
     const hatSehbedarf = Boolean(raw) && /\b(?:blind\w*|sehbehindert\w*|sehbeeintracht\w*|braille|tastbar\w*)\b/.test(raw);
     if (hatSehbedarf) {
@@ -1769,7 +1800,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // 3. feedback / F31/F33
     const reqFb = list(a.feedback);
     if (reqFb.length) {
-      delta += reqFb.some((x) => fb.includes(x)) ? -0.4 : 0.25;
+      delta += reqFb.some((x) => fb.includes(x)) ? -GENANNT_PASST : GENANNT_FEHLT;
     } else if (raw) {
       if (/\b(?:peer-?feedback|peer-?review|gegenseitig\w*\s+(?:ruckmeldung|feedback|helfen|korrigier\w*))\b/.test(raw) && fb.includes('peer')) {
         delta -= 0.55;
@@ -1798,7 +1829,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // 5. sequenz (explicit field or prior-knowledge / exam-prep alignment)
     const reqSeq = list(a.sequenz);
     if (reqSeq.length) {
-      delta += reqSeq.some((x) => seq.includes(x)) ? -0.6 : 0.4;
+      delta += reqSeq.some((x) => seq.includes(x)) ? -GENANNT_PASST : GENANNT_FEHLT;
     } else {
       if (a.vorwissen === 'gering' && seq.includes('instruktion-vor-problem')) delta -= 0.4;
       if ((a.vorwissen === 'hoch' || (Boolean(raw) && /\b(?:erst\s+selbst|problem\s+zuerst)\b/.test(raw))) && seq.includes('problem-vor-instruktion')) {
@@ -1812,7 +1843,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // 6. rolle / F16
     const reqRol = list(a.rolle);
     if (reqRol.length) {
-      delta += reqRol.some((x) => rol.includes(x)) ? -0.5 : 0.3;
+      delta += reqRol.some((x) => rol.includes(x)) ? -GENANNT_PASST : GENANNT_FEHLT;
     } else if (raw) {
       if (/\b(?:workshop|seminar|debatte|stuhlkreis|retrospektive|moderation)\b/.test(raw) && rol.includes('moderator')) {
         delta -= 0.3;
@@ -2281,6 +2312,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   ): AblaufErgebnis {
     const kontext: Arrangement['kontext'] = {};
     currentKetteZielarten = kette.zielart || [];
+    currentKetteAnsatz = kette.ansatz || [];
     // The validator checks R-06 with the same rule machine and the same situation as the ranking.
     for (const [feld, wert] of Object.entries(regelLage(a))) kontext[feld as keyof RegelSituation] = wert;
     // A check at the start tests what earlier lessons taught: the group brings first knowledge with it.
@@ -2300,9 +2332,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       ablauf: { typ: 'Sequenz', teile }
     });
 
-    const judge = (teile: ArrangementNode[]) => {
+    // abschluss: the last step of the chain; no securing step follows, so an open phase there (R-05) is an error now
+    // and not one the plan carries while it is built (Kettenfix 2026-12-17: Freiarbeit closed a lab session unsecured).
+    const judge = (teile: ArrangementNode[], abschluss = false) => {
       const r = validator.validate(wrap(teile));
-      const rel = r.meldungen.filter((m) => !imAufbauErwartet(m));
+      const rel = r.meldungen.filter((m) => !imAufbauErwartet(m) || (abschluss && m.regel === 'R-05'));
       return { fehler: rel.filter((m) => m.schwere === 'Fehler').length, warnungen: rel.length, zustand: new Set(r.endzustand) };
     };
 
@@ -2519,7 +2553,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         (b.fachbereich || []).length > 0 &&
         !areaFits(b) &&
         !(b.fachbereich || []).includes('uebergreifend');
-      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b);
+      // Zwei Darbietungen der Lehrkraft hintereinander (Impulsreferat, dann Vorlesung) machen eine lange passive Strecke;
+      // die zweite tritt zurück, außer sie ist genannt (Idee „Anti-Doppel-Input“ aus ketten-fix-v2-sprint, dort als
+      // Liste von Kennungen; hier über das Merkmal darbietung, Kettenfix 2026-12-17).
+      const vorher = teile[teile.length - 1];
+      const vorherDarbietung = vorher?.typ === 'Einsatz' && Boolean(blocks.get(vorher.baustein)) && darbietung(blocks.get(vorher.baustein)!);
+      // Ist eine Darbietung genannt (z. B. „Vorlesung“), kommt keine zweite ungenannte dazu, wo auch immer sie stünde.
+      const genannteDarbietung = [...currentMentions].some((k) => blocks.get(k) && darbietung(blocks.get(k)!));
+      const doppelDarbietung = (b: Baustein) =>
+        (vorherDarbietung || genannteDarbietung) && darbietung(b) && !currentMentions.has(b.kennung) ? DOPPEL_DARBIETUNG_MALUS : 0;
+      // Lerngruppe (E50-Matrix): Methoden, die zum erkannten Lenkungs- und Hilfebedarf passen, leicht vor, unpassende zurück.
+      const e50Passung = (b: Baustein): number => {
+        if (!currentE50 || currentMentions.has(b.kennung)) return 0;
+        const fit = scoreMethodForGroup(b, currentE50).fit;
+        return fit >= 4 ? -0.45 : fit <= -2 ? 1.5 : 0;
+      };
+      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b) + doppelDarbietung(b) + e50Passung(b);
       const rawPrimaryCands = candidates(step.funktion, 3, a, used, step.ziel, stepCap, penaltyHere, hardCap, step);
       const filteredPrimary = rawPrimaryCands.filter((c) => {
         const cb = blocks.get(c.kennung)!;
@@ -2664,6 +2713,20 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Added after the ordering above so that they never change its regime (a foreign candidate among them would
       // switch on the subject ordering for all). The lesson's time still comes first: a filtered-out method that fits
       // the time left is tried before one that would overrun the lesson.
+      if (messHaken.umordnen) {
+        const neu = messHaken.umordnen({ text: currentRawText, kette: kette.id, schritt: step.id }, reihenfolge);
+        reihenfolge.splice(0, reihenfolge.length, ...neu);
+      } else if (data.methodenmodell) {
+        // Gelerntes Methodenmodell (Kettenfix 2026-12-17): ordnet die ersten zehn Kandidaten nach Rangsumme aus Ranking
+        // und Modell (Facetten der Methode, Passung von Lernhandlung, Aufgabentyp und Lernfunktion zum Schritt).
+        // Genannte Methoden behalten ihren Platz.
+        const kopf = reihenfolge.slice(0, METHODENMODELL_K);
+        const frei = kopf.filter((b) => !currentMentions.has(b.kennung));
+        const geordnet = modellUmordnen(data.methodenmodell, step, frei, METHODENMODELL_K, 1);
+        let j = 0;
+        const neu = kopf.map((b) => (currentMentions.has(b.kennung) ? b : geordnet[j++]));
+        reihenfolge.splice(0, neu.length, ...neu);
+      }
       const versuche = [true, false].flatMap((neu) =>
         [true, false].flatMap((imZeitrahmen) =>
           [...reihenfolge, ...zurueckgestellt].filter((b) => nochNicht(b) === neu && passtZeit(b) === imZeitrahmen)
@@ -2704,7 +2767,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             b,
             onlyMandatory
           );
-          const j = judge(teile.concat(n));
+          const j = judge(teile.concat(n), idx === steps.length - 1);
           if (j.fehler) continue;
           if (j.zustand.has(step.ziel)) {
             if (!passtMindest(n)) {
@@ -2763,6 +2826,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     currentStepGebunden = false;
     currentBevorzugtOffen = false;
     currentKetteZielarten = [];
+    currentKetteAnsatz = [];
     currentPruefMindestMin = 0;
     if (wantsRecurrence) {
       // A repetition in later lessons with a method of its own brings variety (Jan, 2026-12-04).
@@ -3350,6 +3414,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const begleitGelesen = given(anfrage.text) ? liesBegleitziele(String(anfrage.text)) : null;
     if (begleitGelesen?.codes.length) anfrage = { ...anfrage, text: begleitGelesen.rest };
     currentRawText = given(anfrage.text) ? fold(String(anfrage.text)) : '';
+    currentE50 = E50_AUS || !given(anfrage.text) ? null : detectMatrixTraitsFromText(String(anfrage.text)).matrixScore;
     // Runde 2, Vorschlag 5: in grade 1 or 2 most learners cannot write yet; without a writing goal, writing methods come last.
     currentSchreibanfang =
       /\b(?:klasse|kl\.?|jahrgang(?:sstufe)?|jgst\.?)\s*[12]\b(?![.,]\d)|\b[12]\.\s*(?:klasse|schuljahr)\b|\b(?:erst|zweit)klass\w*|\bschulanfang\w*/.test(currentRawText) &&

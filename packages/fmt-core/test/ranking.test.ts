@@ -69,17 +69,17 @@ describe('Bewertung der Kandidaten', () => {
 });
 
 describe('Begleitziel in der Rangfolge (Paket D, D3)', () => {
-  it('Gewicht -0.5, kleiner als die Toleranz der Gleichwertigkeit', () => {
-    expect(SOFT_WEIGHTS.begleitziel).toBe(-0.5);
+  it('Gewicht -0.2, kleiner als die Toleranz der Gleichwertigkeit (0,25 seit Kettenfix 2026-12-17)', () => {
+    expect(SOFT_WEIGHTS.begleitziel).toBe(-0.2);
     expect(Math.abs(SOFT_WEIGHTS.begleitziel)).toBeLessThan(EQUIVALENCE_TOLERANCE);
-    expect(softScore({ ...base, begleitziel: true }) - softScore(base)).toBe(-0.5);
+    expect(softScore({ ...base, begleitziel: true }) - softScore(base)).toBeCloseTo(-0.2, 10);
     expect(softScore({ ...base, begleitziel: false })).toBe(softScore(base));
   });
 
   it('unter Gleichwertigen steht eine Methode, die das Begleitziel trägt, vorn – bei jedem Thema und jeder Variante', () => {
-    const items = Array.from({ length: 8 }, (_, i) => ({ item: `m${i}`, id: `m${i}`, hard: [0], soft: 1 + i * 0.05 }));
-    const traeger = { item: 'traeger', id: 'traeger', hard: [0], soft: 1.3 + SOFT_WEIGHTS.begleitziel, vorn: true };
-    // Without the goal it is just one of the equivalents (1.3 is within 1 + 0.75), so the hash decides.
+    const items = Array.from({ length: 8 }, (_, i) => ({ item: `m${i}`, id: `m${i}`, hard: [0], soft: 1 + i * 0.03 }));
+    const traeger = { item: 'traeger', id: 'traeger', hard: [0], soft: 1.2 + SOFT_WEIGHTS.begleitziel, vorn: true };
+    // Without the goal it is just one of the equivalents (1.2 is within 1 + 0.25), so the hash decides.
     for (const seed of ['a', 'b', 'c', 'd', 'e', 'f']) {
       for (const v of [0, 1, 2]) expect(pickOrder([...items, traeger], seed, v)[0]).toBe('traeger');
     }

@@ -15,7 +15,7 @@ const Q3 = 'wartet auf Q3';
 const Q4 = 'wartet auf Q4';
 const Q6 = 'wartet auf Q6';
 const QD2 = 'wartet auf QD2';
-const QM = 'wartet auf Methodenzuordnung (Kettenfix Stufe 2): Bewegungsmethode in IT-Übung';
+const QM = 'wartet auf Methodenzuordnung: psychomotorische Methode (Vormachen, Teil-Ganz-Üben) in einer Kommunikations- oder IT-Übung';
 /** A 20-minute frame asked as a whole sequence: the concept chain's minimum lengths need 30 minutes (Zielart aus den Zielen, 2026-12-11). */
 const ZEIT20 = 'Ablauf in 20 min: Mindestdauern der Kette ergeben 30 min';
 
@@ -257,7 +257,7 @@ export const REIHE5: Qualitaetsfall[] = [
     id: 'bs-einzelhandel-reklamation',
     text: 'Berufsschule Einzelhandel: Reklamationsgespräch führen, Rollenspiel, 45 Minuten, 24 Azubis',
     erwartet: { enthaelt: 'rollenspiel', angenommenWert: { zielart: 'gestalten' }, regelnNicht: ['sicherheitshinweis'] },
-    bekannt: { pflichtangaben: Q3 }
+    bekannt: { pflichtangaben: Q3, regelNicht: QM }
   },
   {
     id: 'bs-gastro-saucen',
@@ -276,8 +276,8 @@ export const REIHE5: Qualitaetsfall[] = [
     id: 'bs-it-netzwerk-ohneinternet',
     text: 'Fachinformatiker Berufsschule: Netzwerk-Fehlersuche und Subnetting, Computerraum ohne Internet, 90 Minuten, 20 Azubis',
     erwartet: { kriterien: { ohneInternet: true }, regelnNicht: ['sicherheitshinweis'] },
-    // Kettenfix 2026-12-16: die gelernte Kettenwahl nimmt die vollständige Handlung; deren Übungsschritt füllt
-    // teil-ganz-ueben (psychomotorisch), das löst den Hinweis aus. Gehört zur Methodenzuordnung (nächste Stufe).
+    // Kettenfix 2026-12-16: die vollständige Handlung füllt den Übungsschritt mit teil-ganz-ueben (psychomotorisch), das
+    // löst den Hinweis aus. Gehört zur Methodenzuordnung (Bewegungsmethode in einer IT-Übung).
     bekannt: { regelNicht: QM }
     // FMT 4.1: der Computerraum ohne Experiment bekommt keinen Sicherheitshinweis mehr (vorher: wartet auf Q4).
   },

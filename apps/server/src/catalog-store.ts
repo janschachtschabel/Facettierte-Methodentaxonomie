@@ -288,6 +288,10 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   const kmEinstellung = process.env.FMT_KETTENMODELL;
   if (kmEinstellung === 'aus') bundle.kettenmodell = undefined;
   else if (kmEinstellung) bundle.kettenmodell = JSON.parse(fs.readFileSync(kmEinstellung, 'utf8'));
+  // FMT_METHODENMODELL: "aus" ordnet Methoden je Schritt ohne gelerntes Modell, ein Dateipfad lädt ein anderes.
+  const mmEinstellung = process.env.FMT_METHODENMODELL;
+  if (mmEinstellung === 'aus') bundle.methodenmodell = undefined;
+  else if (mmEinstellung) bundle.methodenmodell = JSON.parse(fs.readFileSync(mmEinstellung, 'utf8'));
 
   const data: FmtData = {
     VERSION: bundle.version,
@@ -303,6 +307,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     merkmale: bundle.merkmale,
     ketten: bundle.ketten,
     kettenmodell: bundle.kettenmodell,
+    methodenmodell: bundle.methodenmodell,
     regeln: bundle.regeln,
     teilgruppen: bundle.teilgruppen,
     planungsprofile: bundle.planungsprofile,

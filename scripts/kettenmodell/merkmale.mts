@@ -49,8 +49,10 @@ for (const f of faelle) {
   kette = undefined;
   grund = undefined;
   await buildScenarioPlanZeroLlm(store, { text: f.text, umfang: 'kompakt' } as never);
-  const merkmale = [...kettenMerkmale(f.text, store.matcher.lesen(f.text).kriterien, kette)];
-  zeilen.push(JSON.stringify({ fall: f.fall, kette: kette ?? null, grund: grund ?? null, merkmale }));
+  const gelesen = store.matcher.lesen(f.text).kriterien;
+  const merkmale = [...kettenMerkmale(f.text, gelesen, kette)];
+  // gelesen: die Werte des Lesers (für scripts/kettenmodell/parameter_messung.py); kein Text, die WLO-Texte bleiben lokal.
+  zeilen.push(JSON.stringify({ fall: f.fall, kette: kette ?? null, grund: grund ?? null, merkmale, gelesen }));
 }
 fs.writeFileSync(aus, zeilen.join('\n') + '\n');
 console.error(`${zeilen.length} Fälle → ${aus}`);

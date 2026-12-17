@@ -1,0 +1,329 @@
+# Kettenfix und Methodenwahl: Messungen und Vorgehen (2026-12-16/17)
+
+Dieser Bericht hält fest, welche Anfrageparameter die Wahl der Kette (Ablaufvorlage) und die Wahl der Methode je Kettenschritt vorhersagen, wie das gemessen wurde und welche Änderungen danach übernommen oder verworfen wurden. Er ist als Grundlage für das Taxonomie-Paper gedacht.
+
+## 1 Datengrundlage
+
+- **Ketten-Gold** (`evaluation/kettenfix/`): 770 Szenarien aus vier Sätzen (q = 300 synthetische API-Szenarien, w = WLO-Grundsatz, p = Prüfsatz, f = Frischsatz aus realen WLO-Unterrichtsplänen). Je Fall hat ein Gutachtermodell (Fable 5.2, blind gegen die App) die passende Kette und die akzeptablen Ketten aus 29 Ketten bestimmt. Übereinstimmung mit älteren, unabhängig erstellten WLO-Labels: 82,5 % gleiche Kette, 99,4 % gegenseitig akzeptabel.
+- **Parameter-Gold**: Für dieselben Fälle wurden 40 Anfrageparameter (Zielart, Lernhandlung, Lernzielniveau, Weltbezug, Repräsentation …) als Gold annotiert, jeweils mit Quelle „im Text genannt“ oder „erschlossen“.
+- **Methoden-Gold** (`evaluation/method-selection/gold/method-gold-60-v1.0.json`, aus Branch `ketten-fix-v2-sprint`): 60 Szenarien mit 259 Kettenschritten, je Schritt Primärmethode, akzeptable und ungeeignete Methoden.
+- **Kandidatenpools** (`evaluation/modell-messung/paare.json`): die Kandidaten, aus denen die Engine je Schritt wählt (34 908 Schritt-Kandidat-Paare, davon 3,3 % akzeptabel).
+
+## 2 Messverfahren
+
+1. **Informationsanteil je Parameter**: Transinformation I(Parameter; Gold-Kette) geteilt durch die Entropie der Gold-Kette (4,02 bit), einmal mit Gold-Parameterwerten, einmal mit den Werten des Lesers (regelbasierte Texterkennung der App) und einmal bedingt auf die Kette, die die Regel bereits wählt („über Regel hinaus“).
+2. **Lesegenauigkeit**: Anteil der Fälle, in denen der Leser einen Parameter überhaupt liest, und Anteil, in dem der gelesene Wert dem Gold entspricht.
+3. **Modellvergleich**: Logistische Regression, 5-fach-Kreuzvalidierung, Zielgröße „gewählte Kette ist akzeptabel“. Varianten: nur Regel, Leser, Leser + Regel, + Wortanfänge, Parameter-Gold (Obergrenze), Pipeline (Parameter erst vorhersagen, dann Kette).
+4. **Weglassversuch** (Ablation): Parameter-Gold ohne Zielart, je ein Parameter entfernt.
+5. **Abhängigkeiten**: Cramér's V zwischen allen Parameterpaaren im Gold.
+6. **Methodenstufe**: Akzeptanzquote je Methodenmerkmal und Passungsmerkmal Schritt↔Methode; bedingtes Logit je Schritt (Softmax über den Kandidatenpool, 5-fach-CV nach Szenario) mit Weglassversuch je Merkmalsgruppe.
+7. **Blindvergleich ganzer Pläne**: Für jede Engine-Änderung werden alle 770 Szenarien wie `/api/v1/plan` geplant (`scripts/kettenfix/plaene.mts`, ohne E5). Nur geänderte Pläne gehen in Pakete (`pakete.py`), A/B zufällig, Schlüssel außerhalb des Paketordners. Gutachter (Fable 5.2) urteilen ohne Kenntnis der Version; Auswertung mit Vorzeichentest (`auswerten.py`). Übernommen wird nur, was im Blindurteil gewinnt.
+
+## 3 Ergebnisse Kettenwahl
+
+### 3.1 Welche Parameter tragen
+
+Die Regelkette allein erklärt 23,9 % der Entropie der Gold-Kette. Mit Gold-Parametern erreicht ein Modell 81,5 % akzeptable Ketten, mit den tatsächlich gelesenen Werten 66,0 % (Leser + Regel) bzw. 71,9 % mit zusätzlichen Wortanfängen. **Der Engpass ist das Lesen, nicht die Statistik.**
+
+- Stärkste Einzelparameter (Info Gold): Zielart 28,8 %, Lernhandlung 21,4 %, Fachbereich 17,3 %, Lernzielniveau 15,8 %, Ansatz 12,8 %, Lernfunktion 9,8 %, Weltbezug 7,9 %, Repräsentation 7,5 %.
+- Ungelesene, aber informative Parameter: Lernzielniveau (15,8 %), Weltbezug (7,9 %), Repräsentation (7,5 %), Planungsprofil (5,2 %). Der Leser liest sie nie.
+- Zielart ist zu 98 % im Gold belegt, aber nur zu 4 % ausdrücklich im Text genannt: sie wird fast immer erschlossen. Der Leser liest sie in 29 % der Fälle, davon 54 % richtig.
+- Ohne Zielart kosten im Weglassversuch am meisten: Fachbereich (4,5 Punkte), Lernhandlung (2,8), Ansatz (2,2), Weltbezug (1,6), Lernfunktion (1,4), Repräsentation (1,3).
+- Starke Abhängigkeiten: Bildungsstufe × Planungsprofil (V = 0,80), Raum × Raumzeit (0,75), Lernhandlung × Lernzielniveau (0,55), Lernzielniveau × Zielart (0,55), Lernhandlung × Zielart (0,45). Lernzielniveau ist also über Lernhandlung und Zielart teilweise ersetzbar.
+
+### 3.2 Gelernte Kettenwahl und Raster
+
+Die gelernte Kettenwahl (PR 83, `data/kettenmodell.json`) überstimmt die Regel nur bei schwachen Gründen. Kreuzvalidiert 61 → 71 % akzeptabel, Holdout (Prüf- und Frischsatz) 59 → 68 %, blind 72:38 für das Modell.
+
+Rastersuche über Wortanfanglänge, Mindesthäufigkeit, Regularisierung, Vorsprung und weiche Labels: bestes CV-Ergebnis 72,1 % gegenüber 68,3 % Basis, auf dem Holdout aber 64,6–69,1 % gegenüber 68,7 % Basis. Naive Bayes und Gradient Boosting schneiden schlechter ab. Eine Pipeline, die neun Parameter zuerst vorhersagt, erreicht ebenfalls 71,9 %. **Die Modellfamilie ist ausgereizt; Gewinne sind nur über besseres Lesen zu erwarten.**
+
+## 4 Ergebnisse Methodenwahl
+
+### 4.1 Engine am Methoden-Gold
+
+| Engine | Exact-1 | Acc-1 | Uns-1 |
+|---|---:|---:|---:|
+| main vor PR 84 | 25,5 % | 61,8 % | 2,3 % |
+| Gewichte aus v2 (PR 84) | 26,6 % | 62,5 % | 2,7 % |
+
+Exact-1 = erste Wahl ist Gold-Primärmethode, Acc-1 = erste Wahl ist akzeptabel, Uns-1 = erste Wahl ist ungeeignet.
+
+### 4.2 Welche Merkmale tragen
+
+Ein bedingtes Logit über alle Methodenmerkmale erreicht 56,4 % Acc-1 (Zufall 3,8 %), bleibt also unter der Engine. Entfernt man die **Handlungspassung** (Lernhandlung des Schritts ist Kern-, Neben- oder fremde Handlung der Methode), fällt es auf 43,2 % (−12,4 Punkte). Jedes andere Merkmal kostet höchstens 1,5 Punkte (Feedback, Dauer). Einzeln am informativsten: Reichweite 7,2 %, Handlungspassung 7,0 %, Aufgabentyp-Passung 5,1 %, Schrittklasse 4,3 %, Lernfunktion an erster Stelle 3,6 %, Dauer 9,2 % (lange Methoden sind fast nie akzeptabel).
+
+Unterstützungsfunktion (support.function) und Feedbackebene tragen nichts: Info-Anteil 0,2 %, Akzeptanzquote mit „guidance“ 3 % wie ohne Wert; „prozessebene“ liegt mit 2,4 % sogar unter der Grundquote.
+
+### 4.3 Reranker und Embedding-Modelle
+
+Aufnahme auf Jans PC (CPU, ONNX, 4 Threads; Rohdaten auf Branch `claude/modellmessung-pc`, `evaluation/modell-messung/`, Protokoll `AUFNAHME-PC.md`). Die Modellscores ordnen die ersten K Kandidaten der Engine um (Rangsumme, Gewicht 1). Engine allein: Acc-1 62,5 %.
+
+| Modell | Acc-1 allein | mit Engine, K = 3 | K = 5 | Zeit |
+|---|---:|---:|---:|---:|
+| syntriq/lupe-german-reranker-small | 25,5 % | 61,8 % | 61,4 % | 75 ms/Paar |
+| syntriq/lupe-multilingual-reranker-small | 23,6 % | 62,5 % | 61,4 % | 75 ms/Paar |
+| syntriq/lupe-multilingual-reranker-base | 23,6 % | 59,5 % | 56,8 % | 176 ms/Paar |
+| Horizon-Labs multilingual-reranker-small | 24,3 % | 59,8 % | 58,3 % | 76 ms/Paar |
+| multilingual-e5-small | 16,6 % | 59,8 % | – | 24 ms/Text |
+| Arctic-Embed-M v2.0 int8 (Anfrage mit, Dokument ohne Präfix) | 17,0 % | 58,7 % | 55,2 % | 67 ms/Text |
+| Arctic-Embed-M v2.0 fp32 (ebenso) | 17,0 % | – | – | 110 ms/Text |
+
+Kein Modell verbessert die Wahl der Engine; das größere Modell (lupe-multilingual-base) schneidet in der Kombination sogar schlechter ab. Arctic liegt mit korrekter Präfixregel nicht über E5 und ist drei- bis fünfmal langsamer. Reranker und ein Embedding-Wechsel werden nicht eingebaut.
+
+### 4.4 Gelerntes Methodenmodell
+
+Das bedingte Logit aus 4.2 wurde als Umordnung der ersten zehn Kandidaten je Schritt in die Engine eingesetzt (Rangsumme Ranking + Modell, genannte Methoden behalten ihren Platz; `packages/fmt-core/src/methodenmodell.ts`). Kreuzvalidiert über fünf Falten nach Szenario, jeweils im echten Einsatzweg der Engine: Acc-1 62,5 → 65,2 %, Uns-1 2,7 → 1,5 %, Exact-1 26,8 → 24,4 %. Das Modell ändert 666 von 770 Plänen; im Blindurteil ganzer Pläne (160 Pläne, vier Gutachter) steht es 83:74 bei 3 Unentschieden (p = 0,52). Der Gewinn je Schritt trägt sich also nicht in die Planqualität. Das Modell ist nicht aktiv; es liegt unter `evaluation/methodenmodell/` und wirkt nur, wenn es als `data/methodenmodell.json` abgelegt oder über `FMT_METHODENMODELL=<pfad>` geladen wird.
+
+### 4.5 Kettenmodell gegen starke Regelgründe
+
+Darf das Kettenmodell auch vom Leser gelesene Zielarten oder Zieltypen aus dem Text überstimmen (Vorsprung 0,15–0,5)? Kreuzvalidiert 70,8–71,5 % gegenüber 71,1 %, Holdout 67,4–68,0 % gegenüber 68,0 %: kein Gewinn, unverändert.
+
+### 4.6 E5-Textvektoren als Merkmal der Kettenwahl
+
+Für 464 reale WLO-Szenarien liegen E5-Vektoren des ganzen Anfragetexts vor. Kreuzvalidiert: Lesermerkmale 69,4 %, E5 allein 64,7 %, beide 69,8 % akzeptabel (Regel 60,6 %). Der Textvektor bringt über die gelesenen Merkmale hinaus nichts (`scripts/kettenmodell/e5_merkmal_test.py`).
+
+### 4.7 Nicht übernommene Ideen aus den Testbranches
+
+- Medien-, Sicherheits- und Altersprüfungen aus `ketten-fix-v2-sprint` (Commit 5972f6f) arbeiten mit festen Wortlisten (z. B. bestimmte Gefahrstoffe, Geräte). Sie widersprechen der Vorgabe, nur generische Lösungen zu übernehmen.
+- Das Prozess-Gold für 300 Szenarien (`feat/gold-scenario-method-comparison-20`) ist laut eigener Beschreibung regelbasiert erzeugt und ungeprüft; das Ketten-Gold dieses Berichts ersetzt es.
+- Der Befund desselben Branches, dass die Lernhandlungssuche (search_methods) alle Kandidaten als „zu klären“ führt, liegt an der ungeprüften Tätigkeitsangabe im Katalog. Das ist Datenkuration, keine Ranking-Frage, und bleibt offen.
+
+## 5 Blind geprüfte Änderungen
+
+| Variante | Inhalt | Urteil (neu:alt) | Entscheidung |
+|---|---|---:|---|
+| A | Ranking-Gewichte aus v2 (Toleranz 0,25, Entwurf 1,2, Fachbereich passt −1,5, Begleitziel −0,2) | 88:62, p = 0,04 | übernommen |
+| B | A + genannte Merkmale vor Entwurfsstatus, letzter Schritt nie ungesichert, keine zweite Darbietung, kooperative Kette verlangt Zusammenarbeit im Hauptschritt | 144:118; auf gleichen Plänen 213:168, p ≈ 0,02 | übernommen |
+| C | genannte Darbietung nicht ans Ende/neben andere Darbietung; Ausreißer-Fix „verstehen“ | 3:15, p = 0,0075 | verworfen |
+| D | Lerngruppenpassung aus der Differenzierungsmatrix (E50): passende Methode −0,45, unpassende +1,5 | 6:3, p = 0,51 (9 Pläne) | übernommen, schwache Evidenz |
+| E | gelerntes Methodenmodell ordnet die ersten zehn Kandidaten je Schritt um | 83:74, p = 0,52 | nicht aktiv |
+| – | support.function/feedback.level als Bonus (v2) | statistisch kein Signal | nicht geprüft, verworfen |
+| – | psychomotorische Methoden nur in Praxisräumen als Gefahrenquelle | verlor Sicherheitshinweis (Erste Hilfe) | verworfen |
+
+Datenkorrektur: Das Hörsaalexperiment (POE) ist nur für Hochschule und Erwachsenenbildung vorgesehen (Quelldaten `data/fmt4/methoden`).
+
+## 6 Folgerungen für das Paper
+
+1. Für die Kettenwahl sind Zielart, Lernhandlung, Fachbereich, Lernzielniveau und Ansatz die tragenden Parameter. Mehrere davon (Lernzielniveau, Weltbezug, Repräsentation) werden aus Lehrkrafttexten heute nicht gelesen; die Lücke zwischen 72 % (gelesen) und 82 % (Gold) ist eine Lese-, keine Modelllücke.
+2. Für die Methodenwahl ist die Passung der Lernhandlung zwischen Kettenschritt und Methode das einzige starke Merkmal. Die übrigen Facetten wirken als Ausschluss- und Feinkriterien, nicht als Rangkriterium.
+3. Ein am Schritt-Gold gelerntes Methodenmodell verbessert die Schrittwahl um knapp drei Punkte, aber nicht das Urteil über den ganzen Plan. Gold je Schritt und Planurteil messen Verschiedenes; für die Methodenwahl braucht es Gold auf Planebene.
+4. Neuronale Reranker und Embeddings verbessern die regelbasierte, facettengestützte Wahl nicht.
+5. Statistische Verbesserungen auf Gold-Sätzen gelten erst nach Blindurteil ganzer Pläne als belegt; mehrere rechnerisch gute Varianten verloren blind.
+
+## 7 Reproduktion
+
+- Kettenparameter: `npx tsx scripts/kettenmodell/merkmale.mts /tmp/km.jsonl`, dann `python3 scripts/kettenmodell/parameter_messung.py /tmp/km.jsonl --json=docs/qualitaet/kettenfix-parameter.json`
+- Methodenparameter: `python3 scripts/modell-messung/methoden_parameter.py --json=docs/qualitaet/kettenfix-methoden-parameter.json`
+- Engine am Methoden-Gold, optional mit Modellscores: `npx tsx scripts/modell-messung/methodengold.mts [scores.json.gz] [K] [gewicht]`
+- Methodenmodell: `python3 scripts/modell-messung/methoden_parameter.py --modell=<pfad> [--falte=k/5]`, Prüfung im Einsatzweg `MM=<pfad> MM_FAELLE=<ids> npx tsx scripts/modell-messung/methodengold.mts`
+- Pläne und Blindpakete: `scripts/kettenfix/plaene.mts`, `pakete.py`, `auswerten.py`
+
+## Anhang A: Parameter und Kettenwahl (vollständige Ausgabe)
+
+761 Szenarien, H(Kette) = 4.02 bit, I(Regelkette; Gold) / H = 23.9%.
+
+| Parameter | im Gold belegt | davon im Text | Leser liest | Leser = Gold | Info Gold | über Regel hinaus | Info Leser |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| zielart | 98% | 4% | 29% | 54% | 28.8% | 14.5% | 6.4% |
+| handlung | 91% | 59% | 54% | 51% | 21.4% | 6.8% | 6.5% |
+| fachbereich | 93% | 18% | 95% | 96% | 17.3% | 5.4% | 16.2% |
+| lernzielniveau | 85% | 28% | 0% | – | 15.8% | 8.6% | 0.0% |
+| ansatz | 42% | 29% | 85% | 48% | 12.8% | 5.0% | 6.0% |
+| lernfunktion | 77% | 12% | 59% | 28% | 9.8% | 3.8% | 3.0% |
+| weltbezug | 38% | 18% | 0% | – | 7.9% | 3.5% | 0.0% |
+| repraesentation | 36% | 19% | 0% | – | 7.5% | 1.6% | 0.0% |
+| bildungsstufe | 94% | 44% | 98% | 99% | 7.2% | 3.7% | 6.9% |
+| raum | 16% | 81% | 19% | 85% | 5.5% | 0.5% | 3.6% |
+| planungsprofil | 98% | 13% | 0% | – | 5.2% | 3.2% | 0.0% |
+| gruppe | 39% | 98% | 41% | 100% | 3.2% | 2.6% | 3.0% |
+| fachausstattungArt | 7% | 26% | 0% | – | 2.7% | 0.3% | 0.0% |
+| zeitMin | 82% | 99% | 84% | 99% | 2.4% | 2.1% | 2.4% |
+| liefert | 7% | 13% | 1% | 50% | 2.4% | 0.4% | 0.3% |
+| maxTechnik | 39% | 28% | 32% | 54% | 2.3% | 1.2% | 1.4% |
+| interaktion | 15% | 54% | 3% | 52% | 1.6% | 1.2% | 0.2% |
+| raumBietet | 8% | 20% | 0% | – | 1.6% | 0.5% | 0.0% |
+| nachweis | 5% | 11% | 0% | – | 1.5% | 0.3% | 0.0% |
+| engagement | 7% | 7% | 9% | 57% | 1.4% | 0.7% | 0.6% |
+| vorhanden | 4% | 0% | 0% | – | 1.2% | 0.6% | 0.0% |
+| begleitziel | 5% | 25% | 1% | 100% | 1.2% | 0.7% | 0.2% |
+| raumzeit | 10% | 27% | 7% | 32% | 1.1% | 0.2% | 0.5% |
+| feedback | 3% | 29% | 0% | – | 1.1% | 0.9% | 0.0% |
+| anleitung | 3% | 5% | 69% | 28% | 0.9% | 0.3% | 1.5% |
+| vorwissen | 23% | 29% | 5% | 91% | 0.6% | 0.6% | -0.1% |
+| sprachniveau | 1% | 71% | 0% | 67% | 0.5% | -0.0% | 0.1% |
+| ohneSchrift | 1% | 36% | 1% | 100% | 0.4% | 0.2% | 0.2% |
+| termine | 2% | 75% | 1% | 100% | 0.4% | 0.3% | 0.3% |
+| reichweite | 84% | 2% | 0% | – | 0.3% | 0.7% | 0.0% |
+| dqr | 1% | 0% | 0% | – | 0.2% | 0.2% | 0.0% |
+| sequenz | 1% | 0% | 0% | – | 0.2% | 0.1% | 0.0% |
+| rolle | 2% | 8% | 0% | – | 0.1% | -0.2% | 0.0% |
+| maxVorbereitung | 0% | 100% | 0% | – | 0.0% | -0.1% | -0.0% |
+| komplexitaet | 0% | 0% | 0% | – | 0.0% | -0.0% | 0.0% |
+| lehrende | 2% | 67% | 1% | 100% | -0.1% | -0.2% | -0.1% |
+| ohneInternet | 0% | 100% | 0% | 100% | -0.1% | -0.1% | -0.1% |
+
+### Modellvergleich (5-fach-Kreuzvalidierung, akzeptable Kette)
+
+| Variante | akzeptabel |
+|---|---:|
+| Regel allein | 61.2% |
+| Leser | 62.0% |
+| Leser + Regel | 66.0% |
+| Leser + Regel + Wörter | 71.9% |
+| Parameter-Gold (Obergrenze) | 81.5% |
+| Parameter-Gold + Regel | 81.5% |
+| Parameter-Gold ohne Zielart | 78.3% |
+| Pipeline über 9 vorhergesagte Parameter | 71.9% |
+
+### Weglassversuch (Parameter-Gold ohne Zielart, je ein Parameter weg)
+
+| Parameter | Verlust (Punkte) |
+|---|---:|
+| fachbereich | +4.5 |
+| handlung | +2.8 |
+| ansatz | +2.2 |
+| weltbezug | +1.6 |
+| lernfunktion | +1.4 |
+| repraesentation | +1.3 |
+| interaktion | +0.8 |
+| liefert | +0.5 |
+| lernzielniveau | +0.5 |
+| bildungsstufe | +0.5 |
+| zeitMin | +0.4 |
+| reichweite | +0.4 |
+| nachweis | +0.4 |
+| gruppe | +0.4 |
+| raum | +0.3 |
+| planungsprofil | +0.3 |
+| engagement | +0.3 |
+| begleitziel | +0.3 |
+| termine | +0.1 |
+| fachausstattungArt | +0.1 |
+| anleitung | +0.1 |
+| vorhanden | +0.0 |
+| sprachniveau | +0.0 |
+| sequenz | +0.0 |
+| raumzeit | +0.0 |
+| raumBietet | +0.0 |
+| ohneInternet | +0.0 |
+| maxVorbereitung | +0.0 |
+| maxTechnik | +0.0 |
+| lehrende | +0.0 |
+| komplexitaet | +0.0 |
+| feedback | +0.0 |
+| dqr | +0.0 |
+| vorwissen | -0.1 |
+| rolle | -0.1 |
+| ohneSchrift | -0.1 |
+
+### Abhängigkeiten zwischen Parametern (Cramér's V, Gold, stärkste 25 Paare)
+
+| Paar | V |
+|---|---:|
+| bildungsstufe × planungsprofil | 0.80 |
+| raum × raumzeit | 0.75 |
+| fachausstattungArt × raum | 0.74 |
+| reichweite × zeitMin | 0.62 |
+| handlung × lernzielniveau | 0.55 |
+| lernzielniveau × zielart | 0.55 |
+| feedback × vorhanden | 0.50 |
+| raum × raumBietet | 0.47 |
+| reichweite × termine | 0.46 |
+| handlung × zielart | 0.45 |
+| ansatz × lernfunktion | 0.45 |
+| fachbereich × handlung | 0.44 |
+| gruppe × raum | 0.43 |
+| fachbereich × raum | 0.43 |
+| fachbereich × zielart | 0.41 |
+| maxVorbereitung × zielart | 0.41 |
+| ansatz × interaktion | 0.41 |
+| handlung × repraesentation | 0.40 |
+| lernfunktion × zielart | 0.38 |
+| liefert × zielart | 0.36 |
+| fachbereich × planungsprofil | 0.36 |
+| ansatz × handlung | 0.36 |
+| ansatz × feedback | 0.36 |
+| lernfunktion × lernzielniveau | 0.35 |
+| feedback × lernfunktion | 0.35 |
+
+## Anhang B: Methodenmerkmale (vollständige Ausgabe)
+
+34908 Schritt-Kandidat-Paare aus 259 Schritten, akzeptabel 3.3%.
+
+| Merkmal | Info-Anteil | Cramér V | Akzeptanz je Wert (häufigste) |
+|---|---:|---:|---|
+| anleitung | 1.3% | 0.07 | geleitet 3% (n=29642), explizit 5% (n=8157), offen 2% (n=5251) |
+| ansatz | 4.7% | 0.12 | forschend 2% (n=8362), kooperativ 3% (n=8340), uebung 6% (n=6007), diskurs 4% (n=5984) |
+| aufgabe | 0.5% | 0.04 | konzepte 3% (n=27785), afb2 3% (n=27705), wohlstrukturiert 3% (n=14403), afb3 2% (n=13666) |
+| dauerMin | 9.2% | 0.15 | ≤20 4% (n=9899), >45 0% (n=8544), ≤45 2% (n=6625), ≤10 3% (n=5003) |
+| engagement | 0.8% | 0.05 | konstruktiv 3% (n=24716), interaktiv 2% (n=21134), aktiv 4% (n=11392), passiv 3% (n=960) |
+| evidenz | 0.3% | 0.03 | C 3% (n=23496), B 4% (n=8142), A 4% (n=3270) |
+| fachbereich | 0.9% | 0.05 | uebergreifend 4% (n=22387), gesellschaft 2% (n=5650), sprachen 3% (n=5522), nawi-technik 3% (n=4214) |
+| feedback | 0.3% | 0.04 | unmittelbar 3% (n=29084), fb-lehrkraft 3% (n=27876), bn-kriterial 3% (n=25705), formativ 3% (n=25619) |
+| interaktion | 2.2% | 0.08 | einzel 4% (n=15968), kleingruppe-kooperativ 2% (n=15213), partner 4% (n=13543), plenum-lehrergeleitet 4% (n=11155) |
+| internet | 1.4% | 0.05 | False 4% (n=31601), True 0% (n=3307) |
+| kategorie | 10.1% | 0.24 | http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18 2% (n=4430), http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15 5% (n=4389), http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14 3% (n=3675), http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16 3% (n=3083) |
+| lernfunktion | 1.2% | 0.06 | verstehen 3% (n=18660), anwendung 2% (n=15904), konsolidierung 4% (n=10475), orientierung 3% (n=10046) |
+| lernzielniveau | 0.9% | 0.04 | verstehen 3% (n=30786), analysieren 3% (n=23335), anwenden 3% (n=21336), erinnern 4% (n=15421) |
+| passt:aufgabentyp | 5.1% | 0.11 | ja 5% (n=19338), nein 1% (n=13860), ? 0% (n=1710) |
+| passt:funktion1 | 3.6% | 0.10 | True 5% (n=17834), False 1% (n=17074) |
+| passt:handlung | 7.0% | 0.14 | neben 2% (n=11700), kern 7% (n=11181), fremd 1% (n=9498), ? 1% (n=2529) |
+| passt:rolle | 0.8% | 0.05 | haupt 3% (n=20289), rand 5% (n=8256), sicherung 3% (n=6363) |
+| raumzeit | 0.5% | 0.03 | praesenz 3% (n=34367), synchron 3% (n=33594), distanz 4% (n=10929), asynchron 3% (n=5874) |
+| reichweite | 7.2% | 0.13 | r2 3% (n=17083), r1 6% (n=8523), r3 0% (n=7694), r4 0% (n=1608) |
+| repraesentation | 0.4% | 0.04 | symbolisch 3% (n=30546), ikonisch 3% (n=16992), enaktiv 2% (n=11407) |
+| rolle | 0.7% | 0.05 | coach 3% (n=20566), moderator 3% (n=17115), instrukteur 4% (n=7250), feedbackgeber 2% (n=1327) |
+| schrittklasse | 4.3% | 0.09 | e 4% (n=54311), o 3% (n=38416), m 3% (n=32528), h 4% (n=26949) |
+| sequenz | 0.2% | 0.03 | instruktion-vor-problem 3% (n=17761), geblockt 2% (n=17543), massiert 3% (n=12052), problem-vor-instruktion 4% (n=4944) |
+| spezialisiert | 0.9% | 0.05 | False 4% (n=25340), True 2% (n=9568) |
+| status | 0.5% | 0.04 | entwurf 3% (n=33184), kuratiert 6% (n=1724) |
+| steuerung.bewertung | 0.7% | 0.04 | geteilt 3% (n=18383), lehrkraft 4% (n=11997), lernende 3% (n=4528) |
+| steuerung.inhalt | 1.7% | 0.06 | lehrkraft 4% (n=25318), geteilt 2% (n=6382), lernende 1% (n=3208) |
+| steuerung.lernweg | 1.3% | 0.06 | lehrkraft 5% (n=14609), lernende 2% (n=12159), geteilt 2% (n=8140) |
+| steuerung.organisation | 2.8% | 0.07 | lehrkraft 4% (n=28694), geteilt 1% (n=3554), lernende 0% (n=2660) |
+| steuerung.sozial | 1.6% | 0.06 | lehrkraft 4% (n=27370), lernende 1% (n=4709), geteilt 3% (n=2829) |
+| support.function | 0.2% | 0.02 | keine 3% (n=28316), support.scaffold 4% (n=5394), support.guidance 3% (n=2111), support.access 1% (n=735) |
+| technik | 2.2% | 0.07 | t-keine 4% (n=29424), t-einzeln 0% (n=2200), t-geteilt 0% (n=2053), t-projektion 1% (n=1231) |
+| vorbereitung | 2.4% | 0.08 | ≤15 4% (n=18347), ≤45 3% (n=10675), >45 1% (n=5756), ≤0 2% (n=130) |
+| weltbezug | 0.8% | 0.04 | gegenstand 3% (n=28850), andere 3% (n=13449), gesellschaft 2% (n=9067), selbst 3% (n=8201) |
+
+### Bedingtes Logit je Schritt (5-fach-CV nach Szenario)
+
+Acc-1 mit allen Merkmalen: 56.4% (zum Vergleich Engine 62,5 %, Zufall 3.8%).
+
+| weggelassen | Acc-1 | Verlust (Punkte) |
+|---|---:|---:|
+| passt:handlung | 45.6% | +10.8 |
+| dauerMin | 54.4% | +1.9 |
+| feedback | 54.8% | +1.5 |
+| aufgabe | 54.8% | +1.5 |
+| steuerung.sozial | 55.2% | +1.2 |
+| raumzeit | 55.2% | +1.2 |
+| interaktion | 55.2% | +1.2 |
+| support.function | 55.6% | +0.8 |
+| steuerung.bewertung | 55.6% | +0.8 |
+| spezialisiert | 55.6% | +0.8 |
+| sequenz | 56.0% | +0.4 |
+| schrittklasse | 56.0% | +0.4 |
+| rolle | 56.0% | +0.4 |
+| lernzielniveau | 56.0% | +0.4 |
+| anleitung | 56.0% | +0.4 |
+| weltbezug | 56.4% | +0.0 |
+| technik | 56.4% | +0.0 |
+| steuerung.organisation | 56.4% | +0.0 |
+| steuerung.lernweg | 56.4% | +0.0 |
+| steuerung.inhalt | 56.4% | +0.0 |
+| status | 56.4% | +0.0 |
+| reichweite | 56.4% | +0.0 |
+| passt:rolle | 56.4% | +0.0 |
+| passt:aufgabentyp | 56.4% | +0.0 |
+| engagement | 56.4% | +0.0 |
+| vorbereitung | 56.8% | -0.4 |
+| repraesentation | 56.8% | -0.4 |
+| kategorie | 56.8% | -0.4 |
+| internet | 56.8% | -0.4 |
+| fachbereich | 56.8% | -0.4 |
+| passt:funktion1 | 57.1% | -0.8 |
+| lernfunktion | 57.1% | -0.8 |
+| evidenz | 57.1% | -0.8 |
+| ansatz | 57.1% | -0.8 |

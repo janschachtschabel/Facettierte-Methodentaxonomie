@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  SOFT_WEIGHTS,
   createMatcher,
   createValidator,
   AFFEKTIVE_NIVEAUSYSTEME,
@@ -244,7 +245,7 @@ describe('Kontrastive Qualitaets- und Konsistenztests (Drittpruefung + loop16)',
     const sum = Object.values(trace.beitraege).reduce((a, b) => a + b, 0);
     expect(trace.gesamt).toBeCloseTo(softScore(parts), 10);
     expect(trace.gesamt).toBeCloseTo(sum, 10);
-    expect(trace.beitraege.fachbereich).toBe(-0.5);
+    expect(trace.beitraege.fachbereich).toBe(SOFT_WEIGHTS.fachbereichPasst);
     expect(trace.beitraege.taxonomiePassung).toBe(-0.45);
   });
 });
