@@ -2546,7 +2546,10 @@
         {
           "id": "sprechen-ueben",
           "label": "Sprechen üben",
-          "definition": "Sprechen in einer (Fremd-)Sprache üben."
+          "definition": "Sprechen in einer (Fremd-)Sprache üben.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/actions/act.communicate"
+          ]
         },
         {
           "id": "gestalten-bauen",

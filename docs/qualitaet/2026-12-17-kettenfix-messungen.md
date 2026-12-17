@@ -383,7 +383,22 @@ Fable hat Kern- und Nebenhandlungen, Aufgabentypen und Klasse aller 363 Methoden
 | alle Korrekturen | 61,8 % | 69:78 (148 Pläne) |
 | Sozialformen, Hilfen, Werkzeuge und Methoden ohne Kernhandlung bleiben neutral | 62,5 % | 62:50 (112 Pläne, p = 0,30) |
 
-Die erste Fassung verlor, weil Sozialformen (Partnerarbeit, arbeitsteilige Gruppenarbeit) Kernhandlungen bekamen und damit in Schritten mit anderer Handlung als „handlungsfremd“ zurückfielen; die Gutachter vermissten sie gerade dort. Übernommen ist die zweite Fassung (`data/entwurf/schrittpassung.json`, Feld `pruefung`). Für Tandem-Lernen und Tafelabschrift bleibt die alte Angabe, weil die Handlungsliste keinen Wert für freies Sprechen bzw. Abschreiben hat (Vorschlag an die Taxonomie). Die Angaben bleiben KI-Angaben (Regel K-3); „zu klären“ in der Lernhandlungssuche löst sich erst mit der Bestätigung durch eine Fachperson (Prüfliste).
+Die erste Fassung verlor, weil Sozialformen (Partnerarbeit, arbeitsteilige Gruppenarbeit) Kernhandlungen bekamen und damit in Schritten mit anderer Handlung als „handlungsfremd“ zurückfielen; die Gutachter vermissten sie gerade dort. Übernommen ist die zweite Fassung (`data/entwurf/schrittpassung.json`, Feld `pruefung`). Für Tafelabschrift bleibt die alte Angabe, weil die Handlungsliste keinen Wert für Abschreiben hat; für freies Sprechen gibt es seit 4.12 den Wert act.communicate. Die Angaben bleiben KI-Angaben (Regel K-3); „zu klären“ in der Lernhandlungssuche löst sich erst mit der Bestätigung durch eine Fachperson (Prüfliste).
+
+### 4.12 Fassung 3 übernommen und Lernhandlung „sich sprachlich verständigen“
+
+Fassung 3 des Arbeitsgegenstands ersetzt die bisherige Werteliste im Szenario (`data/vocab.json`, 14 Werte); die Kettenwahl ist neu trainiert (`trainiere_werte.py --ag=v3`). Methoden tragen den Arbeitsgegenstand nicht (4.10).
+
+Die Handlungsliste hatte keinen Wert für freies Sprechen und Gesprächeführen; Sprachmethoden fielen deshalb auf „Verfahren ausführen“ zurück. Neu ist `act.communicate` („Sich sprachlich verständigen“, Zielart Prozeduren, ICAP interaktiv, Entwurf `proposal_unreviewed`). Angebunden sind:
+
+- Lesemuster in `lernhandlung.ts` (Dialog/Gespräch führen, üben oder spielen; sich unterhalten oder verständigen; frei sprechen; Sprechen üben; telefonieren), generisch über Satzbau, nicht über Einzelbegriffe einer Methode;
+- Kette „Sprechen üben“: Schritte 3 und 4 erwarten die Handlung;
+- 14 Methoden: Kern bei Aktivem Zuhören, Simulation globale, Tandem-Lernen; Neben bei 11 Gesprächs- und Austauschformen (Fable-Prüfung gegen die Beschreibung, KI-Angabe nach K-3);
+- Hauptarbeitsform „sprechen-ueben“ verweist per `skos:relatedMatch` auf den Wert.
+
+Dazu eine allgemeine Regel der Zuordnung: Nennt die Anfrage eine Lernhandlung, zählt sie in Übungs- und Transferschritten mit, sofern sie zur selben Zielart gehört wie die Handlung des Schritts. So gewinnt Tandem-Lernen im A2-Integrationskurs („Arztgespräch üben“) den Übungsschritt, ohne dass Sprachmethoden in fachfremden Übungsschritten vorrücken.
+
+Wirkung: Im Lese-Gold erwarten zwei Fälle die neue Handlung und werden gelesen. Von 770 Gold-Plänen ändert sich einer (Englisch Klasse 3, Scratch-Übersetzer programmieren: Tandem-Sprachlernen fällt aus dem Übungsschritt, dort steht jetzt variierendes Üben, im Wiederholen Peer-Tutoring); Ketten bleiben gleich. Ein Blindurteil über einen Plan trägt nichts; der Tausch ist fachlich plausibel, weil die Stunde Programmieren übt. Die Untergrenze `ausText` sinkt um eins, weil das strengere Gold in S05 eine Methode mit der neuen Handlung erwartet, die der Plan nicht hat. Der Gewinn liegt vor allem in Suche und Anzeige: Sprachmethoden sind unter der Lernhandlung auffindbar statt unter „Verfahren ausführen“.
 
 ## 5 Blind geprüfte Änderungen
 

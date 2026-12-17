@@ -20,6 +20,7 @@ export const HANDLUNG_ICAP: Record<string, IcapStufe> = {
   'act.monitor_adjust': 'aktiv',
   'act.perform_movement': 'aktiv',
   'act.perform_artistic': 'aktiv',
+  'act.communicate': 'interaktiv',
   'act.create': 'konstruktiv',
   'act.explain': 'konstruktiv',
   'act.justify': 'konstruktiv',
@@ -116,6 +117,7 @@ export const HANDLUNG_BLOOM: Record<string, (typeof BLOOM_STUFEN)[number]> = {
   'act.execute_procedure': 'anwenden',
   'act.perform_movement': 'anwenden',
   'act.perform_artistic': 'anwenden',
+  'act.communicate': 'anwenden',
   'act.monitor_adjust': 'anwenden',
   'act.investigate': 'analysieren',
   'act.explore': 'analysieren',
@@ -131,7 +133,7 @@ export const HANDLUNG_BLOOM: Record<string, (typeof BLOOM_STUFEN)[number]> = {
 /** Nachweisform → Handlungen, in denen sie entsteht. */
 export const NACHWEIS_HANDLUNGEN: Record<string, string[]> = {
   'evidence.work_sample': ['act.create', 'act.plan'],
-  'evidence.performance': ['act.execute_procedure', 'act.perform_movement', 'act.perform_artistic', 'act.present'],
+  'evidence.performance': ['act.execute_procedure', 'act.perform_movement', 'act.perform_artistic', 'act.present', 'act.communicate'],
   'evidence.response': ['act.recall', 'act.explain', 'act.describe', 'act.justify', 'act.judge', 'act.analyse', 'act.compare', 'act.ask'],
   'evidence.self_report': ['act.monitor_adjust', 'act.judge', 'act.describe', 'act.give_feedback']
 };

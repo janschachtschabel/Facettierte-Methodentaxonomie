@@ -31,7 +31,8 @@
   ],
   "handlungNeben": [
     "act.plan",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.communicate"
   ],
   "aufgabentyp": [
     "konfrontation",

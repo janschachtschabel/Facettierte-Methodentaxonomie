@@ -92,6 +92,7 @@ const HANDLUNG: Record<string, Record<string, number>> = {
   'act.justify': { diskurs: 1 },
   'act.judge': { diskurs: 1 },
   'act.execute_procedure': { uebung: 1 },
+  'act.communicate': { uebung: 1, kooperation: 1 },
   'act.perform_movement': { erfahrung: 1, uebung: 1 },
   'act.investigate': { erfahrung: 1, erarbeitung: 1 },
   'act.create': { gestaltung: 2 },

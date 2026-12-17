@@ -198,13 +198,13 @@ const anzahl = () => Number((screen.getByTestId('trefferzahl').textContent || ''
 describe('Katalog nach Facetten', () => {
   const mitHandlung = (act: string) => new Set(SUCHKERN.methoden.filter((m) => suchkern.lernhandlungen(m).some((l) => l.handlung === act)).map((m) => m.kennung));
 
-  it('Filter „Lernhandlung“: 22 Handlungen, filtert nach der Lernhandlung, steht im Link, mit Kennzeichnung ungeprüft', () => {
+  it('Filter „Lernhandlung“: 23 Handlungen, filtert nach der Lernhandlung, steht im Link, mit Kennzeichnung ungeprüft', () => {
     zeigeKatalog('/?lernhandlung=act.analyse');
     fireEvent.click(screen.getByRole('button', { name: 'Tabelle' }));
     const sel = screen.getByLabelText('Lernhandlung') as HTMLSelectElement;
     const actions = SUCHKERN.vokabulare.find((v) => v.id === 'actions')!;
     expect(sel.options.length).toBe(actions.terms.length + 1);
-    expect(actions.terms.length).toBe(22);
+    expect(actions.terms.length).toBe(23);
     expect(sel.value).toBe('act.analyse');
     expect(anzahl()).toBe(mitHandlung('act.analyse').size);
     fireEvent.change(sel, { target: { value: 'act.create' } });

@@ -386,6 +386,18 @@
       }
     },
     {
+      "facette": "performance.action",
+      "wert": "act.communicate",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "entscheidung:claude:act-communicate-2026-12-17",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
       "facette": "task.solution_path",
       "wert": "path.selectable",
       "rolle": "angebot",

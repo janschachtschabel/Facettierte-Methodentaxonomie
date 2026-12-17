@@ -34,7 +34,8 @@
   "handlungNeben": [
     "act.listen_watch",
     "act.explain",
-    "act.present"
+    "act.present",
+    "act.communicate"
   ],
   "aufgabentyp": [
     "konfrontation",

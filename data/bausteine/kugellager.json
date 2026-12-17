@@ -31,7 +31,8 @@
   "handlungNeben": [
     "act.explain",
     "act.listen_watch",
-    "act.recall"
+    "act.recall",
+    "act.communicate"
   ],
   "aufgabentyp": [
     "konfrontation",

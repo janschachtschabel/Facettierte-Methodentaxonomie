@@ -1548,6 +1548,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentStepMethoden: ReadonlySet<string> = new Set();
   /** Profile of the current chain step (Schrittpassung 2026-12-12): learning actions and task types it asks for. */
   let currentStepHandlung: ReadonlySet<string> = new Set();
+  /** Learning actions the request states or the text names (handlung, handlung2); they specify the practice steps. */
+  let currentGenannteHandlungen: string[] = [];
   let currentStepAufgabentyp: ReadonlySet<string> = new Set();
   /** How the method's actions meet the step: core action fits (undefined), only a side action ('neben'), none ('fremd'). */
   // Only in the work steps (main and securing): an opening or closing step is open to many actions, and there the
@@ -2565,6 +2567,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentStepMethoden = new Set(step.methoden || []);
       currentStepHandlung = new Set(step.handlung || []);
       currentStepAufgabentyp = new Set(step.aufgabentyp || []);
+      // A named learning action of the same goal kind specifies a practice or transfer step: speaking in a language is
+      // how a procedure is practised there (act.communicate next to act.execute_procedure, Kettenfix 2026-12-17).
+      if (currentStepAufgabentyp.has('uebung') || currentStepAufgabentyp.has('transfer')) {
+        const arten = new Set([...currentStepHandlung].map((h) => ZIELART_NACH_HANDLUNG[h]?.zielart).filter(Boolean));
+        const dazu = currentGenannteHandlungen.filter((h) => arten.has(ZIELART_NACH_HANDLUNG[h]?.zielart));
+        if (dazu.length) currentStepHandlung = new Set([...currentStepHandlung, ...dazu]);
+      }
       const bevorzugtListe = list(a.bevorzugt);
       currentBevorzugtOffen =
         step.rolle === 'haupt' &&
@@ -3565,6 +3574,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           ? ZIELART_NACH_HANDLUNG[gelesen.kriterien.handlung]
           : undefined;
       let handlungAnnahme: Annahme | null = null;
+      currentGenannteHandlungen = [anfrage.handlung, anfrage.handlung2, gelesen.kriterien.handlung, gelesen.kriterien.handlung2]
+        .filter((h): h is string => typeof h === 'string' && h !== '');
       delete a.handlung;
       delete a.handlung2;
       // A project the text names ("Projektwoche") is a form of lesson, not a guess: it keeps its chain.
@@ -4097,6 +4108,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentStepIndex = -1;
       currentStepMethoden = new Set();
       currentStepHandlung = new Set();
+      currentGenannteHandlungen = [];
     currentStepAufgabentyp = new Set();
       currentSeed = '';
       currentVariante = 0;

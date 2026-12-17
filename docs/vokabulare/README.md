@@ -9,7 +9,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | Kennung | Titel | Werte | Herkunft | genutzt von Facette | Seite · TTL |
 |---|---|---:|---|---|---|
 | `ablaufmuster` | Ablaufmuster (Zieltyp) | 32 | FMT | – | [Seite](ablaufmuster.md) · `/vocabs/ablaufmuster.ttl` |
-| `actions` | Handlungen: erster fachübergreifender Bestand | 22 | FMT | `performance.action` | [Seite](actions.md) · `/vocabs/actions.ttl` |
+| `actions` | Handlungen: erster fachübergreifender Bestand | 23 | FMT | `performance.action` | [Seite](actions.md) · `/vocabs/actions.ttl` |
 | `adaptivitaet` | Adaptivität | 11 | FMT, Abbildung auf OEH (1) | – | [Seite](adaptivitaet.md) · `/vocabs/adaptivitaet.ttl` |
 | `adaptivitaet__differenzierung` | Adaptivität – Differenzierung | 3 | FMT | `differentiation.mode` | [Seite](adaptivitaet__differenzierung.md) · `/vocabs/adaptivitaet__differenzierung.ttl` |
 | `adaptivitaet__diffgegenstand` | Adaptivität – Angepasst wird | 4 | FMT | `differentiation.object` | [Seite](adaptivitaet__diffgegenstand.md) · `/vocabs/adaptivitaet__diffgegenstand.ttl` |

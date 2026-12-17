@@ -26,6 +26,7 @@
     "metakognition"
   ],
   "handlung": [
+    "act.communicate",
     "act.listen_watch",
     "act.describe"
   ],

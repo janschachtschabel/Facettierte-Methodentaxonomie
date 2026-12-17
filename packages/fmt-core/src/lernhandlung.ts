@@ -48,6 +48,7 @@ const MUSTER: Array<[string, RegExp]> = [
   ['act.perform_artistic', /\bsing(?:en|t)\b|\bmusizier\w*|\bstell(?:en|t)\s+(?:\w+\s+){0,2}dar\b|\btheater\s+spielen\b/],
   ['act.read', /\bles(?:en|t)\b(?!\s+(?:gut|schon|noch|kaum|nicht|sicher|flussig|fliessend|und\s+schreiben))|\blesen\s+sich\s+(?:\w+\s+){0,3}vor\b/],
   ['act.recall', /\babruf\w*|\babrufen\b|\bwiederhol\w*|\bquiz\w*|\bauswendig\b|\baus\s+dem\s+gedachtnis\b/],
+  ['act.communicate', /\b(?:dialog\w*|gesprach\w*|telefonat\w*)\s+(?:\w+\s+){0,2}(?:fuhren|uben|spielen)\b|\bunterhalten\s+sich\b|\bsich\s+(?:\w+\s+){0,3}(?:unterhalten|verstandigen)\b|\bfrei\s+sprechen\b|\bsprechen\s+(?:\w+\s+)?uben\b|\btelefonier\w*|\btelefonisch\b/],
   ['act.perform_movement', /\b(?:bewegung\w*|rolle\s+(?:vorwarts|ruckwarts)|handstand|rad\s*schlag\w*|dribbel\w*|wurf\w*|sprung\w*|aufschlag\w*|turn\w*)\s+(?:\w+\s+)?uben\b/],
   ['act.execute_procedure', /\bnachmach\w*|\bmach(?:en|t)\s+(?:\w+\s+){0,2}nach\b|\buben\b|\bubt\b|\bubung\s+im\s+unterricht\b|\brechnen\b|\banwend(?:en|et)\b|\bwend(?:en|et)\s+(?:\w+\s+){0,3}an\b/]
 ];

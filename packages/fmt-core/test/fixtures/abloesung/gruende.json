@@ -2581,5 +2581,17 @@
     "gruppe": "teilgruppen",
     "grund": "a",
     "beleg": "Neue Methode bildkarten-zuordnung (Neuaufnahme 2026-12-16, lesefrei, ohne Raumwechsel) steht jetzt vor gruppen-karussell; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "teilgruppen:kugellager-eine-lehrkraft",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "Neue Lernhandlung act.communicate an Kugellager (Entscheidung 2026-12-17, Kettenfix) erscheint in den Handlungen der Variante; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "teilgruppen:kugellager-zwei-lehrkraefte",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "Neue Lernhandlung act.communicate an Kugellager (Entscheidung 2026-12-17, Kettenfix) erscheint in den Handlungen der Variante; die Abweichung kommt aus den Katalogdaten"
   }
 ]

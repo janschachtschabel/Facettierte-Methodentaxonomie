@@ -36,7 +36,8 @@
     "act.analyse",
     "act.describe",
     "act.judge",
-    "act.negotiate"
+    "act.negotiate",
+    "act.communicate"
   ],
   "aufgabentyp": [
     "vertiefung",

@@ -105,6 +105,7 @@
   "aktives-zuhoeren": {
    "klasse": "methode",
    "kern": [
+    "act.communicate",
     "act.listen_watch",
     "act.describe"
    ],
@@ -256,7 +257,8 @@
    ],
    "neben": [
     "act.explain",
-    "act.listen_watch"
+    "act.listen_watch",
+    "act.communicate"
    ],
    "aufgabentyp": [
     "konfrontation",
@@ -625,13 +627,15 @@
    "neben": [
     "act.explain",
     "act.listen_watch",
-    "act.negotiate"
+    "act.negotiate",
+    "act.communicate"
    ],
    "aufgabentyp": [
     "konfrontation",
     "uebung"
    ],
-   "herkunft": "zwei_modelle"
+   "herkunft": "zwei_modelle",
+   "pruefung": "ki_2026-12-17"
   },
   "cognitive-apprenticeship": {
    "klasse": "methode",
@@ -1054,7 +1058,8 @@
    "neben": [
     "act.listen_watch",
     "act.explain",
-    "act.present"
+    "act.present",
+    "act.communicate"
    ],
    "aufgabentyp": [
     "konfrontation",
@@ -1473,14 +1478,16 @@
    "neben": [
     "act.observe",
     "act.give_feedback",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.communicate"
    ],
    "aufgabentyp": [
     "uebung",
     "transfer",
     "reflexion"
    ],
-   "herkunft": "zwei_modelle"
+   "herkunft": "zwei_modelle",
+   "pruefung": "ki_2026-12-17"
   },
   "fallstudie": {
    "klasse": "methode",
@@ -1970,7 +1977,8 @@
    ],
    "neben": [
     "act.plan",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.communicate"
    ],
    "aufgabentyp": [
     "konfrontation",
@@ -2587,7 +2595,8 @@
    "neben": [
     "act.explain",
     "act.listen_watch",
-    "act.negotiate"
+    "act.negotiate",
+    "act.communicate"
    ],
    "aufgabentyp": [
     "konfrontation",
@@ -2761,7 +2770,8 @@
    "neben": [
     "act.explain",
     "act.listen_watch",
-    "act.recall"
+    "act.recall",
+    "act.communicate"
    ],
    "aufgabentyp": [
     "konfrontation",
@@ -4582,7 +4592,8 @@
     "act.analyse",
     "act.describe",
     "act.judge",
-    "act.negotiate"
+    "act.negotiate",
+    "act.communicate"
    ],
    "aufgabentyp": [
     "vertiefung",
@@ -4913,12 +4924,12 @@
   "simulation-globale": {
    "klasse": "grossform",
    "kern": [
+    "act.communicate",
     "act.create",
     "act.perform_artistic"
    ],
    "neben": [
     "act.describe",
-    "act.execute_procedure",
     "act.negotiate",
     "act.plan"
    ],
@@ -5162,7 +5173,8 @@
     "act.analyse",
     "act.describe",
     "act.explore",
-    "act.observe"
+    "act.observe",
+    "act.communicate"
    ],
    "aufgabentyp": [
     "vertiefung",
@@ -5486,10 +5498,11 @@
   "tandem-lernen": {
    "klasse": "methode",
    "kern": [
-    "act.execute_procedure",
+    "act.communicate",
     "act.give_feedback"
    ],
    "neben": [
+    "act.execute_procedure",
     "act.explore",
     "act.listen_watch",
     "act.monitor_adjust"
@@ -5622,7 +5635,8 @@
     "act.give_feedback",
     "act.observe",
     "act.perform_artistic",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.communicate"
    ],
    "aufgabentyp": [
     "uebung",
@@ -6175,7 +6189,8 @@
    ],
    "neben": [
     "act.explain",
-    "act.justify"
+    "act.justify",
+    "act.communicate"
    ],
    "aufgabentyp": [
     "uebung"

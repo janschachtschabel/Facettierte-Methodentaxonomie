@@ -31,7 +31,8 @@
   "handlungNeben": [
     "act.observe",
     "act.give_feedback",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.communicate"
   ],
   "aufgabentyp": [
     "uebung",

@@ -35,7 +35,8 @@
     "act.analyse",
     "act.describe",
     "act.explore",
-    "act.observe"
+    "act.observe",
+    "act.communicate"
   ],
   "aufgabentyp": [
     "vertiefung",

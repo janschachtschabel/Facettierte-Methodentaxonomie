@@ -104,6 +104,7 @@ export const HANDLUNG_BAENDER: Record<string, readonly Anspruchsband[]> = {
   'act.describe': [1, 2],
   'act.read': [1, 2],
   'act.execute_procedure': [1, 2],
+  'act.communicate': [1, 2],
   'act.perform_movement': [1, 2],
   'act.present': [1, 2],
   'act.explain': [2, 3],

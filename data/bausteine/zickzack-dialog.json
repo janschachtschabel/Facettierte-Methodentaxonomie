@@ -29,7 +29,8 @@
   ],
   "handlungNeben": [
     "act.explain",
-    "act.justify"
+    "act.justify",
+    "act.communicate"
   ],
   "aufgabentyp": [
     "uebung"
