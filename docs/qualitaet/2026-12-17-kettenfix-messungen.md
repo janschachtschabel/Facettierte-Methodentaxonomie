@@ -201,8 +201,8 @@ Alle Parameter sind mäßig bis gut lesbar, Hauptarbeitsform und Funktion am sch
 funktion transfer/vertiefung/prüfung/diagnose) unter 10 Belegen. Der WLO-Pool ist erschöpft, deshalb schrieb Fable 190 kurze
 Szenarien zu 14 vorgegebenen Lagen (15 je seltener Kette, 10 je seltenem Wert; `evaluation/kettenfix/synth/`, als synthetisch
 gekennzeichnet, Präfix `s-`). Ein zweiter Fable-Durchlauf labelte die Kette blind (ohne Lage, gleicher Auftrag wie der Gold-Satz).
-Das Blindlabel trifft die beabsichtigte Kette in 10 von 10 Kettenlagen überwiegend (flipped, diagnose, peer-review, design,
-kondition, lernspiel 15/15 bzw. 10/10; direkte Instruktion 8/15, sonst Prozedur/Bewegung; SEL 7/15, sonst Erfahrung).
+Das Blindlabel trifft die beabsichtigte Kette in 8 von 10 Kettenlagen klar (12–15 von 15; Lernspiel 10/10), bei direkter
+Instruktion 8/15 (sonst Prozedur oder Bewegung) und bei SEL 7/15 (sonst Erfahrung).
 Seltene Ketten haben jetzt 10–20 Gold-Fälle.
 
 | Kettenwahl auf den 190 Zusatzfällen (akzeptabel laut Blindlabel) | |
