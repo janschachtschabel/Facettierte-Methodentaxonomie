@@ -114,3 +114,26 @@ describe('Mehr Angaben aus dem Kontext eines alten Szenarios (Schlussreview, Min
     expect(mehrAngabenAusKontext(undefined, erlaubt)).toEqual({});
   });
 });
+
+describe('Stundenmerkmale im Baukasten: wählbar, erreichen den Kern und wählen ab drei Angaben den Ablauf', () => {
+  const STUNDE = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf'];
+  it('alle sieben sind Codefelder mit Werten aus dem Kern', () => {
+    for (const f of STUNDE) {
+      expect((MEHR_ANGABEN_CODEFELDER as readonly string[]).includes(f), f).toBe(true);
+      expect(werte(f).length, f).toBeGreaterThan(0);
+    }
+  });
+  it('gewählte Stundenmerkmale gehen in die Anfrage und tragen die Kettenwahl', () => {
+    const angaben = { ausgangspunkt: 'problemfall', hauptarbeitsform: 'experimentieren', stundenprodukt: 'loesung', sozialform: 'gruppen-gleich' };
+    const req = mehrAngabenInAnfrage(angaben);
+    expect(req).toEqual(angaben);
+    const r = matcher.zuordnen({ text: 'Physik Klasse 8, Auftrieb, 45 Minuten', ...req });
+    expect(r.modus).toBe('ablauf');
+    expect((r as { kettenGrund?: string }).kettenGrund).toBe('werte');
+    const k = r.kriterien as Record<string, unknown>;
+    expect(k).toMatchObject(angaben);
+  });
+  it('gespeicherte Stundenmerkmale werden gelesen, unbekannte Codes fallen weg', () => {
+    expect(mehrAngabenLesen({ vorlauf: 'selbstlernphase', sozialform: 'riesengruppe' }, (f) => werte(f))).toEqual({ vorlauf: 'selbstlernphase' });
+  });
+});

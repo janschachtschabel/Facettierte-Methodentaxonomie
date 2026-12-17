@@ -23,7 +23,37 @@ export interface MehrAngaben {
   fachausstattungArt?: string;
   /** Wished chain ("Funktionskette"); empty: the core chooses the chain from the goal kind. */
   zieltyp?: string;
+  /** Lesson features (Stundenmerkmale): from three of them on, the core chooses the chain from these values and names them. */
+  ausgangspunkt?: string;
+  arbeitsgegenstand?: string;
+  hauptarbeitsform?: string;
+  stundenprodukt?: string;
+  stundenfunktion?: string;
+  sozialform?: string;
+  vorlauf?: string;
 }
+
+/** The seven lesson features, in the order the step shows them. */
+export const STUNDENMERKMAL_FELDER = [
+  'ausgangspunkt',
+  'arbeitsgegenstand',
+  'hauptarbeitsform',
+  'stundenprodukt',
+  'stundenfunktion',
+  'sozialform',
+  'vorlauf'
+] as const;
+
+/** Titles of the lesson features in the step and in the search mapping. */
+export const STUNDENMERKMAL_TITEL: Record<(typeof STUNDENMERKMAL_FELDER)[number], string> = {
+  ausgangspunkt: 'Ausgangspunkt der Stunde',
+  arbeitsgegenstand: 'Woran gearbeitet wird',
+  hauptarbeitsform: 'Hauptarbeitsform',
+  stundenprodukt: 'Was am Ende vorliegt',
+  stundenfunktion: 'Funktion in der Reihe',
+  sozialform: 'Sozialform der Hauptphase',
+  vorlauf: 'Vorlauf vor der Stunde'
+};
 
 /** Fields whose values are codes of the core (field list of matcher.felder()). */
 export const MEHR_ANGABEN_CODEFELDER = [
@@ -34,7 +64,8 @@ export const MEHR_ANGABEN_CODEFELDER = [
   'nachweis',
   'planungsprofil',
   'fachausstattungArt',
-  'zieltyp'
+  'zieltyp',
+  ...STUNDENMERKMAL_FELDER
 ] as const;
 
 export type CodeFeld = (typeof MEHR_ANGABEN_CODEFELDER)[number];

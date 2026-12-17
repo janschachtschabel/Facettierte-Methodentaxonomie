@@ -4,6 +4,7 @@
  * geht über `aendern` an die Seite, die sie wie bisher in Anfrage und Kontext schreibt.
  */
 import { InfoKnopf } from '../InfoKnopf.js';
+import { STUNDENMERKMAL_FELDER, STUNDENMERKMAL_TITEL } from '../../planner/mehrAngaben.js';
 import type { ReactNode } from 'react';
 import type { MehrAngaben } from '../../planner/mehrAngaben.js';
 import { SCHRIFT_ORDER } from '../../planner/rahmen.js';
@@ -275,6 +276,24 @@ export function MehrAngabenFelder({
             <input type="text" value={w.mehr.einheit ?? ''} placeholder="z. B. Lernfeld 3, Reihe Ökologie" onChange={(e) => a.mehr('einheit', e.target.value || undefined)} />
           </Feld>
           <Feld titel="Planungsprofil">{codeAuswahl('planungsprofil', w.mehr.planungsprofil, (v) => a.mehr('planungsprofil', v), 'aus der Bildungsstufe')}</Feld>
+        </div>
+      </div>
+
+      {/* Stundenmerkmale: ab drei Angaben wählt der Kern den Ablauf aus diesen Werten und nennt die tragenden im Entwurf. */}
+      <div className="bk-angabe-gruppe">
+        <strong className="bk-angabe-titel">
+          5. So läuft die Stunde ab (optional)
+          <InfoKnopf thema="Stundenmerkmale">
+            Ab drei Angaben wählt der Baukasten den Ablauf aus diesen Merkmalen statt aus dem Text und nennt im Entwurf, welche Angaben den Ausschlag
+            gegeben haben. Eine gewählte Funktionskette geht immer vor. Einzelne Angaben wiegen wenig, ein Fehlgriff kippt den Ablauf daher selten.
+          </InfoKnopf>
+        </strong>
+        <div className="bk-angabe-raster">
+          {STUNDENMERKMAL_FELDER.map((f) => (
+            <Feld key={f} titel={STUNDENMERKMAL_TITEL[f]}>
+              {codeAuswahl(f, w.mehr[f], (v) => a.mehr(f, v))}
+            </Feld>
+          ))}
         </div>
       </div>
 
