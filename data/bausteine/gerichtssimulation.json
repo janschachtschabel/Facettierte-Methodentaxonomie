@@ -32,15 +32,14 @@
     "act.judge"
   ],
   "handlungNeben": [
+    "act.read",
     "act.ask",
     "act.compare",
-    "act.negotiate",
-    "act.observe",
-    "act.read"
+    "act.observe"
   ],
   "aufgabentyp": [
-    "transfer",
-    "vertiefung"
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

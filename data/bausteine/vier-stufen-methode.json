@@ -34,8 +34,8 @@
   ],
   "handlungNeben": [
     "act.explain",
-    "act.give_feedback",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.listen_watch"
   ],
   "aufgabentyp": [
     "erarbeitung",

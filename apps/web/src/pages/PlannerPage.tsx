@@ -140,7 +140,7 @@ import {
   type SavedScenario
 } from '../planner/scenarioStorage.js';
 import { RAUM_EIGENSCHAFT_KLARTEXT, raumEigenschaftLabel, SCHRIFT_ORDER, toggleRaumEigenschaft } from '../planner/rahmen.js';
-import { mehrAngabenAusKontext, mehrAngabenInAnfrage, mehrAngabenLesen, ohneText, type CodeFeld, type MehrAngaben } from '../planner/mehrAngaben.js';
+import { STUNDENMERKMAL_FELDER, STUNDENMERKMAL_TITEL, mehrAngabenAusKontext, mehrAngabenInAnfrage, mehrAngabenLesen, ohneText, type CodeFeld, type MehrAngaben } from '../planner/mehrAngaben.js';
 import { BEISPIEL_ANFRAGEN, type BeispielAnfrage } from '../planner/beispiele.js';
 import { ausschlussZeilen, genannteHilfenNamen } from '../planner/ausschluesse.js';
 import { evidenzBezugBeiGrad } from '../planner/evidenz.js';
@@ -769,7 +769,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       { feld: 'Planungsprofil', wert: mehr.planungsprofil || '' },
       { feld: 'Art der Fachausstattung', wert: mehr.fachausstattungArt || '' },
       { feld: 'Raum-Zeit-Modus', wert: raumzeitFilter },
-      { feld: 'Begleitziele', wert: begleitziele.join(',') }
+      { feld: 'Begleitziele', wert: begleitziele.join(',') },
+      ...STUNDENMERKMAL_FELDER.map((f) => ({ feld: STUNDENMERKMAL_TITEL[f], wert: mehr[f] || '' }))
     ];
     return abbildungSuchkern(
       {

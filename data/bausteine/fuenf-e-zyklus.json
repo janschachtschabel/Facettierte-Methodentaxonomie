@@ -32,11 +32,13 @@
   ],
   "handlungNeben": [
     "act.execute_procedure",
-    "act.judge",
+    "act.observe",
     "act.monitor_adjust"
   ],
   "aufgabentyp": [
+    "konfrontation",
     "erarbeitung",
+    "vertiefung",
     "transfer"
   ],
   "schrittklasse": "grossform",

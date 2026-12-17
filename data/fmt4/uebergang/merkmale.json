@@ -211,6 +211,7 @@
        "act.read",
        "act.listen_watch",
        "act.perform_artistic",
+       "act.communicate",
        "act.give_feedback",
        "act.ask"
       ]

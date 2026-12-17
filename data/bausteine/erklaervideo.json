@@ -29,13 +29,13 @@
     "act.listen_watch"
   ],
   "handlungNeben": [
-    "act.ask",
-    "act.describe",
     "act.explain",
-    "act.recall"
+    "act.describe",
+    "act.ask"
   ],
   "aufgabentyp": [
-    "erarbeitung"
+    "erarbeitung",
+    "vertiefung"
   ],
   "schrittklasse": "methode",
   "engagement": [

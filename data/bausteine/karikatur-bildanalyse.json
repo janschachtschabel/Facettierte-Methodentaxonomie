@@ -32,11 +32,11 @@
   ],
   "handlung": [
     "act.describe",
-    "act.analyse"
+    "act.analyse",
+    "act.judge"
   ],
   "handlungNeben": [
     "act.compare",
-    "act.judge",
     "act.justify"
   ],
   "aufgabentyp": [

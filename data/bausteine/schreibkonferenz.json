@@ -27,14 +27,13 @@
     "act.monitor_adjust"
   ],
   "handlungNeben": [
-    "act.ask",
-    "act.create",
-    "act.listen_watch",
     "act.present",
-    "act.read"
+    "act.listen_watch",
+    "act.ask"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

@@ -26,11 +26,12 @@
     "metakognition"
   ],
   "handlung": [
-    "act.listen_watch"
+    "act.communicate",
+    "act.listen_watch",
+    "act.describe"
   ],
   "handlungNeben": [
     "act.ask",
-    "act.describe",
     "act.explain",
     "act.monitor_adjust"
   ],

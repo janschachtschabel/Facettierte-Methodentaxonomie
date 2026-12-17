@@ -23,15 +23,15 @@
     "act.create"
   ],
   "handlungNeben": [
-    "act.give_feedback",
-    "act.negotiate",
     "act.plan",
-    "act.present"
+    "act.negotiate",
+    "act.present",
+    "act.give_feedback"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "transfer",
-    "vertiefung"
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

@@ -27,18 +27,19 @@
     "anwendung"
   ],
   "handlung": [
-    "act.ask"
+    "act.ask",
+    "act.listen_watch",
+    "act.analyse"
   ],
   "handlungNeben": [
-    "act.analyse",
+    "act.plan",
     "act.compare",
-    "act.investigate",
     "act.judge",
-    "act.listen_watch",
-    "act.plan"
+    "act.investigate"
   ],
   "aufgabentyp": [
-    "erarbeitung"
+    "erarbeitung",
+    "vertiefung"
   ],
   "schrittklasse": "methode",
   "engagement": [

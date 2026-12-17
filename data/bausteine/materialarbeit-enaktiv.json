@@ -29,6 +29,20 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.explore",
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.explain",
+    "act.present",
+    "act.observe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "aktiv"

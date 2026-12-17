@@ -30,7 +30,6 @@
     "act.explain"
   ],
   "handlungNeben": [
-    "act.ask",
     "act.monitor_adjust",
     "act.recall"
   ],

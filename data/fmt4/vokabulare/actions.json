@@ -3,7 +3,7 @@
  "version": "3.0.0",
  "label_de": "Handlungen: erster fachübergreifender Bestand",
  "closure": "extensible",
- "max_terms_in_this_release": 22,
+ "max_terms_in_this_release": 23,
  "default_decision_use": "descriptive",
  "notes_de": "Offen erweiterbar. Keine Zielhierarchie. Fachverben wie kalibrieren, improvisieren oder übersetzen bleiben mit eigener Definition erhalten, wenn die Oberbegriffe den Auftrag nicht genau tragen.",
  "terms": [
@@ -371,6 +371,27 @@
    "review_status": "proposal_unreviewed",
    "source_refs": [
     "feedback_audit_2026_11_29"
+   ]
+  },
+  {
+   "id": "act.communicate",
+   "pref_label_de": "Sich sprachlich verständigen",
+   "definition_de": "In einer bezeichneten Sprache mit einem Gegenüber frei sprechen oder schreiben, um sich zu verständigen (Gespräch führen, nachfragen, reagieren); Inhalt und Sprachniveau bestimmt die Aufgabe.",
+   "counterexample_de": "Eine vorgegebene Satzstruktur nach Muster nachsprechen ist Verfahren ausführen; ein vorbereitetes Ergebnis vortragen ist Präsentieren.",
+   "aliases": [
+    {
+     "label_de": "Gespräch führen"
+    },
+    {
+     "label_de": "frei sprechen"
+    },
+    {
+     "label_de": "sich unterhalten"
+    }
+   ],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "kettenfix_2026_12_17_jan"
    ]
   }
  ]

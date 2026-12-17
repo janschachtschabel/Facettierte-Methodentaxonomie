@@ -35,12 +35,14 @@
     "act.analyse",
     "act.describe",
     "act.explore",
-    "act.observe"
+    "act.observe",
+    "act.communicate"
   ],
   "aufgabentyp": [
-    "reflexion",
+    "vertiefung",
+    "uebung",
     "transfer",
-    "vertiefung"
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

@@ -31,12 +31,13 @@
   "handlungNeben": [
     "act.compare",
     "act.explain",
-    "act.explore"
+    "act.explore",
+    "act.justify"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "transfer",
-    "uebung"
+    "uebung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

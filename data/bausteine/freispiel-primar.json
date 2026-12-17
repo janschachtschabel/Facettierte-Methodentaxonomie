@@ -28,11 +28,12 @@
     "act.explore"
   ],
   "handlungNeben": [
-    "act.negotiate"
+    "act.negotiate",
+    "act.create"
   ],
   "aufgabentyp": [
-    "erarbeitung",
-    "konfrontation"
+    "konfrontation",
+    "erarbeitung"
   ],
   "schrittklasse": "methode",
   "engagement": [

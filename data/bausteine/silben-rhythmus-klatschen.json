@@ -28,6 +28,20 @@
     "erwerb",
     "orientierung"
   ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.perform_artistic"
+  ],
+  "handlungNeben": [
+    "act.observe",
+    "act.perform_movement",
+    "act.create"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

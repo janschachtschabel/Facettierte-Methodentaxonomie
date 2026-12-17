@@ -29,10 +29,10 @@
     "act.explain"
   ],
   "handlungNeben": [
+    "act.recall",
     "act.give_feedback",
-    "act.listen_watch",
     "act.monitor_adjust",
-    "act.recall"
+    "act.listen_watch"
   ],
   "aufgabentyp": [
     "uebung"

@@ -1762,7 +1762,8 @@
         "handlung": [
           "act.execute_procedure",
           "act.present",
-          "act.ask"
+          "act.ask",
+          "act.communicate"
         ],
         "aufgabentyp": [
           "uebung"
@@ -1788,6 +1789,7 @@
           "anwendung"
         ],
         "handlung": [
+          "act.communicate",
           "act.present",
           "act.negotiate",
           "act.explain",

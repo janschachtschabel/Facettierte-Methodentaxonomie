@@ -33,8 +33,9 @@
     "act.analyse"
   ],
   "aufgabentyp": [
+    "konfrontation",
     "erarbeitung",
-    "konfrontation"
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

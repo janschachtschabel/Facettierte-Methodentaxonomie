@@ -30,10 +30,9 @@
     "act.plan"
   ],
   "handlungNeben": [
-    "act.explain",
-    "act.explore",
     "act.investigate",
     "act.monitor_adjust",
+    "act.explain",
     "act.present"
   ],
   "aufgabentyp": [

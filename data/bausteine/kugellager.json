@@ -31,11 +31,14 @@
   "handlungNeben": [
     "act.explain",
     "act.listen_watch",
-    "act.recall"
+    "act.recall",
+    "act.communicate"
   ],
   "aufgabentyp": [
+    "konfrontation",
     "uebung",
-    "vertiefung"
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "sozialform",
   "engagement": [

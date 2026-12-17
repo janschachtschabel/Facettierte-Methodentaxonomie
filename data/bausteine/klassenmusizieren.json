@@ -28,10 +28,10 @@
   ],
   "handlungNeben": [
     "act.listen_watch",
-    "act.monitor_adjust",
-    "act.perform_movement"
+    "act.monitor_adjust"
   ],
   "aufgabentyp": [
+    "erarbeitung",
     "uebung"
   ],
   "schrittklasse": "methode",

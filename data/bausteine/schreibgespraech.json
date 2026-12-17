@@ -27,17 +27,17 @@
     "metakognition"
   ],
   "handlung": [
-    "act.justify"
+    "act.justify",
+    "act.read"
   ],
   "handlungNeben": [
     "act.ask",
     "act.compare",
-    "act.explain",
-    "act.give_feedback",
-    "act.read"
+    "act.explain"
   ],
   "aufgabentyp": [
     "konfrontation",
+    "erarbeitung",
     "vertiefung"
   ],
   "schrittklasse": "methode",

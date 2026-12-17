@@ -28,12 +28,14 @@
     "act.listen_watch"
   ],
   "handlungNeben": [
+    "act.observe",
     "act.ask",
-    "act.describe",
-    "act.observe"
+    "act.describe"
   ],
   "aufgabentyp": [
-    "erarbeitung"
+    "konfrontation",
+    "erarbeitung",
+    "vertiefung"
   ],
   "schrittklasse": "methode",
   "engagement": [

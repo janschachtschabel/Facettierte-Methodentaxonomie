@@ -9,7 +9,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | Kennung | Titel | Werte | Herkunft | genutzt von Facette | Seite · TTL |
 |---|---|---:|---|---|---|
 | `ablaufmuster` | Ablaufmuster (Zieltyp) | 32 | FMT | – | [Seite](ablaufmuster.md) · `/vocabs/ablaufmuster.ttl` |
-| `actions` | Handlungen: erster fachübergreifender Bestand | 22 | FMT | `performance.action` | [Seite](actions.md) · `/vocabs/actions.ttl` |
+| `actions` | Handlungen: erster fachübergreifender Bestand | 23 | FMT | `performance.action` | [Seite](actions.md) · `/vocabs/actions.ttl` |
 | `adaptivitaet` | Adaptivität | 11 | FMT, Abbildung auf OEH (1) | – | [Seite](adaptivitaet.md) · `/vocabs/adaptivitaet.ttl` |
 | `adaptivitaet__differenzierung` | Adaptivität – Differenzierung | 3 | FMT | `differentiation.mode` | [Seite](adaptivitaet__differenzierung.md) · `/vocabs/adaptivitaet__differenzierung.ttl` |
 | `adaptivitaet__diffgegenstand` | Adaptivität – Angepasst wird | 4 | FMT | `differentiation.object` | [Seite](adaptivitaet__diffgegenstand.md) · `/vocabs/adaptivitaet__diffgegenstand.ttl` |
@@ -21,7 +21,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `anfrage__ohneSchrift` | Was die Lernenden noch nicht können | 2 | FMT | – | [Seite](anfrage__ohneSchrift.md) · `/vocabs/anfrage__ohneSchrift.ttl` |
 | `anleitung` | Anleitungsgrad | 3 | FMT, Abbildung auf OEH (3) | `guidance.level` | [Seite](anleitung.md) · `/vocabs/anleitung.ttl` |
 | `ansatz` | Didaktischer Ansatz / Bereich | 12 | FMT | `method.approach` | [Seite](ansatz.md) · `/vocabs/ansatz.ttl` |
-| `arbeitsgegenstand` | Arbeitsgegenstand der Stunde | 10 | FMT | `lesson.work_object` | [Seite](arbeitsgegenstand.md) · `/vocabs/arbeitsgegenstand.ttl` |
+| `arbeitsgegenstand` | Arbeitsgegenstand der Stunde | 14 | FMT | `lesson.work_object` | [Seite](arbeitsgegenstand.md) · `/vocabs/arbeitsgegenstand.ttl` |
 | `aufgabenstruktur` | Aufgabenstruktur | 19 | FMT | – | [Seite](aufgabenstruktur.md) · `/vocabs/aufgabenstruktur.ttl` |
 | `aufgabenstruktur__anforderungsbereich` | Aufgabenstruktur – Anforderungsbereich | 3 | FMT | `task.demand_level` | [Seite](aufgabenstruktur__anforderungsbereich.md) · `/vocabs/aufgabenstruktur__anforderungsbereich.ttl` |
 | `aufgabenstruktur__aufgabenkontext` | Aufgabenstruktur – Kontext | 4 | FMT | `task.context` | [Seite](aufgabenstruktur__aufgabenkontext.md) · `/vocabs/aufgabenstruktur__aufgabenkontext.ttl` |

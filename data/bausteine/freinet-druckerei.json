@@ -34,6 +34,7 @@
     "act.present"
   ],
   "aufgabentyp": [
+    "uebung",
     "transfer"
   ],
   "schrittklasse": "methode",

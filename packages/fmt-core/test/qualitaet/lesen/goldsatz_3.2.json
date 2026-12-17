@@ -283,6 +283,11 @@
       "kategorie": "anzahl",
       "wert": 26,
       "beleg": "26"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.communicate",
+      "beleg": "Sprechen üben"
      }
     ],
     "erlaubt": [
@@ -8996,6 +9001,11 @@
       "kategorie": "anzahl",
       "wert": 14,
       "beleg": "14 Azubis"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.communicate",
+      "beleg": "Gespräch spielen"
      }
     ],
     "erlaubt": [

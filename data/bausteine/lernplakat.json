@@ -33,7 +33,8 @@
   "handlungNeben": [
     "act.explain",
     "act.plan",
-    "act.read"
+    "act.read",
+    "act.analyse"
   ],
   "aufgabentyp": [
     "erarbeitung",

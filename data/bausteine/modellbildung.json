@@ -31,11 +31,11 @@
     "act.compare",
     "act.explain",
     "act.judge",
-    "act.justify",
     "act.monitor_adjust"
   ],
   "aufgabentyp": [
-    "erarbeitung"
+    "erarbeitung",
+    "vertiefung"
   ],
   "schrittklasse": "methode",
   "engagement": [

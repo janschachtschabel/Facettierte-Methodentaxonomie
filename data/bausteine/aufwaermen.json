@@ -26,11 +26,9 @@
   "handlung": [
     "act.perform_movement"
   ],
-  "handlungNeben": [
-    "act.explore"
-  ],
   "aufgabentyp": [
-    "konfrontation"
+    "konfrontation",
+    "uebung"
   ],
   "schrittklasse": "methode",
   "engagement": [

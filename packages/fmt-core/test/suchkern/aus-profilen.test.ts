@@ -220,8 +220,10 @@ describe('suchkernDatenAusProfilen: echter Bestand gegen den Ausgang', () => {
     const ausZusammenfuehrung = f03.filter((a) => (a.fmt3 as { aus?: string }).aus).length;
     // 11.12.2026: eine doppelte Aussage (quellenkritik-faktencheck, act.analyse) entfernt. Neuaufnahmen kommen dazu.
     const neu = D4.methoden.filter((p) => NEUAUFNAHMEN.has(p.kennung)).flatMap((p) => p.aussagen.filter((a) => (a.fmt3 as { merkmal?: string } | undefined)?.merkmal === 'F03')).length;
-    expect(f03).toHaveLength(839 + neu);
-    expect(F3.methoden.flatMap((x) => x.merkmale.filter((a) => a.merkmal === 'F03'))).toHaveLength(839 + neu - ausZusammenfuehrung);
+    // 17.12.2026: neue Lernhandlung act.communicate an 14 Sprechmethoden (Entscheidung Jan, Kettenfix).
+    const communicate = 14;
+    expect(f03).toHaveLength(839 + neu + communicate);
+    expect(F3.methoden.flatMap((x) => x.merkmale.filter((a) => a.merkmal === 'F03'))).toHaveLength(839 + neu + communicate - ausZusammenfuehrung);
   });
 
   it('kein Profil, das in weiterleitungen.json steht; fehlender Baustein ist ein Fehler', () => {

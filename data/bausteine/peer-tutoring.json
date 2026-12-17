@@ -26,13 +26,13 @@
     "verstehen"
   ],
   "handlung": [
+    "act.recall",
     "act.execute_procedure",
     "act.give_feedback"
   ],
   "handlungNeben": [
     "act.explain",
-    "act.monitor_adjust",
-    "act.recall"
+    "act.monitor_adjust"
   ],
   "aufgabentyp": [
     "uebung"

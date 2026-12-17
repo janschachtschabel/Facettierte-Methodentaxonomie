@@ -28,7 +28,8 @@
   "handlungNeben": [
     "act.execute_procedure",
     "act.give_feedback",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.read"
   ],
   "aufgabentyp": [
     "erarbeitung",

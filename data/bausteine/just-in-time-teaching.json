@@ -29,13 +29,13 @@
     "act.explain"
   ],
   "handlungNeben": [
-    "act.monitor_adjust",
     "act.read",
-    "act.recall"
+    "act.recall",
+    "act.monitor_adjust"
   ],
   "aufgabentyp": [
-    "erarbeitung",
-    "konfrontation"
+    "konfrontation",
+    "erarbeitung"
   ],
   "schrittklasse": "methode",
   "engagement": [

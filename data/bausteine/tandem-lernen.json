@@ -38,16 +38,18 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.execute_procedure",
+    "act.communicate",
     "act.give_feedback"
   ],
   "handlungNeben": [
+    "act.execute_procedure",
     "act.explore",
     "act.listen_watch",
     "act.monitor_adjust"
   ],
   "aufgabentyp": [
-    "uebung"
+    "uebung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

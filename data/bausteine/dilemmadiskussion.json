@@ -38,8 +38,9 @@
     "act.negotiate"
   ],
   "aufgabentyp": [
-    "reflexion",
-    "vertiefung"
+    "vertiefung",
+    "transfer",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

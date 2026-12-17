@@ -31,12 +31,13 @@
     "act.explore"
   ],
   "handlungNeben": [
-    "act.describe"
+    "act.describe",
+    "act.listen_watch"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "reflexion",
-    "vertiefung"
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

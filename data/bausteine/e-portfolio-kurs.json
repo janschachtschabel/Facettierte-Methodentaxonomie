@@ -28,13 +28,12 @@
     "anwendung"
   ],
   "handlung": [
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.create"
   ],
   "handlungNeben": [
-    "act.create",
     "act.give_feedback",
     "act.judge",
-    "act.justify",
     "act.present"
   ],
   "aufgabentyp": [

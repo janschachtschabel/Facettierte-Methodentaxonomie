@@ -27,17 +27,16 @@
     "verstehen"
   ],
   "handlung": [
-    "act.observe"
+    "act.observe",
+    "act.describe"
   ],
   "handlungNeben": [
-    "act.ask",
-    "act.describe",
     "act.explain",
     "act.listen_watch"
   ],
   "aufgabentyp": [
-    "erarbeitung",
-    "konfrontation"
+    "konfrontation",
+    "erarbeitung"
   ],
   "schrittklasse": "methode",
   "engagement": [

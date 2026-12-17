@@ -28,6 +28,20 @@
     "verstehen",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.compare",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv",
     "konstruktiv"

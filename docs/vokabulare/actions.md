@@ -28,5 +28,6 @@ Offen erweiterbar. Keine Zielhierarchie. Fachverben wie kalibrieren, improvisier
 | `act.perform_artistic` | Künstlerisch ausführen | Eine benannte künstlerische Ausführung selbst vollziehen, beispielsweise singen oder darstellen; Improvisation und Neuschöpfung gegebenenfalls zusätzlich binden. |  |
 | `act.give_feedback` | Rückmeldung geben | Einer benannten Person Rückmeldung zu einem benannten Gegenstand geben; Beteiligte, Informationsgehalt und geplante Nutzung der Rückmeldung beschreiben. |  |
 | `act.ask` | Fragen stellen | Eigene Fragen zum bezeichneten Gegenstand stellen; Funktion und Qualität durch Aufgabe und Kriterien konkretisieren. |  |
+| `act.communicate` | Sich sprachlich verständigen | In einer bezeichneten Sprache mit einem Gegenüber frei sprechen oder schreiben, um sich zu verständigen (Gespräch führen, nachfragen, reagieren); Inhalt und Sprachniveau bestimmt die Aufgabe. |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

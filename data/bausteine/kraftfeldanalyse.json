@@ -31,12 +31,15 @@
     "act.judge"
   ],
   "handlungNeben": [
+    "act.compare",
     "act.create",
     "act.justify",
     "act.plan"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

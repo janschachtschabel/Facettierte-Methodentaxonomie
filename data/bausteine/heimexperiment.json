@@ -28,8 +28,8 @@
     "act.observe"
   ],
   "handlungNeben": [
-    "act.compare",
     "act.describe",
+    "act.compare",
     "act.explain"
   ],
   "aufgabentyp": [

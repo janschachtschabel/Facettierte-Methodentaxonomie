@@ -27,19 +27,18 @@
     "anwendung"
   ],
   "handlung": [
-    "act.justify"
+    "act.justify",
+    "act.listen_watch"
   ],
   "handlungNeben": [
-    "act.analyse",
     "act.ask",
-    "act.listen_watch",
-    "act.negotiate",
-    "act.perform_artistic",
+    "act.analyse",
+    "act.judge",
     "act.present"
   ],
   "aufgabentyp": [
-    "transfer",
-    "vertiefung"
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

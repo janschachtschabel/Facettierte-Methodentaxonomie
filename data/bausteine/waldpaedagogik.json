@@ -32,16 +32,17 @@
     "orientierung"
   ],
   "handlung": [
-    "act.observe"
+    "act.observe",
+    "act.investigate"
   ],
   "handlungNeben": [
     "act.describe",
     "act.execute_procedure",
-    "act.explore",
-    "act.investigate"
+    "act.explore"
   ],
   "aufgabentyp": [
-    "erarbeitung"
+    "erarbeitung",
+    "vertiefung"
   ],
   "schrittklasse": "methode",
   "engagement": [

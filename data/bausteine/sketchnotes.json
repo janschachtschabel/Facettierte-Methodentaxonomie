@@ -29,14 +29,15 @@
     "act.create"
   ],
   "handlungNeben": [
+    "act.analyse",
     "act.explain",
     "act.listen_watch",
     "act.read"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "uebung",
-    "vertiefung"
+    "vertiefung",
+    "uebung"
   ],
   "schrittklasse": "methode",
   "engagement": [

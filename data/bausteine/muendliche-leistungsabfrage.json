@@ -23,11 +23,8 @@
     "diagnose"
   ],
   "handlung": [
-    "act.recall"
-  ],
-  "handlungNeben": [
-    "act.explain",
-    "act.give_feedback"
+    "act.recall",
+    "act.explain"
   ],
   "aufgabentyp": [
     "uebung"

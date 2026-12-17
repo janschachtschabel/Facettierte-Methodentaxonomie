@@ -27,12 +27,10 @@
     "act.investigate"
   ],
   "handlungNeben": [
-    "act.analyse",
+    "act.observe",
     "act.compare",
-    "act.describe",
     "act.explain",
-    "act.judge",
-    "act.observe"
+    "act.judge"
   ],
   "aufgabentyp": [
     "erarbeitung",

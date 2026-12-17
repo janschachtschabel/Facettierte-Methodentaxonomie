@@ -27,10 +27,10 @@
     "act.recall"
   ],
   "handlungNeben": [
-    "act.create"
+    "act.create",
+    "act.execute_procedure"
   ],
   "aufgabentyp": [
-    "erarbeitung",
     "uebung"
   ],
   "schrittklasse": "methode",

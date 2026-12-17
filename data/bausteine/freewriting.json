@@ -31,11 +31,12 @@
   ],
   "handlungNeben": [
     "act.create",
-    "act.judge",
-    "act.recall"
+    "act.recall",
+    "act.judge"
   ],
   "aufgabentyp": [
-    "konfrontation"
+    "konfrontation",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

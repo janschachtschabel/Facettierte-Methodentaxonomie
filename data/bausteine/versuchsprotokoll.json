@@ -25,14 +25,12 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.describe"
+    "act.describe",
+    "act.observe"
   ],
   "handlungNeben": [
     "act.explain",
-    "act.investigate",
-    "act.justify",
-    "act.observe",
-    "act.plan"
+    "act.investigate"
   ],
   "aufgabentyp": [
     "erarbeitung",

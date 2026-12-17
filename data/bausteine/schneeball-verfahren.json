@@ -26,16 +26,16 @@
     "orientierung"
   ],
   "handlung": [
-    "act.negotiate"
+    "act.negotiate",
+    "act.compare"
   ],
   "handlungNeben": [
-    "act.compare",
     "act.create",
-    "act.explore",
     "act.judge",
     "act.present"
   ],
   "aufgabentyp": [
+    "konfrontation",
     "erarbeitung",
     "vertiefung"
   ],

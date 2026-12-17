@@ -29,7 +29,6 @@
     "act.create"
   ],
   "handlungNeben": [
-    "act.explain",
     "act.explore",
     "act.negotiate",
     "act.plan",
@@ -37,6 +36,7 @@
   ],
   "aufgabentyp": [
     "erarbeitung",
+    "vertiefung",
     "transfer"
   ],
   "schrittklasse": "grossform",

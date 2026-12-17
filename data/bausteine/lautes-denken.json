@@ -27,9 +27,6 @@
     "act.listen_watch",
     "act.observe"
   ],
-  "handlungNeben": [
-    "act.explain"
-  ],
   "aufgabentyp": [
     "erarbeitung"
   ],

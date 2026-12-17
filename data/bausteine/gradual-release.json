@@ -27,8 +27,8 @@
     "act.execute_procedure"
   ],
   "handlungNeben": [
-    "act.give_feedback",
     "act.listen_watch",
+    "act.give_feedback",
     "act.monitor_adjust"
   ],
   "aufgabentyp": [

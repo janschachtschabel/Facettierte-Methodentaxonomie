@@ -27,9 +27,6 @@
   "handlung": [
     "act.read"
   ],
-  "handlungNeben": [
-    "act.present"
-  ],
   "aufgabentyp": [
     "uebung"
   ],

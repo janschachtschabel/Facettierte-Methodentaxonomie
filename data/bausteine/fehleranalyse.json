@@ -31,7 +31,6 @@
     "act.explain"
   ],
   "handlungNeben": [
-    "act.create",
     "act.execute_procedure",
     "act.judge"
   ],

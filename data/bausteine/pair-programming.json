@@ -29,13 +29,13 @@
     "act.execute_procedure"
   ],
   "handlungNeben": [
-    "act.compare",
     "act.listen_watch",
     "act.monitor_adjust",
     "act.negotiate",
-    "act.observe"
+    "act.compare"
   ],
   "aufgabentyp": [
+    "erarbeitung",
     "uebung"
   ],
   "schrittklasse": "methode",

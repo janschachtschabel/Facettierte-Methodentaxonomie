@@ -29,17 +29,17 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.justify"
+    "act.justify",
+    "act.judge"
   ],
   "handlungNeben": [
-    "act.analyse",
-    "act.compare",
     "act.explain",
-    "act.judge",
+    "act.compare",
     "act.monitor_adjust",
     "act.negotiate"
   ],
   "aufgabentyp": [
+    "konfrontation",
     "erarbeitung",
     "vertiefung"
   ],

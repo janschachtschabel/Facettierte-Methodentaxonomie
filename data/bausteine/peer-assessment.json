@@ -32,11 +32,12 @@
   ],
   "handlungNeben": [
     "act.compare",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.read"
   ],
   "aufgabentyp": [
-    "reflexion",
-    "vertiefung"
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

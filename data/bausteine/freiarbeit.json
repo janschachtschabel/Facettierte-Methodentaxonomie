@@ -25,17 +25,18 @@
     "metakognition"
   ],
   "handlung": [
-    "act.plan"
+    "act.plan",
+    "act.monitor_adjust"
   ],
   "handlungNeben": [
     "act.execute_procedure",
     "act.explore",
-    "act.monitor_adjust",
     "act.present"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "uebung"
+    "uebung",
+    "vertiefung"
   ],
   "schrittklasse": "grossform",
   "engagement": [

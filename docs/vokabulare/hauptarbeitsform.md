@@ -13,7 +13,7 @@ Was tun die Lernenden die meiste Zeit? Szenario-Merkmal der Stunde (Anfragefeld,
 | `erkunden` | Erkunden | Etwas selbst entdecken, beobachten, vor Ort oder am Material erkunden, ohne festen Versuchsplan. | `relatedMatch https://w3id.org/fmt/vocab/actions/act.explore`<br>`relatedMatch https://w3id.org/fmt/vocab/actions/act.observe` |
 | `ueben-anwenden` | Üben und anwenden | Aufgaben bearbeiten, ein Verfahren anwenden und festigen. | `relatedMatch https://w3id.org/fmt/vocab/actions/act.execute_procedure` |
 | `trainieren` | Trainieren | Körperliches oder sportliches Training, Belastung und Erholung. | `relatedMatch https://w3id.org/fmt/vocab/actions/act.perform_movement` |
-| `sprechen-ueben` | Sprechen üben | Sprechen in einer (Fremd-)Sprache üben. |  |
+| `sprechen-ueben` | Sprechen üben | Sprechen in einer (Fremd-)Sprache üben. | `relatedMatch https://w3id.org/fmt/vocab/actions/act.communicate` |
 | `gestalten-bauen` | Gestalten und bauen | Etwas herstellen, schreiben, gestalten, bauen, programmieren. | `relatedMatch https://w3id.org/fmt/vocab/actions/act.create` |
 | `spielen-regeln` | Lernspiel | Ein Lernspiel mit Regeln. |  |
 | `rollenspiel-planspiel` | Rollenspiel oder Planspiel | Rollen übernehmen, simulieren, Planspiel. |  |

@@ -28,10 +28,12 @@
   ],
   "handlungNeben": [
     "act.analyse",
-    "act.recall"
+    "act.recall",
+    "act.judge"
   ],
   "aufgabentyp": [
-    "konfrontation"
+    "konfrontation",
+    "erarbeitung"
   ],
   "schrittklasse": "methode",
   "engagement": [

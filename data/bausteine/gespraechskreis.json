@@ -26,13 +26,13 @@
     "metakognition"
   ],
   "handlung": [
-    "act.describe"
+    "act.describe",
+    "act.listen_watch"
   ],
   "handlungNeben": [
-    "act.listen_watch",
+    "act.plan",
     "act.monitor_adjust",
-    "act.negotiate",
-    "act.plan"
+    "act.communicate"
   ],
   "aufgabentyp": [
     "konfrontation",

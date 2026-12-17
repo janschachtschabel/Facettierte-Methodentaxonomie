@@ -29,7 +29,8 @@
   ],
   "handlungNeben": [
     "act.explain",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.listen_watch"
   ],
   "aufgabentyp": [
     "erarbeitung",

@@ -27,6 +27,20 @@
     "verstehen",
     "erwerb"
   ],
+  "handlung": [
+    "act.plan",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.perform_artistic"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

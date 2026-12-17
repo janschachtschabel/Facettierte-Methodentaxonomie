@@ -36,8 +36,9 @@
     "act.plan"
   ],
   "aufgabentyp": [
-    "uebung",
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "uebung"
   ],
   "schrittklasse": "grossform",
   "engagement": [

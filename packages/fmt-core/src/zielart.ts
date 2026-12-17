@@ -160,6 +160,7 @@ export function traegtBegleitziel(
 export const ZIELART_NACH_HANDLUNG: Record<string, { zielart: string; ansatz?: string[]; label: string }> = {
   'act.execute_procedure': { zielart: 'prozeduren', ansatz: ['uebung'], label: 'Verfahren ausführen' },
   'act.perform_movement': { zielart: 'bewegung', label: 'Bewegung ausführen' },
+  'act.communicate': { zielart: 'prozeduren', label: 'Sich sprachlich verständigen' },
   'act.recall': { zielart: 'fakten', label: 'Abrufen' },
   'act.investigate': { zielart: 'konzepte', ansatz: ['forschend'], label: 'Untersuchung durchführen' },
   'act.observe': { zielart: 'konzepte', ansatz: ['forschend'], label: 'Beobachten' },

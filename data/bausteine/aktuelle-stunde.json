@@ -24,19 +24,19 @@
     "verstehen"
   ],
   "handlung": [
-    "act.present"
+    "act.present",
+    "act.explain"
   ],
   "handlungNeben": [
     "act.ask",
     "act.describe",
-    "act.explain",
     "act.judge",
     "act.read"
   ],
   "aufgabentyp": [
     "konfrontation",
-    "transfer",
-    "vertiefung"
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

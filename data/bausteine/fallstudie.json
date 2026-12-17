@@ -28,19 +28,19 @@
   ],
   "handlung": [
     "act.analyse",
-    "act.judge"
+    "act.judge",
+    "act.justify"
   ],
   "handlungNeben": [
+    "act.read",
     "act.compare",
-    "act.create",
-    "act.justify",
     "act.plan",
-    "act.present",
-    "act.read"
+    "act.present"
   ],
   "aufgabentyp": [
-    "transfer",
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

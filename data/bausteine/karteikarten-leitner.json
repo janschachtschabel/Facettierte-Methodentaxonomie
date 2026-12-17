@@ -28,8 +28,8 @@
     "act.recall"
   ],
   "handlungNeben": [
-    "act.create",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.create"
   ],
   "aufgabentyp": [
     "uebung"

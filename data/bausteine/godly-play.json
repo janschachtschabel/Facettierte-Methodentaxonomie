@@ -32,13 +32,13 @@
   ],
   "handlungNeben": [
     "act.ask",
-    "act.create",
     "act.explain",
+    "act.create",
     "act.explore"
   ],
   "aufgabentyp": [
-    "erarbeitung",
-    "konfrontation"
+    "konfrontation",
+    "erarbeitung"
   ],
   "schrittklasse": "methode",
   "engagement": [

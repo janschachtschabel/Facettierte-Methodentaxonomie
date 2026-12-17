@@ -29,11 +29,13 @@
   ],
   "handlungNeben": [
     "act.justify",
-    "act.negotiate"
+    "act.negotiate",
+    "act.read"
   ],
   "aufgabentyp": [
-    "transfer",
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

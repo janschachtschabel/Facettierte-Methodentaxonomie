@@ -35,8 +35,9 @@
     "act.plan"
   ],
   "aufgabentyp": [
-    "transfer",
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "grossform",
   "engagement": [

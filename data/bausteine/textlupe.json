@@ -30,13 +30,14 @@
     "act.give_feedback"
   ],
   "handlungNeben": [
-    "act.ask",
-    "act.create",
+    "act.read",
     "act.monitor_adjust",
-    "act.read"
+    "act.ask",
+    "act.judge"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

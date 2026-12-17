@@ -33,15 +33,14 @@
   ],
   "handlungNeben": [
     "act.ask",
-    "act.compare",
     "act.monitor_adjust",
     "act.observe",
-    "act.present",
-    "act.read"
+    "act.present"
   ],
   "aufgabentyp": [
-    "reflexion",
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

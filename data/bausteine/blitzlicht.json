@@ -28,15 +28,16 @@
     "diagnose"
   ],
   "handlung": [
-    "act.describe",
-    "act.monitor_adjust"
+    "act.describe"
   ],
   "handlungNeben": [
+    "act.judge",
     "act.ask",
-    "act.give_feedback",
-    "act.judge"
+    "act.listen_watch",
+    "act.monitor_adjust"
   ],
   "aufgabentyp": [
+    "konfrontation",
     "reflexion"
   ],
   "schrittklasse": "methode",

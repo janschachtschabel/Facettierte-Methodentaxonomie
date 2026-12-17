@@ -24,18 +24,19 @@
     "konsolidierung"
   ],
   "handlung": [
+    "act.read",
     "act.recall"
   ],
   "handlungNeben": [
-    "act.create",
     "act.explain",
     "act.give_feedback",
     "act.listen_watch",
-    "act.read"
+    "act.create"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "uebung"
+    "uebung",
+    "vertiefung"
   ],
   "schrittklasse": "methode",
   "engagement": [

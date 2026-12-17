@@ -30,11 +30,13 @@
   "handlungNeben": [
     "act.ask",
     "act.explore",
-    "act.negotiate",
-    "act.observe"
+    "act.observe",
+    "act.describe"
   ],
   "aufgabentyp": [
-    "erarbeitung"
+    "konfrontation",
+    "erarbeitung",
+    "transfer"
   ],
   "schrittklasse": "grossform",
   "engagement": [

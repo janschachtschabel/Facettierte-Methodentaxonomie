@@ -40,7 +40,9 @@
     "act.read"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "uebung"
   ],
   "schrittklasse": "methode",
   "engagement": [

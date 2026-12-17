@@ -32,9 +32,10 @@
     "act.explain"
   ],
   "handlungNeben": [
+    "act.read",
+    "act.listen_watch",
     "act.ask",
-    "act.give_feedback",
-    "act.read"
+    "act.give_feedback"
   ],
   "aufgabentyp": [
     "erarbeitung",

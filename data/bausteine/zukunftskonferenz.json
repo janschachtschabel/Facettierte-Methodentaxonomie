@@ -27,19 +27,19 @@
   ],
   "handlung": [
     "act.analyse",
-    "act.plan"
+    "act.plan",
+    "act.negotiate"
   ],
   "handlungNeben": [
     "act.create",
-    "act.describe",
-    "act.negotiate",
     "act.present",
-    "act.recall"
+    "act.recall",
+    "act.describe"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "transfer",
-    "vertiefung"
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "grossform",
   "engagement": [

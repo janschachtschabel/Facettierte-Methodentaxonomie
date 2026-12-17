@@ -28,8 +28,7 @@
   ],
   "handlungNeben": [
     "act.explain",
-    "act.judge",
-    "act.monitor_adjust"
+    "act.describe"
   ],
   "aufgabentyp": [
     "reflexion"

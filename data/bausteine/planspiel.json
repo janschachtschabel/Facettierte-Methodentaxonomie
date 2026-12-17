@@ -31,18 +31,19 @@
     "verstehen"
   ],
   "handlung": [
-    "act.negotiate"
+    "act.negotiate",
+    "act.plan"
   ],
   "handlungNeben": [
     "act.analyse",
     "act.compare",
     "act.judge",
-    "act.justify",
-    "act.plan"
+    "act.justify"
   ],
   "aufgabentyp": [
-    "transfer",
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

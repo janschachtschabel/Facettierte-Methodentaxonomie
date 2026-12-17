@@ -29,8 +29,7 @@
     "act.judge",
     "act.monitor_adjust",
     "act.observe",
-    "act.present",
-    "act.read"
+    "act.present"
   ],
   "aufgabentyp": [
     "reflexion",

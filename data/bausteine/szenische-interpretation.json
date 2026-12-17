@@ -26,15 +26,14 @@
     "metakognition"
   ],
   "handlung": [
-    "act.perform_artistic"
+    "act.perform_artistic",
+    "act.analyse"
   ],
   "handlungNeben": [
-    "act.analyse",
+    "act.read",
     "act.create",
     "act.describe",
-    "act.explore",
-    "act.judge",
-    "act.read"
+    "act.explore"
   ],
   "aufgabentyp": [
     "erarbeitung",

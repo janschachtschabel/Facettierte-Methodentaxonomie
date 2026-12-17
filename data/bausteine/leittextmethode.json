@@ -32,10 +32,12 @@
   ],
   "handlungNeben": [
     "act.judge",
-    "act.read"
+    "act.read",
+    "act.justify"
   ],
   "aufgabentyp": [
     "erarbeitung",
+    "uebung",
     "transfer"
   ],
   "schrittklasse": "methode",

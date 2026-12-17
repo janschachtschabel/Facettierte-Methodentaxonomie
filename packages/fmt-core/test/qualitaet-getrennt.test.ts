@@ -83,4 +83,7 @@ describe('Untergrenzen (Stand 2026-12-04)', () => {
 // ein feineres erwartet; vorher blieb das Fach dort ungelesen.
 // ausText 158 → 157 (Schrittpassung 2026-12-12): W06 („Texte der anderen lesen und Rückmeldung geben“) traf act.give_feedback
 // nur über das Kooperative Skript im Konsolidierungsschritt; der Plan hat keinen Rückmeldeschritt, vorher wie nachher.
-const UNTERGRENZEN = { gefunden: 765, erfundenHoechstens: 37, fachnamen: 77, ausWerten: 147, ausText: 157 };
+// ausText 157 → 156 (act.communicate, 2026-12-17): Der Goldsatz erwartet jetzt die neue Lernhandlung „sich sprachlich
+// verständigen“ in entwicklung:S05 („Sprechen üben“) und neu:T078 („Gespräch spielen“). Vorher erwartete er dort keine
+// Handlung. S05 plant Partnerarbeit/Chorsprechen/Peer-Tutoring ohne Methode mit act.communicate; strengeres Gold, kein Planrückschritt.
+const UNTERGRENZEN = { gefunden: 765, erfundenHoechstens: 37, fachnamen: 77, ausWerten: 147, ausText: 156 };

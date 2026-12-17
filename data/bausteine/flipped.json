@@ -24,17 +24,18 @@
     "anwendung"
   ],
   "handlung": [
+    "act.listen_watch",
     "act.recall",
     "act.execute_procedure"
   ],
   "handlungNeben": [
-    "act.ask",
-    "act.listen_watch",
-    "act.read"
+    "act.read",
+    "act.ask"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "uebung"
+    "uebung",
+    "vertiefung"
   ],
   "schrittklasse": "grossform",
   "engagement": [

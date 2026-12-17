@@ -330,6 +330,76 @@ Für 464 reale WLO-Szenarien liegen E5-Vektoren des ganzen Anfragetexts vor. Kre
 - Vorabprüfungen aus v2: der Altershinweis für die Primarstufe steht schon in main; der Hinweis „Mikro-Impuls“ unter 20 min betrifft keinen Fall der Gold-Sätze und ist eine feste Textvorlage. Nicht übernommen.
 - Der Befund desselben Branches, dass die Lernhandlungssuche (search_methods) alle Kandidaten als „zu klären“ führt, liegt an der ungeprüften Tätigkeitsangabe im Katalog. Das ist Datenkuration, keine Ranking-Frage, und bleibt offen.
 
+### 4.8 Brauchen Methoden die Stundenmerkmale?
+
+Für die 60 Szenarien des Methoden-Golds liegen die sieben Stundenmerkmale vor (Haiku, Fassung 2; 40 aus den Lesungen der Kettenwahl, 20 neu gelesen; `evaluation/method-selection/gold/stundenmerkmale-haiku.jsonl`). Bedingtes Logit je Kettenschritt wie in 4.2, gleiche Falten (`scripts/modell-messung/methoden_werte.py`). Acc-1 aller Methodenmerkmale: 56,4 %.
+
+| Variante | Acc-1 | gewinnt:verliert gegen 56,4 % (Schritte) | p (McNemar) |
+|---|---:|---:|---:|
+| Brücke über den SKOS-Bezug (Methode trägt den relatedMatch-Wert: Hauptarbeitsform → Handlung, Funktion → Lernfunktion, Sozialform → Interaktion, Vorlauf → Raum-Zeit) | 57,1 % | 15:13 | 0,85 |
+| gelernte Paare Stundenmerkmal × Methodenwert (Kategorie, erste Handlung, Interaktion, Lernfunktion) | 64,1 % | 37:17 | 0,01 |
+| nur Paare mit **Arbeitsgegenstand** | 65,3 % | 33:10 | < 0,01 |
+| nur Paare mit Hauptarbeitsform | 61,4 % | 25:12 | 0,05 |
+| nur Paare mit Ausgangspunkt | 59,8 % | 24:15 | 0,20 |
+| nur Paare mit Sozialform, Stundenprodukt, Stundenfunktion oder Vorlauf | 54,8–58,3 % | – | ≥ 0,46 |
+| Kontrolle: Stundenmerkmale zwischen Szenarien vertauscht (3 Läufe) | 44,4–51,7 % | – | – |
+
+Die Brücke über den bestehenden SKOS-Bezug bringt nichts, weil die Handlungspassung des Kettenschritts dieselbe Information schon trägt. Der Arbeitsgegenstand der Stunde dagegen trägt eigene Information für die Methodenwahl, die keine Methodenfacette abbildet; die Kontrolle mit vertauschten Werten fällt unter die Grundlinie, der Gewinn hängt also am Szenario. Die tragenden Paare sind allgemein und fachlich plausibel: Körper ↔ Bewegungshandlung, Versuch ↔ Experimentierkategorie und Problemlösen, Sprache ↔ darstellende Handlung, eigenes Produkt ↔ Gestalten und Rückmeldung. Folgerung: Methoden sollten einen Arbeitsgegenstand tragen (Werte der Liste `arbeitsgegenstand`), die Engine sollte ihn mit dem Arbeitsgegenstand der Stunde abgleichen. Das ist eine Datenerweiterung und braucht Freigabe; das Logit liegt unter der Engine (62,5 %), der Gewinn in der Engine ist erst noch zu messen.
+
+### 4.9 Rückwärtsanalyse der Methodenzuordnung
+
+Die Engine plant jedes Gold-Szenario mit der Gold-Kette; je Schritt werden ihre Wahl und die ersten 15 Kandidaten festgehalten (`scripts/modell-messung/methoden_rueckwaerts.mts`, Auswertung `methoden_rueckwaerts.py`). Von 259 Schritten sind 96 nicht akzeptabel besetzt:
+
+| Fehlwahl | Schritte |
+|---|---:|
+| akzeptable Methode auf Rang 2–3 der Engine (knapp) | 52 |
+| akzeptable Methode auf Rang 4–15 | 28 |
+| keine akzeptable Methode unter den ersten 15 | 13 |
+| Rang 1, später im Plan ersetzt | 3 |
+
+Was die knapp verfehlte akzeptable Methode von der gewählten unterscheidet (Vorzeichentest über 78 Schritte): Sie passt öfter mit ihrer **Kernhandlung** zum Schritt (21:7), ist kürzer (Mindestdauer ≤ 20 min, 15:3), zielt öfter auf „erschaffen“ (20:7) und lässt den Lernweg öfter bei den Lernenden (22:10). Die gewählte ist öfter lehrergeleitet (Plenum 24:11, Rolle Instrukteur 22:9) und gehört öfter zum Fachbereich Sprachen oder Gesellschaft, ohne dass das Szenario dazu gehört (13:3, 12:3). Auffällig: Die akzeptable Methode verfehlt öfter den **Aufgabentyp** des Schritts (15:1). Die Aufgabentypen an Schritten oder Methoden sind also zu eng; der Malus selbst ändert am Gold nichts (Gewicht 3, 1,5 und 0 geben dieselbe Wahl), weil die Reihenfolge vorher entschieden ist. In 13 Schritten fehlt jede akzeptable Methode unter den ersten 15, obwohl sie im Pool liegt; meist sind es lange Arbeitsformen (Experiment, Sechs Denkhüte, Lernwerkstatt) in Hauptschritten, die die Engine zugunsten kurzer allgemeiner Methoden übergeht, einmal eine Lernfunktion, die der Schritt nicht vorsieht.
+
+### 4.10 Vokabular Arbeitsgegenstand, Fassung 3
+
+Fable hat alle 363 Methoden mit der Liste aus Fassung 2 ausgezeichnet und dabei 63-mal einen fehlenden Wert vorgeschlagen. Die Vorschläge bündeln sich zu vier Lücken: Fall oder Problemsituation (auch simuliert, z. B. Planspiel, problemorientiertes Lernen), Positionen zu einer Streitfrage (Debattenformen), eigenes Lernen (Lernstand, Vorwissen, Lernprozess; Feedback- und Reflexionsformen) und realer Ort (Exkursion). Fassung 3 (`evaluation/arbeitsgegenstand-v3/LISTE.md`) ergänzt diese vier Werte und weitet drei Definitionen (Werk schließt einzustudierende Stücke ein, Versuch den Umgang mit Geräten, eigenes Erleben das Miteinander der Gruppe).
+
+| | Fassung 2 | Fassung 3 |
+|---|---:|---:|
+| Werte | 10 | 14 (+ „beliebig“ für Methoden) |
+| Methoden ohne passenden Wert (Fable) | 63 von 363 | 8 von 363 |
+| Szenarien ohne passenden Wert (Haiku / Fable) | – | 5 von 960 / 5 von 200 |
+| Kappa Haiku–Fable (200 Szenarien) | 0,74 | 0,73 |
+
+Die restlichen Lücken sind klein: Abruf gelernten Wissens (4 Methoden), KI-Ausgaben prüfen (2), eigene Darbietung oder Fertigkeit (2). Der Weltbezug ist keine gröbere Fassung desselben Merkmals: Sachinformation verteilt sich über alle vier Weltbezüge (82 Gegenstand, 10 Selbst, 33 Andere, 32 Gesellschaft), eigenes Produkt ebenso. Weltbezug sagt, worauf sich der Inhalt bezieht, der Arbeitsgegenstand, in welcher Form er bearbeitet wird.
+
+Für die Methodenwahl gilt: Der direkte Abgleich (Methode trägt den Arbeitsgegenstand der Stunde) hebt die Akzeptanzquote je Paar stark (10 % gegenüber 2 % im Hauptschritt), verbessert die erste Wahl im Logit aber nicht (54,4 %, n. s.); gelernte Paare Arbeitsgegenstand × Kategorie/Handlung der Methode heben das Logit wie in 4.8 (65,3 %, 29:6). In der Engine bringt keins von beiden etwas: Als Umordnung der ersten zehn Kandidaten erreichen Logit mit und ohne Paare je 67,6 % Acc-1. Was der Arbeitsgegenstand trägt, nimmt die Engine schon über Text und Handlung auf. Fassung 3 ist damit vor allem ein besseres Beschreibungsmerkmal der Stunde (Kettenwahl, Anzeige); an Methoden lohnt es sich als Katalogangabe, nicht als Rangkriterium.
+
+### 4.11 Tätigkeitsangaben der Methoden geprüft
+
+Fable hat Kern- und Nebenhandlungen, Aufgabentypen und Klasse aller 363 Methoden gegen ihre Beschreibung geprüft (ohne Gold-Hinweise; `evaluation/arbeitsgegenstand-v3/taetigkeiten-pruefung-fable.jsonl`). Geändert: Kern bei 93, Neben bei 171, Aufgabentyp bei 158 Methoden (im Mittel 1,6 → 2,2 Aufgabentypen je Methode), Klasse bei 21; 17 Methoden hatten noch keine Angaben.
+
+| Fassung | Gold Acc-1 | Blindurteil (neu:alt) |
+|---|---:|---:|
+| alle Korrekturen | 61,8 % | 69:78 (148 Pläne) |
+| Sozialformen, Hilfen, Werkzeuge und Methoden ohne Kernhandlung bleiben neutral | 62,5 % | 62:50 (112 Pläne, p = 0,30) |
+
+Die erste Fassung verlor, weil Sozialformen (Partnerarbeit, arbeitsteilige Gruppenarbeit) Kernhandlungen bekamen und damit in Schritten mit anderer Handlung als „handlungsfremd“ zurückfielen; die Gutachter vermissten sie gerade dort. Übernommen ist die zweite Fassung (`data/entwurf/schrittpassung.json`, Feld `pruefung`). Für Tafelabschrift bleibt die alte Angabe, weil die Handlungsliste keinen Wert für Abschreiben hat; für freies Sprechen gibt es seit 4.12 den Wert act.communicate. Die Angaben bleiben KI-Angaben (Regel K-3); „zu klären“ in der Lernhandlungssuche löst sich erst mit der Bestätigung durch eine Fachperson (Prüfliste).
+
+### 4.12 Fassung 3 übernommen und Lernhandlung „sich sprachlich verständigen“
+
+Fassung 3 des Arbeitsgegenstands ersetzt die bisherige Werteliste im Szenario (`data/vocab.json`, 14 Werte); die Kettenwahl ist neu trainiert (`trainiere_werte.py --ag=v3`). Methoden tragen den Arbeitsgegenstand nicht (4.10).
+
+Die Handlungsliste hatte keinen Wert für freies Sprechen und Gesprächeführen; Sprachmethoden fielen deshalb auf „Verfahren ausführen“ zurück. Neu ist `act.communicate` („Sich sprachlich verständigen“, Zielart Prozeduren, ICAP interaktiv, Entwurf `proposal_unreviewed`). Angebunden sind:
+
+- Lesemuster in `lernhandlung.ts` (Dialog/Gespräch führen, üben oder spielen; sich unterhalten oder verständigen; frei sprechen; Sprechen üben; telefonieren), generisch über Satzbau, nicht über Einzelbegriffe einer Methode;
+- Kette „Sprechen üben“: Schritte 3 und 4 erwarten die Handlung;
+- 14 Methoden: Kern bei Aktivem Zuhören, Simulation globale, Tandem-Lernen; Neben bei 11 Gesprächs- und Austauschformen (Fable-Prüfung gegen die Beschreibung, KI-Angabe nach K-3);
+- Hauptarbeitsform „sprechen-ueben“ verweist per `skos:relatedMatch` auf den Wert.
+
+Dazu eine allgemeine Regel der Zuordnung: Nennt die Anfrage eine Lernhandlung, zählt sie in Übungs- und Transferschritten mit, sofern sie zur selben Zielart gehört wie die Handlung des Schritts. So gewinnt Tandem-Lernen im A2-Integrationskurs („Arztgespräch üben“) den Übungsschritt, ohne dass Sprachmethoden in fachfremden Übungsschritten vorrücken.
+
+Wirkung: Im Lese-Gold erwarten zwei Fälle die neue Handlung und werden gelesen. Von 770 Gold-Plänen ändert sich einer (Englisch Klasse 3, Scratch-Übersetzer programmieren: Tandem-Sprachlernen fällt aus dem Übungsschritt, dort steht jetzt variierendes Üben, im Wiederholen Peer-Tutoring); Ketten bleiben gleich. Ein Blindurteil über einen Plan trägt nichts; der Tausch ist fachlich plausibel, weil die Stunde Programmieren übt. Die Untergrenze `ausText` sinkt um eins, weil das strengere Gold in S05 eine Methode mit der neuen Handlung erwartet, die der Plan nicht hat. Der Gewinn liegt vor allem in Suche und Anzeige: Sprachmethoden sind unter der Lernhandlung auffindbar statt unter „Verfahren ausführen“.
+
 ## 5 Blind geprüfte Änderungen
 
 | Variante | Inhalt | Urteil (neu:alt) | Entscheidung |

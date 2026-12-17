@@ -20,16 +20,17 @@
     "verstehen"
   ],
   "handlung": [
-    "act.explain"
+    "act.explain",
+    "act.create"
   ],
   "handlungNeben": [
     "act.compare",
-    "act.create",
     "act.execute_procedure"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "vertiefung"
+    "vertiefung",
+    "uebung"
   ],
   "schrittklasse": "methode",
   "engagement": [
