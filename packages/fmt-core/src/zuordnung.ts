@@ -576,6 +576,55 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       werte: opts(values(scheme('bildungsstufe')))
     },
     {
+      feld: 'ausgangspunkt',
+      typ: 'code',
+      bedeutung:
+        'Ausgangspunkt der Stunde: wovon die Hauptarbeit ausgeht (Sachfrage, Erfahrung, Problem oder Fall, Streitfrage, Werk, Vorhaben, Können, Lernstand). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('ausgangspunkt')))
+    },
+    {
+      feld: 'arbeitsgegenstand',
+      typ: 'code',
+      bedeutung:
+        'Arbeitsgegenstand der Stunde: woran die Lernenden hauptsächlich arbeiten. Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('arbeitsgegenstand')))
+    },
+    {
+      feld: 'hauptarbeitsform',
+      typ: 'code',
+      bedeutung:
+        'Hauptarbeitsform der Stunde: was die Lernenden die meiste Zeit tun. Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('hauptarbeitsform')))
+    },
+    {
+      feld: 'stundenprodukt',
+      typ: 'code',
+      bedeutung:
+        'Produkt der Stunde: was am Ende der Hauptarbeit steht. Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('stundenprodukt')))
+    },
+    {
+      feld: 'stundenfunktion',
+      typ: 'code',
+      bedeutung:
+        'Funktion der Stunde im Lernweg (Einführung, Erarbeitung, Üben, Vertiefung, Transfer, Prüfungsvorbereitung, Diagnose). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('stundenfunktion')))
+    },
+    {
+      feld: 'sozialform',
+      typ: 'code',
+      bedeutung:
+        'Sozialform der Hauptarbeit in der Stunde (Plenum, einzeln, Partner, Gruppen gleich oder arbeitsteilig, Stationen). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('sozialform')))
+    },
+    {
+      feld: 'vorlauf',
+      typ: 'code',
+      bedeutung:
+        'Vorlauf: ob die Lernenden den Input vor der Stunde selbst aufgenommen haben (Selbstlernphase, z. B. Flipped Classroom). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('vorlauf')))
+    },
+    {
       feld: 'planungsprofil',
       typ: 'code',
       stufe: 4,

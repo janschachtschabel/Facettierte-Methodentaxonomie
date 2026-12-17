@@ -2352,6 +2352,398 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ausgangspunkt",
+      "titel": "Ausgangspunkt der Stunde",
+      "werte": [
+        {
+          "id": "sachfrage",
+          "label": "Sachfrage",
+          "definition": "Ein Sachverhalt, Begriff oder Zusammenhang soll verstanden werden."
+        },
+        {
+          "id": "erfahrung",
+          "label": "Erfahrung",
+          "definition": "Eigene Erfahrungen, Gefühle, Einstellungen oder das Miteinander der Lernenden."
+        },
+        {
+          "id": "problemfall",
+          "label": "Problem oder Fall",
+          "definition": "Ein offenes Problem oder ein Fall, für den die Lernenden selbst einen Lösungsweg finden müssen; nicht, wenn ein bekanntes Verfahren nur angewendet wird."
+        },
+        {
+          "id": "streitfrage",
+          "label": "Streitfrage",
+          "definition": "Eine strittige Wert- oder Entscheidungsfrage, zu der Positionen abgewogen werden."
+        },
+        {
+          "id": "werk",
+          "label": "Werk oder Quelle",
+          "definition": "Ein Text, Kunstwerk, Medium oder eine Quelle ist selbst Gegenstand des Verstehens; nicht, wenn Material nur Informationen liefert."
+        },
+        {
+          "id": "vorhaben",
+          "label": "Vorhaben",
+          "definition": "Ein eigenes Vorhaben, ein Produkt oder ein Auftrag soll geplant und umgesetzt werden."
+        },
+        {
+          "id": "koennen",
+          "label": "Können",
+          "definition": "Eine Fertigkeit, ein Verfahren oder eine Bewegung soll sitzen oder verbessert werden."
+        },
+        {
+          "id": "lernstand",
+          "label": "Lernstand",
+          "definition": "Der Lernstand wird erhoben, oder eine Prüfung wird gezielt vorbereitet."
+        }
+      ],
+      "beschreibung": "Wovon geht die Hauptarbeit aus? Szenario-Merkmal der Stunde (Anfragefeld, Kettenfix 2026-12-17): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Ablaufkette über eine feste Gewichtstabelle (data/kettenwerte.json). Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten."
+    },
+    {
+      "id": "arbeitsgegenstand",
+      "titel": "Arbeitsgegenstand der Stunde",
+      "werte": [
+        {
+          "id": "sachinformation",
+          "label": "Sachinformation",
+          "definition": "Texte, Erklärungen, Medien dienen nur als Informationsquelle."
+        },
+        {
+          "id": "werk-medium",
+          "label": "Werk oder Medium",
+          "definition": "Ein Text, Werk oder Medienprodukt wird analysiert oder gedeutet."
+        },
+        {
+          "id": "quelle-daten",
+          "label": "Quellen oder Daten",
+          "definition": "Historische Quellen, Daten, Statistiken, Primärmaterial werden ausgewertet."
+        },
+        {
+          "id": "eigenes-erleben",
+          "label": "Eigenes Erleben",
+          "definition": "Eigene Erfahrungen und Gefühle."
+        },
+        {
+          "id": "eigenes-produkt",
+          "label": "Eigenes Produkt",
+          "definition": "Ein Produkt, das die Lernenden herstellen."
+        },
+        {
+          "id": "produkte-anderer",
+          "label": "Arbeiten anderer",
+          "definition": "Arbeiten von Mitlernenden werden begutachtet."
+        },
+        {
+          "id": "koerper",
+          "label": "Körper",
+          "definition": "Bewegung, Belastung, Körperwahrnehmung."
+        },
+        {
+          "id": "sprache",
+          "label": "Sprache",
+          "definition": "Kommunikation in einer (Fremd-)Sprache."
+        },
+        {
+          "id": "aufgaben",
+          "label": "Aufgaben",
+          "definition": "Übungs-, Rechen- oder Problemaufgaben."
+        },
+        {
+          "id": "versuch",
+          "label": "Versuch",
+          "definition": "Versuche, Messungen, Beobachtungen am Gegenstand."
+        }
+      ],
+      "beschreibung": "Woran arbeiten die Lernenden hauptsächlich? Szenario-Merkmal der Stunde (Anfragefeld, Kettenfix 2026-12-17): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Ablaufkette über eine feste Gewichtstabelle (data/kettenwerte.json). Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten."
+    },
+    {
+      "id": "hauptarbeitsform",
+      "titel": "Hauptarbeitsform der Stunde",
+      "werte": [
+        {
+          "id": "zuhoeren-erarbeiten",
+          "label": "Zuhören und erarbeiten",
+          "definition": "Lehrkraft oder Medium bietet Inhalt dar; die Lernenden nehmen auf und erarbeiten ihn im gelenkten Gespräch oder mit Arbeitsblatt, auch fragend-entwickelnd.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/actions/act.listen_watch"
+          ]
+        },
+        {
+          "id": "lesen-deuten",
+          "label": "Lesen und deuten",
+          "definition": "Die Lernenden lesen, analysieren oder interpretieren selbst einen Text, ein Werk oder eine Quelle.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/actions/act.read",
+            "https://w3id.org/fmt/vocab/actions/act.analyse"
+          ]
+        },
+        {
+          "id": "diskutieren-abwaegen",
+          "label": "Diskutieren und abwägen",
+          "definition": "Positionen werden ausgetauscht und begründet abgewogen; nicht jedes Unterrichtsgespräch.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/actions/act.justify",
+            "https://w3id.org/fmt/vocab/actions/act.judge"
+          ]
+        },
+        {
+          "id": "experimentieren",
+          "label": "Experimentieren",
+          "definition": "Eigene Versuche planen, durchführen, auswerten.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/actions/act.investigate"
+          ]
+        },
+        {
+          "id": "erkunden",
+          "label": "Erkunden",
+          "definition": "Etwas selbst entdecken, beobachten, vor Ort oder am Material erkunden, ohne festen Versuchsplan.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/actions/act.explore",
+            "https://w3id.org/fmt/vocab/actions/act.observe"
+          ]
+        },
+        {
+          "id": "ueben-anwenden",
+          "label": "Üben und anwenden",
+          "definition": "Aufgaben bearbeiten, ein Verfahren anwenden und festigen.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/actions/act.execute_procedure"
+          ]
+        },
+        {
+          "id": "trainieren",
+          "label": "Trainieren",
+          "definition": "Körperliches oder sportliches Training, Belastung und Erholung.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/actions/act.perform_movement"
+          ]
+        },
+        {
+          "id": "sprechen-ueben",
+          "label": "Sprechen üben",
+          "definition": "Sprechen in einer (Fremd-)Sprache üben."
+        },
+        {
+          "id": "gestalten-bauen",
+          "label": "Gestalten und bauen",
+          "definition": "Etwas herstellen, schreiben, gestalten, bauen, programmieren.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/actions/act.create"
+          ]
+        },
+        {
+          "id": "spielen-regeln",
+          "label": "Lernspiel",
+          "definition": "Ein Lernspiel mit Regeln."
+        },
+        {
+          "id": "rollenspiel-planspiel",
+          "label": "Rollenspiel oder Planspiel",
+          "definition": "Rollen übernehmen, simulieren, Planspiel."
+        },
+        {
+          "id": "recherchieren-praesentieren",
+          "label": "Recherchieren und präsentieren",
+          "definition": "Selbst recherchieren und die Ergebnisse vorstellen.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/actions/act.present"
+          ]
+        },
+        {
+          "id": "austauschen-reflektieren",
+          "label": "Austauschen und reflektieren",
+          "definition": "Über Erfahrungen, Gefühle oder das eigene Lernen sprechen.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/actions/act.monitor_adjust"
+          ]
+        }
+      ],
+      "beschreibung": "Was tun die Lernenden die meiste Zeit? Szenario-Merkmal der Stunde (Anfragefeld, Kettenfix 2026-12-17): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Ablaufkette über eine feste Gewichtstabelle (data/kettenwerte.json). Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten."
+    },
+    {
+      "id": "stundenprodukt",
+      "titel": "Produkt der Stunde",
+      "werte": [
+        {
+          "id": "ergebnissicherung",
+          "label": "Ergebnissicherung",
+          "definition": "Gemeinsam gesicherte Ergebnisse (Tafelbild, Merksatz, Merkblatt, Plakat mit Ergebnissen)."
+        },
+        {
+          "id": "loesung",
+          "label": "Lösung",
+          "definition": "Gelöste Aufgaben oder ein gefundener Lösungsweg."
+        },
+        {
+          "id": "eigenes-werk",
+          "label": "Eigenes Werk",
+          "definition": "Ein Text, Objekt, Medienprodukt je Person oder Team.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/nachweisform/produkt"
+          ]
+        },
+        {
+          "id": "gemeinsames-vorhaben",
+          "label": "Gemeinsames Vorhaben",
+          "definition": "Ein geplantes oder umgesetztes Projekt mit echtem Nutzen über die Stunde hinaus.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/nachweisform/produkt"
+          ]
+        },
+        {
+          "id": "urteil",
+          "label": "Urteil",
+          "definition": "Eine begründete Position oder Entscheidung."
+        },
+        {
+          "id": "keines",
+          "label": "Kein Produkt",
+          "definition": "Weder etwas gesichert noch hergestellt (z. B. Training, Spiel, Gespräch ohne Sicherung)."
+        }
+      ],
+      "beschreibung": "Was steht am Ende der Hauptarbeit? Szenario-Merkmal der Stunde (Anfragefeld, Kettenfix 2026-12-17): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Ablaufkette über eine feste Gewichtstabelle (data/kettenwerte.json). Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten."
+    },
+    {
+      "id": "stundenfunktion",
+      "titel": "Funktion der Stunde im Lernweg",
+      "werte": [
+        {
+          "id": "einfuehrung",
+          "label": "Einführung",
+          "definition": "Die Stunde führt hin, weckt Interesse und klärt Vorwissen; der neue Inhalt selbst wird noch nicht erarbeitet.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/lernfunktion/orientierung"
+          ]
+        },
+        {
+          "id": "erarbeitung",
+          "label": "Erarbeitung",
+          "definition": "Neuer Inhalt wird in dieser Stunde erarbeitet, auch wenn es die erste Stunde zum Thema ist.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/lernfunktion/erwerb",
+            "https://w3id.org/fmt/vocab/lernfunktion/verstehen"
+          ]
+        },
+        {
+          "id": "ueben",
+          "label": "Üben",
+          "definition": "Bekanntes wird geübt und gefestigt.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/lernfunktion/konsolidierung"
+          ]
+        },
+        {
+          "id": "vertiefung",
+          "label": "Vertiefung",
+          "definition": "Bekanntes wird vertieft, erweitert, überarbeitet oder verbessert.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/lernfunktion/verstehen"
+          ]
+        },
+        {
+          "id": "transfer",
+          "label": "Transfer",
+          "definition": "Bekanntes wird auf eine neue Situation übertragen.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/lernfunktion/problemloesen",
+            "https://w3id.org/fmt/vocab/lernfunktion/anwendung"
+          ]
+        },
+        {
+          "id": "pruefungsvorbereitung",
+          "label": "Prüfungsvorbereitung",
+          "definition": "Gezielte Vorbereitung auf eine Prüfung, Klausur oder einen Test.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/lernfunktion/konsolidierung"
+          ]
+        },
+        {
+          "id": "diagnose",
+          "label": "Diagnose",
+          "definition": "Lernstand erheben und daraus Förderung ableiten.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/lernfunktion/diagnose"
+          ]
+        }
+      ],
+      "beschreibung": "An welcher Stelle des Lernwegs steht die Stunde? Szenario-Merkmal der Stunde (Anfragefeld, Kettenfix 2026-12-17): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Ablaufkette über eine feste Gewichtstabelle (data/kettenwerte.json). Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten."
+    },
+    {
+      "id": "sozialform",
+      "titel": "Sozialform der Hauptarbeit",
+      "werte": [
+        {
+          "id": "plenum",
+          "label": "Plenum",
+          "definition": "Die ganze Lerngruppe arbeitet gemeinsam.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/interaktion/plenum-lehrergeleitet",
+            "https://w3id.org/fmt/vocab/interaktion/plenum-lernendengeleitet"
+          ]
+        },
+        {
+          "id": "einzeln",
+          "label": "Einzelarbeit",
+          "definition": "Jede Person arbeitet für sich.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/interaktion/einzel"
+          ]
+        },
+        {
+          "id": "partner",
+          "label": "Partnerarbeit",
+          "definition": "Zu zweit.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/interaktion/partner"
+          ]
+        },
+        {
+          "id": "gruppen-gleich",
+          "label": "Gruppenarbeit, gleiche Aufgabe",
+          "definition": "Alle Gruppen bearbeiten dieselbe Aufgabe.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/interaktion/kleingruppe-unstrukturiert",
+            "https://w3id.org/fmt/vocab/interaktion/kleingruppe-kooperativ"
+          ]
+        },
+        {
+          "id": "gruppen-arbeitsteilig",
+          "label": "Gruppenarbeit, arbeitsteilig",
+          "definition": "Gruppen bearbeiten Teilbereiche oder werden zu Expertengruppen.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/interaktion/kleingruppe-kooperativ"
+          ]
+        },
+        {
+          "id": "stationen",
+          "label": "Stationen",
+          "definition": "Arbeit an Stationen oder im Lernzirkel."
+        }
+      ],
+      "beschreibung": "In welcher Sozialform läuft die Hauptarbeit in der Stunde? Szenario-Merkmal der Stunde (Anfragefeld, Kettenfix 2026-12-17): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Ablaufkette über eine feste Gewichtstabelle (data/kettenwerte.json). Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten."
+    },
+    {
+      "id": "vorlauf",
+      "titel": "Vorlauf vor der Stunde",
+      "werte": [
+        {
+          "id": "keiner",
+          "label": "Kein Vorlauf",
+          "definition": "Nein, oder nur übliche Hausaufgaben und Vorwissen aus früheren Stunden."
+        },
+        {
+          "id": "selbstlernphase",
+          "label": "Selbstlernphase",
+          "definition": "Die Lernenden haben den Input vor der Stunde selbstständig aufgenommen (Video, Text, Lernmodul); die Stunde baut darauf auf.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/raumzeit/distanz",
+            "https://w3id.org/fmt/vocab/raumzeit/asynchron"
+          ]
+        }
+      ],
+      "beschreibung": "Arbeiten die Lernenden vor der Stunde selbst Inhalt auf? Szenario-Merkmal der Stunde (Anfragefeld, Kettenfix 2026-12-17): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Ablaufkette über eine feste Gewichtstabelle (data/kettenwerte.json). Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten."
     }
   ],
   "facetten": [

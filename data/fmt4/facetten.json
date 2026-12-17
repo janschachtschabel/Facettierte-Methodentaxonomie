@@ -1828,6 +1828,83 @@
       "werttyp": "zahl",
       "anmerkung": "FMT 4.1: aus den Signalen klasse-1, klasse-2, klasse-5-6; sonst die höchste Klasse der Bildungsstufe. Gegenstück zu `education.grade_min`.",
       "traeger": "szenario"
+    },
+    {
+      "id": "lesson.starting_point",
+      "label": "Ausgangspunkt der Stunde",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "ausgangspunkt"
+      },
+      "anmerkung": "Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.work_object",
+      "label": "Arbeitsgegenstand der Stunde",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "arbeitsgegenstand"
+      },
+      "anmerkung": "Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.main_activity",
+      "label": "Hauptarbeitsform der Stunde",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "hauptarbeitsform"
+      },
+      "anmerkung": "Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.product",
+      "label": "Produkt der Stunde",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "stundenprodukt"
+      },
+      "anmerkung": "Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.function",
+      "label": "Funktion der Stunde im Lernweg",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "stundenfunktion"
+      },
+      "anmerkung": "Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.social_form",
+      "label": "Sozialform der Hauptarbeit",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "sozialform"
+      },
+      "anmerkung": "Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "lesson.pre_phase",
+      "label": "Vorlauf vor der Stunde",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "vorlauf"
+      },
+      "anmerkung": "Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.",
+      "traeger": "szenario"
     }
   ],
   "anfragevertrag": [
@@ -2257,6 +2334,62 @@
       "facette": "plan.profile",
       "traeger": "steuerung",
       "w_felder": []
+    },
+    {
+      "feld": "ausgangspunkt",
+      "facette": "lesson.starting_point",
+      "traeger": "szenario",
+      "w_felder": [
+        "lerninhalte"
+      ]
+    },
+    {
+      "feld": "arbeitsgegenstand",
+      "facette": "lesson.work_object",
+      "traeger": "szenario",
+      "w_felder": [
+        "lerninhalte"
+      ]
+    },
+    {
+      "feld": "hauptarbeitsform",
+      "facette": "lesson.main_activity",
+      "traeger": "szenario",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "stundenprodukt",
+      "facette": "lesson.product",
+      "traeger": "szenario",
+      "w_felder": [
+        "ueberpruefung"
+      ]
+    },
+    {
+      "feld": "stundenfunktion",
+      "facette": "lesson.function",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernziele"
+      ]
+    },
+    {
+      "feld": "sozialform",
+      "facette": "lesson.social_form",
+      "traeger": "szenario",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "vorlauf",
+      "facette": "lesson.pre_phase",
+      "traeger": "szenario",
+      "w_felder": [
+        "zeit"
+      ]
     }
   ],
   "szenario_vorgesehen": [

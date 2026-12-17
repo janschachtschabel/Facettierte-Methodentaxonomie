@@ -21,11 +21,13 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `anfrage__ohneSchrift` | Was die Lernenden noch nicht können | 2 | FMT | – | [Seite](anfrage__ohneSchrift.md) · `/vocabs/anfrage__ohneSchrift.ttl` |
 | `anleitung` | Anleitungsgrad | 3 | FMT, Abbildung auf OEH (3) | `guidance.level` | [Seite](anleitung.md) · `/vocabs/anleitung.ttl` |
 | `ansatz` | Didaktischer Ansatz / Bereich | 12 | FMT | `method.approach` | [Seite](ansatz.md) · `/vocabs/ansatz.ttl` |
+| `arbeitsgegenstand` | Arbeitsgegenstand der Stunde | 10 | FMT | `lesson.work_object` | [Seite](arbeitsgegenstand.md) · `/vocabs/arbeitsgegenstand.ttl` |
 | `aufgabenstruktur` | Aufgabenstruktur | 19 | FMT | – | [Seite](aufgabenstruktur.md) · `/vocabs/aufgabenstruktur.ttl` |
 | `aufgabenstruktur__anforderungsbereich` | Aufgabenstruktur – Anforderungsbereich | 3 | FMT | `task.demand_level` | [Seite](aufgabenstruktur__anforderungsbereich.md) · `/vocabs/aufgabenstruktur__anforderungsbereich.ttl` |
 | `aufgabenstruktur__aufgabenkontext` | Aufgabenstruktur – Kontext | 4 | FMT | `task.context` | [Seite](aufgabenstruktur__aufgabenkontext.md) · `/vocabs/aufgabenstruktur__aufgabenkontext.ttl` |
 | `aufgabenstruktur__problemstruktur` | Aufgabenstruktur – Problemstruktur | 2 | FMT | `task.structure` | [Seite](aufgabenstruktur__problemstruktur.md) · `/vocabs/aufgabenstruktur__problemstruktur.ttl` |
 | `aufgabenstruktur__wissensart` | Aufgabenstruktur – Zielart | 6 | FMT | `task.knowledge_type` | [Seite](aufgabenstruktur__wissensart.md) · `/vocabs/aufgabenstruktur__wissensart.ttl` |
+| `ausgangspunkt` | Ausgangspunkt der Stunde | 8 | FMT | `lesson.starting_point` | [Seite](ausgangspunkt.md) · `/vocabs/ausgangspunkt.ttl` |
 | `begleitziel` | Begleitziel | 3 | FMT | – | [Seite](begleitziel.md) · `/vocabs/begleitziel.ttl` |
 | `beschreibungsstufe` | Beschreibungsstufe | 6 | FMT | – | [Seite](beschreibungsstufe.md) · `/vocabs/beschreibungsstufe.ttl` |
 | `bildungsstufe` | Bildungsstufe | 6 | FMT, Abbildung auf OEH (6) | `education.sector`, `scenario.sector` | [Seite](bildungsstufe.md) · `/vocabs/bildungsstufe.ttl` |
@@ -49,6 +51,7 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `feedback__zeitpunkt` | Feedback & Bewertung – Zeitpunkt | 2 | FMT | `feedback.timing` | [Seite](feedback__zeitpunkt.md) · `/vocabs/feedback__zeitpunkt.ttl` |
 | `funktionskette` | Funktionskette | 169 | FMT, Abbildung auf OEH (4) | – | [Seite](funktionskette.md) · `/vocabs/funktionskette.ttl` |
 | `geraetearbeit` | Gerätearbeit der Lernenden | 3 | FMT | `requirements.learner_devices` | [Seite](geraetearbeit.md) · `/vocabs/geraetearbeit.ttl` |
+| `hauptarbeitsform` | Hauptarbeitsform der Stunde | 13 | FMT | `lesson.main_activity` | [Seite](hauptarbeitsform.md) · `/vocabs/hauptarbeitsform.ttl` |
 | `interaktion` | Interaktionsstruktur | 6 | FMT, Abbildung auf OEH (1) | `activity.grouping` | [Seite](interaktion.md) · `/vocabs/interaktion.ttl` |
 | `kanal` | Kanal | 3 | FMT | `representation.channel` | [Seite](kanal.md) · `/vocabs/kanal.ttl` |
 | `komplexitaet` | Komplexität des Inhalts | 3 | FMT | – | [Seite](komplexitaet.md) · `/vocabs/komplexitaet.ttl` |
@@ -74,14 +77,18 @@ Namensraum: `https://w3id.org/fmt/vocab/` (w3id-Eintrag noch nicht beantragt). L
 | `sequenzlogik__verteilung` | Sequenzlogik – Verteilung | 2 | FMT, Abbildung auf OEH (1) | `sequencing.spacing` | [Seite](sequenzlogik__verteilung.md) · `/vocabs/sequenzlogik__verteilung.ttl` |
 | `situationssignal` | Situationssignal | 34 | FMT | `selection.occasion`, `selection.excluded_occasion`, `scenario.occasion` | [Seite](situationssignal.md) · `/vocabs/situationssignal.ttl` |
 | `solution_path` | Vorgabe des Bearbeitungswegs | 3 | FMT | `task.solution_path` | [Seite](solution_path.md) · `/vocabs/solution_path.ttl` |
+| `sozialform` | Sozialform der Hauptarbeit | 6 | FMT | `lesson.social_form` | [Seite](sozialform.md) · `/vocabs/sozialform.ttl` |
 | `sprachniveau` | Sprachniveau | 6 | FMT | – | [Seite](sprachniveau.md) · `/vocabs/sprachniveau.ttl` |
 | `steuerungsdimension` | Steuerungsdimension | 5 | FMT | `decision.authority` | [Seite](steuerungsdimension.md) · `/vocabs/steuerungsdimension.ttl` |
 | `steuerungstraeger` | Steuerungsträger | 3 | FMT | – | [Seite](steuerungstraeger.md) · `/vocabs/steuerungstraeger.ttl` |
+| `stundenfunktion` | Funktion der Stunde im Lernweg | 7 | FMT | `lesson.function` | [Seite](stundenfunktion.md) · `/vocabs/stundenfunktion.ttl` |
+| `stundenprodukt` | Produkt der Stunde | 6 | FMT | `lesson.product` | [Seite](stundenprodukt.md) · `/vocabs/stundenprodukt.ttl` |
 | `support_types` | Funktion einer konkreten Hilfe | 4 | FMT | `support.function` | [Seite](support_types.md) · `/vocabs/support_types.ttl` |
 | `technikbedarf` | Technikbedarf | 4 | FMT | `requirements.technology` | [Seite](technikbedarf.md) · `/vocabs/technikbedarf.ttl` |
 | `typisierung__action_levels` | Handlungsebene | 6 | FMT | `method.action_level` | [Seite](typisierung__action_levels.md) · `/vocabs/typisierung__action_levels.ttl` |
 | `typisierung__instrument_classes` | Klasse eines didaktischen Planungsinstruments | 3 | FMT | `method.class` | [Seite](typisierung__instrument_classes.md) · `/vocabs/typisierung__instrument_classes.ttl` |
 | `typisierung__instrument_purposes` | Einsatzzweck | 65 | FMT | `method.purpose` | [Seite](typisierung__instrument_purposes.md) · `/vocabs/typisierung__instrument_purposes.ttl` |
+| `vorlauf` | Vorlauf vor der Stunde | 2 | FMT | `lesson.pre_phase` | [Seite](vorlauf.md) · `/vocabs/vorlauf.ttl` |
 | `vorwissen` | Vorwissen | 3 | FMT | `learner.prior_knowledge` | [Seite](vorwissen.md) · `/vocabs/vorwissen.ttl` |
 | `weltbezug` | Weltbezug | 4 | FMT | `world.reference` | [Seite](weltbezug.md) · `/vocabs/weltbezug.ttl` |
 | `zielart` | Zielart | 12 | FMT | `objective.kind` | [Seite](zielart.md) · `/vocabs/zielart.ttl` |
