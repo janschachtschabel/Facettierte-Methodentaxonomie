@@ -61,6 +61,22 @@ Das Kettenmodell nutzt jeden Parameter, den der Leser aus dem Text liest (zielar
 
 Die ungelesenen Parameter haben im Gold zwar hohen Informationsanteil (Lernzielniveau 15,8 %), dieselbe Information steckt aber weitgehend schon in den gelesenen Merkmalen und den Wörtern (Abhängigkeit Lernzielniveau × Handlung V = 0,55, × Zielart 0,55). Selbst fehlerfrei gelesen bringen sie zusammen knapp drei Punkte. Der Hebel liegt beim genaueren Lesen von Zielart und Lernhandlung, die der Leser heute in 29 % bzw. 54 % der Fälle liest und dann zu 54 % bzw. 51 % richtig. Einschränkung: Die Zielart ist im Gold fast immer erschlossen (nur 4 % im Text genannt) und hängt eng mit der Kette selbst zusammen; ihr Orakelgewinn ist daher eine Obergrenze, die ein Leser kaum erreichen kann. Die Lernhandlung steht dagegen in 59 % der Texte ausdrücklich.
 
+### 3.4 Kettenwahl aus ketten-fix-v2-sprint nachgeprüft
+
+Die v2-Kettenwahl (`kettenwahl.ts`, Stand 5972f6f) addiert für jede Kette sieben Felder mit von Hand gesetzten Gewichten (Ziele, Fachlogik, Didaktik, Lernende, Soziales, Kontext, Topologie). Sie wurde im v2-Stand unverändert auf alle 770 Gold-Szenarien angewandt.
+
+| Satz | v2 akzeptabel | main Regel + Modell, Holdout |
+|---|---:|---:|
+| 300er (q, an dem v2 entwickelt wurde) | 84,8 % | – |
+| WLO-Grundsatz (w) | 53,2 % | – |
+| Prüfsatz (p) | 51,5 % | – |
+| Frischsatz (f) | 42,7 % | – |
+| Prüf- + Frischsatz zusammen | 45,7 % | 68,0 % (Regel allein 59,1 %) |
+
+Auf dem Satz, an dem v2 entwickelt wurde, ist v2 gut, auf realen WLO-Plänen deutlich schlechter als main. Ein Grund ist das Feld Fachlogik: Es erkennt Handlungen über lange Listen einzelner Begriffe aus den Testszenarien (z. B. „knallgas“, „faust“, „kafka“, „macbeth“, „zauberlehrling“), die auf neue Texte nicht übertragen.
+
+Als zusätzliche Merkmale im gelernten Kettenmodell (freies Modell, Basis CV 70,0 %, Holdout p+f trainiert auf q+w 66,3 %): v2-Gesamtpunkte je Kette 73,6 % / 68,7 %, alle sieben Felder 73,1 % / 66,0 %, einzelne Felder 69,9–72,9 % / 65,6–67,7 %. Der Gewinn im Holdout (+2,4 Punkte, 7 von 291 Fällen) liegt im Rauschen und stammt aus den Begriffslisten; übernommen wird nichts (`scripts/kettenmodell/v2_felder_test.py`).
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold
