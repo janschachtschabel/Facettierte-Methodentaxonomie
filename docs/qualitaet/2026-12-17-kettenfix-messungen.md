@@ -147,6 +147,28 @@ Blindurteil der Pläne (Fable, 120 Pläne aus Prüf- und Frischsatz, C mit geles
 
 Einschränkung: Gold und Gutachter sind ebenfalls Sprachmodelle (Fable); ein kleineres Modell derselben Familie teilt ihren Blick. Die Messung mit dem im Betrieb eingesetzten Modell (gpt-6-luna) steht aus.
 
+### 3.8 Lücken zwischen wertebasierter und direkter Kettenwahl: fehlende Parameter
+
+Ziel (Jan, 2026-12-17): Die Kettenwahl soll deterministisch und erklärbar bleiben. Die direkte Wahl durch ein Sprachmodell (3.7) dient als Vergleichsgröße. Aus den Abweichungen werden fehlende Parameter abgeleitet.
+
+**Schritt 1, Lückenfälle:** In 123 Gold-Fällen trifft die direkte LLM-Wahl eine akzeptable Kette, das Modell aus Zielart und Lernhandlung (A) nicht; umgekehrt nur in 48. Am häufigsten fällt A auf Konzeptaufbau zurück, wo Erfahrung, Urteilsbildung, Experiment, Spiel oder Projekt passen.
+
+**Schritt 2, entscheidendes Merkmal je Fall** (Fable, Auftrag `evaluation/kettenfix/llm/luecken-AUFTRAG.md`, Ergebnis `luecken-fable.jsonl`): In 40 Fällen war die Zielart falsch gelesen, in 15 die Lernhandlung. Die übrigen Begründungen bündeln sich zu sechs allgemeinen Merkmalen: Hauptarbeitsform (31 Nennungen), Ausgangspunkt der Stunde (23), Arbeitsgegenstand bzw. Rolle des Materials (21), Produkt am Ende (16), Funktion im Lernweg (15), Arbeitsorganisation (9).
+
+**Schritt 3, Messung:** Haiku las die sechs Merkmale mit festen Wertelisten für alle 770 Szenarien (`neue-merkmale-AUFTRAG.md`, `neue-merkmale-haiku.jsonl`). Logistische Regression nur über gelesene Werte, ohne Textwörter (`scripts/kettenmodell/neue_merkmale.py`):
+
+| Werte | CV | Holdout p+f |
+|---|---:|---:|
+| main (Regelleser + Wörter) | 69,6 % | 66,3 % |
+| Zielart + Lernhandlung (LLM) | 78,1 % | 77,3 % |
+| + sechs neue Merkmale, nur Werte | 83,4 % | 80,4 % |
+| dasselbe mit Regelleser und Wörtern | 84,2 % | 81,1 % |
+| Vergleich: LLM wählt Kette direkt | – | 88,3 % |
+
+Einzeln bringt jedes neue Merkmal 1–2 Punkte, ohne je eines verliert die Kombination höchstens 1,4 Punkte: Die Merkmale überlappen sich. Ein Entscheidungsbaum über dieselben Werte bleibt schwächer (Tiefe 10: 73,5 %); die gewichtete Summe je Wert (logistische Regression) ist zugleich erklärbar („Kette X, weil Ausgangspunkt = Streitfrage und Zielart = Urteilen“).
+
+Folgerung: Mit zwei bis sechs zusätzlich gelesenen Werten schließt die wertebasierte Wahl rund 60 % des Abstands zwischen main und der direkten LLM-Wahl. Drei Merkmale überschneiden sich mit vorhandenen Parametern (Funktion ↔ lernfunktion, Organisation ↔ interaktion/raumzeit, Produkt ↔ nachweis/liefert), drei sind neu (Ausgangspunkt, Arbeitsgegenstand, Hauptarbeitsform).
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold
