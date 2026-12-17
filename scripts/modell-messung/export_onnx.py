@@ -1,6 +1,6 @@
 """Cross-Encoder ohne ONNX-Datei nach ONNX (fp32) exportieren, wenn optimum fehlt.
 
-  python -I scripts/modell-messung/export_onnx.py <modellOrdner>
+  python scripts/modell-messung/export_onnx.py <modellOrdner>
 
 Liest config.json + model.safetensors aus dem Ordner und schreibt <ordner>/onnx/model.onnx
 (Eingänge input_ids, attention_mask; Ausgang logits). Prüft danach ONNX gegen PyTorch an zwei Paaren.
