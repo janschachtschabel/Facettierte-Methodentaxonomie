@@ -30,14 +30,16 @@
     "act.monitor_adjust"
   ],
   "handlungNeben": [
-    "act.create",
+    "act.read",
     "act.explain",
-    "act.negotiate",
-    "act.read"
+    "act.execute_procedure",
+    "act.give_feedback"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "uebung"
+    "vertiefung",
+    "uebung",
+    "reflexion"
   ],
   "schrittklasse": "grossform",
   "engagement": [

@@ -27,19 +27,19 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.negotiate"
+    "act.negotiate",
+    "act.explain"
   ],
   "handlungNeben": [
-    "act.compare",
-    "act.create",
-    "act.describe",
-    "act.explore",
     "act.justify",
-    "act.listen_watch",
-    "act.present"
+    "act.compare",
+    "act.present",
+    "act.listen_watch"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

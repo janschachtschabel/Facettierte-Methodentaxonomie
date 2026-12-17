@@ -32,9 +32,12 @@
     "act.recall"
   ],
   "aufgabentyp": [
-    "erarbeitung",
     "konfrontation",
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "uebung",
+    "transfer",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

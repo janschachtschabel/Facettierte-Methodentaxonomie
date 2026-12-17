@@ -38,12 +38,13 @@
     "act.ask",
     "act.describe",
     "act.explore",
-    "act.plan",
-    "act.present"
+    "act.plan"
   ],
   "aufgabentyp": [
+    "konfrontation",
     "erarbeitung",
-    "vertiefung"
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "grossform",
   "engagement": [

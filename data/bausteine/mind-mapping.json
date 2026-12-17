@@ -26,15 +26,17 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.analyse"
+    "act.analyse",
+    "act.create"
   ],
   "handlungNeben": [
     "act.compare",
-    "act.create",
     "act.recall"
   ],
   "aufgabentyp": [
+    "konfrontation",
     "erarbeitung",
+    "vertiefung",
     "uebung"
   ],
   "schrittklasse": "methode",

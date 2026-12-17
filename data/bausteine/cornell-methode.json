@@ -26,12 +26,11 @@
     "konsolidierung"
   ],
   "handlung": [
+    "act.describe",
     "act.recall"
   ],
   "handlungNeben": [
     "act.ask",
-    "act.create",
-    "act.describe",
     "act.listen_watch",
     "act.read"
   ],

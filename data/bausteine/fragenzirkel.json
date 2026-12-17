@@ -26,13 +26,12 @@
     "act.ask"
   ],
   "handlungNeben": [
-    "act.judge",
-    "act.negotiate",
-    "act.read"
+    "act.read",
+    "act.judge"
   ],
   "aufgabentyp": [
-    "erarbeitung",
-    "konfrontation"
+    "konfrontation",
+    "erarbeitung"
   ],
   "schrittklasse": "methode",
   "engagement": [

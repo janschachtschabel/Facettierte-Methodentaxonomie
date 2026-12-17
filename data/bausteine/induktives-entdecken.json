@@ -29,9 +29,9 @@
     "act.analyse"
   ],
   "handlungNeben": [
-    "act.execute_procedure",
+    "act.justify",
     "act.explain",
-    "act.justify"
+    "act.execute_procedure"
   ],
   "aufgabentyp": [
     "erarbeitung"

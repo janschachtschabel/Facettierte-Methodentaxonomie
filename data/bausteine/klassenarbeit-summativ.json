@@ -28,12 +28,12 @@
   ],
   "handlungNeben": [
     "act.explain",
-    "act.monitor_adjust"
+    "act.justify"
   ],
   "aufgabentyp": [
-    "reflexion",
+    "uebung",
     "transfer",
-    "uebung"
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

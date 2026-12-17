@@ -24,16 +24,21 @@
     "anwendung"
   ],
   "handlung": [
-    "act.explore"
+    "act.explore",
+    "act.create",
+    "act.investigate"
   ],
   "handlungNeben": [
-    "act.create",
-    "act.investigate",
     "act.monitor_adjust",
-    "act.present"
+    "act.present",
+    "act.execute_procedure",
+    "act.plan"
   ],
   "aufgabentyp": [
-    "erarbeitung"
+    "erarbeitung",
+    "uebung",
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "grossform",
   "engagement": [

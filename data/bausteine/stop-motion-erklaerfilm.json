@@ -29,18 +29,18 @@
     "konsolidierung"
   ],
   "handlung": [
-    "act.create"
+    "act.create",
+    "act.explain"
   ],
   "handlungNeben": [
-    "act.explain",
-    "act.give_feedback",
     "act.plan",
-    "act.present"
+    "act.present",
+    "act.give_feedback"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "transfer",
-    "vertiefung"
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

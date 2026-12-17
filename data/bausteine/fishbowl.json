@@ -28,15 +28,16 @@
     "anwendung"
   ],
   "handlung": [
-    "act.justify"
+    "act.justify",
+    "act.observe"
   ],
   "handlungNeben": [
     "act.judge",
-    "act.negotiate",
-    "act.observe"
+    "act.negotiate"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

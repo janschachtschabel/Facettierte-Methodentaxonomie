@@ -29,14 +29,14 @@
     "act.execute_procedure"
   ],
   "handlungNeben": [
+    "act.observe",
     "act.give_feedback",
-    "act.monitor_adjust",
-    "act.observe"
+    "act.monitor_adjust"
   ],
   "aufgabentyp": [
-    "reflexion",
+    "uebung",
     "transfer",
-    "uebung"
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

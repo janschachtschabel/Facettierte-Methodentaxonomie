@@ -23,17 +23,17 @@
     "anwendung"
   ],
   "handlung": [
-    "act.justify"
+    "act.justify",
+    "act.listen_watch"
   ],
   "handlungNeben": [
-    "act.ask",
-    "act.compare",
     "act.judge",
-    "act.listen_watch",
-    "act.negotiate"
+    "act.compare",
+    "act.ask"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

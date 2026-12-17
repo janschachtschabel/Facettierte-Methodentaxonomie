@@ -33,10 +33,12 @@
   "handlungNeben": [
     "act.ask",
     "act.judge",
+    "act.justify",
     "act.present"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

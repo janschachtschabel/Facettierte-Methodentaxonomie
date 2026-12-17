@@ -30,14 +30,13 @@
     "act.monitor_adjust"
   ],
   "handlungNeben": [
-    "act.describe",
-    "act.read",
-    "act.recall"
+    "act.recall",
+    "act.read"
   ],
   "aufgabentyp": [
-    "reflexion",
+    "vertiefung",
     "uebung",
-    "vertiefung"
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

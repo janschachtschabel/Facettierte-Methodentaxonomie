@@ -27,17 +27,19 @@
     "diagnose"
   ],
   "handlung": [
-    "act.plan"
+    "act.plan",
+    "act.execute_procedure"
   ],
   "handlungNeben": [
     "act.analyse",
     "act.create",
-    "act.execute_procedure",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.read"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "transfer"
+    "transfer",
+    "reflexion"
   ],
   "schrittklasse": "grossform",
   "engagement": [

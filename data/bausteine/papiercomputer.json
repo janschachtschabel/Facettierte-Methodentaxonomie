@@ -27,15 +27,17 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.analyse"
+    "act.analyse",
+    "act.judge"
   ],
   "handlungNeben": [
     "act.execute_procedure",
-    "act.judge",
     "act.negotiate"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

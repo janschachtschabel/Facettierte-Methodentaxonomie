@@ -28,18 +28,18 @@
     "verstehen"
   ],
   "handlung": [
-    "act.ask"
+    "act.ask",
+    "act.describe"
   ],
   "handlungNeben": [
-    "act.describe",
-    "act.explain",
-    "act.give_feedback",
     "act.listen_watch",
+    "act.explain",
     "act.present"
   ],
   "aufgabentyp": [
+    "konfrontation",
     "erarbeitung",
-    "konfrontation"
+    "vertiefung"
   ],
   "schrittklasse": "methode",
   "engagement": [

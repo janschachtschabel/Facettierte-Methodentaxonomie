@@ -29,13 +29,12 @@
   ],
   "handlung": [
     "act.negotiate",
-    "act.plan"
+    "act.plan",
+    "act.perform_movement"
   ],
   "handlungNeben": [
-    "act.analyse",
-    "act.execute_procedure",
     "act.monitor_adjust",
-    "act.perform_movement"
+    "act.analyse"
   ],
   "aufgabentyp": [
     "erarbeitung",

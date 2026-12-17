@@ -30,14 +30,13 @@
     "act.monitor_adjust"
   ],
   "handlungNeben": [
-    "act.describe",
-    "act.execute_procedure",
     "act.negotiate",
-    "act.present"
+    "act.present",
+    "act.describe"
   ],
   "aufgabentyp": [
-    "reflexion",
-    "transfer"
+    "transfer",
+    "reflexion"
   ],
   "schrittklasse": "grossform",
   "engagement": [

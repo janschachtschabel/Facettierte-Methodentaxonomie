@@ -30,8 +30,8 @@
     "act.monitor_adjust"
   ],
   "handlungNeben": [
-    "act.give_feedback",
     "act.observe",
+    "act.give_feedback",
     "act.present"
   ],
   "aufgabentyp": [

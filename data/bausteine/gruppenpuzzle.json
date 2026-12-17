@@ -26,12 +26,12 @@
     "verstehen"
   ],
   "handlung": [
-    "act.explain"
+    "act.explain",
+    "act.read"
   ],
   "handlungNeben": [
+    "act.analyse",
     "act.listen_watch",
-    "act.negotiate",
-    "act.read",
     "act.recall"
   ],
   "aufgabentyp": [

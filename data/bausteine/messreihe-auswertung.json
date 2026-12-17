@@ -31,8 +31,7 @@
     "act.create",
     "act.execute_procedure",
     "act.explain",
-    "act.justify",
-    "act.observe"
+    "act.justify"
   ],
   "aufgabentyp": [
     "erarbeitung",

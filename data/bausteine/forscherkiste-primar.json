@@ -27,6 +27,18 @@
     "problemloesen",
     "erwerb"
   ],
+  "handlung": [
+    "act.investigate",
+    "act.observe"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.describe"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

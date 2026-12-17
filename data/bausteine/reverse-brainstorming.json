@@ -34,12 +34,13 @@
     "act.create"
   ],
   "handlungNeben": [
-    "act.judge",
-    "act.negotiate"
+    "act.analyse",
+    "act.judge"
   ],
   "aufgabentyp": [
+    "konfrontation",
     "erarbeitung",
-    "konfrontation"
+    "vertiefung"
   ],
   "schrittklasse": "methode",
   "engagement": [

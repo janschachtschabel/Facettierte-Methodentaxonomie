@@ -31,9 +31,11 @@
   "handlungNeben": [
     "act.ask",
     "act.give_feedback",
-    "act.justify"
+    "act.justify",
+    "act.listen_watch"
   ],
   "aufgabentyp": [
+    "vertiefung",
     "transfer"
   ],
   "schrittklasse": "methode",

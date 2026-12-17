@@ -29,14 +29,14 @@
     "act.observe"
   ],
   "handlungNeben": [
-    "act.analyse",
     "act.create",
+    "act.analyse",
     "act.describe",
-    "act.explain",
-    "act.plan"
+    "act.explain"
   ],
   "aufgabentyp": [
     "erarbeitung",
+    "vertiefung",
     "transfer"
   ],
   "schrittklasse": "methode",

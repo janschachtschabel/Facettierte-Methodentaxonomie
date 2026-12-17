@@ -29,12 +29,9 @@
     "act.explore",
     "act.create"
   ],
-  "handlungNeben": [
-    "act.present"
-  ],
   "aufgabentyp": [
-    "erarbeitung",
-    "konfrontation"
+    "konfrontation",
+    "erarbeitung"
   ],
   "schrittklasse": "methode",
   "engagement": [

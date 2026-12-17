@@ -24,10 +24,10 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.justify"
+    "act.justify",
+    "act.analyse"
   ],
   "handlungNeben": [
-    "act.analyse",
     "act.compare",
     "act.explain"
   ],

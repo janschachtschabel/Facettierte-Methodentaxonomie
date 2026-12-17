@@ -29,19 +29,20 @@
     "metakognition"
   ],
   "handlung": [
-    "act.perform_artistic"
+    "act.perform_artistic",
+    "act.observe"
   ],
   "handlungNeben": [
     "act.analyse",
     "act.describe",
     "act.judge",
-    "act.negotiate",
-    "act.observe"
+    "act.negotiate"
   ],
   "aufgabentyp": [
-    "reflexion",
+    "vertiefung",
+    "uebung",
     "transfer",
-    "vertiefung"
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

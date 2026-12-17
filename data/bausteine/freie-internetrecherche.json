@@ -27,7 +27,6 @@
     "act.read"
   ],
   "handlungNeben": [
-    "act.describe",
     "act.explore"
   ],
   "aufgabentyp": [

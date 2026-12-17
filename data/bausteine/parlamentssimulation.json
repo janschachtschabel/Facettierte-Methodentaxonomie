@@ -33,11 +33,13 @@
   "handlungNeben": [
     "act.analyse",
     "act.plan",
-    "act.present"
+    "act.present",
+    "act.judge"
   ],
   "aufgabentyp": [
-    "transfer",
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

@@ -31,12 +31,14 @@
   ],
   "handlungNeben": [
     "act.create",
+    "act.describe",
     "act.give_feedback",
-    "act.judge",
-    "act.monitor_adjust"
+    "act.judge"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

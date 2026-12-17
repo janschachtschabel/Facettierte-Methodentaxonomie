@@ -29,11 +29,13 @@
     "act.give_feedback"
   ],
   "handlungNeben": [
+    "act.listen_watch",
+    "act.ask",
     "act.compare",
-    "act.create",
-    "act.listen_watch"
+    "act.create"
   ],
   "aufgabentyp": [
+    "erarbeitung",
     "vertiefung"
   ],
   "schrittklasse": "methode",

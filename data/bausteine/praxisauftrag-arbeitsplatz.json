@@ -34,8 +34,8 @@
     "act.judge"
   ],
   "aufgabentyp": [
-    "transfer",
-    "uebung"
+    "uebung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

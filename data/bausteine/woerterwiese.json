@@ -31,11 +31,7 @@
   ],
   "handlungNeben": [
     "act.analyse",
-    "act.compare",
-    "act.create",
-    "act.describe",
-    "act.explain",
-    "act.explore"
+    "act.create"
   ],
   "aufgabentyp": [
     "konfrontation"

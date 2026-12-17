@@ -25,17 +25,17 @@
     "problemloesen"
   ],
   "handlung": [
-    "act.judge"
+    "act.judge",
+    "act.create"
   ],
   "handlungNeben": [
     "act.ask",
-    "act.create",
-    "act.explore",
-    "act.negotiate",
     "act.present"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "erarbeitung",
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

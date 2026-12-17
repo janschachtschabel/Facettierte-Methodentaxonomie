@@ -30,7 +30,8 @@
   ],
   "handlungNeben": [
     "act.analyse",
-    "act.describe"
+    "act.describe",
+    "act.compare"
   ],
   "aufgabentyp": [
     "erarbeitung",

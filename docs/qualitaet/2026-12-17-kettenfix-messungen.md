@@ -359,6 +359,32 @@ Die Engine plant jedes Gold-Szenario mit der Gold-Kette; je Schritt werden ihre 
 
 Was die knapp verfehlte akzeptable Methode von der gewählten unterscheidet (Vorzeichentest über 78 Schritte): Sie passt öfter mit ihrer **Kernhandlung** zum Schritt (21:7), ist kürzer (Mindestdauer ≤ 20 min, 15:3), zielt öfter auf „erschaffen“ (20:7) und lässt den Lernweg öfter bei den Lernenden (22:10). Die gewählte ist öfter lehrergeleitet (Plenum 24:11, Rolle Instrukteur 22:9) und gehört öfter zum Fachbereich Sprachen oder Gesellschaft, ohne dass das Szenario dazu gehört (13:3, 12:3). Auffällig: Die akzeptable Methode verfehlt öfter den **Aufgabentyp** des Schritts (15:1). Die Aufgabentypen an Schritten oder Methoden sind also zu eng; der Malus selbst ändert am Gold nichts (Gewicht 3, 1,5 und 0 geben dieselbe Wahl), weil die Reihenfolge vorher entschieden ist. In 13 Schritten fehlt jede akzeptable Methode unter den ersten 15, obwohl sie im Pool liegt; meist sind es lange Arbeitsformen (Experiment, Sechs Denkhüte, Lernwerkstatt) in Hauptschritten, die die Engine zugunsten kurzer allgemeiner Methoden übergeht, einmal eine Lernfunktion, die der Schritt nicht vorsieht.
 
+### 4.10 Vokabular Arbeitsgegenstand, Fassung 3
+
+Fable hat alle 363 Methoden mit der Liste aus Fassung 2 ausgezeichnet und dabei 63-mal einen fehlenden Wert vorgeschlagen. Die Vorschläge bündeln sich zu vier Lücken: Fall oder Problemsituation (auch simuliert, z. B. Planspiel, problemorientiertes Lernen), Positionen zu einer Streitfrage (Debattenformen), eigenes Lernen (Lernstand, Vorwissen, Lernprozess; Feedback- und Reflexionsformen) und realer Ort (Exkursion). Fassung 3 (`evaluation/arbeitsgegenstand-v3/LISTE.md`) ergänzt diese vier Werte und weitet drei Definitionen (Werk schließt einzustudierende Stücke ein, Versuch den Umgang mit Geräten, eigenes Erleben das Miteinander der Gruppe).
+
+| | Fassung 2 | Fassung 3 |
+|---|---:|---:|
+| Werte | 10 | 14 (+ „beliebig“ für Methoden) |
+| Methoden ohne passenden Wert (Fable) | 63 von 363 | 8 von 363 |
+| Szenarien ohne passenden Wert (Haiku / Fable) | – | 5 von 960 / 5 von 200 |
+| Kappa Haiku–Fable (200 Szenarien) | 0,74 | 0,73 |
+
+Die restlichen Lücken sind klein: Abruf gelernten Wissens (4 Methoden), KI-Ausgaben prüfen (2), eigene Darbietung oder Fertigkeit (2). Der Weltbezug ist keine gröbere Fassung desselben Merkmals: Sachinformation verteilt sich über alle vier Weltbezüge (82 Gegenstand, 10 Selbst, 33 Andere, 32 Gesellschaft), eigenes Produkt ebenso. Weltbezug sagt, worauf sich der Inhalt bezieht, der Arbeitsgegenstand, in welcher Form er bearbeitet wird.
+
+Für die Methodenwahl gilt: Der direkte Abgleich (Methode trägt den Arbeitsgegenstand der Stunde) hebt die Akzeptanzquote je Paar stark (10 % gegenüber 2 % im Hauptschritt), verbessert die erste Wahl im Logit aber nicht (54,4 %, n. s.); gelernte Paare Arbeitsgegenstand × Kategorie/Handlung der Methode heben das Logit wie in 4.8 (65,3 %, 29:6). In der Engine bringt keins von beiden etwas: Als Umordnung der ersten zehn Kandidaten erreichen Logit mit und ohne Paare je 67,6 % Acc-1. Was der Arbeitsgegenstand trägt, nimmt die Engine schon über Text und Handlung auf. Fassung 3 ist damit vor allem ein besseres Beschreibungsmerkmal der Stunde (Kettenwahl, Anzeige); an Methoden lohnt es sich als Katalogangabe, nicht als Rangkriterium.
+
+### 4.11 Tätigkeitsangaben der Methoden geprüft
+
+Fable hat Kern- und Nebenhandlungen, Aufgabentypen und Klasse aller 363 Methoden gegen ihre Beschreibung geprüft (ohne Gold-Hinweise; `evaluation/arbeitsgegenstand-v3/taetigkeiten-pruefung-fable.jsonl`). Geändert: Kern bei 93, Neben bei 171, Aufgabentyp bei 158 Methoden (im Mittel 1,6 → 2,2 Aufgabentypen je Methode), Klasse bei 21; 17 Methoden hatten noch keine Angaben.
+
+| Fassung | Gold Acc-1 | Blindurteil (neu:alt) |
+|---|---:|---:|
+| alle Korrekturen | 61,8 % | 69:78 (148 Pläne) |
+| Sozialformen, Hilfen, Werkzeuge und Methoden ohne Kernhandlung bleiben neutral | 62,5 % | 62:50 (112 Pläne, p = 0,30) |
+
+Die erste Fassung verlor, weil Sozialformen (Partnerarbeit, arbeitsteilige Gruppenarbeit) Kernhandlungen bekamen und damit in Schritten mit anderer Handlung als „handlungsfremd“ zurückfielen; die Gutachter vermissten sie gerade dort. Übernommen ist die zweite Fassung (`data/entwurf/schrittpassung.json`, Feld `pruefung`). Für Tandem-Lernen und Tafelabschrift bleibt die alte Angabe, weil die Handlungsliste keinen Wert für freies Sprechen bzw. Abschreiben hat (Vorschlag an die Taxonomie). Die Angaben bleiben KI-Angaben (Regel K-3); „zu klären“ in der Lernhandlungssuche löst sich erst mit der Bestätigung durch eine Fachperson (Prüfliste).
+
 ## 5 Blind geprüfte Änderungen
 
 | Variante | Inhalt | Urteil (neu:alt) | Entscheidung |

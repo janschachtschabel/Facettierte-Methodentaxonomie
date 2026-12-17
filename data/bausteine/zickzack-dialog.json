@@ -25,10 +25,10 @@
   ],
   "handlung": [
     "act.execute_procedure",
-    "act.explain"
+    "act.ask"
   ],
   "handlungNeben": [
-    "act.ask",
+    "act.explain",
     "act.justify"
   ],
   "aufgabentyp": [

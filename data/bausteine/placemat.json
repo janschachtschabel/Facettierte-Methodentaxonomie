@@ -24,18 +24,18 @@
     "verstehen"
   ],
   "handlung": [
-    "act.negotiate"
+    "act.negotiate",
+    "act.compare"
   ],
   "handlungNeben": [
-    "act.compare",
-    "act.explain",
-    "act.present",
     "act.read",
-    "act.recall"
+    "act.recall",
+    "act.explain",
+    "act.present"
   ],
   "aufgabentyp": [
-    "erarbeitung",
     "konfrontation",
+    "erarbeitung",
     "vertiefung"
   ],
   "schrittklasse": "methode",

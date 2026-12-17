@@ -29,9 +29,13 @@
     "act.judge",
     "act.justify"
   ],
+  "handlungNeben": [
+    "act.listen_watch"
+  ],
   "aufgabentyp": [
     "konfrontation",
-    "vertiefung"
+    "vertiefung",
+    "uebung"
   ],
   "schrittklasse": "methode",
   "engagement": [

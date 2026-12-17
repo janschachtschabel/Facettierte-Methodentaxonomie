@@ -30,6 +30,21 @@
     "anwendung",
     "konsolidierung"
   ],
+  "handlung": [
+    "act.listen_watch",
+    "act.analyse",
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.explore",
+    "act.explain",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "aktiv"

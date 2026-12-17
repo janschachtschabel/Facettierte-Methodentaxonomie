@@ -28,6 +28,18 @@
     "verstehen",
     "anwendung"
   ],
+  "handlung": [
+    "act.observe",
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "aktiv"
   ],

@@ -27,6 +27,20 @@
   "lernfunktion": [
     "metakognition"
   ],
+  "handlung": [
+    "act.analyse",
+    "act.judge"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.give_feedback",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "interaktiv",
     "konstruktiv"

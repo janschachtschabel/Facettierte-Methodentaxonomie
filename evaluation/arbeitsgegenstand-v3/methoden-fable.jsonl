@@ -1,0 +1,363 @@
+{"kennung": "abc-liste", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "abrufquiz", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": "wissen-abruf: bereits gelerntes Wissen wird aus dem Gedächtnis abgerufen und gefestigt"}
+{"kennung": "advance-organizer", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "aesthetische-forschung", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "agile-retrospektive", "arbeitsgegenstand": ["eigenes-lernen", "eigenes-erleben"], "passt_keiner": null}
+{"kennung": "aktives-zuhoeren", "arbeitsgegenstand": ["sprache"], "passt_keiner": null}
+{"kennung": "aktuelle-stunde", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "amerikanische-debatte", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "ampelabfrage", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "ampelspiel", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "analogiebildung", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "ankerfall", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "argumentationsmap", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "aufwaermen", "arbeitsgegenstand": ["koerper"], "passt_keiner": null}
+{"kennung": "autogrammjagd", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "barcamp", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "belehrbarer-ki-agent", "arbeitsgegenstand": ["sachinformation", "eigenes-lernen"], "passt_keiner": null}
+{"kennung": "beobachtungsbogen", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "bestimmungsuebung", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "bewegungsparcours-primar", "arbeitsgegenstand": ["koerper"], "passt_keiner": null}
+{"kennung": "bewegungspause", "arbeitsgegenstand": ["koerper"], "passt_keiner": null}
+{"kennung": "bildkarten-zuordnung", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "bisoziation", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "black-box-experiment", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "blended-learning", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "blitz-anwendung", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "blitzlicht", "arbeitsgegenstand": ["eigenes-erleben", "eigenes-lernen"], "passt_keiner": null}
+{"kennung": "brain-dump", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "brainstorming", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "brainwriting-635", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "british-parliamentary-debate", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "buddy-book", "arbeitsgegenstand": ["eigenes-produkt", "sachinformation"], "passt_keiner": null}
+{"kennung": "case-based-learning", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "catwoe-analyse", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "chorsprechen", "arbeitsgegenstand": ["sprache"], "passt_keiner": null}
+{"kennung": "clustering-schreiben", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "cocktail-party", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "cognitive-apprenticeship", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "collective-notebook", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "computerunterstuetztes-lernen", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "concept-cartoon", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "concept-mapping", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "cool-down-auswertung", "arbeitsgegenstand": ["koerper"], "passt_keiner": null}
+{"kennung": "cooperatives-offenes-lernen", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "cornell-methode", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "daltonplan", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "darstellungswechsel", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "dauer-intervallmethode", "arbeitsgegenstand": ["koerper"], "passt_keiner": null}
+{"kennung": "daumen-feedback-primar", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "debriefing-deroling", "arbeitsgegenstand": ["eigenes-erleben"], "passt_keiner": null}
+{"kennung": "deduktives-erlaeutern", "arbeitsgegenstand": ["sachinformation", "aufgaben"], "passt_keiner": null}
+{"kennung": "deliberation", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "demonstration-nachmachen", "arbeitsgegenstand": ["koerper"], "passt_keiner": null}
+{"kennung": "demonstrationsexperiment", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "design-thinking", "arbeitsgegenstand": ["fall-problem", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "dialogisches-lernen", "arbeitsgegenstand": ["aufgaben", "eigenes-lernen"], "passt_keiner": null}
+{"kennung": "differenzielles-lernen", "arbeitsgegenstand": ["koerper"], "passt_keiner": null}
+{"kennung": "digitale-messwerterfassung", "arbeitsgegenstand": ["versuch", "quelle-daten"], "passt_keiner": null}
+{"kennung": "diktat-klassisch", "arbeitsgegenstand": ["sprache"], "passt_keiner": null}
+{"kennung": "dilemmadiskussion", "arbeitsgegenstand": ["positionen", "fall-problem"], "passt_keiner": null}
+{"kennung": "direkte-instruktion", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "drei-schritt-interview", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "drei-stufen-lektion", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "dual-praxismodul", "arbeitsgegenstand": ["ort-umgebung"], "passt_keiner": null}
+{"kennung": "dynamische-urteilsbildung", "arbeitsgegenstand": ["positionen", "fall-problem"], "passt_keiner": null}
+{"kennung": "e-portfolio-kurs", "arbeitsgegenstand": ["eigenes-lernen", "eigenes-produkt", "produkte-anderer"], "passt_keiner": null}
+{"kennung": "ecriture-automatique", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "eduscrum", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "egg-race", "arbeitsgegenstand": ["fall-problem", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "einzelarbeit-uebung", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "elevator-pitch", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "entdeckendes-lernen", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "entry-ticket", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "epochenunterricht", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "erfindungsaufgabe", "arbeitsgegenstand": ["fall-problem", "quelle-daten"], "passt_keiner": null}
+{"kennung": "erklaervideo", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "erlebnispaedagogik", "arbeitsgegenstand": ["eigenes-erleben", "fall-problem"], "passt_keiner": null}
+{"kennung": "erotematik", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "eselsbruecken-mnemonik", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "exit-ticket", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "exkursion", "arbeitsgegenstand": ["ort-umgebung"], "passt_keiner": null}
+{"kennung": "exkursionsfuehrung-rezeptiv", "arbeitsgegenstand": ["ort-umgebung", "sachinformation"], "passt_keiner": null}
+{"kennung": "experiment", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "experteninterview", "arbeitsgegenstand": ["quelle-daten"], "passt_keiner": null}
+{"kennung": "expose-peer-review", "arbeitsgegenstand": ["produkte-anderer"], "passt_keiner": null}
+{"kennung": "fall-simulation-osce", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "fallstudie", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "fantasiereise", "arbeitsgegenstand": ["eigenes-erleben"], "passt_keiner": null}
+{"kennung": "fehleranalyse", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "feldprotokoll-kartierung", "arbeitsgegenstand": ["ort-umgebung", "quelle-daten"], "passt_keiner": null}
+{"kennung": "feynman-methode", "arbeitsgegenstand": ["eigenes-lernen", "sachinformation"], "passt_keiner": null}
+{"kennung": "fishbowl", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "flashcard-spaced-repetition", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": "wissen-abruf: bereits gelerntes Wissen wird aus dem Gedächtnis abgerufen und gefestigt"}
+{"kennung": "flipped", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "forschendes-lernen", "arbeitsgegenstand": ["quelle-daten", "versuch"], "passt_keiner": null}
+{"kennung": "forscherkiste-primar", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "forumtheater", "arbeitsgegenstand": ["fall-problem", "eigenes-erleben"], "passt_keiner": null}
+{"kennung": "fragenzirkel", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "freewriting", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "freiarbeit", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "freiday-genius-hour", "arbeitsgegenstand": ["eigenes-produkt", "fall-problem"], "passt_keiner": null}
+{"kennung": "freie-internetrecherche", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "freies-stoebern-leseecke", "arbeitsgegenstand": ["werk-medium"], "passt_keiner": null}
+{"kennung": "freihandexperiment", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "freinet-druckerei", "arbeitsgegenstand": ["eigenes-produkt", "produkte-anderer"], "passt_keiner": null}
+{"kennung": "freispiel-primar", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "fuenf-e-zyklus", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "fuenf-finger-feedback", "arbeitsgegenstand": ["eigenes-erleben", "eigenes-lernen"], "passt_keiner": null}
+{"kennung": "galeriemethode", "arbeitsgegenstand": ["eigenes-produkt", "produkte-anderer"], "passt_keiner": null}
+{"kennung": "gamification", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "gebundene-musik-rhythmus", "arbeitsgegenstand": ["koerper", "werk-medium"], "passt_keiner": null}
+{"kennung": "gedankenexperiment", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "gemeinschaftliche-wissenskonstruktion", "arbeitsgegenstand": ["eigenes-produkt", "produkte-anderer"], "passt_keiner": null}
+{"kennung": "gerichtssimulation", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "gespraechskreis", "arbeitsgegenstand": ["eigenes-erleben"], "passt_keiner": null}
+{"kennung": "gestaltungsaufgabe-gruppen", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "godly-play", "arbeitsgegenstand": ["werk-medium", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "gradual-release", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "gruppen-karussell", "arbeitsgegenstand": ["produkte-anderer"], "passt_keiner": null}
+{"kennung": "gruppenarbeit-klassisch", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "gruppenbildung-zufall", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "gruppenpuzzle", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "gruppenrallye", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "gruppenturnier", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "handlungsorientiertes-projekt", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "heimexperiment", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "herausforderung-projekt", "arbeitsgegenstand": ["eigenes-erleben", "fall-problem"], "passt_keiner": null}
+{"kennung": "impulsreferat", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "induktives-entdecken", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "interaktives-whiteboard", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "jenaplan-kreis", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "jeux-dramatiques", "arbeitsgegenstand": ["eigenes-erleben"], "passt_keiner": null}
+{"kennung": "juniorfirma-schuelerfirma", "arbeitsgegenstand": ["eigenes-produkt", "fall-problem"], "passt_keiner": null}
+{"kennung": "just-in-time-teaching", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "kanban-lernboard", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "karikatur-bildanalyse", "arbeitsgegenstand": ["quelle-daten", "werk-medium"], "passt_keiner": null}
+{"kennung": "karteikarten-leitner", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": "wissen-abruf: bereits gelerntes Wissen wird aus dem Gedächtnis abgerufen und gefestigt"}
+{"kennung": "kartierung", "arbeitsgegenstand": ["ort-umgebung", "quelle-daten"], "passt_keiner": null}
+{"kennung": "ki-chat", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "ki-lernbegleiter-adaptiv", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "ki-prompt-werkstatt", "arbeitsgegenstand": ["werk-medium"], "passt_keiner": "ki-ausgabe: von einer KI erzeugte Antworten werden geprüft und kritisiert"}
+{"kennung": "ki-simulationsdialog", "arbeitsgegenstand": ["quelle-daten"], "passt_keiner": "ki-ausgabe: von einer KI erzeugte Antworten werden geprüft und kritisiert"}
+{"kennung": "ki-textfeedback", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "ki-tutor", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "kj-methode", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "klanggeschichte", "arbeitsgegenstand": ["eigenes-produkt", "werk-medium"], "passt_keiner": null}
+{"kennung": "klassen-glossar", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "klassenarbeit-summativ", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "klassendiskussion", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "klassenmusizieren", "arbeitsgegenstand": ["werk-medium"], "passt_keiner": null}
+{"kennung": "klassenrat", "arbeitsgegenstand": ["eigenes-erleben"], "passt_keiner": null}
+{"kennung": "klassenspaziergang", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "kofferpacken", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": "wissen-abruf: bereits gelerntes Wissen wird aus dem Gedächtnis abgerufen und gefestigt"}
+{"kennung": "kollegiale-fallberatung", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "kompetenzraster-checkliste", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "kompetenzraster-diagnose", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "kooperatives-skript", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "kraftfeldanalyse", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "kreatives-schreiben", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "kriteriales-rubric", "arbeitsgegenstand": ["eigenes-produkt", "eigenes-lernen"], "passt_keiner": null}
+{"kennung": "kriteriengeleitete-beobachtung", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "kugellager", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "kwl-methode", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "laborfuehrerschein", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "laufdiktat", "arbeitsgegenstand": ["sprache"], "passt_keiner": null}
+{"kennung": "lautes-denken", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "lautleseverfahren", "arbeitsgegenstand": ["sprache"], "passt_keiner": null}
+{"kennung": "lehrervortrag", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "lehrfilm-rezeption", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "lehrgang", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "lehrgespraech", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "lehrkunst", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "leittextmethode", "arbeitsgegenstand": ["fall-problem", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "lern-bingo", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "lernbuero", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "lernen-am-modell", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "lernen-durch-lehren", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "lernentwicklungsgespraech", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "lernfeld-curriculum", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "lernplakat", "arbeitsgegenstand": ["eigenes-produkt", "sachinformation"], "passt_keiner": null}
+{"kennung": "lernpodcast-hoeren", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "lernportfolio", "arbeitsgegenstand": ["eigenes-lernen", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "lernprodukt-galerie", "arbeitsgegenstand": ["produkte-anderer"], "passt_keiner": null}
+{"kennung": "lernspiel", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "lerntagebuch", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "lerntempo-duett", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "lerntheke", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "lernvertrag", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "lernwerkstatt", "arbeitsgegenstand": ["versuch", "aufgaben"], "passt_keiner": null}
+{"kennung": "lesetagebuch", "arbeitsgegenstand": ["werk-medium"], "passt_keiner": null}
+{"kennung": "literaturkreis", "arbeitsgegenstand": ["werk-medium"], "passt_keiner": null}
+{"kennung": "live-abstimmung", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "live-coding-uebung", "arbeitsgegenstand": ["aufgaben", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "loci-methode", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "loesungsbeispiele", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "makerspace-tueftelwerkstatt", "arbeitsgegenstand": ["eigenes-produkt", "fall-problem"], "passt_keiner": null}
+{"kennung": "markt-der-moeglichkeiten", "arbeitsgegenstand": ["produkte-anderer"], "passt_keiner": null}
+{"kennung": "marshmallow-challenge", "arbeitsgegenstand": ["fall-problem", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "mastery-learning-bloom", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "materialarbeit-enaktiv", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "mathekonferenz", "arbeitsgegenstand": ["produkte-anderer", "aufgaben"], "passt_keiner": null}
+{"kennung": "meldekette", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "messreihe-auswertung", "arbeitsgegenstand": ["versuch", "quelle-daten"], "passt_keiner": null}
+{"kennung": "methode-66", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "methodische-uebungsreihe", "arbeitsgegenstand": ["koerper"], "passt_keiner": null}
+{"kennung": "microlearning-impuls", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "microlearning-spaced", "arbeitsgegenstand": ["sachinformation", "eigenes-lernen"], "passt_keiner": null}
+{"kennung": "microteaching", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": "eigenes-handeln: eine eigene Darbietung oder Handlung (Vortrag, Lehrprobe, Auftritt) wird geübt und rückgemeldet"}
+{"kennung": "mind-mapping", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "model-united-nations", "arbeitsgegenstand": ["fall-problem", "positionen"], "passt_keiner": null}
+{"kennung": "modellbildung", "arbeitsgegenstand": ["versuch", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "modellexperiment", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "mooc-kursformat", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "morphologischer-kasten", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "muendliche-leistungsabfrage", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "multiple-choice-test", "arbeitsgegenstand": ["eigenes-lernen", "aufgaben"], "passt_keiner": null}
+{"kennung": "murmelgruppe", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "museumsgang", "arbeitsgegenstand": ["produkte-anderer"], "passt_keiner": null}
+{"kennung": "musik-bewegung-hoeren", "arbeitsgegenstand": ["werk-medium", "koerper"], "passt_keiner": null}
+{"kennung": "mystery-methode", "arbeitsgegenstand": ["fall-problem", "sachinformation"], "passt_keiner": null}
+{"kennung": "netzplantechnik-projekt", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "nominal-group-technique", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "numbered-heads-together", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "one-minute-paper", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "open-space", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "osborn-checkliste", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "pair-programming", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "papiercomputer", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "parlamentssimulation", "arbeitsgegenstand": ["fall-problem", "positionen"], "passt_keiner": null}
+{"kennung": "partnerarbeit", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "partnerpuzzle", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "pecha-kucha", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "peer-assessment", "arbeitsgegenstand": ["produkte-anderer"], "passt_keiner": null}
+{"kennung": "peer-feedback-rubric", "arbeitsgegenstand": ["produkte-anderer"], "passt_keiner": null}
+{"kennung": "peer-instruction", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "peer-tutoring", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "pinnwandmoderation", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "placemat", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "planspiel-simulation-computer", "arbeitsgegenstand": ["versuch", "quelle-daten"], "passt_keiner": null}
+{"kennung": "planspiel", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "podcast-produktion", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "podiumsdiskussion", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "poe-hoersaalexperiment", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "pomodoro-lernzyklus", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "positionslinie", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "poster-session", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "praxisauftrag-arbeitsplatz", "arbeitsgegenstand": ["eigenes-produkt", "versuch"], "passt_keiner": null}
+{"kennung": "praxistraining-schamfrei", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "praxisunterweisung-visuell", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "pro-contra-debatte", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "problemorientiertes-lernen", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "productive-failure", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "produktives-lernen", "arbeitsgegenstand": ["ort-umgebung"], "passt_keiner": null}
+{"kennung": "programmierte-unterweisung", "arbeitsgegenstand": ["sachinformation", "aufgaben"], "passt_keiner": null}
+{"kennung": "projektmethode", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "provokationstechnik", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "punktabfrage", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "quellenkritik-faktencheck", "arbeitsgegenstand": ["quelle-daten"], "passt_keiner": null}
+{"kennung": "redestabrunde", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "referat", "arbeitsgegenstand": ["eigenes-produkt", "sachinformation"], "passt_keiner": null}
+{"kennung": "reflexionsprompt", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "relevanzbaum", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "reverse-brainstorming", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "reziprokes-lesen", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "rollenskript-leitfaden", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "rollenspiel", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "rosenshine-daily-review", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "satzmuster-redemittel", "arbeitsgegenstand": ["sprache"], "passt_keiner": null}
+{"kennung": "scaffolding-hilfen", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "scamper", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "schneeball-verfahren", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "schnitzeljagd", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "schreiben-mit-schreibrahmen", "arbeitsgegenstand": ["eigenes-produkt", "sprache"], "passt_keiner": null}
+{"kennung": "schreibgespraech", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "schreibkonferenz", "arbeitsgegenstand": ["produkte-anderer", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "schuelercoaching", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "schuelerlabor-frei", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "sechs-denkhuete", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "selbstevaluation-bogen", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "selbstorganisiertes-lernen", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "serious-game", "arbeitsgegenstand": ["werk-medium", "fall-problem"], "passt_keiner": null}
+{"kennung": "service-learning", "arbeitsgegenstand": ["fall-problem", "ort-umgebung", "eigenes-erleben"], "passt_keiner": null}
+{"kennung": "siebensprung-pbl", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "silben-rhythmus-klatschen", "arbeitsgegenstand": ["sprache", "koerper"], "passt_keiner": null}
+{"kennung": "simulation-globale", "arbeitsgegenstand": ["fall-problem", "sprache"], "passt_keiner": null}
+{"kennung": "sketchnotes", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "sokratisches-gespraech", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "sos-modell", "arbeitsgegenstand": ["quelle-daten"], "passt_keiner": null}
+{"kennung": "soziometrie-aufstellung", "arbeitsgegenstand": ["eigenes-erleben", "eigenes-lernen"], "passt_keiner": null}
+{"kennung": "spielform-zielspiel", "arbeitsgegenstand": ["koerper"], "passt_keiner": null}
+{"kennung": "spiral-wiederholung", "arbeitsgegenstand": ["aufgaben", "eigenes-lernen"], "passt_keiner": null}
+{"kennung": "sportmotorischer-test", "arbeitsgegenstand": ["koerper"], "passt_keiner": null}
+{"kennung": "sprachvergleich", "arbeitsgegenstand": ["sprache"], "passt_keiner": null}
+{"kennung": "sq3r-lesemethode", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "standbild", "arbeitsgegenstand": ["werk-medium"], "passt_keiner": null}
+{"kennung": "station-rotation-blended", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "stationenlernen", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "stationstraining-bewegung", "arbeitsgegenstand": ["koerper"], "passt_keiner": null}
+{"kennung": "stegreiftheater", "arbeitsgegenstand": ["fall-problem", "sprache"], "passt_keiner": null}
+{"kennung": "stilleuebung", "arbeitsgegenstand": ["koerper", "eigenes-erleben"], "passt_keiner": null}
+{"kennung": "stop-motion-erklaerfilm", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "storyline-methode", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "storytelling", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "strukturierte-gruppenreflexion", "arbeitsgegenstand": ["eigenes-erleben", "eigenes-lernen"], "passt_keiner": null}
+{"kennung": "strukturierte-kontroverse", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "strukturlegetechnik", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "studio-pinup-kritik", "arbeitsgegenstand": ["produkte-anderer", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "stummer-impuls", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "supervision-gruppe", "arbeitsgegenstand": ["fall-problem", "eigenes-erleben"], "passt_keiner": null}
+{"kennung": "survey-feedback", "arbeitsgegenstand": ["eigenes-lernen", "eigenes-erleben"], "passt_keiner": null}
+{"kennung": "switch-rollentausch", "arbeitsgegenstand": ["positionen", "fall-problem"], "passt_keiner": null}
+{"kennung": "swot-analyse", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "synektik", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "szenario-technik", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "szenische-interpretation", "arbeitsgegenstand": ["werk-medium"], "passt_keiner": null}
+{"kennung": "tafelabschrift-abschreiben", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "tafelbild-entwicklung", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "tandem-lernen", "arbeitsgegenstand": ["sprache"], "passt_keiner": null}
+{"kennung": "team-based-learning", "arbeitsgegenstand": ["aufgaben", "fall-problem"], "passt_keiner": null}
+{"kennung": "teil-ganz-ueben", "arbeitsgegenstand": ["werk-medium", "koerper"], "passt_keiner": null}
+{"kennung": "text-exzerpieren", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "textlupe", "arbeitsgegenstand": ["produkte-anderer"], "passt_keiner": null}
+{"kennung": "thinking-at-the-edge", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "tps", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "training-sozialer-fertigkeiten", "arbeitsgegenstand": ["eigenes-erleben"], "passt_keiner": null}
+{"kennung": "transferaufgabe", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "transferauftrag-variation", "arbeitsgegenstand": ["versuch"], "passt_keiner": "fertigkeit: eine praktische Fertigkeit oder ein Arbeitsablauf wird ausgeführt und geübt"}
+{"kennung": "uebung-variation", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "umfrage", "arbeitsgegenstand": ["quelle-daten"], "passt_keiner": null}
+{"kennung": "unangeleitete-gruppenarbeit", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "ursache-wirkungs-diagramm", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "vbe", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "vergleichende-instruktion", "arbeitsgegenstand": ["produkte-anderer", "aufgaben"], "passt_keiner": null}
+{"kennung": "verschachteltes-ueben", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "versuchsplanung", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "versuchsprotokoll", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "videoprojekt", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "vier-ecken-methode", "arbeitsgegenstand": ["positionen"], "passt_keiner": null}
+{"kennung": "vier-stufen-methode", "arbeitsgegenstand": ["versuch"], "passt_keiner": null}
+{"kennung": "vokabeltest-kurzkontrolle", "arbeitsgegenstand": ["aufgaben"], "passt_keiner": null}
+{"kennung": "vorfuehrung-rueckmeldung", "arbeitsgegenstand": ["produkte-anderer"], "passt_keiner": null}
+{"kennung": "vorhersage-aufgabe", "arbeitsgegenstand": ["eigenes-lernen", "versuch"], "passt_keiner": null}
+{"kennung": "vorlesen-lesung", "arbeitsgegenstand": ["werk-medium"], "passt_keiner": null}
+{"kennung": "vorlesung-klassisch", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "vortrag-prompts", "arbeitsgegenstand": ["sachinformation"], "passt_keiner": null}
+{"kennung": "votum-ei", "arbeitsgegenstand": ["eigenes-lernen", "eigenes-erleben"], "passt_keiner": null}
+{"kennung": "waldpaedagogik", "arbeitsgegenstand": ["ort-umgebung"], "passt_keiner": null}
+{"kennung": "walt-disney-methode", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "wandzeitung", "arbeitsgegenstand": ["eigenes-produkt"], "passt_keiner": null}
+{"kennung": "webquest", "arbeitsgegenstand": ["sachinformation", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "werkstattunterricht", "arbeitsgegenstand": ["versuch", "eigenes-produkt"], "passt_keiner": null}
+{"kennung": "wiki-kollaboration", "arbeitsgegenstand": ["eigenes-produkt", "produkte-anderer"], "passt_keiner": null}
+{"kennung": "wirbelgruppe", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "wochenplanarbeit", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "woerterwiese", "arbeitsgegenstand": ["eigenes-lernen", "sprache"], "passt_keiner": null}
+{"kennung": "world-cafe", "arbeitsgegenstand": ["beliebig"], "passt_keiner": null}
+{"kennung": "wortwolke", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "zickzack-dialog", "arbeitsgegenstand": ["sprache"], "passt_keiner": null}
+{"kennung": "zielscheiben-feedback", "arbeitsgegenstand": ["eigenes-erleben", "eigenes-lernen"], "passt_keiner": null}
+{"kennung": "zielsetzung-planungsbogen", "arbeitsgegenstand": ["eigenes-lernen"], "passt_keiner": null}
+{"kennung": "zukunftskonferenz", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "zukunftswerkstatt", "arbeitsgegenstand": ["fall-problem"], "passt_keiner": null}
+{"kennung": "zwei-sterne-ein-wunsch", "arbeitsgegenstand": ["produkte-anderer"], "passt_keiner": null}

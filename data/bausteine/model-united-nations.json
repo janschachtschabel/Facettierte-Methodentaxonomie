@@ -32,7 +32,8 @@
   "handlungNeben": [
     "act.create",
     "act.present",
-    "act.read"
+    "act.read",
+    "act.judge"
   ],
   "aufgabentyp": [
     "transfer",

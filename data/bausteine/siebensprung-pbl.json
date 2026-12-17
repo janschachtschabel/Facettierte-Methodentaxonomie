@@ -24,19 +24,20 @@
     "anwendung"
   ],
   "handlung": [
-    "act.analyse"
+    "act.analyse",
+    "act.ask",
+    "act.read"
   ],
   "handlungNeben": [
+    "act.recall",
     "act.explain",
-    "act.explore",
-    "act.judge",
-    "act.negotiate",
     "act.plan",
-    "act.read",
-    "act.recall"
+    "act.judge"
   ],
   "aufgabentyp": [
-    "erarbeitung"
+    "erarbeitung",
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

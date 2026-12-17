@@ -30,13 +30,15 @@
     "act.justify"
   ],
   "handlungNeben": [
-    "act.give_feedback",
+    "act.read",
     "act.monitor_adjust",
-    "act.read"
+    "act.judge",
+    "act.present"
   ],
   "aufgabentyp": [
-    "transfer",
-    "uebung"
+    "uebung",
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

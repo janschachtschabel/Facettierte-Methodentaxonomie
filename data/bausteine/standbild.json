@@ -28,14 +28,14 @@
     "anwendung"
   ],
   "handlung": [
-    "act.perform_artistic"
+    "act.perform_artistic",
+    "act.analyse"
   ],
   "handlungNeben": [
-    "act.analyse",
-    "act.create",
     "act.describe",
-    "act.justify",
-    "act.negotiate"
+    "act.create",
+    "act.negotiate",
+    "act.justify"
   ],
   "aufgabentyp": [
     "erarbeitung",

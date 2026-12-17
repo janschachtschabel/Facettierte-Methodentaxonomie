@@ -26,19 +26,18 @@
     "verstehen"
   ],
   "handlung": [
-    "act.create"
+    "act.create",
+    "act.compare"
   ],
   "handlungNeben": [
     "act.analyse",
-    "act.compare",
-    "act.explain",
     "act.explore",
     "act.judge",
     "act.negotiate"
   ],
   "aufgabentyp": [
-    "erarbeitung",
-    "konfrontation"
+    "konfrontation",
+    "erarbeitung"
   ],
   "schrittklasse": "methode",
   "engagement": [

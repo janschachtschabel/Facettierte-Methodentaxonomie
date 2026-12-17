@@ -30,12 +30,13 @@
     "act.judge"
   ],
   "handlungNeben": [
-    "act.explore",
     "act.justify",
-    "act.recall"
+    "act.recall",
+    "act.describe"
   ],
   "aufgabentyp": [
-    "konfrontation"
+    "konfrontation",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

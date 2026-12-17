@@ -30,7 +30,6 @@
   ],
   "handlungNeben": [
     "act.monitor_adjust",
-    "act.negotiate",
     "act.plan"
   ],
   "aufgabentyp": [

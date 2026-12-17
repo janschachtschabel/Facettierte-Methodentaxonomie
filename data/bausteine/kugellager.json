@@ -34,8 +34,10 @@
     "act.recall"
   ],
   "aufgabentyp": [
+    "konfrontation",
     "uebung",
-    "vertiefung"
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "sozialform",
   "engagement": [

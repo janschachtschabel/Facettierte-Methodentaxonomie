@@ -31,12 +31,11 @@
   ],
   "handlungNeben": [
     "act.compare",
-    "act.create",
     "act.monitor_adjust"
   ],
   "aufgabentyp": [
-    "reflexion",
-    "uebung"
+    "uebung",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

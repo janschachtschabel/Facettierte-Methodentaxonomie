@@ -26,16 +26,18 @@
     "metakognition"
   ],
   "handlung": [
-    "act.explain"
+    "act.explain",
+    "act.present",
+    "act.plan"
   ],
   "handlungNeben": [
+    "act.read",
     "act.give_feedback",
-    "act.plan",
-    "act.present",
-    "act.read"
+    "act.create"
   ],
   "aufgabentyp": [
     "erarbeitung",
+    "vertiefung",
     "transfer"
   ],
   "schrittklasse": "methode",

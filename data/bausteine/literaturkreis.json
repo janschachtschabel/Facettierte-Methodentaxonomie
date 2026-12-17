@@ -26,14 +26,13 @@
     "anwendung"
   ],
   "handlung": [
-    "act.read"
+    "act.read",
+    "act.explain"
   ],
   "handlungNeben": [
     "act.ask",
     "act.compare",
     "act.describe",
-    "act.explain",
-    "act.negotiate",
     "act.plan"
   ],
   "aufgabentyp": [

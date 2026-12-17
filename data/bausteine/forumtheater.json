@@ -31,13 +31,14 @@
     "act.explore"
   ],
   "handlungNeben": [
+    "act.observe",
     "act.judge",
-    "act.negotiate",
-    "act.observe"
+    "act.create"
   ],
   "aufgabentyp": [
+    "vertiefung",
     "transfer",
-    "vertiefung"
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

@@ -26,9 +26,11 @@
   "handlung": [],
   "aufgabentyp": [
     "erarbeitung",
-    "konfrontation"
+    "vertiefung",
+    "uebung",
+    "transfer"
   ],
-  "schrittklasse": "sozialform",
+  "schrittklasse": "hilfe",
   "engagement": [
     "aktiv"
   ],

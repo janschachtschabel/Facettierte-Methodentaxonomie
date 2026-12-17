@@ -27,8 +27,8 @@
     "act.create"
   ],
   "handlungNeben": [
-    "act.compare",
-    "act.recall"
+    "act.recall",
+    "act.compare"
   ],
   "aufgabentyp": [
     "uebung"

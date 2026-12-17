@@ -31,6 +31,21 @@
     "anwendung",
     "problemloesen"
   ],
+  "handlung": [
+    "act.observe",
+    "act.investigate"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.analyse",
+    "act.execute_procedure"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
   "engagement": [
     "konstruktiv",
     "interaktiv"

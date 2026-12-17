@@ -26,18 +26,18 @@
     "metakognition"
   ],
   "handlung": [
+    "act.execute_procedure",
     "act.monitor_adjust"
   ],
   "handlungNeben": [
-    "act.ask",
-    "act.create",
     "act.describe",
-    "act.execute_procedure",
-    "act.investigate",
+    "act.create",
+    "act.ask",
     "act.present"
   ],
   "aufgabentyp": [
-    "transfer"
+    "transfer",
+    "reflexion"
   ],
   "schrittklasse": "grossform",
   "engagement": [

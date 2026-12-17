@@ -29,14 +29,13 @@
   ],
   "handlung": [
     "act.plan",
-    "act.monitor_adjust"
-  ],
-  "handlungNeben": [
+    "act.monitor_adjust",
     "act.execute_procedure"
   ],
   "aufgabentyp": [
     "erarbeitung",
-    "uebung"
+    "uebung",
+    "vertiefung"
   ],
   "schrittklasse": "grossform",
   "engagement": [

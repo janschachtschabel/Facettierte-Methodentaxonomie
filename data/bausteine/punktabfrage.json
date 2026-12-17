@@ -28,12 +28,13 @@
     "act.judge"
   ],
   "handlungNeben": [
+    "act.compare",
     "act.negotiate"
   ],
   "aufgabentyp": [
     "konfrontation",
-    "reflexion",
-    "vertiefung"
+    "vertiefung",
+    "reflexion"
   ],
   "schrittklasse": "methode",
   "engagement": [

@@ -26,17 +26,18 @@
     "diagnose"
   ],
   "handlung": [
-    "act.judge"
+    "act.judge",
+    "act.create"
   ],
   "handlungNeben": [
     "act.analyse",
-    "act.ask",
     "act.compare",
-    "act.create",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.read"
   ],
   "aufgabentyp": [
-    "vertiefung"
+    "vertiefung",
+    "transfer"
   ],
   "schrittklasse": "methode",
   "engagement": [

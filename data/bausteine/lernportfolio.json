@@ -30,7 +30,6 @@
   ],
   "handlungNeben": [
     "act.create",
-    "act.describe",
     "act.judge",
     "act.justify",
     "act.present"

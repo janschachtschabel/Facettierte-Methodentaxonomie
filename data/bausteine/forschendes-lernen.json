@@ -27,18 +27,20 @@
   ],
   "handlung": [
     "act.investigate",
-    "act.plan"
+    "act.plan",
+    "act.ask"
   ],
   "handlungNeben": [
     "act.analyse",
-    "act.ask",
-    "act.present"
+    "act.present",
+    "act.explore"
   ],
   "aufgabentyp": [
     "erarbeitung",
+    "vertiefung",
     "transfer"
   ],
-  "schrittklasse": "methode",
+  "schrittklasse": "grossform",
   "engagement": [
     "konstruktiv",
     "interaktiv"

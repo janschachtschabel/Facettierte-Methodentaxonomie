@@ -29,13 +29,14 @@
     "act.investigate"
   ],
   "handlungNeben": [
-    "act.explain",
-    "act.justify",
     "act.observe",
-    "act.plan"
+    "act.plan",
+    "act.justify",
+    "act.explain"
   ],
   "aufgabentyp": [
-    "erarbeitung"
+    "erarbeitung",
+    "vertiefung"
   ],
   "schrittklasse": "methode",
   "engagement": [

@@ -27,12 +27,12 @@
     "diagnose"
   ],
   "handlung": [
+    "act.judge",
     "act.justify"
   ],
   "handlungNeben": [
-    "act.ask",
-    "act.judge",
-    "act.listen_watch"
+    "act.listen_watch",
+    "act.read"
   ],
   "aufgabentyp": [
     "konfrontation"

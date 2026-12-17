@@ -33,8 +33,7 @@
     "act.investigate",
     "act.judge",
     "act.monitor_adjust",
-    "act.observe",
-    "act.plan"
+    "act.observe"
   ],
   "aufgabentyp": [
     "erarbeitung",

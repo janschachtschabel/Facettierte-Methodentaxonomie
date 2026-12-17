@@ -30,9 +30,9 @@
     "act.ask"
   ],
   "handlungNeben": [
+    "act.plan",
     "act.analyse",
-    "act.judge",
-    "act.plan"
+    "act.judge"
   ],
   "aufgabentyp": [
     "erarbeitung",

@@ -26,15 +26,16 @@
   ],
   "handlung": [
     "act.explain",
-    "act.analyse"
+    "act.describe"
   ],
   "handlungNeben": [
-    "act.create",
-    "act.describe",
-    "act.listen_watch"
+    "act.analyse",
+    "act.listen_watch",
+    "act.create"
   ],
   "aufgabentyp": [
-    "erarbeitung"
+    "erarbeitung",
+    "vertiefung"
   ],
   "schrittklasse": "methode",
   "engagement": [
