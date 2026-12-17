@@ -126,6 +126,9 @@ Für 464 reale WLO-Szenarien liegen E5-Vektoren des ganzen Anfragetexts vor. Kre
 
 - Medien-, Sicherheits- und Altersprüfungen aus `ketten-fix-v2-sprint` (Commit 5972f6f) arbeiten mit festen Wortlisten (z. B. bestimmte Gefahrstoffe, Geräte). Sie widersprechen der Vorgabe, nur generische Lösungen zu übernehmen.
 - Das Prozess-Gold für 300 Szenarien (`feat/gold-scenario-method-comparison-20`) ist laut eigener Beschreibung regelbasiert erzeugt und ungeprüft; das Ketten-Gold dieses Berichts ersetzt es.
+- Zeitverteilung aus `ketten-fix-v2-sprint` (hybrid-rerank.ts, Stufe 3): Abschlussdeckel (≤ 22 % des Budgets), Auffüllen langer Einheiten auf 90 % und der Darbietungsdeckel von 20 min standen schon in main. Neu geprüft und übernommen sind die zwei fehlenden Deckel (Variante F in Abschnitt 5). Die feste Liste rezeptiver und gesprächsförmiger Methoden aus v2 ist durch Facetten ersetzt: Darbietung = erste Interaktion `plenum-lehrergeleitet` mit Rolle `instrukteur`, Plenumsgespräch = erste Interaktion beginnt mit `plenum`. Eine breitere Fassung (Engagement `passiv` oder Darbietung) traf 43 Methoden, darunter aktive wie Chorsprechen und Bewegungspause, und wurde nicht verwendet.
+- Zwei-Block-Gliederung aus v2 (`routes/api.ts`, über 120 min): teilt die Schritte in zwei Blöcke und setzt eine Pause von 10 min dazu. Die Pause kommt zum Zeitbudget hinzu statt aus ihm, der Plan selbst ändert sich nicht (nur ein zusätzliches Antwortfeld). Nicht übernommen; eine Pause innerhalb des Budgets wäre eine eigene Änderung der Zeitverteilung.
+- Vorabprüfungen aus v2: der Altershinweis für die Primarstufe steht schon in main; der Hinweis „Mikro-Impuls“ unter 20 min betrifft keinen Fall der Gold-Sätze und ist eine feste Textvorlage. Nicht übernommen.
 - Der Befund desselben Branches, dass die Lernhandlungssuche (search_methods) alle Kandidaten als „zu klären“ führt, liegt an der ungeprüften Tätigkeitsangabe im Katalog. Das ist Datenkuration, keine Ranking-Frage, und bleibt offen.
 
 ## 5 Blind geprüfte Änderungen
@@ -137,6 +140,7 @@ Für 464 reale WLO-Szenarien liegen E5-Vektoren des ganzen Anfragetexts vor. Kre
 | C | genannte Darbietung nicht ans Ende/neben andere Darbietung; Ausreißer-Fix „verstehen“ | 3:15, p = 0,0075 | verworfen |
 | D | Lerngruppenpassung aus der Differenzierungsmatrix (E50): passende Methode −0,45, unpassende +1,5 | 6:3, p = 0,51 (9 Pläne) | übernommen, schwache Evidenz |
 | E | gelerntes Methodenmodell ordnet die ersten zehn Kandidaten je Schritt um | 83:74, p = 0,52 | nicht aktiv |
+| F | Zeitdeckel aus v2, über Facetten: Darbietung ≤ ein Viertel des Budgets (≤ 20 min, Primar ≤ 12), Plenumsgespräch in Einheiten > 120 min ≤ 35 min, nie unter der Mindestdauer; frei gewordene Minuten an die übrigen Arbeitsschritte, was sie nicht aufnehmen, bleibt beim gekappten Schritt | erste Fassung 54:32 (86 Pläne, p = 0,02); endgültige Fassung 53:24 (77 Pläne, p = 0,001) | übernommen (`FMT_PACING=aus` schaltet ab) |
 | – | support.function/feedback.level als Bonus (v2) | statistisch kein Signal | nicht geprüft, verworfen |
 | – | psychomotorische Methoden nur in Praxisräumen als Gefahrenquelle | verlor Sicherheitshinweis (Erste Hilfe) | verworfen |
 

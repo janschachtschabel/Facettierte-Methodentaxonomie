@@ -76,6 +76,8 @@ const FRAME_WORDS = new Set(
 );
 /** Nur zum Messen (FMT_KETTENMODELL_ALLE=1): das Modell überstimmt jeden Grund der Regelkette. */
 const E50_AUS = typeof process !== 'undefined' && process.env?.FMT_E50 === 'aus';
+/** Zeitdeckel aus dem Testbranch ketten-fix-v2-sprint (Darbietung ≤ 25 % des Budgets, Plenumsgespräch ≤ 35 min in langen Einheiten). */
+const PACING_AUS = typeof process !== 'undefined' && process.env?.FMT_PACING === 'aus';
 const KETTENMODELL_ALLE = typeof process !== 'undefined' && process.env?.FMT_KETTENMODELL_ALLE === '1';
 /**
  * Nur für Messungen (scripts/modell-messung/methodengold.mts): ordnet die Kandidaten eines Kettenschritts vor der Wahl
@@ -3051,6 +3053,40 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           cur.reduce((x, y) => x + y, 0) + (st.ziel - jetzt)
         );
         plain.forEach((n, i) => (n.dauerMin = grown[i]));
+      }
+      // Zeitdeckel (Testbranch ketten-fix-v2-sprint, generisch über Facetten): eine Darbietung der Lehrkraft nimmt
+      // höchstens ein Viertel kurzer Stunden ein (Primarstufe höchstens 12 min), ein Gespräch im Plenum in Einheiten über
+      // 120 min höchstens 35 min. Frei gewordene Minuten gehen an die übrigen Arbeitsschritte bis zu deren Datengrenze.
+      if (!PACING_AUS && plain.length >= 2) {
+        const langeStufe = LANGE_DARBIETUNG_STUFEN.has(String(a.bildungsstufe || ''));
+        const deckel = (n: EinsatzNode): number => {
+          const b = bm(n);
+          let d = Infinity;
+          if (darbietung(b) && !langeStufe) d = Math.min(a.bildungsstufe === 'primar' ? 12 : 20, Math.round(budget * 0.25));
+          if (budget > 120 && String((b.interaktion || [])[0] || '').startsWith('plenum')) d = Math.min(d, 35);
+          return Math.max(b.dauerMin, d);
+        };
+        const vorher = plain.map((n) => n.dauerMin || bm(n).dauerMin);
+        const gekappt = plain.map((n, i) => Math.min(vorher[i], deckel(n)));
+        const freiGeworden = vorher.reduce((x, y) => x + y, 0) - gekappt.reduce((x, y) => x + y, 0);
+        if (freiGeworden > 0) {
+          const empfaenger = (n: EinsatzNode, i: number) => !randSchritt(n) && gekappt[i] === vorher[i] && deckel(n) === Infinity;
+          const grown = stretch(
+            plain.map((n, i) => ({
+              min: bm(n).dauerMin,
+              max: empfaenger(n, i) ? Math.max(gekappt[i], obergrenze(bm(n), false)) : gekappt[i],
+              cur: gekappt[i]
+            })),
+            vorher.reduce((x, y) => x + y, 0)
+          );
+          // Was die übrigen Schritte nicht aufnehmen, bleibt beim gekappten Schritt: der Deckel lässt keine Minuten offen.
+          let rest = vorher.reduce((x, y) => x + y, 0) - grown.reduce((x, y) => x + y, 0);
+          for (let i = 0; i < grown.length && rest > 0; i++) {
+            const zurueck = Math.min(rest, vorher[i] - grown[i]);
+            if (zurueck > 0) (grown[i] += zurueck), (rest -= zurueck);
+          }
+          plain.forEach((n, i) => (n.dauerMin = grown[i]));
+        }
       }
       const frei = budget - validator.validate(arrangement).dauerMin;
       if (frei >= 5) freiMin = frei;
