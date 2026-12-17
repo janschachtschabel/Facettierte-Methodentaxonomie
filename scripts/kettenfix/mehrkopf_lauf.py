@@ -1,6 +1,6 @@
 """Feinabgestimmter Sequenzklassifikator: ein gemeinsamer Encoder, je Ziel ein linearer Kopf (Mehraufgaben-Training).
 
-  python scripts/kettenfix/mehrkopf_lauf.py <variante> <basismodell> <praefix> <texte.jsonl> [epochen] [lr]
+  python scripts/kettenfix/mehrkopf_lauf.py <variante> <basismodell> <praefix> <texte.jsonl> [epochen] [lr] [lr_koepfe]
 
 Mean-Pooling, Summe der Kreuzentropien über die Ziele (fehlende Werte ausgelassen), AdamW, linearer Warmup 10 %,
 Batch 16, max 384 Tokens, Seed 42. Training nur auf split=train, Auswertung auf split=test.
@@ -21,6 +21,7 @@ from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warm
 variante, basis, praefix, texte_datei = sys.argv[1:5]
 EPOCHEN = int(sys.argv[5]) if len(sys.argv) > 5 else 4
 LR = float(sys.argv[6]) if len(sys.argv) > 6 else 5e-5
+LR_KOPF = float(sys.argv[7]) if len(sys.argv) > 7 else LR
 HIER = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 AUS = os.path.join(HIER, "evaluation", "kettenfix", "setfit")
 ZIELE = ["ausgangspunkt", "arbeitsgegenstand", "hauptarbeitsform", "stundenprodukt", "stundenfunktion", "sozialform",
@@ -63,7 +64,8 @@ def batch(ds):
 
 
 model = Modell()
-opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=0.01)
+opt = torch.optim.AdamW([{"params": model.enc.parameters(), "lr": LR}, {"params": model.koepfe.parameters(), "lr": LR_KOPF}],
+                        weight_decay=0.01)
 schritte = EPOCHEN * ((len(train) + 15) // 16)
 sched = get_linear_schedule_with_warmup(opt, int(0.1 * schritte), schritte)
 ce = torch.nn.CrossEntropyLoss(ignore_index=-100)
@@ -81,7 +83,7 @@ for ep in range(EPOCHEN):
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step(), sched.step(), opt.zero_grad()
-        summe += float(loss)
+        summe += float(loss.detach())
     print(f"Epoche {ep + 1}: Verlust {summe / ((len(idx) + 15) // 16):.3f}, {time.time() - t0:.0f} s", flush=True)
 t_train = time.time() - t0
 
@@ -123,7 +125,7 @@ with open(os.path.join(AUS, f"vorhersagen-{variante}.jsonl"), "w", encoding="utf
 groesse = sum(p.numel() * p.element_size() for p in model.parameters()) / 1e6
 with open(os.path.join(AUS, f"metriken-{variante}.json"), "w", encoding="utf8") as f:
     json.dump({"variante": variante, "basismodell": basis, "praefix": praefix,
-               "verfahren": f"gemeinsamer Encoder + 10 Köpfe, Mean-Pooling, {EPOCHEN} Epochen, lr {LR}, Batch 16",
+               "verfahren": f"gemeinsamer Encoder + 10 Köpfe, Mean-Pooling, {EPOCHEN} Epochen, lr {LR}, lr Köpfe {LR_KOPF}, Batch 16",
                "trainingszeit_s": round(t_train, 1), "inferenz_ms_median": zeiten, "groesse_mb": round(groesse, 1),
                "ziele": ergebnis}, f, ensure_ascii=False, indent=1)
 print("fertig", variante, round(t_train), "s", zeiten, flush=True)
