@@ -1,0 +1,131 @@
+"""Feinabgestimmter Sequenzklassifikator: ein gemeinsamer Encoder, je Ziel ein linearer Kopf (Mehraufgaben-Training).
+
+  python scripts/kettenfix/mehrkopf_lauf.py <variante> <basismodell> <praefix> <texte.jsonl> [epochen] [lr] [lr_koepfe]
+
+Mean-Pooling, Summe der Kreuzentropien über die Ziele (fehlende Werte ausgelassen), AdamW, linearer Warmup 10 %,
+Batch 16, max 384 Tokens, Seed 42. Training nur auf split=train, Auswertung auf split=test.
+Schreibt vorhersagen-<variante>.jsonl und metriken-<variante>.json nach evaluation/kettenfix/setfit/.
+"""
+import json
+import os
+import random
+import statistics
+import sys
+import time
+
+import numpy as np
+import torch
+from sklearn.metrics import accuracy_score, f1_score
+from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warmup
+
+variante, basis, praefix, texte_datei = sys.argv[1:5]
+EPOCHEN = int(sys.argv[5]) if len(sys.argv) > 5 else 4
+LR = float(sys.argv[6]) if len(sys.argv) > 6 else 5e-5
+LR_KOPF = float(sys.argv[7]) if len(sys.argv) > 7 else LR
+HIER = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+AUS = os.path.join(HIER, "evaluation", "kettenfix", "setfit")
+ZIELE = ["ausgangspunkt", "arbeitsgegenstand", "hauptarbeitsform", "stundenprodukt", "stundenfunktion", "sozialform",
+         "vorlauf", "zielart", "handlung", "kette"]
+random.seed(42), np.random.seed(42), torch.manual_seed(42)
+torch.set_num_threads(os.cpu_count() // 2 or 1)
+
+texte = {json.loads(z)["fall"]: praefix + json.loads(z)["text"] for z in open(texte_datei, encoding="utf8")}
+daten = [json.loads(z) for z in open(os.path.join(AUS, "daten.jsonl"), encoding="utf8")]
+train = [d for d in daten if d["split"] == "train"]
+test = [d for d in daten if d["split"] == "test"]
+klassen = {z: sorted({d["labels"][z] for d in train if d["labels"].get(z) is not None}) for z in ZIELE}
+
+
+def ziel_ids(d):
+    return [klassen[z].index(d["labels"][z]) if d["labels"].get(z) in klassen[z] else -100 for z in ZIELE]
+
+
+tok = AutoTokenizer.from_pretrained(basis)
+
+
+class Modell(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.enc = AutoModel.from_pretrained(basis)
+        h = self.enc.config.hidden_size
+        self.drop = torch.nn.Dropout(0.1)
+        self.koepfe = torch.nn.ModuleList([torch.nn.Linear(h, len(klassen[z])) for z in ZIELE])
+
+    def forward(self, **x):
+        o = self.enc(**x).last_hidden_state
+        m = x["attention_mask"].unsqueeze(-1).float()
+        v = self.drop((o * m).sum(1) / m.sum(1))
+        return [k(v) for k in self.koepfe]
+
+
+def batch(ds):
+    x = tok([texte[d["fall"]] for d in ds], padding=True, truncation=True, max_length=384, return_tensors="pt")
+    return {k: v for k, v in x.items() if k in ("input_ids", "attention_mask")}
+
+
+model = Modell()
+opt = torch.optim.AdamW([{"params": model.enc.parameters(), "lr": LR}, {"params": model.koepfe.parameters(), "lr": LR_KOPF}],
+                        weight_decay=0.01)
+schritte = EPOCHEN * ((len(train) + 15) // 16)
+sched = get_linear_schedule_with_warmup(opt, int(0.1 * schritte), schritte)
+ce = torch.nn.CrossEntropyLoss(ignore_index=-100)
+t0 = time.time()
+for ep in range(EPOCHEN):
+    model.train()
+    idx = list(range(len(train)))
+    random.shuffle(idx)
+    summe = 0.0
+    for i in range(0, len(idx), 16):
+        ds = [train[j] for j in idx[i:i + 16]]
+        y = torch.tensor([ziel_ids(d) for d in ds])
+        out = model(**batch(ds))
+        loss = sum(ce(o, y[:, k]) for k, o in enumerate(out) if (y[:, k] != -100).any())
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step(), sched.step(), opt.zero_grad()
+        summe += float(loss.detach())
+    print(f"Epoche {ep + 1}: Verlust {summe / ((len(idx) + 15) // 16):.3f}, {time.time() - t0:.0f} s", flush=True)
+t_train = time.time() - t0
+
+model.eval()
+probs = {z: [] for z in ZIELE}
+with torch.no_grad():
+    for i in range(0, len(test), 32):
+        out = model(**batch(test[i:i + 32]))
+        for k, z in enumerate(ZIELE):
+            probs[z].extend(torch.softmax(out[k], -1).numpy())
+    zeiten = {}
+    for name, n in [("1thread", 1), ("alle", os.cpu_count() // 2 or 1)]:
+        torch.set_num_threads(n)
+        ms = []
+        for d in test[:100]:
+            t = time.perf_counter()
+            model(**batch([d]))
+            ms.append((time.perf_counter() - t) * 1000)
+        zeiten[name] = round(statistics.median(ms), 1)
+
+zeilen = {d["fall"]: {"fall": d["fall"]} for d in test}
+ergebnis = {}
+for z in ZIELE:
+    yt, yp = [], []
+    for d, p in zip(test, probs[z]):
+        o = p.argsort()[::-1]
+        zeilen[d["fall"]][z] = {"wert": klassen[z][o[0]], "p": round(float(p[o[0]]), 4),
+                                "top3": [[klassen[z][i], round(float(p[i]), 4)] for i in o[:3]]}
+        if d["labels"].get(z) is not None:
+            yt.append(d["labels"][z])
+            yp.append(klassen[z][o[0]])
+    ergebnis[z] = {"n_test": len(yt), "klassen": len(klassen[z]), "genauigkeit": round(accuracy_score(yt, yp), 4),
+                   "makro_f1": round(f1_score(yt, yp, average="macro", zero_division=0), 4),
+                   "mehrheitsklasse_genauigkeit": round(max(yt.count(k) for k in set(yt)) / len(yt), 4)}
+    print(z, ergebnis[z], flush=True)
+with open(os.path.join(AUS, f"vorhersagen-{variante}.jsonl"), "w", encoding="utf8") as f:
+    for d in test:
+        f.write(json.dumps(zeilen[d["fall"]], ensure_ascii=False) + "\n")
+groesse = sum(p.numel() * p.element_size() for p in model.parameters()) / 1e6
+with open(os.path.join(AUS, f"metriken-{variante}.json"), "w", encoding="utf8") as f:
+    json.dump({"variante": variante, "basismodell": basis, "praefix": praefix,
+               "verfahren": f"gemeinsamer Encoder + 10 Köpfe, Mean-Pooling, {EPOCHEN} Epochen, lr {LR}, lr Köpfe {LR_KOPF}, Batch 16",
+               "trainingszeit_s": round(t_train, 1), "inferenz_ms_median": zeiten, "groesse_mb": round(groesse, 1),
+               "ziele": ergebnis}, f, ensure_ascii=False, indent=1)
+print("fertig", variante, round(t_train), "s", zeiten, flush=True)
