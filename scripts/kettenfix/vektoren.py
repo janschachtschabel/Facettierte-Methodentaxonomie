@@ -1,6 +1,9 @@
 """Normalisierte Satzvektoren aller Fälle aus daten.jsonl (wie in kopf_lauf.py, max 384 Tokens).
 
-  python scripts/kettenfix/vektoren.py <name> <basismodell> <praefix> <texte.jsonl>
+  python scripts/kettenfix/vektoren.py <name> <basismodell> <praefix> <texte.jsonl> [faelle.jsonl]
+
+Ohne faelle.jsonl: alle Fälle aus daten.jsonl; sonst die Fälle (`fall`) dieser Datei in ihrer Reihenfolge.
+Umgebungsvariable THREADS begrenzt die CPU-Threads (Standard: Hälfte der logischen Kerne).
 
 Schreibt evaluation/kettenfix/setfit/vektoren-<name>.npz mit `faelle` (Fall-Kennungen, Reihenfolge wie daten.jsonl)
 und `E` (float16-Matrix, Zeilen L2-normalisiert).
@@ -18,9 +21,10 @@ name, basis, praefix, texte_datei = sys.argv[1:5]
 HIER = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 AUS = os.path.join(HIER, "evaluation", "kettenfix", "setfit")
 texte = {json.loads(z)["fall"]: praefix + json.loads(z)["text"] for z in open(texte_datei, encoding="utf8")}
-faelle = [json.loads(z)["fall"] for z in open(os.path.join(AUS, "daten.jsonl"), encoding="utf8")]
+quelle = sys.argv[5] if len(sys.argv) > 5 else os.path.join(AUS, "daten.jsonl")
+faelle = [json.loads(z)["fall"] for z in open(quelle, encoding="utf8")]
 
-torch.set_num_threads(os.cpu_count() // 2 or 1)
+torch.set_num_threads(int(os.environ.get("THREADS", os.cpu_count() // 2 or 1)))
 enc = SentenceTransformer(basis)
 enc.max_seq_length = 384
 t0 = time.time()
