@@ -226,7 +226,9 @@ describe('Katalog-Arten als eigene Seiten', () => {
     ],
     ['Facetten', '/katalog/facetten', PROFILE.facetten.map((f) => ({ name: f.label, text: JSON.stringify(f), da: () => screen.queryByTestId(`facette-${f.id}`) !== null }))]
   ];
-  const kachelDa = (name: string) => screen.queryAllByRole('button').some((b) => b.querySelector('.kachel-titel')?.textContent === name);
+  // Kacheln über den Titel im Knopf finden: getByRole je Eintrag wäre bei vielen Kacheln quadratisch langsam (CI-Zeitgrenze).
+  const kachelDa = (name: string) =>
+    Array.from(document.querySelectorAll('button .kachel-titel')).some((t) => t.textContent === name);
 
   it.each(SUCHFAELLE)('%s: „Suchen“ filtert nach dem Namen und zählt „n von m“', async (_titel, url, eintraege) => {
     zeige(url);

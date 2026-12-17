@@ -37,6 +37,46 @@ Die gelernte Kettenwahl (PR 83, `data/kettenmodell.json`) überstimmt die Regel 
 
 Rastersuche über Wortanfanglänge, Mindesthäufigkeit, Regularisierung, Vorsprung und weiche Labels: bestes CV-Ergebnis 72,1 % gegenüber 68,3 % Basis, auf dem Holdout aber 64,6–69,1 % gegenüber 68,7 % Basis. Naive Bayes und Gradient Boosting schneiden schlechter ab. Eine Pipeline, die neun Parameter zuerst vorhersagt, erreicht ebenfalls 71,9 %. **Die Modellfamilie ist ausgereizt; Gewinne sind nur über besseres Lesen zu erwarten.**
 
+### 3.3 Alle Parameter der Taxonomie in der Kettenwahl
+
+Das Kettenmodell nutzt jeden Parameter, den der Leser aus dem Text liest (zielart, handlung, fachbereich, ansatz, lernfunktion, bildungsstufe, raum, zeit, interaktion, anleitung, Technik und kleinere), dazu die Regelkette und Wortanfänge. Lernzielniveau, Weltbezug, Repräsentation, Planungsprofil, Fachausstattung, Nachweisform, Feedback und Lernzustände liest der Leser nicht; die Gruppengröße liest er, sie war aber nicht im Modell.
+
+**Leser aus den Vokabularen der Taxonomie** (`scripts/kettenmodell/vokabular_leser.py`): Für jeden Wert der Vokabulare in `data/vocab.json` bilden Bezeichnung, Beschreibung und Definition ein Wortfeld (Wortstämme, nur in höchstens zwei Werten vorkommend); ein Wert gilt als gelesen, wenn ein Stamm im Anfragetext steht. Dazu kommen die Anspruchsbänder je Lernhandlung aus `data/niveausysteme.json` und die Gruppengröße in drei Stufen. Lesegenauigkeit gegen das Parameter-Gold: Lernzielniveau 59 % präzise bei 37 % Abdeckung, Planungsprofil 83 % bei 16 %, Weltbezug 60 % bei 4 %, Repräsentation 30 % bei 9 %, alle übrigen unter 30 % Präzision. Im Kettenmodell (`vokabular_merkmale.py`): kreuzvalidiert 69,5–71,2 % gegenüber 71,1 %, Holdout 67,0–68,0 % gegenüber 68,0 %, also kein Gewinn.
+
+**Orakeltest** (`scripts/kettenmodell/orakel.py`): Wie viel brächte ein Parameter, wenn er fehlerfrei gelesen würde? Dazu kommt sein Gold-Wert zusätzlich zu allen heutigen Merkmalen ins Modell (freies Modell, 5-fach-CV, Basis 70,0 %):
+
+| Parameter (Gold-Wert zusätzlich) | Gewinn (Punkte) |
+|---|---:|
+| zielart | +8,5 |
+| handlung | +4,5 |
+| lernfunktion | +1,3 |
+| lernzielniveau | +1,2 |
+| weltbezug | +0,9 |
+| ansatz | +0,7 |
+| repraesentation, feedback | je +0,4 |
+| planungsprofil, nachweis, fachausstattungArt | je +0,1 |
+| gruppe, vorhanden, liefert, raumBietet, engagement, interaktion, reichweite | ≤ 0 |
+| alle bisher ungelesenen zusammen | +2,9 |
+| zielart und handlung zusammen | +9,6 |
+
+Die ungelesenen Parameter haben im Gold zwar hohen Informationsanteil (Lernzielniveau 15,8 %), dieselbe Information steckt aber weitgehend schon in den gelesenen Merkmalen und den Wörtern (Abhängigkeit Lernzielniveau × Handlung V = 0,55, × Zielart 0,55). Selbst fehlerfrei gelesen bringen sie zusammen knapp drei Punkte. Der Hebel liegt beim genaueren Lesen von Zielart und Lernhandlung, die der Leser heute in 29 % bzw. 54 % der Fälle liest und dann zu 54 % bzw. 51 % richtig. Einschränkung: Die Zielart ist im Gold fast immer erschlossen (nur 4 % im Text genannt) und hängt eng mit der Kette selbst zusammen; ihr Orakelgewinn ist daher eine Obergrenze, die ein Leser kaum erreichen kann. Die Lernhandlung steht dagegen in 59 % der Texte ausdrücklich.
+
+### 3.4 Kettenwahl aus ketten-fix-v2-sprint nachgeprüft
+
+Die v2-Kettenwahl (`kettenwahl.ts`, Stand 5972f6f) addiert für jede Kette sieben Felder mit von Hand gesetzten Gewichten (Ziele, Fachlogik, Didaktik, Lernende, Soziales, Kontext, Topologie). Sie wurde im v2-Stand unverändert auf alle 770 Gold-Szenarien angewandt.
+
+| Satz | v2 akzeptabel | main Regel + Modell, Holdout |
+|---|---:|---:|
+| 300er (q, an dem v2 entwickelt wurde) | 84,8 % | – |
+| WLO-Grundsatz (w) | 53,2 % | – |
+| Prüfsatz (p) | 51,5 % | – |
+| Frischsatz (f) | 42,7 % | – |
+| Prüf- + Frischsatz zusammen | 45,7 % | 68,0 % (Regel allein 59,1 %) |
+
+Auf dem Satz, an dem v2 entwickelt wurde, ist v2 gut, auf realen WLO-Plänen deutlich schlechter als main. Ein Grund ist das Feld Fachlogik: Es erkennt Handlungen über lange Listen einzelner Begriffe aus den Testszenarien (z. B. „knallgas“, „faust“, „kafka“, „macbeth“, „zauberlehrling“), die auf neue Texte nicht übertragen.
+
+Als zusätzliche Merkmale im gelernten Kettenmodell (freies Modell, Basis CV 70,0 %, Holdout p+f trainiert auf q+w 66,3 %): v2-Gesamtpunkte je Kette 73,6 % / 68,7 %, alle sieben Felder 73,1 % / 66,0 %, einzelne Felder 69,9–72,9 % / 65,6–67,7 %. Der Gewinn im Holdout (+2,4 Punkte, 7 von 291 Fällen) liegt im Rauschen und stammt aus den Begriffslisten; übernommen wird nichts (`scripts/kettenmodell/v2_felder_test.py`).
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold
@@ -86,6 +126,9 @@ Für 464 reale WLO-Szenarien liegen E5-Vektoren des ganzen Anfragetexts vor. Kre
 
 - Medien-, Sicherheits- und Altersprüfungen aus `ketten-fix-v2-sprint` (Commit 5972f6f) arbeiten mit festen Wortlisten (z. B. bestimmte Gefahrstoffe, Geräte). Sie widersprechen der Vorgabe, nur generische Lösungen zu übernehmen.
 - Das Prozess-Gold für 300 Szenarien (`feat/gold-scenario-method-comparison-20`) ist laut eigener Beschreibung regelbasiert erzeugt und ungeprüft; das Ketten-Gold dieses Berichts ersetzt es.
+- Zeitverteilung aus `ketten-fix-v2-sprint` (hybrid-rerank.ts, Stufe 3): Abschlussdeckel (≤ 22 % des Budgets), Auffüllen langer Einheiten auf 90 % und der Darbietungsdeckel von 20 min standen schon in main. Neu geprüft und übernommen sind die zwei fehlenden Deckel (Variante F in Abschnitt 5). Die feste Liste rezeptiver und gesprächsförmiger Methoden aus v2 ist durch Facetten ersetzt: Darbietung = erste Interaktion `plenum-lehrergeleitet` mit Rolle `instrukteur`, Plenumsgespräch = erste Interaktion beginnt mit `plenum`. Eine breitere Fassung (Engagement `passiv` oder Darbietung) traf 43 Methoden, darunter aktive wie Chorsprechen und Bewegungspause, und wurde nicht verwendet.
+- Zwei-Block-Gliederung aus v2 (`routes/api.ts`, über 120 min): teilt die Schritte in zwei Blöcke und setzt eine Pause von 10 min dazu. Die Pause kommt zum Zeitbudget hinzu statt aus ihm, der Plan selbst ändert sich nicht (nur ein zusätzliches Antwortfeld). Nicht übernommen; eine Pause innerhalb des Budgets wäre eine eigene Änderung der Zeitverteilung.
+- Vorabprüfungen aus v2: der Altershinweis für die Primarstufe steht schon in main; der Hinweis „Mikro-Impuls“ unter 20 min betrifft keinen Fall der Gold-Sätze und ist eine feste Textvorlage. Nicht übernommen.
 - Der Befund desselben Branches, dass die Lernhandlungssuche (search_methods) alle Kandidaten als „zu klären“ führt, liegt an der ungeprüften Tätigkeitsangabe im Katalog. Das ist Datenkuration, keine Ranking-Frage, und bleibt offen.
 
 ## 5 Blind geprüfte Änderungen
@@ -97,6 +140,7 @@ Für 464 reale WLO-Szenarien liegen E5-Vektoren des ganzen Anfragetexts vor. Kre
 | C | genannte Darbietung nicht ans Ende/neben andere Darbietung; Ausreißer-Fix „verstehen“ | 3:15, p = 0,0075 | verworfen |
 | D | Lerngruppenpassung aus der Differenzierungsmatrix (E50): passende Methode −0,45, unpassende +1,5 | 6:3, p = 0,51 (9 Pläne) | übernommen, schwache Evidenz |
 | E | gelerntes Methodenmodell ordnet die ersten zehn Kandidaten je Schritt um | 83:74, p = 0,52 | nicht aktiv |
+| F | Zeitdeckel aus v2, über Facetten: Darbietung ≤ ein Viertel des Budgets (≤ 20 min, Primar ≤ 12), Plenumsgespräch in Einheiten > 120 min ≤ 35 min, nie unter der Mindestdauer; frei gewordene Minuten an die übrigen Arbeitsschritte, was sie nicht aufnehmen, bleibt beim gekappten Schritt | erste Fassung 54:32 (86 Pläne, p = 0,02); endgültige Fassung 53:24 (77 Pläne, p = 0,001) | übernommen (`FMT_PACING=aus` schaltet ab) |
 | – | support.function/feedback.level als Bonus (v2) | statistisch kein Signal | nicht geprüft, verworfen |
 | – | psychomotorische Methoden nur in Praxisräumen als Gefahrenquelle | verlor Sicherheitshinweis (Erste Hilfe) | verworfen |
 
