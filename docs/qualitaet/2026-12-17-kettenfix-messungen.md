@@ -169,6 +169,32 @@ Einzeln bringt jedes neue Merkmal 1–2 Punkte, ohne je eines verliert die Kombi
 
 Folgerung: Mit zwei bis sechs zusätzlich gelesenen Werten schließt die wertebasierte Wahl rund 60 % des Abstands zwischen main und der direkten LLM-Wahl. Drei Merkmale überschneiden sich mit vorhandenen Parametern (Funktion ↔ lernfunktion, Organisation ↔ interaktion/raumzeit, Produkt ↔ nachweis/liefert), drei sind neu (Ausgangspunkt, Arbeitsgegenstand, Hauptarbeitsform).
 
+### 3.9 Statistische Prüfung der neuen Parameter
+
+Jan (2026-12-17) gab die Aufnahme aller sechs frei. Vorab geprüft (`scripts/kettenmodell/neue_merkmale_statistik.py`):
+
+**Lesbarkeit** (zwei Modelle lesen unabhängig, Haiku gegen Fable, 200 zufällige Fälle, `neue-merkmale-fable-200.jsonl`):
+
+| Parameter | Übereinstimmung | Cohens Kappa |
+|---|---:|---:|
+| Ausgangspunkt | 72 % | 0,66 |
+| Arbeitsgegenstand | 76 % | 0,71 |
+| Hauptarbeitsform | 62 % | 0,57 |
+| Produkt | 74 % | 0,65 |
+| Funktion im Lernweg | 70 % | 0,50 |
+| Organisation | 75 % | 0,69 |
+| zum Vergleich: Zielart (Haiku gegen Gold) | 77 % | 0,71 |
+
+Alle Parameter sind mäßig bis gut lesbar, Hauptarbeitsform und Funktion am schwächsten: Ihre Wertelisten werden vor der Aufnahme geschärft.
+
+**Überschneidung mit vorhandenen Parametern** (Cramérs V gegen das Parameter-Gold): Organisation hängt stark mit interaktion zusammen (0,73) und wird dort angehängt. Funktion im Lernweg hängt nur mäßig mit lernfunktion zusammen (0,47); ihre Werte sind zudem sehr ungleich verteilt (Einführung, Erarbeitung, Üben 97 %; Transfer, Vertiefung, Prüfungsvorbereitung, Diagnose je unter 10 Fälle). Die neuen Parameter hängen mit Zielart nur mäßig zusammen (0,44–0,49), tragen also eigene Information.
+
+**Signifikanz** (Kreuzvalidierung, alle 761 Fälle): Zielart + Lernhandlung + sechs neue Werte gegen main 70,0 → 82,5 % akzeptabel, McNemar 166:71, p = 6·10⁻¹⁰, 95-%-Bootstrap-Intervall des Gewinns 8,7 bis 16,3 Punkte. Gegen nur Zielart + Lernhandlung: 78,8 → 82,5 %, McNemar 75:47, p = 0,014, Intervall 0,9 bis 6,4 Punkte.
+
+**Stabilität je Satz:** Der Gewinn zeigt sich in allen vier Sätzen (300er 69,4 → 81,1 %, WLO 66,5 → 85,0 %, Prüfsatz 73,7 → 87,9 %, Frischsatz 72,4 → 79,7 %).
+
+**Reicht die Datenmenge?** Lernkurve (Holdout p+f): 117 Trainingsfälle 75,9 %, 235 78,1 %, 352 80,1 %, 470 80,4 %. Die Kurve flacht ab, aber zehn Ketten haben im Gold weniger als zehn Fälle (Flipped Q&A 5, direkte Instruktion 8, Diagnostizieren 3, aufgabenbasiert 6, Prüfungsvorbereitung 6, Design-Zyklus 4, SEL 3, Konditionstraining 2, PBL-Siebensprung 2, Peer-Review 2), und mehrere Werte sind selten (Ausgangspunkt Lernstand 9, Arbeitsgegenstand Produkte anderer 3, Organisation asynchron 1). Für sie sind gezielte zusätzliche Szenarien nötig, um Gewichte sauber zu schätzen.
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold
