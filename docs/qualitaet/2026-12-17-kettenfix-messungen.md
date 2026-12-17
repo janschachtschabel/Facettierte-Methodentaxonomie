@@ -76,6 +76,16 @@ Das bedingte Logit aus 4.2 wurde als Umordnung der ersten zehn Kandidaten je Sch
 
 Darf das Kettenmodell auch vom Leser gelesene Zielarten oder Zieltypen aus dem Text überstimmen (Vorsprung 0,15–0,5)? Kreuzvalidiert 70,8–71,5 % gegenüber 71,1 %, Holdout 67,4–68,0 % gegenüber 68,0 %: kein Gewinn, unverändert.
 
+### 4.6 E5-Textvektoren als Merkmal der Kettenwahl
+
+Für 464 reale WLO-Szenarien liegen E5-Vektoren des ganzen Anfragetexts vor. Kreuzvalidiert: Lesermerkmale 69,4 %, E5 allein 64,7 %, beide 69,8 % akzeptabel (Regel 60,6 %). Der Textvektor bringt über die gelesenen Merkmale hinaus nichts (`scripts/kettenmodell/e5_merkmal_test.py`).
+
+### 4.7 Nicht übernommene Ideen aus den Testbranches
+
+- Medien-, Sicherheits- und Altersprüfungen aus `ketten-fix-v2-sprint` (Commit 5972f6f) arbeiten mit festen Wortlisten (z. B. bestimmte Gefahrstoffe, Geräte). Sie widersprechen der Vorgabe, nur generische Lösungen zu übernehmen.
+- Das Prozess-Gold für 300 Szenarien (`feat/gold-scenario-method-comparison-20`) ist laut eigener Beschreibung regelbasiert erzeugt und ungeprüft; das Ketten-Gold dieses Berichts ersetzt es.
+- Der Befund desselben Branches, dass die Lernhandlungssuche (search_methods) alle Kandidaten als „zu klären“ führt, liegt an der ungeprüften Tätigkeitsangabe im Katalog. Das ist Datenkuration, keine Ranking-Frage, und bleibt offen.
+
 ## 5 Blind geprüfte Änderungen
 
 | Variante | Inhalt | Urteil (neu:alt) | Entscheidung |
