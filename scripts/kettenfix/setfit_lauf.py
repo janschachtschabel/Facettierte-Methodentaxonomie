@@ -5,6 +5,7 @@
 Trainiert je Ziel ein SetFit-Modell (Kopf LogisticRegression, num_iterations 20, 1 Epoche, Seed 42) auf split=train,
 sagt split=test vorher und schreibt evaluation/kettenfix/setfit/vorhersagen-<variante>.jsonl sowie
 evaluation/kettenfix/setfit/metriken-<variante>.json (Genauigkeit, Makro-F1, Zeiten, Größe).
+Umgebung: SETFIT_MAX_STEPS deckelt die Kontrastschritte (CPU-Zeit), SETFIT_ZIELE wählt Ziele (Komma-Liste).
 Ein Ziel, dessen Datei schon in <modellordner>/<variante>/<ziel>.json steht, wird übersprungen (Wiederaufnahme).
 """
 import json
@@ -23,6 +24,9 @@ HIER = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 AUS = os.path.join(HIER, "evaluation", "kettenfix", "setfit")
 ZIELE = ["ausgangspunkt", "arbeitsgegenstand", "hauptarbeitsform", "stundenprodukt", "stundenfunktion", "sozialform",
          "vorlauf", "zielart", "handlung", "kette"]
+if os.environ.get("SETFIT_ZIELE"):
+    ZIELE = os.environ["SETFIT_ZIELE"].split(",")
+MAX_STEPS = int(os.environ.get("SETFIT_MAX_STEPS", "-1"))
 
 texte = {}
 with open(texte_datei, encoding="utf8") as f:
@@ -51,7 +55,7 @@ for ziel in ZIELE:
     ds = Dataset.from_dict({"text": [texte[d["fall"]] for d in tr], "label": [d["labels"][ziel] for d in tr]})
     torch.set_num_threads(os.cpu_count() // 2 or 1)
     model = SetFitModel.from_pretrained(basis, labels=klassen)
-    args = TrainingArguments(num_iterations=20, num_epochs=1, batch_size=16, seed=42, max_length=384)
+    args = TrainingArguments(num_iterations=20, num_epochs=1, batch_size=16, seed=42, max_length=384, max_steps=MAX_STEPS)
     t0 = time.time()
     Trainer(model=model, args=args, train_dataset=ds).train()
     t_train = time.time() - t0
@@ -75,7 +79,7 @@ for ziel in ZIELE:
         zeiten[name] = round(statistics.median(ms), 1)
     erg = {"ziel": ziel, "n_train": len(tr), "n_test": len(te), "klassen": len(klassen),
            "unbekannt_im_test": sorted({v for v in y if v not in klassen}),
-           "genauigkeit": round(accuracy_score(y, yp), 4), "makro_f1": round(f1_score(y, yp, average="macro", zero_division=0), 4),
+           "max_steps": MAX_STEPS, "genauigkeit": round(accuracy_score(y, yp), 4), "makro_f1": round(f1_score(y, yp, average="macro", zero_division=0), 4),
            "trainingszeit_s": round(t_train, 1), "inferenz_ms_median": zeiten, "groesse_mb": round(groesse_mb(model), 1),
            "vorhersagen": vorh}
     with open(ziel_datei, "w", encoding="utf8") as f:
