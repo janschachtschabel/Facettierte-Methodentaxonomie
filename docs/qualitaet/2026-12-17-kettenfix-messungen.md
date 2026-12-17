@@ -37,6 +37,30 @@ Die gelernte Kettenwahl (PR 83, `data/kettenmodell.json`) überstimmt die Regel 
 
 Rastersuche über Wortanfanglänge, Mindesthäufigkeit, Regularisierung, Vorsprung und weiche Labels: bestes CV-Ergebnis 72,1 % gegenüber 68,3 % Basis, auf dem Holdout aber 64,6–69,1 % gegenüber 68,7 % Basis. Naive Bayes und Gradient Boosting schneiden schlechter ab. Eine Pipeline, die neun Parameter zuerst vorhersagt, erreicht ebenfalls 71,9 %. **Die Modellfamilie ist ausgereizt; Gewinne sind nur über besseres Lesen zu erwarten.**
 
+### 3.3 Alle Parameter der Taxonomie in der Kettenwahl
+
+Das Kettenmodell nutzt jeden Parameter, den der Leser aus dem Text liest (zielart, handlung, fachbereich, ansatz, lernfunktion, bildungsstufe, raum, zeit, interaktion, anleitung, Technik und kleinere), dazu die Regelkette und Wortanfänge. Lernzielniveau, Weltbezug, Repräsentation, Planungsprofil, Fachausstattung, Nachweisform, Feedback und Lernzustände liest der Leser nicht; die Gruppengröße liest er, sie war aber nicht im Modell.
+
+**Leser aus den Vokabularen der Taxonomie** (`scripts/kettenmodell/vokabular_leser.py`): Für jeden Wert der Vokabulare in `data/vocab.json` bilden Bezeichnung, Beschreibung und Definition ein Wortfeld (Wortstämme, nur in höchstens zwei Werten vorkommend); ein Wert gilt als gelesen, wenn ein Stamm im Anfragetext steht. Dazu kommen die Anspruchsbänder je Lernhandlung aus `data/niveausysteme.json` und die Gruppengröße in drei Stufen. Lesegenauigkeit gegen das Parameter-Gold: Lernzielniveau 59 % präzise bei 37 % Abdeckung, Planungsprofil 83 % bei 16 %, Weltbezug 60 % bei 4 %, Repräsentation 30 % bei 9 %, alle übrigen unter 30 % Präzision. Im Kettenmodell (`vokabular_merkmale.py`): kreuzvalidiert 69,5–71,2 % gegenüber 71,1 %, Holdout 67,0–68,0 % gegenüber 68,0 %, also kein Gewinn.
+
+**Orakeltest** (`scripts/kettenmodell/orakel.py`): Wie viel brächte ein Parameter, wenn er fehlerfrei gelesen würde? Dazu kommt sein Gold-Wert zusätzlich zu allen heutigen Merkmalen ins Modell (freies Modell, 5-fach-CV, Basis 70,0 %):
+
+| Parameter (Gold-Wert zusätzlich) | Gewinn (Punkte) |
+|---|---:|
+| zielart | +8,5 |
+| handlung | +4,5 |
+| lernfunktion | +1,3 |
+| lernzielniveau | +1,2 |
+| weltbezug | +0,9 |
+| ansatz | +0,7 |
+| repraesentation, feedback | je +0,4 |
+| planungsprofil, nachweis, fachausstattungArt | je +0,1 |
+| gruppe, vorhanden, liefert, raumBietet, engagement, interaktion, reichweite | ≤ 0 |
+| alle bisher ungelesenen zusammen | +2,9 |
+| zielart und handlung zusammen | +9,6 |
+
+Die ungelesenen Parameter haben im Gold zwar hohen Informationsanteil (Lernzielniveau 15,8 %), dieselbe Information steckt aber weitgehend schon in den gelesenen Merkmalen und den Wörtern (Abhängigkeit Lernzielniveau × Handlung V = 0,55, × Zielart 0,55). Selbst fehlerfrei gelesen bringen sie zusammen knapp drei Punkte. Der Hebel liegt beim genaueren Lesen von Zielart und Lernhandlung, die der Leser heute in 29 % bzw. 54 % der Fälle liest und dann zu 54 % bzw. 51 % richtig. Einschränkung: Die Zielart ist im Gold fast immer erschlossen (nur 4 % im Text genannt) und hängt eng mit der Kette selbst zusammen; ihr Orakelgewinn ist daher eine Obergrenze, die ein Leser kaum erreichen kann. Die Lernhandlung steht dagegen in 59 % der Texte ausdrücklich.
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold
