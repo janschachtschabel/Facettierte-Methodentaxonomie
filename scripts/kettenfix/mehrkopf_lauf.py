@@ -1,7 +1,7 @@
 """Feinabgestimmter Sequenzklassifikator: ein gemeinsamer Encoder, je Ziel ein linearer Kopf (Mehraufgaben-Training).
 
   python scripts/kettenfix/mehrkopf_lauf.py <variante> <basismodell> <praefix> <texte.jsonl> [epochen] [lr] [lr_koepfe]
-      [--oof=K --fold=I | --lesen=<texte2.jsonl>]
+      [--oof=K --fold=I | --lesen=<texte2.jsonl>] [--tokenizer=bert]
 
 Mean-Pooling, Summe der Kreuzentropien über die Ziele (fehlende Werte ausgelassen), AdamW, linearer Warmup 10 %,
 Batch 16, max 384 Tokens, Seed 42. Training nur auf split=train, Auswertung auf split=test.
@@ -12,8 +12,12 @@ shuffle, Seed 42). Trainiert auf den übrigen Falten, sagt Falte I vorher und h�
 vorhersagen-<variante>.jsonl an (gleiches Format). Klassenlisten der Köpfe stammen aus dem ganzen train.
 Keine Metrikdatei, keine Zeitmessung.
 
-Mit --lesen=<texte2.jsonl> (`fall`, `text`): Training auf ganz train wie sonst, dann nur die Fälle dieser Datei lesen
-und vorhersagen-<variante>.jsonl (gleiches Format) neu schreiben. Keine Metrikdatei, keine Zeitmessung.
+Mit --lesen=<texte2.jsonl> (`fall`, `text`): nach dem normalen Lauf (train → test, Metriken) zusätzlich die Fälle dieser
+Datei lesen und als vorhersagen-<variante>-s2.jsonl (gleiches Format) schreiben.
+
+Mit --tokenizer=bert: BertTokenizerFast aus vocab.txt mit do_lower_case=False statt AutoTokenizer und BertModel statt
+AutoModel (für deepset/gbert-base: dessen AutoTokenizer bildet unter transformers 5 alle Wörter auf [UNK] ab, und die
+config.json hat keinen model_type).
 """
 import json
 import os
@@ -25,7 +29,7 @@ import time
 import numpy as np
 import torch
 from sklearn.metrics import accuracy_score, f1_score
-from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warmup
+from transformers import AutoModel, AutoTokenizer, BertModel, BertTokenizerFast, get_linear_schedule_with_warmup
 
 schalter = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
 argv = [a for a in sys.argv if not a.startswith("--")]
@@ -47,11 +51,10 @@ daten = [json.loads(z) for z in open(os.path.join(AUS, "daten.jsonl"), encoding=
 train = [d for d in daten if d["split"] == "train"]
 test = [d for d in daten if d["split"] == "test"]
 klassen = {z: sorted({d["labels"][z] for d in train if d["labels"].get(z) is not None}) for z in ZIELE}
+extra = []
 if LESEN:
-    extra = [json.loads(z) for z in open(LESEN, encoding="utf8")]
-    texte.update({x["fall"]: praefix + x["text"] for x in extra})
-    test = [{"fall": x["fall"], "labels": {}} for x in extra]
-    print(f"Lesen: train {len(train)}, vorhersagen {len(test)}", flush=True)
+    extra = [{"fall": x["fall"], "labels": {}} for x in map(json.loads, open(LESEN, encoding="utf8"))]
+    texte.update({x["fall"]: praefix + x["text"] for x in map(json.loads, open(LESEN, encoding="utf8"))})
 if OOF:
     from sklearn.model_selection import StratifiedKFold
     gruppen = [str(d["labels"].get("kette")) for d in train]
@@ -65,13 +68,19 @@ def ziel_ids(d):
     return [klassen[z].index(d["labels"][z]) if d["labels"].get(z) in klassen[z] else -100 for z in ZIELE]
 
 
-tok = AutoTokenizer.from_pretrained(basis)
+if schalter.get("tokenizer") == "bert":
+    tok = BertTokenizerFast.from_pretrained(basis, do_lower_case=False)
+else:
+    tok = AutoTokenizer.from_pretrained(basis)
+_probe = tok("Die Schülerinnen erarbeiten in Gruppenarbeit eine Präsentation.")["input_ids"]
+print("Tokenizer", type(tok).__name__, "UNK im Probesatz:", sum(i == tok.unk_token_id for i in _probe), "von", len(_probe),
+      flush=True)
 
 
 class Modell(torch.nn.Module):
     def __init__(self):
         super().__init__()
-        self.enc = AutoModel.from_pretrained(basis)
+        self.enc = (BertModel if schalter.get("tokenizer") == "bert" else AutoModel).from_pretrained(basis)
         h = self.enc.config.hidden_size
         self.drop = torch.nn.Dropout(0.1)
         self.koepfe = torch.nn.ModuleList([torch.nn.Linear(h, len(klassen[z])) for z in ZIELE])
@@ -113,23 +122,34 @@ for ep in range(EPOCHEN):
 t_train = time.time() - t0
 
 model.eval()
-probs = {z: [] for z in ZIELE}
-with torch.no_grad():
-    for i in range(0, len(test), 32):
-        out = model(**batch(test[i:i + 32]))
-        for k, z in enumerate(ZIELE):
-            probs[z].extend(torch.softmax(out[k], -1).numpy())
-if OOF or LESEN:
-    with open(os.path.join(AUS, f"vorhersagen-{variante}.jsonl"), "a" if OOF else "w", encoding="utf8") as f:
-        for j, d in enumerate(test):
+
+
+def lesen(ds):
+    pr = {z: [] for z in ZIELE}
+    with torch.no_grad():
+        for i in range(0, len(ds), 32):
+            out = model(**batch(ds[i:i + 32]))
+            for k, z in enumerate(ZIELE):
+                pr[z].extend(torch.softmax(out[k], -1).numpy())
+    return pr
+
+
+def schreiben(datei, ds, pr, modus="w"):
+    with open(os.path.join(AUS, datei), modus, encoding="utf8") as f:
+        for j, d in enumerate(ds):
             zeile = {"fall": d["fall"]}
             for z in ZIELE:
-                p = probs[z][j]
+                p = pr[z][j]
                 o = p.argsort()[::-1]
                 zeile[z] = {"wert": klassen[z][o[0]], "p": round(float(p[o[0]]), 4),
                             "top3": [[klassen[z][i], round(float(p[i]), 4)] for i in o[:3]]}
             f.write(json.dumps(zeile, ensure_ascii=False) + "\n")
-    print(f"fertig Falte {FOLD + 1}/{OOF}" if OOF else "fertig Lesen", variante, round(t_train), "s", flush=True)
+
+
+probs = lesen(test)
+if OOF:
+    schreiben(f"vorhersagen-{variante}.jsonl", test, probs, "a")
+    print(f"fertig Falte {FOLD + 1}/{OOF}", variante, round(t_train), "s", flush=True)
     sys.exit(0)
 with torch.no_grad():
     zeiten = {}
@@ -166,4 +186,8 @@ with open(os.path.join(AUS, f"metriken-{variante}.json"), "w", encoding="utf8") 
                "verfahren": f"gemeinsamer Encoder + 10 Köpfe, Mean-Pooling, {EPOCHEN} Epochen, lr {LR}, lr Köpfe {LR_KOPF}, Batch 16",
                "trainingszeit_s": round(t_train, 1), "inferenz_ms_median": zeiten, "groesse_mb": round(groesse, 1),
                "ziele": ergebnis}, f, ensure_ascii=False, indent=1)
+if extra:
+    torch.set_num_threads(os.cpu_count() // 2 or 1)
+    schreiben(f"vorhersagen-{variante}-s2.jsonl", extra, lesen(extra))
+    print("gelesen:", len(extra), "Zusatzfälle", flush=True)
 print("fertig", variante, round(t_train), "s", zeiten, flush=True)
