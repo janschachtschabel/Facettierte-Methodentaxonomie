@@ -1,10 +1,16 @@
 """Feinabgestimmter Sequenzklassifikator: ein gemeinsamer Encoder, je Ziel ein linearer Kopf (Mehraufgaben-Training).
 
   python scripts/kettenfix/mehrkopf_lauf.py <variante> <basismodell> <praefix> <texte.jsonl> [epochen] [lr] [lr_koepfe]
+      [--oof=K --fold=I]
 
 Mean-Pooling, Summe der Kreuzentropien über die Ziele (fehlende Werte ausgelassen), AdamW, linearer Warmup 10 %,
 Batch 16, max 384 Tokens, Seed 42. Training nur auf split=train, Auswertung auf split=test.
 Schreibt vorhersagen-<variante>.jsonl und metriken-<variante>.json nach evaluation/kettenfix/setfit/.
+
+Mit --oof=K --fold=I (I = 0..K-1): K-fach-KV über split=train (StratifiedKFold nach `kette`, null als eigene Gruppe,
+shuffle, Seed 42). Trainiert auf den übrigen Falten, sagt Falte I vorher und hängt deren Zeilen an
+vorhersagen-<variante>.jsonl an (gleiches Format). Klassenlisten der Köpfe stammen aus dem ganzen train.
+Keine Metrikdatei, keine Zeitmessung.
 """
 import json
 import os
@@ -18,10 +24,13 @@ import torch
 from sklearn.metrics import accuracy_score, f1_score
 from transformers import AutoModel, AutoTokenizer, get_linear_schedule_with_warmup
 
-variante, basis, praefix, texte_datei = sys.argv[1:5]
-EPOCHEN = int(sys.argv[5]) if len(sys.argv) > 5 else 4
-LR = float(sys.argv[6]) if len(sys.argv) > 6 else 5e-5
-LR_KOPF = float(sys.argv[7]) if len(sys.argv) > 7 else LR
+schalter = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
+argv = [a for a in sys.argv if not a.startswith("--")]
+variante, basis, praefix, texte_datei = argv[1:5]
+EPOCHEN = int(argv[5]) if len(argv) > 5 else 4
+LR = float(argv[6]) if len(argv) > 6 else 5e-5
+LR_KOPF = float(argv[7]) if len(argv) > 7 else LR
+OOF, FOLD = int(schalter.get("oof", 0)), int(schalter.get("fold", -1))
 HIER = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 AUS = os.path.join(HIER, "evaluation", "kettenfix", "setfit")
 ZIELE = ["ausgangspunkt", "arbeitsgegenstand", "hauptarbeitsform", "stundenprodukt", "stundenfunktion", "sozialform",
@@ -34,6 +43,13 @@ daten = [json.loads(z) for z in open(os.path.join(AUS, "daten.jsonl"), encoding=
 train = [d for d in daten if d["split"] == "train"]
 test = [d for d in daten if d["split"] == "test"]
 klassen = {z: sorted({d["labels"][z] for d in train if d["labels"].get(z) is not None}) for z in ZIELE}
+if OOF:
+    from sklearn.model_selection import StratifiedKFold
+    gruppen = [str(d["labels"].get("kette")) for d in train]
+    falten = list(StratifiedKFold(n_splits=OOF, shuffle=True, random_state=42).split(np.zeros(len(train)), gruppen))
+    tr_idx, te_idx = falten[FOLD]
+    train, test = [train[i] for i in tr_idx], [train[i] for i in te_idx]
+    print(f"Falte {FOLD + 1}/{OOF}: train {len(train)}, vorhersagen {len(test)}", flush=True)
 
 
 def ziel_ids(d):
@@ -94,6 +110,19 @@ with torch.no_grad():
         out = model(**batch(test[i:i + 32]))
         for k, z in enumerate(ZIELE):
             probs[z].extend(torch.softmax(out[k], -1).numpy())
+if OOF:
+    with open(os.path.join(AUS, f"vorhersagen-{variante}.jsonl"), "a", encoding="utf8") as f:
+        for j, d in enumerate(test):
+            zeile = {"fall": d["fall"]}
+            for z in ZIELE:
+                p = probs[z][j]
+                o = p.argsort()[::-1]
+                zeile[z] = {"wert": klassen[z][o[0]], "p": round(float(p[o[0]]), 4),
+                            "top3": [[klassen[z][i], round(float(p[i]), 4)] for i in o[:3]]}
+            f.write(json.dumps(zeile, ensure_ascii=False) + "\n")
+    print(f"fertig Falte {FOLD + 1}/{OOF}", variante, round(t_train), "s", flush=True)
+    sys.exit(0)
+with torch.no_grad():
     zeiten = {}
     for name, n in [("1thread", 1), ("alle", os.cpu_count() // 2 or 1)]:
         torch.set_num_threads(n)
