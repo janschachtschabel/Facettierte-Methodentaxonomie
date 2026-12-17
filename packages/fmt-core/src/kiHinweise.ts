@@ -30,5 +30,6 @@ export const MCP_HINWEISE = [
     'Kann oder will der Nutzer nicht antworten, plane trotzdem weiter und nenne die Annahmen aus pflichtangaben.angenommen. ' +
     '3. regelmeldungen mit Grundlage weitergeben; teilgruppenMethoden, zusatzphasen und begleitstrang sind Vorschläge. ' +
     'Weitere Argumente eines Werkzeugs: describe_vocabulary feld:<Werkzeug>.',
+  'Lies aus dem Text je einen Wert der Stundenmerkmale ausgangspunkt, arbeitsgegenstand, hauptarbeitsform, stundenprodukt, stundenfunktion, sozialform, vorlauf sowie zielart und handlung und gib sie in facetten mit: ab drei wählen sie den Ablauf erklärbar.',
   'Methoden, Reihenfolge, Dauer und Kernkomponenten bleiben wie im Katalog. Kennzeichne, was übernommen und was von dir erzeugt ist. Wirkung nur mit Evidenzgrad und Geltung. Keine Namen, keine Diagnosen.'
 ].join('\n');

@@ -1,4 +1,5 @@
 import { modellDarf, modellKette } from './kettenmodell.js';
+import { STUNDENMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
@@ -83,6 +84,20 @@ const KETTENMODELL_ALLE = typeof process !== 'undefined' && process.env?.FMT_KET
  * Nur für Messungen (scripts/modell-messung/methodengold.mts): ordnet die Kandidaten eines Kettenschritts vor der Wahl
  * um, z. B. nach einem Reranker. Im Betrieb nie gesetzt.
  */
+/** Bezeichnungen der Felder in der Begründung der wertebasierten Kettenwahl. */
+const FELD_BEZEICHNUNG: Record<string, string> = {
+  ausgangspunkt: 'Ausgangspunkt',
+  arbeitsgegenstand: 'Arbeitsgegenstand',
+  hauptarbeitsform: 'Arbeitsform',
+  stundenprodukt: 'Produkt',
+  stundenfunktion: 'Funktion',
+  sozialform: 'Sozialform',
+  vorlauf: 'Vorlauf',
+  zielart: 'Zielart',
+  handlung: 'Lernhandlung',
+  handlung2: 'Lernhandlung'
+};
+
 export const messHaken: {
   umordnen?: (ort: { text: string; kette: string; schritt: string }, kandidaten: Baustein[]) => Baustein[];
 } = {};
@@ -574,6 +589,55 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       stufe: 4,
       bedeutung: 'Bildungsstufe',
       werte: opts(values(scheme('bildungsstufe')))
+    },
+    {
+      feld: 'ausgangspunkt',
+      typ: 'code',
+      bedeutung:
+        'Ausgangspunkt der Stunde: wovon die Hauptarbeit ausgeht (Sachfrage, Erfahrung, Problem oder Fall, Streitfrage, Werk, Vorhaben, Können, Lernstand). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('ausgangspunkt')))
+    },
+    {
+      feld: 'arbeitsgegenstand',
+      typ: 'code',
+      bedeutung:
+        'Arbeitsgegenstand der Stunde: woran die Lernenden hauptsächlich arbeiten. Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('arbeitsgegenstand')))
+    },
+    {
+      feld: 'hauptarbeitsform',
+      typ: 'code',
+      bedeutung:
+        'Hauptarbeitsform der Stunde: was die Lernenden die meiste Zeit tun. Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('hauptarbeitsform')))
+    },
+    {
+      feld: 'stundenprodukt',
+      typ: 'code',
+      bedeutung:
+        'Produkt der Stunde: was am Ende der Hauptarbeit steht. Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('stundenprodukt')))
+    },
+    {
+      feld: 'stundenfunktion',
+      typ: 'code',
+      bedeutung:
+        'Funktion der Stunde im Lernweg (Einführung, Erarbeitung, Üben, Vertiefung, Transfer, Prüfungsvorbereitung, Diagnose). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('stundenfunktion')))
+    },
+    {
+      feld: 'sozialform',
+      typ: 'code',
+      bedeutung:
+        'Sozialform der Hauptarbeit in der Stunde (Plenum, einzeln, Partner, Gruppen gleich oder arbeitsteilig, Stationen). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('sozialform')))
+    },
+    {
+      feld: 'vorlauf',
+      typ: 'code',
+      bedeutung:
+        'Vorlauf: ob die Lernenden den Input vor der Stunde selbst aufgenommen haben (Selbstlernphase, z. B. Flipped Classroom). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
+      werte: opts(values(scheme('vorlauf')))
     },
     {
       feld: 'planungsprofil',
@@ -3837,12 +3901,45 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           regelGrund = 'ps-i';
         }
       }
+      // Wertebasierte Kettenwahl (Kettenfix 2026-12-17, Bericht 3.10/3.11): Sind mindestens drei Stundenmerkmale gesetzt
+      // (etwa vom Sprachmodell der Nutzenden gelesen oder im Baukasten gewählt), wählt eine feste Gewichtstabelle die Kette
+      // aus ihnen, der genannten Zielart und den genannten Lernhandlungen. Viele Werte dämpfen eine einzelne Fehlerkennung;
+      // die tragenden Werte werden genannt. Ein genannter Zieltyp bleibt; eine aus dem Text gelesene Zielart zählt nicht mit.
+      const werteWahl =
+        data.kettenwerte && !given(anfrage.zieltyp)
+          ? werteKette(
+            data.kettenwerte,
+            {
+              ...Object.fromEntries(STUNDENMERKMALE.map((m) => [m, given(anfrage[m]) ? String(anfrage[m]) : undefined])),
+              zielart: given(anfrage.zielart) && anfrage.zielartAusText !== true ? String(anfrage.zielart) : undefined,
+              handlung: given(anfrage.handlung) ? String(anfrage.handlung) : undefined,
+              handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined
+            },
+            (id) => chains.has(id)
+          )
+          : null;
+      const werteKetteGewaehlt = werteWahl ? chains.get(werteWahl.kette) : undefined;
+      if (werteWahl && werteKetteGewaehlt) {
+        // Lernhandlungen tragen ihre Bezeichnung aus ZIELART_NACH_HANDLUNG (das Vokabular actions ist kein Schema hier).
+        const wertLabel = (feld: string, wert: string) =>
+          feld === 'handlung' || feld === 'handlung2' ? (ZIELART_NACH_HANDLUNG[wert]?.label ?? wert) : label(feld, wert);
+        const traeger = werteWahl.gruende.map((g) => `${FELD_BEZEICHNUNG[g.feld] ?? g.feld} „${wertLabel(g.feld, g.wert)}“`);
+        zielAnnahmen.push({
+          feld: 'zieltyp',
+          wert: werteKetteGewaehlt.id,
+          grund: `Ablauf „${werteKetteGewaehlt.label}“ aus den Stundenmerkmalen gewählt (Gewichtstabelle, ${Math.round(werteWahl.p * 100)} %)${traeger.length ? `; tragend: ${traeger.join(', ')}` : ''}.`
+        });
+        wahl = { kette: werteKetteGewaehlt, grund: 'werte' };
+        chainGuessed = true;
+        regelGrund = 'werte';
+      }
       // Gelernte Kettenwahl (Kettenfix 2026-12-16): wo die Kette aus dem Text erschlossen wird (keine genannte Kette, keine
       // genannte Zielart; eine vom Server aus dem Text gelesene Zielart zählt als erschlossen), wählt das Modell eine andere
       // Kette, wenn es sie mit Vorsprung vor der Regelkette sieht. Eine Kette, die der Rahmen nicht füllen kann, weicht wie
       // eine aus einem Verb geratene dem Konzeptaufbau.
       if (
         data.kettenmodell &&
+        regelGrund !== 'werte' &&
         given(anfrage.text) &&
         !given(anfrage.zieltyp) &&
         (!given(anfrage.zielart) || anfrage.zielartAusText === true) &&

@@ -293,6 +293,11 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   if (mmEinstellung === 'aus') bundle.methodenmodell = undefined;
   else if (mmEinstellung) bundle.methodenmodell = JSON.parse(fs.readFileSync(mmEinstellung, 'utf8'));
 
+  // FMT_KETTENWERTE: "aus" wählt die Kette ohne Stundenmerkmale, ein Dateipfad lädt eine andere Gewichtstabelle.
+  const kwEinstellung = process.env.FMT_KETTENWERTE;
+  if (kwEinstellung === 'aus') bundle.kettenwerte = undefined;
+  else if (kwEinstellung) bundle.kettenwerte = JSON.parse(fs.readFileSync(kwEinstellung, 'utf8'));
+
   const data: FmtData = {
     VERSION: bundle.version,
     NS: bundle.NS,
@@ -308,6 +313,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     ketten: bundle.ketten,
     kettenmodell: bundle.kettenmodell,
     methodenmodell: bundle.methodenmodell,
+    kettenwerte: bundle.kettenwerte,
     regeln: bundle.regeln,
     teilgruppen: bundle.teilgruppen,
     planungsprofile: bundle.planungsprofile,

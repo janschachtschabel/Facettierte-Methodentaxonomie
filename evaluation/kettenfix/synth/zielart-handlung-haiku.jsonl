@@ -1,0 +1,190 @@
+{"fall": "s-02-038", "zielart": "problemloesen", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-04-048", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-03-024", "zielart": "kondition", "handlung": ["act.perform_movement", "act.monitor_adjust"]}
+{"fall": "s-01-009", "zielart": "konzepte", "handlung": ["act.create"]}
+{"fall": "s-04-008", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "s-04-055", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-03-045", "zielart": "handlung", "handlung": ["act.analyse", "act.investigate"]}
+{"fall": "s-01-023", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "s-04-036", "zielart": "gestalten", "handlung": ["act.plan", "act.create"]}
+{"fall": "s-02-011", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.create"]}
+{"fall": "s-02-036", "zielart": "problemloesen", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-02-003", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-03-022", "zielart": "kondition", "handlung": ["act.perform_movement", "act.compare"]}
+{"fall": "s-02-044", "zielart": "gestalten", "handlung": ["act.create", "act.observe"]}
+{"fall": "s-03-028", "zielart": "kondition", "handlung": ["act.perform_movement", "act.monitor_adjust"]}
+{"fall": "s-03-020", "zielart": "kondition", "handlung": ["act.perform_movement"]}
+{"fall": "s-01-008", "zielart": "konzepte", "handlung": ["act.ask"]}
+{"fall": "s-02-013", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-01-044", "zielart": "fakten", "handlung": ["act.monitor_adjust", "act.recall"]}
+{"fall": "s-03-038", "zielart": "problemloesen", "handlung": ["act.analyse", "act.investigate"]}
+{"fall": "s-03-016", "zielart": "kondition", "handlung": ["act.perform_movement", "act.monitor_adjust"]}
+{"fall": "s-02-008", "zielart": "bewegung", "handlung": ["act.perform_artistic"]}
+{"fall": "s-02-039", "zielart": "problemloesen", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-01-025", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.recall"]}
+{"fall": "s-02-004", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.write"]}
+{"fall": "s-02-043", "zielart": "problemloesen", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-01-001", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.analyse"]}
+{"fall": "s-02-032", "zielart": "problemloesen", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-02-021", "zielart": "simulation", "handlung": ["act.ask"]}
+{"fall": "s-04-013", "zielart": "handlung", "handlung": ["act.judge", "act.give_feedback"]}
+{"fall": "s-04-039", "zielart": "gestalten", "handlung": ["act.plan", "act.perform_artistic"]}
+{"fall": "s-02-041", "zielart": "handlung", "handlung": ["act.create", "act.give_feedback"]}
+{"fall": "s-03-008", "zielart": "erfahrung", "handlung": ["act.monitor_adjust", "act.describe"]}
+{"fall": "s-01-042", "zielart": "simulation", "handlung": ["act.present", "act.judge"]}
+{"fall": "s-04-027", "zielart": "problemloesen", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "s-04-001", "zielart": "prozeduren", "handlung": ["act.judge", "act.give_feedback"]}
+{"fall": "s-03-019", "zielart": "kondition", "handlung": ["act.perform_movement"]}
+{"fall": "s-04-044", "zielart": "gestalten", "handlung": ["act.plan", "act.create"]}
+{"fall": "s-03-002", "zielart": "erfahrung", "handlung": ["act.negotiate", "act.ask"]}
+{"fall": "s-01-027", "zielart": "fakten", "handlung": ["act.write", "act.analyse"]}
+{"fall": "s-04-031", "zielart": "prozeduren", "handlung": ["act.ask"]}
+{"fall": "s-02-022", "zielart": "prozeduren", "handlung": ["act.describe", "act.listen_watch"]}
+{"fall": "s-02-001", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-04-028", "zielart": "rezeption", "handlung": ["act.analyse", "act.justify"]}
+{"fall": "s-01-038", "zielart": "prozeduren", "handlung": ["act.translate"]}
+{"fall": "s-04-023", "zielart": "prozeduren", "handlung": ["act.explore", "act.execute_procedure"]}
+{"fall": "s-02-002", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "s-01-004", "zielart": "konzepte", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "s-01-019", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-01-011", "zielart": "konzepte", "handlung": ["act.explain", "act.ask"]}
+{"fall": "s-04-016", "zielart": "konzepte", "handlung": ["act.investigate", "act.describe"]}
+{"fall": "s-03-030", "zielart": "kondition", "handlung": ["act.perform_movement"]}
+{"fall": "s-02-012", "zielart": "konzepte", "handlung": ["act.create", "act.explain"]}
+{"fall": "s-04-003", "zielart": "urteilen", "handlung": ["act.judge", "act.give_feedback"]}
+{"fall": "s-04-032", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "s-02-025", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "s-02-014", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-01-006", "zielart": "prozeduren", "handlung": ["act.describe", "act.ask"]}
+{"fall": "s-04-041", "zielart": "gestalten", "handlung": ["act.plan", "act.create"]}
+{"fall": "s-04-012", "zielart": "gestalten", "handlung": ["act.create", "act.judge"]}
+{"fall": "s-01-031", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-02-034", "zielart": "problemloesen", "handlung": ["act.create", "act.investigate"]}
+{"fall": "s-03-035", "zielart": "handlung", "handlung": ["act.investigate", "act.plan"]}
+{"fall": "s-03-036", "zielart": "problemloesen", "handlung": ["act.investigate", "act.present"]}
+{"fall": "s-03-034", "zielart": "problemloesen", "handlung": ["act.investigate", "act.analyse"]}
+{"fall": "s-01-012", "zielart": "problemloesen", "handlung": ["act.analyse", "act.justify"]}
+{"fall": "s-04-026", "zielart": "problemloesen", "handlung": ["act.analyse", "act.execute_procedure"]}
+{"fall": "s-04-019", "zielart": "konzepte", "handlung": ["act.explore", "act.observe"]}
+{"fall": "s-04-011", "zielart": "prozeduren", "handlung": ["act.give_feedback", "act.write"]}
+{"fall": "s-04-017", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-03-025", "zielart": "kondition", "handlung": ["act.perform_movement", "act.compare"]}
+{"fall": "s-03-043", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "s-04-006", "zielart": "urteilen", "handlung": ["act.judge", "act.give_feedback"]}
+{"fall": "s-03-010", "zielart": "erfahrung", "handlung": ["act.describe", "act.plan"]}
+{"fall": "s-01-028", "zielart": "fakten", "handlung": ["act.read", "act.recall"]}
+{"fall": "s-03-042", "zielart": "urteilen", "handlung": ["act.analyse", "act.justify"]}
+{"fall": "s-01-020", "zielart": "konzepte", "handlung": ["act.describe", "act.justify"]}
+{"fall": "s-03-029", "zielart": "kondition", "handlung": ["act.perform_movement", "act.monitor_adjust"]}
+{"fall": "s-03-005", "zielart": "erfahrung", "handlung": ["act.describe", "act.ask"]}
+{"fall": "s-01-024", "zielart": "prozeduren", "handlung": ["act.listen_watch", "act.monitor_adjust"]}
+{"fall": "s-04-030", "zielart": "problemloesen", "handlung": ["act.explain", "act.justify"]}
+{"fall": "s-02-031", "zielart": "problemloesen", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-02-045", "zielart": "gestalten", "handlung": ["act.create", "act.observe"]}
+{"fall": "s-02-007", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-04-022", "zielart": "konzepte", "handlung": ["act.investigate", "act.compare"]}
+{"fall": "s-02-023", "zielart": "prozeduren", "handlung": ["act.describe", "act.listen_watch"]}
+{"fall": "s-02-028", "zielart": "simulation", "handlung": ["act.ask", "act.judge"]}
+{"fall": "s-04-021", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-03-012", "zielart": "erfahrung", "handlung": ["act.describe", "act.plan"]}
+{"fall": "s-02-018", "zielart": "simulation", "handlung": ["act.ask", "act.negotiate"]}
+{"fall": "s-01-010", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.observe"]}
+{"fall": "s-01-034", "zielart": "simulation", "handlung": ["act.present", "act.give_feedback"]}
+{"fall": "s-03-027", "zielart": "kondition", "handlung": ["act.perform_movement", "act.monitor_adjust"]}
+{"fall": "s-01-026", "zielart": "konzepte", "handlung": ["act.explain"]}
+{"fall": "s-04-052", "zielart": "konzepte", "handlung": ["act.recall", "act.justify"]}
+{"fall": "s-04-015", "zielart": "urteilen", "handlung": ["act.judge", "act.give_feedback"]}
+{"fall": "s-04-037", "zielart": "gestalten", "handlung": ["act.plan", "act.create"]}
+{"fall": "s-02-016", "zielart": "problemloesen", "handlung": ["act.negotiate", "act.present"]}
+{"fall": "s-04-040", "zielart": "handlung", "handlung": ["act.plan", "act.create"]}
+{"fall": "s-03-037", "zielart": "problemloesen", "handlung": ["act.investigate", "act.analyse"]}
+{"fall": "s-02-015", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-01-003", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "s-03-031", "zielart": "problemloesen", "handlung": ["act.analyse", "act.plan"]}
+{"fall": "s-03-007", "zielart": "erfahrung", "handlung": ["act.describe", "act.negotiate"]}
+{"fall": "s-04-043", "zielart": "gestalten", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-04-024", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-03-023", "zielart": "kondition", "handlung": ["act.perform_movement", "act.monitor_adjust"]}
+{"fall": "s-01-035", "zielart": "konzepte", "handlung": ["act.analyse", "act.create"]}
+{"fall": "s-03-011", "zielart": "erfahrung", "handlung": ["act.describe", "act.negotiate"]}
+{"fall": "s-04-051", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.perform_movement"]}
+{"fall": "s-02-029", "zielart": "simulation", "handlung": ["act.negotiate", "act.ask"]}
+{"fall": "s-04-033", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.write"]}
+{"fall": "s-01-043", "zielart": "prozeduren", "handlung": ["act.analyse", "act.write"]}
+{"fall": "s-01-022", "zielart": "konzepte", "handlung": ["act.compare"]}
+{"fall": "s-01-041", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.justify"]}
+{"fall": "s-04-050", "zielart": "fakten", "handlung": ["act.recall", "act.create"]}
+{"fall": "s-01-040", "zielart": "handlung", "handlung": ["act.plan", "act.execute_procedure"]}
+{"fall": "s-04-025", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "s-01-033", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.recall"]}
+{"fall": "s-04-014", "zielart": "prozeduren", "handlung": ["act.give_feedback", "act.judge"]}
+{"fall": "s-03-026", "zielart": "kondition", "handlung": ["act.perform_movement", "act.monitor_adjust"]}
+{"fall": "s-04-038", "zielart": "gestalten", "handlung": ["act.plan", "act.create"]}
+{"fall": "s-03-041", "zielart": "handlung", "handlung": ["act.analyse", "act.investigate"]}
+{"fall": "s-04-045", "zielart": "gestalten", "handlung": ["act.analyse", "act.plan"]}
+{"fall": "s-04-054", "zielart": "handlung", "handlung": ["act.judge", "act.justify"]}
+{"fall": "s-04-053", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-04-005", "zielart": "urteilen", "handlung": ["act.judge", "act.give_feedback"]}
+{"fall": "s-02-005", "zielart": "bewegung", "handlung": ["act.perform_movement"]}
+{"fall": "s-02-026", "zielart": "prozeduren", "handlung": ["act.ask", "act.present"]}
+{"fall": "s-01-017", "zielart": "prozeduren", "handlung": ["act.read"]}
+{"fall": "s-02-024", "zielart": "simulation", "handlung": ["act.negotiate", "act.write"]}
+{"fall": "s-01-015", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "s-03-003", "zielart": "erfahrung", "handlung": ["act.describe", "act.negotiate"]}
+{"fall": "s-04-042", "zielart": "gestalten", "handlung": ["act.write", "act.negotiate"]}
+{"fall": "s-02-010", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-01-030", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-02-017", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "s-03-014", "zielart": "erfahrung", "handlung": ["act.explore", "act.describe"]}
+{"fall": "s-01-002", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.ask"]}
+{"fall": "s-04-010", "zielart": "prozeduren", "handlung": ["act.give_feedback", "act.judge"]}
+{"fall": "s-03-033", "zielart": "problemloesen", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "s-01-013", "zielart": "konzepte", "handlung": ["act.perform_artistic", "act.create"]}
+{"fall": "s-03-001", "zielart": "erfahrung", "handlung": ["act.describe", "act.monitor_adjust"]}
+{"fall": "s-01-014", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-03-006", "zielart": "erfahrung", "handlung": ["act.monitor_adjust", "act.plan"]}
+{"fall": "s-03-021", "zielart": "kondition", "handlung": ["act.perform_movement", "act.monitor_adjust"]}
+{"fall": "s-01-005", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-02-042", "zielart": "problemloesen", "handlung": ["act.create", "act.investigate"]}
+{"fall": "s-04-018", "zielart": "bewegung", "handlung": ["act.perform_movement", "act.give_feedback"]}
+{"fall": "s-04-020", "zielart": "bewegung", "handlung": ["act.perform_movement", "act.judge"]}
+{"fall": "s-01-037", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.judge"]}
+{"fall": "s-03-032", "zielart": "handlung", "handlung": ["act.analyse", "act.investigate"]}
+{"fall": "s-03-040", "zielart": "problemloesen", "handlung": ["act.analyse", "act.present"]}
+{"fall": "s-01-021", "zielart": "prozeduren", "handlung": ["act.read", "act.write"]}
+{"fall": "s-03-015", "zielart": "erfahrung", "handlung": ["act.describe", "act.write"]}
+{"fall": "s-02-035", "zielart": "handlung", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-01-018", "zielart": "prozeduren", "handlung": ["act.write", "act.judge"]}
+{"fall": "s-01-032", "zielart": "prozeduren", "handlung": ["act.create", "act.compare"]}
+{"fall": "s-04-047", "zielart": "fakten", "handlung": ["act.recall", "act.write"]}
+{"fall": "s-02-040", "zielart": "gestalten", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-02-009", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-04-009", "zielart": "gestalten", "handlung": ["act.give_feedback", "act.create"]}
+{"fall": "s-04-002", "zielart": "prozeduren", "handlung": ["act.give_feedback", "act.write"]}
+{"fall": "s-01-039", "zielart": "fakten", "handlung": ["act.recall", "act.execute_procedure"]}
+{"fall": "s-02-006", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-04-034", "zielart": "konzepte", "handlung": ["act.analyse", "act.justify"]}
+{"fall": "s-01-016", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-04-007", "zielart": "prozeduren", "handlung": ["act.give_feedback", "act.write"]}
+{"fall": "s-01-036", "zielart": "fakten", "handlung": ["act.recall", "act.explain"]}
+{"fall": "s-03-013", "zielart": "erfahrung", "handlung": ["act.monitor_adjust", "act.explore"]}
+{"fall": "s-04-029", "zielart": "problemloesen", "handlung": ["act.analyse", "act.write"]}
+{"fall": "s-02-037", "zielart": "gestalten", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-03-039", "zielart": "problemloesen", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "s-02-020", "zielart": "simulation", "handlung": ["act.negotiate", "act.ask"]}
+{"fall": "s-03-018", "zielart": "kondition", "handlung": ["act.perform_movement", "act.monitor_adjust"]}
+{"fall": "s-03-009", "zielart": "erfahrung", "handlung": ["act.perform_movement", "act.describe"]}
+{"fall": "s-02-019", "zielart": "gestalten", "handlung": ["act.create", "act.listen_watch"]}
+{"fall": "s-01-007", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.analyse"]}
+{"fall": "s-01-029", "zielart": "bewegung", "handlung": ["act.perform_artistic"]}
+{"fall": "s-02-027", "zielart": "gestalten", "handlung": ["act.write", "act.create"]}
+{"fall": "s-04-035", "zielart": "konzepte", "handlung": ["act.explain", "act.explore"]}
+{"fall": "s-04-004", "zielart": "gestalten", "handlung": ["act.give_feedback", "act.create"]}
+{"fall": "s-04-049", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-04-046", "zielart": "prozeduren", "handlung": ["act.execute_procedure"]}
+{"fall": "s-01-045", "zielart": "prozeduren", "handlung": ["act.write", "act.judge"]}
+{"fall": "s-02-030", "zielart": "simulation", "handlung": ["act.negotiate", "act.ask"]}
+{"fall": "s-03-004", "zielart": "erfahrung", "handlung": ["act.monitor_adjust", "act.describe"]}
+{"fall": "s-02-033", "zielart": "problemloesen", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-03-017", "zielart": "kondition", "handlung": ["act.perform_movement", "act.monitor_adjust"]}
+{"fall": "s-03-044", "zielart": "problemloesen", "handlung": ["act.analyse", "act.judge"]}

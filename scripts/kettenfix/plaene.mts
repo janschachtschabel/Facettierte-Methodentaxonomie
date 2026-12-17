@@ -3,7 +3,7 @@
  *
  *   npx tsx scripts/kettenfix/plaene.mts <ausgabe.jsonl> [repo-wurzel]
  *
- * FAELLE=pf beschränkt auf Sätze (w WLO-Grundsatz, p Prüfsatz, f Frischsatz, q 300er).
+ * FAELLE=pf beschränkt auf Sätze (w WLO-Grundsatz, p Prüfsatz, f Frischsatz, q 300er, s synthetische Zusatzszenarien).
  * Mit einer zweiten Repo-Wurzel (z. B. einem git worktree) läuft derselbe Satz gegen jenen Stand. Varianten im selben
  * Stand laufen über Umgebungsschalter des Laufzeitcodes. Je Fall: Kette, Grund und die Zeilen der Stundentafel.
  */
@@ -34,7 +34,29 @@ for (const datei of Object.keys(KUERZEL))
   for (const f of ladeFaelleReal(datei)) faelle.push({ fall: `${KUERZEL[datei]}-${String(f.wlo_id).slice(0, 8)}`, text: eingabeText(f) });
 const q = JSON.parse(fs.readFileSync(path.join(HIER, 'apps/server/test/qualitaet300/faelle.json'), 'utf8')).faelle;
 for (const f of q) faelle.push({ fall: `q-${f.id}`, text: f.text });
+// s: gezielt geschriebene Zusatzszenarien für seltene Ketten und Werte (synthetisch, evaluation/kettenfix/synth).
+for (const z of fs.readFileSync(path.join(HIER, 'evaluation/kettenfix/synth/szenarien.jsonl'), 'utf8').split('\n').filter(Boolean)) {
+  const d = JSON.parse(z);
+  faelle.push({ fall: d.fall, text: d.text });
+}
 
+// FMT_LESEN=<jsonl>: je Fall vorab gelesene Kette (zieltyp), Zielart, Lernhandlung und Stundenmerkmale (z. B. von einem
+// Sprachmodell) als Anfragefelder.
+const LESEN: Record<string, any> = {};
+if (process.env.FMT_LESEN)
+  for (const z of fs.readFileSync(process.env.FMT_LESEN, 'utf8').split('\n').filter(Boolean)) {
+    const d = JSON.parse(z);
+    LESEN[d.fall] = d;
+  }
+const STUNDENMERKMAL_NAMEN: Record<string, string> = {
+  ausgangspunkt: 'ausgangspunkt',
+  arbeitsgegenstand: 'arbeitsgegenstand',
+  hauptarbeitsform: 'hauptarbeitsform',
+  stundenprodukt: 'produkt',
+  stundenfunktion: 'funktion',
+  sozialform: 'organisation',
+  vorlauf: 'vorlauf'
+};
 const nur = process.env.FAELLE ? new Set(process.env.FAELLE.split('')) : null;
 const zeilen: string[] = [];
 for (const f of faelle) {
@@ -42,7 +64,20 @@ for (const f of faelle) {
   letzte = null;
   let plan: any;
   try {
-    plan = await buildScenarioPlanZeroLlm(store, { text: f.text, umfang: 'kompakt' } as any);
+    const l = LESEN[f.fall];
+    const hs = ((l?.handlung as string[]) || []).filter((h) => store.suchkern.suche.aktionen.has(h));
+    // Stundenmerkmale (Kettenfix 2026-12-17) unter ihrem Feldnamen oder dem Namen der Lesung (produkt, funktion, organisation).
+    const merkmale = l
+      ? Object.fromEntries(
+        Object.entries(STUNDENMERKMAL_NAMEN)
+          .map(([feld, lesung]) => [feld, l[feld] ?? l[lesung]])
+          .filter(([, w]) => typeof w === 'string' && w)
+      )
+      : {};
+    const felder = l
+      ? { ...(l.zieltyp ? { zieltyp: l.zieltyp } : {}), ...(l.zielart ? { zielart: l.zielart } : {}), ...(hs[0] ? { handlung: hs[0] } : {}), ...(hs[1] ? { handlung2: hs[1] } : {}), ...merkmale }
+      : {};
+    plan = await buildScenarioPlanZeroLlm(store, { text: f.text, umfang: 'kompakt', ...felder } as any);
   } catch (e) {
     plan = { fehler: String(e) };
   }
@@ -59,7 +94,8 @@ for (const f of faelle) {
       modus: plan.modus ?? (tafel.length ? 'ablauf' : 'phase'),
       methoden: (plan.thematischeTabelle || []).map((r: any) => r.methodId),
       tafel: tafel.length ? tafel : vorschlaege.map((v: string) => `Vorschlag: ${v}`),
-      hinweise: (plan.hinweise || []).slice(0, 6)
+      hinweise: (plan.hinweise || []).slice(0, 6),
+      ...(plan.fehler ? { fehler: plan.fehler } : {})
     })
   );
 }

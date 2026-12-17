@@ -5,6 +5,7 @@ import type { WloMaterialrollen } from './types.js';
 import type { MaterialAuszeichnung, MaterialVokabulare } from './materialentwurf.js';
 import type { QualitaetEntwurf } from './fmt4/qualitaet.js';
 import type { Kettenmodell } from './kettenmodell.js';
+import type { Kettenwerte } from './kettenwerte.js';
 import type { Methodenmodell } from './methodenmodell.js';
 import type { Arrangement, Aussageart, Baustein, FacetMeta, FmtData, FmtMeta, Funktionskette, Passungsregel, Merkmal, Scheme, PlanungsprofileRegelsatz, TeilgruppenRegelsatz, WFeld } from './types.js';
 
@@ -58,6 +59,8 @@ export function loadFmtData(dataDir: string): FmtData {
   const kettenmodell = fs.existsSync(path.join(dataDir, 'kettenmodell.json')) ? readJson<Kettenmodell>('kettenmodell.json') : undefined;
   // Gelernte Methodenreihenfolge je Kettenschritt (Kettenfix 2026-12-17), optional.
   const methodenmodell = fs.existsSync(path.join(dataDir, 'methodenmodell.json')) ? readJson<Methodenmodell>('methodenmodell.json') : undefined;
+  // Wertebasierte Kettenwahl aus Stundenmerkmalen (Kettenfix 2026-12-17), optional.
+  const kettenwerte = fs.existsSync(path.join(dataDir, 'kettenwerte.json')) ? readJson<Kettenwerte>('kettenwerte.json') : undefined;
 
   return {
     VERSION: meta.version,
@@ -74,6 +77,7 @@ export function loadFmtData(dataDir: string): FmtData {
     ketten,
     kettenmodell,
     methodenmodell,
+    kettenwerte,
     regeln,
     teilgruppen,
     planungsprofile,

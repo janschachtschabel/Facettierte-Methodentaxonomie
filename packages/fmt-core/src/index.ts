@@ -7,6 +7,8 @@ export type { FmtSearch } from './suche.js';
 export { createMatcher, FmtRequestError, ZAHL_GRENZEN, unbekannterWert, zahlFehler } from './zuordnung.js';
 export { kettenMerkmale, kettenWahrscheinlichkeiten, modellDarf, modellKette } from './kettenmodell.js';
 export type { Kettenmodell } from './kettenmodell.js';
+export { STUNDENMERKMALE, STUNDENMERKMALE_MIN, stundenmerkmaleGesetzt, werteKette } from './kettenwerte.js';
+export type { Kettenwerte, WerteGrund, WerteWahl } from './kettenwerte.js';
 export { methodenMerkmale, methodenScore, modellUmordnen } from './methodenmodell.js';
 export type { Methodenmodell } from './methodenmodell.js';
 export type { FeldFehler, FmtMatcher, ZahlGrenze } from './zuordnung.js';

@@ -77,6 +77,205 @@ Auf dem Satz, an dem v2 entwickelt wurde, ist v2 gut, auf realen WLO-Plänen deu
 
 Als zusätzliche Merkmale im gelernten Kettenmodell (freies Modell, Basis CV 70,0 %, Holdout p+f trainiert auf q+w 66,3 %): v2-Gesamtpunkte je Kette 73,6 % / 68,7 %, alle sieben Felder 73,1 % / 66,0 %, einzelne Felder 69,9–72,9 % / 65,6–67,7 %. Der Gewinn im Holdout (+2,4 Punkte, 7 von 291 Fällen) liegt im Rauschen und stammt aus den Begriffslisten; übernommen wird nichts (`scripts/kettenmodell/v2_felder_test.py`).
 
+### 3.5 Zielart und Lernhandlung besser lesen
+
+Der Orakeltest (3.3) nennt Zielart (+8,5) und Lernhandlung (+4,5) als die Hebel. Lesegenauigkeit des Lesers gegen das Parameter-Gold (755 Fälle mit Zielart, 698 mit Lernhandlung):
+
+| Parameter | gelesen | richtig, wo gelesen | Gold nur erschlossen (Quelle e) |
+|---|---:|---:|---:|
+| Zielart | 30 % | 54 % | 96 % |
+| Lernhandlung (Schnittmenge) | 59 % | 74 % | 41 % |
+
+Das Gold der Zielart ist fast nie wörtlich im Text belegt, sondern vom Gutachter aus dem Ganzen erschlossen. Drei Versuche, das Lesen zu verbessern:
+
+1. **Gelernter Textleser** (TF-IDF über Wörter und Wortpaare, logistische Regression, trainiert auf dem Parameter-Gold): Zielart 56,6 % richtig gegen 39,5 % für die häufigste Klasse (`zielart_text.py`). Gestapelt als Merkmal im Kettenmodell (innere Kreuzvalidierung, damit kein Gold durchsickert): CV 70,0 → 70,3–70,6 %, Holdout p+f 66,3 → 66,0–67,7 % (`lesen_gelernt.py`). Kein belastbarer Gewinn: Das Kettenmodell nutzt dieselben Wörter schon direkt.
+2. **Nominalformen der Lernhandlung** (Vergleich, Analyse, Beurteilung, Untersuchung, Lektüre), nur wo der Leser nichts findet: 26 neue Lesungen, 20 davon im Gold. Kettenmodell CV 69,6 → 70,0 % (Mittel über drei Faltungen), Holdout unverändert 66,3 % (`lesen_nominal.py`). Breitere Wortformen (entwickeln, Präsentation, darstellen, diskutieren, kritisch) treffen das Gold nur zu 13–31 % und wurden nicht verwendet.
+3. Frühere Messungen ohne Gewinn: E5-Zielart-Rückfall (abgeschaltet, PR 80), E5-Textvektoren (4.6), Vokabularleser (3.3).
+
+Folgerung: Der Abstand zum Orakel liegt nicht in fehlenden Wortformen, sondern im Erschließen der Absicht aus dem ganzen Szenario. Ohne Sprachmodell ist die Kettenwahl damit nahe an dem, was der Text an der Oberfläche hergibt. Im MCP-Weg setzt das Sprachmodell des Nutzers Zielart und Lernhandlung selbst; dort wirkt der Orakelgewinn direkt.
+
+### 3.6 Zielart und Lernhandlung per Sprachmodell gelesen
+
+Ein kleines Sprachmodell (Claude Haiku) las für alle 770 Szenarien nur Zielart und Lernhandlung (Auftrag `evaluation/kettenfix/llm/zielart-handlung-AUFTRAG.md`, Werte und Definitionen wie im Parameter-Gold, Ergebnis `llm/zielart-handlung-haiku.jsonl`).
+
+| | Leser (Regeln) | Sprachmodell |
+|---|---:|---:|
+| Zielart richtig (alle 755 Fälle) | 16 % (30 % gelesen, davon 54 % richtig) | 76,6 % |
+| Lernhandlung, Schnitt mit Gold | 44 % | 85,5 % |
+
+Wirkung auf die Kettenwahl (akzeptable Kette laut Ketten-Gold):
+
+| Variante | CV (3 Faltungen) | Holdout p+f (trainiert auf q+w) |
+|---|---:|---:|
+| Kettenmodell wie main | 69,6 % | 66,3 % |
+| + Zielart vom Sprachmodell | 77,7 % | 74,9 % |
+| + Lernhandlung vom Sprachmodell | 74,9 % | 73,2 % |
+| + beides | 79,2 % | 79,0 % |
+| + beides aus dem Gold (Orakel) | 79,0 % | 75,3 % |
+
+Das Sprachmodell erreicht damit den Orakelgewinn aus 3.3. Werden die gelesenen Werte als Anfragefelder an die unveränderte Engine gegeben (wie im MCP-Weg, Zielart entscheidet dann per Regel, das Kettenmodell greift nicht), sind 76,2 % der Ketten auf allen vier Sätzen akzeptabel, ohne dass dafür etwas am Gold trainiert ist (Skript `plaene.mts` mit `FMT_LESEN`).
+
+Blindurteil der Pläne (Fable, 120 Pläne aus Prüf- und Frischsatz): 64:55 für die gelesenen Felder, p = 0,46. Der Vergleichsstand nutzt das Kettenmodell, das auf allen Gold-Fällen trainiert ist, und wählt auf diesen Fällen daher besser als auf neuen Texten; wo nur der Vergleichsstand die akzeptable Kette traf, gewann er 16:6, umgekehrt 9:3. Bei gleicher Kette gewannen die gelesenen Felder 25:15 (die Lernhandlung lenkt auch die Methodenwahl). Ein fairer Blindvergleich braucht ein Kettenmodell, das die gelesenen Werte als Merkmal nutzt und ohne die Prüffälle trainiert ist.
+
+Folgerung: Der Engpass der Kettenwahl ist das Erschließen der Absicht. Ein Sprachmodell leistet das gut; im KI-freien Weg (Baukasten) bleibt es beim Stand aus 3.5.
+
+### 3.7 Drei Wege, ein Sprachmodell in die Kettenwahl einzubeziehen
+
+Verglichen auf allen 770 Gold-Szenarien, jeweils mit Claude Haiku (Aufträge und Ergebnisse in `evaluation/kettenfix/llm/`, Auswertung `scripts/kettenmodell/llm_varianten.py`):
+
+- **A** Das Modell liest Zielart und Lernhandlung, das Kettenmodell gewichtet sie (3.6).
+- **B** Das Modell liest alle rund 40 Anfrageparameter (Auftrag wie Parameter-Gold), das Kettenmodell gewichtet sie.
+- **C** Das Modell wählt die Kette direkt aus den 29 Ketten (Kettenbeschreibungen wie beim Ketten-Gold, ohne Lehrkraft-Ablauf).
+
+| Variante | CV (3 Faltungen) | Holdout p+f |
+|---|---:|---:|
+| Kettenmodell wie main | 69,6 % | 66,3 % |
+| A | 79,2 % | 79,0 % |
+| B | 76,3 % | 73,2 % |
+| C als Merkmal | 82,1 % | 78,7 % |
+| A + B | 81,2 % | 78,7 % |
+| A + C | 85,7 % | 84,2 % |
+| B + C | 84,5 % | 80,8 % |
+| A + B + C | 86,8 % | 82,8 % |
+| **C direkt** (ohne Kettenmodell) | 89,5 % (alle) | 88,3 % |
+
+Als zweite Wahl nennt das Modell in weiteren Fällen eine akzeptable Kette (erste oder zweite akzeptabel: 96,1 %). Viele gelesene Parameter mit gelernten Gewichten (B) sind schwächer als zwei gezielt gelesene (A): Die zusätzlichen Parameter bringen mehr Rauschen als Information. Am besten ist es, die Kette selbst vom Sprachmodell wählen zu lassen; das Kettenmodell verschlechtert dessen Wahl, wenn es sie nur als Merkmal unter vielen gewichtet.
+
+In der Engine wird die gewählte Kette als `zieltyp` übergeben (wie im MCP-Weg möglich). Kettenwahl auf Prüf- und Frischsatz: 88,3 % akzeptabel gegenüber 68,0 % für main mit einem Kettenmodell, das ohne diese Fälle trainiert ist (ein fairer Vergleichsstand; das ausgelieferte Modell ist auf allen Gold-Fällen trainiert und kommt dort auf 87,6 %).
+
+Blindurteil der Pläne (Fable, 120 Pläne aus Prüf- und Frischsatz, C mit gelesener Lernhandlung gegen den fairen Vergleichsstand): **69:50 für C**, p = 0,10. Wo nur C die akzeptable Kette traf, gewann C 31:9; bei gleicher Kette 14:17 (die zusätzlich übergebene Lernhandlung verbessert die Methodenwahl nicht). Gegen das auf allen Fällen trainierte main-Modell steht es 60:60.
+
+Einschränkung: Gold und Gutachter sind ebenfalls Sprachmodelle (Fable); ein kleineres Modell derselben Familie teilt ihren Blick. Die Messung mit dem im Betrieb eingesetzten Modell (gpt-6-luna) steht aus.
+
+### 3.8 Lücken zwischen wertebasierter und direkter Kettenwahl: fehlende Parameter
+
+Ziel (Jan, 2026-12-17): Die Kettenwahl soll deterministisch und erklärbar bleiben. Die direkte Wahl durch ein Sprachmodell (3.7) dient als Vergleichsgröße. Aus den Abweichungen werden fehlende Parameter abgeleitet.
+
+**Schritt 1, Lückenfälle:** In 123 Gold-Fällen trifft die direkte LLM-Wahl eine akzeptable Kette, das Modell aus Zielart und Lernhandlung (A) nicht; umgekehrt nur in 48. Am häufigsten fällt A auf Konzeptaufbau zurück, wo Erfahrung, Urteilsbildung, Experiment, Spiel oder Projekt passen.
+
+**Schritt 2, entscheidendes Merkmal je Fall** (Fable, Auftrag `evaluation/kettenfix/llm/luecken-AUFTRAG.md`, Ergebnis `luecken-fable.jsonl`): In 40 Fällen war die Zielart falsch gelesen, in 15 die Lernhandlung. Die übrigen Begründungen bündeln sich zu sechs allgemeinen Merkmalen: Hauptarbeitsform (31 Nennungen), Ausgangspunkt der Stunde (23), Arbeitsgegenstand bzw. Rolle des Materials (21), Produkt am Ende (16), Funktion im Lernweg (15), Arbeitsorganisation (9).
+
+**Schritt 3, Messung:** Haiku las die sechs Merkmale mit festen Wertelisten für alle 770 Szenarien (`neue-merkmale-AUFTRAG.md`, `neue-merkmale-haiku.jsonl`). Logistische Regression nur über gelesene Werte, ohne Textwörter (`scripts/kettenmodell/neue_merkmale.py`):
+
+| Werte | CV | Holdout p+f |
+|---|---:|---:|
+| main (Regelleser + Wörter) | 69,6 % | 66,3 % |
+| Zielart + Lernhandlung (LLM) | 78,1 % | 77,3 % |
+| + sechs neue Merkmale, nur Werte | 83,4 % | 80,4 % |
+| dasselbe mit Regelleser und Wörtern | 84,2 % | 81,1 % |
+| Vergleich: LLM wählt Kette direkt | – | 88,3 % |
+
+Einzeln bringt jedes neue Merkmal 1–2 Punkte, ohne je eines verliert die Kombination höchstens 1,4 Punkte: Die Merkmale überlappen sich. Ein Entscheidungsbaum über dieselben Werte bleibt schwächer (Tiefe 10: 73,5 %); die gewichtete Summe je Wert (logistische Regression) ist zugleich erklärbar („Kette X, weil Ausgangspunkt = Streitfrage und Zielart = Urteilen“).
+
+Folgerung: Mit zwei bis sechs zusätzlich gelesenen Werten schließt die wertebasierte Wahl rund 60 % des Abstands zwischen main und der direkten LLM-Wahl. Drei Merkmale überschneiden sich mit vorhandenen Parametern (Funktion ↔ lernfunktion, Organisation ↔ interaktion/raumzeit, Produkt ↔ nachweis/liefert), drei sind neu (Ausgangspunkt, Arbeitsgegenstand, Hauptarbeitsform).
+
+### 3.9 Statistische Prüfung der neuen Parameter
+
+Jan (2026-12-17) gab die Aufnahme aller sechs frei. Vorab geprüft (`scripts/kettenmodell/neue_merkmale_statistik.py`):
+
+**Lesbarkeit** (zwei Modelle lesen unabhängig, Haiku gegen Fable, 200 zufällige Fälle, `neue-merkmale-fable-200.jsonl`):
+
+| Parameter | Übereinstimmung | Cohens Kappa |
+|---|---:|---:|
+| Ausgangspunkt | 72 % | 0,66 |
+| Arbeitsgegenstand | 76 % | 0,71 |
+| Hauptarbeitsform | 62 % | 0,57 |
+| Produkt | 74 % | 0,65 |
+| Funktion im Lernweg | 70 % | 0,50 |
+| Organisation | 75 % | 0,69 |
+| zum Vergleich: Zielart (Haiku gegen Gold) | 77 % | 0,71 |
+
+Alle Parameter sind mäßig bis gut lesbar, Hauptarbeitsform und Funktion am schwächsten: Ihre Wertelisten werden vor der Aufnahme geschärft.
+
+**Überschneidung mit vorhandenen Parametern** (Cramérs V gegen das Parameter-Gold): Organisation hängt stark mit interaktion zusammen (0,73) und wird dort angehängt. Funktion im Lernweg hängt nur mäßig mit lernfunktion zusammen (0,47); ihre Werte sind zudem sehr ungleich verteilt (Einführung, Erarbeitung, Üben 97 %; Transfer, Vertiefung, Prüfungsvorbereitung, Diagnose je unter 10 Fälle). Die neuen Parameter hängen mit Zielart nur mäßig zusammen (0,44–0,49), tragen also eigene Information.
+
+**Signifikanz** (Kreuzvalidierung, alle 761 Fälle): Zielart + Lernhandlung + sechs neue Werte gegen main 70,0 → 82,5 % akzeptabel, McNemar 166:71, p = 6·10⁻¹⁰, 95-%-Bootstrap-Intervall des Gewinns 8,7 bis 16,3 Punkte. Gegen nur Zielart + Lernhandlung: 78,8 → 82,5 %, McNemar 75:47, p = 0,014, Intervall 0,9 bis 6,4 Punkte.
+
+**Stabilität je Satz:** Der Gewinn zeigt sich in allen vier Sätzen (300er 69,4 → 81,1 %, WLO 66,5 → 85,0 %, Prüfsatz 73,7 → 87,9 %, Frischsatz 72,4 → 79,7 %).
+
+**Reicht die Datenmenge?** Lernkurve (Holdout p+f): 117 Trainingsfälle 75,9 %, 235 78,1 %, 352 80,1 %, 470 80,4 %. Die Kurve flacht ab, aber zehn Ketten haben im Gold weniger als zehn Fälle (Flipped Q&A 5, direkte Instruktion 8, Diagnostizieren 3, aufgabenbasiert 6, Prüfungsvorbereitung 6, Design-Zyklus 4, SEL 3, Konditionstraining 2, PBL-Siebensprung 2, Peer-Review 2), und mehrere Werte sind selten (Ausgangspunkt Lernstand 9, Arbeitsgegenstand Produkte anderer 3, Organisation asynchron 1). Für sie sind gezielte zusätzliche Szenarien nötig, um Gewichte sauber zu schätzen.
+
+### 3.10 Gezielte Zusatzszenarien und geschärfte Wertelisten
+
+**Zusatzszenarien.** Zehn Ketten hatten unter 10 Gold-Fällen, einige Werte (lernstand, produkte-anderer, vorab-asynchron,
+funktion transfer/vertiefung/prüfung/diagnose) unter 10 Belegen. Der WLO-Pool ist erschöpft, deshalb schrieb Fable 190 kurze
+Szenarien zu 14 vorgegebenen Lagen (15 je seltener Kette, 10 je seltenem Wert; `evaluation/kettenfix/synth/`, als synthetisch
+gekennzeichnet, Präfix `s-`). Ein zweiter Fable-Durchlauf labelte die Kette blind (ohne Lage, gleicher Auftrag wie der Gold-Satz).
+Das Blindlabel trifft die beabsichtigte Kette in 8 von 10 Kettenlagen klar (12–15 von 15; Lernspiel 10/10), bei direkter
+Instruktion 8/15 (sonst Prozedur oder Bewegung) und bei SEL 7/15 (sonst Erfahrung).
+Seltene Ketten haben jetzt 10–20 Gold-Fälle.
+
+| Kettenwahl auf den 190 Zusatzfällen (akzeptabel laut Blindlabel) | |
+|---|---|
+| main ohne Anfragefelder | 27,4 % |
+| main mit gelesener Zielart/Handlung als Feldern | 52,1 % |
+| Wertemodell Zielart+Handlung (nur auf echten Fällen trainiert) | 44,2 % |
+| Wertemodell + sechs neue Merkmale (nur auf echten Fällen trainiert) | 70,5 % |
+| dasselbe, Training mit der anderen Hälfte der Zusatzfälle | 87,2 % |
+
+Die neuen Merkmale tragen also auch Ketten, die im Training kaum vorkamen. Wo das Wertemodell trotz klarer Werte versagt
+(kondition 27 %, diagnose 40 %: Werte koerper/trainieren bzw. lernstand/diagnose korrekt gelesen), fehlen Trainingsfälle,
+nicht Lesbarkeit. Auf echten Fällen ändern die Zusatzfälle im Training nichts messbar (Holdout p+f 80,4 → 78,7 %,
+McNemar 6:11, p = 0,33).
+
+**Wertelisten Fassung 2.** Aus den Verwechslungen Haiku–Fable (einfuehrung/erarbeitung 34-mal, lesen-deuten/zuhoeren 13,
+keines/ergebnissicherung 16) wurden Abgrenzungen formuliert (`evaluation/kettenfix/llm/neue-merkmale-v2-AUFTRAG.md`):
+Merkmale gelten für die Hauptarbeit; organisation ist nur die Sozialform in der Stunde; neues Merkmal `vorlauf`
+(keiner | selbstlernphase), weil vorab-asynchron in Fassung 1 als Sozialform fast nie gelesen wurde (3 von 20 Flipped-Fällen).
+Alle 960 Fälle neu gelesen (Haiku), 200 davon von Fable.
+
+| Kappa Haiku–Fable (200 Fälle) | Fassung 1 | Fassung 2 |
+|---|---|---|
+| ausgangspunkt | 0,66 | 0,77 |
+| arbeitsgegenstand | 0,71 | 0,74 |
+| hauptarbeitsform | 0,57 | 0,72 |
+| produkt | 0,65 | 0,60 |
+| funktion | 0,50 | 0,72 |
+| organisation | 0,69 | 0,59 |
+| vorlauf | – | 1,00 (20/20 Flipped-Fälle erkannt) |
+
+Vorhersagekraft unverändert: Holdout p+f 80,4 % (Fassung 1) gegen 79,4 % (Fassung 2 + vorlauf), McNemar 28:31, p = 0,79;
+Kreuzvalidierung mit Zusatzfällen 84,1 gegen 81,3 %. Lesbarkeit und Vorhersagekraft laufen auseinander; Fassung 2 wird trotzdem
+übernommen, weil verlässlich lesbare Werte Voraussetzung für Erklärbarkeit und für die Auswahl durch Nutzende ohne LLM sind.
+
+**Ablation (Fassung 2).** Kein einzelnes Merkmal kostet beim Weglassen mehr als 1 Punkt (zielart 0,6; handlung 0,8;
+arbeitsgegenstand 1,0; produkt und organisation −0,6): die Merkmale sind redundant.
+
+**Robustheit gegen Einzelfehler.** Genau das macht sie wertvoll: Wird je Prüffall die Zielart falsch gelesen, fällt das Modell
+aus Zielart und Handlung von 75,6 auf 34,2 %, das Modell mit den sieben zusätzlichen Merkmalen nur von 79,4 auf 70,2 %. Ein
+zufälliger Fehlwert in irgendeinem der acht Merkmale kostet dieses Modell 1,0 Punkt. Viele, unterschiedlich gewichtete
+Parameter dämpfen Einzelfehlerkennungen.
+
+Skripte: `scripts/kettenmodell/synth_auswertung.py`, `scripts/kettenmodell/wertelisten_v2.py`.
+
+### 3.11 Wertebasierte Kettenwahl in der Engine
+
+Umsetzung (Jan, 2026-12-17: eigene Szenario-Merkmale): sieben Anfragefelder `ausgangspunkt`, `arbeitsgegenstand`,
+`hauptarbeitsform`, `stundenprodukt`, `stundenfunktion`, `sozialform`, `vorlauf` mit Schemas in `data/vocab.json`
+(Definitionen Fassung 2, Bezug zu Methodenmerkmalen als `skos:relatedMatch`). Sind mindestens drei gesetzt, wählt die
+Gewichtstabelle `data/kettenwerte.json` (logistische Regression, `scripts/kettenmodell/trainiere_werte.py`, 950 Fälle) die
+Kette aus ihnen, der genannten Zielart und den genannten Lernhandlungen; ein genannter Zieltyp bleibt. Die Annahme im Plan
+nennt die Kette, die Wahrscheinlichkeit und die bis zu drei Werte mit dem größten Beitrag. Ohne Merkmale bleibt jeder Plan
+unverändert (300er- und WLO-Tests unverändert grün). Die MCP-Hinweise bitten das Sprachmodell der Nutzenden, die Merkmale
+mitzugeben. Schalter `FMT_KETTENWERTE=aus`.
+
+Messung mit Haiku-Lesungen als Anfragefeldern, Tabelle jeweils ohne die geprüften Fälle trainiert:
+
+| Akzeptable Kette (Gold) | Prüf- und Frischsatz (291) | Zusatzfälle (189) |
+|---|---|---|
+| main ohne Felder (Textmodell fair, nur q+w) | 68,0 % | 27,0 % |
+| Felder Zielart + Lernhandlung | 77,3 % | 51,9 % |
+| dazu sieben Stundenmerkmale (Gewichtstabelle) | 78,0 % | 63,0 % |
+
+Blindurteil (Fable, Pläne mit unterschiedlicher Tafel, Felder Zielart/Handlung gegen dazu Stundenmerkmale):
+Prüf- und Frischsatz 69:60 (1 gleich, p = 0,48), Zusatzfälle 74:38 (p = 0,001); zusammen 143:98 (p ≈ 0,005).
+Auf gewöhnlichen Stunden sind die Pläne gleichwertig; bei seltenen Formaten (Flipped, Diagnose, Peer-Review, Kondition,
+PBL u. a.) sind sie klar besser. Hinzu kommen Erklärbarkeit (tragende Werte im Plan) und Robustheit gegen eine falsch gelesene
+Zielart (Abschnitt 3.10). Übernommen.
+
+Ein Fehler fiel dabei auf und ist behoben: Trug eine Lernhandlung die Wahl, brach die Begründung (Bezeichnung aus einem
+nicht vorhandenen Schema); Test in `packages/fmt-core/test/stundenmerkmale.test.ts`.
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold

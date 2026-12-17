@@ -223,7 +223,14 @@ export const SZENARIO_FACETTEN = [
   { id: 'problem.structure', label: 'Problemstruktur der Aufgabe', werttyp: 'code', vokabular: { quelle: 'fmt4', werte: ['well_defined', 'investigative', 'diagnostic', 'ill_defined', 'design', 'ideation', 'decision', 'argumentative'] }, anmerkung: 'Trennt untersuchendes Problemlösen von Ideenfindung (Ideation-Gate).' },
   { id: 'context.qualification_level', label: 'Qualifikationsniveau (DQR/EQR)', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'dqr' }, anmerkung: 'Nur aus expliziter Nennung oder verifiziertem Abschluss, nie aus der Bildungsstufe.' },
   { id: 'scenario.occasion', label: 'Situationssignal', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'situationssignal' }, anmerkung: 'FMT 4.1: aus Text und Feldern gelesen (sensibles Thema, Gefahrstoffe, Hörbeeinträchtigung, kein Rechner, Debatte …); Gegenstück zu `selection.occasion`, `participation.exposure`, `representation.channel`, `requirements.learner_devices`.' },
-  { id: 'scenario.grade', label: 'Klassenstufe', werttyp: 'zahl', anmerkung: 'FMT 4.1: aus den Signalen klasse-1, klasse-2, klasse-5-6; sonst die höchste Klasse der Bildungsstufe. Gegenstück zu `education.grade_min`.' }
+  { id: 'scenario.grade', label: 'Klassenstufe', werttyp: 'zahl', anmerkung: 'FMT 4.1: aus den Signalen klasse-1, klasse-2, klasse-5-6; sonst die höchste Klasse der Bildungsstufe. Gegenstück zu `education.grade_min`.' },
+  { id: 'lesson.starting_point', label: 'Ausgangspunkt der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'ausgangspunkt' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
+  { id: 'lesson.work_object', label: 'Arbeitsgegenstand der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'arbeitsgegenstand' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
+  { id: 'lesson.main_activity', label: 'Hauptarbeitsform der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'hauptarbeitsform' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
+  { id: 'lesson.product', label: 'Produkt der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'stundenprodukt' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
+  { id: 'lesson.function', label: 'Funktion der Stunde im Lernweg', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'stundenfunktion' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
+  { id: 'lesson.social_form', label: 'Sozialform der Hauptarbeit', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'sozialform' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
+  { id: 'lesson.pre_phase', label: 'Vorlauf vor der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'vorlauf' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' }
 ];
 
 /**
@@ -278,7 +285,14 @@ export const ANFRAGEVERTRAG = [
   { feld: 'bewertet', facette: 'assessment.graded', traeger: 'szenario', w_felder: ['ueberpruefung'], fmt3: ['F07'] },
   { feld: 'variante', facette: 'plan.variant', traeger: 'steuerung', w_felder: [] },
   { feld: 'bevorzugt', facette: 'plan.preferred', traeger: 'steuerung', w_felder: ['methode'] },
-  { feld: 'planungsprofil', facette: 'plan.profile', traeger: 'steuerung', w_felder: [] }
+  { feld: 'planungsprofil', facette: 'plan.profile', traeger: 'steuerung', w_felder: [] },
+  { feld: 'ausgangspunkt', facette: 'lesson.starting_point', traeger: 'szenario', w_felder: ['lerninhalte'] },
+  { feld: 'arbeitsgegenstand', facette: 'lesson.work_object', traeger: 'szenario', w_felder: ['lerninhalte'] },
+  { feld: 'hauptarbeitsform', facette: 'lesson.main_activity', traeger: 'szenario', w_felder: ['methode'] },
+  { feld: 'stundenprodukt', facette: 'lesson.product', traeger: 'szenario', w_felder: ['ueberpruefung'] },
+  { feld: 'stundenfunktion', facette: 'lesson.function', traeger: 'szenario', w_felder: ['lernziele'] },
+  { feld: 'sozialform', facette: 'lesson.social_form', traeger: 'szenario', w_felder: ['methode'] },
+  { feld: 'vorlauf', facette: 'lesson.pre_phase', traeger: 'szenario', w_felder: ['zeit'] }
 ];
 
 /**
