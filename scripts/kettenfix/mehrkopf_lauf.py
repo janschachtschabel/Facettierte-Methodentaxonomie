@@ -1,7 +1,7 @@
 """Feinabgestimmter Sequenzklassifikator: ein gemeinsamer Encoder, je Ziel ein linearer Kopf (Mehraufgaben-Training).
 
   python scripts/kettenfix/mehrkopf_lauf.py <variante> <basismodell> <praefix> <texte.jsonl> [epochen] [lr] [lr_koepfe]
-      [--oof=K --fold=I | --lesen=<texte2.jsonl>] [--tokenizer=bert]
+      [--oof=K --fold=I | --lesen=<texte2.jsonl>] [--tokenizer=bert] [--alle] [--speichern=<ordner>]
 
 Mean-Pooling, Summe der Kreuzentropien über die Ziele (fehlende Werte ausgelassen), AdamW, linearer Warmup 10 %,
 Batch 16, max 384 Tokens, Seed 42. Training nur auf split=train, Auswertung auf split=test.
@@ -18,6 +18,10 @@ Datei lesen und als vorhersagen-<variante>-s2.jsonl (gleiches Format) schreiben.
 Mit --tokenizer=bert: BertTokenizerFast aus vocab.txt mit do_lower_case=False statt AutoTokenizer und BertModel statt
 AutoModel (für deepset/gbert-base: dessen AutoTokenizer bildet unter transformers 5 alle Wörter auf [UNK] ab, und die
 config.json hat keinen model_type).
+
+Mit --alle: Training auf allen Fällen mit Werten (train + test), danach keine Auswertung (für das Einsatzmodell).
+Mit --speichern=<ordner>: nach dem Training Encoder, Tokenizer, Köpfe (koepfe.pt) und koepfe.json (Ziel → Klassen in
+Ausgabereihenfolge, Pooling, max_len, Präfix) dort ablegen. Gewichte nie committen.
 """
 import json
 import os
@@ -31,7 +35,7 @@ import torch
 from sklearn.metrics import accuracy_score, f1_score
 from transformers import AutoModel, AutoTokenizer, BertModel, BertTokenizerFast, get_linear_schedule_with_warmup
 
-schalter = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
+schalter = dict((a[2:] + "=").split("=")[:2] if "=" not in a else a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
 argv = [a for a in sys.argv if not a.startswith("--")]
 variante, basis, praefix, texte_datei = argv[1:5]
 EPOCHEN = int(argv[5]) if len(argv) > 5 else 4
@@ -50,6 +54,9 @@ texte = {json.loads(z)["fall"]: praefix + json.loads(z)["text"] for z in open(te
 daten = [json.loads(z) for z in open(os.path.join(AUS, "daten.jsonl"), encoding="utf8")]
 train = [d for d in daten if d["split"] == "train"]
 test = [d for d in daten if d["split"] == "test"]
+ALLE = "alle" in schalter
+if ALLE:
+    train = list(daten)
 klassen = {z: sorted({d["labels"][z] for d in train if d["labels"].get(z) is not None}) for z in ZIELE}
 extra = []
 if LESEN:
@@ -122,6 +129,21 @@ for ep in range(EPOCHEN):
 t_train = time.time() - t0
 
 model.eval()
+if schalter.get("speichern"):
+    ziel_ordner = schalter["speichern"]
+    os.makedirs(ziel_ordner, exist_ok=True)
+    model.enc.save_pretrained(ziel_ordner)
+    tok.save_pretrained(ziel_ordner)
+    torch.save(model.koepfe.state_dict(), os.path.join(ziel_ordner, "koepfe.pt"))
+    with open(os.path.join(ziel_ordner, "koepfe.json"), "w", encoding="utf8") as f:
+        json.dump({"basismodell": basis, "variante": variante, "ziele": ZIELE, "klassen": klassen, "pooling": "mean",
+                   "max_len": 384, "praefix": praefix, "tokenizer": schalter.get("tokenizer", "auto"),
+                   "trainingsfaelle": len(train), "epochen": EPOCHEN, "lr": LR, "lr_koepfe": LR_KOPF},
+                  f, ensure_ascii=False, indent=1)
+    print("gespeichert in", ziel_ordner, flush=True)
+if ALLE:
+    print("fertig (alle)", variante, round(t_train), "s", flush=True)
+    sys.exit(0)
 
 
 def lesen(ds):
