@@ -209,7 +209,7 @@
 {"fall": "p-39833a46", "beste": "produktion", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": ""}
 {"fall": "p-3f1a0733", "beste": "experiment", "auch_gut": ["konzeptaufbau", "fuenf-e"], "passt_keine": false, "fehlt": ""}
 {"fall": "p-425087ad", "beste": "konzeptaufbau", "auch_gut": ["kooperatives-lernen"], "passt_keine": false, "fehlt": ""}
-{"fall": "p-42c12179", "beste": "projektlernen", "auch_gut": [], "passt_keine": true, "fehlt": "Auftakt- und Orientierungsstunde: Ankommen, Erwartungen, Themenüberblick, Wahl des Vertiefungsthemas"}
+{"fall": "p-42c12179", "beste": "auftakt", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": "", "signal": "Epochenauftakt mit Rahmenszenario und Wahl des Vertiefungsthemas", "neu_gelabelt": "33-ketten-2026-12-17"}
 {"fall": "p-49beb579", "beste": "simulation", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": ""}
 {"fall": "p-4e251122", "beste": "konzeptaufbau", "auch_gut": ["fuenf-e", "spielbasiert"], "passt_keine": false, "fehlt": ""}
 {"fall": "p-51a5e464", "beste": "urteilsbildung", "auch_gut": ["simulation"], "passt_keine": false, "fehlt": ""}
@@ -371,7 +371,7 @@
 {"fall": "q-17", "beste": "produktion", "auch_gut": [], "passt_keine": false, "fehlt": ""}
 {"fall": "q-170", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": ""}
 {"fall": "q-171", "beste": "rezeption", "auch_gut": ["text-medienanalyse", "konzeptaufbau"], "passt_keine": false, "fehlt": ""}
-{"fall": "q-172", "beste": "problemloesen", "auch_gut": [], "passt_keine": true, "fehlt": "Szenariotechnik: Einflussfaktoren analysieren, Zukunftsszenarien entwickeln, Strategien ableiten"}
+{"fall": "q-172", "beste": "problemloesen", "auch_gut": ["urteilsbildung", "pbl-siebensprung"], "passt_keine": false, "fehlt": "", "signal": "Szenarioanalyse zu komplexem Problemfeld im Leistungskurs", "neu_gelabelt": "33-ketten-2026-12-17"}
 {"fall": "q-173", "beste": "experiment", "auch_gut": ["fuenf-e", "konzeptaufbau"], "passt_keine": false, "fehlt": ""}
 {"fall": "q-174", "beste": "konzeptaufbau", "auch_gut": ["experiment", "fuenf-e"], "passt_keine": false, "fehlt": ""}
 {"fall": "q-175", "beste": "text-medienanalyse", "auch_gut": ["konzeptaufbau", "rezeption"], "passt_keine": false, "fehlt": ""}
@@ -507,8 +507,8 @@
 {"fall": "q-292", "beste": "konzeptaufbau", "auch_gut": ["direkte-instruktion", "prozedur"], "passt_keine": false, "fehlt": ""}
 {"fall": "q-293", "beste": "experiment", "auch_gut": ["fuenf-e", "konzeptaufbau"], "passt_keine": false, "fehlt": ""}
 {"fall": "q-294", "beste": "prozedur", "auch_gut": ["direkte-instruktion"], "passt_keine": false, "fehlt": ""}
-{"fall": "q-295", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": true, "fehlt": "Drei Großformen in 10 Minuten nicht durchführbar; Umfang oder Zeit anpassen"}
-{"fall": "q-296", "beste": "produktion", "auch_gut": [], "passt_keine": true, "fehlt": "Auftrag für Erstklässler nicht leistbar; altersgerechtes Ziel und Schreibformat nötig"}
+{"fall": "q-295", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": true, "fehlt": "Zeitrahmen unrealistisch: Stationen, Gruppenpuzzle und Präsentation passen nicht in zehn Minuten", "signal": "Gruppenpuzzle genannt, aber nur 10 Minuten", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "q-296", "beste": "recherche", "auch_gut": [], "passt_keine": true, "fehlt": "Anforderung nicht stufengerecht: Erstklässler können weder Quellenrecherche noch Erörterung leisten", "signal": "Quellenrecherche und Erörterung in Klasse 1 unerfüllbar", "neu_gelabelt": "33-ketten-2026-12-17"}
 {"fall": "q-297", "beste": "konzeptaufbau", "auch_gut": ["urteilsbildung"], "passt_keine": false, "fehlt": ""}
 {"fall": "q-298", "beste": "experiment", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": ""}
 {"fall": "q-299", "beste": "aufgabenbasiert", "auch_gut": ["sprechen", "direkte-instruktion"], "passt_keine": false, "fehlt": ""}
@@ -592,7 +592,7 @@
 {"fall": "q-99", "beste": "prozedur", "auch_gut": ["direkte-instruktion", "produktion"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-003aa19e", "beste": "konzeptaufbau", "auch_gut": ["kooperatives-lernen"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-007a1a60", "beste": "projektlernen", "auch_gut": ["produktion", "design-zyklus"], "passt_keine": false, "fehlt": ""}
-{"fall": "w-01c8cd60", "beste": "faktenwissen", "auch_gut": [], "passt_keine": true, "fehlt": "Selbstlernkurs-Einführung: Orientierung, Einstufungstest, eigenständige Modularbeit, Selbsttest, Ausblick"}
+{"fall": "w-01c8cd60", "beste": "auftakt", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Kurseinführung: Vortest, Plattform kennenlernen, erstes Modul", "neu_gelabelt": "33-ketten-2026-12-17"}
 {"fall": "w-036fb682", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": ""}
 {"fall": "w-0389e442", "beste": "simulation", "auch_gut": ["urteilsbildung", "konzeptaufbau"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-048bfa61", "beste": "konzeptaufbau", "auch_gut": ["quellenarbeit", "fuenf-e"], "passt_keine": false, "fehlt": ""}
@@ -641,7 +641,7 @@
 {"fall": "w-3df88468", "beste": "prozedur", "auch_gut": ["direkte-instruktion", "rezeption"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-3e20a072", "beste": "faktenwissen", "auch_gut": ["konzeptaufbau", "kooperatives-lernen"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-3e341f58", "beste": "simulation", "auch_gut": ["spielbasiert"], "passt_keine": false, "fehlt": ""}
-{"fall": "w-3ecdae08", "beste": "erfahrung", "auch_gut": [], "passt_keine": true, "fehlt": "Einstiegssequenz einer Lernsituation: positionieren, Szene spielen, Leitfragen sammeln, Lernweg zeigen"}
+{"fall": "w-3ecdae08", "beste": "auftakt", "auch_gut": ["erfahrung"], "passt_keine": false, "fehlt": "", "signal": "Einstieg in Lernsituation: Positionierung, Leitfragen aus Szene, Lernlandkarte", "neu_gelabelt": "33-ketten-2026-12-17"}
 {"fall": "w-3f9e1f0f", "beste": "konzeptaufbau", "auch_gut": ["erfahrung", "urteilsbildung"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-4066b028", "beste": "problemloesen", "auch_gut": ["vollstaendige-handlung", "prozedur"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-41bba744", "beste": "prozedur", "auch_gut": ["konzeptaufbau", "problemloesen"], "passt_keine": false, "fehlt": ""}
@@ -736,9 +736,9 @@
 {"fall": "w-bf895ba8", "beste": "urteilsbildung", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-bfbf42e2", "beste": "text-medienanalyse", "auch_gut": [], "passt_keine": false, "fehlt": ""}
 {"fall": "w-bfe34b49", "beste": "konzeptaufbau", "auch_gut": ["urteilsbildung", "text-medienanalyse"], "passt_keine": false, "fehlt": ""}
-{"fall": "w-c1fbeaa3", "beste": "prozedur", "auch_gut": ["projektlernen"], "passt_keine": true, "fehlt": "Erkundung/Exkursion: vorbereiten, vor Ort erkunden, auswerten und reflektieren"}
+{"fall": "w-c1fbeaa3", "beste": "prozedur", "auch_gut": ["erkundung"], "passt_keine": false, "fehlt": "", "signal": "Orientierung am Sternhimmel als Fertigkeit, Werkzeuge anwenden", "neu_gelabelt": "33-ketten-2026-12-17"}
 {"fall": "w-c251d024", "beste": "erfahrung", "auch_gut": ["urteilsbildung", "konzeptaufbau"], "passt_keine": false, "fehlt": ""}
-{"fall": "w-c3cd504d", "beste": "faktenwissen", "auch_gut": [], "passt_keine": true, "fehlt": "Einstiegsstunde: Erfahrungen erheben, Wissensquiz, dann freies praktisches Fotografieren"}
+{"fall": "w-c3cd504d", "beste": "auftakt", "auch_gut": ["faktenwissen", "erfahrung"], "passt_keine": false, "fehlt": "", "signal": "Erste Doppelstunde der Sequenz: Erfahrungen, Fakten, erstes Ausprobieren", "neu_gelabelt": "33-ketten-2026-12-17"}
 {"fall": "w-c4695ac1", "beste": "produktion", "auch_gut": ["design-zyklus"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-c4b6a17d", "beste": "projektlernen", "auch_gut": ["kooperatives-lernen"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-c79fe3b6", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": ""}
@@ -747,7 +747,7 @@
 {"fall": "w-c9b70055", "beste": "produktion", "auch_gut": ["projektlernen"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-ca47e579", "beste": "produktion", "auch_gut": ["prozedur", "kooperatives-lernen"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-cb1bc1af", "beste": "konzeptaufbau", "auch_gut": ["fuenf-e"], "passt_keine": false, "fehlt": ""}
-{"fall": "w-cc7bcc67", "beste": "konzeptaufbau", "auch_gut": ["projektlernen"], "passt_keine": true, "fehlt": "Recherchekette: Frage klären, Informationen suchen, prüfen, ordnen, zusammentragen"}
+{"fall": "w-cc7bcc67", "beste": "konzeptaufbau", "auch_gut": ["recherche"], "passt_keine": false, "fehlt": "", "signal": "Verstehen, was Nudging ist und wie es wirkt", "neu_gelabelt": "33-ketten-2026-12-17"}
 {"fall": "w-cd691ed3", "beste": "spielbasiert", "auch_gut": ["erfahrung", "urteilsbildung"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-ced3a1a6", "beste": "faktenwissen", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": ""}
 {"fall": "w-cf0a26f4", "beste": "prozedur", "auch_gut": ["produktion"], "passt_keine": false, "fehlt": ""}
