@@ -276,6 +276,27 @@ Zielart (Abschnitt 3.10). Übernommen.
 Ein Fehler fiel dabei auf und ist behoben: Trug eine Lernhandlung die Wahl, brach die Begründung (Bezeichnung aus einem
 nicht vorhandenen Schema); Test in `packages/fmt-core/test/stundenmerkmale.test.ts`.
 
+### 3.12 Stundenmerkmale ohne LLM lesen: SetFit und feinabgestimmte Klassifikatoren
+
+Frage: Liest ein kleines, lokal laufendes Modell (CPU, ohne LLM-Aufruf) die Stundenmerkmale, Zielart und Lernhandlung gut genug, damit die wertebasierte Kettenwahl (3.11) auch ohne LLM wirkt? Gemessen auf Jans PC (`evaluation/kettenfix/setfit/PROTOKOLL.md`): Training auf 668 Fällen (300er, WLO-Grundsatz, synthetisch), Test auf Prüf- und Frischsatz (292), Ziel ist die Haiku-Lesung (Fassung 2). Volles SetFit mit Kontrastschritt hätte auf der CPU rund 45 Stunden gebraucht; gemessen sind deshalb eingefrorene Encoder mit Logit-Kopf (V1a multilingual-e5-small, V2a paraphrase-multilingual-mpnet) und feinabgestimmte Encoder mit zehn Köpfen (V3a2 e5-small, V3b xlm-roberta-base). Ein Token-Klassifikator braucht Spannen-Gold und ist nicht gebaut.
+
+Lesegenauigkeit: Das beste Modell (V3b) liegt je Merkmal 3 bis 15 Punkte über der Mehrheitsklasse (Kette 46 % gegen 32 %, Lernhandlung 35 % gegen 22 %, Makro-F1 0,26–0,59). Seltene Werte werden kaum getroffen; bei 668 Fällen haben viele Klassen unter zehn Beispiele.
+
+Kettenwahl (fair: Kettenmodell nur auf 300er+WLO, Wertetabelle nur auf den Trainingsfällen; akzeptable Kette, 291 Fälle; `scripts/kettenfix/setfit_auswerten.py`):
+
+| Lesung | akzeptabel | exakt | gegen ohne Lesung (McNemar) |
+|---|---:|---:|---:|
+| ohne Lesung (Regeln + Kettenmodell, Stand ohne LLM) | 68,0 % | 45,0 % | – |
+| Haiku | 78,0 % | 54,0 % | 56:27 (p = 0,002) |
+| V1a e5-small, Kopf | 62,9 % | 36,1 % | 32:47 |
+| V2a mpnet, Kopf | 63,2 % | 39,9 % | 33:47 |
+| V3a2 e5-small, feinabgestimmt | 64,6 % | 38,1 % | 32:42 |
+| V3b xlm-roberta-base, feinabgestimmt | 67,0 % | 43,3 % | 42:45 |
+| V3b, nur Werte mit p ≥ 0,5 | 69,8 % | 44,3 % | 40:35 (p = 0,64) |
+| V3b, nur Stundenmerkmale | 65,3 % | 40,5 % | 38:46 |
+
+Ergebnis: Kein lokales Modell hebt die Kettenwahl ohne LLM messbar; die schwächeren schaden. Nur V3b mit Sicherheitsschwelle liegt knapp und nicht signifikant vorn, bei 1,1 GB Modell und rund 200 ms je Text. Nicht übernommen. Der Abstand zu Haiku zeigt, dass der Hebel weiter das Lesen ist; ohne LLM bleibt die Kettenwahl beim Stand aus 3.5. Naheliegende nächste Hebel wären mehr Trainingsfälle je seltenem Wert und eine Wertetabelle, die auf den (fehlerhaften) Modell-Lesungen statt auf Haiku-Lesungen trainiert ist; beides ist nicht gemessen.
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold

@@ -1,0 +1,124 @@
+{
+ "variante": "v2a-mpnet-kopf",
+ "basismodell": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
+ "praefix": "",
+ "verfahren": "eingefroren + LogisticRegression",
+ "kodierzeit_960_texte_s": 88.4,
+ "inferenz_ms_median": {
+  "1thread": 533.9,
+  "alle": 156.2
+ },
+ "groesse_mb": 1112.2,
+ "ziele": {
+  "ausgangspunkt": {
+   "n_train": 668,
+   "n_test": 292,
+   "klassen": 8,
+   "C": 8,
+   "unbekannt_im_test": [],
+   "genauigkeit": 0.5753,
+   "makro_f1": 0.3434,
+   "mehrheitsklasse_genauigkeit": 0.524,
+   "trainingszeit_kopf_s": 4.7
+  },
+  "arbeitsgegenstand": {
+   "n_train": 668,
+   "n_test": 292,
+   "klassen": 10,
+   "C": 32,
+   "unbekannt_im_test": [],
+   "genauigkeit": 0.5822,
+   "makro_f1": 0.448,
+   "mehrheitsklasse_genauigkeit": 0.4795,
+   "trainingszeit_kopf_s": 6.6
+  },
+  "hauptarbeitsform": {
+   "n_train": 668,
+   "n_test": 292,
+   "klassen": 13,
+   "C": 32,
+   "unbekannt_im_test": [],
+   "genauigkeit": 0.3801,
+   "makro_f1": 0.3258,
+   "mehrheitsklasse_genauigkeit": 0.2637,
+   "trainingszeit_kopf_s": 8.0
+  },
+  "stundenprodukt": {
+   "n_train": 668,
+   "n_test": 292,
+   "klassen": 6,
+   "C": 8,
+   "unbekannt_im_test": [],
+   "genauigkeit": 0.4658,
+   "makro_f1": 0.3449,
+   "mehrheitsklasse_genauigkeit": 0.4418,
+   "trainingszeit_kopf_s": 3.7
+  },
+  "stundenfunktion": {
+   "n_train": 668,
+   "n_test": 292,
+   "klassen": 7,
+   "C": 32,
+   "unbekannt_im_test": [],
+   "genauigkeit": 0.863,
+   "makro_f1": 0.1459,
+   "mehrheitsklasse_genauigkeit": 0.8904,
+   "trainingszeit_kopf_s": 2.3
+  },
+  "sozialform": {
+   "n_train": 668,
+   "n_test": 292,
+   "klassen": 6,
+   "C": 32,
+   "unbekannt_im_test": [],
+   "genauigkeit": 0.4349,
+   "makro_f1": 0.3001,
+   "mehrheitsklasse_genauigkeit": 0.4452,
+   "trainingszeit_kopf_s": 3.8
+  },
+  "vorlauf": {
+   "n_train": 668,
+   "n_test": 292,
+   "klassen": 2,
+   "C": 32,
+   "unbekannt_im_test": [],
+   "genauigkeit": 0.9829,
+   "makro_f1": 0.4957,
+   "mehrheitsklasse_genauigkeit": 0.9829,
+   "trainingszeit_kopf_s": 0.6
+  },
+  "zielart": {
+   "n_train": 668,
+   "n_test": 292,
+   "klassen": 12,
+   "C": 8,
+   "unbekannt_im_test": [],
+   "genauigkeit": 0.5103,
+   "makro_f1": 0.3202,
+   "mehrheitsklasse_genauigkeit": 0.4589,
+   "trainingszeit_kopf_s": 6.8
+  },
+  "handlung": {
+   "n_train": 668,
+   "n_test": 292,
+   "klassen": 24,
+   "C": 32,
+   "unbekannt_im_test": [],
+   "genauigkeit": 0.2671,
+   "makro_f1": 0.159,
+   "mehrheitsklasse_genauigkeit": 0.2158,
+   "trainingszeit_kopf_s": 8.2
+  },
+  "kette": {
+   "n_train": 659,
+   "n_test": 291,
+   "klassen": 29,
+   "C": 32,
+   "unbekannt_im_test": [],
+   "genauigkeit": 0.3608,
+   "makro_f1": 0.1872,
+   "mehrheitsklasse_genauigkeit": 0.323,
+   "trainingszeit_kopf_s": 12.9
+  }
+ }
+}
