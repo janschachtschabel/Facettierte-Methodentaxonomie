@@ -3200,6 +3200,105 @@
       ],
       "varianten": [],
       "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.group_decision",
+      "label": "Gemeinsam entscheiden",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette entscheiden, Entwurf 2026-12-17)",
+      "kette_2_1": "entscheiden",
+      "zielart": [
+        "urteilen"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "ge1",
+          "label": "Anliegen und Optionen sammeln",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "problem-erschlossen",
+          "rolle": "rand",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "methoden": [
+            "methode-66",
+            "nominal-group-technique",
+            "world-cafe"
+          ]
+        },
+        {
+          "id": "ge2",
+          "label": "Kriterien vereinbaren und Optionen prüfen",
+          "funktionen": [
+            "verstehen",
+            "problemloesen"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "einstellungen"
+          ],
+          "methoden": [
+            "kraftfeldanalyse",
+            "schneeball-verfahren"
+          ]
+        },
+        {
+          "id": "ge3",
+          "label": "Aushandeln und beschließen",
+          "funktionen": [
+            "anwendung",
+            "problemloesen"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 35,
+          "pflicht": true,
+          "wissensart": [
+            "einstellungen",
+            "konzepte"
+          ],
+          "methoden": [
+            "deliberation",
+            "swot-analyse",
+            "strukturierte-kontroverse"
+          ]
+        },
+        {
+          "id": "ge4",
+          "label": "Beschluss festhalten und Umsetzung vereinbaren",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "sicherung",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "wissensart": [
+            "einstellungen",
+            "metakognitiv"
+          ],
+          "nachweis": true,
+          "methoden": [
+            "klassenrat",
+            "kanban-lernboard",
+            "lernvertrag"
+          ]
+        }
+      ],
+      "nachweis": {
+        "ereignis": "ge4"
+      },
+      "soll_4_0": [
+        "Entwurf (Kettenfix 2026-12-17, Jan per Karte): Lücke in 240 Zusatzszenarien zu seltenen Situationen (6 Fälle passt_keine: gemeinsam eine Entscheidung aushandeln); Ablauf nach dem Harvard-Konzept (Fisher & Ury 1981: Interessen, Optionen, Kriterien, Übereinkunft), Nominal Group Technique (Delbecq & Van de Ven 1971) und Klassenrat (Blum & Blum 2006)"
+      ],
+      "varianten": [],
+      "zeitanteile": "Startwerte, nicht kalibriert"
     }
   ]
 }

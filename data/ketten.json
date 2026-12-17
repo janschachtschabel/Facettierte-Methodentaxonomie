@@ -3577,5 +3577,121 @@
         ]
       }
     ]
+  },
+  {
+    "id": "entscheiden",
+    "label": "Gemeinsam entscheiden (Anliegen – Kriterien – Aushandeln – Beschluss festhalten)",
+    "status": "entwurf",
+    "quelle": "Entwurf (Kettenfix 2026-12-17, Jan per Karte): Lücke in 240 Zusatzszenarien zu seltenen Situationen (6 Fälle passt_keine: gemeinsam eine Entscheidung aushandeln); Ablauf nach dem Harvard-Konzept (Fisher & Ury 1981: Interessen, Optionen, Kriterien, Übereinkunft), Nominal Group Technique (Delbecq & Van de Ven 1971) und Klassenrat (Blum & Blum 2006)",
+    "schritte": [
+      {
+        "id": "ge1",
+        "label": "Anliegen und Optionen sammeln",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.describe",
+          "act.ask",
+          "act.explore"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Liste der Anliegen und Optionen",
+        "ziel": "problem-erschlossen",
+        "rolle": "rand",
+        "zeitanteil": 20,
+        "methoden": [
+          "methode-66",
+          "nominal-group-technique",
+          "world-cafe"
+        ]
+      },
+      {
+        "id": "ge2",
+        "label": "Kriterien vereinbaren und Optionen prüfen",
+        "funktion": [
+          "verstehen",
+          "problemloesen"
+        ],
+        "handlung": [
+          "act.judge",
+          "act.compare",
+          "act.analyse"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "Kriterien und bewertete Optionen",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "konzepte",
+          "einstellungen"
+        ],
+        "methoden": [
+          "kraftfeldanalyse",
+          "schneeball-verfahren"
+        ]
+      },
+      {
+        "id": "ge3",
+        "label": "Aushandeln und beschließen",
+        "funktion": [
+          "anwendung",
+          "problemloesen"
+        ],
+        "handlung": [
+          "act.negotiate",
+          "act.justify",
+          "act.judge"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "Beschluss oder Kompromiss",
+        "ziel": "transfer-gezeigt",
+        "rolle": "haupt",
+        "zeitanteil": 35,
+        "wissensart": [
+          "einstellungen",
+          "konzepte"
+        ],
+        "methoden": [
+          "deliberation",
+          "swot-analyse",
+          "strukturierte-kontroverse"
+        ]
+      },
+      {
+        "id": "ge4",
+        "label": "Beschluss festhalten und Umsetzung vereinbaren",
+        "funktion": [
+          "metakognition"
+        ],
+        "handlung": [
+          "act.plan",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "festgehaltener Beschluss mit Aufgaben",
+        "ziel": "lernen-reflektiert",
+        "rolle": "sicherung",
+        "zeitanteil": 15,
+        "wissensart": [
+          "einstellungen",
+          "metakognitiv"
+        ],
+        "methoden": [
+          "klassenrat",
+          "kanban-lernboard",
+          "lernvertrag"
+        ]
+      }
+    ]
   }
 ]

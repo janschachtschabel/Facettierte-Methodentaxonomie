@@ -175,5 +175,10 @@ Zieltypen mit geordneten Lernfunktionen und Zielzuständen (nach Oser & Baeriswy
 | `au2` | Erwartungen und Fragen sammeln |  |  |
 | `au3` | Überblick über das Vorhaben |  |  |
 | `au4` | Vorhaben und Ziele vereinbaren |  |  |
+| `entscheiden` | Gemeinsam entscheiden (Anliegen – Kriterien – Aushandeln – Beschluss festhalten) |  |  |
+| `ge1` | Anliegen und Optionen sammeln |  |  |
+| `ge2` | Kriterien vereinbaren und Optionen prüfen |  |  |
+| `ge3` | Aushandeln und beschließen |  |  |
+| `ge4` | Beschluss festhalten und Umsetzung vereinbaren |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

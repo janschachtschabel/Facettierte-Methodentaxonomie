@@ -448,6 +448,12 @@ export function createChainPreset(zieltyp: string, bundle: CatalogBundle): Arran
       E('placemat', 15, { kettenschritt: 'au2' }),
       E('advance-organizer', 20, { kettenschritt: 'au3' }),
       E('dilemmadiskussion', 50, { kettenschritt: 'au4' })
+    ],
+    entscheiden: [
+      E('methode-66', 10, { kettenschritt: 'ge1' }),
+      E('kraftfeldanalyse', 25, { kettenschritt: 'ge2' }),
+      E('swot-analyse', 30, { kettenschritt: 'ge3' }),
+      E('klassenrat', 25, { kettenschritt: 'ge4' })
     ]
   };
   if (entwurf2026[zieltyp]) {
