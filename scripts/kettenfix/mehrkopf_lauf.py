@@ -1,7 +1,7 @@
 """Feinabgestimmter Sequenzklassifikator: ein gemeinsamer Encoder, je Ziel ein linearer Kopf (Mehraufgaben-Training).
 
   python scripts/kettenfix/mehrkopf_lauf.py <variante> <basismodell> <praefix> <texte.jsonl> [epochen] [lr] [lr_koepfe]
-      [--oof=K --fold=I]
+      [--oof=K --fold=I | --lesen=<texte2.jsonl>]
 
 Mean-Pooling, Summe der Kreuzentropien über die Ziele (fehlende Werte ausgelassen), AdamW, linearer Warmup 10 %,
 Batch 16, max 384 Tokens, Seed 42. Training nur auf split=train, Auswertung auf split=test.
@@ -11,6 +11,9 @@ Mit --oof=K --fold=I (I = 0..K-1): K-fach-KV über split=train (StratifiedKFold 
 shuffle, Seed 42). Trainiert auf den übrigen Falten, sagt Falte I vorher und hängt deren Zeilen an
 vorhersagen-<variante>.jsonl an (gleiches Format). Klassenlisten der Köpfe stammen aus dem ganzen train.
 Keine Metrikdatei, keine Zeitmessung.
+
+Mit --lesen=<texte2.jsonl> (`fall`, `text`): Training auf ganz train wie sonst, dann nur die Fälle dieser Datei lesen
+und vorhersagen-<variante>.jsonl (gleiches Format) neu schreiben. Keine Metrikdatei, keine Zeitmessung.
 """
 import json
 import os
@@ -31,6 +34,7 @@ EPOCHEN = int(argv[5]) if len(argv) > 5 else 4
 LR = float(argv[6]) if len(argv) > 6 else 5e-5
 LR_KOPF = float(argv[7]) if len(argv) > 7 else LR
 OOF, FOLD = int(schalter.get("oof", 0)), int(schalter.get("fold", -1))
+LESEN = schalter.get("lesen")
 HIER = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 AUS = os.path.join(HIER, "evaluation", "kettenfix", "setfit")
 ZIELE = ["ausgangspunkt", "arbeitsgegenstand", "hauptarbeitsform", "stundenprodukt", "stundenfunktion", "sozialform",
@@ -43,6 +47,11 @@ daten = [json.loads(z) for z in open(os.path.join(AUS, "daten.jsonl"), encoding=
 train = [d for d in daten if d["split"] == "train"]
 test = [d for d in daten if d["split"] == "test"]
 klassen = {z: sorted({d["labels"][z] for d in train if d["labels"].get(z) is not None}) for z in ZIELE}
+if LESEN:
+    extra = [json.loads(z) for z in open(LESEN, encoding="utf8")]
+    texte.update({x["fall"]: praefix + x["text"] for x in extra})
+    test = [{"fall": x["fall"], "labels": {}} for x in extra]
+    print(f"Lesen: train {len(train)}, vorhersagen {len(test)}", flush=True)
 if OOF:
     from sklearn.model_selection import StratifiedKFold
     gruppen = [str(d["labels"].get("kette")) for d in train]
@@ -110,8 +119,8 @@ with torch.no_grad():
         out = model(**batch(test[i:i + 32]))
         for k, z in enumerate(ZIELE):
             probs[z].extend(torch.softmax(out[k], -1).numpy())
-if OOF:
-    with open(os.path.join(AUS, f"vorhersagen-{variante}.jsonl"), "a", encoding="utf8") as f:
+if OOF or LESEN:
+    with open(os.path.join(AUS, f"vorhersagen-{variante}.jsonl"), "a" if OOF else "w", encoding="utf8") as f:
         for j, d in enumerate(test):
             zeile = {"fall": d["fall"]}
             for z in ZIELE:
@@ -120,7 +129,7 @@ if OOF:
                 zeile[z] = {"wert": klassen[z][o[0]], "p": round(float(p[o[0]]), 4),
                             "top3": [[klassen[z][i], round(float(p[i]), 4)] for i in o[:3]]}
             f.write(json.dumps(zeile, ensure_ascii=False) + "\n")
-    print(f"fertig Falte {FOLD + 1}/{OOF}", variante, round(t_train), "s", flush=True)
+    print(f"fertig Falte {FOLD + 1}/{OOF}" if OOF else "fertig Lesen", variante, round(t_train), "s", flush=True)
     sys.exit(0)
 with torch.no_grad():
     zeiten = {}
