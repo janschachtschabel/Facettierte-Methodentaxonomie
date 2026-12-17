@@ -68,6 +68,14 @@ Aufnahme auf Jans PC (CPU), Scores ordnen die ersten K Kandidaten der Engine um.
 
 Kein Modell verbessert die Wahl der Engine (61,8–62,5 %). Arctic ist allein etwas besser als E5, aber vier- bis achtmal langsamer und ohne Nutzen in der Kombination. Reranker werden nicht eingebaut; lupe-multilingual-base wurde nicht aufgenommen.
 
+### 4.4 Gelerntes Methodenmodell
+
+Das bedingte Logit aus 4.2 wurde als Umordnung der ersten zehn Kandidaten je Schritt in die Engine eingesetzt (Rangsumme Ranking + Modell, genannte Methoden behalten ihren Platz; `packages/fmt-core/src/methodenmodell.ts`). Kreuzvalidiert über fünf Falten nach Szenario, jeweils im echten Einsatzweg der Engine: Acc-1 62,5 → 65,2 %, Uns-1 2,7 → 1,5 %, Exact-1 26,8 → 24,4 %. Das Modell ändert 666 von 770 Plänen; im Blindurteil ganzer Pläne (160 Pläne, vier Gutachter) steht es 83:74 bei 3 Unentschieden (p = 0,52). Der Gewinn je Schritt trägt sich also nicht in die Planqualität. Das Modell ist nicht aktiv; es liegt unter `evaluation/methodenmodell/` und wirkt nur, wenn es als `data/methodenmodell.json` abgelegt oder über `FMT_METHODENMODELL=<pfad>` geladen wird.
+
+### 4.5 Kettenmodell gegen starke Regelgründe
+
+Darf das Kettenmodell auch vom Leser gelesene Zielarten oder Zieltypen aus dem Text überstimmen (Vorsprung 0,15–0,5)? Kreuzvalidiert 70,8–71,5 % gegenüber 71,1 %, Holdout 67,4–68,0 % gegenüber 68,0 %: kein Gewinn, unverändert.
+
 ## 5 Blind geprüfte Änderungen
 
 | Variante | Inhalt | Urteil (neu:alt) | Entscheidung |
@@ -76,6 +84,7 @@ Kein Modell verbessert die Wahl der Engine (61,8–62,5 %). Arctic ist allein et
 | B | A + genannte Merkmale vor Entwurfsstatus, letzter Schritt nie ungesichert, keine zweite Darbietung, kooperative Kette verlangt Zusammenarbeit im Hauptschritt | 144:118; auf gleichen Plänen 213:168, p ≈ 0,02 | übernommen |
 | C | genannte Darbietung nicht ans Ende/neben andere Darbietung; Ausreißer-Fix „verstehen“ | 3:15, p = 0,0075 | verworfen |
 | D | Lerngruppenpassung aus der Differenzierungsmatrix (E50): passende Methode −0,45, unpassende +1,5 | 6:3, p = 0,51 (9 Pläne) | übernommen, schwache Evidenz |
+| E | gelerntes Methodenmodell ordnet die ersten zehn Kandidaten je Schritt um | 83:74, p = 0,52 | nicht aktiv |
 | – | support.function/feedback.level als Bonus (v2) | statistisch kein Signal | nicht geprüft, verworfen |
 | – | psychomotorische Methoden nur in Praxisräumen als Gefahrenquelle | verlor Sicherheitshinweis (Erste Hilfe) | verworfen |
 
@@ -85,14 +94,16 @@ Datenkorrektur: Das Hörsaalexperiment (POE) ist nur für Hochschule und Erwachs
 
 1. Für die Kettenwahl sind Zielart, Lernhandlung, Fachbereich, Lernzielniveau und Ansatz die tragenden Parameter. Mehrere davon (Lernzielniveau, Weltbezug, Repräsentation) werden aus Lehrkrafttexten heute nicht gelesen; die Lücke zwischen 72 % (gelesen) und 82 % (Gold) ist eine Lese-, keine Modelllücke.
 2. Für die Methodenwahl ist die Passung der Lernhandlung zwischen Kettenschritt und Methode das einzige starke Merkmal. Die übrigen Facetten wirken als Ausschluss- und Feinkriterien, nicht als Rangkriterium.
-3. Neuronale Reranker und Embeddings verbessern die regelbasierte, facettengestützte Wahl nicht.
-4. Statistische Verbesserungen auf Gold-Sätzen gelten erst nach Blindurteil ganzer Pläne als belegt; mehrere rechnerisch gute Varianten verloren blind.
+3. Ein am Schritt-Gold gelerntes Methodenmodell verbessert die Schrittwahl um knapp drei Punkte, aber nicht das Urteil über den ganzen Plan. Gold je Schritt und Planurteil messen Verschiedenes; für die Methodenwahl braucht es Gold auf Planebene.
+4. Neuronale Reranker und Embeddings verbessern die regelbasierte, facettengestützte Wahl nicht.
+5. Statistische Verbesserungen auf Gold-Sätzen gelten erst nach Blindurteil ganzer Pläne als belegt; mehrere rechnerisch gute Varianten verloren blind.
 
 ## 7 Reproduktion
 
 - Kettenparameter: `npx tsx scripts/kettenmodell/merkmale.mts /tmp/km.jsonl`, dann `python3 scripts/kettenmodell/parameter_messung.py /tmp/km.jsonl --json=docs/qualitaet/kettenfix-parameter.json`
 - Methodenparameter: `python3 scripts/modell-messung/methoden_parameter.py --json=docs/qualitaet/kettenfix-methoden-parameter.json`
 - Engine am Methoden-Gold, optional mit Modellscores: `npx tsx scripts/modell-messung/methodengold.mts [scores.json.gz] [K] [gewicht]`
+- Methodenmodell: `python3 scripts/modell-messung/methoden_parameter.py --modell=<pfad> [--falte=k/5]`, Prüfung im Einsatzweg `MM=<pfad> MM_FAELLE=<ids> npx tsx scripts/modell-messung/methodengold.mts`
 - Pläne und Blindpakete: `scripts/kettenfix/plaene.mts`, `pakete.py`, `auswerten.py`
 
 ## Anhang A: Parameter und Kettenwahl (vollständige Ausgabe)

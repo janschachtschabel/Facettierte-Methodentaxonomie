@@ -1,4 +1,5 @@
 import { modellDarf, modellKette } from './kettenmodell.js';
+import { modellUmordnen } from './methodenmodell.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
   AblaufMatchResult,
@@ -84,6 +85,8 @@ export const messHaken: {
   umordnen?: (ort: { text: string; kette: string; schritt: string }, kandidaten: Baustein[]) => Baustein[];
 } = {};
 const SLOT_CANDIDATES = 8;
+/** Kandidaten je Schritt, die das gelernte Methodenmodell umordnet (am Methoden-Gold gewählt). */
+const METHODENMODELL_K = 10;
 /** Sozialformen, in denen Lernende zusammenarbeiten (Hauptschritt einer kooperativen Kette). */
 const KOOPERATIVE_FORMEN = new Set(['partner', 'kleingruppe-kooperativ', 'kleingruppe-unstrukturiert']);
 /** Malus für eine zweite Darbietung der Lehrkraft direkt nach einer ersten (größer als die üblichen Kontextmali). */
@@ -2713,6 +2716,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       if (messHaken.umordnen) {
         const neu = messHaken.umordnen({ text: currentRawText, kette: kette.id, schritt: step.id }, reihenfolge);
         reihenfolge.splice(0, reihenfolge.length, ...neu);
+      } else if (data.methodenmodell) {
+        // Gelerntes Methodenmodell (Kettenfix 2026-12-17): ordnet die ersten zehn Kandidaten nach Rangsumme aus Ranking
+        // und Modell (Facetten der Methode, Passung von Lernhandlung, Aufgabentyp und Lernfunktion zum Schritt).
+        // Genannte Methoden behalten ihren Platz.
+        const kopf = reihenfolge.slice(0, METHODENMODELL_K);
+        const frei = kopf.filter((b) => !currentMentions.has(b.kennung));
+        const geordnet = modellUmordnen(data.methodenmodell, step, frei, METHODENMODELL_K, 1);
+        let j = 0;
+        const neu = kopf.map((b) => (currentMentions.has(b.kennung) ? b : geordnet[j++]));
+        reihenfolge.splice(0, neu.length, ...neu);
       }
       const versuche = [true, false].flatMap((neu) =>
         [true, false].flatMap((imZeitrahmen) =>

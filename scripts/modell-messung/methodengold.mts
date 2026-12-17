@@ -49,6 +49,10 @@ if (datei) {
 }
 
 const D = loadFmtData(path.join(ROOT, 'data'));
+// MM=pfad: anderes Methodenmodell (aus = keins); MM_FAELLE=a,b,c: nur diese Szenarien (Falten der Kreuzvalidierung)
+if (process.env.MM === 'aus') D.methodenmodell = undefined;
+else if (process.env.MM) D.methodenmodell = JSON.parse(fs.readFileSync(process.env.MM, 'utf8'));
+const nurFaelle = process.env.MM_FAELLE ? new Set(process.env.MM_FAELLE.split(',')) : null;
 const M = createMatcher(D, createValidator(D));
 let fall = '';
 if (datei)
@@ -64,6 +68,7 @@ if (datei)
 let n = 0, ex = 0, acc = 0, uns = 0, fehlt = 0;
 const jeRolle: Record<string, [number, number]> = {};
 for (const c of gold.cases) {
+  if (nurFaelle && !nurFaelle.has(c.scenarioId)) continue;
   fall = c.scenarioId;
   const r: any = M.zuordnen({ text: c.text, zieltyp: c.goldChain } as any);
   const gewaehlt = new Map<string, string>();

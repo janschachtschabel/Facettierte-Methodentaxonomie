@@ -186,6 +186,47 @@ def acc1(maske):
 
 
 alle = np.ones(len(namen), dtype=bool)
+ziel_modell = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--modell=')), None)
+if ziel_modell:
+    # Methodenmodell für die Engine: auf allen Schritten trainiert, ohne Merkmale ohne Signal (support.function, passt:rolle)
+    maske = np.array([not (n_.startswith('support.function=') or n_.startswith('passt:rolle=')) for n_ in namen])
+    # --falte=k/n: ohne die Szenarien der Falte k trainieren (Kreuzvalidierung des Einsatzwegs in der Engine)
+    falte = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--falte=')), None)
+    zeilen_tr = list(range(len(zeilen)))
+    if falte:
+        k_, n_f = map(int, falte.split('/'))
+        fs = faelle[:]
+        random.Random(7).shuffle(fs)
+        test = set(fs[k_::n_f])
+        zeilen_tr = [r for r, z in enumerate(zeilen) if z[5] not in test]
+        print('Testszenarien: ' + ','.join(sorted(test)))
+    w = fit(zeilen_tr, maske)
+    gew = {n_: round(float(x), 4) for n_, x in zip([n_ for n_, m in zip(namen, maske) if m], w) if abs(x) >= 1e-4}
+    with open(ziel_modell, 'w') as f:
+        json.dump({'version': 1, 'quelle': 'evaluation/method-selection/gold/method-gold-60-v1.0.json',
+                   'beschreibung': 'Bedingtes Logit je Kettenschritt über Methodenmerkmale und Passung Schritt-Methode (scripts/modell-messung/methoden_parameter.py)',
+                   'gewichte': dict(sorted(gew.items()))}, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    print(f'{len(gew)} Gewichte → {ziel_modell}')
+    sys.exit(0)
+ziel_scores = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--scores=')), None)
+if ziel_scores:
+    # Logit-Scores außerhalb der Trainingsfalte je Schritt und Poolplatz, im Format der Modellmessung (für methodengold.mts)
+    oof = np.zeros(len(zeilen))
+    fs = faelle[:]
+    random.Random(7).shuffle(fs)
+    for k in range(5):
+        test = set(fs[k::5])
+        tr = [r for r, z in enumerate(zeilen) if z[5] not in test]
+        te = [r for r, z in enumerate(zeilen) if z[5] in test]
+        oof[te] = X[te] @ fit(tr, alle)
+    wert = {(z[0], z[1]): float(oof[r]) for r, z in enumerate(zeilen)}
+    scores = [[wert.get((i, k), -99.0) for k in s['pool']] for i, s in enumerate(paare['schritte'])]
+    import gzip
+    with gzip.open(ziel_scores, 'wt') as f:
+        json.dump({'modell': 'bedingtes-logit-cv', 'scores': scores}, f)
+    print(f'Scores → {ziel_scores}')
+    sys.exit(0)
 basis = acc1(alle)
 print(f'\n## Bedingtes Logit je Schritt (5-fach-CV nach Szenario)\n\nAcc-1 mit allen Merkmalen: {basis:.1%} '
       f'(zum Vergleich Engine 62,5 %, Zufall {np.mean([np.mean([Y[r] for r in np.where(schritt_von == s)[0]]) for s in np.unique(schritt_von)]):.1%}).\n')
