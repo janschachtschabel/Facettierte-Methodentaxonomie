@@ -56,17 +56,19 @@ Unterstützungsfunktion (support.function) und Feedbackebene tragen nichts: Info
 
 ### 4.3 Reranker und Embedding-Modelle
 
-Aufnahme auf Jans PC (CPU), Scores ordnen die ersten K Kandidaten der Engine um.
+Aufnahme auf Jans PC (CPU, ONNX, 4 Threads; Rohdaten auf Branch `claude/modellmessung-pc`, `evaluation/modell-messung/`, Protokoll `AUFNAHME-PC.md`). Die Modellscores ordnen die ersten K Kandidaten der Engine um (Rangsumme, Gewicht 1). Engine allein: Acc-1 62,5 %.
 
-| Modell | Acc-1 allein | mit Engine, K = 3 | Zeit |
-|---|---:|---:|---:|
-| syntriq/lupe-german-reranker-small | 25,5 % | 61,8 % | 68 ms/Paar |
-| Horizon-Labs multilingual-reranker-small | 24,3 % | 59,8 % | 110 ms/Paar |
-| multilingual-e5-small | 16,6 % | 59,8 % | 22 ms/Text |
-| Arctic-Embed-M v2.0 int8 | 20,1 % | 58,3 % | 100 ms/Text |
-| Arctic-Embed-M v2.0 fp32 | 19,7 % | – | 174 ms/Text |
+| Modell | Acc-1 allein | mit Engine, K = 3 | K = 5 | Zeit |
+|---|---:|---:|---:|---:|
+| syntriq/lupe-german-reranker-small | 25,5 % | 61,8 % | 61,4 % | 75 ms/Paar |
+| syntriq/lupe-multilingual-reranker-small | 23,6 % | 62,5 % | 61,4 % | 75 ms/Paar |
+| syntriq/lupe-multilingual-reranker-base | 23,6 % | 59,5 % | 56,8 % | 176 ms/Paar |
+| Horizon-Labs multilingual-reranker-small | 24,3 % | 59,8 % | 58,3 % | 76 ms/Paar |
+| multilingual-e5-small | 16,6 % | 59,8 % | – | 24 ms/Text |
+| Arctic-Embed-M v2.0 int8 (Anfrage mit, Dokument ohne Präfix) | 17,0 % | 58,7 % | 55,2 % | 67 ms/Text |
+| Arctic-Embed-M v2.0 fp32 (ebenso) | 17,0 % | – | – | 110 ms/Text |
 
-Kein Modell verbessert die Wahl der Engine (61,8–62,5 %). Arctic ist allein etwas besser als E5, aber vier- bis achtmal langsamer und ohne Nutzen in der Kombination. Reranker werden nicht eingebaut; lupe-multilingual-base wurde nicht aufgenommen.
+Kein Modell verbessert die Wahl der Engine; das größere Modell (lupe-multilingual-base) schneidet in der Kombination sogar schlechter ab. Arctic liegt mit korrekter Präfixregel nicht über E5 und ist drei- bis fünfmal langsamer. Reranker und ein Embedding-Wechsel werden nicht eingebaut.
 
 ### 4.4 Gelerntes Methodenmodell
 
