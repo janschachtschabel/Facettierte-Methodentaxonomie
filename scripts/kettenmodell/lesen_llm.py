@@ -1,11 +1,11 @@
-# Kettenfix 2026-12-17, Abschnitt 3.6: Zielart und Lernhandlung von einem kleinen Sprachmodell gelesen (evaluation/kettenfix/llm-lesen-haiku.jsonl): Lesegenauigkeit gegen Parameter-Gold und Wirkung im Kettenmodell.
+# Kettenfix 2026-12-17, Abschnitt 3.6: Zielart und Lernhandlung von einem kleinen Sprachmodell gelesen (evaluation/kettenfix/llm/zielart-handlung-haiku.jsonl): Lesegenauigkeit gegen Parameter-Gold und Wirkung im Kettenmodell.
 import json,glob,collections,warnings,numpy as np
 warnings.filterwarnings('ignore')
 from sklearn.linear_model import LogisticRegression
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.model_selection import KFold
 L={}
-for f in sorted(['evaluation/kettenfix/llm-lesen-haiku.jsonl']):
+for f in sorted(['evaluation/kettenfix/llm/zielart-handlung-haiku.jsonl']):
   for l in open(f):
     l=l.strip()
     if l: d=json.loads(l); L[d['fall']]=d

@@ -35,7 +35,7 @@ for (const datei of Object.keys(KUERZEL))
 const q = JSON.parse(fs.readFileSync(path.join(HIER, 'apps/server/test/qualitaet300/faelle.json'), 'utf8')).faelle;
 for (const f of q) faelle.push({ fall: `q-${f.id}`, text: f.text });
 
-// FMT_LESEN=<jsonl>: je Fall vorab gelesene Zielart und Lernhandlung (z. B. von einem Sprachmodell) als Anfragefelder.
+// FMT_LESEN=<jsonl>: je Fall vorab gelesene Kette (zieltyp), Zielart und Lernhandlung (z. B. von einem Sprachmodell) als Anfragefelder.
 const LESEN: Record<string, any> = {};
 if (process.env.FMT_LESEN)
   for (const z of fs.readFileSync(process.env.FMT_LESEN, 'utf8').split('\n').filter(Boolean)) {
@@ -52,7 +52,7 @@ for (const f of faelle) {
     const l = LESEN[f.fall];
     const hs = ((l?.handlung as string[]) || []).filter((h) => store.suchkern.suche.aktionen.has(h));
     const felder = l
-      ? { ...(l.zielart ? { zielart: l.zielart } : {}), ...(hs[0] ? { handlung: hs[0] } : {}), ...(hs[1] ? { handlung2: hs[1] } : {}) }
+      ? { ...(l.zieltyp ? { zieltyp: l.zieltyp } : {}), ...(l.zielart ? { zielart: l.zielart } : {}), ...(hs[0] ? { handlung: hs[0] } : {}), ...(hs[1] ? { handlung2: hs[1] } : {}) }
       : {};
     plan = await buildScenarioPlanZeroLlm(store, { text: f.text, umfang: 'kompakt', ...felder } as any);
   } catch (e) {

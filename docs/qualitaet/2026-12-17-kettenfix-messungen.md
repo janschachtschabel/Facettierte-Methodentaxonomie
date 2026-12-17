@@ -96,7 +96,7 @@ Folgerung: Der Abstand zum Orakel liegt nicht in fehlenden Wortformen, sondern i
 
 ### 3.6 Zielart und Lernhandlung per Sprachmodell gelesen
 
-Ein kleines Sprachmodell (Claude Haiku) las für alle 770 Szenarien nur Zielart und Lernhandlung (Auftrag `evaluation/kettenfix/llm-lesen-AUFTRAG.md`, Werte und Definitionen wie im Parameter-Gold, Ergebnis `llm-lesen-haiku.jsonl`).
+Ein kleines Sprachmodell (Claude Haiku) las für alle 770 Szenarien nur Zielart und Lernhandlung (Auftrag `evaluation/kettenfix/llm/zielart-handlung-AUFTRAG.md`, Werte und Definitionen wie im Parameter-Gold, Ergebnis `llm/zielart-handlung-haiku.jsonl`).
 
 | | Leser (Regeln) | Sprachmodell |
 |---|---:|---:|
@@ -118,6 +118,34 @@ Das Sprachmodell erreicht damit den Orakelgewinn aus 3.3. Werden die gelesenen W
 Blindurteil der Pläne (Fable, 120 Pläne aus Prüf- und Frischsatz): 64:55 für die gelesenen Felder, p = 0,46. Der Vergleichsstand nutzt das Kettenmodell, das auf allen Gold-Fällen trainiert ist, und wählt auf diesen Fällen daher besser als auf neuen Texten; wo nur der Vergleichsstand die akzeptable Kette traf, gewann er 16:6, umgekehrt 9:3. Bei gleicher Kette gewannen die gelesenen Felder 25:15 (die Lernhandlung lenkt auch die Methodenwahl). Ein fairer Blindvergleich braucht ein Kettenmodell, das die gelesenen Werte als Merkmal nutzt und ohne die Prüffälle trainiert ist.
 
 Folgerung: Der Engpass der Kettenwahl ist das Erschließen der Absicht. Ein Sprachmodell leistet das gut; im KI-freien Weg (Baukasten) bleibt es beim Stand aus 3.5.
+
+### 3.7 Drei Wege, ein Sprachmodell in die Kettenwahl einzubeziehen
+
+Verglichen auf allen 770 Gold-Szenarien, jeweils mit Claude Haiku (Aufträge und Ergebnisse in `evaluation/kettenfix/llm/`, Auswertung `scripts/kettenmodell/llm_varianten.py`):
+
+- **A** Das Modell liest Zielart und Lernhandlung, das Kettenmodell gewichtet sie (3.6).
+- **B** Das Modell liest alle rund 40 Anfrageparameter (Auftrag wie Parameter-Gold), das Kettenmodell gewichtet sie.
+- **C** Das Modell wählt die Kette direkt aus den 29 Ketten (Kettenbeschreibungen wie beim Ketten-Gold, ohne Lehrkraft-Ablauf).
+
+| Variante | CV (3 Faltungen) | Holdout p+f |
+|---|---:|---:|
+| Kettenmodell wie main | 69,6 % | 66,3 % |
+| A | 79,2 % | 79,0 % |
+| B | 76,3 % | 73,2 % |
+| C als Merkmal | 82,1 % | 78,7 % |
+| A + B | 81,2 % | 78,7 % |
+| A + C | 85,7 % | 84,2 % |
+| B + C | 84,5 % | 80,8 % |
+| A + B + C | 86,8 % | 82,8 % |
+| **C direkt** (ohne Kettenmodell) | 89,5 % (alle) | 88,3 % |
+
+Als zweite Wahl nennt das Modell in weiteren Fällen eine akzeptable Kette (erste oder zweite akzeptabel: 96,1 %). Viele gelesene Parameter mit gelernten Gewichten (B) sind schwächer als zwei gezielt gelesene (A): Die zusätzlichen Parameter bringen mehr Rauschen als Information. Am besten ist es, die Kette selbst vom Sprachmodell wählen zu lassen; das Kettenmodell verschlechtert dessen Wahl, wenn es sie nur als Merkmal unter vielen gewichtet.
+
+In der Engine wird die gewählte Kette als `zieltyp` übergeben (wie im MCP-Weg möglich). Kettenwahl auf Prüf- und Frischsatz: 88,3 % akzeptabel gegenüber 68,0 % für main mit einem Kettenmodell, das ohne diese Fälle trainiert ist (ein fairer Vergleichsstand; das ausgelieferte Modell ist auf allen Gold-Fällen trainiert und kommt dort auf 87,6 %).
+
+Blindurteil der Pläne (Fable, 120 Pläne aus Prüf- und Frischsatz, C mit gelesener Lernhandlung gegen den fairen Vergleichsstand): **69:50 für C**, p = 0,10. Wo nur C die akzeptable Kette traf, gewann C 31:9; bei gleicher Kette 14:17 (die zusätzlich übergebene Lernhandlung verbessert die Methodenwahl nicht). Gegen das auf allen Fällen trainierte main-Modell steht es 60:60.
+
+Einschränkung: Gold und Gutachter sind ebenfalls Sprachmodelle (Fable); ein kleineres Modell derselben Familie teilt ihren Blick. Die Messung mit dem im Betrieb eingesetzten Modell (gpt-6-luna) steht aus.
 
 ## 4 Ergebnisse Methodenwahl
 
