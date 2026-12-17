@@ -2407,55 +2407,78 @@
         {
           "id": "sachinformation",
           "label": "Sachinformation",
-          "definition": "Texte, Erklärungen, Medien dienen nur als Informationsquelle."
+          "definition": "Texte, Erklärungen, Vorträge oder Medien dienen nur als Informationsquelle zu einer Sache."
         },
         {
           "id": "werk-medium",
           "label": "Werk oder Medium",
-          "definition": "Ein Text, Werk oder Medienprodukt wird analysiert oder gedeutet."
+          "definition": "Ein Text, Kunstwerk, Musikstück, Film oder Medienprodukt ist selbst Gegenstand: es wird gedeutet, analysiert oder einstudiert und aufgeführt."
         },
         {
           "id": "quelle-daten",
           "label": "Quellen oder Daten",
-          "definition": "Historische Quellen, Daten, Statistiken, Primärmaterial werden ausgewertet."
+          "definition": "Historische Quellen, Daten, Statistiken, Karten oder Primärmaterial werden ausgewertet."
         },
         {
-          "id": "eigenes-erleben",
-          "label": "Eigenes Erleben",
-          "definition": "Eigene Erfahrungen und Gefühle."
+          "id": "fall-problem",
+          "label": "Fall oder Problemsituation",
+          "definition": "Ein konkreter realer oder simulierter Fall, ein Problem oder eine Handlungssituation (auch im Planspiel oder Rollenspiel), für den die Lernenden eine Lösung, Entscheidung oder Handlung entwickeln; nicht reine Übungsaufgaben."
         },
         {
-          "id": "eigenes-produkt",
-          "label": "Eigenes Produkt",
-          "definition": "Ein Produkt, das die Lernenden herstellen."
-        },
-        {
-          "id": "produkte-anderer",
-          "label": "Arbeiten anderer",
-          "definition": "Arbeiten von Mitlernenden werden begutachtet."
-        },
-        {
-          "id": "koerper",
-          "label": "Körper",
-          "definition": "Bewegung, Belastung, Körperwahrnehmung."
-        },
-        {
-          "id": "sprache",
-          "label": "Sprache",
-          "definition": "Kommunikation in einer (Fremd-)Sprache."
-        },
-        {
-          "id": "aufgaben",
-          "label": "Aufgaben",
-          "definition": "Übungs-, Rechen- oder Problemaufgaben."
+          "id": "positionen",
+          "label": "Positionen zu einer Streitfrage",
+          "definition": "Eine strittige Frage mit Positionen, Argumenten und Gegenargumenten, die ausgetauscht und abgewogen werden."
         },
         {
           "id": "versuch",
           "label": "Versuch",
-          "definition": "Versuche, Messungen, Beobachtungen am Gegenstand."
+          "definition": "Versuche, Messungen, Beobachtungen oder der Umgang mit Geräten am Gegenstand."
+        },
+        {
+          "id": "ort-umgebung",
+          "label": "Ort oder Umgebung",
+          "definition": "Ein realer Ort, Betrieb, Lebensraum oder die Umgebung, die vor Ort erkundet wird."
+        },
+        {
+          "id": "aufgaben",
+          "label": "Aufgaben",
+          "definition": "Übungs-, Rechen- oder Problemaufgaben mit bestimmter Lösung."
+        },
+        {
+          "id": "sprache",
+          "label": "Sprache",
+          "definition": "Kommunikation in einer (Fremd-)Sprache als Übungsgegenstand."
+        },
+        {
+          "id": "koerper",
+          "label": "Körper",
+          "definition": "Bewegung, Belastung, Körperwahrnehmung, Bewegungsabläufe."
+        },
+        {
+          "id": "eigenes-produkt",
+          "label": "Eigenes Produkt",
+          "definition": "Ein Produkt, das die Lernenden selbst herstellen oder gestalten."
+        },
+        {
+          "id": "produkte-anderer",
+          "label": "Arbeiten anderer",
+          "definition": "Arbeiten von Mitlernenden werden begutachtet oder besprochen."
+        },
+        {
+          "id": "eigenes-erleben",
+          "label": "Eigenes Erleben",
+          "definition": "Eigene Erfahrungen, Gefühle, Einstellungen und das Miteinander in der Gruppe."
+        },
+        {
+          "id": "eigenes-lernen",
+          "label": "Eigenes Lernen",
+          "definition": "Der eigene Lernstand, das Vorwissen, Lernstrategien oder der eigene Lern- und Arbeitsprozess.",
+          "relatedMatch": [
+            "https://w3id.org/fmt/vocab/lernfunktion/metakognition"
+          ]
         }
       ],
-      "beschreibung": "Woran arbeiten die Lernenden hauptsächlich? Szenario-Merkmal der Stunde (Anfragefeld, Kettenfix 2026-12-17): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Ablaufkette über eine feste Gewichtstabelle (data/kettenwerte.json). Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten."
+      "beschreibung": "Woran arbeiten die Lernenden hauptsächlich? Szenario-Merkmal der Stunde (Anfragefeld, Kettenfix 2026-12-17): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Ablaufkette über eine feste Gewichtstabelle (data/kettenwerte.json). Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten. Fassung 3 (2026-12-17): vierzehn Werte, an allen Methoden und 960 Szenarien auf Abdeckung geprüft (evaluation/arbeitsgegenstand-v3)."
     },
     {
       "id": "hauptarbeitsform",

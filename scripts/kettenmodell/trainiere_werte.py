@@ -1,7 +1,7 @@
 # Gewichtstabelle der wertebasierten Kettenwahl (Kettenfix 2026-12-17, Bericht 3.10/3.11) → data/kettenwerte.json.
 # Merkmale: Zielart, Lernhandlung(en) und die sieben Stundenmerkmale, gelesen von Haiku (Fassung 2); Ziel: beste Kette des
 # blinden Gold-Labels. Trainiert auf allen echten Gold-Fällen ohne passt_keine und den Zusatzfällen (synth).
-#   python3 scripts/kettenmodell/trainiere_werte.py [--ohne=pf] [--ziel=data/kettenwerte.json]
+#   python3 scripts/kettenmodell/trainiere_werte.py [--ohne=pf] [--ag=v3|v2] [--ziel=data/kettenwerte.json]
 # --ohne=pf lässt Prüf- und Frischsatz aus (fairer Vergleich auf diesen Sätzen).
 import json,sys,warnings,numpy as np
 warnings.filterwarnings('ignore')
@@ -14,6 +14,10 @@ E='evaluation/kettenfix/'
 G={**L(E+'ketten-gold.jsonl'),**L(E+'synth/ketten-gold.jsonl')}
 LZ={**L(E+'llm/zielart-handlung-haiku.jsonl'),**L(E+'synth/zielart-handlung-haiku.jsonl')}
 V=L(E+'llm/neue-merkmale-v2-haiku.jsonl')
+# Arbeitsgegenstand Fassung 3 (2026-12-17, 14 Werte): Lesung aus evaluation/arbeitsgegenstand-v3; --ag=v2 nimmt die alte Liste.
+if arg.get('ag','v3')=='v3':
+  for f,d in L('evaluation/arbeitsgegenstand-v3/szenarien-haiku.jsonl').items():
+    if f in V: V[f]['arbeitsgegenstand']=d['arbeitsgegenstand']
 FELD={'ausgangspunkt':'ausgangspunkt','arbeitsgegenstand':'arbeitsgegenstand','hauptarbeitsform':'hauptarbeitsform','produkt':'stundenprodukt','funktion':'stundenfunktion','organisation':'sozialform','vorlauf':'vorlauf'}
 def merkmale(f):
   d={}; l=LZ.get(f,{})
