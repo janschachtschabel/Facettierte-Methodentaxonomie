@@ -1,7 +1,7 @@
 """Feinabgestimmter Sequenzklassifikator: ein gemeinsamer Encoder, je Ziel ein linearer Kopf (Mehraufgaben-Training).
 
   python scripts/kettenfix/mehrkopf_lauf.py <variante> <basismodell> <praefix> <texte.jsonl> [epochen] [lr] [lr_koepfe]
-      [--oof=K --fold=I | --lesen=<texte2.jsonl>] [--tokenizer=bert] [--alle] [--speichern=<ordner>]
+      [--oof=K --fold=I | --lesen=<texte2.jsonl>] [--tokenizer=bert] [--alle] [--speichern=<ordner>] [--daten=<datei>]
 
 Mean-Pooling, Summe der Kreuzentropien über die Ziele (fehlende Werte ausgelassen), AdamW, linearer Warmup 10 %,
 Batch 16, max 384 Tokens, Seed 42. Training nur auf split=train, Auswertung auf split=test.
@@ -19,6 +19,7 @@ Mit --tokenizer=bert: BertTokenizerFast aus vocab.txt mit do_lower_case=False st
 AutoModel (für deepset/gbert-base: dessen AutoTokenizer bildet unter transformers 5 alle Wörter auf [UNK] ab, und die
 config.json hat keinen model_type).
 
+Mit --daten=<datei.jsonl>: andere Falldatei im Format von daten.jsonl (Standard: daten.jsonl).
 Mit --alle: Training auf allen Fällen mit Werten (train + test), danach keine Auswertung (für das Einsatzmodell).
 Mit --speichern=<ordner>: nach dem Training Encoder, Tokenizer, Köpfe (koepfe.pt) und koepfe.json (Ziel → Klassen in
 Ausgabereihenfolge, Pooling, max_len, Präfix) dort ablegen. Gewichte nie committen.
@@ -51,7 +52,7 @@ random.seed(42), np.random.seed(42), torch.manual_seed(42)
 torch.set_num_threads(os.cpu_count() // 2 or 1)
 
 texte = {json.loads(z)["fall"]: praefix + json.loads(z)["text"] for z in open(texte_datei, encoding="utf8")}
-daten = [json.loads(z) for z in open(os.path.join(AUS, "daten.jsonl"), encoding="utf8")]
+daten = [json.loads(z) for z in open(schalter.get("daten") or os.path.join(AUS, "daten.jsonl"), encoding="utf8")]
 train = [d for d in daten if d["split"] == "train"]
 test = [d for d in daten if d["split"] == "test"]
 ALLE = "alle" in schalter
