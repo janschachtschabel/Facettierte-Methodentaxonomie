@@ -638,7 +638,35 @@
       "quelle": "entscheidung:claude",
       "eignung": "not_recommended",
       "grund": {
-        "text": "Hörsaal-POE mit Live-Voting ist auf Sekundarstufe und Hochschule zugeschnitten.",
+        "text": "Das Hörsaalexperiment ist für Hochschul-Großgruppen mit Live-Abstimmung ausgelegt; in der Schule passen Demonstrations- und Schülerexperiment.",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek1",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Das Hörsaalexperiment ist für Hochschul-Großgruppen mit Live-Abstimmung ausgelegt; in der Schule passen Demonstrations- und Schülerexperiment.",
+        "grundlage": "S"
+      },
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek2",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Das Hörsaalexperiment ist für Hochschul-Großgruppen mit Live-Abstimmung ausgelegt; in der Schule passen Demonstrations- und Schülerexperiment.",
         "grundlage": "S"
       },
       "entschieden_von": "claude"

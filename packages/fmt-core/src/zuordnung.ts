@@ -25,7 +25,8 @@ import type {
 import type { FmtValidator } from './validate.js';
 import { begleitzielRegelmeldung, erstelleRegeln, lageRegelmeldungen, nachweisRegelmeldung, regelLageAus, sicherheitsRegelmeldung, textSicherheitsRegelmeldung } from './regeln.js';
 import { createSemanticClassifier } from './semantic.js';
-import { detectMatrixTraitsFromText } from './differentiationMatrix.js';
+import { detectMatrixTraitsFromText, scoreMethodForGroup } from './differentiationMatrix.js';
+import type { MatrixScoreResult } from './differentiationMatrix.js';
 import { teilgruppeOhneSchrift } from './adaptScenario.js';
 import { createMentionDetector } from './mentions.js';
 import { createSubjectDetector, type DetectedSubject } from './fach.js';
@@ -73,7 +74,15 @@ const FRAME_WORDS = new Set(
   )
 );
 /** Nur zum Messen (FMT_KETTENMODELL_ALLE=1): das Modell überstimmt jeden Grund der Regelkette. */
+const E50_AUS = typeof process !== 'undefined' && process.env?.FMT_E50 === 'aus';
 const KETTENMODELL_ALLE = typeof process !== 'undefined' && process.env?.FMT_KETTENMODELL_ALLE === '1';
+/**
+ * Nur für Messungen (scripts/modell-messung/methodengold.mts): ordnet die Kandidaten eines Kettenschritts vor der Wahl
+ * um, z. B. nach einem Reranker. Im Betrieb nie gesetzt.
+ */
+export const messHaken: {
+  umordnen?: (ort: { text: string; kette: string; schritt: string }, kandidaten: Baustein[]) => Baustein[];
+} = {};
 const SLOT_CANDIDATES = 8;
 /** Sozialformen, in denen Lernende zusammenarbeiten (Hauptschritt einer kooperativen Kette). */
 const KOOPERATIVE_FORMEN = new Set(['partner', 'kleingruppe-kooperativ', 'kleingruppe-unstrukturiert']);
@@ -1421,6 +1430,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   }
 
   let currentRawText = '';
+  /** Differenzierungsprofil der Lerngruppe aus dem Anfragetext (E50-Matrix), null ohne Signal. */
+  let currentE50: MatrixScoreResult | null = null;
   let currentSemanticScores = new Map<string, number>();
   let currentMentions = new Set<string>();
   /** Helps named in the request (eintragsart 'hilfe'): no wish for a phase, only a note (genannteHilfen). */
@@ -2548,7 +2559,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const genannteDarbietung = [...currentMentions].some((k) => blocks.get(k) && darbietung(blocks.get(k)!));
       const doppelDarbietung = (b: Baustein) =>
         (vorherDarbietung || genannteDarbietung) && darbietung(b) && !currentMentions.has(b.kennung) ? DOPPEL_DARBIETUNG_MALUS : 0;
-      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b) + doppelDarbietung(b);
+      // Lerngruppe (E50-Matrix): Methoden, die zum erkannten Lenkungs- und Hilfebedarf passen, leicht vor, unpassende zurück.
+      const e50Passung = (b: Baustein): number => {
+        if (!currentE50 || currentMentions.has(b.kennung)) return 0;
+        const fit = scoreMethodForGroup(b, currentE50).fit;
+        return fit >= 4 ? -0.45 : fit <= -2 ? 1.5 : 0;
+      };
+      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b) + doppelDarbietung(b) + e50Passung(b);
       const rawPrimaryCands = candidates(step.funktion, 3, a, used, step.ziel, stepCap, penaltyHere, hardCap, step);
       const filteredPrimary = rawPrimaryCands.filter((c) => {
         const cb = blocks.get(c.kennung)!;
@@ -2693,6 +2710,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Added after the ordering above so that they never change its regime (a foreign candidate among them would
       // switch on the subject ordering for all). The lesson's time still comes first: a filtered-out method that fits
       // the time left is tried before one that would overrun the lesson.
+      if (messHaken.umordnen) {
+        const neu = messHaken.umordnen({ text: currentRawText, kette: kette.id, schritt: step.id }, reihenfolge);
+        reihenfolge.splice(0, reihenfolge.length, ...neu);
+      }
       const versuche = [true, false].flatMap((neu) =>
         [true, false].flatMap((imZeitrahmen) =>
           [...reihenfolge, ...zurueckgestellt].filter((b) => nochNicht(b) === neu && passtZeit(b) === imZeitrahmen)
@@ -3380,6 +3401,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const begleitGelesen = given(anfrage.text) ? liesBegleitziele(String(anfrage.text)) : null;
     if (begleitGelesen?.codes.length) anfrage = { ...anfrage, text: begleitGelesen.rest };
     currentRawText = given(anfrage.text) ? fold(String(anfrage.text)) : '';
+    currentE50 = E50_AUS || !given(anfrage.text) ? null : detectMatrixTraitsFromText(String(anfrage.text)).matrixScore;
     // Runde 2, Vorschlag 5: in grade 1 or 2 most learners cannot write yet; without a writing goal, writing methods come last.
     currentSchreibanfang =
       /\b(?:klasse|kl\.?|jahrgang(?:sstufe)?|jgst\.?)\s*[12]\b(?![.,]\d)|\b[12]\.\s*(?:klasse|schuljahr)\b|\b(?:erst|zweit)klass\w*|\bschulanfang\w*/.test(currentRawText) &&

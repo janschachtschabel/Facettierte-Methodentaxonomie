@@ -1,0 +1,716 @@
+{
+ "paare": 34908,
+ "schritte": 259,
+ "quote_akzeptabel": 0.03251403689698636,
+ "merkmale": [
+  {
+   "merkmal": "anleitung",
+   "info": 0.013263210756809102,
+   "V": 0.06605055238048345,
+   "quoten": {
+    "geleitet": 0.03171176034005803,
+    "explizit": 0.0506313595684688,
+    "offen": 0.015044753380308513
+   }
+  },
+  {
+   "merkmal": "ansatz",
+   "info": 0.046605511453569,
+   "V": 0.11522787049574679,
+   "quoten": {
+    "kreativ": 0.02264229331117574,
+    "uebung": 0.05543532545363742,
+    "instruktion": 0.04322050105182635,
+    "visualisierung": 0.03244714255809085,
+    "diskurs": 0.03860294117647059,
+    "diagnose-feedback": 0.0601010101010101,
+    "forschend": 0.020330064577852188,
+    "spiel-simulation": 0.019065981148243358,
+    "kooperativ": 0.02841726618705036,
+    "reflexion": 0.03388141504733433,
+    "offen": 0.004051565377532229,
+    "digital-ki": 0.003590664272890485
+   }
+  },
+  {
+   "merkmal": "aufgabe",
+   "info": 0.00483795556442505,
+   "V": 0.040537256356515096,
+   "quoten": {
+    "fakten": 0.029783920576211795,
+    "konzepte": 0.032535540759402556,
+    "afb1": 0.041550418493423676,
+    "afb2": 0.032557300126330985,
+    "wohlstrukturiert": 0.03304867041588558,
+    "einstellungen": 0.026558265582655827,
+    "authentisch": 0.012209135305946568,
+    "afb3": 0.02465973949948778,
+    "schlecht-strukturiert": 0.017561537354253635,
+    "simulation": 0.018537590113285273,
+    "psychomotorik": 0.03638593622240392,
+    "abstrakt": 0.03355704697986577,
+    "fall": 0.027673319834152926,
+    "metakognitiv": 0.029419160170983154,
+    "prozeduren": 0.030848329048843187
+   }
+  },
+  {
+   "merkmal": "dauerMin",
+   "info": 0.09222551693751938,
+   "V": 0.1547185643569188,
+   "quoten": {
+    "≤5": 0.08910481703535249,
+    "≤10": 0.029582250649610235,
+    "≤20": 0.04232750782907364,
+    "≤45": 0.020075471698113207,
+    ">45": 0.00046816479400749064
+   }
+  },
+  {
+   "merkmal": "engagement",
+   "info": 0.0076995072526782156,
+   "V": 0.04722949604241333,
+   "quoten": {
+    "aktiv": 0.04073033707865169,
+    "konstruktiv": 0.031153908399417382,
+    "interaktiv": 0.02195514337087158,
+    "passiv": 0.029166666666666667
+   }
+  },
+  {
+   "merkmal": "evidenz",
+   "info": 0.0031947472118604493,
+   "V": 0.032010957592280516,
+   "quoten": {
+    "C": 0.028643173306094654,
+    "B": 0.03917956276099239,
+    "A": 0.0437308868501529
+   }
+  },
+  {
+   "merkmal": "fachbereich",
+   "info": 0.009257367682960833,
+   "V": 0.05231566203053596,
+   "quoten": {
+    "uebergreifend": 0.03703041943985349,
+    "gesellschaft": 0.023893805309734513,
+    "sprachen": 0.026258601955813112,
+    "sport": 0.05660377358490566,
+    "nawi-technik": 0.03488372093023256,
+    "mathe-informatik": 0.04465161923454367,
+    "aesthetik": 0.028442146089204912,
+    "beruf-praxis": 0.030871670702179176
+   }
+  },
+  {
+   "merkmal": "feedback",
+   "info": 0.003494926936074804,
+   "V": 0.03671998267000629,
+   "quoten": {
+    "selbstkontrolle": 0.034355070973050815,
+    "peer": 0.02845093472650595,
+    "unmittelbar": 0.03452069866593316,
+    "fb-lehrkraft": 0.033182666092696225,
+    "diagnostisch": 0.06357214934409687,
+    "bn-kriterial": 0.03178369966932503,
+    "aufgabenebene": 0.03377100556546172,
+    "fb-elaboriert": 0.025731452455590387,
+    "formativ": 0.029704516179398104,
+    "selbstregulationsebene": 0.037641154328732745,
+    "verzoegert": 0.020866210766263372,
+    "fb-kcr": 0.06852103120759837,
+    "system": 0.015228426395939087,
+    "prozessebene": 0.023639607493309546,
+    "bn-individuell": 0.015037593984962405,
+    "bn-sozial": 0.0661764705882353,
+    "summativ": 0.009861932938856016,
+    "fb-kr": 0.026041666666666668
+   }
+  },
+  {
+   "merkmal": "interaktion",
+   "info": 0.022081523282632326,
+   "V": 0.079315502905281,
+   "quoten": {
+    "einzel": 0.035445891783567135,
+    "partner": 0.037953186147825446,
+    "plenum-lehrergeleitet": 0.04195428059166293,
+    "plenum-lernendengeleitet": 0.02107823267126064,
+    "kleingruppe-unstrukturiert": 0.020795984223736106,
+    "kleingruppe-kooperativ": 0.020574508643922962
+   }
+  },
+  {
+   "merkmal": "internet",
+   "info": 0.014020225984992972,
+   "V": 0.051581908642369126,
+   "quoten": {
+    "False": 0.03547356096326065,
+    "True": 0.0042334442092530995
+   }
+  },
+  {
+   "merkmal": "kategorie",
+   "info": 0.10081954346976124,
+   "V": 0.23690420883986368,
+   "quoten": {
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2": 0.0397489539748954,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-1": 0.022082018927444796,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-1": 0.017316017316017316,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17": 0.007220216606498195,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11": 0.02924634420697413,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-4": 0.03524229074889868,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-1": 0.01675257731958763,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1": 0.07939189189189189,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-2": 0.4069767441860465,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-1": 0.043875685557586835,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12": 0.029639762881896944,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3": 0.06129032258064516,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3": 0.12433862433862433,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-4": 0.07474226804123711,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18": 0.019864559819413093,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16": 0.026921829386960753,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2": 0.006167763157894737,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112": 0.035526315789473684,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-2": 0.016863406408094434,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3": 0.01903553299492386,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14": 0.034829931972789115,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15": 0.0455684666210982,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111": 0.027995520716685332,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-1": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1": 0.024638247946812672,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-1": 0.025454545454545455,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2": 0.0848,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-3": 0.01818181818181818,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-5": 0.07339449541284404,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13": 0.0328719723183391,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/113-3": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/39-2": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-10": 0.010282776349614395,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-8": 0.0841683366733467,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-1": 0.08873720136518772,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1": 0.100418410041841,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-4": 0.03193033381712627,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-3": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110": 0.005479452054794521,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-1": 0.7540983606557377,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-7": 0.2,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-4": 0.009302325581395349,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/25-5": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/25-1": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-3": 0.009900990099009901,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-2": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/33-4": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-4": 0.11965811965811966,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-4": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4": 0.006644518272425249,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-5": 0.06474820143884892,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-2": 0.028112449799196786,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1": 0.0019193857965451055,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-1": 0.0125,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-2": 0.039473684210526314,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-6": 0.039473684210526314,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-3": 0.12716763005780346,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/28-4": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-1": 0.013846153846153847,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31": 0.052545155993431854,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/23-2": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-2": 0.0456140350877193,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/28-1": 0.09278350515463918,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-3": 0.05154639175257732,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-2": 0.04304635761589404,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-2": 0.017241379310344827,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/36-3": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/42-9": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-5": 0.006157635467980296,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/28-3": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/33-1": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-2": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-3": 0.01904761904761905,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2": 0.022727272727272728,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-3": 0.037209302325581395,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-4": 0.03832752613240418,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-3": 0.044642857142857144,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-3": 0.04081632653061224,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-4": 0.1016949152542373,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/42-10": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/113-2": 0.0036496350364963502,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-4": 0.014084507042253521,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-5": 0.014084507042253521,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/311-6": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/37-5": 0.025,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/43-4": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/310-5": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/310-1": 0.02127659574468085,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-5": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/28-5": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/311-4": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/37-4": 0.13829787234042554,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/310-3": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/35-1": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/42-14": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/36-4": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-3": 0.05660377358490566,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/311-1": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-3": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/36": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/39-3": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/25-6": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-2": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/35-3": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/35-6": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/35-5": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/310-4": 0.0,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-4": 0.0625,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-2": 0.125,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-4": 0.125,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-3": 0.10416666666666667,
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-4": 0.0625
+   }
+  },
+  {
+   "merkmal": "lernfunktion",
+   "info": 0.012169433228099845,
+   "V": 0.05942694489261768,
+   "quoten": {
+    "orientierung": 0.0346406529962174,
+    "konsolidierung": 0.037899761336515514,
+    "erwerb": 0.025512461288895442,
+    "verstehen": 0.026634512325830653,
+    "diagnose": 0.050893426930440334,
+    "problemloesen": 0.01652173913043478,
+    "metakognition": 0.025671219971738105,
+    "anwendung": 0.018045774647887324
+   }
+  },
+  {
+   "merkmal": "lernzielniveau",
+   "info": 0.009169194868402899,
+   "V": 0.044714459749265294,
+   "quoten": {
+    "erinnern": 0.03787043641787173,
+    "verstehen": 0.033359319171051775,
+    "anwenden": 0.0254968128983877,
+    "erschaffen": 0.017703031644169063,
+    "bewerten": 0.024833607671938738,
+    "analysieren": 0.026098135847439467
+   }
+  },
+  {
+   "merkmal": "passt:aufgabentyp",
+   "info": 0.050881704415557595,
+   "V": 0.11051753037832278,
+   "quoten": {
+    "ja": 0.0499534595097735,
+    "nein": 0.012193362193362194,
+    "?": 0.0
+   }
+  },
+  {
+   "merkmal": "passt:funktion1",
+   "info": 0.03566355531288686,
+   "V": 0.09827213720963827,
+   "quoten": {
+    "True": 0.04956824043960974,
+    "False": 0.014700714536722502
+   }
+  },
+  {
+   "merkmal": "passt:handlung",
+   "info": 0.06966629095461917,
+   "V": 0.14486836374699488,
+   "quoten": {
+    "kern": 0.0693140148466148,
+    "neben": 0.02094017094017094,
+    "fremd": 0.009686249736786692,
+    "?": 0.009094503756425464
+   }
+  },
+  {
+   "merkmal": "passt:rolle",
+   "info": 0.007513027204773918,
+   "V": 0.048903805527564084,
+   "quoten": {
+    "rand": 0.04699612403100775,
+    "haupt": 0.02597466607521317,
+    "sicherung": 0.034574886060034574
+   }
+  },
+  {
+   "merkmal": "raumzeit",
+   "info": 0.005078849147917578,
+   "V": 0.030302172030715297,
+   "quoten": {
+    "praesenz": 0.033025867838333285,
+    "distanz": 0.04080885716899991,
+    "synchron": 0.033696493421444304,
+    "asynchron": 0.03421859039836568
+   }
+  },
+  {
+   "merkmal": "reichweite",
+   "info": 0.07164885945552686,
+   "V": 0.12503232412051188,
+   "quoten": {
+    "r1": 0.06324064296609175,
+    "r2": 0.03418603289820289,
+    "r4": 0.0,
+    "r3": 0.0015596568754873928
+   }
+  },
+  {
+   "merkmal": "repraesentation",
+   "info": 0.004232960777950966,
+   "V": 0.035019688629443296,
+   "quoten": {
+    "symbolisch": 0.03290119819288941,
+    "ikonisch": 0.0286605461393597,
+    "enaktiv": 0.024371000262996406
+   }
+  },
+  {
+   "merkmal": "rolle",
+   "info": 0.006834540450926488,
+   "V": 0.04719954980156319,
+   "quoten": {
+    "moderator": 0.03137598597721297,
+    "instrukteur": 0.044137931034482755,
+    "coach": 0.027764271127102984,
+    "ko-lernende": 0.0008613264427217916,
+    "werkzeug": 0.010738255033557046,
+    "belehrbarer-agent": 0.0,
+    "dialogpartner": 0.0,
+    "simulationsrolle": 0.0,
+    "tutor": 0.0,
+    "feedbackgeber": 0.02185380557648832,
+    "antwortgeber": 0.0
+   }
+  },
+  {
+   "merkmal": "schrittklasse",
+   "info": 0.0433064592475467,
+   "V": 0.08739345731615938,
+   "quoten": {
+    "m": 0.03421667486473192,
+    "e": 0.03940269926902469,
+    "t": 0.039714714714714716,
+    "h": 0.04000148428513117,
+    "o": 0.030403998334027488,
+    "d": 0.039714714714714716,
+    "i": 0.043451652386780906,
+    "l": 0.043451652386780906,
+    "f": 0.012102630304986284,
+    "s": 0.00564539278537939,
+    "z": 0.03143534994068802,
+    "a": 0.038490566037735846,
+    "r": 0.005641879393266741,
+    "g": 0.0012185215272136475,
+    "w": 0.00554016620498615,
+    "k": 0.00554016620498615,
+    "u": 0.00554016620498615
+   }
+  },
+  {
+   "merkmal": "sequenz",
+   "info": 0.0022983182741165213,
+   "V": 0.034897000221807827,
+   "quoten": {
+    "geblockt": 0.022402097702787435,
+    "instruktion-vor-problem": 0.03130454366308203,
+    "problem-vor-instruktion": 0.03843042071197411,
+    "massiert": 0.02605376700962496,
+    "verschachtelt": 0.08934269304403318,
+    "verteilt": 0.0307945463093559
+   }
+  },
+  {
+   "merkmal": "spezialisiert",
+   "info": 0.009337864515603008,
+   "V": 0.04927972551032023,
+   "quoten": {
+    "False": 0.037884767166535126,
+    "True": 0.018290133779264216
+   }
+  },
+  {
+   "merkmal": "status",
+   "info": 0.004536379392024359,
+   "V": 0.04095846974284714,
+   "quoten": {
+    "entwurf": 0.03085824493731919,
+    "kuratiert": 0.06438515081206496
+   }
+  },
+  {
+   "merkmal": "steuerung.bewertung",
+   "info": 0.006668490405115999,
+   "V": 0.0447835013227862,
+   "quoten": {
+    "geteilt": 0.025403905782516455,
+    "lehrkraft": 0.04276069017254314,
+    "lernende": 0.034231448763250884
+   }
+  },
+  {
+   "merkmal": "steuerung.inhalt",
+   "info": 0.016749383244555733,
+   "V": 0.0641364186177445,
+   "quoten": {
+    "lehrkraft": 0.039458093056323564,
+    "lernende": 0.010286783042394014,
+    "geteilt": 0.0161391413350047
+   }
+  },
+  {
+   "merkmal": "steuerung.lernweg",
+   "info": 0.012712356247116613,
+   "V": 0.06127595727275309,
+   "quoten": {
+    "lernende": 0.023768402006743974,
+    "lehrkraft": 0.04531453213772332,
+    "geteilt": 0.022604422604422605
+   }
+  },
+  {
+   "merkmal": "steuerung.organisation",
+   "info": 0.027625169456423085,
+   "V": 0.0732904401253226,
+   "quoten": {
+    "lehrkraft": 0.03854464347947306,
+    "lernende": 0.0018796992481203006,
+    "geteilt": 0.006752954417557681
+   }
+  },
+  {
+   "merkmal": "steuerung.sozial",
+   "info": 0.01642259859282868,
+   "V": 0.05906175987633401,
+   "quoten": {
+    "lehrkraft": 0.037486298867373036,
+    "geteilt": 0.02686461647225168,
+    "lernende": 0.0070078572945423655
+   }
+  },
+  {
+   "merkmal": "support.function",
+   "info": 0.0022869225512380685,
+   "V": 0.024733753746807283,
+   "quoten": {
+    "keine": 0.03192541319395395,
+    "support.scaffold": 0.03819058212829069,
+    "support.access": 0.005442176870748299,
+    "support.guidance": 0.030791094268119375
+   }
+  },
+  {
+   "merkmal": "technik",
+   "info": 0.022320868227489316,
+   "V": 0.06571186849289408,
+   "quoten": {
+    "t-keine": 0.03748640565524742,
+    "t-projektion": 0.01380991064175467,
+    "t-einzeln": 0.005,
+    "t-geteilt": 0.001948368241597662
+   }
+  },
+  {
+   "merkmal": "vorbereitung",
+   "info": 0.023604820988917568,
+   "V": 0.07587367246573669,
+   "quoten": {
+    "≤15": 0.04403989753093149,
+    "≤45": 0.02594847775175644,
+    ">45": 0.008165392633773454,
+    "≤0": 0.023076923076923078
+   }
+  },
+  {
+   "merkmal": "weltbezug",
+   "info": 0.007629229699920912,
+   "V": 0.04333747727198634,
+   "quoten": {
+    "gegenstand": 0.03393414211438475,
+    "gesellschaft": 0.019631631190029777,
+    "andere": 0.027288274221131684,
+    "selbst": 0.027191805877332033
+   }
+  }
+ ],
+ "logit": {
+  "acc1": 0.5637065637065637,
+  "weglassen": [
+   {
+    "merkmal": "anleitung",
+    "acc1": 0.5598455598455598,
+    "verlust": 0.0038610038610038533
+   },
+   {
+    "merkmal": "ansatz",
+    "acc1": 0.5714285714285714,
+    "verlust": -0.007722007722007707
+   },
+   {
+    "merkmal": "aufgabe",
+    "acc1": 0.5482625482625483,
+    "verlust": 0.015444015444015413
+   },
+   {
+    "merkmal": "dauerMin",
+    "acc1": 0.5444015444015444,
+    "verlust": 0.019305019305019266
+   },
+   {
+    "merkmal": "engagement",
+    "acc1": 0.5637065637065637,
+    "verlust": 0.0
+   },
+   {
+    "merkmal": "evidenz",
+    "acc1": 0.5714285714285714,
+    "verlust": -0.007722007722007707
+   },
+   {
+    "merkmal": "fachbereich",
+    "acc1": 0.5675675675675675,
+    "verlust": -0.0038610038610038533
+   },
+   {
+    "merkmal": "feedback",
+    "acc1": 0.5482625482625483,
+    "verlust": 0.015444015444015413
+   },
+   {
+    "merkmal": "interaktion",
+    "acc1": 0.5521235521235521,
+    "verlust": 0.01158301158301156
+   },
+   {
+    "merkmal": "internet",
+    "acc1": 0.5675675675675675,
+    "verlust": -0.0038610038610038533
+   },
+   {
+    "merkmal": "kategorie",
+    "acc1": 0.5675675675675675,
+    "verlust": -0.0038610038610038533
+   },
+   {
+    "merkmal": "lernfunktion",
+    "acc1": 0.5714285714285714,
+    "verlust": -0.007722007722007707
+   },
+   {
+    "merkmal": "lernzielniveau",
+    "acc1": 0.5598455598455598,
+    "verlust": 0.0038610038610038533
+   },
+   {
+    "merkmal": "passt:aufgabentyp",
+    "acc1": 0.5637065637065637,
+    "verlust": 0.0
+   },
+   {
+    "merkmal": "passt:funktion1",
+    "acc1": 0.5714285714285714,
+    "verlust": -0.007722007722007707
+   },
+   {
+    "merkmal": "passt:handlung",
+    "acc1": 0.4555984555984556,
+    "verlust": 0.10810810810810811
+   },
+   {
+    "merkmal": "passt:rolle",
+    "acc1": 0.5637065637065637,
+    "verlust": 0.0
+   },
+   {
+    "merkmal": "raumzeit",
+    "acc1": 0.5521235521235521,
+    "verlust": 0.01158301158301156
+   },
+   {
+    "merkmal": "reichweite",
+    "acc1": 0.5637065637065637,
+    "verlust": 0.0
+   },
+   {
+    "merkmal": "repraesentation",
+    "acc1": 0.5675675675675675,
+    "verlust": -0.0038610038610038533
+   },
+   {
+    "merkmal": "rolle",
+    "acc1": 0.5598455598455598,
+    "verlust": 0.0038610038610038533
+   },
+   {
+    "merkmal": "schrittklasse",
+    "acc1": 0.5598455598455598,
+    "verlust": 0.0038610038610038533
+   },
+   {
+    "merkmal": "sequenz",
+    "acc1": 0.5598455598455598,
+    "verlust": 0.0038610038610038533
+   },
+   {
+    "merkmal": "spezialisiert",
+    "acc1": 0.555984555984556,
+    "verlust": 0.007722007722007707
+   },
+   {
+    "merkmal": "status",
+    "acc1": 0.5637065637065637,
+    "verlust": 0.0
+   },
+   {
+    "merkmal": "steuerung.bewertung",
+    "acc1": 0.555984555984556,
+    "verlust": 0.007722007722007707
+   },
+   {
+    "merkmal": "steuerung.inhalt",
+    "acc1": 0.5637065637065637,
+    "verlust": 0.0
+   },
+   {
+    "merkmal": "steuerung.lernweg",
+    "acc1": 0.5637065637065637,
+    "verlust": 0.0
+   },
+   {
+    "merkmal": "steuerung.organisation",
+    "acc1": 0.5637065637065637,
+    "verlust": 0.0
+   },
+   {
+    "merkmal": "steuerung.sozial",
+    "acc1": 0.5521235521235521,
+    "verlust": 0.01158301158301156
+   },
+   {
+    "merkmal": "support.function",
+    "acc1": 0.555984555984556,
+    "verlust": 0.007722007722007707
+   },
+   {
+    "merkmal": "technik",
+    "acc1": 0.5637065637065637,
+    "verlust": 0.0
+   },
+   {
+    "merkmal": "vorbereitung",
+    "acc1": 0.5675675675675675,
+    "verlust": -0.0038610038610038533
+   },
+   {
+    "merkmal": "weltbezug",
+    "acc1": 0.5637065637065637,
+    "verlust": 0.0
+   }
+  ]
+ }
+}

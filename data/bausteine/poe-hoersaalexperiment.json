@@ -98,11 +98,13 @@
     "konzept-gesichert"
   ],
   "ungeeignetBeiStufe": [
-    "primar"
+    "primar",
+    "sek1",
+    "sek2"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Hörsaal-POE mit Live-Voting ist auf Sekundarstufe und Hochschule zugeschnitten.",
+      "text": "Das Hörsaalexperiment ist für Hochschul-Großgruppen mit Live-Abstimmung ausgelegt; in der Schule passen Demonstrations- und Schülerexperiment.",
       "grundlage": "S"
     }
   },

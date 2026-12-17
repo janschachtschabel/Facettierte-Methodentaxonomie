@@ -1,0 +1,3864 @@
+{
+ "faelle": 761,
+ "H_kette_bit": 4.0247108799546085,
+ "parameter": [
+  {
+   "feld": "anleitung",
+   "gold": 0.02890932982917214,
+   "text": 0.045454545454545456,
+   "leser": 0.6872536136662286,
+   "gleich": 0.2777777777777778,
+   "info_gold": 0.00899993154497201,
+   "info_ueber_regel": 0.0031337307290771545,
+   "info_leser": 0.015427086909826363
+  },
+  {
+   "feld": "ansatz",
+   "gold": 0.4191852825229961,
+   "text": 0.2946708463949843,
+   "leser": 0.8462549277266754,
+   "gleich": 0.48135593220338985,
+   "info_gold": 0.12790533269763224,
+   "info_ueber_regel": 0.05042698037284288,
+   "info_leser": 0.060168279326170686
+  },
+  {
+   "feld": "begleitziel",
+   "gold": 0.052562417871222074,
+   "text": 0.25,
+   "leser": 0.010512483574244415,
+   "gleich": 1.0,
+   "info_gold": 0.011642920756908454,
+   "info_ueber_regel": 0.007064896209325032,
+   "info_leser": 0.001922245561616099
+  },
+  {
+   "feld": "bildungsstufe",
+   "gold": 0.9421813403416557,
+   "text": 0.43793584379358436,
+   "leser": 0.9842312746386334,
+   "gleich": 0.9888423988842399,
+   "info_gold": 0.07152843244952868,
+   "info_ueber_regel": 0.03667058225337147,
+   "info_leser": 0.06933723095410708
+  },
+  {
+   "feld": "dqr",
+   "gold": 0.005256241787122208,
+   "text": 0.0,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.0022229839165081675,
+   "info_ueber_regel": 0.0016692293188161475,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "engagement",
+   "gold": 0.0735873850197109,
+   "text": 0.07142857142857142,
+   "leser": 0.08672798948751642,
+   "gleich": 0.5714285714285714,
+   "info_gold": 0.013972173450040376,
+   "info_ueber_regel": 0.0067071688823201045,
+   "info_leser": 0.005937272255344271
+  },
+  {
+   "feld": "fachausstattungArt",
+   "gold": 0.07095926412614981,
+   "text": 0.25925925925925924,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.027369642325365068,
+   "info_ueber_regel": 0.0027504121782911993,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "fachbereich",
+   "gold": 0.926412614980289,
+   "text": 0.18439716312056736,
+   "leser": 0.9474375821287779,
+   "gleich": 0.9594202898550724,
+   "info_gold": 0.17260707664151012,
+   "info_ueber_regel": 0.053723419013603134,
+   "info_leser": 0.16221849035826982
+  },
+  {
+   "feld": "feedback",
+   "gold": 0.02759526938239159,
+   "text": 0.2857142857142857,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.010537662919987532,
+   "info_ueber_regel": 0.009393641336027976,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "gruppe",
+   "gold": 0.38896189224704336,
+   "text": 0.9831081081081081,
+   "leser": 0.4073587385019711,
+   "gleich": 1.0,
+   "info_gold": 0.03236568712465145,
+   "info_ueber_regel": 0.025660840036687144,
+   "info_leser": 0.030145431374610197
+  },
+  {
+   "feld": "handlung",
+   "gold": 0.911957950065703,
+   "text": 0.590778097982709,
+   "leser": 0.5413929040735874,
+   "gleich": 0.508557457212714,
+   "info_gold": 0.21423332208547366,
+   "info_ueber_regel": 0.06785299366053527,
+   "info_leser": 0.06535543428171413
+  },
+  {
+   "feld": "interaktion",
+   "gold": 0.1498028909329829,
+   "text": 0.5350877192982456,
+   "leser": 0.03416557161629435,
+   "gleich": 0.5238095238095238,
+   "info_gold": 0.016022477141957422,
+   "info_ueber_regel": 0.011665907906077749,
+   "info_leser": 0.001524810580191852
+  },
+  {
+   "feld": "komplexitaet",
+   "gold": 0.001314060446780552,
+   "text": 0.0,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.00015348249387264976,
+   "info_ueber_regel": -0.0003336764407706889,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "lehrende",
+   "gold": 0.01576872536136662,
+   "text": 0.6666666666666666,
+   "leser": 0.006570302233902759,
+   "gleich": 1.0,
+   "info_gold": -0.0005529403198597642,
+   "info_ueber_regel": -0.0024452607762499947,
+   "info_leser": -0.001179173073005301
+  },
+  {
+   "feld": "lernfunktion",
+   "gold": 0.7700394218134035,
+   "text": 0.12457337883959044,
+   "leser": 0.5886990801576872,
+   "gleich": 0.2840909090909091,
+   "info_gold": 0.09769608962201252,
+   "info_ueber_regel": 0.03756684288327427,
+   "info_leser": 0.03048716659341939
+  },
+  {
+   "feld": "lernzielniveau",
+   "gold": 0.8475689881734559,
+   "text": 0.2775193798449612,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.15750168293493644,
+   "info_ueber_regel": 0.08580956514345672,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "liefert",
+   "gold": 0.07095926412614981,
+   "text": 0.12962962962962962,
+   "leser": 0.009198423127463863,
+   "gleich": 0.5,
+   "info_gold": 0.02393857491170051,
+   "info_ueber_regel": 0.0035451193701469944,
+   "info_leser": 0.0025897843941270707
+  },
+  {
+   "feld": "maxTechnik",
+   "gold": 0.38896189224704336,
+   "text": 0.28040540540540543,
+   "leser": 0.3193166885676741,
+   "gleich": 0.5411764705882353,
+   "info_gold": 0.02285520719796641,
+   "info_ueber_regel": 0.012023222824042161,
+   "info_leser": 0.014107349691780869
+  },
+  {
+   "feld": "maxVorbereitung",
+   "gold": 0.001314060446780552,
+   "text": 1.0,
+   "leser": 0.001314060446780552,
+   "gleich": NaN,
+   "info_gold": 0.00028020830580656404,
+   "info_ueber_regel": -0.0012184382940450423,
+   "info_leser": -0.00029966892317705016
+  },
+  {
+   "feld": "nachweis",
+   "gold": 0.04862023653088042,
+   "text": 0.10810810810810811,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.01478382989170561,
+   "info_ueber_regel": 0.002951991523339446,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "ohneInternet",
+   "gold": 0.002628120893561104,
+   "text": 1.0,
+   "leser": 0.002628120893561104,
+   "gleich": 1.0,
+   "info_gold": -0.0009658284894254939,
+   "info_ueber_regel": -0.0010036275815627957,
+   "info_leser": -0.0009658284894254939
+  },
+  {
+   "feld": "ohneSchrift",
+   "gold": 0.01445466491458607,
+   "text": 0.36363636363636365,
+   "leser": 0.006570302233902759,
+   "gleich": 1.0,
+   "info_gold": 0.003969628892716275,
+   "info_ueber_regel": 0.001657735140179785,
+   "info_leser": 0.0018614911529546746
+  },
+  {
+   "feld": "planungsprofil",
+   "gold": 0.9750328515111695,
+   "text": 0.1293800539083558,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.051693503152908146,
+   "info_ueber_regel": 0.032297807714016864,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "raum",
+   "gold": 0.15505913272010513,
+   "text": 0.8135593220338984,
+   "leser": 0.18528252299605782,
+   "gleich": 0.8541666666666666,
+   "info_gold": 0.05453599794721229,
+   "info_ueber_regel": 0.005454851806051769,
+   "info_leser": 0.03623559446887312
+  },
+  {
+   "feld": "raumBietet",
+   "gold": 0.07884362680683311,
+   "text": 0.2,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.015835741758917245,
+   "info_ueber_regel": 0.004609278722148144,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "raumzeit",
+   "gold": 0.09724047306176084,
+   "text": 0.2702702702702703,
+   "leser": 0.06964520367936924,
+   "gleich": 0.3157894736842105,
+   "info_gold": 0.010647001490445576,
+   "info_ueber_regel": 0.001705890503582289,
+   "info_leser": 0.004878754125534892
+  },
+  {
+   "feld": "reichweite",
+   "gold": 0.8396846254927727,
+   "text": 0.02190923317683881,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.003381390043278113,
+   "info_ueber_regel": 0.0065365718854366855,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "repraesentation",
+   "gold": 0.3587385019710907,
+   "text": 0.19047619047619047,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.0754171361492197,
+   "info_ueber_regel": 0.01634721594447844,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "rolle",
+   "gold": 0.01576872536136662,
+   "text": 0.08333333333333333,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.0010530338923110682,
+   "info_ueber_regel": -0.0021268103960141093,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "sequenz",
+   "gold": 0.010512483574244415,
+   "text": 0.0,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.0021224213104868244,
+   "info_ueber_regel": 0.0008517972800937513,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "sprachniveau",
+   "gold": 0.009198423127463863,
+   "text": 0.7142857142857143,
+   "leser": 0.003942181340341655,
+   "gleich": 0.6666666666666666,
+   "info_gold": 0.004572190900401555,
+   "info_ueber_regel": -0.0004106730510941677,
+   "info_leser": 0.000955007239395524
+  },
+  {
+   "feld": "termine",
+   "gold": 0.01576872536136662,
+   "text": 0.75,
+   "leser": 0.013140604467805518,
+   "gleich": 1.0,
+   "info_gold": 0.0036478546973312967,
+   "info_ueber_regel": 0.00325641755574805,
+   "info_leser": 0.0031585984374412706
+  },
+  {
+   "feld": "vorhanden",
+   "gold": 0.04467805519053877,
+   "text": 0.0,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.012115688576067199,
+   "info_ueber_regel": 0.005825766120322731,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "vorwissen",
+   "gold": 0.22601839684625494,
+   "text": 0.29069767441860467,
+   "leser": 0.04862023653088042,
+   "gleich": 0.9090909090909091,
+   "info_gold": 0.00645177665940289,
+   "info_ueber_regel": 0.005555974061571863,
+   "info_leser": -0.0006816549595544938
+  },
+  {
+   "feld": "weltbezug",
+   "gold": 0.3797634691195795,
+   "text": 0.17647058823529413,
+   "leser": 0.0,
+   "gleich": NaN,
+   "info_gold": 0.07912209912052506,
+   "info_ueber_regel": 0.03497952256512051,
+   "info_leser": 0.0
+  },
+  {
+   "feld": "zeitMin",
+   "gold": 0.8199737187910644,
+   "text": 0.9935897435897436,
+   "leser": 0.8383705650459922,
+   "gleich": 0.9919871794871795,
+   "info_gold": 0.024315745679941107,
+   "info_ueber_regel": 0.02145007044351827,
+   "info_leser": 0.023557639804698594
+  },
+  {
+   "feld": "zielart",
+   "gold": 0.9816031537450722,
+   "text": 0.03614457831325301,
+   "leser": 0.29303547963206306,
+   "gleich": 0.5426008968609866,
+   "info_gold": 0.2884710319456089,
+   "info_ueber_regel": 0.14548730448666833,
+   "info_leser": 0.06350076181099691
+  }
+ ],
+ "modelle": {
+  "Regel allein": 0.6123521681997371,
+  "Leser": 0.6202365308804205,
+  "Leser + Regel": 0.6596583442838371,
+  "Leser + Regel + Wörter": 0.7187910643889619,
+  "Parameter-Gold (Obergrenze)": 0.8147174770039421,
+  "Parameter-Gold + Regel": 0.8147174770039421,
+  "Parameter-Gold ohne Zielart": 0.783180026281209,
+  "Pipeline über 9 vorhergesagte Parameter": 0.7187910643889619
+ },
+ "weglassen": [
+  {
+   "feld": "fachbereich",
+   "verlust": 0.0446780551905388
+  },
+  {
+   "feld": "handlung",
+   "verlust": 0.02759526938239165
+  },
+  {
+   "feld": "ansatz",
+   "verlust": 0.0223390275952694
+  },
+  {
+   "feld": "weltbezug",
+   "verlust": 0.015768725361366642
+  },
+  {
+   "feld": "lernfunktion",
+   "verlust": 0.014454664914586135
+  },
+  {
+   "feld": "repraesentation",
+   "verlust": 0.013140604467805517
+  },
+  {
+   "feld": "interaktion",
+   "verlust": 0.007884362680683377
+  },
+  {
+   "feld": "liefert",
+   "verlust": 0.005256241787122251
+  },
+  {
+   "feld": "lernzielniveau",
+   "verlust": 0.005256241787122251
+  },
+  {
+   "feld": "bildungsstufe",
+   "verlust": 0.005256241787122251
+  },
+  {
+   "feld": "zeitMin",
+   "verlust": 0.003942181340341744
+  },
+  {
+   "feld": "reichweite",
+   "verlust": 0.003942181340341744
+  },
+  {
+   "feld": "nachweis",
+   "verlust": 0.003942181340341744
+  },
+  {
+   "feld": "gruppe",
+   "verlust": 0.003942181340341744
+  },
+  {
+   "feld": "raum",
+   "verlust": 0.0026281208935611255
+  },
+  {
+   "feld": "planungsprofil",
+   "verlust": 0.0026281208935611255
+  },
+  {
+   "feld": "engagement",
+   "verlust": 0.0026281208935611255
+  },
+  {
+   "feld": "begleitziel",
+   "verlust": 0.0026281208935611255
+  },
+  {
+   "feld": "termine",
+   "verlust": 0.0013140604467806183
+  },
+  {
+   "feld": "fachausstattungArt",
+   "verlust": 0.0013140604467806183
+  },
+  {
+   "feld": "anleitung",
+   "verlust": 0.0013140604467806183
+  },
+  {
+   "feld": "vorhanden",
+   "verlust": 0.0
+  },
+  {
+   "feld": "sprachniveau",
+   "verlust": 0.0
+  },
+  {
+   "feld": "sequenz",
+   "verlust": 0.0
+  },
+  {
+   "feld": "raumzeit",
+   "verlust": 0.0
+  },
+  {
+   "feld": "raumBietet",
+   "verlust": 0.0
+  },
+  {
+   "feld": "ohneInternet",
+   "verlust": 0.0
+  },
+  {
+   "feld": "maxVorbereitung",
+   "verlust": 0.0
+  },
+  {
+   "feld": "maxTechnik",
+   "verlust": 0.0
+  },
+  {
+   "feld": "lehrende",
+   "verlust": 0.0
+  },
+  {
+   "feld": "komplexitaet",
+   "verlust": 0.0
+  },
+  {
+   "feld": "feedback",
+   "verlust": 0.0
+  },
+  {
+   "feld": "dqr",
+   "verlust": 0.0
+  },
+  {
+   "feld": "vorwissen",
+   "verlust": -0.0013140604467805073
+  },
+  {
+   "feld": "rolle",
+   "verlust": -0.0013140604467805073
+  },
+  {
+   "feld": "ohneSchrift",
+   "verlust": -0.0013140604467805073
+  }
+ ],
+ "paare": [
+  {
+   "a": "bildungsstufe",
+   "b": "planungsprofil",
+   "v": 0.796116406551945
+  },
+  {
+   "a": "raum",
+   "b": "raumzeit",
+   "v": 0.7492123521305294
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "raum",
+   "v": 0.7366425898323539
+  },
+  {
+   "a": "reichweite",
+   "b": "zeitMin",
+   "v": 0.6249840638420903
+  },
+  {
+   "a": "handlung",
+   "b": "lernzielniveau",
+   "v": 0.5499639525871005
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "zielart",
+   "v": 0.549942550384356
+  },
+  {
+   "a": "feedback",
+   "b": "vorhanden",
+   "v": 0.5028376082887526
+  },
+  {
+   "a": "raum",
+   "b": "raumBietet",
+   "v": 0.46983020254406754
+  },
+  {
+   "a": "reichweite",
+   "b": "termine",
+   "v": 0.4580669327998526
+  },
+  {
+   "a": "handlung",
+   "b": "zielart",
+   "v": 0.45468027760280105
+  },
+  {
+   "a": "ansatz",
+   "b": "lernfunktion",
+   "v": 0.45375535127521516
+  },
+  {
+   "a": "fachbereich",
+   "b": "handlung",
+   "v": 0.4394963196758326
+  },
+  {
+   "a": "gruppe",
+   "b": "raum",
+   "v": 0.4298074673259007
+  },
+  {
+   "a": "fachbereich",
+   "b": "raum",
+   "v": 0.428184622102129
+  },
+  {
+   "a": "fachbereich",
+   "b": "zielart",
+   "v": 0.40944301203983474
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "zielart",
+   "v": 0.40690315240680613
+  },
+  {
+   "a": "ansatz",
+   "b": "interaktion",
+   "v": 0.4052131156297407
+  },
+  {
+   "a": "handlung",
+   "b": "repraesentation",
+   "v": 0.40372083448600266
+  },
+  {
+   "a": "lernfunktion",
+   "b": "zielart",
+   "v": 0.3824205063968078
+  },
+  {
+   "a": "liefert",
+   "b": "zielart",
+   "v": 0.36247466258409744
+  },
+  {
+   "a": "fachbereich",
+   "b": "planungsprofil",
+   "v": 0.3624193818581094
+  },
+  {
+   "a": "ansatz",
+   "b": "handlung",
+   "v": 0.3580101933496014
+  },
+  {
+   "a": "ansatz",
+   "b": "feedback",
+   "v": 0.3575161571108072
+  },
+  {
+   "a": "lernfunktion",
+   "b": "lernzielniveau",
+   "v": 0.3538556269357028
+  },
+  {
+   "a": "feedback",
+   "b": "lernfunktion",
+   "v": 0.3517537528816418
+  },
+  {
+   "a": "begleitziel",
+   "b": "handlung",
+   "v": 0.34585732687830467
+  },
+  {
+   "a": "weltbezug",
+   "b": "zielart",
+   "v": 0.34470605574774016
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "fachbereich",
+   "v": 0.34445310264852513
+  },
+  {
+   "a": "dqr",
+   "b": "handlung",
+   "v": 0.344277901861964
+  },
+  {
+   "a": "feedback",
+   "b": "liefert",
+   "v": 0.34359143839979406
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "raumBietet",
+   "v": 0.3423715948101845
+  },
+  {
+   "a": "ansatz",
+   "b": "gruppe",
+   "v": 0.3379579840353485
+  },
+  {
+   "a": "handlung",
+   "b": "raumBietet",
+   "v": 0.33742267568721357
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "gruppe",
+   "v": 0.3362966884797003
+  },
+  {
+   "a": "feedback",
+   "b": "raumBietet",
+   "v": 0.33592595435241795
+  },
+  {
+   "a": "handlung",
+   "b": "lernfunktion",
+   "v": 0.3358766800918884
+  },
+  {
+   "a": "gruppe",
+   "b": "planungsprofil",
+   "v": 0.3344081395792539
+  },
+  {
+   "a": "raum",
+   "b": "repraesentation",
+   "v": 0.3343931350568146
+  },
+  {
+   "a": "fachbereich",
+   "b": "weltbezug",
+   "v": 0.3320887694152727
+  },
+  {
+   "a": "planungsprofil",
+   "b": "rolle",
+   "v": 0.32241310226051456
+  },
+  {
+   "a": "lernfunktion",
+   "b": "liefert",
+   "v": 0.3221903021354661
+  },
+  {
+   "a": "planungsprofil",
+   "b": "raum",
+   "v": 0.3215110703943196
+  },
+  {
+   "a": "gruppe",
+   "b": "handlung",
+   "v": 0.3206076784021956
+  },
+  {
+   "a": "handlung",
+   "b": "liefert",
+   "v": 0.31738134345628083
+  },
+  {
+   "a": "handlung",
+   "b": "raum",
+   "v": 0.31495661297994615
+  },
+  {
+   "a": "anleitung",
+   "b": "sequenz",
+   "v": 0.31230016010492767
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "fachbereich",
+   "v": 0.31138129976003404
+  },
+  {
+   "a": "ansatz",
+   "b": "vorhanden",
+   "v": 0.3109275238570314
+  },
+  {
+   "a": "feedback",
+   "b": "handlung",
+   "v": 0.31089096212658146
+  },
+  {
+   "a": "handlung",
+   "b": "sprachniveau",
+   "v": 0.30889870780488876
+  },
+  {
+   "a": "handlung",
+   "b": "weltbezug",
+   "v": 0.30804128738435244
+  },
+  {
+   "a": "repraesentation",
+   "b": "zielart",
+   "v": 0.3048906161006375
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "handlung",
+   "v": 0.30463890435675806
+  },
+  {
+   "a": "fachbereich",
+   "b": "repraesentation",
+   "v": 0.30453150695652886
+  },
+  {
+   "a": "raumBietet",
+   "b": "raumzeit",
+   "v": 0.3017883264823818
+  },
+  {
+   "a": "handlung",
+   "b": "nachweis",
+   "v": 0.30076053197780533
+  },
+  {
+   "a": "engagement",
+   "b": "handlung",
+   "v": 0.2994289729907026
+  },
+  {
+   "a": "gruppe",
+   "b": "interaktion",
+   "v": 0.29910388717682673
+  },
+  {
+   "a": "ansatz",
+   "b": "engagement",
+   "v": 0.2953326859985581
+  },
+  {
+   "a": "handlung",
+   "b": "planungsprofil",
+   "v": 0.2928611128023214
+  },
+  {
+   "a": "ansatz",
+   "b": "liefert",
+   "v": 0.29068925010020563
+  },
+  {
+   "a": "interaktion",
+   "b": "maxTechnik",
+   "v": 0.28929715126686667
+  },
+  {
+   "a": "ansatz",
+   "b": "zielart",
+   "v": 0.2888516962828251
+  },
+  {
+   "a": "anleitung",
+   "b": "ansatz",
+   "v": 0.28817320931176993
+  },
+  {
+   "a": "lehrende",
+   "b": "vorhanden",
+   "v": 0.287644020171754
+  },
+  {
+   "a": "lehrende",
+   "b": "rolle",
+   "v": 0.286923622582359
+  },
+  {
+   "a": "handlung",
+   "b": "maxVorbereitung",
+   "v": 0.2865784237908642
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "raumzeit",
+   "v": 0.2839702351813879
+  },
+  {
+   "a": "ansatz",
+   "b": "rolle",
+   "v": 0.2826586992512238
+  },
+  {
+   "a": "anleitung",
+   "b": "handlung",
+   "v": 0.28096606954247694
+  },
+  {
+   "a": "gruppe",
+   "b": "maxTechnik",
+   "v": 0.28064604601305687
+  },
+  {
+   "a": "ansatz",
+   "b": "sequenz",
+   "v": 0.27921864595102264
+  },
+  {
+   "a": "handlung",
+   "b": "raumzeit",
+   "v": 0.27586234436164714
+  },
+  {
+   "a": "gruppe",
+   "b": "lernzielniveau",
+   "v": 0.2731932524238557
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "zielart",
+   "v": 0.26772257751339684
+  },
+  {
+   "a": "gruppe",
+   "b": "lernfunktion",
+   "v": 0.2675268316791686
+  },
+  {
+   "a": "interaktion",
+   "b": "raum",
+   "v": 0.26535925010178474
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "handlung",
+   "v": 0.26522776413843596
+  },
+  {
+   "a": "ansatz",
+   "b": "lernzielniveau",
+   "v": 0.26408969749145744
+  },
+  {
+   "a": "handlung",
+   "b": "vorhanden",
+   "v": 0.2623807116970508
+  },
+  {
+   "a": "raumzeit",
+   "b": "rolle",
+   "v": 0.2618392524118664
+  },
+  {
+   "a": "ansatz",
+   "b": "begleitziel",
+   "v": 0.25923028396619247
+  },
+  {
+   "a": "planungsprofil",
+   "b": "zielart",
+   "v": 0.25920130059102814
+  },
+  {
+   "a": "anleitung",
+   "b": "rolle",
+   "v": 0.2565190139874575
+  },
+  {
+   "a": "ansatz",
+   "b": "weltbezug",
+   "v": 0.2549342176081964
+  },
+  {
+   "a": "ansatz",
+   "b": "repraesentation",
+   "v": 0.2549220967281721
+  },
+  {
+   "a": "lehrende",
+   "b": "planungsprofil",
+   "v": 0.25404971105542556
+  },
+  {
+   "a": "lernfunktion",
+   "b": "vorhanden",
+   "v": 0.25185518385748257
+  },
+  {
+   "a": "repraesentation",
+   "b": "weltbezug",
+   "v": 0.2514811473460589
+  },
+  {
+   "a": "liefert",
+   "b": "vorhanden",
+   "v": 0.2507033536608904
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "raum",
+   "v": 0.25035053794209794
+  },
+  {
+   "a": "handlung",
+   "b": "interaktion",
+   "v": 0.2496889220744956
+  },
+  {
+   "a": "ansatz",
+   "b": "maxTechnik",
+   "v": 0.2494091011289525
+  },
+  {
+   "a": "handlung",
+   "b": "maxTechnik",
+   "v": 0.24818130351078127
+  },
+  {
+   "a": "gruppe",
+   "b": "zielart",
+   "v": 0.2461855646027489
+  },
+  {
+   "a": "lernfunktion",
+   "b": "raumBietet",
+   "v": 0.24460578914017841
+  },
+  {
+   "a": "raum",
+   "b": "zielart",
+   "v": 0.24386264279739753
+  },
+  {
+   "a": "engagement",
+   "b": "liefert",
+   "v": 0.2422825159812604
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "repraesentation",
+   "v": 0.24180802252051983
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "zielart",
+   "v": 0.23935876895297262
+  },
+  {
+   "a": "lernfunktion",
+   "b": "weltbezug",
+   "v": 0.23828594458890967
+  },
+  {
+   "a": "gruppe",
+   "b": "rolle",
+   "v": 0.23524424425870458
+  },
+  {
+   "a": "nachweis",
+   "b": "ohneSchrift",
+   "v": 0.23514772947164542
+  },
+  {
+   "a": "fachbereich",
+   "b": "lernzielniveau",
+   "v": 0.23504567156105743
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "gruppe",
+   "v": 0.23476569868707906
+  },
+  {
+   "a": "engagement",
+   "b": "zielart",
+   "v": 0.2347356177136968
+  },
+  {
+   "a": "nachweis",
+   "b": "raum",
+   "v": 0.23279103209288274
+  },
+  {
+   "a": "maxTechnik",
+   "b": "raumzeit",
+   "v": 0.2322481832560567
+  },
+  {
+   "a": "gruppe",
+   "b": "reichweite",
+   "v": 0.22851178805636094
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "zeitMin",
+   "v": 0.22791973321961373
+  },
+  {
+   "a": "fachbereich",
+   "b": "gruppe",
+   "v": 0.22755576880629239
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "zielart",
+   "v": 0.22749613780212372
+  },
+  {
+   "a": "ansatz",
+   "b": "raumBietet",
+   "v": 0.2270851096194613
+  },
+  {
+   "a": "gruppe",
+   "b": "zeitMin",
+   "v": 0.2262767078920356
+  },
+  {
+   "a": "fachbereich",
+   "b": "raumzeit",
+   "v": 0.2236876399533565
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "weltbezug",
+   "v": 0.22365797741772547
+  },
+  {
+   "a": "ansatz",
+   "b": "raum",
+   "v": 0.21860607119232014
+  },
+  {
+   "a": "zeitMin",
+   "b": "zielart",
+   "v": 0.21811779175316134
+  },
+  {
+   "a": "planungsprofil",
+   "b": "raumzeit",
+   "v": 0.21698420787143866
+  },
+  {
+   "a": "begleitziel",
+   "b": "zielart",
+   "v": 0.2150542202780301
+  },
+  {
+   "a": "raumzeit",
+   "b": "zielart",
+   "v": 0.2146669034317826
+  },
+  {
+   "a": "raumBietet",
+   "b": "repraesentation",
+   "v": 0.21292327076150822
+  },
+  {
+   "a": "ansatz",
+   "b": "reichweite",
+   "v": 0.21198081610039846
+  },
+  {
+   "a": "dqr",
+   "b": "lernfunktion",
+   "v": 0.2105658207239063
+  },
+  {
+   "a": "termine",
+   "b": "zielart",
+   "v": 0.2099409170859146
+  },
+  {
+   "a": "fachbereich",
+   "b": "zeitMin",
+   "v": 0.20974759294919054
+  },
+  {
+   "a": "liefert",
+   "b": "ohneInternet",
+   "v": 0.20892187842220503
+  },
+  {
+   "a": "ansatz",
+   "b": "dqr",
+   "v": 0.20844378123168444
+  },
+  {
+   "a": "planungsprofil",
+   "b": "zeitMin",
+   "v": 0.20781812409294445
+  },
+  {
+   "a": "maxTechnik",
+   "b": "raum",
+   "v": 0.20778754536986618
+  },
+  {
+   "a": "engagement",
+   "b": "interaktion",
+   "v": 0.20754491654469837
+  },
+  {
+   "a": "dqr",
+   "b": "planungsprofil",
+   "v": 0.20502995309807923
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "dqr",
+   "v": 0.2050299530980792
+  },
+  {
+   "a": "handlung",
+   "b": "zeitMin",
+   "v": 0.2046741769876896
+  },
+  {
+   "a": "liefert",
+   "b": "raum",
+   "v": 0.20456669712695047
+  },
+  {
+   "a": "raum",
+   "b": "rolle",
+   "v": 0.20364686546864072
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "nachweis",
+   "v": 0.20301880348325615
+  },
+  {
+   "a": "nachweis",
+   "b": "zielart",
+   "v": 0.2029904242241877
+  },
+  {
+   "a": "raum",
+   "b": "weltbezug",
+   "v": 0.20262845550887298
+  },
+  {
+   "a": "interaktion",
+   "b": "rolle",
+   "v": 0.20201275255013995
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "nachweis",
+   "v": 0.20183834503262268
+  },
+  {
+   "a": "handlung",
+   "b": "ohneInternet",
+   "v": 0.20163258536540543
+  },
+  {
+   "a": "gruppe",
+   "b": "liefert",
+   "v": 0.20067357033202313
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "raumzeit",
+   "v": 0.20065057217937865
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "repraesentation",
+   "v": 0.20062708838485857
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "lernzielniveau",
+   "v": 0.20000504285574977
+  },
+  {
+   "a": "lernfunktion",
+   "b": "planungsprofil",
+   "v": 0.19843792334474952
+  },
+  {
+   "a": "raumzeit",
+   "b": "repraesentation",
+   "v": 0.19817040526232982
+  },
+  {
+   "a": "handlung",
+   "b": "rolle",
+   "v": 0.1968407600522054
+  },
+  {
+   "a": "engagement",
+   "b": "raum",
+   "v": 0.19682192468528564
+  },
+  {
+   "a": "ansatz",
+   "b": "planungsprofil",
+   "v": 0.1957433943225151
+  },
+  {
+   "a": "raumBietet",
+   "b": "zielart",
+   "v": 0.1949080397452697
+  },
+  {
+   "a": "ansatz",
+   "b": "fachbereich",
+   "v": 0.19418920679480708
+  },
+  {
+   "a": "ansatz",
+   "b": "bildungsstufe",
+   "v": 0.1939329403940061
+  },
+  {
+   "a": "ansatz",
+   "b": "raumzeit",
+   "v": 0.19357933339799016
+  },
+  {
+   "a": "engagement",
+   "b": "sequenz",
+   "v": 0.19302543320832008
+  },
+  {
+   "a": "anleitung",
+   "b": "lernfunktion",
+   "v": 0.1920244619655251
+  },
+  {
+   "a": "lernfunktion",
+   "b": "vorwissen",
+   "v": 0.1919545589112599
+  },
+  {
+   "a": "handlung",
+   "b": "vorwissen",
+   "v": 0.19193078939347802
+  },
+  {
+   "a": "anleitung",
+   "b": "interaktion",
+   "v": 0.1896674114233855
+  },
+  {
+   "a": "gruppe",
+   "b": "weltbezug",
+   "v": 0.18928806613330396
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "weltbezug",
+   "v": 0.18690075767041875
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "repraesentation",
+   "v": 0.18662086563831268
+  },
+  {
+   "a": "gruppe",
+   "b": "vorwissen",
+   "v": 0.18648896946260168
+  },
+  {
+   "a": "begleitziel",
+   "b": "bildungsstufe",
+   "v": 0.18647212843268732
+  },
+  {
+   "a": "handlung",
+   "b": "ohneSchrift",
+   "v": 0.18580214089838906
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "weltbezug",
+   "v": 0.18562446021690684
+  },
+  {
+   "a": "reichweite",
+   "b": "zielart",
+   "v": 0.18263825693622826
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "lernfunktion",
+   "v": 0.18122258367848132
+  },
+  {
+   "a": "raum",
+   "b": "zeitMin",
+   "v": 0.1811162400375343
+  },
+  {
+   "a": "lernfunktion",
+   "b": "zeitMin",
+   "v": 0.18100039689622627
+  },
+  {
+   "a": "raumBietet",
+   "b": "weltbezug",
+   "v": 0.18024733755368186
+  },
+  {
+   "a": "handlung",
+   "b": "reichweite",
+   "v": 0.18021237866326537
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "raum",
+   "v": 0.17976729182081788
+  },
+  {
+   "a": "begleitziel",
+   "b": "nachweis",
+   "v": 0.1793344131110183
+  },
+  {
+   "a": "vorwissen",
+   "b": "zielart",
+   "v": 0.1791576892581368
+  },
+  {
+   "a": "feedback",
+   "b": "raum",
+   "v": 0.17840342138937235
+  },
+  {
+   "a": "lernfunktion",
+   "b": "sequenz",
+   "v": 0.17796395564581502
+  },
+  {
+   "a": "fachbereich",
+   "b": "raumBietet",
+   "v": 0.17709471483416775
+  },
+  {
+   "a": "anleitung",
+   "b": "zielart",
+   "v": 0.17667675215254142
+  },
+  {
+   "a": "maxTechnik",
+   "b": "zielart",
+   "v": 0.17611745678377294
+  },
+  {
+   "a": "engagement",
+   "b": "maxVorbereitung",
+   "v": 0.1760247705982785
+  },
+  {
+   "a": "handlung",
+   "b": "lehrende",
+   "v": 0.17484181846800445
+  },
+  {
+   "a": "maxTechnik",
+   "b": "vorwissen",
+   "v": 0.17415017936144594
+  },
+  {
+   "a": "interaktion",
+   "b": "zielart",
+   "v": 0.17353955777802282
+  },
+  {
+   "a": "interaktion",
+   "b": "maxVorbereitung",
+   "v": 0.17313384691436975
+  },
+  {
+   "a": "dqr",
+   "b": "lernzielniveau",
+   "v": 0.1718510685093186
+  },
+  {
+   "a": "feedback",
+   "b": "interaktion",
+   "v": 0.1715824488915557
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "sequenz",
+   "v": 0.17124291423166899
+  },
+  {
+   "a": "sequenz",
+   "b": "zielart",
+   "v": 0.17099912288766456
+  },
+  {
+   "a": "interaktion",
+   "b": "vorhanden",
+   "v": 0.17077278740230156
+  },
+  {
+   "a": "engagement",
+   "b": "lernzielniveau",
+   "v": 0.1694905939171179
+  },
+  {
+   "a": "ansatz",
+   "b": "nachweis",
+   "v": 0.16921023789458325
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "maxTechnik",
+   "v": 0.16900717498071285
+  },
+  {
+   "a": "fachbereich",
+   "b": "lernfunktion",
+   "v": 0.16897447660313697
+  },
+  {
+   "a": "raum",
+   "b": "sequenz",
+   "v": 0.1665476202015289
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "zeitMin",
+   "v": 0.1665175973212733
+  },
+  {
+   "a": "vorhanden",
+   "b": "zielart",
+   "v": 0.16651281672549387
+  },
+  {
+   "a": "engagement",
+   "b": "termine",
+   "v": 0.16518131987775528
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "interaktion",
+   "v": 0.16305374465526368
+  },
+  {
+   "a": "anleitung",
+   "b": "raum",
+   "v": 0.1623008637902516
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "feedback",
+   "v": 0.16212324195224312
+  },
+  {
+   "a": "nachweis",
+   "b": "reichweite",
+   "v": 0.16170025657834636
+  },
+  {
+   "a": "ansatz",
+   "b": "maxVorbereitung",
+   "v": 0.1582233422690254
+  },
+  {
+   "a": "nachweis",
+   "b": "termine",
+   "v": 0.15764218313158748
+  },
+  {
+   "a": "fachbereich",
+   "b": "liefert",
+   "v": 0.1576330914050631
+  },
+  {
+   "a": "liefert",
+   "b": "raumBietet",
+   "v": 0.15717395630033165
+  },
+  {
+   "a": "lernfunktion",
+   "b": "raum",
+   "v": 0.15689033768582578
+  },
+  {
+   "a": "begleitziel",
+   "b": "fachbereich",
+   "v": 0.1548069221587387
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "maxTechnik",
+   "v": 0.1545274221259076
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "planungsprofil",
+   "v": 0.15340508497459374
+  },
+  {
+   "a": "anleitung",
+   "b": "nachweis",
+   "v": 0.1532042490558968
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "vorwissen",
+   "v": 0.15287250570214422
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "ohneSchrift",
+   "v": 0.15267897721785917
+  },
+  {
+   "a": "raumBietet",
+   "b": "zeitMin",
+   "v": 0.15252116490833273
+  },
+  {
+   "a": "maxTechnik",
+   "b": "weltbezug",
+   "v": 0.15203439665273444
+  },
+  {
+   "a": "dqr",
+   "b": "feedback",
+   "v": 0.15115053098885742
+  },
+  {
+   "a": "ansatz",
+   "b": "zeitMin",
+   "v": 0.15090690799002254
+  },
+  {
+   "a": "ansatz",
+   "b": "termine",
+   "v": 0.15010871700485523
+  },
+  {
+   "a": "anleitung",
+   "b": "begleitziel",
+   "v": 0.14937738119700347
+  },
+  {
+   "a": "planungsprofil",
+   "b": "weltbezug",
+   "v": 0.14893969499200496
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "liefert",
+   "v": 0.14790278443584456
+  },
+  {
+   "a": "handlung",
+   "b": "sequenz",
+   "v": 0.14750898087340375
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "komplexitaet",
+   "v": 0.14642877982080096
+  },
+  {
+   "a": "ansatz",
+   "b": "lehrende",
+   "v": 0.1462368582974396
+  },
+  {
+   "a": "engagement",
+   "b": "repraesentation",
+   "v": 0.14613827045626396
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "ohneSchrift",
+   "v": 0.14572646575202297
+  },
+  {
+   "a": "gruppe",
+   "b": "raumzeit",
+   "v": 0.14528845313387292
+  },
+  {
+   "a": "lernfunktion",
+   "b": "maxTechnik",
+   "v": 0.14525644608950575
+  },
+  {
+   "a": "ansatz",
+   "b": "fachausstattungArt",
+   "v": 0.1428198083379141
+  },
+  {
+   "a": "lernfunktion",
+   "b": "rolle",
+   "v": 0.14280885111216846
+  },
+  {
+   "a": "interaktion",
+   "b": "liefert",
+   "v": 0.14271956446415032
+  },
+  {
+   "a": "lehrende",
+   "b": "raumBietet",
+   "v": 0.14178612537674146
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "rolle",
+   "v": 0.14160135049168895
+  },
+  {
+   "a": "begleitziel",
+   "b": "sequenz",
+   "v": 0.14156773885665605
+  },
+  {
+   "a": "raumzeit",
+   "b": "sequenz",
+   "v": 0.14148982081011946
+  },
+  {
+   "a": "ansatz",
+   "b": "sprachniveau",
+   "v": 0.1412714137747454
+  },
+  {
+   "a": "interaktion",
+   "b": "planungsprofil",
+   "v": 0.14116361781559886
+  },
+  {
+   "a": "gruppe",
+   "b": "ohneSchrift",
+   "v": 0.14105814476259498
+  },
+  {
+   "a": "liefert",
+   "b": "repraesentation",
+   "v": 0.14097783427942573
+  },
+  {
+   "a": "gruppe",
+   "b": "repraesentation",
+   "v": 0.13846987099727368
+  },
+  {
+   "a": "gruppe",
+   "b": "raumBietet",
+   "v": 0.13846788841001578
+  },
+  {
+   "a": "handlung",
+   "b": "komplexitaet",
+   "v": 0.13827229164956958
+  },
+  {
+   "a": "engagement",
+   "b": "weltbezug",
+   "v": 0.13824808661402432
+  },
+  {
+   "a": "feedback",
+   "b": "sequenz",
+   "v": 0.13803577286965577
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "vorwissen",
+   "v": 0.13788316149970659
+  },
+  {
+   "a": "begleitziel",
+   "b": "lernzielniveau",
+   "v": 0.13787034744947274
+  },
+  {
+   "a": "engagement",
+   "b": "fachausstattungArt",
+   "v": 0.13766490337702603
+  },
+  {
+   "a": "interaktion",
+   "b": "vorwissen",
+   "v": 0.13764948616053396
+  },
+  {
+   "a": "fachbereich",
+   "b": "vorwissen",
+   "v": 0.13755292777846792
+  },
+  {
+   "a": "fachbereich",
+   "b": "nachweis",
+   "v": 0.13544440450927117
+  },
+  {
+   "a": "ansatz",
+   "b": "ohneSchrift",
+   "v": 0.13516624709410882
+  },
+  {
+   "a": "lehrende",
+   "b": "zielart",
+   "v": 0.13429999040360344
+  },
+  {
+   "a": "anleitung",
+   "b": "fachbereich",
+   "v": 0.1337221223753404
+  },
+  {
+   "a": "fachbereich",
+   "b": "interaktion",
+   "v": 0.13307687907336183
+  },
+  {
+   "a": "engagement",
+   "b": "lernfunktion",
+   "v": 0.13302824467294372
+  },
+  {
+   "a": "lernfunktion",
+   "b": "raumzeit",
+   "v": 0.1324523025978747
+  },
+  {
+   "a": "maxTechnik",
+   "b": "reichweite",
+   "v": 0.1321316787605872
+  },
+  {
+   "a": "interaktion",
+   "b": "lernfunktion",
+   "v": 0.13203737455658246
+  },
+  {
+   "a": "fachbereich",
+   "b": "maxTechnik",
+   "v": 0.13189621393814535
+  },
+  {
+   "a": "planungsprofil",
+   "b": "vorhanden",
+   "v": 0.131305900762183
+  },
+  {
+   "a": "raumzeit",
+   "b": "zeitMin",
+   "v": 0.13093871459690049
+  },
+  {
+   "a": "fachbereich",
+   "b": "reichweite",
+   "v": 0.13060883875570573
+  },
+  {
+   "a": "nachweis",
+   "b": "sequenz",
+   "v": 0.1304020886847606
+  },
+  {
+   "a": "begleitziel",
+   "b": "raum",
+   "v": 0.1300060769761309
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "zeitMin",
+   "v": 0.12989852318380987
+  },
+  {
+   "a": "interaktion",
+   "b": "lernzielniveau",
+   "v": 0.12977091657866732
+  },
+  {
+   "a": "gruppe",
+   "b": "sprachniveau",
+   "v": 0.12937362814321515
+  },
+  {
+   "a": "begleitziel",
+   "b": "interaktion",
+   "v": 0.12904392422072367
+  },
+  {
+   "a": "engagement",
+   "b": "fachbereich",
+   "v": 0.12837825922499785
+  },
+  {
+   "a": "maxTechnik",
+   "b": "zeitMin",
+   "v": 0.12834067946903308
+  },
+  {
+   "a": "planungsprofil",
+   "b": "vorwissen",
+   "v": 0.1283280759613863
+  },
+  {
+   "a": "termine",
+   "b": "zeitMin",
+   "v": 0.12806907603050915
+  },
+  {
+   "a": "komplexitaet",
+   "b": "lernzielniveau",
+   "v": 0.12748001490936806
+  },
+  {
+   "a": "handlung",
+   "b": "termine",
+   "v": 0.12745975880519705
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "maxTechnik",
+   "v": 0.12730274141324438
+  },
+  {
+   "a": "interaktion",
+   "b": "raumzeit",
+   "v": 0.1271074083235661
+  },
+  {
+   "a": "anleitung",
+   "b": "lernzielniveau",
+   "v": 0.1270593575653627
+  },
+  {
+   "a": "weltbezug",
+   "b": "zeitMin",
+   "v": 0.12702673005070206
+  },
+  {
+   "a": "anleitung",
+   "b": "sprachniveau",
+   "v": 0.12668890411953623
+  },
+  {
+   "a": "planungsprofil",
+   "b": "sprachniveau",
+   "v": 0.12652464580700737
+  },
+  {
+   "a": "fachbereich",
+   "b": "vorhanden",
+   "v": 0.12619677080504696
+  },
+  {
+   "a": "interaktion",
+   "b": "zeitMin",
+   "v": 0.12612740822323715
+  },
+  {
+   "a": "anleitung",
+   "b": "liefert",
+   "v": 0.12524380341346583
+  },
+  {
+   "a": "anleitung",
+   "b": "feedback",
+   "v": 0.12477472416309611
+  },
+  {
+   "a": "fachbereich",
+   "b": "feedback",
+   "v": 0.12441793326936983
+  },
+  {
+   "a": "lernfunktion",
+   "b": "repraesentation",
+   "v": 0.12437846814988988
+  },
+  {
+   "a": "fachbereich",
+   "b": "sprachniveau",
+   "v": 0.12433045887046318
+  },
+  {
+   "a": "ansatz",
+   "b": "vorwissen",
+   "v": 0.12426345613465489
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "sprachniveau",
+   "v": 0.12378456252767481
+  },
+  {
+   "a": "interaktion",
+   "b": "weltbezug",
+   "v": 0.12364025367409628
+  },
+  {
+   "a": "feedback",
+   "b": "zielart",
+   "v": 0.12338588995195648
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "vorhanden",
+   "v": 0.12333092378453638
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "liefert",
+   "v": 0.12315400208294978
+  },
+  {
+   "a": "dqr",
+   "b": "zielart",
+   "v": 0.12182443248242122
+  },
+  {
+   "a": "lernfunktion",
+   "b": "nachweis",
+   "v": 0.12181850132615826
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "vorwissen",
+   "v": 0.12179681931498121
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "raumBietet",
+   "v": 0.1215397436057438
+  },
+  {
+   "a": "lehrende",
+   "b": "reichweite",
+   "v": 0.12100191434515759
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "lernzielniveau",
+   "v": 0.11991420548230339
+  },
+  {
+   "a": "begleitziel",
+   "b": "reichweite",
+   "v": 0.1190039522857601
+  },
+  {
+   "a": "lernfunktion",
+   "b": "reichweite",
+   "v": 0.11892143965240141
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "reichweite",
+   "v": 0.1187095064621424
+  },
+  {
+   "a": "maxTechnik",
+   "b": "rolle",
+   "v": 0.11766774688808673
+  },
+  {
+   "a": "engagement",
+   "b": "raumBietet",
+   "v": 0.11754316467935273
+  },
+  {
+   "a": "rolle",
+   "b": "zielart",
+   "v": 0.11715059857120984
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "lehrende",
+   "v": 0.11682032203768025
+  },
+  {
+   "a": "fachbereich",
+   "b": "ohneSchrift",
+   "v": 0.11644135895320504
+  },
+  {
+   "a": "anleitung",
+   "b": "fachausstattungArt",
+   "v": 0.11602341698667469
+  },
+  {
+   "a": "lernfunktion",
+   "b": "ohneInternet",
+   "v": 0.11585418353794773
+  },
+  {
+   "a": "anleitung",
+   "b": "repraesentation",
+   "v": 0.11583510904025228
+  },
+  {
+   "a": "planungsprofil",
+   "b": "repraesentation",
+   "v": 0.11524017720354685
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "raumzeit",
+   "v": 0.11511156757662416
+  },
+  {
+   "a": "lehrende",
+   "b": "lernzielniveau",
+   "v": 0.11402339926314801
+  },
+  {
+   "a": "engagement",
+   "b": "feedback",
+   "v": 0.1137575527588807
+  },
+  {
+   "a": "sprachniveau",
+   "b": "zielart",
+   "v": 0.11369772661995119
+  },
+  {
+   "a": "raumzeit",
+   "b": "weltbezug",
+   "v": 0.11315602540545344
+  },
+  {
+   "a": "maxTechnik",
+   "b": "repraesentation",
+   "v": 0.11306795686055487
+  },
+  {
+   "a": "dqr",
+   "b": "fachbereich",
+   "v": 0.11274394105550968
+  },
+  {
+   "a": "begleitziel",
+   "b": "lernfunktion",
+   "v": 0.11267648316975132
+  },
+  {
+   "a": "reichweite",
+   "b": "weltbezug",
+   "v": 0.11192022877513387
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "vorhanden",
+   "v": 0.1118653239562115
+  },
+  {
+   "a": "ansatz",
+   "b": "ohneInternet",
+   "v": 0.11146588347615104
+  },
+  {
+   "a": "liefert",
+   "b": "zeitMin",
+   "v": 0.1112576029474512
+  },
+  {
+   "a": "engagement",
+   "b": "gruppe",
+   "v": 0.11118970301632146
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "fachausstattungArt",
+   "v": 0.11055208928733788
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "raumBietet",
+   "v": 0.11025526139467032
+  },
+  {
+   "a": "fachbereich",
+   "b": "rolle",
+   "v": 0.11011209903078335
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "planungsprofil",
+   "v": 0.11003744455192897
+  },
+  {
+   "a": "liefert",
+   "b": "sequenz",
+   "v": 0.10992972953795067
+  },
+  {
+   "a": "feedback",
+   "b": "raumzeit",
+   "v": 0.10991753273823693
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "feedback",
+   "v": 0.1096658121399689
+  },
+  {
+   "a": "liefert",
+   "b": "nachweis",
+   "v": 0.10899863580170142
+  },
+  {
+   "a": "maxTechnik",
+   "b": "maxVorbereitung",
+   "v": 0.10890095629767667
+  },
+  {
+   "a": "maxTechnik",
+   "b": "planungsprofil",
+   "v": 0.10886309107693282
+  },
+  {
+   "a": "lehrende",
+   "b": "nachweis",
+   "v": 0.10863009822780434
+  },
+  {
+   "a": "nachweis",
+   "b": "rolle",
+   "v": 0.10848705730279758
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "rolle",
+   "v": 0.10791905100494824
+  },
+  {
+   "a": "liefert",
+   "b": "weltbezug",
+   "v": 0.10731942485954545
+  },
+  {
+   "a": "raum",
+   "b": "vorwissen",
+   "v": 0.1072045043184325
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "sprachniveau",
+   "v": 0.10703379569907194
+  },
+  {
+   "a": "liefert",
+   "b": "raumzeit",
+   "v": 0.1069234790798655
+  },
+  {
+   "a": "nachweis",
+   "b": "raumBietet",
+   "v": 0.10655159221346053
+  },
+  {
+   "a": "anleitung",
+   "b": "engagement",
+   "v": 0.1058168656766583
+  },
+  {
+   "a": "fachbereich",
+   "b": "sequenz",
+   "v": 0.10573246953779361
+  },
+  {
+   "a": "interaktion",
+   "b": "lehrende",
+   "v": 0.10571830140153934
+  },
+  {
+   "a": "liefert",
+   "b": "maxTechnik",
+   "v": 0.10442317752441918
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "lernfunktion",
+   "v": 0.10436266279710153
+  },
+  {
+   "a": "feedback",
+   "b": "lernzielniveau",
+   "v": 0.1040340929877423
+  },
+  {
+   "a": "planungsprofil",
+   "b": "raumBietet",
+   "v": 0.10392380208630894
+  },
+  {
+   "a": "engagement",
+   "b": "rolle",
+   "v": 0.1034597424022383
+  },
+  {
+   "a": "engagement",
+   "b": "vorwissen",
+   "v": 0.10266648136148548
+  },
+  {
+   "a": "engagement",
+   "b": "sprachniveau",
+   "v": 0.1026245416984857
+  },
+  {
+   "a": "raumzeit",
+   "b": "vorwissen",
+   "v": 0.10254937019728642
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "termine",
+   "v": 0.10242077808556915
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "raum",
+   "v": 0.10190870719243703
+  },
+  {
+   "a": "dqr",
+   "b": "raum",
+   "v": 0.10167002132417378
+  },
+  {
+   "a": "lehrende",
+   "b": "zeitMin",
+   "v": 0.1015392971986507
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "engagement",
+   "v": 0.10050594777870386
+  },
+  {
+   "a": "feedback",
+   "b": "zeitMin",
+   "v": 0.10002525703161161
+  },
+  {
+   "a": "feedback",
+   "b": "maxTechnik",
+   "v": 0.09875415142148171
+  },
+  {
+   "a": "anleitung",
+   "b": "bildungsstufe",
+   "v": 0.0985825775387232
+  },
+  {
+   "a": "repraesentation",
+   "b": "zeitMin",
+   "v": 0.09839761096412133
+  },
+  {
+   "a": "nachweis",
+   "b": "raumzeit",
+   "v": 0.09822998966295592
+  },
+  {
+   "a": "liefert",
+   "b": "vorwissen",
+   "v": 0.09821083978965199
+  },
+  {
+   "a": "lernfunktion",
+   "b": "sprachniveau",
+   "v": 0.09818886770423164
+  },
+  {
+   "a": "lehrende",
+   "b": "weltbezug",
+   "v": 0.09807207498904495
+  },
+  {
+   "a": "vorhanden",
+   "b": "zeitMin",
+   "v": 0.09792732612039505
+  },
+  {
+   "a": "begleitziel",
+   "b": "maxTechnik",
+   "v": 0.09791062039096209
+  },
+  {
+   "a": "nachweis",
+   "b": "repraesentation",
+   "v": 0.09761258586104836
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "reichweite",
+   "v": 0.09647146187275374
+  },
+  {
+   "a": "interaktion",
+   "b": "reichweite",
+   "v": 0.09604482554760757
+  },
+  {
+   "a": "nachweis",
+   "b": "zeitMin",
+   "v": 0.09600208650184452
+  },
+  {
+   "a": "maxTechnik",
+   "b": "ohneInternet",
+   "v": 0.09544310538020014
+  },
+  {
+   "a": "begleitziel",
+   "b": "zeitMin",
+   "v": 0.09537984074398652
+  },
+  {
+   "a": "vorhanden",
+   "b": "weltbezug",
+   "v": 0.09426206768859277
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "liefert",
+   "v": 0.09414370001793719
+  },
+  {
+   "a": "reichweite",
+   "b": "vorhanden",
+   "v": 0.09379345166253328
+  },
+  {
+   "a": "feedback",
+   "b": "nachweis",
+   "v": 0.09346856698745269
+  },
+  {
+   "a": "interaktion",
+   "b": "repraesentation",
+   "v": 0.0933186519258153
+  },
+  {
+   "a": "rolle",
+   "b": "zeitMin",
+   "v": 0.09292606110474512
+  },
+  {
+   "a": "maxTechnik",
+   "b": "raumBietet",
+   "v": 0.09270914735851996
+  },
+  {
+   "a": "begleitziel",
+   "b": "raumzeit",
+   "v": 0.09233005830913532
+  },
+  {
+   "a": "lehrende",
+   "b": "repraesentation",
+   "v": 0.09162589498331089
+  },
+  {
+   "a": "engagement",
+   "b": "planungsprofil",
+   "v": 0.09139837655296151
+  },
+  {
+   "a": "interaktion",
+   "b": "sequenz",
+   "v": 0.09135683979336841
+  },
+  {
+   "a": "vorwissen",
+   "b": "zeitMin",
+   "v": 0.09105390274636233
+  },
+  {
+   "a": "sequenz",
+   "b": "vorwissen",
+   "v": 0.09078781783920647
+  },
+  {
+   "a": "lehrende",
+   "b": "termine",
+   "v": 0.0907759562332002
+  },
+  {
+   "a": "raum",
+   "b": "reichweite",
+   "v": 0.09021144087033285
+  },
+  {
+   "a": "reichweite",
+   "b": "repraesentation",
+   "v": 0.0898838493448581
+  },
+  {
+   "a": "engagement",
+   "b": "nachweis",
+   "v": 0.08964068379505738
+  },
+  {
+   "a": "planungsprofil",
+   "b": "reichweite",
+   "v": 0.08871715164483253
+  },
+  {
+   "a": "komplexitaet",
+   "b": "vorwissen",
+   "v": 0.0887163678020162
+  },
+  {
+   "a": "begleitziel",
+   "b": "raumBietet",
+   "v": 0.08866080632510241
+  },
+  {
+   "a": "maxTechnik",
+   "b": "vorhanden",
+   "v": 0.08849385309717582
+  },
+  {
+   "a": "feedback",
+   "b": "gruppe",
+   "v": 0.08845556050002888
+  },
+  {
+   "a": "fachbereich",
+   "b": "termine",
+   "v": 0.08774298461688311
+  },
+  {
+   "a": "feedback",
+   "b": "planungsprofil",
+   "v": 0.0871901668889629
+  },
+  {
+   "a": "reichweite",
+   "b": "rolle",
+   "v": 0.08693459551160967
+  },
+  {
+   "a": "liefert",
+   "b": "reichweite",
+   "v": 0.08617360538915256
+  },
+  {
+   "a": "komplexitaet",
+   "b": "zielart",
+   "v": 0.08597269536210952
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "nachweis",
+   "v": 0.08585554606209189
+  },
+  {
+   "a": "anleitung",
+   "b": "planungsprofil",
+   "v": 0.08468905330375588
+  },
+  {
+   "a": "lehrende",
+   "b": "vorwissen",
+   "v": 0.08393149561788563
+  },
+  {
+   "a": "liefert",
+   "b": "planungsprofil",
+   "v": 0.08359873464458115
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "reichweite",
+   "v": 0.08301636584078805
+  },
+  {
+   "a": "komplexitaet",
+   "b": "reichweite",
+   "v": 0.08301636584078805
+  },
+  {
+   "a": "lernfunktion",
+   "b": "ohneSchrift",
+   "v": 0.08286425667472913
+  },
+  {
+   "a": "maxTechnik",
+   "b": "nachweis",
+   "v": 0.08214366773947092
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "sprachniveau",
+   "v": 0.08213259456725103
+  },
+  {
+   "a": "ohneInternet",
+   "b": "zeitMin",
+   "v": 0.08075542288963602
+  },
+  {
+   "a": "dqr",
+   "b": "gruppe",
+   "v": 0.08070959590045008
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "sequenz",
+   "v": 0.07985471875665588
+  },
+  {
+   "a": "engagement",
+   "b": "lehrende",
+   "v": 0.07878779932862226
+  },
+  {
+   "a": "fachbereich",
+   "b": "lehrende",
+   "v": 0.0787735838831949
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "raumBietet",
+   "v": 0.07864373132672776
+  },
+  {
+   "a": "nachweis",
+   "b": "weltbezug",
+   "v": 0.07859546279535982
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "sequenz",
+   "v": 0.0781668777621753
+  },
+  {
+   "a": "begleitziel",
+   "b": "termine",
+   "v": 0.0779337877532944
+  },
+  {
+   "a": "interaktion",
+   "b": "nachweis",
+   "v": 0.07775298979049741
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "zeitMin",
+   "v": 0.0774150172901622
+  },
+  {
+   "a": "komplexitaet",
+   "b": "zeitMin",
+   "v": 0.0774150172901622
+  },
+  {
+   "a": "engagement",
+   "b": "raumzeit",
+   "v": 0.07607348357576699
+  },
+  {
+   "a": "gruppe",
+   "b": "ohneInternet",
+   "v": 0.07540276305292178
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "repraesentation",
+   "v": 0.07534152890692847
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "weltbezug",
+   "v": 0.07508523421859199
+  },
+  {
+   "a": "komplexitaet",
+   "b": "weltbezug",
+   "v": 0.07508523421859199
+  },
+  {
+   "a": "gruppe",
+   "b": "lehrende",
+   "v": 0.07365051746174113
+  },
+  {
+   "a": "sequenz",
+   "b": "zeitMin",
+   "v": 0.0736293448824769
+  },
+  {
+   "a": "rolle",
+   "b": "weltbezug",
+   "v": 0.07357847709671385
+  },
+  {
+   "a": "vorwissen",
+   "b": "weltbezug",
+   "v": 0.07271248608539554
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "ohneInternet",
+   "v": 0.07240234870222015
+  },
+  {
+   "a": "fachbereich",
+   "b": "ohneInternet",
+   "v": 0.07215017024312682
+  },
+  {
+   "a": "begleitziel",
+   "b": "repraesentation",
+   "v": 0.07167651041127175
+  },
+  {
+   "a": "anleitung",
+   "b": "weltbezug",
+   "v": 0.07071858173232963
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "zeitMin",
+   "v": 0.07005136439626154
+  },
+  {
+   "a": "engagement",
+   "b": "reichweite",
+   "v": 0.06961957817225918
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "reichweite",
+   "v": 0.0695089677665864
+  },
+  {
+   "a": "begleitziel",
+   "b": "planungsprofil",
+   "v": 0.06942515224653704
+  },
+  {
+   "a": "raumzeit",
+   "b": "reichweite",
+   "v": 0.06906659641368085
+  },
+  {
+   "a": "vorhanden",
+   "b": "vorwissen",
+   "v": 0.06853694273798756
+  },
+  {
+   "a": "sprachniveau",
+   "b": "vorwissen",
+   "v": 0.06776981169464531
+  },
+  {
+   "a": "feedback",
+   "b": "repraesentation",
+   "v": 0.06766879314043456
+  },
+  {
+   "a": "engagement",
+   "b": "zeitMin",
+   "v": 0.06744488310771694
+  },
+  {
+   "a": "repraesentation",
+   "b": "vorwissen",
+   "v": 0.06742662115164111
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "termine",
+   "v": 0.06741428120362442
+  },
+  {
+   "a": "lehrende",
+   "b": "raum",
+   "v": 0.06724726733673021
+  },
+  {
+   "a": "anleitung",
+   "b": "gruppe",
+   "v": 0.06650748794770127
+  },
+  {
+   "a": "dqr",
+   "b": "engagement",
+   "v": 0.06647496484705362
+  },
+  {
+   "a": "anleitung",
+   "b": "zeitMin",
+   "v": 0.06643010421257597
+  },
+  {
+   "a": "lernfunktion",
+   "b": "maxVorbereitung",
+   "v": 0.06637782037393203
+  },
+  {
+   "a": "interaktion",
+   "b": "termine",
+   "v": 0.06611716824318664
+  },
+  {
+   "a": "feedback",
+   "b": "weltbezug",
+   "v": 0.06579885987686904
+  },
+  {
+   "a": "begleitziel",
+   "b": "weltbezug",
+   "v": 0.06553997494727007
+  },
+  {
+   "a": "gruppe",
+   "b": "vorhanden",
+   "v": 0.06534875359787796
+  },
+  {
+   "a": "reichweite",
+   "b": "vorwissen",
+   "v": 0.0648791065975061
+  },
+  {
+   "a": "raumBietet",
+   "b": "sequenz",
+   "v": 0.06472854005899267
+  },
+  {
+   "a": "engagement",
+   "b": "maxTechnik",
+   "v": 0.06305023563944132
+  },
+  {
+   "a": "repraesentation",
+   "b": "termine",
+   "v": 0.06231324163785503
+  },
+  {
+   "a": "komplexitaet",
+   "b": "lernfunktion",
+   "v": 0.06179937938885394
+  },
+  {
+   "a": "anleitung",
+   "b": "reichweite",
+   "v": 0.06145151884631403
+  },
+  {
+   "a": "lernfunktion",
+   "b": "termine",
+   "v": 0.06128165656554274
+  },
+  {
+   "a": "anleitung",
+   "b": "raumBietet",
+   "v": 0.06067544823810238
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "vorwissen",
+   "v": 0.06067325856175986
+  },
+  {
+   "a": "maxTechnik",
+   "b": "ohneSchrift",
+   "v": 0.060605249469416506
+  },
+  {
+   "a": "maxTechnik",
+   "b": "termine",
+   "v": 0.06042022075604823
+  },
+  {
+   "a": "repraesentation",
+   "b": "vorhanden",
+   "v": 0.05985151704671064
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "ohneInternet",
+   "v": 0.05982116235112278
+  },
+  {
+   "a": "engagement",
+   "b": "vorhanden",
+   "v": 0.05942527797559435
+  },
+  {
+   "a": "raumBietet",
+   "b": "reichweite",
+   "v": 0.05919436867668742
+  },
+  {
+   "a": "fachbereich",
+   "b": "maxVorbereitung",
+   "v": 0.05780565083150484
+  },
+  {
+   "a": "fachbereich",
+   "b": "komplexitaet",
+   "v": 0.05780565083150484
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "ohneSchrift",
+   "v": 0.05562410693448565
+  },
+  {
+   "a": "planungsprofil",
+   "b": "sequenz",
+   "v": 0.05542088762030247
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "weltbezug",
+   "v": 0.05537046231127922
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "interaktion",
+   "v": 0.0547944011673731
+  },
+  {
+   "a": "repraesentation",
+   "b": "rolle",
+   "v": 0.05465885116543049
+  },
+  {
+   "a": "maxTechnik",
+   "b": "sequenz",
+   "v": 0.05444208829495737
+  },
+  {
+   "a": "ohneInternet",
+   "b": "zielart",
+   "v": 0.0543186677861281
+  },
+  {
+   "a": "gruppe",
+   "b": "sequenz",
+   "v": 0.05375240359901033
+  },
+  {
+   "a": "begleitziel",
+   "b": "gruppe",
+   "v": 0.053422886833396376
+  },
+  {
+   "a": "engagement",
+   "b": "ohneSchrift",
+   "v": 0.053236995056898925
+  },
+  {
+   "a": "raum",
+   "b": "vorhanden",
+   "v": 0.05251163591179182
+  },
+  {
+   "a": "liefert",
+   "b": "termine",
+   "v": 0.05242867445321602
+  },
+  {
+   "a": "dqr",
+   "b": "zeitMin",
+   "v": 0.05228615903015069
+  },
+  {
+   "a": "nachweis",
+   "b": "planungsprofil",
+   "v": 0.05200129090183545
+  },
+  {
+   "a": "termine",
+   "b": "weltbezug",
+   "v": 0.05141360393514338
+  },
+  {
+   "a": "sprachniveau",
+   "b": "weltbezug",
+   "v": 0.051192906688280485
+  },
+  {
+   "a": "repraesentation",
+   "b": "sequenz",
+   "v": 0.048839997474033114
+  },
+  {
+   "a": "anleitung",
+   "b": "maxTechnik",
+   "v": 0.048807116766743715
+  },
+  {
+   "a": "sequenz",
+   "b": "vorhanden",
+   "v": 0.04849985116807247
+  },
+  {
+   "a": "raumBietet",
+   "b": "vorwissen",
+   "v": 0.048186394622810436
+  },
+  {
+   "a": "lehrende",
+   "b": "lernfunktion",
+   "v": 0.04814363367340639
+  },
+  {
+   "a": "interaktion",
+   "b": "raumBietet",
+   "v": 0.046965653075397226
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "vorhanden",
+   "v": 0.046167557869587886
+  },
+  {
+   "a": "lernzielniveau",
+   "b": "maxVorbereitung",
+   "v": 0.04571702686017282
+  },
+  {
+   "a": "feedback",
+   "b": "vorwissen",
+   "v": 0.04565955918561782
+  },
+  {
+   "a": "begleitziel",
+   "b": "ohneSchrift",
+   "v": 0.04527916303680944
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "planungsprofil",
+   "v": 0.04526146967163054
+  },
+  {
+   "a": "anleitung",
+   "b": "vorwissen",
+   "v": 0.04522326842050863
+  },
+  {
+   "a": "sequenz",
+   "b": "weltbezug",
+   "v": 0.04498555937705836
+  },
+  {
+   "a": "begleitziel",
+   "b": "fachausstattungArt",
+   "v": 0.04460321716511274
+  },
+  {
+   "a": "begleitziel",
+   "b": "liefert",
+   "v": 0.04460321716511273
+  },
+  {
+   "a": "planungsprofil",
+   "b": "termine",
+   "v": 0.04447937759652818
+  },
+  {
+   "a": "nachweis",
+   "b": "vorwissen",
+   "v": 0.043155876270009386
+  },
+  {
+   "a": "repraesentation",
+   "b": "sprachniveau",
+   "v": 0.04258358376081843
+  },
+  {
+   "a": "begleitziel",
+   "b": "vorwissen",
+   "v": 0.04176927789347709
+  },
+  {
+   "a": "bildungsstufe",
+   "b": "maxVorbereitung",
+   "v": 0.041677362769183164
+  },
+  {
+   "a": "dqr",
+   "b": "maxTechnik",
+   "v": 0.0410096853523007
+  },
+  {
+   "a": "begleitziel",
+   "b": "engagement",
+   "v": 0.04083673047121701
+  },
+  {
+   "a": "ohneInternet",
+   "b": "weltbezug",
+   "v": 0.040167243768011944
+  },
+  {
+   "a": "rolle",
+   "b": "vorwissen",
+   "v": 0.03949077555432588
+  },
+  {
+   "a": "sprachniveau",
+   "b": "zeitMin",
+   "v": 0.03865284818136064
+  },
+  {
+   "a": "dqr",
+   "b": "repraesentation",
+   "v": 0.03844487654273652
+  },
+  {
+   "a": "maxTechnik",
+   "b": "sprachniveau",
+   "v": 0.03843728735463219
+  },
+  {
+   "a": "ohneInternet",
+   "b": "repraesentation",
+   "v": 0.038394191119849805
+  },
+  {
+   "a": "feedback",
+   "b": "reichweite",
+   "v": 0.037576052524938605
+  },
+  {
+   "a": "gruppe",
+   "b": "termine",
+   "v": 0.036725067197849647
+  },
+  {
+   "a": "gruppe",
+   "b": "nachweis",
+   "v": 0.03644426328599681
+  },
+  {
+   "a": "raumBietet",
+   "b": "vorhanden",
+   "v": 0.035950503727376446
+  },
+  {
+   "a": "interaktion",
+   "b": "ohneSchrift",
+   "v": 0.03594603545906157
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "raumzeit",
+   "v": 0.03534053034068596
+  },
+  {
+   "a": "lehrende",
+   "b": "liefert",
+   "v": 0.03498137589053374
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "lehrende",
+   "v": 0.03498137589053374
+  },
+  {
+   "a": "lehrende",
+   "b": "maxTechnik",
+   "v": 0.034634932481916535
+  },
+  {
+   "a": "termine",
+   "b": "vorwissen",
+   "v": 0.03406234671376254
+  },
+  {
+   "a": "dqr",
+   "b": "weltbezug",
+   "v": 0.031691197998387356
+  },
+  {
+   "a": "raum",
+   "b": "termine",
+   "v": 0.03130578541161287
+  },
+  {
+   "a": "ansatz",
+   "b": "komplexitaet",
+   "v": 0.030816081264358478
+  },
+  {
+   "a": "begleitziel",
+   "b": "lehrende",
+   "v": 0.029813439164693336
+  },
+  {
+   "a": "nachweis",
+   "b": "vorhanden",
+   "v": 0.02916723285667873
+  },
+  {
+   "a": "komplexitaet",
+   "b": "maxTechnik",
+   "v": 0.028940936672929372
+  },
+  {
+   "a": "gruppe",
+   "b": "maxVorbereitung",
+   "v": 0.028940936672929372
+  },
+  {
+   "a": "gruppe",
+   "b": "komplexitaet",
+   "v": 0.028940936672929372
+  },
+  {
+   "a": "ohneInternet",
+   "b": "planungsprofil",
+   "v": 0.028156100762664463
+  },
+  {
+   "a": "dqr",
+   "b": "vorwissen",
+   "v": 0.027776251391891448
+  },
+  {
+   "a": "ohneInternet",
+   "b": "vorwissen",
+   "v": 0.027739631400500897
+  },
+  {
+   "a": "anleitung",
+   "b": "raumzeit",
+   "v": 0.0274965375105717
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "repraesentation",
+   "v": 0.02713092597184498
+  },
+  {
+   "a": "komplexitaet",
+   "b": "repraesentation",
+   "v": 0.02713092597184498
+  },
+  {
+   "a": "reichweite",
+   "b": "sprachniveau",
+   "v": 0.024481833346440107
+  },
+  {
+   "a": "begleitziel",
+   "b": "vorhanden",
+   "v": 0.02436373723580674
+  },
+  {
+   "a": "raumzeit",
+   "b": "vorhanden",
+   "v": 0.024041823431515313
+  },
+  {
+   "a": "liefert",
+   "b": "ohneSchrift",
+   "v": 0.023666709829897353
+  },
+  {
+   "a": "dqr",
+   "b": "reichweite",
+   "v": 0.023546626822414544
+  },
+  {
+   "a": "ohneInternet",
+   "b": "reichweite",
+   "v": 0.023515583134792784
+  },
+  {
+   "a": "begleitziel",
+   "b": "feedback",
+   "v": 0.02290844039435019
+  },
+  {
+   "a": "raumzeit",
+   "b": "sprachniveau",
+   "v": 0.02236072294245837
+  },
+  {
+   "a": "reichweite",
+   "b": "sequenz",
+   "v": 0.022208446482671913
+  },
+  {
+   "a": "ohneInternet",
+   "b": "raum",
+   "v": 0.021990222674322542
+  },
+  {
+   "a": "anleitung",
+   "b": "lehrende",
+   "v": 0.021839306098441594
+  },
+  {
+   "a": "dqr",
+   "b": "interaktion",
+   "v": 0.021575821646028986
+  },
+  {
+   "a": "interaktion",
+   "b": "ohneInternet",
+   "v": 0.021547376252452507
+  },
+  {
+   "a": "raumBietet",
+   "b": "termine",
+   "v": 0.02137990164752965
+  },
+  {
+   "a": "feedback",
+   "b": "lehrende",
+   "v": 0.02132276407374006
+  },
+  {
+   "a": "raumzeit",
+   "b": "termine",
+   "v": 0.02115889379617203
+  },
+  {
+   "a": "raum",
+   "b": "sprachniveau",
+   "v": 0.020638059899124078
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "reichweite",
+   "v": 0.020534357718833936
+  },
+  {
+   "a": "interaktion",
+   "b": "sprachniveau",
+   "v": 0.020222443781178236
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "termine",
+   "v": 0.02019650678702314
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "planungsprofil",
+   "v": 0.01989626719998069
+  },
+  {
+   "a": "komplexitaet",
+   "b": "planungsprofil",
+   "v": 0.01989626719998069
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "vorhanden",
+   "v": 0.018519231735208582
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "vorwissen",
+   "v": 0.01795040955696192
+  },
+  {
+   "a": "begleitziel",
+   "b": "rolle",
+   "v": 0.017212797127204228
+  },
+  {
+   "a": "dqr",
+   "b": "raumzeit",
+   "v": 0.016869590848018888
+  },
+  {
+   "a": "ohneInternet",
+   "b": "raumzeit",
+   "v": 0.016847350112114665
+  },
+  {
+   "a": "raumBietet",
+   "b": "rolle",
+   "v": 0.01656080060488697
+  },
+  {
+   "a": "anleitung",
+   "b": "vorhanden",
+   "v": 0.016079058399884407
+  },
+  {
+   "a": "termine",
+   "b": "vorhanden",
+   "v": 0.015803793265682535
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "raum",
+   "v": 0.015539202313679728
+  },
+  {
+   "a": "komplexitaet",
+   "b": "raum",
+   "v": 0.015539202313679728
+  },
+  {
+   "a": "lehrende",
+   "b": "ohneSchrift",
+   "v": 0.015329056503833833
+  },
+  {
+   "a": "interaktion",
+   "b": "komplexitaet",
+   "v": 0.015226268686529017
+  },
+  {
+   "a": "dqr",
+   "b": "raumBietet",
+   "v": 0.015037778178824497
+  },
+  {
+   "a": "ohneInternet",
+   "b": "raumBietet",
+   "v": 0.015017952490337163
+  },
+  {
+   "a": "anleitung",
+   "b": "ohneSchrift",
+   "v": 0.014775419981636367
+  },
+  {
+   "a": "engagement",
+   "b": "ohneInternet",
+   "v": 0.0144675024603415
+  },
+  {
+   "a": "feedback",
+   "b": "ohneSchrift",
+   "v": 0.014425952589278396
+  },
+  {
+   "a": "liefert",
+   "b": "rolle",
+   "v": 0.014281086905384193
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "rolle",
+   "v": 0.014281086905384193
+  },
+  {
+   "a": "dqr",
+   "b": "liefert",
+   "v": 0.014205424985454495
+  },
+  {
+   "a": "dqr",
+   "b": "fachausstattungArt",
+   "v": 0.014205424985454492
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "ohneInternet",
+   "v": 0.014186696664871313
+  },
+  {
+   "a": "raumBietet",
+   "b": "sprachniveau",
+   "v": 0.01409450953035092
+  },
+  {
+   "a": "lehrende",
+   "b": "raumzeit",
+   "v": 0.01391839654950447
+  },
+  {
+   "a": "rolle",
+   "b": "vorhanden",
+   "v": 0.013686486444238508
+  },
+  {
+   "a": "liefert",
+   "b": "sprachniveau",
+   "v": 0.013314367020130136
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "sprachniveau",
+   "v": 0.013314367020130136
+  },
+  {
+   "a": "begleitziel",
+   "b": "sprachniveau",
+   "v": 0.013102829294753732
+  },
+  {
+   "a": "lehrende",
+   "b": "sequenz",
+   "v": 0.013046596159509026
+  },
+  {
+   "a": "anleitung",
+   "b": "termine",
+   "v": 0.012608929254849889
+  },
+  {
+   "a": "feedback",
+   "b": "termine",
+   "v": 0.012310703577840707
+  },
+  {
+   "a": "lehrende",
+   "b": "sprachniveau",
+   "v": 0.012195877717604385
+  },
+  {
+   "a": "begleitziel",
+   "b": "dqr",
+   "v": 0.012106801485960661
+  },
+  {
+   "a": "begleitziel",
+   "b": "ohneInternet",
+   "v": 0.012090839974094722
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "raumzeit",
+   "v": 0.011905035511406425
+  },
+  {
+   "a": "komplexitaet",
+   "b": "raumzeit",
+   "v": 0.011905035511406425
+  },
+  {
+   "a": "dqr",
+   "b": "nachweis",
+   "v": 0.0116197995712405
+  },
+  {
+   "a": "nachweis",
+   "b": "ohneInternet",
+   "v": 0.01160448011886893
+  },
+  {
+   "a": "dqr",
+   "b": "vorhanden",
+   "v": 0.01111576383424543
+  },
+  {
+   "a": "ohneInternet",
+   "b": "vorhanden",
+   "v": 0.011101108898625563
+  },
+  {
+   "a": "nachweis",
+   "b": "sprachniveau",
+   "v": 0.010890929088729188
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "termine",
+   "v": 0.010839279803052652
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "rolle",
+   "v": 0.010839279803052652
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "raumBietet",
+   "v": 0.010612307366813368
+  },
+  {
+   "a": "komplexitaet",
+   "b": "raumBietet",
+   "v": 0.010612307366813368
+  },
+  {
+   "a": "sprachniveau",
+   "b": "vorhanden",
+   "v": 0.010418509798177466
+  },
+  {
+   "a": "engagement",
+   "b": "komplexitaet",
+   "v": 0.010223336572549356
+  },
+  {
+   "a": "liefert",
+   "b": "maxVorbereitung",
+   "v": 0.010024907564744896
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "maxVorbereitung",
+   "v": 0.010024907564744896
+  },
+  {
+   "a": "fachausstattungArt",
+   "b": "komplexitaet",
+   "v": 0.010024907564744896
+  },
+  {
+   "a": "komplexitaet",
+   "b": "liefert",
+   "v": 0.010024907564744895
+  },
+  {
+   "a": "rolle",
+   "b": "termine",
+   "v": 0.00924993755711016
+  },
+  {
+   "a": "rolle",
+   "b": "sequenz",
+   "v": 0.009225336615791202
+  },
+  {
+   "a": "sequenz",
+   "b": "termine",
+   "v": 0.0092253366157912
+  },
+  {
+   "a": "dqr",
+   "b": "lehrende",
+   "v": 0.009200930920609902
+  },
+  {
+   "a": "anleitung",
+   "b": "dqr",
+   "v": 0.00886862270616816
+  },
+  {
+   "a": "anleitung",
+   "b": "ohneInternet",
+   "v": 0.008856930383739053
+  },
+  {
+   "a": "ohneSchrift",
+   "b": "sequenz",
+   "v": 0.008826696998459376
+  },
+  {
+   "a": "feedback",
+   "b": "rolle",
+   "v": 0.008704981981068656
+  },
+  {
+   "a": "feedback",
+   "b": "ohneInternet",
+   "v": 0.00864744677045779
+  },
+  {
+   "a": "begleitziel",
+   "b": "maxVorbereitung",
+   "v": 0.008543888403602633
+  },
+  {
+   "a": "begleitziel",
+   "b": "komplexitaet",
+   "v": 0.008543888403602633
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "nachweis",
+   "v": 0.00820020638184528
+  },
+  {
+   "a": "komplexitaet",
+   "b": "nachweis",
+   "v": 0.00820020638184528
+  },
+  {
+   "a": "feedback",
+   "b": "sprachniveau",
+   "v": 0.008115721567093817
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "vorhanden",
+   "v": 0.007844503424849802
+  },
+  {
+   "a": "komplexitaet",
+   "b": "vorhanden",
+   "v": 0.007844503424849802
+  },
+  {
+   "a": "sprachniveau",
+   "b": "termine",
+   "v": 0.00704129328326265
+  },
+  {
+   "a": "sequenz",
+   "b": "sprachniveau",
+   "v": 0.0070225664062646565
+  },
+  {
+   "a": "dqr",
+   "b": "termine",
+   "v": 0.0065060406471922445
+  },
+  {
+   "a": "dqr",
+   "b": "rolle",
+   "v": 0.0065060406471922445
+  },
+  {
+   "a": "ohneInternet",
+   "b": "termine",
+   "v": 0.006497463134369319
+  },
+  {
+   "a": "ohneInternet",
+   "b": "rolle",
+   "v": 0.006497463134369319
+  },
+  {
+   "a": "lehrende",
+   "b": "ohneInternet",
+   "v": 0.006497463134369318
+  },
+  {
+   "a": "anleitung",
+   "b": "maxVorbereitung",
+   "v": 0.0062586739183776
+  },
+  {
+   "a": "anleitung",
+   "b": "komplexitaet",
+   "v": 0.0062586739183776
+  },
+  {
+   "a": "dqr",
+   "b": "ohneSchrift",
+   "v": 0.006224905588174175
+  },
+  {
+   "a": "ohneInternet",
+   "b": "ohneSchrift",
+   "v": 0.006216698721602091
+  },
+  {
+   "a": "feedback",
+   "b": "maxVorbereitung",
+   "v": 0.006110644119116892
+  },
+  {
+   "a": "feedback",
+   "b": "komplexitaet",
+   "v": 0.006110644119116892
+  },
+  {
+   "a": "rolle",
+   "b": "sprachniveau",
+   "v": 0.006097938858802192
+  },
+  {
+   "a": "dqr",
+   "b": "sequenz",
+   "v": 0.0052980318338358085
+  },
+  {
+   "a": "ohneInternet",
+   "b": "sequenz",
+   "v": 0.005291046950332105
+  },
+  {
+   "a": "dqr",
+   "b": "sprachniveau",
+   "v": 0.004952567520252609
+  },
+  {
+   "a": "ohneInternet",
+   "b": "sprachniveau",
+   "v": 0.004946038094183053
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "rolle",
+   "v": 0.004591376616142016
+  },
+  {
+   "a": "komplexitaet",
+   "b": "rolle",
+   "v": 0.004591376616142016
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "termine",
+   "v": 0.004591376616142015
+  },
+  {
+   "a": "lehrende",
+   "b": "maxVorbereitung",
+   "v": 0.004591376616142015
+  },
+  {
+   "a": "komplexitaet",
+   "b": "termine",
+   "v": 0.004591376616142015
+  },
+  {
+   "a": "komplexitaet",
+   "b": "lehrende",
+   "v": 0.004591376616142015
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "ohneSchrift",
+   "v": 0.004392976851069794
+  },
+  {
+   "a": "komplexitaet",
+   "b": "ohneSchrift",
+   "v": 0.004392976851069794
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "sequenz",
+   "v": 0.0037388729632280384
+  },
+  {
+   "a": "komplexitaet",
+   "b": "sequenz",
+   "v": 0.0037388729632280384
+  },
+  {
+   "a": "dqr",
+   "b": "ohneInternet",
+   "v": 0.0037314374487039705
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "sprachniveau",
+   "v": 0.0034950754130571864
+  },
+  {
+   "a": "komplexitaet",
+   "b": "sprachniveau",
+   "v": 0.0034950754130571864
+  },
+  {
+   "a": "dqr",
+   "b": "maxVorbereitung",
+   "v": 0.0026367882806370103
+  },
+  {
+   "a": "dqr",
+   "b": "komplexitaet",
+   "v": 0.0026367882806370103
+  },
+  {
+   "a": "maxVorbereitung",
+   "b": "ohneInternet",
+   "v": 0.0018620327436868072
+  },
+  {
+   "a": "komplexitaet",
+   "b": "ohneInternet",
+   "v": 0.0018620327436868072
+  },
+  {
+   "a": "komplexitaet",
+   "b": "maxVorbereitung",
+   "v": 0.0013157894736842105
+  }
+ ]
+}
