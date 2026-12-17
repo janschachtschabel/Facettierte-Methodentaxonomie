@@ -20,6 +20,7 @@ import { registerMcpHttpRoutes } from './mcp/http.js';
 import { registerContactRoutes } from './routes/contact.js';
 import { findTooLongString, tooLongMessage } from './routes/validation.js';
 import { erfasseRouten, registriereAliasse } from './routes/aliasse.js';
+import { ladeStundenleser, stundenleserEinstellung, type Stundenleser } from './embeddings/stundenleser.js';
 
 /** The only request fields that reach the log. */
 export function requestLogFields(req: { method?: string; url?: string }) {
@@ -35,6 +36,8 @@ export interface BuildAppOptions {
   logStream?: NodeJS.WritableStream;
   /** E5 index to use instead of loading the model in the background (tests); null turns E5 off. */
   e5?: E5Index | null;
+  /** Stundenmerkmal reader to use instead of loading it in the background (tests); null turns it off. */
+  stundenleser?: Stundenleser | null;
 }
 
 export async function buildApp(options: BuildAppOptions): Promise<FastifyInstance & { fmtStore: CatalogStore }> {
@@ -46,6 +49,12 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   else
     void ladeE5(options.distDataDir, store.data, process.env, undefined, store.suchkern.data).then((index) => {
       store.e5 = index;
+    });
+  store.stundenleserSchwelle = stundenleserEinstellung(options.distDataDir).schwelle;
+  if (options.stundenleser !== undefined) store.stundenleser = options.stundenleser;
+  else
+    void ladeStundenleser(options.distDataDir).then((leser) => {
+      store.stundenleser = leser;
     });
 
   const trustProxy =

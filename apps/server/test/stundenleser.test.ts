@@ -1,0 +1,54 @@
+import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {
+  STUNDENLESER_FELDER,
+  felderAusLesung,
+  lesungAusAusgaben,
+  stundenleserEinstellung,
+  type StundenleserKoepfe
+} from '../src/embeddings/stundenleser.js';
+
+const KOEPFE: StundenleserKoepfe = {
+  ziele: ['ausgangspunkt', 'sozialform', 'handlung'],
+  klassen: { ausgangspunkt: ['koennen', 'sachfrage'], sozialform: ['plenum', 'partner', 'einzeln'], handlung: ['act.explain', 'act.create'] },
+  max_len: 384
+};
+
+describe('Stundenleser (lokaler Merkmalsleser, Kettenfix 2026-12-17)', () => {
+  it('liest je Kopf den wahrscheinlichsten Wert mit seiner Wahrscheinlichkeit', () => {
+    const l = lesungAusAusgaben(KOEPFE, {
+      ausgangspunkt: Float32Array.from([0.2, 0.8]),
+      sozialform: Float32Array.from([0.1, 0.3, 0.6]),
+      handlung: Float32Array.from([0.55, 0.45])
+    });
+    expect(l.ausgangspunkt).toEqual({ wert: 'sachfrage', p: expect.closeTo(0.8, 5) });
+    expect(l.sozialform.wert).toBe('einzeln');
+    expect(l.handlung.wert).toBe('act.explain');
+  });
+
+  it('ein Kopf ohne Ausgabe fehlt in der Lesung', () => {
+    const l = lesungAusAusgaben(KOEPFE, { ausgangspunkt: Float32Array.from([0.9, 0.1]) });
+    expect(Object.keys(l)).toEqual(['ausgangspunkt']);
+  });
+
+  it('füllt nur Stundenmerkmale über der Schwelle und nie gesetzte Felder', () => {
+    const lesung = { ausgangspunkt: { wert: 'sachfrage', p: 0.8 }, sozialform: { wert: 'einzeln', p: 0.3 }, handlung: { wert: 'act.create', p: 0.9 } };
+    expect(felderAusLesung(lesung, {}, 0.5)).toEqual({ ausgangspunkt: 'sachfrage' });
+    expect(felderAusLesung(lesung, { ausgangspunkt: 'koennen' }, 0.5)).toEqual({});
+    expect(felderAusLesung(lesung, {}, 0.2)).toEqual({ ausgangspunkt: 'sachfrage', sozialform: 'einzeln' });
+  });
+
+  it('kennt genau die sieben Stundenmerkmale der Kettenwahl', () => {
+    expect(STUNDENLESER_FELDER).toEqual(['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf']);
+  });
+
+  it('Einstellung: Standardordner neben dist-data, "none" schaltet ab, int8 wählbar', () => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sl-'));
+    expect(stundenleserEinstellung(path.join(d, 'dist-data'), {}).dir).toBe(path.join(d, 'models', 'stundenleser'));
+    expect(stundenleserEinstellung(d, { FMT_STUNDENLESER_DIR: 'none' }).dir).toBeNull();
+    expect(stundenleserEinstellung(d, { FMT_STUNDENLESER_DTYPE: 'int8' }).variante).toBe('int8');
+    expect(stundenleserEinstellung(d, {}).variante).toBe('fp32');
+  });
+});

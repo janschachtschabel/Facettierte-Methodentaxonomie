@@ -1,3 +1,4 @@
+import { felderAusLesung } from '../embeddings/stundenleser.js';
 import { foldDe, liesLernhandlungen, ZIELART_NACH_HANDLUNG, zielklauseln } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import type { E5Analyse } from '../embeddings/e5-index.js';
@@ -138,6 +139,22 @@ const PROZEDUR_WORT = /\b(?:üben|einüben|trainier\w*|festigen|automatisier\w*|
 const KONZEPT_WORT = /\b(?:unterscheiden|verwechslungsgefahr|funktionsweise|aufbau\s+von|zusammenhang\s+zwischen|erkunden\s+und\s+verstehen|entdecken\s+und\s+überprüfen|spiegelachsen|symmetrie|instrumentenkunde)\b/i;
 
 /**
+ * Stundenmerkmale from the local reader (Kettenfix 2026-12-17): with three or more of them the engine chooses the chain
+ * by its value table (data/kettenwerte.json), as it does when the user's LLM sets them. Fields the request or E5 set stay.
+ */
+async function felderAusStundenleser(
+  store: CatalogStore,
+  e: TextsignalEingang,
+  schonGefuellt: Record<string, unknown>
+): Promise<Pick<Textsignale, 'felder' | 'treffer'>> {
+  const lesung = await store.stundenleser!.lies(e.text);
+  const felder = felderAusLesung(lesung, { ...schonGefuellt, ...(e.gesetzt ?? {}) }, store.stundenleserSchwelle);
+  const treffer: Record<string, [string, number]> = {};
+  for (const f of Object.keys(felder)) treffer[f] = [lesung[f].wert, Math.round(lesung[f].p * 1000) / 1000];
+  return Object.keys(felder).length ? { felder, treffer } : {};
+}
+
+/**
  * Signals from a free text beyond what the core reads: the learning-goal kind from verb rules, then from a
  * contextual embedding (E5, else Model2Vec), and method scores from E5. One place for the plan (REST, MCP) and the
  * Baukasten (POST /api/text-signals), so both read a text the same way.
@@ -233,5 +250,13 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     semanticScores = norm;
   }
   const ausE5 = e5 ? await felderAusE5(store, e, e5) : {};
-  return { ...(zielart ? { zielart } : {}), ...(semanticScores ? { semanticScores } : {}), ...ausE5, engine };
+  const ausLeser = !extern && !e.vorgegeben && store.stundenleser ? await felderAusStundenleser(store, e, ausE5.felder ?? {}) : {};
+  const felder = { ...(ausE5.felder ?? {}), ...(ausLeser.felder ?? {}) };
+  const treffer = { ...(ausE5.treffer ?? {}), ...(ausLeser.treffer ?? {}) };
+  return {
+    ...(zielart ? { zielart } : {}),
+    ...(semanticScores ? { semanticScores } : {}),
+    ...(Object.keys(felder).length ? { felder, treffer } : {}),
+    engine
+  };
 }
