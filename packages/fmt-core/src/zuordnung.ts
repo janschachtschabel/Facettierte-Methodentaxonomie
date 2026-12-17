@@ -3920,8 +3920,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           : null;
       const werteKetteGewaehlt = werteWahl ? chains.get(werteWahl.kette) : undefined;
       if (werteWahl && werteKetteGewaehlt) {
-        const felder: Record<string, string> = { handlung: 'actions', handlung2: 'actions' };
-        const traeger = werteWahl.gruende.map((g) => `${FELD_BEZEICHNUNG[g.feld] ?? g.feld} „${label(felder[g.feld] ?? g.feld, g.wert)}“`);
+        // Lernhandlungen tragen ihre Bezeichnung aus ZIELART_NACH_HANDLUNG (das Vokabular actions ist kein Schema hier).
+        const wertLabel = (feld: string, wert: string) =>
+          feld === 'handlung' || feld === 'handlung2' ? (ZIELART_NACH_HANDLUNG[wert]?.label ?? wert) : label(feld, wert);
+        const traeger = werteWahl.gruende.map((g) => `${FELD_BEZEICHNUNG[g.feld] ?? g.feld} „${wertLabel(g.feld, g.wert)}“`);
         zielAnnahmen.push({
           feld: 'zieltyp',
           wert: werteKetteGewaehlt.id,

@@ -248,6 +248,34 @@ Parameter dämpfen Einzelfehlerkennungen.
 
 Skripte: `scripts/kettenmodell/synth_auswertung.py`, `scripts/kettenmodell/wertelisten_v2.py`.
 
+### 3.11 Wertebasierte Kettenwahl in der Engine
+
+Umsetzung (Jan, 2026-12-17: eigene Szenario-Merkmale): sieben Anfragefelder `ausgangspunkt`, `arbeitsgegenstand`,
+`hauptarbeitsform`, `stundenprodukt`, `stundenfunktion`, `sozialform`, `vorlauf` mit Schemas in `data/vocab.json`
+(Definitionen Fassung 2, Bezug zu Methodenmerkmalen als `skos:relatedMatch`). Sind mindestens drei gesetzt, wählt die
+Gewichtstabelle `data/kettenwerte.json` (logistische Regression, `scripts/kettenmodell/trainiere_werte.py`, 950 Fälle) die
+Kette aus ihnen, der genannten Zielart und den genannten Lernhandlungen; ein genannter Zieltyp bleibt. Die Annahme im Plan
+nennt die Kette, die Wahrscheinlichkeit und die bis zu drei Werte mit dem größten Beitrag. Ohne Merkmale bleibt jeder Plan
+unverändert (300er- und WLO-Tests unverändert grün). Die MCP-Hinweise bitten das Sprachmodell der Nutzenden, die Merkmale
+mitzugeben. Schalter `FMT_KETTENWERTE=aus`.
+
+Messung mit Haiku-Lesungen als Anfragefeldern, Tabelle jeweils ohne die geprüften Fälle trainiert:
+
+| Akzeptable Kette (Gold) | Prüf- und Frischsatz (291) | Zusatzfälle (189) |
+|---|---|---|
+| main ohne Felder (Textmodell fair, nur q+w) | 68,0 % | 27,0 % |
+| Felder Zielart + Lernhandlung | 77,3 % | 51,9 % |
+| dazu sieben Stundenmerkmale (Gewichtstabelle) | 78,0 % | 63,0 % |
+
+Blindurteil (Fable, Pläne mit unterschiedlicher Tafel, Felder Zielart/Handlung gegen dazu Stundenmerkmale):
+Prüf- und Frischsatz 69:60 (1 gleich, p = 0,48), Zusatzfälle 74:38 (p = 0,001); zusammen 143:98 (p ≈ 0,005).
+Auf gewöhnlichen Stunden sind die Pläne gleichwertig; bei seltenen Formaten (Flipped, Diagnose, Peer-Review, Kondition,
+PBL u. a.) sind sie klar besser. Hinzu kommen Erklärbarkeit (tragende Werte im Plan) und Robustheit gegen eine falsch gelesene
+Zielart (Abschnitt 3.10). Übernommen.
+
+Ein Fehler fiel dabei auf und ist behoben: Trug eine Lernhandlung die Wahl, brach die Begründung (Bezeichnung aus einem
+nicht vorhandenen Schema); Test in `packages/fmt-core/test/stundenmerkmale.test.ts`.
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold

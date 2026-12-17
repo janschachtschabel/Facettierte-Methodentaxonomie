@@ -63,3 +63,17 @@ describe('Stundenmerkmale: Kettenwahl', () => {
     expect(r.kettenGrund).not.toBe('werte');
   });
 });
+
+describe('Stundenmerkmale: Begründung mit Lernhandlung', () => {
+  it('eine tragende Lernhandlung bricht die Begründung nicht', () => {
+    const r: any = M.zuordnen({
+      text: 'Sport, Klasse 8, 45 Minuten. Thema: Ausdauer.',
+      modus: 'ablauf',
+      handlung: 'act.perform_movement',
+      hauptarbeitsform: 'trainieren',
+      arbeitsgegenstand: 'koerper',
+      stundenprodukt: 'keines'
+    });
+    expect(r.kettenGrund).toBe('werte');
+  });
+});
