@@ -2,6 +2,7 @@
 
   python scripts/kettenfix/mehrkopf_lauf.py <variante> <basismodell> <praefix> <texte.jsonl> [epochen] [lr] [lr_koepfe]
       [--oof=K --fold=I | --lesen=<texte2.jsonl>] [--tokenizer=bert] [--alle] [--speichern=<ordner>] [--daten=<datei>]
+      [--zwischenstand=<datei.pt>]
 
 Mean-Pooling, Summe der Kreuzentropien über die Ziele (fehlende Werte ausgelassen), AdamW, linearer Warmup 10 %,
 Batch 16, max 384 Tokens, Seed 42. Training nur auf split=train, Auswertung auf split=test.
@@ -20,6 +21,8 @@ AutoModel (für deepset/gbert-base: dessen AutoTokenizer bildet unter transforme
 config.json hat keinen model_type).
 
 Mit --daten=<datei.jsonl>: andere Falldatei im Format von daten.jsonl (Standard: daten.jsonl).
+Mit --zwischenstand=<datei.pt>: nach jeder Epoche Modell, Optimierer und Zufallszustände ablegen; liegt die Datei beim
+Start schon vor, dort weitermachen. Je Lauf eine eigene Datei; sie wird gelöscht, sobald die Ergebnisse geschrieben sind.
 Mit --alle: Training auf allen Fällen mit Werten (train + test), danach keine Auswertung (für das Einsatzmodell).
 Mit --speichern=<ordner>: nach dem Training Encoder, Tokenizer, Köpfe (koepfe.pt) und koepfe.json (Ziel → Klassen in
 Ausgabereihenfolge, Pooling, max_len, Präfix) dort ablegen. Gewichte nie committen.
@@ -111,8 +114,17 @@ opt = torch.optim.AdamW([{"params": model.enc.parameters(), "lr": LR}, {"params"
 schritte = EPOCHEN * ((len(train) + 15) // 16)
 sched = get_linear_schedule_with_warmup(opt, int(0.1 * schritte), schritte)
 ce = torch.nn.CrossEntropyLoss(ignore_index=-100)
-t0 = time.time()
-for ep in range(EPOCHEN):
+STAND = schalter.get("zwischenstand")
+start_ep, vorher = 0, 0.0
+if STAND and os.path.exists(STAND):
+    st = torch.load(STAND, weights_only=False)
+    model.load_state_dict(st["model"]), opt.load_state_dict(st["opt"]), sched.load_state_dict(st["sched"])
+    random.setstate(st["random"]), torch.set_rng_state(st["torch"])
+    start_ep, vorher = st["epoche"], st["zeit"]
+    del st
+    print(f"weiter ab Epoche {start_ep + 1}", flush=True)
+t0 = time.time() - vorher
+for ep in range(start_ep, EPOCHEN):
     model.train()
     idx = list(range(len(train)))
     random.shuffle(idx)
@@ -127,6 +139,10 @@ for ep in range(EPOCHEN):
         opt.step(), sched.step(), opt.zero_grad()
         summe += float(loss.detach())
     print(f"Epoche {ep + 1}: Verlust {summe / ((len(idx) + 15) // 16):.3f}, {time.time() - t0:.0f} s", flush=True)
+    if STAND and ep + 1 < EPOCHEN:
+        torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "epoche": ep + 1,
+                    "zeit": time.time() - t0, "random": random.getstate(), "torch": torch.get_rng_state()}, STAND + ".neu")
+        os.replace(STAND + ".neu", STAND)
 t_train = time.time() - t0
 
 model.eval()
@@ -143,6 +159,8 @@ if schalter.get("speichern"):
                   f, ensure_ascii=False, indent=1)
     print("gespeichert in", ziel_ordner, flush=True)
 if ALLE:
+    if STAND and os.path.exists(STAND):
+        os.remove(STAND)
     print("fertig (alle)", variante, round(t_train), "s", flush=True)
     sys.exit(0)
 
@@ -172,6 +190,8 @@ def schreiben(datei, ds, pr, modus="w"):
 probs = lesen(test)
 if OOF:
     schreiben(f"vorhersagen-{variante}.jsonl", test, probs, "a")
+    if STAND and os.path.exists(STAND):
+        os.remove(STAND)
     print(f"fertig Falte {FOLD + 1}/{OOF}", variante, round(t_train), "s", flush=True)
     sys.exit(0)
 with torch.no_grad():
@@ -213,4 +233,6 @@ if extra:
     torch.set_num_threads(os.cpu_count() // 2 or 1)
     schreiben(f"vorhersagen-{variante}-s2.jsonl", extra, lesen(extra))
     print("gelesen:", len(extra), "Zusatzfälle", flush=True)
+if STAND and os.path.exists(STAND):
+    os.remove(STAND)
 print("fertig", variante, round(t_train), "s", zeiten, flush=True)
