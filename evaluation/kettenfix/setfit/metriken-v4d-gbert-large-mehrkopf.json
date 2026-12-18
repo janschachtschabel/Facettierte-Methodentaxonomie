@@ -1,0 +1,84 @@
+{
+ "variante": "v4d-gbert-large-mehrkopf",
+ "basismodell": "deepset/gbert-large",
+ "praefix": "",
+ "verfahren": "gemeinsamer Encoder + 10 Köpfe, Mean-Pooling, 6 Epochen, lr 3e-05, lr Köpfe 0.002, Batch 16",
+ "trainingszeit_s": 4914.8,
+ "inferenz_ms_median": {
+  "1thread": 973.1,
+  "alle": 342.7
+ },
+ "groesse_mb": 1343.4,
+ "ziele": {
+  "ausgangspunkt": {
+   "n_test": 292,
+   "klassen": 8,
+   "genauigkeit": 0.6952,
+   "makro_f1": 0.622,
+   "mehrheitsklasse_genauigkeit": 0.524
+  },
+  "arbeitsgegenstand": {
+   "n_test": 292,
+   "klassen": 10,
+   "genauigkeit": 0.7329,
+   "makro_f1": 0.687,
+   "mehrheitsklasse_genauigkeit": 0.4795
+  },
+  "hauptarbeitsform": {
+   "n_test": 292,
+   "klassen": 13,
+   "genauigkeit": 0.5377,
+   "makro_f1": 0.4637,
+   "mehrheitsklasse_genauigkeit": 0.2637
+  },
+  "stundenprodukt": {
+   "n_test": 292,
+   "klassen": 6,
+   "genauigkeit": 0.5753,
+   "makro_f1": 0.5349,
+   "mehrheitsklasse_genauigkeit": 0.4418
+  },
+  "stundenfunktion": {
+   "n_test": 292,
+   "klassen": 7,
+   "genauigkeit": 0.8836,
+   "makro_f1": 0.3491,
+   "mehrheitsklasse_genauigkeit": 0.8904
+  },
+  "sozialform": {
+   "n_test": 292,
+   "klassen": 6,
+   "genauigkeit": 0.5479,
+   "makro_f1": 0.3739,
+   "mehrheitsklasse_genauigkeit": 0.4452
+  },
+  "vorlauf": {
+   "n_test": 292,
+   "klassen": 2,
+   "genauigkeit": 0.9829,
+   "makro_f1": 0.6385,
+   "mehrheitsklasse_genauigkeit": 0.9829
+  },
+  "zielart": {
+   "n_test": 292,
+   "klassen": 12,
+   "genauigkeit": 0.6712,
+   "makro_f1": 0.5348,
+   "mehrheitsklasse_genauigkeit": 0.4589
+  },
+  "handlung": {
+   "n_test": 292,
+   "klassen": 24,
+   "genauigkeit": 0.4212,
+   "makro_f1": 0.3222,
+   "mehrheitsklasse_genauigkeit": 0.2158
+  },
+  "kette": {
+   "n_test": 291,
+   "klassen": 29,
+   "genauigkeit": 0.4845,
+   "makro_f1": 0.3413,
+   "mehrheitsklasse_genauigkeit": 0.323
+  }
+ }
+}
