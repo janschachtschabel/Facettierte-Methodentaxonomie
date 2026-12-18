@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
+  STUNDENLESER_ANFRAGEFELDER,
   STUNDENLESER_FELDER,
   felderAusLesung,
   lesungAusAusgaben,
@@ -38,6 +39,7 @@ describe('Stundenleser (lokaler Merkmalsleser, Kettenfix 2026-12-17)', () => {
     expect(felderAusLesung(lesung, {}, 0.5)).toEqual({ ausgangspunkt: 'sachfrage' });
     expect(felderAusLesung(lesung, { ausgangspunkt: 'koennen' }, 0.5)).toEqual({});
     expect(felderAusLesung(lesung, {}, 0.2)).toEqual({ ausgangspunkt: 'sachfrage', sozialform: 'einzeln' });
+    expect(felderAusLesung(lesung, {}, 0.5, STUNDENLESER_ANFRAGEFELDER)).toEqual({ ausgangspunkt: 'sachfrage', handlung: 'act.create' });
   });
 
   it('kennt genau die sieben Stundenmerkmale der Kettenwahl', () => {

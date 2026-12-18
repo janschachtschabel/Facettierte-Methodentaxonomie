@@ -60,4 +60,19 @@ describe('Plan mit Stundenmerkmalen', () => {
     const sig = await textsignale(s3, { text: 'Mathematik, Klasse 7.', gelesen: {}, gesetzt: { sozialform: 'einzeln' } });
     expect(sig.felder?.sozialform).toBeUndefined();
   });
+
+  it('Zielart und Lernhandlung des Stundenlesers zählen wie angegebene (gemessene Fassung)', async () => {
+    const s4 = loadCatalogStore(path.join(ROOT, 'dist-data'));
+    s4.e5 = null;
+    s4.stundenleser = {
+      modelId: 'test',
+      koepfe: { ziele: [], klassen: {}, max_len: 8 },
+      lies: async () => ({ handlung: { wert: 'act.create', p: 0.9 }, zielart: { wert: 'produktion', p: 0.9 }, vorlauf: { wert: 'keiner', p: 0.9 } })
+    };
+    const { textsignale } = await import('../src/llm/textsignale.js');
+    const sig = await textsignale(s4, { text: 'Kunst, Klasse 6, 90 Minuten.', gelesen: {} });
+    expect(sig.felder).toMatchObject({ handlung: 'act.create', zielart: 'produktion', vorlauf: 'keiner' });
+    s4.stundenleser.lies = async () => ({ handlung: { wert: 'act.gibtsnicht', p: 0.9 } });
+    expect((await textsignale(s4, { text: 'Kunst, Klasse 6.', gelesen: {} })).felder?.handlung).toBeUndefined();
+  });
 });

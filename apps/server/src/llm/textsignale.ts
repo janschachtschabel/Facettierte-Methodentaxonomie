@@ -1,4 +1,4 @@
-import { felderAusLesung } from '../embeddings/stundenleser.js';
+import { felderAusLesung, STUNDENLESER_ANFRAGEFELDER } from '../embeddings/stundenleser.js';
 import { foldDe, liesLernhandlungen, ZIELART_NACH_HANDLUNG, zielklauseln } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import type { E5Analyse } from '../embeddings/e5-index.js';
@@ -148,7 +148,10 @@ async function felderAusStundenleser(
   schonGefuellt: Record<string, unknown>
 ): Promise<Pick<Textsignale, 'felder' | 'treffer'>> {
   const lesung = await store.stundenleser!.lies(e.text);
-  const felder = felderAusLesung(lesung, { ...schonGefuellt, ...(e.gesetzt ?? {}) }, store.stundenleserSchwelle);
+  const gesetzt = { ...schonGefuellt, ...(e.gesetzt ?? {}), ...(e.gelesen.zielart ? { zielart: e.gelesen.zielart } : {}) };
+  const felder = felderAusLesung(lesung, gesetzt, store.stundenleserSchwelle, STUNDENLESER_ANFRAGEFELDER);
+  // A learning action the search core does not know stays out (the model's classes come from older data).
+  if (felder.handlung && !store.suchkern.suche.aktionen.has(felder.handlung)) delete felder.handlung;
   const treffer: Record<string, [string, number]> = {};
   for (const f of Object.keys(felder)) treffer[f] = [lesung[f].wert, Math.round(lesung[f].p * 1000) / 1000];
   return Object.keys(felder).length ? { felder, treffer } : {};

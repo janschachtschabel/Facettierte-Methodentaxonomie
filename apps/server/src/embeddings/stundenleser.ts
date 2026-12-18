@@ -52,10 +52,22 @@ export function lesungAusAusgaben(koepfe: StundenleserKoepfe, outputs: Record<st
   return out;
 }
 
-/** Stundenmerkmale read with p ≥ schwelle; fields already set (by the user or an LLM) are never overwritten. */
-export function felderAusLesung(lesung: Lesung, gesetzt: Record<string, unknown>, schwelle: number): Partial<Record<StundenleserFeld, string>> {
-  const out: Partial<Record<StundenleserFeld, string>> = {};
-  for (const f of STUNDENLESER_FELDER) {
+/**
+ * The fields the server takes from the reader: the Stundenmerkmale plus goal kind and learning action. Measured that
+ * way (Bericht 3.13: gbert-base with all fields 72,3 % acceptable chains, Stundenmerkmale alone 71,2 %; rare cases
+ * 50,9 against 48,3 %).
+ */
+export const STUNDENLESER_ANFRAGEFELDER = [...STUNDENLESER_FELDER, 'zielart', 'handlung'] as const;
+
+/** Values read with p ≥ schwelle for the named fields; fields already set (by the user or an LLM) are never overwritten. */
+export function felderAusLesung(
+  lesung: Lesung,
+  gesetzt: Record<string, unknown>,
+  schwelle: number,
+  felder: readonly string[] = STUNDENLESER_FELDER
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const f of felder) {
     const l = lesung[f];
     if (!l || l.p < schwelle) continue;
     const vorhanden = gesetzt[f];

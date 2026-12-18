@@ -924,7 +924,15 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     matchReq.zielartAusText = true;
   }
   if (signale.semanticScores) matchReq.semanticScores = signale.semanticScores;
-  if (signale.felder) Object.assign(matchReq, signale.felder);
+  if (signale.felder) {
+    Object.assign(matchReq, signale.felder);
+    // Goal kind and learning action from the local reader count like stated ones (as measured, Bericht 3.13).
+    if (typeof signale.felder.zielart === 'string') delete matchReq.zielartAusText;
+    if (typeof signale.felder.handlung === 'string' && args.handlung == null && !(argsRecord.bevorzugt as unknown[] | undefined)?.length) {
+      const bevorzugt = bevorzugtNachHandlung(store, { handlung: signale.felder.handlung });
+      if (bevorzugt.length) matchReq.bevorzugt = bevorzugt;
+    }
+  }
   let matched = store.matcher.zuordnen(matchReq);
   let angenommenerZieltyp: string | null = null;
   if (matched.modus !== 'ablauf' || !matched.arrangement) {

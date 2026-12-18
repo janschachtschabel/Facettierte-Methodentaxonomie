@@ -40,6 +40,27 @@ for (const z of fs.readFileSync(path.join(HIER, 'evaluation/kettenfix/synth/szen
   faelle.push({ fall: d.fall, text: d.text });
 }
 
+// FMT_STUNDENLESER_SIM=<vorhersagen.jsonl>: Lesungen eines Stundenlesers (je Fall und Ziel wert/p, wie mehrkopf_lauf.py)
+// gehen über den Serverweg (store.stundenleser, Schwelle FMT_STUNDENLESER_SCHWELLE) statt als Anfragefelder.
+if (process.env.FMT_STUNDENLESER_SIM) {
+  const vorhersage: Record<string, any> = {};
+  for (const z of fs.readFileSync(process.env.FMT_STUNDENLESER_SIM, 'utf8').split('\n').filter(Boolean)) {
+    const d = JSON.parse(z);
+    vorhersage[d.fall] = d;
+  }
+  const nachText = new Map(faelle.map((f) => [f.text, vorhersage[f.fall]]));
+  const s = Number(process.env.FMT_STUNDENLESER_SCHWELLE);
+  if (Number.isFinite(s) && process.env.FMT_STUNDENLESER_SCHWELLE) store.stundenleserSchwelle = s;
+  store.stundenleser = {
+    modelId: 'sim',
+    koepfe: { ziele: [], klassen: {}, max_len: 0 },
+    lies: async (text: string) => {
+      const d = nachText.get(text);
+      if (!d) return {};
+      return Object.fromEntries(Object.entries(d).filter(([k, v]: any) => k !== 'fall' && v?.wert).map(([k, v]: any) => [k, { wert: v.wert, p: v.p }]));
+    }
+  };
+}
 // FMT_LESEN=<jsonl>: je Fall vorab gelesene Kette (zieltyp), Zielart, Lernhandlung und Stundenmerkmale (z. B. von einem
 // Sprachmodell) als Anfragefelder.
 const LESEN: Record<string, any> = {};
