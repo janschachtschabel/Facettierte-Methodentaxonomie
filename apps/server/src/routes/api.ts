@@ -183,6 +183,8 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       llmByokProviders: Object.keys(BYOK_PROVIDERS),
       embeddingsEngine: store.e5 ? 'e5' : store.model2vec ? 'hybrid-model2vec' : 'hybrid-bm25-trigram',
       embeddingsModel: store.e5 ? store.e5.modelId : store.model2vec ? store.model2vec.modelId : null,
+      // Local reader of the Stundenmerkmale (Kettenwahl without LLM), null while missing or loading.
+      stundenleser: store.stundenleser ? store.stundenleser.modelId : null,
       mcpEndpoint: '/mcp'
     };
   });

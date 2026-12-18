@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { ladeHfDateien, type DownloadOptionen } from './e5-download.js';
 
 /**
  * Local reader of the Stundenmerkmale (Kettenfix 2026-12-17): a fine-tuned encoder with one softmax head per
@@ -81,6 +82,11 @@ export interface StundenleserEinstellung {
   dir: string | null;
   variante: StundenleserVariante;
   schwelle: number;
+  /** Hugging Face repository to download a missing model from (FMT_STUNDENLESER_REPO); none: no download. */
+  repo?: string;
+  revision?: string;
+  /** Token for a private repository (FMT_STUNDENLESER_TOKEN, else HF_TOKEN). */
+  token?: string;
 }
 
 /**
@@ -92,10 +98,32 @@ export function stundenleserEinstellung(distDataDir: string, env: NodeJS.Process
   const s = Number(env.FMT_STUNDENLESER_SCHWELLE);
   const schwelle = env.FMT_STUNDENLESER_SCHWELLE && Number.isFinite(s) ? s : STUNDENLESER_SCHWELLE_STANDARD;
   if (env.FMT_STUNDENLESER_DIR === 'none') return { dir: null, variante, schwelle };
-  return { dir: env.FMT_STUNDENLESER_DIR || path.join(distDataDir, '..', 'models', 'stundenleser'), variante, schwelle };
+  const repo = env.FMT_STUNDENLESER_REPO?.trim() || undefined;
+  const token = env.FMT_STUNDENLESER_TOKEN || env.HF_TOKEN || undefined;
+  return {
+    dir: env.FMT_STUNDENLESER_DIR || path.join(distDataDir, '..', 'models', 'stundenleser'),
+    variante,
+    schwelle,
+    ...(repo ? { repo, revision: env.FMT_STUNDENLESER_REVISION || undefined, token } : {})
+  };
 }
 
 const DATEIEN: Record<StundenleserVariante, string> = { fp32: 'model.onnx', int8: 'model.int8.onnx' };
+
+/** Files the reader needs for one variant. */
+export const stundenleserDateien = (variante: StundenleserVariante) => ['tokenizer.json', 'koepfe.json', DATEIEN[variante]];
+
+export const stundenleserVollstaendig = (dir: string, variante: StundenleserVariante) =>
+  stundenleserDateien(variante).every((f) => fs.existsSync(path.join(dir, f)) && fs.statSync(path.join(dir, f)).size > 50);
+
+/** Downloads the missing files of a variant from a Hugging Face repository (exported by onnx_export.py). */
+export async function ladeStundenleserHerunter(
+  dir: string,
+  variante: StundenleserVariante,
+  o: DownloadOptionen & { modelId: string; token?: string }
+): Promise<void> {
+  await ladeHfDateien(dir, stundenleserDateien(variante), { ...o, name: 'Stundenleser' });
+}
 
 /** Loads the reader; null when a file is missing. */
 export async function loadStundenleser(dir: string, variante: StundenleserVariante = 'fp32', threads?: number): Promise<Stundenleser | null> {
@@ -141,11 +169,13 @@ export async function loadStundenleser(dir: string, variante: StundenleserVarian
 
 /** Loads the reader named by the settings; never throws (a broken model leaves the server running without it). */
 export async function ladeStundenleser(distDataDir: string, env: NodeJS.ProcessEnv = process.env): Promise<Stundenleser | null> {
-  const { dir, variante } = stundenleserEinstellung(distDataDir, env);
+  const { dir, variante, repo, revision, token } = stundenleserEinstellung(distDataDir, env);
   if (!dir) return null;
   // FMT_STUNDENLESER_THREADS caps the CPU threads of one read (default: ONNX Runtime's choice).
   const threads = Number(env.FMT_STUNDENLESER_THREADS) || undefined;
   try {
+    if (repo && !stundenleserVollstaendig(dir, variante))
+      await ladeStundenleserHerunter(dir, variante, { modelId: repo, revision, token, log: (z) => console.log(z) });
     return await loadStundenleser(dir, variante, threads);
   } catch {
     return null;

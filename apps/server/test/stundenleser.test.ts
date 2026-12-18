@@ -7,7 +7,9 @@ import {
   STUNDENLESER_FELDER,
   felderAusLesung,
   lesungAusAusgaben,
+  ladeStundenleserHerunter,
   stundenleserEinstellung,
+  stundenleserVollstaendig,
   type StundenleserKoepfe
 } from '../src/embeddings/stundenleser.js';
 
@@ -52,5 +54,31 @@ describe('Stundenleser (lokaler Merkmalsleser, Kettenfix 2026-12-17)', () => {
     expect(stundenleserEinstellung(d, { FMT_STUNDENLESER_DIR: 'none' }).dir).toBeNull();
     expect(stundenleserEinstellung(d, { FMT_STUNDENLESER_DTYPE: 'int8' }).variante).toBe('int8');
     expect(stundenleserEinstellung(d, {}).variante).toBe('fp32');
+  });
+});
+
+describe('Stundenleser herunterladen', () => {
+  const antwort = (inhalt: string) => ({ ok: true, status: 200, arrayBuffer: async () => new TextEncoder().encode(inhalt).buffer });
+
+  it('lädt die fehlenden Dateien der Variante aus dem genannten Repository, mit Token', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sl-dl-'));
+    const aufrufe: Array<[string, Record<string, string> | undefined]> = [];
+    const abruf = async (url: string, init?: { headers?: Record<string, string> }) => (aufrufe.push([url, init?.headers]), antwort('x'.repeat(100)));
+    await ladeStundenleserHerunter(dir, 'fp32', { modelId: 'jan/stundenleser', token: 'geheim', abruf });
+    expect(aufrufe.map(([u]) => u)).toEqual([
+      'https://huggingface.co/jan/stundenleser/resolve/main/tokenizer.json',
+      'https://huggingface.co/jan/stundenleser/resolve/main/koepfe.json',
+      'https://huggingface.co/jan/stundenleser/resolve/main/model.onnx'
+    ]);
+    expect(aufrufe[0][1]).toEqual({ Authorization: 'Bearer geheim' });
+    expect(stundenleserVollstaendig(dir, 'fp32')).toBe(true);
+    expect(stundenleserVollstaendig(dir, 'int8')).toBe(false);
+  });
+
+  it('Einstellung: Download nur mit Repository', () => {
+    expect(stundenleserEinstellung('/x/dist-data', {}).repo).toBeUndefined();
+    const e = stundenleserEinstellung('/x/dist-data', { FMT_STUNDENLESER_REPO: 'jan/stundenleser', HF_TOKEN: 't' });
+    expect(e.repo).toBe('jan/stundenleser');
+    expect(e.token).toBe('t');
   });
 });
