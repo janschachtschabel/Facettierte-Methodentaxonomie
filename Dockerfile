@@ -38,6 +38,7 @@ ENV FMT_E5_DTYPE=fp32
 # ersten Start im Hintergrund ins Volume /app/models geladen; FMT_STUNDENLESER_REPO= (leer) oder FMT_STUNDENLESER_DIR=none
 # schalten ihn ab.
 ENV FMT_STUNDENLESER_REPO=JanSchachtschabel/fmt-stundenleser-gbert-large
+ENV FMT_STUNDENLESER_REVISION=07f51d03501a1fe48751b237e918ab5eb723ff69
 ENV FMT_STUNDENLESER_DTYPE=fp32
 ENV HOST=0.0.0.0
 

@@ -35,6 +35,7 @@ services:
       # Stundenleser (gbert-large, ONNX, ca. 1,3 GB): liest Stundenmerkmale für die Kettenwahl ohne LLM; wird beim ersten
       # Start ins Volume geladen. FMT_STUNDENLESER_REPO leer setzen schaltet den Download ab.
       FMT_STUNDENLESER_REPO: "${FMT_STUNDENLESER_REPO-JanSchachtschabel/fmt-stundenleser-gbert-large}"
+      FMT_STUNDENLESER_REVISION: "${FMT_STUNDENLESER_REVISION-07f51d03501a1fe48751b237e918ab5eb723ff69}"
       FMT_STUNDENLESER_TOKEN: "${FMT_STUNDENLESER_TOKEN:-}"
       FMT_STUNDENLESER_DTYPE: "${FMT_STUNDENLESER_DTYPE:-fp32}"
       # Optional: lokales Model2Vec-Modell im Volume (/app/models/m2v-qwen3-4b-256-edu)
