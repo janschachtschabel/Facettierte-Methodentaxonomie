@@ -9,14 +9,14 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HIER = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const aus = process.argv[2];
 const ROOT = path.resolve(process.argv[3] || HIER);
-const { loadCatalogStore } = await import(path.join(ROOT, 'apps/server/src/catalog-store.ts'));
-const { buildScenarioPlanZeroLlm } = await import(path.join(ROOT, 'apps/server/src/llm/briefings.ts'));
-const { eingabeText, ladeFaelleReal } = await import(path.join(HIER, 'apps/server/test/wlo-real/pruefe.ts'));
+const { loadCatalogStore } = await import(pathToFileURL(path.join(ROOT, 'apps/server/src/catalog-store.ts')).href);
+const { buildScenarioPlanZeroLlm } = await import(pathToFileURL(path.join(ROOT, 'apps/server/src/llm/briefings.ts')).href);
+const { eingabeText, ladeFaelleReal } = await import(pathToFileURL(path.join(HIER, 'apps/server/test/wlo-real/pruefe.ts')).href);
 
 const store = loadCatalogStore(path.join(ROOT, 'dist-data'));
 store.e5 = null;
@@ -44,7 +44,7 @@ for (const z of fs.readFileSync(path.join(HIER, 'evaluation/kettenfix/synth/szen
 // jeden Text; die Lesezeiten gehen nach stderr (Median, 95-%-Wert).
 const lesezeiten: number[] = [];
 if (process.env.FMT_STUNDENLESER_ECHT === '1') {
-  const { ladeStundenleser } = await import(path.join(ROOT, 'apps/server/src/embeddings/stundenleser.ts'));
+  const { ladeStundenleser } = await import(pathToFileURL(path.join(ROOT, 'apps/server/src/embeddings/stundenleser.ts')).href);
   const leser = await ladeStundenleser(path.join(ROOT, 'dist-data'));
   if (!leser) throw new Error('Stundenleser nicht gefunden (models/stundenleser)');
   store.stundenleser = {
