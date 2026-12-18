@@ -31,6 +31,7 @@ import { KennungIndex, suchkern, fmt4 } from '@fmt/core';
 import { baueSuchkernBundle } from '@fmt/core/suchkern-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
 import type { E5Index } from './embeddings/e5-index.js';
+import { STUNDENLESER_SCHWELLE_STANDARD, type Stundenleser } from './embeddings/stundenleser.js';
 import { E5_SCHWELLEN_STANDARD, type E5Schwelle } from './llm/textsignale.js';
 
 export interface HybridTextClassification {
@@ -65,6 +66,10 @@ export interface CatalogStore {
   e5: E5Index | null;
   /** Fields E5 may fill and their thresholds (llm/textsignale.ts); the measurement script sets others. */
   e5Schwellen: Record<string, E5Schwelle>;
+  /** Local reader of the Stundenmerkmale (embeddings/stundenleser.ts), loaded after start when the model is there; else null. */
+  stundenleser: Stundenleser | null;
+  /** Minimum probability for a read Stundenmerkmal to fill a request field (FMT_STUNDENLESER_SCHWELLE). */
+  stundenleserSchwelle: number;
   classifyText: (text: string) => HybridTextClassification;
   blocksById: Map<string, Baustein>;
   exampleRegistry: Map<string, Arrangement>;
@@ -457,6 +462,8 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     model2vec,
     e5: null,
     e5Schwellen: { ...E5_SCHWELLEN_STANDARD },
+    stundenleser: null,
+    stundenleserSchwelle: STUNDENLESER_SCHWELLE_STANDARD,
     classifyText,
     blocksById,
     exampleRegistry,

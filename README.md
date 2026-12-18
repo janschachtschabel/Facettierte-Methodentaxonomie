@@ -138,6 +138,12 @@ docker compose restart fmt
 
 Sobald E5 bereit ist, meldet `GET /api/meta` `"embeddingsEngine": "e5"`. Lokal berechnet `npm run build:e5` die Vektoren für Zielarten, Methoden und alle Vokabelwerte vor (`dist-data/e5-vektoren.<variante>.json`); ohne Datei rechnet der Server sie beim Start selbst.
 
+### 6. Optional: Stundenleser für die Kettenwahl ohne LLM
+
+Ein feinabgestimmtes `deepset/gbert-large` (MIT) liest aus dem Freitext die sieben Stundenmerkmale (Ausgangspunkt, Arbeitsgegenstand, Hauptarbeitsform, Stundenprodukt, Stundenfunktion, Sozialform, Vorlauf), Zielart und Lernhandlung. Ab drei Stundenmerkmalen wählt die Engine den Ablauf über die Wertetabelle (`data/kettenwerte.json`). Der Leser füllt nur Felder, die weder Anfrage noch LLM setzen, und nur ab einer Wahrscheinlichkeit von 0,5. Gemessen ohne LLM: passende Kette 68 → 74 %, bei seltenen Situationen 29 → 59 % (`docs/qualitaet/2026-12-17-kettenfix-messungen.md`, Abschnitt 3.13). Kosten: ca. 1,3 GB Platte, ca. 1,9 GB Arbeitsspeicher, rund 0,2–0,3 s je Planabfrage (4 Threads).
+
+Das Modell (`model.onnx`, `tokenizer.json`, `koepfe.json`, erzeugt von `scripts/kettenfix/onnx_export.py`) liegt in `models/stundenleser` (`FMT_STUNDENLESER_DIR`, `none` schaltet ab). Mit `FMT_STUNDENLESER_REPO=<hf-repository>` lädt der Server ein fehlendes Modell beim Start herunter (private Repositories mit `FMT_STUNDENLESER_TOKEN`). `GET /api/meta` meldet es unter `stundenleser`.
+
 ---
 
 ## Installation & Nutzung ohne Docker (Node.js)
@@ -238,6 +244,11 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 | `FMT_E5_MODEL_DIR` | `./models/multilingual-e5-small` (Docker: `/app/models/multilingual-e5-small`) | Verzeichnis für das optionale E5-Modell (`npm run download:e5`). Mit `none` abschaltbar. |
 | `FMT_E5_DTYPE` | `fp32` | Variante des E5-Modells: `fp32` oder `q8`. |
 | `FMT_E5_DOWNLOAD` | lokal aus, Docker `1` | Lädt ein fehlendes E5-Modell beim Start im Hintergrund von Hugging Face. |
+| `FMT_STUNDENLESER_DIR` | `./models/stundenleser` | Ordner des Stundenlesers (ONNX). Mit `none` abschaltbar; ohne Modell aus. |
+| `FMT_STUNDENLESER_REPO` | leer | Hugging-Face-Repository, aus dem ein fehlender Stundenleser beim Start geladen wird (`FMT_STUNDENLESER_TOKEN` für private). |
+| `FMT_STUNDENLESER_DTYPE` | `fp32` | `fp32` oder `int8` (int8 kleiner, liest aber spürbar schlechter). |
+| `FMT_STUNDENLESER_SCHWELLE` | `0.5` | Mindestwahrscheinlichkeit, ab der ein gelesener Wert ein Feld füllt. |
+| `FMT_STUNDENLESER_THREADS` | Laufzeit-Standard | CPU-Threads je Lesung. |
 | `FMT_M2V_MODEL_DIR` | `./models/m2v-qwen3-4b-256-edu` (Docker: `/app/models/m2v-qwen3-4b-256-edu`) | Verzeichnis für das optionale statische Model2Vec-Modell (`npm run download:m2v`). Mit `none` explizit abschaltbar (Fallback: `hybrid-bm25-trigram`). |
 | `FMT_DATA_DIR` | `<repo>/dist-data` | Abweichender Pfad zu den gebauten Katalog-Artefakten (gilt für Server und `mcp:stdio`). |
 | `FMT_WEB_DIR` | `<repo>/apps/web/dist` | Abweichender Pfad zum gebauten Frontend-Bundle. |

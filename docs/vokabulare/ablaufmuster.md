@@ -38,5 +38,6 @@ Vokabular „Ablaufmuster (Zieltyp)“ der Facettierten Methodentaxonomie.
 | `erkundung` | Erkundung vor Ort |  |  |
 | `recherche` | Recherchieren |  |  |
 | `auftakt` | Auftakt einer Einheit |  |  |
+| `entscheiden` | Gemeinsam entscheiden |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

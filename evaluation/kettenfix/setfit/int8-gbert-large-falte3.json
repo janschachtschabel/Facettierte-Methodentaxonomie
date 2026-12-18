@@ -1,0 +1,187 @@
+{
+ "basismodell": "deepset/gbert-large",
+ "faelle": 222,
+ "falte": "3/3",
+ "varianten": {
+  "fp32": {
+   "mb": 1339.6,
+   "mittel": {
+    "genauigkeit": 0.6774,
+    "makro_f1": 0.5667,
+    "wie_fp32": 1.0
+   },
+   "ziele": {
+    "ausgangspunkt": {
+     "genauigkeit": 0.7297,
+     "makro_f1": 0.6523,
+     "wie_fp32": 1.0
+    },
+    "arbeitsgegenstand": {
+     "genauigkeit": 0.6577,
+     "makro_f1": 0.6086,
+     "wie_fp32": 1.0
+    },
+    "hauptarbeitsform": {
+     "genauigkeit": 0.6802,
+     "makro_f1": 0.6502,
+     "wie_fp32": 1.0
+    },
+    "stundenprodukt": {
+     "genauigkeit": 0.6351,
+     "makro_f1": 0.5888,
+     "wie_fp32": 1.0
+    },
+    "stundenfunktion": {
+     "genauigkeit": 0.8378,
+     "makro_f1": 0.4396,
+     "wie_fp32": 1.0
+    },
+    "sozialform": {
+     "genauigkeit": 0.5856,
+     "makro_f1": 0.4296,
+     "wie_fp32": 1.0
+    },
+    "vorlauf": {
+     "genauigkeit": 0.9775,
+     "makro_f1": 0.8019,
+     "wie_fp32": 1.0
+    },
+    "zielart": {
+     "genauigkeit": 0.5991,
+     "makro_f1": 0.5803,
+     "wie_fp32": 1.0
+    },
+    "handlung": {
+     "genauigkeit": 0.4865,
+     "makro_f1": 0.3924,
+     "wie_fp32": 1.0
+    },
+    "kette": {
+     "genauigkeit": 0.5845,
+     "makro_f1": 0.5234,
+     "wie_fp32": 1.0
+    }
+   }
+  },
+  "int8": {
+   "mb": 336.5,
+   "mittel": {
+    "genauigkeit": 0.6547,
+    "makro_f1": 0.4893,
+    "wie_fp32": 0.8923
+   },
+   "ziele": {
+    "ausgangspunkt": {
+     "genauigkeit": 0.7162,
+     "makro_f1": 0.6178,
+     "wie_fp32": 0.9369
+    },
+    "arbeitsgegenstand": {
+     "genauigkeit": 0.6441,
+     "makro_f1": 0.5557,
+     "wie_fp32": 0.9054
+    },
+    "hauptarbeitsform": {
+     "genauigkeit": 0.6441,
+     "makro_f1": 0.5976,
+     "wie_fp32": 0.9054
+    },
+    "stundenprodukt": {
+     "genauigkeit": 0.5766,
+     "makro_f1": 0.4992,
+     "wie_fp32": 0.8423
+    },
+    "stundenfunktion": {
+     "genauigkeit": 0.8333,
+     "makro_f1": 0.3414,
+     "wie_fp32": 0.9144
+    },
+    "sozialform": {
+     "genauigkeit": 0.5946,
+     "makro_f1": 0.41,
+     "wie_fp32": 0.8829
+    },
+    "vorlauf": {
+     "genauigkeit": 0.9595,
+     "makro_f1": 0.4897,
+     "wie_fp32": 0.982
+    },
+    "zielart": {
+     "genauigkeit": 0.6126,
+     "makro_f1": 0.6169,
+     "wie_fp32": 0.9144
+    },
+    "handlung": {
+     "genauigkeit": 0.4414,
+     "makro_f1": 0.3102,
+     "wie_fp32": 0.8198
+    },
+    "kette": {
+     "genauigkeit": 0.5251,
+     "makro_f1": 0.4546,
+     "wie_fp32": 0.8198
+    }
+   }
+  },
+  "int8_je_kanal": {
+   "mb": 337.6,
+   "mittel": {
+    "genauigkeit": 0.3511,
+    "makro_f1": 0.0997,
+    "wie_fp32": 0.3613
+   },
+   "ziele": {
+    "ausgangspunkt": {
+     "genauigkeit": 0.2703,
+     "makro_f1": 0.0532,
+     "wie_fp32": 0.3108
+    },
+    "arbeitsgegenstand": {
+     "genauigkeit": 0.2117,
+     "makro_f1": 0.0349,
+     "wie_fp32": 0.1982
+    },
+    "hauptarbeitsform": {
+     "genauigkeit": 0.1486,
+     "makro_f1": 0.0394,
+     "wie_fp32": 0.1396
+    },
+    "stundenprodukt": {
+     "genauigkeit": 0.3514,
+     "makro_f1": 0.0867,
+     "wie_fp32": 0.3243
+    },
+    "stundenfunktion": {
+     "genauigkeit": 0.7973,
+     "makro_f1": 0.1267,
+     "wie_fp32": 0.8649
+    },
+    "sozialform": {
+     "genauigkeit": 0.2477,
+     "makro_f1": 0.111,
+     "wie_fp32": 0.2477
+    },
+    "vorlauf": {
+     "genauigkeit": 0.9595,
+     "makro_f1": 0.4897,
+     "wie_fp32": 0.982
+    },
+    "zielart": {
+     "genauigkeit": 0.2072,
+     "makro_f1": 0.0286,
+     "wie_fp32": 0.1937
+    },
+    "handlung": {
+     "genauigkeit": 0.1486,
+     "makro_f1": 0.0108,
+     "wie_fp32": 0.1982
+    },
+    "kette": {
+     "genauigkeit": 0.1689,
+     "makro_f1": 0.016,
+     "wie_fp32": 0.1532
+    }
+   }
+  }
+ }
+}

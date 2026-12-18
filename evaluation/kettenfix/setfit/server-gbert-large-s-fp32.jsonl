@@ -1,0 +1,430 @@
+{"fall": "s-01-001", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["live-abstimmung", "kooperatives-skript", "transferaufgabe", "brain-dump", "abrufquiz"]}
+{"fall": "s-01-002", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "vortrag-prompts", "transferaufgabe", "brain-dump", "partnerarbeit"]}
+{"fall": "s-01-003", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["live-abstimmung", "sq3r-lesemethode", "transferaufgabe", "brain-dump", "abrufquiz"]}
+{"fall": "s-01-004", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["ampelabfrage", "schneeball-verfahren", "transferaufgabe", "brain-dump", "multiple-choice-test"]}
+{"fall": "s-01-005", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "vortrag-prompts", "transferaufgabe", "brain-dump", "abrufquiz"]}
+{"fall": "s-01-006", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "vortrag-prompts", "transferaufgabe", "brain-dump", "abrufquiz"]}
+{"fall": "s-01-007", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["kriteriales-rubric", "vortrag-prompts", "transferaufgabe", "brain-dump", "einzelarbeit-uebung"]}
+{"fall": "s-01-008", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["live-abstimmung", "text-exzerpieren", "transferaufgabe", "brain-dump", "multiple-choice-test"]}
+{"fall": "s-01-009", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "vortrag-prompts", "live-coding-uebung", "brain-dump", "abrufquiz"]}
+{"fall": "s-01-010", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["ampelabfrage", "fuenf-e-zyklus", "transferaufgabe", "brain-dump", "einzelarbeit-uebung"]}
+{"fall": "s-01-011", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["flipped"]}
+{"fall": "s-01-012", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["ampelabfrage", "darstellungswechsel", "swot-analyse", "brain-dump", "abrufquiz"]}
+{"fall": "s-01-013", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["live-abstimmung", "kooperatives-skript", "transferaufgabe", "brain-dump", "abrufquiz"]}
+{"fall": "s-01-014", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "vortrag-prompts", "flipped", "transferaufgabe", "brain-dump", "abrufquiz"]}
+{"fall": "s-01-015", "kette": "flipped-qa", "grund": "werte", "modus": "ablauf", "methoden": ["ampelabfrage", "storytelling", "darstellungswechsel", "transferaufgabe", "brain-dump", "multiple-choice-test"]}
+{"fall": "s-01-016", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "tps", "kooperatives-skript", "abrufquiz", "einzelarbeit-uebung"]}
+{"fall": "s-01-017", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "placemat", "partnerarbeit", "abrufquiz", "lern-bingo"]}
+{"fall": "s-01-018", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "text-exzerpieren", "lerntheke", "lern-bingo", "feynman-methode"]}
+{"fall": "s-01-019", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["abc-liste", "lernen-am-modell", "loesungsbeispiele", "peer-tutoring", "abrufquiz"]}
+{"fall": "s-01-020", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "freihandexperiment", "kooperatives-skript", "abrufquiz", "brain-dump"]}
+{"fall": "s-01-021", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["ampelabfrage", "ampelspiel", "partnerarbeit", "peer-instruction", "numbered-heads-together"]}
+{"fall": "s-01-022", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["ampelabfrage", "ampelspiel", "partnerarbeit", "peer-instruction", "einzelarbeit-uebung"]}
+{"fall": "s-01-023", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "tps", "kooperatives-skript", "zwei-sterne-ein-wunsch", "spiral-wiederholung"]}
+{"fall": "s-01-024", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "tps", "kooperatives-skript", "abrufquiz", "brain-dump"]}
+{"fall": "s-01-025", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "tps", "cornell-methode", "abrufquiz", "brain-dump"]}
+{"fall": "s-01-026", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "erotematik", "peer-tutoring", "abrufquiz", "numbered-heads-together"]}
+{"fall": "s-01-027", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "placemat", "kooperatives-skript", "abrufquiz", "brain-dump"]}
+{"fall": "s-01-028", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "placemat", "kooperatives-skript", "abrufquiz", "spiral-wiederholung"]}
+{"fall": "s-01-029", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "tps", "kooperatives-skript", "abrufquiz", "multiple-choice-test"]}
+{"fall": "s-01-030", "kette": "diagnostizieren-foerdern", "grund": "werte", "modus": "ablauf", "methoden": ["kompetenzraster-diagnose", "tps", "kooperatives-skript", "lerntheke", "abrufquiz", "einzelarbeit-uebung"]}
+{"fall": "s-01-031", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "kompetenzraster-diagnose", "kooperatives-skript", "abrufquiz", "einzelarbeit-uebung"]}
+{"fall": "s-01-032", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["clustering-schreiben", "kompetenzraster-diagnose", "kooperatives-skript", "abrufquiz", "spiral-wiederholung"]}
+{"fall": "s-01-033", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "kompetenzraster-diagnose", "kooperatives-skript", "abrufquiz", "einzelarbeit-uebung"]}
+{"fall": "s-01-034", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "kompetenzraster-diagnose", "numbered-heads-together", "abrufquiz", "partnerarbeit"]}
+{"fall": "s-01-035", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["vorhersage-aufgabe", "kompetenzraster-diagnose", "kooperatives-skript", "klassenarbeit-summativ", "abrufquiz", "brain-dump"]}
+{"fall": "s-01-036", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "multiple-choice-test", "peer-tutoring", "abrufquiz", "spiral-wiederholung"]}
+{"fall": "s-01-037", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["concept-cartoon", "kriteriales-rubric", "kompetenzraster-diagnose", "partnerarbeit", "klassenarbeit-summativ", "abrufquiz", "einzelarbeit-uebung"]}
+{"fall": "s-01-038", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["abc-liste", "kompetenzraster-diagnose", "partnerarbeit", "abrufquiz", "spiral-wiederholung"]}
+{"fall": "s-01-039", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "multiple-choice-test", "peer-tutoring", "abrufquiz", "spiral-wiederholung"]}
+{"fall": "s-01-040", "kette": "vollstaendige-handlung", "grund": "werte", "modus": "ablauf", "methoden": ["ankerfall", "entdeckendes-lernen", "freiarbeit", "vorfuehrung-rueckmeldung", "thinking-at-the-edge"]}
+{"fall": "s-01-041", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["concept-cartoon", "kompetenzraster-diagnose", "partnerarbeit", "abrufquiz", "einzelarbeit-uebung"]}
+{"fall": "s-01-042", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "schneeball-verfahren", "rollenspiel", "dynamische-urteilsbildung"]}
+{"fall": "s-01-043", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "kompetenzraster-diagnose", "kooperatives-skript", "abrufquiz", "brain-dump"]}
+{"fall": "s-01-044", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "kompetenzraster-diagnose", "partnerarbeit", "abrufquiz", "feynman-methode"]}
+{"fall": "s-01-045", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "kompetenzraster-diagnose", "peer-tutoring", "abrufquiz", "numbered-heads-together"]}
+{"fall": "s-02-001", "kette": "direkte-instruktion", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "deduktives-erlaeutern", "blitz-anwendung", "abrufquiz", "partnerarbeit", "einzelarbeit-uebung"]}
+{"fall": "s-02-002", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "teil-ganz-ueben", "vorfuehrung-rueckmeldung", "transferauftrag-variation", "kriteriales-rubric"]}
+{"fall": "s-02-003", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "gradual-release", "einzelarbeit-uebung", "blitz-anwendung", "lern-bingo"]}
+{"fall": "s-02-004", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "gradual-release", "peer-tutoring", "einzelarbeit-uebung", "kompetenzraster-diagnose", "abrufquiz"]}
+{"fall": "s-02-005", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "methodische-uebungsreihe", "teil-ganz-ueben", "spielform-zielspiel", "cool-down-auswertung"]}
+{"fall": "s-02-006", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["vorhersage-aufgabe", "deduktives-erlaeutern", "loesungsbeispiele", "peer-tutoring", "abrufquiz"]}
+{"fall": "s-02-007", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "gradual-release", "einzelarbeit-uebung", "blitz-anwendung", "abrufquiz"]}
+{"fall": "s-02-008", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "demonstration-nachmachen", "teil-ganz-ueben", "vorfuehrung-rueckmeldung"]}
+{"fall": "s-02-009", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["soziometrie-aufstellung", "lernen-am-modell", "loesungsbeispiele", "peer-tutoring", "partnerarbeit"]}
+{"fall": "s-02-010", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["concept-cartoon", "deduktives-erlaeutern", "loesungsbeispiele", "einzelarbeit-uebung", "partnerarbeit"]}
+{"fall": "s-02-011", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "gradual-release", "peer-tutoring", "einzelarbeit-uebung", "abrufquiz"]}
+{"fall": "s-02-012", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["kwl-methode", "darstellungswechsel", "abrufquiz", "transferaufgabe", "reflexionsprompt", "loci-methode"]}
+{"fall": "s-02-013", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "gradual-release", "einzelarbeit-uebung", "blitz-anwendung", "partnerarbeit"]}
+{"fall": "s-02-014", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["numbered-heads-together", "lernen-am-modell", "loesungsbeispiele", "peer-tutoring", "einzelarbeit-uebung"]}
+{"fall": "s-02-015", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["impulsreferat", "demonstration-nachmachen", "teil-ganz-ueben", "vorfuehrung-rueckmeldung"]}
+{"fall": "s-02-016", "kette": "entscheiden", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "schneeball-verfahren", "transferaufgabe", "kanban-lernboard"]}
+{"fall": "s-02-017", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "text-exzerpieren", "fishbowl", "strukturierte-gruppenreflexion"]}
+{"fall": "s-02-018", "kette": "aufgabenbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["brainstorming", "entdeckendes-lernen", "transferaufgabe", "uebung-variation", "brain-dump"]}
+{"fall": "s-02-019", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["erotematik", "text-exzerpieren", "feynman-methode", "transferaufgabe", "reflexionsprompt", "eselsbruecken-mnemonik"]}
+{"fall": "s-02-020", "kette": "aufgabenbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["clustering-schreiben", "entdeckendes-lernen", "blitz-anwendung", "einzelarbeit-uebung", "feynman-methode"]}
+{"fall": "s-02-021", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["ankerfall", "induktives-entdecken", "rollenspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-02-022", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "chorsprechen", "partnerarbeit", "blitz-anwendung", "zwei-sterne-ein-wunsch", "numbered-heads-together"]}
+{"fall": "s-02-023", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["tps", "text-exzerpieren", "feynman-methode", "transferaufgabe", "blitzlicht", "partnerarbeit"]}
+{"fall": "s-02-024", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["tps", "versuchsprotokoll", "schneeball-verfahren", "numbered-heads-together", "transferaufgabe", "strukturierte-gruppenreflexion", "partnerarbeit"]}
+{"fall": "s-02-025", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "deliberation", "fishbowl", "zielscheiben-feedback"]}
+{"fall": "s-02-026", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["clustering-schreiben", "chorsprechen", "peer-tutoring", "blitz-anwendung", "votum-ei", "abrufquiz"]}
+{"fall": "s-02-027", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "kooperatives-skript", "transferaufgabe", "votum-ei"]}
+{"fall": "s-02-028", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "text-exzerpieren", "transferaufgabe", "strukturierte-gruppenreflexion"]}
+{"fall": "s-02-029", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["tps", "schneeball-verfahren", "abrufquiz", "transferaufgabe", "strukturierte-gruppenreflexion", "lern-bingo"]}
+{"fall": "s-02-030", "kette": "aufgabenbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "entdeckendes-lernen", "blitz-anwendung", "uebung-variation", "abrufquiz"]}
+{"fall": "s-02-031", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["ankerfall", "experiment", "cognitive-apprenticeship", "peer-instruction", "zwei-sterne-ein-wunsch"]}
+{"fall": "s-02-032", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "lernplakat", "peer-instruction", "votum-ei"]}
+{"fall": "s-02-033", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "pair-programming", "peer-instruction", "zwei-sterne-ein-wunsch"]}
+{"fall": "s-02-034", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "egg-race", "lernprodukt-galerie", "pinnwandmoderation", "reflexionsprompt"]}
+{"fall": "s-02-035", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "lernplakat", "kompetenzraster-diagnose", "reflexionsprompt"]}
+{"fall": "s-02-036", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "transferaufgabe", "kompetenzraster-diagnose", "zwei-sterne-ein-wunsch"]}
+{"fall": "s-02-037", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "transferaufgabe", "pinnwandmoderation", "zwei-sterne-ein-wunsch"]}
+{"fall": "s-02-038", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "experteninterview", "entdeckendes-lernen", "rollenspiel", "peer-instruction", "reflexionsprompt"]}
+{"fall": "s-02-039", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "black-box-experiment", "egg-race", "kompetenzraster-diagnose", "reflexionsprompt"]}
+{"fall": "s-02-040", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "rollenspiel", "peer-assessment", "zwei-sterne-ein-wunsch"]}
+{"fall": "s-02-041", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "lernplakat", "pinnwandmoderation", "reflexionsprompt"]}
+{"fall": "s-02-042", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "transferaufgabe", "live-abstimmung", "reflexionsprompt"]}
+{"fall": "s-02-043", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "transferaufgabe", "pinnwandmoderation", "zwei-sterne-ein-wunsch"]}
+{"fall": "s-02-044", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "lernplakat", "peer-instruction", "daumen-feedback-primar"]}
+{"fall": "s-02-045", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "poster-session", "live-abstimmung", "reflexionsprompt"]}
+{"fall": "s-03-001", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["gebundene-musik-rhythmus", "partnerarbeit", "bildkarten-zuordnung", "gespraechskreis"]}
+{"fall": "s-03-002", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "schneeball-verfahren", "feynman-methode", "selbstevaluation-bogen"]}
+{"fall": "s-03-003", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-03-004", "kette": "sel-regulation", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "lernen-am-modell", "verschachteltes-ueben", "strukturierte-gruppenreflexion", "feynman-methode"]}
+{"fall": "s-03-005", "kette": "erfahrung", "grund": "werte", "modus": "phase", "methoden": []}
+{"fall": "s-03-006", "kette": "sel-regulation", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "lernen-am-modell", "peer-tutoring", "strukturierte-gruppenreflexion", "abrufquiz"]}
+{"fall": "s-03-007", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-03-008", "kette": "sel-regulation", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "lernen-am-modell", "lernspiel", "strukturierte-gruppenreflexion", "feynman-methode"]}
+{"fall": "s-03-009", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "entdeckendes-lernen", "fishbowl", "strukturierte-gruppenreflexion"]}
+{"fall": "s-03-010", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-03-011", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "peer-instruction", "selbstevaluation-bogen"]}
+{"fall": "s-03-012", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "drei-schritt-interview", "fehleranalyse", "gespraechskreis"]}
+{"fall": "s-03-013", "kette": "sel-regulation", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "text-exzerpieren", "peer-tutoring", "strukturierte-gruppenreflexion", "abrufquiz"]}
+{"fall": "s-03-014", "kette": "sel-regulation", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "training-sozialer-fertigkeiten", "verschachteltes-ueben", "strukturierte-gruppenreflexion", "feynman-methode"]}
+{"fall": "s-03-015", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-03-016", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "methodische-uebungsreihe", "spielform-zielspiel", "vorfuehrung-rueckmeldung", "cool-down-auswertung"]}
+{"fall": "s-03-017", "kette": "kondition-training", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "stationstraining-bewegung", "spielform-zielspiel", "cool-down-auswertung"]}
+{"fall": "s-03-018", "kette": "kondition-training", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "stationstraining-bewegung", "spielform-zielspiel", "cool-down-auswertung"]}
+{"fall": "s-03-019", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "methodische-uebungsreihe", "demonstration-nachmachen", "spielform-zielspiel"]}
+{"fall": "s-03-020", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["vier-ecken-methode", "lernen-am-modell", "kooperatives-skript", "transferaufgabe", "kriteriales-rubric", "zickzack-dialog"]}
+{"fall": "s-03-021", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["cocktail-party", "demonstration-nachmachen", "teil-ganz-ueben", "spielform-zielspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-03-022", "kette": "kondition-training", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "stationstraining-bewegung", "spielform-zielspiel", "cool-down-auswertung"]}
+{"fall": "s-03-023", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "demonstration-nachmachen", "teil-ganz-ueben", "vorfuehrung-rueckmeldung"]}
+{"fall": "s-03-024", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "methodische-uebungsreihe", "teil-ganz-ueben", "spielform-zielspiel", "cool-down-auswertung"]}
+{"fall": "s-03-025", "kette": "kondition-training", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "dauer-intervallmethode", "spielform-zielspiel", "cool-down-auswertung"]}
+{"fall": "s-03-026", "kette": "kondition-training", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "stationstraining-bewegung", "spielform-zielspiel", "cool-down-auswertung"]}
+{"fall": "s-03-027", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["tps", "lernen-am-modell", "kooperatives-skript", "transferaufgabe", "beobachtungsbogen", "reflexionsprompt", "numbered-heads-together"]}
+{"fall": "s-03-028", "kette": "kondition-training", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "dauer-intervallmethode", "spielform-zielspiel", "cool-down-auswertung"]}
+{"fall": "s-03-029", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "methodische-uebungsreihe", "differenzielles-lernen", "spielform-zielspiel", "cool-down-auswertung"]}
+{"fall": "s-03-030", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "demonstration-nachmachen", "spielform-zielspiel", "vorfuehrung-rueckmeldung"]}
+{"fall": "s-03-031", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "vergleichende-instruktion", "transferaufgabe", "kwl-methode"]}
+{"fall": "s-03-032", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "fehleranalyse", "transferaufgabe", "strukturierte-gruppenreflexion"]}
+{"fall": "s-03-033", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "vergleichende-instruktion", "transferaufgabe", "one-minute-paper"]}
+{"fall": "s-03-034", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "kooperatives-skript", "transferaufgabe", "kompetenzraster-diagnose"]}
+{"fall": "s-03-035", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "vergleichende-instruktion", "transferaufgabe", "strukturierte-gruppenreflexion"]}
+{"fall": "s-03-036", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["aktuelle-stunde", "planspiel-simulation-computer", "kooperatives-skript", "transferaufgabe", "reflexionsprompt"]}
+{"fall": "s-03-037", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["ankerfall", "entdeckendes-lernen", "vergleichende-instruktion", "experiment", "kwl-methode"]}
+{"fall": "s-03-038", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "fehleranalyse", "transferaufgabe", "reflexionsprompt"]}
+{"fall": "s-03-039", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "vergleichende-instruktion", "transferaufgabe", "votum-ei"]}
+{"fall": "s-03-040", "kette": "vollstaendige-handlung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "induktives-entdecken", "loesungsbeispiele", "kompetenzraster-diagnose", "votum-ei"]}
+{"fall": "s-03-041", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["ankerfall", "morphologischer-kasten", "vergleichende-instruktion", "transferaufgabe", "kompetenzraster-diagnose"]}
+{"fall": "s-03-042", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["aktuelle-stunde", "entdeckendes-lernen", "strukturlegetechnik", "transferaufgabe", "one-minute-paper"]}
+{"fall": "s-03-043", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "experiment", "einzelarbeit-uebung", "abrufquiz", "brain-dump"]}
+{"fall": "s-03-044", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "siebensprung-pbl", "vergleichende-instruktion", "transferaufgabe", "blitzlicht"]}
+{"fall": "s-03-045", "kette": "pbl-siebensprung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "versuchsprotokoll", "entdeckendes-lernen", "fehleranalyse", "transferaufgabe", "one-minute-paper"]}
+{"fall": "s-04-001", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "text-exzerpieren", "peer-feedback-rubric", "selbstevaluation-bogen"]}
+{"fall": "s-04-002", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "kooperatives-skript", "zwei-sterne-ein-wunsch", "kompetenzraster-diagnose"]}
+{"fall": "s-04-003", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["murmelgruppe", "deliberation", "pinnwandmoderation", "kriteriales-rubric"]}
+{"fall": "s-04-004", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["brainstorming", "kooperatives-skript", "zwei-sterne-ein-wunsch", "selbstevaluation-bogen"]}
+{"fall": "s-04-005", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "argumentationsmap", "peer-feedback-rubric", "kriteriales-rubric"]}
+{"fall": "s-04-006", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "induktives-entdecken", "zwei-sterne-ein-wunsch", "kompetenzraster-diagnose"]}
+{"fall": "s-04-007", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "mind-mapping", "zwei-sterne-ein-wunsch", "kompetenzraster-diagnose"]}
+{"fall": "s-04-008", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["vorhersage-aufgabe", "versuchsprotokoll", "mystery-methode", "pinnwandmoderation", "kriteriales-rubric"]}
+{"fall": "s-04-009", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["brainstorming", "kooperatives-skript", "pinnwandmoderation", "thinking-at-the-edge"]}
+{"fall": "s-04-010", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "kooperatives-skript", "kompetenzraster-diagnose", "thinking-at-the-edge"]}
+{"fall": "s-04-011", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["clustering-schreiben", "kooperatives-skript", "zwei-sterne-ein-wunsch", "selbstevaluation-bogen"]}
+{"fall": "s-04-012", "kette": "produktion", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "gebundene-musik-rhythmus", "vorfuehrung-rueckmeldung", "kooperatives-skript", "gestaltungsaufgabe-gruppen", "kompetenzraster-diagnose"]}
+{"fall": "s-04-013", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "gruppenarbeit-klassisch", "pinnwandmoderation", "kriteriales-rubric"]}
+{"fall": "s-04-014", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["numbered-heads-together", "kooperatives-skript", "kompetenzraster-diagnose", "one-minute-paper"]}
+{"fall": "s-04-015", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["soziometrie-aufstellung", "entdeckendes-lernen", "zwei-sterne-ein-wunsch", "kompetenzraster-diagnose"]}
+{"fall": "s-04-016", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "experiment", "kriteriengeleitete-beobachtung", "abrufquiz", "brain-dump"]}
+{"fall": "s-04-017", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["stationenlernen"]}
+{"fall": "s-04-018", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "methodische-uebungsreihe", "spielform-zielspiel", "vorfuehrung-rueckmeldung", "cool-down-auswertung"]}
+{"fall": "s-04-019", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "versuchsplanung", "black-box-experiment", "versuchsprotokoll", "abrufquiz", "lern-bingo"]}
+{"fall": "s-04-020", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["numbered-heads-together", "lernen-am-modell", "teil-ganz-ueben", "vorfuehrung-rueckmeldung", "selbstorganisiertes-lernen"]}
+{"fall": "s-04-021", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["vier-ecken-methode", "kooperatives-skript", "abrufquiz", "exit-ticket", "spiral-wiederholung"]}
+{"fall": "s-04-022", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["stationenlernen"]}
+{"fall": "s-04-023", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "experiment", "versuchsprotokoll", "einzelarbeit-uebung", "lern-bingo"]}
+{"fall": "s-04-024", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["soziometrie-aufstellung", "demonstration-nachmachen", "teil-ganz-ueben", "vorfuehrung-rueckmeldung", "kompetenzraster-diagnose"]}
+{"fall": "s-04-025", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "mystery-methode", "abrufquiz", "transferaufgabe", "reflexionsprompt", "brain-dump"]}
+{"fall": "s-04-026", "kette": "problemloesen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "fehleranalyse", "blitz-anwendung"]}
+{"fall": "s-04-027", "kette": "problemloesen", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "fehleranalyse", "blitz-anwendung"]}
+{"fall": "s-04-028", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "sq3r-lesemethode", "partnerpuzzle", "transferaufgabe", "reflexionsprompt"]}
+{"fall": "s-04-029", "kette": "problemloesen", "grund": "werte", "modus": "ablauf", "methoden": ["methode-66", "brainwriting-635", "catwoe-analyse", "transferaufgabe"]}
+{"fall": "s-04-030", "kette": "problemloesen", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "mystery-methode", "fehleranalyse", "transferaufgabe"]}
+{"fall": "s-04-031", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "chorsprechen", "peer-tutoring", "blitz-anwendung", "one-minute-paper", "abrufquiz"]}
+{"fall": "s-04-032", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "kriteriengeleitete-beobachtung", "partnerarbeit", "einzelarbeit-uebung", "spiral-wiederholung"]}
+{"fall": "s-04-033", "kette": "problemloesen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "vorlesung-klassisch", "entdeckendes-lernen", "fehleranalyse", "transferaufgabe", "exit-ticket"]}
+{"fall": "s-04-034", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["concept-cartoon", "kooperatives-skript", "abrufquiz", "blitz-anwendung", "spiral-wiederholung"]}
+{"fall": "s-04-035", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "versuchsplanung", "black-box-experiment", "versuchsprotokoll", "abrufquiz", "numbered-heads-together"]}
+{"fall": "s-04-036", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "gruppenarbeit-klassisch", "lernplakat", "votum-ei"]}
+{"fall": "s-04-037", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["methode-66", "kooperatives-skript", "transferaufgabe", "kompetenzraster-checkliste"]}
+{"fall": "s-04-038", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "kooperatives-skript", "transferaufgabe", "votum-ei"]}
+{"fall": "s-04-039", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "kooperatives-skript", "transferaufgabe", "selbstevaluation-bogen"]}
+{"fall": "s-04-040", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["methode-66", "kooperatives-skript", "netzplantechnik-projekt", "lerntagebuch"]}
+{"fall": "s-04-041", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "kooperatives-skript", "transferaufgabe", "one-minute-paper"]}
+{"fall": "s-04-042", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["methode-66", "kooperatives-skript", "poster-session", "strukturierte-gruppenreflexion"]}
+{"fall": "s-04-043", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "transferaufgabe", "votum-ei"]}
+{"fall": "s-04-044", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "kooperatives-skript", "transferaufgabe", "one-minute-paper"]}
+{"fall": "s-04-045", "kette": "vollstaendige-handlung", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "versuchsprotokoll", "entdeckendes-lernen", "peer-tutoring", "kompetenzraster-diagnose", "debriefing-deroling"]}
+{"fall": "s-04-046", "kette": "spielbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["erotematik", "lernspiel", "kompetenzraster-diagnose", "partnerarbeit"]}
+{"fall": "s-04-047", "kette": "spielbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["abc-liste", "kooperatives-skript", "lernspiel", "kompetenzraster-diagnose", "abrufquiz"]}
+{"fall": "s-04-048", "kette": "spielbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "kooperatives-skript", "kompetenzraster-diagnose", "spiral-wiederholung"]}
+{"fall": "s-04-049", "kette": "spielbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "kooperatives-skript", "kompetenzraster-diagnose", "spiral-wiederholung"]}
+{"fall": "s-04-050", "kette": "spielbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "kooperatives-skript", "kompetenzraster-diagnose", "spiral-wiederholung"]}
+{"fall": "s-04-051", "kette": "spielbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "stationstraining-bewegung", "kompetenzraster-diagnose", "partnerarbeit"]}
+{"fall": "s-04-052", "kette": "spielbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "kooperatives-skript", "lernspiel", "kompetenzraster-diagnose", "spiral-wiederholung"]}
+{"fall": "s-04-053", "kette": "spielbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "lernspiel", "kompetenzraster-diagnose", "spiral-wiederholung"]}
+{"fall": "s-04-054", "kette": "spielbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "kooperatives-skript", "kompetenzraster-diagnose", "abrufquiz"]}
+{"fall": "s-04-055", "kette": "spielbasiert", "grund": "werte", "modus": "phase", "methoden": []}
+{"fall": "s-05-001", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "punktabfrage", "vortrag-prompts", "fishbowl", "kriteriales-rubric"]}
+{"fall": "s-05-002", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "modellexperiment", "blitz-anwendung", "selbstevaluation-bogen"]}
+{"fall": "s-05-003", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["aktuelle-stunde", "lehrgespraech", "pro-contra-debatte", "kriteriales-rubric"]}
+{"fall": "s-05-004", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["methode-66", "vortrag-prompts", "fishbowl", "kompetenzraster-diagnose"]}
+{"fall": "s-05-005", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "vortrag-prompts", "fishbowl", "selbstevaluation-bogen"]}
+{"fall": "s-05-006", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "schneeball-verfahren", "transferaufgabe", "strukturierte-gruppenreflexion"]}
+{"fall": "s-05-007", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "relevanzbaum", "fishbowl", "kriteriales-rubric"]}
+{"fall": "s-05-008", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "erotematik", "fishbowl", "selbstevaluation-bogen"]}
+{"fall": "s-05-009", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["aktuelle-stunde", "lehrgespraech", "fishbowl", "kriteriales-rubric"]}
+{"fall": "s-05-010", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "vortrag-prompts", "fishbowl", "kriteriales-rubric"]}
+{"fall": "s-05-011", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "storytelling", "fishbowl", "selbstevaluation-bogen"]}
+{"fall": "s-05-012", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "vortrag-prompts", "fishbowl", "kriteriales-rubric"]}
+{"fall": "s-05-013", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["ankerfall", "storytelling", "blitz-anwendung", "kriteriales-rubric"]}
+{"fall": "s-05-014", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["fallstudie"]}
+{"fall": "s-05-015", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "partnerarbeit", "strukturierte-kontroverse", "kriteriales-rubric"]}
+{"fall": "s-05-016", "kette": "quellenarbeit", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "reziprokes-lesen", "partnerpuzzle", "transferaufgabe"]}
+{"fall": "s-05-017", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "deduktives-erlaeutern", "loesungsbeispiele", "einzelarbeit-uebung", "abrufquiz"]}
+{"fall": "s-05-018", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["numbered-heads-together", "gradual-release", "peer-tutoring", "verschachteltes-ueben", "brain-dump"]}
+{"fall": "s-05-019", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["concept-cartoon", "kooperatives-skript", "abrufquiz", "blitz-anwendung", "brain-dump"]}
+{"fall": "s-05-020", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["murmelgruppe", "lernen-am-modell", "loesungsbeispiele", "peer-tutoring", "abrufquiz"]}
+{"fall": "s-05-021", "kette": "problemloesen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "gedankenexperiment", "schneeball-verfahren", "transferaufgabe"]}
+{"fall": "s-05-022", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "kriteriengeleitete-beobachtung", "loesungsbeispiele", "einzelarbeit-uebung", "abrufquiz"]}
+{"fall": "s-05-023", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "ursache-wirkungs-diagramm", "abrufquiz", "blitz-anwendung", "lern-bingo"]}
+{"fall": "s-05-024", "kette": "aufgabenbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["brainstorming", "entdeckendes-lernen", "transferaufgabe", "uebung-variation", "abrufquiz"]}
+{"fall": "s-05-025", "kette": "quellenarbeit", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "reziprokes-lesen", "einzelarbeit-uebung", "blitz-anwendung"]}
+{"fall": "s-05-026", "kette": "problemloesen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "versuchsprotokoll", "mystery-methode", "fehleranalyse", "transferaufgabe"]}
+{"fall": "s-05-027", "kette": "quellenarbeit", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "reziprokes-lesen", "analogiebildung", "transferaufgabe"]}
+{"fall": "s-05-028", "kette": "problemloesen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "fehleranalyse", "transferaufgabe"]}
+{"fall": "s-05-029", "kette": "quellenarbeit", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "text-exzerpieren", "fehleranalyse", "blitz-anwendung"]}
+{"fall": "s-05-030", "kette": "produktion", "grund": "werte", "modus": "ablauf", "methoden": ["ankerfall", "messreihe-auswertung", "lernen-durch-lehren", "lernprodukt-galerie"]}
+{"fall": "s-05-031", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "reziprokes-lesen", "partnerpuzzle", "transferaufgabe", "reflexionsprompt"]}
+{"fall": "s-05-032", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "reziprokes-lesen", "einzelarbeit-uebung", "one-minute-paper"]}
+{"fall": "s-05-033", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["impulsreferat", "reziprokes-lesen", "meldekette", "blitzlicht"]}
+{"fall": "s-05-034", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "sq3r-lesemethode", "partnerpuzzle", "transferaufgabe", "reflexionsprompt"]}
+{"fall": "s-05-035", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "sq3r-lesemethode", "partnerpuzzle", "transferaufgabe", "reflexionsprompt"]}
+{"fall": "s-05-036", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "tafelbild-entwicklung", "partnerpuzzle", "transferaufgabe", "reflexionsprompt"]}
+{"fall": "s-05-037", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "reziprokes-lesen", "partnerarbeit", "one-minute-paper"]}
+{"fall": "s-05-038", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "sq3r-lesemethode", "partnerpuzzle", "transferaufgabe", "reflexionsprompt"]}
+{"fall": "s-05-039", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "sq3r-lesemethode", "fehleranalyse", "blitz-anwendung"]}
+{"fall": "s-05-040", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "reziprokes-lesen", "partnerpuzzle", "transferaufgabe", "reflexionsprompt"]}
+{"fall": "s-05-041", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "literaturkreis"]}
+{"fall": "s-05-042", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "storytelling", "bildkarten-zuordnung", "redestabrunde"]}
+{"fall": "s-05-043", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "impulsreferat", "feynman-methode", "blitz-anwendung"]}
+{"fall": "s-05-044", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "sq3r-lesemethode", "fehleranalyse", "blitz-anwendung"]}
+{"fall": "s-05-045", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "sq3r-lesemethode", "partnerpuzzle", "transferaufgabe", "reflexionsprompt"]}
+{"fall": "s-05-046", "kette": "produktion", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "kooperatives-skript", "lernplakat", "kriteriales-rubric"]}
+{"fall": "s-05-047", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "induktives-entdecken", "abrufquiz", "blitz-anwendung", "brain-dump"]}
+{"fall": "s-05-048", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["soziometrie-aufstellung", "kooperatives-skript", "kompetenzraster-diagnose", "thinking-at-the-edge"]}
+{"fall": "s-05-049", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["interaktives-whiteboard", "kooperatives-skript", "zwei-sterne-ein-wunsch", "kompetenzraster-diagnose"]}
+{"fall": "s-05-050", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "kooperatives-skript", "zwei-sterne-ein-wunsch", "selbstevaluation-bogen"]}
+{"fall": "s-05-051", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["numbered-heads-together", "kooperatives-skript", "pinnwandmoderation", "kompetenzraster-diagnose"]}
+{"fall": "s-05-052", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "argumentationsmap", "peer-feedback-rubric", "kriteriales-rubric"]}
+{"fall": "s-05-053", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["gebundene-musik-rhythmus", "demonstration-nachmachen", "teil-ganz-ueben", "vorfuehrung-rueckmeldung"]}
+{"fall": "s-05-054", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "einzelarbeit-uebung", "zwei-sterne-ein-wunsch", "kompetenzraster-diagnose"]}
+{"fall": "s-05-055", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "versuchsprotokoll", "mystery-methode", "zwei-sterne-ein-wunsch", "kompetenzraster-diagnose"]}
+{"fall": "s-05-056", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["placemat", "kooperatives-skript", "klassenarbeit-summativ", "peer-feedback-rubric"]}
+{"fall": "s-05-057", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "einzelarbeit-uebung", "zwei-sterne-ein-wunsch", "kompetenzraster-diagnose"]}
+{"fall": "s-05-058", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["impulsreferat", "argumentationsmap", "peer-feedback-rubric", "kriteriales-rubric"]}
+{"fall": "s-05-059", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "argumentationsmap", "peer-feedback-rubric", "kriteriales-rubric"]}
+{"fall": "s-05-060", "kette": "peer-review-feedback", "grund": "werte", "modus": "ablauf", "methoden": ["concept-cartoon", "kooperatives-skript", "zwei-sterne-ein-wunsch", "selbstevaluation-bogen"]}
+{"fall": "s-06-001", "kette": "fuenf-e", "grund": "werte", "modus": "ablauf", "methoden": ["vorhersage-aufgabe", "entdeckendes-lernen", "feynman-methode", "blitz-anwendung", "zwei-sterne-ein-wunsch"]}
+{"fall": "s-06-002", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "tafelabschrift-abschreiben", "peer-tutoring", "abrufquiz", "spiral-wiederholung"]}
+{"fall": "s-06-003", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["kwl-methode", "lernen-am-modell", "lerntempo-duett", "lern-bingo", "feynman-methode"]}
+{"fall": "s-06-004", "kette": "auftakt", "grund": "werte", "modus": "ablauf", "methoden": ["soziometrie-aufstellung", "freihandexperiment", "demonstrationsexperiment", "redestabrunde"]}
+{"fall": "s-06-005", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-06-006", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["numbered-heads-together", "storytelling", "fishbowl", "selbstevaluation-bogen"]}
+{"fall": "s-06-007", "kette": "fuenf-e", "grund": "werte", "modus": "ablauf", "methoden": ["concept-cartoon", "entdeckendes-lernen", "mathekonferenz", "blitz-anwendung", "abrufquiz"]}
+{"fall": "s-06-008", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["vorhersage-aufgabe", "entdeckendes-lernen", "abrufquiz", "transferaufgabe", "kompetenzraster-diagnose", "brain-dump"]}
+{"fall": "s-06-009", "kette": "auftakt", "grund": "werte", "modus": "ablauf", "methoden": ["soziometrie-aufstellung", "freihandexperiment", "advance-organizer", "redestabrunde"]}
+{"fall": "s-06-010", "kette": "problemloesen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "peer-instruction", "transferaufgabe"]}
+{"fall": "s-06-011", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["storytelling", "kriteriengeleitete-beobachtung", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-06-012", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "storytelling", "musik-bewegung-hoeren", "abrufquiz", "blitz-anwendung", "numbered-heads-together"]}
+{"fall": "s-06-013", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "lernen-am-modell", "abrufquiz", "blitz-anwendung", "brain-dump"]}
+{"fall": "s-06-014", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-06-015", "kette": "auftakt", "grund": "werte", "modus": "ablauf", "methoden": ["soziometrie-aufstellung", "kwl-methode", "advance-organizer", "fuenf-finger-feedback"]}
+{"fall": "s-06-016", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "kriteriengeleitete-beobachtung", "peer-tutoring", "peer-instruction", "abrufquiz"]}
+{"fall": "s-06-017", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "entdeckendes-lernen", "peer-tutoring", "abrufquiz", "brain-dump"]}
+{"fall": "s-06-018", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "kooperatives-skript", "abrufquiz", "exit-ticket", "brain-dump"]}
+{"fall": "s-06-019", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["numbered-heads-together", "gruppenpuzzle", "peer-tutoring", "beobachtungsbogen", "abrufquiz"]}
+{"fall": "s-06-020", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["concept-cartoon", "entdeckendes-lernen", "peer-tutoring", "exit-ticket", "abrufquiz"]}
+{"fall": "s-06-021", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "storytelling", "peer-tutoring", "exit-ticket", "abrufquiz"]}
+{"fall": "s-06-022", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["numbered-heads-together", "gruppenpuzzle", "lerntempo-duett", "peer-instruction", "feynman-methode"]}
+{"fall": "s-06-023", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "kooperatives-skript", "peer-tutoring", "beobachtungsbogen", "numbered-heads-together"]}
+{"fall": "s-06-024", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "storytelling", "numbered-heads-together", "abrufquiz", "kofferpacken"]}
+{"fall": "s-06-025", "kette": "quellenarbeit", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "text-exzerpieren", "partnerpuzzle", "transferaufgabe"]}
+{"fall": "s-06-026", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "deliberation", "kooperatives-skript", "beobachtungsbogen", "abrufquiz"]}
+{"fall": "s-06-027", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["vorhersage-aufgabe", "modellexperiment", "abrufquiz", "exit-ticket", "brain-dump"]}
+{"fall": "s-06-028", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["erotematik", "sketchnotes", "numbered-heads-together", "exit-ticket", "feynman-methode"]}
+{"fall": "s-06-029", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["numbered-heads-together", "entdeckendes-lernen", "abrufquiz", "beobachtungsbogen", "multiple-choice-test"]}
+{"fall": "s-06-030", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "entdeckendes-lernen", "kooperatives-skript", "beobachtungsbogen", "partnerarbeit"]}
+{"fall": "s-06-031", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "chorsprechen", "peer-tutoring", "blitz-anwendung", "one-minute-paper", "abrufquiz"]}
+{"fall": "s-06-032", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "chorsprechen", "elevator-pitch", "transferaufgabe", "votum-ei", "abrufquiz"]}
+{"fall": "s-06-033", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "chorsprechen", "elevator-pitch", "rollenspiel", "votum-ei", "abrufquiz"]}
+{"fall": "s-06-034", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "chorsprechen", "elevator-pitch", "blitz-anwendung", "reflexionsprompt", "partnerarbeit"]}
+{"fall": "s-06-035", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "lernen-am-modell", "elevator-pitch", "rollenspiel", "strukturierte-gruppenreflexion", "partnerarbeit"]}
+{"fall": "s-06-036", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "storytelling", "fehleranalyse", "gespraechskreis"]}
+{"fall": "s-06-037", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "lernen-am-modell", "elevator-pitch", "rollenspiel", "one-minute-paper", "abrufquiz"]}
+{"fall": "s-06-038", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "chorsprechen", "elevator-pitch", "transferaufgabe", "one-minute-paper", "abrufquiz"]}
+{"fall": "s-06-039", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "freie-internetrecherche", "elevator-pitch", "blitz-anwendung", "one-minute-paper", "brain-dump"]}
+{"fall": "s-06-040", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["murmelgruppe", "lernen-am-modell", "elevator-pitch", "blitz-anwendung", "one-minute-paper", "abrufquiz"]}
+{"fall": "s-06-041", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "gruppenpuzzle", "elevator-pitch", "transferaufgabe", "blitzlicht", "numbered-heads-together"]}
+{"fall": "s-06-042", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["murmelgruppe", "chorsprechen", "elevator-pitch", "blitz-anwendung", "one-minute-paper", "abrufquiz"]}
+{"fall": "s-06-043", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "chorsprechen", "elevator-pitch", "rollenspiel", "reflexionsprompt", "numbered-heads-together"]}
+{"fall": "s-06-044", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "chorsprechen", "partnerarbeit", "blitz-anwendung", "strukturierte-gruppenreflexion", "numbered-heads-together"]}
+{"fall": "s-06-045", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["storytelling", "kooperatives-skript", "einzelarbeit-uebung", "blitz-anwendung", "blitzlicht", "abrufquiz"]}
+{"fall": "s-06-046", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "schneeball-verfahren", "rollenspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-06-047", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "schneeball-verfahren", "rollenspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-06-048", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "schneeball-verfahren", "rollenspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-06-049", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "entdeckendes-lernen", "rollenspiel", "thinking-at-the-edge"]}
+{"fall": "s-06-050", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "schneeball-verfahren", "rollenspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-06-051", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "schneeball-verfahren", "transferaufgabe", "strukturierte-gruppenreflexion"]}
+{"fall": "s-06-052", "kette": "spielbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["storytelling", "lernspiel", "kompetenzraster-diagnose", "partnerarbeit"]}
+{"fall": "s-06-053", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "kooperatives-skript", "podiumsdiskussion", "kompetenzraster-diagnose"]}
+{"fall": "s-06-054", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["murmelgruppe", "chorsprechen", "elevator-pitch", "blitz-anwendung", "one-minute-paper", "abrufquiz"]}
+{"fall": "s-06-055", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "schneeball-verfahren", "rollenspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-06-056", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "relevanzbaum", "rollenspiel", "dynamische-urteilsbildung"]}
+{"fall": "s-06-057", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["methode-66", "kooperatives-skript", "transferaufgabe", "selbstevaluation-bogen"]}
+{"fall": "s-06-058", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["ankerfall", "kooperatives-skript", "rollenspiel", "dilemmadiskussion"]}
+{"fall": "s-06-059", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "kooperatives-skript", "transferaufgabe", "strukturierte-gruppenreflexion"]}
+{"fall": "s-06-060", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "partnerarbeit", "podiumsdiskussion", "selbstevaluation-bogen"]}
+{"fall": "s-07-001", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["storytelling", "entdeckendes-lernen", "kooperatives-skript", "exit-ticket", "abrufquiz"]}
+{"fall": "s-07-002", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "gruppenpuzzle", "peer-tutoring", "abrufquiz", "brain-dump"]}
+{"fall": "s-07-003", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["live-abstimmung", "entdeckendes-lernen", "kooperatives-skript", "abrufquiz", "brain-dump"]}
+{"fall": "s-07-004", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["numbered-heads-together", "entdeckendes-lernen", "abrufquiz", "exit-ticket", "brain-dump"]}
+{"fall": "s-07-005", "kette": "recherche", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "kooperatives-skript", "entdeckendes-lernen", "transferaufgabe"]}
+{"fall": "s-07-006", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["impulsreferat", "reziprokes-lesen", "entdeckendes-lernen", "kompetenzraster-diagnose"]}
+{"fall": "s-07-007", "kette": "recherche", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "webquest", "entdeckendes-lernen", "blitz-anwendung"]}
+{"fall": "s-07-008", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["vorhersage-aufgabe", "referat", "modellexperiment", "peer-tutoring", "peer-instruction", "abrufquiz"]}
+{"fall": "s-07-009", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "entdeckendes-lernen", "abrufquiz", "exit-ticket", "brain-dump"]}
+{"fall": "s-07-010", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["aktuelle-stunde", "entdeckendes-lernen", "transferaufgabe", "kompetenzraster-diagnose"]}
+{"fall": "s-07-011", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "transferaufgabe", "reflexionsprompt"]}
+{"fall": "s-07-012", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["clustering-schreiben", "entdeckendes-lernen", "team-based-learning", "beobachtungsbogen", "einzelarbeit-uebung"]}
+{"fall": "s-07-013", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["tps", "text-exzerpieren", "brain-dump", "transferaufgabe", "reflexionsprompt", "elevator-pitch"]}
+{"fall": "s-07-014", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["live-abstimmung", "entdeckendes-lernen", "abrufquiz", "transferaufgabe", "reflexionsprompt", "brain-dump"]}
+{"fall": "s-07-015", "kette": "kooperatives-lernen", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "kriteriengeleitete-beobachtung", "abrufquiz", "museumsgang", "brain-dump"]}
+{"fall": "s-07-016", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "lehrgespraech", "gespraechskreis"]}
+{"fall": "s-07-017", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-07-018", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "impulsreferat", "feynman-methode", "selbstevaluation-bogen", "kompetenzraster-checkliste"]}
+{"fall": "s-07-019", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-07-020", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["abc-liste", "lernen-am-modell", "feynman-methode", "selbstevaluation-bogen"]}
+{"fall": "s-07-021", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "storytelling", "bildkarten-zuordnung", "strukturierte-gruppenreflexion"]}
+{"fall": "s-07-022", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "lesetagebuch", "selbstevaluation-bogen"]}
+{"fall": "s-07-023", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["ampelspiel", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-07-024", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "lernen-am-modell", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-07-025", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-07-026", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "storytelling", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-07-027", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-07-028", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-07-029", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "vortrag-prompts", "concept-mapping", "one-minute-paper"]}
+{"fall": "s-07-030", "kette": "erfahrung", "grund": "werte", "modus": "ablauf", "methoden": ["blitzlicht", "drei-schritt-interview", "schneeball-verfahren", "selbstevaluation-bogen"]}
+{"fall": "s-07-031", "kette": "quellenarbeit", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "reziprokes-lesen", "partnerpuzzle", "transferaufgabe"]}
+{"fall": "s-07-032", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["gebundene-musik-rhythmus", "tafelabschrift-abschreiben", "fehleranalyse", "redestabrunde"]}
+{"fall": "s-07-033", "kette": "text-medienanalyse", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "sq3r-lesemethode", "analogiebildung", "blitz-anwendung"]}
+{"fall": "s-07-034", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "lernen-am-modell", "kooperatives-skript", "transferaufgabe", "one-minute-paper", "abrufquiz"]}
+{"fall": "s-07-035", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "lernen-am-modell", "abrufquiz", "blitz-anwendung", "numbered-heads-together"]}
+{"fall": "s-07-036", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["kwl-methode", "vorlesung-klassisch", "vortrag-prompts", "abrufquiz", "transferaufgabe", "reflexionsprompt", "brain-dump"]}
+{"fall": "s-07-037", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "reziprokes-lesen", "gruppenarbeit-klassisch", "kompetenzraster-diagnose"]}
+{"fall": "s-07-038", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "storytelling", "advance-organizer", "team-based-learning", "kompetenzraster-diagnose"]}
+{"fall": "s-07-039", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "reziprokes-lesen", "concept-mapping", "one-minute-paper"]}
+{"fall": "s-07-040", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "kooperatives-skript", "literaturkreis", "one-minute-paper"]}
+{"fall": "s-07-041", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["concept-cartoon", "lernen-am-modell", "abrufquiz", "transferaufgabe", "votum-ei", "brain-dump"]}
+{"fall": "s-07-042", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "lernen-am-modell", "abrufquiz", "podiumsdiskussion", "reflexionsprompt", "brain-dump"]}
+{"fall": "s-07-043", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "woerterwiese", "bildkarten-zuordnung", "redestabrunde"]}
+{"fall": "s-07-044", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "reziprokes-lesen", "meldekette", "one-minute-paper"]}
+{"fall": "s-07-045", "kette": "konzeptaufbau", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "murmelgruppe", "vortrag-prompts", "team-based-learning", "transferaufgabe", "reflexionsprompt", "abrufquiz"]}
+{"fall": "s-07-046", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "kompetenzraster-diagnose", "kooperatives-skript", "vokabeltest-kurzkontrolle", "abrufquiz", "spiral-wiederholung"]}
+{"fall": "s-07-047", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "kooperatives-skript", "peer-tutoring", "exit-ticket", "spiral-wiederholung"]}
+{"fall": "s-07-048", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "kooperatives-skript", "peer-tutoring", "exit-ticket", "spiral-wiederholung"]}
+{"fall": "s-07-049", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["abc-liste", "tafelabschrift-abschreiben", "lernspiel", "brain-dump", "spiral-wiederholung"]}
+{"fall": "s-07-050", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "kooperatives-skript", "peer-tutoring", "brain-dump", "spiral-wiederholung"]}
+{"fall": "s-07-051", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["live-abstimmung", "versuchsprotokoll", "kompetenzraster-diagnose", "kooperatives-skript", "abrufquiz", "spiral-wiederholung"]}
+{"fall": "s-07-052", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["abc-liste", "kooperatives-skript", "brain-dump", "exit-ticket", "spiral-wiederholung"]}
+{"fall": "s-07-053", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["abc-liste", "kooperatives-skript", "brain-dump", "abrufquiz", "spiral-wiederholung"]}
+{"fall": "s-07-054", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "kooperatives-skript", "peer-tutoring", "abrufquiz", "spiral-wiederholung"]}
+{"fall": "s-07-055", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "kooperatives-skript", "peer-tutoring", "exit-ticket", "spiral-wiederholung"]}
+{"fall": "s-07-056", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "lernen-am-modell", "peer-tutoring", "verschachteltes-ueben", "one-minute-paper", "abrufquiz"]}
+{"fall": "s-07-057", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["abc-liste", "kooperatives-skript", "brain-dump", "exit-ticket", "spiral-wiederholung"]}
+{"fall": "s-07-058", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "kooperatives-skript", "brain-dump", "one-minute-paper", "spiral-wiederholung"]}
+{"fall": "s-07-059", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "kooperatives-skript", "peer-tutoring", "exit-ticket", "spiral-wiederholung"]}
+{"fall": "s-07-060", "kette": "faktenwissen", "grund": "werte", "modus": "ablauf", "methoden": ["entry-ticket", "kooperatives-skript", "peer-tutoring", "klassenarbeit-summativ", "spiral-wiederholung"]}
+{"fall": "s-08-001", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "kriteriengeleitete-beobachtung", "einzelarbeit-uebung", "partnerarbeit", "spiral-wiederholung"]}
+{"fall": "s-08-002", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "meldekette", "versuchsprotokoll", "einzelarbeit-uebung", "lern-bingo"]}
+{"fall": "s-08-003", "kette": "erkundung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "drei-stufen-lektion", "analogiebildung"]}
+{"fall": "s-08-004", "kette": "prozedur", "grund": "werte", "modus": "ablauf", "methoden": ["freispiel-primar", "lautes-denken", "einzelarbeit-uebung", "exit-ticket", "abrufquiz"]}
+{"fall": "s-08-005", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "versuchsplanung", "black-box-experiment", "versuchsprotokoll", "einzelarbeit-uebung", "abrufquiz"]}
+{"fall": "s-08-006", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "black-box-experiment", "einzelarbeit-uebung", "brain-dump", "abrufquiz"]}
+{"fall": "s-08-007", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "feldprotokoll-kartierung", "kriteriengeleitete-beobachtung", "abrufquiz", "brain-dump"]}
+{"fall": "s-08-008", "kette": "fuenf-e", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "kriteriengeleitete-beobachtung", "entdeckendes-lernen", "kooperatives-skript", "transferaufgabe", "beobachtungsbogen"]}
+{"fall": "s-08-009", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "kriteriengeleitete-beobachtung", "partnerarbeit", "abrufquiz", "brain-dump"]}
+{"fall": "s-08-010", "kette": "fuenf-e", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "entdeckendes-lernen", "fehleranalyse", "transferaufgabe", "ampelabfrage"]}
+{"fall": "s-08-011", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["aufwaermen", "methodische-uebungsreihe", "differenzielles-lernen", "vorfuehrung-rueckmeldung", "cool-down-auswertung"]}
+{"fall": "s-08-012", "kette": "vollstaendige-handlung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "kriteriengeleitete-beobachtung", "entdeckendes-lernen", "peer-tutoring", "vorfuehrung-rueckmeldung", "reflexionsprompt"]}
+{"fall": "s-08-013", "kette": "experiment", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "versuchsplanung", "black-box-experiment", "exkursion", "abrufquiz", "brain-dump"]}
+{"fall": "s-08-014", "kette": "erkundung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "gradual-release", "concept-mapping", "blitzlicht"]}
+{"fall": "s-08-015", "kette": "erkundung", "grund": "werte", "modus": "ablauf", "methoden": ["ankerfall", "lernen-am-modell", "peer-instruction"]}
+{"fall": "s-08-016", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["meldekette", "chorsprechen", "elevator-pitch", "blitz-anwendung", "votum-ei", "numbered-heads-together"]}
+{"fall": "s-08-017", "kette": "produktion", "grund": "werte", "modus": "ablauf", "methoden": ["methode-66", "text-exzerpieren", "lernplakat", "kompetenzraster-diagnose"]}
+{"fall": "s-08-018", "kette": "produktion", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "partnerarbeit", "transferaufgabe", "kriteriales-rubric"]}
+{"fall": "s-08-019", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["clustering-schreiben", "chorsprechen", "elevator-pitch", "blitz-anwendung", "reflexionsprompt", "abrufquiz"]}
+{"fall": "s-08-020", "kette": "aufgabenbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["brainstorming", "entdeckendes-lernen", "transferaufgabe", "uebung-variation", "numbered-heads-together"]}
+{"fall": "s-08-021", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["erotematik", "text-exzerpieren", "numbered-heads-together", "transferaufgabe", "kriteriales-rubric", "abrufquiz"]}
+{"fall": "s-08-022", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "gruppenpuzzle", "elevator-pitch", "transferaufgabe", "one-minute-paper", "numbered-heads-together"]}
+{"fall": "s-08-023", "kette": "produktion", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "partnerarbeit", "poster-session", "selbstevaluation-bogen"]}
+{"fall": "s-08-024", "kette": "projektlernen", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "schneeball-verfahren", "kreatives-schreiben"]}
+{"fall": "s-08-025", "kette": "rezeption", "grund": "werte", "modus": "ablauf", "methoden": ["rosenshine-daily-review", "reziprokes-lesen", "analogiebildung", "redestabrunde"]}
+{"fall": "s-08-026", "kette": "produktion", "grund": "werte", "modus": "ablauf", "methoden": ["methode-66", "flipped", "poster-session", "selbstevaluation-bogen"]}
+{"fall": "s-08-027", "kette": "aufgabenbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["erotematik", "entdeckendes-lernen", "blitz-anwendung", "numbered-heads-together", "kofferpacken"]}
+{"fall": "s-08-028", "kette": "aufgabenbasiert", "grund": "werte", "modus": "ablauf", "methoden": ["vorhersage-aufgabe", "entdeckendes-lernen", "blitz-anwendung", "abrufquiz", "brain-dump"]}
+{"fall": "s-08-029", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "gruppenpuzzle", "elevator-pitch", "transferaufgabe", "reflexionsprompt", "numbered-heads-together"]}
+{"fall": "s-08-030", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "kooperatives-skript", "elevator-pitch", "rollenspiel", "kompetenzraster-diagnose", "abrufquiz"]}
+{"fall": "s-08-031", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["gebundene-musik-rhythmus", "demonstration-nachmachen", "teil-ganz-ueben", "vorfuehrung-rueckmeldung"]}
+{"fall": "s-08-032", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["advance-organizer", "teil-ganz-ueben", "differenzielles-lernen", "vorfuehrung-rueckmeldung", "votum-ei"]}
+{"fall": "s-08-033", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["ampelspiel", "gespraechskreis", "induktives-entdecken", "abrufquiz", "blitz-anwendung", "lern-bingo"]}
+{"fall": "s-08-034", "kette": "produktion", "grund": "werte", "modus": "ablauf", "methoden": ["methode-66", "interaktives-whiteboard", "podcast-produktion", "kompetenzraster-diagnose"]}
+{"fall": "s-08-035", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "lernen-am-modell", "elevator-pitch", "rollenspiel", "dilemmadiskussion", "numbered-heads-together"]}
+{"fall": "s-08-036", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["vorlesen-lesung", "chorsprechen", "einzelarbeit-uebung", "blitz-anwendung", "votum-ei", "abrufquiz"]}
+{"fall": "s-08-037", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["erotematik", "teil-ganz-ueben", "spielform-zielspiel", "vorfuehrung-rueckmeldung", "reflexionsprompt"]}
+{"fall": "s-08-038", "kette": "pruefungsvorbereitung", "grund": "werte", "modus": "ablauf", "methoden": ["numbered-heads-together", "kompetenzraster-diagnose", "kooperatives-skript", "abrufquiz", "brain-dump"]}
+{"fall": "s-08-039", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["cocktail-party", "lernen-am-modell", "zickzack-dialog", "blitz-anwendung", "votum-ei", "spiral-wiederholung"]}
+{"fall": "s-08-040", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "kooperatives-skript", "rollenspiel", "dynamische-urteilsbildung"]}
+{"fall": "s-08-041", "kette": "fertigkeit-bewegung", "grund": "werte", "modus": "ablauf", "methoden": ["cocktail-party", "demonstration-nachmachen", "teil-ganz-ueben", "spielform-zielspiel", "votum-ei"]}
+{"fall": "s-08-042", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["tps", "lautes-denken", "elevator-pitch", "museumsgang", "reflexionsprompt", "numbered-heads-together"]}
+{"fall": "s-08-043", "kette": "sprechen", "grund": "werte", "modus": "ablauf", "methoden": ["drei-schritt-interview", "lernen-am-modell", "elevator-pitch", "rollenspiel", "one-minute-paper", "abrufquiz"]}
+{"fall": "s-08-044", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["tps", "text-exzerpieren", "abrufquiz", "transferaufgabe", "reflexionsprompt", "numbered-heads-together"]}
+{"fall": "s-08-045", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["erotematik", "concept-mapping", "numbered-heads-together", "transferaufgabe", "reflexionsprompt", "abrufquiz"]}
+{"fall": "s-08-046", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "partnerarbeit", "blitz-anwendung", "klassenrat"]}
+{"fall": "s-08-047", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["positionslinie", "schneeball-verfahren", "rollenspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-08-048", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "schneeball-verfahren", "rollenspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-08-049", "kette": "design-zyklus", "grund": "werte", "modus": "ablauf", "methoden": ["ankerfall", "entdeckendes-lernen", "blitz-anwendung", "zwei-sterne-ein-wunsch", "votum-ei"]}
+{"fall": "s-08-050", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "schneeball-verfahren", "transferaufgabe", "strukturierte-gruppenreflexion"]}
+{"fall": "s-08-051", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "strukturierte-kontroverse", "rollenspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-08-052", "kette": "entscheiden", "grund": "werte", "modus": "ablauf", "methoden": ["ankerfall", "gruppenarbeit-klassisch", "podiumsdiskussion", "kanban-lernboard"]}
+{"fall": "s-08-053", "kette": "entscheiden", "grund": "werte", "modus": "ablauf", "methoden": ["freihandexperiment", "partnerarbeit", "blitz-anwendung", "strukturierte-gruppenreflexion"]}
+{"fall": "s-08-054", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "strukturierte-kontroverse", "rollenspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-08-055", "kette": "entscheiden", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "punktabfrage", "schneeball-verfahren", "transferaufgabe", "kanban-lernboard"]}
+{"fall": "s-08-056", "kette": "urteilsbildung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "partnerarbeit", "fishbowl", "strukturierte-gruppenreflexion"]}
+{"fall": "s-08-057", "kette": "vollstaendige-handlung", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "entdeckendes-lernen", "loesungsbeispiele", "kompetenzraster-diagnose", "reflexionsprompt"]}
+{"fall": "s-08-058", "kette": "simulation", "grund": "werte", "modus": "ablauf", "methoden": ["stummer-impuls", "schneeball-verfahren", "rollenspiel", "strukturierte-gruppenreflexion"]}
+{"fall": "s-08-059", "kette": "konzeptaufbau", "grund": null, "modus": "ablauf", "methoden": ["concept-cartoon", "vortrag-prompts", "abrufquiz", "blitz-anwendung", "brain-dump"]}
+{"fall": "s-08-060", "kette": "entscheiden", "grund": "werte", "modus": "ablauf", "methoden": ["aktuelle-stunde", "schneeball-verfahren", "transferaufgabe", "gespraechskreis"]}

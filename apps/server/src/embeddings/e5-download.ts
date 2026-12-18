@@ -5,7 +5,7 @@ import { pipeline } from 'node:stream/promises';
 import type { ReadableStream as WebStream } from 'node:stream/web';
 import { E5_DATEIEN, type E5Variante } from './e5.js';
 
-type Abruf = (url: string) => Promise<{ ok: boolean; status: number; body?: unknown; arrayBuffer(): Promise<ArrayBuffer> }>;
+export type Abruf = (url: string, init?: { headers?: Record<string, string>; redirect?: 'follow' }) => Promise<{ ok: boolean; status: number; body?: unknown; arrayBuffer(): Promise<ArrayBuffer> }>;
 
 export interface DownloadOptionen {
   /** Hugging Face repository in the Transformers.js ONNX layout (default Xenova/multilingual-e5-small, MIT). */
@@ -29,20 +29,31 @@ export const e5Vollstaendig = (dir: string, variante: E5Variante) => e5Dateien(v
  * so an interrupted download never looks like a model.
  */
 export async function ladeE5Herunter(dir: string, variante: E5Variante, o: DownloadOptionen = {}): Promise<void> {
-  const modelId = o.modelId || 'Xenova/multilingual-e5-small';
+  await ladeHfDateien(dir, e5Dateien(variante), { ...o, modelId: o.modelId || 'Xenova/multilingual-e5-small', name: 'E5' });
+}
+
+/**
+ * Downloads missing files of a Hugging Face repository (resolve URLs). Each file goes to a temporary name first and is
+ * renamed when complete. A token (private repositories) goes as Bearer header.
+ */
+export async function ladeHfDateien(
+  dir: string,
+  namen: string[],
+  o: DownloadOptionen & { modelId: string; token?: string; name: string }
+): Promise<void> {
   const revision = o.revision || 'main';
-  const abruf: Abruf = o.abruf || ((url) => fetch(url, { redirect: 'follow' }));
-  for (const name of e5Dateien(variante)) {
+  const abruf: Abruf = o.abruf || ((url, init) => fetch(url, { redirect: 'follow', ...init }));
+  for (const name of namen) {
     const ziel = path.join(dir, name);
     if (vorhanden(ziel)) continue;
     fs.mkdirSync(path.dirname(ziel), { recursive: true });
-    const url = `https://huggingface.co/${modelId}/resolve/${revision}/${name}`;
-    o.log?.(`E5: lade ${name} …`);
-    const res = await abruf(url);
+    const url = `https://huggingface.co/${o.modelId}/resolve/${revision}/${name}`;
+    o.log?.(`${o.name}: lade ${name} …`);
+    const res = o.token ? await abruf(url, { headers: { Authorization: `Bearer ${o.token}` } }) : await abruf(url);
     if (!res.ok) throw new Error(`HTTP ${res.status} beim Laden von ${url}`);
     const tmp = `${ziel}.teil`;
     try {
-      // The model file is large: streamed to disk instead of held in memory.
+      // Model files are large: streamed to disk instead of held in memory.
       if (res.body) await pipeline(Readable.fromWeb(res.body as WebStream), fs.createWriteStream(tmp));
       else fs.writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
       fs.renameSync(tmp, ziel);
@@ -50,6 +61,6 @@ export async function ladeE5Herunter(dir: string, variante: E5Variante, o: Downl
       fs.rmSync(tmp, { force: true });
       throw err;
     }
-    o.log?.(`E5: ${name} gespeichert (${(fs.statSync(ziel).size / 1024 / 1024).toFixed(1)} MB)`);
+    o.log?.(`${o.name}: ${name} gespeichert (${(fs.statSync(ziel).size / 1024 / 1024).toFixed(1)} MB)`);
   }
 }

@@ -67,7 +67,7 @@
 {"fall":"s-04-026","beste":"problemloesen","auch_gut":["prozedur"],"passt_keine":false,"fehlt":"","signal":"Satz eingeführt und geübt, jetzt Anwendung in Sachsituationen"}
 {"fall":"s-04-019","beste":"experiment","auch_gut":["fuenf-e"],"passt_keine":false,"fehlt":"","signal":"Versuche an Stationen durchführen, dokumentieren, im Plenum vergleichen"}
 {"fall":"s-04-011","beste":"peer-review-feedback","auch_gut":["produktion"],"passt_keine":false,"fehlt":"","signal":"Partnerkorrektur fertiger Texte mit Fehlerkürzeln, dann Reinschrift"}
-{"fall":"s-04-017","beste":"prozedur","auch_gut":[],"passt_keine":true,"fehlt":"Reine Stationen-Übungsstunde mit Selbstkontrolle, ohne Modellieren oder Instruktionsphase","signal":"Lernzirkel mit Pflicht- und Wahlaufgaben, Selbstkontrolle"}
+{"fall": "s-04-017", "beste": "prozedur", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Übungszirkel zu Umfang und Flächeninhalt mit Selbstkontrolle", "neu_gelabelt": "33-ketten-2026-12-17"}
 {"fall":"s-03-025","beste":"kondition-training","auch_gut":[],"passt_keine":false,"fehlt":"","signal":"Tempoläufe mit lohnender Pause, Puls und Erholung auswerten"}
 {"fall":"s-03-043","beste":"pbl-siebensprung","auch_gut":["problemloesen","fuenf-e"],"passt_keine":false,"fehlt":"","signal":"Echtes Problem, Vermutungen und Forscherfragen, nachschauen, erklären"}
 {"fall":"s-04-006","beste":"peer-review-feedback","auch_gut":[],"passt_keine":false,"fehlt":"","signal":"Code tauschen, mit Prüfliste prüfen, eigenes Programm nachbessern"}
@@ -188,3 +188,243 @@
 {"fall":"s-02-033","beste":"design-zyklus","auch_gut":[],"passt_keine":false,"fehlt":"","signal":"Probleme sammeln, Papierprototypen, Nutzertest, zweite Version"}
 {"fall":"s-03-017","beste":"kondition-training","auch_gut":[],"passt_keine":false,"fehlt":"","signal":"Kraftausdauer-Zirkel mit Belastungs-Pausen-Schema und Belastungsempfinden"}
 {"fall":"s-03-044","beste":"pbl-siebensprung","auch_gut":[],"passt_keine":false,"fehlt":"","signal":"Fallakte, ausdrücklich nach dem Siebensprung bearbeitet"}
+{"fall": "s-05-001", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Streitfrage, Argumente gewichten, eigene begründete Position"}
+{"fall": "s-05-002", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Streitfrage, Meinungen, Pro- und Contra-Gründe, eigenes Urteil"}
+{"fall": "s-05-003", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Streitfrage, Pro-Kontra-Debatte, kriteriengeleitetes eigenes Urteil"}
+{"fall": "s-05-004", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Bedrohung oder Chance: Argumente gegenüberstellen, begründete Einschätzung formulieren"}
+{"fall": "s-05-005", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Zwei Positionen rekonstruieren, am Fall abwägen, selbst Stellung beziehen"}
+{"fall": "s-05-006", "beste": "urteilsbildung", "auch_gut": ["simulation"], "passt_keine": false, "fehlt": "", "signal": "Entscheidungsfrage, Interessenpositionen, Abstimmung mit Begründung in 45 Minuten"}
+{"fall": "s-05-007", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Streitfrage Keimbahntherapie, Argumente prüfen, Votum verteidigen"}
+{"fall": "s-05-008", "beste": "urteilsbildung", "auch_gut": ["produktion"], "passt_keine": false, "fehlt": "", "signal": "Streitfrage Handyverbot, Argumente stützen, Gegenargument entkräften"}
+{"fall": "s-05-009", "beste": "urteilsbildung", "auch_gut": ["quellenarbeit"], "passt_keine": false, "fehlt": "", "signal": "Streitfrage, Historikerdebatte, Fishbowl, Sach- und Werturteil"}
+{"fall": "s-05-010", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Streitfrage, Argumente beider Lager abwägen, begründet positionieren"}
+{"fall": "s-05-011", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Ethische Streitfrage, Positionen vergleichen, eigenes Urteil formulieren"}
+{"fall": "s-05-012", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Streitfrage Wolfsbejagung, Sach- und Wertebene, begründete Bewertung"}
+{"fall": "s-05-013", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Streitfrage, Kriterien erarbeiten und prüfen, Position beziehen"}
+{"fall": "s-05-014", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Streitfrage, Rollenpositionen argumentieren, begründete Empfehlung formulieren"}
+{"fall": "s-05-015", "beste": "urteilsbildung", "auch_gut": ["kooperatives-lernen"], "passt_keine": false, "fehlt": "", "signal": "Streitfrage, strukturierte Kontroverse mit Rollentausch, eigenes Statement"}
+{"fall": "s-05-016", "beste": "quellenarbeit", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Drei Quellen auswerten, vergleichen, Zuverlässigkeit begründen"}
+{"fall": "s-05-017", "beste": "prozedur", "auch_gut": ["direkte-instruktion"], "passt_keine": false, "fehlt": "", "signal": "Diagramm, Mittelwert, Spannweite an vorliegenden Daten anwenden"}
+{"fall": "s-05-018", "beste": "experiment", "auch_gut": ["prozedur"], "passt_keine": false, "fehlt": "", "signal": "Messwerte auswerten, g bestimmen, Abweichungen vom Literaturwert erklären"}
+{"fall": "s-05-019", "beste": "text-medienanalyse", "auch_gut": ["problemloesen"], "passt_keine": false, "fehlt": "", "signal": "Diagramme kriteriengeleitet vergleichen und begründete Aussagen ableiten"}
+{"fall": "s-05-020", "beste": "vollstaendige-handlung", "auch_gut": ["problemloesen", "prozedur"], "passt_keine": false, "fehlt": "", "signal": "Kennzahlen berechnen, deuten, Empfehlung an Hausbank"}
+{"fall": "s-05-021", "beste": "prozedur", "auch_gut": ["direkte-instruktion", "problemloesen"], "passt_keine": false, "fehlt": "", "signal": "Kreuztabellen erstellen und interpretieren als Verfahren am Rechner"}
+{"fall": "s-05-022", "beste": "experiment", "auch_gut": ["erkundung"], "passt_keine": true, "fehlt": "Datenauswertung: vorliegende Messwerte lesen, Auffälligkeiten finden, deuten, Schluss sichern", "signal": "Nur Auswerten und Deuten bereits erhobener Messwerte", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-05-023", "beste": "text-medienanalyse", "auch_gut": ["konzeptaufbau", "problemloesen"], "passt_keine": false, "fehlt": "", "signal": "Diagramm beschreiben, Hypothesen prüfen, Grenzen der Datenquelle"}
+{"fall": "s-05-024", "beste": "aufgabenbasiert", "auch_gut": ["rezeption", "problemloesen"], "passt_keine": false, "fehlt": "", "signal": "DaZ: Alltagsaufgabe an authentischen Texten, Fehler finden, reagieren"}
+{"fall": "s-05-025", "beste": "text-medienanalyse", "auch_gut": ["quellenarbeit"], "passt_keine": false, "fehlt": "", "signal": "Diagramme auswerten und Ursachen vermuten"}
+{"fall": "s-05-026", "beste": "experiment", "auch_gut": ["prozedur"], "passt_keine": false, "fehlt": "", "signal": "Auswertung und Deutung der eigenen Messreihen vom Vortag"}
+{"fall": "s-05-027", "beste": "quellenarbeit", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "zwei Quellenfassungen vergleichen, Absicht quellenkritisch prüfen"}
+{"fall": "s-05-028", "beste": "problemloesen", "auch_gut": ["pbl-siebensprung"], "passt_keine": false, "fehlt": "", "signal": "Fallverlauf analysieren, Ursachen ableiten, Handlungszeitpunkt entscheiden"}
+{"fall": "s-05-029", "beste": "text-medienanalyse", "auch_gut": ["konzeptaufbau", "problemloesen"], "passt_keine": false, "fehlt": "", "signal": "Zeitreihen lesen, Zusammenhänge vermuten, Scheinkorrelationen ansprechen"}
+{"fall": "s-05-030", "beste": "produktion", "auch_gut": ["problemloesen", "vollstaendige-handlung"], "passt_keine": false, "fehlt": "", "signal": "Daten aufbereiten und Kurzgutachten für Stadtrat entwerfen", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-05-031", "beste": "text-medienanalyse", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Bild kriteriengeleitet beschreiben, im Kontext deuten, mit Fotografie vergleichen"}
+{"fall": "s-05-032", "beste": "rezeption", "auch_gut": ["text-medienanalyse"], "passt_keine": false, "fehlt": "", "signal": "Fabel lesen, szenisch sprechen, Lehre deuten"}
+{"fall": "s-05-033", "beste": "rezeption", "auch_gut": ["text-medienanalyse"], "passt_keine": false, "fehlt": "", "signal": "Musikwerk hören, Stationen und Mittel zuordnen"}
+{"fall": "s-05-034", "beste": "text-medienanalyse", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Textnah erschließen, Deutungsansätze erproben, tragfähigsten begründen"}
+{"fall": "s-05-035", "beste": "text-medienanalyse", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Filmsprache nach Kriterien untersuchen, Aussage deuten"}
+{"fall": "s-05-036", "beste": "text-medienanalyse", "auch_gut": ["rezeption", "quellenarbeit"], "passt_keine": false, "fehlt": "", "signal": "Bildbeschreibung, ikonografische Deutung, Abgleich mit Künstleräußerungen"}
+{"fall": "s-05-037", "beste": "rezeption", "auch_gut": ["text-medienanalyse"], "passt_keine": false, "fehlt": "", "signal": "Bild betrachten, mit Bibeltext vergleichen, persönlicher Bezug"}
+{"fall": "s-05-038", "beste": "rezeption", "auch_gut": ["text-medienanalyse"], "passt_keine": false, "fehlt": "", "signal": "Chanson hören, verstehen, deuten, Stellung nehmen"}
+{"fall": "s-05-039", "beste": "rezeption", "auch_gut": ["text-medienanalyse"], "passt_keine": false, "fehlt": "", "signal": "Ballade erschließen, gestaltend vortragen, Gegenwartsbezug herstellen"}
+{"fall": "s-05-040", "beste": "text-medienanalyse", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Vertonung kriteriengeleitet analysieren, Hörvergleich beurteilen"}
+{"fall": "s-05-041", "beste": "rezeption", "auch_gut": ["text-medienanalyse"], "passt_keine": false, "fehlt": "", "signal": "Roman besprechen, Lieblingsstellen vorlesen, gemeinsam deuten"}
+{"fall": "s-05-042", "beste": "rezeption", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Bild betrachten, deuten, eigene gemalte Antwort als Anschluss"}
+{"fall": "s-05-043", "beste": "text-medienanalyse", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Darstellung und filmische Mittel untersuchen, Fiktion gegen Wirklichkeit beurteilen"}
+{"fall": "s-05-044", "beste": "text-medienanalyse", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Stilmittel am Text aufzeigen, deuten, mit Gemälde vergleichen"}
+{"fall": "s-05-045", "beste": "rezeption", "auch_gut": ["text-medienanalyse"], "passt_keine": false, "fehlt": "", "signal": "Bilderbuch gemeinsam deuten, Wirkung einschätzen, Leerstellen besprechen"}
+{"fall": "s-05-046", "beste": "peer-review-feedback", "auch_gut": ["produktion"], "passt_keine": false, "fehlt": "", "signal": "Schreibkonferenz mit Kriterienraster, fremde Texte kommentieren, eigene Fassung überarbeiten"}
+{"fall": "s-05-047", "beste": "problemloesen", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": "", "signal": "Fehler in fremden Lösungen finden, erklären, Tipp formulieren"}
+{"fall": "s-05-048", "beste": "peer-review-feedback", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Galeriegang zu Zwischenständen, Feedbackzettel, Weiterarbeit planen"}
+{"fall": "s-05-049", "beste": "peer-review-feedback", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Code-Review nach Checkliste, Hinweise einarbeiten"}
+{"fall": "s-05-050", "beste": "peer-review-feedback", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Fremde Steckbriefe lesen, two stars and a wish"}
+{"fall": "s-05-051", "beste": "peer-review-feedback", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "fremde Einleitungen prüfen, schriftliches Peer-Feedback nach Leitfragen"}
+{"fall": "s-05-052", "beste": "peer-review-feedback", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Werkstücke der Mitazubis mit Bewertungsbogen begutachten und rückmelden"}
+{"fall": "s-05-053", "beste": "fertigkeit-bewegung", "auch_gut": ["peer-review-feedback"], "passt_keine": false, "fehlt": "", "signal": "Handstand üben mit kriteriengeleiteter Partnerrückmeldung in Dreiergruppen"}
+{"fall": "s-05-054", "beste": "pruefungsvorbereitung", "auch_gut": ["peer-review-feedback"], "passt_keine": true, "fehlt": "Lernen an Lösungsbeispielen: Beispiele vergleichen, Qualitätskriterien induktiv ableiten, Checkliste sichern", "signal": "Beispiellösungen vergleichen, Checkliste für Klassenarbeit ableiten", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-05-055", "beste": "peer-review-feedback", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Fremdes Protokoll prüfen, drei Hinweise, eigenes überarbeiten"}
+{"fall": "s-05-056", "beste": "peer-review-feedback", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "mitgebrachte Klassenarbeiten im Tandem begutachten und überarbeiten"}
+{"fall": "s-05-057", "beste": "peer-review-feedback", "auch_gut": ["produktion"], "passt_keine": false, "fehlt": "", "signal": "Autorenkreis: Geschichten vorlesen, Zuhörer geben Rückmeldung"}
+{"fall": "s-05-058", "beste": "peer-review-feedback", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "fremde Logoentwürfe anonym sichten, kriteriengeleitet schriftlich rückmelden"}
+{"fall": "s-05-059", "beste": "peer-review-feedback", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Teams prüfen fremdes Datenmodell nach Kriterien, melden Befunde"}
+{"fall": "s-05-060", "beste": "peer-review-feedback", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Museumsrundgang mit Bewertungsbogen, dann Überarbeitung"}
+{"fall": "s-06-001", "beste": "auftakt", "auch_gut": ["fuenf-e"], "passt_keine": false, "fehlt": "", "signal": "Allererste Reihenstunde: ausprobieren, Vermutungen sammeln, Fragen für Folgewochen", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-06-002", "beste": "auftakt", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Themenstart: Vorwissen hören, Fragenwand anlegen", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-06-003", "beste": "auftakt", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Reihenauftakt: Vorwissen aktivieren, Leitfragen für die Reihe entwickeln", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-06-004", "beste": "auftakt", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Erste Chemiestunde: Neugier wecken, Erwartungen und Fragen sammeln", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-06-005", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Behutsamer Einstieg über eigene Assoziationen und Fragen"}
+{"fall": "s-06-006", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Betriebserfahrungen abfragen, Respekt aufgreifen, Fragen sammeln"}
+{"fall": "s-06-007", "beste": "auftakt", "auch_gut": ["fuenf-e", "konzeptaufbau"], "passt_keine": false, "fehlt": "", "signal": "Erste Begegnung: Alltagsvorstellungen äußern, Fragen notieren", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-06-008", "beste": "konzeptaufbau", "auch_gut": ["fuenf-e"], "passt_keine": false, "fehlt": "", "signal": "Vorkenntnisse klären, erste Aha-Momente zu Blende und Schärfentiefe"}
+{"fall": "s-06-009", "beste": "auftakt", "auch_gut": ["fuenf-e"], "passt_keine": false, "fehlt": "", "signal": "Neues Thema: staunen, beobachten, Fragen aufschreiben", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-06-010", "beste": "problemloesen", "auch_gut": ["fuenf-e"], "passt_keine": false, "fehlt": "", "signal": "Geheimbotschaft knacken, eigene Lösungsideen ausprobieren, Begriffe sammeln"}
+{"fall": "s-06-011", "beste": "erfahrung", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": "", "signal": "Alltagsbeobachtungen und Vorannahmen sichtbar machen, Fragen gewinnen"}
+{"fall": "s-06-012", "beste": "faktenwissen", "auch_gut": ["konzeptaufbau", "spielbasiert"], "passt_keine": false, "fehlt": "", "signal": "Einstieg: Instrumente hören, raten, benennen, Vorerfahrung erzählen"}
+{"fall": "s-06-013", "beste": "auftakt", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Auftakt: neugierig machen, Vorwissen-Mindmap, Forscherfragen", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-06-014", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Eigene Erfahrungen bekommen Raum, daraus Fragen an die Reihe"}
+{"fall": "s-06-015", "beste": "auftakt", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Neues Thema: Meinungen, Vorwissen, Interessen für Reihenplanung abfragen", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-06-016", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Gruppenpuzzle: Expertengruppen, neu gemischte Gruppen, gemeinsame Tabelle"}
+{"fall": "s-06-017", "beste": "kooperatives-lernen", "auch_gut": ["quellenarbeit"], "passt_keine": false, "fehlt": "", "signal": "Vier Gruppen erarbeiten getrennt, geben untereinander weiter"}
+{"fall": "s-06-018", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Gruppen werden Experten und erklären den anderen"}
+{"fall": "s-06-019", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Gruppenpuzzle mit Experten- und Mischgruppen"}
+{"fall": "s-06-020", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Arbeitsteilig erschließen, gegenseitig vorstellen, Gemeinsamkeiten herausarbeiten"}
+{"fall": "s-06-021", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Vier Gruppen erarbeiten je einen Helfer, erzählen weiter"}
+{"fall": "s-06-022", "beste": "kooperatives-lernen", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": "", "signal": "Expertengruppen und Stammgruppen (Gruppenpuzzle)"}
+{"fall": "s-06-023", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Texte aufteilen und gegenseitig auf Stand bringen"}
+{"fall": "s-06-024", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Organe arbeitsteilig erarbeiten, gegenseitig erklären, gemeinsames Schaubild"}
+{"fall": "s-06-025", "beste": "kooperatives-lernen", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Gruppen mit je eigener Ballade stellen den anderen vor"}
+{"fall": "s-06-026", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Kleingruppen sichten je ein Konzept, informieren sich wechselseitig"}
+{"fall": "s-06-027", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Gruppen untersuchen je einen Kraftwerkstyp, erläutern, Vergleichsmatrix"}
+{"fall": "s-06-028", "beste": "kooperatives-lernen", "auch_gut": ["aufgabenbasiert"], "passt_keine": false, "fehlt": "", "signal": "Expertengruppen, danach gemischte Gruppen mit Bericht"}
+{"fall": "s-06-029", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Gruppen erarbeiten je ein Verfahren und lehren es anderen"}
+{"fall": "s-06-030", "beste": "kooperatives-lernen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Expertengruppen je Stadt, Austausch, gemeinsame Herausforderungen ableiten"}
+{"fall": "s-06-031", "beste": "sprechen", "auch_gut": ["aufgabenbasiert"], "passt_keine": false, "fehlt": "", "signal": "Einkaufsgespräche frei führen, Redemittel sicher anwenden"}
+{"fall": "s-06-032", "beste": "sprechen", "auch_gut": ["aufgabenbasiert"], "passt_keine": false, "fehlt": "", "signal": "über Zukunftspläne reden, maximale Redezeit für alle"}
+{"fall": "s-06-033", "beste": "sprechen", "auch_gut": ["aufgabenbasiert", "simulation"], "passt_keine": false, "fehlt": "", "signal": "Arztgespräche mit Dialogkarten üben, sich verständlich machen"}
+{"fall": "s-06-034", "beste": "sprechen", "auch_gut": ["aufgabenbasiert"], "passt_keine": false, "fehlt": "", "signal": "Meinung äußern, begründen, auf andere reagieren; Redemittel bekannt"}
+{"fall": "s-06-035", "beste": "sprechen", "auch_gut": ["pruefungsvorbereitung"], "passt_keine": false, "fehlt": "", "signal": "Dialogisches Sprechen zu zweit üben, Prüfung nur Anlass"}
+{"fall": "s-06-036", "beste": "sprechen", "auch_gut": ["erfahrung"], "passt_keine": false, "fehlt": "", "signal": "Zusammenhängend frei erzählen und nachfragen, DaZ-Kinder"}
+{"fall": "s-06-037", "beste": "sprechen", "auch_gut": ["aufgabenbasiert", "simulation"], "passt_keine": false, "fehlt": "", "signal": "A1, Bestellen und Smalltalk, ins Sprechen kommen"}
+{"fall": "s-06-038", "beste": "sprechen", "auch_gut": ["spielbasiert"], "passt_keine": false, "fehlt": "", "signal": "Begrüßungsdialoge und Phrasen auf Latein sprechen"}
+{"fall": "s-06-039", "beste": "sprechen", "auch_gut": ["simulation", "aufgabenbasiert"], "passt_keine": false, "fehlt": "", "signal": "Gäste empfangen, spontan reagieren: Redemittel bis freie Anwendung"}
+{"fall": "s-06-040", "beste": "aufgabenbasiert", "auch_gut": ["sprechen"], "passt_keine": false, "fehlt": "", "signal": "Partnerinterview als Aufgabe, danach mündlicher Bericht"}
+{"fall": "s-06-041", "beste": "sprechen", "auch_gut": ["aufgabenbasiert"], "passt_keine": false, "fehlt": "", "signal": "Diskussionsredemittel üben: unterbrechen, widersprechen, zusammenfassen"}
+{"fall": "s-06-042", "beste": "sprechen", "auch_gut": ["aufgabenbasiert"], "passt_keine": false, "fehlt": "", "signal": "Nach dem Weg fragen und erklären, Partnerdialoge"}
+{"fall": "s-06-043", "beste": "sprechen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Ein-Minuten-Reden frei halten, wertschätzende Rückmeldung"}
+{"fall": "s-06-044", "beste": "sprechen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Frage-Antwort-Struktur mündlich einüben und im Partnergespräch anwenden"}
+{"fall": "s-06-045", "beste": "sprechen", "auch_gut": ["erfahrung", "aufgabenbasiert"], "passt_keine": false, "fehlt": "", "signal": "Zusammenhängend erzählen, Register Umgangs- und Standardsprache"}
+{"fall": "s-06-046", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Gesetzgebung in Rollen verhandeln, danach Verlauf und Rolle reflektieren"}
+{"fall": "s-06-047", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Tarifverhandlung mit Rollen durchspielen und auswerten"}
+{"fall": "s-06-048", "beste": "simulation", "auch_gut": ["urteilsbildung"], "passt_keine": false, "fehlt": "", "signal": "gespielte Bürgerversammlung, danach aus der Rolle treten, urteilen"}
+{"fall": "s-06-049", "beste": "simulation", "auch_gut": ["sprechen"], "passt_keine": false, "fehlt": "", "signal": "Beschwerdegespräch in Szenen spielen, mit Beobachtungsbögen auswerten"}
+{"fall": "s-06-050", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Planspiel mit Delegationen und Rollenprofilen"}
+{"fall": "s-06-051", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Konflikt aus Perspektiven nachspielen, Lösungen erproben, besprechen"}
+{"fall": "s-06-052", "beste": "spielbasiert", "auch_gut": ["simulation"], "passt_keine": false, "fehlt": "", "signal": "Kaufladenspiel Klasse 2, danach im Kreis erzählen"}
+{"fall": "s-06-053", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Länderdelegationen verhandeln, Auswertung Spiel gegen Realität"}
+{"fall": "s-06-054", "beste": "sprechen", "auch_gut": ["simulation", "aufgabenbasiert"], "passt_keine": false, "fehlt": "", "signal": "Englisches Bewerbungsgespräch als Sprechanlass mit Feedback und Rollentausch"}
+{"fall": "s-06-055", "beste": "simulation", "auch_gut": ["vollstaendige-handlung", "sprechen"], "passt_keine": false, "fehlt": "", "signal": "Kundengespräch simulieren und kriteriengeleitet auswerten"}
+{"fall": "s-06-056", "beste": "simulation", "auch_gut": ["urteilsbildung"], "passt_keine": false, "fehlt": "", "signal": "Gerichtsverhandlung in Rollen, danach eigene Haltung reflektieren"}
+{"fall": "s-06-057", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Planspiel über vier Perioden mit Auswertung am Ende"}
+{"fall": "s-06-058", "beste": "simulation", "auch_gut": ["sprechen"], "passt_keine": false, "fehlt": "", "signal": "Fälle durchspielen, Videoaufzeichnung, ausführliche Nachbesprechung"}
+{"fall": "s-06-059", "beste": "simulation", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "In Rollen der Figuren schlüpfen, spielen, danach deuten"}
+{"fall": "s-06-060", "beste": "simulation", "auch_gut": ["urteilsbildung"], "passt_keine": false, "fehlt": "", "signal": "Talkshow mit verteilten Rollen und anschließender Auswertung"}
+{"fall": "s-07-001", "beste": "kooperatives-lernen", "auch_gut": ["projektlernen"], "passt_keine": false, "fehlt": "", "signal": "Arbeitsteilige Kleingruppen sichten Material und stellen der Klasse vor"}
+{"fall": "s-07-002", "beste": "projektlernen", "auch_gut": ["produktion"], "passt_keine": false, "fehlt": "", "signal": "Tier wählen, nachlesen, Steckbrief erstellen und vorstellen"}
+{"fall": "s-07-003", "beste": "kooperatives-lernen", "auch_gut": ["projektlernen"], "passt_keine": false, "fehlt": "", "signal": "Vierergruppen arbeiten sich in je ein Konzept ein, erklären Kollegen"}
+{"fall": "s-07-004", "beste": "projektlernen", "auch_gut": ["kooperatives-lernen"], "passt_keine": false, "fehlt": "", "signal": "Selbst herausfinden und Ergebnisse als Ausstellung zeigen"}
+{"fall": "s-07-005", "beste": "recherche", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Datenbankrecherche üben, Studie finden, auswerten, berichten", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-07-006", "beste": "projektlernen", "auch_gut": ["produktion"], "passt_keine": false, "fehlt": "", "signal": "Recherche zu gewählter Person, Kurzvortrag als Produkt"}
+{"fall": "s-07-007", "beste": "recherche", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Gesundheitsinfos suchen, Seriosität der Quelle einschätzen, berichten", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-07-008", "beste": "projektlernen", "auch_gut": ["kooperatives-lernen", "produktion"], "passt_keine": false, "fehlt": "", "signal": "Gruppen recherchieren je einen Kunststoff und halten Kurzreferat"}
+{"fall": "s-07-009", "beste": "kooperatives-lernen", "auch_gut": ["projektlernen"], "passt_keine": false, "fehlt": "", "signal": "Gruppen erkunden je ein Fest und präsentieren"}
+{"fall": "s-07-010", "beste": "projektlernen", "auch_gut": ["kooperatives-lernen", "produktion"], "passt_keine": false, "fehlt": "", "signal": "Gruppenrecherche zu Unternehmen mündet in Pitch mit Einschätzung"}
+{"fall": "s-07-011", "beste": "projektlernen", "auch_gut": ["produktion"], "passt_keine": false, "fehlt": "", "signal": "Musikrichtung wählen, recherchieren, mit Hörbeispielen vorstellen"}
+{"fall": "s-07-012", "beste": "kooperatives-lernen", "auch_gut": ["projektlernen"], "passt_keine": false, "fehlt": "", "signal": "Arbeitsteilig Krankheitsbilder erarbeiten, Handout, den anderen vorstellen"}
+{"fall": "s-07-013", "beste": "aufgabenbasiert", "auch_gut": ["sprechen"], "passt_keine": false, "fehlt": "", "signal": "Paaraufgabe mit englischem Kurzvortrag, Fokus freies Sprechen und Redemittel"}
+{"fall": "s-07-014", "beste": "kooperatives-lernen", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": "", "signal": "Gruppenrecherche, Prinzip am Beispiel erklären, Folgen diskutieren"}
+{"fall": "s-07-015", "beste": "kooperatives-lernen", "auch_gut": ["faktenwissen"], "passt_keine": false, "fehlt": "", "signal": "Informationen heraussuchen, im Museumsgang einander erklären"}
+{"fall": "s-07-016", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Austausch über Klassenfahrt, was die Klasse mitnimmt"}
+{"fall": "s-07-017", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Praktikumssituation schildern, einschätzen, persönliches Entwicklungsziel ableiten"}
+{"fall": "s-07-018", "beste": "erfahrung", "auch_gut": ["diagnostizieren-foerdern"], "passt_keine": false, "fehlt": "", "signal": "eigenes Lernen und Fehlerarten reflektieren, Vorsätze ableiten"}
+{"fall": "s-07-019", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Eigene Unterrichtserfahrung kollegial besprechen, Einsichten und Überzeugungen reflektieren"}
+{"fall": "s-07-020", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Lauftagebuch auswerten, austauschen, Weitertrainieren einschätzen"}
+{"fall": "s-07-021", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Abschlusskreis: Kinder erzählen von Können, Mut und Stolz"}
+{"fall": "s-07-022", "beste": "erfahrung", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Austausch über eigene Leseerfahrung, schriftlicher Rückblick"}
+{"fall": "s-07-023", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Kollegium blickt zurück, tauscht Erfahrungen, leitet Konsequenzen ab"}
+{"fall": "s-07-024", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Prüfungsablauf rückblickend beschreiben, austauschen, Konsequenzen ableiten"}
+{"fall": "s-07-025", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Nachbereitung: Erlebtes schildern, auf Kommunalpolitik beziehen"}
+{"fall": "s-07-026", "beste": "erfahrung", "auch_gut": ["sprechen", "aufgabenbasiert"], "passt_keine": false, "fehlt": "", "signal": "Lernerfahrungen austauschen, am Ende persönliches Lernvorhaben"}
+{"fall": "s-07-027", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Arbeitsprozess reflektieren, Tipps für nächsten Jahrgang ableiten"}
+{"fall": "s-07-028", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Eindrücke vom Seniorenbesuch schildern, Altersbild vorher/nachher vergleichen"}
+{"fall": "s-07-029", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Praxisphase berichten, austauschen, Fragen fürs Theoriesemester ableiten"}
+{"fall": "s-07-030", "beste": "erfahrung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Rückblick auf eigene Mappe, Entstehung erzählen, wertschätzend austauschen"}
+{"fall": "s-07-031", "beste": "quellenarbeit", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Zeitzeugin befragen und Bericht mit Schulbuchwissen vergleichen"}
+{"fall": "s-07-032", "beste": "rezeption", "auch_gut": ["faktenwissen"], "passt_keine": false, "fehlt": "", "signal": "Konzertbesuch vorentlasten: Instrumente, Motive, Zuhörregeln, Nachbesprechung"}
+{"fall": "s-07-033", "beste": "text-medienanalyse", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Regieentscheidungen benennen und mit Dramentext vergleichen"}
+{"fall": "s-07-034", "beste": "rezeption", "auch_gut": ["erkundung", "konzeptaufbau"], "passt_keine": true, "fehlt": "Expertenvortrag: Vorwissen, Beobachtungsauftrag, Vortrag des Gastes, Fragerunde, Sicherung", "signal": "40-minütiger Gastvortrag mit Beobachtungsauftrag, Fragerunde und Sicherung", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-07-035", "beste": "rezeption", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": "", "signal": "Film mit Vermutungen, Beobachtungsfragen und Sicherung auf Karte"}
+{"fall": "s-07-036", "beste": "rezeption", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Leitfragen vorab, Gastvortrag hören, danach mit Stoff verknüpfen"}
+{"fall": "s-07-037", "beste": "rezeption", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Film sehen mit Vorentlastung, Beobachtungsaufträgen und Auswertungsgespräch"}
+{"fall": "s-07-038", "beste": "rezeption", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Betrachten vorbereiten, Bildern begegnen, Lieblingsbild skizzieren, später erzählen"}
+{"fall": "s-07-039", "beste": "rezeption", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": "", "signal": "Fragen sammeln, vor Ort zuhören und schauen, Neues festhalten"}
+{"fall": "s-07-040", "beste": "rezeption", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Einführung, Lesung hören, anschließendes Gespräch"}
+{"fall": "s-07-041", "beste": "konzeptaufbau", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Vorwissen sammeln, Show als Darbietung, offene Fragen klären"}
+{"fall": "s-07-042", "beste": "erkundung", "auch_gut": ["rezeption"], "passt_keine": true, "fehlt": "Expertengespräch: Begrüßung, Input des Gastes, Fragerunde, Auswertung ohne Gast", "signal": "Abgeordnete zu Gast: Kurzvortrag, Fragerunde, Auswertung", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-07-043", "beste": "rezeption", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Zum Titelbild vermuten, zuhören, über Geschichte sprechen, Anschlussaufgabe"}
+{"fall": "s-07-044", "beste": "rezeption", "auch_gut": ["text-medienanalyse"], "passt_keine": false, "fehlt": "", "signal": "Lied und Video: vor, während, nach dem Hören"}
+{"fall": "s-07-045", "beste": "konzeptaufbau", "auch_gut": ["rezeption"], "passt_keine": false, "fehlt": "", "signal": "Eigene Annahmen, Vortrag als Darbietung, Murmelgruppen, Transfer"}
+{"fall": "s-07-046", "beste": "faktenwissen", "auch_gut": ["pruefungsvorbereitung"], "passt_keine": false, "fehlt": "", "signal": "40 Vokabeln sollen sitzen: Abruf und Wiederholung"}
+{"fall": "s-07-047", "beste": "faktenwissen", "auch_gut": ["spielbasiert"], "passt_keine": false, "fehlt": "", "signal": "Bundesländer verorten, Hauptstädte auswendig zuordnen"}
+{"fall": "s-07-048", "beste": "faktenwissen", "auch_gut": ["pruefungsvorbereitung"], "passt_keine": false, "fehlt": "", "signal": "Lateinische Bezeichnungen sicher benennen und zeigen"}
+{"fall": "s-07-049", "beste": "faktenwissen", "auch_gut": ["prozedur", "spielbasiert"], "passt_keine": false, "fehlt": "", "signal": "Einmaleinsreihen automatisieren, Abruf statt Zählen"}
+{"fall": "s-07-050", "beste": "faktenwissen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Name und Symbol in beide Richtungen auswendig abrufen"}
+{"fall": "s-07-051", "beste": "faktenwissen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Ports und OSI-Schichten sicher abrufbar ohne Tabellenbuch"}
+{"fall": "s-07-052", "beste": "faktenwissen", "auch_gut": ["prozedur", "direkte-instruktion"], "passt_keine": false, "fehlt": "", "signal": "Verbformen flüssig und fehlerfrei abrufen"}
+{"fall": "s-07-053", "beste": "faktenwissen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Jahreszahlen und Abfolge auswendig festigen"}
+{"fall": "s-07-054", "beste": "faktenwissen", "auch_gut": ["pruefungsvorbereitung", "direkte-instruktion"], "passt_keine": false, "fehlt": "", "signal": "Bedeutung der Verkehrszeichen sofort und sicher wiedergeben"}
+{"fall": "s-07-055", "beste": "faktenwissen", "auch_gut": ["konzeptaufbau"], "passt_keine": false, "fehlt": "", "signal": "Fachbegriffe korrekt definieren und Phasen zuordnen"}
+{"fall": "s-07-056", "beste": "faktenwissen", "auch_gut": ["sprechen", "direkte-instruktion"], "passt_keine": false, "fehlt": "", "signal": "Zahlen, Wochentage, Monate verstehen und schnell abrufen"}
+{"fall": "s-07-057", "beste": "faktenwissen", "auch_gut": ["prozedur", "direkte-instruktion"], "passt_keine": false, "fehlt": "", "signal": "Notennamen sicher abrufen, viel Wiederholung nötig"}
+{"fall": "s-07-058", "beste": "faktenwissen", "auch_gut": ["spielbasiert"], "passt_keine": false, "fehlt": "", "signal": "30 Verbformen automatisiert abrufen können"}
+{"fall": "s-07-059", "beste": "faktenwissen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Normwerte müssen ohne Nachschlagen präsent sein"}
+{"fall": "s-07-060", "beste": "faktenwissen", "auch_gut": ["pruefungsvorbereitung"], "passt_keine": false, "fehlt": "", "signal": "Definitionen wortgenau wiedergeben können"}
+{"fall": "s-08-001", "beste": "experiment", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Frage, Langzeitbeobachtung planen, Terrarium einrichten, Beobachtungsbogen anlegen"}
+{"fall": "s-08-002", "beste": "experiment", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Auftakt Langzeitversuch Keimung: Frage, Vermutung, Planung, Protokoll"}
+{"fall": "s-08-003", "beste": "erkundung", "auch_gut": ["prozedur", "auftakt"], "passt_keine": false, "fehlt": "", "signal": "Langzeitmessung vorbereiten: Geräte, Ableseregeln, Dienstplan", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-004", "beste": "prozedur", "auch_gut": ["konzeptaufbau", "direkte-instruktion"], "passt_keine": false, "fehlt": "", "signal": "Beschreiben statt Deuten an Videosequenzen üben"}
+{"fall": "s-08-005", "beste": "experiment", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Messreihe zur Abkühlung durchführen, Tabelle und Diagramm"}
+{"fall": "s-08-006", "beste": "experiment", "auch_gut": ["prozedur"], "passt_keine": false, "fehlt": "", "signal": "Langzeitbeobachtung planen, Messverfahren klären, Protokollblatt festlegen"}
+{"fall": "s-08-007", "beste": "experiment", "auch_gut": ["prozedur"], "passt_keine": false, "fehlt": "", "signal": "Feldbeobachtung durchführen, Übereinstimmung berechnen, Fehlerquellen diskutieren"}
+{"fall": "s-08-008", "beste": "vollstaendige-handlung", "auch_gut": ["experiment"], "passt_keine": false, "fehlt": "", "signal": "Berufliche Tierkontrolle: beobachten, festhalten, Tierwohl-Hinweise ableiten"}
+{"fall": "s-08-009", "beste": "experiment", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Versuchsansatz mit variierten Bedingungen, Langzeitbeobachtung im Laborheft"}
+{"fall": "s-08-010", "beste": "experiment", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "systematisches Zählen und Beobachten, Wiederholung und Vergleich"}
+{"fall": "s-08-011", "beste": "peer-review-feedback", "auch_gut": ["fertigkeit-bewegung"], "passt_keine": false, "fehlt": "", "signal": "Kriteriengeleitetes Beobachten Zugeteilter mit Bogen, Rückmeldung, Rollentausch"}
+{"fall": "s-08-012", "beste": "prozedur", "auch_gut": ["vollstaendige-handlung", "direkte-instruktion"], "passt_keine": false, "fehlt": "", "signal": "Beobachtungsverfahren und sachliches Dokumentieren am Fallbeispiel einüben"}
+{"fall": "s-08-013", "beste": "experiment", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Systematische Verhaltensbeobachtung: Ethogramm, Protokoll, Häufigkeiten auswerten"}
+{"fall": "s-08-014", "beste": "erkundung", "auch_gut": ["prozedur"], "passt_keine": false, "fehlt": "", "signal": "Zählmethode im Schaugarten erproben, Beobachtungsbogen anpassen", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-015", "beste": "erkundung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Verkehrszählung vor Ort mit Strichlisten, Auswertung später", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-016", "beste": "aufgabenbasiert", "auch_gut": ["sprechen", "simulation"], "passt_keine": false, "fehlt": "", "signal": "Sprachmittlungsaufgabe mit Rollenkarten, sinngemäß statt wörtlich"}
+{"fall": "s-08-017", "beste": "produktion", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Regeln kennenlernen, Artikel adressatengerecht umschreiben"}
+{"fall": "s-08-018", "beste": "produktion", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Arbeitsübersetzung zu gelungener Fassung überarbeiten und Entscheidungen begründen"}
+{"fall": "s-08-019", "beste": "sprechen", "auch_gut": ["aufgabenbasiert", "simulation"], "passt_keine": false, "fehlt": "", "signal": "Mündliche Sprachmittlung in Dreiergruppen in Restaurantsituation"}
+{"fall": "s-08-020", "beste": "aufgabenbasiert", "auch_gut": ["sprechen"], "passt_keine": false, "fehlt": "", "signal": "Brief umformulieren und Partner mündlich erklären"}
+{"fall": "s-08-021", "beste": "aufgabenbasiert", "auch_gut": ["produktion", "rezeption"], "passt_keine": false, "fehlt": "", "signal": "Sprachmittlungsaufgabe: spanische Texte adressatengerecht auf Deutsch zusammenfassen", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-022", "beste": "sprechen", "auch_gut": ["aufgabenbasiert", "simulation"], "passt_keine": false, "fehlt": "", "signal": "Mündliche Auskunft auf Englisch am Empfangstresen im Übungsraum"}
+{"fall": "s-08-023", "beste": "produktion", "auch_gut": ["design-zyklus"], "passt_keine": false, "fehlt": "", "signal": "Untertitel unter Vorgaben erstellen, Entscheidungen begründen, Fassungen vergleichen"}
+{"fall": "s-08-024", "beste": "produktion", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Adressatengerechter Text mit Kriterien für Erstklässler schreiben"}
+{"fall": "s-08-025", "beste": "rezeption", "auch_gut": ["text-medienanalyse"], "passt_keine": false, "fehlt": "", "signal": "Mittelhochdeutsches Gedicht übertragend verstehen, Verluste besprechen"}
+{"fall": "s-08-026", "beste": "produktion", "auch_gut": ["peer-review-feedback", "design-zyklus"], "passt_keine": false, "fehlt": "", "signal": "eigene Texte umschreiben und gegenseitig auf Verständlichkeit testen"}
+{"fall": "s-08-027", "beste": "aufgabenbasiert", "auch_gut": ["sprechen"], "passt_keine": false, "fehlt": "", "signal": "Kommunikative Aufgabe: Elternbrief als englische Sprachnachricht, Umschreiben als Sprachfokus"}
+{"fall": "s-08-028", "beste": "produktion", "auch_gut": ["aufgabenbasiert"], "passt_keine": false, "fehlt": "", "signal": "Adressatengerechten Text für Schülerzeitung schreiben (Sprachmittlung)"}
+{"fall": "s-08-029", "beste": "sprechen", "auch_gut": ["simulation"], "passt_keine": false, "fehlt": "", "signal": "Fachbegriffe für Angehörige erklären und im Gespräch erproben"}
+{"fall": "s-08-030", "beste": "sprechen", "auch_gut": ["aufgabenbasiert", "prozedur"], "passt_keine": false, "fehlt": "", "signal": "Sprachmittlung in Tandems üben, Videoaufnahme als Rückmeldung", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-031", "beste": "fertigkeit-bewegung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Generalprobe: Einsätze üben, Durchlauf in Ernstform"}
+{"fall": "s-08-032", "beste": "fertigkeit-bewegung", "auch_gut": ["produktion"], "passt_keine": false, "fehlt": "", "signal": "Szenen proben mit Körperfokus, dann Aufführung vor Publikum"}
+{"fall": "s-08-033", "beste": "sprechen", "auch_gut": ["fertigkeit-bewegung"], "passt_keine": false, "fehlt": "", "signal": "Gedichtvortrag mit Betonung üben und vortragen"}
+{"fall": "s-08-034", "beste": "fertigkeit-bewegung", "auch_gut": ["produktion"], "passt_keine": false, "fehlt": "", "signal": "Choreografie üben, synchronisieren und als Gestaltung präsentieren"}
+{"fall": "s-08-035", "beste": "sprechen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Kurzvortrag: Probedurchläufe, Auftritt, Videoanalyse als Rückmeldung"}
+{"fall": "s-08-036", "beste": "sprechen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Sketche proben und frei gesprochen aufführen"}
+{"fall": "s-08-037", "beste": "fertigkeit-bewegung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Konzertprobe: heikle Stellen üben, Durchspielen, Auftreten"}
+{"fall": "s-08-038", "beste": "pruefungsvorbereitung", "auch_gut": ["sprechen"], "passt_keine": false, "fehlt": "", "signal": "Probevorträge unter Prüfungsbedingungen mit Zeitnahme"}
+{"fall": "s-08-039", "beste": "fertigkeit-bewegung", "auch_gut": ["sprechen"], "passt_keine": true, "fehlt": "Probenformat: Stellprobe, Durchlauf einer Aufführung, Rückmeldung, Wiederholung", "signal": "Krippenspiel proben: Stellproben, lautes Sprechen, Rollen verteilt", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-040", "beste": "sprechen", "auch_gut": ["produktion", "rezeption"], "passt_keine": false, "fehlt": "", "signal": "Reden einstudieren und wirkungsvoll vor der Klasse halten"}
+{"fall": "s-08-041", "beste": "fertigkeit-bewegung", "auch_gut": ["projektlernen", "produktion"], "passt_keine": false, "fehlt": "", "signal": "Zirkusnummern zusammenstellen und Gesamtdurchlauf in der Halle"}
+{"fall": "s-08-042", "beste": "sprechen", "auch_gut": ["produktion"], "passt_keine": false, "fehlt": "", "signal": "Probe des freien Vortrags mit Rückmeldung zu Stimme, Aufbau"}
+{"fall": "s-08-043", "beste": "sprechen", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Aussprache sichern, Dialog und Lieder durchlaufen, Aufnahme als Rückmeldung"}
+{"fall": "s-08-044", "beste": "sprechen", "auch_gut": ["fertigkeit-bewegung"], "passt_keine": false, "fehlt": "", "signal": "Vortrag proben in Tandems, dann offene Bühne"}
+{"fall": "s-08-045", "beste": "peer-review-feedback", "auch_gut": [], "passt_keine": true, "fehlt": "Vorspiel/Darbietung: vor der Gruppe aufführen, kriteriengeleitete Rückmeldung, Konsequenzen ableiten", "signal": "Klassenvorspiel mit Anleiten der Gruppe und kollegialer Rückmeldung", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-046", "beste": "entscheiden", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Klassenrat: Gründe sammeln, tragfähige Entscheidung über Ausflugsziel", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-047", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Planspiel Gemeinderat mit Rollenkarten und Beschluss"}
+{"fall": "s-08-048", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Tarifverhandlung in Rollen über zwei Runden mit Kompromiss"}
+{"fall": "s-08-049", "beste": "design-zyklus", "auch_gut": ["problemloesen"], "passt_keine": false, "fehlt": "", "signal": "Regelwerk entwerfen, in Teams ausprobieren, einigen, testen"}
+{"fall": "s-08-050", "beste": "urteilsbildung", "auch_gut": ["kooperatives-lernen"], "passt_keine": false, "fehlt": "", "signal": "Dilemma: Rangfolge aushandeln, begründen, Einigung reflektieren"}
+{"fall": "s-08-051", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Interessengruppen vertreten und Zonierungsplan aushandeln"}
+{"fall": "s-08-052", "beste": "entscheiden", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Interessen offenlegen, Kriterien vereinbaren, Belegungsplan beschließen", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-053", "beste": "entscheiden", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Vorschläge sammeln, faires Verfahren klären, abstimmen", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-054", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Klimakonferenz mit Delegationen, Verhandlung und Abschlussdokument"}
+{"fall": "s-08-055", "beste": "entscheiden", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Klasse einigt sich auf gemeinsames Motiv und Farbpalette", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-056", "beste": "urteilsbildung", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Gruppen werben mit Argumenten, begründete Einigung"}
+{"fall": "s-08-057", "beste": "vollstaendige-handlung", "auch_gut": ["projektlernen", "kooperatives-lernen"], "passt_keine": false, "fehlt": "", "signal": "beruflicher Auftrag: Menü mit Wareneinsatz und Zeitplan planen"}
+{"fall": "s-08-058", "beste": "simulation", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "als Großmächte verhandeln, dann mit historischem Ergebnis vergleichen"}
+{"fall": "s-08-059", "beste": "entscheiden", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Aufwand/Nutzen abwägen, Prioritätenliste beschließen, Aufgaben verteilen", "neu_gelabelt": "33-ketten-2026-12-17"}
+{"fall": "s-08-060", "beste": "entscheiden", "auch_gut": [], "passt_keine": false, "fehlt": "", "signal": "Gemeinsame Regeln aushandeln, die alle unterschreiben", "neu_gelabelt": "33-ketten-2026-12-17"}

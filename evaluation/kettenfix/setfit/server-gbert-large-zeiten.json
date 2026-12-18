@@ -1,0 +1,99 @@
+{
+ "threads": 4,
+ "cpu": "9 von 16 logischen Kernen, niedrige Priorität",
+ "laeufe": {
+  "pf-fp32": {
+   "faelle": 292,
+   "lesezeit_stderr": [
+    "Stundenleser: 292 Texte, Median 1017 ms, 95 % 3338 ms"
+   ],
+   "ram_spitze_mb": 1863,
+   "laufzeit_s": 465
+  },
+  "s-fp32": {
+   "faelle": 430,
+   "lesezeit_stderr": [
+    "Stundenleser: 430 Texte, Median 741 ms, 95 % 2691 ms"
+   ],
+   "ram_spitze_mb": 1861,
+   "laufzeit_s": 540
+  },
+  "pf-int8": {
+   "faelle": 292,
+   "lesezeit_stderr": [
+    "Stundenleser: 292 Texte, Median 1348 ms, 95 % 2374 ms"
+   ],
+   "ram_spitze_mb": 866,
+   "laufzeit_s": 424
+  },
+  "s-int8": {
+   "faelle": 430,
+   "lesezeit_stderr": [
+    "Stundenleser: 430 Texte, Median 969 ms, 95 % 1514 ms"
+   ],
+   "ram_spitze_mb": 910,
+   "laufzeit_s": 455
+  }
+ },
+ "hinweis": "Die Läufe oben liefen mit niedriger Priorität; Windows drosselt solche Prozesse stark. Für den Betrieb gelten die Werte unter gegenmessung. Einsatzmodell ist auf diesen Fällen trainiert: Ketten sind keine Qualitätsmessung.",
+ "gegenmessung": {
+  "texte": "62 synthetische (jeder 7.), 4 Threads, App-Code",
+  "normale_prioritaet_alle_kerne_ms": {
+   "fp32": [
+    213,
+    283
+   ],
+   "int8": [
+    108,
+    149
+   ]
+  },
+  "normale_prioritaet_9_kerne_ms_zwei_laeufe": {
+   "fp32": [
+    [
+     521,
+     687
+    ],
+    [
+     556,
+     1735
+    ]
+   ],
+   "int8": [
+    [
+     300,
+     1134
+    ],
+    [
+     240,
+     859
+    ]
+   ]
+  },
+  "niedrige_prioritaet_9_kerne_ms": {
+   "fp32": [
+    1686,
+    2454
+   ],
+   "int8": [
+    780,
+    1290
+   ]
+  },
+  "werte": "[Median, 95 %]"
+ },
+ "server": {
+  "abfrage": "POST /api/v1/plan, 3 synthetische Texte je 2-mal, fp32, 4 Threads, ohne E5",
+  "antwortzeit_ms": [
+   274,
+   263,
+   236,
+   239,
+   233
+  ],
+  "antwortzeit_hinweis": "5 der 6 Antwortzeiten aus dem Serverprotokoll",
+  "annahme_aus_stundenmerkmalen": "6 von 6",
+  "ram_mb": 1655,
+  "ram_spitze_mb": 1765
+ }
+}

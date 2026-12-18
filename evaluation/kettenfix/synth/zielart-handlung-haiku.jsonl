@@ -188,3 +188,243 @@
 {"fall": "s-02-033", "zielart": "problemloesen", "handlung": ["act.investigate", "act.create"]}
 {"fall": "s-03-017", "zielart": "kondition", "handlung": ["act.perform_movement", "act.monitor_adjust"]}
 {"fall": "s-03-044", "zielart": "problemloesen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "s-05-001", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "s-05-002", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "s-05-003", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "s-05-004", "zielart": "urteilen", "handlung": ["act.compare", "act.judge"]}
+{"fall": "s-05-005", "zielart": "urteilen", "handlung": ["act.explain", "act.judge"]}
+{"fall": "s-05-006", "zielart": "simulation", "handlung": ["act.negotiate", "act.justify"]}
+{"fall": "s-05-007", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "s-05-008", "zielart": "urteilen", "handlung": ["act.justify"]}
+{"fall": "s-05-009", "zielart": "urteilen", "handlung": ["act.judge", "act.compare"]}
+{"fall": "s-05-010", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "s-05-011", "zielart": "urteilen", "handlung": ["act.compare", "act.judge"]}
+{"fall": "s-05-012", "zielart": "urteilen", "handlung": ["act.judge", "act.analyse"]}
+{"fall": "s-05-013", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "s-05-014", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "s-05-015", "zielart": "urteilen", "handlung": ["act.justify", "act.negotiate"]}
+{"fall": "s-05-016", "zielart": "rezeption", "handlung": ["act.analyse", "act.compare"]}
+{"fall": "s-05-017", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.describe"]}
+{"fall": "s-05-018", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.explain"]}
+{"fall": "s-05-019", "zielart": "konzepte", "handlung": ["act.compare", "act.analyse"]}
+{"fall": "s-05-020", "zielart": "urteilen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "s-05-021", "zielart": "konzepte", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "s-05-022", "zielart": "konzepte", "handlung": ["act.read", "act.analyse"]}
+{"fall": "s-05-023", "zielart": "konzepte", "handlung": ["act.describe", "act.analyse"]}
+{"fall": "s-05-024", "zielart": "problemloesen", "handlung": ["act.read", "act.compare"]}
+{"fall": "s-05-025", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "s-05-026", "zielart": "konzepte", "handlung": ["act.analyse", "act.compare"]}
+{"fall": "s-05-027", "zielart": "rezeption", "handlung": ["act.compare", "act.analyse"]}
+{"fall": "s-05-028", "zielart": "problemloesen", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "s-05-029", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "s-05-030", "zielart": "handlung", "handlung": ["act.analyse", "act.create"]}
+{"fall": "s-05-031", "zielart": "rezeption", "handlung": ["act.analyse", "act.compare"]}
+{"fall": "s-05-032", "zielart": "rezeption", "handlung": ["act.read", "act.explain"]}
+{"fall": "s-05-033", "zielart": "rezeption", "handlung": ["act.listen_watch", "act.describe"]}
+{"fall": "s-05-034", "zielart": "rezeption", "handlung": ["act.analyse", "act.justify"]}
+{"fall": "s-05-035", "zielart": "rezeption", "handlung": ["act.analyse", "act.listen_watch"]}
+{"fall": "s-05-036", "zielart": "rezeption", "handlung": ["act.describe", "act.explain"]}
+{"fall": "s-05-037", "zielart": "rezeption", "handlung": ["act.compare", "act.observe"]}
+{"fall": "s-05-038", "zielart": "rezeption", "handlung": ["act.analyse", "act.justify"]}
+{"fall": "s-05-039", "zielart": "rezeption", "handlung": ["act.analyse", "act.present"]}
+{"fall": "s-05-040", "zielart": "rezeption", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "s-05-041", "zielart": "rezeption", "handlung": ["act.explain", "act.read"]}
+{"fall": "s-05-042", "zielart": "rezeption", "handlung": ["act.observe", "act.describe"]}
+{"fall": "s-05-043", "zielart": "rezeption", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "s-05-044", "zielart": "rezeption", "handlung": ["act.analyse", "act.compare"]}
+{"fall": "s-05-045", "zielart": "rezeption", "handlung": ["act.analyse", "act.judge"]}
+{"fall": "s-05-046", "zielart": "gestalten", "handlung": ["act.write", "act.give_feedback"]}
+{"fall": "s-05-047", "zielart": "konzepte", "handlung": ["act.analyse", "act.explain"]}
+{"fall": "s-05-048", "zielart": "urteilen", "handlung": ["act.give_feedback", "act.plan"]}
+{"fall": "s-05-049", "zielart": "urteilen", "handlung": ["act.give_feedback", "act.investigate"]}
+{"fall": "s-05-050", "zielart": "rezeption", "handlung": ["act.read", "act.give_feedback"]}
+{"fall": "s-05-051", "zielart": "gestalten", "handlung": ["act.give_feedback"]}
+{"fall": "s-05-052", "zielart": "handlung", "handlung": ["act.judge", "act.give_feedback"]}
+{"fall": "s-05-053", "zielart": "bewegung", "handlung": ["act.observe", "act.give_feedback"]}
+{"fall": "s-05-054", "zielart": "urteilen", "handlung": ["act.compare", "act.judge"]}
+{"fall": "s-05-055", "zielart": "urteilen", "handlung": ["act.judge", "act.give_feedback"]}
+{"fall": "s-05-056", "zielart": "urteilen", "handlung": ["act.give_feedback", "act.judge"]}
+{"fall": "s-05-057", "zielart": "gestalten", "handlung": ["act.read", "act.give_feedback"]}
+{"fall": "s-05-058", "zielart": "urteilen", "handlung": ["act.judge", "act.give_feedback"]}
+{"fall": "s-05-059", "zielart": "urteilen", "handlung": ["act.judge", "act.give_feedback"]}
+{"fall": "s-05-060", "zielart": "gestalten", "handlung": ["act.give_feedback", "act.monitor_adjust"]}
+{"fall": "s-06-001", "zielart": "konzepte", "handlung": ["act.explore", "act.ask"]}
+{"fall": "s-06-002", "zielart": "fakten", "handlung": ["act.recall", "act.ask"]}
+{"fall": "s-06-003", "zielart": "konzepte", "handlung": ["act.explore", "act.ask"]}
+{"fall": "s-06-004", "zielart": "erfahrung", "handlung": ["act.observe", "act.ask"]}
+{"fall": "s-06-005", "zielart": "erfahrung", "handlung": ["act.ask", "act.plan"]}
+{"fall": "s-06-006", "zielart": "erfahrung", "handlung": ["act.describe", "act.ask"]}
+{"fall": "s-06-007", "zielart": "konzepte", "handlung": ["act.explore", "act.ask"]}
+{"fall": "s-06-008", "zielart": "konzepte", "handlung": ["act.explore"]}
+{"fall": "s-06-009", "zielart": "erfahrung", "handlung": ["act.observe", "act.ask"]}
+{"fall": "s-06-010", "zielart": "problemloesen", "handlung": ["act.explore", "act.ask"]}
+{"fall": "s-06-011", "zielart": "konzepte", "handlung": ["act.describe", "act.ask"]}
+{"fall": "s-06-012", "zielart": "fakten", "handlung": ["act.listen_watch"]}
+{"fall": "s-06-013", "zielart": "fakten", "handlung": ["act.listen_watch", "act.ask"]}
+{"fall": "s-06-014", "zielart": "erfahrung", "handlung": ["act.describe", "act.ask"]}
+{"fall": "s-06-015", "zielart": "rezeption", "handlung": ["act.ask", "act.justify"]}
+{"fall": "s-06-016", "zielart": "fakten", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "s-06-017", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "s-06-018", "zielart": "konzepte", "handlung": ["act.describe", "act.explain"]}
+{"fall": "s-06-019", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "s-06-020", "zielart": "konzepte", "handlung": ["act.investigate", "act.present"]}
+{"fall": "s-06-021", "zielart": "fakten", "handlung": ["act.read", "act.describe"]}
+{"fall": "s-06-022", "zielart": "konzepte", "handlung": ["act.explain", "act.compare"]}
+{"fall": "s-06-023", "zielart": "konzepte", "handlung": ["act.read", "act.explain"]}
+{"fall": "s-06-024", "zielart": "fakten", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "s-06-025", "zielart": "rezeption", "handlung": ["act.analyse", "act.present"]}
+{"fall": "s-06-026", "zielart": "urteilen", "handlung": ["act.judge", "act.explain"]}
+{"fall": "s-06-027", "zielart": "konzepte", "handlung": ["act.investigate", "act.compare"]}
+{"fall": "s-06-028", "zielart": "fakten", "handlung": ["act.explain", "act.describe"]}
+{"fall": "s-06-029", "zielart": "prozeduren", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "s-06-030", "zielart": "konzepte", "handlung": ["act.investigate", "act.compare"]}
+{"fall": "s-06-031", "zielart": "prozeduren", "handlung": ["act.ask"]}
+{"fall": "s-06-032", "zielart": "prozeduren", "handlung": ["act.describe"]}
+{"fall": "s-06-033", "zielart": "prozeduren", "handlung": ["act.describe", "act.ask"]}
+{"fall": "s-06-034", "zielart": "urteilen", "handlung": ["act.justify", "act.give_feedback"]}
+{"fall": "s-06-035", "zielart": "prozeduren", "handlung": ["act.ask"]}
+{"fall": "s-06-036", "zielart": "erfahrung", "handlung": ["act.describe", "act.ask"]}
+{"fall": "s-06-037", "zielart": "prozeduren", "handlung": ["act.ask", "act.describe"]}
+{"fall": "s-06-038", "zielart": "prozeduren", "handlung": ["act.ask"]}
+{"fall": "s-06-039", "zielart": "handlung", "handlung": ["act.ask", "act.explain"]}
+{"fall": "s-06-040", "zielart": "prozeduren", "handlung": ["act.ask", "act.present"]}
+{"fall": "s-06-041", "zielart": "prozeduren", "handlung": ["act.explain", "act.justify"]}
+{"fall": "s-06-042", "zielart": "prozeduren", "handlung": ["act.ask", "act.explain"]}
+{"fall": "s-06-043", "zielart": "prozeduren", "handlung": ["act.present", "act.give_feedback"]}
+{"fall": "s-06-044", "zielart": "prozeduren", "handlung": ["act.ask", "act.describe"]}
+{"fall": "s-06-045", "zielart": "prozeduren", "handlung": ["act.describe"]}
+{"fall": "s-06-046", "zielart": "simulation", "handlung": ["act.negotiate"]}
+{"fall": "s-06-047", "zielart": "simulation", "handlung": ["act.negotiate", "act.give_feedback"]}
+{"fall": "s-06-048", "zielart": "simulation", "handlung": ["act.negotiate", "act.judge"]}
+{"fall": "s-06-049", "zielart": "simulation", "handlung": ["act.explore", "act.give_feedback"]}
+{"fall": "s-06-050", "zielart": "simulation", "handlung": ["act.negotiate"]}
+{"fall": "s-06-051", "zielart": "simulation", "handlung": ["act.negotiate", "act.give_feedback"]}
+{"fall": "s-06-052", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.describe"]}
+{"fall": "s-06-053", "zielart": "simulation", "handlung": ["act.negotiate", "act.compare"]}
+{"fall": "s-06-054", "zielart": "simulation", "handlung": ["act.ask", "act.give_feedback"]}
+{"fall": "s-06-055", "zielart": "simulation", "handlung": ["act.negotiate", "act.give_feedback"]}
+{"fall": "s-06-056", "zielart": "urteilen", "handlung": ["act.judge", "act.justify"]}
+{"fall": "s-06-057", "zielart": "simulation", "handlung": ["act.plan", "act.monitor_adjust"]}
+{"fall": "s-06-058", "zielart": "simulation", "handlung": ["act.give_feedback"]}
+{"fall": "s-06-059", "zielart": "rezeption", "handlung": ["act.perform_artistic", "act.explain"]}
+{"fall": "s-06-060", "zielart": "urteilen", "handlung": ["act.justify", "act.judge"]}
+{"fall": "s-07-001", "zielart": "rezeption", "handlung": ["act.investigate", "act.present"]}
+{"fall": "s-07-002", "zielart": "fakten", "handlung": ["act.read", "act.present"]}
+{"fall": "s-07-003", "zielart": "konzepte", "handlung": ["act.explain", "act.investigate"]}
+{"fall": "s-07-004", "zielart": "konzepte", "handlung": ["act.investigate", "act.present"]}
+{"fall": "s-07-005", "zielart": "prozeduren", "handlung": ["act.investigate", "act.present"]}
+{"fall": "s-07-006", "zielart": "rezeption", "handlung": ["act.investigate", "act.present"]}
+{"fall": "s-07-007", "zielart": "urteilen", "handlung": ["act.investigate", "act.judge"]}
+{"fall": "s-07-008", "zielart": "fakten", "handlung": ["act.investigate", "act.present"]}
+{"fall": "s-07-009", "zielart": "konzepte", "handlung": ["act.investigate", "act.present"]}
+{"fall": "s-07-010", "zielart": "urteilen", "handlung": ["act.investigate", "act.present"]}
+{"fall": "s-07-011", "zielart": "rezeption", "handlung": ["act.investigate", "act.present"]}
+{"fall": "s-07-012", "zielart": "konzepte", "handlung": ["act.investigate", "act.create"]}
+{"fall": "s-07-013", "zielart": "prozeduren", "handlung": ["act.present", "act.explore"]}
+{"fall": "s-07-014", "zielart": "konzepte", "handlung": ["act.investigate", "act.explain"]}
+{"fall": "s-07-015", "zielart": "fakten", "handlung": ["act.investigate", "act.present"]}
+{"fall": "s-07-016", "zielart": "erfahrung", "handlung": ["act.describe"]}
+{"fall": "s-07-017", "zielart": "erfahrung", "handlung": ["act.describe", "act.judge"]}
+{"fall": "s-07-018", "zielart": "erfahrung", "handlung": ["act.monitor_adjust", "act.analyse"]}
+{"fall": "s-07-019", "zielart": "erfahrung", "handlung": ["act.describe", "act.analyse"]}
+{"fall": "s-07-020", "zielart": "erfahrung", "handlung": ["act.monitor_adjust", "act.analyse"]}
+{"fall": "s-07-021", "zielart": "erfahrung", "handlung": ["act.describe"]}
+{"fall": "s-07-022", "zielart": "erfahrung", "handlung": ["act.describe"]}
+{"fall": "s-07-023", "zielart": "erfahrung", "handlung": ["act.describe", "act.plan"]}
+{"fall": "s-07-024", "zielart": "erfahrung", "handlung": ["act.monitor_adjust", "act.describe"]}
+{"fall": "s-07-025", "zielart": "erfahrung", "handlung": ["act.describe", "act.explain"]}
+{"fall": "s-07-026", "zielart": "erfahrung", "handlung": ["act.describe", "act.give_feedback"]}
+{"fall": "s-07-027", "zielart": "erfahrung", "handlung": ["act.describe", "act.give_feedback"]}
+{"fall": "s-07-028", "zielart": "erfahrung", "handlung": ["act.describe", "act.compare"]}
+{"fall": "s-07-029", "zielart": "erfahrung", "handlung": ["act.compare", "act.ask"]}
+{"fall": "s-07-030", "zielart": "erfahrung", "handlung": ["act.describe", "act.give_feedback"]}
+{"fall": "s-07-031", "zielart": "konzepte", "handlung": ["act.ask", "act.compare"]}
+{"fall": "s-07-032", "zielart": "rezeption", "handlung": ["act.listen_watch", "act.recall"]}
+{"fall": "s-07-033", "zielart": "rezeption", "handlung": ["act.compare", "act.describe"]}
+{"fall": "s-07-034", "zielart": "konzepte", "handlung": ["act.listen_watch", "act.ask"]}
+{"fall": "s-07-035", "zielart": "konzepte", "handlung": ["act.listen_watch"]}
+{"fall": "s-07-036", "zielart": "konzepte", "handlung": ["act.listen_watch", "act.explain"]}
+{"fall": "s-07-037", "zielart": "rezeption", "handlung": ["act.listen_watch", "act.observe"]}
+{"fall": "s-07-038", "zielart": "rezeption", "handlung": ["act.observe", "act.describe"]}
+{"fall": "s-07-039", "zielart": "erfahrung", "handlung": ["act.listen_watch", "act.ask"]}
+{"fall": "s-07-040", "zielart": "rezeption", "handlung": ["act.listen_watch", "act.ask"]}
+{"fall": "s-07-041", "zielart": "konzepte", "handlung": ["act.listen_watch", "act.ask"]}
+{"fall": "s-07-042", "zielart": "konzepte", "handlung": ["act.listen_watch", "act.ask"]}
+{"fall": "s-07-043", "zielart": "rezeption", "handlung": ["act.listen_watch", "act.create"]}
+{"fall": "s-07-044", "zielart": "rezeption", "handlung": ["act.listen_watch", "act.explain"]}
+{"fall": "s-07-045", "zielart": "konzepte", "handlung": ["act.listen_watch", "act.ask"]}
+{"fall": "s-07-046", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-07-047", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-07-048", "zielart": "fakten", "handlung": ["act.recall", "act.describe"]}
+{"fall": "s-07-049", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-07-050", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-07-051", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-07-052", "zielart": "fakten", "handlung": ["act.recall", "act.write"]}
+{"fall": "s-07-053", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-07-054", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-07-055", "zielart": "fakten", "handlung": ["act.recall", "act.explain"]}
+{"fall": "s-07-056", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-07-057", "zielart": "fakten", "handlung": ["act.recall", "act.read"]}
+{"fall": "s-07-058", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-07-059", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-07-060", "zielart": "fakten", "handlung": ["act.recall"]}
+{"fall": "s-08-001", "zielart": "fakten", "handlung": ["act.observe"]}
+{"fall": "s-08-002", "zielart": "prozeduren", "handlung": ["act.investigate", "act.observe"]}
+{"fall": "s-08-003", "zielart": "prozeduren", "handlung": ["act.observe", "act.plan"]}
+{"fall": "s-08-004", "zielart": "konzepte", "handlung": ["act.observe", "act.describe"]}
+{"fall": "s-08-005", "zielart": "prozeduren", "handlung": ["act.execute_procedure", "act.observe"]}
+{"fall": "s-08-006", "zielart": "prozeduren", "handlung": ["act.observe", "act.describe"]}
+{"fall": "s-08-007", "zielart": "prozeduren", "handlung": ["act.observe", "act.analyse"]}
+{"fall": "s-08-008", "zielart": "handlung", "handlung": ["act.observe", "act.analyse"]}
+{"fall": "s-08-009", "zielart": "konzepte", "handlung": ["act.investigate", "act.observe"]}
+{"fall": "s-08-010", "zielart": "prozeduren", "handlung": ["act.observe"]}
+{"fall": "s-08-011", "zielart": "prozeduren", "handlung": ["act.analyse", "act.give_feedback"]}
+{"fall": "s-08-012", "zielart": "handlung", "handlung": ["act.observe", "act.write"]}
+{"fall": "s-08-013", "zielart": "prozeduren", "handlung": ["act.observe", "act.analyse"]}
+{"fall": "s-08-014", "zielart": "prozeduren", "handlung": ["act.observe", "act.monitor_adjust"]}
+{"fall": "s-08-015", "zielart": "prozeduren", "handlung": ["act.investigate"]}
+{"fall": "s-08-016", "zielart": "prozeduren", "handlung": ["act.translate"]}
+{"fall": "s-08-017", "zielart": "gestalten", "handlung": ["act.write", "act.translate"]}
+{"fall": "s-08-018", "zielart": "gestalten", "handlung": ["act.translate", "act.justify"]}
+{"fall": "s-08-019", "zielart": "prozeduren", "handlung": ["act.translate", "act.ask"]}
+{"fall": "s-08-020", "zielart": "rezeption", "handlung": ["act.translate", "act.explain"]}
+{"fall": "s-08-021", "zielart": "rezeption", "handlung": ["act.translate", "act.explain"]}
+{"fall": "s-08-022", "zielart": "handlung", "handlung": ["act.explain", "act.translate"]}
+{"fall": "s-08-023", "zielart": "gestalten", "handlung": ["act.translate", "act.compare"]}
+{"fall": "s-08-024", "zielart": "gestalten", "handlung": ["act.write", "act.create"]}
+{"fall": "s-08-025", "zielart": "rezeption", "handlung": ["act.translate", "act.compare"]}
+{"fall": "s-08-026", "zielart": "gestalten", "handlung": ["act.write", "act.give_feedback"]}
+{"fall": "s-08-027", "zielart": "gestalten", "handlung": ["act.explain", "act.translate"]}
+{"fall": "s-08-028", "zielart": "konzepte", "handlung": ["act.translate", "act.explain"]}
+{"fall": "s-08-029", "zielart": "handlung", "handlung": ["act.explain"]}
+{"fall": "s-08-030", "zielart": "bewegung", "handlung": ["act.translate", "act.perform_movement"]}
+{"fall": "s-08-031", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "s-08-032", "zielart": "gestalten", "handlung": ["act.perform_artistic", "act.perform_movement"]}
+{"fall": "s-08-033", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "s-08-034", "zielart": "gestalten", "handlung": ["act.create", "act.perform_movement"]}
+{"fall": "s-08-035", "zielart": "prozeduren", "handlung": ["act.present", "act.give_feedback"]}
+{"fall": "s-08-036", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "s-08-037", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "s-08-038", "zielart": "handlung", "handlung": ["act.present"]}
+{"fall": "s-08-039", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "s-08-040", "zielart": "rezeption", "handlung": ["act.read", "act.perform_artistic"]}
+{"fall": "s-08-041", "zielart": "bewegung", "handlung": ["act.perform_movement", "act.create"]}
+{"fall": "s-08-042", "zielart": "handlung", "handlung": ["act.present"]}
+{"fall": "s-08-043", "zielart": "gestalten", "handlung": ["act.perform_artistic"]}
+{"fall": "s-08-044", "zielart": "gestalten", "handlung": ["act.perform_artistic", "act.give_feedback"]}
+{"fall": "s-08-045", "zielart": "handlung", "handlung": ["act.perform_artistic", "act.give_feedback"]}
+{"fall": "s-08-046", "zielart": "urteilen", "handlung": ["act.negotiate", "act.justify"]}
+{"fall": "s-08-047", "zielart": "simulation", "handlung": ["act.negotiate"]}
+{"fall": "s-08-048", "zielart": "simulation", "handlung": ["act.negotiate"]}
+{"fall": "s-08-049", "zielart": "problemloesen", "handlung": ["act.create", "act.negotiate"]}
+{"fall": "s-08-050", "zielart": "urteilen", "handlung": ["act.negotiate", "act.justify"]}
+{"fall": "s-08-051", "zielart": "simulation", "handlung": ["act.negotiate"]}
+{"fall": "s-08-052", "zielart": "problemloesen", "handlung": ["act.negotiate", "act.plan"]}
+{"fall": "s-08-053", "zielart": "urteilen", "handlung": ["act.negotiate", "act.justify"]}
+{"fall": "s-08-054", "zielart": "simulation", "handlung": ["act.negotiate", "act.justify"]}
+{"fall": "s-08-055", "zielart": "gestalten", "handlung": ["act.negotiate", "act.create"]}
+{"fall": "s-08-056", "zielart": "urteilen", "handlung": ["act.justify", "act.negotiate"]}
+{"fall": "s-08-057", "zielart": "handlung", "handlung": ["act.plan", "act.negotiate"]}
+{"fall": "s-08-058", "zielart": "simulation", "handlung": ["act.negotiate", "act.compare"]}
+{"fall": "s-08-059", "zielart": "problemloesen", "handlung": ["act.plan", "act.negotiate"]}
+{"fall": "s-08-060", "zielart": "problemloesen", "handlung": ["act.negotiate", "act.create"]}

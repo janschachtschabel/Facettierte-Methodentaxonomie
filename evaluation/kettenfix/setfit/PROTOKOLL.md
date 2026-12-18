@@ -79,3 +79,75 @@ Ein V3-Modell müsste für die App ebenfalls nach ONNX exportiert werden; die K�
 Zeiten, Größe, Klassenzahl). Skripte: `scripts/kettenfix/kopf_lauf.py` (V1a/V2a), `setfit_lauf.py` (V1b),
 `mehrkopf_lauf.py` (V3). `texte.mts` lädt `pruefe.ts` jetzt über `pathToFileURL` (unter Windows brach der Import ab).
 Texte und Modellgewichte liegen nur lokal (`..\setfit-lokal\`).
+
+# PC 2: deutsche und neuere Encoder, Kreuzvalidierung, Einsatzmodell (17./18.12.2026)
+
+Auftrag: `AUFTRAG-PC-2.md`, unterwegs erweitert (Modellvergleich auf Jans Wunsch, Einsatzmodell auf `daten-final.jsonl`,
+Messung im App-Code). Gleiches Gerät. Alle Läufe: gemeinsamer Encoder mit 10 Köpfen, 6 Epochen, LR 3e-5, Kopf-LR 2e-3,
+Batch 16, Seed 42. Der Auftrag nennt LR 5e-5; V3b lief laut Metrikdatei mit 3e-5, also wurde 3e-5 genommen.
+
+## Modellvergleich auf test (292 Fälle, Genauigkeit / Makro-F1)
+
+| Modell (alle MIT) | Kette | Handlung | Mittel 10 Ziele | Training | Größe fp32 |
+|---|---|---|---|---|---|
+| xlm-roberta-base (V3b) | 0,464 / 0,329 | 0,346 / 0,261 | 0,600 / 0,424 | 78 min | 1.113 MB |
+| mmBERT-small (V4a) | 0,433 / 0,272 | 0,346 / 0,233 | 0,592 / 0,383 | 25 min | 562 MB |
+| mmBERT-base (V4b) | 0,505 / 0,324 | 0,387 / 0,250 | 0,630 / 0,417 | 48 min | 1.228 MB |
+| gbert-base (V4c) | 0,471 / 0,373 | 0,360 / 0,219 | 0,629 / 0,462 | 35 min | 440 MB |
+| **gbert-large (V4d)** | 0,485 / 0,341 | 0,421 / 0,322 | **0,653 / 0,487** | 82 min | 1.340 MB |
+
+Wahl: gbert-large (von Jan bestätigt). Makro-F1 im Mittel aus Kette und Handlung 0,332 gegen 0,296 (gbert-base) und 0,287
+(mmBERT-base). Bootstrap über die Testfälle, 95 %: Vorsprung vor gbert-base 0,002 bis 0,076, vor mmBERT-base -0,008 bis
+0,093, also knapp bzw. nicht gesichert. ModernGBERT entfiel wegen der Lizenz (nur Forschung), gelectra nach Jans Auswahl.
+
+## Kreuzvalidierte Lesungen
+
+`vorhersagen-v4-gbert-large-oof.jsonl`: 3 Falten, alle 668 Trainingsfälle je einmal. Kette 0,583 / 0,539, Handlung
+0,513 / 0,406. Je Falte 54 bis 58 min. `vorhersagen-v3b-oof.jsonl` enthält nur Falte 1 (xlm-roberta, abgebrochen).
+
+## Einsatzmodell und ONNX
+
+Training auf allen 1200 Fällen aus `daten-final.jsonl` (14 Arbeitsgegenstände, 33 Ketten), 5,4 h mit gedrosselter CPU.
+Für dieses Modell gibt es keine ungesehenen Fälle und damit keine eigene Qualitätszahl. Es liegt nur lokal unter
+`models/stundenleser/`; Prüfsummen und Parität: `export-stundenleser-gbert-large.json`. fp32 wählt auf 100 Texten immer
+denselben Wert wie PyTorch. Die Zeiten in dieser Datei sind gedrosselt gemessen.
+
+## Was die Verkleinerung kostet (Modell aus Falte 3, 222 ungesehene Fälle)
+
+| Fassung | Kette | Handlung | Mittel 10 Ziele | Wert wie fp32 | Größe |
+|---|---|---|---|---|---|
+| fp32 | 0,585 / 0,523 | 0,487 / 0,392 | 0,677 / 0,567 | – | 1.340 MB |
+| int8 dynamisch (wie exportiert) | 0,525 / 0,455 | 0,441 / 0,310 | 0,655 / 0,489 | 89,2 % | 337 MB |
+| int8 je Kanal, reduzierter Bereich | 0,548 / 0,473 | 0,464 / 0,337 | 0,665 / 0,532 | 91,9 % | 338 MB |
+| 8 Bit blockweise (MatMulNBits) | 0,580 / 0,516 | 0,482 / 0,381 | 0,676 / 0,562 | 99,6 % | 471 MB |
+| 4 Bit blockweise | 0,534 / 0,484 | 0,460 / 0,353 | 0,670 / 0,557 | 93,9 % | 320 MB |
+
+int8 je Kanal ohne reduzierten Bereich bricht ein (Mittel 0,351 / 0,100). 8 Bit blockweise hält die Qualität bei einem
+Drittel der Größe, brauchte im selben Lauf aber rund doppelt so lange wie fp32 (473 gegen 232 ms, gedrosselt).
+Empfehlung: fp32; bei knappem Speicher 8 Bit blockweise, nicht das exportierte int8.
+
+## Messung im App-Code (Stand 4e8aae1)
+
+Lesezeit je Text, 4 Threads, Median / 95 %:
+
+| Bedingung | fp32 | int8 |
+|---|---|---|
+| normale Priorität, alle Kerne verfügbar (62 Texte) | 213 / 283 ms | 108 / 149 ms |
+| niedrige Priorität, 9 von 16 logischen Kernen: p+f (292) | 1017 / 3338 ms | 1348 / 2374 ms |
+| niedrige Priorität, 9 von 16 logischen Kernen: s (430) | 741 / 2691 ms | 969 / 1514 ms |
+
+Die niedrige Priorität verlangsamt das Lesen etwa auf das Dreifache; für den Betrieb zählt die erste Zeile. Speicherspitze
+des Node-Prozesses: 1,86 GB (fp32), 0,87 bis 0,91 GB (int8). fp32 und int8 wählen bei 90,1 % (p+f) bzw. 93,7 % (s)
+dieselbe Kette. **Keine Qualitätsmessung:** Das Einsatzmodell wurde auf genau diesen Fällen trainiert.
+
+Server mit fp32: 6 von 6 Abfragen an `POST /api/v1/plan` zeigen die Annahme „aus den Stundenmerkmalen gewählt“,
+Antwortzeit 233 bis 274 ms, 1,66 GB Arbeitsspeicher (ohne E5).
+
+## Auffälligkeiten
+
+- `deepset/gbert-*`: `BertTokenizerFast` und `BertModel` direkt laden (`--tokenizer=bert`), dann keine [UNK].
+- Ein Neustart des PCs brach Falte 1 ab; seither sichert `--zwischenstand` nach jeder Epoche (Fortsetzung bitgleich geprüft).
+- `plaene.mts` braucht unter Windows `pathToFileURL` für die dynamischen Importe; hier nur lokal angepasst.
+
+Dateien: `metriken-v4*`, `vorhersagen-v4*` (`-s2` = Zusatzfälle s-05 bis s-08), `vektoren-*.npz`, `int8-gbert-large-*.json`,
+`server-gbert-large-*`. Skripte: `mehrkopf_lauf.py`, `vektoren.py`, `onnx_export.py`, `int8_pruefung.py`.

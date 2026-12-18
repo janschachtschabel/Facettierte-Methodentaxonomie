@@ -3,6 +3,8 @@
 # blinden Gold-Labels. Trainiert auf allen echten Gold-Fällen ohne passt_keine und den Zusatzfällen (synth).
 #   python3 scripts/kettenmodell/trainiere_werte.py [--ohne=pf] [--ag=v3|v2] [--ziel=data/kettenwerte.json]
 # --ohne=pf lässt Prüf- und Frischsatz aus (fairer Vergleich auf diesen Sätzen).
+# --lesung=<jsonl> ersetzt die Haiku-Lesung je Fall durch eine andere (Format wie FMT_LESEN, z. B. kreuzvalidierte
+# Lesungen eines lokalen Modells, Bericht 3.13); Fälle ohne Zeile dort fallen weg.
 import json,sys,warnings,numpy as np
 warnings.filterwarnings('ignore')
 from sklearn.linear_model import LogisticRegression
@@ -18,6 +20,10 @@ V=L(E+'llm/neue-merkmale-v2-haiku.jsonl')
 if arg.get('ag','v3')=='v3':
   for f,d in L('evaluation/arbeitsgegenstand-v3/szenarien-haiku.jsonl').items():
     if f in V: V[f]['arbeitsgegenstand']=d['arbeitsgegenstand']
+if arg.get('lesung'):
+  LES=L(arg['lesung'])
+  LZ={f:{'zielart':d.get('zielart'),'handlung':d.get('handlung')} for f,d in LES.items()}
+  V={f:{k:d.get(k) for k in ('ausgangspunkt','arbeitsgegenstand','hauptarbeitsform','produkt','funktion','organisation','vorlauf')} for f,d in LES.items()}
 FELD={'ausgangspunkt':'ausgangspunkt','arbeitsgegenstand':'arbeitsgegenstand','hauptarbeitsform':'hauptarbeitsform','produkt':'stundenprodukt','funktion':'stundenfunktion','organisation':'sozialform','vorlauf':'vorlauf'}
 def merkmale(f):
   d={}; l=LZ.get(f,{})

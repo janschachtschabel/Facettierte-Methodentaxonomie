@@ -1,0 +1,126 @@
+{
+ "quelle": "C:/Users/jan/github/setfit-lokal/stundenleser",
+ "basismodell": "deepset/gbert-large",
+ "ziele": [
+  "ausgangspunkt",
+  "arbeitsgegenstand",
+  "hauptarbeitsform",
+  "stundenprodukt",
+  "stundenfunktion",
+  "sozialform",
+  "vorlauf",
+  "zielart",
+  "handlung",
+  "kette"
+ ],
+ "dateien": {
+  "koepfe.json": {
+   "bytes": 3238,
+   "sha256": "d587e398ba1ab52b0993eec42579c90d26999332bd068555b0f2a0870ab40124"
+  },
+  "model.int8.onnx": {
+   "bytes": 336508921,
+   "sha256": "80e675ac4c60bd9bcf4b130a42303ac5fed9be29d53c1e6730fa56c578885fbb"
+  },
+  "model.onnx": {
+   "bytes": 1339640487,
+   "sha256": "810b2fd37afd39932025fd8a5103c79f9a71aa854c3c05dd4a110422a20da173"
+  },
+  "tokenizer.json": {
+   "bytes": 729314,
+   "sha256": "76baddc0e48f2cffcf357a399e0e4071eaaf5bd7cea805944105bfafd984761c"
+  }
+ },
+ "paritaet": {
+  "fp32": {
+   "ausgangspunkt": {
+    "max_abw": 8e-05,
+    "gleiche_top1": 1.0
+   },
+   "arbeitsgegenstand": {
+    "max_abw": 0.0,
+    "gleiche_top1": 1.0
+   },
+   "hauptarbeitsform": {
+    "max_abw": 0.0,
+    "gleiche_top1": 1.0
+   },
+   "stundenprodukt": {
+    "max_abw": 0.0,
+    "gleiche_top1": 1.0
+   },
+   "stundenfunktion": {
+    "max_abw": 1e-05,
+    "gleiche_top1": 1.0
+   },
+   "sozialform": {
+    "max_abw": 0.00018,
+    "gleiche_top1": 1.0
+   },
+   "vorlauf": {
+    "max_abw": 0.0,
+    "gleiche_top1": 1.0
+   },
+   "zielart": {
+    "max_abw": 2e-05,
+    "gleiche_top1": 1.0
+   },
+   "handlung": {
+    "max_abw": 1e-05,
+    "gleiche_top1": 1.0
+   },
+   "kette": {
+    "max_abw": 3e-05,
+    "gleiche_top1": 1.0
+   }
+  },
+  "int8": {
+   "ausgangspunkt": {
+    "max_abw": 0.57986,
+    "gleiche_top1": 0.97
+   },
+   "arbeitsgegenstand": {
+    "max_abw": 0.47289,
+    "gleiche_top1": 0.95
+   },
+   "hauptarbeitsform": {
+    "max_abw": 0.56953,
+    "gleiche_top1": 0.96
+   },
+   "stundenprodukt": {
+    "max_abw": 0.54562,
+    "gleiche_top1": 0.85
+   },
+   "stundenfunktion": {
+    "max_abw": 0.68418,
+    "gleiche_top1": 0.91
+   },
+   "sozialform": {
+    "max_abw": 0.76714,
+    "gleiche_top1": 0.81
+   },
+   "vorlauf": {
+    "max_abw": 0.41143,
+    "gleiche_top1": 1.0
+   },
+   "zielart": {
+    "max_abw": 0.61213,
+    "gleiche_top1": 0.96
+   },
+   "handlung": {
+    "max_abw": 0.47275,
+    "gleiche_top1": 0.92
+   },
+   "kette": {
+    "max_abw": 0.52299,
+    "gleiche_top1": 0.94
+   }
+  }
+ },
+ "inferenz_ms_median_batch1": {
+  "fp32_1thread": 735.6,
+  "fp32_4thread": 602.4,
+  "int8_1thread": 374.8,
+  "int8_4thread": 334.0
+ }
+}
