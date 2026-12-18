@@ -1,0 +1,188 @@
+{
+ "hinweis": "Falte 3/3 (222 ungesehene Fälle), [Genauigkeit, Makro-F1, Top-1 wie fp32]; blockweise: MatMulNBits, Block 32, accuracy_level 4; Zeiten bei niedriger Priorität, nur untereinander vergleichbar",
+ "varianten": {
+  "fp32": {
+   "mb": 1340,
+   "ms_median_4threads": 231.7,
+   "mittel": [
+    0.6774,
+    0.5667,
+    1.0
+   ],
+   "ziele": {
+    "ausgangspunkt": [
+     0.7297,
+     0.6523,
+     1.0
+    ],
+    "arbeitsgegenstand": [
+     0.6577,
+     0.6086,
+     1.0
+    ],
+    "hauptarbeitsform": [
+     0.6802,
+     0.6502,
+     1.0
+    ],
+    "stundenprodukt": [
+     0.6351,
+     0.5888,
+     1.0
+    ],
+    "stundenfunktion": [
+     0.8378,
+     0.4396,
+     1.0
+    ],
+    "sozialform": [
+     0.5856,
+     0.4296,
+     1.0
+    ],
+    "vorlauf": [
+     0.9775,
+     0.8019,
+     1.0
+    ],
+    "zielart": [
+     0.5991,
+     0.5803,
+     1.0
+    ],
+    "handlung": [
+     0.4865,
+     0.3924,
+     1.0
+    ],
+    "kette": [
+     0.5845,
+     0.5234,
+     1.0
+    ]
+   }
+  },
+  "nbits8": {
+   "mb": 471,
+   "ms_median_4threads": 472.7,
+   "mittel": [
+    0.6756,
+    0.5623,
+    0.9955
+   ],
+   "ziele": {
+    "ausgangspunkt": [
+     0.7297,
+     0.6523,
+     1.0
+    ],
+    "arbeitsgegenstand": [
+     0.6577,
+     0.6099,
+     0.9955
+    ],
+    "hauptarbeitsform": [
+     0.6712,
+     0.6427,
+     0.9865
+    ],
+    "stundenprodukt": [
+     0.6351,
+     0.5888,
+     1.0
+    ],
+    "stundenfunktion": [
+     0.8378,
+     0.4396,
+     1.0
+    ],
+    "sozialform": [
+     0.5856,
+     0.4296,
+     1.0
+    ],
+    "vorlauf": [
+     0.973,
+     0.7787,
+     0.9955
+    ],
+    "zielart": [
+     0.6036,
+     0.5838,
+     0.9955
+    ],
+    "handlung": [
+     0.482,
+     0.3808,
+     0.9955
+    ],
+    "kette": [
+     0.5799,
+     0.5164,
+     0.9865
+    ]
+   }
+  },
+  "nbits4": {
+   "mb": 320,
+   "ms_median_4threads": 463.4,
+   "mittel": [
+    0.6696,
+    0.5567,
+    0.9392
+   ],
+   "ziele": {
+    "ausgangspunkt": [
+     0.7207,
+     0.6335,
+     0.9414
+    ],
+    "arbeitsgegenstand": [
+     0.6667,
+     0.6089,
+     0.955
+    ],
+    "hauptarbeitsform": [
+     0.6441,
+     0.6112,
+     0.9234
+    ],
+    "stundenprodukt": [
+     0.6532,
+     0.6053,
+     0.955
+    ],
+    "stundenfunktion": [
+     0.8468,
+     0.4571,
+     0.973
+    ],
+    "sozialform": [
+     0.5946,
+     0.4313,
+     0.9234
+    ],
+    "vorlauf": [
+     0.9775,
+     0.8019,
+     1.0
+    ],
+    "zielart": [
+     0.5991,
+     0.5807,
+     0.9459
+    ],
+    "handlung": [
+     0.4595,
+     0.3532,
+     0.8919
+    ],
+    "kette": [
+     0.5342,
+     0.4839,
+     0.8829
+    ]
+   }
+  }
+ }
+}
