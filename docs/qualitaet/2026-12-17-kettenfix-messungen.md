@@ -297,6 +297,28 @@ Kettenwahl (fair: Kettenmodell nur auf 300er+WLO, Wertetabelle nur auf den Train
 
 Ergebnis: Kein lokales Modell hebt die Kettenwahl ohne LLM messbar; die schwächeren schaden. Nur V3b mit Sicherheitsschwelle liegt knapp und nicht signifikant vorn, bei 1,1 GB Modell und rund 200 ms je Text. Nicht übernommen. Der Abstand zu Haiku zeigt, dass der Hebel weiter das Lesen ist; ohne LLM bleibt die Kettenwahl beim Stand aus 3.5. Naheliegende nächste Hebel wären mehr Trainingsfälle je seltenem Wert und eine Wertetabelle, die auf den (fehlerhaften) Modell-Lesungen statt auf Haiku-Lesungen trainiert ist; beides ist nicht gemessen.
 
+### 3.13 Lokaler Stundenleser: deutsche Encoder, Kettenwahl, Auslieferung
+
+Anschluss an 3.12. Drei Änderungen an den Daten: 240 weitere synthetische Szenarien für seltene Werte (`s-05` bis `s-08`, Fable geschrieben, blind gelabelt, Haiku-Lesung Fassung 2), die neue Entwurfskette „Gemeinsam entscheiden“ (`entscheiden`, Harvard-Konzept, Nominal Group Technique, Klassenrat) und eine Neulabelung der 38 Gold-Fälle ohne passende Kette mit allen 33 Ketten (auftakt 12, entscheiden 6, erkundung 3, recherche 2, weiter ohne Kette 8). Die Wertetabelle ist auf 1192 Fällen neu trainiert (blind 18:14 gegen die alte, n. s.).
+
+Modellvergleich (Jans PC, Protokoll V3b: Mehrkopf-Feinabstimmung, 6 Epochen; Training auf 668 Fällen, Test 292, frische seltene Fälle s2 234; nur MIT-lizenzierte Encoder, ModernGBERT wegen RAIL-M ausgeschlossen). Kettenwahl fair wie in 3.12 (Kettenmodell nur 300er+WLO, Wertetabelle ohne Prüf-/Frischsatz und für s2 ohne s2), akzeptable Kette:
+
+| Lesung | p+f (291) | gegen ohne | s2 (234) | Makro-F1 Mittel 10 Merkmale | int8 4 Threads | Größe fp32 |
+|---|---:|---:|---:|---:|---:|---:|
+| ohne Lesung | 68,2 % | – | 28,6 % | – | – | – |
+| xlm-roberta-base (V3b, p ≥ 0,5) | 69,9 % | 40:35 | – | 0,42 | – | 1,1 GB |
+| mmBERT-small | 65,8 % | 36:43 | 41,0 % | 0,38 | – | 0,56 GB |
+| mmBERT-base | 73,6 % | 44:28 | 50,9 % | 0,42 | 65 ms | 1,2 GB |
+| gbert-base | 72,3 % | 42:30 | 50,9 % | 0,46 | 46 ms | 0,44 GB |
+| **gbert-large** | **74,0 %** | 49:32 (p = 0,08) | **59,0 %** | 0,49 | 126 ms | 1,3 GB |
+| Haiku (Vergleich) | 79,5 % | 60:27 | 70,1 % | – | – | – |
+
+Lesungen gehen mit p ≥ 0,5 ein, Zielart und Lernhandlung eingeschlossen (nur die sieben Stundenmerkmale: gbert-base 71,2 % / 48,3 %). Blind (Fable, je 120 unterschiedliche Pläne) gbert-base gegen ohne: p+f 67:53 (p = 0,24), s2 89:29 (p < 0,001). Der Gewinn liegt bei den seltenen Situationen, für die die Stundenmerkmale eingeführt wurden; auf dem Prüf- und Frischsatz ist er nicht gesichert.
+
+Gewählt: gbert-large (Jan, 2026-12-18). Kreuzvalidierte Lesungen (3 Falten, 668 Fälle) als Trainingsgrundlage der Wertetabelle verschlechtern die Wahl (p+f 71,9 %, s2 56,0 %); die Tabelle bleibt auf Haiku-Lesungen trainiert. Das Auslieferungsmodell ist auf allen 1200 Fällen trainiert (`evaluation/kettenfix/setfit/daten-final.jsonl`) und nach ONNX exportiert (Mean-Pooling und Softmax-Köpfe im Graphen, Parität fp32 gegen PyTorch: gleiche Spitzenwerte, Abweichung ≤ 2·10⁻⁴). Die dynamische int8-Quantisierung ändert auf einer ungesehenen Falte 11 % der Spitzenwerte (Kette 18 %) und senkt den Makro-F1 im Mittel von 0,57 auf 0,49; ausgeliefert wird fp32.
+
+Einbau: `apps/server/src/embeddings/stundenleser.ts` (ONNX Runtime wie E5, Modell in `models/stundenleser`, ohne Modell abgeschaltet). Der Leser füllt Stundenmerkmale, Zielart und Lernhandlung mit p ≥ 0,5, wenn weder Anfrage noch LLM sie setzen und keine Kette vorgegeben ist; ab drei Stundenmerkmalen wählt die Engine die Kette über die Wertetabelle (3.11). Der Serverweg ergibt dieselbe Quote wie die Messung (`plaene.mts`, `FMT_STUNDENLESER_SIM`: 72,3 % p+f, 50,4 % s2 mit gbert-base). Der Baukasten (KI-frei, Kern im Browser) erhält die gelesenen Werte über `POST /api/text-signals` und füllt damit nur leere Felder; REST und MCP nutzen denselben Weg. Liefert das LLM des Nutzers die Merkmale (MCP), haben dessen Werte Vorrang. Schalter: `FMT_STUNDENLESER_DIR` (none = aus), `_DTYPE`, `_SCHWELLE`, `_THREADS`.
+
 ## 4 Ergebnisse Methodenwahl
 
 ### 4.1 Engine am Methoden-Gold
