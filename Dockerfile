@@ -34,6 +34,12 @@ ENV PORT=8080
 # start into the volume /app/models and keeps answering meanwhile (FMT_E5_DOWNLOAD=0 or FMT_E5_MODEL_DIR=none turn it off).
 ENV FMT_E5_DOWNLOAD=1
 ENV FMT_E5_DTYPE=fp32
+# Stundenleser (gbert-large, ONNX, ca. 1,3 GB, MIT): liest Stundenmerkmale für die Kettenwahl ohne LLM. Wird wie E5 beim
+# ersten Start im Hintergrund ins Volume /app/models geladen; FMT_STUNDENLESER_REPO= (leer) oder FMT_STUNDENLESER_DIR=none
+# schalten ihn ab.
+ENV FMT_STUNDENLESER_REPO=JanSchachtschabel/fmt-stundenleser-gbert-large
+ENV FMT_STUNDENLESER_REVISION=07f51d03501a1fe48751b237e918ab5eb723ff69
+ENV FMT_STUNDENLESER_DTYPE=fp32
 ENV HOST=0.0.0.0
 
 COPY --from=builder /app/package.json ./
