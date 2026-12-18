@@ -83,7 +83,10 @@ export interface StundenleserEinstellung {
   schwelle: number;
 }
 
-/** FMT_STUNDENLESER_DIR (default models/stundenleser next to dist-data; "none" turns it off), FMT_STUNDENLESER_DTYPE fp32|int8. */
+/**
+ * FMT_STUNDENLESER_DIR (default models/stundenleser next to dist-data; "none" turns it off), FMT_STUNDENLESER_DTYPE
+ * fp32|int8 (default fp32: int8 changed 11 % of the top values of gbert-large, Bericht 3.13), FMT_STUNDENLESER_SCHWELLE.
+ */
 export function stundenleserEinstellung(distDataDir: string, env: NodeJS.ProcessEnv = process.env): StundenleserEinstellung {
   const variante: StundenleserVariante = env.FMT_STUNDENLESER_DTYPE === 'int8' ? 'int8' : 'fp32';
   const s = Number(env.FMT_STUNDENLESER_SCHWELLE);
@@ -95,7 +98,7 @@ export function stundenleserEinstellung(distDataDir: string, env: NodeJS.Process
 const DATEIEN: Record<StundenleserVariante, string> = { fp32: 'model.onnx', int8: 'model.int8.onnx' };
 
 /** Loads the reader; null when a file is missing. */
-export async function loadStundenleser(dir: string, variante: StundenleserVariante = 'fp32'): Promise<Stundenleser | null> {
+export async function loadStundenleser(dir: string, variante: StundenleserVariante = 'fp32', threads?: number): Promise<Stundenleser | null> {
   const modellDatei = path.join(dir, DATEIEN[variante]);
   const tokDatei = path.join(dir, 'tokenizer.json');
   const kopfDatei = path.join(dir, 'koepfe.json');
@@ -109,7 +112,10 @@ export async function loadStundenleser(dir: string, variante: StundenleserVarian
     JSON.parse(fs.readFileSync(tokDatei, 'utf8')),
     fs.existsSync(tokConfigDatei) ? JSON.parse(fs.readFileSync(tokConfigDatei, 'utf8')) : {}
   );
-  const session = await ort.InferenceSession.create(modellDatei, { graphOptimizationLevel: 'all' });
+  const session = await ort.InferenceSession.create(modellDatei, {
+    graphOptimizationLevel: 'all',
+    ...(threads && threads > 0 ? { intraOpNumThreads: threads } : {})
+  });
   const mitTypen = session.inputNames.includes('token_type_ids');
   const maxLen = koepfe.max_len || 384;
 
@@ -137,8 +143,10 @@ export async function loadStundenleser(dir: string, variante: StundenleserVarian
 export async function ladeStundenleser(distDataDir: string, env: NodeJS.ProcessEnv = process.env): Promise<Stundenleser | null> {
   const { dir, variante } = stundenleserEinstellung(distDataDir, env);
   if (!dir) return null;
+  // FMT_STUNDENLESER_THREADS caps the CPU threads of one read (default: ONNX Runtime's choice).
+  const threads = Number(env.FMT_STUNDENLESER_THREADS) || undefined;
   try {
-    return await loadStundenleser(dir, variante);
+    return await loadStundenleser(dir, variante, threads);
   } catch {
     return null;
   }

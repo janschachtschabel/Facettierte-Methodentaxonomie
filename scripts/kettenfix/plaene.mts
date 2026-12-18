@@ -40,6 +40,23 @@ for (const z of fs.readFileSync(path.join(HIER, 'evaluation/kettenfix/synth/szen
   faelle.push({ fall: d.fall, text: d.text });
 }
 
+// FMT_STUNDENLESER_ECHT=1: der echte Stundenleser aus models/stundenleser (FMT_STUNDENLESER_DIR/_DTYPE/_THREADS) liest
+// jeden Text; die Lesezeiten gehen nach stderr (Median, 95-%-Wert).
+const lesezeiten: number[] = [];
+if (process.env.FMT_STUNDENLESER_ECHT === '1') {
+  const { ladeStundenleser } = await import(path.join(ROOT, 'apps/server/src/embeddings/stundenleser.ts'));
+  const leser = await ladeStundenleser(path.join(ROOT, 'dist-data'));
+  if (!leser) throw new Error('Stundenleser nicht gefunden (models/stundenleser)');
+  store.stundenleser = {
+    ...leser,
+    lies: async (text: string) => {
+      const t0 = performance.now();
+      const l = await leser.lies(text);
+      lesezeiten.push(performance.now() - t0);
+      return l;
+    }
+  };
+}
 // FMT_STUNDENLESER_SIM=<vorhersagen.jsonl>: Lesungen eines Stundenlesers (je Fall und Ziel wert/p, wie mehrkopf_lauf.py)
 // gehen über den Serverweg (store.stundenleser, Schwelle FMT_STUNDENLESER_SCHWELLE) statt als Anfragefelder.
 if (process.env.FMT_STUNDENLESER_SIM) {
@@ -122,3 +139,7 @@ for (const f of faelle) {
 }
 fs.writeFileSync(aus, zeilen.join('\n') + '\n');
 console.error(`${zeilen.length} Pläne → ${aus}`);
+if (lesezeiten.length) {
+  const z = [...lesezeiten].sort((a, b) => a - b);
+  console.error(`Stundenleser: ${z.length} Texte, Median ${z[Math.floor(z.length / 2)].toFixed(0)} ms, 95 % ${z[Math.floor(z.length * 0.95)].toFixed(0)} ms`);
+}
