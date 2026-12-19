@@ -32,9 +32,9 @@ def wiki_text(t):
 
 
 def datei(pfad):
-    if pfad.endswith(".wiki"):
+    if pfad.endswith((".wiki", ".txt")):
         with open(pfad, encoding="utf-8", errors="replace") as fh:
-            return wiki_text(fh.read())
+            return wiki_text(fh.read()) if pfad.endswith(".wiki") else fh.read().strip()
     t = k.datei_text(pfad).strip()
     if pfad.endswith(".html") and len(t) < 600:
         p = _Weit()
@@ -46,8 +46,9 @@ def datei(pfad):
 
 
 def eintrag(arg):
-    nid, namen, ordner = arg
-    teile = []
+    """Text aus den Originalen; vorangestellt die Beschreibung aus den WLO-Metadaten (oft die einzige Quelle)."""
+    nid, namen, ordner, beschreibung = arg
+    teile = [f"=== WLO-Beschreibung ===\n{beschreibung}"] if beschreibung else []
     for n in namen:
         try:
             t = datei(os.path.join(ordner, n))
@@ -56,7 +57,16 @@ def eintrag(arg):
         if t:
             teile.append(f"=== {n} ===\n{t}")
     text = "\n\n".join(teile)
-    return {"id": nid, "quellen": namen, "zeichen": len(text), "signale": k.signale(text), "text": text}
+    return {"id": nid, "quellen": namen, "zeichen": len(text), "signale": k.signale(text), "text": text,
+            "textquelle": quelle(namen, len(teile) - bool(beschreibung))}
+
+
+def quelle(namen, gelesen):
+    if not gelesen:
+        return "beschreibung"
+    if any("-link" in n or ("-repo" in n or "-www" in n) and not n.endswith((".html", ".wiki", ".txt")) for n in namen):
+        return "dokument"
+    return "seite" if any("-www" in n or "-tief" in n for n in namen) else "wlo-datei"
 
 
 def niedrig():
@@ -74,19 +84,22 @@ def zeile(m, typ, korpus, t):
     return {"wlo_id": m["id"], "typ": typ, "quelle_korpus": korpus, "titel": (g.eins(p, "cclom:title") or m.get("name") or "")[:160],
             "anbieter": "; ".join(p.get("ccm:oeh_publisher_combined", []))[:80], "fach": "; ".join(p.get("ccm:taxonid_DISPLAYNAME", []))[:80],
             "fachbereich": bereiche[0] if len(bereiche) == 1 else ("mehrere" if bereiche else "unbekannt"), "stufe": g.ue.stufe_von(m),
-            "lizenz": g.eins(p, "ccm:commonlicense_key"), "sprache": g.sprache(t["text"]) if t else "", "zeichen": t["zeichen"] if t else 0,
-            "dokument": int(bool(t) and any(not q.endswith((".html", ".wiki")) for q in t["quellen"])), "phasen": s.get("phasen", 0),
+            "lizenz": g.eins(p, "ccm:commonlicense_key"), "sprache": g.sprache(t["text"]) if t else "", "textquelle": (t or {}).get("textquelle", ""),
+            "ki_vorbehalt": int(VORBEHALT.get(g.host(g.eins(p, "ccm:wwwurl")), False)), "zeichen": t["zeichen"] if t else 0,
+            "dokument": int(bool(t) and any(not q.endswith((".html", ".wiki", ".txt")) for q in t["quellen"])), "phasen": s.get("phasen", 0),
             "sozial": s.get("sozial", 0), "zeiten": s.get("zeiten", 0), "verlauf": int(bool(s.get("verlauf"))),
             "kandidat": int(bool(s) and g.ue.ist_kandidat(s)), "url": g.eins(p, "ccm:wwwurl")}
 
 
 def main():
-    global FB
+    global FB, VORBEHALT
     ordner, alte = sys.argv[1], sys.argv[2:]
     FB = g.ue.fachbereiche()
     meta = {m["id"]: m for m in g.jsonl(os.path.join(ordner, "meta.jsonl"))}
+    with open(os.path.join(ordner, "hosts.json"), encoding="utf-8") as fh:
+        VORBEHALT = {h.removeprefix("www."): "ai-train=no" in v["signal"] for h, v in json.load(fh).items()}
     dz = os.path.join(ordner, "dateien")
-    auftraege = [(r["id"], r["dateien"], dz) for r in g.jsonl(os.path.join(ordner, "holen.jsonl"))]
+    auftraege = [(r["id"], r["dateien"], dz, g.eins(meta[r["id"]]["p"], "cclom:general_description").strip()) for r in g.jsonl(os.path.join(ordner, "holen.jsonl"))]
     texte = {}
     with ProcessPoolExecutor(3, initializer=niedrig) as ex, open(os.path.join(ordner, "texte.jsonl"), "w", encoding="utf-8") as fh:
         for i, r in enumerate(ex.map(eintrag, auftraege, chunksize=8), 1):
@@ -99,7 +112,11 @@ def main():
     for p in alte:
         for r in g.jsonl(p):
             if r["id"] in alt and r["zeichen"] >= alt_t.get(r["id"], {}).get("zeichen", -1):
-                alt_t[r["id"]] = r
+                alt_t[r["id"]] = {**r, "textquelle": quelle(r["quellen"], 1)}
+    for nid in alt:  # alte Einträge ohne brauchbaren Text: wenigstens die Beschreibung
+        b = g.eins(meta[nid]["p"], "cclom:general_description").strip() if nid in meta else ""
+        if alt_t.get(nid, {}).get("zeichen", 0) < 600 <= len(b):
+            alt_t[nid] = eintrag((nid, [], dz, b))
     with open(os.path.join(ordner, "texte-alt.jsonl"), "w", encoding="utf-8") as fh:
         for r in alt_t.values():
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -107,8 +124,8 @@ def main():
     for nid, (korpus, z) in alt.items():
         typ = "; ".join(meta[nid]["typen"]) if nid in meta else z["abruftyp"]
         t = alt_t.get(nid)
-        zeilen.append({**{f: z[f] for f in ("wlo_id", "titel", "anbieter", "fach", "fachbereich", "stufe", "lizenz", "zeichen", "dokument",
-                                           "phasen", "sozial", "zeiten", "verlauf", "kandidat", "url")},
+        zeilen.append({**z, **({"zeichen": t["zeichen"], **{s: int(v) for s, v in t["signale"].items()}} if t else {}),
+                       "textquelle": (t or {}).get("textquelle", ""), "ki_vorbehalt": int(VORBEHALT.get(g.host(z["url"]), False)),
                        "typ": typ, "quelle_korpus": korpus, "sprache": g.sprache(t["text"]) if t else ""})
     zeilen = [{f: z[f] for f in zeilen[0]} for z in zeilen]
     zeilen.sort(key=lambda z: (z["quelle_korpus"], z["wlo_id"]))

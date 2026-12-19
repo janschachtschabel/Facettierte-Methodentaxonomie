@@ -5,7 +5,9 @@ Aufruf: python -I scripts/wlo-praxis/holen.py <arbeitsordner> [arbeiter=3]
 Liest meta.jsonl, schreibt dateien/<id>-{repo,www,link1..3}.<endung> und holen.jsonl (Protokoll mit Fehlern).
 
 Regeln: je Host höchstens 2 Anfragen je Sekunde (Crawl-delay aus robots.txt geht vor), robots.txt wird beachtet, Fehler werden
-protokolliert und nicht wiederholt. Eine Ebene tiefer nur, wenn die Seite unter 2.000 Zeichen Text liefert.
+protokolliert und nicht wiederholt; nach 3 Verbindungsfehlern gilt ein Host als nicht erreichbar. Inhaltssignale in der
+robots.txt (Content-Signal ai-input=no oder use=reference) gelten als Sperre; ai-train=no wird in hosts.json vermerkt. Eine Ebene tiefer nur, wenn die Seite unter 2.000 Zeichen Text liefert.
+Seiten anderer edu-sharing-Portale (components/render/<id>) zeigen Inhalte nur per Skript: dort der öffentliche Download.
 ZUM-Unterrichten: Wikitext über ?action=raw, sonst die Seite. Lehrer-Online zuerst (Download-Links laufen nach rund 25 h ab).
 Einträge aus den bisherigen Korpora und ausgeschlossene Anbieter (gemeinsam.ausschluss) werden übersprungen.
 """
@@ -44,7 +46,8 @@ class Takt:
     """Je Host ein Zeitfenster und die robots.txt."""
     def __init__(self):
         self.lock = threading.Lock()
-        self.naechste, self.robots, self.pause = {}, {}, {}
+        self.naechste, self.robots, self.pause, self.signal = {}, {}, {}, {}
+        self.tot = defaultdict(int)
         self.hlock = defaultdict(threading.Lock)
 
     def warte(self, h):
@@ -59,20 +62,25 @@ class Takt:
         h = u.netloc.lower()
         with self.hlock[h]:
             if h not in self.robots:
-                rp = urllib.robotparser.RobotFileParser()
+                rp, sperre = urllib.robotparser.RobotFileParser(), False
                 try:
                     self.warte(h)
                     req = urllib.request.Request(f"{u.scheme}://{u.netloc}/robots.txt", headers={"User-Agent": UA})
                     with urllib.request.urlopen(req, timeout=20) as r:
-                        rp.parse(r.read(500_000).decode("utf-8", "replace").splitlines())
+                        text = r.read(500_000).decode("utf-8", "replace")
+                    rp.parse(text.splitlines())
+                    sig = " ".join(re.findall(r"(?im)^\s*content-signal:(.*)$", text)).lower().replace(" ", "")
+                    sperre = "ai-input=no" in sig or "use=reference" in sig
+                    self.signal[h] = sig
                 except urllib.error.HTTPError as e:
                     rp.parse(["User-agent: *", "Disallow: /"] if e.code in (401, 403) else [])
                 except Exception:  # noqa: BLE001
                     rp.parse([])
-                self.robots[h] = rp
+                self.robots[h] = (rp, sperre)
                 d = rp.crawl_delay(UA)
                 self.pause[h] = min(max(0.5, float(d or 0)), 15)
-        return self.robots[h].can_fetch(UA, url)
+        rp, sperre = self.robots[h]
+        return not sperre and rp.can_fetch(UA, url) and rp.can_fetch("Claude-User", url)
 
 
 takt = Takt()
@@ -94,13 +102,23 @@ def hole(url):
     url = urllib.parse.quote(url.strip().split("#")[0], safe=":/?&=%+@,;~!$'()*[]")
     if not url.startswith(("http://", "https://")):
         raise ValueError("keine Webadresse")
+    h = urllib.parse.urlsplit(url).netloc.lower()
+    if takt.tot[h] >= 3:
+        raise ValueError("Host nicht erreichbar")
     if not takt.erlaubt(url):
         raise Gesperrt("robots.txt")
-    takt.warte(urllib.parse.urlsplit(url).netloc.lower())
-    with oeffner.open(urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"}), timeout=30) as r:
-        body = r.read(MAX + 1)
-        ct = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
-        ende = r.geturl()
+    takt.warte(h)
+    try:
+        with oeffner.open(urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"}), timeout=30) as r:
+            body = r.read(MAX + 1)
+            ct = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+            ende = r.geturl()
+        takt.tot[h] = 0
+    except urllib.error.HTTPError:
+        raise
+    except (urllib.error.URLError, TimeoutError, ConnectionError):
+        takt.tot[h] += 1
+        raise
     if len(body) > MAX:
         raise ValueError("zu gross")
     if not body:
@@ -112,7 +130,7 @@ def hole(url):
         p = urllib.parse.urlsplit(ende).path.lower()
         e = next((x[1:] for x in DOK if p.endswith(x)), None)
     if not e and ct in ("text/x-wiki", "text/plain"):
-        e = "wiki" if "action=raw" in ende else None
+        e = "wiki" if "action=raw" in ende else "txt"
     if not e:
         raise ValueError("Typ " + (ct or "unbekannt"))
     return body, e, ende
@@ -201,15 +219,23 @@ def arbeite(m, ziel):
 
     seite = g.eins(m["p"], "ccm:wwwurl")
     html_seite = None
+    render = re.match(r"(https?://[^/]+/edu-sharing)/components/render/([0-9a-f-]{36})", seite)
     if m.get("downloadUrl") and str(m.get("size") or "0") != "0":
         try:
             body, end, _ = hole(m["downloadUrl"])
             ablegen(f"{nid}-repo.{end}", body)
-            if end != "html":
+            if end not in ("html", "txt"):
                 return e
         except Exception as ex:  # noqa: BLE001
             e["fehler"].append("repo " + fehlertext(ex))
     if not seite:
+        return e
+    if render:
+        try:
+            body, end, _ = hole(f"{render[1]}/eduservlet/download?nodeId={render[2]}")
+            ablegen(f"{nid}-www.{end}", body)
+        except Exception as ex:  # noqa: BLE001
+            e["fehler"].append("www " + fehlertext(ex))
         return e
     if g.host(seite) == "unterrichten.zum.de" and "/wiki/" in seite:
         try:
@@ -306,6 +332,9 @@ def main():
     ts = [threading.Thread(target=lauf) for _ in range(arbeiter)]
     [t.start() for t in ts]
     [t.join() for t in ts]
+    with open(os.path.join(ordner, "hosts.json"), "w", encoding="utf-8") as fh:
+        json.dump({h: {"gesperrt": takt.robots[h][1] or not takt.robots[h][0].can_fetch(UA, f"https://{h}/"),
+                       "signal": takt.signal.get(h, "")} for h in takt.robots}, fh, ensure_ascii=False, indent=1)
     print(f"fertig {zaehler[0]} in {time.time() - t0:.0f}s", flush=True)
 
 
