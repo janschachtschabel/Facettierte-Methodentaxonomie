@@ -43,6 +43,7 @@ FELDER = [
     "ccm:educationaltypicalagerange_from", "ccm:educationaltypicalagerange_to", "cclom:typicallearningtime",
     "ccm:oeh_publisher_combined", "ccm:commonlicense_key", "ccm:commonlicense_cc_version", "ccm:replicationsource",
     "cclom:format", "cclom:general_language", "cm:created",
+    "ccm:metadatacontributer_provider",
 ]
 
 

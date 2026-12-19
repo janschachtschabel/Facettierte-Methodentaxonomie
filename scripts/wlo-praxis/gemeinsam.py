@@ -73,10 +73,25 @@ def host(url):
     return urllib.parse.urlsplit(url or "").netloc.lower().removeprefix("www.")
 
 
+def ursprung(m):
+    """Adresse des Ursprungsmaterials bei rpi-virtuell-Einträgen: WLO führt sie in der vCard des Anbieters; sonst None.
+
+    rpi-virtuell selbst sperrt automatischen Abruf; die Fremdquelle wird nach ihrer eigenen robots.txt abgerufen."""
+    if host(eins(m["p"], "ccm:wwwurl")) != "material.rpi-virtuell.de":
+        return None
+    for v in m["p"].get("ccm:metadatacontributer_provider", []):
+        t = re.search(r"^URL[^:]*:(https?://\S+)", re.sub(r"\r?\n[ \t]", "", v), re.M)
+        u = t[1].replace("\\,", ",").replace("\\;", ";") if t else ""
+        teile = urllib.parse.urlsplit(u)
+        if u and "rpi-virtuell" not in teile.netloc and (teile.path.strip("/") or teile.query):
+            return u
+    return None
+
+
 def ausschluss(m):
     """Grund, warum ein Eintrag nicht abgerufen wird, oder None."""
     p = m["p"]
-    url = eins(p, "ccm:wwwurl")
+    url = ursprung(m) or eins(p, "ccm:wwwurl")
     h = host(url)
     anbieter = " ".join(p.get("ccm:oeh_publisher_combined", []) + p.get("ccm:replicationsource", [])).lower()
     mime = (m.get("mimetype") or "").lower()

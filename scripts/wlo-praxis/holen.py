@@ -217,7 +217,10 @@ def arbeite(m, ziel):
             fh.write(body)
         e["dateien"].append(name)
 
-    seite = g.eins(m["p"], "ccm:wwwurl")
+    fremd = g.ursprung(m)
+    if fremd:
+        e["ursprung"] = fremd
+    seite = fremd or g.eins(m["p"], "ccm:wwwurl")
     html_seite = None
     render = re.match(r"(https?://[^/]+/edu-sharing)/components/render/([0-9a-f-]{36})", seite)
     if m.get("downloadUrl") and str(m.get("size") or "0") != "0":
@@ -288,13 +291,14 @@ def main():
     ziel = os.path.join(ordner, "dateien")
     os.makedirs(ziel, exist_ok=True)
     proto = os.path.join(ordner, "holen.jsonl")
-    fertig = {r["id"] for r in g.jsonl(proto)} if os.path.exists(proto) else set()
+    fertig = {r["id"]: r for r in g.jsonl(proto)} if os.path.exists(proto) else {}
     alt = g.alte_korpora()
     queues = defaultdict(deque)
     for m in g.jsonl(os.path.join(ordner, "meta.jsonl")):
-        if m["id"] in fertig or m["id"] in alt or g.ausschluss(m):
+        erledigt = m["id"] in fertig and fertig[m["id"]].get("ursprung") == g.ursprung(m)
+        if erledigt or m["id"] in alt or g.ausschluss(m):
             continue
-        queues[g.host(g.eins(m["p"], "ccm:wwwurl"))].append(m)
+        queues[g.host(g.ursprung(m) or g.eins(m["p"], "ccm:wwwurl"))].append(m)
     gesamt = sum(map(len, queues.values()))
     lock, aktiv, zaehler, t0 = threading.Lock(), set(), [0], time.time()
     print("abzurufen", gesamt, "Hosts", len(queues), flush=True)
@@ -332,9 +336,11 @@ def main():
     ts = [threading.Thread(target=lauf) for _ in range(arbeiter)]
     [t.start() for t in ts]
     [t.join() for t in ts]
-    with open(os.path.join(ordner, "hosts.json"), "w", encoding="utf-8") as fh:
-        json.dump({h: {"gesperrt": takt.robots[h][1] or not takt.robots[h][0].can_fetch(UA, f"https://{h}/"),
-                       "signal": takt.signal.get(h, "")} for h in takt.robots}, fh, ensure_ascii=False, indent=1)
+    hz = os.path.join(ordner, "hosts.json")
+    hosts = json.load(open(hz, encoding="utf-8")) if os.path.exists(hz) else {}
+    with open(hz, "w", encoding="utf-8") as fh:
+        json.dump({**hosts, **{h: {"gesperrt": takt.robots[h][1] or not takt.robots[h][0].can_fetch(UA, f"https://{h}/"),
+                       "signal": takt.signal.get(h, "")} for h in takt.robots}}, fh, ensure_ascii=False, indent=1)
     print(f"fertig {zaehler[0]} in {time.time() - t0:.0f}s", flush=True)
 
 

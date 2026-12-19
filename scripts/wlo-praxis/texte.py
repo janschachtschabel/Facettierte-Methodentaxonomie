@@ -85,10 +85,10 @@ def zeile(m, typ, korpus, t):
             "anbieter": "; ".join(p.get("ccm:oeh_publisher_combined", []))[:80], "fach": "; ".join(p.get("ccm:taxonid_DISPLAYNAME", []))[:80],
             "fachbereich": bereiche[0] if len(bereiche) == 1 else ("mehrere" if bereiche else "unbekannt"), "stufe": g.ue.stufe_von(m),
             "lizenz": g.eins(p, "ccm:commonlicense_key"), "sprache": g.sprache(t["text"]) if t else "", "textquelle": (t or {}).get("textquelle", ""),
-            "ki_vorbehalt": int(VORBEHALT.get(g.host(g.eins(p, "ccm:wwwurl")), False)), "zeichen": t["zeichen"] if t else 0,
+            "ki_vorbehalt": int(VORBEHALT.get(g.host(g.ursprung(m) or g.eins(p, "ccm:wwwurl")), False)), "zeichen": t["zeichen"] if t else 0,
             "dokument": int(bool(t) and any(not q.endswith((".html", ".wiki", ".txt")) for q in t["quellen"])), "phasen": s.get("phasen", 0),
             "sozial": s.get("sozial", 0), "zeiten": s.get("zeiten", 0), "verlauf": int(bool(s.get("verlauf"))),
-            "kandidat": int(bool(s) and g.ue.ist_kandidat(s)), "url": g.eins(p, "ccm:wwwurl")}
+            "kandidat": int(bool(s) and g.ue.ist_kandidat(s)), "url": g.eins(p, "ccm:wwwurl"), "url_ursprung": g.ursprung(m) or ""}
 
 
 def main():
@@ -99,7 +99,7 @@ def main():
     with open(os.path.join(ordner, "hosts.json"), encoding="utf-8") as fh:
         VORBEHALT = {h.removeprefix("www."): "ai-train=no" in v["signal"] for h, v in json.load(fh).items()}
     dz = os.path.join(ordner, "dateien")
-    auftraege = [(r["id"], r["dateien"], dz, g.eins(meta[r["id"]]["p"], "cclom:general_description").strip()) for r in g.jsonl(os.path.join(ordner, "holen.jsonl"))]
+    auftraege = [(r["id"], r["dateien"], dz, g.eins(meta[r["id"]]["p"], "cclom:general_description").strip()) for r in {r["id"]: r for r in g.jsonl(os.path.join(ordner, "holen.jsonl"))}.values()]
     texte = {}
     with ProcessPoolExecutor(3, initializer=niedrig) as ex, open(os.path.join(ordner, "texte.jsonl"), "w", encoding="utf-8") as fh:
         for i, r in enumerate(ex.map(eintrag, auftraege, chunksize=8), 1):
@@ -126,7 +126,7 @@ def main():
         t = alt_t.get(nid)
         zeilen.append({**z, **({"zeichen": t["zeichen"], **{s: int(v) for s, v in t["signale"].items()}} if t else {}),
                        "textquelle": (t or {}).get("textquelle", ""), "ki_vorbehalt": int(VORBEHALT.get(g.host(z["url"]), False)),
-                       "typ": typ, "quelle_korpus": korpus, "sprache": g.sprache(t["text"]) if t else ""})
+                       "url_ursprung": "", "typ": typ, "quelle_korpus": korpus, "sprache": g.sprache(t["text"]) if t else ""})
     zeilen = [{f: z[f] for f in zeilen[0]} for z in zeilen]
     zeilen.sort(key=lambda z: (z["quelle_korpus"], z["wlo_id"]))
     g.schreib_csv(os.path.join(g.DATEN, "korpus.csv"), zeilen)
