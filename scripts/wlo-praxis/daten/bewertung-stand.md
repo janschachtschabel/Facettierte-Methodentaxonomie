@@ -2,22 +2,24 @@
 
 Erzeugt von `../bewerten.py stand`.
 
-- Erledigt: 40 von 752 Paketen, 189 von 3746 Einträgen.
+- Erledigt: 45 von 752 Paketen, 214 von 3746 Einträgen.
 - Zu berichtigen: keine. Nächstes offenes Paket: b024.
-- Brauchbar: 154; gold_tauglich: 42; angereichert: 0.
-- Art: stunde 47, reihe 45, aktivitaet 36, reihe-stunde 26.
-- Qualität 1 bis 5: 0, 20, 37, 81, 16.
-- Ohne passende Kette: 34; Ansatz fehlt: 23; Ablaufmuster fehlt: 26; Großform fehlt: 15.
+- Brauchbar: 176; gold_tauglich: 48; angereichert: 0.
+- Art: stunde 53, reihe 51, aktivitaet 44, reihe-stunde 28.
+- Qualität 1 bis 5: 0, 22, 41, 94, 19.
+- Ohne passende Kette: 39; Ansatz fehlt: 24; Ablaufmuster fehlt: 32; Großform fehlt: 18.
 
 ## Ketten
 
-konzeptaufbau 41, keine 34, rezeption 16, quellenarbeit 9, erfahrung 8, spielbasiert 6, faktenwissen 6, simulation 5, text-medienanalyse 5, urteilsbildung 5, prozedur 4, experiment 3, recherche 3, projektlernen 2, kooperatives-lernen 2, produktion 2, aufgabenbasiert 2, vollstaendige-handlung 1.
+konzeptaufbau 46, keine 39, rezeption 17, quellenarbeit 12, erfahrung 9, faktenwissen 7, spielbasiert 6, recherche 6, simulation 5, text-medienanalyse 5, urteilsbildung 5, prozedur 4, projektlernen 3, experiment 3, produktion 3, kooperatives-lernen 2, aufgabenbasiert 2, erkundung 1, vollstaendige-handlung 1.
 
 ## Häufigste fehlende Nennungen
 
 Rohe Vorschläge, Schreibweisen nicht zusammengeführt.
 
-- Atlas- und Kartenarbeit (methode): 3
+- Atlas- und Kartenarbeit (methode): 5
+- Lückentext (material): 4
+- Quelleninterpretation (Textquelle) (methode): 4
 - Schulgottesdienst / Schulandacht (grossform): 3
 - Diagramm- und Statistikauswertung (methode): 3
 - Statistik- und Diagrammauswertung (methode): 2
@@ -26,11 +28,9 @@ Rohe Vorschläge, Schreibweisen nicht zusammengeführt.
 - Meditative Bildbetrachtung (methode): 2
 - Symbol- und Zeichenhandlung (methode): 2
 - Liturgisches Ritual (Gebet, Lied, Segen) (methode): 2
-- Lückentext (material): 2
 - Steckbrief erstellen (methode): 2
 - Diagramm- und Statistikanalyse (methode): 2
 - Digitaler Lernpfad (grossform): 2
-- Quelleninterpretation (Textquelle) (methode): 2
 - Zuordnungsübung Wort und Übersetzung (material): 1
 - Online-Selbsttest oder Rechner (werkzeug): 1
 - Typentest zur Selbsteinschätzung (material): 1
