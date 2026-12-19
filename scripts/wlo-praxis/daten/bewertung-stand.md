@@ -2,26 +2,29 @@
 
 Erzeugt von `../bewerten.py stand`.
 
-- Erledigt: 45 von 752 Paketen, 214 von 3746 Einträgen.
-- Zu berichtigen: keine. Nächstes offenes Paket: b024.
-- Brauchbar: 176; gold_tauglich: 48; angereichert: 0.
-- Art: stunde 53, reihe 51, aktivitaet 44, reihe-stunde 28.
-- Qualität 1 bis 5: 0, 22, 41, 94, 19.
-- Ohne passende Kette: 39; Ansatz fehlt: 24; Ablaufmuster fehlt: 32; Großform fehlt: 18.
+- Erledigt: 56 von 752 Paketen, 269 von 3746 Einträgen.
+- Zu berichtigen: keine. Nächstes offenes Paket: b057.
+- Brauchbar: 230; gold_tauglich: 70; angereichert: 0.
+- Art: stunde 78, aktivitaet 64, reihe 57, reihe-stunde 31.
+- Qualität 1 bis 5: 0, 28, 62, 120, 20.
+- Ohne passende Kette: 47; Ansatz fehlt: 29; Ablaufmuster fehlt: 38; Großform fehlt: 23.
 
 ## Ketten
 
-konzeptaufbau 46, keine 39, rezeption 17, quellenarbeit 12, erfahrung 9, faktenwissen 7, spielbasiert 6, recherche 6, simulation 5, text-medienanalyse 5, urteilsbildung 5, prozedur 4, projektlernen 3, experiment 3, produktion 3, kooperatives-lernen 2, aufgabenbasiert 2, erkundung 1, vollstaendige-handlung 1.
+konzeptaufbau 53, keine 47, quellenarbeit 23, rezeption 20, spielbasiert 12, recherche 11, erfahrung 10, faktenwissen 8, prozedur 6, urteilsbildung 6, simulation 5, text-medienanalyse 5, produktion 5, experiment 4, projektlernen 3, erkundung 3, design-zyklus 3, kooperatives-lernen 2, aufgabenbasiert 2, vollstaendige-handlung 1, sel-regulation 1.
 
 ## Häufigste fehlende Nennungen
 
 Rohe Vorschläge, Schreibweisen nicht zusammengeführt.
 
+- Lückentext (material): 6
 - Atlas- und Kartenarbeit (methode): 5
-- Lückentext (material): 4
+- Diagramm- und Statistikauswertung (methode): 4
+- Digitaler Lernpfad (grossform): 4
 - Quelleninterpretation (Textquelle) (methode): 4
 - Schulgottesdienst / Schulandacht (grossform): 3
-- Diagramm- und Statistikauswertung (methode): 3
+- Analyse historischer Textquellen (methode): 3
+- Textquelleninterpretation (methode): 3
 - Statistik- und Diagrammauswertung (methode): 2
 - Selbstkontrolle mit Musterlösung (methode): 2
 - Statistik- und Tabellenauswertung (methode): 2
@@ -30,7 +33,6 @@ Rohe Vorschläge, Schreibweisen nicht zusammengeführt.
 - Liturgisches Ritual (Gebet, Lied, Segen) (methode): 2
 - Steckbrief erstellen (methode): 2
 - Diagramm- und Statistikanalyse (methode): 2
-- Digitaler Lernpfad (grossform): 2
 - Zuordnungsübung Wort und Übersetzung (material): 1
 - Online-Selbsttest oder Rechner (werkzeug): 1
 - Typentest zur Selbsteinschätzung (material): 1
@@ -45,8 +47,6 @@ Rohe Vorschläge, Schreibweisen nicht zusammengeführt.
 - Schulbucharbeit (Doppelseite mit Text, Randspalte und Aufgaben) (methode): 1
 - Begriffsraten mit Erklären, Zeichnen und Pantomime (methode): 1
 - Einstiegsquiz (Schätz- und Wissensfragen zum neuen Thema) (methode): 1
-- Schulgartenarbeit / Pflanzenanzucht (methode): 1
-- Rollenkarte / Personensteckbrief (material): 1
 
 ## Fortsetzen
 

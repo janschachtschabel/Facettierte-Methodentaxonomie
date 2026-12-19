@@ -122,6 +122,26 @@ Auftrag: `../AUFTRAG-BEWERTUNG.md`, Anleitung für die Subagenten: `../anleitung
 - `text_passt` gibt es ab Paket b021; davor steht ein Hinweis nur in `luecke`.
 - Fortsetzen: `python -X utf8 scripts/wlo-praxis/bewerten.py stand` nennt die nächsten offenen Pakete.
 
+Zwischenstand 2026-12-19, angehalten bei 99 % des Wochenkontingents: 269 von 3.746 Einträgen (56 von 752 Paketen).
+
+| Merkmal | Einträge |
+|---|---|
+| brauchbar | 230 |
+| davon stunde / aktivitaet / reihe / reihe-stunde | 78 / 64 / 57 / 31 |
+| gold_tauglich | 70 |
+| angereichert (mehr als die Hälfte der Schritte ergänzt) | 0; einzelne Schritte ergänzt: 46 |
+| ohne passende Kette | 47 |
+| Ablaufmuster / Ansatz / Großform fehlt | 38 / 29 / 23 |
+
+Mehrfach genannte Lücken, von Hand gruppiert. Ketten: Feier und Ritual (8), Selbstlernpfad (6), Selbsterkundung und Berufswahl (5), Raumanalyse (4),
+Zukunftswerkstatt und Zukunftsentwurf (3), Stationenarbeit (3), vom Problem zum Handlungsplan (3). Großformen: digitaler Lernpfad (10),
+Gottesdienst oder Andacht (9).
+
+- **Nicht repräsentativ.** Die Reihenfolge beginnt absichtlich mit Einträgen ohne Kettenhinweis und mit seltenen Ketten. Der Anteil ohne Kette (47 von 230)
+  lässt sich nicht auf den ganzen Bestand übertragen.
+- **Noch keine Doppelbewertung.** Wie verlässlich die Urteile sind, ist offen; die 30 Einträge folgen beim Fortsetzen.
+- **Nachgetragenes Feld.** Fehlte `ergaenzt` bei einem Ablaufschritt, setzt `bewerten.py stand` `false`. Das ist eine Annahme, kein Urteil von Fable.
+
 ## Rechte
 
 - 945 Einträge tragen `ki_vorbehalt = 1`: Der Anbieter behält sich die Nutzung für KI-Training vor. 240 davon sind beurteilt, 12 haben
