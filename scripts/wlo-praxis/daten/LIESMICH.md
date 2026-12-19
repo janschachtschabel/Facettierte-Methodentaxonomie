@@ -110,6 +110,18 @@ Fable las 60 Einträge blind (je Klasse 12). Fable ist die Vergleichsmeinung, ke
   zurückgetauscht. `vertauscht.py` nennt noch neu-076, neu-255, neu-294 und alt-374; die Titel dieser drei `neu`-Pakete passen zu den
   Antworten, bei alt-374 ist es ein Gleichstand mit dem nur zwei Einträge großen alt-375, dessen Antworten passen.
 
+## Etappe 2: Bewertung durch Fable (läuft, fortsetzbar)
+
+Auftrag: `../AUFTRAG-BEWERTUNG.md`, Anleitung für die Subagenten: `../anleitung-bewertung.md`. Aktuelle Zahlen und der Weg zum Fortsetzen stehen in
+`bewertung-stand.md`.
+
+- `bewertung-reihenfolge.txt`: Paket und wlo_id in fester Reihenfolge. Zuerst Stunden und Reihen ohne passende Kette, dann Stunden, abgrenzbare
+  Reihen, Aktivitäten, Methoden ohne segu, zuletzt Reihen ohne abgrenzbare Stunde; seltene Ketten jeweils vorn, unsichere Haiku-Urteile hinten.
+- `bewertung/<paket>.jsonl`: eine Zeile je Eintrag. Eine vorhandene gültige Datei heißt: Paket erledigt.
+- `bewertung-ausschluss.txt`: 88 Einträge ohne genug eigenen Text.
+- `text_passt` gibt es ab Paket b021; davor steht ein Hinweis nur in `luecke`.
+- Fortsetzen: `python -X utf8 scripts/wlo-praxis/bewerten.py stand` nennt die nächsten offenen Pakete.
+
 ## Rechte
 
 - 945 Einträge tragen `ki_vorbehalt = 1`: Der Anbieter behält sich die Nutzung für KI-Training vor. 240 davon sind beurteilt, 12 haben
