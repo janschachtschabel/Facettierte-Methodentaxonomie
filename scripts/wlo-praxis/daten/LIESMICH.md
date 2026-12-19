@@ -100,6 +100,11 @@ Fable las 60 Einträge blind (je Klasse 12). Fable ist die Vergleichsmeinung, ke
 - **Selten belegte Ketten** (höchstens 6 Einträge): pruefungsvorbereitung, auftakt, kondition-training, vollstaendige-handlung,
   peer-review-feedback, pbl-siebensprung, flipped-qa.
 - **Methodennamen:** 3.913 Schreibweisen, 3.325 nur einmal. Sie sind nicht zusammengeführt und nicht mit dem Katalog abgeglichen.
+- **Fremde Textteile (nachträglich gefunden, 2026-12-19).** Tote Adressen leiten oft auf eine Sammelseite um, deren Inhalt und Dokumente dann
+  als Text beim Eintrag landeten. 1.394 der 8.911 beurteilten Einträge enthalten solche Teile (862 `kein`, 158 `reihe`, 136 `methode`,
+  135 `aktivitaet`, 103 `stunde`); bei 784 bleibt ohne sie weniger als 600 Zeichen eigener Text. Deren Haiku-Urteile gelten dem fremden Text und
+  sind nicht verlässlich, die Zahlen oben enthalten sie noch. Für Etappe 2 sind die Teile entfernt (`bewerten.py`, `texte_sauber`):
+  371 Einträge betroffen, 88 entfallen (`bewertung-ausschluss.txt`).
 - **Titel und Text passen nicht immer zusammen.** Einzelne Texte enthalten zwei Beiträge oder den Text eines anderen.
 - **Vertauschte Antworten:** Einige Subagenten hatten Antworten zweier Pakete vertauscht. Die gefundenen Fälle sind neu gelesen oder
   zurückgetauscht. `vertauscht.py` nennt noch neu-076, neu-255, neu-294 und alt-374; die Titel dieser drei `neu`-Pakete passen zu den

@@ -14,7 +14,7 @@ Namen im Katalog steht.
 
 Je Eintrag genau eine JSON-Zeile, Reihenfolge wie im Paket, `wlo_id` aus der Eintragszeile. Alles in eigenen Worten, knapp, kein Satz abgeschrieben.
 
-{"wlo_id":"…","brauchbar":true,"grund_unbrauchbar":null,"art":"stunde","szenario":"…","eingabe":{"fach":"Biologie","stufe":"sek1","dauer_min":45},"kette":"experiment","kette_zweite":null,"kette_fehlt":null,"ansatz":"approach.forschend","ansatz_fehlt":null,"ablaufmuster":"sequence.scientific_inquiry","ablaufmuster_fehlt":null,"grossform":null,"grossform_fehlt":null,"ablauf":[{"schritt":"…","funktion":"einstieg","min":10,"sozialform":"plenum","methode":null,"methode_text":null,"ergaenzt":false}],"angereichert":false,"methoden":[{"nennung":"…","kennung":"…","passung":"gleich","fehlt_vorschlag":null}],"zielart":"konzepte","handlung":"act.investigate","stundenmerkmale":{"ausgangspunkt":"…","arbeitsgegenstand":"…","hauptarbeitsform":"…","produkt":"…","funktion":"…","organisation":"…","vorlauf":"…"},"qualitaet":2,"gold_tauglich":true,"ki_vorbehalt":false,"luecke":null}
+{"wlo_id":"…","brauchbar":true,"grund_unbrauchbar":null,"art":"stunde","szenario":"…","eingabe":{"fach":"Biologie","stufe":"sek1","dauer_min":45},"kette":"experiment","kette_zweite":null,"kette_fehlt":null,"ansatz":"approach.forschend","ansatz_fehlt":null,"ablaufmuster":"sequence.scientific_inquiry","ablaufmuster_fehlt":null,"grossform":null,"grossform_fehlt":null,"ablauf":[{"schritt":"…","funktion":"einstieg","min":10,"sozialform":"plenum","methode":null,"methode_text":null,"ergaenzt":false}],"angereichert":false,"methoden":[{"nennung":"…","kennung":"…","passung":"gleich","fehlt_vorschlag":null}],"zielart":"konzepte","handlung":"act.investigate","stundenmerkmale":{"ausgangspunkt":"…","arbeitsgegenstand":"…","hauptarbeitsform":"…","produkt":"…","funktion":"…","organisation":"…","vorlauf":"…"},"qualitaet":2,"gold_tauglich":true,"ki_vorbehalt":false,"text_passt":true,"luecke":null}
 
 - `brauchbar` false, wenn kein Unterrichtsvorgehen zu erkennen ist (reines Material, Werbung, Linkliste). Dann nur `wlo_id`, `brauchbar`
   und `grund_unbrauchbar` (ein Satz).
@@ -48,6 +48,7 @@ Je Eintrag genau eine JSON-Zeile, Reihenfolge wie im Paket, `wlo_id` aus der Ein
 - `qualitaet`: 1 vollständiger, gut begründeter Ablauf … 3 Ablauf klar, Details fehlen … 5 kaum verwertbar.
 - `gold_tauglich`: true nur bei `stunde` oder `reihe-stunde`, `qualitaet` ≤ 3, nicht angereichert, kein KI-Vorbehalt.
 - `ki_vorbehalt`: aus der Kopfzeile des Eintrags übernehmen.
+- `text_passt`: false, wenn der Text erkennbar zu einem anderen Beitrag gehört als Titel und WLO-Beschreibung; bewertet wird trotzdem der Text.
 - `luecke`: ein Satz, was der Katalog für diesen Fall nicht abbildet, sonst null.
 
 Gerade Anführungszeichen in Werten vermeiden, damit das JSON gültig bleibt. Zum Schluss nur „fertig“ und die Paketnummern melden.

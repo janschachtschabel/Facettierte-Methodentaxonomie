@@ -3,6 +3,8 @@
 
   python -X utf8 scripts/wlo-praxis/bewerten.py reihenfolge                einmalig: daten/bewertung-reihenfolge.txt (Paket, wlo_id)
   python -X utf8 scripts/wlo-praxis/bewerten.py pakete  <arbeitsordner>    Lesepakete nach <arbeitsordner>/bewertung/ (jederzeit neu erzeugbar)
+  python -X utf8 scripts/wlo-praxis/bewerten.py bereinigen <arbeitsordner> <paket>
+                                                                          fremde Textteile entfernen, ab <paket> neu packen (einmalig, 2026-12-19)
   python -X utf8 scripts/wlo-praxis/bewerten.py stand                      prüft daten/bewertung/*.jsonl, schreibt bewertung-stand.md,
                                                                           nennt fehlerhafte und die nächsten offenen Pakete
 
@@ -10,9 +12,11 @@ Ein Paket ist erledigt, wenn daten/bewertung/<paket>.jsonl vollständig und gül
 """
 import collections
 import glob
+import hashlib
 import json
 import os
 import random
+import re
 import sys
 import textwrap
 
@@ -24,6 +28,7 @@ P.MAX = 12000
 JE = 5
 REIHE = os.path.join(g.DATEN, "bewertung-reihenfolge.txt")
 AUS = os.path.join(g.DATEN, "bewertung")
+AUSSCHLUSS = os.path.join(g.DATEN, "bewertung-ausschluss.txt")
 SELTEN = ("recherche erkundung entscheiden sel-regulation auftakt direkte-instruktion pbl-siebensprung diagnostizieren-foerdern kondition-training "
           "quellenarbeit flipped-qa pruefungsvorbereitung design-zyklus fuenf-e aufgabenbasiert spielbasiert vollstaendige-handlung "
           "projektlernen peer-review-feedback").split()
@@ -94,20 +99,76 @@ def reihenfolge():
     print(len(folge), "Einträge,", nr, "Pakete; je Gruppe", dict(collections.Counter(r for r, _ in folge)))
 
 
+def texte_sauber(ordner):
+    """wlo_id -> (Text ohne fremde Teile, Zahl der entfernten Teile).
+
+    Tote Adressen leiten oft auf eine Sammelseite um; deren Inhalt und verlinkte Dokumente gehören nicht zum Eintrag. Ein Teil (Seite oder
+    Dokument) gilt als fremd, wenn er wortgleich bei mindestens drei verschiedenen Adressen vorkommt."""
+    k, roh = korpus(), {}
+    for name, neu in (("texte-alt.jsonl", False), ("texte.jsonl", True)):
+        for r in g.jsonl(os.path.join(ordner, name)):
+            if r["id"] not in roh or neu == (k.get(r["id"], {}).get("quelle_korpus") == "neu"):
+                roh[r["id"]] = r["text"]
+    teile, adressen = {}, collections.defaultdict(set)
+    for i, t in roh.items():
+        x = re.split(r"^=== (.*?) ===$", t, flags=re.M)
+        teile[i] = [("", x[0], "")] + [(n, s, hashlib.md5(re.sub(r"\W+", "", s).encode()).hexdigest()) for n, s in zip(x[1::2], x[2::2])]
+        z = k.get(i, {})
+        for n, s, h in teile[i]:
+            if h and not n.startswith("WLO") and len(s.strip()) >= 200:
+                adressen[h].add(z.get("url_ursprung") or z.get("url") or i)
+    out = {}
+    for i, ts in teile.items():
+        gut = [(n, s) for n, s, h in ts if len(adressen.get(h, ())) < 3]
+        out[i] = ("".join((f"=== {n} ===" if n else "") + s for n, s in gut), len(ts) - len(gut))
+    return out
+
+
+def bereinigen(ordner, ab):
+    """Ab Paket <ab> neu packen: Einträge mit weniger als 600 Zeichen eigenem Text entfallen; schon bewertete mit fremdem Text kommen nach vorn."""
+    sauber, pl = texte_sauber(ordner), plan()
+    if os.path.exists(AUSSCHLUSS):
+        sys.exit("schon bereinigt")
+    genug = {i: len(P.glatt(sauber[i][0])) >= 600 for ids in pl.values() for i in ids}
+    alt, neu, aus = [], [], []
+    for name, ids in pl.items():
+        for i in ids:
+            if not genug[i]:
+                aus.append(i)
+            elif name >= ab or sauber[i][1]:
+                (neu if name >= ab else alt).append(i)
+    fest = {n: [i for i in ids if genug[i] and not sauber[i][1]] for n, ids in pl.items() if n < ab}
+    for n, ids in fest.items():
+        pfad = os.path.join(AUS, n + ".jsonl")
+        if os.path.exists(pfad):
+            zs = [z for z in g.jsonl(pfad) if z["wlo_id"] in ids]
+            with open(pfad, "w", encoding="utf-8", newline="\n") as fh:
+                fh.writelines(json.dumps(z, ensure_ascii=False, separators=(",", ":")) + "\n" for z in zs)
+    folge, nr = alt + neu, int(ab[1:])
+    zeilen = [f"{n} {i}" for n, ids in fest.items() for i in ids] + [f"b{nr + j // JE:03d} {i}" for j, i in enumerate(folge)]
+    with open(REIHE, encoding="utf-8") as fh:
+        kopf = fh.readline()
+    with open(REIHE, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(kopf + "\n".join(zeilen) + "\n")
+    with open(AUSSCHLUSS, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("# nicht bewertet: ohne fremde Textteile (Umleitung auf Sammelseiten) bleiben weniger als 600 Zeichen\n" + "\n".join(aus) + "\n")
+    print("entfallen", len(aus), "| schon bewertet, neu zu lesen", len(alt), "| bereinigt, bleiben", sum(sauber[i][1] > 0 for i in neu),
+          "| Pakete", len(plan()), "Einträge", len(zeilen))
+
+
 def pakete(ordner):
     ziel = os.path.join(ordner, "bewertung")
     os.makedirs(ziel, exist_ok=True)
     os.makedirs(AUS, exist_ok=True)
-    k, texte = korpus(), {}
-    for name, neu in (("texte-alt.jsonl", False), ("texte.jsonl", True)):
-        for r in g.jsonl(os.path.join(ordner, name)):
-            if r["id"] not in texte or neu == (k.get(r["id"], {}).get("quelle_korpus") == "neu"):
-                texte[r["id"]] = r["text"]
+    k, texte = korpus(), texte_sauber(ordner)
+    for f in glob.glob(os.path.join(ziel, "b*.md")):
+        if os.path.basename(f)[:-3] not in plan():
+            os.remove(f)
     n = 0
     for name, ids in plan().items():
         teile = []
         for i in ids:
-            z, t = k[i], P.auszug(P.glatt(texte[i]))
+            z, t = k[i], P.auszug(P.glatt(texte[i][0]))
             t = "\n".join(w for zl in t.splitlines() for w in (textwrap.wrap(zl, 900, break_long_words=True) or [""]))
             teile.append(f"##### EINTRAG {i} #####\nTitel: {z['titel'].strip()}\nTyp: {z['typ']} | Fach: {z['fach'] or '?'} | Stufe: {z['stufe']} | "
                          f"ki_vorbehalt: {'true' if z['ki_vorbehalt'] == '1' else 'false'}\nText:\n{t}\n##### ENDE {i} #####")
@@ -176,9 +237,17 @@ def stand():
         except ValueError as e:
             kaputt[name] = str(e)[:90]
             continue
-        if [z.get("wlo_id") for z in zs] != ids:
+        zs = [z for z in zs if z.get("wlo_id") in ids]  # beim Bereinigen verschobene Einträge zählen hier nicht
+        if [z["wlo_id"] for z in zs] != ids:
             kaputt[name] = "IDs oder Reihenfolge stimmen nicht"
             continue
+        # Fehlt ergaenzt, stammt der Schritt aus dem Text (nur Ergänztes wird markiert); im Zweifel (angereichert) neu lesen.
+        luecken = [s for z in zs if not z.get("angereichert") for s in z.get("ablauf") or [] if "ergaenzt" not in s]
+        for s in luecken:
+            s["ergaenzt"] = False
+        if luecken:
+            with open(pfad, "w", encoding="utf-8", newline="\n") as fh:
+                fh.writelines(json.dumps(z, ensure_ascii=False, separators=(",", ":")) + "\n" for z in zs)
         f = {z["wlo_id"]: x for z in zs if (x := fehler(z, k) + (["ki_vorbehalt"] if z["brauchbar"] and bool(z.get("ki_vorbehalt")) != (z["wlo_id"] in vorbehalt) else []))}
         if f:
             kaputt[name] = f
@@ -212,4 +281,4 @@ def stand():
 
 
 if __name__ == "__main__":
-    {"reihenfolge": reihenfolge, "pakete": pakete, "stand": stand}[sys.argv[1]](*sys.argv[2:])
+    {"reihenfolge": reihenfolge, "pakete": pakete, "bereinigen": bereinigen, "stand": stand}[sys.argv[1]](*sys.argv[2:])
