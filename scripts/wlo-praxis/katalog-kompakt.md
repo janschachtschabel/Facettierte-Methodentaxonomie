@@ -1,0 +1,505 @@
+# Katalog kompakt (erzeugt von katalog_kompakt.py)
+
+## Methoden (kennung | name | alternativnamen | eintragsart)
+
+- abc-liste | ABC-Liste (nach Birkenbihl) | ABC-Methode, Alphabet-Liste, Wissens-ABC | methode
+- abrufquiz | Abrufquiz (ohne Notendruck) | Retrieval Practice, Abrufübung, Kurztest ohne Note, Low-Stakes-Quiz | methode
+- advance-organizer | Advance Organizer | Vorausorganisator, Strukturierende Lernhilfe, Experten-Landkarte | methode
+- aesthetische-forschung | Ästhetische Forschung (nach Kämpf-Jansen) | Ästhetisches Forschen | methode
+- agile-retrospektive | Moderierte Team-Retrospektive (Start–Stop–Continue / Sailboat) | Agile Retrospektive, Team-Retrospektive, Start-Stop-Continue, Sailboat-Retro | methode
+- aktives-zuhoeren | Aktives Zuhören & Paraphrasieren | Paraphrasieren, Kontrollierter Dialog | methode
+- aktuelle-stunde | Aktuelle Stunde | Nachrichtenrunde, Zeitungsrunde | methode
+- amerikanische-debatte | Amerikanische Debatte | Ping-Pong-Debatte, Wechseldebatte | methode
+- ampelabfrage | Ampel- und Fingerabfrage | Ampelmethode, Daumenabfrage, Fist-to-Five | methode
+- ampelspiel | Ampelspiel (Positionierung mit Rot–Gelb–Grün) | Ampel-Positionierung, Ampelkarten-Diskussion | methode
+- analogiebildung | Analogiebildung | Analogien nutzen | methode
+- ankerfall | Ankerfall (Problemaufriss) | Anchored Instruction, Einstiegsfall, Problemaufriss | methode
+- argumentationsmap | Argumentationsmap | Argument Map, Argumentationslandkarte | methode
+- aufwaermen | Aufwärmen / Aufwärmspiel | Warm-up, Aufwärmspiel, Aufwärmübung | methode
+- autogrammjagd | Autogrammjagd (Find Someone Who) | Find Someone Who, Finde jemanden, der …, Suchraster-Interview | methode
+- barcamp | Barcamp (Unkonferenz) | Unkonferenz, EduCamp | methode
+- belehrbarer-ki-agent | Belehrbarer KI-Agent (Teachable Agent) | Teachable Agent, KI als Schüler, Lernen durch Lehren mit KI | methode
+- beobachtungsbogen | Prozessbegleitender Beobachtungs- & Feedbackbogen | Beobachtungsraster, Formatives Beobachtungsprotokoll, Lernbegleitbogen | methode
+- bestimmungsuebung | Bestimmungsübung mit Bestimmungsschlüssel | Arten bestimmen, Bestimmungsschlüssel, Freilandbestimmung | methode
+- bewegungsparcours-primar | Schonraum-Bewegungsparcours | Bewegungsparcours, Fahrradparcours, Motorik-Stationen | methode
+- bewegungspause | Bewegungspause | Energizer, Aktivpause | methode
+- bildkarten-zuordnung | Bildkarten-Zuordnung und Legekreis | Bildkarten-Sortieren, Legekreis, Wort-Bild-Zuordnung | methode
+- bisoziation | Bisoziation (Zufallswort-Verknüpfung) | Reizwortanalyse, Zufallstechnik | methode
+- black-box-experiment | Black-Box-Experiment | Black Box | methode
+- blended-learning | Blended Learning (Integriertes Lernen) | Integriertes Lernen, Hybrid-Sequenz | methode
+- blitz-anwendung | Kurztransfer-Aufgabe (Near-Transfer-Sprint) | Blitztransfer, Sofortanwendung | methode
+- blitzlicht | Blitzlicht-Runde | Blitzlicht, Spotlicht, Check-in / Check-out, Blitzlichtfeedback | methode
+- brain-dump | Freier Abruf (Brain Dump) | Brain Dump, Free Recall, Wissens-Sprint, Leeres-Blatt-Methode | methode
+- brainstorming | Brainstorming | Ideensammlung, Ideensturm, Zurufabfrage | methode
+- brainwriting-635 | Methode 6-3-5 (Brainwriting) | Brainwriting, 6-3-5-Methode | methode
+- british-parliamentary-debate | British Parliamentary Style Debatte | BPS-Debatte, Parlamentarisches Debattieren | methode
+- buddy-book | Buddy Book (Faltbüchlein) | Faltbuch, Faltfibel, Mini-Book, 8-Seiten-Heft | methode
+- case-based-learning | Case-Based Learning (Fallbasiertes Lernen) | Fallbasiertes Lernen, Harvard-Fallmethode, Case Method | methode
+- catwoe-analyse | CATWOE-Perspektivenanalyse | CATWOE-Methode, Soft-Systems-Analyse | methode
+- chorsprechen | Chorsprechen & Strukturierte Nachsprechübung | Chorisches Sprechen, Choral Response | methode
+- clustering-schreiben | Clustering (Assoziationsnetz) | Wort-Cluster, Assoziations-Cluster, Cluster-Methode, Cluster-Schreiben | methode
+- cocktail-party | Cocktail-Party (Aktivierender Kurzaustausch) | Stehempfang, Mingle-Methode, Stehcafé | methode
+- cognitive-apprenticeship | Cognitive Apprenticeship (Kognitive Meisterlehre) | Kognitive Meisterlehre, Modeling-Coaching-Fading | methode
+- collective-notebook | Collective-Notebook-Methode | Wandernotizbuch, Ideen-Tagebuch | methode
+- computerunterstuetztes-lernen | Adaptives computerunterstütztes Üben (ITS) | Computerunterstützter Unterricht, Intelligentes Tutorsystem | methode
+- concept-cartoon | Concept Cartoon (Meinungsbild zu einer Streitfrage) | Concept Cartoons, Denkblasen-Bild, Meinungsbild mit Figuren | methode
+- concept-mapping | Concept Mapping | Begriffsnetz, Concept Map, Wissensnetz | methode
+- cool-down-auswertung | Cool-down mit Belastungsrückmeldung | Abwärmen, Cool-down, Auslaufen | methode
+- cooperatives-offenes-lernen | Cooperatives Offenes Lernen (COOL) | COOL-Unterricht, Daltonplan-orientiertes Lernen | methode
+- cornell-methode | Cornell-Methode (Strukturierte Mitschrift) | Cornell-Notizen, Cornell Notes | methode
+- daltonplan | Daltonplan-Lernorganisation | Dalton-System, Daltonstunden | methode
+- darstellungswechsel | Darstellungswechsel (Darstellungen vernetzen) | Darstellungsvernetzung, Wechsel der Darstellungsform | methode
+- dauer-intervallmethode | Dauer- und Intervallmethode (Ausdauertraining) | Dauerlauf, Intervalltraining, Fahrtspiel, Ausdauertraining | methode
+- daumen-feedback-primar | Daumen- und Smiley-Feedback | Daumenprobe, Smiley-Rückmeldung, Daumen-Feedback | methode
+- debriefing-deroling | Strukturiertes Debriefing und Deroling | Debriefing, Deroling, Simulationsauswertung, Rollenspiel-Auswertung | methode
+- deduktives-erlaeutern | Deduktive Regelvermittlung | Deduktives Verfahren, Regel-Beispiel-Methode | methode
+- deliberation | Deliberative Beratung (Bürgerrat im Unterricht) | Schul-Bürgerrat, Deliberatives Forum, Deliberationsforum | methode
+- demonstration-nachmachen | Bewegungsdemonstration & Angeleitetes Nachmachen | Vormachen–Nachmachen, Bewegungslernen | methode
+- demonstrationsexperiment | Demonstrationsexperiment | Lehrerdemonstration, Schauversuch, Demonstrationsversuch | methode
+- design-thinking | Design Thinking im Unterricht | Design-Thinking-Sprint, Double Diamond, Prototyping-Zyklus | methode
+- dialogisches-lernen | Dialogisches Lernen (nach Ruf & Gallin) | Dialogische Didaktik, Lernjournal nach Ruf & Gallin | methode
+- differenzielles-lernen | Differenzielles Lernen (Bewegungsvariation nach Schöllhorn) | Differenzielles Bewegungslernen | methode
+- digitale-messwerterfassung | Digitale Messwerterfassung | Smartphone-Experiment, Sensorexperiment, Videoanalyse | methode
+- diktat-klassisch | Klassisches Diktat (Rechtschreibkontrolle) | Kontrolldiktat, Nachschrift, Diktat | methode
+- dilemmadiskussion | Dilemmadiskussion (Konstanzer Methode) | Konstanzer Methode der Dilemmadiskussion, KMDD, Moraldilemma, Dilemmamethode | methode
+- direkte-instruktion | Direkte Instruktion (explizite Instruktion) | Explizite Instruktion, Explicit Instruction, Rosenshine-Prinzipien | methode
+- drei-schritt-interview | Drei-Schritt-Interview | Three-Step-Interview, Dreischritt-Interview, Partner-Team-Interview, Partnerinterview, Wechselseitiges Interview | methode
+- drei-stufen-lektion | Drei-Stufen-Lektion (Montessori) | 3-Stufen-Lektion, Montessori-Begriffslektion | methode
+- dual-praxismodul | Begleitetes Praxis- & Reflexionsmodul (Praktikum) | Schulpraktikum, Praxismodul | methode
+- dynamische-urteilsbildung | Dynamische Urteilsbildung | Urteilsbildung im Dialog | methode
+- e-portfolio-kurs | Digitales E-Portfolio mit Peer-Kommentaren | E-Portfolio, Digitales Lernportfolio | methode
+- ecriture-automatique | Automatisches Schreiben (Ideenfluss) | Écriture automatique | methode
+- eduscrum | eduScrum (Agiles Projektlernen in Sprints) | Agiles Lernen, Scrum im Unterricht, Sprint-Projektarbeit | methode
+- egg-race | Egg-Race (Konstruktionswettbewerb) | Konstruktionsaufgabe, Tüftel-Wettbewerb | methode
+- einzelarbeit-uebung | Strukturierte Einzelarbeit (Stillarbeit) | Stillarbeit, Einzelübung, Einzelarbeit | methode
+- elevator-pitch | Elevator Pitch (60-Sekunden-Kernbotschaft) | Fahrstuhl-Präsentation, 60-Sekunden-Pitch | methode
+- entdeckendes-lernen | Geleitet-entdeckendes Lernen | Guided Discovery, Angeleitetes Entdecken | methode
+- entry-ticket | Entry-Ticket (Eingangsdiagnose) | Eingangskarte, Warm-up-Check | methode
+- epochenunterricht | Epochenunterricht | Blockunterricht, Epochenmodul | methode
+- erfindungsaufgabe | Erfindungsaufgabe mit kontrastierenden Fällen | Inventing with Contrasting Cases, Erfinden mit Kontrastfällen | methode
+- erklaervideo | Erklärvideo mit Leitfragen | Lernvideo, Videogestützter Input, Instructional Video | methode
+- erlebnispaedagogik | Erlebnispädagogische Kooperationsaufgabe | Kooperationsspiel, Team-Challenge, Kooperative Abenteuerspiele, Kooperationsübung | methode
+- erotematik | Erotematik (Fragend-entwickelnder Impuls) | Fragetechnik, Erotematische Methode | methode
+- eselsbruecken-mnemonik | Mnemotechnik & Eselsbrücken entwickeln | Eselsbrücken, Schlüsselwortmethode | methode
+- exit-ticket | Exit-Ticket | Exit Slip, Ausgangsticket, Lernstandsticket | methode
+- exkursion | Exkursion (Außerschulischer Lernort) | Unterrichtsgang, Erkundung, Feldstudie, Außerschulischer Lernort, Feldforschung, Betriebserkundung | methode
+- exkursionsfuehrung-rezeptiv | Exkursions- & Museumsführung (rezeptiv) | Museumsführung, Betriebsführung, Lehrwanderung | methode
+- experiment | Geleitetes Experiment in Kleingruppen | Geleitetes Forschen, Guided Inquiry, Schülerexperiment | methode
+- experteninterview | Interview (Experten- oder Zeitzeugenbefragung) | Interview, Expertenbefragung, Zeitzeugengespräch | methode
+- expose-peer-review | Kriteriengeleitetes Exposé- & Text-Peer-Review | Exposé-Peer-Review, Kolloquiums-Peer-Review, Wissenschaftliches Peer-Feedback | methode
+- fall-simulation-osce | Simulationsstation / OSCE-Praxischeck | OSCE-Station, Standardisierte Praxissimulation | methode
+- fallstudie | Fallstudie (Case Study) | Fallmethode, Case Study, Fallarbeit, Fallanalyse | methode
+- fantasiereise | Fantasiereise (Imaginative Hinführung) | Imaginationsübung, Gedankenreise, Traumreise | methode
+- fehleranalyse | Produktive Fehleranalyse (Fehlersuche) | Fehlersuche, Fehlerhafte Lösungsbeispiele, Erroneous Examples, Lieblingsfehler | methode
+- feldprotokoll-kartierung | Strukturiertes Feldprotokoll und Geländekartierung | Geländekartierung, Exkursionsprotokoll, Feldbeobachtung mit Kartierung, Freilanduntersuchung | methode
+- feynman-methode | Feynman-Methode (Einfach erklären & Lücken finden) | Feynman-Technik, Erklären in eigenen Worten | methode
+- fishbowl | Fishbowl-Diskussion | Aquarium-Diskussion, Innen-Außenkreis-Diskussion | methode
+- flashcard-spaced-repetition | Digitales Spaced-Repetition-Training (Anki / Leitner) | Spaced Repetition, Anki-Training | methode
+- flipped | Flipped Classroom | Inverted Classroom, Umgedrehter Unterricht | methode
+- forschendes-lernen | Offenes Forschendes Lernen | Entdeckendes Lernen (offen), Open Inquiry, Forschungszyklus | methode
+- forscherkiste-primar | Forscherkiste (Geführtes Kinderexperiment) | Kinderexperiment, Wasserwannen-Versuch, Experimentierstation Primar | methode
+- forumtheater | Forumtheater (nach Boal) | Forumtheater, Theater der Unterdrückten | methode
+- fragenzirkel | Fragenzirkel (Kollaborative Leitfragen-Entwicklung) | Fragenkarussell, Fragengenerierung im Kreis, Question Formulation Circle | methode
+- freewriting | Freewriting (Freies Schreiben) | Freies Assoziationsschreiben, Schnellschreiben | methode
+- freiarbeit | Freiarbeit (offene Arbeitsphase) | Freie Arbeit, Montessori-Freiarbeit | methode
+- freiday-genius-hour | FREI DAY / Genius Hour (freie Zukunftsprojektzeit) | Genius Hour, 20%-Projektzeit, FREI DAY | methode
+- freie-internetrecherche | Freie Internetrecherche (ohne Leitfragen) | Ungeführte Webrecherche, Freies Googeln | methode
+- freies-stoebern-leseecke | Freie Lesezeit (Sustained Silent Reading) | Stille Lesezeit, Sustained Silent Reading, Freies Lesen | methode
+- freihandexperiment | Freihandexperiment | Freihandversuch | methode
+- freinet-druckerei | Freier Text & Klassenzeitung (Freinet) | Schuldruckerei, Freinet-Textarbeit, Klassenzeitung | methode
+- freispiel-primar | Freispiel / Freie Spiel- und Lernphase | Freies Spiel, Spielzeit, Lernspiel-Ecke | methode
+- fuenf-e-zyklus | 5E-Lernzyklus (Engage–Explore–Explain–Elaborate–Evaluate) | BSCS 5E, 5E Instructional Model, 5E-Modell | methode
+- fuenf-finger-feedback | Fünf-Finger-Feedback | Handfeedback | methode
+- galeriemethode | Galeriemethode (Skizzen-Galerie) | Galerie-Kreativmethode, Skizzen-Iteration | methode
+- gamification | Gamification im Unterricht | Spielifizierung, Lern-Quest | hilfe
+- gebundene-musik-rhythmus | Bodypercussion & Rhythmische Erarbeitung | Bodypercussion, Rhythmus-Warm-up | methode
+- gedankenexperiment | Gedankenexperiment |  | methode
+- gemeinschaftliche-wissenskonstruktion | Gemeinsame Wissenskonstruktion (Knowledge Building) | Knowledge Building, CSCL-Wissenskonstruktion | methode
+- gerichtssimulation | Gerichtssimulation | Gerichtsverhandlung spielen, Moot Court | methode
+- gespraechskreis | Gesprächskreis | Morgenkreis, Erzählkreis, Sitzkreis | methode
+- gestaltungsaufgabe-gruppen | Gestaltungsaufgabe in Gruppen | Gestalterische Gruppenaufgabe | methode
+- godly-play | Godly Play (Bodenbild-Erzählung & Ergründungsgespräch) | Bodenbild-Methode, Kett- / Godly-Play-Erzählung | methode
+- gradual-release | Gradual Release of Responsibility (Ich – Wir – Ihr – Du) | Ich-Wir-Du, I Do – We Do – You Do, Scaffolding-Übergabe | methode
+- gruppen-karussell | Gruppen-Karussell (Marktplatz-Rotation) | Marktplatz-Methode, Experten-Karussell, Two Stray, One Stay | methode
+- gruppenarbeit-klassisch | Arbeitsteilige Gruppenarbeit | Gruppenarbeit, Arbeitsteilige Kleingruppen, Lerngruppenarbeit | methode
+- gruppenbildung-zufall | Methodische Gruppenbildung (Zufalls- & Kriterien-Matching) | Gruppeneinteilung, Zufallsgruppen | methode
+- gruppenpuzzle | Gruppenpuzzle (Jigsaw) | Jigsaw, Expertenpuzzle, Expertengruppen, Expertengruppenmethode | methode
+- gruppenrallye | Gruppenrallye (STAD) | STAD, Student Teams-Achievement Divisions | methode
+- gruppenturnier | Gruppenturnier (TGT) | TGT, Teams-Games-Tournaments | methode
+- handlungsorientiertes-projekt | Handlungsorientierter Unterricht (Vollständige Handlung) | Handlungsorientierung, Vollständige Lernhandlung | methode
+- heimexperiment | Heimexperiment | Küchenexperiment, Hausexperiment | methode
+- herausforderung-projekt | Herausforderung (Außerschulisches Großprojekt) | Projekt Herausforderung, Expeditionslernen | methode
+- impulsreferat | Impulsreferat (Kurzinput) | Kurzinput, Mini-Lecture, Theseninput | methode
+- induktives-entdecken | Induktive Beispielreihe | Induktives Verfahren, Beispiel-Regel-Methode | methode
+- interaktives-whiteboard | Kollaboratives Digitales Whiteboard | Digitales Board, Online-Pinnwand, Digitale Pinnwand | methode
+- jenaplan-kreis | Jenaplan-Rhythmisierung (Gespräch, Spiel, Arbeit, Feier) | Jenaplan-Unterricht, Wochenkreis | methode
+- jeux-dramatiques | Jeux Dramatiques (Ausdrucksspiel) | Ausdrucksspiel nach Chancerel | methode
+- juniorfirma-schuelerfirma | Schülerfirma / Übungsfirma (Langzeit-Projektmodul) | Schülerfirma, Übungsfirma, Lernbüro-Unternehmen | methode
+- just-in-time-teaching | Just-in-Time-Teaching (JiTT) | JiTT, Warm-Up-Diagnose vor der Stunde | methode
+- kanban-lernboard | Kanban-Lernboard (To-do · In Arbeit · Fertig) | Kanban-Board, Aufgaben-Pinnwand, Lern-Kanban | methode
+- karikatur-bildanalyse | Kriteriengeleitete Bild- & Karikaturenanalyse | Karikaturenanalyse, Bildanalyse im Dreischritt, Visual Literacy Check, Bildanalyse, Bildinterpretation | methode
+- karteikarten-leitner | Lernkartei (Leitner-System) | Leitner-System, Lernkartei, Spaced-Repetition-Karten, Anki | methode
+- kartierung | Kartierung | Raumkartierung, Nutzungskartierung | methode
+- ki-chat | Ungeführter KI-Chat zur Aufgabenbearbeitung | Freie Chatbot-Nutzung, KI als Antwortmaschine | methode
+- ki-lernbegleiter-adaptiv | Adaptiver KI-Übungsbegleiter (mit Mastery-Check ohne KI) | KI-Mastery-Tutor, Sokratischer KI-Coach | methode
+- ki-prompt-werkstatt | KI-Prompt-Werkstatt & Output-Kritik | Prompt-Labor, Kritische KI-Prüfung | methode
+- ki-simulationsdialog | KI-Simulationsdialog (Historische / Fachliche Rolle) | KI-Rollenspiel, Historisches KI-Interview | methode
+- ki-textfeedback | KI-gestütztes kriteriengeleitetes Textfeedback | KI-Feedback-Assistent, Formatives KI-Schreibfeedback | methode
+- ki-tutor | KI-Tutor mit sokratischen Leitplanken | Sokratischer KI-Tutor, KI-Lernbegleiter | methode
+- kj-methode | KJ-Methode (Affinitätsdiagramm) | Affinitätsdiagramm, Kawakita-Jiro-Methode | methode
+- klanggeschichte | Klanggeschichte | Verklanglichung, Geschichte vertonen | methode
+- klassen-glossar | Wachsendes Fachbegriffs-Glossar / Wortwand | Wortwand, Wortspeicher, Fachbegriffs-Poster | methode
+- klassenarbeit-summativ | Klassenarbeit / Schriftliche Klausur (summativ) | Klausur, Schulaufgabe, Leistungsnachweis | methode
+- klassendiskussion | Moderierte Klassendiskussion | Diskussion | methode
+- klassenmusizieren | Klassenmusizieren | Musizieren im Klassenverband, Klassenensemble | methode
+- klassenrat | Klassenrat | Schülerparlament der Klasse, Demokratischer Kreis | methode
+- klassenspaziergang | Klassenspaziergang | Walk and Talk, Mingle, Bewegter Austausch, Marktplatz-Gespräch | methode
+- kofferpacken | Fachliches Kofferpacken | Ich packe meinen Koffer (fachlich), Begriffskette, Kumulative Wiederholung | methode
+- kollegiale-fallberatung | Kollegiale Fallberatung | Intervision, Kollegiale Beratung | methode
+- kompetenzraster-checkliste | Kompetenzraster & Ich-kann-Checkliste | Ich-kann-Liste, Lernlandkarte, Kompetenzcheckliste | methode
+- kompetenzraster-diagnose | Diagnosebogen & Kompetenzraster-Check | Checkliste mit Diagnoseaufgaben, Selbsteinschätzungsbogen, Lernstandscheck | methode
+- kooperatives-skript | Kooperatives Skript (Scripted Cooperation) | Scripted Cooperation, MURDER-Skript, Kooperationsskript | methode
+- kraftfeldanalyse | Kraftfeldanalyse (nach Lewin) | Force Field Analysis, Kräftefeldanalyse | methode
+- kreatives-schreiben | Kreatives Schreiben nach Schreibimpuls | Produktionsorientiertes Schreiben, Perspektivschreiben | methode
+- kriteriales-rubric | Bewertungsraster (Rubric-Selbsteinschätzung) | Kriterienraster, Bewertungsmatrix | methode
+- kriteriengeleitete-beobachtung | Kriteriengeleitete Beobachtung | Beobachtung, Langzeitbeobachtung | methode
+- kugellager | Kugellager | Karussellgespräch, Zwiebelschale, Doppelkreis, Inside-Outside Circle, Speed Dating | methode
+- kwl-methode | K-W-L-Methode (Wissen – Wollen – Gelernt) | KWL-Tabelle, Know-Want-Learned, W-W-G-Tabelle | methode
+- laborfuehrerschein | Laborführerschein | Geräteführerschein, Brennerführerschein | methode
+- laufdiktat | Laufdiktat (Schleichdiktat) | Schleichdiktat, Wanddiktat, Partner-Laufdiktat | methode
+- lautes-denken | Lautes Denken (Cognitive Modeling) | Cognitive Modeling, Modellieren durch lautes Denken, Think-Aloud | methode
+- lautleseverfahren | Lautleseverfahren (Tandem- & Chorlesen) | Tandemlesen, Repeated Reading, Partnerlesen | methode
+- lehrervortrag | Lehrervortrag (klassisch) | Frontalvortrag, Lehrerdarbietung | methode
+- lehrfilm-rezeption | Lehrfilm / Dokumentation mit Beobachtungsauftrag | Unterrichtsfilm, Filmrezeption, Sehverstehen | methode
+- lehrgang | Lehrgang | Kursunterricht, Systematischer Lehrgang | methode
+- lehrgespraech | Fragend-entwickelndes Unterrichtsgespräch | Lehrgespräch, Unterrichtsgespräch, Gelenktes Unterrichtsgespräch, Fragend-entwickelnder Unterricht | methode
+- lehrkunst | Lehrkunst (Exemplarisches Lehrstück) | Lehrstückunterricht, Genetisch-exemplarisches Lehren | methode
+- leittextmethode | Leittextmethode | Leittextverfahren, Vollständige Handlung mit Leittext | methode
+- lern-bingo | Begriffs- & Lern-Bingo | Fachbegriffs-Bingo, Vokabel-Bingo, Rechen-Bingo, Bingo | methode
+- lernbuero | Lernbüro mit Kompetenzrastern | Lernbüro, Kompetenzraster-Arbeit, Dalton-Stunde, Lernatelier, Lernstudio | methode
+- lernen-am-modell | Lernen am Modell | Modelllernen | methode
+- lernen-durch-lehren | Lernen durch Lehren (LdL) | LdL, Learning by Teaching | methode
+- lernentwicklungsgespraech | Lernentwicklungsgespräch & Zielvereinbarung | Bilanz- und Zielgespräch | methode
+- lernfeld-curriculum | Lernfeldorientiertes Unterrichtsmodul | Lernfeld-Konzept, Lernsituations-Modul | methode
+- lernplakat | Lernplakat & Posterpräsentation | Plakatgestaltung, Poster-Session, Lernposter | methode
+- lernpodcast-hoeren | Lern-Podcast / Hörtext-Rezeption | Hörverstehen, Audio-Input | methode
+- lernportfolio | Lernportfolio | Portfolio, Entwicklungsportfolio | methode
+- lernprodukt-galerie | Museumsgang mit Kriterien-Feedback (Structured Gallery Walk) | Galerierundgang, Ausstellungsmethode | methode
+- lernspiel | Lernspiel | Lerndomino, Lernmemory | methode
+- lerntagebuch | Lerntagebuch mit Leitfragen (Prompts) | Lerntagebuch mit Prompts, Lernjournal, Learning Journal, Lernprotokoll, Journal | methode
+- lerntempo-duett | Lerntempo-Duett | Lerntempoduett, Speed-Partnerabgleich | methode
+- lerntheke | Lerntheke (Lernbuffet) | Lernbuffet, Aufgabentheke, Materialtheke | methode
+- lernvertrag | Lernvertrag (Zielvereinbarung) | Lernvereinbarung, Zielvereinbarung, Learning Contract | methode
+- lernwerkstatt | Lernwerkstatt | Schulische Lernwerkstatt, Forschungswerkstatt, Forscherwerkstatt | methode
+- lesetagebuch | Lesetagebuch (Lektürebegleitendes Journal) | Lesejournal, Lektüretagebuch, Reading Log | methode
+- literaturkreis | Literaturkreis | Literature Circles, Lesekreis | methode
+- live-abstimmung | Live-Abstimmung (Audience Response) | Audience Response, Clicker-Frage, ARS-Frage, Clicker-Methode | methode
+- live-coding-uebung | Geführtes Live-Coding und Programmierübung am Rechner | Live-Coding, Programmierübung, Guided Coding, SQL-Praxisübung | methode
+- loci-methode | Loci-Methode (Gedächtnispalast) | Gedächtnispalast, Routenmethode | methode
+- loesungsbeispiele | Lösungsbeispiele mit Fading | Worked Examples, Ausgearbeitete Lösungsbeispiele, Beispielbasiertes Lernen, Lernen aus Lösungsbeispielen | methode
+- makerspace-tueftelwerkstatt | Makerspace / Tüftelwerkstatt (FabLab) | Maker Education, FabLab-Lernen, Tüftelwerkstatt | methode
+- markt-der-moeglichkeiten | Markt der Möglichkeiten | Info-Markt, Messe-Methode, Messestand-Methode | methode
+- marshmallow-challenge | Marshmallow Challenge | Spaghetti-Turm-Challenge | methode
+- mastery-learning-bloom | Mastery Learning (Zielerreichendes Lernen nach Bloom) | Zielerreichendes Lernen, Bloom Mastery Learning, Kompetenzorientiertes Lernen | methode
+- materialarbeit-enaktiv | Handlungsorientierte Materialarbeit (Legematerial & Anschauung) | Schüttelbox, Legeplättchen-Arbeit, Enaktive Materialarbeit, Rechenmaterial-Übung | methode
+- mathekonferenz | Mathekonferenz | Rechenkonferenz | methode
+- meldekette | Meldekette | Redekette, Drannehmkette | methode
+- messreihe-auswertung | Messreihe mit Datenauswertung | Messung, Messreihe | methode
+- methode-66 | Methode 66 (Phillips 66) | Phillips 66, 66-Methode, Sechsergespräch | methode
+- methodische-uebungsreihe | Methodische Übungsreihe | Übungsreihe, Methodische Reihe | methode
+- microlearning-impuls | Microlearning-Impuls (Lernnugget) | Mikrolernen, Learning Nugget, Microlearning | methode
+- microlearning-spaced | Microlearning mit verteiltem Abruf (Spaced Micro-Units) | Lernhäppchen mit Spaced Retrieval | methode
+- microteaching | Microteaching | Mikro-Lehrprobe, Kurzlehrprobe mit Feedback | methode
+- mind-mapping | Mind Mapping | Gedankenlandkarte, Mindmap | methode
+- model-united-nations | Model United Nations (MUN) | UN-Simulation, MUN-Konferenz | methode
+- modellbildung | Modellbildung und Modellkritik | Modellbildung | methode
+- modellexperiment | Modellexperiment | Modellversuch | methode
+- mooc-kursformat | Offener Online-Kurs (MOOC / Selbstlernkurs) | MOOC, Online-Selbstlernmodul | methode
+- morphologischer-kasten | Morphologische Analyse (Zwicky-Box) | Morphologischer Kasten, Zwicky-Box | methode
+- muendliche-leistungsabfrage | Mündliche Leistungsabfrage / Prüfungsgespräch | Mündliche Prüfung, Ausfragen, Kolloquium | methode
+- multiple-choice-test | Multiple-Choice-Kurztest (Richtig/Falsch-Diagnose) | Antwort-Wahl-Verfahren, MC-Test | methode
+- murmelgruppe | Murmelgruppe (Buzz Group) | Buzz Group, Bienenkorb, Flüstergruppe | methode
+- museumsgang | Museumsgang (Gallery Walk) | Gallery Walk, Galeriegang, Vernissage, Marktplatz | methode
+- musik-bewegung-hoeren | Hör- und Bewegungsaufgabe | Bewegtes Musikhören, Klang-Bewegung-Zuordnung, Musik in Bewegung umsetzen | methode
+- mystery-methode | Mystery-Methode | Mystery, Vernetztes Denken mit Kärtchen | methode
+- netzplantechnik-projekt | Netzplantechnik (Projekt- & Ablaufplanung) | Projekt-Netzplan, Meilensteinplanung | methode
+- nominal-group-technique | Nominal-Group-Technique (NGT) | Nominale Gruppentechnik, NGT-Priorisierung | methode
+- numbered-heads-together | Numbered Heads Together (Nummerierte Köpfe) | Nummerierte Köpfe, Kagan Numbered Heads, Zufalls-Teamantwort | methode
+- one-minute-paper | One-Minute-Paper | Ein-Minuten-Papier, Muddiest Point, Kurzbilanz | methode
+- open-space | Open-Space-Konferenz | Open Space Technology, OST | methode
+- osborn-checkliste | Osborn-Checkliste | Osborn-Fragenkatalog | methode
+- pair-programming | Pair Programming mit Live Coding | Paarprogrammierung, Driver-Navigator | methode
+- papiercomputer | Papiercomputer (Einflussmatrix nach Vester) | Einflussmatrix, Sensitivitätsmodell nach Vester | methode
+- parlamentssimulation | Parlamentssimulation | Gesetzgebungssimulation, Planspiel Parlament | methode
+- partnerarbeit | Strukturierte Partnerarbeit | Tandemarbeit, Zweierarbeit | methode
+- partnerpuzzle | Partnerpuzzle | Partner-Jigsaw, Zweier-Puzzle | methode
+- pecha-kucha | Pecha Kucha (20×20-Kurzpräsentation) | Pecha Kucha, 20x20-Präsentation, Bildtakt-Kurzvortrag, Ignite Talk | methode
+- peer-assessment | Kriteriengeleitetes Peer Assessment | Peer-Bewertung, Schüler-Begutachtung | methode
+- peer-feedback-rubric | Kriteriengeleitetes Peer-Feedback | Peer-Assessment, Peer-Review | methode
+- peer-instruction | Peer Instruction (nach Mazur) | Peer Instruction, ConceptTest-Methode | methode
+- peer-tutoring | Peer-Tutoring | Peer-Teaching, Tutorensystem, Lernpatenschaft | methode
+- pinnwandmoderation | Pinnwandmoderation (Kartenabfrage) | Metaplan-Technik, Kartenabfrage, Kartenmethode, Metaplanmethode | methode
+- placemat | Placemat-Methode | Platzdeckchen-Methode, Placemat Activity | methode
+- planspiel-simulation-computer | Computersimulation & Virtuelles Labor | Virtuelles Experiment, Interaktive Simulation, Interaktive Computersimulation / Virtuelles Labor, Virtuelles Labor, PhET-Simulation, Modell-Exploration | methode
+- planspiel | Planspiel | Simulationsspiel, Politisches Planspiel, Unternehmensplanspiel | methode
+- podcast-produktion | Lern-Podcast selbst produzieren | Schüler-Podcast, Audio-Reportage, Hörbeitrag erstellen, Podcast, Podcast-Projekt | methode
+- podiumsdiskussion | Podiumsdiskussion | Panel-Diskussion, Expertenrunde, Talkshow | methode
+- poe-hoersaalexperiment | POE-Hörsaalexperiment (Predict–Observe–Explain mit Abstimmung) | POE-Demonstrationsversuch, Hörsaal-Experiment mit Abstimmung | methode
+- pomodoro-lernzyklus | Pomodoro-Lernzyklus (Fokus-Intervalle) | Pomodoro-Technik, Fokus-Sprint | methode
+- positionslinie | Positionslinie (Meinungsbarometer) | Meinungslinie, Meinungsbarometer, Standortbestimmung im Raum, Abstimmung mit den Füßen, Streitlinie | methode
+- poster-session | Wissenschaftliche Poster-Session | Poster-Präsentation, Forschungsposter | methode
+- praxisauftrag-arbeitsplatz | Praxisauftrag am Arbeitsplatz | Praktische Anwendungsaufgabe, Übungsauftrag an der Station, Praxisauftrag | methode
+- praxistraining-schamfrei | Schamfreies Alltags- und Praxistraining im Tandem | Alltagstraining, Schamfreies Praxistraining, Grundbildungs-Tandem | methode
+- praxisunterweisung-visuell | Visuell-demonstrative Sicherheits- und Praxisunterweisung | Visuelle Sicherheitsunterweisung, Piktogramm-Unterweisung, Begehung und Vorführen | methode
+- pro-contra-debatte | Pro-Contra-Debatte (Jugend debattiert) | Debatte, Jugend debattiert, Streitgespräch | methode
+- problemorientiertes-lernen | Problemorientiertes Lernen (POL / PBL) | POL, PBL, Problem-Based Learning, Problembasiertes Lernen | methode
+- productive-failure | Productive Failure | Produktives Scheitern, PS-I, Problemlösen vor Instruktion | methode
+- produktives-lernen | Produktives Lernen in der Praxis | Praxislernen, Lernen am Praxisplatz | methode
+- programmierte-unterweisung | Programmierter Unterricht | Programmiertes Lernen, Lernprogramm | methode
+- projektmethode | Projektmethode (Frey) | Projektunterricht, Projektarbeit, Project-based Learning, Projektbasiertes Lernen | methode
+- provokationstechnik | Provokationstechnik (PO) | PO-Methode nach De Bono, Kognitive Provokation | methode
+- punktabfrage | Punktabfrage | Klebepunkte, Dot Voting, Mehrpunktabfrage | methode
+- quellenkritik-faktencheck | Quellenkritik & Faktencheck (Lateral Reading) | Lateral Reading, Website-Check, Fake-News-Prüfung, Kriteriengeleitete Quellen- & Informationsprüfung, Website- & Quellencheck, Informationsbewertung, Faktencheck-Methode | methode
+- redestabrunde | Redestabrunde (Talking Stick) | Talking Stick, Redestein-Kreis | methode
+- referat | Schülerreferat mit Leitfragen | Kurzreferat, Vortrag, Schülervortrag, Präsentation | methode
+- reflexionsprompt | Reflexionsprompt | Reflexionsimpuls, Metakognitiver Prompt | methode
+- relevanzbaum | Relevanzbaumanalyse | Zielbaum, Problembaum | methode
+- reverse-brainstorming | Reverse Brainstorming (Problemumkehr) | Umgekehrtes Brainstorming, Negativ-Brainstorming, Kopfstandmethode (Umkehrtechnik), Kopfstandmethode, Umkehrmethode, Flip-Flop-Technik, Kopfstandtechnik | methode
+- reziprokes-lesen | Reziprokes Lehren und Lesen | Reziprokes Lehren, Reciprocal Teaching, Lesekonferenz, Wechselseitiges Lesen | methode
+- rollenskript-leitfaden | Rollenskript und Gesprächsleitfaden erarbeiten | Gesprächsleitfaden, Rollenvorbereitung, Formulierungshilfen Rollenspiel | methode
+- rollenspiel | Rollenspiel | Szenisches Rollenspiel, Simulationsgespräch | methode
+- rosenshine-daily-review | Daily Review (Täglicher Abruf-Einstieg nach Rosenshine) | Täglicher Review, Rosenshine-Einstieg, Warm-up Retrieval | methode
+- satzmuster-redemittel | Satzmuster und Redemittel | Satzanfänge, Satzbausteine, Redemittelkarte | hilfe
+- scaffolding-hilfen | Gestufte Hilfen (Scaffolding-Karten) | Gestufte Lernhilfen, Tippkarten, Hilfekarten, Scaffolding, Gestufte Hilfen beim Experimentieren | hilfe
+- scamper | SCAMPER-Checkliste | SCAMPER-Methode | methode
+- schneeball-verfahren | Schneeball-Verfahren (Pyramidenmethode) | Pyramidenmethode, 1-2-4-Alle, Schneeballmethode | methode
+- schnitzeljagd | Lern-Schnitzeljagd (Rallye / EduBreakout) | Lernrallye, EduBreakout, Scavenger Hunt, Escape Room, Breakout, Schatzsuche, QR-Code-Rallye | methode
+- schreiben-mit-schreibrahmen | Schreiben mit Schreibrahmen | Schreibgerüst, Textgerüst, Writing Frame | methode
+- schreibgespraech | Schreibgespräch (Stille Diskussion) | Stille Diskussion, Silent Discussion, Wortloses Gespräch | methode
+- schreibkonferenz | Schreibkonferenz | Kooperatives Textüberarbeiten, Autorenrunde, Writing Conference | methode
+- schuelercoaching | Schüler- & Lerncoaching | Lerncoaching, Lernberatung, Individuelles Coaching-Gespräch | methode
+- schuelerlabor-frei | Freies Forschen im Schülerlabor | Offenes Schülerlabor, Eigenständiges Forschen | methode
+- sechs-denkhuete | Sechs Denkhüte (nach de Bono) | Denkhüte, Six Thinking Hats, Hüte-Methode | methode
+- selbstevaluation-bogen | Selbstevaluation & Lernprozess-Bilanz | Lernbilanz, Checkliste Selbstbewertung | methode
+- selbstorganisiertes-lernen | Selbstorganisiertes Lernen (SOL) | SOL-Konzept, Selbstgesteuertes Lernen | methode
+- serious-game | Serious Game | Digitales Lernspiel | methode
+- service-learning | Service Learning (Lernen durch Engagement) | Lernen durch Engagement, LdE, Service-Learning | methode
+- siebensprung-pbl | Siebensprung (Maastrichter PBL-Verfahren) | 7-Jump, Maastrichter Siebensprung, PBL-Siebensprung | methode
+- silben-rhythmus-klatschen | Silben- und Rhythmusklatschen | Silbenklatschen, Reim- und Silbenspiel, Rhythmusklatschen | methode
+- simulation-globale | Simulation globale (Ganzheitliche Lebensweltsimulation) | Globale Simulation, Fiktive Lebenswelt, Weltenbau-Projekt | methode
+- sketchnotes | Sketchnotes (Visuelle Notizen) | Visuelle Notizen, Graphic Recording (Schüler) | methode
+- sokratisches-gespraech | Sokratisches Gespräch | Sokratisches Seminar, Socratic Seminar, Neosokratisches Gespräch | methode
+- sos-modell | SOS-Modell (Sammeln – Ordnen – Systematisieren) | S-O-S-Modell, Sammeln – Ordnen – Systematisieren, Induktive Regelentdeckung | methode
+- soziometrie-aufstellung | Soziometrische Aufstellung (Lebendige Statistik) | Lebendige Statistik, Aufstellung im Raum, Soziometrische Linie | methode
+- spielform-zielspiel | Spielform / Zielspiel (Anwenden im Spiel) | Zielspiel, Kleines Spiel mit Schwerpunkt, Abschlussspiel | methode
+- spiral-wiederholung | Spiraliges Wiederholungs-Warm-up (Cumulative Review) | Cumulative Review, Spiral-Warm-up | methode
+- sportmotorischer-test | Sportmotorischer Test / Leistungsmessung | Leistungsmessung, Sporttest, Cooper-Test, Motoriktest | methode
+- sprachvergleich | Sprachvergleich | Sprachen vergleichen, Mehrsprachigkeit nutzen | hilfe
+- sq3r-lesemethode | Fünf-Schritt-Lesemethode (SQ3R) | SQ3R, 5-Schritt-Lesemethode, PQ4R | methode
+- standbild | Standbild (Szenisches Spiel) | Statuentheater, Freeze-Bild, Szenisches Standbild | methode
+- station-rotation-blended | Station-Rotation-Modell | Blended Station Rotation, Rotationsmodell Blended Learning | methode
+- stationenlernen | Offenes Stationenlernen | Lernzirkel, Stationenarbeit, Lernen an Stationen, Stationenlauf, Experimentierstationen, Experimentierzirkel | methode
+- stationstraining-bewegung | Zirkel- & Bewegungstraining (Motorische Stationen) | Zirkeltraining, Bewegungsstationen | methode
+- stegreiftheater | Stegreiftheater (Improvisationsszene) | Improvisationstheater, Spontanspiel, Stegreifspiel | methode
+- stilleuebung | Stilleübung | Achtsamkeitsübung, Stilleritual | methode
+- stop-motion-erklaerfilm | Stop-Motion- & Legetrick-Erklärfilm (Schülerproduktion) | Legetrickfilm, Erklärvideo selbst erstellen, Stop-Motion-Video | methode
+- storyline-methode | Storyline-Methode | Schottische Storyline-Methode, Geschichten-Unterricht | methode
+- storytelling | Storytelling im Unterricht | Narrativer Unterricht, Erzählmethode, Erzählen | methode
+- strukturierte-gruppenreflexion | Strukturierte Gruppenreflexion | Reflexion der Zusammenarbeit, Group Processing | methode
+- strukturierte-kontroverse | Strukturierte Kontroverse (SAC) | Structured Academic Controversy, Konstruktive Kontroverse | methode
+- strukturlegetechnik | Strukturlegetechnik | Strukturlegen, Begriffe legen, SLT | methode
+- studio-pinup-kritik | Studio-Zwischenkritik (Pin-Up mit Kriterien-Feedback) | Pin-Up, Entwurfs-Zwischenkritik, Studio-Critique, Atelier-Kritik | methode
+- stummer-impuls | Stummer Impuls (Provokation) | Stiller Impuls, Bildimpuls, Problemorientierter Einstieg | methode
+- supervision-gruppe | Pädagogische Reflexionsgruppe (Supervision) | Fallreflexion, Lern-Supervision, Supervision | methode
+- survey-feedback | Survey-Feedback (Unterrichts- & Lernstandsbefragung) | Befragungs-Feedback, Schülerfeedback | methode
+- switch-rollentausch | Switch / Freeze-Tag (Schneller Rollenwechsel) | Switch, Freeze Tag, Perspektiv-Switch | methode
+- swot-analyse | SWOT-Analyse (Stärken · Schwächen · Chancen · Risiken) | SWOT-Matrix, Stärken-Schwächen-Chancen-Risiken-Analyse | methode
+- synektik | Synektik (Analogie-Verfremdung) | Synektische Methode, Bionik-Analogie | methode
+- szenario-technik | Szenario-Technik | Szenariomethode, Zukunftsszenarien, Szenariotrichter, Szenario-Plan-Methode | methode
+- szenische-interpretation | Szenische Interpretation (nach Scheller) | Szenische Interpretation | methode
+- tafelabschrift-abschreiben | Tafelabschrift / Strukturiertes Abschreiben | Hefteintrag abschreiben, Merksatzübernahme | methode
+- tafelbild-entwicklung | Gemeinsames Struktur-Tafelbild | Entwickelndes Tafelbild, Strukturskizze | methode
+- tandem-lernen | Tandem-Sprachlernen | Sprachtandem, Lern-Tandem | methode
+- team-based-learning | Team-Based Learning (TBL: iRAT → tRAT → Transfer) | TBL, Team-basiertes Lernen, iRAT-tRAT-Methode | methode
+- teil-ganz-ueben | Abschnittsweises Üben (Teil-Ganz-Methode) | Teil-Ganz-Methode, Abschnittsweises Einüben, Vor- und Nachsingen in Abschnitten | methode
+- text-exzerpieren | Strukturiertes Textmarkieren & Exzerpieren | Exzerpieren, Textknacker, Gezieltes Markieren & Zusammenfassen, Textmarkierung | methode
+- textlupe | Textlupe (Peer-Textüberarbeitung) | Text-Feedback-Runde | methode
+- thinking-at-the-edge | Thinking at the Edge (Implizites Wissen artikulieren) | TAE-Methode | methode
+- tps | Think-Pair-Share | Ich–Du–Wir, Denken–Austauschen–Vorstellen | methode
+- training-sozialer-fertigkeiten | Training sozialer Fertigkeiten | Sozialtraining, Social-Skills-Training | methode
+- transferaufgabe | Transferaufgabe | Anwendungsaufgabe, Übertragungsaufgabe | methode
+- transferauftrag-variation | Transferauftrag in veränderter Situation | Variationsaufgabe praktisch | methode
+- uebung-variation | Operatives & variierendes Üben | Produktives Üben, Variationsübung | methode
+- umfrage | Umfrage mit Fragebogen | Befragung, Fragebogenerhebung | methode
+- unangeleitete-gruppenarbeit | Freie Gruppenarbeit (ohne Rollen- oder Strukturvorgabe) | Offene Gruppenphase, Unstrukturierte Gruppenarbeit | methode
+- ursache-wirkungs-diagramm | Ursache-Wirkungs-Diagramm (Ishikawa / Fischgräte) | Ishikawa-Diagramm, Fischgrätendiagramm | methode
+- vbe | Vorhersage–Beobachtung–Erklärung | Predict–Observe–Explain, POE | methode
+- vergleichende-instruktion | Vergleichende Instruktion an Schülerlösungen | Konsolidierungsphase, Instruktion an Schülerlösungen | methode
+- verschachteltes-ueben | Verschachteltes Üben (Interleaving) | Interleaving, Gemischtes Üben, Interleaved Practice | methode
+- versuchsplanung | Experiment planen (Variablenkontrolle) | Versuchsplanung, Experimentplanung | methode
+- versuchsprotokoll | Versuchsprotokoll | Protokoll, Experimentprotokoll | methode
+- videoprojekt | Videoprojekt | Filmprojekt, Videodreh | methode
+- vier-ecken-methode | Vier-Ecken-Methode | Vier-Ecken-Spiel, Ecken-Diskussion, Four Corners | methode
+- vier-stufen-methode | Vier-Stufen-Methode (Unterweisung) | 4-Stufen-Methode, Arbeitsunterweisung | methode
+- vokabeltest-kurzkontrolle | Vokabeltest / Schriftliche Kurzkontrolle | Stegreifaufgabe, Extemporale, Kurzkontrolle, Lernzielkontrolle | methode
+- vorfuehrung-rueckmeldung | Vorführung mit Rückmeldung | Präsentationsrunde, Vorspielen, Vorführrunde, Werkschau praktisch | methode
+- vorhersage-aufgabe | Vorhersage-Aufgabe (Vermuten vor dem Erklären) | Predict, Vorhersage-Aufgabe, Predict-Observe-Explain | methode
+- vorlesen-lesung | Vorlesen / Lehrervorlesung (rezeptiv) | Lehrervorlesung, Vorlesestunde, Story-Listening | methode
+- vorlesung-klassisch | Vorlesung (Akademischer Überblicksvortrag) | Fachvorlesung, Überblicksvortrag | methode
+- vortrag-prompts | Vortrag mit Selbsterklärungsprompts | Vortrag mit Verstehensfragen, Interaktive Vorlesung | methode
+- votum-ei | Votum-Ei (Zeichnerisches Vier-Quadranten-Feedback) | Feedback-Ei, Vier-Felder-Votum, Zeichnerisches Unterrichtsfeedback | methode
+- waldpaedagogik | Waldpädagogische Naturerkundung | Waldunterricht, Naturerkundung, Waldtag | methode
+- walt-disney-methode | Walt-Disney-Methode | Disney-Strategie, Drei-Stühle-Methode | methode
+- wandzeitung | Wandzeitung | Themenwand, Klassen-Wandzeitung | methode
+- webquest | WebQuest | Internet-Lernpfad, Abenteuer-Recherche im Netz, PrimarWebQuest | methode
+- werkstattunterricht | Werkstattunterricht | Werkstattarbeit | methode
+- wiki-kollaboration | Kollaboratives Unterrichtswiki | Klassen-Wiki, Lernwiki, Kurs-Wiki, Wiki | methode
+- wirbelgruppe | Wirbelgruppe | Rotierende Diskussionsgruppen, Durchmischungs-Gruppenarbeit, Gruppenmixverfahren | methode
+- wochenplanarbeit | Wochenplanarbeit | Wochenplanunterricht, Wochenplan, Tagesplanarbeit, Tagesplan | methode
+- woerterwiese | Wörterwiese | Wortschatzwiese, Begriffsteppich, Vorentlastungs-Wortfeld | methode
+- world-cafe | World Café | Weltcafé, Café-Dialog | methode
+- wortwolke | Assoziations-Wortwolke | Live-Wortwolke, Word Cloud, Begriffswolke | methode
+- zickzack-dialog | Zickzack-Dialog | Zickzack-Gespräch, Ketten-Dialog, Wechselreihe | methode
+- zielscheiben-feedback | Zielscheiben-Feedback | Feedback-Zielscheibe, Dartscheibe-Evaluation, Zielscheibe | methode
+- zielsetzung-planungsbogen | Zielsetzung mit Planungsbogen | Planungsbogen, Zielbogen | hilfe
+- zukunftskonferenz | Zukunftskonferenz (Future Search) | Future Search, Zukunftskonferenz nach Weisbord | methode
+- zukunftswerkstatt | Zukunftswerkstatt (nach Jungk) | Zukunftswerkstatt, Future Workshop | methode
+- zwei-sterne-ein-wunsch | Two Stars and a Wish (Kriterienfeedback) | Zwei Sterne und ein Wunsch, 2+1-Feedback | methode
+
+## Ablaufketten (id | label | Schritte)
+
+- konzeptaufbau | Konzeptaufbau | Vorwissen und Fehlvorstellungen sichtbar machen – Konzept generieren oder darbieten und sichern – Konsolidieren – Transfer – Reflexion
+- prozedur | Prozedur / Fertigkeit | Vorwissen aktivieren – Modellieren und erklären – Geleitete, dann selbstständige Übung – Verteilt und verschachtelt wiederholen
+- problemloesen | Problemlösen / Transfer | Problem erschließen – Lösungsversuche – Vergleich und Instruktion – Anwendung auf neue Fälle
+- faktenwissen | Faktenwissen | Vorwissen aktivieren – Erwerb – Abrufen und verteilt wiederholen – Lernstand prüfen
+- fuenf-e | 5E (Engage – Explore – Explain – Elaborate – Evaluate) | Engage: Interesse wecken, Vorwissen aktivieren – Explore: eigenständig erkunden – Explain: Konzept klären und sichern – Elaborate: auf neue Situationen anwenden – Evaluate: Lernstand feststellen
+- pbl-siebensprung | Problemorientiertes Lernen (PBL / Siebensprung) | Authentischen Problemfall erschließen – Hypothesen & Lernfragen entwickeln – Synthese & Konzeptsicherung – Übertragung auf neuen Problemfall – Prozess- & Lernreflexion
+- direkte-instruktion | Direkte Instruktion (Explicit Teaching / Rosenshine) | Review & Vorwissen aktivieren – Explizit modellieren & erklären – Geleitete Übung mit Feedback – Verständnis & Lernstand prüfen – Selbstständig festigen & verteilt abrufen
+- kooperatives-lernen | Kooperatives Lernen (Individuell → Team → Sicherung) | Vorwissen & Perspektiven aktivieren – Kooperative Erarbeitung (Team/Experten) – Gegenseitige Konsolidierung & Abruf – Gemeinsame Reflexion & Diagnose
+- produktion | Produktion (Schreiben, Gestalten, Programmieren) | Auftrag, Anlass und Kriterien klären – Vorbilder, Muster und Techniken erschließen – Entwerfen und ausarbeiten – Rückmeldung einholen, überarbeiten und reflektieren
+- projektlernen | Projektbasiertes & handlungsorientiertes Lernen | Projektanlass & Problemstellung klären – Planung, Recherche & Konzeptsicherung – Produktentwicklung, Erprobung & Präsentation – Projekt- & Prozessreflexion
+- urteilsbildung | Urteilsbildung (Streitfrage – Argumente – Kontroverse – Urteil) | Streitfrage erschließen und erste Position beziehen – Sachwissen und Argumente erarbeiten – Kontrovers diskutieren und abwägen – Urteil begründen und reflektieren
+- fertigkeit-bewegung | Bewegung und praktische Fertigkeit (Vormachen – Üben – Anwenden) | Einstimmen und Bewegungsvorstellung aktivieren – Vormachen und erklären – Üben mit Rückmeldung – Anwenden in Spiel-, Gestaltungs- oder Ernstform – Auswerten
+- kondition-training | Kondition und Training (Aufwärmen – Belastung – Anwenden – Auswerten) | Aufwärmen – Belastung nach Trainingsmethode – Anwenden in Spiel- oder Wettkampfform – Abwärmen und Belastung auswerten
+- vollstaendige-handlung | Berufliche Handlung (vollständige Handlung) | Auftrag analysieren, informieren – Planen und entscheiden – Ausführen – Kontrollieren – Bewerten und reflektieren
+- experiment | Experimentieren (Frage – Planen – Durchführen – Auswerten – Sichern) | Frage stellen und Vermutung äußern – Versuch planen – Durchführen und beobachten – Auswerten und deuten – Ergebnis sichern und Lernstand prüfen
+- sprechen | Sprechen üben (Situation – Vorbild – gelenkte Übung – freie Anwendung – Rückmeldung) | Situation klären und Redemittel sammeln – Vorbild hören und nachsprechen – Gelenkt üben – Frei anwenden – Rückmeldung geben und reflektieren
+- text-medienanalyse | Text- und Medienanalyse (Leitfrage – Erschließen – Analysieren – Deuten – Sichern) | Kontext und Leitfrage klären – Erstes Erschließen – Analysieren nach Kriterien – Deuten und Urteil begründen – Ergebnisse sichern und reflektieren
+- diagnostizieren-foerdern | Diagnostizieren und fördern (Lernstand – Auswerten – Fördern – erneut prüfen) | Lernstand erheben – Fehler und Bedarf auswerten – Gezielt unterstützen und üben – Lernfortschritt erneut prüfen
+- spielbasiert | Spielbasiert lernen (Spiel rahmen – Spielen – Erlebtes versprachlichen) | Spiel rahmen und Regeln klären – Spielen und handelnd üben – Erlebtes versprachlichen und sichern
+- design-zyklus | Entwerfen, bauen, testen, verbessern (Designzyklus) | Aufgabe und Kriterien klären – Entwerfen – Bauen und Prototyp erstellen – Gegen Kriterien testen – Verbessern und begründen
+- erfahrung | Erfahrung reflektieren (Impuls – Erfahrungen äußern – austauschen – einordnen) | Impuls aufnehmen und an eigene Erfahrungen anknüpfen – Eigene Erfahrungen und Sichtweisen äußern und austauschen – Einordnen, Perspektiven vergleichen und deuten – Konsequenzen für das eigene Handeln ableiten
+- simulation | Simulieren (Szenario einführen – Rollen einarbeiten – Spielen – Auswerten) | Szenario, Rollen und Regeln einführen – Rollen einarbeiten und Vorgehen planen – Simulation spielen – Rollen verlassen, auswerten und auf die Wirklichkeit übertragen
+- rezeption | Werk oder Text erschließen (Erwartung – Begegnung – Verstehen sichern – Deuten – Anschluss) | Erwartungen aufbauen und vorentlasten – Werk oder Text wahrnehmen: lesen, hören, betrachten – Verstehen sichern und deuten – Persönlichen Bezug herstellen und anschließen
+- aufgabenbasiert | Aufgabenbasiertes Sprachenlernen (Vorbereitung – Aufgabe – Planung und Bericht – Sprachfokus) | Thema und Aufgabe einführen, Redemittel aktivieren – Aufgabe in Paaren oder Gruppen lösen – Bericht planen und vorstellen – Sprachfokus: Formen bewusst machen und üben
+- quellenarbeit | Quellenarbeit (Fragestellung – Erschließen – Kontext und Vergleich – Deutung und Urteil) | Fragestellung klären und Quelle einordnen – Quelle beschreiben und erschließen – Analysieren, in den Kontext stellen und mit anderen Quellen vergleichen – Deuten und Sach- oder Werturteil begründen
+- peer-review-feedback | Peer-Review und Überarbeitung (Kriterien – Sichten – Rückmelden – Revisionsplan) | Begutachtungskriterien klären – Fremde Entwürfe sichten – Kriteriengeleitet rückmelden – Überarbeiten und Revision planen
+- pruefungsvorbereitung | Prüfungsvorbereitung (Erwartungen klären – Lernstand – Lücken schließen – Probeabruf) | Prüfungserwartungen klären – Lernstand diagnostizieren – Lücken gezielt schließen – Probeabruf und Sicherheit
+- flipped-qa | Flipped Classroom: Präsenzphase (Fragen erheben – klären – anwenden – sichern) | Verständnisfragen aus dem Input erheben – Gezielt klären – Anwenden und vertiefen – Sichern und Ausblick
+- sel-regulation | Sozial-emotionales Training (Wahrnehmen – Strategie modellieren – üben – vereinbaren) | Gefühle und Auslöser wahrnehmen – Strategie modellieren – Geschützt üben – Kurz reflektieren und vereinbaren
+- erkundung | Erkundung vor Ort (Vorbereiten – Erkunden – Auswerten – Reflektieren) | Erkundung vorbereiten: Fragen und Aufträge – Vor Ort erkunden und festhalten – Befunde auswerten und ordnen – Erkundung reflektieren
+- recherche | Recherchieren (Frage – Suchen – Prüfen – Ordnen – Darstellen) | Frage klären und Suchplan aufstellen – Informationen suchen – Quellen prüfen und auswählen – Ordnen und darstellen
+- auftakt | Auftakt einer Einheit (Ankommen – Erwartungen – Überblick – Vorhaben planen) | Ankommen und Vorwissen zeigen – Erwartungen und Fragen sammeln – Überblick über das Vorhaben – Vorhaben und Ziele vereinbaren
+- entscheiden | Gemeinsam entscheiden (Anliegen – Kriterien – Aushandeln – Beschluss festhalten) | Anliegen und Optionen sammeln – Kriterien vereinbaren und Optionen prüfen – Aushandeln und beschließen – Beschluss festhalten und Umsetzung vereinbaren
+
+## Ablaufmuster (id | label)
+
+- sequence.concept_building | Konzept aufbauen und vernetzen | aktiv
+- sequence.procedure_skill | Verfahren erwerben und festigen | aktiv
+- sequence.general_problem_solving | Wohldefinierte Probleme lösen | aktiv
+- sequence.retrieval_facts | Fakten erwerben und abrufen | aktiv
+- sequence.inquiry_5e | Forschend-entdeckend (5E) | aktiv
+- sequence.problem_based_learning | Problemorientiertes Lernen (PBL) | aktiv
+- sequence.explicit_instruction | Explizit anleiten und üben | aktiv
+- sequence.cooperative_construction | Kooperativ Wissen konstruieren | aktiv
+- sequence.creative_production | Gestalterisch produzieren | aktiv
+- sequence.project_based | Projektorientiert arbeiten | aktiv
+- sequence.argumentation_judgment | Argumentieren und urteilen | aktiv
+- sequence.psychomotor_skill | Praktische Fertigkeit erwerben | aktiv
+- sequence.conditioning_training | Konditionelles Training | aktiv
+- sequence.vocational_complete_action | Vollständige berufliche Handlung | aktiv
+- sequence.scientific_inquiry | Naturwissenschaftlich untersuchen | aktiv
+- sequence.language_communication | Kommunikativ handeln | aktiv
+- sequence.text_media_analysis | Text- und Medienanalyse | aktiv
+- sequence.diagnostic_support | Diagnostizieren und fördern | aktiv
+- sequence.self_regulated_learning | Selbstreguliert lernen | entwurf
+- sequence.experiential_cycle | Erfahrung, Reflexion, Transfer | entwurf
+- sequence.play_based | Spielbasiert lernen | aktiv
+- sequence.observe_interpret_respond | Beobachten, deuten, Angebot anpassen | entwurf
+- sequence.design_cycle | Entwerfen, bauen, testen, verbessern | aktiv
+- sequence.mastery_loop | Lernbüro-Schleife (Mastery) | entwurf
+- sequence.experience_reflection | Erfahrungen reflektieren | aktiv
+- sequence.simulation_game | Simulation und Planspiel | aktiv
+- sequence.work_reception | Werk oder Text erschließen | aktiv
+- sequence.task_based_language | Aufgabenbasiertes Sprachenlernen (TBLT) | aktiv
+- sequence.source_work | Quellenarbeit | aktiv
+- sequence.peer_review | Peer-Review und Überarbeitung | aktiv
+- sequence.exam_preparation | Prüfungsvorbereitung | aktiv
+- sequence.flipped_qa | Flipped Classroom: Präsenzphase | aktiv
+- sequence.sel_regulation | Sozial-emotionales Training | aktiv
+- sequence.field_inquiry | Erkundung vor Ort | aktiv
+- sequence.inquiry_research | Recherchieren | aktiv
+- sequence.kickoff | Auftakt einer Einheit | aktiv
+- sequence.group_decision | Gemeinsam entscheiden | aktiv
+
+## Didaktische Ansätze (id | name | bereich)
+
+- approach.spielbasiert | Spielbasiert | Elementar/Primar
+- approach.situationsorientiert | Situationsorientiert | Elementar/Primar
+- approach.selbstbildungsorientiert | Selbstbildungsorientiert | Elementar/Primar
+- approach.sinnlich-aesthetisch | Sinnlich-ästhetisch | Elementar/Primar
+- approach.bewegt | Bewegt | Elementar/Primar
+- approach.anschaulich | Anschaulich | Elementar/Primar
+- approach.handlungsorientiert-werkstueck | Handlungsorientiert (Werkstück) | Elementar/Primar
+- approach.entdeckend | Entdeckend | Elementar/Primar
+- approach.forschend | Forschend | Elementar/Primar
+- approach.projektorientiert | Projektorientiert | Elementar/Primar
+- approach.problemorientiert | Problemorientiert | Schule
+- approach.fallbasiert | Fallbasiert | Schule
+- approach.exemplarisch | Exemplarisch | Schule
+- approach.genetisch | Genetisch | Schule
+- approach.induktiv | Induktiv | Schule
+- approach.deduktiv | Deduktiv | Schule
+- approach.kooperativ | Kooperativ | Schule
+- approach.kollaborativ | Kollaborativ | Schule
+- approach.peer-gestuetzt | Peer-gestützt | Schule
+- approach.lernen-durch-lehren | Lernen durch Lehren | Schule
+- approach.differenziert | Differenziert | Schule
+- approach.individualisiert | Individualisiert | Schule
+- approach.inklusiv | Inklusiv | Schule
+- approach.sprachsensibel | Sprachsensibel | Schule
+- approach.mehrsprachig | Mehrsprachig | Schule
+- approach.interkulturell | Interkulturell | Schule
+- approach.global-bne | Global (BNE) | Schule
+- approach.demokratisch | Demokratisch | Schule
+- approach.sozial | Sozial | Schule
+- approach.reflexiv | Reflexiv | Schule
+- approach.faecheruebergreifend | Fächerübergreifend | Schule
+- approach.interdisziplinaer | Interdisziplinär | Schule
+- approach.dual | Dual | Beruf
+- approach.arbeitsprozessorientiert | Arbeitsprozessorientiert | Beruf
+- approach.berufsorientiert | Berufsorientiert | Beruf
+- approach.arbeitsplatzbezogen | Arbeitsplatzbezogen | Beruf
+- approach.simulationsbasiert | Simulationsbasiert | Beruf
+- approach.service-learning | Service Learning | Beruf
+- approach.selbstgesteuert | Selbstgesteuert | Hochschule/Erwachsene
+- approach.selbstorganisiert | Selbstorganisiert | Hochschule/Erwachsene
+- approach.transformativ | Transformativ | Hochschule/Erwachsene
+- approach.biografieorientiert | Biografieorientiert | Hochschule/Erwachsene
+- approach.erfahrungsorientiert | Erfahrungsorientiert | Hochschule/Erwachsene
+- approach.situiert | Situiert | Hochschule/Erwachsene
+- approach.digital | Digital | Digital
+- approach.hybrid-blended | Hybrid / Blended | Digital
+- approach.mobil | Mobil | Digital
+- approach.gamebasiert-escape-room | Gamebasiert / Escape-Room | Digital
+- approach.ki-gestuetzt | KI-gestützt | Digital
+- approach.adaptiv | Adaptiv | Digital
+- approach.direkte-instruktion | Direkte Instruktion | Schule
+- approach.offener-unterricht | Offener Unterricht | Schule
+- approach.konstruktivistisch | Konstruktivistisch | Schule
+- approach.kompetenzorientiert | Kompetenzorientiert | Schule
+- approach.montessori | Montessori-Pädagogik | Elementar/Primar
+- approach.waldorf | Waldorfpädagogik | Schule
+- approach.jenaplan | Jenaplan-Pädagogik | Schule
+- approach.freinet | Freinet-Pädagogik | Schule
+- approach.aufgabenbasiert | Aufgabenbasiert (TBLT) | Schule
