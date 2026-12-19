@@ -10,7 +10,7 @@ Anreichern von Einträgen, die ein konkretes Szenario ohne vollständigen Ablauf
 |---|---|---|---|
 | 1 | Bestand je Inhaltstyp, Abruf, Text, Signale, Vorprüfung „Szenario mit Ablauf?“ (`AUFTRAG-ERSCHLIESSUNG.md`) | Haiku, Stichprobe Fable | Jans PC (WLO/ZUM aus der Cloud gesperrt) |
 | 2 | Fable bewertet nur Treffer (`stunde`, `reihe` mit abgrenzbarer Stunde, `methode`, `aktivitaet`): Szenariobeschreibung (als Anfrage einer Lehrkraft, eigene Worte), Kette, Ablauf (Schritte, Zeit, Sozialform, Methode), Methoden gegen Katalog (Kennung oder „fehlt“), Ansatz, Stundenmerkmale; bei `aktivitaet` angereicherter Ablauf mit Kennzeichen `angereichert` | Fable | Jans PC |
-| 3 | Lückenanalyse: was fehlt im Katalog an Ketten, didaktischen Ansätzen, Ablaufmustern, Großformen, Methoden (Häufigkeit, Belege) → Datenvorschlag, Freigabe durch Jan | Fable + Auswertung | Cloud |
+| 3 | Lückenanalyse (Hauptziel, Jan 2026-12-19): was fehlt im Katalog an Ketten, didaktischen Ansätzen, Ablaufmustern, Großformen, Methoden (Häufigkeit, Belege) → Datenvorschlag, Freigabe durch Jan | Fable + Auswertung | Cloud |
 | 4 | Golddaten: gezielt verteilt auf seltene Werte (`/mnt/project-files/kettenfix/recherche/2026-12-18-seltene-werte.md`), echt vor angereichert, Fable-Lesung der Stundenmerkmale | Fable | PC/Cloud |
 | 5 | Vermessen: Kettenwahl, Stundenleser, Methodenwahl auf zurückgehaltenem Teil; danach Neutraining Stundenleser | – | PC/Cloud |
 

@@ -64,7 +64,12 @@ Alle Einträge mit mindestens 600 Zeichen Text (neue und alte Korpora; ohne die 
 je Subagent etwa 20 Einträge. Jeder Eintrag bekommt Titel, Typ, Fach, Stufe und höchstens 8.000 Zeichen Text (wenn länger:
 Anfang plus der Abschnitt mit den meisten Ablauf-Signalen). Haiku liest selbst und entscheidet, kein Skript zur Entscheidung.
 
-Frage: Beschreibt der Text ein Unterrichtsszenario mit Ablauf und methodischer Vorgehensweise? Klassen:
+Hauptziel ist (Jan, 2026-12-19 09:05), den Katalog auf Vollständigkeit zu prüfen; Golddaten sind der zweite Schritt.
+Abläufe stehen in Unterrichtsideen oft **nicht als Tabelle oder Phasenliste**, sondern verdeckt im Fließtext
+(„Zunächst … danach … die Gruppen stellen vor …“, Arbeitsaufträge in Reihenfolge, Materialfolge M1–M4). Solche erkannten
+Abläufe zählen wie ausdrückliche: Haiku soll sie aktiv suchen und `ablauf_form` angeben.
+
+Frage: Beschreibt der Text ein Unterrichtsszenario mit Ablauf und methodischer Vorgehensweise (ausdrücklich oder erkennbar)? Klassen:
 
 - `stunde` – abgrenzbare Stunde/Sitzung (bis etwa 180 min) mit mindestens zwei Ablaufschritten in Reihenfolge
 - `reihe` – Ablauf über mehrere Stunden; eine einzelne Stunde ist daraus abgrenzbar (`reihe_stunde_abgrenzbar: true/false`)
@@ -78,6 +83,8 @@ Ausgabe je Eintrag eine JSON-Zeile in `scripts/wlo-praxis/daten/vorpruefung-haik
 
 ```json
 {"wlo_id":"…","klasse":"stunde|reihe|methode|aktivitaet|kein","reihe_stunde_abgrenzbar":null,
+ "ablauf_form":"tabelle|phasenliste|fliesstext|aufgabenfolge|materialfolge|keine",
+ "methoden_genannt":["Namen von Methoden/Großformen, die im Text vorkommen oder erkennbar angewandt werden"],
  "sicher":"hoch|mittel|niedrig","dauer_min":45,"stufe":"primar|sek1|sek2|berufsbildung|hochschule|erwachsenenbildung|foerder|null",
  "kette_hinweis":"eine der 33 Ketten aus data/ketten.json oder null","grossform":"z. B. Experiment, Planspiel, Stationenlernen oder null",
  "grund":"ein Satz in eigenen Worten"}
