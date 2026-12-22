@@ -1,0 +1,51 @@
+export type TextmodellVariante = 'fp32' | 'q8';
+
+/** Is the text a request ("anfrage") or an entry of the index ("eintrag")? Asymmetric models encode the two differently. */
+export type TextRolle = 'anfrage' | 'eintrag';
+
+/** What a text model needs to be loaded and used correctly (model card), next to its files. */
+export interface TextmodellProfil {
+  id: string;
+  /** Folder under models/. */
+  ordner: string;
+  /** Hugging Face repository with the ONNX files. */
+  repo: string;
+  lizenz: string;
+  /** Model file per variant. */
+  dateien: Record<TextmodellVariante, string>;
+  pooling: 'cls' | 'mean';
+  praefix: Record<TextRolle, string>;
+}
+
+export const TEXTMODELL_PROFILE = {
+  /** Snowflake Arctic Embed M v2.0: vector of the CLS token, "query: " only before requests. */
+  'arctic-embed-m-v2': {
+    id: 'arctic-embed-m-v2',
+    ordner: 'snowflake-arctic-embed-m-v2.0',
+    repo: 'Snowflake/snowflake-arctic-embed-m-v2.0',
+    lizenz: 'Apache-2.0',
+    dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_int8.onnx' },
+    pooling: 'cls',
+    praefix: { anfrage: 'query: ', eintrag: '' }
+  },
+  /** Multilingual E5 small (until 2026-12): mean over the tokens, "query: " before every text (symmetric task). */
+  'e5-small': {
+    id: 'e5-small',
+    ordner: 'multilingual-e5-small',
+    repo: 'Xenova/multilingual-e5-small',
+    lizenz: 'MIT',
+    dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' },
+    pooling: 'mean',
+    praefix: { anfrage: 'query: ', eintrag: 'query: ' }
+  }
+} as const satisfies Record<string, TextmodellProfil>;
+
+export type TextmodellId = keyof typeof TEXTMODELL_PROFILE;
+export const TEXTMODELL_STANDARD: TextmodellId = 'arctic-embed-m-v2';
+
+/** Profile by id (FMT_EMBEDDING_MODEL); an unknown id is an error, not a silent change of model. */
+export function textmodellProfil(id?: string): TextmodellProfil & { id: TextmodellId } {
+  const wahl = id?.trim() || TEXTMODELL_STANDARD;
+  if (!Object.hasOwn(TEXTMODELL_PROFILE, wahl)) throw new Error(`Unbekanntes Textmodell „${wahl}“ (möglich: ${Object.keys(TEXTMODELL_PROFILE).join(', ')})`);
+  return TEXTMODELL_PROFILE[wahl as TextmodellId];
+}

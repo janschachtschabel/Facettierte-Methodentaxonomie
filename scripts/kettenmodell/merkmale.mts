@@ -1,6 +1,6 @@
 /**
  * Merkmale für das Training der gelernten Kettenwahl: jedes Szenario des Gold-Satzes (evaluation/kettenfix) läuft
- * wie POST /api/v1/plan ohne E5 und OHNE Kettenmodell; aufgezeichnet werden die Regelkette und die Merkmale, die das
+ * wie POST /api/v1/plan ohne Textmodell und OHNE Kettenmodell; aufgezeichnet werden die Regelkette und die Merkmale, die das
  * Modell zur Laufzeit sieht (kettenMerkmale, derselbe Code).
  *
  *   npx tsx scripts/kettenmodell/merkmale.mts [ausgabe.jsonl]   (Standard: /tmp/kettenmodell-merkmale.jsonl)
@@ -20,7 +20,7 @@ const aus = process.argv[2] || '/tmp/kettenmodell-merkmale.jsonl';
 const mitModell = process.env.KETTENMODELL === 'mit';
 
 const store = loadCatalogStore(path.join(ROOT, 'dist-data'));
-store.e5 = null;
+store.textmodell = null;
 const data = loadFmtData(path.join(ROOT, 'data'));
 if (!mitModell) data.kettenmodell = undefined;
 store.matcher = createMatcher(data, createValidator(data));

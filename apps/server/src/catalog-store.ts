@@ -30,9 +30,9 @@ import {
 import { KennungIndex, suchkern, fmt4 } from '@fmt/core';
 import { baueSuchkernBundle } from '@fmt/core/suchkern-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
-import type { E5Index } from './embeddings/e5-index.js';
+import type { TextmodellIndex } from './embeddings/textmodell-index.js';
 import { STUNDENLESER_SCHWELLE_STANDARD, type Stundenleser } from './embeddings/stundenleser.js';
-import { E5_SCHWELLEN_STANDARD, type E5Schwelle } from './llm/textsignale.js';
+import { TEXTMODELL_SCHWELLEN_STANDARD, type TextmodellSchwelle } from './llm/textsignale.js';
 
 export interface HybridTextClassification {
   engine: 'hybrid-model2vec' | 'hybrid-bm25-trigram';
@@ -63,9 +63,9 @@ export interface CatalogStore {
   semantic: FmtSemanticClassifier;
   model2vec: Model2VecClassifier | null;
   /** Contextual embedding (multilingual-e5-small over ONNX), loaded after start when the model is there; else null. */
-  e5: E5Index | null;
-  /** Fields E5 may fill and their thresholds (llm/textsignale.ts); the measurement script sets others. */
-  e5Schwellen: Record<string, E5Schwelle>;
+  textmodell: TextmodellIndex | null;
+  /** Fields the text model may fill and their thresholds (llm/textsignale.ts); the measurement script sets others. */
+  textmodellSchwellen: Record<string, TextmodellSchwelle>;
   /** Local reader of the Stundenmerkmale (embeddings/stundenleser.ts), loaded after start when the model is there; else null. */
   stundenleser: Stundenleser | null;
   /** Minimum probability for a read Stundenmerkmal to fill a request field (FMT_STUNDENLESER_SCHWELLE). */
@@ -460,8 +460,8 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     semantic,
     subjects,
     model2vec,
-    e5: null,
-    e5Schwellen: { ...E5_SCHWELLEN_STANDARD },
+    textmodell: null,
+    textmodellSchwellen: { ...TEXTMODELL_SCHWELLEN_STANDARD },
     stundenleser: null,
     stundenleserSchwelle: STUNDENLESER_SCHWELLE_STANDARD,
     classifyText,

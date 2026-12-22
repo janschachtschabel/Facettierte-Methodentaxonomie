@@ -39,7 +39,7 @@ describe('REST-Pfade ohne Version, v1 als Alias, v3 beendet', () => {
   beforeAll(async () => {
     app = await buildApp({
       distDataDir: DIST_DATA,
-      e5: null,
+      textmodell: null,
       config: { ...loadConfig({}), host: '127.0.0.1', llmBaseUrl: '', llmApiKey: '', llmRateLimitPerMin: 1000, apiRateLimitPerMin: 100000 }
     });
     await app.ready();

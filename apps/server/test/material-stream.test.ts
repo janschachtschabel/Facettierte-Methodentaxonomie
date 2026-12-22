@@ -89,10 +89,10 @@ describe('Material mit Streaming', () => {
     };
     app = await buildApp({
       distDataDir: DIST_DATA,
-      e5: null,
+      textmodell: null,
       config: { ...basis, llmBaseUrl: `http://127.0.0.1:${port}/v1`, llmApiKey: 'sk-test' }
     } as never);
-    appOhneKi = await buildApp({ distDataDir: DIST_DATA, e5: null, config: { ...basis } } as never);
+    appOhneKi = await buildApp({ distDataDir: DIST_DATA, textmodell: null, config: { ...basis } } as never);
     await app.ready();
     await appOhneKi.ready();
   });

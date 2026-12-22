@@ -1,10 +1,10 @@
 import { felderAusLesung, STUNDENLESER_ANFRAGEFELDER } from '../embeddings/stundenleser.js';
 import { foldDe, liesLernhandlungen, ZIELART_NACH_HANDLUNG, zielklauseln } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
-import type { E5Analyse } from '../embeddings/e5-index.js';
+import type { TextmodellAnalyse } from '../embeddings/textmodell-index.js';
 
-/** Request field of the core ← vocabulary whose E5 hits may fill it (scheme id, eingabe:<kategorie> or vokabular:<id>). */
-export const E5_FELDER: Record<string, string> = {
+/** Request field of the core ← vocabulary whose the text model hits may fill it (scheme id, eingabe:<kategorie> or vokabular:<id>). */
+export const TEXTMODELL_FELDER: Record<string, string> = {
   ansatz: 'ansatz',
   lernfunktion: 'lernfunktion',
   anleitung: 'anleitung',
@@ -31,22 +31,22 @@ export const E5_FELDER: Record<string, string> = {
   lernzielniveau: 'lernzielniveau'
 };
 
-/** E5 fills a field only above this similarity and this lead over the second value; satzweise: best sentence. */
-export interface E5Schwelle {
+/** The text model fills a field only above this similarity and this lead over the second value; satzweise: best sentence. */
+export interface TextmodellSchwelle {
   score: number;
   abstand: number;
   satzweise?: boolean;
 }
 
 /**
- * Fields E5 may fill, with thresholds from scripts/e5-schwellen.ts (docs/qualitaet/e5-schwellen.md).
- * A field without an entry is never filled by E5.
+ * Fields the text model may fill, with thresholds from scripts/textmodell-schwellen.ts (docs/qualitaet/textmodell-schwellen.md).
+ * A field without an entry is never filled by the text model.
  */
-export const E5_SCHWELLEN_STANDARD: Record<string, E5Schwelle> = {
-  // Gemessen & kalibriert 2026-12-06 (docs/qualitaet/e5-schwellen.md + LLM-Judge-Audit loop14):
+export const TEXTMODELL_SCHWELLEN_STANDARD: Record<string, TextmodellSchwelle> = {
+  // Gemessen & kalibriert 2026-12-06 (docs/qualitaet/textmodell-schwellen.md + LLM-Judge-Audit loop14):
   // Hoehere Schwellen (0.86) fuer satzweise Taxonomie-Felder verhindern Ueber-Triggerung (z. B. enaktiv 117/300 -> 26/300).
   // WLO-Blindurteil 2026-12-12 (Paarvergleich je E5-Weg): engagement, interaktion und repraesentation aus dem ganzen
-  // Text zu füllen verschlechterte die Pläne (10:26, 18:27, 28:51); diese Felder füllt E5 nicht mehr.
+  // Text zu füllen verschlechterte die Pläne (10:26, 18:27, 28:51); diese Felder füllt the text model nicht mehr.
   ansatz: { score: 0.84, abstand: 0.01 },
   vorwissen: { score: 0.84, abstand: 0.01 },
   komplexitaet: { score: 0.86, abstand: 0.01, satzweise: true },
@@ -62,7 +62,8 @@ export const E5_SCHWELLEN_STANDARD: Record<string, E5Schwelle> = {
 
 const leer = (v: unknown) => v == null || v === '' || (Array.isArray(v) && !v.length);
 
-const segmente = (t: string) =>
+/** Sentences and clauses of a text, encoded one by one for the fields that search per sentence. */
+export const segmente = (t: string) =>
   t
     .split(/(?<=[.;!?])\s+|,\s+/)
     .map((s) => s.trim())
@@ -77,9 +78,9 @@ export interface TextsignalEingang {
   gelesen: Record<string, unknown>;
   /** Zielart or zieltyp set by the caller (e.g. the user's LLM over MCP): then no rule and no own embedding runs. */
   vorgegeben?: boolean;
-  /** Fields the request sets itself: E5 never fills them. */
+  /** Fields the request sets itself: the text model never fills them. */
   gesetzt?: Record<string, unknown>;
-  /** Benchmark input: externally computed E5 scores (as in Test 300); the server's own E5 is then not asked. */
+  /** Benchmark input: externally computed embedding scores (as in Test 300); the server's own text model is then not asked. */
   e5Zielart?: Array<[string, number]>;
   e5Methods?: Record<string, number>;
 }
@@ -89,29 +90,29 @@ export interface Textsignale {
   zielart?: string;
   /** Semantic method scores (0 … 0.45) for the ranking. */
   semanticScores?: Record<string, number>;
-  /** Request fields E5 filled because neither the request nor the text set them (thresholds per field). */
+  /** Request fields the text model filled because neither the request nor the text set them (thresholds per field). */
   felder?: Record<string, unknown>;
   /** The value and similarity behind each filled field. */
   treffer?: Record<string, [string, number]>;
   /** What the hints come from. */
-  engine: 'e5' | 'extern' | 'model2vec' | 'regeln';
+  engine: 'textmodell' | 'extern' | 'model2vec' | 'regeln';
 }
 
-/** Fills empty request fields from E5 where a threshold allows it (best of whole text and, if asked, sentences). */
-async function felderAusE5(store: CatalogStore, e: TextsignalEingang, ganz: E5Analyse): Promise<Pick<Textsignale, 'felder' | 'treffer'>> {
-  const schwellen = Object.entries(store.e5Schwellen || {}).filter(([feld]) => E5_FELDER[feld]);
-  if (!schwellen.length || !store.e5) return {};
-  const satz = schwellen.some(([, s]) => s.satzweise) ? await Promise.all(segmente(e.text).map((t) => store.e5!.analyse(t))) : [];
+/** Fills empty request fields from the text model where a threshold allows it (best of whole text and, if asked, sentences). */
+async function felderAusTextmodell(store: CatalogStore, e: TextsignalEingang, ganz: TextmodellAnalyse): Promise<Pick<Textsignale, 'felder' | 'treffer'>> {
+  const schwellen = Object.entries(store.textmodellSchwellen || {}).filter(([feld]) => TEXTMODELL_FELDER[feld]);
+  if (!schwellen.length || !store.textmodell) return {};
+  const satz = schwellen.some(([, s]) => s.satzweise) ? await Promise.all(segmente(e.text).map((t) => store.textmodell!.analyse(t))) : [];
   const typ = new Map(store.matcher.felder().map((f) => [f.feld, f.typ]));
   const felder: Record<string, unknown> = {};
   const treffer: Record<string, [string, number]> = {};
   for (const [feld, s] of schwellen) {
     if (!leer(e.gesetzt?.[feld]) || !leer(e.gelesen[feld])) continue;
-    const schema = E5_FELDER[feld];
+    const schema = TEXTMODELL_FELDER[feld];
     const kandidaten = [ganz, ...(s.satzweise ? satz : [])].map((a) => a.werte[schema]).filter((h) => h?.length);
     const best = kandidaten.sort((a, b) => b[0][1] - a[0][1])[0];
     if (!best || best[0][1] < s.score || best[0][1] - (best[1]?.[1] ?? 0) < s.abstand) continue;
-    // Hoersaal-Gate: E5 darf 'hoersaal' nur bei explizitem Raum-/Vorlesungsbeleg setzen (nicht bei Online-Vorlesung oder blossem Hochschulkontext).
+    // Hoersaal-Gate: the text model darf 'hoersaal' nur bei explizitem Raum-/Vorlesungsbeleg setzen (nicht bei Online-Vorlesung oder blossem Hochschulkontext).
     if (
       feld === 'raum' &&
       best[0][0] === 'hoersaal' &&
@@ -140,7 +141,7 @@ const KONZEPT_WORT = /\b(?:unterscheiden|verwechslungsgefahr|funktionsweise|aufb
 
 /**
  * Stundenmerkmale from the local reader (Kettenfix 2026-12-17): with three or more of them the engine chooses the chain
- * by its value table (data/kettenwerte.json), as it does when the user's LLM sets them. Fields the request or E5 set stay.
+ * by its value table (data/kettenwerte.json), as it does when the user's LLM sets them. Fields the request or the text model set stay.
  */
 async function felderAusStundenleser(
   store: CatalogStore,
@@ -159,19 +160,19 @@ async function felderAusStundenleser(
 
 /**
  * Signals from a free text beyond what the core reads: the learning-goal kind from verb rules, then from a
- * contextual embedding (E5, else Model2Vec), and method scores from E5. One place for the plan (REST, MCP) and the
+ * contextual embedding (the text model, else Model2Vec), and method scores from the text model. One place for the plan (REST, MCP) and the
  * Baukasten (POST /api/text-signals), so both read a text the same way.
  */
 export async function textsignale(store: CatalogStore, e: TextsignalEingang): Promise<Textsignale> {
   const t = e.text;
   if (!t.trim()) return { engine: 'regeln' };
   const extern = Boolean(e.e5Zielart?.length || (e.e5Methods && Object.keys(e.e5Methods).length));
-  const e5 = !extern && !e.vorgegeben && store.e5 ? await store.e5.analyse(t) : null;
+  const textmodell = !extern && !e.vorgegeben && store.textmodell ? await store.textmodell.analyse(t) : null;
   // E5 guesses the goal kind only from outside (the user's LLM via e5Zielart): the server's own whole-text guess chose
   // worse chains in the WLO sets (dev 184 → 169/278 fitting, blind 15:19 against without it, 2026-12-12).
   const extZielart = e.e5Zielart;
-  const extMethods = e.e5Methods ?? e5?.methods;
-  const engine: Textsignale['engine'] = extern ? 'extern' : e5 ? 'e5' : store.model2vec ? 'model2vec' : 'regeln';
+  const extMethods = e.e5Methods ?? textmodell?.methods;
+  const engine: Textsignale['engine'] = extern ? 'extern' : textmodell ? 'textmodell' : store.model2vec ? 'model2vec' : 'regeln';
   let zielart: string | undefined;
   if (!e.vorgegeben && !e.gelesen.zielart && !e.gelesen.zieltyp) {
     const fb = e.fachbereich || (e.gelesen.fachbereich as string | undefined) || '';
@@ -230,7 +231,7 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
       } else if (isStrictZielart && second && second[1] >= 0.815 && second[0] !== 'urteilen' && second[0] !== 'gestalten') {
         inferred = second[0];
       }
-    } else if (!inferred && store.model2vec && !e5) {
+    } else if (!inferred && store.model2vec && !textmodell) {
       const zHits = store.model2vec.classifyZielart(t).filter((h) => isPhysContext || (h.code !== 'bewegung' && h.code !== 'kondition'));
       const top = zHits[0];
       const second = zHits[1];
@@ -252,10 +253,10 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     }
     semanticScores = norm;
   }
-  const ausE5 = e5 ? await felderAusE5(store, e, e5) : {};
-  const ausLeser = !extern && !e.vorgegeben && store.stundenleser ? await felderAusStundenleser(store, e, ausE5.felder ?? {}) : {};
-  const felder = { ...(ausE5.felder ?? {}), ...(ausLeser.felder ?? {}) };
-  const treffer = { ...(ausE5.treffer ?? {}), ...(ausLeser.treffer ?? {}) };
+  const ausTextmodell = textmodell ? await felderAusTextmodell(store, e, textmodell) : {};
+  const ausLeser = !extern && !e.vorgegeben && store.stundenleser ? await felderAusStundenleser(store, e, ausTextmodell.felder ?? {}) : {};
+  const felder = { ...(ausTextmodell.felder ?? {}), ...(ausLeser.felder ?? {}) };
+  const treffer = { ...(ausTextmodell.treffer ?? {}), ...(ausLeser.treffer ?? {}) };
   return {
     ...(zielart ? { zielart } : {}),
     ...(semanticScores ? { semanticScores } : {}),

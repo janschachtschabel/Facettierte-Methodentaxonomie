@@ -74,7 +74,7 @@ describe('KI-Ausgestaltung: paralleler, kürzerer Ablauf', () => {
     const port = (mock.address() as { port: number }).port;
     app = await buildApp({
       distDataDir: DIST_DATA,
-      e5: null,
+      textmodell: null,
       config: {
         port: 0,
         host: '127.0.0.1',

@@ -5,49 +5,42 @@
  *   npx tsx scripts/wlo-testsatz/messung.mts <label> [paare-ausgabe.jsonl]
  * Ergebnis: evaluation/wlo-real/<label>.json (Kennzahlen, Fehler-IDs, App-Pläne je Fall).
  * Paare: je Fall Eingabe und zwei Abläufe A/B (Lehrkraft und App, Reihenfolge per festem Zufall), ohne Herkunft.
- * Ohne E5 (Wortregeln wie im 300er-Test): so ist die Messung überall wiederholbar. Mit FMT_MESSUNG_E5=1 lädt sie
- * E5 aus FMT_E5_MODEL_DIR (Standard models/multilingual-e5-small) und wartet darauf, wie im Betrieb.
+ * Ohne Textmodell (Wortregeln wie im 300er-Test): so ist die Messung überall wiederholbar. FMT_MESSUNG_TEXTMODELL=1
+ * lädt das Modell wie im Betrieb (FMT_EMBEDDING_*), =<datei> spielt eine Aufnahme nach.
  * FMT_MESSUNG_FAELLE wählt die Falldatei unter apps/server/test/wlo-real (pruefsatz.json, frischsatz.json).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildApp } from '../../apps/server/src/app.js';
-import { e5Crosswalks, e5Einstellung } from '../../apps/server/src/embeddings/e5-laden.js';
-import { buildE5Index, type E5Index } from '../../apps/server/src/embeddings/e5-index.js';
-import { loadE5Encoder } from '../../apps/server/src/embeddings/e5.js';
+import { textmodellCrosswalks, textmodellEinstellung } from '../../apps/server/src/embeddings/textmodell-laden.js';
+import { buildTextmodellIndex, type TextmodellIndex } from '../../apps/server/src/embeddings/textmodell-index.js';
+import { loadTextEncoder } from '../../apps/server/src/embeddings/textmodell.js';
 import { loadCatalogStore } from '../../apps/server/src/catalog-store.js';
-import { aufnehmend, wiedergabe } from './e5-aufnahme.mjs';
+import { wiedergabe } from '../textmodell/wiedergabe.mjs';
 import { eingabeText, ladeFaelleReal, pruefeReal, type PlanAntwort } from '../../apps/server/test/wlo-real/pruefe.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const label = process.argv[2] || 'messung';
 const paareDatei = process.argv[3];
 
-// FMT_MESSUNG_E5=1: Modell laden und jede Kodierung in FMT_MESSUNG_E5_AUFNAHME aufzeichnen (Standard
-// evaluation/wlo-real/e5-aufnahme.json.gz); =wiedergabe: E5 ohne Modell aus dieser Aufnahme nachspielen.
-const e5Modus = process.env.FMT_MESSUNG_E5 || '';
-const aufnahmeDatei = process.env.FMT_MESSUNG_E5_AUFNAHME || path.join(ROOT, 'evaluation', 'wlo-real', 'e5-aufnahme.json.gz');
-let e5: E5Index | null = null;
-let aufnahme: ReturnType<typeof aufnehmend> | null = null;
-if (e5Modus) {
+// FMT_MESSUNG_TEXTMODELL=1: Modell laden, wie im Betrieb; =<datei>: ohne Modell aus einer Aufnahme von
+// scripts/textmodell/aufnahme.mts nachspielen.
+const modus = process.env.FMT_MESSUNG_TEXTMODELL || '';
+let textmodell: TextmodellIndex | null = null;
+if (modus) {
   const distDataDir = path.join(ROOT, 'dist-data');
   const store = loadCatalogStore(distDataDir);
-  let encoder;
-  if (e5Modus === 'wiedergabe') encoder = wiedergabe(aufnahmeDatei);
-  else {
-    const { dir, variante } = e5Einstellung(distDataDir, process.env);
-    const inner = dir ? await loadE5Encoder(dir, variante) : null;
-    if (!inner) throw new Error('E5 nicht geladen: Modell unter FMT_E5_MODEL_DIR fehlt');
-    encoder = aufnahme = aufnehmend(inner, aufnahmeDatei);
-  }
-  e5 = await buildE5Index(encoder, store.data, null, store.suchkern.data, e5Crosswalks(distDataDir, store.data, process.env));
-  console.error(`E5 geladen (${e5Modus}): ${e5.modelId}`);
-  // FMT_MESSUNG_E5_WEGE: nur diese E5-Wege wirken (zielart, methoden, werte; Standard alle), für Ablationen.
-  const wege = new Set((process.env.FMT_MESSUNG_E5_WEGE || 'zielart,methoden,werte').split(','));
-  const schemas = process.env.FMT_MESSUNG_E5_SCHEMAS?.trim() ? new Set(process.env.FMT_MESSUNG_E5_SCHEMAS.split(',')) : null;
-  const voll = e5;
-  e5 = {
+  const { dir, variante, profil, threads } = textmodellEinstellung(distDataDir, process.env);
+  const encoder = modus !== '1' ? wiedergabe(modus) : dir ? await loadTextEncoder(dir, variante, profil, threads) : null;
+  if (!encoder) throw new Error(`Kein Textmodell unter ${dir}`);
+  textmodell = await buildTextmodellIndex(encoder, store.data, null, store.suchkern.data, textmodellCrosswalks(distDataDir, store.data, process.env));
+  console.error(`Textmodell geladen: ${textmodell.modelId}`);
+  // FMT_MESSUNG_TEXTMODELL_WEGE: nur diese Wege wirken (zielart, methoden, werte; Standard alle), für Ablationen.
+  const wege = new Set((process.env.FMT_MESSUNG_TEXTMODELL_WEGE || 'zielart,methoden,werte').split(','));
+  const schemas = process.env.FMT_MESSUNG_TEXTMODELL_SCHEMAS?.trim() ? new Set(process.env.FMT_MESSUNG_TEXTMODELL_SCHEMAS.split(',')) : null;
+  const voll = textmodell;
+  textmodell = {
     ...voll,
     async analyse(text: string) {
       const a = await voll.analyse(text);
@@ -62,7 +55,7 @@ if (e5Modus) {
 }
 const app = await buildApp({
   distDataDir: path.join(ROOT, 'dist-data'),
-  e5,
+  textmodell,
   config: {
     port: 0, host: '127.0.0.1', corsOrigin: '*', llmBaseUrl: '', llmModel: '', llmApiKey: '', llmAllowByok: false,
     llmRateLimitPerMin: 100000, llmTimeoutMs: 5000, llmCacheMax: 100, llmCacheTtlMs: 60000
@@ -76,7 +69,6 @@ for (const f of faelle) {
   plaene.push(r.json());
 }
 await app.close();
-if (aufnahme) console.error(`E5-Aufnahme: ${aufnahme.speichern()} Texte`);
 const e = pruefeReal(faelle, plaene);
 const pct = (c: { ok: number; n: number }) => `${c.ok}/${c.n} (${c.n ? Math.round((c.ok / c.n) * 1000) / 10 : 0} %)`;
 const kennzahlen = {

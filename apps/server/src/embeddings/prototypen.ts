@@ -1,6 +1,6 @@
 import type { Baustein } from '@fmt/core';
 
-// Shared by the static (Model2Vec) and the contextual (E5) embedding: what each learning-goal kind (zielart) and
+// Shared by the static (Model2Vec) and the contextual embedding (text model): what each learning-goal kind (zielart) and
 // each method stands for, as text to embed.
 export const ZIELART_PROTOTYPEN: Array<{ code: string; label: string; text: string }> = [
   {
