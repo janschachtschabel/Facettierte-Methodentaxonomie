@@ -6280,6 +6280,302 @@
     "reflexion"
    ],
    "herkunft": "zwei_modelle"
+  },
+  "getaktete-ergebnisrunde": {
+   "klasse": "methode",
+   "kern": [
+    "act.present",
+    "act.compare"
+   ],
+   "neben": [
+    "act.ask",
+    "act.plan"
+   ],
+   "aufgabentyp": [
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "kriterien-kartensortierung": {
+   "klasse": "methode",
+   "kern": [
+    "act.compare",
+    "act.analyse"
+   ],
+   "neben": [
+    "act.justify",
+    "act.monitor_adjust",
+    "act.create"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "teach-back": {
+   "klasse": "methode",
+   "kern": [
+    "act.explain",
+    "act.describe"
+   ],
+   "neben": [
+    "act.ask",
+    "act.compare"
+   ],
+   "aufgabentyp": [
+    "reflexion",
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "stationsrotation-getaktet": {
+   "klasse": "grossform",
+   "kern": [
+    "act.execute_procedure",
+    "act.compare"
+   ],
+   "neben": [
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "ablaufkarten": {
+   "klasse": "methode",
+   "kern": [
+    "act.compare",
+    "act.analyse"
+   ],
+   "neben": [
+    "act.justify",
+    "act.monitor_adjust",
+    "act.create"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "partnerabgleich": {
+   "klasse": "methode",
+   "kern": [
+    "act.compare",
+    "act.analyse"
+   ],
+   "neben": [
+    "act.justify",
+    "act.monitor_adjust",
+    "act.create"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "revision-zweitversuch": {
+   "klasse": "methode",
+   "kern": [
+    "act.compare",
+    "act.analyse"
+   ],
+   "neben": [
+    "act.justify",
+    "act.monitor_adjust",
+    "act.create"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "fall-in-etappen": {
+   "klasse": "grossform",
+   "kern": [
+    "act.execute_procedure",
+    "act.compare"
+   ],
+   "neben": [
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "parallelgruppen-synthese": {
+   "klasse": "grossform",
+   "kern": [
+    "act.execute_procedure",
+    "act.compare"
+   ],
+   "neben": [
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "input-anwendungs-wechsel": {
+   "klasse": "grossform",
+   "kern": [
+    "act.execute_procedure",
+    "act.listen_watch"
+   ],
+   "neben": [
+    "act.compare",
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "referenz-selbstabgleich": {
+   "klasse": "methode",
+   "kern": [
+    "act.execute_procedure",
+    "act.compare"
+   ],
+   "neben": [
+    "act.monitor_adjust",
+    "act.justify"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "codierendes-lesen": {
+   "klasse": "methode",
+   "kern": [
+    "act.read",
+    "act.analyse"
+   ],
+   "neben": [
+    "act.compare",
+    "act.create",
+    "act.justify",
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "bild-leitfrage": {
+   "klasse": "methode",
+   "kern": [
+    "act.observe",
+    "act.describe"
+   ],
+   "neben": [
+    "act.compare",
+    "act.explain",
+    "act.justify",
+    "act.ask"
+   ],
+   "aufgabentyp": [
+    "konfrontation",
+    "erarbeitung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "soll-ist-folgerung": {
+   "klasse": "methode",
+   "kern": [
+    "act.observe",
+    "act.describe"
+   ],
+   "neben": [
+    "act.compare",
+    "act.judge",
+    "act.justify",
+    "act.plan"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "wenn-dann-planung": {
+   "klasse": "methode",
+   "kern": [
+    "act.describe",
+    "act.plan"
+   ],
+   "neben": [
+    "act.create",
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "ergebnissicherung-plenum": {
+   "klasse": "methode",
+   "kern": [
+    "act.compare",
+    "act.explain"
+   ],
+   "neben": [
+    "act.present",
+    "act.justify",
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "quelleninterpretation": {
+   "klasse": "methode",
+   "kern": [
+    "act.analyse",
+    "act.read"
+   ],
+   "neben": [
+    "act.describe",
+    "act.justify",
+    "act.judge"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "diagramm-auswerten": {
+   "klasse": "methode",
+   "kern": [
+    "act.analyse",
+    "act.describe"
+   ],
+   "neben": [
+    "act.read",
+    "act.compare",
+    "act.justify"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
   }
  }
 }

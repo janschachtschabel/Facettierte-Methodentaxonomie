@@ -1,0 +1,148 @@
+{
+  "kennung": "codierendes-lesen",
+  "name": "Codierendes Lesen",
+  "alternativname": [
+    "Lesen mit Zeichenschlüssel",
+    "Textcodierung beim Lesen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende ordnen Textstellen mit einem vereinbarten Zeichenschlüssel verschiedenen Kategorien zu und begründen ihre Auswahl direkt am Text.",
+  "piktogramm": "sprache",
+  "ansatz": [
+    "visualisierung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen",
+    "erwerb"
+  ],
+  "handlung": [
+    "act.read",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.create",
+    "act.justify",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial",
+    "peer"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "konzept-gesichert"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 30,
+  "gruppeMin": 1,
+  "gruppeMax": 36,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Flächiges Markieren lässt die Beziehung zwischen Fundstellen und Leseauftrag offen.",
+  "durchfuehrung": [
+    "Zwei oder mehr unterscheidbare Codes an einer kurzen Passage einführen.",
+    "Den Text lesen und passende Stellen bestimmen.",
+    "Jede Fundstelle mit einem Code versehen und unklare Fälle markieren.",
+    "Strittige Zuordnungen anhand des Wortlauts erläutern und bei Bedarf ändern."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Vereinbarte Codierung"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Zuordnung am Text begründen"
+    }
+  ],
+  "material": [
+    "Lesetext",
+    "Legende mit Buchstaben oder Symbolen"
+  ],
+  "variante": [
+    "Codes gemeinsam entwickeln",
+    "Überlappende Kategorien durch Randzeichen darstellen"
+  ],
+  "hinweis": "Das Ergebnis ist der annotierte Text. Ein Exzerpt kann folgen. Farben sollten durch Zeichen ergänzt werden.",
+  "qualitaetsrisiko": [
+    "Die Kategorien sind nicht trennscharf.",
+    "Die Suche nach Stichwörtern ersetzt das Lesen im Zusammenhang."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.74,
+    "y": 1.6
+  }
+}

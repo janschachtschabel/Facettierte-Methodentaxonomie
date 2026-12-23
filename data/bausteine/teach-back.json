@@ -1,0 +1,148 @@
+{
+  "kennung": "teach-back",
+  "name": "Teach-back – Verständnis durch Rückerklären prüfen",
+  "alternativname": [
+    "Rückerklären",
+    "Teachback",
+    "Verständnissicherung durch Wiedergabe"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Nach einer Erklärung gibt die angesprochene Person die wesentlichen Inhalte in eigenen Worten wieder. Die erklärende Person nutzt Abweichungen, um ihre Erklärung gezielt zu verbessern.",
+  "piktogramm": "kooperativ",
+  "ansatz": [
+    "diagnose-feedback"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "diagnose",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.explain",
+    "act.describe"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "formativ",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 12,
+  "gruppeMin": 2,
+  "gruppeMax": 36,
+  "vorbereitungMin": 3,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ein zustimmendes Nicken lässt offen, wie die andere Person eine Erklärung verstanden hat.",
+  "durchfuehrung": [
+    "Einen überschaubaren Zusammenhang oder Handlungsschritt erklären.",
+    "Mit einer offenen Bitte um Wiedergabe die eigene Erklärung zur Prüfung stellen.",
+    "Das Gegenüber beschreibt das Verstandene in eigenen Worten oder zeigt den nächsten Schritt.",
+    "Beide gleichen die Wiedergabe mit dem gemeinten Vorgehen ab. Bei Unklarheit anders erklären und erneut rückerklären lassen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "erklaerung",
+      "name": "Bezugsinformation vermitteln"
+    },
+    {
+      "kennung": "wiedergabe",
+      "name": "Eigene Wiedergabe erbitten"
+    },
+    {
+      "kennung": "abgleich",
+      "name": "Verständlichkeit prüfen"
+    }
+  ],
+  "material": [
+    "Kurzer Erkläranlass, mündlich oder als Demonstration"
+  ],
+  "variante": [
+    "Rückzeigen eines praktischen Schritts",
+    "Rollenwechsel in einem simulierten Beratungsgespräch"
+  ],
+  "hinweis": "Entscheidend ist die Rückkopplung an die erklärende Person. Eine Ja-Nein-Frage, ein isolierter Wissensabruf oder das bloße Erklären eines Begriffs reichen nicht aus.",
+  "qualitaetsrisiko": [
+    "Die angesprochene Person erlebt die Rückfrage als Prüfung.",
+    "Eine wörtliche Wiederholung verdeckt Missverständnisse."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.64,
+    "y": 1.55
+  }
+}

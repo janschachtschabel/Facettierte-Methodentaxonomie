@@ -61,10 +61,10 @@ afterEach(() => {
 });
 
 describe('Katalog-Arten Ablaufmuster und Ansätze', () => {
-  it('Kacheln der Muster in zwei Gruppen: 33 im Baukasten, 4 Entwurf', async () => {
+  it('Kacheln der Muster in zwei Gruppen: 37 im Baukasten, 4 Entwurf', async () => {
     zeige();
     const imBk = await screen.findByRole('list', { name: 'Ablaufmuster im Baukasten' });
-    expect(within(imBk).getAllByRole('button').length).toBe(33);
+    expect(within(imBk).getAllByRole('button').length).toBe(37);
     const entwurf = screen.getByRole('list', { name: 'Ablaufmuster im Entwurf' });
     expect(within(entwurf).getAllByRole('button').length).toBe(4);
     expect(entwurf.closest('section')!.textContent).toContain('noch nicht im Baukasten');

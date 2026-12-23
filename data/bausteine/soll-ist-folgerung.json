@@ -1,0 +1,148 @@
+{
+  "kennung": "soll-ist-folgerung",
+  "name": "Soll-Ist-Abgleich mit Folgerung",
+  "alternativname": [
+    "Abweichungsanalyse mit Maßnahmenableitung",
+    "Soll-Ist-Vergleich mit Konsequenz"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende vergleichen erhobene Befunde mit einem verbindlichen Maßstab und leiten daraus eine begründete Handlung ab.",
+  "piktogramm": "experiment",
+  "ansatz": [
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "anwendung",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.observe",
+    "act.describe"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.judge",
+    "act.justify",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial",
+    "peer"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "prozeduren",
+    "afb3"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "loesungsversuche"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 35,
+  "gruppeMin": 1,
+  "gruppeMax": 36,
+  "vorbereitungMin": 15,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Die Größe einer Abweichung allein sagt wenig darüber aus, ob gehandelt werden muss.",
+  "durchfuehrung": [
+    "Maßstab, zulässige Toleranz und Datenquelle klären.",
+    "Istwerte mit Einheiten oder beobachtbaren Merkmalen erfassen.",
+    "Ist und Soll zeilenweise vergleichen und Abweichungen beurteilen.",
+    "Für jede relevante Abweichung eine Maßnahme oder einen weiteren Prüfauftrag begründen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Verbindlichen Maßstab anwenden"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Abweichung in Entscheidung übersetzen"
+    }
+  ],
+  "material": [
+    "Anforderung mit Toleranz oder Kriterium",
+    "Prüfprotokoll mit Spalte für Folgerungen"
+  ],
+  "variante": [
+    "Bei fehlender Datenbasis eine Nachmessung planen",
+    "Qualitative Kriterien verwenden"
+  ],
+  "hinweis": "Ein reiner Differenzwert genügt nicht. Die Entscheidung muss sich auf das Kriterium beziehen und darf auch begründetes Nicht-Eingreifen sein.",
+  "qualitaetsrisiko": [
+    "Unterschiedliche Bezugsgrößen machen den Vergleich unbrauchbar.",
+    "Vermutete Ursachen werden als gesichert ausgegeben."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.66,
+    "y": 1.8
+  }
+}

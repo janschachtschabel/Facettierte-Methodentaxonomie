@@ -93,7 +93,10 @@ function pruefeMethode(p: Profil, out: KonsistenzBefund[]): void {
 
   const ebene = werte(p, 'method.action_level').map(String)[0];
   const reichweite = werte(p, 'method.granularity').map(String)[0];
-  if (!ebene) b('K6', 'hinweis', 'Handlungsebene fehlt.');
+  if (!ebene) {
+    const vorschlag = p.aussagen.find(a => a.facette === 'method.action_level' && a.stand === 'vorschlag' && a.wert);
+    b('K6', 'hinweis', vorschlag ? 'Handlungsebene nur vorgeschlagen, Freigabe offen.' : 'Handlungsebene fehlt.');
+  }
   else if (reichweite && EBENE_REICHWEITE[ebene] && !EBENE_REICHWEITE[ebene].includes(reichweite)) {
     const wiederkehr = Number((p.ausfuehrung as { termine_min?: number } | undefined)?.termine_min ?? 0) > 1;
     if (!(ebene === 'ebene.phase' && reichweite === 'r3' && wiederkehr)) b('K6', 'hinweis', `Handlungsebene ${ebene} passt nicht zur Reichweite ${reichweite}.`);

@@ -1,0 +1,145 @@
+{
+  "kennung": "referenz-selbstabgleich",
+  "name": "Selbstabgleich mit freigegebener Referenz",
+  "alternativname": [
+    "Selbstkorrektur mit Musterlösung",
+    "Kontrollkartenabgleich"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende erstellen eine eigene Lösung. Erst danach erhalten sie eine Referenz und kennzeichnen, was sie warum berichtigen.",
+  "piktogramm": "reflexion",
+  "ansatz": [
+    "diagnose-feedback"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "konsolidierung",
+    "diagnose"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.compare"
+  ],
+  "handlungNeben": [
+    "act.monitor_adjust",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial",
+    "selbstkontrolle"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 36,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Eine zu früh sichtbare Lösung verhindert einen nachvollziehbaren Eigenversuch.",
+  "durchfuehrung": [
+    "Aufgabe stellen und die Referenz zunächst verdeckt halten.",
+    "Die eigene Lösung nachvollziehbar festhalten.",
+    "Die Referenz öffnen und Unterschiede markieren.",
+    "Die eigene Lösung korrigieren oder eine zulässige Alternative begründen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Eigenversuch vor Freigabe"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Korrektur mit Begründung"
+    }
+  ],
+  "material": [
+    "Aufgabe mit Musterlösung oder Transkript",
+    "Blatt für Erstfassung und Korrektur"
+  ],
+  "variante": [
+    "Kontrollkarte auf der Rückseite",
+    "Mehrere zulässige Referenzlösungen bereitstellen"
+  ],
+  "hinweis": "Die Referenz zeigt einen möglichen vollständigen Lösungsweg. Bei bloßer Bekanntgabe ohne Selbstkorrektur fehlt der Abgleich.",
+  "qualitaetsrisiko": [
+    "Eine alternative richtige Lösung wird als Fehler gewertet.",
+    "Die Erstfassung verschwindet beim Abschreiben."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.68,
+    "y": 1.3
+  }
+}

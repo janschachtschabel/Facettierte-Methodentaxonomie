@@ -1,0 +1,148 @@
+{
+  "kennung": "kriterien-kartensortierung",
+  "name": "Kriteriengeleitetes Kartensortieren",
+  "alternativname": [
+    "Card Sorting nach Kriterien",
+    "Begriffskarten klassifizieren"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende verteilen einzelne Aussagen, Fälle oder Begriffe nach einem gemeinsamen Merkmal auf Kategorien. An strittigen Karten prüfen sie die Grenzen der Kategorien.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "visualisierung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.compare",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.justify",
+    "act.monitor_adjust",
+    "act.create"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "konzept-gesichert"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 25,
+  "gruppeMin": 2,
+  "gruppeMax": 36,
+  "vorbereitungMin": 12,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Erst konkrete Zuordnungen machen sichtbar, ob die Lernenden ähnliche Begriffe oder Fälle trennen können.",
+  "durchfuehrung": [
+    "Karten und ein Einteilungskriterium bereitstellen.",
+    "Kategorien klären und durch Zuordnen der Karten ein sortiertes Kartenfeld erstellen.",
+    "Eine schwierige Zuordnung begründen und mit einer Alternative vergleichen.",
+    "Die Sortierung überprüfen und bei Bedarf verändern."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "merkmal",
+      "name": "Ein gemeinsames Kriterium festlegen"
+    },
+    {
+      "kennung": "klassen",
+      "name": "Karten nach diesem Kriterium klassifizieren"
+    }
+  ],
+  "material": [
+    "Bewegliche Text-, Begriffs- oder Fallkarten und benannte Ablagefelder, analog oder digital"
+  ],
+  "variante": [
+    "Mit einem neuen Kriterium erneut sortieren",
+    "Grenzfälle bewusst in mehreren Kategorien prüfen",
+    "Sortierungen zweier Teams vergleichen"
+  ],
+  "hinweis": "Zeitliches Sequenzieren allein gehört nicht dazu. Bei bildgestützter Zuordnung ohne Leseanforderung zuerst Bildkarten-Zuordnung und Legekreis prüfen. Bei offener Bildung von Themenclustern die KJ-Methode abgleichen.",
+  "qualitaetsrisiko": [
+    "Die Sortierung beruht auf äußeren Merkmalen der Karten.",
+    "Mehrdeutige Zuordnungen werden ohne Begründung verworfen."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.79,
+    "y": 1.9
+  }
+}

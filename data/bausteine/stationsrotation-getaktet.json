@@ -1,0 +1,160 @@
+{
+  "kennung": "stationsrotation-getaktet",
+  "name": "Getaktete Stationsrotation",
+  "alternativname": [
+    "Rotierende Stationenarbeit",
+    "Rotierende Stationsarbeit",
+    "Rotierendes Stationenlernen",
+    "Stationenlernen mit Rotation"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Teams wechseln zeitgleich zwischen aufeinander abgestimmten Stationen. Eine gemeinsame Auswertung verbindet die Teilergebnisse.",
+  "piktogramm": "stationen",
+  "ansatz": [
+    "uebung",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r3",
+  "lernfunktion": [
+    "anwendung",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.compare"
+  ],
+  "handlungNeben": [
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "grossform",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "selbstkontrolle",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 90,
+  "gruppeMin": 6,
+  "gruppeMax": 36,
+  "vorbereitungMin": 25,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Begrenzte Arbeitsplätze sollen von allen Gruppen innerhalb einer festen Zeit genutzt werden.",
+  "durchfuehrung": [
+    "Die Lehrkraft verteilt Teams auf Stationen und erläutert Zeitfenster, Wechselrichtung und gemeinsames Ziel.",
+    "Jedes Team bearbeitet eine Kernaufgabe und hält sein Ergebnis auf einem Laufbogen fest.",
+    "Beim Signal wechseln alle Teams nach demselben Plan. Die Runde endet, sobald jedes Team alle Stationen erreicht hat.",
+    "Die Teams vergleichen Befunde und leiten aus mehreren Stationen eine gemeinsame Erkenntnis ab."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "wechsel",
+      "name": "Gleichzeitiger Wechsel nach Rotationsplan"
+    },
+    {
+      "kennung": "synthese",
+      "name": "Auswertung über mehrere Stationen"
+    }
+  ],
+  "slot": [
+    {
+      "kennung": "station",
+      "name": "Stationsauftrag",
+      "lernfunktion": [
+        "konsolidierung",
+        "anwendung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    }
+  ],
+  "material": [
+    "Rotationsplan und Laufbogen",
+    "Arbeitsaufträge je Station",
+    "Zeitsignal"
+  ],
+  "variante": [
+    "Gemeinsame Zwischenbilanz nach der Hälfte der Wechsel",
+    "Kernauftrag mit freiwilliger Vertiefung je Station"
+  ],
+  "hinweis": "Die Wechsel sind verbindlich getaktet. Eine digitale Station ist optional. Bei freier Reihenfolge ist Stationenlernen zu prüfen.",
+  "qualitaetsrisiko": [
+    "Lange Wege verkürzen die Arbeitszeit an der nächsten Station.",
+    "Zu große Unterschiede im Arbeitsumfang lassen einzelne Teams vorzeitig abbrechen."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.65,
+    "y": 2.1
+  }
+}

@@ -1,6 +1,6 @@
 {
   "hinweis": "FMT 4.1: Typisierung 3.2.9 als Vorschläge in den Profilen (method.class, method.purpose, method.action_level). Wirkt erst nach Freigabe; Grundlage für den Elementtyp Format (klasse.geruest). Prüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): freigegeben bis auf 19 strittige Einträge; 4 Handlungsebenen korrigiert.",
-  "anzahl": 1395,
+  "anzahl": 1462,
   "eintraege": [
     {
       "kennung": "abc-liste",
@@ -10471,6 +10471,439 @@
       "wert": "ebene.phase",
       "quelle": "fmt3:typisierung_3.2.9",
       "freigegeben": "2026-12-11"
+    },
+    {
+      "kennung": "getaktete-ergebnisrunde",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "getaktete-ergebnisrunde",
+      "facette": "method.purpose",
+      "wert": "zweck.darbietung.zusammenfassung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "getaktete-ergebnisrunde",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "kriterien-kartensortierung",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "kriterien-kartensortierung",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.begriffe",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "kriterien-kartensortierung",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "kriterien-kartensortierung",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "teach-back",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "teach-back",
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand.kurzcheck",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "teach-back",
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation.erklaeren",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "teach-back",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "stationsrotation-getaktet",
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "stationsrotation-getaktet",
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "stationsrotation-getaktet",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "stationsrotation-getaktet",
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "ablaufkarten",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "ablaufkarten",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "ablaufkarten",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "ablaufkarten",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "partnerabgleich",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "partnerabgleich",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "partnerabgleich",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "partnerabgleich",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "revision-zweitversuch",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "revision-zweitversuch",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "revision-zweitversuch",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "revision-zweitversuch",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "fall-in-etappen",
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "fall-in-etappen",
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "fall-in-etappen",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "fall-in-etappen",
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "parallelgruppen-synthese",
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "parallelgruppen-synthese",
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "parallelgruppen-synthese",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "parallelgruppen-synthese",
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "input-anwendungs-wechsel",
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "input-anwendungs-wechsel",
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "input-anwendungs-wechsel",
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "input-anwendungs-wechsel",
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "referenz-selbstabgleich",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "referenz-selbstabgleich",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "referenz-selbstabgleich",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "referenz-selbstabgleich",
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "codierendes-lesen",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "codierendes-lesen",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "codierendes-lesen",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bild-leitfrage",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bild-leitfrage",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bild-leitfrage",
+      "facette": "method.purpose",
+      "wert": "zweck.einstieg",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bild-leitfrage",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "soll-ist-folgerung",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "soll-ist-folgerung",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "soll-ist-folgerung",
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "soll-ist-folgerung",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "wenn-dann-planung",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "wenn-dann-planung",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "wenn-dann-planung",
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "wenn-dann-planung",
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rang": 2,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "ergebnissicherung-plenum",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "ergebnissicherung-plenum",
+      "facette": "method.purpose",
+      "wert": "zweck.darbietung.zusammenfassung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "ergebnissicherung-plenum",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "quelleninterpretation",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "quelleninterpretation",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "quelleninterpretation",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "diagramm-auswerten",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "diagramm-auswerten",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "diagramm-auswerten",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ]
 }

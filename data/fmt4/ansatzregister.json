@@ -1160,6 +1160,147 @@
       ],
       "quelle": "Willis 1996 (A Framework for Task-Based Learning, Longman; nicht in OpenAlex); Nunan 2004 (doi:10.1017/cbo9780511667336); Bryfonski & McKay 2017 (doi:10.1177/1362168817744389)",
       "status": "entwurf"
+    },
+    {
+      "id": "approach.gesicherter-transfer",
+      "name": "Transfer nach gemeinsamer Sicherung",
+      "art": "approach_family",
+      "bereich": "Schule",
+      "einordnung": "muster",
+      "status": "entwurf",
+      "muster": [
+        "sequence.application_consolidation_transfer"
+      ],
+      "methoden": [
+        "transferaufgabe",
+        "transferauftrag-variation",
+        "exit-ticket",
+        "getaktete-ergebnisrunde"
+      ],
+      "beschreibung": "Lernende bearbeiten nach einer Einführung einen ersten Fall. Sie vergleichen die Lösungswege, sichern eine Regel und passen sie an eine veränderte Bedingung an. Eine Einzelaufgabe zeigt, was sie selbstständig übertragen können.",
+      "kennzeichen": [
+        "Erste Anwendung vor dem gemeinsamen Abgleich",
+        "Zweiter Fall mit veränderter Bedingung nach der Sicherung",
+        "Individuell zurechenbarer Nachweis nach dem Fallwechsel"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen, V15. Prüfhypothese, z. B. B4-04038 und B4-03421."
+    },
+    {
+      "id": "approach.kontrastbildung",
+      "name": "Lernen durch gezielten Kontrast",
+      "art": "approach_family",
+      "bereich": "Schule",
+      "einordnung": "muster",
+      "status": "entwurf",
+      "muster": [
+        "sequence.comparison_individual_check",
+        "sequence.concept_building"
+      ],
+      "methoden": [
+        "kriterien-kartensortierung",
+        "vergleichende-instruktion",
+        "partnerabgleich"
+      ],
+      "beschreibung": "Lernende untersuchen gezielt ausgewählte Gegenbeispiele und Vergleichsfälle. Sie begründen den entscheidenden Unterschied und prüfen das gewonnene Merkmal an einem weiteren Beispiel.",
+      "kennzeichen": [
+        "Gezielt variierte Merkmale",
+        "Begründete Unterscheidung",
+        "Prüfung an weiterem Beispiel"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen. Prüfhypothese aus Auswertung 18."
+    },
+    {
+      "id": "approach.rueckmeldegestuetzte-revision",
+      "name": "Lernen durch rückmeldegestützte Revision",
+      "art": "approach_family",
+      "bereich": "Schule",
+      "einordnung": "muster",
+      "status": "entwurf",
+      "muster": [
+        "sequence.diagnosis_follow_up"
+      ],
+      "methoden": [
+        "revision-zweitversuch",
+        "partnerabgleich",
+        "fehleranalyse"
+      ],
+      "beschreibung": "Eine erste Leistung wird anhand eines transparenten Kriteriums besprochen. Lernende setzen einen konkreten Hinweis im nächsten Versuch um und beurteilen die Wirkung der Änderung.",
+      "kennzeichen": [
+        "Erstversuch",
+        "Rückmeldung am Kriterium",
+        "Überarbeitung und Vergleich"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen. Prüfhypothese aus Auswertung 18."
+    },
+    {
+      "id": "approach.didaktische-reduktion",
+      "name": "Didaktische Reduktion",
+      "art": "principle",
+      "bereich": "Schule",
+      "einordnung": "prinzip",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "modellbildung",
+        "loesungsbeispiele",
+        "impulsreferat"
+      ],
+      "beschreibung": "Die Lehrkraft wählt eine fachlich tragfähige Kernstruktur und stellt Sonderfälle zunächst zurück. Die Lernenden bearbeiten den vereinfachten Fall und benennen anschließend die Grenzen des Modells.",
+      "kennzeichen": [
+        "Kernstruktur bleibt erhalten",
+        "Vereinfachungen werden kenntlich gemacht",
+        "Geltungsgrenzen werden angesprochen"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen, Clusterprüfung 19. Beispielszenario B5-00744. Fachprüfung offen.",
+      "parameter": "Reichweite des Beispiels und Umfang der zunächst ausgelassenen Sonderfälle"
+    },
+    {
+      "id": "approach.konzeptwechsel-konflikt",
+      "name": "Konzeptwechsel durch kognitiven Konflikt",
+      "art": "approach_family",
+      "bereich": "Schule",
+      "einordnung": "muster",
+      "status": "entwurf",
+      "muster": [
+        "sequence.concept_building",
+        "sequence.inquiry_5e"
+      ],
+      "methoden": [
+        "vorhersage-aufgabe",
+        "bild-leitfrage",
+        "fehleranalyse",
+        "transferaufgabe"
+      ],
+      "beschreibung": "Die Lernenden machen ihre bisherige Erklärung sichtbar. Ein widersprechender Befund fordert sie heraus, die Erklärung zu revidieren und an einem weiteren Beispiel zu prüfen.",
+      "kennzeichen": [
+        "Ausgangsvorstellung vor dem Gegenbefund",
+        "Erklärungsbedürftiger Widerspruch",
+        "Begründete Revision und erneute Prüfung"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen, Clusterprüfung 19. Beispielszenario B5-00616. Fachprüfung offen."
+    },
+    {
+      "id": "approach.schrittweise-verhaltensformung",
+      "name": "Schrittweise Verhaltensformung (Shaping)",
+      "art": "approach_family",
+      "bereich": "Schule",
+      "einordnung": "muster",
+      "status": "entwurf",
+      "muster": [
+        "sequence.psychomotor_skill"
+      ],
+      "methoden": [
+        "methodische-uebungsreihe",
+        "kriteriengeleitete-beobachtung",
+        "revision-zweitversuch"
+      ],
+      "beschreibung": "Für ein gemeinsam vereinbartes, beobachtbares Ziel wird eine erreichbare Annäherung festgelegt. Die Lehrkraft bestärkt diese unmittelbar. Erst wenn der Schritt gelingt, wird das Kriterium in Richtung des Ziels verändert.",
+      "kennzeichen": [
+        "Beobachtbares Zielverhalten",
+        "Gezielte positive Verstärkung der aktuellen Annäherung",
+        "Schrittweise Veränderung des Erfolgskriteriums"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen, Clusterprüfung 19. Beispielszenario B4-04709. Fachprüfung offen."
     }
   ]
 }

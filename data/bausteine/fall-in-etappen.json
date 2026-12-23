@@ -1,0 +1,164 @@
+{
+  "kennung": "fall-in-etappen",
+  "name": "Fortlaufende Fallarbeit in Etappen",
+  "alternativname": [
+    "Stufenfall",
+    "Progressive Fallbearbeitung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Teams bearbeiten denselben Fall über mehrere Informationsstände hinweg. Neue Angaben erfordern die Überprüfung und gegebenenfalls Revision früherer Entscheidungen.",
+  "piktogramm": "stationen",
+  "ansatz": [
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r3",
+  "lernfunktion": [
+    "anwendung",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.compare"
+  ],
+  "handlungNeben": [
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "grossform",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 35,
+  "dauerMax": 100,
+  "gruppeMin": 6,
+  "gruppeMax": 36,
+  "vorbereitungMin": 25,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ein vollständig vorgelegter Fall lässt kaum erkennen, wie sich Urteile unter neuen Bedingungen verändern.",
+  "durchfuehrung": [
+    "Den Ausgangsfall mit offener Entscheidung vorstellen und weitere Angaben zurückhalten.",
+    "Teams halten ihre erste Entscheidung samt Gründen fest.",
+    "Nach Freigabe der nächsten Information prüfen die Teams die Gründe und aktualisieren ihre Entscheidung.",
+    "Die Teams vergleichen die Urteilsverläufe und sichern, welche Information ausschlaggebend war."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Erstentscheidung bei unvollständiger Akte"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Revision nach neuer Information"
+    }
+  ],
+  "slot": [
+    {
+      "kennung": "auftrag",
+      "name": "Erstentscheidung bei unvollständiger Akte",
+      "lernfunktion": [
+        "anwendung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "abgleich",
+      "name": "Revision nach neuer Information",
+      "lernfunktion": [
+        "konsolidierung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    }
+  ],
+  "material": [
+    "Fallakte in mindestens zwei Teilen",
+    "Entscheidungsprotokoll"
+  ],
+  "variante": [
+    "Ein zweites Ereignis einspielen",
+    "Information auf begründete Nachfrage freigeben"
+  ],
+  "hinweis": "Eine Fallstudie mit vollständiger Akte reicht nicht aus. Entscheidend sind die gestufte Freigabe und das erneute Urteil zum selben Fall.",
+  "qualitaetsrisiko": [
+    "Frühe Hinweise verraten den weiteren Verlauf.",
+    "Eine Urteilsänderung wird unabhängig von den Gründen belohnt."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.65,
+    "y": 2.1
+  }
+}

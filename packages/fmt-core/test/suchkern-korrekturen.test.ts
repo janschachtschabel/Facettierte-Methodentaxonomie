@@ -66,6 +66,8 @@ describe('FMT 3.0: Datenkorrekturen 1–25 (D2)', () => {
   const BEHALTEN = new Set(['drei-schritt-interview', 'quellenkritik-faktencheck', 'reverse-brainstorming', 'planspiel-simulation-computer']);
   // Alternativnamen, die die App am 2026-12-04 ergänzt hat (Abgleich mit der Methodenliste), und neue Methoden der App.
   const ERGAENZT = AUSZUG.alternativnamen_ergaenzt;
+  // Bewusst entfernt (2026-12-23): „Präsentation“ führte bei jeder Ergebnispräsentation auf das Schülerreferat.
+  const ENTFERNT: Record<string, string[]> = { referat: ['Präsentation'] };
   const methodendatei = (k: string) => AUSZUG.namen[k];
 
   it('Name und Alternativnamen jedes Bausteins stimmen mit der 3.0-Methodendatei überein, ergänzt um die Alternativnamen der App (behaltene Methoden: Obermenge)', () => {
@@ -74,7 +76,7 @@ describe('FMT 3.0: Datenkorrekturen 1–25 (D2)', () => {
       const m = methodendatei(b.kennung);
       if (m.name !== b.name) abweichend.push(`${b.kennung}: name`);
       const alt = b.alternativname || [];
-      const soll = [...m.alternativnamen, ...(ERGAENZT[b.kennung] ?? [])];
+      const soll = [...m.alternativnamen, ...(ERGAENZT[b.kennung] ?? [])].filter((a) => !ENTFERNT[b.kennung]?.includes(a));
       if (BEHALTEN.has(b.kennung)) {
         if (!soll.every((a) => alt.includes(a))) abweichend.push(`${b.kennung}: alternativname ⊉ 3.0 + ergänzt`);
       } else if (JSON.stringify(soll) !== JSON.stringify(alt)) abweichend.push(`${b.kennung}: alternativname`);

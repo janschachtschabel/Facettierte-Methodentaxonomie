@@ -1,0 +1,150 @@
+{
+  "kennung": "bild-leitfrage",
+  "name": "Bilderschließung mit offener Leitfrage",
+  "alternativname": [
+    "Bildimpuls mit offener Frage",
+    "Fragengestützte Bildbetrachtung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine offene Frage lenkt die erste Bildbetrachtung. Die Gruppe trennt sichtbare Einzelheiten von Vermutungen und prüft Deutungen am Bild.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "visualisierung",
+    "diskurs"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "orientierung",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.observe",
+    "act.describe"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain",
+    "act.justify",
+    "act.ask"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "partner"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial",
+    "fb-lehrkraft"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 36,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Erste Eindrücke werden leicht mit gesicherten Beobachtungen verwechselt.",
+  "durchfuehrung": [
+    "Das Bild zusammen mit einer offenen Leitfrage zeigen.",
+    "Einzelheiten benennen und am Bild lokalisieren.",
+    "Mehrere mögliche Deutungen für dieselben Details sammeln.",
+    "Eine Deutung mit sichtbaren Hinweisen stützen und offene Fragen festhalten."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Offene Frage vor Betrachtung"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Deutung auf Bildbefunde beziehen"
+    }
+  ],
+  "material": [
+    "Bild mit mehreren plausiblen Lesarten",
+    "Zweispaltige Übersicht für Befunde und Deutungen"
+  ],
+  "variante": [
+    "Ausschnitt vor dem Gesamtbild zeigen",
+    "Zu zweit eine alternative Lesart prüfen"
+  ],
+  "hinweis": "Die Leitfrage liegt von Beginn an vor. Beginnt die Betrachtung ohne Kommentar, passt zunächst der stumme Impuls.",
+  "qualitaetsrisiko": [
+    "Eine suggestive Frage legt die Lösung fest.",
+    "Ungestützte Zuschreibungen werden als Tatsachen übernommen."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.62,
+    "y": 1.7
+  }
+}

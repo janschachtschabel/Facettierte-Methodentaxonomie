@@ -1,6 +1,6 @@
 {
   "schema_version": "4.0.0",
-  "hinweis": "Ablaufmuster der FMT 4.0. Die 16 aktiven Muster entsprechen Schritt für Schritt data/ketten.json (Test: packages/fmt-core/test/fmt4/register.test.ts). soll_4_0 nennt geplante Änderungen beim Umbau des Planers; Muster mit status entwurf wirken noch nicht.",
+  "hinweis": "Die aktiven Muster sind über kette_2_1 mit dem Planer verbunden. Der neue Eintrag ist eine technische Vorschau im Entwicklungsbranch.",
   "regeln": {
     "pflichtereignisse": "Pflichtereignisse werden bei Zeitmangel zusammengelegt oder als partial_of_pattern markiert, nie gestrichen.",
     "zeitklassen": [
@@ -3299,6 +3299,470 @@
       ],
       "varianten": [],
       "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.application_consolidation_transfer",
+      "label": "Anwenden, sichern und auf einen neuen Fall übertragen",
+      "status": "aktiv",
+      "planer": "Branch-Vorschau, fachliche Prüfung offen",
+      "kette_2_1": "anwendung-sicherung-transfer",
+      "zielart": [
+        "prozeduren",
+        "konzepte"
+      ],
+      "ansatz": [
+        "uebung"
+      ],
+      "ereignisse": [
+        {
+          "id": "ast1",
+          "label": "Anlass und Vorwissen klären",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true,
+          "methoden": [
+            "stummer-impuls"
+          ]
+        },
+        {
+          "id": "ast2",
+          "label": "Grundlage oder Verfahren einführen",
+          "funktionen": [
+            "erwerb"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 18,
+          "pflicht": true,
+          "methoden": [
+            "impulsreferat"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "ast3",
+          "label": "An einer ersten Aufgabe anwenden",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "methoden": [
+            "messreihe-auswertung"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "ast4",
+          "label": "Lösungswege abgleichen und Regel sichern",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 17,
+          "pflicht": true,
+          "methoden": [
+            "getaktete-ergebnisrunde"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "ast5",
+          "label": "Auf einen veränderten Fall übertragen",
+          "funktionen": [
+            "problemloesen",
+            "anwendung"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "methoden": [
+            "transferaufgabe"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "ast6",
+          "label": "Verständnis individuell nachweisen",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true,
+          "nachweis": true,
+          "methoden": [
+            "exit-ticket"
+          ]
+        }
+      ],
+      "nachweis": {
+        "ereignis": "ast6",
+        "begruendung": "Eine einzeln bearbeitete Aufgabe nach dem Fallwechsel macht sichtbar, welche Regel selbstständig angewendet und erklärt werden kann."
+      },
+      "soll_4_0": [],
+      "varianten": []
+    },
+    {
+      "id": "sequence.comparison_individual_check",
+      "label": "Anwenden, gemeinsam sichern und einzeln prüfen",
+      "status": "aktiv",
+      "planer": "Erprobung im Planer, Prüfung offen",
+      "kette_2_1": "abgleich-einzelpruefung",
+      "zielart": [
+        "prozeduren",
+        "konzepte"
+      ],
+      "ansatz": [
+        "uebung"
+      ],
+      "ereignisse": [
+        {
+          "id": "aepr1",
+          "label": "Anlass und Vorwissen klären",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true,
+          "methoden": [
+            "stummer-impuls"
+          ]
+        },
+        {
+          "id": "aepr2",
+          "label": "Beispiel erschließen und Vorgehen erklären",
+          "funktionen": [
+            "erwerb",
+            "verstehen"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "methoden": [
+            "impulsreferat"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "aepr3",
+          "label": "Aufgabe eigenständig bearbeiten",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "methoden": [
+            "messreihe-auswertung"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "aepr4",
+          "label": "Lösungswege vergleichen und Regel sichern",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "methoden": [
+            "partnerabgleich"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "aepr5",
+          "label": "Lernstand einzeln prüfen",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "nachweis": true,
+          "methoden": [
+            "exit-ticket"
+          ]
+        }
+      ],
+      "nachweis": {
+        "ereignis": "aepr5",
+        "begruendung": "Ein kurzer Einzelauftrag zeigt, ob die gemeinsam gesicherte Regel selbstständig angewendet werden kann."
+      },
+      "soll_4_0": [],
+      "varianten": []
+    },
+    {
+      "id": "sequence.diagnosis_follow_up",
+      "label": "Nach gemeinsamer Sicherung prüfen und gezielt nachbessern",
+      "status": "aktiv",
+      "planer": "Erprobung im Planer, Prüfung offen",
+      "kette_2_1": "diagnose-nachsteuerung",
+      "zielart": [
+        "prozeduren",
+        "konzepte"
+      ],
+      "ansatz": [
+        "uebung"
+      ],
+      "ereignisse": [
+        {
+          "id": "dnst1",
+          "label": "Anlass und Vorwissen klären",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true,
+          "methoden": [
+            "stummer-impuls"
+          ]
+        },
+        {
+          "id": "dnst2",
+          "label": "Beispiel erschließen und Vorgehen erklären",
+          "funktionen": [
+            "erwerb",
+            "verstehen"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "methoden": [
+            "impulsreferat"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "dnst3",
+          "label": "Aufgabe eigenständig bearbeiten",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "methoden": [
+            "messreihe-auswertung"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "dnst4",
+          "label": "Lösungswege vergleichen und Regel sichern",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "methoden": [
+            "partnerabgleich"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "dnst5",
+          "label": "Lernstand einzeln prüfen",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "nachweis": true,
+          "methoden": [
+            "exit-ticket"
+          ]
+        },
+        {
+          "id": "dnst6",
+          "label": "Befund aufgreifen und Lösung verbessern",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "methoden": [
+            "revision-zweitversuch"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        }
+      ],
+      "nachweis": {
+        "ereignis": "dnst5",
+        "begruendung": "Ein kurzer Einzelauftrag zeigt, ob die gemeinsam gesicherte Regel selbstständig angewendet werden kann. Der Befund steuert die folgende Überarbeitung."
+      },
+      "soll_4_0": [],
+      "varianten": []
+    },
+    {
+      "id": "sequence.consolidate_before_practice",
+      "label": "Erarbeiten, gemeinsam sichern, anwenden und einzeln prüfen",
+      "status": "aktiv",
+      "planer": "Erprobung im Planer, Prüfung offen",
+      "kette_2_1": "sicherung-vor-anwendung",
+      "zielart": [
+        "prozeduren",
+        "konzepte"
+      ],
+      "ansatz": [
+        "uebung"
+      ],
+      "ereignisse": [
+        {
+          "id": "sva1",
+          "label": "Ausgangsfrage und Vorwissen klären",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true,
+          "methoden": [
+            "bild-leitfrage",
+            "stummer-impuls"
+          ]
+        },
+        {
+          "id": "sva2",
+          "label": "Eine Regel an Beispielen erarbeiten",
+          "funktionen": [
+            "erwerb",
+            "verstehen"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "methoden": [
+            "codierendes-lesen",
+            "impulsreferat"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "sva3",
+          "label": "Die Regel gemeinsam prüfen und festhalten",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "methoden": [
+            "partnerabgleich",
+            "getaktete-ergebnisrunde"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "sva4",
+          "label": "Die gesicherte Regel selbstständig anwenden",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "methoden": [
+            "soll-ist-folgerung",
+            "messreihe-auswertung"
+          ],
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "sva5",
+          "label": "Verständnis individuell nachweisen",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "nachweis": true,
+          "methoden": [
+            "exit-ticket"
+          ]
+        }
+      ],
+      "nachweis": {
+        "ereignis": "sva5",
+        "begruendung": "Nach der Übung bearbeitet jede Person eine kurze Aufgabe ohne Hilfe. Die Begründung zeigt, ob sie die zuvor gemeinsam gesicherte Regel verstanden hat."
+      },
+      "soll_4_0": [],
+      "varianten": []
     }
   ]
 }

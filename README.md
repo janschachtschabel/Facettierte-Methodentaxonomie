@@ -1,6 +1,9 @@
 # Facettierte Methodentaxonomie (FMT) – Methodendatenbank, Web-App, REST-API & MCP-Server
 
-Eine offene, maschinenlesbare **Datenbank für 340 Unterrichtsmethoden und 5 Hilfen** im deutschsprachigen Bildungsraum auf Basis der **Facettierten Methodentaxonomie (FMT)** – für Lehrkräfte, Didaktiker:innen und KI-Agents.
+**Entwicklungsstand aus der Clusterprüfung 19.** [Neue Profile, fachlicher Prüfstand und Übergabe](FMT19-ENTWICKLUNG.md)
+
+
+Eine offene, maschinenlesbare **Datenbank für 376 Methodeneinträge und 5 Hilfen** im deutschsprachigen Bildungsraum auf Basis der **Facettierten Methodentaxonomie (FMT)** – für Lehrkräfte, Didaktiker:innen und KI-Agents.
 
 - **Autor (Inhalte, Taxonomie & Grafiken):** Jan Schachtschabel
 - **Inhalts- & Datenlizenz:** [CC BY 4.0](LICENSE-CONTENT.md) (`https://creativecommons.org/licenses/by/4.0/`)
@@ -12,7 +15,7 @@ Eine offene, maschinenlesbare **Datenbank für 340 Unterrichtsmethoden und 5 Hil
 ## Funktionsumfang
 
 - **FMT 4.1 (aktueller Stand):** Jede Methode hat ein Profil aus 65 Methodenfacetten, geordnet nach den neun W-Feldern (Lernziele, Lerninhalte, Lernende, Lernbegleitung, Lernumgebung, Zeit, Lehr- und Lernmethode, Medien, Überprüfung); jede Aussage hat eine Aussageart (Bauweise, Beitrag, Bedarf, Eignung, Einordnung) und eine Rolle (Angebot, Bedingung, Hinweis). Neun Szenariofacetten beschreiben die Anfrage. Die Methodensuche nach dem Eingabevertrag ordnet jede Methode in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt) und nennt offene Punkte und die nächste Rückfrage; Anpassungen für Teilgruppen werden in fester Reihenfolge geprüft. Alle Katalogaussagen sind ungeprüft, bis die Kuration läuft; die App gibt keine Planzusage. Web-App: Methodenseite, Vergleich, Katalog und Systematik nach W-Feldern und Facetten; REST `GET /api/profiles` (kompaktes Profilbündel), `POST /api/search`, MCP `search_methods`. Änderungen: [docs/fmt4/AENDERUNGEN-2.1-bis-4.1.md](docs/fmt4/AENDERUNGEN-2.1-bis-4.1.md).
-- **Methodenkatalog (340 Methoden, 5 Hilfen, 77 SKOS-Vokabulare):** 22 redaktionell kuratierte Kernbausteine + breit gestreute Ersterfassungen über das Ansatzregister (50 Einträge: 28 Ansatzfamilien, 9 Querschnittsprinzipien, 8 Rahmen, 5 Bildungsaufgaben), Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit Methodenprofil nach W-Feldern, Kurzprofil und 5-Achsen-Steuerungsprofil des Bausteins, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
+- **Methodenkatalog (376 Methoden, 5 Hilfen, 84 SKOS-Vokabulare):** 22 redaktionell kuratierte Kernbausteine + breit gestreute Ersterfassungen über das Ansatzregister (65 Einträge: 38 Ansatzfamilien, 12 Querschnittsprinzipien, 10 Rahmen, 5 Bildungsaufgaben), Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit Methodenprofil nach W-Feldern, Kurzprofil und 5-Achsen-Steuerungsprofil des Bausteins, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
 - **Zero-LLM-First (`< 5 ms`, 0 € Betriebskosten):**
   - Facettierte Suche, 5-Stufen-Zuordnung (`lesen()` + `zuordnen()`), 13-Regeln-Validator (`R-00`–`R-12`), Binnendifferenzierungsmatrix (115 Variablen × 172 Maßnahmen), 7 druckfertige Material-Strukturvorlagen und hybride Freitext-Klassifikation (`POST /api/classify`, `POST /api/plan`) laufen **komplett ohne Sprachmodell**.
   - Optionales kontextuelles Embedding **`multilingual-e5-small`** (ONNX, MIT) für Textsignale im Baukasten und in der API (`npm run download:e5`, im Docker-Image automatisch nachgeladen). Das ältere statische Model2Vec-Modell (`npm run download:m2v`) wird weiter unterstützt, E5 hat Vorrang.
@@ -32,7 +35,7 @@ Links steht eine Seitenleiste mit drei Gruppen: Planen, Katalog, Verstehen. Sie 
 darunter gibt es eine Kopfzeile mit Menüknopf und eine Schublade. Im Baukasten startet sie unter 1440 px als Schiene von
 64 px; ob sie auf- oder zugeklappt ist, merkt sich der Browser unter `fmt_leiste` (`localStorage`). Die Schiene zeigt je
 Gruppe ein Symbol (Planen, Katalog, Verstehen) und Knöpfe für KI-Einstellungen und Farbschema. Die Zahlen in der Leiste
-kommen aus dem geladenen Bündel. Der Prüfstand zählt die kuratierten Methoden (derzeit 22 von 340).
+kommen aus dem geladenen Bündel. Der Prüfstand zählt die kuratierten Methoden (derzeit 22 von 376).
 
 - **Merkliste:** „Merken“ an Methodenkarten, Tabellenzeilen und auf der Methodenseite; gespeichert in `localStorage` unter
   `fmt_merkliste`. Aus der Leiste am unteren Rand geht es zum Vergleich zweier gemerkter Methoden.
@@ -157,7 +160,7 @@ git clone https://github.com/janschachtschabel/Facettierte-Methodentaxonomie.git
 cd Facettierte-Methodentaxonomie
 
 npm ci
-npm run build      # baut @fmt/core, dist-data/ (345 Einträge: 340 Methoden und 5 Hilfen, 77 SKOS-Vokabulare), @fmt/web und @fmt/server
+npm run build      # baut @fmt/core, dist-data/ (381 Einträge: 376 Methoden und 5 Hilfen, 84 SKOS-Vokabulare), @fmt/web und @fmt/server
 npm test           # führt alle automatisierten Tests aus (Stand 2026-12-10: Kern 1831, Server 529, Web 749)
 
 # Optional: lokale Konfiguration anlegen (wird beim Start automatisch aus ./.env geladen)
@@ -416,7 +419,7 @@ Frühere Werkzeugnamen und ihre neuen Aufrufe: [docs/api/weiterleitungen.md](doc
 
 ## Architektur, Verzeichnisse & Skripte
 
-- `data/` – Single Source of Truth unter **CC BY 4.0** (`meta.json`, `vocab.json`, `ketten.json`, `crosswalk/`, `beispiele/`, `bausteine/*.json` mit **345 Einträgen**: 340 Methoden und 5 Hilfen), dazu die Regelsätze `regeln.json` (Passungsregeln), `teilgruppen.json` (Tausch oder Hilfe), `planungsprofile.json` und `weiterleitungen.json`
+- `data/` – Single Source of Truth unter **CC BY 4.0** (`meta.json`, `vocab.json`, `ketten.json`, `crosswalk/`, `beispiele/`, `bausteine/*.json` mit **381 Einträgen**: 376 Methoden und 5 Hilfen), dazu die Regelsätze `regeln.json` (Passungsregeln), `teilgruppen.json` (Tausch oder Hilfe), `planungsprofile.json` und `weiterleitungen.json`
 - `data/crosswalk/oeh-faecher.json` – Erkennungsschicht: 70 OEH-Schulfächer und 344 Hochschulfächer (Destatis) mit Zuordnung zu den acht FMT-Fachbereichen. Ein im Text genanntes Fach liefert Fachbereich und OEH-Kennung; an Methoden hängen keine Einzelfächer.
 - `data/fmt4/` – FMT 4.1: Methodenprofile (`methoden/<kennung>.json`, Quelle der Bausteine), Facettenregister, Vokabulare (`vokabulare/`), Suchvertrag, Schemas und Beispiele (`suche/`), Regeln der Suche und Prüfungen (`regeln/`), Übergangsdaten (`uebergang/`). Suche und Prüfungen leiten ihre Daten aus den Profilen ab. Das frühere `data/fmt3/` ist seit 2026-12-08 nur noch in der Git-Historie (Migrationsstand `3d3d7fc`, letzter Stand `a3c6086`); die Pflegeskripte lesen es über `scripts/fmt4/archiv.mjs`.
 - `packages/fmt-core/` – Abhängigkeitsfreier TypeScript-Kern (`validate`, `suche`, `zuordnung`, `semantic`, `differentiationMatrix`; unter `src/suchkern/` Suche, Prüfer und Binnendifferenzierung, abgeleitet aus den Profilen; unter `src/fmt4/` Profile und Profilanzeige) & Artefakt-Generator (`dist-data/`)

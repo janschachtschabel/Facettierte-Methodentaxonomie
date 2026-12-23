@@ -9,7 +9,7 @@ export const EVIDENZGRAD_TEXT: Record<EvidenceGrade, string> = {
 export function EvidenceBadge({ grade }: { grade: EvidenceGrade | null }) {
   if (!grade) {
     return (
-      <span className="status-badge" title="Kein Wirksamkeitsbeleg">
+      <span className="status-badge" title="Kein Beleg für einen Lernerfolg hinterlegt">
         –
       </span>
     );

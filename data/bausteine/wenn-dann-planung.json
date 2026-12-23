@@ -1,0 +1,145 @@
+{
+  "kennung": "wenn-dann-planung",
+  "name": "Wenn-dann-Planung",
+  "alternativname": [
+    "Umsetzungsvorsatz",
+    "Wenn-dann-Plan"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine Person verbindet eine erkennbare Auslösesituation mit einem konkreten eigenen Handlungsschritt und prüft die Umsetzbarkeit.",
+  "piktogramm": "reflexion",
+  "ansatz": [
+    "reflexion"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "metakognition",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.describe",
+    "act.plan"
+  ],
+  "handlungNeben": [
+    "act.create",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial",
+    "selbstkontrolle"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "metakognitiv"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "lernen-reflektiert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 18,
+  "gruppeMin": 1,
+  "gruppeMax": 36,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ein allgemeiner Vorsatz lässt offen, wann und wie das gewünschte Verhalten beginnen soll.",
+  "durchfuehrung": [
+    "Den Unterschied zwischen Ziel und Auslöser an einem unverfänglichen Beispiel zeigen.",
+    "Eine beobachtbare Situation oder ein typisches Hindernis beschreiben.",
+    "Den Satz „Wenn …, dann werde ich …“ mit einer ausführbaren Handlung vervollständigen.",
+    "Ein mögliches Hindernis durchspielen und den Plan bei Bedarf anpassen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Erkennbaren Auslöser benennen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Ausführbare Reaktion festlegen"
+    }
+  ],
+  "material": [
+    "Beispiel für einen situativen Auslöser",
+    "Planungsbogen mit Wenn- und Dann-Feld"
+  ],
+  "variante": [
+    "Eine Ausweichhandlung ergänzen",
+    "Ein fiktives Beispiel anonym gegenprüfen"
+  ],
+  "hinweis": "Ein grammatischer Bedingungssatz reicht nicht aus. Persönliche Vorhaben dürfen privat bleiben.",
+  "qualitaetsrisiko": [
+    "Ein unbestimmter Auslöser wird im Alltag übersehen.",
+    "Die geplante Handlung liegt außerhalb der eigenen Kontrolle."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.8,
+    "y": 1.55
+  }
+}

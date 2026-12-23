@@ -39,5 +39,9 @@ Vokabular „Ablaufmuster (Zieltyp)“ der Facettierten Methodentaxonomie.
 | `recherche` | Recherchieren |  |  |
 | `auftakt` | Auftakt einer Einheit |  |  |
 | `entscheiden` | Gemeinsam entscheiden |  |  |
+| `anwendung-sicherung-transfer` | Anwenden, sichern und auf einen neuen Fall übertragen |  |  |
+| `abgleich-einzelpruefung` | Anwenden, gemeinsam sichern und einzeln prüfen |  |  |
+| `diagnose-nachsteuerung` | Nach gemeinsamer Sicherung prüfen und gezielt nachbessern |  |  |
+| `sicherung-vor-anwendung` | Erarbeiten, gemeinsam sichern, anwenden und einzeln prüfen |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

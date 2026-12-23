@@ -133,7 +133,9 @@
   "material": [
     "Aufgabe oder Text für die Einzelarbeit"
   ],
-  "variante": [],
+  "variante": [
+    "Lückentext mit Wortbank: Wörter nach dem Satzkontext einsetzen, den vollständigen Text lesen und eine knifflige Auswahl begründen."
+  ],
   "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Unbemerkte Fehlkonzepte verfestigen sich ohne Kontrollschritt"

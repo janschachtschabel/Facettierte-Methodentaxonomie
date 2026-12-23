@@ -1,0 +1,195 @@
+{
+  "kennung": "input-anwendungs-wechsel",
+  "name": "Kurzinput und Anwendung im Wechsel",
+  "alternativname": [
+    "Input-Übungs-Zyklen",
+    "Intervallunterricht mit unmittelbarer Anwendung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Die Lerngruppe bearbeitet nach jedem kurzen Input eine passende Teilaufgabe. Mindestens zwei solcher Paare führen zu einem gemeinsamen Ergebnis.",
+  "piktogramm": "vortrag",
+  "ansatz": [
+    "instruktion",
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r3",
+  "lernfunktion": [
+    "erwerb",
+    "anwendung",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.listen_watch"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "grossform",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial",
+    "fb-lehrkraft"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 35,
+  "dauerMax": 90,
+  "gruppeMin": 4,
+  "gruppeMax": 36,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Nach einer langen Einführung bleibt oft unklar, an welchem Teilschritt das Verständnis abreißt.",
+  "durchfuehrung": [
+    "Das Gesamtziel zeigen und genau den Baustein erklären, den die erste Aufgabe erfordert.",
+    "Die erste Teilaufgabe lösen und einen Zwischenstand festhalten.",
+    "Nach dem zweiten Impuls den neuen Schritt an einer weiteren Teilaufgabe ausführen.",
+    "Beide Teilergebnisse vergleichen, verbinden und den vollständigen Lösungsweg prüfen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Mindestens zwei Wechselpaare"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Teilergebnisse zusammenführen"
+    }
+  ],
+  "slot": [
+    {
+      "kennung": "impuls-a",
+      "name": "Erster Kurzinput",
+      "lernfunktion": [
+        "erwerb"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "aufgabe-a",
+      "name": "Erste Teilaufgabe",
+      "lernfunktion": [
+        "anwendung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "impuls-b",
+      "name": "Zweiter Kurzinput",
+      "lernfunktion": [
+        "erwerb"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "aufgabe-b",
+      "name": "Zweite Teilaufgabe",
+      "lernfunktion": [
+        "anwendung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "verbinden",
+      "name": "Ergebnisse verbinden",
+      "lernfunktion": [
+        "konsolidierung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    }
+  ],
+  "material": [
+    "Zwei aufeinander bezogene Beispiele",
+    "Aufgabenblatt mit Feldern für Zwischenstände"
+  ],
+  "variante": [
+    "Zwischen den Paaren eine Verständnisfrage einschieben",
+    "Den nächsten Input aus einer häufigen Schwierigkeit entwickeln"
+  ],
+  "hinweis": "Ein einziger Vortrag mit anschließender Übung genügt nicht. Bei einer Bewegungseinheit bezeichnet Intervalltraining ein anderes Verfahren.",
+  "qualitaetsrisiko": [
+    "Ein Input greift der späteren Aufgabe zu weit vor.",
+    "Unverbundene Teilaufgaben verdecken das Gesamtziel."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.52,
+    "y": 2.2
+  }
+}
