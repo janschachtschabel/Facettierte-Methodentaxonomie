@@ -936,7 +936,7 @@ export function buildAllArtefacts(rootDir: string) {
   write('fmt4.data.json', JSON.stringify(F4));
   // Ablaufmuster und Ansatzregister (Seite „Ablaufmuster und Ansätze“, GET /api/ablaufmuster, MCP fmt://sequence-patterns).
   write('muster.data.json', JSON.stringify(ladeMusterRegister(dataDir)));
-  // Crosswalk vocabularies with labels, altLabels and definitions for the server's E5 index (FMT_E5_CROSSWALKS).
+  // Crosswalk vocabularies with labels, altLabels and definitions for the server's text model index (FMT_EMBEDDING_CROSSWALKS).
   write('crosswalk/oeh-didacticPlanningTools.json', fs.readFileSync(path.join(dataDir, 'crosswalk', 'oeh-didacticPlanningTools.json'), 'utf8'));
   return { version: D.VERSION, versionHash, blocks: D.bausteine.length, schemes: D.schemes.length + 1 + fmt4Vokabulare.size };
 }

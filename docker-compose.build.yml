@@ -30,6 +30,9 @@ services:
       FMT_EMBEDDING_MODEL: "${FMT_EMBEDDING_MODEL:-arctic-embed-m-v2}"
       FMT_EMBEDDING_DTYPE: "${FMT_EMBEDDING_DTYPE:-fp32}"
       FMT_EMBEDDING_DOWNLOAD: "${FMT_EMBEDDING_DOWNLOAD:-1}"
+      # Frühere Abschalter aus einer vorhandenen .env gelten weiter (FMT_E5_MODEL_DIR=none, FMT_E5_DOWNLOAD=0)
+      FMT_E5_MODEL_DIR: "${FMT_E5_MODEL_DIR:-}"
+      FMT_E5_DOWNLOAD: "${FMT_E5_DOWNLOAD:-}"
       FMT_M2V_MODEL_DIR: "${FMT_M2V_MODEL_DIR:-/app/models/m2v-qwen3-4b-256-edu}"
     volumes:
       - fmt-models:/app/models
