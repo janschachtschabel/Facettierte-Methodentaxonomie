@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildApp } from '../../apps/server/src/app.js';
-import { ladeE5 } from '../../apps/server/src/embeddings/e5-laden.js';
+import { ladeTextmodell } from '../../apps/server/src/embeddings/textmodell-laden.js';
 import { ladeFaelle300, pruefe300 } from '../../apps/server/test/qualitaet300/pruefe.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -46,21 +46,20 @@ type Baustein = { kennung: string; fachbereich?: string[]; ungeeignetBeiStufe?: 
 const distDataDir = path.join(ROOT, 'dist-data');
 const app = await buildApp({
   distDataDir,
-  e5: null,
+  textmodell: null,
   config: {
     port: 0, host: '127.0.0.1', corsOrigin: '*', llmBaseUrl: '', llmModel: '', llmApiKey: '', llmAllowByok: false,
     llmRateLimitPerMin: 100000, llmTimeoutMs: 5000, llmCacheMax: 100, llmCacheTtlMs: 60000
   } as never
 });
-if (process.env.FMT_E5_MODEL_DIR !== 'none') {
-  app.fmtStore.e5 = await ladeE5(
-    distDataDir,
-    app.fmtStore.data,
-    process.env,
-    (z) => console.error(`[FMT] ${z}`),
-    app.fmtStore.suchkern.data
-  );
-}
+// null when no model is there or FMT_EMBEDDING_MODEL=none.
+app.fmtStore.textmodell = await ladeTextmodell(
+  distDataDir,
+  app.fmtStore.data,
+  process.env,
+  (z) => console.error(`[FMT] ${z}`),
+  app.fmtStore.suchkern.data
+);
 const faelle = ladeFaelle300();
 const plaene: any[] = [];
 const t0 = Date.now();

@@ -23,7 +23,7 @@ if (!resolveLlmTarget(config, {})) {
 const app = await buildApp({
   distDataDir: path.resolve('dist-data'),
   config: { ...config, llmRateLimitPerMin: 1000 },
-  e5: null
+  textmodell: null
 } as never);
 const adresse = await app.listen({ port: 0, host: '127.0.0.1' });
 

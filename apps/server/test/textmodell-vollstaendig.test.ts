@@ -4,11 +4,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '@fmt/core/load-data';
 import type { suchkern } from '@fmt/core';
-import { e5Texte } from '../src/embeddings/e5-index.js';
-import { e5Crosswalks } from '../src/embeddings/e5-laden.js';
+import { textmodellTexte } from '../src/embeddings/textmodell-index.js';
+import { textmodellCrosswalks } from '../src/embeddings/textmodell-laden.js';
 
 /**
- * FMT 4.1: E5 covers every value of every facet vocabulary in data/fmt4/facetten.json (vocab.json schemes, FMT-3
+ * FMT 4.1: Text model covers every value of every facet vocabulary in data/fmt4/facetten.json (vocab.json schemes, FMT-3
  * vocabularies, typing vocabularies, crosswalks). The 414 OEH subjects are only encoded behind a switch: the subject
  * reader finds them through word lists.
  */
@@ -37,7 +37,7 @@ function skosCodes(j: any): string[] {
   return out;
 }
 
-/** E5 schema key and codes a facet's vocabulary must have. */
+/** Text model schema key and codes a facet's vocabulary must have. */
 function erwartet(f: any): Array<{ schema: string; codes: string[] }> {
   const v = f.vokabular;
   if (v.quelle === 'vocab') {
@@ -63,11 +63,11 @@ function erwartet(f: any): Array<{ schema: string; codes: string[] }> {
   throw new Error(`${f.id}: unbekannte Vokabularquelle ${v.quelle}`);
 }
 
-describe('E5: Vollständigkeit entlang facetten.json', () => {
-  const texte = e5Texte(data, f3, e5Crosswalks(DIST, data, {}));
+describe('Textmodell: Vollständigkeit entlang facetten.json', () => {
+  const texte = textmodellTexte(data, f3, textmodellCrosswalks(DIST, data, {}));
   const vorhanden = new Map(texte.filter((t) => t.art === 'wert').map((t) => [`${t.schema}|${t.code}`, t.text]));
 
-  it('jeder Wert jeder Facette mit Code-Vokabular hat einen E5-Text (OEH-Fächer nur mit Schalter)', () => {
+  it('jeder Wert jeder Facette mit Code-Vokabular hat einen Text für das Textmodell (OEH-Fächer nur mit Schalter)', () => {
     const fehlend: string[] = [];
     let geprueft = 0;
     for (const f of facetten) {
@@ -93,13 +93,13 @@ describe('E5: Vollständigkeit entlang facetten.json', () => {
     );
   });
 
-  it('kodiert die OEH-Fächer nur mit dem Schalter FMT_E5_CROSSWALKS', () => {
+  it('kodiert die OEH-Fächer nur mit dem Schalter FMT_EMBEDDING_CROSSWALKS', () => {
     expect(texte.some((t) => t.schema === 'crosswalk:oeh-faecher')).toBe(false);
-    const mit = e5Texte(data, f3, e5Crosswalks(DIST, data, { FMT_E5_CROSSWALKS: 'oeh-didacticPlanningTools,oeh-faecher' }));
+    const mit = textmodellTexte(data, f3, textmodellCrosswalks(DIST, data, { FMT_EMBEDDING_CROSSWALKS: 'oeh-didacticPlanningTools,oeh-faecher' }));
     const faecher = mit.filter((t) => t.schema === 'crosswalk:oeh-faecher');
     expect(faecher.length).toBe((data.faecher?.schulfaecher.length ?? 0) + (data.faecher?.hochschulfaecher?.length ?? 0));
     expect(faecher.find((t) => t.code === '020')?.text).toMatch(/Arbeitslehre/);
-    const ohne = e5Texte(data, f3, e5Crosswalks(DIST, data, { FMT_E5_CROSSWALKS: 'none' }));
+    const ohne = textmodellTexte(data, f3, textmodellCrosswalks(DIST, data, { FMT_EMBEDDING_CROSSWALKS: 'none' }));
     expect(ohne.some((t) => t.schema?.startsWith('crosswalk:'))).toBe(false);
   });
 

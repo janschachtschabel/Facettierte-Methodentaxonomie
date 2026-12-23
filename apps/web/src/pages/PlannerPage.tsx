@@ -427,7 +427,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const templateFlowRef = useRef<string | null>(null);
   // Core answer for the current request, kept while the request is unchanged (draft parts after a cleared choice).
   const aktuelleAntwortRef = useRef<{ key: string; angaben: EntwurfAngaben } | null>(null);
-  // Signals of the server for the current text (verb rules, E5 when loaded), fetched shortly after typing stops;
+  // Signals of the server for the current text (verb rules, text model when loaded), fetched shortly after typing stops;
   // a proposal uses them only while the text is the same. Without a server the Baukasten works as before.
   const textsignaleRef = useRef<Textsignale | null>(null);
   useEffect(() => {

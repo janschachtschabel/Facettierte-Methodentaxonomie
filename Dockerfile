@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# Debian slim instead of Alpine: onnxruntime-node (E5 text embedding) ships glibc binaries only.
+# Debian slim instead of Alpine: onnxruntime-node (text embedding) ships glibc binaries only.
 FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS builder
 WORKDIR /app
 # The CPU runtime comes with the package; no CUDA download.
@@ -30,11 +30,10 @@ LABEL org.opencontainers.image.source="https://github.com/janschachtschabel/Face
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=8080
-# E5 (multilingual-e5-small, fp32) is not part of the image: the server downloads it in the background at the first
-# start into the volume /app/models and keeps answering meanwhile (FMT_E5_DOWNLOAD=0 or FMT_E5_MODEL_DIR=none turn it off).
-ENV FMT_E5_DOWNLOAD=1
-ENV FMT_E5_DTYPE=fp32
-# Stundenleser (gbert-large, ONNX, ca. 1,3 GB, MIT): liest Stundenmerkmale für die Kettenwahl ohne LLM. Wird wie E5 beim
+# The text model (Mozilla moz-embeddings-de-en, q8, about 32 MB) is not part of the image: the server downloads it in the background at the first
+# start into the volume /app/models and keeps answering meanwhile (FMT_EMBEDDING_DOWNLOAD=0 or FMT_EMBEDDING_MODEL=none turn it off).
+ENV FMT_EMBEDDING_DOWNLOAD=1
+# Stundenleser (gbert-large, ONNX, ca. 1,3 GB, MIT): liest Stundenmerkmale für die Kettenwahl ohne LLM. Wird wie das Textmodell beim
 # ersten Start im Hintergrund ins Volume /app/models geladen; FMT_STUNDENLESER_REPO= (leer) oder FMT_STUNDENLESER_DIR=none
 # schalten ihn ab.
 ENV FMT_STUNDENLESER_REPO=JanSchachtschabel/fmt-stundenleser-gbert-large
@@ -50,7 +49,7 @@ COPY --from=builder /app/apps/server/package.json ./apps/server/
 COPY --from=builder /app/apps/server/dist ./apps/server/dist
 COPY --from=builder /app/apps/web/dist ./apps/web/dist
 COPY --from=builder /app/dist-data ./dist-data
-COPY scripts/download-m2v.mjs scripts/download-e5.mjs ./scripts/
+COPY scripts/download-m2v.mjs scripts/download-textmodell.mjs ./scripts/
 COPY --from=builder --chown=node:node /app/models ./models
 
 USER node
