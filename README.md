@@ -127,7 +127,7 @@ Nach dem Neustart meldet `GET /api/meta` automatisch `"embeddingsEngine": "hybri
 
 ### 5. Optional: Kontextuelles Textmodell (ONNX) aktivieren
 
-[`Snowflake/snowflake-arctic-embed-m-v2.0`](https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0) (Apache-2.0) findet passende Methoden und einzelne Anfragefelder aus dem Satzzusammenhang, für REST-Plan und Baukasten (`POST /api/text-signals`). Es läuft über ONNX Runtime im Server und hat Vorrang vor Model2Vec. Variante über `FMT_EMBEDDING_DTYPE`: `fp32` (Standard, ca. 1,2 GB) oder `q8` (ca. 0,3 GB). Das frühere Modell `multilingual-e5-small` bleibt mit `FMT_EMBEDDING_MODEL=e5-small` wählbar; jedes Modell hat eigene, gemessene Schwellen.
+[`Snowflake/snowflake-arctic-embed-m-v2.0`](https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0) (Apache-2.0) findet passende Methoden und einzelne Anfragefelder aus dem Satzzusammenhang, für REST-Plan und Baukasten (`POST /api/text-signals`). Es läuft über ONNX Runtime im Server und hat Vorrang vor Model2Vec. Variante über `FMT_EMBEDDING_DTYPE`: `fp32` (Standard, ca. 1,2 GB) oder `q8` (ca. 0,3 GB). Mit `FMT_EMBEDDING_MODEL=moz-de-en` läuft stattdessen das kleine [`Mozilla/moz-embeddings-de-en`](https://huggingface.co/Mozilla/moz-embeddings-de-en) (MIT, 123 MB, `q8` 32 MB), mit `e5-small` das frühere `multilingual-e5-small`; Vergleich in `docs/qualitaet/2026-12-23-textmodelle.md`; jedes Modell hat eigene, gemessene Schwellen.
 
 Im Docker-Container lädt der Server das Modell beim ersten Start im Hintergrund ins Volume `fmt-models` (`FMT_EMBEDDING_DOWNLOAD=1`, Standard im Image) und antwortet währenddessen mit Regeln und BM25. Ohne Netz oder mit `FMT_EMBEDDING_DOWNLOAD=0` bleibt es aus; `FMT_EMBEDDING_MODEL=none` schaltet es ganz ab. Beim ersten Start berechnet der Server zusätzlich einige Minuten lang die Vektoren aller Methoden und Vokabelwerte und legt sie im Volume ab. Von Hand geht es so:
 
@@ -241,7 +241,7 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 
 | Variable | Standardwert | Beschreibung |
 |---|---|---|
-| `FMT_EMBEDDING_MODEL` | `arctic-embed-m-v2` | Textmodell: `arctic-embed-m-v2`, `e5-small` oder `none` (aus). |
+| `FMT_EMBEDDING_MODEL` | `arctic-embed-m-v2` | Textmodell: `arctic-embed-m-v2`, `moz-de-en`, `e5-small` oder `none` (aus). |
 | `FMT_EMBEDDING_MODEL_DIR` | `./models/<ordner des Modells>` | Anderer Ordner für die Modelldateien (`npm run download:embedding`). |
 | `FMT_EMBEDDING_DTYPE` | `fp32` | Variante des Textmodells: `fp32` oder `q8`. |
 | `FMT_EMBEDDING_DOWNLOAD` | lokal aus, Docker `1` | Lädt ein fehlendes Textmodell beim Start im Hintergrund von Hugging Face. |

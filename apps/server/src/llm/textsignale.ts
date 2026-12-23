@@ -4,7 +4,7 @@ import type { CatalogStore } from '../catalog-store.js';
 import type { TextmodellAnalyse } from '../embeddings/textmodell-index.js';
 import type { TextmodellId } from '../embeddings/textmodell-profile.js';
 
-/** Request field of the core ← vocabulary whose the text model hits may fill it (scheme id, eingabe:<kategorie> or vokabular:<id>). */
+/** Request field of the core ← vocabulary whose hits of the text model may fill it (scheme id, eingabe:<kategorie> or vokabular:<id>). */
 export const TEXTMODELL_FELDER: Record<string, string> = {
   ansatz: 'ansatz',
   lernfunktion: 'lernfunktion',
@@ -44,24 +44,20 @@ export interface TextmodellSchwelle {
  * A field without an entry is never filled by the text model.
  */
 export const TEXTMODELL_SCHWELLEN: Record<TextmodellId, Record<string, TextmodellSchwelle>> = {
-  'arctic-embed-m-v2': {},
-  'moz-de-en': {},
-  // Gemessen & kalibriert 2026-12-06 (docs/qualitaet/e5-schwellen.md + LLM-Judge-Audit loop14):
-  // Hoehere Schwellen (0.86) fuer satzweise Taxonomie-Felder verhindern Ueber-Triggerung (z. B. enaktiv 117/300 -> 26/300).
-  // WLO-Blindurteil 2026-12-12 (Paarvergleich je E5-Weg): engagement, interaktion und repraesentation aus dem ganzen
-  // Text zu füllen verschlechterte die Pläne (10:26, 18:27, 28:51); diese Felder füllt E5 nicht mehr.
+  // Gemessen 2026-12-23 am Parameter-Gold (scripts/textmodell/schwellen.mts, docs/qualitaet/2026-12-23-textmodelle.md):
+  // nur Felder, die auch in den nicht zur Wahl benutzten Fällen meist stimmen und besser treffen als der häufigste
+  // Wert allein. Die früheren E5-Schwellen (elf Felder) trafen dort in 0 bis 33 % der Fälle.
+  'arctic-embed-m-v2': {
+    vorwissen: { score: 0.51, abstand: 0.02, satzweise: true },
+    planungsprofil: { score: 0.01, abstand: 0.08 }
+  },
+  'moz-de-en': {
+    vorwissen: { score: 0.56, abstand: 0.08, satzweise: true },
+    planungsprofil: { score: 0.56, abstand: 0.05, satzweise: true }
+  },
   'e5-small': {
-    ansatz: { score: 0.84, abstand: 0.01 },
-    vorwissen: { score: 0.84, abstand: 0.01 },
-    komplexitaet: { score: 0.86, abstand: 0.01, satzweise: true },
-    fachbereich: { score: 0.84, abstand: 0.01 },
-    begleitziel: { score: 0.86, abstand: 0.01, satzweise: true },
-    raum: { score: 0.86, abstand: 0.02, satzweise: true },
-    handlung: { score: 0.84, abstand: 0.01, satzweise: true },
-    weltbezug: { score: 0.86, abstand: 0.01, satzweise: true },
-    feedback: { score: 0.86, abstand: 0.01, satzweise: true },
-    rolle: { score: 0.86, abstand: 0.01, satzweise: true },
-    lernzielniveau: { score: 0.86, abstand: 0.01 }
+    vorwissen: { score: 0.92, abstand: 0.01, satzweise: true },
+    planungsprofil: { score: 0.87, abstand: 0.03, satzweise: true }
   }
 };
 
@@ -118,7 +114,7 @@ async function felderAusTextmodell(store: CatalogStore, e: TextsignalEingang, ga
     const kandidaten = [ganz, ...(s.satzweise ? satz : [])].map((a) => a.werte[schema]).filter((h) => h?.length);
     const best = kandidaten.sort((a, b) => b[0][1] - a[0][1])[0];
     if (!best || best[0][1] < s.score || best[0][1] - (best[1]?.[1] ?? 0) < s.abstand) continue;
-    // Hoersaal-Gate: the text model darf 'hoersaal' nur bei explizitem Raum-/Vorlesungsbeleg setzen (nicht bei Online-Vorlesung oder blossem Hochschulkontext).
+    // Hoersaal-Gate: das Textmodell darf 'hoersaal' nur bei explizitem Raum-/Vorlesungsbeleg setzen (nicht bei Online-Vorlesung oder blossem Hochschulkontext).
     if (
       feld === 'raum' &&
       best[0][0] === 'hoersaal' &&

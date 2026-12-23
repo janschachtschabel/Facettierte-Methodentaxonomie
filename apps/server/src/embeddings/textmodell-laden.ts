@@ -27,7 +27,7 @@ export interface TextmodellEinstellung {
 }
 
 /**
- * FMT_EMBEDDING_MODEL arctic-embed-m-v2 (default) | e5-small | none, FMT_EMBEDDING_MODEL_DIR (default
+ * FMT_EMBEDDING_MODEL arctic-embed-m-v2 (default) | moz-de-en | e5-small | none, FMT_EMBEDDING_MODEL_DIR (default
  * models/<folder of the profile> next to dist-data; "none" turns the text model off too), FMT_EMBEDDING_DTYPE
  * fp32|q8 (default fp32), FMT_EMBEDDING_DOWNLOAD 1|true loads a missing model from Hugging Face. The switches of the
  * former E5 settings that turn something off (FMT_E5_MODEL_DIR=none, FMT_E5_DOWNLOAD=0) still count.

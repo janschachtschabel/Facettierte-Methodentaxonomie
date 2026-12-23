@@ -10,6 +10,8 @@ export interface TextmodellProfil {
   ordner: string;
   /** Hugging Face repository with the ONNX files. */
   repo: string;
+  /** Commit (or branch) of the repository the thresholds were measured with. */
+  revision: string;
   lizenz: string;
   /** Model file per variant. */
   dateien: Record<TextmodellVariante, string>;
@@ -25,6 +27,7 @@ export const TEXTMODELL_PROFILE = {
     id: 'arctic-embed-m-v2',
     ordner: 'snowflake-arctic-embed-m-v2.0',
     repo: 'Snowflake/snowflake-arctic-embed-m-v2.0',
+    revision: '95c2741480856aa9666782eb4afe11959938017f',
     lizenz: 'Apache-2.0',
     dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_int8.onnx' },
     pooling: 'cls',
@@ -39,6 +42,7 @@ export const TEXTMODELL_PROFILE = {
     id: 'moz-de-en',
     ordner: 'moz-embeddings-de-en',
     repo: 'Mozilla/moz-embeddings-de-en',
+    revision: '6fcc011271123ba4db6f3897821702145998799c',
     lizenz: 'MIT',
     dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' },
     pooling: 'mean',
@@ -50,6 +54,7 @@ export const TEXTMODELL_PROFILE = {
     id: 'e5-small',
     ordner: 'multilingual-e5-small',
     repo: 'Xenova/multilingual-e5-small',
+    revision: 'main',
     lizenz: 'MIT',
     dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' },
     pooling: 'mean',

@@ -21,9 +21,9 @@ describe('Textmodell herunterladen', () => {
     const abruf = vi.fn(async (_url: string) => antwort('x'.repeat(100)));
     await ladeTextmodellHerunter(dir, ARCTIC, 'fp32', { abruf });
     expect(abruf.mock.calls.map(([u]) => u)).toEqual([
-      'https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0/resolve/main/tokenizer.json',
-      'https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0/resolve/main/tokenizer_config.json',
-      'https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0/resolve/main/onnx/model.onnx'
+      `https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0/resolve/${ARCTIC.revision}/tokenizer.json`,
+      `https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0/resolve/${ARCTIC.revision}/tokenizer_config.json`,
+      `https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0/resolve/${ARCTIC.revision}/onnx/model.onnx`
     ]);
     expect(fs.statSync(path.join(dir, 'onnx/model.onnx')).size).toBe(100);
   });
@@ -49,6 +49,6 @@ describe('Textmodell herunterladen', () => {
   it('das eigenständige Download-Skript kennt dieselben Modelle', async () => {
     // @ts-expect-error plain JavaScript without types
     const { MODELLE } = (await import('../../../scripts/download-textmodell.mjs')) as { MODELLE: Record<string, unknown> };
-    expect(MODELLE).toEqual(Object.fromEntries(Object.entries(TEXTMODELL_PROFILE).map(([id, p]) => [id, { ordner: p.ordner, repo: p.repo, dateien: p.dateien }])));
+    expect(MODELLE).toEqual(Object.fromEntries(Object.entries(TEXTMODELL_PROFILE).map(([id, p]) => [id, { ordner: p.ordner, repo: p.repo, revision: p.revision, dateien: p.dateien }])));
   });
 });

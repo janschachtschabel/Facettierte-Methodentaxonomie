@@ -5,6 +5,7 @@ import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 import { loadConfig, type ServerConfig } from '../src/config.js';
 import type { TextmodellAnalyse, TextmodellIndex } from '../src/embeddings/textmodell-index.js';
+import { TEXTMODELL_PROFILE, type TextmodellId } from '../src/embeddings/textmodell-profile.js';
 import { TEXTMODELL_SCHWELLEN } from '../src/llm/textsignale.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -59,9 +60,9 @@ describe('Textmodell im Server', () => {
   });
 
   it('hat gemessene Standardschwellen, satzweise nur wo gemessen', () => {
-    expect(TEXTMODELL_SCHWELLEN['e5-small'].vorwissen).toEqual({ score: 0.84, abstand: 0.01 });
-    expect(TEXTMODELL_SCHWELLEN['e5-small'].handlung.satzweise).toBe(true);
-    expect(TEXTMODELL_SCHWELLEN['e5-small'].sprachniveau).toBeUndefined();
+    // Every model fills only the two fields that held up on the cases not used for choosing (docs/qualitaet/2026-12-23-textmodelle.md).
+    for (const id of Object.keys(TEXTMODELL_PROFILE) as TextmodellId[]) expect(Object.keys(TEXTMODELL_SCHWELLEN[id]).sort()).toEqual(['planungsprofil', 'vorwissen']);
+    expect(TEXTMODELL_SCHWELLEN['arctic-embed-m-v2'].vorwissen.satzweise).toBe(true);
   });
 
   it('fragt Textmodell nicht, wenn die Anfrage Zielart oder Zieltyp selbst setzt', async () => {

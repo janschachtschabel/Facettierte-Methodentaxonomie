@@ -10,7 +10,7 @@ export type Abruf = (url: string, init?: { headers?: Record<string, string>; red
 export interface DownloadOptionen {
   /** Hugging Face repository in the Transformers.js ONNX layout (default: the repository of the profile). */
   modelId?: string;
-  /** Branch or commit of the repository (default main). */
+  /** Branch or commit of the repository (default: the commit of the profile, main for another repository). */
   revision?: string;
   abruf?: Abruf;
   log?: (zeile: string) => void;
@@ -30,7 +30,7 @@ export const textmodellVollstaendig = (dir: string, profil: TextmodellProfil, va
  * so an interrupted download never looks like a model.
  */
 export async function ladeTextmodellHerunter(dir: string, profil: TextmodellProfil, variante: TextmodellVariante, o: DownloadOptionen = {}): Promise<void> {
-  await ladeHfDateien(dir, textmodellDateien(profil, variante), { ...o, modelId: o.modelId || profil.repo, name: 'Textmodell' });
+  await ladeHfDateien(dir, textmodellDateien(profil, variante), { ...o, modelId: o.modelId || profil.repo, revision: o.revision || (o.modelId ? undefined : profil.revision), name: 'Textmodell' });
 }
 
 /**
