@@ -1,0 +1,154 @@
+{
+  "kennung": "aussagen-pruefen",
+  "name": "Aussagen prüfen und belegen",
+  "alternativname": [
+    "Aussagenprüfung",
+    "Behauptungen prüfen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende entscheiden bei vorgegebenen Aussagen, ob sie zutreffen, begründen das mit einer Belegstelle oder Rechnung und berichtigen falsche Aussagen.",
+  "piktogramm": "sprache",
+  "ansatz": [
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "konsolidierung",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.judge",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "afb3",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "bewerten"
+  ],
+  "vorbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 36,
+  "vorbereitungMin": 15,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bei reinen Richtig-falsch-Aufgaben lässt sich raten. Ob die Begründung trägt, bleibt unsichtbar.",
+  "durchfuehrung": [
+    "Aussagen vorlegen und klären, was als Beleg zählt.",
+    "Jede Aussage zuerst allein einschätzen.",
+    "Beleg oder Gegenbeleg angeben und mit einer zweiten Person vergleichen.",
+    "Falsche oder zu weit gehende Aussagen berichtigen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Urteil an einen Beleg binden"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Fehlerhafte Aussage berichtigen"
+    }
+  ],
+  "material": [
+    "Drei bis sechs Aussagen, darunter fehlerhafte",
+    "Material, an dem sich die Aussagen prüfen lassen"
+  ],
+  "variante": [
+    "Aussagen als belegt, widerlegt oder offen einordnen",
+    "Eine falsche Aussage selbst formulieren und tauschen"
+  ],
+  "hinweis": "Der Multiple-Choice-Kurztest erfasst den Lernstand durch Ankreuzen. Hier stehen Beleg und Berichtigung im Mittelpunkt.",
+  "qualitaetsrisiko": [
+    "Lernende raten, weil kein Beleg verlangt wird.",
+    "Mehrdeutige Aussagen lassen sich mit dem Material nicht entscheiden."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.35,
+    "y": 2.1
+  }
+}

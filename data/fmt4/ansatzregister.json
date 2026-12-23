@@ -1301,6 +1301,137 @@
         "Schrittweise Veränderung des Erfolgskriteriums"
       ],
       "quelle": "Synthetische Unterrichtsplanungen, Clusterprüfung 19. Beispielszenario B4-04709. Fachprüfung offen."
+    },
+    {
+      "id": "approach.transparente-kriterien",
+      "name": "Transparente Erfolgskriterien",
+      "art": "principle",
+      "bereich": "Schule",
+      "einordnung": "prinzip",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "peer-feedback-rubric",
+        "beobachtungsbogen",
+        "revision-zweitversuch"
+      ],
+      "beschreibung": "Lernende kennen vor der Arbeit die Merkmale eines gelungenen Ergebnisses. Dieselben Kriterien leiten Bearbeitung, Rückmeldung und Beurteilung.",
+      "kennzeichen": [
+        "Kriterien vor der Bearbeitung sichtbar",
+        "Kriterien in der Sprache der Lernenden",
+        "Rückmeldung bezieht sich auf dieselben Kriterien"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 3.350 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Zahl der Kriterien und Beteiligung der Lernenden an ihrer Formulierung"
+    },
+    {
+      "id": "approach.geschuetzte-beteiligung",
+      "name": "Freiwillige und geschützte Beteiligung",
+      "art": "principle",
+      "bereich": "Schule",
+      "einordnung": "prinzip",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "redestabrunde",
+        "gespraechskreis",
+        "blitzlicht"
+      ],
+      "beschreibung": "Lernende können sich beteiligen, ohne Persönliches preiszugeben oder unter Druck zu geraten. Es gibt gleichwertige Wege, sich einzubringen oder auszusetzen.",
+      "kennzeichen": [
+        "Persönliche Angaben sind freiwillig",
+        "Fiktive Beispiele oder stille Beiträge sind gleichwertig",
+        "Aussetzen hat keine Nachteile"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 4.200 Planungen genannt, vor allem im Elementarbereich. Fachprüfung offen.",
+      "parameter": "Art der angebotenen Alternativen und Umgang mit Körperkontakt"
+    },
+    {
+      "id": "approach.belegorientiert",
+      "name": "Belegorientiert",
+      "art": "principle",
+      "bereich": "Schule",
+      "einordnung": "prinzip",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "aussagen-pruefen",
+        "quelleninterpretation",
+        "quellenkritik-faktencheck"
+      ],
+      "beschreibung": "Aussagen, Deutungen und Urteile werden an Material, Daten oder Textstellen gebunden. Lernende benennen auch, was sich nicht belegen lässt.",
+      "kennzeichen": [
+        "Aussage und Beleg stehen zusammen",
+        "Reichweite des Belegs wird benannt",
+        "Vermutungen sind als solche gekennzeichnet"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 1.500 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Art der zugelassenen Belege"
+    },
+    {
+      "id": "approach.beobachtung-deutung",
+      "name": "Beobachtung und Deutung trennen",
+      "art": "principle",
+      "bereich": "Schule",
+      "einordnung": "prinzip",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "bild-leitfrage",
+        "kriteriengeleitete-beobachtung",
+        "versuchsprotokoll"
+      ],
+      "beschreibung": "Lernende halten zuerst fest, was wahrnehmbar ist, und deuten es erst danach. So bleiben Befund, Vermutung und Wertung unterscheidbar.",
+      "kennzeichen": [
+        "Beschreiben vor Deuten",
+        "Getrennte Felder oder Gesprächsphasen",
+        "Mehrere Deutungen eines Befunds sind möglich"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 1.200 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Form der Trennung, etwa Tabelle oder Gesprächsphase"
+    },
+    {
+      "id": "approach.fehler-als-lernanlass",
+      "name": "Fehler als Lernanlass",
+      "art": "principle",
+      "bereich": "Schule",
+      "einordnung": "prinzip",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "fehleranalyse",
+        "revision-zweitversuch"
+      ],
+      "beschreibung": "Fehler werden erwartet, ohne Bloßstellung untersucht und für den nächsten Versuch genutzt.",
+      "kennzeichen": [
+        "Fehler werden sachlich und ohne Namen besprochen",
+        "Ursache statt nur Berichtigung",
+        "Gelegenheit zu einem neuen Versuch"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 400 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Zeitpunkt der Korrektur und Umgang mit Fehlern vor der Gruppe"
+    },
+    {
+      "id": "approach.hilfen-abbauen",
+      "name": "Hilfen schrittweise abbauen",
+      "art": "principle",
+      "bereich": "Schule",
+      "einordnung": "prinzip",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "scaffolding-hilfen",
+        "loesungsbeispiele",
+        "demonstration-nachmachen"
+      ],
+      "beschreibung": "Die Unterstützung ist zu Beginn eng und wird zurückgenommen, sobald Lernende den nächsten Schritt allein bewältigen.",
+      "kennzeichen": [
+        "Vormachen, gemeinsam tun, allein tun",
+        "Rücknahme richtet sich nach gezeigtem Können",
+        "Hilfe kann bei Bedarf wieder aufgenommen werden"
+      ],
+      "quelle": "Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 280 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Stufen der Unterstützung und Kriterium für die Rücknahme"
     }
   ]
 }

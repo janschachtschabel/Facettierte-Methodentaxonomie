@@ -6576,6 +6576,115 @@
     "uebung"
    ],
    "herkunft": "synthetische_szenarien"
+  },
+  "vermutungen-sammeln": {
+   "klasse": "methode",
+   "kern": [
+    "act.explain",
+    "act.justify"
+   ],
+   "neben": [
+    "act.describe",
+    "act.compare",
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "konfrontation"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "kontrastvergleich": {
+   "klasse": "methode",
+   "kern": [
+    "act.compare",
+    "act.analyse"
+   ],
+   "neben": [
+    "act.describe",
+    "act.justify",
+    "act.judge"
+   ],
+   "aufgabentyp": [
+    "erarbeitung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "aussagen-pruefen": {
+   "klasse": "methode",
+   "kern": [
+    "act.judge",
+    "act.justify"
+   ],
+   "neben": [
+    "act.compare",
+    "act.explain",
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "bewegungsspiel-signal": {
+   "klasse": "methode",
+   "kern": [
+    "act.perform_movement",
+    "act.listen_watch"
+   ],
+   "neben": [
+    "act.describe"
+   ],
+   "aufgabentyp": [
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "begriffe-verkoerpern": {
+   "klasse": "methode",
+   "kern": [
+    "act.recall",
+    "act.perform_movement"
+   ],
+   "neben": [
+    "act.explain",
+    "act.create"
+   ],
+   "aufgabentyp": [
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "hoeren-hoerauftraege": {
+   "klasse": "methode",
+   "kern": [
+    "act.listen_watch",
+    "act.analyse"
+   ],
+   "neben": [
+    "act.describe",
+    "act.compare"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "figurenimpuls": {
+   "klasse": "methode",
+   "kern": [
+    "act.explain",
+    "act.justify"
+   ],
+   "neben": [
+    "act.describe",
+    "act.explore"
+   ],
+   "aufgabentyp": [
+    "konfrontation"
+   ],
+   "herkunft": "synthetische_szenarien"
   }
  }
 }

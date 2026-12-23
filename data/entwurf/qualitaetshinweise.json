@@ -489,6 +489,20 @@
     "Die Quelle wird nur nacherzählt und nicht gedeutet.": "aktivierung",
     "Schwierige Begriffe bleiben ungeklärt und verstellen den Inhalt.": "unterstuetzung",
     "Werte werden abgelesen, ohne sie zu deuten.": "aktivierung",
-    "Zusammenhang und Ursache werden gleichgesetzt.": "aktivierung"
+    "Zusammenhang und Ursache werden gleichgesetzt.": "aktivierung",
+    "Die Lehrkraft verrät durch Lob oder Mimik, welche Vermutung stimmt.": "aktivierung",
+    "Die Vermutungen werden später nicht wieder aufgegriffen.": "aktivierung",
+    "Die Beispiele unterscheiden sich in mehreren Merkmalen zugleich.": "unterstuetzung",
+    "Unterschiede werden aufgezählt, ohne das entscheidende Merkmal zu bestimmen.": "aktivierung",
+    "Lernende raten, weil kein Beleg verlangt wird.": "aktivierung",
+    "Mehrdeutige Aussagen lassen sich mit dem Material nicht entscheiden.": "unterstuetzung",
+    "Zu viele Signale auf einmal überfordern die Kinder.": "unterstuetzung",
+    "Ohne sicheres Stoppsignal kommt es zu Zusammenstößen.": "klassenfuehrung",
+    "Die Geste passt nicht zur Bedeutung und prägt eine falsche Vorstellung ein.": "unterstuetzung",
+    "Das Mitmachen bleibt mechanisch, weil die Bedeutung nicht geklärt wurde.": "aktivierung",
+    "Beide Durchgänge haben denselben Auftrag.": "aktivierung",
+    "Zu viele Detailfragen verhindern das Zuhören.": "unterstuetzung",
+    "Das Spiel mit der Figur verdrängt die Sache.": "aktivierung",
+    "Die Figur gibt die Lösung selbst vor.": "aktivierung"
   }
 }

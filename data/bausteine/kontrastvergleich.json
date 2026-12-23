@@ -1,0 +1,145 @@
+{
+  "kennung": "kontrastvergleich",
+  "name": "Beispiele im Kontrast vergleichen",
+  "alternativname": [
+    "Kontrastvergleich",
+    "Beispiel und Gegenbeispiel vergleichen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende stellen zwei gezielt ausgewählte Beispiele gegenüber, die sich in einem entscheidenden Merkmal unterscheiden, und leiten daraus ein Kriterium oder eine Begriffsgrenze ab.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "visualisierung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen"
+  ],
+  "handlung": [
+    "act.compare",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.justify",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 36,
+  "vorbereitungMin": 15,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "An einem einzelnen Beispiel ist nicht erkennbar, welches Merkmal wesentlich und welches zufällig ist.",
+  "durchfuehrung": [
+    "Beide Beispiele nebeneinander zeigen und die Vergleichsfrage nennen.",
+    "Gemeinsamkeiten und Unterschiede notieren.",
+    "Das entscheidende Merkmal benennen und seine Wirkung begründen.",
+    "Das Kriterium an einem dritten Beispiel prüfen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Zwei Fälle mit einem entscheidenden Unterschied gegenüberstellen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Merkmal an einem weiteren Fall prüfen"
+    }
+  ],
+  "material": [
+    "Zwei Beispiele, die sich in einem Merkmal unterscheiden"
+  ],
+  "variante": [
+    "Zwei Hör- oder Bildfassungen vergleichen",
+    "Gelungenes und misslungenes Beispiel gegenüberstellen"
+  ],
+  "hinweis": "Die induktive Beispielreihe führt über mehrere Beispiele zu einer Regel. Hier reicht ein gezielter Kontrast, um ein einzelnes Merkmal herauszuarbeiten.",
+  "qualitaetsrisiko": [
+    "Die Beispiele unterscheiden sich in mehreren Merkmalen zugleich.",
+    "Unterschiede werden aufgezählt, ohne das entscheidende Merkmal zu bestimmen."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.55,
+    "y": 2.1
+  }
+}

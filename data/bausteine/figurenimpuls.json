@@ -1,0 +1,146 @@
+{
+  "kennung": "figurenimpuls",
+  "name": "Figuren- oder Handpuppenimpuls",
+  "alternativname": [
+    "Handpuppenimpuls",
+    "Problemfrage einer Figur"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine Figur oder Handpuppe bringt eine Frage, ein Missgeschick oder einen Konflikt mit. Die Kinder erklären, raten oder helfen ihr und klären dabei die Sache.",
+  "piktogramm": "sprache",
+  "ansatz": [
+    "diskurs"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "orientierung"
+  ],
+  "handlung": [
+    "act.explain",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.explore"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb1",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 3,
+  "gruppeMax": 28,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Jüngere Kinder antworten einer Lehrkraft oft nur knapp, wenn sie annehmen, dass sie die Antwort schon kennt.",
+  "durchfuehrung": [
+    "Die Figur vorstellen und ihre Frage oder ihr Problem in einer kurzen Szene zeigen.",
+    "Beschreiben, was der Figur passiert ist, und ihre Sicht einnehmen.",
+    "Vorschläge machen und begründen, was der Figur hilft.",
+    "Einen Vorschlag mit der Figur erproben und das Ergebnis festhalten."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Figur mit offener Frage oder Problem"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Kinder erklären oder helfen der Figur"
+    }
+  ],
+  "material": [
+    "Handpuppe oder Spielfigur",
+    "Kurze Szene mit offener Frage"
+  ],
+  "variante": [
+    "Die Figur macht einen Fehler, den die Kinder berichtigen"
+  ],
+  "hinweis": "Beim Storytelling trägt eine Erzählung den Inhalt. Hier löst eine Figur mit einer offenen Frage das Gespräch aus.",
+  "qualitaetsrisiko": [
+    "Das Spiel mit der Figur verdrängt die Sache.",
+    "Die Figur gibt die Lösung selbst vor."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.7,
+    "y": 1.7
+  }
+}

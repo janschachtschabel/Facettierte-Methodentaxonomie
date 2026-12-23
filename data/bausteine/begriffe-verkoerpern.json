@@ -1,0 +1,144 @@
+{
+  "kennung": "begriffe-verkoerpern",
+  "name": "Begriffe mit Gesten verankern",
+  "alternativname": [
+    "Gestengestützte Begriffsarbeit",
+    "Merksatz mit Bewegung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Zu einem Begriff, Wort oder Merksatz vereinbart die Lerngruppe eine passende Geste oder Bewegung und ruft beides gemeinsam und wechselnd ab.",
+  "piktogramm": "uebung",
+  "ansatz": [
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.recall",
+    "act.perform_movement"
+  ],
+  "handlungNeben": [
+    "act.explain",
+    "act.create"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb1",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
+  "vorbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 4,
+  "dauerMax": 10,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Neue Wörter und Merksätze werden nachgesprochen, ohne dass sich eine Vorstellung mit ihnen verbindet.",
+  "durchfuehrung": [
+    "Begriff an einem Bild oder Gegenstand klären.",
+    "Eine Geste finden, die zur Bedeutung passt, und die Wahl begründen.",
+    "Wort und Geste gemeinsam sprechen und ausführen.",
+    "Nur die Geste zeigen und den Begriff abrufen lassen, dann umgekehrt."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Bedeutung in eine Geste übersetzen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Begriff und Geste wechselnd abrufen"
+    }
+  ],
+  "material": [
+    "Drei bis sechs Begriffe oder ein kurzer Merksatz"
+  ],
+  "variante": [
+    "Einen Ablauf oder eine Wirkungskette mit Gesten nachstellen"
+  ],
+  "hinweis": "Beim Chorsprechen steht die Aussprache im Vordergrund. Hier trägt die Geste die Bedeutung.",
+  "qualitaetsrisiko": [
+    "Die Geste passt nicht zur Bedeutung und prägt eine falsche Vorstellung ein.",
+    "Das Mitmachen bleibt mechanisch, weil die Bedeutung nicht geklärt wurde."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.75,
+    "y": 1.2
+  }
+}

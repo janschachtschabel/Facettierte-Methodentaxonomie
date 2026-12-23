@@ -3148,6 +3148,53 @@
         "thema",
         "vorlage"
       ]
+    },
+    "vermutungen-sammeln": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "allgemein"
+      ]
+    },
+    "kontrastvergleich": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "aussagen-pruefen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "bewegungsspiel-signal": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "begriffe-verkoerpern": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "hoeren-hoerauftraege": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "figurenimpuls": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "allgemein",
+        "thema"
+      ]
     }
   }
 }

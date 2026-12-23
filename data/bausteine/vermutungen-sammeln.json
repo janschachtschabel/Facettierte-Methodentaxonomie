@@ -1,0 +1,142 @@
+{
+  "kennung": "vermutungen-sammeln",
+  "name": "Vermutungen sammeln ohne Auflösung",
+  "alternativname": [
+    "Hypothesensammlung zum Einstieg",
+    "Vermutungsphase"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Zu einer offenen Frage oder einem überraschenden Phänomen äußern Lernende mehrere Vermutungen. Sie bleiben sichtbar und unbewertet stehen und werden erst nach der Erarbeitung geprüft.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "forschend"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "orientierung"
+  ],
+  "handlung": [
+    "act.explain",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.compare",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 12,
+  "gruppeMin": 4,
+  "gruppeMax": 36,
+  "vorbereitungMin": 8,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Wird die richtige Antwort sofort bestätigt, denken die übrigen Lernenden nicht weiter, und Vorstellungen bleiben verborgen.",
+  "durchfuehrung": [
+    "Die Frage oder das Phänomen zeigen und Bedenkzeit geben.",
+    "Eine eigene Vermutung mit kurzem Grund notieren oder nennen.",
+    "Unterschiedliche Vermutungen ohne Bewertung sichtbar festhalten.",
+    "Nach der Erarbeitung die Vermutungen am Befund prüfen und berichtigen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Mehrere begründete Vermutungen sichtbar festhalten"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Vermutungen später am Befund prüfen"
+    }
+  ],
+  "material": [
+    "Frage, Gegenstand oder Phänomen mit offenem Ausgang",
+    "Tafel oder digitale Tafel"
+  ],
+  "variante": [
+    "Vermutungen zuerst mit der Nachbarperson austauschen"
+  ],
+  "hinweis": "Bei der Vorhersage-Aufgabe legt sich jede Person schriftlich auf den Ausgang einer Situation fest. Hier sammelt die Lerngruppe mehrere Erklärungen, die bis zur Prüfung nebeneinander stehen.",
+  "qualitaetsrisiko": [
+    "Die Lehrkraft verrät durch Lob oder Mimik, welche Vermutung stimmt.",
+    "Die Vermutungen werden später nicht wieder aufgegriffen."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.6,
+    "y": 2
+  }
+}

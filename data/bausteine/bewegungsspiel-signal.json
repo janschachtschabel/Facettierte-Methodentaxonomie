@@ -1,0 +1,142 @@
+{
+  "kennung": "bewegungsspiel-signal",
+  "name": "Bewegungsspiel auf Signal",
+  "alternativname": [
+    "Signalspiel",
+    "Reaktionsspiel mit Stoppsignal"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Vereinbarte Signale wie Klang, Farbe oder Wort lösen festgelegte Bewegungen oder einen Stopp aus. Die Kinder hören oder sehen genau hin und reagieren passend.",
+  "piktogramm": "spiel",
+  "ansatz": [
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "anwendung"
+  ],
+  "handlung": [
+    "act.perform_movement",
+    "act.listen_watch"
+  ],
+  "handlungNeben": [
+    "act.describe"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb1",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 4,
+  "gruppeMax": 30,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Regeln und Begriffe, die nur erklärt werden, bleiben jüngeren Kindern fremd, solange sie nichts tun können.",
+  "durchfuehrung": [
+    "Signale und zugehörige Bewegungen einzeln vormachen und einen Stopp vereinbaren.",
+    "Jedes Signal gemeinsam langsam erproben.",
+    "In kurzen Runden auf wechselnde Signale reagieren.",
+    "Kurz benennen, woran das Signal zu erkennen war."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Signal und Reaktion eindeutig verknüpfen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "In wechselnden Runden genau wahrnehmen"
+    }
+  ],
+  "material": [
+    "Zwei bis vier eindeutige Signale",
+    "Freie Bewegungsfläche"
+  ],
+  "variante": [
+    "Ein Kind gibt die Signale vor",
+    "Signale mit Fachbegriffen verknüpfen"
+  ],
+  "hinweis": "Die Bewegungspause unterbricht die Arbeit zur Erholung. Hier ist das genaue Wahrnehmen und Reagieren selbst die Aufgabe.",
+  "qualitaetsrisiko": [
+    "Zu viele Signale auf einmal überfordern die Kinder.",
+    "Ohne sicheres Stoppsignal kommt es zu Zusammenstößen."
+  ],
+  "evidenz": [],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "plot": {
+    "x": 0.8,
+    "y": 0.9
+  }
+}
