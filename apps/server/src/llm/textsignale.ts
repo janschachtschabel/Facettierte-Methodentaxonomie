@@ -2,6 +2,7 @@ import { felderAusLesung, STUNDENLESER_ANFRAGEFELDER } from '../embeddings/stund
 import { foldDe, liesLernhandlungen, ZIELART_NACH_HANDLUNG, zielklauseln } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import type { TextmodellAnalyse } from '../embeddings/textmodell-index.js';
+import type { TextmodellId } from '../embeddings/textmodell-profile.js';
 
 /** Request field of the core ← vocabulary whose the text model hits may fill it (scheme id, eingabe:<kategorie> or vokabular:<id>). */
 export const TEXTMODELL_FELDER: Record<string, string> = {
@@ -39,25 +40,28 @@ export interface TextmodellSchwelle {
 }
 
 /**
- * Fields the text model may fill, with thresholds from scripts/textmodell-schwellen.ts (docs/qualitaet/textmodell-schwellen.md).
+ * Fields the text model may fill, with thresholds measured per model (similarities of two models are not comparable).
  * A field without an entry is never filled by the text model.
  */
-export const TEXTMODELL_SCHWELLEN_STANDARD: Record<string, TextmodellSchwelle> = {
-  // Gemessen & kalibriert 2026-12-06 (docs/qualitaet/textmodell-schwellen.md + LLM-Judge-Audit loop14):
+export const TEXTMODELL_SCHWELLEN: Record<TextmodellId, Record<string, TextmodellSchwelle>> = {
+  'arctic-embed-m-v2': {},
+  // Gemessen & kalibriert 2026-12-06 (docs/qualitaet/e5-schwellen.md + LLM-Judge-Audit loop14):
   // Hoehere Schwellen (0.86) fuer satzweise Taxonomie-Felder verhindern Ueber-Triggerung (z. B. enaktiv 117/300 -> 26/300).
   // WLO-Blindurteil 2026-12-12 (Paarvergleich je E5-Weg): engagement, interaktion und repraesentation aus dem ganzen
-  // Text zu füllen verschlechterte die Pläne (10:26, 18:27, 28:51); diese Felder füllt the text model nicht mehr.
-  ansatz: { score: 0.84, abstand: 0.01 },
-  vorwissen: { score: 0.84, abstand: 0.01 },
-  komplexitaet: { score: 0.86, abstand: 0.01, satzweise: true },
-  fachbereich: { score: 0.84, abstand: 0.01 },
-  begleitziel: { score: 0.86, abstand: 0.01, satzweise: true },
-  raum: { score: 0.86, abstand: 0.02, satzweise: true },
-  handlung: { score: 0.84, abstand: 0.01, satzweise: true },
-  weltbezug: { score: 0.86, abstand: 0.01, satzweise: true },
-  feedback: { score: 0.86, abstand: 0.01, satzweise: true },
-  rolle: { score: 0.86, abstand: 0.01, satzweise: true },
-  lernzielniveau: { score: 0.86, abstand: 0.01 }
+  // Text zu füllen verschlechterte die Pläne (10:26, 18:27, 28:51); diese Felder füllt E5 nicht mehr.
+  'e5-small': {
+    ansatz: { score: 0.84, abstand: 0.01 },
+    vorwissen: { score: 0.84, abstand: 0.01 },
+    komplexitaet: { score: 0.86, abstand: 0.01, satzweise: true },
+    fachbereich: { score: 0.84, abstand: 0.01 },
+    begleitziel: { score: 0.86, abstand: 0.01, satzweise: true },
+    raum: { score: 0.86, abstand: 0.02, satzweise: true },
+    handlung: { score: 0.84, abstand: 0.01, satzweise: true },
+    weltbezug: { score: 0.86, abstand: 0.01, satzweise: true },
+    feedback: { score: 0.86, abstand: 0.01, satzweise: true },
+    rolle: { score: 0.86, abstand: 0.01, satzweise: true },
+    lernzielniveau: { score: 0.86, abstand: 0.01 }
+  }
 };
 
 const leer = (v: unknown) => v == null || v === '' || (Array.isArray(v) && !v.length);
@@ -100,8 +104,9 @@ export interface Textsignale {
 
 /** Fills empty request fields from the text model where a threshold allows it (best of whole text and, if asked, sentences). */
 async function felderAusTextmodell(store: CatalogStore, e: TextsignalEingang, ganz: TextmodellAnalyse): Promise<Pick<Textsignale, 'felder' | 'treffer'>> {
-  const schwellen = Object.entries(store.textmodellSchwellen || {}).filter(([feld]) => TEXTMODELL_FELDER[feld]);
-  if (!schwellen.length || !store.textmodell) return {};
+  if (!store.textmodell) return {};
+  const schwellen = Object.entries(store.textmodellSchwellen ?? TEXTMODELL_SCHWELLEN[store.textmodell.profil]).filter(([feld]) => TEXTMODELL_FELDER[feld]);
+  if (!schwellen.length) return {};
   const satz = schwellen.some(([, s]) => s.satzweise) ? await Promise.all(segmente(e.text).map((t) => store.textmodell!.analyse(t))) : [];
   const typ = new Map(store.matcher.felder().map((f) => [f.feld, f.typ]));
   const felder: Record<string, unknown> = {};
