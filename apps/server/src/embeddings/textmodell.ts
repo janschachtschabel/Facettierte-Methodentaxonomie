@@ -4,8 +4,6 @@ import path from 'node:path';
 import type { TextEncoder } from './textmodell-index.js';
 import { TEXTMODELL_PROFILE, TEXTMODELL_STANDARD, type TextmodellId, type TextmodellProfil, type TextmodellVariante, type TextRolle } from './textmodell-profile.js';
 
-const MAX_TOKENS = 512;
-
 async function pruefsummeVon(datei: string): Promise<string> {
   const hash = crypto.createHash('sha256');
   for await (const teil of fs.createReadStream(datei)) hash.update(teil as Buffer);
@@ -47,7 +45,7 @@ export async function loadTextEncoder(
   const einbetten = async (text: string, rolle: TextRolle): Promise<Float32Array> => {
     // A token without an id (unknown to a word-level vocabulary) is left out rather than sent as nonsense.
     let ids = (tokenizer.encode(`${profil.praefix[rolle]}${text}`).ids as Array<number | undefined>).filter((x): x is number => typeof x === 'number');
-    if (ids.length > MAX_TOKENS) ids = [...ids.slice(0, MAX_TOKENS - 1), ids[ids.length - 1]];
+    if (ids.length > profil.maxTokens) ids = [...ids.slice(0, profil.maxTokens - 1), ids[ids.length - 1]];
     const n = ids.length;
     const feeds: Record<string, InstanceType<typeof ort.Tensor>> = {
       input_ids: new ort.Tensor('int64', BigInt64Array.from(ids, (x) => BigInt(x)), [1, n]),

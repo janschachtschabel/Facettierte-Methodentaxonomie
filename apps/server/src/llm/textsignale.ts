@@ -45,6 +45,7 @@ export interface TextmodellSchwelle {
  */
 export const TEXTMODELL_SCHWELLEN: Record<TextmodellId, Record<string, TextmodellSchwelle>> = {
   'arctic-embed-m-v2': {},
+  'moz-de-en': {},
   // Gemessen & kalibriert 2026-12-06 (docs/qualitaet/e5-schwellen.md + LLM-Judge-Audit loop14):
   // Hoehere Schwellen (0.86) fuer satzweise Taxonomie-Felder verhindern Ueber-Triggerung (z. B. enaktiv 117/300 -> 26/300).
   // WLO-Blindurteil 2026-12-12 (Paarvergleich je E5-Weg): engagement, interaktion und repraesentation aus dem ganzen
