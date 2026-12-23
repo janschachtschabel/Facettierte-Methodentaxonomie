@@ -27,19 +27,19 @@ export interface TextmodellEinstellung {
 }
 
 /**
- * FMT_EMBEDDING_MODEL arctic-embed-m-v2 (default) | moz-de-en | e5-small | none, FMT_EMBEDDING_MODEL_DIR (default
+ * FMT_EMBEDDING_MODEL moz-de-en (default) | arctic-embed-m-v2 | e5-small | none, FMT_EMBEDDING_MODEL_DIR (default
  * models/<folder of the profile> next to dist-data; "none" turns the text model off too), FMT_EMBEDDING_DTYPE
- * fp32|q8 (default fp32), FMT_EMBEDDING_DOWNLOAD 1|true loads a missing model from Hugging Face. The switches of the
+ * fp32|q8 (default: the variant of the profile), FMT_EMBEDDING_DOWNLOAD 1|true loads a missing model from Hugging Face. The switches of the
  * former E5 settings that turn something off (FMT_E5_MODEL_DIR=none, FMT_E5_DOWNLOAD=0) still count.
  */
 export function textmodellEinstellung(distDataDir: string, env: NodeJS.ProcessEnv = process.env): TextmodellEinstellung {
-  const variante: TextmodellVariante = env.FMT_EMBEDDING_DTYPE === 'q8' ? 'q8' : 'fp32';
+  const varianteVon = (p: TextmodellProfil): TextmodellVariante => (env.FMT_EMBEDDING_DTYPE === 'q8' || env.FMT_EMBEDDING_DTYPE === 'fp32' ? env.FMT_EMBEDDING_DTYPE : p.variante);
   const herunterladen = (env.FMT_EMBEDDING_DOWNLOAD === '1' || env.FMT_EMBEDDING_DOWNLOAD === 'true') && env.FMT_E5_DOWNLOAD !== '0';
   const threads = Number(env.FMT_EMBEDDING_THREADS) || undefined;
   if ([env.FMT_EMBEDDING_MODEL, env.FMT_EMBEDDING_MODEL_DIR, env.FMT_E5_MODEL_DIR].includes('none'))
-    return { profil: textmodellProfil(), dir: null, variante, herunterladen: false, threads };
+    return { profil: textmodellProfil(), dir: null, variante: varianteVon(textmodellProfil()), herunterladen: false, threads };
   const profil = textmodellProfil(env.FMT_EMBEDDING_MODEL);
-  return { profil, dir: env.FMT_EMBEDDING_MODEL_DIR || path.resolve(distDataDir, '..', 'models', profil.ordner), variante, herunterladen, threads };
+  return { profil, dir: env.FMT_EMBEDDING_MODEL_DIR || path.resolve(distDataDir, '..', 'models', profil.ordner), variante: varianteVon(profil), herunterladen, threads };
 }
 
 /** Vector file of a model and variant in dist-data (written by npm run build:embedding). */

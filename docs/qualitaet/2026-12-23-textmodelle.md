@@ -90,6 +90,7 @@ Das betrifft E5 ebenso.
 
 ## Stand
 
-Standard ist Arctic, wie gewünscht; `FMT_EMBEDDING_MODEL` wählt `moz-de-en` oder `e5-small`, jeweils mit eigenen Schwellen.
-Nach den Zahlen ist Mozilla die sparsamere Wahl bei gleicher Güte. Arctic-Commit
+Standard ist Mozilla in int8 (`moz-de-en`, `q8`), Entscheidung Jan (2026-12-23) nach diesen Zahlen: gleiche Güte wie Arctic bei
+kleinstem Aufwand. `FMT_EMBEDDING_MODEL` wählt `arctic-embed-m-v2` (Standard int8) oder `e5-small` (fp32), jeweils mit eigenen
+Schwellen. Arctic-Commit
 `95c2741480856aa9666782eb4afe11959938017f`, Mozilla-Commit `6fcc011271123ba4db6f3897821702145998799c`.

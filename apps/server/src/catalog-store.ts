@@ -62,7 +62,7 @@ export interface CatalogStore {
   begriffe: Begriffsaufloesung;
   semantic: FmtSemanticClassifier;
   model2vec: Model2VecClassifier | null;
-  /** Contextual embedding (Arctic Embed M v2.0 over ONNX), loaded after start when the model is there; else null. */
+  /** Contextual embedding (moz-embeddings-de-en over ONNX by default), loaded after start when the model is there; else null. */
   textmodell: TextmodellIndex | null;
   /** Other thresholds than those measured for the loaded text model (TEXTMODELL_SCHWELLEN); null: the measured ones. */
   textmodellSchwellen: Record<string, TextmodellSchwelle> | null;

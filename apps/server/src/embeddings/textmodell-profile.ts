@@ -15,6 +15,8 @@ export interface TextmodellProfil {
   lizenz: string;
   /** Model file per variant. */
   dateien: Record<TextmodellVariante, string>;
+  /** Variant used unless FMT_EMBEDDING_DTYPE names one: q8 where it was measured as good as fp32. */
+  variante: TextmodellVariante;
   pooling: 'cls' | 'mean';
   praefix: Record<TextRolle, string>;
   /** Longest input in tokens; longer texts are cut. */
@@ -30,6 +32,7 @@ export const TEXTMODELL_PROFILE = {
     revision: '95c2741480856aa9666782eb4afe11959938017f',
     lizenz: 'Apache-2.0',
     dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_int8.onnx' },
+    variante: 'q8',
     pooling: 'cls',
     praefix: { anfrage: 'query: ', eintrag: '' },
     maxTokens: 512
@@ -45,6 +48,7 @@ export const TEXTMODELL_PROFILE = {
     revision: '6fcc011271123ba4db6f3897821702145998799c',
     lizenz: 'MIT',
     dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' },
+    variante: 'q8',
     pooling: 'mean',
     praefix: { anfrage: 'query: ', eintrag: '' },
     maxTokens: 256
@@ -57,6 +61,7 @@ export const TEXTMODELL_PROFILE = {
     revision: 'main',
     lizenz: 'MIT',
     dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' },
+    variante: 'fp32',
     pooling: 'mean',
     praefix: { anfrage: 'query: ', eintrag: 'query: ' },
     maxTokens: 512
@@ -64,7 +69,7 @@ export const TEXTMODELL_PROFILE = {
 } as const satisfies Record<string, TextmodellProfil>;
 
 export type TextmodellId = keyof typeof TEXTMODELL_PROFILE;
-export const TEXTMODELL_STANDARD: TextmodellId = 'arctic-embed-m-v2';
+export const TEXTMODELL_STANDARD: TextmodellId = 'moz-de-en';
 
 /** Profile by id (FMT_EMBEDDING_MODEL); an unknown id is an error, not a silent change of model. */
 export function textmodellProfil(id?: string): TextmodellProfil & { id: TextmodellId } {

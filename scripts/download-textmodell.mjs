@@ -4,38 +4,41 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
 // Text embedding model with its ONNX files from Hugging Face, for running without the background download of the server.
-// FMT_EMBEDDING_MODEL chooses the model (default arctic-embed-m-v2), FMT_EMBEDDING_DTYPE=fp32|q8 one variant (default
-// fp32, as the server), FMT_EMBEDDING_REVISION another commit than the measured one. Same table as apps/server/src/embeddings/textmodell-profile.ts
+// FMT_EMBEDDING_MODEL chooses the model (default moz-de-en), FMT_EMBEDDING_DTYPE=fp32|q8 one variant (default:
+// as the server, the one in the table), FMT_EMBEDDING_REVISION another commit than the measured one. Same table as apps/server/src/embeddings/textmodell-profile.ts
 // (checked by textmodell-download.test.ts); the file stands alone because the Docker image has no TypeScript.
 export const MODELLE = {
   'arctic-embed-m-v2': {
     ordner: 'snowflake-arctic-embed-m-v2.0',
     repo: 'Snowflake/snowflake-arctic-embed-m-v2.0',
     revision: '95c2741480856aa9666782eb4afe11959938017f',
-    dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_int8.onnx' }
+    dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_int8.onnx' },
+    variante: 'q8'
   },
   'moz-de-en': {
     ordner: 'moz-embeddings-de-en',
     repo: 'Mozilla/moz-embeddings-de-en',
     revision: '6fcc011271123ba4db6f3897821702145998799c',
-    dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' }
+    dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' },
+    variante: 'q8'
   },
   'e5-small': {
     ordner: 'multilingual-e5-small',
     repo: 'Xenova/multilingual-e5-small',
     revision: 'main',
-    dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' }
+    dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' },
+    variante: 'fp32'
   }
 };
 
 async function herunterladen() {
-  const id = process.env.FMT_EMBEDDING_MODEL || 'arctic-embed-m-v2';
+  const id = process.env.FMT_EMBEDDING_MODEL || 'moz-de-en';
   const modell = MODELLE[id];
   if (!modell) throw new Error(`Unbekanntes Textmodell „${id}“ (möglich: ${Object.keys(MODELLE).join(', ')})`);
   const repo = process.env.FMT_EMBEDDING_REPO || modell.repo;
   const revision = process.env.FMT_EMBEDDING_REVISION || modell.revision;
   const ziel = path.resolve(process.env.FMT_EMBEDDING_MODEL_DIR || path.join('models', modell.ordner));
-  const variante = process.env.FMT_EMBEDDING_DTYPE === 'q8' ? 'q8' : 'fp32';
+  const variante = ['fp32', 'q8'].includes(process.env.FMT_EMBEDDING_DTYPE) ? process.env.FMT_EMBEDDING_DTYPE : modell.variante;
   console.log(`Lade ${repo} (${revision}, ${variante}) nach:\n  ${ziel}`);
   for (const name of ['config.json', 'tokenizer.json', 'tokenizer_config.json', modell.dateien[variante]]) {
     const datei = path.join(ziel, name);

@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { TextEncoder } from './textmodell-index.js';
-import { TEXTMODELL_PROFILE, TEXTMODELL_STANDARD, type TextmodellId, type TextmodellProfil, type TextmodellVariante, type TextRolle } from './textmodell-profile.js';
+import type { TextmodellId, TextmodellProfil, TextmodellVariante, TextRolle } from './textmodell-profile.js';
 
 async function pruefsummeVon(datei: string): Promise<string> {
   const hash = crypto.createHash('sha256');
@@ -17,8 +17,8 @@ async function pruefsummeVon(datei: string): Promise<string> {
  */
 export async function loadTextEncoder(
   dir: string,
-  variante: TextmodellVariante = 'fp32',
-  profil: TextmodellProfil & { id: TextmodellId } = TEXTMODELL_PROFILE[TEXTMODELL_STANDARD],
+  variante: TextmodellVariante,
+  profil: TextmodellProfil & { id: TextmodellId },
   threads?: number
 ): Promise<TextEncoder | null> {
   const modellDatei = path.join(dir, profil.dateien[variante]);

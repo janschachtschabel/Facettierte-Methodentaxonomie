@@ -15,7 +15,7 @@ Eine offene, maschinenlesbare **Datenbank für 340 Unterrichtsmethoden und 5 Hil
 - **Methodenkatalog (340 Methoden, 5 Hilfen, 77 SKOS-Vokabulare):** 22 redaktionell kuratierte Kernbausteine + breit gestreute Ersterfassungen über das Ansatzregister (50 Einträge: 28 Ansatzfamilien, 9 Querschnittsprinzipien, 8 Rahmen, 5 Bildungsaufgaben), Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit Methodenprofil nach W-Feldern, Kurzprofil und 5-Achsen-Steuerungsprofil des Bausteins, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
 - **Zero-LLM-First (`< 5 ms`, 0 € Betriebskosten):**
   - Facettierte Suche, 5-Stufen-Zuordnung (`lesen()` + `zuordnen()`), 13-Regeln-Validator (`R-00`–`R-12`), Binnendifferenzierungsmatrix (115 Variablen × 172 Maßnahmen), 7 druckfertige Material-Strukturvorlagen und hybride Freitext-Klassifikation (`POST /api/classify`, `POST /api/plan`) laufen **komplett ohne Sprachmodell**.
-  - Optionales kontextuelles Embedding **`snowflake-arctic-embed-m-v2.0`** (ONNX, Apache-2.0) für Textsignale im Baukasten und in der API (`npm run download:embedding`, im Docker-Image automatisch nachgeladen). Das ältere statische Model2Vec-Modell (`npm run download:m2v`) wird weiter unterstützt, das Textmodell hat Vorrang.
+  - Optionales kontextuelles Embedding **`moz-embeddings-de-en`** (ONNX, MIT, 32 MB) für Textsignale im Baukasten und in der API (`npm run download:embedding`, im Docker-Image automatisch nachgeladen). Das ältere statische Model2Vec-Modell (`npm run download:m2v`) wird weiter unterstützt, das Textmodell hat Vorrang.
 - **Ablaufplanung (ungeprüfte Ablaufvorlagen, Regel K9): W-Raster, Bedarf, Teilgruppen, Planungsprofile und Begleitziele:** Jede Angabe einer Methode gehört zu einer von neun W-Fragen und einer von fünf Arten von Aussagen (Bauweise, Beitrag, Bedarf, Eignung, Einordnung). Die Wissensart eines Schritts bindet die Kette, Raum- und Schriftbedarf werden mit den Rahmenbedingungen abgeglichen, und 16 Passungsregeln nennen jede Meldung mit Wirkung und Grundlage (`regelmeldungen`). Ein Merkmal einer Teilgruppe tauscht die Methode nur mit Befund, sonst gibt es eine Hilfe in derselben Methode (`data/teilgruppen.json`). Fünf Planungsprofile (Schule, Berufsschule, Betrieb, Hochschule, Erwachsenenbildung) geben dem Entwurf mit sieben Kernfeldern die Begriffe des Bereichs. Begleitziele (Sprache, soziales Lernen, Selbstregulation) ordnen nur unter gleichwertigen Methoden und schlagen einen kurzen `begleitstrang` vor. Hilfen (`eintragsart: hilfe`) sind nie eine Phase. Grenzen und offene Punkte stehen auf der Systematikseite; Datenpflege nach dem [Kodierleitfaden](docs/datenpflege/2026-11-27-kodierleitfaden-fmt2.md), Stand der Qualitätsfälle im [Abschlussbericht](docs/qualitaet/2026-11-27-fmt2-abschluss.md).
 - **Szenario-Baukasten (5 Schritte) & Exporte:** Live-Zeitband (`TimelineBandSvg`), Didaktische Partitur, IMS-LD-Verlaufsplan, eigener Schritt 3 „Binnendifferenzierung“ (startet mit Standardgruppe + klickbaren Teilgruppen-Chips, UDL-Basis & Zielkonflikten), Live-WLO-OER-Suche (`wwwurl`), druckfertiger PDF-Export (inkl. UDL, Zielkonflikten & isolierten Materialseiten), **1-Seiten-A4-Kurzablauf (Pultvorlage)**, Markdown/LaTeX-Formeln (KaTeX offline), Word/LibreOffice (`.doc`), HTML+JSON-LD, **IMS Common Cartridge (`.imscc`)** und **Moodle-XML**.
 - **Flexible KI-Anbindung (optional):**
@@ -127,7 +127,7 @@ Nach dem Neustart meldet `GET /api/meta` automatisch `"embeddingsEngine": "hybri
 
 ### 5. Optional: Kontextuelles Textmodell (ONNX) aktivieren
 
-[`Snowflake/snowflake-arctic-embed-m-v2.0`](https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0) (Apache-2.0) findet passende Methoden und einzelne Anfragefelder aus dem Satzzusammenhang, für REST-Plan und Baukasten (`POST /api/text-signals`). Es läuft über ONNX Runtime im Server und hat Vorrang vor Model2Vec. Variante über `FMT_EMBEDDING_DTYPE`: `fp32` (Standard, ca. 1,2 GB) oder `q8` (ca. 0,3 GB). Mit `FMT_EMBEDDING_MODEL=moz-de-en` läuft stattdessen das kleine [`Mozilla/moz-embeddings-de-en`](https://huggingface.co/Mozilla/moz-embeddings-de-en) (MIT, 123 MB, `q8` 32 MB), mit `e5-small` das frühere `multilingual-e5-small`; Vergleich in `docs/qualitaet/2026-12-23-textmodelle.md`; jedes Modell hat eigene, gemessene Schwellen.
+[`Mozilla/moz-embeddings-de-en`](https://huggingface.co/Mozilla/moz-embeddings-de-en) (MIT, Deutsch und Englisch) findet passende Methoden und einzelne Anfragefelder aus dem Satzzusammenhang, für REST-Plan und Baukasten (`POST /api/text-signals`). Es läuft über ONNX Runtime im Server und hat Vorrang vor Model2Vec. Variante über `FMT_EMBEDDING_DTYPE`: `q8` (Standard, 32 MB) oder `fp32` (123 MB). Mit `FMT_EMBEDDING_MODEL=arctic-embed-m-v2` läuft stattdessen [`Snowflake/snowflake-arctic-embed-m-v2.0`](https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0) (Apache-2.0, `q8` ca. 0,3 GB, `fp32` ca. 1,2 GB), mit `e5-small` das frühere `multilingual-e5-small`; Vergleich in `docs/qualitaet/2026-12-23-textmodelle.md`; jedes Modell hat eigene, gemessene Schwellen.
 
 Im Docker-Container lädt der Server das Modell beim ersten Start im Hintergrund ins Volume `fmt-models` (`FMT_EMBEDDING_DOWNLOAD=1`, Standard im Image) und antwortet währenddessen mit Regeln und BM25. Ohne Netz oder mit `FMT_EMBEDDING_DOWNLOAD=0` bleibt es aus; `FMT_EMBEDDING_MODEL=none` schaltet es ganz ab. Beim ersten Start berechnet der Server zusätzlich einige Minuten lang die Vektoren aller Methoden und Vokabelwerte und legt sie im Volume ab. Von Hand geht es so:
 
@@ -163,7 +163,7 @@ npm test           # führt alle automatisierten Tests aus (Stand 2026-12-10: Ke
 # Optional: lokale Konfiguration anlegen (wird beim Start automatisch aus ./.env geladen)
 cp .env.example .env
 
-# Optional: Textmodell herunterladen (fp32 ca. 1,2 GB, sonst 0-MB BM25+Trigram)
+# Optional: Textmodell herunterladen (ca. 32 MB, sonst 0-MB BM25+Trigram)
 npm run download:embedding
 
 # Produktionsserver starten (Standard: http://0.0.0.0:8080)
@@ -241,9 +241,9 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 
 | Variable | Standardwert | Beschreibung |
 |---|---|---|
-| `FMT_EMBEDDING_MODEL` | `arctic-embed-m-v2` | Textmodell: `arctic-embed-m-v2`, `moz-de-en`, `e5-small` oder `none` (aus). |
+| `FMT_EMBEDDING_MODEL` | `moz-de-en` | Textmodell: `moz-de-en`, `arctic-embed-m-v2`, `e5-small` oder `none` (aus). |
 | `FMT_EMBEDDING_MODEL_DIR` | `./models/<ordner des Modells>` | Anderer Ordner für die Modelldateien (`npm run download:embedding`). |
-| `FMT_EMBEDDING_DTYPE` | `fp32` | Variante des Textmodells: `fp32` oder `q8`. |
+| `FMT_EMBEDDING_DTYPE` | je Modell | Variante des Textmodells: `q8` (Standard bei `moz-de-en` und `arctic-embed-m-v2`) oder `fp32` (Standard bei `e5-small`). |
 | `FMT_EMBEDDING_DOWNLOAD` | lokal aus, Docker `1` | Lädt ein fehlendes Textmodell beim Start im Hintergrund von Hugging Face. |
 | `FMT_EMBEDDING_THREADS` | alle Kerne | Höchstzahl der CPU-Threads für das Textmodell. |
 | `FMT_STUNDENLESER_DIR` | `./models/stundenleser` | Ordner des Stundenlesers (ONNX). Mit `none` abschaltbar; ohne Modell aus. |
@@ -437,7 +437,7 @@ Frühere Werkzeugnamen und ihre neuen Aufrufe: [docs/api/weiterleitungen.md](doc
 | `npm run qualitaet:ausgang` | Vergleicht die Reihen 1 bis 3 mit dem Ausgangsstand `ausgang.json`; meldet nur Verschlechterungen |
 | `npm start` | Startet den gebauten Produktionsserver (`apps/server/dist/index.js`) |
 | `npm run mcp:stdio` | Startet den lokalen MCP-Server über `stdin`/`stdout` |
-| `npm run download:embedding` | Lädt optional `Snowflake/snowflake-arctic-embed-m-v2.0` (ONNX) nach `models/` |
+| `npm run download:embedding` | Lädt optional `Mozilla/moz-embeddings-de-en` (ONNX) nach `models/` |
 | `npm run build:embedding` | Berechnet die Vektoren des Textmodells für Zielarten, Methoden und Vokabelwerte vor |
 | `npm run download:m2v` | Lädt optional `JanSchachtschabel/m2v-qwen3-4b-256-edu` nach `models/` |
 | `npm run check:links` | Prüft alle freien Quellen-URLs der Methodendatenbank per HTTP |

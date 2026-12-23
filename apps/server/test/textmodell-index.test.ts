@@ -147,7 +147,7 @@ describe('Textmodell-Index', () => {
 describe('Textmodell-Lader', () => {
   it('gibt ohne Modelldateien null zurück', async () => {
     const { loadTextEncoder } = await import('../src/embeddings/textmodell.js');
-    expect(await loadTextEncoder(fs.mkdtempSync(path.join(os.tmpdir(), 'tm-leer-')))).toBeNull();
+    expect(await loadTextEncoder(fs.mkdtempSync(path.join(os.tmpdir(), 'tm-leer-')), 'q8', textmodellProfil())).toBeNull();
   });
 
   it('kodiert mit ONNX Runtime: Präfix, Mittelwert über Tokens, Länge 1', async () => {
@@ -227,11 +227,14 @@ describe('Textmodell laden', () => {
     expect(dritter!.neuBerechnet).toBe(0);
   });
 
-  it('wählt Arctic als Standard, lässt sich abschalten und lehnt unbekannte Modelle ab', async () => {
+  it('wählt Mozilla in q8 als Standard, lässt sich abschalten und lehnt unbekannte Modelle ab', async () => {
     const { ladeTextmodell, textmodellEinstellung } = await import('../src/embeddings/textmodell-laden.js');
     const std = textmodellEinstellung('/app/dist-data', {});
-    expect(std.profil.id).toBe('arctic-embed-m-v2');
-    expect(std.dir).toBe(path.resolve('/app/models/snowflake-arctic-embed-m-v2.0'));
+    expect(std.profil.id).toBe('moz-de-en');
+    expect(std.variante).toBe('q8');
+    expect(textmodellEinstellung('/app/dist-data', { FMT_EMBEDDING_MODEL: 'e5-small', FMT_EMBEDDING_DTYPE: '' }).variante).toBe('fp32');
+    expect(textmodellEinstellung('/app/dist-data', { FMT_EMBEDDING_DTYPE: 'fp32' }).variante).toBe('fp32');
+    expect(std.dir).toBe(path.resolve('/app/models/moz-embeddings-de-en'));
     for (const env of [{ FMT_EMBEDDING_MODEL: 'none' }, { FMT_EMBEDDING_MODEL_DIR: 'none' }, { FMT_E5_MODEL_DIR: 'none' }])
       expect(textmodellEinstellung('/app/dist-data', { ...env, FMT_EMBEDDING_DOWNLOAD: '1' })).toMatchObject({ dir: null, herunterladen: false });
     expect(textmodellEinstellung('/app/dist-data', { FMT_EMBEDDING_DOWNLOAD: '1', FMT_E5_DOWNLOAD: '0' }).herunterladen).toBe(false);

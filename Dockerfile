@@ -30,10 +30,9 @@ LABEL org.opencontainers.image.source="https://github.com/janschachtschabel/Face
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=8080
-# The text model (Snowflake Arctic Embed M v2.0, fp32, about 1.2 GB) is not part of the image: the server downloads it in the background at the first
+# The text model (Mozilla moz-embeddings-de-en, q8, about 32 MB) is not part of the image: the server downloads it in the background at the first
 # start into the volume /app/models and keeps answering meanwhile (FMT_EMBEDDING_DOWNLOAD=0 or FMT_EMBEDDING_MODEL=none turn it off).
 ENV FMT_EMBEDDING_DOWNLOAD=1
-ENV FMT_EMBEDDING_DTYPE=fp32
 # Stundenleser (gbert-large, ONNX, ca. 1,3 GB, MIT): liest Stundenmerkmale für die Kettenwahl ohne LLM. Wird wie das Textmodell beim
 # ersten Start im Hintergrund ins Volume /app/models geladen; FMT_STUNDENLESER_REPO= (leer) oder FMT_STUNDENLESER_DIR=none
 # schalten ihn ab.

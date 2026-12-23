@@ -49,6 +49,6 @@ describe('Textmodell herunterladen', () => {
   it('das eigenständige Download-Skript kennt dieselben Modelle', async () => {
     // @ts-expect-error plain JavaScript without types
     const { MODELLE } = (await import('../../../scripts/download-textmodell.mjs')) as { MODELLE: Record<string, unknown> };
-    expect(MODELLE).toEqual(Object.fromEntries(Object.entries(TEXTMODELL_PROFILE).map(([id, p]) => [id, { ordner: p.ordner, repo: p.repo, revision: p.revision, dateien: p.dateien }])));
+    expect(MODELLE).toEqual(Object.fromEntries(Object.entries(TEXTMODELL_PROFILE).map(([id, p]) => [id, { ordner: p.ordner, repo: p.repo, revision: p.revision, dateien: p.dateien, variante: p.variante }])));
   });
 });

@@ -10,7 +10,7 @@ import { textmodellProfil } from '../src/embeddings/textmodell-profile.js';
 // Fake encoder instead of the model: ladeTextmodell gets it from loadTextEncoder.
 const fake: TextEncoder & { aufrufe: number } = {
   modelId: 'fake',
-  profil: 'arctic-embed-m-v2',
+  profil: 'moz-de-en',
   pruefsumme: 'fake-1',
   dim: 2,
   aufrufe: 0,
@@ -32,7 +32,7 @@ describe('Textmodell laden mit Vektordatei und Cache', () => {
     const texte = textmodellTexte(data);
     const eintraege = Object.fromEntries(texte.map((t) => [`${t.art}:${t.schema ?? ''}:${t.code}`, Float32Array.from([1, 0])]));
     // Same model checksum, but written before text hashes existed.
-    schreibeVektordatei(textmodellVektordatei(dist, textmodellProfil(), 'fp32'), { modelId: 'fake', pruefsumme: 'fake-1', dim: 2, eintraege });
+    schreibeVektordatei(textmodellVektordatei(dist, textmodellProfil(), 'q8'), { modelId: 'fake', pruefsumme: 'fake-1', dim: 2, eintraege });
     const env = { FMT_EMBEDDING_MODEL_DIR: modell };
     const erster = await ladeTextmodell(dist, data, env, () => {});
     expect(erster!.neuBerechnet).toBe(texte.length);
