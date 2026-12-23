@@ -1,5 +1,5 @@
-import type { E5Index } from './embeddings/e5-index.js';
-import { ladeE5 } from './embeddings/e5-laden.js';
+import type { TextmodellIndex } from './embeddings/textmodell-index.js';
+import { ladeTextmodell } from './embeddings/textmodell-laden.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import Fastify, { type FastifyInstance } from 'fastify';
@@ -34,8 +34,8 @@ export interface BuildAppOptions {
   logger?: boolean;
   /** Ziel der Logzeilen (Standard: stdout); z. B. für Tests. */
   logStream?: NodeJS.WritableStream;
-  /** E5 index to use instead of loading the model in the background (tests); null turns E5 off. */
-  e5?: E5Index | null;
+  /** The text model index to use instead of loading the model in the background (tests); null turns the text model off. */
+  textmodell?: TextmodellIndex | null;
   /** Stundenmerkmal reader to use instead of loading it in the background (tests); null turns it off. */
   stundenleser?: Stundenleser | null;
 }
@@ -43,12 +43,12 @@ export interface BuildAppOptions {
 export async function buildApp(options: BuildAppOptions): Promise<FastifyInstance & { fmtStore: CatalogStore }> {
   const config = options.config ?? loadConfig();
   const store = loadCatalogStore(options.distDataDir);
-  // E5 loads in the background (a missing model may be downloaded first): the server answers at once with the
-  // rules and Model2Vec/BM25, and uses E5 as soon as it is ready.
-  if (options.e5 !== undefined) store.e5 = options.e5;
+  // The text model loads in the background (a missing model may be downloaded first): the server answers at once with the
+  // rules and Model2Vec/BM25, and uses the text model as soon as it is ready.
+  if (options.textmodell !== undefined) store.textmodell = options.textmodell;
   else
-    void ladeE5(options.distDataDir, store.data, process.env, undefined, store.suchkern.data).then((index) => {
-      store.e5 = index;
+    void ladeTextmodell(options.distDataDir, store.data, process.env, undefined, store.suchkern.data).then((index) => {
+      store.textmodell = index;
     });
   store.stundenleserSchwelle = stundenleserEinstellung(options.distDataDir).schwelle;
   if (options.stundenleser !== undefined) store.stundenleser = options.stundenleser;

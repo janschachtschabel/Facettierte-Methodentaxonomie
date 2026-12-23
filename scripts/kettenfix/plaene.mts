@@ -1,5 +1,5 @@
 /**
- * Pläne aller Gold-Szenarien (evaluation/kettenfix) wie POST /api/v1/plan, ohne E5, für Blindvergleiche zweier Stände.
+ * Pläne aller Gold-Szenarien (evaluation/kettenfix) wie POST /api/v1/plan, ohne Textmodell, für Blindvergleiche zweier Stände.
  *
  *   npx tsx scripts/kettenfix/plaene.mts <ausgabe.jsonl> [repo-wurzel]
  *
@@ -19,7 +19,7 @@ const { buildScenarioPlanZeroLlm } = await import(pathToFileURL(path.join(ROOT, 
 const { eingabeText, ladeFaelleReal } = await import(pathToFileURL(path.join(HIER, 'apps/server/test/wlo-real/pruefe.ts')).href);
 
 const store = loadCatalogStore(path.join(ROOT, 'dist-data'));
-store.e5 = null;
+store.textmodell = null;
 const orig = store.matcher.zuordnen.bind(store.matcher);
 let letzte: any = null;
 store.matcher.zuordnen = (req: any) => {

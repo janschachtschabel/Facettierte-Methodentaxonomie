@@ -72,7 +72,7 @@ const gruppen = [
   { id: 'experte', gruppe: 'Experten', anzahl: 5, matrixMassnahmen: ['Transferaufgabe (+3)'] }
 ];
 
-const app = await buildApp({ distDataDir: path.resolve('dist-data'), config: basis, e5: null } as never);
+const app = await buildApp({ distDataDir: path.resolve('dist-data'), config: basis, textmodell: null } as never);
 const store = (app as unknown as { fmtStore: never }).fmtStore;
 const roh: Array<Record<string, unknown>> = [];
 

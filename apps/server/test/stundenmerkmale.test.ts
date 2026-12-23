@@ -7,7 +7,7 @@ import { buildScenarioPlanZeroLlm } from '../src/llm/briefings.js';
 /** Stundenmerkmale (Kettenfix 2026-12-17): der Plan reicht sie an die Kettenwahl durch und nennt die tragenden Werte. */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const store = loadCatalogStore(path.join(ROOT, 'dist-data'));
-store.e5 = null;
+store.textmodell = null;
 
 describe('Plan mit Stundenmerkmalen', () => {
   it('wählt den Ablauf aus den Merkmalen und nennt sie als Annahme', async () => {
@@ -40,7 +40,7 @@ describe('Plan mit Stundenmerkmalen', () => {
     };
     const gelesen: string[] = [];
     const s2 = loadCatalogStore(path.join(ROOT, 'dist-data'));
-    s2.e5 = null;
+    s2.textmodell = null;
     s2.stundenleser = { modelId: 'test', koepfe: { ziele: [], klassen: {}, max_len: 8 }, lies: async (t) => (gelesen.push(t), lesung) };
     const plan: any = await buildScenarioPlanZeroLlm(s2, { text: 'Mathematik, Klasse 7, 45 Minuten. Thema: Bruchrechnung.', umfang: 'kompakt' } as any);
     expect(gelesen).toHaveLength(1);
@@ -51,7 +51,7 @@ describe('Plan mit Stundenmerkmalen', () => {
 
   it('der Stundenleser liest nicht, wenn das LLM die Kette vorgibt, und überschreibt keine gesetzten Felder', async () => {
     const s3 = loadCatalogStore(path.join(ROOT, 'dist-data'));
-    s3.e5 = null;
+    s3.textmodell = null;
     let n = 0;
     s3.stundenleser = { modelId: 'test', koepfe: { ziele: [], klassen: {}, max_len: 8 }, lies: async () => (n++, { sozialform: { wert: 'plenum', p: 0.99 } }) };
     await buildScenarioPlanZeroLlm(s3, { text: 'Mathematik, Klasse 7, 45 Minuten.', umfang: 'kompakt', zieltyp: 'konzeptaufbau' } as any);
@@ -63,7 +63,7 @@ describe('Plan mit Stundenmerkmalen', () => {
 
   it('Zielart und Lernhandlung des Stundenlesers zählen wie angegebene (gemessene Fassung)', async () => {
     const s4 = loadCatalogStore(path.join(ROOT, 'dist-data'));
-    s4.e5 = null;
+    s4.textmodell = null;
     s4.stundenleser = {
       modelId: 'test',
       koepfe: { ziele: [], klassen: {}, max_len: 8 },

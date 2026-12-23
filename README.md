@@ -18,7 +18,7 @@ Eine offene, maschinenlesbare **Datenbank für 383 Methodeneinträge und 5 Hilfe
 - **Methodenkatalog (383 Methoden, 5 Hilfen, 84 SKOS-Vokabulare):** 22 redaktionell kuratierte Kernbausteine + breit gestreute Ersterfassungen über das Ansatzregister (71 Einträge: 38 Ansatzfamilien, 12 Querschnittsprinzipien, 10 Rahmen, 5 Bildungsaufgaben), Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit Methodenprofil nach W-Feldern, Kurzprofil und 5-Achsen-Steuerungsprofil des Bausteins, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
 - **Zero-LLM-First (`< 5 ms`, 0 € Betriebskosten):**
   - Facettierte Suche, 5-Stufen-Zuordnung (`lesen()` + `zuordnen()`), 13-Regeln-Validator (`R-00`–`R-12`), Binnendifferenzierungsmatrix (115 Variablen × 172 Maßnahmen), 7 druckfertige Material-Strukturvorlagen und hybride Freitext-Klassifikation (`POST /api/classify`, `POST /api/plan`) laufen **komplett ohne Sprachmodell**.
-  - Optionales kontextuelles Embedding **`multilingual-e5-small`** (ONNX, MIT) für Textsignale im Baukasten und in der API (`npm run download:e5`, im Docker-Image automatisch nachgeladen). Das ältere statische Model2Vec-Modell (`npm run download:m2v`) wird weiter unterstützt, E5 hat Vorrang.
+  - Optionales kontextuelles Embedding **`moz-embeddings-de-en`** (ONNX, MIT, 32 MB) für Textsignale im Baukasten und in der API (`npm run download:embedding`, im Docker-Image automatisch nachgeladen). Das ältere statische Model2Vec-Modell (`npm run download:m2v`) wird weiter unterstützt, das Textmodell hat Vorrang.
 - **Ablaufplanung (ungeprüfte Ablaufvorlagen, Regel K9): W-Raster, Bedarf, Teilgruppen, Planungsprofile und Begleitziele:** Jede Angabe einer Methode gehört zu einer von neun W-Fragen und einer von fünf Arten von Aussagen (Bauweise, Beitrag, Bedarf, Eignung, Einordnung). Die Wissensart eines Schritts bindet die Kette, Raum- und Schriftbedarf werden mit den Rahmenbedingungen abgeglichen, und 16 Passungsregeln nennen jede Meldung mit Wirkung und Grundlage (`regelmeldungen`). Ein Merkmal einer Teilgruppe tauscht die Methode nur mit Befund, sonst gibt es eine Hilfe in derselben Methode (`data/teilgruppen.json`). Fünf Planungsprofile (Schule, Berufsschule, Betrieb, Hochschule, Erwachsenenbildung) geben dem Entwurf mit sieben Kernfeldern die Begriffe des Bereichs. Begleitziele (Sprache, soziales Lernen, Selbstregulation) ordnen nur unter gleichwertigen Methoden und schlagen einen kurzen `begleitstrang` vor. Hilfen (`eintragsart: hilfe`) sind nie eine Phase. Grenzen und offene Punkte stehen auf der Systematikseite; Datenpflege nach dem [Kodierleitfaden](docs/datenpflege/2026-11-27-kodierleitfaden-fmt2.md), Stand der Qualitätsfälle im [Abschlussbericht](docs/qualitaet/2026-11-27-fmt2-abschluss.md).
 - **Szenario-Baukasten (5 Schritte) & Exporte:** Live-Zeitband (`TimelineBandSvg`), Didaktische Partitur, IMS-LD-Verlaufsplan, eigener Schritt 3 „Binnendifferenzierung“ (startet mit Standardgruppe + klickbaren Teilgruppen-Chips, UDL-Basis & Zielkonflikten), Live-WLO-OER-Suche (`wwwurl`), druckfertiger PDF-Export (inkl. UDL, Zielkonflikten & isolierten Materialseiten), **1-Seiten-A4-Kurzablauf (Pultvorlage)**, Markdown/LaTeX-Formeln (KaTeX offline), Word/LibreOffice (`.doc`), HTML+JSON-LD, **IMS Common Cartridge (`.imscc`)** und **Moodle-XML**.
 - **Flexible KI-Anbindung (optional):**
@@ -119,7 +119,7 @@ docker compose -f docker-compose.build.yml up --build -d
 
 ### 4. Optional: Älteres Model2Vec-Embedding im Docker-Container aktivieren
 
-E5 (Abschnitt 5) ist der empfohlene Weg und hat Vorrang. Ist E5 aus, nutzt der Container den 0-MB-Hybridklassifikator (`hybrid-bm25-trigram`). Um stattdessen das deutsche Bildungs-Embedding `JanSchachtschabel/m2v-qwen3-4b-256-edu` (~255 MB, einmalig ins Volume `fmt-models`) zu aktivieren:
+Das Textmodell (Abschnitt 5) ist der empfohlene Weg und hat Vorrang. Ist es aus, nutzt der Container den 0-MB-Hybridklassifikator (`hybrid-bm25-trigram`). Um stattdessen das deutsche Bildungs-Embedding `JanSchachtschabel/m2v-qwen3-4b-256-edu` (~255 MB, einmalig ins Volume `fmt-models`) zu aktivieren:
 
 ```bash
 docker compose exec fmt node scripts/download-m2v.mjs
@@ -128,18 +128,18 @@ docker compose restart fmt
 
 Nach dem Neustart meldet `GET /api/meta` automatisch `"embeddingsEngine": "hybrid-model2vec"`.
 
-### 5. Optional: Kontextuelles E5-Embedding (ONNX) aktivieren
+### 5. Optional: Kontextuelles Textmodell (ONNX) aktivieren
 
-`multilingual-e5-small` (MIT) liest Zielart und passende Methoden aus dem Satzzusammenhang, für REST-Plan und Baukasten (`POST /api/text-signals`). Es läuft über ONNX Runtime im Server und hat Vorrang vor Model2Vec. Variante über `FMT_E5_DTYPE`: `fp32` (Standard, ca. 470 MB) oder `q8` (ca. 120 MB).
+[`Mozilla/moz-embeddings-de-en`](https://huggingface.co/Mozilla/moz-embeddings-de-en) (MIT, Deutsch und Englisch) findet passende Methoden und einzelne Anfragefelder aus dem Satzzusammenhang, für REST-Plan und Baukasten (`POST /api/text-signals`). Es läuft über ONNX Runtime im Server und hat Vorrang vor Model2Vec. Variante über `FMT_EMBEDDING_DTYPE`: `q8` (Standard, 32 MB) oder `fp32` (123 MB). Mit `FMT_EMBEDDING_MODEL=arctic-embed-m-v2` läuft stattdessen [`Snowflake/snowflake-arctic-embed-m-v2.0`](https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0) (Apache-2.0, `q8` ca. 0,3 GB, `fp32` ca. 1,2 GB), mit `e5-small` das frühere `multilingual-e5-small`; Vergleich in `docs/qualitaet/2026-12-23-textmodelle.md`; jedes Modell hat eigene, gemessene Schwellen.
 
-Im Docker-Container lädt der Server das Modell beim ersten Start im Hintergrund ins Volume `fmt-models` (`FMT_E5_DOWNLOAD=1`, Standard im Image) und antwortet währenddessen mit Regeln und BM25. Ohne Netz oder mit `FMT_E5_DOWNLOAD=0` bleibt E5 aus; `FMT_E5_MODEL_DIR=none` schaltet es ganz ab. Von Hand geht es so:
+Im Docker-Container lädt der Server das Modell beim ersten Start im Hintergrund ins Volume `fmt-models` (`FMT_EMBEDDING_DOWNLOAD=1`, Standard im Image) und antwortet währenddessen mit Regeln und BM25. Ohne Netz oder mit `FMT_EMBEDDING_DOWNLOAD=0` bleibt es aus; `FMT_EMBEDDING_MODEL=none` schaltet es ganz ab. Beim ersten Start berechnet der Server zusätzlich einige Minuten lang die Vektoren aller Methoden und Vokabelwerte und legt sie im Volume ab. Von Hand geht es so:
 
 ```bash
-docker compose exec fmt node scripts/download-e5.mjs
+docker compose exec fmt node scripts/download-textmodell.mjs
 docker compose restart fmt
 ```
 
-Sobald E5 bereit ist, meldet `GET /api/meta` `"embeddingsEngine": "e5"`. Lokal berechnet `npm run build:e5` die Vektoren für Zielarten, Methoden und alle Vokabelwerte vor (`dist-data/e5-vektoren.<variante>.json`); ohne Datei rechnet der Server sie beim Start selbst.
+Sobald das Modell bereit ist, meldet `GET /api/meta` `"embeddingsEngine": "textmodell"` und unter `embeddingsModel` den Namen. Lokal berechnet `npm run build:embedding` die Vektoren für Zielarten, Methoden und alle Vokabelwerte vor (`dist-data/textmodell-vektoren.<modell>.<variante>.json`); ohne Datei rechnet der Server sie beim Start selbst.
 
 ### 6. Optional: Stundenleser für die Kettenwahl ohne LLM
 
@@ -166,8 +166,8 @@ npm test           # führt alle automatisierten Tests aus (Stand 2026-12-10: Ke
 # Optional: lokale Konfiguration anlegen (wird beim Start automatisch aus ./.env geladen)
 cp .env.example .env
 
-# Optional: E5-Embedding herunterladen (fp32 ca. 470 MB, sonst 0-MB BM25+Trigram)
-npm run download:e5
+# Optional: Textmodell herunterladen (ca. 32 MB, sonst 0-MB BM25+Trigram)
+npm run download:embedding
 
 # Produktionsserver starten (Standard: http://0.0.0.0:8080)
 npm start
@@ -244,9 +244,11 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 
 | Variable | Standardwert | Beschreibung |
 |---|---|---|
-| `FMT_E5_MODEL_DIR` | `./models/multilingual-e5-small` (Docker: `/app/models/multilingual-e5-small`) | Verzeichnis für das optionale E5-Modell (`npm run download:e5`). Mit `none` abschaltbar. |
-| `FMT_E5_DTYPE` | `fp32` | Variante des E5-Modells: `fp32` oder `q8`. |
-| `FMT_E5_DOWNLOAD` | lokal aus, Docker `1` | Lädt ein fehlendes E5-Modell beim Start im Hintergrund von Hugging Face. |
+| `FMT_EMBEDDING_MODEL` | `moz-de-en` | Textmodell: `moz-de-en`, `arctic-embed-m-v2`, `e5-small` oder `none` (aus). |
+| `FMT_EMBEDDING_MODEL_DIR` | `./models/<ordner des Modells>` | Anderer Ordner für die Modelldateien (`npm run download:embedding`). |
+| `FMT_EMBEDDING_DTYPE` | je Modell | Variante des Textmodells: `q8` (Standard bei `moz-de-en` und `arctic-embed-m-v2`) oder `fp32` (Standard bei `e5-small`). |
+| `FMT_EMBEDDING_DOWNLOAD` | lokal aus, Docker `1` | Lädt ein fehlendes Textmodell beim Start im Hintergrund von Hugging Face. |
+| `FMT_EMBEDDING_THREADS` | alle Kerne | Höchstzahl der CPU-Threads für das Textmodell. |
 | `FMT_STUNDENLESER_DIR` | `./models/stundenleser` | Ordner des Stundenlesers (ONNX). Mit `none` abschaltbar; ohne Modell aus. |
 | `FMT_STUNDENLESER_REPO` | lokal leer, Docker `JanSchachtschabel/fmt-stundenleser-gbert-large` | Hugging-Face-Repository, aus dem ein fehlender Stundenleser beim Start geladen wird (`FMT_STUNDENLESER_TOKEN` für private). |
 | `FMT_STUNDENLESER_DTYPE` | `fp32` | `fp32` oder `int8` (int8 kleiner, liest aber spürbar schlechter). |
@@ -423,7 +425,7 @@ Frühere Werkzeugnamen und ihre neuen Aufrufe: [docs/api/weiterleitungen.md](doc
 - `data/crosswalk/oeh-faecher.json` – Erkennungsschicht: 70 OEH-Schulfächer und 344 Hochschulfächer (Destatis) mit Zuordnung zu den acht FMT-Fachbereichen. Ein im Text genanntes Fach liefert Fachbereich und OEH-Kennung; an Methoden hängen keine Einzelfächer.
 - `data/fmt4/` – FMT 4.1: Methodenprofile (`methoden/<kennung>.json`, Quelle der Bausteine), Facettenregister, Vokabulare (`vokabulare/`), Suchvertrag, Schemas und Beispiele (`suche/`), Regeln der Suche und Prüfungen (`regeln/`), Übergangsdaten (`uebergang/`). Suche und Prüfungen leiten ihre Daten aus den Profilen ab. Das frühere `data/fmt3/` ist seit 2026-12-08 nur noch in der Git-Historie (Migrationsstand `3d3d7fc`, letzter Stand `a3c6086`); die Pflegeskripte lesen es über `scripts/fmt4/archiv.mjs`.
 - `packages/fmt-core/` – Abhängigkeitsfreier TypeScript-Kern (`validate`, `suche`, `zuordnung`, `semantic`, `differentiationMatrix`; unter `src/suchkern/` Suche, Prüfer und Binnendifferenzierung, abgeleitet aus den Profilen; unter `src/fmt4/` Profile und Profilanzeige) & Artefakt-Generator (`dist-data/`)
-- `apps/server/` – Fastify-Server (Static SPA, REST API `/api` inkl. `/api/classify`, `/api/plan`, `/api/assistant/briefing`, Linked Data + `w3id.org`, MCP Streamable HTTP + `stdio`, optionales E5- bzw. Model2Vec-Embedding & OpenAI-kompatibles LLM)
+- `apps/server/` – Fastify-Server (Static SPA, REST API `/api` inkl. `/api/classify`, `/api/plan`, `/api/assistant/briefing`, Linked Data + `w3id.org`, MCP Streamable HTTP + `stdio`, optionales Textmodell bzw. Model2Vec-Embedding & OpenAI-kompatibles LLM)
 - `apps/web/` – React + TypeScript + Vite SPA mit Browser-Cache-Sync, Szenario-Baukasten in fünf Schritten, globalen **⚙ KI-Einstellungen** (Proxy + Browser-Direktmodus) und KaTeX/Markdown-Export
 - `docs/` – Vertiefende Dokumentation ([DEPLOYMENT-UND-KONFIGURATION.md](docs/DEPLOYMENT-UND-KONFIGURATION.md))
 - `.github/workflows/` – Automatisierte CI (`ci.yml` inkl. Docker First-Deploy Smoke Test) & Multi-Arch-Image-Publish (`docker-publish.yml` → Docker Hub & GHCR)
@@ -438,8 +440,8 @@ Frühere Werkzeugnamen und ihre neuen Aufrufe: [docs/api/weiterleitungen.md](doc
 | `npm run qualitaet:ausgang` | Vergleicht die Reihen 1 bis 3 mit dem Ausgangsstand `ausgang.json`; meldet nur Verschlechterungen |
 | `npm start` | Startet den gebauten Produktionsserver (`apps/server/dist/index.js`) |
 | `npm run mcp:stdio` | Startet den lokalen MCP-Server über `stdin`/`stdout` |
-| `npm run download:e5` | Lädt optional `Xenova/multilingual-e5-small` (ONNX) nach `models/` |
-| `npm run build:e5` | Berechnet die E5-Vektoren für Zielarten, Methoden und Vokabelwerte vor |
+| `npm run download:embedding` | Lädt optional `Mozilla/moz-embeddings-de-en` (ONNX) nach `models/` |
+| `npm run build:embedding` | Berechnet die Vektoren des Textmodells für Zielarten, Methoden und Vokabelwerte vor |
 | `npm run download:m2v` | Lädt optional `JanSchachtschabel/m2v-qwen3-4b-256-edu` nach `models/` |
 | `npm run check:links` | Prüft alle freien Quellen-URLs der Methodendatenbank per HTTP |
 

@@ -3,33 +3,34 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import type { ReadableStream as WebStream } from 'node:stream/web';
-import { E5_DATEIEN, type E5Variante } from './e5.js';
+import type { TextmodellProfil, TextmodellVariante } from './textmodell-profile.js';
 
 export type Abruf = (url: string, init?: { headers?: Record<string, string>; redirect?: 'follow' }) => Promise<{ ok: boolean; status: number; body?: unknown; arrayBuffer(): Promise<ArrayBuffer> }>;
 
 export interface DownloadOptionen {
-  /** Hugging Face repository in the Transformers.js ONNX layout (default Xenova/multilingual-e5-small, MIT). */
+  /** Hugging Face repository in the Transformers.js ONNX layout (default: the repository of the profile). */
   modelId?: string;
-  /** Branch or commit of the repository (default main). */
+  /** Branch or commit of the repository (default: the commit of the profile, main for another repository). */
   revision?: string;
   abruf?: Abruf;
   log?: (zeile: string) => void;
 }
 
-/** Files E5 needs for one variant. */
-export const e5Dateien = (variante: E5Variante) => ['config.json', 'tokenizer.json', 'tokenizer_config.json', E5_DATEIEN[variante]];
+/** Files the text model needs for one variant. */
+export const textmodellDateien = (profil: TextmodellProfil, variante: TextmodellVariante) => ['config.json', 'tokenizer.json', 'tokenizer_config.json', profil.dateien[variante]];
 
 const vorhanden = (datei: string) => fs.existsSync(datei) && fs.statSync(datei).size > 50;
 
 /** True when every file of the variant is there. */
-export const e5Vollstaendig = (dir: string, variante: E5Variante) => e5Dateien(variante).every((f) => vorhanden(path.join(dir, f)));
+export const textmodellVollstaendig = (dir: string, profil: TextmodellProfil, variante: TextmodellVariante) =>
+  textmodellDateien(profil, variante).every((f) => vorhanden(path.join(dir, f)));
 
 /**
  * Downloads the missing files of a variant. Each file goes to a temporary name first and is renamed when complete,
  * so an interrupted download never looks like a model.
  */
-export async function ladeE5Herunter(dir: string, variante: E5Variante, o: DownloadOptionen = {}): Promise<void> {
-  await ladeHfDateien(dir, e5Dateien(variante), { ...o, modelId: o.modelId || 'Xenova/multilingual-e5-small', name: 'E5' });
+export async function ladeTextmodellHerunter(dir: string, profil: TextmodellProfil, variante: TextmodellVariante, o: DownloadOptionen = {}): Promise<void> {
+  await ladeHfDateien(dir, textmodellDateien(profil, variante), { ...o, modelId: o.modelId || profil.repo, revision: o.revision || (o.modelId ? undefined : profil.revision), name: 'Textmodell' });
 }
 
 /**

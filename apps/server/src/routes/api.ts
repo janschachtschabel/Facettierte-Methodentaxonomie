@@ -181,8 +181,8 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       llmModel: config.llmApiKey ? config.llmModel : null,
       llmAllowByok: config.llmAllowByok,
       llmByokProviders: Object.keys(BYOK_PROVIDERS),
-      embeddingsEngine: store.e5 ? 'e5' : store.model2vec ? 'hybrid-model2vec' : 'hybrid-bm25-trigram',
-      embeddingsModel: store.e5 ? store.e5.modelId : store.model2vec ? store.model2vec.modelId : null,
+      embeddingsEngine: store.textmodell ? 'textmodell' : store.model2vec ? 'hybrid-model2vec' : 'hybrid-bm25-trigram',
+      embeddingsModel: store.textmodell ? store.textmodell.modelId : store.model2vec ? store.model2vec.modelId : null,
       // Local reader of the Stundenmerkmale (Kettenwahl without LLM), null while missing or loading.
       stundenleser: store.stundenleser ? store.stundenleser.modelId : null,
       mcpEndpoint: '/mcp'
@@ -421,7 +421,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     return klassifikationsAntwort(store, text);
   });
 
-  // Signals from a free text beyond the core's reading (learning-goal kind, method scores; E5 when loaded), for the
+  // Signals from a free text beyond the core's reading (learning-goal kind, method scores; the text model when loaded), for the
   // Baukasten, which runs the core in the browser and asks here before a proposal.
   app.post('/api/text-signals', async (req, reply) => {
     const body = req.body as { text?: unknown; fach?: unknown; fachbereich?: unknown; bildungsstufe?: unknown } | null;

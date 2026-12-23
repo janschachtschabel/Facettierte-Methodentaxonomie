@@ -21,7 +21,7 @@ if (!target) {
   console.error('Bitte LLM_API_KEY setzen.');
   process.exit(1);
 }
-const app = await buildApp({ distDataDir: path.resolve('dist-data'), config, e5: null } as never);
+const app = await buildApp({ distDataDir: path.resolve('dist-data'), config, textmodell: null } as never);
 const store = (app as unknown as { fmtStore: Parameters<typeof buildElaborateBriefing>[0] }).fmtStore;
 
 const szenarien = [

@@ -908,7 +908,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     const bevorzugt = bevorzugtNachHandlung(store, handlungen);
     if (bevorzugt.length) matchReq.bevorzugt = bevorzugt;
   }
-  // Learning-goal kind and method scores from the text (verb rules, then E5 or Model2Vec), as in the Baukasten.
+  // Learning-goal kind and method scores from the text (verb rules, then the text model or Model2Vec), as in the Baukasten.
   const signale = await textsignale(store, {
     text: args.text,
     fachbereich,

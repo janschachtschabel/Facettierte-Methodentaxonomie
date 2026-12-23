@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { ladeHfDateien, type DownloadOptionen } from './e5-download.js';
+import { ladeHfDateien, type DownloadOptionen } from './textmodell-download.js';
 
 /**
  * Local reader of the Stundenmerkmale (Kettenfix 2026-12-17): a fine-tuned encoder with one softmax head per
  * feature, exported to ONNX by scripts/kettenfix/onnx_export.py. It lets the value-based chain choice work without
- * an LLM. The server runs on without it (null), like E5.
+ * an LLM. The server runs on without it (null), like the text model.
  */
 export const STUNDENLESER_FELDER = [
   'ausgangspunkt',
