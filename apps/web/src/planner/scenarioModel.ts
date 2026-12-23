@@ -4,8 +4,10 @@ import {
   baueEntwurf,
   entwurfMarkdown,
   extractSubjectAndTopic,
+  gestaltePhase,
   isRegularGroupId,
   istPruefschritt,
+  phasenVorlage,
   profilBegriffe,
   regelmeldungenFuerEntwurf,
   scoreDifferentiationMatrix,
@@ -13,6 +15,7 @@ import {
   type Arrangement,
   type Entwurf,
   type EntwurfPhase,
+  type PhasenVorlage,
   type Passungsregel,
   type PlanungsprofileRegelsatz,
   type Regelmeldung,
@@ -129,6 +132,8 @@ export interface ScenarioPhaseRow {
   oerResources: OerResource[];
   generatedMaterials: GeneratedMaterialItem[];
   block?: Baustein;
+  /** Step texts and material origin of the method for the instant version without AI (gestaltePhase). */
+  vorlage?: PhasenVorlage;
   /** Role of the chain step the phase fills ('sicherung' is read as the check step when the chain has none). */
   chainRole?: string;
   /** The phase fills the chain's check step (istPruefschritt). */
@@ -433,6 +438,7 @@ export function buildScenarioRows(
       oerResources: safeOerList(oerByStep[key]),
       generatedMaterials: generatedMaterials.filter((m) => m.stepKey === key),
       block: b,
+      vorlage: phasenVorlage(bundle, node.baustein),
       ...(chainRole ? { chainRole } : {}),
       ...(chainCheck ? { chainCheck } : {}),
       ...(chainStepId ? { chainStep: chainStepId } : {})
@@ -524,7 +530,8 @@ export function buildScenarioRows(
       subgroupMethods: resolveSubgroupMethods('wiederkehr'),
       oerResources: safeOerList(oerByStep['wiederkehr']),
       generatedMaterials: generatedMaterials.filter((m) => m.stepKey === 'wiederkehr'),
-      block: b
+      block: b,
+      vorlage: phasenVorlage(bundle, wk.baustein)
     });
   }
 
@@ -577,14 +584,16 @@ export function buildDefaultThematicRows(
           .join(' · ')
       );
     }
-    if (!matParts.length && r.materials.length) {
-      matParts.push(r.materials.slice(0, 3).join(', '));
-    }
-
-    const stepsSummary = (r.block?.durchfuehrung || []).length
-      ? r.block!.durchfuehrung.map((s, i) => `${i + 1}. ${s}`).join(' ')
-      : r.block?.kurzbeschreibung || `Durchführung gemäß Methodenprofil ${r.methodName}.`;
-    const coreNote = r.block?.kernkomponente?.[0]?.name ? ` (Kernkomponente: ${r.block.kernkomponente[0].name})` : '';
+    // Same text as the API and MCP (gestaltePhase in the core).
+    const text = r.block
+      ? gestaltePhase(r.block, { thema, dauerMin: r.durationMin }, r.vorlage || {})
+      : {
+          methodProcedure: `Durchführung nach „${r.methodName}“.`,
+          teacherAction: `Leitet „${r.methodName}“ an.`,
+          learnerAction: `Arbeiten nach „${r.methodName}“.`,
+          material: ''
+        };
+    if (text.material) matParts.push(text.material);
 
     return {
       key: r.key,
@@ -593,11 +602,11 @@ export function buildDefaultThematicRows(
       durationMin: r.durationMin,
       methodId: r.methodId,
       methodName: r.methodName,
-      methodProcedure: `Methode ${r.methodName} angewendet auf ${topicLabel}: ${stepsSummary}${coreNote}`,
-      teacherAction: `Leitet ${r.methodName} zu ${topicLabel} an: ${r.teacherRole}`,
-      learnerAction: `Erarbeiten ${topicLabel} via ${r.methodName}: ${r.learnerRole}`,
+      methodProcedure: text.methodProcedure,
+      teacherAction: text.teacherAction,
+      learnerAction: text.learnerAction,
       groupAdaptations,
-      materialsAndOer: matParts.join(' | ') || 'Standardmaterial'
+      materialsAndOer: matParts.join(' | ') || 'Kein besonderes Material'
     };
   });
 }

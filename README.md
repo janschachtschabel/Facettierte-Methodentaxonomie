@@ -285,7 +285,7 @@ Alle Endpunkte stehen ohne Versionsnummer unter `/api`; `GET /api/openapi` besch
 | `POST /api/validate`, `POST /api/replacements` | Prüfung gegen R-00..R-12, Ersatzkandidaten |
 | `POST /api/classify`, `POST /api/text-signals` | Freitext-Klassifikation, Textsignale für den Baukasten |
 | `POST /api/adapt`, `GET /api/differentiation/meta`, `POST /api/differentiation/score` | Binnendifferenzierung |
-| `POST /api/assistant/{translate,briefing,elaborate,differentiate,material}` | Prompt-Pakete und optionale Server-LLM-Aufrufe |
+| `POST /api/assistant/{translate,briefing,elaborate,differentiate,material}` | Prompt-Pakete, Ausarbeitung, Differenzierung und Material; `mode: "schnell"` antwortet bei den drei letzten sofort ohne LLM |
 | `POST /api/oer/wlo-search`, `GET /api/oer/vorschau` | WLO-Suche im Kachel-Format, Vorschaubilder |
 | `GET /api/contact/address` | Kontaktadresse für Impressum und Datenschutz |
 | `GET /api/openapi` | OpenAPI-3.1-Beschreibung aller Pfade unter `/api` |

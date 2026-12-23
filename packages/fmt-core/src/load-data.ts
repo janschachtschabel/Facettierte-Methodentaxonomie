@@ -4,6 +4,7 @@ import type { OehSubjectCrosswalk } from './fach.js';
 import type { WloMaterialrollen } from './types.js';
 import type { MaterialAuszeichnung, MaterialVokabulare } from './materialentwurf.js';
 import type { QualitaetEntwurf } from './fmt4/qualitaet.js';
+import type { SchrittTexte } from './ausgestaltung.js';
 import type { Kettenmodell } from './kettenmodell.js';
 import type { Kettenwerte } from './kettenwerte.js';
 import type { Methodenmodell } from './methodenmodell.js';
@@ -55,6 +56,10 @@ export function loadFmtData(dataDir: string): FmtData {
   const qualitaetPfad = path.join(dataDir, 'entwurf', 'qualitaetshinweise.json');
   const qualitaetEntwurf = fs.existsSync(qualitaetPfad) ? readJson<QualitaetEntwurf>('entwurf/qualitaetshinweise.json') : undefined;
 
+  // Schritttexte der Sofort-Ausarbeitung ohne LLM, Entwurf (data/entwurf): wirken nur auf Texte, nicht auf die Planung.
+  const schrittPfad = path.join(dataDir, 'entwurf', 'schritttexte.json');
+  const schrittTexte = fs.existsSync(schrittPfad) ? readJson<SchrittTexte>('entwurf/schritttexte.json') : undefined;
+
   // Gelernte Kettenwahl (Kettenfix 2026-12-16), optional.
   const kettenmodell = fs.existsSync(path.join(dataDir, 'kettenmodell.json')) ? readJson<Kettenmodell>('kettenmodell.json') : undefined;
   // Gelernte Methodenreihenfolge je Kettenschritt (Kettenfix 2026-12-17), optional.
@@ -87,6 +92,7 @@ export function loadFmtData(dataDir: string): FmtData {
     weiterleitungen,
     wloMaterialrollen,
     materialEntwurf,
-    qualitaetEntwurf
+    qualitaetEntwurf,
+    schrittTexte
   };
 }

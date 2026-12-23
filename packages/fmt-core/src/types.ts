@@ -640,6 +640,8 @@ export interface FmtData {
   materialEntwurf?: MaterialEntwurf;
   /** Quality hints by basic dimension, draft (data/entwurf/qualitaetshinweise.json, optional); display only. */
   qualitaetEntwurf?: import('./fmt4/qualitaet.js').QualitaetEntwurf;
+  /** Vorab formulierte Schritttexte der Sofort-Ausarbeitung ohne LLM (data/entwurf/schritttexte.json, optional). */
+  schrittTexte?: import('./ausgestaltung.js').SchrittTexte;
 }
 
 /**
@@ -996,6 +998,8 @@ export interface CatalogBundle {
   materialEntwurf?: MaterialEntwurf;
   /** Qualitätshinweise nach Basisdimensionen (Entwurf, nur Anzeige). */
   qualitaetEntwurf?: import('./fmt4/qualitaet.js').QualitaetEntwurf;
+  /** Vorab formulierte Schritttexte der Sofort-Ausarbeitung ohne LLM (data/entwurf/schritttexte.json, optional). */
+  schrittTexte?: import('./ausgestaltung.js').SchrittTexte;
   /** Ausgelieferte SKOS-Dateien unter /vocabs/ ohne Endung, Entwürfe als `entwurf/<id>`. */
   skosDateien?: string[];
 }
