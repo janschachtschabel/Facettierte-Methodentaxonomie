@@ -15,6 +15,8 @@ export interface TextmodellProfil {
   dateien: Record<TextmodellVariante, string>;
   pooling: 'cls' | 'mean';
   praefix: Record<TextRolle, string>;
+  /** Longest input in tokens; longer texts are cut. */
+  maxTokens: number;
 }
 
 export const TEXTMODELL_PROFILE = {
@@ -26,7 +28,22 @@ export const TEXTMODELL_PROFILE = {
     lizenz: 'Apache-2.0',
     dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_int8.onnx' },
     pooling: 'cls',
-    praefix: { anfrage: 'query: ', eintrag: '' }
+    praefix: { anfrage: 'query: ', eintrag: '' },
+    maxTokens: 512
+  },
+  /**
+   * Mozilla moz-embeddings-de-en: an E5 small cut to a German/English vocabulary and distilled from Arctic Embed M v2.0;
+   * the ONNX graph already projects every token to 256 dimensions.
+   */
+  'moz-de-en': {
+    id: 'moz-de-en',
+    ordner: 'moz-embeddings-de-en',
+    repo: 'Mozilla/moz-embeddings-de-en',
+    lizenz: 'MIT',
+    dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' },
+    pooling: 'mean',
+    praefix: { anfrage: 'query: ', eintrag: '' },
+    maxTokens: 256
   },
   /** Multilingual E5 small (until 2026-12): mean over the tokens, "query: " before every text (symmetric task). */
   'e5-small': {
@@ -36,7 +53,8 @@ export const TEXTMODELL_PROFILE = {
     lizenz: 'MIT',
     dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' },
     pooling: 'mean',
-    praefix: { anfrage: 'query: ', eintrag: 'query: ' }
+    praefix: { anfrage: 'query: ', eintrag: 'query: ' },
+    maxTokens: 512
   }
 } as const satisfies Record<string, TextmodellProfil>;
 

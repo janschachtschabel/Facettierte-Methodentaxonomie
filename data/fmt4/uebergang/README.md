@@ -7,7 +7,7 @@ Alles hier entfällt mit Schritt 4 (Oberfläche auf Facetten statt Merkmale und 
 
 | Datei | früher | Leser |
 |---|---|---|
-| `merkmale.json` | `taxonomie/merkmale_3.2.json` | `ladeFmt3Statisch` → `Fmt3Data.merkmale` (Anzeige, Systematik, MCP `describe_vocabulary`, E5-Texte); entfällt mit Schritt 4 |
+| `merkmale.json` | `taxonomie/merkmale_3.2.json` | `ladeFmt3Statisch` → `Fmt3Data.merkmale` (Anzeige, Systematik, MCP `describe_vocabulary`, Texte des Textmodells); entfällt mit Schritt 4 |
 | `sichten.json` | `taxonomie/sichten_3.2.json` | `ladeFmt3Statisch` → `Fmt3Data.sichten` (Methodenseite, Systematik); entfällt mit Schritt 4 |
 | `kennungen-historie.json` | `taxonomie/kennungen_historie_3.0.json` | `Fmt3Data.taxonomie.kennungenHistorie` (Systematik); entfällt mit Schritt 4 |
 | `kompatibilitaet.json` | `taxonomie/kompatibilitaet_3.2.json` | `Fmt3Data.taxonomie.kompatibilitaet` (Systematik); entfällt mit Schritt 4 |

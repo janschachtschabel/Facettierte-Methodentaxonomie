@@ -32,7 +32,7 @@ import { baueSuchkernBundle } from '@fmt/core/suchkern-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
 import type { TextmodellIndex } from './embeddings/textmodell-index.js';
 import { STUNDENLESER_SCHWELLE_STANDARD, type Stundenleser } from './embeddings/stundenleser.js';
-import { TEXTMODELL_SCHWELLEN_STANDARD, type TextmodellSchwelle } from './llm/textsignale.js';
+import type { TextmodellSchwelle } from './llm/textsignale.js';
 
 export interface HybridTextClassification {
   engine: 'hybrid-model2vec' | 'hybrid-bm25-trigram';
@@ -62,10 +62,10 @@ export interface CatalogStore {
   begriffe: Begriffsaufloesung;
   semantic: FmtSemanticClassifier;
   model2vec: Model2VecClassifier | null;
-  /** Contextual embedding (multilingual-e5-small over ONNX), loaded after start when the model is there; else null. */
+  /** Contextual embedding (Arctic Embed M v2.0 over ONNX), loaded after start when the model is there; else null. */
   textmodell: TextmodellIndex | null;
-  /** Fields the text model may fill and their thresholds (llm/textsignale.ts); the measurement script sets others. */
-  textmodellSchwellen: Record<string, TextmodellSchwelle>;
+  /** Other thresholds than those measured for the loaded text model (TEXTMODELL_SCHWELLEN); null: the measured ones. */
+  textmodellSchwellen: Record<string, TextmodellSchwelle> | null;
   /** Local reader of the Stundenmerkmale (embeddings/stundenleser.ts), loaded after start when the model is there; else null. */
   stundenleser: Stundenleser | null;
   /** Minimum probability for a read Stundenmerkmal to fill a request field (FMT_STUNDENLESER_SCHWELLE). */
@@ -461,7 +461,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     subjects,
     model2vec,
     textmodell: null,
-    textmodellSchwellen: { ...TEXTMODELL_SCHWELLEN_STANDARD },
+    textmodellSchwellen: null,
     stundenleser: null,
     stundenleserSchwelle: STUNDENLESER_SCHWELLE_STANDARD,
     classifyText,

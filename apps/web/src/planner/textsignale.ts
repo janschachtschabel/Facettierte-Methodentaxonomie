@@ -1,11 +1,11 @@
 import type { MatchRequest } from '@fmt/core';
 
-/** What the server reads from a text beyond the core (POST /api/text-signals): verb rules and, when loaded, E5. */
+/** What the server reads from a text beyond the core (POST /api/text-signals): verb rules and, when loaded, the text model. */
 export interface Textsignale {
   text: string;
   zielart?: string;
   semanticScores?: Record<string, number>;
-  /** Request fields E5 filled (only where the text names nothing), e.g. { sprachniveau: 'a2' }. */
+  /** Request fields the text model filled (only where the text names nothing), e.g. { sprachniveau: 'a2' }. */
   felder?: Record<string, string | string[]>;
 }
 
@@ -42,7 +42,7 @@ export async function holeTextsignale(text: string, fach: string, abruf: Abruf, 
 }
 
 /**
- * Adds the signals to a request of the same text: the learning-goal kind and every E5 field only when neither the
+ * Adds the signals to a request of the same text: the learning-goal kind and every such field only when neither the
  * request nor the text sets it (a choice of the teacher always wins), the method scores only as an ordering hint.
  */
 export function mitTextsignalen(req: MatchRequest, sig: Textsignale | null, ausText: Record<string, unknown>): MatchRequest {

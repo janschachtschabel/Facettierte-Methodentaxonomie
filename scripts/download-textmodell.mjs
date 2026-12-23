@@ -13,6 +13,11 @@ export const MODELLE = {
     repo: 'Snowflake/snowflake-arctic-embed-m-v2.0',
     dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_int8.onnx' }
   },
+  'moz-de-en': {
+    ordner: 'moz-embeddings-de-en',
+    repo: 'Mozilla/moz-embeddings-de-en',
+    dateien: { fp32: 'onnx/model.onnx', q8: 'onnx/model_quantized.onnx' }
+  },
   'e5-small': {
     ordner: 'multilingual-e5-small',
     repo: 'Xenova/multilingual-e5-small',

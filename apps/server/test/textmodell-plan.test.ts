@@ -5,7 +5,7 @@ import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 import { loadConfig, type ServerConfig } from '../src/config.js';
 import type { TextmodellAnalyse, TextmodellIndex } from '../src/embeddings/textmodell-index.js';
-import { TEXTMODELL_SCHWELLEN_STANDARD } from '../src/llm/textsignale.js';
+import { TEXTMODELL_SCHWELLEN } from '../src/llm/textsignale.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DIST_DATA = path.join(ROOT, 'dist-data');
@@ -15,6 +15,7 @@ const config = (): ServerConfig => ({ ...loadConfig({}), host: '127.0.0.1', llmB
 const fakeTextmodell = () => {
   const index = {
     modelId: 'fake-modell',
+    profil: 'e5-small',
     pruefsumme: 'x',
     aufrufe: 0,
     async analyse(): Promise<TextmodellAnalyse> {
@@ -54,13 +55,13 @@ describe('Textmodell im Server', () => {
     const r = await plan({ text: 'Klasse 7, 45 Minuten: Wir befassen uns mit dem Thema Wasser.' });
     expect(textmodell.aufrufe).toBe(vorher + 1);
     expect(r.erkannteKriterien.zielart).not.toBe('gestalten');
-    app.fmtStore.textmodellSchwellen = { ...TEXTMODELL_SCHWELLEN_STANDARD };
+    app.fmtStore.textmodellSchwellen = null;
   });
 
   it('hat gemessene Standardschwellen, satzweise nur wo gemessen', () => {
-    expect(TEXTMODELL_SCHWELLEN_STANDARD.vorwissen).toEqual({ score: 0.84, abstand: 0.01 });
-    expect(TEXTMODELL_SCHWELLEN_STANDARD.handlung.satzweise).toBe(true);
-    expect(TEXTMODELL_SCHWELLEN_STANDARD.sprachniveau).toBeUndefined();
+    expect(TEXTMODELL_SCHWELLEN['e5-small'].vorwissen).toEqual({ score: 0.84, abstand: 0.01 });
+    expect(TEXTMODELL_SCHWELLEN['e5-small'].handlung.satzweise).toBe(true);
+    expect(TEXTMODELL_SCHWELLEN['e5-small'].sprachniveau).toBeUndefined();
   });
 
   it('fragt Textmodell nicht, wenn die Anfrage Zielart oder Zieltyp selbst setzt', async () => {
@@ -99,6 +100,7 @@ describe('Textmodell füllt Lücken in Anfragefeldern', () => {
   const textmodellWerte = () => {
     const index = {
       modelId: 'fake-modell',
+      profil: 'e5-small',
       pruefsumme: 'x',
       neuBerechnet: 0,
       async analyse(text: string): Promise<TextmodellAnalyse> {
