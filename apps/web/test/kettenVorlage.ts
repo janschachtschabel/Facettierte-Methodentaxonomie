@@ -377,6 +377,40 @@ export function createChainPreset(zieltyp: string, bundle: CatalogBundle): Arran
 
   // Entwurfsketten 2026-12-16: Abläufe, wie der Planer sie für 90 Minuten Sek I vorschlägt (gültig, ohne Warnung).
   const entwurf2026: Record<string, ArrangementNode[]> = {
+    'sicherung-vor-anwendung': [
+      E('stummer-impuls', 5, { kettenschritt: 'sva1' }),
+      E('impulsreferat', 5, { kettenschritt: 'sva2' }),
+      E('partnerabgleich', 10, { kettenschritt: 'sva3' }),
+      E('messreihe-auswertung', 55, { kettenschritt: 'sva4' }),
+      E('exit-ticket', 5, { kettenschritt: 'sva5' }),
+      { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 2, abstand: 'P2D', dauerMin: 5 }
+    ],
+    'abgleich-einzelpruefung': [
+      E('stummer-impuls', 5, { kettenschritt: 'aepr1' }),
+      E('impulsreferat', 5, { kettenschritt: 'aepr2' }),
+      E('messreihe-auswertung', 55, { kettenschritt: 'aepr3' }),
+      E('partnerabgleich', 10, { kettenschritt: 'aepr4' }),
+      E('exit-ticket', 5, { kettenschritt: 'aepr5' }),
+      { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 2, abstand: 'P2D', dauerMin: 5 }
+    ],
+    'diagnose-nachsteuerung': [
+      E('stummer-impuls', 5, { kettenschritt: 'dnst1' }),
+      E('impulsreferat', 5, { kettenschritt: 'dnst2' }),
+      E('messreihe-auswertung', 45, { kettenschritt: 'dnst3' }),
+      E('partnerabgleich', 10, { kettenschritt: 'dnst4' }),
+      E('exit-ticket', 5, { kettenschritt: 'dnst5' }),
+      E('revision-zweitversuch', 10, { kettenschritt: 'dnst6' }),
+      { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 2, abstand: 'P2D', dauerMin: 5 }
+    ],
+    'anwendung-sicherung-transfer': [
+      E('stummer-impuls', 5, { kettenschritt: 'ast1' }),
+      E('impulsreferat', 5, { kettenschritt: 'ast2' }),
+      E('messreihe-auswertung', 45, { kettenschritt: 'ast3' }),
+      E('getaktete-ergebnisrunde', 5, { kettenschritt: 'ast4' }),
+      E('transferaufgabe', 15, { kettenschritt: 'ast5' }),
+      E('exit-ticket', 5, { kettenschritt: 'ast6' }),
+      { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 2, abstand: 'P2D', dauerMin: 5 }
+    ],
     'text-medienanalyse': [
       E('stummer-impuls', 5, { kettenschritt: 'tma1' }),
       E('sq3r-lesemethode', 27, { kettenschritt: 'tma2' }),

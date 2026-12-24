@@ -1,0 +1,169 @@
+{
+  "kennung": "diagramm-auswerten",
+  "name": "Diagramme und Statistiken auswerten",
+  "alternativname": [
+    "Diagrammauswertung",
+    "Statistik auswerten"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende lesen ein vorliegendes Diagramm oder eine Statistik schrittweise: Sie klären Thema und Achsen, beschreiben den Verlauf und deuten ihn mit Blick auf die Leitfrage.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "visualisierung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen"
+  ],
+  "handlung": [
+    "act.analyse",
+    "act.describe"
+  ],
+  "handlungNeben": [
+    "act.read",
+    "act.compare",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 30,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Beim Lesen von Diagrammen werden oft einzelne Werte genannt, während Verlauf, Bezugsgröße und Aussagegrenzen unbeachtet bleiben.",
+  "durchfuehrung": [
+    "Leitfrage nennen und das Diagramm ohne Deutung zeigen.",
+    "Thema, Quelle, Achsen, Einheiten und Bezugsgröße klären.",
+    "Auffällige Werte, Verlauf und Zusammenhänge mit Zahlen belegt beschreiben.",
+    "Den Befund auf die Leitfrage beziehen, mögliche Gründe nennen und prüfen, was die Daten nicht zeigen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Aufbau und Bezugsgröße klären"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Beschreiben und Deuten trennen"
+    }
+  ],
+  "material": [
+    "Diagramm oder Statistik mit Quellenangabe",
+    "Leitfragen zum Beschreiben und Deuten"
+  ],
+  "variante": [
+    "Dieselben Daten in zwei Darstellungen vergleichen und deren Wirkung beurteilen"
+  ],
+  "hinweis": "Anders als bei der Messreihe mit Datenauswertung liegen die Daten bereits fertig dargestellt vor.",
+  "qualitaetsrisiko": [
+    "Werte werden abgelesen, ohne sie zu deuten.",
+    "Zusammenhang und Ursache werden gleichgesetzt."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als schrittweises Vorgehen belegt: Thema, Darstellung, Werte, Erklärung, Bewertung. Eine Forschungsübersicht beschreibt, wovon das Verstehen von Diagrammen abhängt. Eine Wirkungsstudie zur Schrittfolge wurde nicht gefunden.",
+      "quelle": "ISB Bayern, Tabellen und Diagramme auswerten; Friel, Curcio & Bright 2001",
+      "geltung": "Alle Fächer in der Schule, Fassungen für Unterstufe sowie Mittel- und Oberstufe"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "ISB Bayern – Tabellen und Diagramme auswerten",
+      "url": "https://www.lesen.bayern.de/fileadmin/user_upload/Lesen/Methoden/Textsorten/Tabellen_und_Diagramme_auswerten.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Friel, Curcio & Bright 2001 – Making Sense of Graphs",
+      "url": "https://doi.org/10.2307/749671",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.4,
+    "y": 2.1
+  }
+}

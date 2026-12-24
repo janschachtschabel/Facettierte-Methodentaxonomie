@@ -180,5 +180,31 @@ Zieltypen mit geordneten Lernfunktionen und Zielzuständen (nach Oser & Baeriswy
 | `ge2` | Kriterien vereinbaren und Optionen prüfen |  |  |
 | `ge3` | Aushandeln und beschließen |  |  |
 | `ge4` | Beschluss festhalten und Umsetzung vereinbaren |  |  |
+| `anwendung-sicherung-transfer` | Anwenden, sichern und auf einen neuen Fall übertragen |  |  |
+| `ast1` | Anlass und Vorwissen klären |  |  |
+| `ast2` | Grundlage oder Verfahren einführen |  |  |
+| `ast3` | An einer ersten Aufgabe anwenden |  |  |
+| `ast4` | Lösungswege abgleichen und Regel sichern |  |  |
+| `ast5` | Auf einen veränderten Fall übertragen |  |  |
+| `ast6` | Verständnis individuell nachweisen |  |  |
+| `abgleich-einzelpruefung` | Anwenden, gemeinsam sichern und einzeln prüfen |  |  |
+| `aepr1` | Anlass und Vorwissen klären |  |  |
+| `aepr2` | Beispiel erschließen und Vorgehen erklären |  |  |
+| `aepr3` | Aufgabe eigenständig bearbeiten |  |  |
+| `aepr4` | Lösungswege vergleichen und Regel sichern |  |  |
+| `aepr5` | Lernstand einzeln prüfen |  |  |
+| `diagnose-nachsteuerung` | Nach gemeinsamer Sicherung prüfen und gezielt nachbessern |  |  |
+| `dnst1` | Anlass und Vorwissen klären |  |  |
+| `dnst2` | Beispiel erschließen und Vorgehen erklären |  |  |
+| `dnst3` | Aufgabe eigenständig bearbeiten |  |  |
+| `dnst4` | Lösungswege vergleichen und Regel sichern |  |  |
+| `dnst5` | Lernstand einzeln prüfen |  |  |
+| `dnst6` | Befund aufgreifen und Lösung verbessern |  |  |
+| `sicherung-vor-anwendung` | Erarbeiten, gemeinsam sichern, anwenden und einzeln prüfen |  |  |
+| `sva1` | Ausgangsfrage und Vorwissen klären |  |  |
+| `sva2` | Eine Regel an Beispielen erarbeiten |  |  |
+| `sva3` | Die Regel gemeinsam prüfen und festhalten |  |  |
+| `sva4` | Die gesicherte Regel selbstständig anwenden |  |  |
+| `sva5` | Verständnis individuell nachweisen |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

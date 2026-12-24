@@ -1,0 +1,171 @@
+{
+  "kennung": "quelleninterpretation",
+  "name": "Quelleninterpretation",
+  "alternativname": [
+    "Quellenanalyse",
+    "Textquellen interpretieren"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende erschließen eine Quelle in drei Schritten: Sie beschreiben Herkunft und Inhalt, ordnen sie in ihre Zeit ein und deuten Absicht und Aussagewert.",
+  "piktogramm": "sprache",
+  "ansatz": [
+    "forschend"
+  ],
+  "fachbereich": [
+    "gesellschaft"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen"
+  ],
+  "handlung": [
+    "act.analyse",
+    "act.read"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.justify",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "afb3",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 25,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Quellen werden oft wie Sachtexte gelesen. Wer sie wann und mit welcher Absicht verfasst hat, bleibt dann unbeachtet.",
+  "durchfuehrung": [
+    "Leitfrage nennen und klären, welche Angaben zur Quelle vorliegen.",
+    "Die Quelle lesen und Verfasser, Zeit, Anlass, Adressaten und Kernaussagen mit Belegstellen festhalten.",
+    "Die Aussagen in ihren Zusammenhang einordnen und Absicht und Perspektive am Wortlaut belegen.",
+    "Beurteilen, was die Quelle zur Leitfrage beiträgt und was sie nicht belegen kann."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Herkunft und Inhalt mit Belegen erfassen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Absicht und Aussagewert aus dem Zusammenhang deuten"
+    }
+  ],
+  "material": [
+    "Quelle mit Angaben zu Verfasser, Zeit und Anlass",
+    "Leitfragen zu Herkunft, Inhalt und Absicht"
+  ],
+  "variante": [
+    "Zwei Quellen mit gegensätzlicher Perspektive vergleichen",
+    "Bildquelle statt Textquelle verwenden"
+  ],
+  "hinweis": "Quellenkritik und Faktencheck prüfen die Glaubwürdigkeit heutiger Informationsangebote. Hier wird ein Zeugnis aus seiner Entstehungszeit heraus gedeutet.",
+  "qualitaetsrisiko": [
+    "Die Quelle wird nur nacherzählt und nicht gedeutet.",
+    "Schwierige Begriffe bleiben ungeklärt und verstellen den Inhalt."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "Ein sechsmonatiges Programm mit Quellenarbeit (236 Lernende) verbesserte alle vier gemessenen Bereiche. In einer dreiwöchigen Studie (246 Lernende) lernten Klassen mit mehreren Texten mehr Inhalte und ordneten Quellen häufiger ein als Klassen mit dem Schulbuch.",
+      "quelle": "Reisman 2012; Nokes, Dole & Hacker 2007",
+      "geltung": "Geschichtsunterricht der Sekundarstufe II in den USA",
+      "umstritten": "Untersucht sind längere Unterrichtsprogramme mit mehreren Texten, nicht der Dreischritt an einer einzelnen Quelle"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Reisman 2012 – Reading Like a Historian",
+      "url": "https://doi.org/10.1080/07370008.2011.634081",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Nokes, Dole & Hacker 2007 – Teaching High School Students to Use Heuristics While Reading Historical Texts",
+      "url": "https://doi.org/10.1037/0022-0663.99.3.492",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.35,
+    "y": 2.2
+  }
+}

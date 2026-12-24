@@ -3693,5 +3693,544 @@
         ]
       }
     ]
+  },
+  {
+    "id": "anwendung-sicherung-transfer",
+    "label": "Anwenden, sichern und auf einen neuen Fall übertragen",
+    "zielart": [
+      "prozeduren",
+      "konzepte"
+    ],
+    "schritte": [
+      {
+        "id": "ast1",
+        "label": "Anlass und Vorwissen klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.describe",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "erste Einschätzungen zur Ausgangsfrage",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 10
+      },
+      {
+        "id": "ast2",
+        "label": "Grundlage oder Verfahren einführen",
+        "funktion": [
+          "erwerb"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.read",
+          "act.observe",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "notierte Regel oder nachvollzogenes Beispiel",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 18,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "ast3",
+        "label": "An einer ersten Aufgabe anwenden",
+        "funktion": [
+          "anwendung"
+        ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.analyse",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "bearbeitete Ausgangsaufgabe mit Lösungsweg",
+        "ziel": "loesungsversuche",
+        "rolle": "haupt",
+        "zeitanteil": 25,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "ast4",
+        "label": "Lösungswege abgleichen und Regel sichern",
+        "funktion": [
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.compare",
+          "act.explain",
+          "act.describe"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "gemeinsam überprüfte Regel mit Korrekturhinweisen",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "sicherung",
+        "zeitanteil": 17,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "ast5",
+        "label": "Auf einen veränderten Fall übertragen",
+        "funktion": [
+          "problemloesen",
+          "anwendung"
+        ],
+        "handlung": [
+          "act.analyse",
+          "act.justify",
+          "act.execute_procedure"
+        ],
+        "aufgabentyp": [
+          "transfer"
+        ],
+        "lernprodukt": "begründete Anpassung an eine veränderte Bedingung",
+        "ziel": "transfer-gezeigt",
+        "rolle": "haupt",
+        "zeitanteil": 20,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "ast6",
+        "label": "Verständnis individuell nachweisen",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.explain",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "einzeln zurechenbare Lösung mit Begründung",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "rand",
+        "zeitanteil": 10
+      }
+    ],
+    "ansatz": [
+      "uebung"
+    ],
+    "quelle": "Studienseminar Koblenz 2010 (Lehr-Lern-Modell: Lernprodukt erstellen, diskutieren, Lernzugewinn definieren, vernetzen und transferieren); Merrill 2002 (doi:10.1007/bf02505024). Wirkung der ganzen Phasenfolge nicht belegt. Anlass: Synthetische Unterrichtsplanungen (Entwurf, PR 92)"
+  },
+  {
+    "id": "abgleich-einzelpruefung",
+    "label": "Anwenden, gemeinsam sichern und einzeln prüfen",
+    "zielart": [
+      "prozeduren",
+      "konzepte"
+    ],
+    "schritte": [
+      {
+        "id": "aepr1",
+        "label": "Anlass und Vorwissen klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.describe",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "erste Einschätzungen zur Ausgangsfrage",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 10
+      },
+      {
+        "id": "aepr2",
+        "label": "Beispiel erschließen und Vorgehen erklären",
+        "funktion": [
+          "erwerb",
+          "verstehen"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.read",
+          "act.observe",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "notierte Regel oder nachvollzogenes Beispiel",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 20,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "aepr3",
+        "label": "Aufgabe eigenständig bearbeiten",
+        "funktion": [
+          "anwendung"
+        ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.analyse",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "bearbeitete Ausgangsaufgabe mit Lösungsweg",
+        "ziel": "loesungsversuche",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "aepr4",
+        "label": "Lösungswege vergleichen und Regel sichern",
+        "funktion": [
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.compare",
+          "act.analyse",
+          "act.justify"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "gemeinsam überprüfte Regel mit Korrekturhinweisen",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "sicherung",
+        "zeitanteil": 25,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "aepr5",
+        "label": "Lernstand einzeln prüfen",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.explain",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "einzeln zurechenbare Lösung mit Begründung",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "rand",
+        "zeitanteil": 15
+      }
+    ],
+    "ansatz": [
+      "uebung"
+    ],
+    "quelle": "Nur einzelne Schritte belegt: Lösungswege vergleichen nach Rittle-Johnson & Star 2007 (doi:10.1037/0022-0663.99.3.561), Lernstand prüfen und rückmelden nach Black & Wiliam 1998 (doi:10.1080/0969595980050102). Für die ganze Phasenfolge keine Quelle gefunden. Anlass: Synthetische Unterrichtsplanungen (Entwurf, PR 92)"
+  },
+  {
+    "id": "diagnose-nachsteuerung",
+    "label": "Nach gemeinsamer Sicherung prüfen und gezielt nachbessern",
+    "zielart": [
+      "prozeduren",
+      "konzepte"
+    ],
+    "schritte": [
+      {
+        "id": "dnst1",
+        "label": "Anlass und Vorwissen klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.describe",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "erste Einschätzungen zur Ausgangsfrage",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 10
+      },
+      {
+        "id": "dnst2",
+        "label": "Beispiel erschließen und Vorgehen erklären",
+        "funktion": [
+          "erwerb",
+          "verstehen"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.read",
+          "act.observe",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "notierte Regel oder nachvollzogenes Beispiel",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 15,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "dnst3",
+        "label": "Aufgabe eigenständig bearbeiten",
+        "funktion": [
+          "anwendung"
+        ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.analyse",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "bearbeitete Ausgangsaufgabe mit Lösungsweg",
+        "ziel": "loesungsversuche",
+        "rolle": "haupt",
+        "zeitanteil": 25,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "dnst4",
+        "label": "Lösungswege vergleichen und Regel sichern",
+        "funktion": [
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.compare",
+          "act.analyse",
+          "act.justify"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "gemeinsam überprüfte Regel mit Korrekturhinweisen",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "sicherung",
+        "zeitanteil": 20,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "dnst5",
+        "label": "Lernstand einzeln prüfen",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.explain",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "einzeln zurechenbare Lösung mit Begründung",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "rand",
+        "zeitanteil": 15
+      },
+      {
+        "id": "dnst6",
+        "label": "Befund aufgreifen und Lösung verbessern",
+        "funktion": [
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.compare",
+          "act.analyse",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "Überarbeitete Lösung mit begründeter Änderung",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "sicherung",
+        "zeitanteil": 15,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      }
+    ],
+    "ansatz": [
+      "uebung"
+    ],
+    "quelle": "Mastery Learning nach Guskey 2010 (Lessons of Mastery Learning, Educational Leadership 68(2)): Unterricht, Lernstandsprüfung, gezielte Nacharbeit; Wirksamkeit: Kulik, Kulik & Bangert-Drowns 1990 (doi:10.3102/00346543060002265). Dort folgt eine zweite Prüfung, die hier fehlt. Anlass: Synthetische Unterrichtsplanungen (Entwurf, PR 92)"
+  },
+  {
+    "id": "sicherung-vor-anwendung",
+    "label": "Erarbeiten, gemeinsam sichern, anwenden und einzeln prüfen",
+    "zielart": [
+      "prozeduren",
+      "konzepte"
+    ],
+    "schritte": [
+      {
+        "id": "sva1",
+        "label": "Ausgangsfrage und Vorwissen klären",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.describe",
+          "act.ask"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "erste Einschätzungen zur Ausgangsfrage",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 10
+      },
+      {
+        "id": "sva2",
+        "label": "Eine Regel an Beispielen erarbeiten",
+        "funktion": [
+          "erwerb",
+          "verstehen"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.read",
+          "act.observe",
+          "act.explain"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "notierte Regel oder nachvollzogenes Beispiel",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 25,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "sva3",
+        "label": "Die Regel gemeinsam prüfen und festhalten",
+        "funktion": [
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.compare",
+          "act.analyse",
+          "act.justify"
+        ],
+        "aufgabentyp": [
+          "vertiefung"
+        ],
+        "lernprodukt": "gemeinsame Regel mit Beispiel und Geltungsbereich",
+        "ziel": "wissen-konsolidiert",
+        "rolle": "sicherung",
+        "zeitanteil": 20,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "sva4",
+        "label": "Die gesicherte Regel selbstständig anwenden",
+        "funktion": [
+          "anwendung"
+        ],
+        "handlung": [
+          "act.execute_procedure",
+          "act.compare",
+          "act.judge",
+          "act.justify"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "eigene Anwendung mit dokumentiertem Lösungsweg",
+        "ziel": "loesungsversuche",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ]
+      },
+      {
+        "id": "sva5",
+        "label": "Verständnis individuell nachweisen",
+        "funktion": [
+          "diagnose"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.explain",
+          "act.monitor_adjust"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "einzeln zurechenbare Lösung mit Begründung",
+        "ziel": "lernstand-diagnostiziert",
+        "rolle": "rand",
+        "zeitanteil": 15
+      }
+    ],
+    "ansatz": [
+      "uebung"
+    ],
+    "quelle": "Rosenshine 2012 (Principles of Instruction, American Educator 36(1)): angeleitete Übung mit Verständnisprüfung vor selbstständiger Übung. Dort führt die Lehrkraft, das gemeinsame Festhalten der Regel ist nicht eigens belegt. Anlass: Synthetische Unterrichtsplanungen (Entwurf, PR 92)"
   }
 ]

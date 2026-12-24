@@ -1,0 +1,160 @@
+{
+  "kennung": "revision-zweitversuch",
+  "name": "Zweitversuch nach Rückmeldung",
+  "alternativname": [
+    "Feedback mit Zweitversuch",
+    "Korrekturschleife im Tandem"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Nach einer ersten Ausführung erhält die lernende Person eine konkrete Rückmeldung und wiederholt die Aufgabe gezielt. Beide vergleichen die Versuche am selben Kriterium.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.compare",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.justify",
+    "act.monitor_adjust",
+    "act.create"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 24,
+  "gruppeMin": 2,
+  "gruppeMax": 36,
+  "vorbereitungMin": 12,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Eine Rückmeldung bleibt folgenlos, wenn keine Gelegenheit zur unmittelbaren Überarbeitung besteht.",
+  "durchfuehrung": [
+    "Ein beobachtbares Merkmal festlegen und den ersten Versuch ermöglichen.",
+    "Die zweite Person vergleicht den Versuch mit dem Kriterium.",
+    "Gemeinsam eine konkrete Änderung begründen.",
+    "Den zweiten Versuch ausführen und die Veränderung am Kriterium dokumentieren."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Kriteriale Rückmeldung"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Veränderung im Zweitversuch prüfen"
+    }
+  ],
+  "material": [
+    "Prüfkriterium und kurze Aufgabe",
+    "Zwei Felder für die Versuche"
+  ],
+  "variante": [
+    "Nach beiden Durchgängen die Rollen tauschen"
+  ],
+  "hinweis": "Ein zweiter Versuch mit demselben Prüfmaßstab ist erforderlich. Eine bloße Rückmeldung genügt nicht.",
+  "qualitaetsrisiko": [
+    "Zu viele Hinweise überfordern den zweiten Versuch.",
+    "Die zweite Aufgabe prüft ein anderes Merkmal."
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Rückmeldung verbessert das Lernen im Mittel deutlich (435 Studien, d = 0,48). Die Ergebnisse streuen stark und hängen vom Inhalt der Rückmeldung ab.",
+      "quelle": "Wisniewski, Zierer & Hattie 2020",
+      "geltung": "Lernen mit Rückmeldung allgemein, ohne Eingrenzung auf eine Stufe",
+      "umstritten": "Die Metaanalyse belegt die Rückmeldung. Den zusätzlichen Nutzen des zweiten Versuchs weist sie nicht getrennt aus"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Wisniewski, Zierer & Hattie 2020 – The Power of Feedback Revisited (Metaanalyse)",
+      "url": "https://doi.org/10.3389/fpsyg.2019.03087",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.79,
+    "y": 1.9
+  }
+}

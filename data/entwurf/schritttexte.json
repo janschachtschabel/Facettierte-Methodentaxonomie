@@ -12,6 +12,15 @@
     { "gewicht": 3, "lehrkraft": "Leitet den Abgleich an und hilft, die Begriffe fachlich einzuordnen.", "lernende": "Vergleichen ihre Begriffe im Tandem oder Plenum und ordnen sie fachlich ein." }
    ]
   },
+  "ablaufkarten": {
+   "basis": "bb31b309",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Grenzt einen Vorgang {zumThema} ein und gibt die gemischten Karten aus.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Bestimmen zu zweit Anfang und Ende und legen eine erste Folge." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Begründen eine strittige Nachbarschaft mit einer Voraussetzung." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Halten die Folge als beschrifteten Streifen fest und überprüfen sie durch probeweises Vertauschen." }
+   ]
+  },
   "abrufquiz": {
    "basis": "8ac81d4b",
    "schritte": [
@@ -131,6 +140,15 @@
     { "gewicht": 1, "lehrkraft": "Kündigt kurz an, was heute {zumThema} geübt wird.", "lernende": "" }
    ]
   },
+  "aussagen-pruefen": {
+   "basis": "a9b9abf7",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Legt Aussagen {zumThema} vor und klärt, was als Beleg zählt.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Schätzen jede Aussage zuerst allein ein." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Geben Beleg oder Gegenbeleg an und vergleichen ihn mit einer zweiten Person." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Berichtigen falsche oder zu weit gehende Aussagen." }
+   ]
+  },
   "autogrammjagd": {
    "basis": "566df082",
    "schritte": [
@@ -147,6 +165,24 @@
     { "gewicht": 2, "lehrkraft": "Sammelt die Sessionvorschläge {zumThema} und verteilt sie mit der Gruppe auf ein Raster aus Räumen und Zeiten.", "lernende": "Pitchen eigene Ideen für Sessions und ordnen sie in das Raum-Zeit-Raster ein." },
     { "gewicht": 5, "lehrkraft": "Stellt für jede Session ein gemeinsames Pad oder Protokoll bereit und achtet auf die 30 bis 45 Minuten.", "lernende": "Tauschen sich in parallelen Sessions aus und dokumentieren gemeinsam im Pad oder Protokoll." },
     { "gewicht": 2, "lehrkraft": "Leitet zum Ende die gemeinsame Abschlussrunde an.", "lernende": "Berichten in der großen Runde von ihren Eindrücken und Erkenntnissen aus den Sessions." }
+   ]
+  },
+  "bedingung-veraendern": {
+   "basis": "fbf4bb7a",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Zeigt den Ausgangszustand {zumThema} und klärt, welche Größe verändert wird und was gleich bleibt.", "lernende": "" },
+    { "gewicht": 1, "lehrkraft": "", "lernende": "Sagen vorher, wie sich das Ergebnis ändert." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Ändern eine Größe, führen durch oder rechnen neu und tragen das Ergebnis ein." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Vergleichen beide Durchgänge und begründen die Wirkung der Änderung." }
+   ]
+  },
+  "begriffe-verkoerpern": {
+   "basis": "3013bbb6",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Klärt einen Begriff {zumThema} an einem Bild oder Gegenstand.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Finden eine Geste, die zur Bedeutung passt, und begründen ihre Wahl." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Sprechen das Wort und führen dabei gemeinsam die Geste aus." },
+    { "gewicht": 3, "lehrkraft": "Zeigt nur die Geste und lässt den Begriff abrufen, dann umgekehrt.", "lernende": "Rufen zur Geste den Begriff ab und dann zum Begriff die Geste." }
    ]
   },
   "belehrbarer-ki-agent": {
@@ -189,6 +225,24 @@
     { "gewicht": 2, "lehrkraft": "Macht eine Übung vor und leitet sie an, etwa Strecken, Überkreuzbewegungen, Klatschrhythmus oder Platzwechsel.", "lernende": "" },
     { "gewicht": 5, "lehrkraft": "Bietet eine Alternative für alle an, die die Übung nicht mitmachen können.", "lernende": "Machen die Übung oder ihre Alternative ein bis drei Minuten lang mit." },
     { "gewicht": 1, "lehrkraft": "Leitet eine ruhige Abschlussbewegung an und gibt das vereinbarte Signal zur Rückkehr.", "lernende": "Kehren nach dem Signal zu ihrer Aufgabe zurück." }
+   ]
+  },
+  "bewegungsspiel-signal": {
+   "basis": "b600f5e6",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Macht Signale und zugehörige Bewegungen {zumThema} einzeln vor und vereinbart einen Stopp.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Erproben jedes Signal gemeinsam langsam." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Reagieren in kurzen Runden auf wechselnde Signale." },
+    { "gewicht": 1, "lehrkraft": "", "lernende": "Benennen kurz, woran das Signal zu erkennen war." }
+   ]
+  },
+  "bild-leitfrage": {
+   "basis": "59d9088b",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Zeigt ein Bild {zumThema} zusammen mit einer offenen Leitfrage.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Benennen Einzelheiten und zeigen, wo sie im Bild liegen." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Sammeln mehrere mögliche Deutungen für dieselben Details." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Stützen eine Deutung mit sichtbaren Hinweisen und halten offene Fragen fest." }
    ]
   },
   "bildkarten-zuordnung": {
@@ -326,6 +380,15 @@
     { "gewicht": 1, "lehrkraft": "Gibt das Signal, auf das hin sich die Paare bilden.", "lernende": "Bewegen sich frei im Raum und finden sich auf das Signal paarweise zusammen." },
     { "gewicht": 4, "lehrkraft": "Signalisiert nach ein bis zwei Minuten den Partnerwechsel, insgesamt drei bis vier Runden lang.", "lernende": "Tauschen sich kurz aus und suchen auf das Signal die nächste Gesprächsperson." },
     { "gewicht": 2, "lehrkraft": "Sammelt im Plenum zwei bis drei besonders interessante Beobachtungen oder Muster.", "lernende": "Berichten, welche Beobachtungen oder Muster ihnen in den Gesprächen aufgefallen sind." }
+   ]
+  },
+  "codierendes-lesen": {
+   "basis": "5e66ef03",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Führt zwei oder mehr unterscheidbare Codes an einer kurzen Passage {zumThema} ein.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Lesen den Text und bestimmen passende Stellen." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Versehen jede Fundstelle mit einem Code und markieren unklare Fälle." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Erläutern strittige Zuordnungen anhand des Wortlauts und ändern sie bei Bedarf." }
    ]
   },
   "cognitive-apprenticeship": {
@@ -486,6 +549,15 @@
     { "gewicht": 3, "lehrkraft": "Organisiert das Testen mit der Zielgruppe oder einer anderen Gruppe.", "lernende": "Testen ihren Prototyp mit anderen und verbessern ihn anhand der Rückmeldungen." }
    ]
   },
+  "diagramm-auswerten": {
+   "basis": "52c461c2",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Nennt die Leitfrage {zumThema} und zeigt das Diagramm ohne Deutung.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Klären Thema, Quelle, Achsen, Einheiten und Bezugsgröße." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Beschreiben auffällige Werte, Verlauf und Zusammenhänge und belegen sie mit Zahlen." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Beziehen den Befund auf die Leitfrage, nennen mögliche Gründe und prüfen, was die Daten nicht zeigen." }
+   ]
+  },
   "dialogisches-lernen": {
    "basis": "bf553a15",
    "schritte": [
@@ -643,6 +715,15 @@
     { "gewicht": 2, "lehrkraft": "Sichtet die Antworten schnell und passt Einstiegstempo oder Gruppenzuteilung an.", "lernende": "" }
    ]
   },
+  "entscheidungsmatrix": {
+   "basis": "1b5d048c",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Stellt die Entscheidungsfrage {zumThema} und die Möglichkeiten vor.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Wählen Kriterien aus, trennen die Muss-Kriterien ab und gewichten die übrigen." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Bewerten jede Möglichkeit je Kriterium mit Punkten und verrechnen die Punkte." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Ändern ein Gewicht, prüfen die Stabilität des Ergebnisses und begründen die Entscheidung." }
+   ]
+  },
   "epochenunterricht": {
    "basis": "9d034c8e",
    "schritte": [
@@ -659,6 +740,15 @@
     { "gewicht": 1, "lehrkraft": "Gibt den Auftrag, eine Kennzahl zu erfinden, die die Fälle ordnet.", "lernende": "" },
     { "gewicht": 5, "lehrkraft": "Beobachtet die Gruppen, ohne die gesuchte Lösung vorwegzunehmen.", "lernende": "Entwickeln in Gruppen Vorschläge und prüfen sie an den Fällen." },
     { "gewicht": 2, "lehrkraft": "Sichert die Vorschläge sichtbar, ohne sie zu bewerten.", "lernende": "Stellen ihre erfundenen Kennzahlen der ganzen Gruppe vor." }
+   ]
+  },
+  "ergebnissicherung-plenum": {
+   "basis": "c3573f60",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Greift die Ausgangsfrage {zumThema} auf und wählt zwei bis drei unterschiedliche Ergebnisse aus.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Stellen die ausgewählten Ergebnisse vor und benennen Übereinstimmungen und Abweichungen." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Prüfen Abweichungen am Material und berichtigen falsche Ergebnisse begründet." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Formulieren eine gemeinsame Kernaussage, halten sie fest und berichtigen danach ihre eigene Aufzeichnung." }
    ]
   },
   "erklaervideo": {
@@ -746,6 +836,15 @@
     { "gewicht": 3, "lehrkraft": "Sorgt dafür, dass jedes Peer-Feedback in einen konkreten Revisionsplan mündet.", "lernende": "Geben strukturiert mündliches oder schriftliches Feedback und halten einen konkreten Revisionsplan fest." }
    ]
   },
+  "fall-in-etappen": {
+   "basis": "0d5166a5",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Stellt den Ausgangsfall {zumThema} mit offener Entscheidung vor und hält weitere Angaben zurück.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Halten im Team ihre erste Entscheidung samt Gründen fest." },
+    { "gewicht": 4, "lehrkraft": "Gibt die nächste Information frei.", "lernende": "Prüfen im Team ihre Gründe und aktualisieren die Entscheidung." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Vergleichen die Urteilsverläufe der Teams und sichern, welche Information ausschlaggebend war." }
+   ]
+  },
   "fall-simulation-osce": {
    "basis": "b400b762",
    "schritte": [
@@ -796,6 +895,15 @@
     { "gewicht": 2, "lehrkraft": "", "lernende": "Markieren die Stellen, an denen sie stocken oder nur Fachwörter wiederholen." },
     { "gewicht": 3, "lehrkraft": "Stellt passende Unterlagen zum Nachschlagen der Lücken bereit.", "lernende": "Klären genau diese Lücken mithilfe ihrer Unterlagen." },
     { "gewicht": 2, "lehrkraft": "", "lernende": "Formulieren ihre Erklärung noch einmal straff und ergänzen ein Beispiel." }
+   ]
+  },
+  "figurenimpuls": {
+   "basis": "20362341",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Stellt die Figur vor und zeigt ihre Frage oder ihr Problem {zumThema} in einer kurzen Szene.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Beschreiben, was der Figur passiert ist, und nehmen ihre Sicht ein." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Machen Vorschläge und begründen, was der Figur hilft." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Erproben einen Vorschlag mit der Figur und halten das Ergebnis fest." }
    ]
   },
   "fishbowl": {
@@ -1025,6 +1133,15 @@
     { "gewicht": 1, "lehrkraft": "", "lernende": "Benennen in ihrer Gruppe, was sie bei einer Überarbeitung ändern würden." }
    ]
   },
+  "getaktete-ergebnisrunde": {
+   "basis": "9858aa0a",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Vereinbart einen gemeinsamen Berichtsauftrag {zumThema}, die Reihenfolge und ein gleiches Zeitfenster.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Wählen in der Gruppe die Kernaussage und eine Begründung oder ein Beispiel." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Berichten als Gruppen nacheinander innerhalb des Zeitfensters." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Vergleichen als Zuhörende die Beiträge und benennen einen Unterschied oder eine offene Frage." }
+   ]
+  },
   "godly-play": {
    "basis": "4590e00b",
    "schritte": [
@@ -1123,6 +1240,15 @@
     { "gewicht": 3, "lehrkraft": "Organisiert die ausführliche Rückschau und den Rahmen für die Präsentationen.", "lernende": "Reflektieren ihre Selbstwirksamkeit und präsentieren ihre Erfahrungen vor der Schulgemeinschaft." }
    ]
   },
+  "hoeren-hoerauftraege": {
+   "basis": "e43764a2",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Klärt die Hörsituation {zumThema} und nennt den ersten Auftrag.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Hören einmal und halten Thema oder Gesamteindruck fest." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Hören erneut und notieren mit dem zweiten Auftrag gezielt Einzelheiten." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Vergleichen ihre Ergebnisse und hören strittige Stellen noch einmal an." }
+   ]
+  },
   "impulsreferat": {
    "basis": "d858cbe4",
    "schritte": [
@@ -1138,6 +1264,15 @@
     { "gewicht": 4, "lehrkraft": "Begleitet die Partnerarbeit, ohne die Regel vorwegzunehmen.", "lernende": "Untersuchen zu zweit Gemeinsamkeiten und Unterschiede der Beispiele." },
     { "gewicht": 2, "lehrkraft": "Fordert dazu auf, eine Vermutung zur Regel in einem Satz festzuhalten.", "lernende": "Formulieren eine Hypothese zur zugrunde liegenden Regel." },
     { "gewicht": 3, "lehrkraft": "Gibt neue Testfälle aus und klärt am Ende die genaue Fassung der Regel.", "lernende": "Überprüfen ihre Regel an den Testfällen und formulieren sie genauer." }
+   ]
+  },
+  "input-anwendungs-wechsel": {
+   "basis": "dd891592",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Zeigt das Gesamtziel {zumThema} und erklärt genau den Baustein, den die erste Aufgabe erfordert.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Lösen die erste Teilaufgabe und halten einen Zwischenstand fest." },
+    { "gewicht": 3, "lehrkraft": "Gibt den zweiten Impuls.", "lernende": "Führen den neuen Schritt an einer weiteren Teilaufgabe aus." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Vergleichen und verbinden beide Teilergebnisse und prüfen den vollständigen Lösungsweg." }
    ]
   },
   "interaktives-whiteboard": {
@@ -1379,6 +1514,15 @@
     { "gewicht": 2, "lehrkraft": "Verweist auf passende Übungsbausteine in der Lerntheke oder im Wochenplan.", "lernende": "Wählen anhand ihres Ampelstatus passende Übungsbausteine aus." }
    ]
   },
+  "kontrastvergleich": {
+   "basis": "7478c3c1",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Zeigt zwei Beispiele {zumThema} nebeneinander und nennt die Vergleichsfrage.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Notieren Gemeinsamkeiten und Unterschiede." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Benennen das entscheidende Merkmal und begründen seine Wirkung." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Prüfen das Kriterium an einem dritten Beispiel." }
+   ]
+  },
   "kooperatives-skript": {
    "basis": "8a83764f",
    "schritte": [
@@ -1413,6 +1557,15 @@
     { "gewicht": 2, "lehrkraft": "Bittet, den nächsten konkreten Entwicklungsschritt im Raster zu markieren.", "lernende": "Markieren, welchen Schritt sie als Nächstes angehen wollen." }
    ]
   },
+  "kriterien-kartensortierung": {
+   "basis": "9c042bab",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Stellt Karten {zumThema} und ein Einteilungskriterium bereit.", "lernende": "" },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Klären die Kategorien und erstellen durch Zuordnen der Karten ein sortiertes Kartenfeld." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Begründen eine schwierige Zuordnung und vergleichen sie mit einer Alternative." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Überprüfen die Sortierung und verändern sie bei Bedarf." }
+   ]
+  },
   "kriteriengeleitete-beobachtung": {
    "basis": "de5f4d25",
    "schritte": [
@@ -1421,6 +1574,15 @@
     { "gewicht": 3, "lehrkraft": "", "lernende": "Halten ihre Beobachtungen als Zeichnung, Tabelle oder Text fest." },
     { "gewicht": 3, "lehrkraft": "Fragt beim Vergleich, was beobachtet und was gedeutet wurde.", "lernende": "Vergleichen ihre Protokolle und trennen Beobachtungen von Deutungen." },
     { "gewicht": 3, "lehrkraft": "Lenkt das Gespräch auf die Ausgangsfrage zurück.", "lernende": "Beziehen die Befunde auf die Frage und deuten sie." }
+   ]
+  },
+  "kriterienurteil": {
+   "basis": "f0101402",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Stellt eine Urteilsfrage {zumThema} und sammelt mögliche Kriterien.", "lernende": "Nennen mögliche Kriterien." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Wählen ein Kriterium und suchen passende Belege aus dem Material heraus." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Formulieren ihr Urteil mit Kriterium und Beleg und greifen ein Gegenargument auf." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Legen das Urteil einer zweiten Person vor und schärfen es nach der Rückfrage." }
    ]
   },
   "kugellager": {
@@ -1725,6 +1887,15 @@
     { "gewicht": 5, "lehrkraft": "Gibt vergleichbare Aufgaben ohne Lösungshilfen und prüft die Ergebnisse.", "lernende": "Lösen die Aufgaben vollständig ohne Hilfe." }
    ]
   },
+  "lueckentext": {
+   "basis": "a93c0b39",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Lässt den Text {zumThema} einmal ganz lesen und klärt das Thema.", "lernende": "Lesen den Text einmal ganz." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Ergänzen die Lücken aus dem Gedächtnis und nutzen erst danach die Wortbank." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Begründen zwei schwierige Lücken mit der Umgebung im Text." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Vergleichen und berichtigen den Text und lesen ihn noch einmal vollständig." }
+   ]
+  },
   "makerspace-tueftelwerkstatt": {
    "basis": "ba27b0e0",
    "schritte": [
@@ -2015,6 +2186,15 @@
     { "gewicht": 3, "lehrkraft": "Lenkt die Diskussion auf aktive und kritische Größen als mögliche Hebelpunkte.", "lernende": "Deuten die Hebelpunkte im System und diskutieren ihre Einordnung." }
    ]
   },
+  "parallelgruppen-synthese": {
+   "basis": "e86a1efe",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Stellt die Leitfrage {zumThema} vor und vergibt unterschiedliche Teilaufträge an feste Teams.", "lernende": "" },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Bearbeiten im Team ihren Teil und tragen den Befund in die gemeinsame Matrix ein." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Prüfen, welche Hinweise aus anderen Teilaufträgen ihre Ergebnisse ergänzen oder einschränken." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Vergleichen im Plenum die Befunde und formulieren eine gemeinsame Antwort mit mindestens zwei Teilbefunden." }
+   ]
+  },
   "parlamentssimulation": {
    "basis": "6e36ab6c",
    "schritte": [
@@ -2022,6 +2202,15 @@
     { "gewicht": 4, "lehrkraft": "Berät zum Verfahren, ohne in die inhaltlichen Aushandlungen einzugreifen.", "lernende": "Beraten in den Ausschüssen und handeln Änderungsanträge aus." },
     { "gewicht": 5, "lehrkraft": "Achtet darauf, dass das Präsidium die Debatte nach Geschäftsordnung führen kann.", "lernende": "Debattieren im Plenum unter Leitung des Präsidiums und stimmen abschließend ab." },
     { "gewicht": 3, "lehrkraft": "Beendet die Rollen ausdrücklich und leitet den Vergleich mit realen Politikprozessen an.", "lernende": "Steigen aus ihren Rollen aus und analysieren reale Politikprozesse im Vergleich." }
+   ]
+  },
+  "partnerabgleich": {
+   "basis": "6ea2ffbb",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Nennt eine gemeinsame Prüffrage {zumThema} und ein Kriterium.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Legen die Lösungswege nebeneinander und markieren die erste Abweichung." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Begründen beide ihren jeweiligen Schritt und prüfen ihn am Kriterium." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Halten das Ergebnis als Korrektur oder offene Frage fest und prüfen es gegen." }
    ]
   },
   "partnerarbeit": {
@@ -2039,6 +2228,15 @@
     { "gewicht": 4, "lehrkraft": "", "lernende": "Erschließen in Einzelarbeit ihr Teilgebiet und notieren die zentralen Punkte." },
     { "gewicht": 2, "lehrkraft": "Ermöglicht bei Bedarf kurze Treffen von A mit A und B mit B.", "lernende": "Klären Verständnislücken im gleichen Teilgebiet und bereiten ihre Erklärung vor." },
     { "gewicht": 5, "lehrkraft": "Beobachtet die Paare und prüft die gemeinsamen Übersichten auf fachliche Fehler.", "lernende": "Erklären sich im Ausgangspaar gegenseitig ihre Teile, fragen nach und sichern eine Gesamtübersicht." }
+   ]
+  },
+  "partneruebung-rollenwechsel": {
+   "basis": "3251634b",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Zeigt beide Rollen und die Prüfpunkte an einem Beispiel {zumThema}.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Führen in der ersten Rolle die Aufgabe aus und beschreiben dabei ihr Vorgehen." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Vergleichen in der zweiten Rolle mit den Prüfpunkten und geben einen Hinweis statt der Lösung." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Tauschen mit einer neuen Aufgabe die Rollen." }
    ]
   },
   "pecha-kucha": {
@@ -2262,6 +2460,15 @@
     { "gewicht": 3, "lehrkraft": "", "lernende": "Leiten aus dem Gedankenspiel umsetzbare Lösungsansätze ab." }
    ]
   },
+  "pruefen-mit-checkliste": {
+   "basis": "1b6f668b",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Klärt Prüfpunkte {zumThema} an einem Beispiel und woran ihre Erfüllung zu sehen ist.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Prüfen jeden Punkt am Ergebnis und vermerken ihn als erfüllt oder offen." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Benennen zu jedem offenen Punkt die Stelle oder den fehlenden Schritt." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Bessern nach und prüfen die offenen Punkte erneut." }
+   ]
+  },
   "punktabfrage": {
    "basis": "564be19d",
    "schritte": [
@@ -2270,6 +2477,15 @@
     { "gewicht": 2, "lehrkraft": "Sorgt dafür, dass möglichst gleichzeitig und ohne Absprache geklebt wird.", "lernende": "Kleben gleichzeitig und ohne Absprache ihre Punkte auf die Optionen." },
     { "gewicht": 3, "lehrkraft": "Notiert die Rangfolge und spricht Auffälligkeiten kurz an.", "lernende": "Zählen die Punkte aus und besprechen Auffälligkeiten." },
     { "gewicht": 2, "lehrkraft": "Hält fest, wie mit dem Ergebnis weitergearbeitet wird.", "lernende": "" }
+   ]
+  },
+  "quelleninterpretation": {
+   "basis": "cbd0d17c",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Nennt die Leitfrage {zumThema} und klärt, welche Angaben zur Quelle vorliegen.", "lernende": "" },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Lesen die Quelle und halten Verfasser, Zeit, Anlass, Adressaten und Kernaussagen mit Belegstellen fest." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Ordnen die Aussagen in ihren Zusammenhang ein und belegen Absicht und Perspektive am Wortlaut." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Beurteilen, was die Quelle zur Leitfrage beiträgt und was sie nicht belegen kann." }
    ]
   },
   "quellenkritik-faktencheck": {
@@ -2299,6 +2515,15 @@
     { "gewicht": 2, "lehrkraft": "Moderiert die Rückfragen und sorgt für Feedback nach den Kriterien.", "lernende": "Klären Rückfragen und geben Feedback entlang des Kriterienrasters." }
    ]
   },
+  "referenz-selbstabgleich": {
+   "basis": "025ee5a0",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Stellt eine Aufgabe {zumThema} und hält die Referenz zunächst verdeckt.", "lernende": "" },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Halten ihre eigene Lösung nachvollziehbar fest." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Öffnen die Referenz und markieren Unterschiede." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Korrigieren ihre eigene Lösung oder begründen eine zulässige Alternative." }
+   ]
+  },
   "reflexionsprompt": {
    "basis": "d150528f",
    "schritte": [
@@ -2321,6 +2546,15 @@
     { "gewicht": 1, "lehrkraft": "Kehrt die Zielfrage {zumThema} ins Gegenteil um und fragt, wie man garantiert scheitert.", "lernende": "" },
     { "gewicht": 3, "lehrkraft": "Hält die Fehler- und Sabotageideen sichtbar fest und drängt auf zügiges Sammeln.", "lernende": "Nennen zügig Ideen, wie man das Problem gezielt verschlimmern könnte." },
     { "gewicht": 4, "lehrkraft": "Geht mit der Gruppe jeden Punkt der Sammlung systematisch durch.", "lernende": "Kehren jede Sabotageidee in eine konkrete Gegenmaßnahme um." }
+   ]
+  },
+  "revision-zweitversuch": {
+   "basis": "f2f7a688",
+   "schritte": [
+    { "gewicht": 3, "lehrkraft": "Legt ein beobachtbares Merkmal {zumThema} fest und ermöglicht den ersten Versuch.", "lernende": "Führen den ersten Versuch aus." },
+    { "gewicht": 1, "lehrkraft": "", "lernende": "Vergleichen als zweite Person den Versuch mit dem Kriterium." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Begründen gemeinsam eine konkrete Änderung." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Führen den zweiten Versuch aus und dokumentieren die Veränderung am Kriterium." }
    ]
   },
   "reziprokes-lesen": {
@@ -2536,6 +2770,15 @@
     { "gewicht": 2, "lehrkraft": "Eröffnet ein Metagespräch über den Gesprächsverlauf.", "lernende": "Reflektieren, wie das Gespräch verlaufen ist." }
    ]
   },
+  "soll-ist-folgerung": {
+   "basis": "ad40eac7",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Klärt Maßstab, zulässige Toleranz und Datenquelle {zumThema}.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Erfassen die Istwerte mit Einheiten oder beobachtbaren Merkmalen." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Vergleichen Ist und Soll zeilenweise und beurteilen die Abweichungen." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Begründen für jede relevante Abweichung eine Maßnahme oder einen weiteren Prüfauftrag." }
+   ]
+  },
   "sos-modell": {
    "basis": "28778917",
    "schritte": [
@@ -2624,6 +2867,15 @@
     { "gewicht": 5, "lehrkraft": "Beobachtet die Arbeit an den Stationen und berät einzelne Lernende.", "lernende": "Bearbeiten Pflicht- und Wahlstationen in eigener Reihenfolge und im eigenen Tempo." },
     { "gewicht": 2, "lehrkraft": "Legt an jeder Station Material zur Selbstkontrolle bereit.", "lernende": "Kontrollieren an jeder Station ihre Ergebnisse selbst und vermerken dies auf dem Laufzettel." },
     { "gewicht": 2, "lehrkraft": "Moderiert zum Abschluss die gemeinsame Auswertung der Stationen.", "lernende": "Berichten ihre Erfahrungen und klären offene Fragen." }
+   ]
+  },
+  "stationsrotation-getaktet": {
+   "basis": "d663037c",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Verteilt die Teams auf Stationen {zumThema} und erläutert Zeitfenster, Wechselrichtung und gemeinsames Ziel.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Bearbeiten im Team eine Kernaufgabe und halten ihr Ergebnis auf einem Laufbogen fest." },
+    { "gewicht": 5, "lehrkraft": "Gibt das Signal zum Wechsel.", "lernende": "Wechseln nach demselben Plan, bis jedes Team alle Stationen erreicht hat." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Vergleichen ihre Befunde und leiten aus mehreren Stationen eine gemeinsame Erkenntnis ab." }
    ]
   },
   "stationstraining-bewegung": {
@@ -2810,6 +3062,15 @@
     { "gewicht": 1, "lehrkraft": "", "lernende": "Notieren kurz neue Begriffe und die erhaltenen Korrekturen." }
    ]
   },
+  "teach-back": {
+   "basis": "a6fea489",
+   "schritte": [
+    { "gewicht": 3, "lehrkraft": "Erklärt einen überschaubaren Zusammenhang oder Handlungsschritt {zumThema}.", "lernende": "" },
+    { "gewicht": 1, "lehrkraft": "Bittet offen um Wiedergabe und stellt damit die eigene Erklärung zur Prüfung.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Beschreiben das Verstandene in eigenen Worten oder zeigen den nächsten Schritt." },
+    { "gewicht": 3, "lehrkraft": "Gleicht die Wiedergabe mit dem gemeinten Vorgehen ab und erklärt bei Unklarheit anders.", "lernende": "Gleichen die Wiedergabe gemeinsam ab und erklären bei Unklarheit erneut zurück." }
+   ]
+  },
   "team-based-learning": {
    "basis": "5eb05f05",
    "schritte": [
@@ -2940,6 +3201,15 @@
     { "gewicht": 5, "lehrkraft": "Lenkt den Vergleich auf Stärken und Grenzen jedes Versuchs.", "lernende": "Vergleichen die Versuche und benennen, was trägt und wo sie scheitern." },
     { "gewicht": 3, "lehrkraft": "Führt die kanonische Lösung ein und stellt sie den Versuchen gegenüber.", "lernende": "Vergleichen die kanonische Lösung mit den eigenen Ansätzen." },
     { "gewicht": 2, "lehrkraft": "Hält die kritischen Merkmale der Lösung sichtbar fest.", "lernende": "Notieren die kritischen Merkmale in ihren Unterlagen." }
+   ]
+  },
+  "vermutungen-sammeln": {
+   "basis": "6f5e58f2",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Zeigt eine Frage oder ein Phänomen {zumThema} und gibt Bedenkzeit.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Notieren oder nennen eine eigene Vermutung mit kurzem Grund." },
+    { "gewicht": 2, "lehrkraft": "Hält unterschiedliche Vermutungen ohne Bewertung sichtbar fest.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Prüfen nach der Erarbeitung die Vermutungen am Befund und berichtigen sie." }
    ]
   },
   "verschachteltes-ueben": {
@@ -3095,6 +3365,15 @@
     { "gewicht": 2, "lehrkraft": "Leitet die Vorstellung der Ergebnisse und die Reflexion der Quellenarbeit an.", "lernende": "Stellen ihre Ergebnisse vor und reflektieren den Umgang mit den Quellen." }
    ]
   },
+  "wenn-dann-planung": {
+   "basis": "d4f41656",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Zeigt an einem unverfänglichen Beispiel den Unterschied zwischen Ziel und Auslöser.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Beschreiben eine beobachtbare Situation oder ein typisches Hindernis {zumThema}." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Vervollständigen den Satz „Wenn …, dann werde ich …“ mit einer ausführbaren Handlung." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Spielen ein mögliches Hindernis durch und passen den Plan bei Bedarf an." }
+   ]
+  },
   "werkstattunterricht": {
    "basis": "732cd371",
    "schritte": [
@@ -3121,6 +3400,15 @@
     { "gewicht": 1, "lehrkraft": "Mischt die Gruppen gezielt neu, etwa durch Durchzählen, sodass alle Perspektiven zusammenkommen.", "lernende": "Wechseln in ihre neu gemischten Gruppen." },
     { "gewicht": 5, "lehrkraft": "Gibt für die zweite Runde sechs bis zehn Minuten Zeit.", "lernende": "Stellen die Kernpunkte ihrer Ursprungsgruppe vor, vergleichen sie und entwickeln eine gemeinsame Position." },
     { "gewicht": 2, "lehrkraft": "Bündelt die Ergebnisse kurz im Plenum und ordnet sie fachlich ein.", "lernende": "Berichten knapp die gemeinsame Position ihrer Gruppe." }
+   ]
+  },
+  "wirkungskette": {
+   "basis": "66da2883",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Legt Anfang und Ende einer Kette {zumThema} fest und ergänzt gemeinsam mit der Gruppe ein Glied.", "lernende": "Ergänzen gemeinsam ein Glied." },
+    { "gewicht": 3, "lehrkraft": "", "lernende": "Suchen Ursachen, Zwischenschritte und Folgen aus dem Material heraus." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Ordnen die Glieder, verbinden sie mit Pfeilen und begründen jeden Pfeil mit einem Satz." },
+    { "gewicht": 2, "lehrkraft": "", "lernende": "Prüfen, was geschieht, wenn ein Glied wegfällt oder sich ändert." }
    ]
   },
   "wochenplanarbeit": {

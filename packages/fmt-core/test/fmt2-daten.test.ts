@@ -382,9 +382,10 @@ describe('FMT 2.0: Daten nach Durchsicht 3 (Tor D3)', () => {
     expect(di.map((e) => `${e.grad}/${e.evidenzBezug}/${e.quelle}`)).toEqual(['B/methode/Rosenshine 2012', 'B/programm/Stockard et al. 2018']);
     for (const e of di) expect(e.geltung).toBeTruthy();
     expect(by('klassenrat').evidenz).toHaveLength(1);
-    // Hattie stays only where the finding names the synthesis (Microteaching) or the feedback review (Votum-Ei).
+    // Hattie stays only where the finding names the synthesis (Microteaching) or the feedback review (Votum-Ei, Zweitversuch: Wisniewski,
+    // Zierer & Hattie 2020).
     const mitHattie = D.bausteine.filter((b) => b.evidenz.some((e) => /Hattie/.test(`${e.quelle} ${e.befund}`))).map((b) => b.kennung).sort();
-    expect(mitHattie).toEqual(['microteaching', 'votum-ei']);
+    expect(mitHattie).toEqual(['microteaching', 'revision-zweitversuch', 'votum-ei']);
     expect(by('microteaching').evidenz[0].grad).toBe('C');
     expect(by('microteaching').evidenz[0].umstritten).toMatch(/^Transfer in komplexe Alltagsklassen.*Wecker et al\. 2016\)$/);
     expect(by('mastery-learning-bloom').evidenz[0]).toMatchObject({ grad: 'B', quelle: 'Kulik, Kulik & Bangert-Drowns (1990)' });

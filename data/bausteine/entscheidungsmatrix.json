@@ -1,0 +1,174 @@
+{
+  "kennung": "entscheidungsmatrix",
+  "name": "Entscheidungsmatrix",
+  "alternativname": [
+    "Nutzwertanalyse",
+    "Gewichtete Bewertungstabelle"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine Gruppe vergleicht mehrere Möglichkeiten in einer Tabelle: Sie legt Kriterien fest, bewertet jede Möglichkeit mit Punkten oder Zeichen, gewichtet bei Bedarf und begründet die Entscheidung.",
+  "piktogramm": "diskurs",
+  "ansatz": [
+    "diskurs"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "problemloesen"
+  ],
+  "handlung": [
+    "act.judge",
+    "act.compare"
+  ],
+  "handlungNeben": [
+    "act.justify",
+    "act.execute_procedure",
+    "act.analyse"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb3",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "bewerten"
+  ],
+  "vorbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 40,
+  "gruppeMin": 2,
+  "gruppeMax": 32,
+  "vorbereitungMin": 20,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bei mehreren Möglichkeiten entscheidet oft der erste Eindruck. Welche Gesichtspunkte wie viel gezählt haben, bleibt unklar.",
+  "durchfuehrung": [
+    "Die Entscheidungsfrage und die Möglichkeiten vorstellen.",
+    "Kriterien auswählen, Muss-Kriterien abtrennen und die übrigen gewichten.",
+    "Jede Möglichkeit je Kriterium mit Punkten bewerten und die Punkte verrechnen.",
+    "Ein Gewicht ändern, prüfen, ob das Ergebnis stabil bleibt, und die Entscheidung begründen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Kriterien vor der Bewertung festlegen und gewichten"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Entscheidung aus der Tabelle begründen und prüfen"
+    }
+  ],
+  "material": [
+    "Zwei bis vier Möglichkeiten mit vergleichbaren Angaben",
+    "Tabelle mit Spalten für Kriterien, Gewicht und Bewertung"
+  ],
+  "variante": [
+    "Nur mit Plus und Minus statt mit Punkten arbeiten",
+    "Gruppen gewichten aus verschiedenen Rollen"
+  ],
+  "hinweis": "Die Punktabfrage zeigt Vorlieben einer Gruppe durch Klebepunkte. Hier wird jede Möglichkeit an offengelegten Kriterien bewertet.",
+  "qualitaetsrisiko": [
+    "Die Punktsumme wird für eine objektive Antwort gehalten.",
+    "Gewichte werden so gewählt, dass die bevorzugte Möglichkeit gewinnt."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "Ein Training in Entscheidungsstrategien verbesserte in der Oberstufe die Entscheidungskompetenz, auch noch nach drei Monaten (386 Lernende). Die Trainierten schlossen Möglichkeiten aber häufiger ganz aus und nutzten weniger Belege als die Kontrollgruppe.",
+      "quelle": "Gresch, Hasselhorn & Bögeholz 2013; Gresch, Hasselhorn & Bögeholz 2017; ISB Bayern, Entscheidungsmatrix",
+      "geltung": "Oberstufe, Fragen nachhaltiger Entwicklung, Lernprogramm am Computer",
+      "umstritten": "Geprüft wurden mehrere Strategien zusammen, nicht die gewichtete Tabelle allein. Gerade das vollständige Abwägen, das die Tabelle verlangt, vermieden die Trainierten eher"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Gresch, Hasselhorn & Bögeholz 2013 – Training in Decision-Making Strategies",
+      "url": "https://doi.org/10.1080/09500693.2011.617789",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Gresch, Hasselhorn & Bögeholz 2017 – Enhancing Decision-Making in STSE Education",
+      "url": "https://doi.org/10.1007/s11165-015-9491-9",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "ISB Bayern – Entscheidungsmatrix (Methode für Gruppenentscheidungen, ohne Gewichtung)",
+      "url": "https://www.schulentwicklung.isb.bayern.de/fileadmin/user_upload/Schulentwicklung/Schulentwicklungsmoderation/Bearbeiten/Entscheidungsmatrix.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.55,
+    "y": 2.7
+  }
+}

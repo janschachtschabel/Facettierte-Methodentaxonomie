@@ -3026,6 +3026,224 @@
           "je": "gruppe"
         }
       ]
+    },
+    "getaktete-ergebnisrunde": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "kriterien-kartensortierung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "teach-back": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "stationsrotation-getaktet": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema",
+        "allgemein"
+      ]
+    },
+    "ablaufkarten": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "partnerabgleich": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "revision-zweitversuch": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "fall-in-etappen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "parallelgruppen-synthese": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "input-anwendungs-wechsel": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "referenz-selbstabgleich": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "codierendes-lesen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "bild-leitfrage": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "soll-ist-folgerung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "wenn-dann-planung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "ergebnissicherung-plenum": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "quelleninterpretation": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "diagramm-auswerten": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "vermutungen-sammeln": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "allgemein"
+      ]
+    },
+    "kontrastvergleich": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "aussagen-pruefen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "bewegungsspiel-signal": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein",
+        "allgemein"
+      ]
+    },
+    "begriffe-verkoerpern": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "hoeren-hoerauftraege": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "figurenimpuls": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "allgemein",
+        "thema"
+      ]
+    },
+    "partneruebung-rollenwechsel": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "pruefen-mit-checkliste": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "kriterienurteil": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "wirkungskette": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "lueckentext": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "bedingung-veraendern": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "entscheidungsmatrix": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
     }
   }
 }

@@ -1,0 +1,176 @@
+{
+  "kennung": "kriterienurteil",
+  "name": "Begründetes Urteil mit Kriterien",
+  "alternativname": [
+    "Kriteriengeleitete Urteilsbildung",
+    "Schriftliche Urteilsbildung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende beantworten eine strittige Frage schriftlich oder mündlich mit einem eigenen Urteil: Sie legen ihre Kriterien offen, belegen das Urteil am Material und berücksichtigen, was dagegen spricht.",
+  "piktogramm": "debatte",
+  "ansatz": [
+    "diskurs"
+  ],
+  "fachbereich": [
+    "gesellschaft"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "problemloesen",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.judge",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.read",
+    "act.analyse",
+    "act.present",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb3",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "bewerten"
+  ],
+  "vorbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 30,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Nach einer Diskussion bleibt es oft bei der Meinung. Maßstab, Beleg und Gegenposition fehlen im eigenen Urteil.",
+  "durchfuehrung": [
+    "Die Urteilsfrage stellen und mögliche Kriterien sammeln.",
+    "Ein Kriterium wählen und passende Belege aus dem Material heraussuchen.",
+    "Das Urteil mit Kriterium und Beleg formulieren und ein Gegenargument aufgreifen.",
+    "Das Urteil einer zweiten Person vorlegen und nach ihrer Rückfrage schärfen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Kriterium offenlegen und am Material belegen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Gegenargument im Urteil beantworten"
+    }
+  ],
+  "material": [
+    "Strittige Frage mit Material für beide Seiten",
+    "Aufbauhilfe mit Urteil, Kriterium, Beleg und Gegenargument"
+  ],
+  "variante": [
+    "Sachurteil und Werturteil getrennt formulieren",
+    "Das Urteil mündlich in einer Minute vortragen"
+  ],
+  "hinweis": "Die dynamische Urteilsbildung führt eine Gruppe im Gespräch durch mehrere Schritte. Hier legt jede Person ein eigenes, prüfbares Urteil vor.",
+  "qualitaetsrisiko": [
+    "Das Urteil nennt eine Meinung, aber kein Kriterium.",
+    "Das Gegenargument wird nur erwähnt und nicht beantwortet."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "In einer 8. Klasse schrieben Lernende nach einem Training im historischen Argumentieren sachlich genauere und überzeugendere Texte als eine Kontrollgruppe. Das gilt für die Lernenden, die die geübten Strategien sicher beherrschten. In einer zweiten Studie mit 84 Studierenden half eine Einführung in Kriterien, Argument und Gegenargument zu verbinden.",
+      "quelle": "De La Paz 2005; Nussbaum & Schraw 2007; bpb 2004",
+      "geltung": "Geschichte in der Sekundarstufe I, Meinungstexte in der Hochschule",
+      "umstritten": "Untersucht wurden Trainings, in der 8. Klasse über 22 Tage. Eine einzelne Schreibphase ohne Vorbereitung wurde nicht geprüft"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "De La Paz 2005 – Effects of Historical Reasoning Instruction and Writing Strategy Mastery",
+      "url": "https://doi.org/10.1037/0022-0663.97.2.139",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Nussbaum & Schraw 2007 – Promoting Argument-Counterargument Integration in Students’ Writing",
+      "url": "https://doi.org/10.3200/jexe.76.1.59-92",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung 2004 – Regel 4: Einzelurteile entwickeln",
+      "url": "https://www.bpb.de/lernen/methoden/46933/regel-4-einzelurteile-entwickeln/",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.3,
+    "y": 2.6
+  }
+}

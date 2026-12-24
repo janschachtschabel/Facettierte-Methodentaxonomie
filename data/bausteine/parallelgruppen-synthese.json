@@ -1,0 +1,182 @@
+{
+  "kennung": "parallelgruppen-synthese",
+  "name": "Parallele Teilaufträge mit gemeinsamer Synthese",
+  "alternativname": [
+    "Teilgruppen mit Ergebnissynthese",
+    "Arbeitsteilige Gesamtauswertung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Mehrere Teams bearbeiten gleichzeitig verschiedene Teilfragen. Erst die Zusammenführung der Teilergebnisse ermöglicht eine gemeinsame Antwort.",
+  "piktogramm": "stationen",
+  "ansatz": [
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r3",
+  "lernfunktion": [
+    "anwendung",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.compare"
+  ],
+  "handlungNeben": [
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "grossform",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 25,
+  "dauerMax": 90,
+  "gruppeMin": 6,
+  "gruppeMax": 36,
+  "vorbereitungMin": 25,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Einzelberichte stehen oft unverbunden nebeneinander. Die gemeinsame Aufgabe verlangt einen begründeten Zusammenhang zwischen mehreren Beiträgen.",
+  "durchfuehrung": [
+    "Die Leitfrage vorstellen und unterschiedliche Teilaufträge an feste Teams vergeben.",
+    "Jedes Team bearbeitet seinen Teil und trägt den Befund in die gemeinsame Matrix ein.",
+    "Die Teams prüfen, welche Hinweise aus anderen Teilaufträgen ihre Ergebnisse ergänzen oder einschränken.",
+    "Im Plenum die Befunde vergleichen und eine gemeinsame Antwort mit mindestens zwei Teilbefunden formulieren."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Parallele Bearbeitung verschiedener Teilfragen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Gemeinsame Synthese der Teilbefunde"
+    }
+  ],
+  "slot": [
+    {
+      "kennung": "auftrag",
+      "name": "Parallele Bearbeitung verschiedener Teilfragen",
+      "lernfunktion": [
+        "anwendung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    },
+    {
+      "kennung": "abgleich",
+      "name": "Gemeinsame Synthese der Teilbefunde",
+      "lernfunktion": [
+        "konsolidierung"
+      ],
+      "reichweite": "r2",
+      "pflicht": true
+    }
+  ],
+  "material": [
+    "Teilaufträge mit gemeinsamer Leitfrage",
+    "Gemeinsame Ergebnismatrix"
+  ],
+  "variante": [
+    "Eine Redaktion verdichtet die Ergebnisse und legt sie zur Prüfung vor."
+  ],
+  "hinweis": "Die Gruppen bleiben bestehen. Beim Gruppenpuzzle wechseln die Expertinnen und Experten in andere Gruppen. Eine reine Präsentationsrunde erfüllt die Syntheseanforderung nicht.",
+  "qualitaetsrisiko": [
+    "Ein einzelner Teilauftrag beantwortet bereits die Leitfrage.",
+    "Die Zusammenführung bleibt der Lehrkraft überlassen."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Als themendifferenzierte Gruppenarbeit beschrieben. In einer Studie mit 78 Studierenden half es Lernenden mit wenig Vorwissen beim Transfer, wenn nur der Kontext und nicht das Kernwissen auf die Gruppenmitglieder verteilt war.",
+      "quelle": "Reich (Hg.) 2010 ff.; Deiglmayr & Schalk 2015",
+      "geltung": "Schule allgemein (Beschreibung); Hochschule (Studie)",
+      "umstritten": "Der Befund mahnt zur Vorsicht: Teilen sich die Gruppen das Kernwissen auf, müssen am Ende alle über das Ganze verfügen. Die Studie untersuchte ein Gruppenpuzzle in Dreiergruppen"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Reich (Hg.) 2010 ff. – Methodenpool: Gruppenarbeit",
+      "url": "https://www.uni-koeln.de/hf/konstrukt/didaktik/download/gruppenarbeit.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Deiglmayr & Schalk 2015 – Weak versus strong knowledge interdependence",
+      "url": "https://doi.org/10.1016/j.learninstruc.2015.08.003",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.65,
+    "y": 2.1
+  }
+}

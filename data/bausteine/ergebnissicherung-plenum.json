@@ -1,0 +1,168 @@
+{
+  "kennung": "ergebnissicherung-plenum",
+  "name": "Ergebnissicherung im Plenum",
+  "alternativname": [
+    "Plenare Ergebnissicherung",
+    "Gemeinsame Ergebnissicherung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Die Lerngruppe trägt Arbeitsergebnisse zusammen, klärt Abweichungen und hält eine geprüfte Kernaussage fest, mit der alle weiterarbeiten.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "instruktion"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.compare",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.present",
+    "act.justify",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "vorbedingung": [
+    "loesungsversuche"
+  ],
+  "nachbedingung": [
+    "konzept-gesichert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 6,
+  "gruppeMax": 36,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Nach einer Arbeitsphase liegen verschiedene, teils fehlerhafte Ergebnisse vor. Ohne gemeinsame Klärung bleibt offen, was gilt.",
+  "durchfuehrung": [
+    "Die Ausgangsfrage aufgreifen und zwei bis drei Ergebnisse auswählen, die sich unterscheiden.",
+    "Die ausgewählten Ergebnisse vorstellen und Übereinstimmungen und Abweichungen benennen.",
+    "Abweichungen am Material prüfen und falsche Ergebnisse begründet berichtigen.",
+    "Eine gemeinsame Kernaussage formulieren, festhalten und die eigene Aufzeichnung danach berichtigen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Vorliegende Ergebnisse vergleichen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Geprüfte Kernaussage gemeinsam festhalten"
+    }
+  ],
+  "material": [
+    "Ergebnisse der vorangegangenen Arbeitsphase",
+    "Tafel oder digitale Tafel"
+  ],
+  "variante": [
+    "Teilergebnisse in einer gemeinsamen Tabelle ordnen und daraus einen Merksatz ableiten"
+  ],
+  "hinweis": "Die getaktete Ergebnisrunde gibt mehreren Gruppen nacheinander Redezeit. Hier geht es um die geprüfte gemeinsame Aussage. Beim entwickelnden Tafelbild entsteht die Übersicht dagegen im Gespräch, ohne vorherige Arbeitsergebnisse.",
+  "qualitaetsrisiko": [
+    "Die Lehrkraft schreibt die Lösung an, ohne auf die Ergebnisse der Lernenden einzugehen.",
+    "Fehlerhafte Ergebnisse bleiben unberichtigt in den Heften stehen."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Unterrichtsphase belegt. Für das Unterrichtsgespräch im Fach Mathematik gibt es ein ausgearbeitetes Vorgehen: Lösungen beobachten, auswählen, ordnen und verbinden. Eine Wirkungsstudie zur Ergebnissicherung im Plenum wurde nicht gefunden.",
+      "quelle": "Stein et al. 2008; Lehrkräftefortbildung Baden-Württemberg 2011; Universität Potsdam 2017",
+      "geltung": "Schule allgemein; ausgearbeitet für den Mathematikunterricht"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Stein et al. 2008 – Orchestrating Productive Mathematical Discussions",
+      "url": "https://doi.org/10.1080/10986060802229675",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Lehrkräftefortbildung Baden-Württemberg 2011 – Methodenblatt Gruppenarbeit",
+      "url": "https://lehrerfortbildung-bw.de/st_if/bs/if/unterrichtsgestaltung/methodenblaetter/gruppenarbeit.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Universität Potsdam 2017 – Methodenpool: Ergebnissicherung",
+      "url": "https://www.uni-potsdam.de/de/meprooek/index/methodenpool/unterrichtsphasen/ergebnissicherung",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.8,
+    "y": 1.6
+  }
+}

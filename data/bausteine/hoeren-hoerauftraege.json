@@ -1,0 +1,165 @@
+{
+  "kennung": "hoeren-hoerauftraege",
+  "name": "Mehrmaliges Hören mit wechselndem Hörauftrag",
+  "alternativname": [
+    "Zweistufiges Hören",
+    "Global- und Detailhören"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende hören einen Text oder ein Musikstück mindestens zweimal. Der erste Auftrag gilt dem Gesamteindruck, der zweite einzelnen Informationen oder Merkmalen.",
+  "piktogramm": "sprache",
+  "ansatz": [
+    "uebung"
+  ],
+  "fachbereich": [
+    "sprachen"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen"
+  ],
+  "handlung": [
+    "act.listen_watch",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb1",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Beim einmaligen Hören ohne Auftrag versuchen Lernende, alles zu erfassen, und behalten wenig.",
+  "durchfuehrung": [
+    "Die Hörsituation klären und den ersten Auftrag nennen.",
+    "Einmal hören und Thema oder Gesamteindruck festhalten.",
+    "Erneut hören und mit dem zweiten Auftrag gezielt Einzelheiten notieren.",
+    "Ergebnisse vergleichen und strittige Stellen noch einmal anhören."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Erster Durchgang mit Auftrag zum Gesamteindruck"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Weiterer Durchgang mit gezieltem Auftrag"
+    }
+  ],
+  "material": [
+    "Kurzer Hörtext oder Musikausschnitt",
+    "Hörauftrag je Durchgang"
+  ],
+  "variante": [
+    "Den Hörtext beim zweiten Durchgang mitlesen",
+    "Zwei Fassungen derselben Musik vergleichen"
+  ],
+  "hinweis": "Beim Lern-Podcast steuert jede Person Tempo und Wiederholung selbst. Hier hört die Lerngruppe gemeinsam mit festgelegten Aufträgen.",
+  "qualitaetsrisiko": [
+    "Beide Durchgänge haben denselben Auftrag.",
+    "Zu viele Detailfragen verhindern das Zuhören."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Globales, selektives und detailliertes Hören sind in den Vergleichsarbeiten Englisch verankert. In einer Studie mit 160 Studierenden half eine inhaltliche Vorbereitung am meisten, danach das wiederholte Hören.",
+      "quelle": "IQB 2024 (VERA-8 Englisch); Chang & Read 2006",
+      "geltung": "Fremdsprachenunterricht der Schule (VERA-8) und Hochschule (Studie in Taiwan)",
+      "umstritten": "Zur Abfolge von Gesamteindruck und Einzelheiten wurde keine Wirkungsstudie gefunden, ebenso nicht zum Musikhören"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "IQB 2024 – VERA-8 Englisch, Didaktische Handreichung",
+      "url": "https://www.iqb.hu-berlin.de/media/exercise_group_files/VERA-8_Englisch_Download/V8_2024_ENG_Did_Hdrg_Teil_I_II.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Chang & Read 2006 – The Effects of Listening Support",
+      "url": "https://doi.org/10.2307/40264527",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.4,
+    "y": 1.6
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "kennung": "pruefen-mit-checkliste",
+  "name": "Prüfen mit Checkliste",
+  "alternativname": [
+    "Checklistenprüfung",
+    "Gegenprüfung mit Prüfbogen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende prüfen ein Ergebnis oder eine Ausführung Punkt für Punkt mit einer kurzen Liste, halten Abweichungen fest und bessern nach.",
+  "piktogramm": "feedback",
+  "ansatz": [
+    "diagnose-feedback"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "metakognition",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.monitor_adjust",
+    "act.judge"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.describe"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "selbstkontrolle",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "bewerten"
+  ],
+  "vorbedingung": [
+    "loesungsversuche"
+  ],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 1,
+  "gruppeMax": 36,
+  "vorbereitungMin": 15,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende halten eine Arbeit für fertig, ohne sie gezielt durchzusehen. Einzelne Fehler oder fehlende Schritte fallen dann erst später auf.",
+  "durchfuehrung": [
+    "Prüfpunkte an einem Beispiel klären: Woran ist zu sehen, dass der Punkt erfüllt ist?",
+    "Jeden Punkt am Ergebnis prüfen und erfüllt oder offen vermerken.",
+    "Zu jedem offenen Punkt die Stelle oder den fehlenden Schritt benennen.",
+    "Nachbessern und die offenen Punkte erneut prüfen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Beobachtbare Prüfpunkte einzeln entscheiden"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Offene Punkte nachbessern und erneut prüfen"
+    }
+  ],
+  "material": [
+    "Checkliste mit fünf bis acht beobachtbaren Prüfpunkten",
+    "Eigenes oder fremdes Arbeitsergebnis"
+  ],
+  "variante": [
+    "Zu zweit gegenseitig prüfen",
+    "Die Ausführung einer Handlung statt eines Ergebnisses beobachten"
+  ],
+  "hinweis": "Peer-Feedback beschreibt Stärken und gibt Hinweise oder stuft die Güte ein. Hier wird bei jedem Punkt nur entschieden, ob er erfüllt ist. Die Ich-kann-Checkliste begleitet eine ganze Einheit.",
+  "qualitaetsrisiko": [
+    "Punkte werden abgehakt, ohne am Ergebnis nachzusehen.",
+    "Die Prüfpunkte sind so allgemein, dass jede Arbeit sie erfüllt."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Werkzeuge, mit denen Lernende ihr eigenes Lernen beobachten, verbessern die Leistung mit mittlerem Effekt (32 Studien, d = 0,42). Eine Wirkungsstudie zur Prüfung mit Checklisten im Unterricht wurde nicht gefunden.",
+      "quelle": "Dignath et al. 2023; Landesinstitut für Schule Nordrhein-Westfalen, Peer-Kontrolle",
+      "geltung": "Selbstbeobachtung mit Lerntagebüchern, Portfolios und Bewertungsrastern",
+      "umstritten": "Die Übertragung auf kurze Prüflisten ist eine Annahme"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Dignath et al. 2023 – Metaanalyse zu Werkzeugen der Selbstbeobachtung",
+      "url": "https://doi.org/10.1007/s10648-023-09718-4",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Landesinstitut für Schule Nordrhein-Westfalen – Peer-Kontrolle mit Checkliste (M 30c)",
+      "url": "https://www.schulentwicklung.nrw.de/cms/upload/ue-englisch/modul_2/leitfaden_3/m-30c.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.3,
+    "y": 1.7
+  }
+}

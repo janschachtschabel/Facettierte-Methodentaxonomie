@@ -1,0 +1,169 @@
+{
+  "kennung": "bild-leitfrage",
+  "name": "Bilderschließung mit offener Leitfrage",
+  "alternativname": [
+    "Bildimpuls mit offener Frage",
+    "Fragengestützte Bildbetrachtung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine offene Frage lenkt die erste Bildbetrachtung. Die Gruppe trennt sichtbare Einzelheiten von Vermutungen und prüft Deutungen am Bild.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "visualisierung",
+    "diskurs"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "orientierung",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.observe",
+    "act.describe"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain",
+    "act.justify",
+    "act.ask"
+  ],
+  "aufgabentyp": [
+    "konfrontation",
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "partner"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial",
+    "fb-lehrkraft"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 36,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Erste Eindrücke werden leicht mit gesicherten Beobachtungen verwechselt.",
+  "durchfuehrung": [
+    "Das Bild zusammen mit einer offenen Leitfrage zeigen.",
+    "Einzelheiten benennen und am Bild lokalisieren.",
+    "Mehrere mögliche Deutungen für dieselben Details sammeln.",
+    "Eine Deutung mit sichtbaren Hinweisen stützen und offene Fragen festhalten."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Offene Frage vor Betrachtung"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Deutung auf Bildbefunde beziehen"
+    }
+  ],
+  "material": [
+    "Bild mit mehreren plausiblen Lesarten",
+    "Zweispaltige Übersicht für Befunde und Deutungen"
+  ],
+  "variante": [
+    "Ausschnitt vor dem Gesamtbild zeigen",
+    "Zu zweit eine alternative Lesart prüfen"
+  ],
+  "hinweis": "Die Leitfrage liegt von Beginn an vor. Beginnt die Betrachtung ohne Kommentar, passt zunächst der stumme Impuls.",
+  "qualitaetsrisiko": [
+    "Eine suggestive Frage legt die Lösung fest.",
+    "Ungestützte Zuschreibungen werden als Tatsachen übernommen."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "Verwandt sind die Visual Thinking Strategies, bei denen offene Fragen die Bildbetrachtung lenken. In einer Übersicht aus der medizinischen Ausbildung zeigten 5 von 11 Studien eine gesichert bessere Beobachtung. Ein begleiteter Museumsbesuch stärkte in einer großen Zufallsstudie das kritische Betrachten von Kunst.",
+      "quelle": "Cerqueira et al. 2023; Bowen, Greene & Kisida 2014",
+      "geltung": "Medizinische Ausbildung; Kunst und Museumsbesuch mit der Schule",
+      "umstritten": "Zur einzelnen Leitfrage am Bild im Fachunterricht wurde keine Wirkungsstudie gefunden. Die Übersicht nennt methodische Mängel der Studien"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Cerqueira et al. 2023 – Übersicht zu Visual Thinking Strategies in der medizinischen Ausbildung",
+      "url": "https://doi.org/10.1186/s12909-023-04470-3",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Bowen, Greene & Kisida 2014 – Learning to Think Critically: A Visual Art Experiment",
+      "url": "https://doi.org/10.3102/0013189X13512675",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.62,
+    "y": 1.7
+  }
+}

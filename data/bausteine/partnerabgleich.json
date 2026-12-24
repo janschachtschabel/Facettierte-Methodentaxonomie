@@ -1,0 +1,164 @@
+{
+  "kennung": "partnerabgleich",
+  "name": "Partnerabgleich mit Klärung",
+  "alternativname": [
+    "Lösungsabgleich im Tandem",
+    "Partnervergleich mit Klärung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Zwei Lernende vergleichen getrennt erarbeitete Lösungen, untersuchen Abweichungen und dokumentieren eine begründete Korrektur oder offene Frage.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.compare",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.justify",
+    "act.monitor_adjust",
+    "act.create"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 4,
+  "dauerMax": 14,
+  "gruppeMin": 2,
+  "gruppeMax": 36,
+  "vorbereitungMin": 12,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Eine gemeinsame Lösung kann verdecken, an welcher Stelle zwei Denkwege auseinanderlaufen.",
+  "durchfuehrung": [
+    "Eine gemeinsame Prüffrage und ein Kriterium nennen.",
+    "Die Lösungswege nebeneinanderlegen und die erste Abweichung markieren.",
+    "Beide begründen den jeweiligen Schritt und prüfen ihn am Kriterium.",
+    "Das Ergebnis des Abgleichs als Korrektur oder offene Frage festhalten und gegenprüfen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Zwei individuelle Wege vergleichen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Abweichung nachvollziehbar klären"
+    }
+  ],
+  "material": [
+    "Zwei individuelle Lösungen zur selben Aufgabe"
+  ],
+  "variante": [
+    "Bei gleichem Ergebnis unterschiedliche Wege untersuchen"
+  ],
+  "hinweis": "Anders als bei allgemeiner Partnerarbeit liegen zu Beginn zwei unabhängig erzeugte Lösungen vor. Eine Plenumsphase ist optional.",
+  "qualitaetsrisiko": [
+    "Die schnellere Person gibt das Ergebnis vor.",
+    "Beide übernehmen eine falsche Lösung ohne Begründung."
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Gegenseitiges Beurteilen unter Lernenden verbessert die Leistung mit kleinem bis mittlerem Effekt (54 Studien, g = 0,31). Es wirkt nicht besser als Selbstbewertung.",
+      "quelle": "Double, McGrane & Hopfenbeck 2020; Krüßel 2011",
+      "geltung": "Alle Stufen von der Grundschule bis zur Hochschule",
+      "umstritten": "Die Metaanalyse untersucht Peer-Assessment allgemein. Zum Abgleich zweier fertiger Lösungen wurde nur eine Methodenbeschreibung gefunden"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Double, McGrane & Hopfenbeck 2020 – Metaanalyse zu Peer-Assessment",
+      "url": "https://doi.org/10.1007/s10648-019-09510-3",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Krüßel 2011 – Kontrolle im Tandem (Bildungsserver Hamburg)",
+      "url": "https://bildungsserver.hamburg.de/resource/blob/707986/d95a3b22d8c0b9531cbf352e9f097480/kontrolle-im-tandem-data.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.79,
+    "y": 1.9
+  }
+}

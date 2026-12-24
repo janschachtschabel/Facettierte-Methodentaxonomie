@@ -1,0 +1,163 @@
+{
+  "kennung": "bedingung-veraendern",
+  "name": "Eine Bedingung gezielt verändern",
+  "alternativname": [
+    "Kontrollierte Variation",
+    "Parametervariation"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende ändern in einem Versuch, einem Modell, einer Rechnung oder einem Fall eine Größe, lassen alles andere gleich und vergleichen das Ergebnis mit dem vorherigen Durchgang.",
+  "piktogramm": "experiment",
+  "ansatz": [
+    "forschend"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen",
+    "problemloesen"
+  ],
+  "handlung": [
+    "act.investigate",
+    "act.compare"
+  ],
+  "handlungNeben": [
+    "act.explain",
+    "act.execute_procedure",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "analysieren"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 30,
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 15,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Werden mehrere Dinge zugleich geändert, lässt sich nicht sagen, was die Wirkung ausgelöst hat.",
+  "durchfuehrung": [
+    "Den Ausgangszustand zeigen und klären, welche Größe verändert wird und was gleich bleibt.",
+    "Vorhersagen, wie sich das Ergebnis ändert.",
+    "Eine Größe ändern, durchführen oder neu berechnen und das Ergebnis eintragen.",
+    "Beide Durchgänge vergleichen und die Wirkung der Änderung begründen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Genau eine Größe ändern und die übrigen gleich lassen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Vorher und nachher begründet vergleichen"
+    }
+  ],
+  "material": [
+    "Versuch, Modell oder Rechnung mit veränderbarer Größe",
+    "Tabelle für Ausgangswert, Änderung und Ergebnis"
+  ],
+  "variante": [
+    "Eine Annahme in einer Kostenrechnung ändern und den Umschlagpunkt suchen",
+    "Dieselbe Größe in mehreren Stufen verändern"
+  ],
+  "hinweis": "Bei der Versuchsplanung entwerfen Lernende den ganzen Versuch. Beim variierenden Üben geht es um sicheres Können. Hier zeigt eine einzige Änderung, wovon das Ergebnis abhängt.",
+  "qualitaetsrisiko": [
+    "Mehrere Größen ändern sich zugleich, ohne dass es auffällt.",
+    "Die Ergebnisse werden notiert, aber nicht verglichen."
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Lernende können lernen, in Versuchen nur eine Größe zu ändern. Unterricht dazu wirkt mit mittlerem Effekt (72 Studien, g = 0,61). Günstig sind vorgeführte Versuche und Rückfragen, die zeigen, warum ein eigener Vergleich nicht aussagekräftig ist.",
+      "quelle": "Schwichow et al. 2016",
+      "geltung": "Naturwissenschaftlicher Unterricht, Grundschule bis Hochschule (6 bis 24 Jahre)",
+      "umstritten": "Gemessen wurde das Können beim Experimentieren, nicht der Lernzuwachs beim Fachthema. Für Rechnungen und Modelle ist der Befund nicht geprüft"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Schwichow et al. 2016 – Teaching the Control-of-Variables Strategy (Metaanalyse)",
+      "url": "https://doi.org/10.1016/j.dr.2015.12.001",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.5,
+    "y": 2.3
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "kennung": "lueckentext",
+  "name": "Lückentext bearbeiten",
+  "alternativname": [
+    "Lückentext mit Wortbank",
+    "Lückenfüller"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende ergänzen in einem kurzen Text fehlende Wörter, Werte oder Satzteile, begründen schwierige Lücken und prüfen den Text als Ganzes.",
+  "piktogramm": "uebung",
+  "ansatz": [
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.recall",
+    "act.read"
+  ],
+  "handlungNeben": [
+    "act.justify",
+    "act.compare",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb1",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern"
+  ],
+  "vorbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 1,
+  "gruppeMax": 36,
+  "vorbereitungMin": 15,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Beim freien Zusammenfassen scheitern manche Lernende am Formulieren, obwohl sie die Sache verstanden haben.",
+  "durchfuehrung": [
+    "Den Text einmal ganz lesen lassen und das Thema klären.",
+    "Lücken aus dem Gedächtnis ergänzen und erst danach die Wortbank nutzen.",
+    "Zwei schwierige Lücken mit der Umgebung im Text begründen.",
+    "Den Text vergleichen, berichtigen und noch einmal vollständig lesen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Begriffe im Zusammenhang abrufen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Lücken am Textzusammenhang begründen"
+    }
+  ],
+  "material": [
+    "Kurzer Text mit fünf bis zehn Lücken",
+    "Wortbank mit einigen überzähligen Wörtern"
+  ],
+  "variante": [
+    "Lücken ohne Wortbank",
+    "Den Text vorlesen, die passende Karte wird zugerufen"
+  ],
+  "hinweis": "Satzmuster und Redemittel stützen eigene Formulierungen. Hier ist der Text vorgegeben, abgerufen werden einzelne Begriffe.",
+  "qualitaetsrisiko": [
+    "Lücken lassen sich nach Grammatik oder Wortlänge füllen, ohne den Inhalt zu verstehen.",
+    "Der Lückentext ersetzt eigene Formulierungen auf Dauer."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Wörter, die in drei Lückenübungen vorkamen, wurden besser behalten als Wörter, zu denen ein eigener Satz geschrieben wurde (154 Lernende). Entscheidend war, wie oft ein Wort abgerufen wurde.",
+      "quelle": "Folse 2006; Bundeszentrale für politische Bildung 2013",
+      "geltung": "Wortschatz in der Fremdsprache, Hochschule",
+      "umstritten": "Eine einzelne Lückenübung war den drei Durchgängen deutlich unterlegen. Zum Verstehen von Fachinhalten sagt die Studie nichts. Die Methodenbeschreibung der bpb meint eine mündliche Form mit Begriffskarten"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Folse 2006 – The Effect of Type of Written Exercise on L2 Vocabulary Retention",
+      "url": "https://doi.org/10.2307/40264523",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung 2013 – Lückenfüller (Methodenbeschreibung)",
+      "url": "https://www.bpb.de/lernen/angebote/grafstat/partizipation-vor-ort/156965/lueckenfueller",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.25,
+    "y": 1.2
+  }
+}

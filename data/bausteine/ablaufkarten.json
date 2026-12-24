@@ -1,0 +1,171 @@
+{
+  "kennung": "ablaufkarten",
+  "name": "Ablaufkarten begründet ordnen",
+  "alternativname": [
+    "Sequenzkarten",
+    "Bildfolge ordnen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende rekonstruieren aus ungeordneten Karten einen Ablauf. Sie begründen die Übergänge und prüfen, welche Schritte vertauschbar sind.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "visualisierung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.compare",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.justify",
+    "act.monitor_adjust",
+    "act.create"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "konzept-gesichert"
+  ],
+  "dauerMin": 6,
+  "dauerMax": 18,
+  "gruppeMin": 2,
+  "gruppeMax": 36,
+  "vorbereitungMin": 12,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Eine Liste einzelner Schritte lässt offen, welche Bedingungen für die nächste Handlung erfüllt sein müssen.",
+  "durchfuehrung": [
+    "Einen Vorgang eingrenzen und die gemischten Karten ausgeben.",
+    "Zu zweit Anfang und Ende bestimmen und eine erste Folge legen.",
+    "Eine strittige Nachbarschaft mit einer Voraussetzung begründen.",
+    "Die Folge als beschrifteten Streifen festhalten und durch probeweises Vertauschen überprüfen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Reihenfolge rekonstruieren"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Übergänge begründen"
+    }
+  ],
+  "material": [
+    "Ungeordneter Kartensatz mit einem Vorgang je Karte"
+  ],
+  "variante": [
+    "Eine fehlende Karte ergänzen",
+    "Zwei zulässige Wege legen"
+  ],
+  "hinweis": "Entscheidend ist die Reihenfolge. Beim kriteriengeleiteten Sortieren ist die Gruppenzugehörigkeit maßgeblich.",
+  "qualitaetsrisiko": [
+    "Bildnummern verraten die Lösung.",
+    "Eine alternative Reihenfolge wird ohne Prüfung verworfen."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Als Aufgabenform belegt: Textabschnitte oder Programmzeilen in eine sachlogische Reihenfolge bringen und vergleichen. Eine Studie, die die Wirkung von Ablaufkarten misst, wurde nicht gefunden.",
+      "quelle": "ISB Bayern, Methodenkarte Textpuzzle; Gibson 1975; Ericson et al. 2022",
+      "geltung": "Leseförderung in allen Fächern; Fremdsprachenunterricht (Strip Story); Informatik (Parsons-Aufgaben)",
+      "umstritten": "Die Quellen beschreiben verwandte Aufgaben mit Texten und Programmcode, nicht mit Arbeits- oder Naturabläufen"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "ISB Bayern – Methodenkarte Textpuzzle",
+      "url": "https://www.lesen.bayern.de/fileadmin/user_upload/Lesen/Methoden/Methodenkarte_Textpuzzle.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Gibson 1975 – The Strip Story: A Catalyst for Communication",
+      "url": "https://doi.org/10.2307/3585481",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Ericson et al. 2022 – Parsons Problems and Beyond (Literaturübersicht)",
+      "url": "https://doi.org/10.1145/3571785.3574127",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.79,
+    "y": 1.9
+  }
+}

@@ -36,6 +36,7 @@ const REGELN: Array<[string, HerkunftArt]> = [
   ['fmt2', 'bestand'],
   ['fmt3:typisierung', 'typisierung'],
   ['fmt3:ki_', 'ki'],
+  ['fmt3:synthetische_szenarien', 'ki'],
   ['fmt3:vorschlag', 'vorschlag'],
   ['fmt3:setzung', 'setzung'],
   ['freigabe:', 'freigabe'],

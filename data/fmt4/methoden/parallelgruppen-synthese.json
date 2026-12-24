@@ -1,0 +1,607 @@
+{
+  "schema_version": "4.0.0",
+  "kennung": "parallelgruppen-synthese",
+  "name": "Parallele Teilaufträge mit gemeinsamer Synthese",
+  "alternativnamen": [
+    "Teilgruppen mit Ergebnissynthese",
+    "Arbeitsteilige Gesamtauswertung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Mehrere Teams bearbeiten gleichzeitig verschiedene Teilfragen. Erst die Zusammenführung der Teilergebnisse ermöglicht eine gemeinsame Antwort.",
+    "problem": "Einzelberichte stehen oft unverbunden nebeneinander. Die gemeinsame Aufgabe verlangt einen begründeten Zusammenhang zwischen mehreren Beiträgen.",
+    "material": [
+      "Teilaufträge mit gemeinsamer Leitfrage",
+      "Gemeinsame Ergebnismatrix"
+    ],
+    "durchfuehrung": [
+      "Die Leitfrage vorstellen und unterschiedliche Teilaufträge an feste Teams vergeben.",
+      "Jedes Team bearbeitet seinen Teil und trägt den Befund in die gemeinsame Matrix ein.",
+      "Die Teams prüfen, welche Hinweise aus anderen Teilaufträgen ihre Ergebnisse ergänzen oder einschränken.",
+      "Im Plenum die Befunde vergleichen und eine gemeinsame Antwort mit mindestens zwei Teilbefunden formulieren."
+    ],
+    "varianten": [
+      "Eine Redaktion verdichtet die Ergebnisse und legt sie zur Prüfung vor."
+    ],
+    "hinweis": "Die Gruppen bleiben bestehen. Beim Gruppenpuzzle wechseln die Expertinnen und Experten in andere Gruppen. Eine reine Präsentationsrunde erfüllt die Syntheseanforderung nicht.",
+    "qualitaetsrisiken": [
+      "Ein einzelner Teilauftrag beantwortet bereits die Leitfrage.",
+      "Die Zusammenführung bleibt der Lehrkraft überlassen."
+    ]
+  },
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "kern1",
+        "name": "Parallele Bearbeitung verschiedener Teilfragen"
+      },
+      {
+        "kennung": "kern2",
+        "name": "Gemeinsame Synthese der Teilbefunde"
+      }
+    ],
+    "plaetze": [
+      {
+        "kennung": "auftrag",
+        "name": "Parallele Bearbeitung verschiedener Teilfragen",
+        "lernfunktion": [
+          "anwendung"
+        ],
+        "reichweite": "r2",
+        "pflicht": true
+      },
+      {
+        "kennung": "abgleich",
+        "name": "Gemeinsame Synthese der Teilbefunde",
+        "lernfunktion": [
+          "konsolidierung"
+        ],
+        "reichweite": "r2",
+        "pflicht": true
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Die Leitfrage vorstellen und unterschiedliche Teilaufträge an feste Teams vergeben.",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.observe"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 2,
+        "text": "Jedes Team bearbeitet seinen Teil und trägt den Befund in die gemeinsame Matrix ein.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 3,
+        "text": "Die Teams prüfen, welche Hinweise aus anderen Teilaufträgen ihre Ergebnisse ergänzen oder einschränken.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.monitor_adjust"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 4,
+        "text": "Im Plenum die Befunde vergleichen und eine gemeinsame Antwort mit mindestens zwei Teilbefunden formulieren.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      }
+    ]
+  },
+  "aussagen": [
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "stand": "vorschlag",
+      "review": "unreviewed"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "stand": "vorschlag",
+      "review": "unreviewed"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "stand": "vorschlag",
+      "review": "unreviewed"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "stand": "vorschlag",
+      "review": "unreviewed"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "kooperativ",
+      "rolle": "angebot",
+      "quelle": "fmt3:synthetische_szenarien",
+      "stand": "aktiv",
+      "review": "entwurf"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r3",
+      "rolle": "angebot",
+      "quelle": "fmt3:synthetische_szenarien",
+      "stand": "aktiv",
+      "review": "entwurf"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "quelle": "fmt3:synthetische_szenarien",
+      "stand": "aktiv",
+      "review": "entwurf"
+    },
+    {
+      "facette": "method.function",
+      "wert": "anwendung",
+      "rolle": "angebot",
+      "quelle": "fmt3:synthetische_szenarien",
+      "stand": "aktiv",
+      "review": "entwurf"
+    },
+    {
+      "facette": "method.function",
+      "wert": "konsolidierung",
+      "rolle": "angebot",
+      "quelle": "fmt3:synthetische_szenarien",
+      "stand": "aktiv",
+      "review": "entwurf"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "kleingruppe-kooperativ",
+      "rolle": "angebot",
+      "quelle": "fmt3:synthetische_szenarien",
+      "stand": "aktiv",
+      "review": "entwurf"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.execute_procedure",
+      "rolle": "angebot",
+      "quelle": "fmt3:synthetische_szenarien",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.compare",
+      "rolle": "angebot",
+      "quelle": "fmt3:synthetische_szenarien",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.monitor_adjust",
+      "rolle": "angebot",
+      "quelle": "fmt3:synthetische_szenarien",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "peer",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.information",
+      "wert": "fb-elaboriert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.context",
+      "wert": "abstrakt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.selectable",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "sequencing.blocking",
+      "wert": "geblockt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "sequencing.spacing",
+      "wert": "massiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "wissen-konsolidiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien",
+      "begruendung": "Zurückhaltung: Synthetischer Entwurf. Nur bei explizitem Anlass oder passendem Kettenschritt bevorzugen."
+    }
+  ],
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Fachprüfung und Vergleich mit Bestandsprofilen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "synthetische_szenarien",
+        "pruefer": "KI-Vorprüfung. Keine Fachfreigabe.",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.execute_procedure",
+            "act.compare"
+          ],
+          "braucht": [],
+          "sozialform": [
+            "gruppe"
+          ],
+          "gruppe": {
+            "min": 6,
+            "max": 36
+          },
+          "dauer": {
+            "min": 25,
+            "typisch": 57
+          },
+          "granularitaet": "stunde"
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "typisierung": {
+        "ansatz": "ansatz.angeleitet",
+        "zweck_gruende": {}
+      }
+    }
+  },
+  "kennzahlen": {},
+  "provenienz": {
+    "neu_4_1": {
+      "datum": "2026-12-23",
+      "anlass": "Analyse 18, synthetische Szenarien. Zeitfenster und Einsatzbedingungen sind Entwurfsannahmen.",
+      "vorbild": "stationsrotation-getaktet"
+    }
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Als themendifferenzierte Gruppenarbeit beschrieben. In einer Studie mit 78 Studierenden half es Lernenden mit wenig Vorwissen beim Transfer, wenn nur der Kontext und nicht das Kernwissen auf die Gruppenmitglieder verteilt war.",
+      "quelle": "Reich (Hg.) 2010 ff.; Deiglmayr & Schalk 2015",
+      "geltung": "Schule allgemein (Beschreibung); Hochschule (Studie)",
+      "umstritten": "Der Befund mahnt zur Vorsicht: Teilen sich die Gruppen das Kernwissen auf, müssen am Ende alle über das Ganze verfügen. Die Studie untersuchte ein Gruppenpuzzle in Dreiergruppen",
+      "fmt3": {
+        "richtung_vorschlag": "gemischt",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Reich (Hg.) 2010 ff. – Methodenpool: Gruppenarbeit",
+      "url": "https://www.uni-koeln.de/hf/konstrukt/didaktik/download/gruppenarbeit.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Deiglmayr & Schalk 2015 – Weak versus strong knowledge interdependence",
+      "url": "https://doi.org/10.1016/j.learninstruc.2015.08.003",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "stationen",
+    "plot": {
+      "x": 0.65,
+      "y": 2.1
+    }
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 25,
+      "max": 90
+    },
+    "gruppe": {
+      "min": 6,
+      "max": 36
+    },
+    "vorbereitung_min": 25
+  }
+}

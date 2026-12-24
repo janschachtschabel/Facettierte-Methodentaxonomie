@@ -1,0 +1,163 @@
+{
+  "kennung": "getaktete-ergebnisrunde",
+  "name": "Getaktete Ergebnisrunde",
+  "alternativname": [
+    "Reihum-Kurzberichte",
+    "Zeitbegrenzte Ergebnispräsentationen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Mehrere Gruppen oder Paare stellen Ergebnisse einer Arbeitsphase nacheinander in vergleichbaren Zeitfenstern vor. Das Publikum kann Gemeinsamkeiten und Unterschiede direkt aufgreifen.",
+  "piktogramm": "vortrag",
+  "ansatz": [
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "erwerb",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.present",
+    "act.compare"
+  ],
+  "handlungNeben": [
+    "act.ask",
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lernendengeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "wissen-konsolidiert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 4,
+  "gruppeMax": 50,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Mehrere Arbeitsergebnisse sollen in einer gemeinsamen Phase sichtbar werden, ohne dass einzelne Gruppen die verfügbare Zeit beanspruchen.",
+  "durchfuehrung": [
+    "Gemeinsamen Berichtsauftrag, Reihenfolge und gleiches Zeitfenster vereinbaren.",
+    "Jede Gruppe wählt die Kernaussage und eine Begründung oder ein Beispiel.",
+    "Die Gruppen berichten nacheinander innerhalb des Zeitfensters.",
+    "Die Zuhörenden vergleichen die Beiträge und benennen einen Unterschied oder eine offene Frage."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "folge",
+      "name": "Mehrere Ergebnisberichte im Wechsel"
+    },
+    {
+      "kennung": "takt",
+      "name": "Vergleichbare Zeitfenster für die Beiträge"
+    }
+  ],
+  "material": [
+    "Zeitgeber oder sichtbare Zeitvorgabe"
+  ],
+  "variante": [
+    "Eine Rückfrage direkt nach jedem Beitrag",
+    "Gemeinsames Feedback nach der letzten Gruppe",
+    "Nur ausgewählte Teams berichten"
+  ],
+  "hinweis": "Der wiederholte Wechsel der berichtenden Gruppen ist wesentlich. Ein einzelnes Referat oder ein auf Überzeugung ausgerichteter Pitch erhält dadurch keine neue Bezeichnung. Ein Peer-Feedback kann zusätzlich vorkommen.",
+  "qualitaetsrisiko": [
+    "Unterschiedliche Aufträge erschweren den Vergleich.",
+    "Zeitdruck verdrängt Begründungen.",
+    "Die Zuhörenden haben keinen Beobachtungsauftrag."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Nur als Praxis belegt: Merkblätter empfehlen feste, knappe Zeitfenster je Gruppe. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Kreienbaum o. J.; keine Wirkungsstudie gefunden",
+      "geltung": "Schule und Hochschule, Präsentation von Gruppenarbeiten"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Kreienbaum o. J. – Merkblatt zur Präsentation einer Gruppenarbeit (Universität Wuppertal)",
+      "url": "https://www.erziehungswissenschaft.uni-wuppertal.de/fileadmin/erziehungswissenschaft/fach_theorie-der-Schule/Praesentation_von_Gruppenarbeiten.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "mychange.solutions – Präsentieren von Gruppenergebnissen",
+      "url": "https://mychange.solutions/toolbox/praesentieren-von-gruppenergebnissen/",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.57,
+    "y": 1.6
+  }
+}
