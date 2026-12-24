@@ -48,6 +48,9 @@ jobs:
       - name: Skill literatur-suche offline testen
         run: python3 -m unittest discover -s .claude/skills/literatur-suche/scripts -p "test_*.py"
 
+      - name: Entscheidungsregel des Modellvergleichs testen
+        run: python3 -m unittest discover -s scripts/kettenfix/vergleich -p "test_*.py"
+
       - name: Validate Hostinger Docker Compose configs
         run: |
           docker compose -f docker-compose.yml config -q
