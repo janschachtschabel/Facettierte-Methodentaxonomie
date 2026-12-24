@@ -9,11 +9,11 @@
   "eintragsart": "methode",
   "status": "entwurf",
   "beschreibung": {
-    "kurz": "Eine Gruppe vergleicht mehrere Möglichkeiten in einer Tabelle: Sie legt Kriterien fest, gewichtet sie, vergibt Punkte und begründet die Entscheidung.",
+    "kurz": "Eine Gruppe vergleicht mehrere Möglichkeiten in einer Tabelle: Sie legt Kriterien fest, bewertet jede Möglichkeit mit Punkten oder Zeichen, gewichtet bei Bedarf und begründet die Entscheidung.",
     "problem": "Bei mehreren Möglichkeiten entscheidet oft der erste Eindruck. Welche Gesichtspunkte wie viel gezählt haben, bleibt unklar.",
     "material": [
       "Zwei bis vier Möglichkeiten mit vergleichbaren Angaben",
-      "Tabelle mit Spalten für Kriterien, Gewicht und Punkte"
+      "Tabelle mit Spalten für Kriterien, Gewicht und Bewertung"
     ],
     "durchfuehrung": [
       "Die Entscheidungsfrage und die Möglichkeiten vorstellen.",

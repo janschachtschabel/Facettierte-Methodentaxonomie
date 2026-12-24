@@ -6,11 +6,17 @@ import { suchkern } from '@fmt/core';
  * Typisierung einer Methode (FMT 3.2.9): Art, Einsatzzwecke mit Gründen, Handlungsebene, bei Ablaufgerüsten der Ansatz.
  * Ein Vorschlag einer KI; nach der Freigabe in der Datenpflege als freigegeben gezeigt. Jeder Wert führt in den gefilterten Katalog.
  */
-export function Typisierung({ daten, kennung }: { daten: suchkern.TypisierungDaten; kennung: string }) {
+export function Typisierung({ daten, kennung, begriff }: { daten: suchkern.TypisierungDaten; kennung: string; begriff?: (code: string) => string | undefined }) {
   const t = daten.methoden[kennung];
   if (!t) return <p className="muted">Für diesen Eintrag liegt keine Typisierung vor.</p>;
   const label = (id: string) => suchkern.typLabel(daten, id);
   const link = (feld: string, id: string) => <Link to={`/katalog/methoden?${feld}=${encodeURIComponent(id)}`}>{label(id)}</Link>;
+  // Gründe nennen Begriffe mit Kennung („Lernhandlung act.explain“); die Seite zeigt die Bezeichnung.
+  const grund = (g: string) =>
+    g.replace(/^(\S+) ([a-z][\w.-]*)$/, (ganz, art: string, code: string) => {
+      const l = begriff?.(code);
+      return l ? `${art} „${l}“` : ganz;
+    });
   const zweckGrund = t.zweck_quelle === 'nachgeprueft' ? t.nachpruefung?.grund : t.korrektur_grund;
   return (
     <div className="typisierung" data-testid="typisierung">
@@ -27,7 +33,7 @@ export function Typisierung({ daten, kennung }: { daten: suchkern.TypisierungDat
               <li key={z}>
                 {link('zweck', z)}
                 {i === 0 && t.zwecke.length > 1 && <span className="muted"> (Hauptzweck)</span>}
-                {t.zweck_gruende[z]?.length ? <span className="muted"> – {t.zweck_gruende[z].join(', ')}</span> : null}
+                {t.zweck_gruende[z]?.length ? <span className="muted"> – {t.zweck_gruende[z].map(grund).join(', ')}</span> : null}
               </li>
             ))}
           </ul>

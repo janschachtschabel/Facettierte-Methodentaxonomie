@@ -1,3 +1,4 @@
+import { APP_NAME, KATALOG_NAME } from '../appName.js';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { kennzahlen } from './ArtKopf.js';
@@ -245,16 +246,16 @@ export function Seitenleiste(p: {
         </button>
         <Link to="/" className="brand">
           <Marke />
-          <span>FMT Methodendatenbank</span>
+          <span>{APP_NAME}</span>
         </Link>
       </div>
       {schublade && <div className="lt-abdeckung" aria-hidden="true" onClick={schliessen} />}
 
       <aside id="leiste" ref={leisteRef} className="leiste" data-schiene={String(schiene)} data-offen={String(schublade)}>
         <div className="lt-oben">
-          <Link to="/" className="brand lt-marke" title="FMT Methodendatenbank">
+          <Link to="/" className="brand lt-marke" title={APP_NAME}>
             <Marke />
-            <span className="lt-text">FMT Methodendatenbank</span>
+            <span className="lt-text">{APP_NAME}</span>
           </Link>
           {imBaukasten && (
             <button type="button" className="lt-klappe" title={schiene ? 'Leiste aufklappen' : 'Leiste einklappen'} onClick={() => onSchiene(!schiene)}>
@@ -271,12 +272,12 @@ export function Seitenleiste(p: {
           <nav className="lt-schiene-nav" aria-label="Bereiche">
             <ul>
               <li>
-                <Link to="/" className="lt-symbol" aria-label="Planen: Szenario-Baukasten" title="Szenario-Baukasten" aria-current={imBaukasten ? 'page' : undefined}>
+                <Link to="/" className="lt-symbol" aria-label="Planen: Szenario planen" title="Szenario planen" aria-current={imBaukasten ? 'page' : undefined}>
                   <Symbol art="planen" />
                 </Link>
               </li>
               <li>
-                <NavLink to="/katalog" className="lt-symbol" aria-label="Katalog: Übersicht aller Arten" title="Katalog">
+                <NavLink to="/katalog" className="lt-symbol" aria-label="Methodenkatalog: Übersicht aller Arten" title={KATALOG_NAME}>
                   <Symbol art="katalog" />
                 </NavLink>
               </li>
@@ -295,7 +296,7 @@ export function Seitenleiste(p: {
             <ul className="lt-liste">
               <li>
                 <Link to="/" className="lt-eintrag" aria-current={imBaukasten ? 'page' : undefined}>
-                  <span className="lt-name">Szenario-Baukasten</span>
+                  <span className="lt-name">Szenario planen</span>
                 </Link>
                 {baukasten && <BaukastenSchritte stand={baukasten} onGewaehlt={() => setSchublade(false)} />}
               </li>
@@ -304,7 +305,7 @@ export function Seitenleiste(p: {
           <div className="lt-gruppe">
             <h2 className="lt-titel">
               <NavLink to="/katalog" end title="Übersicht aller Arten">
-                Katalog
+                {KATALOG_NAME}
               </NavLink>
             </h2>
             <ul className="lt-liste">

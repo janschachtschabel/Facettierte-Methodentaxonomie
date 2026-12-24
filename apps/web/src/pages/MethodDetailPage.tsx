@@ -1,3 +1,4 @@
+import { Klappe, Sprungleiste } from '../components/Klappe.js';
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { fmt4, gruppenspanne, istHilfe, type FacetMeta } from '@fmt/core';
@@ -129,6 +130,24 @@ export function MethodDetailPage() {
     return '–';
   };
 
+  const begriff = (code: string): string | undefined => {
+    for (const v of f3.suchkern?.vokabulare ?? []) {
+      const t = v.terms.find((x) => x.id === code);
+      if (t) return t.pref_label_de;
+    }
+    const l = labelOf('lernfunktion', code);
+    return l && l !== code ? l : undefined;
+  };
+  const ziele: Array<[string, string]> = [
+    ['durchfuehrung', 'Durchführung'],
+    ...(istHilfe(b) ? [] : ([['anschluss', 'Anschluss']] as Array<[string, string]>)),
+    ...(f3.suchkern?.typisierung ? ([['art', 'Art und Einsatzzweck']] as Array<[string, string]>) : []),
+    ['eigenschaften', 'Eigenschaften'],
+    ['evidenz', 'Evidenz'],
+    ['funktionsketten', 'Funktionsketten'],
+    ['quellen', 'Quellen']
+  ];
+
   const citation = `${b.name} (FMT-Baustein ${b.kennung}), Jan Schachtschabel, Facettierte Methodentaxonomie v${bundle.version}, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), ${window.location.origin}/baustein/${b.kennung}`;
 
   const copyCitation = async () => {
@@ -213,7 +232,7 @@ export function MethodDetailPage() {
                   navigate('/');
                 }}
               >
-                + In Szenario-Baukasten übernehmen
+                + In den Baukasten übernehmen
               </button>
             )}
             {/* Vergleichen geht über die Merkliste, wie bei den Kacheln im Katalog. */}
@@ -258,8 +277,10 @@ export function MethodDetailPage() {
         </aside>
       </div>
 
+      <Sprungleiste ziele={ziele} />
+
       {/* Durchführung über die volle Breite: Ablauf links, Material, Varianten und Hinweis rechts. */}
-      <section className="card methode-durchfuehrung">
+      <section id="durchfuehrung" className="card methode-durchfuehrung">
         <h2>Durchführung &amp; Praxis</h2>
         <div className="methode-durchfuehrung-raster">
           <div>
@@ -315,7 +336,7 @@ export function MethodDetailPage() {
 
       {/* Interface Flow (a help has no phase, so no neighbours) */}
       {!istHilfe(b) && (
-        <section style={{ marginTop: 28 }}>
+        <section id="anschluss" style={{ marginTop: 28 }}>
           <h2>Schnittstelle &amp; Anschlussfähigkeit</h2>
           {/* On narrow screens the flow scrolls sideways instead of widening the page. */}
           <div className="scroll" style={{ marginTop: 0 }}>
@@ -326,18 +347,18 @@ export function MethodDetailPage() {
 
       {/* Typisierung der Planungsinstrumente 3.2.9: Art, Einsatzzweck, Handlungsebene (Vorschlag) */}
       {f3.suchkern?.typisierung && (
-        <section style={{ marginTop: 28 }} data-suchkern-bereich>
+        <section id="art" style={{ marginTop: 28 }} data-suchkern-bereich>
           <h2>Art und Einsatzzweck</h2>
-          <Typisierung daten={f3.suchkern.typisierung} kennung={b.kennung} />
+          <Typisierung daten={f3.suchkern.typisierung} kennung={b.kennung} begriff={begriff} />
         </section>
       )}
 
       {/* The properties of the method by the W-fields of the profile; curation details stay below (Jan, 2026-12-03) */}
-      <section style={{ marginTop: 28 }} className="methode-eigenschaften">
+      <section id="eigenschaften" style={{ marginTop: 28 }} className="methode-eigenschaften">
         <h2>Eigenschaften der Methode</h2>
         <p className="muted suchkern-intro">
-          Die Werte der Methode, geordnet nach den Fragen des W-Rasters. Eine Marke nennt, was kein Angebot ist: eine
-          Bedingung, die die Situation erfüllen muss, oder einen Hinweis. Vorschläge sind noch ungeprüft und filtern nie.
+          Geordnet nach den Fragen der Planung. „Bedingung“ heißt: Das muss gegeben sein, damit die Methode geht. Vorschläge
+          sind noch ungeprüft und filtern nie.
         </p>
         {profileAnzeige ? (
           <EigenschaftenNachWFeldern anzeige={profileAnzeige} />
@@ -349,7 +370,7 @@ export function MethodDetailPage() {
       </section>
 
       {/* Evidence as catalogue statements (replaces Q4) */}
-      <section style={{ marginTop: 28 }} data-suchkern-bereich>
+      <section id="evidenz" style={{ marginTop: 28 }} data-suchkern-bereich>
         <h2>Evidenz (ungeprüft)</h2>
         <p className="muted suchkern-intro">
           Befunde, Geltung und Quelle, wie der Katalog sie führt (ungeprüfte Angaben).{' '}
@@ -364,7 +385,7 @@ export function MethodDetailPage() {
       </section>
 
       {/* Place in the chains */}
-      <section style={{ marginTop: 28 }}>
+      <section id="funktionsketten" style={{ marginTop: 28 }}>
         <h2>Einordnung in Funktionsketten</h2>
         {istHilfe(b) ? (
           <p>Eine Hilfe füllt keinen Kettenschritt; sie gehört zu der Methode, in der sie Lernende stützt.</p>
@@ -372,6 +393,10 @@ export function MethodDetailPage() {
           <p>Die Methode füllt keinen Schritt der Funktionsketten (keine passende Lernfunktion mit der gebundenen Wissensart).</p>
         ) : (
           <>
+            <Klappe
+              kopf={<h3>{plaetze.length === 1 ? 'Passt in eine Kette' : `Passt in ${plaetze.length} Ketten`}</h3>}
+              kurz={`${plaetze.slice(0, 4).map((k) => k.label).join(', ')}${plaetze.length > 4 ? ' und weitere' : ''}`}
+            >
             <p className="muted" style={{ fontSize: 13, maxWidth: 'var(--prosa)' }}>
               Schritte, die die Methode füllen kann: Der Schritt verlangt eine ihrer Lernfunktionen, und sie trägt die
               Wissensart, die der Schritt bindet. Vorher und Nachher stehen in der Lesart der Zielart der Kette.
@@ -414,12 +439,13 @@ export function MethodDetailPage() {
                 </tbody>
               </table>
             </div>
+            </Klappe>
           </>
         )}
       </section>
 
       {/* Sources & CC-BY Attribution */}
-      <section style={{ marginTop: 28 }} className="card">
+      <section id="quellen" style={{ marginTop: 28 }} className="card">
         <div style={{ padding: 16 }}>
           <h2>Quellen &amp; Lizenz (CC BY 4.0)</h2>
           <ul style={{ paddingLeft: 20 }}>

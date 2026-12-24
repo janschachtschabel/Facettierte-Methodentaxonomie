@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { fireEvent, cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
 import { MethodDetailPage } from '../src/pages/MethodDetailPage.js';
@@ -79,13 +79,15 @@ describe('Web: gruppeMax null heißt „ohne Obergrenze“', () => {
     expect(screen.getByTestId('vergleich-gruppengroesse').textContent).not.toMatch(/null|undefined/);
   });
 
-  it('Katalogkarte zeigt „ab 1, ohne Obergrenze“', () => {
+  it('Katalogkarte zeigt „ab 1“, nie eine leere Obergrenze', () => {
     render(
       <MemoryRouter>
         <CatalogPage />
       </MemoryRouter>
     );
-    expect(screen.getAllByText(/ab 1, ohne Obergrenze/).length).toBeGreaterThan(0);
-    expect(document.body.textContent).not.toMatch(/👥 \d+–(?!\d)/);
+    // Lange Listen zeigen zuerst einen Teil der Kacheln.
+    fireEvent.click(screen.getByRole('button', { name: /^Alle \d+ anzeigen$/ }));
+    expect(screen.getAllByText((_, e) => /^ab \d+$/.test(e?.textContent ?? '')).length).toBeGreaterThan(0);
+    expect(document.body.textContent).not.toMatch(/\d–(?!\d)/);
   }, 60_000);
 });

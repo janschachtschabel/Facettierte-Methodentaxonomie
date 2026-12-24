@@ -1,3 +1,4 @@
+import { APP_NAME } from '../appName.js';
 import { useEffect, useState } from 'react';
 
 type Address = { teile: [string, string] };
@@ -44,7 +45,7 @@ export function EmailAddress({ address }: { address: string | null | undefined }
 export function usePageTitle(title: string) {
   useEffect(() => {
     const previous = document.title;
-    document.title = `${title} · FMT Methodendatenbank`;
+    document.title = `${title} · ${APP_NAME}`;
     return () => {
       document.title = previous;
     };

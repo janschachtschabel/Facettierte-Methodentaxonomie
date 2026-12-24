@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { WFelderUebersicht } from '../src/components/profil/WFelderUebersicht.js';
+import { MemoryRouter } from 'react-router-dom';
+import { FacettenDetails } from '../src/components/profil/FacettenKacheln.js';
 import { FacettenTabelle } from '../src/components/profil/FacettenTabelle.js';
 import { vergissVokabulare } from '../src/data/vokabulare.js';
 import { PROFILE } from './suchkern-hilfe.js';
@@ -32,40 +33,41 @@ afterEach(() => {
   vergissVokabulare();
 });
 
-const wFeldVon = (id: string) => PROFILE.facetten.find((f) => f.id === id)!.w_felder[0];
+vi.mock('../src/data/CatalogContext.js', async () => {
+  const { CATALOG: C } = await import('./katalogMock.js');
+  return { useCatalog: () => C };
+});
 
 describe('Facetten: Vokabular beim Wählen einer Facette', () => {
-  it('eine Facette mit Vokabular zeigt einen Knopf mit der Zahl der Werte; Klick lädt und zeigt die Werte mit Definition', async () => {
+  const zeige = (id: string) =>
+    render(
+      <MemoryRouter>
+        <FacettenDetails buendel={PROFILE} f={PROFILE.facetten.find((x) => x.id === id)!} />
+      </MemoryRouter>
+    );
+
+  it('das Panel einer Facette mit Vokabular lädt und zeigt die Werte mit Definition und verlinkt sie als JSON', async () => {
     const f = mitApi();
-    render(<WFelderUebersicht buendel={PROFILE} ausgewaehlt={wFeldVon('representation.channel')} onWaehle={() => {}} />);
-    const knopf = await screen.findByRole('button', { name: 'Werte von Kanal (2)' });
-    expect(knopf.getAttribute('aria-expanded')).toBe('false');
-    fireEvent.click(knopf);
+    zeige('representation.channel');
     const liste = await screen.findByRole('list', { name: 'Werte: Kanal' });
     expect(within(liste).getAllByRole('listitem').length).toBe(2);
     expect(liste.textContent).toContain('Visuell');
     expect(liste.textContent).toContain('Information überwiegend über das Sehen.');
-    expect(knopf.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Werte von Kanal (2)' }).getAttribute('aria-expanded')).toBe('true');
     expect(f.mock.calls.some(([u]) => String(u).startsWith('/api/vocabularies/representation.channel'))).toBe(true);
     // Maschinenlesbar: Link auf das Vokabular in der API
     expect(screen.getByRole('link', { name: /Vokabular Kanal als JSON/ }).getAttribute('href')).toBe('/api/vocabularies/representation.channel');
   });
 
-  it('eine Facette ohne Vokabular bekommt keinen Werte-Knopf', async () => {
-    mitApi();
-    const ohne = PROFILE.facetten.find((x) => x.id !== 'representation.channel' && x.w_felder.includes(wFeldVon('representation.channel')))!;
-    render(<WFelderUebersicht buendel={PROFILE} ausgewaehlt={wFeldVon('representation.channel')} onWaehle={() => {}} />);
-    await screen.findByRole('button', { name: 'Werte von Kanal (2)' });
-    expect(screen.queryByRole('button', { name: new RegExp(`^Werte von ${ohne.label}`) })).toBeNull();
+  it('eine Facette ohne Vokabular bekommt keinen Abschnitt „Werte“', async () => {
+    const f = mitApi();
+    const ohne = PROFILE.facetten.find((x) => x.id !== 'representation.channel')!;
+    zeige(ohne.id);
+    await vi.waitFor(() => expect(f).toHaveBeenCalled());
+    expect(screen.queryByRole('heading', { name: 'Werte' })).toBeNull();
   });
 
-  it('eine in der Adresse gewählte Facette ist geöffnet', async () => {
-    mitApi();
-    render(<WFelderUebersicht buendel={PROFILE} ausgewaehlt={wFeldVon('representation.channel')} onWaehle={() => {}} facette="representation.channel" />);
-    expect(await screen.findByRole('list', { name: 'Werte: Kanal' })).toBeTruthy();
-  });
-
-  it('in der Tabelle wählt der Facettenname die Facette (W-Feld und Werte oben)', () => {
+  it('in der Tabelle öffnet der Facettenname die Details', () => {
     mitApi();
     const onFacette = vi.fn();
     render(<FacettenTabelle buendel={PROFILE} onFacette={onFacette} />);

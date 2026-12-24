@@ -135,10 +135,21 @@ function umgebung(roh: string, treffer: string[]): string {
 }
 
 // Erst Verstehen, dann Nachschlagen, am Ende Stand und Grenzen.
-const ABSCHNITT_IDS = ['gesamtbild', 'w-felder', 'aussage', 'pflege', 'evidenz', 'vertraege', 'zusageklasse', 'differenzierung', 'ablaufplanung', 'vokabulare', 'forschung', 'bestand', 'grenzen'];
+const ABSCHNITT_IDS = ['gesamtbild', 'w-felder', 'aussage', 'evidenz', 'pflege', 'vertraege', 'zusageklasse', 'differenzierung', 'ablaufplanung', 'vokabulare', 'forschung', 'bestand', 'grenzen'];
 const de = (n: number) => n.toLocaleString('de-DE');
 
 describe('Systematik mit vier Schaubildern', () => {
+  it('Vertiefung steht zugeklappt; ein Klick in der Sprungnavigation öffnet den Abschnitt', () => {
+    zeige();
+    const klappe = (id: string) => document.querySelector<HTMLDetailsElement>(`#${id} > details.klappe`);
+    for (const id of ['gesamtbild', 'w-felder', 'aussage', 'evidenz']) expect(klappe(id), id).toBeNull();
+    expect(klappe('ablaufplanung')!.open).toBe(false);
+    const nav = screen.getByRole('navigation', { name: 'Abschnitte der Seite' });
+    fireEvent.click(within(nav).getByRole('link', { name: 'Ablaufplanung' }));
+    expect(klappe('ablaufplanung')!.open).toBe(true);
+    expect(klappe('vokabulare')!.open).toBe(false);
+  });
+
   it('Kopf und Abschnitte: Zahlen aus den Daten, 12 Abschnitte mit Sprungnavigation in der Reihenfolge der Seite', () => {
     zeige();
     expect(PROFILE.facetten.length).toBe(65);

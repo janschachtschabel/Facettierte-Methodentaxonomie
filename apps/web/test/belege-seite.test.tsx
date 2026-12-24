@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { vergissKachelLaengen } from '../src/components/Kachel.js';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import type { CatalogBundle } from '@fmt/core';
 import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
@@ -36,13 +37,21 @@ function zeige(url: string, bundle: unknown = BUNDLE) {
     </SuchdatenProvider>
   );
 }
-const kacheln = (c: HTMLElement) => c.querySelectorAll('.kachel');
+const kacheln = (c: HTMLElement) => {
+  // Lange Listen zeigen zuerst 48 Kacheln; für die Zählung alle zeigen.
+  const alle = within(c).queryByText(/^Alle \d+ anzeigen$/);
+  if (alle) fireEvent.click(alle);
+  return c.querySelectorAll('.kachel');
+};
 
 const z = belegZahlen(BUNDLE);
 const aussagen = belegAussagen(BUNDLE);
 const quellen = belegQuellen(BUNDLE);
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vergissKachelLaengen();
+});
 
 describe('Seite Quellen & Belege', () => {
   it('Kopf nennt Aussagen und Grade', () => {
@@ -62,12 +71,21 @@ describe('Seite Quellen & Belege', () => {
     expect(within(screen.getByRole('group', { name: 'Ansicht' })).getByRole('button', { name: /^Quellen/ }).getAttribute('aria-pressed')).toBe('true');
   });
 
-  it('Aussagen: eine Kachel je Aussage, Link zur Methode, Grad genannt', () => {
+  it('Aussagen: eine Kachel je Aussage, Grad genannt; Klick zeigt Befund, Quelle und Link zur Methode im Panel', () => {
     const { container } = zeige('/katalog/belege');
-    const k = container.querySelectorAll('a.kachel');
+    const k = kacheln(container);
     expect(k.length).toBe(z.aussagen);
-    for (const a of Array.from(k)) expect(a.getAttribute('href')).toMatch(/^\/methoden\/./);
     expect(k[0]!.textContent).toContain('Grad A');
+    fireEvent.click(k[0]!);
+    const a = aussagen[0]!;
+    const panel = screen.getByRole('region', { name: a.methode });
+    expect(panel.textContent).toContain(a.befund);
+    expect(panel.textContent).toContain(a.quelle);
+    expect(within(panel).getByRole('link', { name: `Zur Methode ${a.methode}` }).getAttribute('href')).toBe(`/methoden/${a.kennung}`);
+    expect(ort()).toContain('eintrag=');
+    fireEvent.click(within(panel).getByRole('button', { name: 'Schließen' }));
+    expect(screen.queryByRole('region', { name: a.methode })).toBeNull();
+    expect(ort()).not.toContain('eintrag=');
   });
 
   it('Filter Grad setzt die Adresse und zählt', () => {
@@ -113,17 +131,20 @@ describe('Seite Quellen & Belege', () => {
   });
 
   it('Link „Quelle öffnen“ nennt den Titel und das neue Fenster', () => {
-    zeige('/katalog/belege?ansicht=quellen');
     const q = quellen.find((x) => x.url)!;
-    expect(screen.getAllByRole('link', { name: `Quelle öffnen: ${q.titel} (öffnet in neuem Fenster)` }).length).toBeGreaterThanOrEqual(1);
+    zeige(`/katalog/belege?ansicht=quellen&eintrag=${q.id}`);
+    expect(screen.getAllByRole('link', { name: `Quelle öffnen: ${q.titel} (öffnet in neuem Fenster)` }).length).toBe(1);
   });
 
-  it('Quellen: Kacheln je Typ mit Methoden-Links, Felder Grad und Bezug fehlen', () => {
+  it('Quellen: Kacheln je Typ mit Methoden, alle als Links im Panel, Felder Grad und Bezug fehlen', () => {
     const erwartet = quellen.filter((q) => q.quelltyp === 'wikipedia').length;
     const { container } = zeige('/katalog/belege?ansicht=quellen&quelltyp=wikipedia');
     const k = kacheln(container);
     expect(k.length).toBe(erwartet);
-    for (const e of Array.from(k)) expect(e.querySelectorAll('a[href^="/methoden/"]').length).toBeGreaterThanOrEqual(1);
+    const q = quellen.find((x) => x.quelltyp === 'wikipedia')!;
+    expect(k[0]!.textContent).toContain(q.methoden[0]!.name);
+    fireEvent.click(k[0]!);
+    expect(screen.getByRole('region', { name: q.titel }).querySelectorAll('a[href^="/methoden/"]').length).toBe(q.methoden.length);
     expect(screen.queryByLabelText('Grad')).toBeNull();
     expect(screen.queryByLabelText('Bezug')).toBeNull();
     expect(screen.getByLabelText('Quelltyp')).toBeTruthy();
@@ -148,10 +169,11 @@ describe('Seite Quellen & Belege', () => {
     expect(text).not.toMatch(/geeignet|empfohlen/i);
   });
 
-  it('Überschriften springen nicht: h1, dann h2 für die Kacheln', () => {
+  it('Überschriften springen nicht: eine h1, Kacheln sind Knöpfe ohne Überschrift', () => {
     const { container } = zeige('/katalog/belege');
+    expect(container.querySelectorAll('h1').length).toBe(1);
     expect(container.querySelector('h3')).toBeNull();
-    expect(container.querySelectorAll('.kachel h2').length).toBe(z.aussagen);
+    expect(container.querySelector('.kachel h2')).toBeNull();
   });
 
   it('Unbekannte Filterwerte zeigen alles in der Ansicht Aussagen', () => {
@@ -169,7 +191,9 @@ describe('Seite Quellen & Belege', () => {
     expect(k.length).toBe(1);
     expect(k[0]!.textContent).toContain('Unsichere Quelle XY');
     expect(container.querySelector('a[href^="javascript"]')).toBeNull();
-    expect(within(k[0] as HTMLElement).queryByText('Quelle öffnen')).toBeNull();
+    fireEvent.click(k[0]!);
+    expect(screen.getByRole('region', { name: 'Unsichere Quelle XY' })).toBeTruthy();
+    expect(screen.queryByText('Quelle öffnen')).toBeNull();
   });
 
   it('Laden: „Lade Belege …“ und „…“ im Kopf', () => {

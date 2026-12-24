@@ -707,7 +707,7 @@ export function ScenarioStudioPanel({
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, marginBottom: 10 }}>
               <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                Phase / FMT-Methode
+                Phase / Methode
                 <select
                   value={matStepKey}
                   onChange={(e) => {
@@ -909,7 +909,7 @@ export function ScenarioStudioPanel({
           <div>
             <h2 style={{ margin: 0, fontSize: 23 }}>4. Fertiges thematisches Unterrichtsszenario &amp; Export</h2>
             <p className="muted" style={{ margin: '4px 0 0', fontSize: 14.5 }}>
-              {fach || 'Fach'} · {thema || arrangement.name} · {validation.dauerMin} min · {usedBlocks.length} FMT-Methoden
+              {fach || 'Fach'} · {thema || arrangement.name} · {validation.dauerMin} min · {usedBlocks.length} Methoden
               {totalAttachedOer > 0 ? ` · ${totalAttachedOer} WLO-OER` : ''}
               {generatedMaterials.length > 0 ? ` · ${generatedMaterials.length} KI-Materialien` : ''}
             </p>
@@ -1084,7 +1084,7 @@ export function ScenarioStudioPanel({
               <strong style={{ fontFamily: 'var(--display)' }}>
                 ℹ Hinweis: Aktuell wird die automatische Struktur-Vorschau (ohne KI) angezeigt.
               </strong>{' '}
-              Die Tabelle und der Text nutzen bereits deine FMT-Methoden, Matrix-Werte und OERs.{' '}
+              Die Tabelle und der Text nutzen bereits deine Methoden, Matrix-Werte und OERs.{' '}
               {llmAvailable
                 ? `Klicke auf „Thematische Tabelle & Entwurf ausarbeiten (KI)“, damit alle Schritte, Impulse und Materialien sprachlich konkret auf „${thema || arrangement.name}“ zugeschnitten werden (läuft bewusst erst auf Klick, um Tokens zu sparen).`
                 : 'Ohne LLM-Key kannst du Tabelle und Text direkt manuell bearbeiten und sofort drucken/exportieren.'}
@@ -1116,7 +1116,7 @@ export function ScenarioStudioPanel({
               </span>
             </div>
             <p className="muted" style={{ fontSize: 13.5, margin: '3px 0 0' }}>
-              Zeigt die konkrete Anwendung jeder FMT-Methode auf dein Thema – inklusive Teilgruppen-Anpassungen,
+              Zeigt die konkrete Anwendung jeder Methode auf dein Thema – inklusive Teilgruppen-Anpassungen,
               erstellter Materialien und WLO-OER-Links (<strong>mit wwwurl</strong>). Jede Zelle ist anpassbar.
             </p>
           </div>
@@ -1137,7 +1137,7 @@ export function ScenarioStudioPanel({
             <thead>
               <tr>
                 <th style={{ width: 32 }}>#</th>
-                <th style={{ width: '13%' }}>Phase &amp; FMT-Methode</th>
+                <th style={{ width: '13%' }}>Phase &amp; Methode</th>
                 <th style={{ width: 58 }}>Zeit</th>
                 <th style={{ width: '22%', background: 'color-mix(in srgb, var(--dC-soft) 45%, var(--surface))' }}>
                   Methodisches Vorgehen (am Thema)
@@ -1488,7 +1488,7 @@ export function ScenarioStudioPanel({
         {usedBlocks.length > 0 && (
           <div style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
             <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--display)', fontSize: 15.5 }}>
-              Verlinkte FMT-Methoden &amp; verifiziertes Quellenverzeichnis ({usedBlocks.length})
+              Verlinkte Methoden &amp; verifiziertes Quellenverzeichnis ({usedBlocks.length})
             </h4>
             <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
               {usedBlocks.map((b) => (

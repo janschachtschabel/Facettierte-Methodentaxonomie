@@ -18,3 +18,7 @@ export const WERTTYP_KLARTEXT: Record<string, string> = {
   zahl: 'Zahl',
   text: 'Text'
 };
+
+/** Definition einer Facette für die Anzeige: technische Werte in Backticks werden zu Wörtern in Anführungszeichen. */
+export const definitionKlartext = (definition?: string): string =>
+  (definition ?? '').replace(/`not_recommended`/g, '„nicht empfohlen“').replace(/`([^`]+)`/g, '„$1“');

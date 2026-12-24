@@ -1,13 +1,13 @@
 {
   "kennung": "kriterienurteil",
-  "name": "Begründetes Urteil mit Kriterien und Gegenargument",
+  "name": "Begründetes Urteil mit Kriterien",
   "alternativname": [
-    "Schriftliche Urteilsbildung",
-    "Kriteriengeleitetes Urteil"
+    "Kriteriengeleitete Urteilsbildung",
+    "Schriftliche Urteilsbildung"
   ],
   "eintragsart": "methode",
   "status": "entwurf",
-  "kurzbeschreibung": "Lernende beantworten eine strittige Frage in einem kurzen Text: Sie legen ein Kriterium offen, belegen ihr Urteil am Material und gehen auf ein Gegenargument ein.",
+  "kurzbeschreibung": "Lernende beantworten eine strittige Frage schriftlich oder mündlich mit einem eigenen Urteil: Sie legen ihre Kriterien offen, belegen das Urteil am Material und berücksichtigen, was dagegen spricht.",
   "piktogramm": "debatte",
   "ansatz": [
     "diskurs"
@@ -110,7 +110,7 @@
   "durchfuehrung": [
     "Die Urteilsfrage stellen und mögliche Kriterien sammeln.",
     "Ein Kriterium wählen und passende Belege aus dem Material heraussuchen.",
-    "Das Urteil mit Kriterium und Beleg niederschreiben und ein Gegenargument aufgreifen.",
+    "Das Urteil mit Kriterium und Beleg formulieren und ein Gegenargument aufgreifen.",
     "Das Urteil einer zweiten Person vorlegen und nach ihrer Rückfrage schärfen."
   ],
   "kernkomponente": [

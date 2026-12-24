@@ -69,6 +69,22 @@ describe('profilAnzeige', () => {
     expect(fmt4.wertKlartext(['a', 'b'], v)).toBe('Ah, b');
   });
 
+  it('Zusammengesetzte Werte stehen als deutscher Satzteil da, ohne Schlüssel und Kennungen', () => {
+    const zeilen = F4.methoden.flatMap((p) => fmt4.profilAnzeige(p, F4, W).felder.flatMap((f) => f.eintraege)).filter((e) => e.wert && typeof e.wert === 'object' && !Array.isArray(e.wert));
+    expect(zeilen.length).toBeGreaterThan(500);
+    for (const e of zeilen) {
+      // Kein Schlüssel wie „traeger:“, keine Kennung wie „sector.school“ oder „positive_interdependence“, keine umschriebenen Umlaute.
+      expect(e.wertLabel, e.facette).not.toMatch(/\b(bereich|traeger|halter|modus|kind|condition|mechanism|purpose|sectors|local label|termine min|\w+ ref): /);
+      expect(e.wertLabel, e.facette).not.toMatch(/\b(sector|context|authority|decision)\.[a-z]|[a-z]_[a-z]|(^|[ :])(Ue|ue|Loe|Klae|Erklae)[a-z]/);
+    }
+    const label = (facette: string, wert: unknown) => fmt4.verbundKlartext(facette, wert, (c) => ({ inhalt: 'Inhalt' })[c] ?? c);
+    expect(label('decision.authority', { bereich: 'inhalt', traeger: 'geteilt' })).toBe('Inhalt: gemeinsam');
+    expect(label('decision.authority', { bereich: 'decision.goals', modus: 'authority.joint', halter: ['lehrkraft', 'lernende'] })).toBe('Lernziele: Lehrkraft und Lernende gemeinsam');
+    expect(label('cooperation.condition', { condition: 'positive_interdependence', mechanism: 'jede Person hat einen Teil' })).toBe('Positive Abhängigkeit: jede Person hat einen Teil');
+    expect(label('workflow.repetition', { termine_min: 3 })).toBe('mindestens 3 Termine');
+    expect(label('unbekannt', { a: 1 })).toBeUndefined();
+  });
+
   it('Hilfen ohne Profil-Aussagen ergeben keine Felder statt eines Fehlers', () => {
     const leer: fmt4.Profil = { kennung: 'leer', name: 'Leer', aussagen: [] };
     expect(fmt4.profilAnzeige(leer, F4, W).felder).toEqual([]);

@@ -686,7 +686,7 @@ export function SzenarioPruefung() {
           </div>
           {!livePlannerDraft && (
             <Link to="/" className="muted" style={{ fontSize: 13.5 }}>
-              Oder direkt im Szenario-Baukasten planen →
+              Oder direkt im Szenariobaukasten planen →
             </Link>
           )}
         </div>
@@ -705,7 +705,7 @@ export function SzenarioPruefung() {
               <div>
                 <strong style={{ fontSize: 15 }}>{livePlannerDraft.title}</strong>
                 <div className="muted" style={{ fontSize: 13.5, marginTop: 2 }}>
-                  Live aus dem Szenario-Baukasten · {result ? result.phasenAnpassungen.length : 0} Phasen ·{' '}
+                  Live aus dem Szenariobaukasten · {result ? result.phasenAnpassungen.length : 0} Phasen ·{' '}
                   {livePlannerDraft.groups.filter((g) => g.active).length} Teilgruppen voreingestellt
                 </div>
               </div>
@@ -910,7 +910,7 @@ export function SzenarioPruefung() {
               <button type="button" className="btn btn-primary" onClick={handleSendToPlanner}>
                 {inputMode === 'planner' && livePlannerDraft
                   ? 'In Baukasten übernehmen (Ablauf, Teilgruppen) →'
-                  : 'Im Szenario-Baukasten weiterplanen →'}
+                  : 'Im Szenariobaukasten weiterplanen →'}
               </button>
               <button type="button" className="btn" onClick={handlePrintPdf}>
                 Drucken / PDF
@@ -1215,7 +1215,7 @@ export function SzenarioPruefung() {
                   4. Phasen-Anpassungen &amp; Methoden mit derselben Lernfunktion
                 </h3>
                 <p className="diff-section-lead">
-                  Konkrete Umsetzung entlang der Unterrichtsphasen – mit direkt verlinkten FMT-Methodenbausteinen.
+                  Konkrete Umsetzung entlang der Unterrichtsphasen – mit direkt verlinkten Methodenbausteinen.
                 </p>
                 <p className="diff-matrix-hinweis">{MATRIX_HINWEIS}</p>
 

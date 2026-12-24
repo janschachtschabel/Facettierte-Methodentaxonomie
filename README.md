@@ -1,9 +1,12 @@
-# Facettierte Methodentaxonomie (FMT) – Methodendatenbank, Web-App, REST-API & MCP-Server
+# Szenariobaukasten
 
-**Entwicklungsstand aus der Clusterprüfung 19.** [Neue Profile, fachlicher Prüfstand und Übergabe](FMT19-ENTWICKLUNG.md)
+**Lehr- und Lernszenarien planen, didaktisch begründet.**
 
+Der Szenariobaukasten setzt aus einer kurzen Beschreibung einen Ablauf mit passenden Methoden zusammen, passt ihn an Teilgruppen an und ordnet Material zu. Grundlage ist die **Facettierte Methodentaxonomie (FMT)**: ein offener, maschinenlesbarer **Methodenkatalog** für den deutschsprachigen Bildungsraum, den auch die REST-API und der MCP-Server nutzen. Für Lehrende in Schule, Hochschule und Weiterbildung, Didaktiker:innen und KI-Agents.
 
-Eine offene, maschinenlesbare **Datenbank für 390 Methodeneinträge und 5 Hilfen** im deutschsprachigen Bildungsraum auf Basis der **Facettierten Methodentaxonomie (FMT)** – für Lehrkräfte, Didaktiker:innen und KI-Agents.
+> **Zum Namen:** Die App heißt seit Dezember 2026 „Szenariobaukasten“ (vorher „FMT Methodendatenbank“). „Facettierte Methodentaxonomie (FMT)“ bleibt der Name der fachlichen Grundlage. Repository, Paketnamen, Docker-Image, Umgebungsvariablen und Adressen heißen vorerst weiter wie bisher.
+
+> **Entwicklungsstand:** Neue Profile und Methoden aus der Auswertung synthetischer Planungen, siehe [FMT19-ENTWICKLUNG.md](FMT19-ENTWICKLUNG.md).
 
 - **Autor (Inhalte, Taxonomie & Grafiken):** Jan Schachtschabel
 - **Inhalts- & Datenlizenz:** [CC BY 4.0](LICENSE-CONTENT.md) (`https://creativecommons.org/licenses/by/4.0/`)
@@ -20,7 +23,7 @@ Eine offene, maschinenlesbare **Datenbank für 390 Methodeneinträge und 5 Hilfe
   - Facettierte Suche, 5-Stufen-Zuordnung (`lesen()` + `zuordnen()`), 13-Regeln-Validator (`R-00`–`R-12`), Binnendifferenzierungsmatrix (115 Variablen × 172 Maßnahmen), 7 druckfertige Material-Strukturvorlagen und hybride Freitext-Klassifikation (`POST /api/classify`, `POST /api/plan`) laufen **komplett ohne Sprachmodell**.
   - Optionales kontextuelles Embedding **`moz-embeddings-de-en`** (ONNX, MIT, 32 MB) für Textsignale im Baukasten und in der API (`npm run download:embedding`, im Docker-Image automatisch nachgeladen). Das ältere statische Model2Vec-Modell (`npm run download:m2v`) wird weiter unterstützt, das Textmodell hat Vorrang.
 - **Ablaufplanung (ungeprüfte Ablaufvorlagen, Regel K9): W-Raster, Bedarf, Teilgruppen, Planungsprofile und Begleitziele:** Jede Angabe einer Methode gehört zu einer von neun W-Fragen und einer von fünf Arten von Aussagen (Bauweise, Beitrag, Bedarf, Eignung, Einordnung). Die Wissensart eines Schritts bindet die Kette, Raum- und Schriftbedarf werden mit den Rahmenbedingungen abgeglichen, und 16 Passungsregeln nennen jede Meldung mit Wirkung und Grundlage (`regelmeldungen`). Ein Merkmal einer Teilgruppe tauscht die Methode nur mit Befund, sonst gibt es eine Hilfe in derselben Methode (`data/teilgruppen.json`). Fünf Planungsprofile (Schule, Berufsschule, Betrieb, Hochschule, Erwachsenenbildung) geben dem Entwurf mit sieben Kernfeldern die Begriffe des Bereichs. Begleitziele (Sprache, soziales Lernen, Selbstregulation) ordnen nur unter gleichwertigen Methoden und schlagen einen kurzen `begleitstrang` vor. Hilfen (`eintragsart: hilfe`) sind nie eine Phase. Grenzen und offene Punkte stehen auf der Systematikseite; Datenpflege nach dem [Kodierleitfaden](docs/datenpflege/2026-11-27-kodierleitfaden-fmt2.md), Stand der Qualitätsfälle im [Abschlussbericht](docs/qualitaet/2026-11-27-fmt2-abschluss.md).
-- **Szenario-Baukasten (5 Schritte) & Exporte:** Live-Zeitband (`TimelineBandSvg`), Didaktische Partitur, IMS-LD-Verlaufsplan, eigener Schritt 3 „Binnendifferenzierung“ (startet mit Standardgruppe + klickbaren Teilgruppen-Chips, UDL-Basis & Zielkonflikten), Live-WLO-OER-Suche (`wwwurl`), druckfertiger PDF-Export (inkl. UDL, Zielkonflikten & isolierten Materialseiten), **1-Seiten-A4-Kurzablauf (Pultvorlage)**, Markdown/LaTeX-Formeln (KaTeX offline), Word/LibreOffice (`.doc`), HTML+JSON-LD, **IMS Common Cartridge (`.imscc`)** und **Moodle-XML**.
+- **Szenariobaukasten (5 Schritte) & Exporte:** Live-Zeitband (`TimelineBandSvg`), Didaktische Partitur, IMS-LD-Verlaufsplan, eigener Schritt 3 „Binnendifferenzierung“ (startet mit Standardgruppe + klickbaren Teilgruppen-Chips, UDL-Basis & Zielkonflikten), Live-WLO-OER-Suche (`wwwurl`), druckfertiger PDF-Export (inkl. UDL, Zielkonflikten & isolierten Materialseiten), **1-Seiten-A4-Kurzablauf (Pultvorlage)**, Markdown/LaTeX-Formeln (KaTeX offline), Word/LibreOffice (`.doc`), HTML+JSON-LD, **IMS Common Cartridge (`.imscc`)** und **Moodle-XML**.
 - **Flexible KI-Anbindung (optional):**
   1. **Zero-LLM-Standard:** Server läuft ohne API-Key; API & MCP liefern bei komplexen Aufgaben fertige `llmBriefing`-Pakete für das eigene Enduser-LLM.
   2. **Eigene KI in den App-Einstellungen (`⚙ KI-Einstellungen`):** Endnutzer können direkt im Browser jede OpenAI-kompatible Anbindung eintragen (OpenAI, Google Gemini, Mistral AI, OpenRouter, GWDG Academic Cloud, Groq, **lokales Ollama / LM Studio** oder eigene LiteLLM/vLLM-Endpunkte – inkl. Browser-Direktmodus ohne Weitergabe des Keys an den FMT-Server).
@@ -31,7 +34,7 @@ Eine offene, maschinenlesbare **Datenbank für 390 Methodeneinträge und 5 Hilfe
 
 ## Oberfläche
 
-Links steht eine Seitenleiste mit drei Gruppen: Planen, Katalog, Verstehen. Sie ist 248 px breit ab 1100 px Fensterbreite;
+Links steht eine Seitenleiste mit drei Gruppen: Planen, Methodenkatalog, Verstehen. Sie ist 248 px breit ab 1100 px Fensterbreite;
 darunter gibt es eine Kopfzeile mit Menüknopf und eine Schublade. Im Baukasten startet sie unter 1440 px als Schiene von
 64 px; ob sie auf- oder zugeklappt ist, merkt sich der Browser unter `fmt_leiste` (`localStorage`). Die Schiene zeigt je
 Gruppe ein Symbol (Planen, Katalog, Verstehen) und Knöpfe für KI-Einstellungen und Farbschema. Die Zahlen in der Leiste
@@ -56,7 +59,7 @@ kommen aus dem geladenen Bündel. Der Prüfstand zählt die kuratierten Methoden
 
 | Adresse | Inhalt |
 |---|---|
-| `/` | Szenario-Baukasten in fünf Schritten mit Schrittleiste und Weiter-Leiste; der Stand bleibt als Entwurf erhalten, „Neu beginnen“ steht im Menü „Mehr“. Früher `/planer` (leitet weiter) |
+| `/` | Szenariobaukasten in fünf Schritten mit Schrittleiste und Weiter-Leiste; der Stand bleibt als Entwurf erhalten, „Neu beginnen“ steht im Menü „Mehr“. Früher `/planer` (leitet weiter) |
 | `/?<Katalogfilter>` | alte Katalog-Links; leiten nach `/katalog/methoden?…` weiter |
 | `/katalog` | Kachelübersicht aller Arten mit Zahl und Beispielen |
 | `/katalog/methoden` | alle Methoden mit Filtern nach W-Feldern |
@@ -185,7 +188,7 @@ npm run dev:web    # Terminal 2: Vite Dev-Server (Proxy zu 8080)
 
 | URL | Zweck |
 |---|---|
-| `http://localhost:8080/` | Web-App (Methodenkatalog, Szenario-Baukasten, Vergleich, Systematik) |
+| `http://localhost:8080/` | Web-App (Methodenkatalog, Szenariobaukasten, Vergleich, Systematik) |
 | `http://localhost:8080/mcp` | Remote-MCP-Server (Streamable HTTP, 9 Werkzeuge ohne LLM) |
 | `http://localhost:8080/api/search` | Suche nach Lernhandlung mit Zusageklassen (`POST`, Suchvertrag; Liste aller Endpunkte unten) |
 | `http://localhost:8080/api/vocabularies` | Vokabular der Anfragen: Anfragefelder, Facetten und ihre Werte |
@@ -426,7 +429,7 @@ Frühere Werkzeugnamen und ihre neuen Aufrufe: [docs/api/weiterleitungen.md](doc
 - `data/fmt4/` – FMT 4.1: Methodenprofile (`methoden/<kennung>.json`, Quelle der Bausteine), Facettenregister, Vokabulare (`vokabulare/`), Suchvertrag, Schemas und Beispiele (`suche/`), Regeln der Suche und Prüfungen (`regeln/`), Übergangsdaten (`uebergang/`). Suche und Prüfungen leiten ihre Daten aus den Profilen ab. Das frühere `data/fmt3/` ist seit 2026-12-08 nur noch in der Git-Historie (Migrationsstand `3d3d7fc`, letzter Stand `a3c6086`); die Pflegeskripte lesen es über `scripts/fmt4/archiv.mjs`.
 - `packages/fmt-core/` – Abhängigkeitsfreier TypeScript-Kern (`validate`, `suche`, `zuordnung`, `semantic`, `differentiationMatrix`; unter `src/suchkern/` Suche, Prüfer und Binnendifferenzierung, abgeleitet aus den Profilen; unter `src/fmt4/` Profile und Profilanzeige) & Artefakt-Generator (`dist-data/`)
 - `apps/server/` – Fastify-Server (Static SPA, REST API `/api` inkl. `/api/classify`, `/api/plan`, `/api/assistant/briefing`, Linked Data + `w3id.org`, MCP Streamable HTTP + `stdio`, optionales Textmodell bzw. Model2Vec-Embedding & OpenAI-kompatibles LLM)
-- `apps/web/` – React + TypeScript + Vite SPA mit Browser-Cache-Sync, Szenario-Baukasten in fünf Schritten, globalen **⚙ KI-Einstellungen** (Proxy + Browser-Direktmodus) und KaTeX/Markdown-Export
+- `apps/web/` – React + TypeScript + Vite SPA mit Browser-Cache-Sync, Szenariobaukasten in fünf Schritten, globalen **⚙ KI-Einstellungen** (Proxy + Browser-Direktmodus) und KaTeX/Markdown-Export
 - `docs/` – Vertiefende Dokumentation ([DEPLOYMENT-UND-KONFIGURATION.md](docs/DEPLOYMENT-UND-KONFIGURATION.md))
 - `.github/workflows/` – Automatisierte CI (`ci.yml` inkl. Docker First-Deploy Smoke Test) & Multi-Arch-Image-Publish (`docker-publish.yml` → Docker Hub & GHCR)
 

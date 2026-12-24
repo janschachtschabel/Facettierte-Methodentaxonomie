@@ -905,7 +905,7 @@ export function DifferentiationMatrixPanel({
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <p className="diff-section-lead" style={{ margin: 0 }}>
-                  Passe jede Phase deines Konzepts direkt pro Teilgruppe an oder wähle optional eine alternative FMT-Methode.
+                  Passe jede Phase deines Konzepts direkt pro Teilgruppe an oder wähle optional eine alternative Methode.
                 </p>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <button
@@ -1007,7 +1007,7 @@ export function DifferentiationMatrixPanel({
                               {g.focus !== 'regel' && (
                                 <div style={{ marginTop: 6 }}>
                                   <label style={{ fontFamily: 'var(--display)', fontSize: 12, fontWeight: 600, display: 'flex', flexDirection: 'column', gap: 3 }}>
-                                    Alternative FMT-Methode (optional)
+                                    Alternative Methode (optional)
                                     <select
                                       style={{ fontSize: 12.5, padding: '4px 6px' }}
                                       value={altId}

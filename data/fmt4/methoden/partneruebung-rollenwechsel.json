@@ -9,7 +9,7 @@
   "eintragsart": "methode",
   "status": "entwurf",
   "beschreibung": {
-    "kurz": "Eine Person führt eine Aufgabe aus oder spricht, die andere beobachtet, fragt oder prüft mit einer Vorlage. Nach jedem Durchgang tauschen beide die Rollen.",
+    "kurz": "In Paaren haben beide verschiedene Aufgaben, etwa ausführen und prüfen, fragen und antworten oder anleiten und umsetzen. Nach jedem Durchgang tauschen sie, sodass beide jede Aufgabe üben.",
     "problem": "In der freien Partnerarbeit übernimmt oft eine Person die Aufgabe, während die andere kaum selbst übt und niemand die Ausführung prüft.",
     "material": [
       "Aufgabenpaare für mindestens zwei Durchgänge",
@@ -25,7 +25,7 @@
       "Fragen und Antworten mit wechselnden Karten üben",
       "Eine dritte Person beobachtet und meldet am Ende zurück"
     ],
-    "hinweis": "In der strukturierten Partnerarbeit lösen beide eine Aufgabe gemeinsam. Das Kooperative Skript arbeitet mit Zusammenfassen und Nachfragen am Text. Hier üben beide dieselbe Fertigkeit nacheinander, jeweils mit einer prüfenden Person.",
+    "hinweis": "In der strukturierten Partnerarbeit lösen beide eine Aufgabe gemeinsam. Das Kooperative Skript arbeitet mit Zusammenfassen und Nachfragen am Text. Im Rollenspiel stehen gespielte Figuren im Mittelpunkt. Hier üben beide dieselbe Fertigkeit und wechseln nur die Aufgabe.",
     "qualitaetsrisiken": [
       "Der Rollenwechsel entfällt, sodass nur eine Person übt.",
       "Die prüfende Person kennt die richtige Lösung nicht und bestätigt Fehler."
@@ -457,7 +457,7 @@
     "kernkomponenten": [
       {
         "kennung": "kern1",
-        "name": "Ausführen und Prüfen auf zwei Personen verteilen"
+        "name": "Zwei verschiedene Aufgaben auf das Paar verteilen"
       },
       {
         "kennung": "kern2",

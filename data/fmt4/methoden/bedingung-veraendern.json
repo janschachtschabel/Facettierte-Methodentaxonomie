@@ -9,7 +9,7 @@
   "eintragsart": "methode",
   "status": "entwurf",
   "beschreibung": {
-    "kurz": "Lernende ändern in einem Versuch, einem Modell oder einer Rechnung genau eine Größe, lassen alles andere gleich und vergleichen das Ergebnis mit dem vorherigen Durchgang.",
+    "kurz": "Lernende ändern in einem Versuch, einem Modell, einer Rechnung oder einem Fall eine Größe, lassen alles andere gleich und vergleichen das Ergebnis mit dem vorherigen Durchgang.",
     "problem": "Werden mehrere Dinge zugleich geändert, lässt sich nicht sagen, was die Wirkung ausgelöst hat.",
     "material": [
       "Versuch, Modell oder Rechnung mit veränderbarer Größe",

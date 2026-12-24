@@ -7,7 +7,7 @@
   ],
   "eintragsart": "methode",
   "status": "entwurf",
-  "kurzbeschreibung": "Eine Gruppe vergleicht mehrere Möglichkeiten in einer Tabelle: Sie legt Kriterien fest, gewichtet sie, vergibt Punkte und begründet die Entscheidung.",
+  "kurzbeschreibung": "Eine Gruppe vergleicht mehrere Möglichkeiten in einer Tabelle: Sie legt Kriterien fest, bewertet jede Möglichkeit mit Punkten oder Zeichen, gewichtet bei Bedarf und begründet die Entscheidung.",
   "piktogramm": "diskurs",
   "ansatz": [
     "diskurs"
@@ -123,7 +123,7 @@
   ],
   "material": [
     "Zwei bis vier Möglichkeiten mit vergleichbaren Angaben",
-    "Tabelle mit Spalten für Kriterien, Gewicht und Punkte"
+    "Tabelle mit Spalten für Kriterien, Gewicht und Bewertung"
   ],
   "variante": [
     "Nur mit Plus und Minus statt mit Punkten arbeiten",
