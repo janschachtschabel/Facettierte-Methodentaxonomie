@@ -9,7 +9,8 @@ Das Modell antwortet je Stapel mit einer JSON-Liste aus
   {"fall", "anfrage", "merkmale": {…, "kette"}, "kette_ok": […], "stellen": [[nr, "<id>"|null, Passung, "Stichwort"], …]}
 
 Passung des Elements zur Stelle (nicht die Sicherheit des Modells): 3 passt genau, 2 mit Abstrichen, 1 nur notdürftig,
-0 kein Kandidat passt (id null). Bei 0 und 1 nennt ein Stichwort, was fehlt. Ob dem Katalog etwas fehlt oder nur der
+0 kein Kandidat passt (id null). Bei 0 und 1 nennt ein Stichwort, was fehlt. Ist eine Ansatz-Stelle
+gar kein Ansatz (Lernziel, Material, Regel), lautet die Antwort [nr, "kein-ansatz", null]. Ob dem Katalog etwas fehlt oder nur der
 richtige Kandidat nicht dabei war, klärt danach ein Abgleich mit dem ganzen Katalog.
 
 Aufruf über „claude -p“ ohne Werkzeuge, Einstellungen, MCP und Projektdateien, damit nur Anweisung und Stapel bezahlt
@@ -19,6 +20,7 @@ wiederholt. Hält an, wenn --grenze (alle Tokens dieses Laufs) erreicht ist oder
 import collections
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -36,6 +38,20 @@ GESCHLOSSEN = {
         'listen_watch monitor_adjust negotiate observe perform_artistic perform_movement plan present read recall translate write').split()},
     'hilfe': {'support.access', 'support.guidance', 'support.scaffold', 'support.delegation'},
 }
+
+
+KEIN_ANSATZ = 'kein-ansatz'
+SIEB_NAME = re.compile(r'''^(?:\S+\s+){0,2}(?:Material|Medien|Ausstattung|Arbeitsumgebung|Lernumgebung|Raum|Räum|Stationsbereich|Sitzordnung|Sozialform|
+    Gruppengröße|Gruppenorganisation|Kursorganisation|Unterrichtsrahmen|Organisatorisch|Zeitrahmen|Zeitplan|Zeitliche|Stundendauer|Rahmenbedingung|
+    Sicherheits(?!gefühl)|Arbeitssicherheit|Aufsicht|Lernziel|Stundenziel|Kompetenzziel|Einzel-|Einzelarbeit)''', re.X | re.I)
+SIEB_ZIEL = re.compile(r'(?:SuS|Schüler\S*|Kinder|Lernende\S*|Teilnehmende\S*|Auszubildende\S*|Studierende\S*) sollen .*'
+                       r'(?:kennen|können|nennen|benennen|beschreiben|erklären|anwenden|zuordnen|bestimmen|berechnen|unterscheiden|verstehen)\b')
+
+
+def ist_kein_ansatz(text):
+    """Erkennt „Ansatz“-Stellen, die nur Material, Raum, Zeit, Sozialform, Sicherheitsregel oder ein Lernziel nennen."""
+    name, _, beschreibung = text.partition(':')
+    return bool(SIEB_NAME.search(name) or SIEB_ZIEL.search(beschreibung))
 
 
 def aufteilen(liste, n):
@@ -60,7 +76,14 @@ def pruefe(a, ein, erlaubt):
                 for s in ein['stellen']}
         if sorted(s[0] for s in a['stellen']) != sorted(soll):
             return f'Stellen {sorted(soll)} erwartet'
+        art = {s['nr']: s['art'] for s in ein['stellen']}
         for nr, element, passung, *stichwort in a['stellen']:
+            if element == KEIN_ANSATZ:
+                if art[nr] != 'ansatz':
+                    return f'Stelle {nr}: {KEIN_ANSATZ} gilt nur bei Ansätzen'
+                if passung is not None:
+                    return f'Stelle {nr}: {KEIN_ANSATZ} steht ohne Passung'
+                continue
             if passung not in (0, 1, 2, 3):
                 return f'Stelle {nr}: Passung {passung}'
             if (passung == 0) != (element is None):
@@ -72,6 +95,17 @@ def pruefe(a, ein, erlaubt):
     except (TypeError, KeyError, ValueError, AttributeError, IndexError) as e:
         return f'falsche Form: {type(e).__name__} {e}'
     return None
+
+
+def bereinige(a):
+    """Zwei harmlose Formfehler: „kennung: Name“ statt Kennung und ein Element trotz Passung 0 („nichts passt“)."""
+    if isinstance(a, dict) and isinstance(a.get('stellen'), list):
+        for s in a['stellen']:
+            if isinstance(s, list) and len(s) > 1 and isinstance(s[1], str):
+                s[1] = s[1].split(':', 1)[0].strip()
+                if s[1] != KEIN_ANSATZ and len(s) > 2 and s[2] == 0:
+                    s[1] = None
+    return a
 
 
 def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versuche=2):
@@ -95,7 +129,7 @@ def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versu
                 if any(w in str(e).lower() for w in ANHALTEN):
                     stand['angehalten'] = str(e)[:300]
             return
-        je = {a.get('fall'): a for a in antworten if isinstance(a, dict)}
+        je = {a.get('fall'): bereinige(a) for a in antworten if isinstance(a, dict)}
         with schloss, open(aus, 'a', encoding='utf8', newline='\n') as f:
             verbrauch.update({k: usage.get(k) or 0 for k in ARTEN_VERBRAUCH})
             verbrauch.update({'aufrufe': 1, 'denken': (usage.get('output_tokens_details') or {}).get('thinking_tokens') or 0,
@@ -104,6 +138,7 @@ def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versu
                 fehler = pruefe(je.get(d['fall']), d, erlaubt)
                 if fehler:
                     stand['offen'][d['fall']] = fehler
+                    print(f'ungültig {d["fall"]}: {fehler}', flush=True)
                     continue
                 a = je[d['fall']]
                 k = a['merkmale']['kette']
@@ -132,7 +167,7 @@ def schwache_stellen(eingaben, ergebnisse):
     gruppen = {}
     for a in ergebnisse:
         for nr, element, passung, *stichwort in a['stellen']:
-            if passung < 2:
+            if passung is not None and passung < 2:
                 k = (art[a['fall'], nr], ' '.join(str(stichwort[0]).casefold().split()))
                 g = gruppen.setdefault(k, {'art': k[0], 'stichwort': k[1], 'anzahl': 0, 'nichts_passt': 0, 'naechste': [], 'stellen': []})
                 g['anzahl'] += 1

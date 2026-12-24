@@ -6,7 +6,7 @@ import threading
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from beschriften import arbeite, aufteilen, pruefe, schwache_stellen  # noqa: E402
+from beschriften import arbeite, aufteilen, ist_kein_ansatz, pruefe, schwache_stellen  # noqa: E402
 
 ERLAUBT = {'zielart': {'konzepte'}, 'kette': {'k1', 'k2'}}
 EIN = {'fall': 'u-1', 'text': 'Ablauf', 'stellen': [{'nr': 1, 'art': 'methode', 'text': 'x', 'kandidaten': ['m1: Eins', 'm2: Zwei']}]}
@@ -48,6 +48,13 @@ class Pruefen(unittest.TestCase):
         ein = {**EIN, 'stellen': [{'nr': 1, 'art': 'phase', 'text': 'Phase 1'}, {'nr': 2, 'art': 'kette', 'text': 'ganze Stunde'}]}
         self.assertIsNone(pruefe(antwort(stellen=[[1, 'erwerb', 3], [2, 'k1', 2]]), ein, ERLAUBT))
         self.assertIn('war kein Kandidat', pruefe(antwort(stellen=[[1, 'k1', 3], [2, 'k1', 2]]), ein, ERLAUBT))
+
+    def test_kein_ansatz_ist_eine_eigene_antwort(self):
+        ein = {**EIN, 'stellen': [{'nr': 1, 'art': 'ansatz', 'text': 'x', 'kandidaten': ['a1: Eins']}, {'nr': 2, 'art': 'methode', 'text': 'y', 'kandidaten': ['m1: Eins']}]}
+        self.assertIsNone(pruefe(antwort(stellen=[[1, 'kein-ansatz', None], [2, 'm1', 3]]), ein, ERLAUBT))
+        self.assertIsNone(pruefe(antwort(stellen=[[1, None, 0, 'fehlt'], [2, 'm1', 3]]), ein, ERLAUBT))
+        self.assertIn('nur bei Ansätzen', pruefe(antwort(stellen=[[1, 'a1', 3], [2, 'kein-ansatz', None]]), ein, ERLAUBT))
+        self.assertIn('ohne Passung', pruefe(antwort(stellen=[[1, 'kein-ansatz', 0, 'x'], [2, 'm1', 3]]), ein, ERLAUBT))
 
     def test_kaputte_form_ist_ein_fehler_kein_absturz(self):
         for a in (None, [], {'fall': 'u-1'}, antwort(stellen=[None]), antwort(merkmale=3), antwort(merkmale={'zielart': [], 'kette': 'k1'})):
@@ -91,6 +98,14 @@ class Ablauf(unittest.TestCase):
         _, zeilen = self.lauf([EIN], lambda stapel: ([antwort(kette_ok=['k2'])], usage()))
         self.assertEqual(zeilen[0]['kette_ok'], ['k1', 'k2'])
 
+    def test_kennung_mit_name_wird_gekuerzt(self):
+        _, zeilen = self.lauf([EIN], lambda stapel: ([antwort(stellen=[[1, 'm1: Eins', 3]])], usage()))
+        self.assertEqual(zeilen[0]['stellen'], [[1, 'm1', 3]])
+
+    def test_element_mit_passung_0_wird_leer(self):
+        _, zeilen = self.lauf([EIN], lambda stapel: ([antwort(stellen=[[1, 'm1', 0, 'fehlt']])], usage()))
+        self.assertEqual(zeilen[0]['stellen'], [[1, None, 0, 'fehlt']])
+
     def test_grenze_haelt_an(self):
         def ruf(stapel):
             return [antwort(fall=d['fall']) for d in stapel], usage(ein=60, aus=0)
@@ -124,7 +139,25 @@ class Ablauf(unittest.TestCase):
         self.assertEqual(stand['fertig'], 4)
 
 
+class Sieb(unittest.TestCase):
+    def test_lernziele_material_und_sicherheit_fallen_heraus(self):
+        for t in ('Sicherheitsrahmen: Nur spannungsfreie Modelle.', 'Materialverteilung nach Paaren: Karopapier und Stifte.',
+                  'Sozialformen und Gruppenorganisation: Einzelarbeit und Plenum.', 'Getrennte Stationsbereiche: Bereiche in der Halle.',
+                  'Zeiteinheit kennenlernen: Die Kinder sollen die Sekunde als kurze Zeiteinheit kennen.'):
+            with self.subTest(t):
+                self.assertTrue(ist_kein_ansatz(t))
+
+    def test_ansaetze_bleiben(self):
+        for t in ('Lernen durch Vormachen: Die Lehrkraft macht vor, Hilfen werden abgebaut.', 'Feste Gruppenrollen: Moderation und Protokoll verteilen die Beteiligung.',
+                  'Offene Antwortformen: Niemand muss vor allen sprechen.', 'Sicherheit durch Fehlerfreundlichkeit: Fehler gelten als Lernanlass.'):
+            with self.subTest(t):
+                self.assertFalse(ist_kein_ansatz(t))
+
+
 class Schwach(unittest.TestCase):
+    def test_kein_ansatz_ist_keine_schwache_stelle(self):
+        self.assertEqual(schwache_stellen([{**EIN, 'stellen': [{'nr': 1, 'art': 'ansatz', 'text': 'x'}]}], [antwort(stellen=[[1, 'kein-ansatz', None]])]), [])
+
     def test_nach_art_und_haeufigkeit(self):
         ein = [{**EIN, 'fall': f'u-{i}'} for i in range(4)]
         erg = [antwort(fall='u-0', stellen=[[1, None, 0, 'Lerntheke']]), antwort(fall='u-1', stellen=[[1, 'm1', 1, 'lerntheke ']]),

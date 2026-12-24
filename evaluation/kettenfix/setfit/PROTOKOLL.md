@@ -382,3 +382,52 @@ längeren Abläufen als in der Probe: Sonnet etwa 45 bis 60 Minuten für 2.000.
 **Empfehlung:** Sonnet für die Portion. Es trifft die Kette auf den gemeinsamen WLO-Plänen öfter, schreibt brauchbarere Kurzanfragen und
 verbraucht über das Abo etwa halb so viele Tokens. Haiku wäre nur über die API billiger. „Ansatz“-Stellen vorher aussieben oder
 „kein Ansatz“ als eigene Antwort zulassen.
+
+## Portion 1 mit Sonnet (24.12.2026)
+
+Auswahl: 2.000 Abläufe als feste, gemischte Liste (1.600 gezielt nach 87 seltenen Werten, 400 zufällig), davon die ersten 700 (560 + 140)
+beschriftet. Quelle ist nur der Trainingsteil der Abläufe, schon beschriftete sind ausgeschlossen. Für 12 der 87 seltenen Werte fand das
+n-Gramm-Modell keine Kandidaten.
+
+- **Gültig: 635 von 700** (508 gezielt, 127 zufällig). Beim Erreichen der Tokengrenze blieben 65 offen.
+- **Tokens: 4.652.690** einschließlich Prüfstapel (Rahmen 5 Mio.), 7.300 je gültigem Ablauf. Vom großen Lauf (4.568.941 Tokens): 61 % neue Eingabe,
+  17 % Cache, 22 % Ausgabe (davon 44 % Denken).
+- **Dauer: 20 Minuten** mit fünf parallelen Aufrufen, im Mittel 75 s je Stapel von zehn.
+- **125 ungültige Antworten** wurden verworfen oder wiederholt, deutlich mehr als in der Probe. 89 davon waren harmlose Formfehler (Name
+  mitgeschrieben, Element trotz Passung 0). Das Skript bereinigt sie jetzt selbst, das spart bei der nächsten Portion Wiederholungen.
+- Bei 363 von 508 gezielt gewählten Abläufen (71 %) vergab Sonnet den Wert, nach dem gesucht wurde.
+
+**Passung in Prozent, nur die 127 zufällig gewählten Abläufe (unverzerrt)**
+
+| Art | Stellen | 0 | 1 | 2 | 3 | kein Ansatz |
+|---|---|---|---|---|---|---|
+| kette | 127 | 0 | 1,6 | 55,1 | 43,3 | – |
+| phase | 852 | 0 | 1,1 | 35,7 | 63,3 | – |
+| methode | 449 | 7,3 | 15,4 | 53,7 | 23,6 | – |
+| ansatz | 685 | 15,9 | 7,4 | 16,5 | 8,0 | 52,1 |
+| lernhandlung | 416 | 0,5 | 12,3 | 60,1 | 27,2 | – |
+| hilfe | 219 | 5,5 | 12,3 | 41,1 | 41,1 | – |
+
+Bewertet sind vor allem Stellen, die automatisch nicht sicher zugeordnet waren; für alle Stellen fielen die Werte besser aus. Das Sieb
+nahm vorab 11 % der Ansatz-Stellen heraus. Es ist an derselben Probe eingestellt und geprüft: Von 45 gesiebten Stellen hatte Sonnet
+dort 8 doch ein passendes Element gegeben.
+
+**Kontrolle der automatischen Zuordnung ab 0,8 (jeder zehnte Ablauf): gleiche Wahl wie Sonnet**
+
+| phase | methode | ansatz | hilfe | lernhandlung |
+|---|---|---|---|---|
+| 167 von 190 (88 %) | 94 von 106 (89 %) | 49 von 52 (94 %) | 108 von 118 (92 %) | 74 von 133 (56 %) |
+
+Die automatischen Lernhandlungen sollten deshalb nicht ungeprüft übernommen werden, auch nicht ab 0,8.
+
+**Seltene Werte vorher und nachher** (Trainingsfälle; vorher 1.638)
+
+- Unter 100 Fällen: vorher 87 Werte, 26 davon haben jetzt mindestens 100.
+- Unter 30 Fällen: vorher 22, jetzt 12.
+- Stark gewachsen: Streitfrage 73 auf 133, Urteilsbildung 57 auf 111, Sprechen 55 auf 104, Aushandeln 54 auf 95, Begründen 23 auf 46,
+  Abgleich mit Einzelprüfung 18 auf 43.
+- Ohne jeden neuen Fall: Selbstlernphase, Einführungsstunde, Arbeiten anderer, Peer-Review, Projektlernen, Flipped Classroom, Auftakt,
+  Recherche, Übersetzen, Rückmeldung geben, Entscheiden, Diagnose und Nachsteuerung. Solche Fälle liefern die Abläufe kaum; sie müssen
+  eigens geschrieben werden.
+
+Schwache Stellen nach Themen: `schwache-stellen.md`.
