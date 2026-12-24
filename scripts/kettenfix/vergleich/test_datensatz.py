@@ -48,6 +48,17 @@ class Datensatz(unittest.TestCase):
         daten, _ = baue([], {}, neu, set(), 't', 'h.id')
         self.assertEqual([d['herkunft'] for d in daten], ['7', 'a-1'])
 
+    def test_testteil_der_ablaeufe_kommt_nicht_ins_training(self):
+        neu = [fall('u-1', t='x', h='1', teil='train'), fall('u-2', t='y', h='2', teil='test')]
+        daten, alle = baue([], {}, neu, set(), 't', 'h')
+        self.assertEqual(([d['fall'] for d in daten], set(alle)), (['u-1'], {'u-1'}))
+
+    def test_weitere_ziele_aus_dem_parameter_gold(self):
+        gold = {'w-1': {'fachbereich': ['nawi-technik', 'e'], 'ansatz': [['forschend', 'offen'], 't']}}
+        daten, _ = baue([fall('w-1'), fall('q-1')], {'w-1': 'a', 'q-1': 'b'}, [], set(), 't', 'h', parameter=gold, weitere=['fachbereich', 'ansatz'])
+        self.assertEqual(daten[0]['labels'], {'kette': 'k', 'fachbereich': 'nawi-technik', 'ansatz': 'forschend'})
+        self.assertEqual(daten[1]['labels'], {'kette': 'k', 'fachbereich': None, 'ansatz': None})
+
     def test_unbekannter_wert_wird_gemeldet(self):
         alt = [fall('w-1', labels={'zielart': 'konzepte'})]
         neu = [fall('u-1', t='x', h='1', labels={'zielart': 'konzpte'})]

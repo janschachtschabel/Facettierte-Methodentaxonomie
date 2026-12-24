@@ -1,7 +1,7 @@
 """Trainiert die Kandidaten des Modellvergleichs nacheinander mit mehrkopf_lauf.py.
 
   python scripts/kettenfix/vergleich/laeufe.py <daten.jsonl> <texte.jsonl> [--kandidaten=a,b] [--seeds=42] [--probe=N]
-      [--zusatz=<name des Datensatzes>] [--gpus=0,1]
+      [--zusatz=<name des Datensatzes>] [--gpus=0,1] [--epochen=6] [--ziele=<weitere Ziele>] [--speichern=ja]
 
 daten.jsonl und texte.jsonl kommen aus datensatz.py. Ohne --kandidaten laufen alle, bei mehreren Seeds erst alle
 Kandidaten mit dem ersten Seed. Fertige Läufe (metriken-<variante>.json) werden übersprungen, unterbrochene setzen an
@@ -11,6 +11,9 @@ der Rückgabewert ist dann 1. --probe=N misst nur die Zeit je Trainingsschritt u
 --zusatz hält Läufe mit anderen Trainingsdaten auseinander (v5-<kandidat>-<zusatz>-s<seed>).
 
 --gpus=0,1 trainiert auf diesen Grafikkarten, je Karte ein Lauf zur selben Zeit. Ohne den Schalter läuft alles auf der CPU.
+
+--epochen: bei sehr viel mehr Daten genügen weniger. --ziele=a,b gibt dem Modell zusätzliche Köpfe für diese Felder in labels.
+--speichern=ja legt jedes fertige Modell unter models/<variante>/ ab (nie committen).
 
 THREADS begrenzt die CPU-Threads (Standard hier: 8, das ist die Hälfte von Jans PC).
 """
@@ -41,12 +44,13 @@ def variante(name, seed, zusatz=''):
     return f'v5-{name}-{zusatz}-s{seed}' if zusatz else f'v5-{name}-s{seed}'
 
 
-def befehl(name, seed, daten, texte, probe=0, zusatz='', gpu=False):
+def befehl(name, seed, daten, texte, probe=0, zusatz='', gpu=False, epochen=EPOCHEN, ziele='', speichern=False):
     k, v = KANDIDATEN[name], variante(name, seed, zusatz)
     ende = [f'--schritte={probe}'] if probe else [f'--zwischenstand={os.path.join(WURZEL, "models", v + ".pt")}']
     return [sys.executable, os.path.join(WURZEL, 'scripts', 'kettenfix', 'mehrkopf_lauf.py'), v, k['modell'],
-            k.get('praefix', ''), texte, str(EPOCHEN), str(k['lr']), str(LR_KOEPFE), f'--seed={seed}', f'--daten={daten}',
-            *k['schalter'], *(['--geraet=cuda'] if gpu else []), *ende]
+            k.get('praefix', ''), texte, str(epochen), str(k['lr']), str(LR_KOEPFE), f'--seed={seed}', f'--daten={daten}',
+            *k['schalter'], *([f'--ziele={ziele}'] if ziele else []),
+            *([f'--speichern={os.path.join(WURZEL, "models", v)}'] if speichern and not probe else []), *(['--geraet=cuda'] if gpu else []), *ende]
 
 
 def offen(namen, seeds, ordner, zusatz=''):
@@ -86,6 +90,8 @@ def main():
     seeds = [int(s) for s in schalter.get('seeds', '42').split(',')]
     probe = int(schalter.get('probe', 0))
     zusatz = schalter.get('zusatz', '')
+    mehr = {'epochen': int(schalter.get('epochen', EPOCHEN)), 'ziele': schalter.get('ziele', ''),
+            'speichern': schalter.get('speichern') == 'ja'}
     os.makedirs(os.path.join(WURZEL, 'models'), exist_ok=True)
     umgebung = {'THREADS': '8', 'PYTHONUTF8': '1', **os.environ}
     gpus = schalter['gpus'].split(',') if 'gpus' in schalter else []
@@ -94,7 +100,7 @@ def main():
         name, seed = auftrag
         print(f'== {variante(name, seed, zusatz)}' + (f' auf Karte {karte}' if gpus else ''), flush=True)
         env = {**umgebung, 'CUDA_VISIBLE_DEVICES': karte} if gpus else umgebung
-        return subprocess.run(befehl(name, seed, daten, texte, probe, zusatz, bool(gpus)), env=env).returncode
+        return subprocess.run(befehl(name, seed, daten, texte, probe, zusatz, bool(gpus), **mehr), env=env).returncode
 
     fehler = [variante(n, s, zusatz) for n, s in verteile(offen(namen, seeds, SETFIT, zusatz), gpus or [''], starte)]
     print('fehlgeschlagen: ' + ', '.join(fehler) if fehler else 'alle Läufe fertig', flush=True)

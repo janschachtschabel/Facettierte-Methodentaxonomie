@@ -25,6 +25,7 @@ Mit --schritte=N: Zeitprobe. Trainiert nur N Schritte, meldet Sekunden je Schrit
 Mit --geraet=cuda: auf der Grafikkarte trainieren und lesen, gerechnet in bfloat16 (Gewichte bleiben fp32). Standard: cpu.
 Umgebungsvariable THREADS begrenzt die CPU-Threads (Standard: Hälfte der logischen Kerne).
 
+Mit --ziele=a,b: zusätzliche Köpfe für diese Felder in labels (Fälle ohne Wert zählen dort nicht).
 Mit --daten=<datei.jsonl>: andere Falldatei im Format von daten.jsonl (Standard: daten.jsonl).
 Mit --zwischenstand=<datei.pt>: nach jeder Epoche Modell, Optimierer und Zufallszustände ablegen; liegt die Datei beim
 Start schon vor, dort weitermachen. Je Lauf eine eigene Datei; sie wird gelöscht, sobald die Ergebnisse geschrieben sind.
@@ -57,6 +58,7 @@ HIER = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 AUS = os.path.join(HIER, "evaluation", "kettenfix", "setfit")
 ZIELE = ["ausgangspunkt", "arbeitsgegenstand", "hauptarbeitsform", "stundenprodukt", "stundenfunktion", "sozialform",
          "vorlauf", "zielart", "handlung", "kette"]
+ZIELE += [z for z in schalter.get("ziele", "").split(",") if z]
 SEED = int(schalter.get("seed", 42))
 PROBE = int(schalter.get("schritte", 0))
 THREADS = int(os.environ.get("THREADS", os.cpu_count() // 2 or 1))
@@ -247,6 +249,8 @@ for z in ZIELE:
         if d["labels"].get(z) is not None:
             yt.append(d["labels"][z])
             yp.append(klassen[z][o[0]])
+    if not yt:  # Ziel ohne einen einzigen Testfall mit Wert
+        continue
     ergebnis[z] = {"n_test": len(yt), "klassen": len(klassen[z]), "genauigkeit": round(accuracy_score(yt, yp), 4),
                    "makro_f1": round(f1_score(yt, yp, average="macro", zero_division=0), 4),
                    "mehrheitsklasse_genauigkeit": round(max(yt.count(k) for k in set(yt)) / len(yt), 4)}
@@ -257,7 +261,7 @@ with open(os.path.join(AUS, f"vorhersagen-{variante}.jsonl"), "w", encoding="utf
 groesse = sum(p.numel() * p.element_size() for p in model.parameters()) / 1e6
 with open(os.path.join(AUS, f"metriken-{variante}.json"), "w", encoding="utf8") as f:
     json.dump({"variante": variante, "basismodell": basis, "praefix": praefix, "seed": SEED, "geraet": GERAET.type,
-               "verfahren": f"gemeinsamer Encoder + 10 Köpfe, Mean-Pooling, {EPOCHEN} Epochen, lr {LR}, lr Köpfe {LR_KOPF}, Batch 16",
+               "verfahren": f"gemeinsamer Encoder + {len(ZIELE)} Köpfe, Mean-Pooling, {EPOCHEN} Epochen, lr {LR}, lr Köpfe {LR_KOPF}, Batch 16",
                "trainingszeit_s": round(t_train, 1), "inferenz_ms_median": zeiten, "groesse_mb": round(groesse, 1),
                "ziele": ergebnis}, f, ensure_ascii=False, indent=1)
 if extra:

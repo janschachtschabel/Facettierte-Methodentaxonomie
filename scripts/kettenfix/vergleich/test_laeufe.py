@@ -40,6 +40,14 @@ class Laeufe(unittest.TestCase):
         self.assertIn('--geraet=cuda', befehl('gbert-large', 42, 'd', 't', gpu=True))
         self.assertFalse(any('geraet' in a for a in befehl('gbert-large', 42, 'd', 't')))
 
+    def test_epochen_ziele_und_speichern(self):
+        b = befehl('gbert-base', 42, 'd', 't', epochen=3, ziele='bildungsstufe,fachbereich', speichern=True)
+        self.assertEqual(b[6], '3')
+        self.assertIn('--ziele=bildungsstufe,fachbereich', b)
+        self.assertTrue(any(a.startswith('--speichern=') and a.endswith('v5-gbert-base-s42') for a in b))
+        self.assertFalse(any('speichern' in a or 'ziele' in a for a in befehl('gbert-base', 42, 'd', 't')))
+        self.assertFalse(any('speichern' in a for a in befehl('gbert-base', 42, 'd', 't', probe=5, speichern=True)))
+
     def test_verteile_nutzt_alle_karten_und_sammelt_fehler(self):
         barriere, gesehen = threading.Barrier(2, timeout=5), {}
 

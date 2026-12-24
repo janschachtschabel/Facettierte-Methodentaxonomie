@@ -2,13 +2,15 @@
 
   python scripts/kettenfix/vergleich/datensatz.py <texte.jsonl> <daten-aus.jsonl> <texte-aus.jsonl> <neu.jsonl>...
       [--textfeld=text] [--herkunftfeld=herkunft]   (herkunft.id für ein Feld in einem Objekt)
+      [--weitere=bildungsstufe,fachbereich,planungsprofil]
 
 texte.jsonl kommt aus scripts/kettenfix/texte.mts, die neuen Dateien haben das Format von daten-final.jsonl und
 zusätzlich Kurzanfrage und Herkunft. Die Ausgaben sind die Eingaben von mehrkopf_lauf.py (--daten=, texte.jsonl) und
 guenstig_lauf.py.
 
 Test sind die 470 echten WLO-Fälle (w, p, f) und die 240 Fälle mit seltenen Werten (split=train2 in daten.jsonl);
-alles andere ist Training. Bricht ab, wenn eine Kennung doppelt ist, Text oder Herkunft fehlt, ein Wert nicht im
+alles andere ist Training. Neue Fälle mit teil=test bleiben draußen. --weitere ergänzt bei den bisherigen Fällen Ziele aus
+dem Parameter-Gold (erster Wert), die neuen Fälle bringen sie in labels mit. Bricht ab, wenn eine Kennung doppelt ist, Text oder Herkunft fehlt, ein Wert nicht im
 Vokabular steht oder derselbe Text in Training und Test vorkommt.
 """
 import collections
@@ -31,11 +33,14 @@ def herkunft(d, feld):
     return None if w is None or isinstance(w, dict) else str(w)
 
 
-def baue(alt, texte, neu, s2, textfeld, herkunftfeld, erlaubt=None):
+def baue(alt, texte, neu, s2, textfeld, herkunftfeld, erlaubt=None, parameter=None, weitere=()):
     """(Fälle mit neuem split, Fall → Text) aus den bisherigen und den neuen Fällen."""
     daten, alle = [], {}
+    neu = [d for d in neu if d.get('teil') != 'test']
     for d in alt:
-        daten.append({**d, 'split': 'test' if d['fall'][0] in 'wpf' or d['fall'] in s2 else 'train'})
+        p = (parameter or {}).get(d['fall'], {})
+        zusatz = {z: (w[0] if isinstance(w, list) else w) if (w := p.get(z, [None])[0]) else None for z in weitere}
+        daten.append({**d, 'labels': {**d['labels'], **zusatz}, 'split': 'test' if d['fall'][0] in 'wpf' or d['fall'] in s2 else 'train'})
         alle[d['fall']] = (texte.get(d['fall']) or '').strip()
     for d in neu:
         if d['fall'] in alle:
@@ -90,14 +95,17 @@ def main():
     texte_datei, daten_aus, texte_aus, *neue = [a for a in sys.argv[1:] if not a.startswith('--')]
     alt = lies(os.path.join(SETFIT, 'daten-final.jsonl'))
     s2 = {d['fall'] for d in lies(os.path.join(SETFIT, 'daten.jsonl')) if d['split'] == 'train2'}
+    weitere = [z for z in schalter.get('weitere', '').split(',') if z]
+    gold = {d['fall']: d['p'] for d in lies(os.path.join(SETFIT, '..', 'parameter-gold.jsonl'))} if weitere else {}
+    erlaubt = vokabular([*alt, {'labels': {z: None for z in weitere}}])
     daten, alle = baue(alt, {d['fall']: d['text'] for d in lies(texte_datei)}, [d for p in neue for d in lies(p)], s2,
-                       schalter.get('textfeld', 'text'), schalter.get('herkunftfeld', 'herkunft'), vokabular(alt))
+                       schalter.get('textfeld', 'text'), schalter.get('herkunftfeld', 'herkunft'), erlaubt, gold, weitere)
     schreibe(daten_aus, daten)
     schreibe(texte_aus, [{'fall': f, 'text': t} for f, t in alle.items()])
     zahl = collections.Counter((d['split'], d['fall'][0]) for d in daten)
     print('  '.join(f'{s}/{b}: {n}' for (s, b), n in sorted(zahl.items())))
     train = [d for d in daten if d['split'] == 'train']
-    for z in alt[0]['labels']:
+    for z in [*alt[0]['labels'], *weitere]:
         n = collections.Counter(d['labels'].get(z) for d in train)
         print(f'{z}: ' + ', '.join(f'{w} {k}' for w, k in n.most_common()))
         if fehlt := sorted({d['labels'].get(z) for d in daten if d['split'] == 'test'} - set(n) - {None}):
