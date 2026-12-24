@@ -238,7 +238,16 @@ class Regler(unittest.TestCase):
         for wert in (40, 40, 55, 70, 90, 90, 90, 30):
             d.regle(wert)
             verlauf.append(d.plaetze)
-        self.assertEqual(verlauf, [3, 3, 3, 2, 1, 1, 1, 2])
+        self.assertEqual(verlauf, [3, 3, 3, 2, 1, 1, 1, 3])
+
+    def test_wenig_speicher_bremst_auch_bei_freier_cpu(self):
+        d = Drossel(hoechstens=20, last=60, start=10)
+        d.regle(20, frei_gb=2.5)
+        self.assertEqual(d.plaetze, 8)
+        d.regle(20, frei_gb=3.5)
+        self.assertEqual(d.plaetze, 8)
+        d.regle(20, frei_gb=6)
+        self.assertEqual(d.plaetze, 11)
 
     def test_nie_mehr_als_plaetze_gleichzeitig(self):
         d, laufen, spitze, schloss = Drossel(hoechstens=6, last=60, start=2), [0], [0], threading.Lock()

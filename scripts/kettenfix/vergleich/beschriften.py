@@ -1,7 +1,7 @@
 """Beschriftet Unterrichtsabläufe mit einem Claude-Modell: Stundenmerkmale, Kurzanfrage, Ketten und FMT-Elemente.
 
   python scripts/kettenfix/vergleich/beschriften.py <eingaben.jsonl> <ergebnis.jsonl> --anweisung=<datei.md> --modell=<id>
-      --grenze=<Tokens> [--stapel=10] [--parallel=6] [--aufwand=low] [--voll=0.95] [--last=60] [--schwach=<luecken.jsonl> --luecke=6]
+      --grenze=<Tokens> [--stapel=10] [--parallel=6] [--aufwand=low] [--voll=0.95] [--last=60 --start=2 --hoechstens=<datei>] [--schwach=<luecken.jsonl> --luecke=6]
 
 Eingabe je Zeile: fall, text (gekürzter Ablauf) und stellen: [{nr, art, text, kandidaten: ["<id>: <Name>", …]}].
 Ohne kandidaten gilt das feste Vokabular der Elementart (GESCHLOSSEN, bei art „kette“ alle Ketten); es steht in der Anweisung.
@@ -319,18 +319,29 @@ class Drossel:
     def __init__(self, hoechstens, last, start=2):
         self.hoechstens, self.last, self.plaetze, self.laufend, self.frei = hoechstens, last, min(start, hoechstens), 0, threading.Condition()
 
-    def regle(self, wert):
-        """Über der Grenze ein Aufruf weniger, deutlich darunter einer mehr."""
+    def regle(self, wert, frei_gb=99):
+        """Rechner zu voll oder unter 3 GB frei: weniger Aufrufe; deutlich darunter: mehr, bei viel Luft drei auf einmal."""
         with self.frei:
-            alt, self.plaetze = self.plaetze, max(1, self.plaetze - 1) if wert > self.last else (
-                min(self.hoechstens, self.plaetze + 1) if wert < self.last - 8 else self.plaetze)
+            alt = self.plaetze
+            if frei_gb < 3:
+                self.plaetze = max(1, alt - 2)
+            elif wert > self.last:
+                self.plaetze = max(1, alt - 1)
+            elif wert < self.last - 8 and frei_gb >= 4:
+                self.plaetze = alt + (3 if wert < self.last - 20 else 1)
+            self.plaetze = min(self.hoechstens, self.plaetze)
             self.frei.notify_all()
-        print(f'Last {wert:.0f} %, Aufrufe {alt} → {self.plaetze}', flush=True)
+        print(f'{time.strftime("%H:%M:%S")} Last {wert:.0f} %, frei {frei_gb:.1f} GB, Aufrufe {alt} → {self.plaetze}', flush=True)
 
-    def messe(self, sekunden=180):
+    def messe(self, datei=None, sekunden=180):
+        """Regelt laufend nach; eine Zahl in der Datei ändert die Höchstzahl ohne Neustart."""
         import psutil
         while True:
-            self.regle(psutil.cpu_percent(sekunden))
+            wert = psutil.cpu_percent(sekunden)
+            if datei and os.path.exists(datei):
+                with open(datei, encoding='utf8') as f:
+                    self.hoechstens = int(f.read())
+            self.regle(wert, psutil.virtual_memory().available / 2**30)
 
     def umhuelle(self, rufe):
         def gedrosselt(faelle):
@@ -379,8 +390,8 @@ def main():
     erlaubt = {z: w - {None} for z, w in vokabular(alt).items()}
     rufe, parallel = claude(os.path.abspath(schalter['anweisung']), schalter['modell'], schalter.get('aufwand', 'low')), int(schalter.get('parallel', 6))
     if 'last' in schalter:
-        drossel = Drossel(parallel, float(schalter['last']))
-        threading.Thread(target=drossel.messe, daemon=True).start()
+        drossel = Drossel(parallel, float(schalter['last']), int(schalter.get('start', 2)))
+        threading.Thread(target=drossel.messe, args=(schalter.get('hoechstens'),), daemon=True).start()
         rufe = drossel.umhuelle(rufe)
     stand = arbeite(eingaben, aus, rufe, erlaubt, int(schalter.get('stapel', 10)), parallel, int(schalter['grenze']), voll=float(schalter.get('voll', VOLL)))
     print(json.dumps(stand, ensure_ascii=False, indent=1))
