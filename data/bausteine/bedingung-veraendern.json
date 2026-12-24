@@ -136,10 +136,10 @@
   "evidenz": [
     {
       "grad": "B",
-      "evidenzBezug": "methode",
-      "befund": "Lernende können lernen, in Versuchen nur eine Größe zu ändern. Unterricht dazu wirkt mit mittlerem Effekt (72 Studien, g = 0,61). Günstig sind gezeigte Beispiele und ein Widerspruch zur Erwartung.",
+      "evidenzBezug": "prinzip",
+      "befund": "Lernende können lernen, in Versuchen nur eine Größe zu ändern. Unterricht dazu wirkt mit mittlerem Effekt (72 Studien, g = 0,61). Günstig sind vorgeführte Versuche und Rückfragen, die zeigen, warum ein eigener Vergleich nicht aussagekräftig ist.",
       "quelle": "Schwichow et al. 2016",
-      "geltung": "Naturwissenschaftlicher Unterricht, alle Schulstufen",
+      "geltung": "Naturwissenschaftlicher Unterricht, Grundschule bis Hochschule (6 bis 24 Jahre)",
       "umstritten": "Gemessen wurde das Können beim Experimentieren, nicht der Lernzuwachs beim Fachthema. Für Rechnungen und Modelle ist der Befund nicht geprüft"
     }
   ],

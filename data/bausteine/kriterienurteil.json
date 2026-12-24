@@ -138,12 +138,12 @@
   ],
   "evidenz": [
     {
-      "grad": "B",
-      "evidenzBezug": "methode",
-      "befund": "Lernende einer 8. Klasse schrieben nach einem Training im historischen Argumentieren und im Aufbau solcher Texte sachlich genauere und überzeugendere Texte als eine Kontrollgruppe. Werden Kriterien eingeführt, verbinden Studierende Argument und Gegenargument besser.",
-      "quelle": "De La Paz 2005; Nussbaum & Schraw 2007",
-      "geltung": "Geschichte in der Mittelstufe, Meinungstexte im Studium",
-      "umstritten": "Untersucht wurden längere Trainings. Eine einzelne Schreibphase ohne Vorbereitung wurde nicht geprüft"
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "In einer 8. Klasse schrieben Lernende nach einem Training im historischen Argumentieren sachlich genauere und überzeugendere Texte als eine Kontrollgruppe. Das gilt für die Lernenden, die die geübten Strategien sicher beherrschten. In einer zweiten Studie mit 84 Studierenden half eine Einführung in Kriterien, Argument und Gegenargument zu verbinden.",
+      "quelle": "De La Paz 2005; Nussbaum & Schraw 2007; bpb 2004",
+      "geltung": "Geschichte in der Sekundarstufe I, Meinungstexte in der Hochschule",
+      "umstritten": "Untersucht wurden Trainings, in der 8. Klasse über 22 Tage. Eine einzelne Schreibphase ohne Vorbereitung wurde nicht geprüft"
     }
   ],
   "quellen": [
@@ -162,6 +162,11 @@
       "titel": "Nussbaum & Schraw 2007 – Promoting Argument-Counterargument Integration in Students’ Writing",
       "url": "https://doi.org/10.3200/jexe.76.1.59-92",
       "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung 2004 – Regel 4: Einzelurteile entwickeln",
+      "url": "https://www.bpb.de/lernen/methoden/46933/regel-4-einzelurteile-entwickeln/",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

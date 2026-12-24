@@ -61,13 +61,23 @@ aus einer Stichwortsuche und ist ein Richtwert. Gelesen wurden Zusammenfassungen
 
 | Methode | Planungen | Grad | Bezug | Quelle |
 |---|---|---|---|---|
-| `partneruebung-rollenwechsel` | rund 5.000 | B | prinzip | Leung 2015; Alegre et al. 2020 |
-| `pruefen-mit-checkliste` | rund 2.700 | C | prinzip | Dignath et al. 2023; keine Wirkungsstudie zur Methode gefunden |
-| `kriterienurteil` | rund 1.100 | B | methode | De La Paz 2005; Nussbaum & Schraw 2007 |
+| `partneruebung-rollenwechsel` | rund 5.000 | B | prinzip | Leung 2015; Alegre et al. 2020; Dera 2021 |
+| `pruefen-mit-checkliste` | rund 2.700 | C | prinzip | Dignath et al. 2023; Landesinstitut für Schule Nordrhein-Westfalen, Peer-Kontrolle; keine Wirkungsstudie zur Methode gefunden |
+| `kriterienurteil` | rund 1.100 | C | programm | De La Paz 2005; Nussbaum & Schraw 2007; bpb 2004 |
 | `lueckentext` | rund 380 | C | methode | Folse 2006; Bundeszentrale für politische Bildung 2013 |
-| `bedingung-veraendern` | rund 350 | B | methode | Schwichow et al. 2016 |
-| `wirkungskette` | rund 300 | C | prinzip | McCrudden et al. 2007 |
-| `entscheidungsmatrix` | rund 220 | B | prinzip | Gresch, Hasselhorn & Bögeholz 2013 |
+| `bedingung-veraendern` | rund 350 | B | prinzip | Schwichow et al. 2016 |
+| `wirkungskette` | rund 300 | C | prinzip | McCrudden et al. 2007; Diercke, Wirkungsgefüge erstellen |
+| `entscheidungsmatrix` | rund 220 | C | programm | Gresch, Hasselhorn & Bögeholz 2013; Gresch, Hasselhorn & Bögeholz 2017; ISB Bayern, Entscheidungsmatrix |
+
+Unabhängig gegengelesen am 2026-12-24. Geändert wurde:
+
+- `kriterienurteil` und `entscheidungsmatrix` von B auf C: Beide stützen sich auf Einzelstudien zu längeren Trainings.
+- `kriterienurteil`: Den Vorteil hatten nur Lernende, die die geübten Strategien sicher beherrschten.
+- `entscheidungsmatrix`: Gegenbefund aus Gresch et al. 2017 ergänzt.
+- `bedingung-veraendern`: Bezug „prinzip“, weil das Experimentierkönnen gemessen wurde.
+- `partneruebung-rollenwechsel`: Der Titel von Leung 2015 war falsch wiedergegeben.
+- `wirkungskette`: Die Abgrenzung widersprach dem Eintrag `ablaufkarten`, der Begründungen verlangt.
+- Für alle außer `bedingung-veraendern` ist jetzt eine Praxisquelle genannt.
 
 ## Ansatzregister
 
