@@ -5,7 +5,7 @@
       [--zwischenstand=<datei.pt>]
 
 Mean-Pooling, Summe der Kreuzentropien über die Ziele (fehlende Werte ausgelassen), AdamW, linearer Warmup 10 %,
-Batch 16, max 384 Tokens, Seed 42. Training nur auf split=train, Auswertung auf split=test.
+Batch 16, max 384 Tokens, Seed 42 (anders mit --seed=N). Training nur auf split=train, Auswertung auf split=test.
 Schreibt vorhersagen-<variante>.jsonl und metriken-<variante>.json nach evaluation/kettenfix/setfit/.
 
 Mit --oof=K --fold=I (I = 0..K-1): K-fach-KV über split=train (StratifiedKFold nach `kette`, null als eigene Gruppe,
@@ -19,6 +19,10 @@ Datei lesen und als vorhersagen-<variante>-s2.jsonl (gleiches Format) schreiben.
 Mit --tokenizer=bert: BertTokenizerFast aus vocab.txt mit do_lower_case=False statt AutoTokenizer und BertModel statt
 AutoModel (für deepset/gbert-base: dessen AutoTokenizer bildet unter transformers 5 alle Wörter auf [UNK] ab, und die
 config.json hat keinen model_type).
+
+Mit --architektur=electra: ElectraModel statt AutoModel oder BertModel (für GELECTRA mit --tokenizer=bert).
+Mit --schritte=N: Zeitprobe. Trainiert nur N Schritte, meldet Sekunden je Schritt und schreibt keine Ergebnisse.
+Umgebungsvariable THREADS begrenzt die CPU-Threads (Standard: Hälfte der logischen Kerne).
 
 Mit --daten=<datei.jsonl>: andere Falldatei im Format von daten.jsonl (Standard: daten.jsonl).
 Mit --zwischenstand=<datei.pt>: nach jeder Epoche Modell, Optimierer und Zufallszustände ablegen; liegt die Datei beim
@@ -37,7 +41,8 @@ import time
 import numpy as np
 import torch
 from sklearn.metrics import accuracy_score, f1_score
-from transformers import AutoModel, AutoTokenizer, BertModel, BertTokenizerFast, get_linear_schedule_with_warmup
+from transformers import (AutoModel, AutoTokenizer, BertModel, BertTokenizerFast, ElectraModel,
+                          get_linear_schedule_with_warmup)
 
 schalter = dict((a[2:] + "=").split("=")[:2] if "=" not in a else a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
 argv = [a for a in sys.argv if not a.startswith("--")]
@@ -51,8 +56,11 @@ HIER = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 AUS = os.path.join(HIER, "evaluation", "kettenfix", "setfit")
 ZIELE = ["ausgangspunkt", "arbeitsgegenstand", "hauptarbeitsform", "stundenprodukt", "stundenfunktion", "sozialform",
          "vorlauf", "zielart", "handlung", "kette"]
-random.seed(42), np.random.seed(42), torch.manual_seed(42)
-torch.set_num_threads(os.cpu_count() // 2 or 1)
+SEED = int(schalter.get("seed", 42))
+PROBE = int(schalter.get("schritte", 0))
+THREADS = int(os.environ.get("THREADS", os.cpu_count() // 2 or 1))
+random.seed(SEED), np.random.seed(SEED), torch.manual_seed(SEED)
+torch.set_num_threads(THREADS)
 
 texte = {json.loads(z)["fall"]: praefix + json.loads(z)["text"] for z in open(texte_datei, encoding="utf8")}
 daten = [json.loads(z) for z in open(schalter.get("daten") or os.path.join(AUS, "daten.jsonl"), encoding="utf8")]
@@ -88,10 +96,14 @@ print("Tokenizer", type(tok).__name__, "UNK im Probesatz:", sum(i == tok.unk_tok
       flush=True)
 
 
+ENCODER = (ElectraModel if schalter.get("architektur") == "electra"
+           else BertModel if schalter.get("tokenizer") == "bert" else AutoModel)
+
+
 class Modell(torch.nn.Module):
     def __init__(self):
         super().__init__()
-        self.enc = (BertModel if schalter.get("tokenizer") == "bert" else AutoModel).from_pretrained(basis)
+        self.enc = ENCODER.from_pretrained(basis)
         h = self.enc.config.hidden_size
         self.drop = torch.nn.Dropout(0.1)
         self.koepfe = torch.nn.ModuleList([torch.nn.Linear(h, len(klassen[z])) for z in ZIELE])
@@ -138,6 +150,10 @@ for ep in range(start_ep, EPOCHEN):
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step(), sched.step(), opt.zero_grad()
         summe += float(loss.detach())
+        if PROBE and i // 16 + 1 == PROBE:
+            print(f"Zeitprobe {variante}: {(time.time() - t0) / PROBE:.2f} s je Schritt, Verlust {summe / PROBE:.3f}, "
+                  f"ganzer Lauf etwa {schritte * (time.time() - t0) / PROBE / 3600:.1f} h", flush=True)
+            sys.exit(0)
     print(f"Epoche {ep + 1}: Verlust {summe / ((len(idx) + 15) // 16):.3f}, {time.time() - t0:.0f} s", flush=True)
     if STAND and ep + 1 < EPOCHEN:
         torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "epoche": ep + 1,
@@ -155,7 +171,7 @@ if schalter.get("speichern"):
     with open(os.path.join(ziel_ordner, "koepfe.json"), "w", encoding="utf8") as f:
         json.dump({"basismodell": basis, "variante": variante, "ziele": ZIELE, "klassen": klassen, "pooling": "mean",
                    "max_len": 384, "praefix": praefix, "tokenizer": schalter.get("tokenizer", "auto"),
-                   "trainingsfaelle": len(train), "epochen": EPOCHEN, "lr": LR, "lr_koepfe": LR_KOPF},
+                   "seed": SEED, "trainingsfaelle": len(train), "epochen": EPOCHEN, "lr": LR, "lr_koepfe": LR_KOPF},
                   f, ensure_ascii=False, indent=1)
     print("gespeichert in", ziel_ordner, flush=True)
 if ALLE:
@@ -196,7 +212,7 @@ if OOF:
     sys.exit(0)
 with torch.no_grad():
     zeiten = {}
-    for name, n in [("1thread", 1), ("alle", os.cpu_count() // 2 or 1)]:
+    for name, n in [("1thread", 1), ("alle", THREADS)]:
         torch.set_num_threads(n)
         ms = []
         for d in test[:100]:
@@ -225,12 +241,12 @@ with open(os.path.join(AUS, f"vorhersagen-{variante}.jsonl"), "w", encoding="utf
         f.write(json.dumps(zeilen[d["fall"]], ensure_ascii=False) + "\n")
 groesse = sum(p.numel() * p.element_size() for p in model.parameters()) / 1e6
 with open(os.path.join(AUS, f"metriken-{variante}.json"), "w", encoding="utf8") as f:
-    json.dump({"variante": variante, "basismodell": basis, "praefix": praefix,
+    json.dump({"variante": variante, "basismodell": basis, "praefix": praefix, "seed": SEED,
                "verfahren": f"gemeinsamer Encoder + 10 Köpfe, Mean-Pooling, {EPOCHEN} Epochen, lr {LR}, lr Köpfe {LR_KOPF}, Batch 16",
                "trainingszeit_s": round(t_train, 1), "inferenz_ms_median": zeiten, "groesse_mb": round(groesse, 1),
                "ziele": ergebnis}, f, ensure_ascii=False, indent=1)
 if extra:
-    torch.set_num_threads(os.cpu_count() // 2 or 1)
+    torch.set_num_threads(THREADS)
     schreiben(f"vorhersagen-{variante}-s2.jsonl", extra, lesen(extra))
     print("gelesen:", len(extra), "Zusatzfälle", flush=True)
 if STAND and os.path.exists(STAND):
