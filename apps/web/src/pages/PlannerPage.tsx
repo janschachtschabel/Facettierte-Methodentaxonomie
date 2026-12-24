@@ -710,9 +710,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       oerByStep,
       baseUrl,
       subgroupMethods,
-      generatedMaterials
+      generatedMaterials,
+      thema
     );
-  }, [arrangement, bundle, blocksById, labelOf, groups, aiDiffByStep, oerByStep, subgroupMethods, generatedMaterials]);
+  }, [arrangement, bundle, blocksById, labelOf, groups, aiDiffByStep, oerByStep, subgroupMethods, generatedMaterials, thema]);
 
   const didaktischerAnsatzLabel = useMemo(() => {
     const labels = ansatzCodes.map((c) => APPROACH_BY_ID.get(c)?.label || labelOf('ansatz', c));
@@ -3737,7 +3738,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                   Hinweise für deine Teilgruppen eingeschlossen. Dazu erstellt sie Materialien je Phase. Sie läuft erst auf Klick; die Methoden des
                   Ablaufs bleiben dieselben.
                 </p>
-                {!llmAvailable && <p className="muted bk-klein">Ohne verbundene KI bleibt die Vorschau aus dem Katalog; du kannst Tabelle und Text auch von Hand bearbeiten.</p>}
+                {!llmAvailable && <p className="muted bk-klein">Ohne verbundene KI ist der Ablauf schon ausgearbeitet: wer was tut, Schritt für Schritt. Fachliche Aufgaben und Beispiele ergänzt du selbst; du kannst Tabelle und Text auch von Hand bearbeiten.</p>}
               </div>
               <div className="bk-aktionen">
                 {llmAvailable ? (

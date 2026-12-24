@@ -365,8 +365,16 @@ export function buildScenarioRows(
   oerByStep: Record<string, OerResource[]>,
   baseUrl = '',
   subgroupMethodsMap: SubgroupMethodMap = {},
-  generatedMaterials: GeneratedMaterialItem[] = []
+  generatedMaterials: GeneratedMaterialItem[] = [],
+  thema = ''
 ): ScenarioPhaseRow[] {
+  /** Who does what, from the step texts of the method; without valid texts the short summary of the catalogue. */
+  const rollen = (b: Baustein, dauerMin: number) => {
+    const t = gestaltePhase(b, { thema, dauerMin }, phasenVorlage(bundle, b.kennung));
+    return t.ausSchritttexten
+      ? { teacherRole: t.teacherAction, learnerRole: t.learnerAction }
+      : { teacherRole: summarizeTeacherRole(b, labelOf), learnerRole: summarizeLearnerRole(b, labelOf) };
+  };
   const { seq } = getMainSequence(arrangement);
   const kette = arrangement.zieltyp ? bundle.ketten.find((k) => k.id === arrangement.zieltyp) : null;
   const rows: ScenarioPhaseRow[] = [];
@@ -428,8 +436,7 @@ export function buildScenarioRows(
       methodUrl: `${baseUrl}/methoden/${node.baustein}`,
       evidenceGrade: gradeOf(b),
       ...(evidenzBezugBeiGrad(b, gradeOf(b)).length ? { evidenceBezug: evidenzBezugBeiGrad(b, gradeOf(b)) } : {}),
-      teacherRole: b ? summarizeTeacherRole(b, labelOf) : 'Moderation',
-      learnerRole: b ? summarizeLearnerRole(b, labelOf) : 'Bearbeitung',
+      ...(b ? rollen(b, node.dauerMin ?? b.dauerMin ?? 15) : { teacherRole: 'Moderation', learnerRole: 'Bearbeitung' }),
       socialForm: social,
       environment: tech ? `${room} (${tech})` : room,
       materials: b?.material || [],
@@ -522,7 +529,7 @@ export function buildScenarioRows(
       evidenceGrade: gradeOf(b),
       ...(evidenzBezugBeiGrad(b, gradeOf(b)).length ? { evidenceBezug: evidenzBezugBeiGrad(b, gradeOf(b)) } : {}),
       teacherRole: 'Verteilte Abruftermine ansetzen und kurz auswerten',
-      learnerRole: b ? summarizeLearnerRole(b, labelOf) : 'Wiederholter Abruf',
+      learnerRole: b ? rollen(b, b.dauerMin).learnerRole : 'Wiederholter Abruf',
       socialForm: (b?.interaktion || []).map((x) => labelOf('interaktion', x)).join(', ') || 'Einzelarbeit',
       environment: b?.raumhinweis || 'Klassenraum',
       materials: b?.material || [],

@@ -1116,7 +1116,7 @@ function exportArrangementOnePageSheetRoh(
   const fontPt = n <= 6 ? 8.3 : n <= 9 ? 7.6 : n <= 12 ? 7.0 : 6.4;
   const cellPad = n <= 6 ? '5px 6px' : n <= 9 ? '4px 5px' : '3px 4px';
   const procCap = n <= 6 ? 260 : n <= 9 ? 190 : 140;
-  const roleCap = n <= 6 ? 190 : n <= 9 ? 140 : 105;
+  const roleCap = n <= 6 ? 230 : n <= 9 ? 150 : 105;
   const diffCap = n <= 6 ? 115 : n <= 9 ? 85 : 65;
   const matCap = n <= 6 ? 140 : 100;
   const showTimeline = Boolean(options.timelineSvg) && n <= 9;
@@ -1195,6 +1195,7 @@ function exportArrangementOnePageSheetRoh(
     )
     .join('\n');
 
+  // Teacher and learner texts already cover every step; repeating the procedure pushed the last phases off the page.
   const rowsHtml = rows
     .map((r) => {
       const roleParts = [
@@ -1212,7 +1213,7 @@ function exportArrangementOnePageSheetRoh(
         <td class="col-num"><strong>${escHtml(r.orderLabel)}</strong><div class="dur">${r.durationMin}′</div></td>
         <td class="col-method"><div class="phase-lbl">${escHtml(clipCompact(r.phaseLabel, 54))}</div><strong>${escHtml(r.methodName)}</strong></td>
         <td class="col-flow">
-          <div class="proc">${renderInlineMarkdownHtml(clipCompact(r.procedure, procCap), 'mathml')}</div>
+          ${r.teacher && r.learner ? '' : `<div class="proc">${renderInlineMarkdownHtml(clipCompact(r.procedure, procCap), 'mathml')}</div>`}
           ${roleParts ? `<div class="roles">${roleParts}</div>` : ''}
         </td>
         <td class="col-diff">

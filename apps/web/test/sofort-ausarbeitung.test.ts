@@ -16,7 +16,7 @@ const arrangement = {
 } as unknown as Parameters<typeof buildScenarioRows>[0];
 
 describe('Sofort-Ausarbeitung im Baukasten', () => {
-  const rows = buildScenarioRows(arrangement, bundle, blocks, (_s, c) => c, STANDARD_LEARNER_GROUPS, {}, {});
+  const rows = buildScenarioRows(arrangement, bundle, blocks, (_s, c) => c, STANDARD_LEARNER_GROUPS, {}, {}, '', {}, [], 'Fotosynthese');
   it('gibt je Phase den Text des Kerns aus, bezogen auf das Thema', () => {
     const [zeile] = buildDefaultThematicRows(rows, [], 'Biologie', 'Fotosynthese');
     const kern = gestaltePhase(blocks.get('partnerpuzzle')!, { thema: 'Fotosynthese', dauerMin: 30 }, phasenVorlage(bundle, 'partnerpuzzle'));
@@ -25,6 +25,11 @@ describe('Sofort-Ausarbeitung im Baukasten', () => {
     expect(zeile.teacherAction).toBe(kern.teacherAction);
     expect(zeile.learnerAction).toBe(kern.learnerAction);
     expect(zeile.materialsAndOer).toBe(kern.material);
+  });
+  it('zeigt dieselben Tätigkeiten schon in der Plantabelle', () => {
+    const kern = gestaltePhase(blocks.get('partnerpuzzle')!, { thema: 'Fotosynthese', dauerMin: 30 }, phasenVorlage(bundle, 'partnerpuzzle'));
+    expect(rows[0].teacherRole).toBe(kern.teacherAction);
+    expect(rows[0].learnerRole).toBe(kern.learnerAction);
   });
   it('kommt mit einer Methode ohne Katalogeintrag zurecht', () => {
     const [zeile] = buildDefaultThematicRows([{ ...rows[0], block: undefined, vorlage: undefined }], [], '', '');
