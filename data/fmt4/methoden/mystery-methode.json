@@ -637,7 +637,7 @@
     "kernkomponenten": [
       {
         "kennung": "leitfrage",
-        "name": "Zugespitze, mehrdeutige Rätselfrage"
+        "name": "Zugespitzte, mehrdeutige Rätselfrage"
       },
       {
         "kennung": "vernetzung",
@@ -820,7 +820,7 @@
         "kernkomponenten_vorschlag": [
           {
             "kennung": "leitfrage",
-            "name": "Zugespitze, mehrdeutige Rätselfrage",
+            "name": "Zugespitzte, mehrdeutige Rätselfrage",
             "review": "unreviewed"
           },
           {

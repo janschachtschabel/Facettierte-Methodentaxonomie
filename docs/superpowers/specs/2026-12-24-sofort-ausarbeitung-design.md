@@ -19,7 +19,7 @@ zusätzliche Möglichkeit. Prüfen, ob auch die Ausarbeitung ohne LLM geht. Selb
    Inhalte. WLO-Schlagworte werden nur gemessen; die Abläufe erst nach ihrer Annotation.
 
 ## Bau
-- `data/entwurf/schritttexte.json`: je Methode `basis` (Prüfwert der Schritte) und `schritte[{gewicht 1–5, lehrkraft, lernende}]`.
+- `data/entwurf/schritttexte.json`: je Methode `basis` (Prüfwert der Schritte) und `schritte[{gewicht 0–5 (0: außerhalb der Stunde, wann: vorher/zuhause), lehrkraft, lernende}]`.
   Platzhalter `{zumThema}` → `zum Thema „…“`, ohne Thema `zum Stundenthema`. Ändert sich ein Schritt im Katalog, passt `basis` nicht mehr und es
   gilt der Rückfall (alle Schritte vollständig, ohne erfundene Rollen).
 - `packages/fmt-core/src/ausgestaltung.ts`: eine Funktion für Server und Oberfläche statt zweier Kopien. Zeiten je Schritt gehen exakt in der Phasendauer auf.

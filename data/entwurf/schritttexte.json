@@ -1,6 +1,6 @@
 {
  "titel": "Schritttexte für die Sofort-Ausarbeitung (Entwurf)",
- "beschreibung": "Je Katalogschritt (beschreibung.durchfuehrung) ein Satz zur Tätigkeit der Lehrkraft und der Lernenden sowie ein Zeitgewicht von 1 bis 5. {zumThema} wird zur Laufzeit durch das Stundenthema ersetzt. Einmalig formuliert von einem Sprachmodell (Claude Sonnet 5.6) am 24.12.2026, in Stichproben durchgesehen, nicht fachlich geprüft. basis ist der Prüfwert der Schritte (schrittBasis in fmt-core); passt er nicht mehr, gilt der Rückfall aus den Katalogschritten.",
+ "beschreibung": "Je Katalogschritt (beschreibung.durchfuehrung) ein Satz zur Tätigkeit der Lehrkraft und der Lernenden sowie ein Zeitgewicht von 1 bis 5 (0: Schritt außerhalb der Stunde; wann nennt vorher oder zuhause, sonst später). {zumThema} wird zur Laufzeit durch das Stundenthema ersetzt. Einmalig formuliert von einem Sprachmodell (Claude Sonnet 5.6) am 24.12.2026, in Stichproben durchgesehen, nicht fachlich geprüft. basis ist der Prüfwert der Schritte (schrittBasis in fmt-core); passt er nicht mehr, gilt der Rückfall aus den Katalogschritten.",
  "status": "entwurf",
  "stand": "2026-12-24",
  "methoden": {
@@ -18,7 +18,7 @@
     { "gewicht": 3, "lehrkraft": "Stellt drei bis acht Fragen {zumThema} und lässt alle Hilfsmittel weglegen.", "lernende": "Beantworten die Fragen ohne Hilfsmittel allein aus dem Gedächtnis." },
     { "gewicht": 2, "lehrkraft": "Gibt direkt im Anschluss die richtigen Lösungen bekannt.", "lernende": "Vergleichen ihre eigenen Antworten mit den richtigen Lösungen." },
     { "gewicht": 1, "lehrkraft": "", "lernende": "Notieren, welche Antworten fehlen oder noch unsicher sind." },
-    { "gewicht": 2, "lehrkraft": "Wiederholt nach einigen Tagen das Quiz mit gemischten Fragen und ohne Noten.", "lernende": "Rufen das Wissen erneut ohne Hilfsmittel aus dem Gedächtnis ab." }
+    { "gewicht": 0, "lehrkraft": "Wiederholt nach einigen Tagen das Quiz mit gemischten Fragen und ohne Noten.", "lernende": "Rufen das Wissen erneut ohne Hilfsmittel aus dem Gedächtnis ab." }
    ]
   },
   "advance-organizer": {
@@ -59,7 +59,7 @@
   "aktuelle-stunde": {
    "basis": "aa8897df",
    "schritte": [
-    { "gewicht": 2, "lehrkraft": "", "lernende": "Wählen zu ein oder zwei Personen vorab eine aktuelle Nachricht aus und prüfen deren Quelle." },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "", "lernende": "Wählen zu ein oder zwei Personen vorab eine aktuelle Nachricht aus und prüfen deren Quelle." },
     { "gewicht": 2, "lehrkraft": "", "lernende": "Fassen als Vortragende die Nachricht in wenigen Minuten nach den W-Fragen zusammen und nennen die Quelle." },
     { "gewicht": 2, "lehrkraft": "", "lernende": "Ordnen als Vortragende die Nachricht nach Hintergrund, Betroffenen und Bezug zum Unterricht oder zur Lebenswelt ein." },
     { "gewicht": 3, "lehrkraft": "", "lernende": "Stellen der Gruppe eine Gesprächsfrage, die Vortragenden leiten dann das kurze Gespräch." },
@@ -160,7 +160,7 @@
   "beobachtungsbogen": {
    "basis": "f3f84b19",
    "schritte": [
-    { "gewicht": 2, "lehrkraft": "Legt vorab drei bis fünf fachliche und methodische Beobachtungskriterien {zumThema} auf einem Klemmbrettbogen fest.", "lernende": "" },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Legt vorab drei bis fünf fachliche und methodische Beobachtungskriterien {zumThema} auf einem Klemmbrettbogen fest.", "lernende": "" },
     { "gewicht": 5, "lehrkraft": "Geht während der Arbeitsphasen systematisch durch die Gruppen und notiert kurz, was auffällt.", "lernende": "Arbeiten in ihren Gruppen an den Aufgaben, während die Beobachtung mitläuft." },
     { "gewicht": 3, "lehrkraft": "Gibt direkt am Platz kleinschrittige Lernhilfen, sobald sich Hürden abzeichnen.", "lernende": "Nutzen die Lernhilfen, um die Hürde zu überwinden und weiterzuarbeiten." },
     { "gewicht": 2, "lehrkraft": "Meldet in der Sicherung zentrale Stärken und typische Stolpersteine konstruktiv zurück.", "lernende": "Gleichen die Rückmeldung mit ihrem eigenen Vorgehen ab." }
@@ -395,7 +395,7 @@
     { "gewicht": 1, "lehrkraft": "Zeigt die Blattaufteilung mit Notizspalte rechts, Fragenspalte links und Fazitzeile unten.", "lernende": "Teilen ihr Blatt in Notizspalte, Stichwortspalte und Fazitzeile." },
     { "gewicht": 5, "lehrkraft": "Gibt einen Input oder Text {zumThema}, zu dem mitgeschrieben wird.", "lernende": "Notieren während des Inputs oder der Lektüre die Kernpunkte in der rechten Spalte." },
     { "gewicht": 3, "lehrkraft": "", "lernende": "Schreiben links eigene Abruffragen und unten eine Zusammenfassung in zwei Sätzen." },
-    { "gewicht": 2, "lehrkraft": "Plant einen späteren Zeitpunkt für den Abruf mit den eigenen Notizen ein.", "lernende": "Decken die rechte Spalte ab und beantworten die Fragen aus dem Gedächtnis." }
+    { "gewicht": 0, "lehrkraft": "Plant einen späteren Zeitpunkt für den Abruf mit den eigenen Notizen ein.", "lernende": "Decken die rechte Spalte ab und beantworten die Fragen aus dem Gedächtnis." }
    ]
   },
   "daltonplan": {
@@ -699,8 +699,8 @@
    "schritte": [
     { "gewicht": 2, "lehrkraft": "Stellt am Stundenende eine Kernfrage {zumThema}, die zum Stundenziel passt.", "lernende": "" },
     { "gewicht": 3, "lehrkraft": "", "lernende": "Beantworten die Frage einzeln und schriftlich auf ihrem Ticket." },
-    { "gewicht": 2, "lehrkraft": "Sichtet die Antworten noch vor der nächsten Stunde.", "lernende": "" },
-    { "gewicht": 2, "lehrkraft": "Richtet die Planung der nächsten Stunde an den Antworten aus.", "lernende": "" }
+    { "gewicht": 0, "lehrkraft": "Sichtet die Antworten noch vor der nächsten Stunde.", "lernende": "" },
+    { "gewicht": 0, "lehrkraft": "Richtet die Planung der nächsten Stunde an den Antworten aus.", "lernende": "" }
    ]
   },
   "exkursion": {
@@ -818,7 +818,7 @@
   "flipped": {
    "basis": "c1c44c46",
    "schritte": [
-    { "gewicht": 4, "lehrkraft": "Stellt vorab Material und Leitfragen {zumThema} für die Vorbereitung bereit.", "lernende": "Bereiten sich zu Hause mit dem Material und den Leitfragen vor." },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Stellt vorab Material und Leitfragen {zumThema} für die Vorbereitung bereit.", "lernende": "Bereiten sich zu Hause mit dem Material und den Leitfragen vor." },
     { "gewicht": 2, "lehrkraft": "Ruft zu Beginn der Präsenzzeit das Vorbereitete kurz ab.", "lernende": "Rufen aus dem Gedächtnis ab, was sie zu Hause erarbeitet haben." },
     { "gewicht": 5, "lehrkraft": "Stellt Anwendungsaufgaben und klärt offene Fragen.", "lernende": "Wenden das Vorbereitete an und klären ihre Fragen." }
    ]
@@ -961,7 +961,7 @@
   "gamification": {
    "basis": "094b1bc2",
    "schritte": [
-    { "gewicht": 3, "lehrkraft": "Übersetzt klar definierte Fachziele {zumThema} in gestufte Aufgaben, sogenannte Quests.", "lernende": "" },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Übersetzt klar definierte Fachziele {zumThema} in gestufte Aufgaben, sogenannte Quests.", "lernende": "" },
     { "gewicht": 5, "lehrkraft": "Macht den Fortschritt sichtbar und gibt unmittelbar Rückmeldung zu gelösten Aufgaben.", "lernende": "Bearbeiten die Quests und verfolgen ihren Fortschritt über die direkte Rückmeldung." },
     { "gewicht": 3, "lehrkraft": "Setzt kooperative Meilensteine statt reiner Ranglisten ein.", "lernende": "Arbeiten zusammen darauf hin, die gemeinsamen Meilensteine zu erreichen." },
     { "gewicht": 2, "lehrkraft": "Sichert am Ende den fachlichen Lernzuwachs unabhängig vom Spielrahmen.", "lernende": "Zeigen ohne Spielelemente, was sie fachlich dazugelernt haben." }
@@ -1109,8 +1109,8 @@
    "basis": "93b27980",
    "schritte": [
     { "gewicht": 2, "lehrkraft": "Klärt Versuchsauftrag, Beobachtungsfrage und Sicherheitsregeln {zumThema} in der Stunde.", "lernende": "Notieren den Auftrag und fragen nach, was noch unklar ist." },
-    { "gewicht": 5, "lehrkraft": "", "lernende": "Führen den Versuch zu Hause mit ungefährlichen Alltagsmaterialien durch." },
-    { "gewicht": 2, "lehrkraft": "", "lernende": "Halten Aufbau und Beobachtung mit einem Foto oder Protokoll fest." },
+    { "gewicht": 0, "wann": "zuhause", "lehrkraft": "", "lernende": "Führen den Versuch zu Hause mit ungefährlichen Alltagsmaterialien durch." },
+    { "gewicht": 0, "wann": "zuhause", "lehrkraft": "", "lernende": "Halten Aufbau und Beobachtung mit einem Foto oder Protokoll fest." },
     { "gewicht": 4, "lehrkraft": "Moderiert den Vergleich, klärt Abweichungen und unterstützt die fachliche Deutung.", "lernende": "Vergleichen ihre Ergebnisse, suchen Gründe für Abweichungen und deuten sie fachlich." }
    ]
   },
@@ -1143,7 +1143,7 @@
   "interaktives-whiteboard": {
    "basis": "b6bd4e10",
    "schritte": [
-    { "gewicht": 1, "lehrkraft": "Bereitet ein digitales Board {zumThema} mit klaren Zonen oder Frames für jede Gruppe vor.", "lernende": "" },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Bereitet ein digitales Board {zumThema} mit klaren Zonen oder Frames für jede Gruppe vor.", "lernende": "" },
     { "gewicht": 4, "lehrkraft": "Setzt ein Zeitlimit und hat die parallele Bearbeitung im Blick.", "lernende": "Sammeln, ordnen und kommentieren gleichzeitig Ideen, Skizzen, Quellen und Diagramme." },
     { "gewicht": 3, "lehrkraft": "Führt die gemeinsame Rundschau und exportiert das Board als Ergebnissicherung.", "lernende": "Sehen sich die Zonen gemeinsam an und verknüpfen die Ergebnisse." }
    ]
@@ -1176,15 +1176,15 @@
   "just-in-time-teaching": {
    "basis": "fb795288",
    "schritte": [
-    { "gewicht": 2, "lehrkraft": "Holt vor der Stunde digital zwei bis drei kurze konzeptuelle Fragen {zumThema} ein.", "lernende": "Beantworten die kurzen Vorbereitungsfragen vor der Stunde digital." },
-    { "gewicht": 2, "lehrkraft": "Sichtet die Antworten kurz vor Unterrichtsbeginn und bündelt typische Fehlvorstellungen.", "lernende": "" },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Holt vor der Stunde digital zwei bis drei kurze konzeptuelle Fragen {zumThema} ein.", "lernende": "Beantworten die kurzen Vorbereitungsfragen vor der Stunde digital." },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Sichtet die Antworten kurz vor Unterrichtsbeginn und bündelt typische Fehlvorstellungen.", "lernende": "" },
     { "gewicht": 3, "lehrkraft": "Eröffnet die Präsenzstunde direkt mit anonymisierten Antworten aus der Lerngruppe.", "lernende": "Vergleichen die gezeigten Antworten und klären die darin sichtbaren Fehlvorstellungen." }
    ]
   },
   "kanban-lernboard": {
    "basis": "8ab1d595",
    "schritte": [
-    { "gewicht": 1, "lehrkraft": "Bereitet auf Plakat oder Tafel die Spalten Offen, In Arbeit, Prüfen und Fertig vor.", "lernende": "" },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Bereitet auf Plakat oder Tafel die Spalten Offen, In Arbeit, Prüfen und Fertig vor.", "lernende": "" },
     { "gewicht": 2, "lehrkraft": "Hilft, die Arbeit {zumThema} in überschaubare Teilaufgaben zu zerlegen.", "lernende": "Notieren Teilaufgaben mit Verantwortlichen und kurzer Frist auf Haftnotizen." },
     { "gewicht": 5, "lehrkraft": "Beobachtet das Board und spricht sichtbar markierte Blockaden an.", "lernende": "Bearbeiten ihre Aufgaben, schieben die Karten weiter und markieren Blockaden." },
     { "gewicht": 1, "lehrkraft": "Gibt am Ende der Phase zwei Minuten für die Standprüfung.", "lernende": "Prüfen den Stand am Board und legen die nächsten Schritte fest." }
@@ -1205,7 +1205,7 @@
     { "gewicht": 3, "lehrkraft": "Erklärt, dass jede Karte eine eindeutige Frage und Antwort braucht, oder stellt eine digitale Kartei bereit.", "lernende": "Erstellen Karten {zumThema} mit Frage und Antwort oder laden eine digitale Kartei." },
     { "gewicht": 4, "lehrkraft": "", "lernende": "Formulieren die Antwort aus dem Gedächtnis und prüfen sie dann auf der Rückseite." },
     { "gewicht": 2, "lehrkraft": "Erklärt die Fächerregel für richtige und unsichere Karten.", "lernende": "Stecken richtig beantwortete Karten ein Fach weiter und unsichere zurück in Fach eins." },
-    { "gewicht": 3, "lehrkraft": "Plant mit den Lernenden kurze, regelmäßige Übungszeiten über mehrere Wochen ein.", "lernende": "Üben kurz und regelmäßig, verteilt über mehrere Wochen." }
+    { "gewicht": 0, "lehrkraft": "Plant mit den Lernenden kurze, regelmäßige Übungszeiten über mehrere Wochen ein.", "lernende": "Üben kurz und regelmäßig, verteilt über mehrere Wochen." }
    ]
   },
   "kartierung": {
@@ -1299,7 +1299,7 @@
   "klassenarbeit-summativ": {
    "basis": "0009c6bb",
    "schritte": [
-    { "gewicht": 1, "lehrkraft": "Erstellt vorab Aufgaben {zumThema} nach den Anforderungsbereichen I bis III samt Erwartungshorizont.", "lernende": "" },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Erstellt vorab Aufgaben {zumThema} nach den Anforderungsbereichen I bis III samt Erwartungshorizont.", "lernende": "" },
     { "gewicht": 5, "lehrkraft": "Sorgt für gleiche Prüfungsbedingungen und hält die vorgegebene Zeit ein.", "lernende": "Bearbeiten die Aufgaben einzeln und schriftlich in der vorgegebenen Zeit." },
     { "gewicht": 2, "lehrkraft": "Korrigiert anhand eines Punkterasters und gibt die Arbeiten mit einer Fehlerdiagnose zurück.", "lernende": "Sehen ihre korrigierte Arbeit durch und vollziehen die Fehlerdiagnose nach." }
    ]
@@ -1568,7 +1568,7 @@
   "lernentwicklungsgespraech": {
    "basis": "74863d3b",
    "schritte": [
-    { "gewicht": 2, "lehrkraft": "Bittet, zum Gespräch eine Selbsteinschätzung {zumThema} und zwei Arbeitsproben mitzubringen.", "lernende": "Schätzen sich selbst ein und wählen zwei Arbeitsproben aus." },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Bittet, zum Gespräch eine Selbsteinschätzung und zwei Arbeitsproben mitzubringen.", "lernende": "Schätzen sich selbst ein und wählen zwei Arbeitsproben aus." },
     { "gewicht": 4, "lehrkraft": "Gleicht im Dialog die eigene Wahrnehmung von Stärken und Entwicklungspotenzialen mit den Lernenden ab.", "lernende": "Erläutern ihre Arbeitsproben und gleichen Stärken und Entwicklungspotenziale ab." },
     { "gewicht": 3, "lehrkraft": "Schlägt passende Unterstützung vor und achtet auf überprüfbare Lernziele.", "lernende": "Vereinbaren ein bis zwei konkrete Lernziele und passende Unterstützungsmaßnahmen." },
     { "gewicht": 1, "lehrkraft": "Hält die Vereinbarung schriftlich fest und prüft sie nach vier bis sechs Wochen.", "lernende": "" }
@@ -1828,7 +1828,7 @@
    "schritte": [
     { "gewicht": 3, "lehrkraft": "Gliedert den Lerninhalt {zumThema} in drei bis vier Mikro-Einheiten von je drei bis fünf Minuten.", "lernende": "" },
     { "gewicht": 5, "lehrkraft": "Hinterlegt nach jedem Abschnitt zwei bis drei Abruffragen mit Sofortfeedback.", "lernende": "Bearbeiten nacheinander die Einheiten und beantworten nach jeder die Abruffragen." },
-    { "gewicht": 2, "lehrkraft": "Stößt nach zwei und nach sieben Tagen kurze Wiederholungen im LMS oder per Karteikarten-App an.", "lernende": "Beantworten an den späteren Tagen die kurzen Wiederholungsfragen aus dem Gedächtnis." }
+    { "gewicht": 0, "lehrkraft": "Stößt nach zwei und nach sieben Tagen kurze Wiederholungen im LMS oder per Karteikarten-App an.", "lernende": "Beantworten an den späteren Tagen die kurzen Wiederholungsfragen aus dem Gedächtnis." }
    ]
   },
   "microteaching": {
@@ -1977,7 +1977,7 @@
    "schritte": [
     { "gewicht": 1, "lehrkraft": "Blendet zwei Leitfragen {zumThema} ein: das Wichtigste von heute und offene Fragen.", "lernende": "" },
     { "gewicht": 3, "lehrkraft": "", "lernende": "Antworten zwei Minuten lang anonym oder namentlich auf Zettel oder Formular." },
-    { "gewicht": 2, "lehrkraft": "Sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde.", "lernende": "" }
+    { "gewicht": 0, "lehrkraft": "Sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde.", "lernende": "" }
    ]
   },
   "open-space": {
@@ -2294,7 +2294,7 @@
    "basis": "459aa870",
    "schritte": [
     { "gewicht": 1, "lehrkraft": "Klärt das Teilthema {zumThema}, das Kriterienraster und das Zeitlimit.", "lernende": "" },
-    { "gewicht": 2, "lehrkraft": "", "lernende": "Formulieren vorab Leitfragen, mit denen das Publikum beim Zuhören arbeiten kann." },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "", "lernende": "Formulieren vorab Leitfragen, mit denen das Publikum beim Zuhören arbeiten kann." },
     { "gewicht": 5, "lehrkraft": "Achtet auf das Zeitlimit und beurteilt den Vortrag anhand des Rasters.", "lernende": "Halten den Vortrag strukturiert und visualisieren dabei die wichtigsten Inhalte." },
     { "gewicht": 2, "lehrkraft": "Moderiert die Rückfragen und sorgt für Feedback nach den Kriterien.", "lernende": "Klären Rückfragen und geben Feedback entlang des Kriterienrasters." }
    ]
@@ -2395,7 +2395,7 @@
   "schnitzeljagd": {
    "basis": "ef019505",
    "schritte": [
-    { "gewicht": 3, "lehrkraft": "Bereitet fünf bis acht Rätselstationen {zumThema} mit eindeutigen Hinweisen vor.", "lernende": "" },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Bereitet fünf bis acht Rätselstationen {zumThema} mit eindeutigen Hinweisen vor.", "lernende": "" },
     { "gewicht": 5, "lehrkraft": "Lässt die Teams zeitversetzt starten und behält den Ablauf im Blick.", "lernende": "Lösen Station für Station die Rätsel und dokumentieren ihre Lösungswege." },
     { "gewicht": 2, "lehrkraft": "Leitet die kurze gemeinsame Auswertung der fachlichen Kernpunkte an.", "lernende": "Knacken den Zielcode und fassen die fachlichen Kernpunkte gemeinsam zusammen." }
    ]
@@ -2407,7 +2407,7 @@
     { "gewicht": 1, "lehrkraft": "Gibt je nach Sicherheit unterschiedlich dichte Schreibrahmen mit Gliederung, Satzanfängen und Verbindungswörtern aus.", "lernende": "" },
     { "gewicht": 5, "lehrkraft": "Beobachtet das Schreiben und gibt einzelnen Lernenden Hinweise.", "lernende": "Schreiben ihren Text in den Rahmen und ergänzen eigene Sätze." },
     { "gewicht": 3, "lehrkraft": "Nennt zwei Merkmale der Textsorte, an denen geprüft wird.", "lernende": "Prüfen zu zweit die Texte an den beiden Merkmalen." },
-    { "gewicht": 1, "lehrkraft": "Gibt beim nächsten Text einen dünneren Rahmen, bis er ganz wegfällt.", "lernende": "Schreiben den nächsten Text mit weniger Vorgaben." }
+    { "gewicht": 0, "lehrkraft": "Gibt beim nächsten Text einen dünneren Rahmen, bis er ganz wegfällt.", "lernende": "Schreiben den nächsten Text mit weniger Vorgaben." }
    ]
   },
   "schreibgespraech": {
@@ -2475,7 +2475,7 @@
   "serious-game": {
    "basis": "5a4bc5b9",
    "schritte": [
-    { "gewicht": 2, "lehrkraft": "Spielt das Spiel vorab selbst, legt den Spielabschnitt fest und formuliert einen Beobachtungsauftrag.", "lernende": "" },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Spielt das Spiel vorab selbst, legt den Spielabschnitt fest und formuliert einen Beobachtungsauftrag.", "lernende": "" },
     { "gewicht": 1, "lehrkraft": "Führt kurz in Steuerung, Spielziel und Beobachtungsauftrag ein.", "lernende": "" },
     { "gewicht": 5, "lehrkraft": "", "lernende": "Spielen allein oder zu zweit und notieren Beobachtungen zum Auftrag." },
     { "gewicht": 3, "lehrkraft": "Sammelt im Plenum, welche Entscheidungen welche Folgen hatten.", "lernende": "Berichten von ihren Spielerfahrungen, Entscheidungen und deren Folgen." },
@@ -2574,7 +2574,7 @@
   "sportmotorischer-test": {
    "basis": "dde82efb",
    "schritte": [
-    { "gewicht": 1, "lehrkraft": "Gibt Test und Kriterien {zumThema} vorab bekannt, etwa Strecke, Zeit oder Bewertungsbogen.", "lernende": "Machen sich mit dem Test und den Kriterien vertraut." },
+    { "gewicht": 1, "lehrkraft": "Gibt Test und Kriterien vorab bekannt, etwa Strecke, Zeit oder Bewertungsbogen.", "lernende": "Machen sich mit dem Test und den Kriterien vertraut." },
     { "gewicht": 2, "lehrkraft": "Organisiert die Messstationen, die Zeitnahme und die Beobachtungspaare.", "lernende": "Finden sich in Beobachtungspaaren zusammen und übernehmen ihre Aufgaben." },
     { "gewicht": 5, "lehrkraft": "Überwacht, dass der Test standardisiert durchgeführt wird.", "lernende": "Absolvieren den Test und halten die Ergebnisse fest." },
     { "gewicht": 2, "lehrkraft": "Gibt eine kurze Rückmeldung zu den Ergebnissen.", "lernende": "Vergleichen ihre Ergebnisse mit den Kriterien oder mit ihrem eigenen Vorwert." }
@@ -2813,7 +2813,7 @@
   "team-based-learning": {
    "basis": "5eb05f05",
    "schritte": [
-    { "gewicht": 2, "lehrkraft": "Stellt vorab eine fokussierte Basislektüre oder ein Erklärvideo {zumThema} bereit.", "lernende": "Bearbeiten die Lektüre oder das Video vorab zur Vorbereitung." },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Stellt vorab eine fokussierte Basislektüre oder ein Erklärvideo {zumThema} bereit.", "lernende": "Bearbeiten die Lektüre oder das Video vorab zur Vorbereitung." },
     { "gewicht": 2, "lehrkraft": "Führt einen zehnminütigen Einzeltest mit Multiple-Choice-Fragen zu den Kernkonzepten durch.", "lernende": "Bearbeiten den Einzeltest (iRAT) jeweils für sich allein." },
     { "gewicht": 3, "lehrkraft": "Organisiert den Teamtest mit sofortiger Rückmeldung und klärt danach kurz offene Fragen.", "lernende": "Lösen denselben Test in festen Fünferteams in 15 Minuten (tRAT)." },
     { "gewicht": 5, "lehrkraft": "Stellt allen Teams dasselbe komplexe Fallproblem und leitet nach 45 Minuten Arbeit die Debatte.", "lernende": "Treffen im Team eine eindeutige Entscheidung, zeigen sie zeitgleich und debattieren darüber." }
@@ -2869,7 +2869,7 @@
     { "gewicht": 2, "lehrkraft": "Macht die Fertigkeit vor und zeigt dazu ein Gegenbeispiel.", "lernende": "Beobachten beide Beispiele und benennen die Unterschiede bei den einzelnen Schritten." },
     { "gewicht": 5, "lehrkraft": "Beobachtet die Paare bei den kurzen Rollenspielen.", "lernende": "Üben zu zweit im Rollenspiel und geben sich Rückmeldung zu den Schritten." },
     { "gewicht": 1, "lehrkraft": "Vereinbart mit der Gruppe, die Fertigkeit in der nächsten Gruppenarbeit anzuwenden.", "lernende": "Nehmen sich vor, die Fertigkeit in der nächsten Gruppenarbeit anzuwenden." },
-    { "gewicht": 2, "lehrkraft": "Leitet in der folgenden Einheit die Auswertung und führt die nächste Fertigkeit ein.", "lernende": "Berichten, wie ihnen die Anwendung gelungen ist." }
+    { "gewicht": 0, "lehrkraft": "Leitet in der folgenden Einheit die Auswertung und führt die nächste Fertigkeit ein.", "lernende": "Berichten, wie ihnen die Anwendung gelungen ist." }
    ]
   },
   "transferaufgabe": {
@@ -2892,7 +2892,7 @@
    "basis": "c2b54f4a",
    "schritte": [
     { "gewicht": 2, "lehrkraft": "Sichert zuerst, dass die Grundaufgabe {zumThema} beherrscht wird.", "lernende": "Lösen die Grundaufgabe, bis sie sicher gelingt." },
-    { "gewicht": 2, "lehrkraft": "Variiert systematisch einzelne Bedingungen oder Zahlen und fragt, was dann passiert.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "Variiert systematisch einzelne Bedingungen oder Zahlen und fragt, was dann passiert.", "lernende": "Verändern einzelne Bedingungen oder Zahlen und beobachten, was sich dadurch ändert." },
     { "gewicht": 5, "lehrkraft": "Fordert Begründungen für die erkannten Muster ein.", "lernende": "Sagen die Auswirkungen vorher, berechnen sie und begründen die Muster." }
    ]
   },
@@ -3083,7 +3083,7 @@
     { "gewicht": 2, "lehrkraft": "Stellt die Wandzeitung {zumThema} vor und leitet die Vereinbarung von Rubriken und Kriterien an.", "lernende": "Vereinbaren gemeinsam die Rubriken und die Gestaltungskriterien." },
     { "gewicht": 5, "lehrkraft": "Berät die Teams und achtet auf Quellenangaben.", "lernende": "Erstellen in Teams Texte, Grafiken und Quellenausschnitte." },
     { "gewicht": 2, "lehrkraft": "Gibt die Wandzeitung für Kommentare frei.", "lernende": "Bringen ihre Beiträge im Raum an und ergänzen Kommentare." },
-    { "gewicht": 2, "lehrkraft": "Greift in Folgestunden gezielt auf die Wandzeitung zurück.", "lernende": "Nutzen und ergänzen die Wandzeitung in späteren Stunden." }
+    { "gewicht": 0, "lehrkraft": "Greift in Folgestunden gezielt auf die Wandzeitung zurück.", "lernende": "Nutzen und ergänzen die Wandzeitung in späteren Stunden." }
    ]
   },
   "webquest": {
@@ -3144,7 +3144,7 @@
   "world-cafe": {
    "basis": "c62e8971",
    "schritte": [
-    { "gewicht": 1, "lehrkraft": "Bereitet drei bis fünf Tische mit Papier-Tischdecken und Leitfragen {zumThema} vor.", "lernende": "" },
+    { "gewicht": 0, "wann": "vorher", "lehrkraft": "Bereitet drei bis fünf Tische mit Papier-Tischdecken und Leitfragen {zumThema} vor.", "lernende": "" },
     { "gewicht": 4, "lehrkraft": "Setzt für die erste Runde zehn bis fünfzehn Minuten an.", "lernende": "Diskutieren an ihrem Tisch und skizzieren Gedanken auf der Tischdecke." },
     { "gewicht": 1, "lehrkraft": "Gibt das Signal zum Wechsel und lässt je Tisch eine Person als Gastgeber bleiben.", "lernende": "Wechseln an neue Tische, während die Gastgeber an ihrem Tisch bleiben." },
     { "gewicht": 4, "lehrkraft": "Steuert die Zeit für insgesamt zwei bis drei Runden.", "lernende": "Hören die Zusammenfassung des Gastgebers und denken die Gedanken weiter." },

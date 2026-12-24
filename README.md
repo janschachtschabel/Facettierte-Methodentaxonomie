@@ -231,7 +231,7 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 | `OPENAI_API_KEY` | *(leer)* | Wird **nur** verwendet, wenn `LLM_USE_OPENAI_ENV=true`, `LLM_API_KEY` leer und `LLM_BASE_URL` auf `*.openai.com` zeigt. |
 | `LLM_REASONING_EFFORT` | `none` | Reasoning-Stufe für OpenAI-Reasoning-Modelle (`none`, `minimal`, `low`, `medium`, `high`; was erlaubt ist, hängt vom Modell ab). `none` ist laut Messung vom 10.12.2026 8–20 % schneller als `low` (docs/qualitaet/2026-12-10-ki-reasoning-messung.md). |
 | `LLM_ALLOW_BYOK` | `true` | Erlaubt Nutzern den Server-Proxy für freigegebene Provider (`openai`, `gemini`, `mistral`, `openrouter`, `groq`, `academiccloud`, `deepseek`, `together`). Eigene/lokale URLs (Ollama, LM Studio, LiteLLM) verbinden sich sicherheitshalber direkt aus dem Browser (SSRF-Schutz). |
-| `LLM_RATE_LIMIT_PER_MIN` | `20` | Maximale KI-Anfragen pro Minute und Client-IP auf `/api/assistant/*`. |
+| `LLM_RATE_LIMIT_PER_MIN` | `20` | Maximale KI-Anfragen pro Minute und Client-IP auf `/api/assistant/*`. Anfragen mit `mode: "schnell"` zählen getrennt und nach `API_RATE_LIMIT_PER_MIN`. |
 | `API_RATE_LIMIT_PER_MIN` | `300` | Maximale Anfragen pro Minute und Client-IP auf die Rechen-Endpunkte ohne LLM (match, plan, adapt, classify, validate …). |
 | `LLM_TIMEOUT_MS` | `90000` | Upstream-Timeout in Millisekunden für Server-LLM-Aufrufe. |
 | `LLM_CACHE_MAX` | `500` | Maximale Anzahl Einträge im In-Memory-LRU-Cache für Server-LLM-Antworten (BYOK-Anfragen werden nie geteilt gecacht). |

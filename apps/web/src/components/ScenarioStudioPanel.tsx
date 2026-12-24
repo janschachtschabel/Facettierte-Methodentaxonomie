@@ -415,7 +415,7 @@ export function ScenarioStudioPanel({
         }
         // Without a language model the server answers with the instant version, which the page already shows.
         if (json.hinweis) {
-          setElabError(json.hinweis);
+          setElabStatus(json.hinweis);
           return;
         }
       }

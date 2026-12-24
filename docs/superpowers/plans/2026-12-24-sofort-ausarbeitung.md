@@ -20,10 +20,10 @@
 ### Task 1: Daten
 Files: data/entwurf/schritttexte.json, packages/fmt-core/src/{types,load-data,index}.ts, scripts/build-artefacts.ts, test/ausgestaltung.test.ts
 - [ ] Texte erzeugen (Sonnet 5.6, sechs Pakete), Stichprobe lesen, berichtigen.
-- [ ] Test: je Eintrag gleich viele Schritte wie `durchfuehrung`, gewicht 1–5, mindestens eine Seite gefüllt, nur `{zumThema}`, `basis` passt für ≥ 95 % des Katalogs.
+- [ ] Test: je Eintrag gleich viele Schritte wie `durchfuehrung`, gewicht 0–5, mindestens eine Seite gefüllt, nur `{zumThema}`, `basis` passt für ≥ 95 % des Katalogs.
 
 ### Task 2: Kernfunktion
-Produces: `gestaltePhase(b: Baustein, a: {thema?; fach?; dauerMin; texte?: SchrittTexte; material?: MaterialMethode}): {methodProcedure; teacherAction; learnerAction; material; schritte}`; `schrittBasis(durchfuehrung: string[]): string`; `verteileMinuten(gewichte: number[], dauerMin: number): number[] | null`.
+Produces: `gestaltePhase(b, {thema?; dauerMin}, vorlage: PhasenVorlage): {methodProcedure; teacherAction; learnerAction; material; ausSchritttexten}`; `schrittBasis(durchfuehrung: string[]): string`; `verteileMinuten(gewichte: number[], dauerMin: number): number[] | null`.
 - [ ] Tests zu Review Focus 1–4 und Summe der Minuten = Phasendauer; umsetzen; Commit.
 
 ### Task 3: Server und MCP

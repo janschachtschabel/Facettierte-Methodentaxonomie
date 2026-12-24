@@ -79,4 +79,22 @@ describe('Schnelle Wege ohne LLM', () => {
     expect(liste.map((x: { groupId: string }) => x.groupId)).toEqual(['basis']);
     expect(liste[0].measure).toContain('Satzstarter');
   });
+
+  it('mode "schnell" hebt das LLM-Limit der Übersetzung nicht an', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('kein Netz'); }));
+    const codes: number[] = [];
+    for (let i = 0; i < 4; i++) codes.push((await mit.inject({ method: 'POST', url: '/api/assistant/translate', payload: { text: `Einstieg ${i}`, mode: 'schnell' } })).statusCode);
+    expect(codes).toEqual([200, 200, 429, 429]);
+  });
+
+  it('falsche Typen ergeben 400, keinen Serverfehler', async () => {
+    const [url, payload] = anfragen()[1];
+    for (const falsch of [{ gruppen: [null] }, { gruppen: [{ ...gruppen[1], profile: 5 }] }, { gruppen: [{ ...gruppen[1], matrixMeasures: 'x' }] }, { phases: [null] }]) {
+      expect((await ohne.inject({ method: 'POST', url, payload: { ...payload, ...falsch, mode: 'schnell' } })).statusCode, JSON.stringify(falsch)).toBe(400);
+    }
+    for (const falsch of [{ thema: 5 }, { differenzierung: [{ gruppe: 'A', profil: 5 }] }, { differenzierung: [{ gruppe: 'A', matrixMassnahmen: 'x' }] }]) {
+      const res = await ohne.inject({ method: 'POST', url: '/api/assistant/elaborate', payload: { arrangement, mode: 'schnell', ...falsch } });
+      expect(res.statusCode, JSON.stringify(falsch)).toBe(400);
+    }
+  });
 });

@@ -15,7 +15,7 @@ describe('Schritttexte', () => {
   it('sind vollständig und enthalten nur den Platzhalter {zumThema}', () => {
     for (const [k, e] of eintraege) {
       for (const s of e.schritte) {
-        expect([1, 2, 3, 4, 5], k).toContain(s.gewicht);
+        expect([0, 1, 2, 3, 4, 5], k).toContain(s.gewicht);
         expect(s.lehrkraft || s.lernende, k).not.toBe('');
         expect((s.lehrkraft + s.lernende).replace(/\{zumThema\}/g, ''), k).not.toMatch(/[{}]/);
       }
@@ -95,6 +95,29 @@ describe('gestaltePhase', () => {
   });
 });
 
+describe('Zeiten je Schritt', () => {
+  const ablauf = (k: string, dauerMin: number) => gestaltePhase(methode(k), { dauerMin }, phasenVorlage(D, k));
+  it('Schritte nach der Stunde zählen nicht mit und stehen als „später“', () => {
+    const p = ablauf('abrufquiz', 10);
+    expect(p.methodProcedure).toContain('wiederholen (später)');
+    expect([...p.methodProcedure.matchAll(/ca\. (\d+) min/g)].reduce((s, m) => s + Number(m[1]), 0)).toBe(10);
+    expect(p.teacherAction).toContain('Später: Wiederholt nach einigen Tagen');
+  });
+  it('Vorbereitung und Hausaufgabe verbrauchen keine Stundenzeit', () => {
+    const p = ablauf('flipped', 45);
+    expect(p.methodProcedure).toContain('vorbereiten (vorher)');
+    expect([...p.methodProcedure.matchAll(/ca\. (\d+) min/g)].reduce((s, m) => s + Number(m[1]), 0)).toBe(45);
+    expect(ablauf('heimexperiment', 30).learnerAction).toContain('Zu Hause: Führen den Versuch');
+  });
+  it('nennt der Katalog selbst Minuten, kommen keine verteilten Zeiten dazu', () => {
+    expect(ablauf('blitz-anwendung', 9).methodProcedure).not.toContain('(ca.');
+    expect(ablauf('peer-tutoring', 15).methodProcedure).not.toContain('(ca.');
+  });
+  it('eigene Nummern der Katalogschritte erscheinen nicht doppelt', () => {
+    expect(ablauf('sq3r-lesemethode', 27).methodProcedure).toMatch(/^1\. Text überfliegen/);
+  });
+});
+
 describe('lernendenSchritte', () => {
   it('lässt reine Lehrkraftschritte weg und behält ohne Schritttexte alle', () => {
     const b = methode('partnerpuzzle');
@@ -106,6 +129,11 @@ describe('lernendenSchritte', () => {
 });
 
 describe('differenzierungOhneKi', () => {
+  it('nennt bei einem reinen Profil zuerst, was eigens dafür gedacht ist', () => {
+    const text = differenzierungOhneKi(methode('partnerpuzzle'), { profile: 'DaZ, wenig Deutsch' });
+    expect(text).toMatch(/Sprachliche Förderung|Mehrsprachige/);
+    expect(text).not.toBe(differenzierungOhneKi(methode('partnerpuzzle'), { profile: 'geringes Vorwissen' }));
+  });
   const b = methode('loesungsbeispiele');
 
   it('macht aus Maßnahmen der Matrix Sätze mit Umsetzungsimpuls, höchstens zwei, ohne Punkte', () => {

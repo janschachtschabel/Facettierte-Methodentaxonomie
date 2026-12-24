@@ -7,6 +7,7 @@ import type { Baustein } from './types.js';
 import type { MaterialMethode } from './materialentwurf.js';
 import {
   DIFF_MATRIX_MEASURES,
+  MASSNAHMEN_BREITE,
   detectMatrixTraitsFromText,
   getMeasureEnrichment,
   scoreDifferentiationMatrix,
@@ -14,8 +15,10 @@ import {
 } from './differentiationMatrix.js';
 
 export interface SchrittText {
-  /** Zeitanteil des Schritts in der Methode, 1 (kurz) bis 5 (Hauptarbeit). */
+  /** Zeitanteil des Schritts in der Methode, 1 (kurz) bis 5 (Hauptarbeit); 0: Der Schritt liegt außerhalb der Stunde. */
   gewicht: number;
+  /** Wann ein Schritt mit Gewicht 0 stattfindet; ohne Angabe später. */
+  wann?: 'vorher' | 'zuhause';
   /** Satz ohne Subjekt, dritte Person Singular; leer, wenn die Lehrkraft im Schritt nichts Eigenes tut. */
   lehrkraft: string;
   /** Satz ohne Subjekt, dritte Person Plural; leer, wenn die Lernenden im Schritt nichts Eigenes tun. */
@@ -125,11 +128,30 @@ function gueltigeTexte(schritte: readonly string[], vorlage: PhasenVorlage): Sch
   return e && e.schritte.length === schritte.length && e.basis === schrittBasis(schritte) ? e.schritte : undefined;
 }
 
+/** Manche Katalogschritte tragen schon eine eigene Nummer („1. Text überfliegen“). */
+export const ohneEigeneNummer = (s: string) => s.replace(/^\d+\.\s+/, '');
+
 /** Katalogschritte, in denen die Lernenden etwas tun (für Arbeitsblätter); ohne Schritttexte alle Schritte. */
 export function lernendenSchritte(durchfuehrung: readonly string[], vorlage: PhasenVorlage = {}): string[] {
   const texte = gueltigeTexte(durchfuehrung, vorlage);
   const eigene = texte ? durchfuehrung.filter((_, i) => texte[i].lernende) : [];
   return eigene.length ? eigene : [...durchfuehrung];
+}
+
+/** Nennt ein Katalogschritt selbst Minuten, würden verteilte Zeiten ihm widersprechen. */
+const NENNT_MINUTEN = /\bMin(uten?)?\b|-Minuten-/i;
+
+const AUSSERHALB = { vorher: 'vorher', zuhause: 'zu Hause', spaeter: 'später' } as const;
+const ausserhalb = (t: SchrittText) => AUSSERHALB[t.wann ?? 'spaeter'];
+
+/** Zeitangabe je Schritt: Minuten, bei Schritten außerhalb der Stunde der Zeitpunkt, sonst nichts. */
+function zeitangaben(schritte: readonly string[], texte: SchrittText[] | undefined, dauerMin: number): string[] {
+  // Ohne Schritttexte sind die Zeitanteile unbekannt: dann keine Zeiten.
+  if (!texte) return schritte.map(() => '');
+  const heute = texte.filter((t) => t.gewicht > 0);
+  const minuten = schritte.some((s) => NENNT_MINUTEN.test(s)) ? null : verteileMinuten(heute.map((t) => t.gewicht), dauerMin);
+  let i = 0;
+  return texte.map((t) => (t.gewicht > 0 ? (minuten ? ` (ca. ${minuten[i++]} min)` : '') : ` (${ausserhalb(t)})`));
 }
 
 /** Gestaltet eine Phase ohne Sprachmodell aus: gleiche Eingabe, gleicher Text. */
@@ -143,17 +165,22 @@ export function gestaltePhase(
   const thema = zumThema(a.thema);
   // Ersatz als Funktion: Zeichen wie $& im Thema bleiben wörtlich.
   const einsetzen = (s: string) => s.replace(/\{zumThema\}/g, () => thema);
-  const minuten = verteileMinuten(texte ? texte.map((t) => t.gewicht) : schritte.map(() => 1), a.dauerMin);
+  const zeiten = zeitangaben(schritte, texte, a.dauerMin);
 
   const ablauf = schritte.length
-    ? // Ohne Schritttexte sind die Zeitanteile unbekannt: dann keine Zeiten.
-      schritte.map((s, i) => `${i + 1}. ${s.replace(/[.;]$/, '')}${texte && minuten ? ` (ca. ${minuten[i]} min)` : ''}`).join(' ')
+    ? schritte.map((s, i) => `${i + 1}. ${ohneEigeneNummer(s).replace(/[.;]$/, '')}${zeiten[i]}`).join(' ')
     : b.kurzbeschreibung;
   const kern = b.kernkomponente?.[0]?.name;
   const risiko = b.qualitaetsrisiko?.[0];
-  const methodProcedure = [ablauf, kern ? `Wichtig: ${mitPunkt(kern)}` : '', risiko ? `Zu vermeiden: ${mitPunkt(risiko)}` : ''].filter(Boolean).join(' ');
+  const methodProcedure = [ablauf, kern ? `Kern der Methode: ${mitPunkt(kern)}` : '', risiko ? `Zu vermeiden: ${mitPunkt(risiko)}` : ''].filter(Boolean).join(' ');
 
-  const satz = (seite: 'lehrkraft' | 'lernende') => (texte ?? []).map((t) => einsetzen(t[seite])).filter(Boolean).join(' ');
+  const satz = (seite: 'lehrkraft' | 'lernende') => (texte ?? [])
+      .filter((t) => t[seite])
+      .map((t) => {
+        const wann = t.gewicht > 0 ? '' : ausserhalb(t);
+        return `${wann && `${wann[0].toUpperCase()}${wann.slice(1)}: `}${einsetzen(t[seite])}`;
+      })
+      .join(' ');
   return {
     methodProcedure,
     teacherAction: satz('lehrkraft') || `Leitet „${b.name}“ ${thema} an und begleitet die Schritte der Methode.`,
@@ -185,20 +212,40 @@ function massnahme(name: string): MeasureEnrichment | undefined {
  * Umsetzungsimpuls, zuerst die zur Lernfunktion der Methode passenden. Leer, wenn die Angaben keine Maßnahme ergeben.
  */
 export function differenzierungOhneKi(b: Pick<Baustein, 'lernfunktion'> | undefined, gruppe: GruppeOhneKi): string {
-  let namen = (gruppe.matrixMeasures ?? []).filter((m) => typeof m === 'string').map((m) => m.replace(/\s*\([+-]?\d+\)\s*$/, '').trim()).filter(Boolean);
+  const namen = (gruppe.matrixMeasures ?? []).filter((m) => typeof m === 'string').map((m) => m.replace(/\s*\([+-]?\d+\)\s*$/, '').trim()).filter(Boolean);
   if (!namen.length && gruppe.profile?.trim()) {
     const werte = detectMatrixTraitsFromText(gruppe.profile).selectedValues;
-    if (Object.keys(werte).length) namen = scoreDifferentiationMatrix({ selectedValues: werte, limit: 6 }).topRecommendations.map((r) => r.name);
+    return Object.keys(werte).length ? massnahmenZumProfil(b, werte) : '';
   }
   const passt = (n: string) => {
     const phasen = massnahme(n)?.phasen ?? [];
     return !phasen.length || (b?.lernfunktion ?? []).some((f) => phasen.includes(f));
   };
-  return [...namen.filter(passt), ...namen.filter((n) => !passt(n))]
+  return alsText([...namen.filter(passt), ...namen.filter((n) => !passt(n))]);
+}
+
+/** Höchstens zwei Maßnahmen mit ihrem Umsetzungsimpuls. */
+const alsText = (namen: string[]): string =>
+  namen
     .slice(0, 2)
     .map((n) => {
       const impuls = massnahme(n)?.umsetzungsimpuls;
       return impuls ? `${n}: ${mitPunkt(impuls)}` : mitPunkt(n);
     })
     .join(' ');
+
+/**
+ * Viele Maßnahmen erreichen bei einem Profil dieselbe Punktzahl. Vorn steht, was gerade diesen Merkmalen hilft und nicht
+ * fast allen, bei Gleichstand das zur Lernfunktion Passende.
+ */
+function massnahmenZumProfil(b: Pick<Baustein, 'lernfunktion'> | undefined, werte: Record<string, string>): string {
+  const alle = scoreDifferentiationMatrix({ selectedValues: werte, limit: 50, onlyBestPerCategory: false }).topRecommendations;
+  const inPhase = (phasen: readonly string[]) => (b?.lernfunktion ?? []).some((f) => phasen.includes(f));
+  const breite = (id: string) => MASSNAHMEN_BREITE.get(id) ?? 0;
+  return alsText(
+    alle
+      .filter((r) => r.normalizedScore === alle[0].normalizedScore)
+      .sort((x, y) => breite(x.id) - breite(y.id) || Number(inPhase(y.meta.phasen)) - Number(inPhase(x.meta.phasen)))
+      .map((r) => r.name)
+  );
 }

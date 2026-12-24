@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { Ajv2020 } from 'ajv/dist/2020.js';
-import { FMT_GUARDRAILS, differenzierungOhneKi, extractSubjectAndTopic, gestaltePhase, isRegularGroupId, lernendenSchritte, phasenVorlage, suchkern, wiederkehrZeile, type Arrangement, type Entwurf, type MatchRequest, type Regelmeldung, type ValidationResult, type WiederkehrNode } from '@fmt/core';
+import { FMT_GUARDRAILS, differenzierungOhneKi, extractSubjectAndTopic, gestaltePhase, isRegularGroupId, lernendenSchritte, ohneEigeneNummer, phasenVorlage, suchkern, wiederkehrZeile, type Arrangement, type Entwurf, type MatchRequest, type Regelmeldung, type ValidationResult, type WiederkehrNode } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import type { ServerConfig } from '../config.js';
 import { LruTtlCache } from '../llm/cache.js';
@@ -27,7 +27,7 @@ import {
 } from '../llm/briefings.js';
 import { profilRahmen } from '../llm/entwurf.js';
 import { InvalidRequestError, isMaterialGroupList } from './validation.js';
-import { ARRANGEMENT_FEHLER, MATERIAL_TYPEN, entwurfFelderFehler } from '../eingaben.js';
+import { ARRANGEMENT_FEHLER, MATERIAL_TYPEN, entwurfFelderFehler, teilgruppenFehler } from '../eingaben.js';
 
 export interface ThematicTableRow {
   key: string;
@@ -340,8 +340,10 @@ const hashKey = (parts: unknown[]) =>
 export const OHNE_LLM_HINWEIS =
   'Kein Sprachmodell verbunden: Sofort-Fassung aus der Methodendatenbank. Aufgaben und Fachinhalte zum Thema ergänzt ein eigenes Sprachmodell (KI-Einstellungen oder llmBriefing über /api/assistant/briefing).';
 
-/** Betriebsarten, die nie ein Sprachmodell aufrufen („briefing“ und „template“ sind die früheren Namen). */
-const istSchnell = (mode: unknown) => mode === 'schnell' || mode === 'template' || mode === 'briefing';
+/** Betriebsarten, die nie ein Sprachmodell aufrufen („template“ ist der frühere Name beim Material). */
+const istSchnell = (mode: unknown) => mode === 'schnell' || mode === 'template';
+/** Die Ausarbeitung kennt dazu „briefing“ (Sofort-Fassung mit Prompt-Paket). */
+const istSchnelleAusarbeitung = (mode: unknown) => istSchnell(mode) || mode === 'briefing';
 
 export async function elaborateScenarioCore(
   store: CatalogStore,
@@ -585,9 +587,9 @@ export async function generateMaterialCore(
     // No silent default: without a Bildungsstufe the template says so; the planning profile names the learners.
     const rahmen = profilRahmen(store, { planungsprofil: body.planungsprofil, bildungsstufe: body.bildungsstufe });
     const stufe = rahmen.stufe;
-    const steps = block.durchfuehrung || [];
+    const steps = (block.durchfuehrung || []).map(ohneEigeneNummer);
     // Auf Blättern für Lernende stehen nur Schritte, in denen sie selbst etwas tun.
-    const eigeneSchritte = lernendenSchritte(steps, phasenVorlage(store.bundle, block.kennung));
+    const eigeneSchritte = lernendenSchritte(block.durchfuehrung || [], phasenVorlage(store.bundle, block.kennung)).map(ohneEigeneNummer);
     const cores = (block.kernkomponente || []).map((k) => k.name);
     const risks = block.qualitaetsrisiko || [];
 
@@ -804,15 +806,22 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     config.llmCacheTtlMs
   );
 
-  // Anfragen ohne Sprachmodell zählen getrennt und nach der Grenze der übrigen API; das Limit greift nach dem Lesen des Bodys.
-  const ohneLlm = (req: FastifyRequest) => istSchnell((req.body as { mode?: unknown } | null | undefined)?.mode);
-  const rateLimitConfig = {
-    rateLimit: {
-      hook: 'preHandler' as const,
-      max: (req: FastifyRequest) => (ohneLlm(req) ? config.apiRateLimitPerMin : config.llmRateLimitPerMin),
-      keyGenerator: (req: FastifyRequest) => (ohneLlm(req) ? `${req.ip}:schnell` : req.ip),
-      timeWindow: '1 minute'
-    }
+  const rateLimitConfig = { rateLimit: { max: config.llmRateLimitPerMin, timeWindow: '1 minute' } };
+  /**
+   * Für Routen mit schnellem Modus: Anfragen ohne Sprachmodell zählen getrennt und nach der Grenze der übrigen API. Nur für
+   * Routen, die denselben Test (ohneLlm) vor jedem Aufruf des Sprachmodells anwenden; sonst umginge mode das LLM-Limit.
+   */
+  const limitMitSchnell = (ohneLlm: (mode: unknown) => boolean) => {
+    const schnell = (req: FastifyRequest) => ohneLlm((req.body as { mode?: unknown } | null | undefined)?.mode);
+    return {
+      rateLimit: {
+        // Nach dem Lesen des Bodys, weil mode darin steht.
+        hook: 'preHandler' as const,
+        max: (req: FastifyRequest) => (schnell(req) ? config.apiRateLimitPerMin : config.llmRateLimitPerMin),
+        keyGenerator: (req: FastifyRequest) => (schnell(req) ? `${req.ip}:schnell` : req.ip),
+        timeWindow: '1 minute'
+      }
+    };
   };
 
   // Request fields a caller may send next to the text (all of matcher.felder() except text).
@@ -1025,7 +1034,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/assistant/elaborate', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/elaborate', { config: limitMitSchnell(istSchnelleAusarbeitung) }, async (req, reply) => {
     const body = req.body as (Partial<ElaboratePayload> & { mode?: 'ki' | 'schnell' | 'briefing' }) | null;
     if (!body?.arrangement || body.arrangement.typ !== 'Arrangement') {
       return reply.code(400).send({ fehler: ARRANGEMENT_FEHLER });
@@ -1052,7 +1061,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
       });
     };
     if (body.mode === 'briefing') return sofort({ mitBriefing: true });
-    if (istSchnell(body.mode)) return sofort();
+    if (istSchnelleAusarbeitung(body.mode)) return sofort();
 
     const override = readByokHeaders(req, body as Record<string, unknown> | null);
     let target;
@@ -1075,7 +1084,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/assistant/differentiate', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/differentiate', { config: limitMitSchnell(istSchnell) }, async (req, reply) => {
     const body = req.body as {
       phases?: Array<{ key: string; phaseLabel: string; methodId: string; durationMin: number }>;
       gruppen?: Array<{ id: string; label: string; profile: string; count?: number; matrixMeasures?: string[] }>;
@@ -1091,6 +1100,11 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     if (!phases.length || !gruppen.length) {
       return reply.code(400).send({ fehler: 'Bitte Phasen und mindestens eine Lerngruppe übergeben.' });
     }
+    if (!phases.every((p) => p && typeof p === 'object' && typeof p.key === 'string')) {
+      return reply.code(400).send({ fehler: 'Feld „phases“: erwartet wird eine Liste von Objekten mit key und methodId.' });
+    }
+    const badGruppe = teilgruppenFehler(gruppen, 'gruppen', 'profile', 'matrixMeasures');
+    if (badGruppe) return reply.code(400).send(badGruppe);
 
     /** Measures of the matrix with their implementation hint, per phase and group; groups without a reading stay out. */
     const sofort = (hinweis?: string) =>
@@ -1211,7 +1225,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/assistant/material', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/material', { config: limitMitSchnell(istSchnell) }, async (req, reply) => {
     const body = req.body as Partial<MaterialPayload> | null;
     const methodId = typeof body?.baustein === 'string' ? body.baustein.trim() : '';
     if (!store.blocksById.has(methodId)) {
@@ -1236,7 +1250,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
 
   // Same as /api/assistant/material, but the text arrives while the model writes it (NDJSON lines:
   // {typ:'text',text} …, then {typ:'ende', …result} or {typ:'fehler',fehler}). Input errors stay a 400 JSON answer.
-  app.post('/api/assistant/material/stream', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/material/stream', { config: limitMitSchnell(istSchnell) }, async (req, reply) => {
     const body = req.body as Partial<MaterialPayload> | null;
     const methodId = typeof body?.baustein === 'string' ? body.baustein.trim() : '';
     if (!store.blocksById.has(methodId)) {

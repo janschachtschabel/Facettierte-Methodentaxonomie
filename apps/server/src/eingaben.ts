@@ -190,7 +190,23 @@ export function entwurfFelderFehler(store: CatalogStore, body: Record<string, un
   const zahl = zahlenFehler(body, { anzahl: { min: 1 } });
   if (zahl) return zahl;
   if (body.bewertet != null && typeof body.bewertet !== 'boolean') return { fehler: 'Feld „bewertet“: erwartet wird wahr oder falsch.' };
-  return regelmeldungenFehler(body.regelmeldungen);
+  for (const feld of ['thema', 'fach']) {
+    if (body[feld] != null && typeof body[feld] !== 'string') return { fehler: `Feld „${feld}“: erwartet wird ein Text.` };
+  }
+  return teilgruppenFehler(body.differenzierung, 'differenzierung', 'profil', 'matrixMassnahmen') ?? regelmeldungenFehler(body.regelmeldungen);
+}
+
+/** Teilgruppen mit Profil (Text) und Maßnahmen (Liste von Texten), oder null, wenn die Form stimmt oder das Feld fehlt. */
+export function teilgruppenFehler(gruppen: unknown, feld: string, profil: string, massnahmen: string): EingabeFehler | null {
+  if (gruppen == null) return null;
+  const gut = (g: unknown) => {
+    if (!g || typeof g !== 'object' || Array.isArray(g)) return false;
+    const { [profil]: p, [massnahmen]: m } = g as Record<string, unknown>;
+    return (p == null || typeof p === 'string') && (m == null || (Array.isArray(m) && m.every((x) => typeof x === 'string')));
+  };
+  return Array.isArray(gruppen) && gruppen.every(gut)
+    ? null
+    : { fehler: `Feld „${feld}“: erwartet wird eine Liste von Objekten; ${profil} ist ein Text, ${massnahmen} eine Liste von Texten.` };
 }
 
 /** First fault of rule messages in the form of the plan (regel, wirkung, grundlage, text; quelle optional), or null. */
