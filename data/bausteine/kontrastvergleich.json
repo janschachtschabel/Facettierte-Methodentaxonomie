@@ -129,13 +129,27 @@
     "Die Beispiele unterscheiden sich in mehreren Merkmalen zugleich.",
     "Unterschiede werden aufgezählt, ohne das entscheidende Merkmal zu bestimmen."
   ],
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Fälle zu vergleichen fördert das Lernen mit mittlerem Effekt (57 Experimente, d = 0,50). Günstig ist es, nach Gemeinsamkeiten zu suchen und das Prinzip nach dem Vergleich zu nennen.",
+      "quelle": "Alfieri, Nokes-Malach & Schunn 2013",
+      "geltung": "Lernen mit Fallvergleichen in Unterricht und Labor",
+      "umstritten": "Der Vergleich nach Gemeinsamkeiten wirkte günstiger als andere Aufträge. Für den Auftrag, allein nach dem Unterschied zu suchen, gilt der Befund nur eingeschränkt"
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Alfieri, Nokes-Malach & Schunn 2013 – Learning Through Case Comparisons (Metaanalyse)",
+      "url": "https://doi.org/10.1080/00461520.2013.775712",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

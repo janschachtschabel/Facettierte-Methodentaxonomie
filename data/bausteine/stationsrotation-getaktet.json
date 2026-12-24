@@ -144,13 +144,32 @@
     "Lange Wege verkürzen die Arbeitszeit an der nächsten Station.",
     "Zu große Unterschiede im Arbeitsumfang lassen einzelne Teams vorzeitig abbrechen."
   ],
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Station Rotation vor allem im Unterricht mit digitalen Anteilen beschrieben. Eine Übersicht berichtet positive Ergebnisse, ist methodisch aber schwach. Eine Studie mit 31 Drittklässlern erfasst nur deren Eindrücke.",
+      "quelle": "Ayob et al. 2020; Truitt & Ku 2018",
+      "geltung": "Unterricht mit Online-Station, Grundschule und weitere Stufen",
+      "umstritten": "Ein belastbarer Wirkungsnachweis fehlt. Deutsche Beschreibungen des Stationenlernens sehen meist keinen festen Takt vor"
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Ayob et al. 2020 – Überblick zu Station Rotation",
+      "url": "https://doi.org/10.31838/jcr.07.06.56",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Truitt & Ku 2018 – Sicht von Drittklässlern auf Station Rotation",
+      "url": "https://doi.org/10.1080/09523987.2018.1484042",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

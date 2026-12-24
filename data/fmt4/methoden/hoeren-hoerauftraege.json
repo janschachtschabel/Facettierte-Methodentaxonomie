@@ -507,13 +507,36 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Globales, selektives und detailliertes Hören sind in den Vergleichsarbeiten Englisch verankert. In einer Studie mit 160 Studierenden half eine inhaltliche Vorbereitung am meisten, danach das wiederholte Hören.",
+      "quelle": "IQB 2024 (VERA-8 Englisch); Chang & Read 2006",
+      "geltung": "Fremdsprachenunterricht der Schule (VERA-8) und Hochschule (Studie in Taiwan)",
+      "umstritten": "Zur Abfolge von Gesamteindruck und Einzelheiten wurde keine Wirkungsstudie gefunden, ebenso nicht zum Musikhören",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "IQB 2024 – VERA-8 Englisch, Didaktische Handreichung",
+      "url": "https://www.iqb.hu-berlin.de/media/exercise_group_files/VERA-8_Englisch_Download/V8_2024_ENG_Did_Hdrg_Teil_I_II.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Chang & Read 2006 – The Effects of Listening Support",
+      "url": "https://doi.org/10.2307/40264527",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

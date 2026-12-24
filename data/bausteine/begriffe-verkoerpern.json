@@ -128,13 +128,27 @@
     "Die Geste passt nicht zur Bedeutung und prägt eine falsche Vorstellung ein.",
     "Das Mitmachen bleibt mechanisch, weil die Bedeutung nicht geklärt wurde."
   ],
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Eine kleine Metaanalyse (7 Studien, 309 Personen) zum Vokabellernen in der Zweitsprache fand keinen Unterschied zwischen dem Ausführen und dem bloßen Beobachten von Gesten. Die Streuung war groß.",
+      "quelle": "Oppici et al. 2023",
+      "geltung": "Vokabellernen in der Zweitsprache",
+      "umstritten": "Ob Gesten gegenüber dem Lernen ohne Gesten helfen, prüft diese Metaanalyse nicht. Für Fachbegriffe und Merksätze fehlen Belege"
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Oppici et al. 2023 – Metaanalyse zu Gesten beim Vokabellernen",
+      "url": "https://doi.org/10.3390/bs13110920",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

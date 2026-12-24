@@ -542,13 +542,36 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Eigenes Markieren im Text hilft beim Behalten (mittlerer Effekt 0,36) und weniger beim Verstehen (0,20). In der Schule ist der Effekt kleiner (0,24) als bei Studierenden (0,39).",
+      "quelle": "Ponce, Mayer & Méndez 2022; ISB Bayern, Markierungen am Textrand",
+      "geltung": "Schule und Hochschule, Lernen mit Sachtexten",
+      "umstritten": "Untersucht ist das Markieren allgemein. Zum Zeichenschlüssel mit Begründung wurde keine eigene Wirkungsstudie gefunden",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Ponce, Mayer & Méndez 2022 – Metaanalyse zum Markieren in Texten",
+      "url": "https://doi.org/10.1007/s10648-021-09654-1",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "ISB Bayern – Markierungen am Textrand",
+      "url": "https://www.lesen.bayern.de/fileadmin/user_upload/Lesen/Methoden/gesamter_Leseprozesse/Markierungen_am_Textrand.pdf",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

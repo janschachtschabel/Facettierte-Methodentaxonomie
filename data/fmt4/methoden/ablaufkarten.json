@@ -543,13 +543,41 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Als Aufgabenform belegt: Textabschnitte oder Programmzeilen in eine sachlogische Reihenfolge bringen und vergleichen. Eine Studie, die die Wirkung von Ablaufkarten misst, wurde nicht gefunden.",
+      "quelle": "ISB Bayern, Methodenkarte Textpuzzle; Gibson 1975; Ericson et al. 2022",
+      "geltung": "Leseförderung in allen Fächern; Fremdsprachenunterricht (Strip Story); Informatik (Parsons-Aufgaben)",
+      "umstritten": "Die Quellen beschreiben verwandte Aufgaben mit Texten und Programmcode, nicht mit Arbeits- oder Naturabläufen",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "ISB Bayern – Methodenkarte Textpuzzle",
+      "url": "https://www.lesen.bayern.de/fileadmin/user_upload/Lesen/Methoden/Methodenkarte_Textpuzzle.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Gibson 1975 – The Strip Story: A Catalyst for Communication",
+      "url": "https://doi.org/10.2307/3585481",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Ericson et al. 2022 – Parsons Problems and Beyond (Literaturübersicht)",
+      "url": "https://doi.org/10.1145/3571785.3574127",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

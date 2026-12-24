@@ -567,13 +567,36 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "Verwandt sind die Visual Thinking Strategies, bei denen offene Fragen die Bildbetrachtung lenken. In einer Übersicht aus der medizinischen Ausbildung zeigten 5 von 11 Studien eine gesichert bessere Beobachtung. Ein begleiteter Museumsbesuch stärkte in einer großen Zufallsstudie das kritische Betrachten von Kunst.",
+      "quelle": "Cerqueira et al. 2023; Bowen, Greene & Kisida 2014",
+      "geltung": "Medizinische Ausbildung; Kunst und Museumsbesuch mit der Schule",
+      "umstritten": "Zur einzelnen Leitfrage am Bild im Fachunterricht wurde keine Wirkungsstudie gefunden. Die Übersicht nennt methodische Mängel der Studien",
+      "fmt3": {
+        "richtung_vorschlag": "gemischt",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Cerqueira et al. 2023 – Übersicht zu Visual Thinking Strategies in der medizinischen Ausbildung",
+      "url": "https://doi.org/10.1186/s12909-023-04470-3",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Bowen, Greene & Kisida 2014 – Learning to Think Critically: A Visual Art Experiment",
+      "url": "https://doi.org/10.3102/0013189X13512675",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

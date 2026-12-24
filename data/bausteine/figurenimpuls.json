@@ -130,13 +130,32 @@
     "Das Spiel mit der Figur verdrängt die Sache.",
     "Die Figur gibt die Lösung selbst vor."
   ],
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Mit Handpuppen richteten 16 Lehrkräfte ihre Gesprächsführung stärker auf das Begründen aus. Eine Übersicht über 15 Arbeiten nennt fünf mögliche Nutzen, darunter Gesprächsanlässe und ein gutes Klassenklima.",
+      "quelle": "Simon et al. 2008; Kröger 2019",
+      "geltung": "Kita und Grundschule; Naturwissenschaften mit Kindern von 7 bis 11 Jahren",
+      "umstritten": "Gemessen wurde das Unterrichtsgespräch, nicht der Lernzuwachs der Kinder"
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Simon et al. 2008 – Puppets Promoting Engagement and Talk in Science",
+      "url": "https://doi.org/10.1080/09500690701474037",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Kröger 2019 – Puppet as a Pedagogical Tool: A Literature Review",
+      "url": "https://doi.org/10.26822/iejee.2019450797",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

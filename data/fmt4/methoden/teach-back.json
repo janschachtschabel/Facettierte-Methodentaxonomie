@@ -513,13 +513,36 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "In der Gesundheitsversorgung war Teach-back in 19 von 20 Studien wirksam. Verwandt ist das Lernen durch Lehren: Wer sich darauf vorbereitet und tatsächlich erklärt, lernt mehr (28 Studien, g = 0,56).",
+      "quelle": "Talevski et al. 2020; Kobayashi 2019",
+      "geltung": "Gesundheitsversorgung mit erwachsenen Patientinnen und Patienten; Lernen durch Lehren in Lernstudien",
+      "umstritten": "Ob Teach-back im Unterricht wirkt, ist nicht untersucht. Sieben der 20 Studien aus der Gesundheitsversorgung gelten als methodisch schwach",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Talevski et al. 2020 – Teach-back: A systematic review",
+      "url": "https://doi.org/10.1371/journal.pone.0231350",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Kobayashi 2019 – Metaanalyse zum Lernen durch Lehren",
+      "url": "https://doi.org/10.1111/jpr.12221",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

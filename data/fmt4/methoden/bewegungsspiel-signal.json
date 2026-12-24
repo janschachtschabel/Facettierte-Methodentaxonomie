@@ -470,13 +470,41 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "Als Praxisform belegt (Musik-Stopp, Feuer-Wasser-Sturm). Programme mit solchen Spielen zeigen gemischte Ergebnisse: Eine Studie mit 65 Kindern fand keinen Gesamteffekt auf die Selbstregulation. Eine zweite mit 157 Kindern fand einen Zuwachs in Mathematik, bei der Selbstregulation war er nicht gesichert.",
+      "quelle": "Tominey & McClelland 2011; McClelland et al. 2019; Lehrkräftefortbildung Baden-Württemberg 2016",
+      "geltung": "Kita und Vorschulalter (Studien); Grundschule (Spieleliste)",
+      "umstritten": "Untersucht sind mehrwöchige Spielprogramme, nicht das einzelne Bewegungsspiel",
+      "fmt3": {
+        "richtung_vorschlag": "gemischt",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Lehrkräftefortbildung Baden-Württemberg 2016 – Spiele zur Förderung exekutiver Funktionen",
+      "url": "https://lehrerfortbildung-bw.de/u_mks/sport/gs/bp2016/fb2/5_exekutiv/5.1_spieleliste_bss_bildungsplan_2016_foerderung_ef.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Tominey & McClelland 2011 – Red Light, Purple Light",
+      "url": "https://doi.org/10.1080/10409289.2011.574258",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "McClelland et al. 2019 – Red Light, Purple Light, weiterentwickelte Fassung",
+      "url": "https://doi.org/10.3389/fpsyg.2019.02365",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

@@ -129,13 +129,32 @@
     "Eine alternative richtige Lösung wird als Fehler gewertet.",
     "Die Erstfassung verschwindet beim Abschreiben."
   ],
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Mit einer Referenz schätzen Lernende eigene falsche Antworten realistischer ein: Der Anteil überschätzter Antworten sank von 73 auf 44 Prozent. Das verwandte Verfahren Abdecken, Abschreiben, Vergleichen wirkt laut Metaanalyse beim Rechtschreiben und Rechnen.",
+      "quelle": "Lipko et al. 2009; Joseph et al. 2012",
+      "geltung": "Schule, Lernen von Begriffen (Lipko); Rechtschreiben und Rechnen (Joseph)",
+      "umstritten": "Beim verwandten Verfahren sehen die Lernenden die Vorlage zuerst, hier erst nach der eigenen Lösung"
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Lipko et al. 2009 – Using standards to improve middle school students’ accuracy at evaluating the quality of their recall",
+      "url": "https://doi.org/10.1037/a0017599",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Joseph et al. 2012 – Metaanalyse zu Cover, Copy, Compare",
+      "url": "https://doi.org/10.1002/pits.20622",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

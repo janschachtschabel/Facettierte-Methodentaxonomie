@@ -126,13 +126,32 @@
     "Die Lehrkraft verrät durch Lob oder Mimik, welche Vermutung stimmt.",
     "Die Vermutungen werden später nicht wieder aufgegriffen."
   ],
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Vorwissen zu aktivieren hilft beim Verstehen von Texten nicht immer. Eine Übersicht über 54 Artikel zeigt, dass die Wirkung davon abhängt, wie viel und wie richtig das Vorwissen ist.",
+      "quelle": "Hattan, Alexander & Lupo 2024; Ogle 1986",
+      "geltung": "Lesen und Lernen mit Texten in der Schule",
+      "umstritten": "Untersucht ist die Aktivierung von Vorwissen allgemein. Zum offenen Sammeln mehrerer Vermutungen wurde keine eigene Wirkungsstudie gefunden"
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Hattan, Alexander & Lupo 2024 – Übersicht zur Aktivierung von Vorwissen",
+      "url": "https://doi.org/10.3102/00346543221148478",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Ogle 1986 – K-W-L",
+      "url": "https://doi.org/10.1598/rt.39.6.11",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

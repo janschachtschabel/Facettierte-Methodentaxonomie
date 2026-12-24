@@ -543,13 +543,36 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "Ein sechsmonatiges Programm mit Quellenarbeit (236 Lernende) verbesserte alle vier gemessenen Bereiche. In einer dreiwöchigen Studie (246 Lernende) lernten Klassen mit mehreren Texten mehr Inhalte und ordneten Quellen häufiger ein als Klassen mit dem Schulbuch.",
+      "quelle": "Reisman 2012; Nokes, Dole & Hacker 2007",
+      "geltung": "Geschichtsunterricht der Sekundarstufe II in den USA",
+      "umstritten": "Untersucht sind längere Unterrichtsprogramme mit mehreren Texten, nicht der Dreischritt an einer einzelnen Quelle",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Reisman 2012 – Reading Like a Historian",
+      "url": "https://doi.org/10.1080/07370008.2011.634081",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Nokes, Dole & Hacker 2007 – Teaching High School Students to Use Heuristics While Reading Historical Texts",
+      "url": "https://doi.org/10.1037/0022-0663.99.3.492",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

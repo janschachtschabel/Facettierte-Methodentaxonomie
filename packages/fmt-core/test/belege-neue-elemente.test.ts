@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const DIR = path.join(ROOT, 'data', 'fmt4', 'methoden');
+
+interface Methode {
+  kennung: string;
+  provenienz?: { quelle?: string };
+  evidenz: Array<{ grad: string; evidenzBezug?: string; befund: string; quelle: string; geltung: string; fmt3?: { review?: string } }>;
+  quellen: Array<{ titel: string; url?: string }>;
+}
+const SYNTHETISCH = /^Synthetic German Lesson Plan/;
+
+const neue = fs
+  .readdirSync(DIR)
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')) as Methode)
+  .filter((m) => m.quellen.some((q) => SYNTHETISCH.test(q.titel)));
+
+const ansaetze = (
+  JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt4', 'ansatzregister.json'), 'utf8')) as { ansaetze: Array<{ id: string; quelle?: string }> }
+).ansaetze.filter((a) => a.quelle?.includes('Synthetische Unterrichtsplanungen'));
+
+/** Synthetic lesson plans show a need, not a use: every element drawn from them needs a source of its own. */
+describe('Belege für Elemente aus synthetischen Unterrichtsplanungen', () => {
+  it('findet die Elemente', () => {
+    expect(neue.length).toBeGreaterThan(0);
+    expect(ansaetze.length).toBeGreaterThan(0);
+  });
+
+  it.each(neue.map((m) => [m.kennung, m] as const))('%s: eigene Quelle und eingeordneter Befund', (_k, m) => {
+    const eigene = m.quellen.filter((q) => !SYNTHETISCH.test(q.titel));
+    expect(eigene.length).toBeGreaterThan(0);
+    for (const q of eigene) expect(q.url).toMatch(/^https:\/\//);
+    expect(m.evidenz.length).toBeGreaterThan(0);
+    for (const e of m.evidenz) {
+      expect(e.evidenzBezug).toBeTruthy();
+      expect(e.geltung).toBeTruthy();
+      expect(e.fmt3?.review).toBe('unreviewed');
+    }
+  });
+
+  it.each(ansaetze.map((a) => [a.id, a.quelle ?? ''] as const))('%s: Fachquelle vor dem Anlass', (_id, quelle) => {
+    expect(quelle.split('Anlass: Synthetische')[0]).toMatch(/\b(19|20)\d\d\b/);
+  });
+});

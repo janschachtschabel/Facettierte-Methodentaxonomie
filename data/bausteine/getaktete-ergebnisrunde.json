@@ -129,13 +129,31 @@
     "Zeitdruck verdrängt Begründungen.",
     "Die Zuhörenden haben keinen Beobachtungsauftrag."
   ],
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Nur als Praxis belegt: Merkblätter empfehlen feste, knappe Zeitfenster je Gruppe. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Kreienbaum o. J.; keine Wirkungsstudie gefunden",
+      "geltung": "Schule und Hochschule, Präsentation von Gruppenarbeiten"
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Kreienbaum o. J. – Merkblatt zur Präsentation einer Gruppenarbeit (Universität Wuppertal)",
+      "url": "https://www.erziehungswissenschaft.uni-wuppertal.de/fileadmin/erziehungswissenschaft/fach_theorie-der-Schule/Praesentation_von_Gruppenarbeiten.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "mychange.solutions – Präsentieren von Gruppenergebnissen",
+      "url": "https://mychange.solutions/toolbox/praesentieren-von-gruppenergebnissen/",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

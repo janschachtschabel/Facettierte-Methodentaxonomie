@@ -517,13 +517,41 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "A",
+      "evidenzBezug": "methode",
+      "befund": "Wenn-dann-Pläne helfen, Ziele umzusetzen: mittlerer bis großer Effekt über 94 Prüfungen (d = 0,65), kleiner bei Kindern und Jugendlichen (42 Studien, g = 0,31). Zusammen mit dem Vergleich von Wunsch und Hindernis ist der Effekt ähnlich klein (g = 0,34).",
+      "quelle": "Gollwitzer & Sheeran 2006; Breitwieser & Reinelt 2026; Wang et al. 2021",
+      "geltung": "Kinder, Jugendliche und Erwachsene; Selbststeuerung in Schule und Alltag",
+      "umstritten": "Belegt ist vor allem das Umsetzen von Vorsätzen. Wirkungen auf Schulleistungen sind seltener untersucht",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Gollwitzer & Sheeran 2006 – Implementation Intentions and Goal Achievement (Metaanalyse)",
+      "url": "https://doi.org/10.1016/s0065-2601(06)38002-1",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Breitwieser & Reinelt 2026 – Metaanalyse zu Wenn-dann-Plänen bei Kindern und Jugendlichen",
+      "url": "https://doi.org/10.1111/bjop.70065",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Wang et al. 2021 – Metaanalyse zu Mental Contrasting with Implementation Intentions",
+      "url": "https://doi.org/10.3389/fpsyg.2021.565202",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

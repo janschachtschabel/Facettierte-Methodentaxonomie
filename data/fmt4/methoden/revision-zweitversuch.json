@@ -535,13 +535,31 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Rückmeldung verbessert das Lernen im Mittel deutlich (435 Studien, d = 0,48). Die Ergebnisse streuen stark und hängen vom Inhalt der Rückmeldung ab.",
+      "quelle": "Wisniewski, Zierer & Hattie 2020",
+      "geltung": "Lernen mit Rückmeldung allgemein, ohne Eingrenzung auf eine Stufe",
+      "umstritten": "Die Metaanalyse belegt die Rückmeldung. Den zusätzlichen Nutzen des zweiten Versuchs weist sie nicht getrennt aus",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Wisniewski, Zierer & Hattie 2020 – The Power of Feedback Revisited (Metaanalyse)",
+      "url": "https://doi.org/10.3389/fpsyg.2019.03087",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

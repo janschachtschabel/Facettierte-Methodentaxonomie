@@ -623,13 +623,31 @@
       "vorbild": "direkte-instruktion"
     }
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "In einer Studie mit 72 Studierenden verbesserten drei Pausen von je zwei Minuten während der Vorlesung das Behalten und die Testergebnisse.",
+      "quelle": "Ruhl, Hughes & Schloss 1987",
+      "geltung": "Hochschule, Vorlesungen",
+      "umstritten": "Untersucht sind kurze Verarbeitungspausen, nicht der Wechsel mit vollständigen Teilaufgaben",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Ruhl, Hughes & Schloss 1987 – Using the Pause Procedure to Enhance Lecture Recall",
+      "url": "https://doi.org/10.1177/088840648701000103",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

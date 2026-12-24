@@ -129,13 +129,32 @@
     "Die schnellere Person gibt das Ergebnis vor.",
     "Beide übernehmen eine falsche Lösung ohne Begründung."
   ],
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Gegenseitiges Beurteilen unter Lernenden verbessert die Leistung mit kleinem bis mittlerem Effekt (54 Studien, g = 0,31). Es wirkt nicht besser als Selbstbewertung.",
+      "quelle": "Double, McGrane & Hopfenbeck 2020; Krüßel 2011",
+      "geltung": "Alle Stufen von der Grundschule bis zur Hochschule",
+      "umstritten": "Die Metaanalyse untersucht Peer-Assessment allgemein. Zum Abgleich zweier fertiger Lösungen wurde nur eine Methodenbeschreibung gefunden"
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Double, McGrane & Hopfenbeck 2020 – Metaanalyse zu Peer-Assessment",
+      "url": "https://doi.org/10.1007/s10648-019-09510-3",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Krüßel 2011 – Kontrolle im Tandem (Bildungsserver Hamburg)",
+      "url": "https://bildungsserver.hamburg.de/resource/blob/707986/d95a3b22d8c0b9531cbf352e9f097480/kontrolle-im-tandem-data.pdf",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

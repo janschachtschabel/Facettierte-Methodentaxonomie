@@ -551,13 +551,35 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Aufgabenform belegt: entscheiden, ob eine Aussage stimmt, und das begründen, im Mathematikunterricht auch mit Beispiel und Gegenbeispiel. Eine Wirkungsstudie zur Methode mit Begründung und Berichtigung wurde nicht gefunden.",
+      "quelle": "Swan 2008; ISB Bayern, Sprachliche Hilfen Thesen",
+      "geltung": "Mathematikunterricht (Swan); sprachliche Hilfen für alle Fächer",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Swan 2008 – A Designer Speaks (Educational Designer 1(1))",
+      "url": "https://educationaldesigner.org/ed/volume1/issue1/article3",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Lernwirksam unterrichten (Bayern) – Sprachliche Hilfen Thesen",
+      "url": "https://www.lernwirksam-unterrichten.bayern.de/fileadmin/user_upload/lernwirksam_unterrichten/Startseite/5_Schuelerorientierung/Sprachliche_und_kognitive_Aktivierung/Material_Download/Sprachliche_Hilfen_Thesen.pdf",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

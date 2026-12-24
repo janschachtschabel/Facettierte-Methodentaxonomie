@@ -551,13 +551,30 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Nur als Praxis belegt: Der Soll-Ist-Vergleich ist im Modell der vollständigen Handlung der Schritt Kontrollieren, danach wird bewertet. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "BIBB, Didaktik und Methodik in der Ausbildung; keine Wirkungsstudie gefunden",
+      "geltung": "Betriebliche Ausbildung und Berufsbildung",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "BIBB – Didaktik und Methodik in der Ausbildung",
+      "url": "https://www.bibb.de/de/141447.php",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

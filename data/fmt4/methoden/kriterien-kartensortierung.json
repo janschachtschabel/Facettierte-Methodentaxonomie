@@ -545,13 +545,40 @@
       }
     ]
   },
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Methode belegt: Karten Kategorien zuordnen und die Zuordnung begründen. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Politische Bildung Bayern, Begriffe sortieren; Lehrkräftefortbildung Baden-Württemberg 2011; Swan 2008",
+      "geltung": "Schule allgemein; politische Bildung und Mathematikunterricht",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Politische Bildung Bayern – Begriffe sortieren",
+      "url": "https://www.politischebildung.schule.bayern.de/fileadmin/user_upload/Demokratielernen/Methoden/Begriffe_sortieren.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Lehrkräftefortbildung Baden-Württemberg 2011 – Methodenblatt Sortieraufgabe",
+      "url": "https://lehrerfortbildung-bw.de/st_if/bs/if/unterrichtsgestaltung/methodenblaetter/sortieraufgabe.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Swan 2008 – A Designer Speaks (Educational Designer 1(1))",
+      "url": "https://educationaldesigner.org/ed/volume1/issue1/article3",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

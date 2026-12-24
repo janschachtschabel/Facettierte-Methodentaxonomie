@@ -129,13 +129,36 @@
     "Die Lehrkraft schreibt die Lösung an, ohne auf die Ergebnisse der Lernenden einzugehen.",
     "Fehlerhafte Ergebnisse bleiben unberichtigt in den Heften stehen."
   ],
-  "evidenz": [],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Unterrichtsphase belegt. Für das Unterrichtsgespräch im Fach Mathematik gibt es ein ausgearbeitetes Vorgehen: Lösungen beobachten, auswählen, ordnen und verbinden. Eine Wirkungsstudie zur Ergebnissicherung im Plenum wurde nicht gefunden.",
+      "quelle": "Stein et al. 2008; Lehrkräftefortbildung Baden-Württemberg 2011; Universität Potsdam 2017",
+      "geltung": "Schule allgemein; ausgearbeitet für den Mathematikunterricht"
+    }
+  ],
   "quellen": [
     {
       "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
       "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Stein et al. 2008 – Orchestrating Productive Mathematical Discussions",
+      "url": "https://doi.org/10.1080/10986060802229675",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Lehrkräftefortbildung Baden-Württemberg 2011 – Methodenblatt Gruppenarbeit",
+      "url": "https://lehrerfortbildung-bw.de/st_if/bs/if/unterrichtsgestaltung/methodenblaetter/gruppenarbeit.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Universität Potsdam 2017 – Methodenpool: Ergebnissicherung",
+      "url": "https://www.uni-potsdam.de/de/meprooek/index/methodenpool/unterrichtsphasen/ergebnissicherung",
+      "quelltyp": "institution"
     }
   ],
   "plot": {
