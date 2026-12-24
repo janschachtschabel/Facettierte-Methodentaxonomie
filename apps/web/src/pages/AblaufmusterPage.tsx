@@ -4,6 +4,7 @@ import type { fmt4 } from '@fmt/core';
 import { Seitenpanel } from '../components/Seitenpanel.js';
 import { ArtKopf } from '../components/ArtKopf.js';
 import { ArtSuche, KeineTreffer, trifftSuche } from '../components/ArtSuche.js';
+import { ArtSymbol } from '../components/ArtSymbol.js';
 import { Kachel, KachelListe } from '../components/Kachel.js';
 import { useMusterDaten } from '../data/musterDaten.js';
 import { useKatalogArt } from '../data/useKatalogArten.js';
@@ -54,6 +55,7 @@ function Schrittleiste({ m }: { m: Muster }) {
 
 function MusterKachel({ m, offen, onWaehle }: { m: Muster; offen: boolean; onWaehle: () => void }) {
   const stand = m.imBaukasten ? 'Im Baukasten' : 'Entwurf';
+  const nachweis = m.schritte.findIndex((s) => s.nachweis) + 1;
   const beispiele = new Set(m.schritte.flatMap((s) => s.beispielmethoden.map((x) => x.kennung))).size;
   // Wie der Fuß der Ansatzkachel („1 Muster · 2 Methoden“); Beispielmethoden nur, wenn das Muster welche nennt.
   const n = m.ansaetze.length;
@@ -67,11 +69,15 @@ function MusterKachel({ m, offen, onWaehle }: { m: Muster; offen: boolean; onWae
         { text: stand, art: m.imBaukasten ? 'dunkel' : 'schlicht' },
         ...(m.nachweisLuecke ? [{ text: 'ohne Nachweisschritt', art: 'hinweis' as const, titel: 'Noch kein Schritt, in dem sich der Lernerfolg zeigt' }] : [])
       ]}
-      satz={m.zielarten.length ? m.zielarten.map((z) => z.label).join(', ') : undefined}
+      symbol={<ArtSymbol art="ablaufmuster" />}
+      neben={m.zielarten.length ? m.zielarten.map((z) => z.label).join(', ') : 'ohne Zielart'}
+      satz={m.schritte.map((s) => s.label).join(' → ')}
       kasten={
         <>
-          <span>{m.schritte.length} Schritte</span>
           <Schrittleiste m={m} />
+          <span>
+            {m.schritte.length} Schritte{nachweis > 0 && ` · Nachweis in Schritt ${nachweis}`}
+          </span>
         </>
       }
       fuss={fuss}
@@ -492,7 +498,20 @@ function AnsatzTeil({
                     key={a.id}
                     titel={a.name}
                     marken={[{ text: a.artLabel, art: 'dunkel' }, a.bereich]}
-                    satz={a.beschreibung}
+                    symbol={<ArtSymbol art="ansaetze" />}
+                    satz={a.beschreibung ?? ''}
+                    daten
+                    kasten={
+                      <span className="kachel-zweizeilig">
+                        {a.muster.length ? (
+                          <>
+                            Ablaufmuster: <strong>{a.muster.map((m) => m.label).join(', ')}</strong>
+                          </>
+                        ) : (
+                          'Wirkt auf die Schritte aller Ablaufmuster'
+                        )}
+                      </span>
+                    }
                     fuss={`${a.muster.length} Muster · ${a.methoden.length} ${a.methoden.length === 1 ? 'Methode' : 'Methoden'}`}
                     offen={a.id === gewaehlt?.id}
                     steuert="am-ansatz-details"

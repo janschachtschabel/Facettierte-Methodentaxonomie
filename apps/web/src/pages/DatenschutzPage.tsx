@@ -22,7 +22,7 @@ export function DatenschutzPage() {
         E-Mail: <EmailAddress address={address} />
       </p>
       <p>
-        Die FMT-Methodendatenbank ist ein privates, nicht kommerzielles Projekt. Es gibt keine Werbung, kein Tracking,
+        Der Szenariobaukasten ist ein privates, nicht kommerzielles Projekt. Es gibt keine Werbung, kein Tracking,
         keine Analyse- oder Statistikdienste, keine Cookies und keine Nutzerkonten. Ein Datenschutzbeauftragter ist
         nicht benannt, weil keine gesetzliche Pflicht dazu besteht.
       </p>

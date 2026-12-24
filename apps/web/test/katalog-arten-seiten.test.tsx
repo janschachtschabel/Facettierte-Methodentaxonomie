@@ -7,6 +7,7 @@ import { fmt4 } from '@fmt/core';
 import { ladeMusterRegister } from '@fmt/core/fmt4-laden';
 import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
 import { ProfileProvider } from '../src/data/ProfileContext.js';
+import { vergissKachelLaengen } from '../src/components/Kachel.js';
 import { vergissMuster } from '../src/data/musterDaten.js';
 import { KLASSE_GERUEST, katalogArten, type ArtId } from '../src/data/katalogArten.js';
 import { BUNDLE, SUCHKERN, labelOf } from './katalogMock.js';
@@ -66,6 +67,7 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   vergissMuster();
+  vergissKachelLaengen();
 });
 
 describe('Katalog-Arten als eigene Seiten', () => {
@@ -73,7 +75,8 @@ describe('Katalog-Arten als eigene Seiten', () => {
     const { container } = zeige('/katalog/grossformen');
     const n = art('grossformen').anzahl!;
     expect(n).toBeGreaterThan(0);
-    expect(container.querySelectorAll('.method-card').length).toBe(n);
+    expect(container.querySelectorAll('article.kachel').length).toBe(n);
+    expect(screen.queryByRole('group', { name: 'Methoden / Hilfen' })).toBeNull();
     expect(screen.getByTestId('trefferzahl').textContent).toMatch(new RegExp(`^${n} von ${n} `));
     expect(document.getElementById('kat-klasse')).toBeNull();
     // Die Voreinstellung steht weder als entfernbarer Filter noch in der Adresse.
@@ -82,13 +85,13 @@ describe('Katalog-Arten als eigene Seiten', () => {
     // Ein weiterer Filter wirkt zusätzlich zur Voreinstellung; nur er steht in der Adresse.
     fireEvent.change(screen.getByLabelText('Suche nach Name, Synonym oder Phase'), { target: { value: 'projekt' } });
     expect(ort()).toBe('/katalog/grossformen?text=projekt');
-    expect(container.querySelectorAll('.method-card').length).toBeLessThanOrEqual(n);
+    expect(container.querySelectorAll('article.kachel').length).toBeLessThanOrEqual(n);
   });
 
   it('Hilfen: zeigt die 5 Hilfen, ohne Umschaltung Methoden / Hilfen', () => {
     const { container } = zeige('/katalog/hilfen');
     expect(art('hilfen').anzahl).toBe(5);
-    expect(container.querySelectorAll('.method-card').length).toBe(5);
+    expect(container.querySelectorAll('article.kachel').length).toBe(5);
     expect(screen.queryByRole('group', { name: 'Methoden / Hilfen' })).toBeNull();
     expect(ort()).toBe('/katalog/hilfen');
   });
@@ -104,35 +107,51 @@ describe('Katalog-Arten als eigene Seiten', () => {
     expect(ort()).toBe('/katalog/hilfen?text=projekt');
   });
 
-  it('Methodenkarte: Die Kachel-Absatzregel trifft ihre Beschreibung nicht', () => {
-    const { container } = zeige('/katalog/hilfen');
-    const karte = container.querySelector('.method-card')!;
-    expect(karte.classList.contains('kachel')).toBe(true);
-    const beschreibung = karte.querySelector('.method-card-desc');
-    expect(beschreibung).toBeTruthy();
-    // Dieselbe Auswahl wie in kacheln.css: Die Kachel-Regeln gelten nur für die Kacheln der Übersicht.
-    expect(beschreibung!.matches('.kacheln > .kachel p')).toBe(false);
-    expect(karte.matches('.kacheln > .kachel')).toBe(false);
-    expect(readFileSync(path.join(__dirname, '../src/styles/kacheln.css'), 'utf8')).toContain('.kacheln > .kachel p {');
-  });
+  it.each(['/katalog/hilfen', '/katalog/ansaetze', '/katalog/ablaufmuster', '/katalog/belege', '/katalog/regeln', '/katalog/facetten', '/katalog/differenzierung?ansicht=regeln'])(
+    '%s: jede Kachel hat dieselben Plätze in derselben Reihenfolge',
+    async (url) => {
+      const { container } = zeige(url);
+      await vi.waitFor(() => expect(container.querySelector('.kachel')).toBeTruthy());
+      const PLAETZE = ['kachel-kopf', 'kachel-titel', 'kachel-neben', 'kachel-satz', 'kachel-kasten', 'kachel-fuss'];
+      for (const k of container.querySelectorAll('.kachel')) {
+        const da = [...k.children].map((x) => x.classList[0]);
+        expect(da).toEqual(PLAETZE.filter((p) => da.includes(p)));
+        for (const p of PLAETZE.filter((x) => x !== 'kachel-neben')) expect(da, k.textContent!).toContain(p);
+        expect(k.querySelector('.kachel-kopf svg')).toBeTruthy();
+      }
+    }
+  );
 
-  it('Übersicht: Die Kachel „Quellen & Belege“ bekommt dieselben Maße wie die Kacheln der Arten', () => {
+  it('Übersicht: neun gleich große Kacheln mit Symbol und Zahl', () => {
     const { container } = zeige('/katalog');
-    const kacheln = [...container.querySelectorAll('.kacheln > .kachel')];
-    const platzhalter = kacheln.find((k) => k.querySelector('h2')?.textContent === 'Quellen & Belege')!;
-    expect(platzhalter.tagName).toBe('A');
-    expect(kacheln.filter((k) => k.tagName === 'A').length).toBe(9);
-    const css = readFileSync(path.join(__dirname, '../src/styles/kacheln.css'), 'utf8');
-    // Polster und Abstände hängen an .kacheln > .kachel, nicht nur am Link.
-    expect(css).toMatch(/\.kacheln > \.kachel \{\s*padding: 16px 16px 14px;/);
-    expect(css).not.toMatch(/(^|\n)a\.kachel( h2| p)? \{/);
-    expect(platzhalter.matches('.kacheln > .kachel')).toBe(true);
-    expect(platzhalter.querySelector('h2')!.matches('.kacheln > .kachel h2')).toBe(true);
+    const kacheln = [...container.querySelectorAll('.kacheln--uebersicht > a.kachel')];
+    expect(kacheln.length).toBe(9);
+    for (const k of kacheln) expect(k.querySelector('.kachel-kopf svg')).toBeTruthy();
+    // Keine Kachel bekommt eine Sondergröße.
+    expect(readFileSync(path.join(__dirname, '../src/styles/kacheln.css'), 'utf8')).not.toMatch(/first-child[^{]*\{[^}]*span/);
   });
 
-  it('Methodenkarten tragen den Rahmen der Kachel', () => {
-    const { container } = zeige('/katalog/hilfen');
-    for (const k of container.querySelectorAll('.method-card')) expect(k.classList.contains('kachel')).toBe(true);
+  it('Lange Listen: zuerst 48 Kacheln, „Weitere anzeigen“ und „Alle“ zeigen mehr; eine neue Suche beginnt vorn', async () => {
+    const { container } = zeige('/katalog/belege');
+    const n = () => container.querySelectorAll('.kachel').length;
+    expect(n()).toBe(48);
+    fireEvent.click(screen.getByRole('button', { name: 'Weitere 48 anzeigen' }));
+    expect(n()).toBe(96);
+    await vi.waitFor(() => expect(container.querySelectorAll('.kachel')[48]).toBe(document.activeElement));
+    // Ein offenes Panel ändert die Länge nicht.
+    fireEvent.click(container.querySelectorAll('.kachel')[60]!);
+    expect(n()).toBe(96);
+    fireEvent.change(screen.getByLabelText('Suchen'), { target: { value: 'lernen' } });
+    expect(n()).toBeLessThanOrEqual(48);
+  });
+
+  it('Teilgruppen-Regeln: der Umschalter zeigt die Regeln als Kacheln, das Panel nennt die Lernvoraussetzungen', async () => {
+    const { container } = zeige('/katalog/differenzierung?source=planner');
+    fireEvent.click(await screen.findByRole('button', { name: /^Teilgruppen-Regeln/ }));
+    expect(ort()).toBe('/katalog/differenzierung?source=planner&ansicht=regeln');
+    expect(container.querySelectorAll('.kachel').length).toBe(art('teilgruppen').anzahl);
+    fireEvent.click(screen.getByRole('button', { name: /Sprachstand und Ausdruck/ }));
+    expect(screen.getByRole('region', { name: 'Sprachstand und Ausdruck' }).textContent).toContain('dieselbe');
   });
 
   it('Ablaufmuster: /katalog/ablaufmuster/<id> öffnet die Details; nur Muster, keine Ansätze', async () => {
@@ -182,20 +201,24 @@ describe('Katalog-Arten als eigene Seiten', () => {
     await vi.waitFor(() => expect(ort()).toBe(nach));
   });
 
-  it('Facetten: eine Zeile je Methodenfacette, dazu die W-Felder', () => {
-    zeige('/katalog/facetten');
+  it('Facetten: eine Kachel je Methodenfacette, die Tabelle zeigt eine Zeile je Facette', () => {
+    const { container } = zeige('/katalog/facetten');
+    fireEvent.click(screen.getByRole('button', { name: `Alle ${PROFILE.facetten.length} anzeigen` }));
+    expect(container.querySelectorAll('.kachel').length).toBe(PROFILE.facetten.length);
+    fireEvent.click(screen.getByRole('button', { name: 'Tabelle' }));
     const tabelle = screen.getByRole('table', { name: 'Alle Facetten' });
     expect(within(tabelle).getAllByTestId(/^facette-/).length).toBe(PROFILE.facetten.length);
-    expect(screen.getAllByText(PROFILE.wFelder[0].name).length).toBeGreaterThan(0);
+    expect(container.textContent).not.toContain('`');
   });
 
-  it('Facetten: ?wfeld= wählt das W-Feld; ein unbekannter Wert wählt „Lernende“', () => {
-    zeige('/katalog/facetten?wfeld=zeit');
+  it('Facetten: ?wfeld= wählt das W-Feld; ein unbekannter Wert zeigt alle', () => {
+    const { container } = zeige('/katalog/facetten?wfeld=zeit');
     const gruppe = screen.getByRole('group', { name: 'W-Felder' });
     expect(within(gruppe).getByRole('button', { name: /^Zeit/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(container.querySelectorAll('.kachel').length).toBe(PROFILE.facetten.filter((f) => f.w_felder.includes('zeit')).length);
     cleanup();
     zeige('/katalog/facetten?wfeld=gibtesnicht');
-    expect(within(screen.getByRole('group', { name: 'W-Felder' })).getByRole('button', { name: /^Lernende/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(within(screen.getByRole('group', { name: 'W-Felder' })).getByRole('button', { name: /^Alle/ }).getAttribute('aria-pressed')).toBe('true');
   });
 
   it.each(['methoden', 'grossformen', 'hilfen', 'ablaufmuster', 'ansaetze', 'teilgruppen', 'facetten'] as ArtId[])(
@@ -208,8 +231,8 @@ describe('Katalog-Arten als eigene Seiten', () => {
       expect(kopf.textContent).toContain(a.satz);
       await vi.waitFor(() => expect(within(kopf).getByTestId('art-kennzahlen').textContent).toMatch(new RegExp(`^${a.anzahl}\\b`)));
       const krume = within(kopf).getByRole('navigation', { name: 'Brotkrume' });
-      expect(within(krume).getByRole('link', { name: 'Katalog' }).getAttribute('href')).toBe('/katalog');
-      expect(krume.textContent).toContain(`Katalog › ${a.titel}`);
+      expect(within(krume).getByRole('link', { name: 'Methodenkatalog' }).getAttribute('href')).toBe('/katalog');
+      expect(krume.textContent).toContain(`Methodenkatalog › ${a.titel}`);
       expect(screen.getAllByRole('heading', { level: 1 }).length).toBe(1);
     }
   );
@@ -224,11 +247,14 @@ describe('Katalog-Arten als eigene Seiten', () => {
       '/katalog/differenzierung',
       MERKMALE.map((m) => ({ name: m.name, text: JSON.stringify(m), da: () => within(screen.getByRole('complementary', { name: 'Auswahl' })).queryByLabelText(m.name) !== null }))
     ],
-    ['Facetten', '/katalog/facetten', PROFILE.facetten.map((f) => ({ name: f.label, text: JSON.stringify(f), da: () => screen.queryByTestId(`facette-${f.id}`) !== null }))]
+    ['Facetten', '/katalog/facetten', PROFILE.facetten.map((f) => ({ name: f.label, text: JSON.stringify(f), da: () => kachelDa(f.label) }))]
   ];
   // Kacheln über den Titel im Knopf finden: getByRole je Eintrag wäre bei vielen Kacheln quadratisch langsam (CI-Zeitgrenze).
-  const kachelDa = (name: string) =>
-    Array.from(document.querySelectorAll('button .kachel-titel')).some((t) => t.textContent === name);
+  const kachelDa = (name: string) => {
+    const alle = screen.queryByText(/^Alle \d+ anzeigen$/);
+    if (alle) fireEvent.click(alle);
+    return Array.from(document.querySelectorAll('button .kachel-titel')).some((t) => t.textContent === name);
+  };
 
   it.each(SUCHFAELLE)('%s: „Suchen“ filtert nach dem Namen und zählt „n von m“', async (_titel, url, eintraege) => {
     zeige(url);

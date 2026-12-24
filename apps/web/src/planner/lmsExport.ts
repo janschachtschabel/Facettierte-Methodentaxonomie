@@ -171,7 +171,7 @@ function buildPhaseHtmlPage(row: ScenarioPhaseRow, scenarioTitle: string, spalte
   <p><small>${escHtml(scenarioTitle)}</small></p>
   <h1>${escHtml(row.orderLabel)} · ${escHtml(row.phaseLabel)}: ${escHtml(row.methodName)}</h1>
   <div class="meta">
-    <strong>FMT-Methode:</strong> <a href="${escHtml(row.methodUrl)}" target="_blank" rel="noreferrer">${escHtml(row.methodName)} (${escHtml(row.methodRange)})</a><br/>
+    <strong>Methode:</strong> <a href="${escHtml(row.methodUrl)}" target="_blank" rel="noreferrer">${escHtml(row.methodName)} (${escHtml(row.methodRange)})</a><br/>
     <strong>Dauer:</strong> ${row.durationMin} min${row.orientationRange ? ` (Richtwert: ${escHtml(row.orientationRange)})` : ''} ·
     <strong>Sozialform:</strong> ${escHtml(row.socialForm)} ·
     <strong>Lernumgebung:</strong> ${escHtml(row.environment)}

@@ -1,3 +1,4 @@
+import { APP_NAME } from '../appName.js';
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { EmailAddress, useContactAddress, usePageTitle } from '../components/LegalShared.js';
@@ -7,7 +8,7 @@ const LIMITS = { name: 120, betreff: 150, nachricht: 800 };
 
 /** Builds the mailto link; exported for tests. */
 export function buildMailto(address: string, v: { name: string; betreff: string; nachricht: string }): string {
-  const subject = `[FMT] ${v.betreff.trim() || 'Nachricht über die Methodendatenbank'}`;
+  const subject = `[${APP_NAME}] ${v.betreff.trim() || 'Nachricht über die App'}`;
   const body = `${v.nachricht.trim()}${v.name.trim() ? `\n\n${v.name.trim()}` : ''}`;
   return `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -102,7 +103,7 @@ export function ImpressumPage() {
 
       <p className="muted" style={{ fontSize: 14.5, marginTop: 20 }}>
         Wie mit deiner E-Mail umgegangen wird, steht in der <Link to="/datenschutz">Datenschutzerklärung</Link>. Für
-        die Nutzung der Methodendatenbank gelten die <Link to="/nutzungsbedingungen">Nutzungsbedingungen</Link>.
+        die Nutzung des Szenariobaukastens gelten die <Link to="/nutzungsbedingungen">Nutzungsbedingungen</Link>.
       </p>
     </div>
   );

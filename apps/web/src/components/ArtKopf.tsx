@@ -1,3 +1,4 @@
+import { KATALOG_NAME } from '../appName.js';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { InfoKnopf } from './InfoKnopf.js';
@@ -9,7 +10,7 @@ export function kennzahlen(art: KatalogArt): string {
   if (art.anzahl === null) return '…';
   if (art.einheit) return art.zusatz ? `${art.anzahl} ${art.einheit} · ${art.zusatz}` : `${art.anzahl} ${art.einheit}`;
   const dazu = art.geprueft ? `${art.geprueft.anzahl} kuratiert` : art.zusatz;
-  return dazu ? `${art.anzahl} · ${dazu}` : String(art.anzahl);
+  return dazu ? `${art.anzahl} · ${dazu}` : `${art.anzahl} Einträge`;
 }
 
 /**
@@ -20,7 +21,7 @@ export function ArtKopf({ art, info }: { art: KatalogArt; info?: ReactNode }) {
   return (
     <div className="art-kopf" data-testid="art-kopf">
       <nav aria-label="Brotkrume" className="art-krume">
-        <Link to="/katalog">Katalog</Link> › {art.titel}
+        <Link to="/katalog">{KATALOG_NAME}</Link> › {art.titel}
       </nav>
       <div className="art-titelzeile">
         <h1>{art.titel}</h1>
