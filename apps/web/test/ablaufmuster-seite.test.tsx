@@ -245,8 +245,11 @@ describe('Katalog-Arten Ablaufmuster und Ansätze', () => {
     expect(panel.textContent).toContain(a.beschreibung!);
     expect(panel.textContent).toContain('Entwurf, fachlich ungeprüft');
     for (const k of a.kennzeichen) expect(panel.textContent).toContain(k);
-    fireEvent.keyDown(document, { key: 'Escape' });
-    await waitFor(() => expect(ort()).toBe('/katalog/ansaetze'));
+    // Das Panel hört erst nach seinem Effekt auf Escape; auf ausgelasteten Rechnern kann das nach dem Erscheinen liegen.
+    await waitFor(() => {
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(ort()).toBe('/katalog/ansaetze');
+    });
   });
 
   it('Ansatzkachel zeigt die Kurzbeschreibung', async () => {
