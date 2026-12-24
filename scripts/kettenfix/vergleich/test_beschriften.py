@@ -248,6 +248,13 @@ class Regler(unittest.TestCase):
         self.assertEqual(d.plaetze, 8)
         d.regle(20, frei_gb=6)
         self.assertEqual(d.plaetze, 11)
+        d.reserve = 2
+        d.regle(45, frei_gb=2.5)
+        self.assertEqual(d.plaetze, 11)
+        d.regle(45, frei_gb=3.2)
+        self.assertEqual(d.plaetze, 12)
+        d.regle(45, frei_gb=1.9)
+        self.assertEqual(d.plaetze, 10)
 
     def test_nie_mehr_als_plaetze_gleichzeitig(self):
         d, laufen, spitze, schloss = Drossel(hoechstens=6, last=60, start=2), [0], [0], threading.Lock()

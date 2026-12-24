@@ -318,29 +318,31 @@ class Drossel:
 
     def __init__(self, hoechstens, last, start=2):
         self.hoechstens, self.last, self.plaetze, self.laufend, self.frei = hoechstens, last, min(start, hoechstens), 0, threading.Condition()
+        self.reserve = 3  # GB Arbeitsspeicher, die frei bleiben sollen
 
     def regle(self, wert, frei_gb=99):
-        """Rechner zu voll oder unter 3 GB frei: weniger Aufrufe; deutlich darunter: mehr, bei viel Luft drei auf einmal."""
+        """Rechner zu voll oder Speicherreserve angebrochen: weniger Aufrufe; deutlich darunter: mehr, bei viel Luft drei auf einmal."""
         with self.frei:
             alt = self.plaetze
-            if frei_gb < 3:
+            if frei_gb < self.reserve:
                 self.plaetze = max(1, alt - 2)
             elif wert > self.last:
                 self.plaetze = max(1, alt - 1)
-            elif wert < self.last - 8 and frei_gb >= 4:
+            elif wert < self.last - 8 and frei_gb >= self.reserve + 1:
                 self.plaetze = alt + (3 if wert < self.last - 20 else 1)
             self.plaetze = min(self.hoechstens, self.plaetze)
             self.frei.notify_all()
         print(f'{time.strftime("%H:%M:%S")} Last {wert:.0f} %, frei {frei_gb:.1f} GB, Aufrufe {alt} → {self.plaetze}', flush=True)
 
     def messe(self, datei=None, sekunden=180):
-        """Regelt laufend nach; eine Zahl in der Datei ändert die Höchstzahl ohne Neustart."""
+        """Regelt laufend nach; die Datei ändert ohne Neustart die Höchstzahl und, als zweite Zahl, die Speicherreserve in GB."""
         import psutil
         while True:
             wert = psutil.cpu_percent(sekunden)
             if datei and os.path.exists(datei):
                 with open(datei, encoding='utf8') as f:
-                    self.hoechstens = int(f.read())
+                    zahlen = f.read().split()
+                self.hoechstens, self.reserve = int(zahlen[0]), float((zahlen + [3])[1])
             self.regle(wert, psutil.virtual_memory().available / 2**30)
 
     def umhuelle(self, rufe):
