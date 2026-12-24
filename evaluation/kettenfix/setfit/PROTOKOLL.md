@@ -264,3 +264,121 @@ Genauigkeit / Makro-F1 auf den 710 Testfällen, Mittel über zehn Ziele; „WLO�
 - Dauer: Vektoren 59 s für 2.348 Texte; ngramm 7 bis 15 min je Datensatz (drei gleichzeitig), logreg unter 20 s, knn unter 10 s.
 - `guenstig_lauf.py` schreibt keine Metriken; `metriken-v5-{ngramm,logreg,knn}-*.json` sind mit denselben Formeln wie in
   `mehrkopf_lauf.py` nachgerechnet, ohne Zeiten.
+
+# PC 5: Beschriftungsprobe mit Haiku und Sonnet (24.12.2026)
+
+Auftrag: `AUFTRAG-PC-5.md`, Abschnitte 1 und 2. Merkmale, Kurzanfrage, Kette und FMT-Elemente in einem Aufruf je zehn Fälle,
+über `claude -p` ohne Werkzeuge. Texte und Antworten liegen nur lokal.
+
+**Umfang und Abweichungen**
+- Sonnet 5.6: 88 von 90 geplanten Fällen gültig (38 Abläufe, 50 WLO-Pläne), 2 ungültig (2 %).
+- Haiku 5.5: nur 47 von 200 (28 Abläufe, 19 WLO-Pläne). Haiku denkt trotz `--effort low` rund 5.000 Tokens je Fall, damit
+  war der Rahmen von 700.000 Tokens verbraucht (644.725). `MAX_THINKING_TOKENS=0`, eine neuere Programmversion und die Bitte um
+  zügiges Arbeiten änderten daran nichts.
+- Sonnet hat 443.450 Tokens verbraucht und damit den Rahmen von 400.000 überschritten: Das Skript hält erst nach den laufenden
+  Stapeln an, drei liefen parallel. Für die Portion `--grenze` entsprechend niedriger setzen.
+- Die ersten 15 Haiku-Fälle entstanden ohne den Zusatz zum zügigen Arbeiten, alle übrigen mit ihm.
+- Haiku nannte die beste Kette meist nicht in `kette_ok`; das Skript ergänzt sie jetzt selbst. Phase, Lernhandlung, Hilfe und Kette
+  haben ein festes Vokabular in der Anweisung statt Kandidaten je Stelle. Eine abgelaufene Anmeldung hält den Lauf jetzt an.
+- Phasen: Funktion, Organisation oder Alternative. Ob ein Schritt „haupt“ oder „teil“ ist, wird nicht neu beurteilt. Für Ansätze gibt es
+  nur zwei bis drei Kandidaten, für WLO-Methoden stammen sie nur aus dem Textteil des Methodenmodells.
+
+**Merkmale: Anteil gleich / Kappa**
+
+| Feld | Haiku – Sonnet früher (47) | Haiku – Sonnet neu (37) | Sonnet neu – früher (88) |
+|---|---|---|---|
+| ausgangspunkt | 0,766 / 0,70 | 0,865 / 0,83 | 0,864 / 0,83 |
+| arbeitsgegenstand | 0,723 / 0,69 | 0,892 / 0,88 | 0,784 / 0,76 |
+| hauptarbeitsform | 0,723 / 0,68 | 0,865 / 0,84 | 0,795 / 0,77 |
+| stundenprodukt | 0,809 / 0,75 | 0,757 / 0,68 | 0,852 / 0,81 |
+| stundenfunktion | 0,915 / 0,77 | 0,865 / 0,70 | 0,943 / 0,84 |
+| sozialform | 0,809 / 0,76 | 0,838 / 0,79 | 0,841 / 0,80 |
+| vorlauf | 1,000 / – | 1,000 / – | 1,000 / – |
+| zielart | 0,745 / 0,69 | 0,757 / 0,71 | 0,898 / 0,88 |
+| handlung | 0,702 / 0,68 | 0,622 / 0,59 | 0,807 / 0,79 |
+| kette | 0,574 / 0,56 | 0,514 / 0,49 | 0,739 / 0,73 |
+| Mittel | 0,777 | 0,797 | 0,852 |
+| Kette in `kette_ok` der anderen | 0,702 | 0,757 | 0,943 |
+
+Auf denselben 37 Fällen stimmt Sonnet mit sich selbst zu 0,841 überein. „vorlauf“ hatte in allen Fällen denselben Wert.
+
+**Kette auf WLO-Plänen gegen `ketten-gold.jsonl`**
+
+| Modell | Fälle | beste | beste oder auch_gut |
+|---|---|---|---|
+| Haiku | 19 | 0,579 | 0,684 |
+| Sonnet neu, dieselben Fälle | 19 | 0,579 | 0,842 |
+| Sonnet neu | 50 | 0,740 | 0,920 |
+| Sonnet früher | 50 | 0,660 | 0,840 |
+
+19 Fälle sind wenig: Der Abstand zwischen den Modellen beträgt dort drei Pläne.
+
+**Elemente auf gemeinsamen Stellen**
+
+| Art | Stellen | gleiche Wahl | Haiku 0/1 | Sonnet 0/1 | beide 0/1 |
+|---|---|---|---|---|---|
+| kette | 37 | 0,49 | 0 | 0 | 0 |
+| phase | 230 | 0,77 | 2 | 2 | 1 |
+| methode | 147 | 0,67 | 10 | 38 | 10 |
+| ansatz | 117 | 0,50 | 35 | 83 | 35 |
+| lernhandlung | 74 | 0,66 | 0 | 12 | 0 |
+| hilfe | 48 | 0,73 | 4 | 8 | 4 |
+
+**Passung 0 / 1 / 2 / 3 in Prozent, alle Stellen**
+
+| Art | Haiku | Sonnet |
+|---|---|---|
+| kette | 0 / 0 / 32 / 68 | 0 / 0 / 69 / 31 |
+| phase | 0 / 1 / 26 / 73 | 0 / 1 / 42 / 56 |
+| methode | 1 / 5 / 34 / 60 | 12 / 12 / 44 / 32 |
+| ansatz | 13 / 18 / 42 / 26 | 57 / 13 / 18 / 11 |
+| lernhandlung | 1 / 0 / 54 / 45 | 0 / 19 / 58 / 23 |
+| hilfe | 1 / 7 / 43 / 48 | 4 / 18 / 44 / 34 |
+
+Je 15 Stellen mit Passung 0 oder 1 gelesen (Urteil der auswertenden Sitzung, nicht fachlich geprüft): Die niedrige Bewertung ist bei
+beiden Modellen in allen 15 berechtigt. Haiku nennt in 3 davon trotzdem ein Element, das nicht passt. Was Haiku übersieht, zeigt
+diese Stichprobe nicht: Sonnet meldet bei Methoden und Ansätzen deutlich mehr schwache Stellen. Viele „Ansatz“-Stellen sind
+Lernziele, Materialangaben oder Sicherheitsregeln, also gar kein Ansatz; ein Teil der 57 % ist deshalb keine Lücke im Katalog.
+
+**Kurzanfragen:** Zehn Paare gelesen. Bei Sonnet stehen Sozialform und Stelle im Lernweg fast immer erkennbar im Text. Bei Haiku fehlt in
+mindestens vier von zehn eines davon (etwa Stationen oder arbeitsteilige Gruppen vergeben, aber nicht erwähnt).
+
+**Tokens je Fall** (Mittel; Abläufe sind etwa dreimal so lang wie WLO-Pläne)
+
+| | Haiku 5.5 | Sonnet 5.6 |
+|---|---|---|
+| Anweisung je Aufruf, meist aus dem Cache | rund 9.900 | rund 7.400 |
+| Text und Stellen je Fall | rund 2.700 | rund 2.800 |
+| Ausgabe je Fall | 5.625 | 945 |
+| davon Denken | 5.009 | 377 |
+| Dauer je Stapel von zehn | rund 200 s | rund 52 s |
+
+Der Grundaufwand von Claude Code liegt bei höchstens 980 Tokens je Aufruf (mit Haiku gemessen) und steckt in der ersten Zeile. Der Verbrauch der
+früheren Sonnet-Beschriftung wurde nicht ermittelt.
+
+**Hochrechnung nur für Abläufe** (nach Textlänge umgerechnet, grob; Listenpreise der API vom 24.12.2026, über das Abo fällt
+stattdessen Kontingent an)
+
+| | je Ablauf | 2.000 | 34.689 |
+|---|---|---|---|
+| Sonnet, Tokens | rund 6.600 | 13 Mio. | 230 Mio. |
+| Sonnet, API-Preis | 0,023 $ | rund 46 $ | rund 800 $ |
+| Haiku, Tokens | rund 12.400 | 25 Mio. | 430 Mio. |
+| Haiku, API-Preis | 0,004 $ | rund 8 $ | rund 145 $ |
+
+Über die Stapelschnittstelle der API kostet es die Hälfte. Dauer mit sechs parallelen Aufrufen, ohne Kontingentpausen und mit
+längeren Abläufen als in der Probe: Sonnet etwa 45 bis 60 Minuten für 2.000.
+
+**Lernkurve n-Gramme** (490 bisherige Fälle plus Anteil der 1.148 neuen, Seed 42, Test unverändert; Genauigkeit / Makro-F1 im Mittel)
+
+| Anteil neu | Trainingsfälle | alle 710 | nur WLO |
+|---|---|---|---|
+| 0 % | 490 | 0,425 / 0,241 | – |
+| 25 % | 777 | 0,482 / 0,290 | 0,500 / 0,272 |
+| 50 % | 1.064 | 0,507 / 0,328 | 0,521 / 0,290 |
+| 75 % | 1.351 | 0,522 / 0,350 | 0,536 / 0,308 |
+| 100 % | 1.638 | 0,530 / 0,351 | 0,541 / – |
+
+**Empfehlung:** Sonnet für die Portion. Es trifft die Kette auf den gemeinsamen WLO-Plänen öfter, schreibt brauchbarere Kurzanfragen und
+verbraucht über das Abo etwa halb so viele Tokens. Haiku wäre nur über die API billiger. „Ansatz“-Stellen vorher aussieben oder
+„kein Ansatz“ als eigene Antwort zulassen.

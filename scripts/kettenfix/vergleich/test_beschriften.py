@@ -29,7 +29,7 @@ class Pruefen(unittest.TestCase):
         faelle = {
             'zielart=quatsch': antwort(merkmale={'zielart': 'quatsch', 'kette': 'k1'}),
             'merkmale fehlen: kette': antwort(merkmale={'zielart': 'konzepte'}),
-            'kette nicht in kette_ok': antwort(kette_ok=['k2']),
+            'unbekannte Kette k9': antwort(kette_ok=['k9']),
             'anfrage leer': antwort(anfrage=' '),
             'Stellen [1] erwartet': antwort(stellen=[]),
             'm9 war kein Kandidat': antwort(stellen=[[1, 'm9', 2]]),
@@ -43,6 +43,11 @@ class Pruefen(unittest.TestCase):
 
     def test_nichts_passt(self):
         self.assertIsNone(pruefe(antwort(stellen=[[1, None, 0, 'Lerntheke']]), EIN, ERLAUBT))
+
+    def test_festes_vokabular_ohne_kandidaten(self):
+        ein = {**EIN, 'stellen': [{'nr': 1, 'art': 'phase', 'text': 'Phase 1'}, {'nr': 2, 'art': 'kette', 'text': 'ganze Stunde'}]}
+        self.assertIsNone(pruefe(antwort(stellen=[[1, 'erwerb', 3], [2, 'k1', 2]]), ein, ERLAUBT))
+        self.assertIn('war kein Kandidat', pruefe(antwort(stellen=[[1, 'k1', 3], [2, 'k1', 2]]), ein, ERLAUBT))
 
     def test_kaputte_form_ist_ein_fehler_kein_absturz(self):
         for a in (None, [], {'fall': 'u-1'}, antwort(stellen=[None]), antwort(merkmale=3), antwort(merkmale={'zielart': [], 'kette': 'k1'})):
@@ -82,6 +87,10 @@ class Ablauf(unittest.TestCase):
         stand, zeilen = self.lauf([EIN], ruf)
         self.assertEqual((len(rufe), zeilen, list(stand['offen'])), (2, [], ['u-1']))
 
+    def test_beste_kette_kommt_in_kette_ok(self):
+        _, zeilen = self.lauf([EIN], lambda stapel: ([antwort(kette_ok=['k2'])], usage()))
+        self.assertEqual(zeilen[0]['kette_ok'], ['k1', 'k2'])
+
     def test_grenze_haelt_an(self):
         def ruf(stapel):
             return [antwort(fall=d['fall']) for d in stapel], usage(ein=60, aus=0)
@@ -98,6 +107,12 @@ class Ablauf(unittest.TestCase):
         stand, _ = self.lauf([{**EIN, 'fall': f'u-{i}'} for i in range(10)], ruf, parallel=1)
         self.assertEqual(len(rufe), 1)
         self.assertIn('usage limit', stand['angehalten'])
+
+    def test_abgelaufene_anmeldung_haelt_alles_an(self):
+        def ruf(stapel):
+            raise RuntimeError('Failed to authenticate: OAuth session expired and could not be refreshed')
+        stand, _ = self.lauf([{**EIN, 'fall': f'u-{i}'} for i in range(3)], ruf, parallel=1)
+        self.assertIn('OAuth', stand['angehalten'])
 
     def test_laeuft_parallel(self):
         barriere = threading.Barrier(2, timeout=5)

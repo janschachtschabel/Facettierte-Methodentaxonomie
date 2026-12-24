@@ -4,6 +4,7 @@
       --grenze=<Tokens> [--stapel=10] [--parallel=6] [--aufwand=low] [--schwach=<schwache-stellen.jsonl>]
 
 Eingabe je Zeile: fall, text (gekürzter Ablauf) und stellen: [{nr, art, text, kandidaten: ["<id>: <Name>", …]}].
+Ohne kandidaten gilt das feste Vokabular der Elementart (GESCHLOSSEN, bei art „kette“ alle Ketten); es steht in der Anweisung.
 Das Modell antwortet je Stapel mit einer JSON-Liste aus
   {"fall", "anfrage", "merkmale": {…, "kette"}, "kette_ok": […], "stellen": [[nr, "<id>"|null, Passung, "Stichwort"], …]}
 
@@ -26,7 +27,15 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 
 ARTEN_VERBRAUCH = ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens')
-ANHALTEN = ('limit', 'authentication', 'signed in', 'credit')
+ANHALTEN = ('limit', 'authenticat', 'signed in', 'log in', 'credit')
+GESCHLOSSEN = {
+    'phase': {'orientierung', 'erwerb', 'verstehen', 'anwendung', 'problemloesen', 'konsolidierung', 'metakognition', 'diagnose',
+              'organisation', 'alternative'},
+    'lernhandlung': {'act.' + h for h in (
+        'analyse ask communicate compare create describe execute_procedure explain explore give_feedback investigate judge justify '
+        'listen_watch monitor_adjust negotiate observe perform_artistic perform_movement plan present read recall translate write').split()},
+    'hilfe': {'support.access', 'support.guidance', 'support.scaffold', 'support.delegation'},
+}
 
 
 def aufteilen(liste, n):
@@ -46,9 +55,9 @@ def pruefe(a, ein, erlaubt):
                 return f'unbekannter Wert {z}={m[z]}'
         if falsch := [k for k in a['kette_ok'] if k not in erlaubt['kette']]:
             return f'unbekannte Kette {falsch[0]}'
-        if m['kette'] is not None and m['kette'] not in a['kette_ok']:
-            return 'kette nicht in kette_ok'
-        soll = {s['nr']: {k.split(':', 1)[0].strip() for k in s['kandidaten']} for s in ein['stellen']}
+        fest = {**GESCHLOSSEN, 'kette': erlaubt['kette']}
+        soll = {s['nr']: {k.split(':', 1)[0].strip() for k in s['kandidaten']} if 'kandidaten' in s else fest[s['art']]
+                for s in ein['stellen']}
         if sorted(s[0] for s in a['stellen']) != sorted(soll):
             return f'Stellen {sorted(soll)} erwartet'
         for nr, element, passung, *stichwort in a['stellen']:
@@ -89,13 +98,17 @@ def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versu
         je = {a.get('fall'): a for a in antworten if isinstance(a, dict)}
         with schloss, open(aus, 'a', encoding='utf8', newline='\n') as f:
             verbrauch.update({k: usage.get(k) or 0 for k in ARTEN_VERBRAUCH})
-            verbrauch['aufrufe'] += 1
+            verbrauch.update({'aufrufe': 1, 'denken': (usage.get('output_tokens_details') or {}).get('thinking_tokens') or 0,
+                              'dauer_ms': usage.get('dauer_ms') or 0})
             for d in faelle:
                 fehler = pruefe(je.get(d['fall']), d, erlaubt)
                 if fehler:
                     stand['offen'][d['fall']] = fehler
                     continue
-                f.write(json.dumps(je[d['fall']], ensure_ascii=False) + '\n')
+                a = je[d['fall']]
+                k = a['merkmale']['kette']
+                a['kette_ok'] = list(dict.fromkeys([k] * (k is not None) + a['kette_ok']))  # manche Modelle nennen nur die weiteren
+                f.write(json.dumps(a, ensure_ascii=False) + '\n')
                 stand['offen'].pop(d['fall'], None)
                 fertig.add(d['fall'])
             stand['fertig'] = len(fertig)
@@ -152,7 +165,7 @@ def claude(anweisung, modell, aufwand):
             antworten = json.loads(t[t.index('['):t.rindex(']') + 1])
         except ValueError:
             antworten = []  # zählt als ungültig, der Verbrauch bleibt erfasst
-        return antworten, d['usage']
+        return antworten, {**d['usage'], 'dauer_ms': d.get('duration_ms')}
     return rufe
 
 
