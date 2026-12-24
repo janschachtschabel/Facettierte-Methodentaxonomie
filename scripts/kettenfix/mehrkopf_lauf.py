@@ -22,6 +22,7 @@ config.json hat keinen model_type).
 
 Mit --architektur=electra: ElectraModel statt AutoModel oder BertModel (für GELECTRA mit --tokenizer=bert).
 Mit --schritte=N: Zeitprobe. Trainiert nur N Schritte, meldet Sekunden je Schritt und schreibt keine Ergebnisse.
+Mit --geraet=cuda: auf der Grafikkarte trainieren und lesen, gerechnet in bfloat16 (Gewichte bleiben fp32). Standard: cpu.
 Umgebungsvariable THREADS begrenzt die CPU-Threads (Standard: Hälfte der logischen Kerne).
 
 Mit --daten=<datei.jsonl>: andere Falldatei im Format von daten.jsonl (Standard: daten.jsonl).
@@ -59,6 +60,8 @@ ZIELE = ["ausgangspunkt", "arbeitsgegenstand", "hauptarbeitsform", "stundenprodu
 SEED = int(schalter.get("seed", 42))
 PROBE = int(schalter.get("schritte", 0))
 THREADS = int(os.environ.get("THREADS", os.cpu_count() // 2 or 1))
+GERAET = torch.device(schalter.get("geraet", "cpu"))
+GPU = GERAET.type == "cuda"
 random.seed(SEED), np.random.seed(SEED), torch.manual_seed(SEED)
 torch.set_num_threads(THREADS)
 
@@ -117,10 +120,17 @@ class Modell(torch.nn.Module):
 
 def batch(ds):
     x = tok([texte[d["fall"]] for d in ds], padding=True, truncation=True, max_length=384, return_tensors="pt")
-    return {k: v for k, v in x.items() if k in ("input_ids", "attention_mask")}
+    return {k: v.to(GERAET) for k, v in x.items() if k in ("input_ids", "attention_mask")}
 
 
-model = Modell()
+def rechnen(ds):
+    """Ausgaben der Köpfe für einen Stapel, auf der Grafikkarte in bfloat16."""
+    with torch.autocast(GERAET.type, dtype=torch.bfloat16, enabled=GPU):
+        out = model(**batch(ds))
+    return [o.float() for o in out] if GPU else out
+
+
+model = Modell().to(GERAET)
 opt = torch.optim.AdamW([{"params": model.enc.parameters(), "lr": LR}, {"params": model.koepfe.parameters(), "lr": LR_KOPF}],
                         weight_decay=0.01)
 schritte = EPOCHEN * ((len(train) + 15) // 16)
@@ -129,9 +139,11 @@ ce = torch.nn.CrossEntropyLoss(ignore_index=-100)
 STAND = schalter.get("zwischenstand")
 start_ep, vorher = 0, 0.0
 if STAND and os.path.exists(STAND):
-    st = torch.load(STAND, weights_only=False)
+    st = torch.load(STAND, weights_only=False, map_location="cpu")
     model.load_state_dict(st["model"]), opt.load_state_dict(st["opt"]), sched.load_state_dict(st["sched"])
     random.setstate(st["random"]), torch.set_rng_state(st["torch"])
+    if GPU:
+        torch.cuda.set_rng_state(st["cuda"], GERAET)
     start_ep, vorher = st["epoche"], st["zeit"]
     del st
     print(f"weiter ab Epoche {start_ep + 1}", flush=True)
@@ -143,8 +155,8 @@ for ep in range(start_ep, EPOCHEN):
     summe = 0.0
     for i in range(0, len(idx), 16):
         ds = [train[j] for j in idx[i:i + 16]]
-        y = torch.tensor([ziel_ids(d) for d in ds])
-        out = model(**batch(ds))
+        y = torch.tensor([ziel_ids(d) for d in ds]).to(GERAET)
+        out = rechnen(ds)
         loss = sum(ce(o, y[:, k]) for k, o in enumerate(out) if (y[:, k] != -100).any())
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -157,7 +169,8 @@ for ep in range(start_ep, EPOCHEN):
     print(f"Epoche {ep + 1}: Verlust {summe / ((len(idx) + 15) // 16):.3f}, {time.time() - t0:.0f} s", flush=True)
     if STAND and ep + 1 < EPOCHEN:
         torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "epoche": ep + 1,
-                    "zeit": time.time() - t0, "random": random.getstate(), "torch": torch.get_rng_state()}, STAND + ".neu")
+                    "zeit": time.time() - t0, "random": random.getstate(), "torch": torch.get_rng_state(),
+                    **({"cuda": torch.cuda.get_rng_state(GERAET)} if GPU else {})}, STAND + ".neu")
         os.replace(STAND + ".neu", STAND)
 t_train = time.time() - t0
 
@@ -185,9 +198,9 @@ def lesen(ds):
     pr = {z: [] for z in ZIELE}
     with torch.no_grad():
         for i in range(0, len(ds), 32):
-            out = model(**batch(ds[i:i + 32]))
+            out = rechnen(ds[i:i + 32])
             for k, z in enumerate(ZIELE):
-                pr[z].extend(torch.softmax(out[k], -1).numpy())
+                pr[z].extend(torch.softmax(out[k], -1).cpu().numpy())
     return pr
 
 
@@ -217,7 +230,9 @@ with torch.no_grad():
         ms = []
         for d in test[:100]:
             t = time.perf_counter()
-            model(**batch([d]))
+            rechnen([d])
+            if GPU:
+                torch.cuda.synchronize(GERAET)
             ms.append((time.perf_counter() - t) * 1000)
         zeiten[name] = round(statistics.median(ms), 1)
 
@@ -241,7 +256,7 @@ with open(os.path.join(AUS, f"vorhersagen-{variante}.jsonl"), "w", encoding="utf
         f.write(json.dumps(zeilen[d["fall"]], ensure_ascii=False) + "\n")
 groesse = sum(p.numel() * p.element_size() for p in model.parameters()) / 1e6
 with open(os.path.join(AUS, f"metriken-{variante}.json"), "w", encoding="utf8") as f:
-    json.dump({"variante": variante, "basismodell": basis, "praefix": praefix, "seed": SEED,
+    json.dump({"variante": variante, "basismodell": basis, "praefix": praefix, "seed": SEED, "geraet": GERAET.type,
                "verfahren": f"gemeinsamer Encoder + 10 Köpfe, Mean-Pooling, {EPOCHEN} Epochen, lr {LR}, lr Köpfe {LR_KOPF}, Batch 16",
                "trainingszeit_s": round(t_train, 1), "inferenz_ms_median": zeiten, "groesse_mb": round(groesse, 1),
                "ziele": ergebnis}, f, ensure_ascii=False, indent=1)

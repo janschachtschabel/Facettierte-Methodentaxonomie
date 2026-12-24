@@ -1,10 +1,11 @@
 import os
 import sys
 import tempfile
+import threading
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from laeufe import KANDIDATEN, befehl, offen, variante  # noqa: E402
+from laeufe import KANDIDATEN, befehl, offen, variante, verteile  # noqa: E402
 
 
 class Laeufe(unittest.TestCase):
@@ -34,6 +35,23 @@ class Laeufe(unittest.TestCase):
 
     def test_zusatz_trennt_datensaetze(self):
         self.assertEqual(befehl('gbert-base', 42, 'd', 't', zusatz='alt')[2], 'v5-gbert-base-alt-s42')
+
+    def test_gpu_schalter(self):
+        self.assertIn('--geraet=cuda', befehl('gbert-large', 42, 'd', 't', gpu=True))
+        self.assertFalse(any('geraet' in a for a in befehl('gbert-large', 42, 'd', 't')))
+
+    def test_verteile_nutzt_alle_karten_und_sammelt_fehler(self):
+        barriere, gesehen = threading.Barrier(2, timeout=5), {}
+
+        def starte(auftrag, karte):
+            if auftrag < 2:
+                barriere.wait()  # gelingt nur, wenn beide Karten zugleich arbeiten
+            gesehen[auftrag] = karte
+            return auftrag == 2
+
+        self.assertEqual(verteile([0, 1, 2, 3], ['0', '1'], starte), [2])
+        self.assertEqual(set(gesehen), {0, 1, 2, 3})
+        self.assertEqual({gesehen[0], gesehen[1]}, {'0', '1'})
 
     def test_unbekannter_kandidat(self):
         with self.assertRaisesRegex(ValueError, 'bert-xxl'):

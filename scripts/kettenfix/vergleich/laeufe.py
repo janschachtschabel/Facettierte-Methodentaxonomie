@@ -1,7 +1,7 @@
 """Trainiert die Kandidaten des Modellvergleichs nacheinander mit mehrkopf_lauf.py.
 
   python scripts/kettenfix/vergleich/laeufe.py <daten.jsonl> <texte.jsonl> [--kandidaten=a,b] [--seeds=42] [--probe=N]
-      [--zusatz=<name des Datensatzes>]
+      [--zusatz=<name des Datensatzes>] [--gpus=0,1]
 
 daten.jsonl und texte.jsonl kommen aus datensatz.py. Ohne --kandidaten laufen alle, bei mehreren Seeds erst alle
 Kandidaten mit dem ersten Seed. Fertige Läufe (metriken-<variante>.json) werden übersprungen, unterbrochene setzen an
@@ -10,11 +10,15 @@ der Rückgabewert ist dann 1. --probe=N misst nur die Zeit je Trainingsschritt u
 
 --zusatz hält Läufe mit anderen Trainingsdaten auseinander (v5-<kandidat>-<zusatz>-s<seed>).
 
+--gpus=0,1 trainiert auf diesen Grafikkarten, je Karte ein Lauf zur selben Zeit. Ohne den Schalter läuft alles auf der CPU.
+
 THREADS begrenzt die CPU-Threads (Standard hier: 8, das ist die Hälfte von Jans PC).
 """
 import os
+import queue
 import subprocess
 import sys
+import threading
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 WURZEL = os.path.abspath(os.path.join(HIER, '..', '..', '..'))
@@ -37,12 +41,12 @@ def variante(name, seed, zusatz=''):
     return f'v5-{name}-{zusatz}-s{seed}' if zusatz else f'v5-{name}-s{seed}'
 
 
-def befehl(name, seed, daten, texte, probe=0, zusatz=''):
+def befehl(name, seed, daten, texte, probe=0, zusatz='', gpu=False):
     k, v = KANDIDATEN[name], variante(name, seed, zusatz)
     ende = [f'--schritte={probe}'] if probe else [f'--zwischenstand={os.path.join(WURZEL, "models", v + ".pt")}']
     return [sys.executable, os.path.join(WURZEL, 'scripts', 'kettenfix', 'mehrkopf_lauf.py'), v, k['modell'],
             k.get('praefix', ''), texte, str(EPOCHEN), str(k['lr']), str(LR_KOEPFE), f'--seed={seed}', f'--daten={daten}',
-            *k['schalter'], *ende]
+            *k['schalter'], *(['--geraet=cuda'] if gpu else []), *ende]
 
 
 def offen(namen, seeds, ordner, zusatz=''):
@@ -50,6 +54,29 @@ def offen(namen, seeds, ordner, zusatz=''):
         raise ValueError(f'unbekannter Kandidat: {", ".join(unbekannt)}')
     return [(n, s) for s in seeds for n in namen
             if not os.path.exists(os.path.join(ordner, f'metriken-{variante(n, s, zusatz)}.json'))]
+
+
+def verteile(auftraege, karten, starte):
+    """Arbeitet die Aufträge der Reihe nach ab, je Karte einer zur selben Zeit; gibt die fehlgeschlagenen zurück."""
+    schlange, fehler = queue.SimpleQueue(), []
+    for a in auftraege:
+        schlange.put(a)
+
+    def arbeite(karte):
+        while True:
+            try:
+                a = schlange.get_nowait()
+            except queue.Empty:
+                return
+            if starte(a, karte):
+                fehler.append(a)
+
+    faeden = [threading.Thread(target=arbeite, args=(k,)) for k in karten]
+    for f in faeden:
+        f.start()
+    for f in faeden:
+        f.join()
+    return fehler
 
 
 def main():
@@ -61,11 +88,15 @@ def main():
     zusatz = schalter.get('zusatz', '')
     os.makedirs(os.path.join(WURZEL, 'models'), exist_ok=True)
     umgebung = {'THREADS': '8', 'PYTHONUTF8': '1', **os.environ}
-    fehler = []
-    for name, seed in offen(namen, seeds, SETFIT, zusatz):
-        print(f'== {variante(name, seed, zusatz)}', flush=True)
-        if subprocess.run(befehl(name, seed, daten, texte, probe, zusatz), env=umgebung).returncode:
-            fehler.append(variante(name, seed, zusatz))
+    gpus = schalter['gpus'].split(',') if 'gpus' in schalter else []
+
+    def starte(auftrag, karte):
+        name, seed = auftrag
+        print(f'== {variante(name, seed, zusatz)}' + (f' auf Karte {karte}' if gpus else ''), flush=True)
+        env = {**umgebung, 'CUDA_VISIBLE_DEVICES': karte} if gpus else umgebung
+        return subprocess.run(befehl(name, seed, daten, texte, probe, zusatz, bool(gpus)), env=env).returncode
+
+    fehler = [variante(n, s, zusatz) for n, s in verteile(offen(namen, seeds, SETFIT, zusatz), gpus or [''], starte)]
     print('fehlgeschlagen: ' + ', '.join(fehler) if fehler else 'alle Läufe fertig', flush=True)
     return bool(fehler)
 
