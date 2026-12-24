@@ -1,3 +1,4 @@
+import { APP_NAME, APP_UNTERZEILE } from '../appName.js';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   detectLearnerGroupsFromText,
@@ -550,7 +551,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     }
   }, [bundle, arrangement, pendingPlannerBlock, blocksById, consumePendingPlannerBlock]);
 
-  // Consume optional handoff from /differenzierung ("In Szenario-Baukasten übernehmen")
+  // Consume optional handoff from /differenzierung ("In den Baukasten übernehmen")
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem(DIFF_HANDOFF_KEY);
@@ -818,7 +819,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   }, [step, suchkernSprung]);
 
   if (!bundle || !validator || !search || !matcher || !arrangement || !validation) {
-    return <div className="page-section">Lade Szenario-Baukasten…</div>;
+    return <div className="page-section">Lade Szenariobaukasten…</div>;
   }
 
   const springeZuFeld = (feld: string) => {
@@ -1286,8 +1287,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       }
       setMatchNotice(
         json.quelle === 'llm'
-          ? 'Vorschlag für deinen Ablauf: von der KI verstanden, mit den Regeln der Methodendatenbank geprüft.'
-          : json.hinweis || 'Vorschlag für deinen Ablauf nach den Regeln der Methodendatenbank.'
+          ? 'Vorschlag für deinen Ablauf: von der KI verstanden, mit den Regeln des Methodenkatalogs geprüft.'
+          : json.hinweis || 'Vorschlag für deinen Ablauf nach den Regeln des Methodenkatalogs.'
       );
     } catch (e) {
       if (byok.enabled && byok.directBrowser) {
@@ -2252,7 +2253,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     <div className="page-section bk">
       <div aria-hidden={blattOffen || undefined} inert={blattOffen || undefined}>
         <div className="bk-kopfzeile">
-          <h1 style={{ margin: 0 }}>Szenario-Baukasten</h1>
+          <div>
+            <h1 style={{ margin: 0 }}>{APP_NAME}</h1>
+            {step === 1 && <p className="bk-unterzeile">{APP_UNTERZEILE}</p>}
+          </div>
           <div className="bk-werkzeuge no-print">
             <button type="button" className="bk-btn bk-btn--klein" disabled={!hasFlow} onClick={() => handleSaveBrowser(false)}>
               Speichern
@@ -2524,7 +2528,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                     className="bk-btn"
                     disabled={!canPropose}
                     onClick={() => runDeterministicMatch()}
-                    title="Nutzt nur die festen Regeln der Methodendatenbank, ohne KI"
+                    title="Nutzt nur die festen Regeln des Methodenkatalogs, ohne KI"
                   >
                     Ohne KI vorschlagen
                   </button>
@@ -2944,7 +2948,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                     type="number"
                     min={1}
                     inputMode="numeric"
-                    placeholder="–"
+                    placeholder={classSize ? String(classSize) : '–'}
+                    title={!gruppeSize && classSize ? 'Aus deiner Beschreibung übernommen; hier überschreibst du die Zahl.' : undefined}
                     value={gruppeSize}
                     onChange={(e) => setGruppeSize(e.target.value)}
                   />
@@ -3111,7 +3116,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                       ))}
                     </ul>
                     <details className="guardrails" style={{ marginTop: 'var(--s2)' }}>
-                      <summary>Die 4 FMT-Leitplanken</summary>
+                      <summary>Die vier Leitplanken</summary>
                       <ul>
                         {FMT_GUARDRAILS.map((g, i) => (
                           <li key={i}>{g}</li>

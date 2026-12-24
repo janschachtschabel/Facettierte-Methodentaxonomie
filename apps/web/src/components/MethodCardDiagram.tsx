@@ -27,12 +27,12 @@ function sozialform(interaktion: string[]): string {
   return 'Einzel';
 }
 
-const MAX_KREISE = 8;
+const MAX_KREISE = 6;
 
 /**
- * Kleine Ablaufgrafik auf jeder Methodenkarte: nummerierte Schritte (Kreise in der Lenkungsfarbe) oder die Plätze einer
+ * Kleine Ablaufgrafik im Kasten jeder Methodenkachel: nummerierte Schritte (Kreise in der Lenkungsfarbe) oder die Plätze einer
  * Rahmenmethode, dazu Aktivitätsgrad (ICAP) als Vier-Stufen-Leiste und Sozialform, Lenkung, Rhythmus als Text.
- * Keine gekürzten Wörter: Die Schritte selbst stehen auf der Methodenseite.
+ * Keine gekürzten Wörter: Schritte und Plätze selbst stehen auf der Methodenseite.
  */
 export function MethodCardDiagram({ baustein, labelOf }: Props) {
   const l = lenkung(baustein.anleitung || []);
@@ -47,13 +47,13 @@ export function MethodCardDiagram({ baustein, labelOf }: Props) {
     : `${schritte.length} ${schritte.length === 1 ? 'Schritt' : 'Schritte'}`;
 
   return (
-    <div
+    <span
       className="mkd"
       role="img"
       aria-label={`${ablaufText}; Aktivität: ${aktivitaet}; ${meta.join(', ')}`}
       style={{ ['--mkd-farbe' as string]: l.farbe }}
     >
-      <div className="mkd-zeile">
+      <span className="mkd-zeile">
         {plaetze.length ? (
           <span className="mkd-plaetze">
             <span className="mkd-zahl">
@@ -79,9 +79,8 @@ export function MethodCardDiagram({ baustein, labelOf }: Props) {
             ))}
           </span>
         </span>
-      </div>
-      {plaetze.length > 0 && <div className="mkd-platznamen">{plaetze.map((p) => p.name).join(' → ')}</div>}
-      <div className="mkd-meta">{[aktivitaet, ...meta].join(' · ')}</div>
-    </div>
+      </span>
+      <span className="mkd-meta">{[aktivitaet, ...meta].join(' · ')}</span>
+    </span>
   );
 }

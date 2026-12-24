@@ -69,15 +69,15 @@ describe('Seite Regeln', () => {
     for (const id of r.wfelder) expect(k.textContent).toContain(BUNDLE.wfelder.find((w) => w.id === id)!.name);
   });
 
-  it('Planungsregel hat höchstens eine Fußzeile; die Quelle steht als Satz', () => {
+  it('Planungsregel hat genau eine Fußzeile; sie nennt die Quelle', () => {
     zeige();
     for (const k of kacheln(screen.getByRole('region', { name: /Planungsregeln/ }))) {
-      expect(k.querySelectorAll('.kachel-fuss').length).toBeLessThanOrEqual(1);
+      expect(k.querySelectorAll('.kachel-fuss').length).toBe(1);
     }
     const mitQuelle = BUNDLE.regeln.findIndex((r) => r.quelle);
     if (mitQuelle >= 0) {
       const k = kacheln(screen.getByRole('region', { name: /Planungsregeln/ }))[mitQuelle]!;
-      expect(k.querySelector('.kachel-fuss')!.textContent).not.toContain('Quelle:');
+      expect(k.querySelector('.kachel-fuss')!.textContent).toBe(BUNDLE.regeln[mitQuelle]!.quelle);
     }
   });
 

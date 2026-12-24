@@ -190,7 +190,7 @@ describe('W-Raster in der Oberfläche', () => {
       </MemoryRouter>
     );
     expect(screen.getByText('Hilfe', { selector: '.status-badge' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /In Szenario-Baukasten übernehmen/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /In den Baukasten übernehmen/ })).toBeNull();
     expect(screen.getByText(/ordnest du sie in Schritt 3 den Phasen zu/)).toBeTruthy();
   }, 60_000);
 

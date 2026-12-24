@@ -219,7 +219,7 @@ describe('Menü', () => {
     const namen = within(nav)
       .getAllByRole('link')
       .map((a) => a.querySelector('.lt-name')?.textContent ?? a.textContent);
-    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Binnendifferenzierung', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
+    expect(namen).toEqual(['Szenario planen', 'Methodenkatalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Binnendifferenzierung', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
     const matrix = within(nav).getByRole('link', { name: /^Binnendifferenzierung/ });
     expect(matrix.getAttribute('href')).toBe('/katalog/differenzierung');
     expect(matrix.getAttribute('aria-current')).toBe('page');

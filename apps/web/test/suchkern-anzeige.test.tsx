@@ -78,6 +78,29 @@ describe('Methodendetail: Eigenschaften nach W-Feldern', () => {
     expect(methode.textContent).toContain('Didaktischer Ansatz');
   });
 
+  it('Eigenschaften: Jede Facette steht nur in einem W-Feld, zusammengesetzte Werte als deutscher Satzteil', () => {
+    zeigeMethode('gruppenpuzzle');
+    const sec = sectionOf('Eigenschaften der Methode');
+    const namen = [...sec.querySelectorAll('dt')].map((d) => d.textContent);
+    expect(new Set(namen).size).toBe(namen.length);
+    expect(within(sec).getByRole('region', { name: 'Lernbegleitung' }).textContent).toContain('Positive Abhängigkeit: ');
+    expect(sec.textContent).not.toMatch(/traeger|condition|mechanism/);
+  });
+
+  it('Einsatzzweck: Die Gründe nennen Bezeichnungen statt Kennungen', () => {
+    zeigeMethode('gruppenpuzzle');
+    const t = screen.getByTestId('typisierung').textContent!;
+    expect(t).toContain('Lernhandlung „');
+    expect(t).not.toMatch(/\b(act|state)\.[a-z]/);
+  });
+
+  it('Sprungleiste: Jedes Ziel gibt es auf der Seite', () => {
+    zeigeMethode('gruppenpuzzle');
+    const links = within(screen.getByRole('navigation', { name: 'Auf dieser Seite' })).getAllByRole('link');
+    expect(links.length).toBeGreaterThan(5);
+    for (const a of links) expect(document.getElementById(a.getAttribute('href')!.slice(1)), a.textContent!).toBeTruthy();
+  });
+
   it('Werte im Klartext; Bedingungen und Vorschläge gekennzeichnet; keine Versionen, Sichten oder F-Codes', () => {
     zeigeMethode('gruppenpuzzle');
     const sec = sectionOf('Eigenschaften der Methode');
@@ -230,14 +253,15 @@ describe('Katalog nach Facetten', () => {
     }
   }, 60_000);
 
-  it('Kachel: Kennzeichnung der Lernhandlung in fester Höhe; Vorschläge und KI-Kuration als vorläufig', () => {
-    zeigeKatalog('/?lernhandlung=act.create');
+  it('Kachel: Nebenzeile nennt die Lernfunktion; ein Treffer nur im Zweitnamen nennt diesen', () => {
+    zeigeKatalog('/?text=jigsaw');
     const karten = screen.getAllByRole('article');
-    expect(karten.length).toBe(mitHandlung('act.create').size);
-    const egg = karten.find((k) => k.textContent!.includes('Egg Race') || k.querySelector('a[href="/methoden/egg-race"]'))!;
-    const lh = egg.querySelector('.method-card-lh') as HTMLElement;
-    expect(lh.textContent).toContain('Ergebnis gestalten oder herstellen');
-    expect(lh.textContent).toContain('Lernhandlung (vorläufig):');
+    for (const k of karten) expect(k.querySelector('.kachel-neben')!.textContent!.trim()).not.toBe('');
+    // Die vorläufige Lernhandlung steht in Tabelle, Filter und Methodenseite, nicht auf der Kachel.
+    expect(karten[0].textContent).not.toContain('vorläufig');
+    cleanup();
+    zeigeKatalog('/?text=expertenpuzzle');
+    expect(screen.getAllByRole('article').some((k) => /^auch: .*[Ee]xpertenpuzzle/.test(k.querySelector('.kachel-neben')!.textContent!))).toBe(true);
   }, 60_000);
 
   it('Filtergruppen nach W-Feldern, ohne Versionskennzeichen; vorhandene Filter bleiben', () => {

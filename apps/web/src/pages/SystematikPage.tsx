@@ -1,3 +1,4 @@
+import { Klappe, oeffneZiel } from '../components/Klappe.js';
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { suchkern } from '@fmt/core';
 import { useSuchdaten } from '../data/SuchdatenContext.js';
@@ -50,8 +51,8 @@ export const ABSCHNITTE: Array<[string, string]> = [
   ['gesamtbild', 'Das Gesamtbild'],
   ['w-felder', 'Neun W-Felder'],
   ['aussage', 'Anatomie einer Aussage'],
-  ['pflege', 'Pflege und Prüfung'],
   ['evidenz', 'Evidenzgrade'],
+  ['pflege', 'Pflege und Prüfung'],
   ['vertraege', 'Drei Verträge'],
   ['zusageklasse', 'Zusageklassen'],
   ['differenzierung', 'Binnendifferenzierung'],
@@ -65,7 +66,16 @@ export const ABSCHNITTE: Array<[string, string]> = [
 const abschnittStil = { marginTop: 44, paddingTop: 30, borderTop: '1px solid var(--rule)' } as const;
 const text = { maxWidth: 'var(--prosa)' } as const;
 
-function Abschnitt({ id, titel, children }: { id: string; titel: string; children: ReactNode }) {
+/** Abschnitt der Seite. Mit `kurz` steht er zugeklappt da: Die vier Schaubilder oben erklären das Nötige, der Rest ist Vertiefung. */
+function Abschnitt({ id, titel, kurz, children }: { id: string; titel: string; kurz?: string; children: ReactNode }) {
+  if (kurz)
+    return (
+      <section id={id} aria-labelledby={`${id}-h`} style={{ marginTop: 12 }}>
+        <Klappe kopf={<h2 id={`${id}-h`}>{titel}</h2>} kurz={kurz}>
+          {children}
+        </Klappe>
+      </section>
+    );
   return (
     <section id={id} aria-labelledby={`${id}-h`} style={abschnittStil}>
       <h2 id={`${id}-h`}>{titel}</h2>
@@ -187,7 +197,7 @@ function vertraegeDaten(b: Bundle, best: ProfilBestand): VertraegeDaten {
         ]
       },
       {
-        wer: 'Methodendatenbank',
+        wer: 'Methodenkatalog',
         titel: 'Katalog',
         satz: 'Sagt, was eine Methode bietet und was sie braucht.',
         punkte: [
@@ -335,8 +345,8 @@ export function SystematikPage() {
   }, [abgeleitet, ort.hash, ort.pathname, ort.search, navigate]);
   useEffect(() => {
     if (!abgeleitet || !ort.hash) return;
-    document.getElementById(ort.hash.slice(1))?.scrollIntoView?.();
-  }, [abgeleitet, ort.hash]);
+    oeffneZiel(ort.hash.slice(1));
+  }, [abgeleitet, ort.hash, ort.key]);
 
   if (error || profile.error) return <div className="page-section">{error || profile.error}</div>;
   if (!b || !pb || !abgeleitet) return <div className="page-section">{loading || profile.loading ? 'Lade Systematik …' : 'Die Daten der Systematik fehlen.'}</div>;
@@ -380,7 +390,9 @@ export function SystematikPage() {
             <ol>
               {ABSCHNITTE.map(([id, t]) => (
                 <li key={id}>
-                  <a href={`#${id}`}>{t}</a>
+                  <a href={`#${id}`} onClick={() => oeffneZiel(id)}>
+                    {t}
+                  </a>
                 </li>
               ))}
             </ol>
@@ -505,11 +517,6 @@ export function SystematikPage() {
         </div>
       </Abschnitt>
 
-      {/* 3a Pflege und Prüfung (Literaturprüfung 11.12.2026) */}
-      <Abschnitt id="pflege" titel="Wie Facetten gepflegt und geprüft werden">
-        <PflegeAbschnitt facetten={pb.facetten} />
-      </Abschnitt>
-
       {/* 4 Evidenzgrade */}
       <Abschnitt id="evidenz" titel="Evidenzgrade">
         <p className="suchkern-text">
@@ -523,8 +530,16 @@ export function SystematikPage() {
         </p>
       </Abschnitt>
 
+      <h2 className="suchkern-vertiefung">Zum Vertiefen</h2>
+      <p className="suchkern-text">Die Abschnitte darunter erklären die Regeln im Einzelnen. Zum Planen brauchst du sie nicht.</p>
+
+      {/* 3a Pflege und Prüfung (Literaturprüfung 11.12.2026) */}
+      <Abschnitt id="pflege" kurz="Welche Facetten von Hand gepflegt, abgeleitet oder zusammengelegt sind und wie sie geprüft werden." titel="Wie Facetten gepflegt und geprüft werden">
+        <PflegeAbschnitt facetten={pb.facetten} />
+      </Abschnitt>
+
       {/* 5 Verträge */}
-      <Abschnitt id="vertraege" titel="Drei Verträge: Anfrage, Katalog, Plan">
+      <Abschnitt id="vertraege" kurz="Wer was sagt: die Lehrkraft in der Anfrage, der Katalog über die Methode, der Plan über den Ablauf." titel="Drei Verträge: Anfrage, Katalog, Plan">
         <div className="suchkern-einstieg">
           <p className="suchkern-text">
             Die Systematik trennt, wer etwas sagt. Die Lehrkraft sagt in der Anfrage, was verlangt und was gegeben ist. Die
@@ -553,7 +568,7 @@ export function SystematikPage() {
       </Abschnitt>
 
       {/* 6 Zusageklasse */}
-      <Abschnitt id="zusageklasse" titel="Von der Angabe zur Zusageklasse">
+      <Abschnitt id="zusageklasse" kurz="Wie die Methodensuche aus deinen Angaben eine Klasse von „gestützt“ bis „Konflikt“ bildet." titel="Von der Angabe zur Zusageklasse">
         <p className="suchkern-text">
           Die Methodensuche läuft in festen Schritten. Am Ende steht für jede Methode eine von {klassenZahl} Zusageklassen. Nur
           „gestützt“ beschreibt eine Passung. Fehlende Angaben sind nie ein Fehler und schließen nie aus; sie halten Bedingungen
@@ -579,7 +594,7 @@ export function SystematikPage() {
       </Abschnitt>
 
       {/* 7 Binnendifferenzierung */}
-      <Abschnitt id="differenzierung" titel="Binnendifferenzierung: Reihenfolge der Anpassungen und Zielwirkung">
+      <Abschnitt id="differenzierung" kurz="Erst Zugang, dann Hilfe, dann Rolle, zuletzt eine andere Methode: die feste Reihenfolge und ihre Regeln." titel="Binnendifferenzierung: Reihenfolge der Anpassungen und Zielwirkung">
         <div className="suchkern-nebeneinander">
           <p className="suchkern-text" style={{ marginTop: 0 }}>
             Braucht eine Teilgruppe etwas anderes, gilt eine feste Reihenfolge: zuerst ein anderer Zugang, dann eine Hilfe, dann
@@ -610,7 +625,7 @@ export function SystematikPage() {
       </Abschnitt>
 
       {/* 8 Ablaufplanung */}
-      <Abschnitt id="ablaufplanung" titel="Ablaufplanung: wie der Baukasten Methoden zu einem Ablauf zusammensetzt">
+      <Abschnitt id="ablaufplanung" kurz="Funktionsketten, Lernzustände, Zeitanteile und die Regeln, nach denen ein Ablauf entsteht." titel="Ablaufplanung: wie der Baukasten Methoden zu einem Ablauf zusammensetzt">
         <p className="suchkern-text">
           Der Baukasten setzt Methoden entlang einer Funktionskette zu einem Ablauf zusammen. Dafür nutzt er Operatoren,
           Lernzustände, Zielarten, Zeitanteile, Kompositions- und Passungsregeln.
@@ -628,7 +643,7 @@ export function SystematikPage() {
       </Abschnitt>
 
       {/* 9 Vokabulare */}
-      <Abschnitt id="vokabulare" titel={`${b.vokabulare.length} Vokabulare`}>
+      <Abschnitt id="vokabulare" kurz="Alle kontrollierten Begriffe mit Definition und die SKOS-Dateien dazu." titel={`${b.vokabulare.length} Vokabulare`}>
         <p className="suchkern-text">
           Wo eine Facette einen Begriff als Wert hat, stammt er aus einem kontrollierten Vokabular. Die {b.vokabulare.length}{' '}
           Vokabulare der Methodensuche haben zusammen {zahl(begriffe)} Begriffe, jeder mit Definition und Gegenbeispiel. Die
@@ -640,7 +655,7 @@ export function SystematikPage() {
       </Abschnitt>
 
       {/* 10 Forschung */}
-      <Abschnitt id="forschung" titel="Wie die Taxonomie zur Forschung steht">
+      <Abschnitt id="forschung" kurz="Vier Befunde, an die die Taxonomie anschließt, mit Quellen." titel="Wie die Taxonomie zur Forschung steht">
         <p className="suchkern-text">
           Eine allgemein anerkannte Ordnung der Lehrmethoden gibt es nicht. Vier Befunde aus neueren Arbeiten zeigen, wo die
           Taxonomie an die Forschung anschließt und wo sie weiter geht.
@@ -684,7 +699,7 @@ export function SystematikPage() {
       </Abschnitt>
 
       {/* 11 Bestand */}
-      <Abschnitt id="bestand" titel="Stand der Methodenprofile">
+      <Abschnitt id="bestand" kurz="Wie viele Einträge und Aussagen es gibt und wie weit sie geprüft sind." titel="Stand der Methodenprofile">
         <div className="suchkern-kacheln">
           {[
             [zahl(best.methoden), 'Einträge', best.methoden > best.mitAussagen ? `davon ${best.methoden - best.mitAussagen} Hilfen ohne Profil` : ''],
@@ -734,7 +749,7 @@ export function SystematikPage() {
       </Abschnitt>
 
       {/* 12 Grenzen */}
-      <Abschnitt id="grenzen" titel="Grenzen und offene Punkte">
+      <Abschnitt id="grenzen" kurz="Was heute nicht zugesagt wird und welche Entscheidungen offen sind." titel="Grenzen und offene Punkte">
         <ul aria-label="Grenzen" style={{ ...text, fontSize: 15, display: 'flex', flexDirection: 'column', gap: 8 }}>
           <li>
             Alle {zahl(best.aussagen)} Aussagen der Methodenprofile sind fachlich ungeprüft. Deshalb gibt die Suche heute keiner Methode die

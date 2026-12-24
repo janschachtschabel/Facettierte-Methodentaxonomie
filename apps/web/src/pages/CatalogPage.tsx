@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { suchkern, gruppenspanne, istHilfe, type EvidenceGrade, type SearchCriteria } from '@fmt/core';
+import { suchkern, istHilfe, type EvidenceGrade, type SearchCriteria } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
-import { MethodPictogram } from '../components/MethodPictogram.js';
-import { MethodCardDiagram } from '../components/MethodCardDiagram.js';
+import { KachelListe } from '../components/Kachel.js';
+import { MethodenKachel } from '../components/MethodenKachel.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
 import { AnsatzLeiste } from '../components/AnsatzLeiste.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
@@ -17,8 +17,6 @@ import { ArtKopf } from '../components/ArtKopf.js';
 import { useKatalogArt } from '../data/useKatalogArten.js';
 import type { ArtId } from '../data/katalogArten.js';
 import '../styles/katalog.css';
-import '../styles/kacheln.css';
-import { Clock, Users } from 'lucide-react';
 
 /** Filter groups by W-field: label and question of the W-field (data/vocab.json → wfelder). */
 const FILTER_GRUPPEN: Record<string, { label: string; frage: string }> = {
@@ -187,22 +185,10 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
     for (const m of f3.suchkern?.methoden ?? []) for (const a of new Set(m.merkmale.filter((x) => x.merkmal === 'F03').map((x) => String(x.wert)))) z.set(a, (z.get(a) ?? 0) + 1);
     return z;
   }, [f3.suchkern]);
-  // Learning actions of a method for card and table: setting or proposal, both unreviewed.
+  // Learning actions of a method for the table: setting or proposal, both unreviewed.
   const lhText = (kennung: string) => {
     const m = f3.methode(kennung);
     return m && f3.suchkern ? lernhandlungText(m, f3.suchkern) : null;
-  };
-  const lernhandlungZeile = (kennung: string) => {
-    const m = f3.methode(kennung);
-    const lh = m ? suchkern.lernhandlungen(m) : [];
-    if (!m || !f3.suchkern || !lh.length) return <div className="method-card-lh">{' '}</div>;
-    // Ohne Setzung im Pilot ist die Lernhandlung nur Vorschlag oder vorläufig (KI-Kuration, nicht fachlich geprüft).
-    const vorlaeufig = lh.every((l) => l.status !== 'setzung');
-    return (
-      <div className="method-card-lh" title={`Lernhandlung: ${lhText(kennung)}`}>
-        <strong>{vorlaeufig ? 'Lernhandlung (vorläufig):' : 'Lernhandlung:'}</strong> {lh.map((l) => suchkern.begriffLabel(l.handlung, f3.suchkern!)).join(', ')}
-      </div>
-    );
   };
   const legende = (id: string) => (
     <legend>
@@ -264,7 +250,7 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
     );
   };
 
-  if (loading) return <div className="page-section">Lade FMT-Methodenkatalog…</div>;
+  if (loading) return <div className="page-section">Lade Methodenkatalog…</div>;
   if (error || !bundle || !search) return <div className="page-section">Fehler: {error}</div>;
   if (wartetAufTyp)
     return (
@@ -385,7 +371,7 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
               />
             </div>
           </div>
-          {!istVor('eintragsart') && (
+          {art === 'methoden' && (
             <div className="kat-artkopf">
               <ul className="kat-segment" role="group" aria-label="Methoden / Hilfen">
                 <li>
@@ -589,8 +575,8 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
       <AktiveFilter ref={aktivRef} filter={aktiv} onAlle={resetFilters} onEntfernt={(i) => (fokusNach.current = i)} />
       <div className="bk kat-ergebniskopf">
         <span className="kat-legende-zeile">
-          Legende der Karten
-          <InfoKnopf thema="Legende der Karten" block>
+          Legende der Kacheln
+          <InfoKnopf thema="Legende der Kacheln" block>
             <p>
               <strong>Granularität:</strong> Interaktion (R1, 2–15 min) → Szenario (R2, 15–60 min) → Reihe / Ensemble (R3, Stunden–Wochen) → Modul / Kurs (R4)
             </p>
@@ -609,7 +595,7 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
         </span>
         <div className="kat-ansicht" role="group" aria-label="Ansicht der Treffer">
           <button type="button" className="bk-btn bk-btn--klein" aria-pressed={viewMode === 'cards'} onClick={() => setViewMode('cards')}>
-            Karten
+            Kacheln
           </button>
           <button type="button" className="bk-btn bk-btn--klein" aria-pressed={viewMode === 'table'} onClick={() => setViewMode('table')}>
             Tabelle
@@ -625,96 +611,21 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
           </button>
         </div>
       ) : viewMode === 'cards' ? (
-        <div className="catalog-grid">
-          {hits.map((b) => {
-            const grade = search.bestGrade(b);
-            return (
-              <article key={b.kennung} className="card method-card kachel">
-                <div className="method-card-head">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <MethodPictogram type={b.piktogramm} />
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                        <span className="range-badge">
-                          {GRANULARITY_READABLE[b.reichweite] || b.reichweite.toUpperCase()}
-                        </span>
-                        {istHilfe(b) && (
-                          <span className="status-badge">Hilfe</span>
-                        )}
-                        {b.komposit && <span className="status-badge">Container</span>}
-                        {b.ki && <span className="status-badge">KI</span>}
-                        <span className={`status-badge ${b.status === 'kuratiert' ? 'status-kuratiert' : ''}`}>
-                          {b.status === 'kuratiert' ? 'Kuratiert' : 'Ersterfassung'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Fixed line counts keep diagram, text and tags at the same height in every card */}
-                <div>
-                  <Link to={`/methoden/${b.kennung}`} className="method-card-title" title={b.name} data-katalogtext>
-                    {b.name}
-                  </Link>
-                  <div className="muted method-card-alt" data-katalogtext title={(b.alternativname || []).join(' · ') || undefined}>
-                    {(b.alternativname || []).slice(0, 3).join(' · ') || '\u00a0'}
-                  </div>
-                </div>
-
-                <MethodCardDiagram baustein={b} labelOf={labelOf} />
-
-                <p className="method-card-desc" data-katalogtext>
-                  {b.kurzbeschreibung}
-                </p>
-
-                {lernhandlungZeile(b.kennung)}
-
-                <ul className="chips method-card-chips">
-                  {/* Guidance first: with two fixed rows a third learning function may be cut, never the guidance */}
-                  {b.anleitung.slice(0, 1).map((a) => (
-                    <li key={a} className="chip chip-b">
-                      {labelOf('anleitung', a)}
-                    </li>
-                  ))}
-                  {b.lernfunktion.slice(0, 3).map((f) => (
-                    <li key={f} className="chip chip-a">
-                      {labelOf('lernfunktion', f)}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="method-card-foot">
-                  <div className="meta-row">
-                    <span>
-                      <Clock className="ikon" size={14} strokeWidth={1.5} />
-                      {b.dauerMin}–{b.dauerMax} min
-                    </span>
-                    <span>
-                      <Users className="ikon" size={14} strokeWidth={1.5} />
-                      {gruppenspanne(b)}
-                    </span>
-                    <EvidenceBadge grade={grade} />
-                  </div>
-                  <div style={{ display: 'flex', gap: 6 }}>
-                    <button
-                      type="button"
-                      className="btn btn-sm merken"
-                      aria-pressed={merkliste.kennungen.includes(b.kennung)}
-                      onClick={() => merkliste.umschalten(b.kennung)}
-                    >
-                      {merkliste.kennungen.includes(b.kennung) ? 'Gemerkt' : 'Merken'}
-                    </button>
-                    {!istHilfe(b) && (
-                      <button type="button" className="btn btn-sm" onClick={() => addToPlanner(b.kennung)}>
-                        + Baukasten
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+        <KachelListe label={artDaten.titel} schluessel={searchParams.toString()}>
+          {hits.map((b) => (
+            <MethodenKachel
+              key={b.kennung}
+              b={b}
+              labelOf={labelOf}
+              reichweite={GRANULARITY_READABLE[b.reichweite] || b.reichweite.toUpperCase()}
+              grad={search.bestGrade(b)}
+              suche={typeof filters.text === 'string' ? filters.text : ''}
+              gemerkt={merkliste.kennungen.includes(b.kennung)}
+              onMerken={() => merkliste.umschalten(b.kennung)}
+              onBaukasten={() => addToPlanner(b.kennung)}
+            />
+          ))}
+        </KachelListe>
       ) : (
         <div className="scroll">
           <table>

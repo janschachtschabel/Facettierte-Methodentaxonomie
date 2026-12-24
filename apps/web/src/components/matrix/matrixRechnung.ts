@@ -55,6 +55,13 @@ const AUSPRAEGUNG_JE_ID = new Map(
   MERKMAL_GRUPPEN.flatMap((g) => g.merkmale.flatMap((m) => m.auspraegungen.map((a) => [a.id, { ...a, merkmal: m }] as const)))
 );
 
+/** Lernvoraussetzung hinter einer Ausprägung: „Sprachkompetenz“ und „Sprachkompetenz: gering“; Unbekanntes als Kennung. */
+export function auspraegungText(id: string): { merkmal: string; ganz: string } {
+  const a = AUSPRAEGUNG_JE_ID.get(id);
+  if (!a) return { merkmal: id, ganz: id };
+  return { merkmal: a.merkmal.name.replace(/\s*\(.*\)$/, ''), ganz: `${a.merkmal.name}: ${a.name}` };
+}
+
 /** Alle 172 Maßnahmen in Spaltenreihenfolge der Matrix. */
 export const MASSNAHMEN: MatrixMassnahme[] = (() => {
   const liste: MatrixMassnahme[] = [];

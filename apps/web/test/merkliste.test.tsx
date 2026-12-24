@@ -57,9 +57,9 @@ describe('Merkliste', () => {
     // Die Hilfen-Seite hat nur fünf Karten; Rollenabfragen über den ganzen Methodenkatalog wären zu langsam.
     const knoepfe = () => [...container.querySelectorAll<HTMLButtonElement>('article button[aria-pressed="false"]')];
     const k = knoepfe();
-    const erste = k[0].closest('article')!.querySelector('a.method-card-title')!.getAttribute('href')!.split('/').pop()!;
+    const erste = k[0].closest('article')!.querySelector('a.kachel-link')!.getAttribute('href')!.split('/').pop()!;
     fireEvent.click(k[0]);
-    const zweite = knoepfe()[0].closest('article')!.querySelector('a.method-card-title')!.getAttribute('href')!.split('/').pop()!;
+    const zweite = knoepfe()[0].closest('article')!.querySelector('a.kachel-link')!.getAttribute('href')!.split('/').pop()!;
     fireEvent.click(knoepfe()[0]);
     const leiste = screen.getByRole('region', { name: 'Merkliste' });
     expect(leiste.textContent).toContain('2 gemerkt');
@@ -158,7 +158,7 @@ describe('Merkliste', () => {
     const { container } = zeige('/katalog/hilfen');
     fireEvent.click(container.querySelector<HTMLButtonElement>('article button[aria-pressed="false"]')!);
     expect(screen.getByRole('region', { name: 'Merkliste' }).textContent).toContain('1 gemerkt');
-    expect(container.querySelector('article button[aria-pressed="true"]')!.textContent).toBe('Gemerkt');
+    expect(container.querySelector('article button[aria-pressed="true"]')!.getAttribute('aria-label')).toMatch(/^Gemerkt/);
   });
 
   it('Layout: Die Leiste hängt in der Methodenansicht am Rahmen', () => {

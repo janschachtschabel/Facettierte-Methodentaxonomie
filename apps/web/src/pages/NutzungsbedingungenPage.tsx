@@ -12,8 +12,8 @@ export function NutzungsbedingungenPage() {
 
       <h2>1. Angebot</h2>
       <p>
-        Die FMT-Methodendatenbank ist ein privates, nicht kommerzielles Angebot von Jan Schachtschabel (siehe{' '}
-        <Link to="/impressum">Impressum</Link>). Sie ist kostenlos und ohne Anmeldung nutzbar: im Browser, über die
+        Der Szenariobaukasten ist ein privates, nicht kommerzielles Angebot von Jan Schachtschabel (siehe{' '}
+        <Link to="/impressum">Impressum</Link>). Er ist kostenlos und ohne Anmeldung nutzbar: im Browser, über die
         REST-API und über den MCP-Server. Ein Anspruch auf Nutzung oder auf einen bestimmten Funktionsumfang besteht
         nicht.
       </p>
