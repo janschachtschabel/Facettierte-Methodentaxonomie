@@ -223,7 +223,7 @@ Für eine noch stärkere rein semantische Freitext-zu-Filter-Klassifikation ohne
 | `OPENAI_API_KEY` | String | *(leer)* | Server | Nur aktiv bei `LLM_USE_OPENAI_ENV=true` |
 | `LLM_REASONING_EFFORT` | `low` / `medium` / `high` | `low` | Server | Parameter für OpenAI GPT-5/GPT-6/o-Serie |
 | `LLM_ALLOW_BYOK` | `true` / `false` | `true` | Server | Aktiviert/deaktiviert Server-Proxy-BYOK (Allowlist) |
-| `LLM_RATE_LIMIT_PER_MIN` | Integer | `20` | Server | Rate-Limit pro IP und Minute auf `/api/assistant/*` |
+| `LLM_RATE_LIMIT_PER_MIN` | Integer | `20` | Server | Rate-Limit pro IP und Minute auf `/api/assistant/*`; `mode: "schnell"` zählt getrennt nach `API_RATE_LIMIT_PER_MIN` |
 | `API_RATE_LIMIT_PER_MIN` | Integer | `300` | Server | Rate-Limit pro IP und Minute auf die Rechen-Endpunkte ohne LLM (`/api/match`, `/plan`, `/adapt`, `/api/search`, `/api/checks/*` …) |
 | `LLM_TIMEOUT_MS` | Integer (ms) | `90000` | Server | Timeout für LLM-Upstream-Anfragen |
 | `LLM_CACHE_MAX` | Integer | `500` | Server | Maximale LRU-Cache-Größe für Server-LLM-Antworten |
@@ -264,7 +264,7 @@ Alle Endpunkte stehen ohne Versionsnummer unter `/api`; `GET /api/openapi` besch
 | `POST /api/validate`, `POST /api/replacements` | Prüfung gegen R-00..R-12, Ersatzkandidaten |
 | `POST /api/classify`, `POST /api/text-signals` | Freitext-Klassifikation, Textsignale für den Baukasten |
 | `POST /api/adapt`, `GET /api/differentiation/meta`, `POST /api/differentiation/score` | Binnendifferenzierung |
-| `POST /api/assistant/{translate,briefing,elaborate,differentiate,material}` | Prompt-Pakete und optionale Server-LLM-Aufrufe |
+| `POST /api/assistant/{translate,briefing,elaborate,differentiate,material}` | Prompt-Pakete, Ausarbeitung, Differenzierung und Material; `mode: "schnell"` antwortet bei den drei letzten sofort ohne LLM |
 | `POST /api/oer/wlo-search`, `GET /api/oer/vorschau` | WLO-Suche im Kachel-Format, Vorschaubilder |
 | `GET /api/contact/address` | Kontaktadresse für Impressum und Datenschutz |
 | `GET /api/openapi` | OpenAPI-3.1-Beschreibung aller Pfade unter `/api` |

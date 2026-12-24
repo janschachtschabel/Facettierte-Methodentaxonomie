@@ -182,6 +182,11 @@ const MEASURE_INDEX: MeasureIndexEntry[] = (() => {
 
 const MATRIX_LOOKUP: Record<string, string> = DIFF_MATRIX_DATA.matrix as unknown as Record<string, string>;
 
+/** Je Maßnahme: bei wie vielen Ausprägungen der Matrix sie stark empfohlen ist (+2); wenige heißt eigens für sie gedacht. */
+export const MASSNAHMEN_BREITE: ReadonlyMap<string, number> = new Map(
+  MEASURE_INDEX.map((m) => [m.id, Object.values(MATRIX_LOOKUP).filter((zeile) => zeile[m.idx] === '4').length])
+);
+
 const MEASURE_ENRICHMENT_BY_ID = new Map<string, MeasureEnrichment>(
   MEASURE_INDEX.map((m) => [m.id, getMeasureEnrichment(m.id, m.kategorieId)])
 );

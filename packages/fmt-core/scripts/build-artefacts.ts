@@ -893,6 +893,7 @@ export function buildAllArtefacts(rootDir: string) {
     wloMaterialrollen: D.wloMaterialrollen,
     materialEntwurf: D.materialEntwurf,
     qualitaetEntwurf: D.qualitaetEntwurf,
+    schrittTexte: D.schrittTexte,
     skosDateien
   });
   const versionHash = crypto.createHash('sha256').update(hashPayload).digest('hex');
@@ -927,6 +928,7 @@ export function buildAllArtefacts(rootDir: string) {
     wloMaterialrollen: D.wloMaterialrollen,
     materialEntwurf: D.materialEntwurf,
     qualitaetEntwurf: D.qualitaetEntwurf,
+    schrittTexte: D.schrittTexte,
     skosDateien
   };
   write('catalog.bundle.json', json(bundle));

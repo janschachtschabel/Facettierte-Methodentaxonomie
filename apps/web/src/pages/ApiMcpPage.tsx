@@ -577,11 +577,12 @@ function planEndpunkte(meta: ReturnType<typeof useCatalog>['meta']): Array<[stri
       'POST /api/assistant/elaborate',
       <>
         Entwurf mit den sieben Kernfeldern (Begriffe des Planungsprofils), Verlaufstabelle und ausformulierter Entwurf unter 4
-        Leitplanken; <code>regelmeldungen</code> des Plans stehen mit Regel, Wirkung und Grundlage unter Reflexion
+        Leitplanken; <code>regelmeldungen</code> des Plans stehen mit Regel, Wirkung und Grundlage unter Reflexion.
+        Mit <code>mode: &quot;schnell&quot;</code> sofort und ohne LLM; ohne verbundenes LLM kommt dieselbe Fassung mit <code>hinweis</code>
       </>
     ],
-    ['POST /api/assistant/differentiate', 'KI-Verfeinerung der Binnendifferenzierungsmatrix für alle Phasen'],
-    ['POST /api/assistant/material', 'KI-Materialgenerator (Arbeitsblatt, Quiz, Checkliste, Karten)'],
+    ['POST /api/assistant/differentiate', 'Maßnahmen je Phase und Gruppe: mit mode "schnell" direkt aus der Binnendifferenzierungsmatrix, sonst von der KI verfeinert'],
+    ['POST /api/assistant/material', 'Material je Phase (Arbeitsblatt, Quiz, Checkliste, Karten): mit mode "schnell" als Vorlage ohne LLM, sonst vom KI-Materialgenerator'],
     ['POST /api/assistant/material/stream', 'Wie /api/assistant/material, der Text kommt schon während des Schreibens (NDJSON: text …, dann ende oder fehler)'],
     [
       'POST /api/oer/wlo-search',
