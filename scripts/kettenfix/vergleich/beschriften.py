@@ -1,7 +1,7 @@
 """Beschriftet Unterrichtsabläufe mit einem Claude-Modell: Stundenmerkmale, Kurzanfrage, Ketten und FMT-Elemente.
 
   python scripts/kettenfix/vergleich/beschriften.py <eingaben.jsonl> <ergebnis.jsonl> --anweisung=<datei.md> --modell=<id>
-      --grenze=<Tokens> [--stapel=10] [--parallel=6] [--aufwand=low] [--voll=0.95] [--schwach=<luecken.jsonl> --luecke=6]
+      --grenze=<Tokens> [--stapel=10] [--parallel=6] [--aufwand=low] [--voll=0.95] [--last=60] [--schwach=<luecken.jsonl> --luecke=6]
 
 Eingabe je Zeile: fall, text (gekürzter Ablauf) und stellen: [{nr, art, text, kandidaten: ["<id>: <Name>", …]}].
 Ohne kandidaten gilt das feste Vokabular der Elementart (GESCHLOSSEN, bei art „kette“ alle Ketten); es steht in der Anweisung.
@@ -21,6 +21,7 @@ wiederholt; ist nur höchstens ein Viertel der Stellen unbrauchbar, bleibt der A
 Hält an, wenn --grenze (alle Tokens dieses Laufs, laufende Stapel mitgerechnet) erreicht ist, die Anmeldung fehlt oder Aufrufe
 kostenpflichtig würden. Ist das Kontingent des Abos fast voll, wartet der Lauf bis zur Rücksetzzeit
 und beginnt mit einem Stapel; liegt sie mehr als sechs Stunden entfernt, hält er an.
+Mit --last=60 sinkt oder steigt die Zahl der Aufrufe alle drei Minuten so, dass der Rechner unter dieser Auslastung bleibt.
 """
 import collections
 import json
@@ -312,6 +313,39 @@ def schwache_stellen(eingaben, ergebnisse, schwelle):
     return sorted(gruppen.values(), key=lambda g: (g['art'], -g['anzahl'], g['stichwort']))
 
 
+class Drossel:
+    """Begrenzt gleichzeitige Aufrufe so, dass der ganze Rechner unter einer Auslastung bleibt (mindestens ein Aufruf läuft)."""
+
+    def __init__(self, hoechstens, last, start=2):
+        self.hoechstens, self.last, self.plaetze, self.laufend, self.frei = hoechstens, last, min(start, hoechstens), 0, threading.Condition()
+
+    def regle(self, wert):
+        """Über der Grenze ein Aufruf weniger, deutlich darunter einer mehr."""
+        with self.frei:
+            alt, self.plaetze = self.plaetze, max(1, self.plaetze - 1) if wert > self.last else (
+                min(self.hoechstens, self.plaetze + 1) if wert < self.last - 8 else self.plaetze)
+            self.frei.notify_all()
+        print(f'Last {wert:.0f} %, Aufrufe {alt} → {self.plaetze}', flush=True)
+
+    def messe(self, sekunden=180):
+        import psutil
+        while True:
+            self.regle(psutil.cpu_percent(sekunden))
+
+    def umhuelle(self, rufe):
+        def gedrosselt(faelle):
+            with self.frei:
+                self.frei.wait_for(lambda: self.laufend < self.plaetze)
+                self.laufend += 1
+            try:
+                return rufe(faelle)
+            finally:
+                with self.frei:
+                    self.laufend -= 1
+                    self.frei.notify_all()
+        return gedrosselt
+
+
 def claude(anweisung, modell, aufwand):
     programm, leer = shutil.which('claude'), tempfile.mkdtemp()
     if not programm:
@@ -343,8 +377,12 @@ def main():
     eingaben = lies(ein_datei)
     alt = lies(os.path.join(SETFIT, 'daten-final.jsonl'))
     erlaubt = {z: w - {None} for z, w in vokabular(alt).items()}
-    stand = arbeite(eingaben, aus, claude(os.path.abspath(schalter['anweisung']), schalter['modell'], schalter.get('aufwand', 'low')),
-                    erlaubt, int(schalter.get('stapel', 10)), int(schalter.get('parallel', 6)), int(schalter['grenze']), voll=float(schalter.get('voll', VOLL)))
+    rufe, parallel = claude(os.path.abspath(schalter['anweisung']), schalter['modell'], schalter.get('aufwand', 'low')), int(schalter.get('parallel', 6))
+    if 'last' in schalter:
+        drossel = Drossel(parallel, float(schalter['last']))
+        threading.Thread(target=drossel.messe, daemon=True).start()
+        rufe = drossel.umhuelle(rufe)
+    stand = arbeite(eingaben, aus, rufe, erlaubt, int(schalter.get('stapel', 10)), parallel, int(schalter['grenze']), voll=float(schalter.get('voll', VOLL)))
     print(json.dumps(stand, ensure_ascii=False, indent=1))
     if 'schwach' in schalter:
         schreibe(schalter['schwach'], schwache_stellen(eingaben, lies(aus), int(schalter.get('luecke', 6))))

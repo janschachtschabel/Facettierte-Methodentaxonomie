@@ -6,7 +6,7 @@ import threading
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from beschriften import arbeite, aufteilen, eingabetext, ist_kein_ansatz, lies_antworten, lies_strom, pruefe, schwache_stellen  # noqa: E402
+from beschriften import Drossel, arbeite, aufteilen, eingabetext, ist_kein_ansatz, lies_antworten, lies_strom, pruefe, schwache_stellen  # noqa: E402
 
 ERLAUBT = {'zielart': {'konzepte'}, 'kette': {'k1', 'k2'}}
 EIN = {'fall': 'u-1', 'text': 'Ablauf', 'stellen': [{'nr': 1, 'art': 'methode', 'text': 'x', 'kandidaten': ['m1: Eins', 'm2: Zwei']}]}
@@ -229,6 +229,32 @@ class Antworten(unittest.TestCase):
             with self.subTest(t[:30]):
                 self.assertEqual(lies_antworten(t), [antwort(), antwort()])
         self.assertEqual(lies_antworten('nichts'), [])
+
+
+class Regler(unittest.TestCase):
+    def test_plaetze_folgen_der_last(self):
+        d = Drossel(hoechstens=3, last=60, start=2)
+        verlauf = []
+        for wert in (40, 40, 55, 70, 90, 90, 90, 30):
+            d.regle(wert)
+            verlauf.append(d.plaetze)
+        self.assertEqual(verlauf, [3, 3, 3, 2, 1, 1, 1, 2])
+
+    def test_nie_mehr_als_plaetze_gleichzeitig(self):
+        d, laufen, spitze, schloss = Drossel(hoechstens=6, last=60, start=2), [0], [0], threading.Lock()
+
+        def ruf(_):
+            with schloss:
+                laufen[0] += 1
+                spitze[0] = max(spitze[0], laufen[0])
+            threading.Event().wait(0.02)
+            with schloss:
+                laufen[0] -= 1
+            return 'x'
+        faeden = [threading.Thread(target=d.umhuelle(ruf), args=(1,)) for _ in range(10)]
+        [f.start() for f in faeden]
+        [f.join() for f in faeden]
+        self.assertEqual(spitze[0], 2)
 
 
 class Kontingent(unittest.TestCase):
