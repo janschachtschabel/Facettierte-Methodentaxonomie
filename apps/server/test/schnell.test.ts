@@ -97,4 +97,17 @@ describe('Schnelle Wege ohne LLM', () => {
       expect(res.statusCode, JSON.stringify(falsch)).toBe(400);
     }
   });
+
+  it('liest das Sprachmodell eine Lernhandlung, ordnet sie die Methoden wie in /api/plan', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ zielart: 'konzepte', handlung: 'act.explain' }) } }] }))));
+    const text = 'Biologie Klasse 8, Fotosynthese, 45 Minuten';
+    // Eigener Server: das Limit von „mit“ ist nach den Tests oben verbraucht.
+    const app = await buildApp({ distDataDir: DIST, config: loadConfig({ LLM_API_KEY: 'k' }), textmodell: null } as never);
+    const ki = (await app.inject({ method: 'POST', url: '/api/assistant/translate', payload: { text } })).json();
+    await app.close();
+    const plan = (await ohne.inject({ method: 'POST', url: '/api/plan', payload: { text, zielart: 'konzepte', handlung: 'act.explain' } })).json();
+    expect(ki.quelle).toBe('llm');
+    expect(plan.methodenDetails.length).toBeGreaterThan(2);
+    expect(ki.ergebnis.arrangement).toEqual(plan.maschinenlesbar.arrangement);
+  });
 });

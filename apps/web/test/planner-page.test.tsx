@@ -892,6 +892,24 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
     spy.mockRestore();
   });
 
+  it('schneller Klick: der Vorschlag wartet auf die Textsignale des Servers und nutzt sie', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        await new Promise((r) => setTimeout(r, 60));
+        return { ok: true, status: 200, json: async () => (url === '/api/text-signals' ? { zielart: 'urteilen', bevorzugt: ['fishbowl'] } : {}) };
+      })
+    );
+    const spy = vi.spyOn(CATALOG.matcher, 'zuordnen');
+    renderPlanner();
+    fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'Klasse 9, Windkraft im Wald, 90 Minuten' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Ablauf vorschlagen/ }));
+    expect(screen.getByRole('button', { name: 'Text wird gelesen…' })).toBeTruthy();
+    await waitFor(() => expect(station(2).getAttribute('aria-current')).toBe('step'));
+    expect(spy.mock.calls.some(([a]) => a?.zielart === 'urteilen' && a.zielartAusText === true && a.bevorzugt?.[0] === 'fishbowl')).toBe(true);
+    spy.mockRestore();
+  });
+
   it('KI-Weg: die strukturierten Angaben samt Ergänzungen aus „Fehlt noch“ gehen neben dem Text an /assistant/translate', async () => {
     const bodies: Record<string, unknown>[] = [];
     vi.stubGlobal(
@@ -910,6 +928,8 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
       renderPlanner();
       fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'etwas über Pflanzen' } });
       fireEvent.click(screen.getByRole('button', { name: 'Ohne KI vorschlagen' }));
+      // The proposal waits for the server's reading of the text.
+      await waitFor(() => expect(station(2).getAttribute('aria-current')).toBe('step'));
       zuSchritt(1);
       const zeile = screen.getByRole('region', { name: 'Verstanden und fehlt noch' });
       fireEvent.change(within(zeile).getByLabelText('Bildungsstufe ergänzen'), { target: { value: 'primar' } });

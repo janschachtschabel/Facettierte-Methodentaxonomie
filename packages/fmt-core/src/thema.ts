@@ -92,7 +92,8 @@ const INLINE_FRAME: RegExp[] = [
 // consists of nothing but the subject ("Chemie Oberstufe: …" once the stage is read), a room the room rules read, or a
 // phase of the lesson ("20 Minuten Wiederholung") is dropped. A subject word inside a phrase stays ("Mathe Bruchrechnen",
 // "funktionelle Gruppen der organischen Chemie").
-const SUBJECT_PART = new RegExp(`^(?:${SUBJECT_WORDS}(?:unterricht)?|geschichtsunterricht|religionsunterricht)$`, 'i');
+// "Englisch 8", "Mathe 7/8": the subject with the class number is frame as well.
+const SUBJECT_PART = new RegExp(`^(?:${SUBJECT_WORDS}(?:unterricht)?|geschichtsunterricht|religionsunterricht)(?:\\s+\\d{1,2}(?:\\s*[-–/]\\s*\\d{1,2}|[a-f])?)?$`, 'i');
 const PHASE_PART = /^(?:wiederholung|einstieg|sicherung|übung|übungsstunde|erarbeitung|abschluss)$/i;
 const nurRahmenwort = (teil: string) => SUBJECT_PART.test(teil) || PHASE_PART.test(teil) || nurRaumangabe(teil);
 
@@ -107,6 +108,9 @@ const WHOLE_PART_FRAME: RegExp[] = [
   /^(?:ohne\s+genauere\s+angaben|wenig\s+platz\s+im\s+raum|sehr\s+unterschiedliches\s+tempo|sehr\s+kurze\s+aufmerksamkeitsspanne|sicherheit\s+hat\s+oberste\s+priorität!?|schamfreier\s+raum\s+extrem\s+wichtig!?|ziemlich\s+müde\s+.*|ziemlich\s+unruhige\s+klasse.*|stark\s+heterogen|byod)$/i,
   /^\((?:evangelisch|katholisch|islamisch|jüdisch|ethik)\)$/i,
   /^(?:davon\s+)?\d+\s+(?:kinder\s+|sus\s+|schüler\w*\s+)?mit\s+/i,
+  // "4 davon mit DaZ", "zwei davon mit LRS", "zwei Schüler mit Lese-Rechtschreib-Schwäche"
+  /^(?:\d+|eine[rs]?|zwei|drei|vier|fünf|sechs)\s+davon\s+(?:mit|ohne|sind|haben|brauchen|sprechen)\b/i,
+  /^(?:eine?|zwei|drei|vier|fünf|sechs)\s+(?:kind(?:er)?|sus|schüler\w*|lernende[rn]?|azubis?|teilnehm\w*)\s+mit\s+/i,
   /^(?:viele|einige|mehrere|alle|die\s+meisten)\s+(?:kinder\s+|sus\s+|schüler\w*\s+|teilnehm\w*\s+)?(?:können|haben|sind|sprechen|brauchen)\b/i,
   /^haben\s+probleme\s+/i,
   /^(?:sehr\s+)?(?:große|starke)\s+(?:schere|leistungsunterschiede|heterogenität)\b/i,

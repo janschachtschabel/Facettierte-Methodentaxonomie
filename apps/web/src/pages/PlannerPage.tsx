@@ -6,6 +6,8 @@ import {
   FMT_GUARDRAILS,
   hasAdjustmentProfile,
   migrateKennungen,
+  mitTextsignalen,
+  planeAblauf,
   resolveKennung,
   proposeAdditionalPhases,
   regelmeldungenNeuPruefen,
@@ -21,7 +23,7 @@ import {
   pruefeAblauf
 } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
-import { holeTextsignale, mitTextsignalen, type Textsignale } from '../planner/textsignale.js';
+import { holeTextsignale, type Textsignale } from '../planner/textsignale.js';
 import { PartiturView } from '../components/PartiturView.js';
 import { VerlaufsplanView } from '../components/VerlaufsplanView.js';
 import { ScenarioStudioPanel, type StudioTab } from '../components/ScenarioStudioPanel.js';
@@ -202,6 +204,9 @@ const APPROACH_BY_ID = new Map(DIDACTIC_APPROACH_OPTIONS.map((o) => [o.id, o]));
 /** Value of the chain select that only takes the chain off the current flow. */
 const FREIER_ABLAUF = '__frei';
 
+/** How long a proposal waits for the server's reading of the text. */
+const SIGNAL_FRIST_MS = 4000;
+
 /** A proposal of the core asked for by an example (Beispiel) or by the chain select (Funktionskette). */
 interface MatchAuftrag {
   nr: number;
@@ -292,7 +297,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const [matchNotice, setMatchNotice] = useState<string | null>(null);
   // A proposal asked for by an example or the chain select: it runs once the fields of step 1 are set (next render).
   const [matchAuftrag, setMatchAuftrag] = useState<MatchAuftrag | null>(null);
-  const runMatchRef = useRef<((a: MatchAuftrag) => void) | null>(null);
+  const runMatchRef = useRef<((a?: MatchAuftrag) => void) | null>(null);
+  const vorschlagenRef = useRef<((a?: MatchAuftrag) => Promise<void>) | null>(null);
   const [busyAi, setBusyAi] = useState(false);
   const [listening, setListening] = useState(false);
 
@@ -399,12 +405,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const [suchkernWerte, setSuchkernWerte] = useState<SuchkernSchritt1Werte>({ handlung: '', handlung2: '', pruef: {} });
   // M1 (Musterszenarien 2026-12-03): methods whose learning action fits (FMT 3.0) come first in each step of the flow.
   const [bevorzugt, setBevorzugt] = useState<string[]>([]);
-  // Without a chosen action, the one the text names ("die Lernenden untersuchen …") orders the methods (Lesetest 2026-12-04).
-  const textHandlung = useMemo(() => {
-    const k = matcher && scenarioText.trim() ? matcher.lesen(scenarioText).kriterien : {};
-    return [k.handlung, k.handlung2].map((x) => (typeof x === 'string' ? x : '')).join('|');
-  }, [matcher, scenarioText]);
-  const [handlungA, handlungB] = suchkernWerte.handlung ? [suchkernWerte.handlung, suchkernWerte.handlung2] : textHandlung.split('|');
+  // Without a chosen action, the text signals of the server bring the methods that fit the action the text names.
+  const { handlung: handlungA, handlung2: handlungB } = suchkernWerte;
   useEffect(() => {
     if (!handlungA) {
       setBevorzugt([]);
@@ -431,18 +433,27 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   // Signals of the server for the current text (verb rules, text model when loaded), fetched shortly after typing stops;
   // a proposal uses them only while the text is the same. Without a server the Baukasten works as before.
   const textsignaleRef = useRef<Textsignale | null>(null);
+  const signalAbrufRef = useRef<{ key: string; lauf: Promise<Textsignale | null> } | null>(null);
+  const [liestText, setLiestText] = useState(false);
+  /** Asks the server once per text and subject; a second caller (the button) gets the running request. */
+  const signaleLaden = (text: string, fachFeld: string): Promise<Textsignale | null> => {
+    const key = JSON.stringify([text, fachFeld.trim()]);
+    if (signalAbrufRef.current?.key !== key) {
+      const lauf = holeTextsignale(text, fachFeld, (url, init) => fetch(url, init)).then((sig) => {
+        if (signalAbrufRef.current?.key === key) {
+          if (sig) textsignaleRef.current = sig;
+          else signalAbrufRef.current = null;
+        }
+        return sig;
+      });
+      signalAbrufRef.current = { key, lauf };
+    }
+    return signalAbrufRef.current.lauf;
+  };
   useEffect(() => {
     if (!scenarioText.trim() || typeof fetch !== 'function') return;
-    const abbruch = new AbortController();
-    const warte = setTimeout(() => {
-      void holeTextsignale(scenarioText, fach, (url, init) => fetch(url, init), abbruch.signal).then((sig) => {
-        if (sig && !abbruch.signal.aborted) textsignaleRef.current = sig;
-      });
-    }, 400);
-    return () => {
-      clearTimeout(warte);
-      abbruch.abort();
-    };
+    const warte = setTimeout(() => void signaleLaden(scenarioText, fach), 400);
+    return () => clearTimeout(warte);
   }, [scenarioText, fach]);
   // Arbeitsfläche (Paket 7): Blätter, Auswahl, Alternativen, Tausch und Entscheidungen zu Abweichungen.
   const [detailBlatt, setDetailBlatt] = useState(false);
@@ -654,7 +665,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step, oerByStep, generatedMaterials, thematicRows, elaboration, aiDiffByStep, subgroupMethods]);
 
   useEffect(() => {
-    if (matchAuftrag) runMatchRef.current?.(matchAuftrag);
+    if (matchAuftrag) void vorschlagenRef.current?.(matchAuftrag);
   }, [matchAuftrag]);
 
   useEffect(() => {
@@ -1061,7 +1072,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     });
   };
 
-  const buildStructuredMatchRequest = (): MatchRequest => {
+  const buildStructuredMatchRequest = ({ mitSignalen = true } = {}): MatchRequest => {
     const req: MatchRequest = { text: scenarioText };
     if (ansatzCodes.length) {
       const fmtAnsatz = new Set<string>();
@@ -1112,7 +1123,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     if (fbFeld) req.fachbereich = fbFeld;
     // "Mehr Angaben" are explicit choices of the teacher: they win over the text and over a completion.
     Object.assign(req, mehrAngabenInAnfrage(mehr));
-    return mitTextsignalen(req, textsignaleRef.current, ausText);
+    return mitSignalen ? mitTextsignalen(req, textsignaleRef.current, ausText) : req;
   };
 
   /**
@@ -1219,7 +1230,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const runDeterministicMatch = (auftrag?: MatchAuftrag) => {
     setMatchNotice(null);
     const detectedMatrixTriggers = syncTopicFromScenarioText(undefined, undefined, auftrag?.art === 'beispiel');
-    const res = matcher.zuordnen(buildStructuredMatchRequest());
+    const geplant = planeAblauf(matcher, buildStructuredMatchRequest());
+    const res = geplant.ergebnis;
     setMatchResult(res);
     // Detected subgroups get their own notice in step 2; only the single-phase result mentions them here.
     const matrixHint = detectedMatrixTriggers.length
@@ -1242,12 +1254,32 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       }
     } else if (res.modus === 'phase') {
       setMatchNotice(
-        `Das klingt nach einer einzelnen Phase: ${res.vorschlaege.length} ${res.vorschlaege.length === 1 ? 'Methode' : 'Methoden'} gefunden. Klicke unten eine an, um sie zu übernehmen.${matrixHint}`
+        `${
+          geplant.phase?.grund === 'zeit' && !geplant.phase.zeitAngenommen
+            ? `${geplant.phase.budget} Minuten reichen nicht für einen ganzen Ablauf`
+            : 'Das klingt nach einer einzelnen Phase'
+        }: ${res.vorschlaege.length} ${res.vorschlaege.length === 1 ? 'Methode' : 'Methoden'} gefunden. Klicke unten eine an, um sie zu übernehmen.${matrixHint}`
       );
     }
   };
 
+  /**
+   * Proposal without AI: waits briefly for the signals of the current text, so a quick click plans the same flow as the API.
+   * An answer that is already there is used at once. Without one (offline, slow server) the core plans alone. The run uses the latest render (runMatchRef).
+   */
+  const vorschlagen = async (auftrag?: MatchAuftrag): Promise<void> => {
+    if (scenarioText.trim() && typeof fetch === 'function') {
+      setLiestText(true);
+      let frist: ReturnType<typeof setTimeout> | undefined;
+      await Promise.race([signaleLaden(scenarioText, fach), new Promise((r) => (frist = setTimeout(r, SIGNAL_FRIST_MS)))]);
+      clearTimeout(frist);
+      setLiestText(false);
+    }
+    runMatchRef.current?.(auftrag);
+  };
+
   runMatchRef.current = runDeterministicMatch;
+  vorschlagenRef.current = vorschlagen;
 
   const runAiTranslate = async () => {
     setBusyAi(true);
@@ -1263,7 +1295,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
         ergebnis?: MatchResult;
       };
       // The structured fields win over what the language model reads (server and browser path alike).
-      const felder = ohneText(buildStructuredMatchRequest());
+      // Guesses of the server's own readers stay out: they would beat what the language model understood.
+      const felder = ohneText(buildStructuredMatchRequest({ mitSignalen: false }));
       if (byok.enabled && byok.directBrowser) {
         json = await runDirectTranslate(byok, buildEnrichedAiText(), felder);
       } else {
@@ -1278,6 +1311,12 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
           return;
         }
       }
+      if (json.quelle !== 'llm') {
+        // Without an answer of the language model the rules plan, with the same signals as "Ohne KI vorschlagen".
+        await vorschlagen();
+        if (json.hinweis) setMatchNotice(json.hinweis);
+        return;
+      }
       syncTopicFromScenarioText(json.erkanntesFach, json.erkanntesThema);
       if (json.ergebnis) setMatchResult(json.ergebnis);
       if (json.ergebnis?.modus === 'ablauf' && json.ergebnis?.arrangement) {
@@ -1285,16 +1324,11 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
         resetFlowDerived();
         setStep(2);
       }
-      setMatchNotice(
-        json.quelle === 'llm'
-          ? 'Vorschlag für deinen Ablauf: von der KI verstanden, mit den Regeln des Methodenkatalogs geprüft.'
-          : json.hinweis || 'Vorschlag für deinen Ablauf nach den Regeln des Methodenkatalogs.'
-      );
+      setMatchNotice('Vorschlag für deinen Ablauf: von der KI verstanden, mit den Regeln des Methodenkatalogs geprüft.');
     } catch (e) {
-      if (byok.enabled && byok.directBrowser) {
-        setMatchNotice(`Direkte KI-Anfrage fehlgeschlagen (${e instanceof Error ? e.message : 'Fehler'}) – deterministische Zuordnung genutzt.`);
-      }
-      runDeterministicMatch();
+      await vorschlagen();
+      // After the run, which sets its own notice.
+      setMatchNotice(`KI-Anfrage fehlgeschlagen (${e instanceof Error ? e.message : 'Fehler'}). Der Vorschlag kommt aus den Regeln des Methodenkatalogs.`);
     } finally {
       setBusyAi(false);
     }
@@ -1620,7 +1654,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const aktuelleAngaben = (): EntwurfAngaben => {
     const req = buildStructuredMatchRequest();
     const key = JSON.stringify(req);
-    if (aktuelleAntwortRef.current?.key !== key) aktuelleAntwortRef.current = { key, angaben: entwurfAngabenAus(matcher.zuordnen(req)) };
+    if (aktuelleAntwortRef.current?.key !== key) aktuelleAntwortRef.current = { key, angaben: entwurfAngabenAus(planeAblauf(matcher, req).ergebnis) };
     return aktuelleAntwortRef.current.angaben;
   };
   const quelleFuer = (f: GewaehltesFeld) => (geleert(f) ? aktuelleAngaben() : angaben);
@@ -1942,7 +1976,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       return;
     }
     const request = buildStructuredMatchRequest();
-    setAlternativen(alternativeZusammenstellungen((v) => matcher.zuordnen({ ...request, variante: v }), arrangement));
+    setAlternativen(alternativeZusammenstellungen((v) => planeAblauf(matcher, { ...request, variante: v }).ergebnis, arrangement));
   };
   const uebernimmZusammenstellung = (z: Zusammenstellung) => {
     setMatchResult(z.result);
@@ -2526,16 +2560,16 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                   <button
                     type="button"
                     className="bk-btn"
-                    disabled={!canPropose}
-                    onClick={() => runDeterministicMatch()}
+                    disabled={liestText || !canPropose}
+                    onClick={() => void vorschlagen()}
                     title="Nutzt nur die festen Regeln des Methodenkatalogs, ohne KI"
                   >
                     Ohne KI vorschlagen
                   </button>
                 </>
               ) : (
-                <button type="button" className={hasFlow ? 'bk-btn' : 'bk-btn bk-btn--haupt'} disabled={!canPropose} onClick={() => runDeterministicMatch()}>
-                  Ablauf vorschlagen
+                <button type="button" className={hasFlow ? 'bk-btn' : 'bk-btn bk-btn--haupt'} disabled={liestText || !canPropose} onClick={() => void vorschlagen()}>
+                  {liestText ? 'Text wird gelesen…' : 'Ablauf vorschlagen'}
                 </button>
               )}
               <button type="button" className="bk-btn bk-btn--klein" aria-pressed={listening} onClick={toggleDictation}>

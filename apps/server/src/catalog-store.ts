@@ -4,6 +4,7 @@ import path from 'node:path';
 import {
   createBegriffsaufloesung,
   createMatcher,
+  planungsDaten,
   createSearch,
   createSemanticClassifier,
   createValidator,
@@ -303,31 +304,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   if (kwEinstellung === 'aus') bundle.kettenwerte = undefined;
   else if (kwEinstellung) bundle.kettenwerte = JSON.parse(fs.readFileSync(kwEinstellung, 'utf8'));
 
-  const data: FmtData = {
-    VERSION: bundle.version,
-    NS: bundle.NS,
-    creator: bundle.creator,
-    license: bundle.license,
-    licenseName: bundle.licenseName,
-    repository: bundle.repository,
-    schemes: bundle.schemes,
-    facetten: bundle.facetten,
-    wfelder: bundle.wfelder,
-    arten: bundle.arten,
-    merkmale: bundle.merkmale,
-    ketten: bundle.ketten,
-    kettenmodell: bundle.kettenmodell,
-    methodenmodell: bundle.methodenmodell,
-    kettenwerte: bundle.kettenwerte,
-    regeln: bundle.regeln,
-    teilgruppen: bundle.teilgruppen,
-    planungsprofile: bundle.planungsprofile,
-    bausteine: bundle.bausteine,
-    beispiele: bundle.beispiele,
-    faecher: bundle.faecher,
-    weiterleitungen: bundle.weiterleitungen,
-    wloMaterialrollen: bundle.wloMaterialrollen
-  };
+  const data: FmtData = planungsDaten(bundle);
 
   const subjects = createSubjectDetector(data.faecher);
   const validator = createValidator(data);

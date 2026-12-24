@@ -1,5 +1,5 @@
 import { felderAusLesung, STUNDENLESER_ANFRAGEFELDER } from '../embeddings/stundenleser.js';
-import { foldDe, liesLernhandlungen, ZIELART_NACH_HANDLUNG, zielklauseln } from '@fmt/core';
+import { FmtRequestError, foldDe, liesLernhandlungen, suchkern, ZIELART_NACH_HANDLUNG, zielklauseln } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import type { TextmodellAnalyse } from '../embeddings/textmodell-index.js';
 import type { TextmodellId } from '../embeddings/textmodell-profile.js';
@@ -95,6 +95,8 @@ export interface Textsignale {
   felder?: Record<string, unknown>;
   /** The value and similarity behind each filled field. */
   treffer?: Record<string, [string, number]>;
+  /** Methods whose learning action fits the one the text names (or the reader found), best first. */
+  bevorzugt?: string[];
   /** What the hints come from. */
   engine: 'textmodell' | 'extern' | 'model2vec' | 'regeln';
 }
@@ -127,6 +129,27 @@ async function felderAusTextmodell(store: CatalogStore, e: TextsignalEingang, ga
     treffer[feld] = best[0];
   }
   return Object.keys(felder).length ? { felder, treffer } : {};
+}
+
+/**
+ * Methods whose learning action (FMT 3.0, F03) fits the stated one, in the order of the 3.2.8 search; empty without a
+ * learning action. An unknown action is an input error. Only methods with zielpassung erfüllt count: the data names a
+ * learning action for few methods, the others are not moved.
+ */
+export function bevorzugtNachHandlung(store: CatalogStore, args: { handlung?: string; handlung2?: string }): string[] {
+  const f3 = store.suchkern;
+  for (const [feld, wert] of [['handlung', args.handlung], ['handlung2', args.handlung2]] as const) {
+    if (wert != null && (typeof wert !== 'string' || !f3.suche.aktionen.has(wert))) {
+      throw new FmtRequestError(`Feld „${feld}“: unbekannte Lernhandlung „${String(wert)}“. Erlaubt sind die Kennungen des Vokabulars actions (act.*), siehe describe_vocabulary mit feld "handlung".`);
+    }
+  }
+  if (!args.handlung) {
+    if (args.handlung2) throw new FmtRequestError('Feld „handlung2“: nur zusammen mit „handlung“.');
+    return [];
+  }
+  const angaben: Record<string, unknown> = { handlung: args.handlung };
+  if (args.handlung2 && args.handlung2 !== args.handlung) angaben.handlung2 = args.handlung2;
+  return suchkern.bevorzugtAusSuche(f3.suche32.sucheJson({ id: 'plan', angaben } as never, 'streng'));
 }
 
 /** Goal-kind words of the free text, read clause by clause (textsignale). */
@@ -259,8 +282,15 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
   const ausLeser = !extern && !e.vorgegeben && store.stundenleser ? await felderAusStundenleser(store, e, ausTextmodell.felder ?? {}) : {};
   const felder = { ...(ausTextmodell.felder ?? {}), ...(ausLeser.felder ?? {}) };
   const treffer = { ...(ausTextmodell.treffer ?? {}), ...(ausLeser.treffer ?? {}) };
+  // The reader's learning action goes before the one the core reads from the text (as measured, Bericht 3.13). A stated one
+  // (gesetzt) is the caller's business.
+  const bekannt = (x: unknown) => (typeof x === 'string' && store.suchkern.suche.aktionen.has(x) ? x : undefined);
+  const ausText = { handlung: bekannt(e.gelesen.handlung), handlung2: bekannt(e.gelesen.handlung) && bekannt(e.gelesen.handlung2) };
+  const bevorzugt =
+    leer(e.gesetzt?.handlung) && leer(e.gesetzt?.bevorzugt) ? bevorzugtNachHandlung(store, bekannt(felder.handlung) ? { handlung: bekannt(felder.handlung) } : ausText) : [];
   return {
     ...(zielart ? { zielart } : {}),
+    ...(bevorzugt.length ? { bevorzugt } : {}),
     ...(semanticScores ? { semanticScores } : {}),
     ...(Object.keys(felder).length ? { felder, treffer } : {}),
     engine
