@@ -110,8 +110,42 @@ class Ablauf(unittest.TestCase):
         def ruf(stapel):
             return [antwort(fall=d['fall']) for d in stapel], usage(ein=60, aus=0)
         ein = [{**EIN, 'fall': f'u-{i}'} for i in range(10)]
-        stand, zeilen = self.lauf(ein, ruf, parallel=1, grenze=100)
+        stand, zeilen = self.lauf(ein, ruf, parallel=1, grenze=130)
         self.assertEqual((len(zeilen), stand['angehalten']), (2, 'Tokengrenze erreicht'))
+
+    def test_grenze_rechnet_laufende_stapel_mit(self):
+        ein = [{**EIN, 'fall': f'u-{i}'} for i in range(12)]
+        tor = threading.Barrier(3, timeout=5)
+
+        def ruf(faelle):
+            try:
+                tor.wait(0.2)
+            except threading.BrokenBarrierError:
+                pass
+            return [antwort(fall=d['fall']) for d in faelle], usage(90, 10)
+        stand, zeilen = self.lauf(ein, ruf, parallel=3, grenze=550)
+        self.assertLessEqual(sum(stand['verbrauch'][k] for k in ('input_tokens', 'output_tokens')), 550)
+        self.assertGreaterEqual(len(zeilen), 3)
+        self.assertEqual(stand['angehalten'], 'Tokengrenze erreicht')
+
+    def test_einzelne_falsche_stelle_kostet_nicht_den_ganzen_ablauf(self):
+        ein = {**EIN, 'stellen': [{**EIN['stellen'][0], 'nr': n} for n in range(1, 9)]}
+        gut = [[n, 'm1', 3] for n in range(1, 8)]
+        for schlecht in ([[8, 'm9', 3]], [[8, 'm1', 1]], []):
+            with self.subTest(schlecht):
+                rufe = []
+
+                def ruf(faelle):
+                    rufe.append(1)
+                    return [antwort(stellen=gut + schlecht)], usage()
+                stand, zeilen = self.lauf([ein], ruf)
+                self.assertEqual((len(rufe), stand['stellen_ungueltig']), (1, 1))
+                self.assertEqual(zeilen[0]['stellen'][-1], [8, None, None, 'ungültig'])
+
+    def test_viele_falsche_stellen_werden_wiederholt(self):
+        ein = {**EIN, 'stellen': [{**EIN['stellen'][0], 'nr': n} for n in range(1, 5)]}
+        stand, zeilen = self.lauf([ein], lambda f: ([antwort(stellen=[[1, 'm1', 3], [2, 'm1', 3], [3, 'm9', 3], [4, 'm9', 3]])], usage()))
+        self.assertEqual((zeilen, stand['verbrauch']['aufrufe']), ([], 2))
 
     def test_kontingentfehler_haelt_alles_an(self):
         rufe = []

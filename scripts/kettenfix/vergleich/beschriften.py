@@ -15,7 +15,8 @@ richtige Kandidat nicht dabei war, klärt danach ein Abgleich mit dem ganzen Kat
 
 Aufruf über „claude -p“ ohne Werkzeuge, Einstellungen, MCP und Projektdateien, damit nur Anweisung und Stapel bezahlt
 werden. Jede geprüfte Antwort wird sofort angehängt; derselbe Aufruf setzt fort. Ungültige Antworten werden einmal
-wiederholt. Hält an, wenn --grenze (alle Tokens dieses Laufs) erreicht ist oder das Kontingent aufgebraucht ist.
+wiederholt; ist nur höchstens ein Viertel der Stellen unbrauchbar, bleibt der Ablauf und diese Stellen heißen „ungültig“.
+Hält an, wenn --grenze (alle Tokens dieses Laufs, laufende Stapel mitgerechnet) erreicht oder das Kontingent aufgebraucht ist.
 """
 import collections
 import json
@@ -108,6 +109,23 @@ def bereinige(a):
     return a
 
 
+def rette(a, ein, erlaubt):
+    """Bei höchstens einem Viertel unbrauchbarer Stellen: Antwort mit diesen Stellen als „ungültig“ (ohne Passung), sonst None."""
+    if not isinstance(a, dict) or not isinstance(a.get('stellen'), list) or pruefe({**a, 'stellen': []}, {**ein, 'stellen': []}, erlaubt):
+        return None
+    je = {}
+    for s in a['stellen']:
+        if isinstance(s, list) and s and isinstance(s[0], int):
+            je.setdefault(s[0], s)
+    neu, schlecht = [], 0
+    for s in ein['stellen']:
+        wahl = je.get(s['nr'])
+        if wahl is None or pruefe({**a, 'stellen': [wahl]}, {**ein, 'stellen': [s]}, erlaubt):
+            wahl, schlecht = [s['nr'], None, None, 'ungültig'], schlecht + 1
+        neu.append(wahl)
+    return ({**a, 'stellen': neu}, schlecht) if schlecht * 4 <= len(neu) else None
+
+
 def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versuche=2):
     """Beschriftet alle noch fehlenden Fälle; rufe(stapel) liefert (Antworten, usage) oder wirft."""
     fertig = set()
@@ -116,27 +134,42 @@ def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versu
             fertig = {json.loads(z)['fall'] for z in f}
     open(aus, 'a', encoding='utf8').close()  # auch ohne ein einziges Ergebnis lesbar
     schloss, verbrauch = threading.Lock(), collections.Counter()
-    stand = {'fertig': len(fertig), 'offen': {}, 'angehalten': None}
+    stand = {'fertig': len(fertig), 'offen': {}, 'angehalten': None, 'stellen_ungueltig': 0}
+    laufend = [0]
+
+    def summe():
+        return sum(verbrauch[k] for k in ARTEN_VERBRAUCH)
 
     def bearbeite(faelle):
-        if stand['angehalten']:
-            return
+        with schloss:
+            # laufende Stapel mitrechnen, sonst überschreiten sie die Grenze noch nach dem Anhalten
+            je_stapel = summe() / verbrauch['aufrufe'] if verbrauch['aufrufe'] else 0
+            if grenze and not stand['angehalten'] and summe() + (laufend[0] + 1) * je_stapel > grenze:
+                stand['angehalten'] = 'Tokengrenze erreicht'
+            if stand['angehalten']:
+                return
+            laufend[0] += 1
         try:
             antworten, usage = rufe(faelle)
         except Exception as e:  # ein gescheiterter Stapel darf die übrigen nicht mitreißen
             with schloss:
+                laufend[0] -= 1
                 stand['offen'].update({d['fall']: str(e)[:300] for d in faelle})
                 if any(w in str(e).lower() for w in ANHALTEN):
                     stand['angehalten'] = str(e)[:300]
             return
         je = {a.get('fall'): bereinige(a) for a in antworten if isinstance(a, dict)}
         with schloss, open(aus, 'a', encoding='utf8', newline='\n') as f:
+            laufend[0] -= 1
             verbrauch.update({k: usage.get(k) or 0 for k in ARTEN_VERBRAUCH})
             verbrauch.update({'aufrufe': 1, 'denken': (usage.get('output_tokens_details') or {}).get('thinking_tokens') or 0,
                               'dauer_ms': usage.get('dauer_ms') or 0})
             for d in faelle:
                 fehler = pruefe(je.get(d['fall']), d, erlaubt)
-                if fehler:
+                if fehler and (gerettet := rette(je.get(d['fall']), d, erlaubt)):
+                    je[d['fall']], schlecht = gerettet
+                    stand['stellen_ungueltig'] += schlecht
+                elif fehler:
                     stand['offen'][d['fall']] = fehler
                     print(f'ungültig {d["fall"]}: {fehler}', flush=True)
                     continue
@@ -147,9 +180,9 @@ def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versu
                 stand['offen'].pop(d['fall'], None)
                 fertig.add(d['fall'])
             stand['fertig'] = len(fertig)
-            if grenze and sum(verbrauch[k] for k in ARTEN_VERBRAUCH) >= grenze and not stand['angehalten']:
+            if grenze and summe() >= grenze and not stand['angehalten']:
                 stand['angehalten'] = 'Tokengrenze erreicht'
-            print(f'{len(fertig)} von {len(eingaben)}, {sum(verbrauch[k] for k in ARTEN_VERBRAUCH)} Tokens', flush=True)
+            print(f'{len(fertig)} von {len(eingaben)}, {summe()} Tokens', flush=True)
 
     for _ in range(versuche):
         rest = [d for d in eingaben if d['fall'] not in fertig]
