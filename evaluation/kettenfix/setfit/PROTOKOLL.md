@@ -231,3 +231,36 @@ gegen 22 bis 25), nach nur 5 Schritten aber ohne Aussage.
 - Bei den 150 Fällen der Zufallsprobe war noch nicht verlangt, dass die Merkmale aus der Kurzanfrage erkennbar sind.
 - Die eigens geschriebenen Anfragen ähneln in der Art den 240 seltenen Testfällen; der Gewinn an echten Anfragen kann
   kleiner sein. WLO-Fälle waren weder Vorlage noch Inhalt.
+
+Die Funktionsprobe `ngramm` (PC 3, Schritt 6) ging in den Läufen von PC 4 auf.
+
+# PC 4: Vorrunde, Zwischenstand (24.12.2026)
+
+Auftrag: `AUFTRAG-PC-4.md`. **Trainingsläufe noch nicht gestartet.** Fertig sind die günstigen Verfahren:
+
+```
+python scripts/kettenfix/vektoren.py moz-v3 Mozilla/moz-embeddings-de-en "query: " <lokal>/texte-v3-alle.jsonl <lokal>/daten-v3-alle.jsonl
+python scripts/kettenfix/vergleich/guenstig_lauf.py <verfahren> v5-<verfahren>-<daten> <lokal>/texte-v3-<daten>.jsonl --daten=<lokal>/daten-v3-<daten>.jsonl --vektoren=<lokal>/vektoren-moz-v3.npz
+```
+
+Genauigkeit / Makro-F1 auf den 710 Testfällen, Mittel über zehn Ziele; „WLO“ = nur die 470 echten Fälle (w, p, f):
+
+| Verfahren | Daten | Kette | Handlung | Mittel | Mittel WLO |
+|---|---|---|---|---|---|
+| ngramm | alt | 0,193 / 0,094 | 0,204 / 0,158 | 0,425 / 0,241 | 0,430 / 0,211 |
+| ngramm | ablaeufe | 0,375 / 0,196 | 0,284 / 0,201 | 0,518 / 0,322 | 0,537 / 0,301 |
+| ngramm | alle | 0,396 / 0,234 | 0,313 / 0,275 | 0,530 / 0,351 | 0,541 / 0,311 |
+| logreg | alt | 0,212 / 0,163 | 0,251 / 0,184 | 0,446 / 0,295 | 0,455 / 0,276 |
+| logreg | ablaeufe | 0,334 / 0,208 | 0,303 / 0,227 | 0,492 / 0,324 | 0,507 / 0,301 |
+| logreg | alle | 0,295 / 0,196 | 0,291 / 0,231 | 0,488 / 0,332 | 0,493 / 0,292 |
+| knn | alt | 0,111 / 0,091 | 0,176 / 0,138 | 0,376 / 0,233 | 0,384 / 0,233 |
+| knn | ablaeufe | 0,253 / 0,156 | 0,223 / 0,166 | 0,442 / 0,280 | 0,453 / 0,259 |
+| knn | alle | 0,230 / 0,139 | 0,241 / 0,186 | 0,435 / 0,281 | 0,443 / 0,258 |
+
+- Die Abläufe helfen allen drei Verfahren, auch auf den echten WLO-Fällen (Mittel der Genauigkeit +5 bis +11 Punkte).
+- Die 194 eigens geschriebenen Anfragen helfen nur den n-Grammen; bei logreg und knn sinkt die Genauigkeit leicht.
+  Ohne Bootstrap ist offen, ob diese kleinen Unterschiede gesichert sind.
+- Die Zahlen sind nicht mit den Tabellen von PC 1 und PC 2 vergleichbar (anderer Test, anderes Training).
+- Dauer: Vektoren 59 s für 2.348 Texte; ngramm 7 bis 15 min je Datensatz (drei gleichzeitig), logreg unter 20 s, knn unter 10 s.
+- `guenstig_lauf.py` schreibt keine Metriken; `metriken-v5-{ngramm,logreg,knn}-*.json` sind mit denselben Formeln wie in
+  `mehrkopf_lauf.py` nachgerechnet, ohne Zeiten.
