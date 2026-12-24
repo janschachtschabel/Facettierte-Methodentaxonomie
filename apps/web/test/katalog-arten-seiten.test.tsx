@@ -7,7 +7,7 @@ import { fmt4 } from '@fmt/core';
 import { ladeMusterRegister } from '@fmt/core/fmt4-laden';
 import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
 import { ProfileProvider } from '../src/data/ProfileContext.js';
-import { vergissKachelLaengen } from '../src/components/Kachel.js';
+import { KACHELN_JE_SCHUB, vergissKachelLaengen } from '../src/components/Kachel.js';
 import { vergissMuster } from '../src/data/musterDaten.js';
 import { KLASSE_GERUEST, katalogArten, type ArtId } from '../src/data/katalogArten.js';
 import { BUNDLE, SUCHKERN, labelOf } from './katalogMock.js';
@@ -75,7 +75,8 @@ describe('Katalog-Arten als eigene Seiten', () => {
     const { container } = zeige('/katalog/grossformen');
     const n = art('grossformen').anzahl!;
     expect(n).toBeGreaterThan(0);
-    expect(container.querySelectorAll('article.kachel').length).toBe(n);
+    // Die Seite zeigt zuerst einen Schub Kacheln, die Trefferzahl nennt alle.
+    expect(container.querySelectorAll('article.kachel').length).toBe(Math.min(n, KACHELN_JE_SCHUB));
     expect(screen.queryByRole('group', { name: 'Methoden / Hilfen' })).toBeNull();
     expect(screen.getByTestId('trefferzahl').textContent).toMatch(new RegExp(`^${n} von ${n} `));
     expect(document.getElementById('kat-klasse')).toBeNull();
