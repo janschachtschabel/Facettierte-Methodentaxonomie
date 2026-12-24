@@ -1,0 +1,123 @@
+import json
+import os
+import sys
+import tempfile
+import threading
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from beschriften import arbeite, aufteilen, pruefe, schwache_stellen  # noqa: E402
+
+ERLAUBT = {'zielart': {'konzepte'}, 'kette': {'k1', 'k2'}}
+EIN = {'fall': 'u-1', 'text': 'Ablauf', 'stellen': [{'nr': 1, 'art': 'methode', 'text': 'x', 'kandidaten': ['m1: Eins', 'm2: Zwei']}]}
+
+
+def antwort(**mehr):
+    return {'fall': 'u-1', 'anfrage': 'Bitte planen', 'merkmale': {'zielart': 'konzepte', 'kette': 'k1'}, 'kette_ok': ['k1'],
+            'stellen': [[1, 'm1', 3]], **mehr}
+
+
+def usage(ein=100, aus=10):
+    return {'input_tokens': ein, 'cache_read_input_tokens': 0, 'cache_creation_input_tokens': 0, 'output_tokens': aus}
+
+
+class Pruefen(unittest.TestCase):
+    def test_gute_antwort(self):
+        self.assertIsNone(pruefe(antwort(), EIN, ERLAUBT))
+
+    def test_fehler(self):
+        faelle = {
+            'zielart=quatsch': antwort(merkmale={'zielart': 'quatsch', 'kette': 'k1'}),
+            'merkmale fehlen: kette': antwort(merkmale={'zielart': 'konzepte'}),
+            'kette nicht in kette_ok': antwort(kette_ok=['k2']),
+            'anfrage leer': antwort(anfrage=' '),
+            'Stellen [1] erwartet': antwort(stellen=[]),
+            'm9 war kein Kandidat': antwort(stellen=[[1, 'm9', 2]]),
+            'Passung 7': antwort(stellen=[[1, 'm1', 7]]),
+            'Stichwort fehlt': antwort(stellen=[[1, 'm1', 1]]),
+            'Passung 0 nur ohne Element': antwort(stellen=[[1, 'm1', 0, 'fehlt']]),
+        }
+        for text, a in faelle.items():
+            with self.subTest(text):
+                self.assertIn(text, pruefe(a, EIN, ERLAUBT) or '')
+
+    def test_nichts_passt(self):
+        self.assertIsNone(pruefe(antwort(stellen=[[1, None, 0, 'Lerntheke']]), EIN, ERLAUBT))
+
+    def test_kaputte_form_ist_ein_fehler_kein_absturz(self):
+        for a in (None, [], {'fall': 'u-1'}, antwort(stellen=[None]), antwort(merkmale=3), antwort(merkmale={'zielart': [], 'kette': 'k1'})):
+            self.assertIsInstance(pruefe(a, EIN, ERLAUBT), str)
+
+
+class Ablauf(unittest.TestCase):
+    def test_aufteilen(self):
+        self.assertEqual(aufteilen([1, 2, 3], 2), [[1, 2], [3]])
+
+    def lauf(self, ein, rufe, **mehr):
+        with tempfile.TemporaryDirectory() as o:
+            aus = os.path.join(o, 'aus.jsonl')
+            for _ in range(mehr.pop('mal', 1)):
+                stand = arbeite(ein, aus, rufe, ERLAUBT, **{'stapel': 1, 'parallel': 2, 'grenze': 10**9, **mehr})
+            with open(aus, encoding='utf8') as f:
+                return stand, [json.loads(z) for z in f]
+
+    def test_ergebnis_verbrauch_und_fortsetzen(self):
+        rufe = []
+
+        def ruf(stapel):
+            rufe.append([d['fall'] for d in stapel])
+            return [antwort(fall=d['fall']) for d in stapel], usage()
+        ein = [{**EIN, 'fall': f'u-{i}'} for i in range(3)]
+        stand, zeilen = self.lauf(ein, ruf, mal=2)
+        self.assertEqual(sorted(z['fall'] for z in zeilen), ['u-0', 'u-1', 'u-2'])
+        self.assertEqual(len(rufe), 3)
+        self.assertEqual(stand['fertig'], 3)
+
+    def test_ungueltige_antwort_wird_einmal_wiederholt(self):
+        rufe = []
+
+        def ruf(stapel):
+            rufe.append(1)
+            return [antwort(anfrage='')], usage()
+        stand, zeilen = self.lauf([EIN], ruf)
+        self.assertEqual((len(rufe), zeilen, list(stand['offen'])), (2, [], ['u-1']))
+
+    def test_grenze_haelt_an(self):
+        def ruf(stapel):
+            return [antwort(fall=d['fall']) for d in stapel], usage(ein=60, aus=0)
+        ein = [{**EIN, 'fall': f'u-{i}'} for i in range(10)]
+        stand, zeilen = self.lauf(ein, ruf, parallel=1, grenze=100)
+        self.assertEqual((len(zeilen), stand['angehalten']), (2, 'Tokengrenze erreicht'))
+
+    def test_kontingentfehler_haelt_alles_an(self):
+        rufe = []
+
+        def ruf(stapel):
+            rufe.append(1)
+            raise RuntimeError('usage limit reached')
+        stand, _ = self.lauf([{**EIN, 'fall': f'u-{i}'} for i in range(10)], ruf, parallel=1)
+        self.assertEqual(len(rufe), 1)
+        self.assertIn('usage limit', stand['angehalten'])
+
+    def test_laeuft_parallel(self):
+        barriere = threading.Barrier(2, timeout=5)
+
+        def ruf(stapel):
+            barriere.wait()
+            return [antwort(fall=d['fall']) for d in stapel], usage()
+        stand, _ = self.lauf([{**EIN, 'fall': f'u-{i}'} for i in range(4)], ruf)
+        self.assertEqual(stand['fertig'], 4)
+
+
+class Schwach(unittest.TestCase):
+    def test_nach_art_und_haeufigkeit(self):
+        ein = [{**EIN, 'fall': f'u-{i}'} for i in range(4)]
+        erg = [antwort(fall='u-0', stellen=[[1, None, 0, 'Lerntheke']]), antwort(fall='u-1', stellen=[[1, 'm1', 1, 'lerntheke ']]),
+               antwort(fall='u-2', stellen=[[1, None, 0, 'Podcast']]), antwort(fall='u-3')]
+        self.assertEqual(schwache_stellen(ein, erg), [
+            {'art': 'methode', 'stichwort': 'lerntheke', 'anzahl': 2, 'nichts_passt': 1, 'naechste': ['m1'], 'stellen': ['u-0#1', 'u-1#1']},
+            {'art': 'methode', 'stichwort': 'podcast', 'anzahl': 1, 'nichts_passt': 1, 'naechste': [], 'stellen': ['u-2#1']}])
+
+
+if __name__ == '__main__':
+    unittest.main()
