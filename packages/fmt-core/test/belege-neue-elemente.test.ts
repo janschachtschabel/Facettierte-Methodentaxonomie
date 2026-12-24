@@ -24,6 +24,14 @@ const ansaetze = (
   JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt4', 'ansatzregister.json'), 'utf8')) as { ansaetze: Array<{ id: string; quelle?: string }> }
 ).ansaetze.filter((a) => a.quelle?.includes('Synthetische Unterrichtsplanungen'));
 
+const muster = (
+  JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt4', 'ablaufmuster.json'), 'utf8')) as {
+    muster: Array<{ id: string; kette_2_1?: string; quelle?: string }>;
+  }
+).muster;
+const ketten = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'ketten.json'), 'utf8')) as Array<{ id: string; quelle?: string }>;
+const NEUE_MUSTER = ['application_consolidation_transfer', 'comparison_individual_check', 'diagnosis_follow_up', 'consolidate_before_practice'];
+
 /** Synthetic lesson plans show a need, not a use: every element drawn from them needs a source of its own. */
 describe('Belege für Elemente aus synthetischen Unterrichtsplanungen', () => {
   it('findet die Elemente', () => {
@@ -45,5 +53,11 @@ describe('Belege für Elemente aus synthetischen Unterrichtsplanungen', () => {
 
   it.each(ansaetze.map((a) => [a.id, a.quelle ?? ''] as const))('%s: Fachquelle vor dem Anlass', (_id, quelle) => {
     expect(quelle.split('Anlass: Synthetische')[0]).toMatch(/\b(19|20)\d\d\b/);
+  });
+
+  it.each(NEUE_MUSTER)('sequence.%s: Fachquelle, gleichlautend an Muster und Kette', (id) => {
+    const m = muster.find((x) => x.id === `sequence.${id}`);
+    expect(m?.quelle?.split('Anlass: Synthetische')[0]).toMatch(/\b(19|20)\d\d\b/);
+    expect(ketten.find((k) => k.id === m?.kette_2_1)?.quelle).toBe(m?.quelle);
   });
 });

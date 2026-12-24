@@ -1,4 +1,4 @@
-# Belege für neue Methoden und Ansätze (Entwurf, 2026-12-24)
+# Belege für neue Methoden, Ansätze und Ablaufmuster (Entwurf, 2026-12-24)
 
 Anlass: Die 25 Methoden und 12 Ansätze aus den synthetischen Unterrichtsplanungen (PR 92) hatten nur diese Planungen als
 Quelle. Synthetische Planungen zeigen einen Bedarf, belegen aber keine Verwendung. Jan (2026-12-24): Für neue Elemente auch
@@ -76,10 +76,22 @@ Dallimore et al. 2013 fanden, dass Aufrufen ohne Meldung in der Hochschule die f
 Sinha & Kapur 2021 fanden Vorteile, wenn das Problemlösen vor der Erklärung kommt, in Klasse 2 bis 5 aber eher umgekehrt.
 Der bisherige Hinweis auf die synthetischen Planungen bleibt als „Anlass“ erhalten.
 
-## Nicht bearbeitet
+## Ablaufmuster
 
-Die vier neuen Ablaufmuster aus PR 92 (`application_consolidation_transfer`, `comparison_individual_check`,
-`diagnosis_follow_up`, `consolidate_before_practice`) haben noch keine eigene Quelle.
+Die Quelle steht in `data/fmt4/ablaufmuster.json` und gleichlautend an der Kette in `data/ketten.json`.
+
+| Muster | Quelle |
+|---|---|
+| `sequence.application_consolidation_transfer` | Studienseminar Koblenz 2010 (Lehr-Lern-Modell: Lernprodukt erstellen, diskutieren, Lernzugewinn definieren, vernetzen und transferieren); Merrill 2002 (doi:10.1007/bf02505024). Wirkung der ganzen Phasenfolge nicht belegt. |
+| `sequence.comparison_individual_check` | Nur einzelne Schritte belegt: Lösungswege vergleichen nach Rittle-Johnson & Star 2007 (doi:10.1037/0022-0663.99.3.561), Lernstand prüfen und rückmelden nach Black & Wiliam 1998 (doi:10.1080/0969595980050102). Für die ganze Phasenfolge keine Quelle gefunden. |
+| `sequence.diagnosis_follow_up` | Mastery Learning nach Guskey 2010 (Lessons of Mastery Learning, Educational Leadership 68(2)): Unterricht, Lernstandsprüfung, gezielte Nacharbeit; Wirksamkeit: Kulik, Kulik & Bangert-Drowns 1990 (doi:10.3102/00346543060002265). Dort folgt eine zweite Prüfung, die hier fehlt. |
+| `sequence.consolidate_before_practice` | Rosenshine 2012 (Principles of Instruction, American Educator 36(1)): angeleitete Übung mit Verständnisprüfung vor selbstständiger Übung. Dort führt die Lehrkraft, das gemeinsame Festhalten der Regel ist nicht eigens belegt. |
+
+Für `comparison_individual_check` fand sich keine Quelle für den ganzen Ablauf. Bei den anderen drei stützen die Quellen einen
+verwandten Ablauf, nicht genau diese Fassung.
+
+Seiten: [Studienseminar Koblenz 2010](https://studienseminar.rlp.de/fileadmin/user_upload/studienseminar.rlp.de/gy-ko/Fachseminare/Physik/lehr-lern-modell-nawi.pdf),
+[Guskey 2010](https://ascd.org/el/articles/lessons-of-mastery-learning).
 
 ## Messung
 

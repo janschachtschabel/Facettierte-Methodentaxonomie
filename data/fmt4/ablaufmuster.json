@@ -3422,7 +3422,8 @@
         "begruendung": "Eine einzeln bearbeitete Aufgabe nach dem Fallwechsel macht sichtbar, welche Regel selbstständig angewendet und erklärt werden kann."
       },
       "soll_4_0": [],
-      "varianten": []
+      "varianten": [],
+      "quelle": "Studienseminar Koblenz 2010 (Lehr-Lern-Modell: Lernprodukt erstellen, diskutieren, Lernzugewinn definieren, vernetzen und transferieren); Merrill 2002 (doi:10.1007/bf02505024). Wirkung der ganzen Phasenfolge nicht belegt. Anlass: Synthetische Unterrichtsplanungen (Entwurf, PR 92)"
     },
     {
       "id": "sequence.comparison_individual_check",
@@ -3528,7 +3529,8 @@
         "begruendung": "Ein kurzer Einzelauftrag zeigt, ob die gemeinsam gesicherte Regel selbstständig angewendet werden kann."
       },
       "soll_4_0": [],
-      "varianten": []
+      "varianten": [],
+      "quelle": "Nur einzelne Schritte belegt: Lösungswege vergleichen nach Rittle-Johnson & Star 2007 (doi:10.1037/0022-0663.99.3.561), Lernstand prüfen und rückmelden nach Black & Wiliam 1998 (doi:10.1080/0969595980050102). Für die ganze Phasenfolge keine Quelle gefunden. Anlass: Synthetische Unterrichtsplanungen (Entwurf, PR 92)"
     },
     {
       "id": "sequence.diagnosis_follow_up",
@@ -3652,7 +3654,8 @@
         "begruendung": "Ein kurzer Einzelauftrag zeigt, ob die gemeinsam gesicherte Regel selbstständig angewendet werden kann. Der Befund steuert die folgende Überarbeitung."
       },
       "soll_4_0": [],
-      "varianten": []
+      "varianten": [],
+      "quelle": "Mastery Learning nach Guskey 2010 (Lessons of Mastery Learning, Educational Leadership 68(2)): Unterricht, Lernstandsprüfung, gezielte Nacharbeit; Wirksamkeit: Kulik, Kulik & Bangert-Drowns 1990 (doi:10.3102/00346543060002265). Dort folgt eine zweite Prüfung, die hier fehlt. Anlass: Synthetische Unterrichtsplanungen (Entwurf, PR 92)"
     },
     {
       "id": "sequence.consolidate_before_practice",
@@ -3762,7 +3765,8 @@
         "begruendung": "Nach der Übung bearbeitet jede Person eine kurze Aufgabe ohne Hilfe. Die Begründung zeigt, ob sie die zuvor gemeinsam gesicherte Regel verstanden hat."
       },
       "soll_4_0": [],
-      "varianten": []
+      "varianten": [],
+      "quelle": "Rosenshine 2012 (Principles of Instruction, American Educator 36(1)): angeleitete Übung mit Verständnisprüfung vor selbstständiger Übung. Dort führt die Lehrkraft, das gemeinsame Festhalten der Regel ist nicht eigens belegt. Anlass: Synthetische Unterrichtsplanungen (Entwurf, PR 92)"
     }
   ]
 }
