@@ -151,3 +151,83 @@ Antwortzeit 233 bis 274 ms, 1,66 GB Arbeitsspeicher (ohne E5).
 
 Dateien: `metriken-v4*`, `vorhersagen-v4*` (`-s2` = Zusatzfälle s-05 bis s-08), `vektoren-*.npz`, `int8-gbert-large-*.json`,
 `server-gbert-large-*`. Skripte: `mehrkopf_lauf.py`, `vektoren.py`, `onnx_export.py`, `int8_pruefung.py`.
+
+# PC 3: Modellvergleich einrichten (24.12.2026)
+
+Auftrag: `AUFTRAG-PC-3.md`, Schritte 3 bis 5 nach Nachtrag gleich mit beiden neuen Dateien. Gleiches Gerät und dieselbe
+Python-Umgebung wie bisher (Python 3.14, torch 2.15 CPU, transformers 5.22). Worktree `..\fmt-modellvergleich`.
+
+## Lokale Dateien und Aufrufe
+
+Alles unter `C:\Users\jan\github\modellvergleich-lokal\` (nicht im Repo): `texte.jsonl` (1.200 Texte),
+`daten-v3-<name>.jsonl`, `texte-v3-<name>.jsonl`, `vektoren-moz-v3.npz`, Logdateien, `starten.py` (startet losgelöst mit
+8 Threads und niedriger Priorität). Modelle liegen im Hugging-Face-Cache des Benutzers.
+
+```
+npm ci; npm run build:data
+npx tsx scripts/kettenfix/texte.mts <lokal>/texte.jsonl
+python scripts/kettenfix/vergleich/datensatz.py <lokal>/texte.jsonl <lokal>/daten-v3-<name>.jsonl <lokal>/texte-v3-<name>.jsonl [daten-ablaeufe.jsonl] [daten-anfragen.jsonl] --textfeld=text --herkunftfeld=herkunft.plan
+python <lokal>/starten.py <lokal>/probe.log python scripts/kettenfix/vergleich/laeufe.py <lokal>/daten-v3-alle.jsonl <lokal>/texte-v3-alle.jsonl --probe=5
+```
+
+Felder: Kurzanfrage `text`; Herkunft ist ein Objekt. Abläufe haben `plan`, `auswahl`, `muster` (954 verschiedene Pläne,
+keiner doppelt), die eigens geschriebenen Anfragen `art`, `ziel`, `stufe`, `fach` ohne Vorlage (jede gilt als eigene Herkunft).
+
+## Datensätze
+
+| Name | Test | Training | davon neu |
+|---|---|---|---|
+| alt | 710 (w 178, p 100, f 192, s 240) | 490 (q 300, s 190) | – |
+| ablaeufe | dieselben 710 | 1.444 | u 954 |
+| alle | dieselben 710 | 1.638 | u 954, a 194 |
+
+Zahlen wie im Auftrag erwartet; keine doppelte Kennung, kein Wert außerhalb des Vokabulars, kein gleicher Text in Training
+und Test. Nur in `alt` gibt es Testwerte, die im Training nie vorkommen: `stundenfunktion=einfuehrung` und die Ketten
+`auftakt`, `entscheiden`, `erkundung`, `recherche`. Zahlen je Wert im Training von `alle`:
+
+- ausgangspunkt: koennen 558, sachfrage 414, vorhaben 166, problemfall 146, erfahrung 109, lernstand 98, werk 74, streitfrage 73
+- arbeitsgegenstand: fall-problem 296, aufgaben 239, eigenes-produkt 171, sachinformation 163, sprache 133, koerper 129, versuch 117, werk-medium 81, eigenes-erleben 80, quelle-daten 71, positionen 48, eigenes-lernen 46, produkte-anderer 34, ort-umgebung 30
+- hauptarbeitsform: ueben-anwenden 527, gestalten-bauen 225, zuhoeren-erarbeiten 165, lesen-deuten 126, austauschen-reflektieren 90, rollenspiel-planspiel 85, experimentieren 81, diskutieren-abwaegen 81, erkunden 70, sprechen-ueben 67, trainieren 54, spielen-regeln 36, recherchieren-praesentieren 31
+- stundenprodukt: loesung 396, ergebnissicherung 389, keines 348, eigenes-werk 333, urteil 133, gemeinsames-vorhaben 39
+- stundenfunktion: erarbeitung 1274, vertiefung 103, ueben 88, pruefungsvorbereitung 51, diagnose 48, transfer 46, einfuehrung 28
+- sozialform: gruppen-gleich 463, partner 385, einzeln 300, plenum 244, gruppen-arbeitsteilig 164, stationen 82
+- vorlauf: keiner 1587, selbstlernphase 51
+- zielart: konzepte 382, prozeduren 378, handlung 153, gestalten 132, urteilen 120, problemloesen 105, erfahrung 96, bewegung 83, rezeption 66, fakten 56, kondition 35, simulation 32
+- handlung: act.execute_procedure 315, act.analyse 163, act.explain 159, act.judge 114, act.perform_movement 102, act.investigate 95, act.create 90, act.plan 83, act.write 66, act.describe 58, act.negotiate 54, act.compare 44, act.recall 39, act.ask 38, act.monitor_adjust 38, act.observe 31, act.give_feedback 29, act.read 24, act.justify 23, act.perform_artistic 22, act.explore 21, act.listen_watch 18, act.present 7, act.translate 5
+- kette: konzeptaufbau 186, direkte-instruktion 137, vollstaendige-handlung 100, produktion 96, fertigkeit-bewegung 89, prozedur 88, problemloesen 65, experiment 62, erfahrung 58, urteilsbildung 57, sprechen 55, diagnostizieren-foerdern 49, simulation 47, pruefungsvorbereitung 43, text-medienanalyse 42, kooperatives-lernen 40, kondition-training 37, projektlernen 35, peer-review-feedback 35, spielbasiert 32, flipped-qa 32, rezeption 31, quellenarbeit 29, pbl-siebensprung 26, auftakt 26, design-zyklus 24, sel-regulation 23, aufgabenbasiert 23, fuenf-e 20, erkundung 20, recherche 16, faktenwissen 10, None 3, entscheiden 2
+
+(`None`: keine passende Kette.) Weiter sehr selten: Kette `entscheiden` 2, `act.translate` 5, `act.present` 7, Kette
+`faktenwissen` 10.
+
+## Modelle und Zeitprobe
+
+5 Schritte, Batch 16, 8 Threads, niedrige Priorität, Datensatz `alle` (618 Schritte für 6 Epochen). Lizenz laut
+Modellkarte; MB = Gewichtsdatei.
+
+| Modell | Commit | Lizenz | MB | s je Schritt | Stunden für 6 Epochen |
+|---|---|---|---|---|---|
+| `deepset/gbert-large` | b47b30ca | MIT | 1.347 | 19,95 | 3,4 |
+| `deepset/gbert-base` | d50cb1df | MIT | 442 | 4,31 | 0,7 |
+| `jhu-clsp/mmBERT-small` | abc32620 | MIT | 564 | 3,78 | 0,6 |
+| `Mozilla/moz-embeddings-de-en` | 6fcc0112 | MIT | 123 | 2,01 | 0,3 |
+| `jhu-clsp/mmBERT-base` | c5955035 | MIT | 1.231 | 24,27 | 4,2 |
+| `GeistBERT/GeistBERT_base` | af3f6292 | MIT | 504 | 3,94 | 0,7 |
+| `deepset/gelectra-large` | 0935e33b | MIT | 1.343 | 13,62 | 2,3 |
+
+**Die Zeiten sind grobe Werte und nicht untereinander vergleichbar:** Andere Sitzungen rechneten mit (CPU gesamt 50 bis
+90 %), und bei gbert-large war der Arbeitsspeicher fast voll (Prozess 5,7 GB, zeitweise 0,2 GB frei, Windows komprimierte
+3,3 GB). gelectra-large ist gleich groß, brauchte aber ein Drittel weniger; mmBERT-base lag in PC 2 bei rund 11 s je Schritt.
+
+Prüfung: Alle Repo-Namen stimmen, kein [UNK] im Probesatz (über alle 2.348 Texte höchstens 0,014 % der Tokens), Umlaute
+bleiben erhalten, längster Text 218 Tokens (Grenze 384), Verluste endlich. Bei moz-embeddings und GeistBERT meldet
+transformers neu initialisierte Gewichte, aber nur `pooler.dense`; der Pooler wird beim Mean-Pooling nicht benutzt. Die
+übrigen Encoder-Gewichte sind bei allen sieben vollständig geladen. Der Anfangsverlust von mmBERT-small ist höher (35,7
+gegen 22 bis 25), nach nur 5 Schritten aber ohne Aussage.
+
+## Einschränkungen aus dem LIESMICH
+
+- Alle neuen Fälle sind von Sonnet 5.6 beschriftet und nicht von Menschen geprüft; 151 der 954 Abläufe mit niedriger
+  Sicherheit. Bei nur 15 doppelt bewerteten Fällen stimmten die Merkmale zu 67 bis 100 % überein, die beste Kette zu 67 %.
+- Bei den 150 Fällen der Zufallsprobe war noch nicht verlangt, dass die Merkmale aus der Kurzanfrage erkennbar sind.
+- Die eigens geschriebenen Anfragen ähneln in der Art den 240 seltenen Testfällen; der Gewinn an echten Anfragen kann
+  kleiner sein. WLO-Fälle waren weder Vorlage noch Inhalt.
