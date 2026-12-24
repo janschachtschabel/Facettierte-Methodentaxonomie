@@ -394,6 +394,7 @@ export function ScenarioStudioPanel({
 
       let json: {
         fehler?: string;
+        hinweis?: string;
         thematischeTabelle?: ThematicPhaseRow[];
         ausarbeitung?: string;
         gecacht?: boolean;
@@ -410,6 +411,11 @@ export function ScenarioStudioPanel({
         json = await res.json();
         if (!res.ok) {
           setElabError(json.fehler || 'Ausgestaltung fehlgeschlagen.');
+          return;
+        }
+        // Without a language model the server answers with the instant version, which the page already shows.
+        if (json.hinweis) {
+          setElabStatus(json.hinweis);
           return;
         }
       }
@@ -465,7 +471,7 @@ export function ScenarioStudioPanel({
           durationMin: r.durationMin
         }))
       };
-      let json: { fehler?: string; vorschlaege?: Record<string, Array<{ groupId?: string; groupLabel?: string; measure?: string }>> };
+      let json: { fehler?: string; hinweis?: string; vorschlaege?: Record<string, Array<{ groupId?: string; groupLabel?: string; measure?: string }>> };
       if (byok?.enabled && byok.directBrowser) {
         json = await runDirectDifferentiate(byok, diffRequestPayload);
       } else {
@@ -477,6 +483,10 @@ export function ScenarioStudioPanel({
         json = await res.json();
         if (!res.ok) {
           setDiffError(json.fehler || 'KI-Differenzierung fehlgeschlagen.');
+          return;
+        }
+        if (json.hinweis) {
+          setDiffError(json.hinweis);
           return;
         }
       }
@@ -1082,12 +1092,12 @@ export function ScenarioStudioPanel({
           >
             <div style={{ fontSize: 13.5, flex: '1 1 360px' }}>
               <strong style={{ fontFamily: 'var(--display)' }}>
-                ℹ Hinweis: Aktuell wird die automatische Struktur-Vorschau (ohne KI) angezeigt.
+                ℹ Sofort-Ausarbeitung ohne KI.
               </strong>{' '}
-              Die Tabelle und der Text nutzen bereits deine Methoden, Matrix-Werte und OERs.{' '}
+              Alle Schritte stehen mit Zeiten, getrennt nach Lehrkraft und Lernenden, bezogen auf dein Thema.{' '}
               {llmAvailable
-                ? `Klicke auf „Thematische Tabelle & Entwurf ausarbeiten (KI)“, damit alle Schritte, Impulse und Materialien sprachlich konkret auf „${thema || arrangement.name}“ zugeschnitten werden (läuft bewusst erst auf Klick, um Tokens zu sparen).`
-                : 'Ohne LLM-Key kannst du Tabelle und Text direkt manuell bearbeiten und sofort drucken/exportieren.'}
+                ? `Fachliche Aufgaben, Impulse und Beispiele zu „${thema || arrangement.name}“ ergänzt auf Wunsch die KI.`
+                : 'Fachliche Aufgaben und Beispiele ergänzt du selbst direkt in Tabelle und Text oder verbindest dafür eine KI.'}
             </div>
             {llmAvailable && (
               <button

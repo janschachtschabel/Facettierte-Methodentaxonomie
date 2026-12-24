@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { Ajv2020 } from 'ajv/dist/2020.js';
-import { FMT_GUARDRAILS, extractSubjectAndTopic, suchkern, wiederkehrZeile, type Arrangement, type Entwurf, type MatchRequest, type Regelmeldung, type ValidationResult, type WiederkehrNode } from '@fmt/core';
+import { FMT_GUARDRAILS, differenzierungOhneKi, extractSubjectAndTopic, gestaltePhase, isRegularGroupId, lernendenSchritte, ohneEigeneNummer, phasenVorlage, suchkern, wiederkehrZeile, type Arrangement, type Entwurf, type MatchRequest, type Regelmeldung, type ValidationResult, type WiederkehrNode } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import type { ServerConfig } from '../config.js';
 import { LruTtlCache } from '../llm/cache.js';
@@ -27,7 +27,7 @@ import {
 } from '../llm/briefings.js';
 import { profilRahmen } from '../llm/entwurf.js';
 import { InvalidRequestError, isMaterialGroupList } from './validation.js';
-import { ARRANGEMENT_FEHLER, MATERIAL_TYPEN, entwurfFelderFehler } from '../eingaben.js';
+import { ARRANGEMENT_FEHLER, MATERIAL_TYPEN, entwurfFelderFehler, teilgruppenFehler } from '../eingaben.js';
 
 export interface ThematicTableRow {
   key: string;
@@ -132,7 +132,8 @@ export interface MaterialPayload {
   thema?: string;
   bildungsstufe?: string;
   materialTyp?: string;
-  mode?: 'ki' | 'template';
+  /** 'schnell' und 'template' rufen nie ein Sprachmodell auf. */
+  mode?: 'ki' | 'schnell' | 'template';
   gruppen?: Array<{ label: string; profile: string; count?: number; matrixMeasures?: string[] }>;
   hinweise?: string;
   /** Planning profile (scheme planungsprofil); otherwise it follows from the Bildungsstufe. */
@@ -257,8 +258,6 @@ export function buildDeterministicThematicTable(
   payload: ElaboratePayload
 ): ThematicTableRow[] {
   const thema = payload.thema?.trim() || payload.arrangement.name;
-  const fach = payload.fach?.trim() || '';
-  const topicTag = fach ? `${fach} – ${thema}` : thema;
   const groups = payload.differenzierung || [];
   const oers = payload.oerRessourcen || [];
   const mats = payload.materialien || [];
@@ -271,8 +270,15 @@ export function buildDeterministicThematicTable(
     const b = store.blocksById.get(p.methodId);
     const stepOers = oers.filter((o) => !o.stepKey || o.stepKey === p.key);
     const stepMats = mats.filter((m) => !m.stepKey || m.stepKey === p.key);
-    const firstStep = b?.durchfuehrung?.[0] || 'Phase einführen und Arbeitsauftrag transparent machen.';
-    const learnerSteps = (b?.durchfuehrung || []).slice(1, 3).join(' ');
+    // Sofort-Ausarbeitung aus dem Kern: alle Schritte, Rollen und Zeiten, dieselben Texte wie im Baukasten.
+    const text = b
+      ? gestaltePhase(b, { thema: payload.thema, dauerMin: p.durationMin }, phasenVorlage(store.bundle, b.kennung))
+      : {
+          methodProcedure: `Durchführung nach „${p.methodName}“.`,
+          teacherAction: `Leitet „${p.methodName}“ an.`,
+          learnerAction: `Arbeiten nach „${p.methodName}“.`,
+          material: ''
+        };
 
     const groupAdaptations: Record<string, string> = {};
     for (const g of groups) {
@@ -280,10 +286,10 @@ export function buildDeterministicThematicTable(
       const alt = p.subgroupMethods?.[gKey];
       if (alt) {
         groupAdaptations[gKey] = `Alternative Methode: ${alt.methodName} zum Thema „${thema}“ (${g.profil || 'Teilgruppe'}).`;
-      } else if (g.matrixMassnahmen?.length) {
-        groupAdaptations[gKey] = `Zu „${thema}“: ${g.matrixMassnahmen.slice(0, 2).join('; ')}.`;
       } else {
-        groupAdaptations[gKey] = `Anpassung zu „${thema}“: ${g.profil || 'gemäß Leistungsprofil'}.`;
+        groupAdaptations[gKey] =
+          differenzierungOhneKi(b, { profile: g.profil, matrixMeasures: g.matrixMassnahmen }) ||
+          (g.profil ? `Anpassung an die Gruppe: ${g.profil}.` : 'Arbeitet nach dem Ablauf der Phase.');
       }
     }
 
@@ -301,14 +307,7 @@ export function buildDeterministicThematicTable(
           .join(' · ')
       );
     }
-    if (!matParts.length && b?.material?.length) {
-      matParts.push(b.material.slice(0, 3).join(', '));
-    }
-
-    const stepsSummary = (b?.durchfuehrung || []).length
-      ? b!.durchfuehrung.map((s, i) => `${i + 1}. ${s}`).join(' ')
-      : b?.kurzbeschreibung || `Durchführung gemäß ${p.methodName}.`;
-    const coreNote = b?.kernkomponente?.[0]?.name ? ` (Kernkomponente: ${b.kernkomponente[0].name})` : '';
+    if (text.material) matParts.push(text.material);
 
     return {
       key: p.key,
@@ -317,11 +316,11 @@ export function buildDeterministicThematicTable(
       durationMin: p.durationMin,
       methodId: p.methodId,
       methodName: p.methodName,
-      methodProcedure: `Methode „${p.methodName}“ am Thema ${topicTag}: ${stepsSummary}${coreNote}`,
-      teacherAction: `Leitet „${p.methodName}“ zu ${topicTag} an: ${firstStep}`,
-      learnerAction: `Erarbeiten ${topicTag} mittels ${p.methodName}: ${learnerSteps || b?.kurzbeschreibung || 'Aufgabenbearbeitung und Sicherung.'}`,
+      methodProcedure: text.methodProcedure,
+      teacherAction: text.teacherAction,
+      learnerAction: text.learnerAction,
       groupAdaptations,
-      materialsAndOer: matParts.join(' | ') || 'Standardmaterial',
+      materialsAndOer: matParts.join(' | ') || 'Kein besonderes Material',
       ...(p.wiederkehr ? { wiederkehr: true } : {}),
       ...(p.dauerAusserhalbMin != null ? { dauerAusserhalbMin: p.dauerAusserhalbMin } : {})
     };
@@ -336,6 +335,15 @@ const sharedMaterialCache = new LruTtlCache<string>(120, 30 * 60 * 1000);
 
 const hashKey = (parts: unknown[]) =>
   crypto.createHash('sha256').update(JSON.stringify(parts)).digest('hex');
+
+/** Hinweis, wenn ohne Sprachmodell geantwortet wird, weil keines verbunden ist. */
+export const OHNE_LLM_HINWEIS =
+  'Kein Sprachmodell verbunden: Sofort-Fassung aus der Methodendatenbank. Aufgaben und Fachinhalte zum Thema ergänzt ein eigenes Sprachmodell (KI-Einstellungen oder llmBriefing über /api/assistant/briefing).';
+
+/** Betriebsarten, die nie ein Sprachmodell aufrufen („template“ ist der frühere Name beim Material). */
+const istSchnell = (mode: unknown) => mode === 'schnell' || mode === 'template';
+/** Die Ausarbeitung kennt dazu „briefing“ (Sofort-Fassung mit Prompt-Paket). */
+const istSchnelleAusarbeitung = (mode: unknown) => istSchnell(mode) || mode === 'briefing';
 
 export async function elaborateScenarioCore(
   store: CatalogStore,
@@ -571,7 +579,7 @@ export async function generateMaterialCore(
   }
 
   const materialTyp = body.materialTyp || 'arbeitsblatt';
-  const target = body.mode === 'template' ? null : resolveLlmTarget(config, override);
+  const target = istSchnell(body.mode) ? null : resolveLlmTarget(config, override);
   if (!target) {
     const fachLabel = body.fach?.trim() || 'Unterricht';
     const themaLabel = body.thema?.trim() || block.name;
@@ -579,7 +587,9 @@ export async function generateMaterialCore(
     // No silent default: without a Bildungsstufe the template says so; the planning profile names the learners.
     const rahmen = profilRahmen(store, { planungsprofil: body.planungsprofil, bildungsstufe: body.bildungsstufe });
     const stufe = rahmen.stufe;
-    const steps = block.durchfuehrung || [];
+    const steps = (block.durchfuehrung || []).map(ohneEigeneNummer);
+    // Auf Blättern für Lernende stehen nur Schritte, in denen sie selbst etwas tun.
+    const eigeneSchritte = lernendenSchritte(block.durchfuehrung || [], phasenVorlage(store.bundle, block.kennung)).map(ohneEigeneNummer);
     const cores = (block.kernkomponente || []).map((k) => k.name);
     const risks = block.qualitaetsrisiko || [];
 
@@ -626,7 +636,7 @@ export async function generateMaterialCore(
     } else if (materialTyp === 'checkliste') {
       bodySections.push(
         `## Schritt-für-Schritt-Checkliste (${block.name})`,
-        ...steps.map((s) => `- [ ] ${s}`),
+        ...eigeneSchritte.map((s) => `- [ ] ${s}`),
         ...cores.map((c) => `- [ ] Qualitätskriterium beachtet: **${c}**`),
         '',
         '## Abschluss-Check',
@@ -675,7 +685,7 @@ export async function generateMaterialCore(
       // Gestuftes Arbeitsblatt (default)
       bodySections.push(
         `## Arbeitsauftrag (${block.name} am Thema „${themaLabel}“)`,
-        ...steps.map((s, i) => `${i + 1}. ${s}`),
+        ...eigeneSchritte.map((s, i) => `${i + 1}. ${s}`),
         '',
         '## Gestufte Aufgaben',
         `- **★ Basis (Einstieg & Sicherung):** Nutze die Vorlage / Satzstarter und bearbeite den ersten Teilauftrag zu *${themaLabel}*.`,
@@ -796,11 +806,22 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     config.llmCacheTtlMs
   );
 
-  const rateLimitConfig = {
-    rateLimit: {
-      max: config.llmRateLimitPerMin,
-      timeWindow: '1 minute'
-    }
+  const rateLimitConfig = { rateLimit: { max: config.llmRateLimitPerMin, timeWindow: '1 minute' } };
+  /**
+   * Für Routen mit schnellem Modus: Anfragen ohne Sprachmodell zählen getrennt und nach der Grenze der übrigen API. Nur für
+   * Routen, die denselben Test (ohneLlm) vor jedem Aufruf des Sprachmodells anwenden; sonst umginge mode das LLM-Limit.
+   */
+  const limitMitSchnell = (ohneLlm: (mode: unknown) => boolean) => {
+    const schnell = (req: FastifyRequest) => ohneLlm((req.body as { mode?: unknown } | null | undefined)?.mode);
+    return {
+      rateLimit: {
+        // Nach dem Lesen des Bodys, weil mode darin steht.
+        hook: 'preHandler' as const,
+        max: (req: FastifyRequest) => (schnell(req) ? config.apiRateLimitPerMin : config.llmRateLimitPerMin),
+        keyGenerator: (req: FastifyRequest) => (schnell(req) ? `${req.ip}:schnell` : req.ip),
+        timeWindow: '1 minute'
+      }
+    };
   };
 
   // Request fields a caller may send next to the text (all of matcher.felder() except text).
@@ -1013,8 +1034,8 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/assistant/elaborate', { config: rateLimitConfig }, async (req, reply) => {
-    const body = req.body as (Partial<ElaboratePayload> & { mode?: 'ki' | 'briefing' }) | null;
+  app.post('/api/assistant/elaborate', { config: limitMitSchnell(istSchnelleAusarbeitung) }, async (req, reply) => {
+    const body = req.body as (Partial<ElaboratePayload> & { mode?: 'ki' | 'schnell' | 'briefing' }) | null;
     if (!body?.arrangement || body.arrangement.typ !== 'Arrangement') {
       return reply.code(400).send({ fehler: ARRANGEMENT_FEHLER });
     }
@@ -1022,22 +1043,25 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     const badField = entwurfFelderFehler(store, body as Record<string, unknown>);
     if (badField) return reply.code(400).send(badField);
 
-    if (body.mode === 'briefing') {
+    /** Answer without a language model; the prompt packet goes along only when asked for (mode "briefing"). */
+    const sofort = (extra: { hinweis?: string; mitBriefing?: boolean } = {}) => {
       const b = buildElaborateBriefing(store, body as ElaboratePayload);
       return reply.send({
         quelle: 'deterministisch',
         gecacht: false,
+        ...(extra.hinweis ? { hinweis: extra.hinweis } : {}),
         pruefung: b.pruefung,
         ausarbeitung: b.fallbackMarkdown,
         thematischeTabelle: b.fallbackTable,
         entwurf: b.entwurf,
-        llmBriefing: b.llmBriefing,
-        tableBatches: b.tableBatches,
+        ...(extra.mitBriefing ? { llmBriefing: b.llmBriefing, tableBatches: b.tableBatches } : {}),
         leitplanken: FMT_GUARDRAILS,
         // As elaborate_plan: the sequence is an unchecked template (rule K9, D5).
         ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS
       });
-    }
+    };
+    if (body.mode === 'briefing') return sofort({ mitBriefing: true });
+    if (istSchnelleAusarbeitung(body.mode)) return sofort();
 
     const override = readByokHeaders(req, body as Record<string, unknown> | null);
     let target;
@@ -1048,11 +1072,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
       throw e;
     }
 
-    if (!target) {
-      return reply.code(503).send({
-        fehler: 'Für die fachliche Ausgestaltung ist kein LLM-API-Key konfiguriert. In den KI-Einstellungen lässt sich eine eigene OpenAI-kompatible Anbindung hinterlegen oder mode: "briefing" nutzen.'
-      });
-    }
+    if (!target) return sofort({ hinweis: OHNE_LLM_HINWEIS });
 
     try {
       const res = await elaborateScenarioCore(store, config, override, body as ElaboratePayload);
@@ -1064,7 +1084,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/assistant/differentiate', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/differentiate', { config: limitMitSchnell(istSchnell) }, async (req, reply) => {
     const body = req.body as {
       phases?: Array<{ key: string; phaseLabel: string; methodId: string; durationMin: number }>;
       gruppen?: Array<{ id: string; label: string; profile: string; count?: number; matrixMeasures?: string[] }>;
@@ -1072,6 +1092,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
       thema?: string;
       bildungsstufe?: string;
       hinweise?: string;
+      mode?: 'ki' | 'schnell';
     } | null;
 
     const phases = Array.isArray(body?.phases) ? body!.phases.slice(0, 20) : [];
@@ -1079,6 +1100,30 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     if (!phases.length || !gruppen.length) {
       return reply.code(400).send({ fehler: 'Bitte Phasen und mindestens eine Lerngruppe übergeben.' });
     }
+    if (!phases.every((p) => p && typeof p === 'object' && typeof p.key === 'string')) {
+      return reply.code(400).send({ fehler: 'Feld „phases“: erwartet wird eine Liste von Objekten mit key und methodId.' });
+    }
+    const badGruppe = teilgruppenFehler(gruppen, 'gruppen', 'profile', 'matrixMeasures');
+    if (badGruppe) return reply.code(400).send(badGruppe);
+
+    /** Measures of the matrix with their implementation hint, per phase and group; groups without a reading stay out. */
+    const sofort = (hinweis?: string) =>
+      reply.send({
+        quelle: 'deterministisch',
+        gecacht: false,
+        ...(hinweis ? { hinweis } : {}),
+        vorschlaege: Object.fromEntries(
+          phases.map((p) => [
+            p.key,
+            gruppen
+              .filter((g) => !isRegularGroupId(g.id))
+              .map((g) => ({ groupId: g.id, groupLabel: g.label, measure: differenzierungOhneKi(store.blocksById.get(p.methodId), g) }))
+              .filter((x) => x.measure)
+          ])
+        ),
+        leitplanken: FMT_GUARDRAILS
+      });
+    if (istSchnell(body?.mode)) return sofort();
 
     let target;
     try {
@@ -1088,11 +1133,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
       throw e;
     }
 
-    if (!target) {
-      return reply.code(503).send({
-        fehler: 'Für KI-Binnendifferenzierung ist kein LLM-API-Key konfiguriert. Die Binnendifferenzierungsmatrix steht weiterhin direkt zur Verfügung.'
-      });
-    }
+    if (!target) return sofort(OHNE_LLM_HINWEIS);
 
     const enrichedPhases = phases.map((p) => {
       const b = store.blocksById.get(p.methodId);
@@ -1184,7 +1225,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/assistant/material', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/material', { config: limitMitSchnell(istSchnell) }, async (req, reply) => {
     const body = req.body as Partial<MaterialPayload> | null;
     const methodId = typeof body?.baustein === 'string' ? body.baustein.trim() : '';
     if (!store.blocksById.has(methodId)) {
@@ -1209,7 +1250,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
 
   // Same as /api/assistant/material, but the text arrives while the model writes it (NDJSON lines:
   // {typ:'text',text} …, then {typ:'ende', …result} or {typ:'fehler',fehler}). Input errors stay a 400 JSON answer.
-  app.post('/api/assistant/material/stream', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/material/stream', { config: limitMitSchnell(istSchnell) }, async (req, reply) => {
     const body = req.body as Partial<MaterialPayload> | null;
     const methodId = typeof body?.baustein === 'string' ? body.baustein.trim() : '';
     if (!store.blocksById.has(methodId)) {
@@ -1222,7 +1263,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
     const override = readByokHeaders(req, body as Record<string, unknown> | null);
     try {
-      resolveLlmTarget(config, override);
+      if (!istSchnell(body?.mode)) resolveLlmTarget(config, override);
     } catch (e) {
       if (e instanceof ByokValidationError) return reply.code(400).send({ fehler: e.message });
       throw e;

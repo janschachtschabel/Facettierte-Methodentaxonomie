@@ -231,7 +231,7 @@ describe('FMT Hybrid LLM Assistant (OpenAI-compatible, Cache, Fallback, BYOK SSR
     expect(rErr.json().quelle).toBe('regeln-fallback');
   });
 
-  it('works in zero-key mode (translate via fallback, elaborate returns 503 with clear German message)', async () => {
+  it('works in zero-key mode (translate via fallback, elaborate answers with the instant version and says so)', async () => {
     const t = await appNoKey.inject({
       method: 'POST',
       url: '/api/v1/assistant/translate',
@@ -246,8 +246,9 @@ describe('FMT Hybrid LLM Assistant (OpenAI-compatible, Cache, Fallback, BYOK SSR
       url: '/api/v1/assistant/elaborate',
       payload: { arrangement: dichte, thema: 'Dichte', fach: 'Physik' }
     });
-    expect(e.statusCode).toBe(503);
-    expect(e.json().fehler).toMatch(/LLM|API-Key/i);
+    expect(e.statusCode).toBe(200);
+    expect(e.json().quelle).toBe('deterministisch');
+    expect(e.json().hinweis).toMatch(/Kein Sprachmodell verbunden/);
   });
 
   it('elaborates a validated arrangement via parallel sub-prompts and includes all 4 FMT guardrails', async () => {
