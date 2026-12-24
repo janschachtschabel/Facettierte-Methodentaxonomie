@@ -1,0 +1,108 @@
+/* Klappen und Sprungleiste der Infoseiten (components/Klappe.tsx). */
+.klappe {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.klappe > summary {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 2px 8px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+.klappe > summary::-webkit-details-marker {
+  display: none;
+}
+.klappe > summary::before {
+  content: '';
+  grid-row: 1 / span 2;
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
+  border-right: 1.5px solid var(--ink-2);
+  border-bottom: 1.5px solid var(--ink-2);
+  transform: rotate(-45deg);
+  transition: transform 140ms ease-out;
+}
+.klappe[open] > summary::before {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .klappe > summary::before {
+    transition: none;
+  }
+}
+.klappe > summary:hover {
+  background: var(--paper);
+}
+.klappe > summary:focus-visible {
+  outline: 2px solid var(--focus, var(--dA));
+  outline-offset: 2px;
+}
+.klappe > summary :is(h2, h3) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.klappe > summary h3 {
+  font-size: 16px;
+}
+.klappe-kurz {
+  grid-column: 2;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.klappe-inhalt {
+  padding: 4px 16px 20px;
+}
+.klappe-inhalt > :first-child {
+  margin-top: 8px;
+}
+.sprungleiste {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: 20px 0 0;
+  padding: 10px 0;
+  border-block: 1px solid var(--rule);
+  font: 500 14px/1.5 var(--display);
+}
+.sprungleiste > span {
+  flex: none;
+  color: var(--ink-2);
+}
+.sprungleiste ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 760px) {
+  .sprungleiste {
+    flex-direction: column;
+  }
+  .klappe > summary {
+    padding: 12px;
+  }
+  .klappe-inhalt {
+    padding: 4px 12px 16px;
+  }
+}
+@media print {
+  .klappe {
+    border: 0;
+  }
+}
+/* Sprungziele landen unter 1100 px unter der klebenden Kopfzeile. */
+@media (max-width: 1099.98px) {
+  main :is(section, h2)[id] {
+    scroll-margin-top: calc(var(--lt-kopf-h, 44px) + 12px);
+  }
+}

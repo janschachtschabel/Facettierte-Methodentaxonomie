@@ -2,6 +2,9 @@ import { useId, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArtKopf } from '../components/ArtKopf.js';
 import { ArtSuche, KeineTreffer, trifftSuche, type AktiverFilter } from '../components/ArtSuche.js';
+import { ArtSymbol } from '../components/ArtSymbol.js';
+import { Seitenpanel } from '../components/Seitenpanel.js';
+import { useDetailPanel } from '../data/useDetailPanel.js';
 import { Kachel, KachelListe } from '../components/Kachel.js';
 import { EVIDENZGRAD_TEXT } from '../components/EvidenceBadge.js';
 import { useCatalog } from '../data/CatalogContext.js';
@@ -23,7 +26,6 @@ import { safeExternalUrl } from '../planner/safeUrl.js';
 import '../styles/belege.css';
 
 type Ansicht = 'aussagen' | 'quellen';
-const MAX_METHODEN = 5;
 
 const waehle = <T extends string>(erlaubt: readonly T[], wert: string | null): T | '' => (erlaubt.find((e) => e === wert) ?? '');
 
@@ -51,6 +53,7 @@ export function BelegePage() {
   const art = useKatalogArt('belege');
   const bundle = useCatalog().bundle;
   const [params, setParams] = useSearchParams();
+  const panel = useDetailPanel('eintrag');
 
   const ansicht: Ansicht = params.get('ansicht') === 'quellen' ? 'quellen' : 'aussagen';
   const text = params.get('text') ?? '';
@@ -62,6 +65,7 @@ export function BelegePage() {
 
   const setze = (aenderung: Record<string, string>) => {
     const neu = new URLSearchParams(params);
+    neu.delete('eintrag');
     for (const [k, v] of Object.entries(aenderung)) {
       if (v) neu.set(k, v);
       else neu.delete(k);
@@ -90,6 +94,9 @@ export function BelegePage() {
   const methodenName = methode ? (alleAussagen.find((a) => a.kennung === methode)?.methode ?? alleQuellen.flatMap((q) => q.methoden).find((m) => m.kennung === methode)?.name ?? methode) : '';
   const aussageAnsicht = ansicht === 'aussagen';
   const treffer = aussageAnsicht ? aussagen.length : quellen.length;
+  const schluessel = [ansicht, text, methode, grad, bezug, quelltyp].join('|');
+  const aussage = aussageAnsicht ? alleAussagen.find((a) => a.id === panel.offen) : undefined;
+  const quelle = aussageAnsicht ? undefined : alleQuellen.find((q) => q.id === panel.offen);
   const anteil = z.nennungen ? Math.round((z.jeQuelltyp.wikipedia / z.nennungen) * 100) : 0;
 
   const knopf = (wert: Ansicht, beschriftung: string): ReactNode => (
@@ -154,58 +161,108 @@ export function BelegePage() {
       </ArtSuche>
       {treffer === 0 && <KeineTreffer />}
       {aussageAnsicht ? (
-        <KachelListe label="Evidenzaussagen">
+        <KachelListe label="Evidenzaussagen" schluessel={schluessel}>
           {aussagen.map((a) => (
             <Kachel
               key={a.id}
-              ebene={2}
-              to={`/methoden/${a.kennung}`}
+              symbol={<ArtSymbol art="belege" />}
               titel={a.methode}
               marken={[
                 { text: `Grad ${a.grad}`, art: 'dunkel' },
-                BEZUG_TEXT[a.bezug],
                 ...(a.umstritten ? [{ text: 'umstritten', art: 'hinweis' as const, titel: a.umstritten }] : [])
               ]}
-            >
-              <span className="kachel-satz belege-befund" data-daten>
-                {a.befund}
-              </span>
-              {a.umstritten && (
-                <span className="belege-umstritten">
-                  Umstritten: <span data-daten>{a.umstritten}</span>
+              neben={BEZUG_TEXT[a.bezug]}
+              satz={a.befund}
+              daten
+              kasten={
+                <span className="kachel-zweizeilig" data-daten>
+                  {a.quelle}
                 </span>
-              )}
-              <span className="kachel-fuss">
-                <span data-daten>{a.quelle}</span> · Geltung: <span data-daten>{a.geltung}</span>
-              </span>
-            </Kachel>
+              }
+              fuss={`Geltung: ${a.geltung}`}
+              offen={a.id === panel.offen}
+              steuert="beleg-details"
+              onWaehle={() => panel.waehle(a.id)}
+            />
           ))}
         </KachelListe>
       ) : (
-        <KachelListe label="Quellen">
+        <KachelListe label="Quellen" schluessel={schluessel}>
           {quellen.map((q) => {
             const url = safeExternalUrl(q.url);
-            const rest = q.methoden.length - MAX_METHODEN;
+            const n = q.methoden.length;
             return (
-              <Kachel key={q.id} ebene={2} titel={q.titel} marken={[{ text: QUELLTYP_TEXT[q.quelltyp], art: 'dunkel' as const }, ...(q.lizenz ? [q.lizenz] : [])]}>
-                {url && (
-                  <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Quelle öffnen: ${q.titel} (öffnet in neuem Fenster)`}>
-                    Quelle öffnen
-                  </a>
-                )}
-                <span className="belege-genannt">
-                  Genannt bei:{' '}
-                  {q.methoden.slice(0, MAX_METHODEN).map((m) => (
-                    <Link key={m.kennung} to={`/methoden/${m.kennung}`}>
-                      {m.name}
-                    </Link>
-                  ))}
-                  {rest > 0 && ` und ${rest} weitere`}
-                </span>
-              </Kachel>
+              <Kachel
+                key={q.id}
+                symbol={<ArtSymbol art="belege" />}
+                titel={q.titel}
+                marken={[{ text: QUELLTYP_TEXT[q.quelltyp], art: 'dunkel' as const }, ...(q.lizenz ? [q.lizenz] : [])]}
+                satz={`Genannt bei: ${q.methoden.map((m) => m.name).join(', ')}`}
+                daten
+                kasten={
+                  <>
+                    <strong>
+                      {n} {n === 1 ? 'Methode' : 'Methoden'}
+                    </strong>
+                    <span>{n === 1 ? 'stützt' : 'stützen'} sich auf diese Quelle</span>
+                  </>
+                }
+                fuss={url ? new URL(url).hostname.replace(/^www\./, '') : 'ohne Adresse'}
+                offen={q.id === panel.offen}
+                steuert="beleg-details"
+                onWaehle={() => panel.waehle(q.id)}
+              />
             );
           })}
         </KachelListe>
+      )}
+      {aussage && (
+        <Seitenpanel id="beleg-details" titel={aussage.methode} onSchliessen={panel.schliessen}>
+          <p className="kachel-marken">
+            <span className="range-badge">Grad {aussage.grad}</span>
+            <span className="status-badge">{BEZUG_TEXT[aussage.bezug]}</span>
+          </p>
+          <p data-daten>{aussage.befund}</p>
+          {aussage.umstritten && (
+            <p>
+              <strong>Umstritten:</strong> <span data-daten>{aussage.umstritten}</span>
+            </p>
+          )}
+          <dl className="panel-angaben">
+            <dt>Quelle</dt>
+            <dd data-daten>{aussage.quelle}</dd>
+            <dt>Geltung</dt>
+            <dd data-daten>{aussage.geltung}</dd>
+            <dt>Evidenzgrad</dt>
+            <dd>{EVIDENZGRAD_TEXT[aussage.grad].replace(/^Evidenzgrad . ?: /, '')}</dd>
+          </dl>
+          <p>
+            <Link to={`/methoden/${aussage.kennung}`}>Zur Methode {aussage.methode}</Link>
+          </p>
+        </Seitenpanel>
+      )}
+      {quelle && (
+        <Seitenpanel id="beleg-details" titel={quelle.titel} onSchliessen={panel.schliessen}>
+          <p className="kachel-marken">
+            <span className="range-badge">{QUELLTYP_TEXT[quelle.quelltyp]}</span>
+            {quelle.lizenz && <span className="status-badge">{quelle.lizenz}</span>}
+          </p>
+          {safeExternalUrl(quelle.url) && (
+            <p>
+              <a href={safeExternalUrl(quelle.url)} target="_blank" rel="noopener noreferrer" aria-label={`Quelle öffnen: ${quelle.titel} (öffnet in neuem Fenster)`}>
+                Quelle öffnen
+              </a>
+            </p>
+          )}
+          <h3>Genannt bei</h3>
+          <ul>
+            {quelle.methoden.map((m) => (
+              <li key={m.kennung}>
+                <Link to={`/methoden/${m.kennung}`}>{m.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </Seitenpanel>
       )}
     </div>
   );

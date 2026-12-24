@@ -292,6 +292,9 @@
   color: var(--paper);
   font-weight: 600;
 }
+.kat-chip[aria-pressed='true'] .kat-anzahl {
+  color: inherit;
+}
 .kat-chip:active,
 .kat-segment button:active {
   transform: scale(0.97);
@@ -632,15 +635,10 @@
   }
 }
 
-/* Ablaufgrafik der Methodenkarte (MethodCardDiagram) */
+/* Ablaufgrafik im Kasten der Methodenkachel (MethodCardDiagram) */
 .mkd {
   display: grid;
   gap: 4px;
-  padding: 8px 12px;
-  margin: 4px 0 2px;
-  border: 1px solid var(--grid);
-  border-radius: 8px;
-  background: var(--paper);
 }
 .mkd-zeile {
   display: flex;
@@ -688,10 +686,6 @@
   font: 500 12px var(--display);
   color: var(--ink-2);
   white-space: nowrap;
-}
-.mkd-platznamen {
-  font: 400 12px var(--display);
-  color: var(--ink);
 }
 .mkd-plaetze .mkd-zahl {
   padding: 2px 8px;

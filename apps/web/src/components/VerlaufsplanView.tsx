@@ -156,7 +156,7 @@ export function VerlaufsplanView({
           <thead>
             <tr>
               <th style={{ width: 34 }}>#</th>
-              <th style={{ width: '21%' }}>Phase &amp; FMT-Methode</th>
+              <th style={{ width: '21%' }}>Phase &amp; Methode</th>
               <th style={{ width: 78 }}>Zeit</th>
               <th style={{ width: '20%', background: 'color-mix(in srgb, var(--dA-soft) 55%, var(--surface))' }}>
                 {spalteLehrende}

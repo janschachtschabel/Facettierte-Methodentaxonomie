@@ -166,9 +166,8 @@ describe('React UI Components (PartiturView & TimelineBandSvg)', () => {
   it('renders MethodCardDiagram for both regular and container methods and VerlaufsplanView with per-actor columns', () => {
     const pf = BLOCKS.get('productive-failure')!;
     const { container: c1 } = render(<MethodCardDiagram baustein={pf} labelOf={labelOf} />);
-    // Rahmenmethode: Plätze statt Schritte, Namen ungekürzt
+    // Rahmenmethode: Zahl der Plätze statt Schritte; die Namen stehen auf der Methodenseite
     expect(c1.textContent).toMatch(/\d+ (Platz|Plätze)/);
-    for (const sl of pf.slot ?? []) expect(c1.textContent).toContain(sl.name);
     expect(c1.textContent).not.toContain('▣');
 
     const vbe = BUNDLE.bausteine.find((b) => !b.slot?.length && (b.durchfuehrung?.length ?? 0) >= 3)!;

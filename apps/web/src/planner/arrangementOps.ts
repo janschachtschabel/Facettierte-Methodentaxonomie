@@ -616,7 +616,7 @@ function exportArrangementMarkdownRoh(
     lines.push('', '### Thematische Verlaufstabelle (Methodisches Vorgehen, Rollen, Binnendifferenzierung & OER)', '');
     const headers = [
       '#',
-      'Phase & FMT-Methode',
+      'Phase & Methode',
       'Zeit',
       'Methodisches Vorgehen (am Thema)',
       options.profil?.spalten.lehrende || 'Lehrkraft',
@@ -664,7 +664,7 @@ function exportArrangementMarkdownRoh(
   } else if (options.scenarioRows && options.scenarioRows.length) {
     lines.push('', '### Verlaufsplan (IMS-LD Akteur- & Differenzierungstabelle)', '');
     lines.push(
-      `| # | Phase | Zeit | FMT-Methode (Datenbank) | ${options.profil?.spalten.lehrende || 'Rolle Lehrkraft'} | ${options.profil?.spalten.lernende || 'Rolle Lernende'} | Binnendifferenzierung & OER (wwwurl) |`
+      `| # | Phase | Zeit | Methode (Datenbank) | ${options.profil?.spalten.lehrende || 'Rolle Lehrkraft'} | ${options.profil?.spalten.lernende || 'Rolle Lernende'} | Binnendifferenzierung & OER (wwwurl) |`
     );
     lines.push('|---|---|---:|---|---|---|---|');
     const cleanCell = (s: string) => s.replace(/\|/g, '/').replace(/\n/g, ' ');
@@ -1381,7 +1381,7 @@ function exportArrangementOnePageSheetRoh(
       <thead>
         <tr>
           <th class="col-num"># / Zeit</th>
-          <th class="col-method">Phase &amp; FMT-Methode</th>
+          <th class="col-method">Phase &amp; Methode</th>
           <th class="col-flow">Methodisches Vorgehen · ${escHtml(options.profil?.spalten.lehrende || 'Lehrkraft')} &amp; ${escHtml(options.profil?.spalten.lernende || 'Lernende')}</th>
           <th class="col-diff">Binnendifferenzierung &amp; Material</th>
         </tr>

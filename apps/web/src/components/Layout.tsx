@@ -1,3 +1,4 @@
+import { APP_NAME } from '../appName.js';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { useCatalog } from '../data/CatalogContext.js';
@@ -167,7 +168,7 @@ function Rahmen({ children }: { children: React.ReactNode }) {
           <footer className="footer">
             <div className="wrap footer-inner">
               <div>
-                <strong>Facettierte Methodentaxonomie (FMT)</strong>
+                <strong>{APP_NAME}</strong> · Grundlage: Facettierte Methodentaxonomie (FMT)
                 {bundle?.version ? ` · Version ${bundle.version}` : ''}
                 <br />
                 Inhalte, Daten, Vokabulare &amp; Grafiken:{' '}

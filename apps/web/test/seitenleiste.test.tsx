@@ -71,16 +71,16 @@ function zeige(url = '/katalog/methoden', p: Partial<Parameters<typeof Seitenlei
 
 const leiste = () => document.querySelector('.leiste')!;
 const hauptnav = () => screen.getByRole('navigation', { name: 'Hauptnavigation' });
-const methodenLink = () => within(hauptnav()).getByRole('link', { name: /^Methoden/ });
+const methodenLink = () => within(hauptnav()).getByRole('link', { name: /^Methoden(?!katalog)/ });
 
 describe('Seitenleiste', () => {
   it('Navigation mit den Gruppen Planen, Katalog und Verstehen', () => {
     zeige();
-    for (const g of ['Planen', 'Katalog', 'Verstehen']) expect(within(hauptnav()).getByRole('heading', { name: g })).toBeTruthy();
+    for (const g of ['Planen', 'Methodenkatalog', 'Verstehen']) expect(within(hauptnav()).getByRole('heading', { name: g })).toBeTruthy();
     const namen = within(hauptnav())
       .getAllByRole('link')
       .map((a) => a.querySelector('.lt-name')?.textContent ?? a.textContent);
-    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Binnendifferenzierung', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
+    expect(namen).toEqual(['Szenario planen', 'Methodenkatalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Binnendifferenzierung', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
   });
 
   it('Methoden zeigt die Zahl aus dem Bündel und den Prüfstand im Titel', () => {
@@ -114,7 +114,7 @@ describe('Seitenleiste', () => {
     zeige('/katalog/methoden', { arten: leer });
     expect(methodenLink().querySelector('.lt-zahl')!.textContent).toBe('…');
     expect(methodenLink().getAttribute('title')).toBeNull();
-    for (const a of leer) expect(within(hauptnav()).getByRole('link', { name: new RegExp(`^${a.titel}`) }).textContent).toContain('…');
+    for (const a of leer) expect(within(hauptnav()).getByRole('link', { name: new RegExp(`^${a.titel}(?!katalog)`) }).textContent).toContain('…');
   });
 
   it('die Schublade öffnet mit „Menü“ und schließt mit Esc', () => {
@@ -188,7 +188,7 @@ describe('Seitenleiste', () => {
     fireEvent.click(knoepfe[2]);
     expect(zuStation).toHaveBeenCalledWith(3);
     expect(screen.getByText('Als Nächstes: Teilgruppen – Freiwillig')).toBeTruthy();
-    expect(within(hauptnav()).getByRole('link', { name: 'Szenario-Baukasten' }).getAttribute('aria-current')).toBe('page');
+    expect(within(hauptnav()).getByRole('link', { name: 'Szenario planen' }).getAttribute('aria-current')).toBe('page');
   });
 
   it('ohne Stand keine Schritte und kein Hinweis', () => {
@@ -304,8 +304,8 @@ describe('Layout mit Seitenleiste', () => {
     const bereiche = within(leiste() as HTMLElement).getByRole('navigation', { name: 'Bereiche' });
     const links = within(bereiche).getAllByRole('link');
     expect(links.map((a) => [a.getAttribute('aria-label'), a.getAttribute('href')])).toEqual([
-      ['Planen: Szenario-Baukasten', '/'],
-      ['Katalog: Übersicht aller Arten', '/katalog'],
+      ['Planen: Szenario planen', '/'],
+      ['Methodenkatalog: Übersicht aller Arten', '/katalog'],
       ['Verstehen: Systematik', '/systematik']
     ]);
     for (const a of links) expect(a.getAttribute('title')).toBeTruthy();
@@ -346,7 +346,7 @@ describe('Layout mit Seitenleiste', () => {
     zeigeLayout('/katalog/methoden');
     await act(async () => {});
     const link = (n: RegExp) => within(hauptnav()).getByRole('link', { name: n }).querySelector('.lt-zahl')!.textContent;
-    expect(link(/^Methoden/)).toBe(String(ARTEN[0].anzahl));
+    expect(link(/^Methoden(?!katalog)/)).toBe(String(ARTEN[0].anzahl));
     // Ohne Suchdaten, Profile und Muster (kein Provider, kein Server im Test):
     expect(link(/^Großformen/)).toBe('…');
     expect(link(/^Ablaufmuster/)).toBe('…');

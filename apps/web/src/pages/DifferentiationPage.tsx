@@ -6,6 +6,8 @@ import { ArtSuche, KeineTreffer } from '../components/ArtSuche.js';
 import { useKatalogArt } from '../data/useKatalogArten.js';
 import { SzenarioPruefung } from '../components/matrix/SzenarioPruefung.js';
 import { MatrixAuswahlPanel } from '../components/matrix/MatrixAuswahlPanel.js';
+import { TeilgruppenRegeln, passtRegel } from '../components/matrix/TeilgruppenRegeln.js';
+import { useCatalog } from '../data/CatalogContext.js';
 import { MatrixTabelle } from '../components/matrix/MatrixTabelle.js';
 import {
   TOP_ANZAHL,
@@ -53,7 +55,8 @@ type Reiter = 'massnahmen' | 'matrix';
 
 export function DifferentiationPage() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const ansicht = searchParams.get('ansicht') === 'regeln' ? 'regeln' : 'matrix';
   const ausBaukasten = searchParams.get('source') === 'planner';
   const art = useKatalogArt('teilgruppen');
 
@@ -183,6 +186,8 @@ export function DifferentiationPage() {
     </li>
   );
 
+  const teilgruppenRegeln = useCatalog().bundle?.teilgruppen.merkmale ?? [];
+  const regelTreffer = teilgruppenRegeln.filter((r) => passtRegel(suche, r)).length;
   const merkmalTreffer = MERKMAL_GRUPPEN.reduce((n, g) => n + g.merkmale.filter((m) => passtMerkmal(suche, m)).length, 0);
 
   return (
@@ -220,13 +225,27 @@ export function DifferentiationPage() {
       <ArtSuche
         wert={suche}
         onWert={setSuche}
-        treffer={merkmalTreffer}
-        gesamt={MERKMALE_GESAMT}
-        einheit="Lernvoraussetzungen"
+        treffer={ansicht === 'regeln' ? regelTreffer : merkmalTreffer}
+        gesamt={ansicht === 'regeln' ? art.anzahl ?? 0 : MERKMALE_GESAMT}
+        einheit={ansicht === 'regeln' ? 'Teilgruppen-Regeln' : 'Lernvoraussetzungen'}
         platzhalter="z. B. Sprache, Konzentration"
+        segment={
+          <ul className="kat-segment" role="group" aria-label="Ansicht">
+            {([['matrix', 'Matrix nutzen'], ['regeln', `Teilgruppen-Regeln (${art.anzahl ?? '…'})`]] as const).map(([id, text]) => (
+              <li key={id}>
+                <button type="button" aria-pressed={ansicht === id} onClick={() => setSearchParams(id === 'regeln' ? { ansicht: 'regeln' } : {}, { replace: true })}>
+                  {text}
+                </button>
+              </li>
+            ))}
+          </ul>
+        }
       />
-      {merkmalTreffer === 0 && <KeineTreffer />}
+      {ansicht === 'regeln' && <TeilgruppenRegeln suche={suche} />}
+      {ansicht === 'matrix' && merkmalTreffer === 0 && <KeineTreffer />}
 
+      {ansicht === 'matrix' && (
+        <>
       <div className="mx-raster">
         <MatrixAuswahlPanel
           suche={suche}
@@ -355,6 +374,8 @@ export function DifferentiationPage() {
         </summary>
         {altOffen && <SzenarioPruefung />}
       </details>
+        </>
+      )}
     </div>
   );
 }

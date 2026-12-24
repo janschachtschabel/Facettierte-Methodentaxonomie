@@ -1,3 +1,4 @@
+import { Klappe, Sprungleiste } from '../components/Klappe.js';
 import type { ReactNode } from 'react';
 import { MCP_HINWEISE } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
@@ -623,6 +624,15 @@ export function ApiMcpPage() {
         Prüfungen, dann die Ablaufplanung.
       </p>
 
+      <Sprungleiste
+        ziele={[
+          ['mcp-h', 'MCP-Server'],
+          ['rest-h', 'REST-API'],
+          ['ablaufplanung-h', 'Ablaufplanung'],
+          ['fruehere', 'Frühere Namen']
+        ]}
+      />
+
       <section aria-labelledby="mcp-h" style={{ marginTop: 22 }}>
         <h2 id="mcp-h">MCP-Server (Model Context Protocol)</h2>
         <p style={{ maxWidth: 'var(--prosa)' }}>
@@ -716,46 +726,47 @@ export function ApiMcpPage() {
         <strong>REST / JSON-LD</strong> offen unter <strong>CC BY 4.0 (Jan Schachtschabel)</strong> bereit.
       </p>
 
-      <section className="card" style={{ padding: 18, marginTop: 24 }}>
-        <h3>REST API &amp; Caching</h3>
-        <EndpunktTabelle label="Endpunkte der Ablaufplanung" zeilen={planEndpunkte(meta)} />
-        <pre>{`curl -s -X POST ${origin}/api/plan \\
+      <section style={{ marginTop: 12 }}>
+        <Klappe kopf={<h3>REST API &amp; Caching</h3>} kurz="Alle Endpunkte für Planung, Katalog und KI-Ausarbeitung, mit einem Beispielaufruf.">
+          <EndpunktTabelle label="Endpunkte der Ablaufplanung" zeilen={planEndpunkte(meta)} />
+          <pre>{`curl -s -X POST ${origin}/api/plan \\
   -H "Content-Type: application/json" \\
   -d '{"text":"Kooperatives Lernen 2 x 45 Minuten Klasse 7 mit DaZ-Kindern zum Thema Nachhaltigkeit"}'`}</pre>
-        <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 14 }}>
-          <span className="muted">Eigene KI-Anbindung direkt in der App nutzen:</span>
-          <button type="button" className="btn btn-sm" onClick={() => setLlmSettingsOpen(true)}>
-            ⚙ KI-Einstellungen öffnen
-          </button>
-          <InfoKnopf thema="Eigene KI-Anbindung" rechts>
-            {KI_ANBINDUNG_INFO}
-          </InfoKnopf>
-        </div>
+          <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 14 }}>
+            <span className="muted">Eigene KI-Anbindung direkt in der App nutzen:</span>
+            <button type="button" className="btn btn-sm" onClick={() => setLlmSettingsOpen(true)}>
+              ⚙ KI-Einstellungen öffnen
+            </button>
+            <InfoKnopf thema="Eigene KI-Anbindung" rechts>
+              {KI_ANBINDUNG_INFO}
+            </InfoKnopf>
+          </div>
+        </Klappe>
       </section>
 
-      <section className="card" style={{ padding: 18, marginTop: 24 }} aria-label="WLO-Inhalte im Kachel-Format">
-        <h3>WLO-Inhalte im Kachel-Format</h3>
-        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
-          Jeder Treffer von WirLernenOnline – aus <code>POST /api/oer/wlo-search</code>, <code>search_oer</code> und je Phase
-          eines Plans – trägt dieselben Felder für eine Kachelanzeige: <code>id</code>, <code>titel</code>,{' '}
-          <code>beschreibung</code> (ohne HTML, höchstens 400 Zeichen), <code>vorschaubild</code> (https-Link),{' '}
-          <code>schlagworte</code>, <code>inhaltstyp</code>, <code>fach</code>, <code>bildungsstufe</code>,{' '}
-          <code>lizenz</code> (z. B. „CC BY-SA 4.0“), <code>wwwurl</code> und <code>quelle</code>. Fehlt ein Wert in WLO,
-          steht <code>null</code> bzw. eine leere Liste. Jede Antwort nennt einmal die <code>einordnung</code>: „Treffer der
-          WLO-Suche zu Thema, Fach und Bildungsstufe; nicht fachlich auf die Methode geprüft.“
-        </p>
-        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
-          <code>POST /api/plan</code> und <code>plan_scenario</code> nehmen dafür den freiwilligen Parameter <code>wlo</code>{' '}
-          an (Voreinstellung aus): <code>true</code> oder <code>{'{ "proPhase": n }'}</code> (Voreinstellung 3, höchstens 6).
-          Dann trägt jede Zeile von <code>methodenDetails</code> das Feld <code>wloTreffer</code>, gesucht mit Thema, Fach und
-          Bildungsstufe des Plans. Treffer der Materialart, die die Methode braucht (ohne Angabe an der Methode: nach der
-          Funktion der Phase), stehen vorn, ohne andere auszuschließen; der Block <code>wlo</code> nennt die{' '}
-          <code>suchangaben</code>. Ist WLO nicht erreichbar oder zu langsam, kommt der Plan trotzdem, mit{' '}
-          <code>wlo.fehler</code> statt Treffern. Die Binnendifferenzierung bleibt davon unberührt und eigenständig nutzbar (
-          <code>differentiate_plan</code> mit <code>art</code> <code>anpassen</code>, <code>matrix</code> oder{' '}
-          <code>pruefen</code>; Merkmale über <code>describe_vocabulary</code> mit <code>feld: "differenzierung"</code>).
-        </p>
-        <pre aria-label="Beispiel WLO-Inhalte je Phase">{`curl -s -X POST ${origin}/api/plan \\
+      <section style={{ marginTop: 12 }} aria-label="WLO-Inhalte im Kachel-Format">
+        <Klappe kopf={<h3>WLO-Inhalte im Kachel-Format</h3>} kurz="Freie Materialien von WirLernenOnline je Phase: Felder, Parameter und ein Beispiel.">
+          <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
+            Jeder Treffer von WirLernenOnline – aus <code>POST /api/oer/wlo-search</code>, <code>search_oer</code> und je Phase
+            eines Plans – trägt dieselben Felder für eine Kachelanzeige: <code>id</code>, <code>titel</code>,{' '}
+            <code>beschreibung</code> (ohne HTML, höchstens 400 Zeichen), <code>vorschaubild</code> (https-Link),{' '}
+            <code>schlagworte</code>, <code>inhaltstyp</code>, <code>fach</code>, <code>bildungsstufe</code>,{' '}
+            <code>lizenz</code> (z. B. „CC BY-SA 4.0“), <code>wwwurl</code> und <code>quelle</code>. Fehlt ein Wert in WLO,
+            steht <code>null</code> bzw. eine leere Liste. Jede Antwort nennt einmal die <code>einordnung</code>: „Treffer der
+            WLO-Suche zu Thema, Fach und Bildungsstufe; nicht fachlich auf die Methode geprüft.“
+          </p>
+          <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
+            <code>POST /api/plan</code> und <code>plan_scenario</code> nehmen dafür den freiwilligen Parameter <code>wlo</code>{' '}
+            an (Voreinstellung aus): <code>true</code> oder <code>{'{ "proPhase": n }'}</code> (Voreinstellung 3, höchstens 6).
+            Dann trägt jede Zeile von <code>methodenDetails</code> das Feld <code>wloTreffer</code>, gesucht mit Thema, Fach und
+            Bildungsstufe des Plans. Treffer der Materialart, die die Methode braucht (ohne Angabe an der Methode: nach der
+            Funktion der Phase), stehen vorn, ohne andere auszuschließen; der Block <code>wlo</code> nennt die{' '}
+            <code>suchangaben</code>. Ist WLO nicht erreichbar oder zu langsam, kommt der Plan trotzdem, mit{' '}
+            <code>wlo.fehler</code> statt Treffern. Die Binnendifferenzierung bleibt davon unberührt und eigenständig nutzbar (
+            <code>differentiate_plan</code> mit <code>art</code> <code>anpassen</code>, <code>matrix</code> oder{' '}
+            <code>pruefen</code>; Merkmale über <code>describe_vocabulary</code> mit <code>feld: "differenzierung"</code>).
+          </p>
+          <pre aria-label="Beispiel WLO-Inhalte je Phase">{`curl -s -X POST ${origin}/api/plan \\
   -H "Content-Type: application/json" \\
   -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","umfang":"kompakt","wlo":{"proPhase":2}}'
 
@@ -776,205 +787,210 @@ export function ApiMcpPage() {
   }] }],
 "wlo": { "quelle": "WirLernenOnline", "einordnung": "Treffer der WLO-Suche …",
   "suchangaben": { "suchbegriff": "Bruchrechnung", "fach": "Mathematik", "bildungsstufe": "sek1", "proPhase": 2 } }`}</pre>
+        </Klappe>
       </section>
 
-      <section className="card" style={{ padding: 18, marginTop: 24 }}>
-        <h3>Felder der Ablaufplanung</h3>
-        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
-          Die Anfragefelder gelten gleich für <code>POST /api/plan</code>, <code>POST /api/match</code> und das MCP-Werkzeug{' '}
-          <code>plan_scenario</code>; die vollständige Liste mit Werten liefert <code>GET /api/fields</code>, die Werte je Feld{' '}
-          <code>GET /api/vocabularies/:id</code>. Alte Aufrufe laufen weiter: <code>lernort</code> gilt als <code>raum</code>,
-          die sechs alten Codes in <code>zielart</code> und der Raumtyp <code>fachraum</code> bleiben gültig.
-        </p>
-        <div className="scroll">
-          <table aria-label="Felder der Ablaufplanung">
-            <thead>
-              <tr>
-                <th>Feld</th>
-                <th>Wo</th>
-                <th>Bedeutung</th>
-              </tr>
-            </thead>
-            <tbody>
-              {PLAN_FELDER.map(([feld, wo, text]) => (
-                <tr key={feld}>
-                  <td>
-                    <code>{feld}</code>
-                  </td>
-                  <td style={{ whiteSpace: 'nowrap' }}>{wo}</td>
-                  <td>{text}</td>
+      <section style={{ marginTop: 12 }}>
+        <Klappe kopf={<h3>Felder der Ablaufplanung</h3>} kurz="Anfragefelder und Felder einer Methode, mit Beispielanfrage und Antwort.">
+          <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
+            Die Anfragefelder gelten gleich für <code>POST /api/plan</code>, <code>POST /api/match</code> und das MCP-Werkzeug{' '}
+            <code>plan_scenario</code>; die vollständige Liste mit Werten liefert <code>GET /api/fields</code>, die Werte je Feld{' '}
+            <code>GET /api/vocabularies/:id</code>. Alte Aufrufe laufen weiter: <code>lernort</code> gilt als <code>raum</code>,
+            die sechs alten Codes in <code>zielart</code> und der Raumtyp <code>fachraum</code> bleiben gültig.
+          </p>
+          <div className="scroll">
+            <table aria-label="Felder der Ablaufplanung">
+              <thead>
+                <tr>
+                  <th>Feld</th>
+                  <th>Wo</th>
+                  <th>Bedeutung</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <h4 style={{ marginTop: 18 }}>Weitere Anfragefelder</h4>
-        <div className="scroll">
-          <table aria-label="Weitere Anfragefelder">
-            <thead>
-              <tr>
-                <th>Feld</th>
-                <th>Bedeutung</th>
-              </tr>
-            </thead>
-            <tbody>
-              {WEITERE_ANFRAGEFELDER.map(([feld, text]) => (
-                <tr key={feld}>
-                  <td>
-                    <code>{feld}</code>
-                  </td>
-                  <td>{text}</td>
+              </thead>
+              <tbody>
+                {PLAN_FELDER.map(([feld, wo, text]) => (
+                  <tr key={feld}>
+                    <td>
+                      <code>{feld}</code>
+                    </td>
+                    <td style={{ whiteSpace: 'nowrap' }}>{wo}</td>
+                    <td>{text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h4 style={{ marginTop: 18 }}>Weitere Anfragefelder</h4>
+          <div className="scroll">
+            <table aria-label="Weitere Anfragefelder">
+              <thead>
+                <tr>
+                  <th>Feld</th>
+                  <th>Bedeutung</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <h4 style={{ marginTop: 18 }}>Felder einer Methode</h4>
-        <div className="scroll">
-          <table aria-label="Felder einer Methode">
-            <thead>
-              <tr>
-                <th>Feld</th>
-                <th>Bedeutung</th>
-              </tr>
-            </thead>
-            <tbody>
-              {METHODENFELDER.map(([feld, text]) => (
-                <tr key={feld}>
-                  <td>
-                    <code>{feld}</code>
-                  </td>
-                  <td>{text}</td>
+              </thead>
+              <tbody>
+                {WEITERE_ANFRAGEFELDER.map(([feld, text]) => (
+                  <tr key={feld}>
+                    <td>
+                      <code>{feld}</code>
+                    </td>
+                    <td>{text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h4 style={{ marginTop: 18 }}>Felder einer Methode</h4>
+          <div className="scroll">
+            <table aria-label="Felder einer Methode">
+              <thead>
+                <tr>
+                  <th>Feld</th>
+                  <th>Bedeutung</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p style={{ fontSize: 15, marginTop: 12 }}>
-          <strong>Beispielanfrage:</strong>
-        </p>
-        <pre aria-label="Beispielanfrage der Ablaufplanung">{`curl -s -X POST ${origin}/api/plan \\
+              </thead>
+              <tbody>
+                {METHODENFELDER.map(([feld, text]) => (
+                  <tr key={feld}>
+                    <td>
+                      <code>{feld}</code>
+                    </td>
+                    <td>{text}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p style={{ fontSize: 15, marginTop: 12 }}>
+            <strong>Beispielanfrage:</strong>
+          </p>
+          <pre aria-label="Beispielanfrage der Ablaufplanung">{`curl -s -X POST ${origin}/api/plan \\
   -H "Content-Type: application/json" \\
   -d '${PLAN_ANFRAGE}'`}</pre>
-        <p style={{ fontSize: 15, marginTop: 12 }}>
-          <strong>Auszug der Antwort</strong> (gekürzt):
-        </p>
-        <pre aria-label="Auszug der Antwort">{PLAN_ANTWORT}</pre>
+          <p style={{ fontSize: 15, marginTop: 12 }}>
+            <strong>Auszug der Antwort</strong> (gekürzt):
+          </p>
+          <pre aria-label="Auszug der Antwort">{PLAN_ANTWORT}</pre>
+        </Klappe>
       </section>
 
-      <section className="card" style={{ padding: 18, marginTop: 24 }}>
-        <h3>Was die KI beim Nutzer erfragen soll</h3>
-        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
-          Der MCP-Server gibt einer aufrufenden KI diese Hinweise mit (<code>instructions</code>). Sie gelten genauso für
-          einen Aufruf über REST: Fehlt eine Pflichtangabe, nennt die Antwort sie unter <code>pflichtangaben.fehlt</code>,
-          und was angenommen wurde, steht unter <code>pflichtangaben.angenommen</code>.
-        </p>
-        <pre aria-label="Hinweise des MCP-Servers" style={{ whiteSpace: 'pre-wrap' }}>
-          {MCP_HINWEISE}
-        </pre>
+      <section style={{ marginTop: 12 }}>
+        <Klappe kopf={<h3>Was die KI beim Nutzer erfragen soll</h3>} kurz="Der Wortlaut der Hinweise, die der MCP-Server jeder KI mitgibt.">
+          <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
+            Der MCP-Server gibt einer aufrufenden KI diese Hinweise mit (<code>instructions</code>). Sie gelten genauso für
+            einen Aufruf über REST: Fehlt eine Pflichtangabe, nennt die Antwort sie unter <code>pflichtangaben.fehlt</code>,
+            und was angenommen wurde, steht unter <code>pflichtangaben.angenommen</code>.
+          </p>
+          <pre aria-label="Hinweise des MCP-Servers" style={{ whiteSpace: 'pre-wrap' }}>
+            {MCP_HINWEISE}
+          </pre>
+        </Klappe>
       </section>
 
-      <section className="card" style={{ padding: 18, marginTop: 24 }}>
-        <h3>Linked Data, SKOS &amp; JSON-LD (CC BY 4.0)</h3>
-        <p style={{ fontSize: 15 }}>
-          Kanonische <code>w3id.org/fmt/</code>-Pfade (<code>/baustein/:kennung</code>, <code>/vocab/:scheme/</code>,{' '}
-          <code>/ns</code>) unterstützen <code>Accept</code>-Content-Negotiation (<code>application/ld+json</code>,{' '}
-          <code>text/turtle</code>, <code>text/html</code>). Jedes Vokabular steht als SKOS unter{' '}
-          <code>/vocabs/&lt;id&gt;.ttl</code>, mit Definition, <code>altLabel</code> und Verweisen; in der ID werden{' '}
-          <code>/</code> und <code>:</code> zu <code>__</code> (<code>crosswalk:oeh-faecher</code> →{' '}
-          <code>crosswalk__oeh-faecher.ttl</code>).
-        </p>
-        <ul className="chips">
-          <li><a className="btn btn-sm" href="/bausteine/katalog.jsonld" target="_blank" rel="noreferrer">katalog.jsonld</a></li>
-          <li><a className="btn btn-sm" href="/context.jsonld" target="_blank" rel="noreferrer">context.jsonld</a></li>
-          <li><a className="btn btn-sm" href="/ontologie.ttl" target="_blank" rel="noreferrer">ontologie.ttl</a></li>
-          <li><a className="btn btn-sm" href="/vocabs/lernfunktion.ttl" target="_blank" rel="noreferrer">vocabs/lernfunktion.ttl</a></li>
-          <li><a className="btn btn-sm" href="/vocabs/ansatz.ttl" target="_blank" rel="noreferrer">vocabs/ansatz.ttl</a></li>
-          <li><a className="btn btn-sm" href="/vocabs/actions.ttl" target="_blank" rel="noreferrer">vocabs/actions.ttl</a></li>
-          <li><a className="btn btn-sm" href="/schema/fmt.schema.json" target="_blank" rel="noreferrer">fmt.schema.json</a></li>
-          <li><a className="btn btn-sm" href="/schema/anfrage.schema.json" target="_blank" rel="noreferrer">anfrage.schema.json</a></li>
-        </ul>
+      <section style={{ marginTop: 12 }}>
+        <Klappe kopf={<h3>Linked Data, SKOS &amp; JSON-LD (CC BY 4.0)</h3>} kurz="Kanonische Adressen und Dateien zum Herunterladen.">
+          <p style={{ fontSize: 15 }}>
+            Kanonische <code>w3id.org/fmt/</code>-Pfade (<code>/baustein/:kennung</code>, <code>/vocab/:scheme/</code>,{' '}
+            <code>/ns</code>) unterstützen <code>Accept</code>-Content-Negotiation (<code>application/ld+json</code>,{' '}
+            <code>text/turtle</code>, <code>text/html</code>). Jedes Vokabular steht als SKOS unter{' '}
+            <code>/vocabs/&lt;id&gt;.ttl</code>, mit Definition, <code>altLabel</code> und Verweisen; in der ID werden{' '}
+            <code>/</code> und <code>:</code> zu <code>__</code> (<code>crosswalk:oeh-faecher</code> →{' '}
+            <code>crosswalk__oeh-faecher.ttl</code>).
+          </p>
+          <ul className="chips">
+            <li><a className="btn btn-sm" href="/bausteine/katalog.jsonld" target="_blank" rel="noreferrer">katalog.jsonld</a></li>
+            <li><a className="btn btn-sm" href="/context.jsonld" target="_blank" rel="noreferrer">context.jsonld</a></li>
+            <li><a className="btn btn-sm" href="/ontologie.ttl" target="_blank" rel="noreferrer">ontologie.ttl</a></li>
+            <li><a className="btn btn-sm" href="/vocabs/lernfunktion.ttl" target="_blank" rel="noreferrer">vocabs/lernfunktion.ttl</a></li>
+            <li><a className="btn btn-sm" href="/vocabs/ansatz.ttl" target="_blank" rel="noreferrer">vocabs/ansatz.ttl</a></li>
+            <li><a className="btn btn-sm" href="/vocabs/actions.ttl" target="_blank" rel="noreferrer">vocabs/actions.ttl</a></li>
+            <li><a className="btn btn-sm" href="/schema/fmt.schema.json" target="_blank" rel="noreferrer">fmt.schema.json</a></li>
+            <li><a className="btn btn-sm" href="/schema/anfrage.schema.json" target="_blank" rel="noreferrer">anfrage.schema.json</a></li>
+          </ul>
+        </Klappe>
       </section>
 
-      <section aria-labelledby="fruehere-h" className="card" style={{ padding: 18, marginTop: 24 }}>
-        <h2 id="fruehere-h" style={{ marginTop: 0 }}>
-          Frühere Namen
-        </h2>
-        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
-          Die früheren Pfade antworten weiter mit demselben Inhalt; sie schicken dazu <code>Deprecation: true</code> und{' '}
-          <code>Link: &lt;neuer Pfad&gt;; rel="successor-version"</code>. Die früheren MCP-Werkzeuge sind in den neuen
-          aufgegangen.
-        </p>
-        <h3>MCP-Werkzeuge</h3>
-        <div className="scroll">
-          <table aria-label="Frühere MCP-Werkzeuge">
-            <thead>
-              <tr>
-                <th>Früher</th>
-                <th>Jetzt</th>
-              </tr>
-            </thead>
-            <tbody>
-              {FRUEHERE_WERKZEUGE.map(([alt, neu]) => (
-                <tr key={alt}>
-                  <td>
-                    <code>{alt}</code>
-                  </td>
-                  <td>
-                    <code>{neu}</code>
-                  </td>
+      <section id="fruehere" aria-labelledby="fruehere-h" style={{ marginTop: 12 }}>
+        <Klappe kopf={<h2 id="fruehere-h" style={{ marginTop: 0 }}>
+            Frühere Namen
+          </h2>} kurz="Welche Pfade und Werkzeuge früher anders hießen oder beendet sind.">
+          <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
+            Die früheren Pfade antworten weiter mit demselben Inhalt; sie schicken dazu <code>Deprecation: true</code> und{' '}
+            <code>Link: &lt;neuer Pfad&gt;; rel="successor-version"</code>. Die früheren MCP-Werkzeuge sind in den neuen
+            aufgegangen.
+          </p>
+          <h3>MCP-Werkzeuge</h3>
+          <div className="scroll">
+            <table aria-label="Frühere MCP-Werkzeuge">
+              <thead>
+                <tr>
+                  <th>Früher</th>
+                  <th>Jetzt</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <h3>REST-Pfade</h3>
-        <div className="scroll">
-          <table aria-label="Frühere Pfade">
-            <thead>
-              <tr>
-                <th>Früher</th>
-                <th>Jetzt</th>
-              </tr>
-            </thead>
-            <tbody>
-              {FRUEHERE_PFADE.map(([alt, neu]) => (
-                <tr key={alt}>
-                  <td>
-                    <code>{alt}</code>
-                  </td>
-                  <td>
-                    <code>{neu}</code>
-                  </td>
+              </thead>
+              <tbody>
+                {FRUEHERE_WERKZEUGE.map(([alt, neu]) => (
+                  <tr key={alt}>
+                    <td>
+                      <code>{alt}</code>
+                    </td>
+                    <td>
+                      <code>{neu}</code>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h3>REST-Pfade</h3>
+          <div className="scroll">
+            <table aria-label="Frühere Pfade">
+              <thead>
+                <tr>
+                  <th>Früher</th>
+                  <th>Jetzt</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <h3>Beendete Pfade</h3>
-        <p>Diese Pfade antworten mit 410 Gone. Der Ersatz steht im Kopf <code>Link</code> und im Feld <code>ersatz</code>.</p>
-        <div className="scroll">
-          <table aria-label="Beendete Pfade">
-            <thead>
-              <tr>
-                <th>Früher</th>
-                <th>Ersatz</th>
-              </tr>
-            </thead>
-            <tbody>
-              {BEENDETE_PFADE.map(([alt, neu]) => (
-                <tr key={alt}>
-                  <td>
-                    <code>{alt}</code>
-                  </td>
-                  <td>
-                    <code>{neu}</code>
-                  </td>
+              </thead>
+              <tbody>
+                {FRUEHERE_PFADE.map(([alt, neu]) => (
+                  <tr key={alt}>
+                    <td>
+                      <code>{alt}</code>
+                    </td>
+                    <td>
+                      <code>{neu}</code>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h3>Beendete Pfade</h3>
+          <p>Diese Pfade antworten mit 410 Gone. Der Ersatz steht im Kopf <code>Link</code> und im Feld <code>ersatz</code>.</p>
+          <div className="scroll">
+            <table aria-label="Beendete Pfade">
+              <thead>
+                <tr>
+                  <th>Früher</th>
+                  <th>Ersatz</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {BEENDETE_PFADE.map(([alt, neu]) => (
+                  <tr key={alt}>
+                    <td>
+                      <code>{alt}</code>
+                    </td>
+                    <td>
+                      <code>{neu}</code>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Klappe>
       </section>
     </div>
   );

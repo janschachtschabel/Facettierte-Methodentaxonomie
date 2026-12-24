@@ -48,7 +48,7 @@ describe('Impressum & Kontakt', () => {
     await screen.findByText(/E-Mail-Programm sollte sich jetzt/);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(buildMailto('info@example.org', { name: 'Erika', betreff: 'Frage & Antwort', nachricht: 'Hallo\nWelt' })).toBe(
-      'mailto:info@example.org?subject=' + encodeURIComponent('[FMT] Frage & Antwort') + '&body=' + encodeURIComponent('Hallo\nWelt\n\nErika')
+      'mailto:info@example.org?subject=' + encodeURIComponent('[Szenariobaukasten] Frage & Antwort') + '&body=' + encodeURIComponent('Hallo\nWelt\n\nErika')
     );
   });
 });

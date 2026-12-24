@@ -303,27 +303,6 @@
   margin: 0;
 }
 
-/* A grid item may shrink below the width of its one-line texts (otherwise a single column overflows on phones). */
-.catalog-grid > .method-card {
-  min-width: 0;
-}
-
-.method-card-lh {
-  font-family: var(--display);
-  font-size: 11.5px;
-  color: var(--ink-2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-height: 1.5em;
-  line-height: 1.5;
-}
-
-.method-card-lh strong {
-  color: var(--dC);
-  font-weight: 600;
-}
-
 .filter-gruppen {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
@@ -830,4 +809,11 @@
 .suchkern-schaubild-link:focus-visible .fokus {
   stroke: var(--focus);
   stroke-width: 2.5;
+}
+
+/* Systematik: ab hier zugeklappte Vertiefung */
+.suchkern-vertiefung {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
 }

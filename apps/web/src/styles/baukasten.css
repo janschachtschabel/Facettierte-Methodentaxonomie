@@ -380,6 +380,11 @@ textarea.bk-feld {
   gap: var(--s3);
   flex-wrap: wrap;
 }
+.bk-unterzeile {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
 .bk-werkzeuge {
   display: flex;
   gap: var(--s2);
@@ -435,10 +440,11 @@ html.bk-aktiv {
   display: flex;
   align-items: center;
   gap: var(--s2);
-  /* Fünf Schritte teilen sich die feste Breite; lange Zusätze kürzen sich statt eine Rollleiste zu erzeugen. */
-  flex: 0 1 auto;
+  /* Fünf Schritte teilen sich die Breite gleichmäßig; der Zusatz steht unter dem Namen. */
+  flex: 1 1 0;
   min-width: 0;
-  min-height: 38px;
+  min-height: 52px;
+  text-align: left;
   padding: 0 var(--s2) 0 0;
   background: none;
   border: 0;
@@ -480,9 +486,13 @@ html.bk-aktiv {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.bk-schritt-nr,
-.bk-schritt > span:nth-child(2) {
+.bk-schritt-nr {
   flex: none;
+}
+.bk-schritt-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
 }
 /* Schmal behält jeder Schritt seine volle Breite (nach der Grundregel, damit sie gilt); die Leiste rollt. */
 @media (max-width: 1099.98px) {
@@ -493,6 +503,9 @@ html.bk-aktiv {
 @media (max-width: 760px) {
   .bk-schritt {
     padding-right: var(--s1);
+  }
+  .bk-schritt {
+    min-height: 40px;
   }
   .bk-schritt-sub {
     display: none;
@@ -1579,6 +1592,18 @@ html.bk-aktiv {
 }
 /* Auf dem Handy trägt die Weiter-Leiste nur Pille und Knöpfe; der Erklärsatz bleibt für Vorleseprogramme. */
 @media (max-width: 599.98px) {
+  .bk-weiter {
+    gap: 8px;
+  }
+  .bk-weiter .bk-btn {
+    padding-inline: 12px;
+    white-space: nowrap;
+  }
+  .bk-weiter-offen {
+    padding: 3px 8px;
+    font-size: 12px;
+  }
+  .bk-weiter-wort,
   .bk-weiter .bk-fuss-satz {
     position: absolute;
     width: 1px;

@@ -50,6 +50,20 @@
   margin: 4px 0;
   padding-left: 20px;
 }
+.panel-angaben {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 8px 12px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.panel-angaben dt {
+  font: 600 13px/1.5 var(--display);
+  color: var(--ink-2);
+}
+.panel-angaben dd {
+  margin: 0;
+}
 @media (prefers-reduced-motion: reduce) {
   .seitenpanel {
     animation: none;

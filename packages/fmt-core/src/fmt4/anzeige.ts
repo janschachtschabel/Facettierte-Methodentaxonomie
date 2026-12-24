@@ -2,6 +2,7 @@
  * Anzeige eines Methodenprofils nach den W-Feldern des W-Rasters (data/vocab.json → wfelder): aktive Aussagen und
  * Vorschläge mit Facettenlabel und Klartext des Werts. Rein, ohne Dateizugriff.
  */
+import { verbundKlartext } from './verbundwert.js';
 import type { Fmt4Data, Profil, Vokabular } from './typen.js';
 
 /** Ein W-Feld des W-Rasters (data/vocab.json → wfelder). */
@@ -75,7 +76,7 @@ export function profilAnzeige(p: Profil, data: Pick<Fmt4Data, 'facetten' | 'voka
       facette: f.id,
       label: f.label,
       wert: a.wert,
-      wertLabel: wertKlartext(a.wert, vok) || String(a.wert ?? ''),
+      wertLabel: verbundKlartext(f.id, a.wert, (c) => wertKlartext(c, vok)) ?? (wertKlartext(a.wert, vok) || String(a.wert ?? '')),
       ...(a.rolle ?? f.rolle ? { rolle: (a.rolle ?? f.rolle) as string } : {}),
       ...(a.kraft ? { kraft: a.kraft } : {}),
       ...(a.eignung === 'not_recommended' ? { ungeeignet: true as const, ...(grundText(a.grund) ? { grund: grundText(a.grund) } : {}) } : {}),

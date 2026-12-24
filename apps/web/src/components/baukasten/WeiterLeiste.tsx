@@ -22,7 +22,8 @@ export function WeiterLeiste(p: {
     <div ref={ref} className="bk-weiter no-print">
       {zurueck ? (
         <button type="button" className="bk-btn" onClick={() => onWahl(zurueck)}>
-          <span aria-hidden="true">← </span>Zurück
+          <span aria-hidden="true">← </span>
+          <span className="bk-weiter-wort">Zurück</span>
         </button>
       ) : null}
       <span className="bk-weiter-mitte">

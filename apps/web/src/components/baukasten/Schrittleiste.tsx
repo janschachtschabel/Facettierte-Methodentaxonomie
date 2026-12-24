@@ -52,12 +52,14 @@ export function Schrittleiste({ stationen, aktuell, onWahl }: { stationen: Stati
           <span className="bk-schritt-nr" aria-hidden="true">
             {s.erledigt ? '✓' : s.id}
           </span>
-          <span>
-            <span className="sr-only">Schritt {s.id}: </span>
-            {s.label}
-            {s.erledigt && <span className="sr-only"> (erledigt)</span>}
+          <span className="bk-schritt-text">
+            <span>
+              <span className="sr-only">Schritt {s.id}: </span>
+              {s.label}
+              {s.erledigt && <span className="sr-only"> (erledigt)</span>}
+            </span>
+            <span className="bk-schritt-sub">{s.sub}</span>
           </span>
-          <span className="bk-schritt-sub">{s.sub}</span>
         </button>
       ))}
     </nav>
