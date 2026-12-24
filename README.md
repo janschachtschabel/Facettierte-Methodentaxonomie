@@ -3,7 +3,7 @@
 **Entwicklungsstand aus der Clusterprüfung 19.** [Neue Profile, fachlicher Prüfstand und Übergabe](FMT19-ENTWICKLUNG.md)
 
 
-Eine offene, maschinenlesbare **Datenbank für 383 Methodeneinträge und 5 Hilfen** im deutschsprachigen Bildungsraum auf Basis der **Facettierten Methodentaxonomie (FMT)** – für Lehrkräfte, Didaktiker:innen und KI-Agents.
+Eine offene, maschinenlesbare **Datenbank für 390 Methodeneinträge und 5 Hilfen** im deutschsprachigen Bildungsraum auf Basis der **Facettierten Methodentaxonomie (FMT)** – für Lehrkräfte, Didaktiker:innen und KI-Agents.
 
 - **Autor (Inhalte, Taxonomie & Grafiken):** Jan Schachtschabel
 - **Inhalts- & Datenlizenz:** [CC BY 4.0](LICENSE-CONTENT.md) (`https://creativecommons.org/licenses/by/4.0/`)
@@ -15,7 +15,7 @@ Eine offene, maschinenlesbare **Datenbank für 383 Methodeneinträge und 5 Hilfe
 ## Funktionsumfang
 
 - **FMT 4.1 (aktueller Stand):** Jede Methode hat ein Profil aus 65 Methodenfacetten, geordnet nach den neun W-Feldern (Lernziele, Lerninhalte, Lernende, Lernbegleitung, Lernumgebung, Zeit, Lehr- und Lernmethode, Medien, Überprüfung); jede Aussage hat eine Aussageart (Bauweise, Beitrag, Bedarf, Eignung, Einordnung) und eine Rolle (Angebot, Bedingung, Hinweis). Neun Szenariofacetten beschreiben die Anfrage. Die Methodensuche nach dem Eingabevertrag ordnet jede Methode in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt) und nennt offene Punkte und die nächste Rückfrage; Anpassungen für Teilgruppen werden in fester Reihenfolge geprüft. Alle Katalogaussagen sind ungeprüft, bis die Kuration läuft; die App gibt keine Planzusage. Web-App: Methodenseite, Vergleich, Katalog und Systematik nach W-Feldern und Facetten; REST `GET /api/profiles` (kompaktes Profilbündel), `POST /api/search`, MCP `search_methods`. Änderungen: [docs/fmt4/AENDERUNGEN-2.1-bis-4.1.md](docs/fmt4/AENDERUNGEN-2.1-bis-4.1.md).
-- **Methodenkatalog (383 Methoden, 5 Hilfen, 84 SKOS-Vokabulare):** 22 redaktionell kuratierte Kernbausteine + breit gestreute Ersterfassungen über das Ansatzregister (71 Einträge: 38 Ansatzfamilien, 12 Querschnittsprinzipien, 10 Rahmen, 5 Bildungsaufgaben), Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit Methodenprofil nach W-Feldern, Kurzprofil und 5-Achsen-Steuerungsprofil des Bausteins, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
+- **Methodenkatalog (390 Methoden, 5 Hilfen, 84 SKOS-Vokabulare):** 22 redaktionell kuratierte Kernbausteine + breit gestreute Ersterfassungen über das Ansatzregister (71 Einträge: 38 Ansatzfamilien, 12 Querschnittsprinzipien, 10 Rahmen, 5 Bildungsaufgaben), Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit Methodenprofil nach W-Feldern, Kurzprofil und 5-Achsen-Steuerungsprofil des Bausteins, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
 - **Zero-LLM-First (`< 5 ms`, 0 € Betriebskosten):**
   - Facettierte Suche, 5-Stufen-Zuordnung (`lesen()` + `zuordnen()`), 13-Regeln-Validator (`R-00`–`R-12`), Binnendifferenzierungsmatrix (115 Variablen × 172 Maßnahmen), 7 druckfertige Material-Strukturvorlagen und hybride Freitext-Klassifikation (`POST /api/classify`, `POST /api/plan`) laufen **komplett ohne Sprachmodell**.
   - Optionales kontextuelles Embedding **`moz-embeddings-de-en`** (ONNX, MIT, 32 MB) für Textsignale im Baukasten und in der API (`npm run download:embedding`, im Docker-Image automatisch nachgeladen). Das ältere statische Model2Vec-Modell (`npm run download:m2v`) wird weiter unterstützt, das Textmodell hat Vorrang.
@@ -160,7 +160,7 @@ git clone https://github.com/janschachtschabel/Facettierte-Methodentaxonomie.git
 cd Facettierte-Methodentaxonomie
 
 npm ci
-npm run build      # baut @fmt/core, dist-data/ (388 Einträge: 383 Methoden und 5 Hilfen, 84 SKOS-Vokabulare), @fmt/web und @fmt/server
+npm run build      # baut @fmt/core, dist-data/ (395 Einträge: 390 Methoden und 5 Hilfen, 84 SKOS-Vokabulare), @fmt/web und @fmt/server
 npm test           # führt alle automatisierten Tests aus (Stand 2026-12-10: Kern 1831, Server 529, Web 749)
 
 # Optional: lokale Konfiguration anlegen (wird beim Start automatisch aus ./.env geladen)
@@ -421,7 +421,7 @@ Frühere Werkzeugnamen und ihre neuen Aufrufe: [docs/api/weiterleitungen.md](doc
 
 ## Architektur, Verzeichnisse & Skripte
 
-- `data/` – Single Source of Truth unter **CC BY 4.0** (`meta.json`, `vocab.json`, `ketten.json`, `crosswalk/`, `beispiele/`, `bausteine/*.json` mit **388 Einträgen**: 383 Methoden und 5 Hilfen), dazu die Regelsätze `regeln.json` (Passungsregeln), `teilgruppen.json` (Tausch oder Hilfe), `planungsprofile.json` und `weiterleitungen.json`
+- `data/` – Single Source of Truth unter **CC BY 4.0** (`meta.json`, `vocab.json`, `ketten.json`, `crosswalk/`, `beispiele/`, `bausteine/*.json` mit **395 Einträgen**: 390 Methoden und 5 Hilfen), dazu die Regelsätze `regeln.json` (Passungsregeln), `teilgruppen.json` (Tausch oder Hilfe), `planungsprofile.json` und `weiterleitungen.json`
 - `data/crosswalk/oeh-faecher.json` – Erkennungsschicht: 70 OEH-Schulfächer und 344 Hochschulfächer (Destatis) mit Zuordnung zu den acht FMT-Fachbereichen. Ein im Text genanntes Fach liefert Fachbereich und OEH-Kennung; an Methoden hängen keine Einzelfächer.
 - `data/fmt4/` – FMT 4.1: Methodenprofile (`methoden/<kennung>.json`, Quelle der Bausteine), Facettenregister, Vokabulare (`vokabulare/`), Suchvertrag, Schemas und Beispiele (`suche/`), Regeln der Suche und Prüfungen (`regeln/`), Übergangsdaten (`uebergang/`). Suche und Prüfungen leiten ihre Daten aus den Profilen ab. Das frühere `data/fmt3/` ist seit 2026-12-08 nur noch in der Git-Historie (Migrationsstand `3d3d7fc`, letzter Stand `a3c6086`); die Pflegeskripte lesen es über `scripts/fmt4/archiv.mjs`.
 - `packages/fmt-core/` – Abhängigkeitsfreier TypeScript-Kern (`validate`, `suche`, `zuordnung`, `semantic`, `differentiationMatrix`; unter `src/suchkern/` Suche, Prüfer und Binnendifferenzierung, abgeleitet aus den Profilen; unter `src/fmt4/` Profile und Profilanzeige) & Artefakt-Generator (`dist-data/`)

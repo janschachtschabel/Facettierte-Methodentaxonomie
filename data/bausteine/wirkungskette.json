@@ -1,0 +1,167 @@
+{
+  "kennung": "wirkungskette",
+  "name": "Wirkungskette erstellen",
+  "alternativname": [
+    "Ursache-Wirkungs-Kette",
+    "Kausalkette"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende bringen Ursachen, Zwischenschritte und Folgen in eine Reihenfolge, verbinden sie mit Pfeilen und erklären an jedem Pfeil, warum das eine zum anderen führt.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "visualisierung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen"
+  ],
+  "handlung": [
+    "act.analyse",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.read",
+    "act.create",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Zusammenhänge werden oft auf Ursache und Ergebnis verkürzt. Welche Schritte dazwischen liegen, bleibt offen.",
+  "durchfuehrung": [
+    "Anfang und Ende der Kette festlegen und ein Glied gemeinsam ergänzen.",
+    "Ursachen, Zwischenschritte und Folgen aus dem Material heraussuchen.",
+    "Die Glieder ordnen, mit Pfeilen verbinden und jeden Pfeil mit einem Satz begründen.",
+    "Prüfen, was geschieht, wenn ein Glied wegfällt oder sich ändert."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Zwischenschritte zwischen Ursache und Folge bestimmen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Jede Verbindung begründen"
+    }
+  ],
+  "material": [
+    "Text, Bild oder Fall mit mehreren Ursachen und Folgen",
+    "Karten oder Vorlage mit Pfeilen"
+  ],
+  "variante": [
+    "Vorgegebene Glieder ordnen",
+    "Mehrere Ketten zu einem Wirkungsgefüge verbinden"
+  ],
+  "hinweis": "Das Ursache-Wirkungs-Diagramm sammelt mögliche Ursachen eines einzelnen Problems nach Bereichen. Hier geht es um die Abfolge der Schritte. Ablaufkarten ordnen zeitlich, ohne eine Begründung zu verlangen.",
+  "qualitaetsrisiko": [
+    "Zeitliches Nacheinander wird mit Verursachung verwechselt.",
+    "Pfeile werden gesetzt, ohne den Zusammenhang zu erklären."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Wer zu einem Text ein fertiges Ursachendiagramm liest, versteht die beschriebenen Ursachenfolgen besser, auch bei gleicher Lernzeit. Hauptgedanken werden dadurch nicht besser behalten.",
+      "quelle": "McCrudden, Schraw, Lehman & Poliquin 2007",
+      "geltung": "Lernen mit Sachtexten, zwei Experimente",
+      "umstritten": "Untersucht wurden vorgegebene Diagramme. Ob das eigene Erstellen ebenso wirkt, zeigt die Studie nicht"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "McCrudden et al. 2007 – The Effect of Causal Diagrams on Text Learning",
+      "url": "https://doi.org/10.1016/j.cedpsych.2005.11.002",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.4,
+    "y": 2.2
+  }
+}

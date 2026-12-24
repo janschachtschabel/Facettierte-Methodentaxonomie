@@ -503,6 +503,20 @@
     "Beide Durchgänge haben denselben Auftrag.": "aktivierung",
     "Zu viele Detailfragen verhindern das Zuhören.": "unterstuetzung",
     "Das Spiel mit der Figur verdrängt die Sache.": "aktivierung",
-    "Die Figur gibt die Lösung selbst vor.": "aktivierung"
+    "Die Figur gibt die Lösung selbst vor.": "aktivierung",
+    "Der Rollenwechsel entfällt, sodass nur eine Person übt.": "klassenfuehrung",
+    "Die prüfende Person kennt die richtige Lösung nicht und bestätigt Fehler.": "unterstuetzung",
+    "Punkte werden abgehakt, ohne am Ergebnis nachzusehen.": "aktivierung",
+    "Die Prüfpunkte sind so allgemein, dass jede Arbeit sie erfüllt.": "unterstuetzung",
+    "Das Urteil nennt eine Meinung, aber kein Kriterium.": "aktivierung",
+    "Das Gegenargument wird nur erwähnt und nicht beantwortet.": "aktivierung",
+    "Zeitliches Nacheinander wird mit Verursachung verwechselt.": "unterstuetzung",
+    "Pfeile werden gesetzt, ohne den Zusammenhang zu erklären.": "aktivierung",
+    "Lücken lassen sich nach Grammatik oder Wortlänge füllen, ohne den Inhalt zu verstehen.": "aktivierung",
+    "Der Lückentext ersetzt eigene Formulierungen auf Dauer.": "aktivierung",
+    "Mehrere Größen ändern sich zugleich, ohne dass es auffällt.": "unterstuetzung",
+    "Die Ergebnisse werden notiert, aber nicht verglichen.": "aktivierung",
+    "Die Punktsumme wird für eine objektive Antwort gehalten.": "aktivierung",
+    "Gewichte werden so gewählt, dass die bevorzugte Möglichkeit gewinnt.": "aktivierung"
   }
 }

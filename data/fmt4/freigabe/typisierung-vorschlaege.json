@@ -1,6 +1,6 @@
 {
   "hinweis": "FMT 4.1: Typisierung 3.2.9 als Vorschläge in den Profilen (method.class, method.purpose, method.action_level). Wirkt erst nach Freigabe; Grundlage für den Elementtyp Format (klasse.geruest). Prüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): freigegeben bis auf 19 strittige Einträge; 4 Handlungsebenen korrigiert.",
-  "anzahl": 1484,
+  "anzahl": 1505,
   "eintraege": [
     {
       "kennung": "abc-liste",
@@ -11041,6 +11041,139 @@
     },
     {
       "kennung": "figurenimpuls",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "partneruebung-rollenwechsel",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "partneruebung-rollenwechsel",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "partneruebung-rollenwechsel",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "pruefen-mit-checkliste",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "pruefen-mit-checkliste",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "pruefen-mit-checkliste",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "kriterienurteil",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "kriterienurteil",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "kriterienurteil",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "wirkungskette",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "wirkungskette",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "wirkungskette",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "lueckentext",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "lueckentext",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "lueckentext",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bedingung-veraendern",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bedingung-veraendern",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bedingung-veraendern",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "entscheidungsmatrix",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "entscheidungsmatrix",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "entscheidungsmatrix",
       "facette": "method.class",
       "wert": "klasse.methode",
       "quelle": "fmt3:typisierung_3.2.9"

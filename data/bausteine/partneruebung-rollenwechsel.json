@@ -1,0 +1,166 @@
+{
+  "kennung": "partneruebung-rollenwechsel",
+  "name": "Partnerübung mit Rollenwechsel",
+  "alternativname": [
+    "Ausführen und Prüfen im Wechsel",
+    "Übungstandem mit Rollentausch"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine Person führt eine Aufgabe aus oder spricht, die andere beobachtet, fragt oder prüft mit einer Vorlage. Nach jedem Durchgang tauschen beide die Rollen.",
+  "piktogramm": "kooperativ",
+  "ansatz": [
+    "kooperativ",
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "anwendung",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.give_feedback"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.describe"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb1",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden"
+  ],
+  "vorbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "nachbedingung": [
+    "prozedur-gelaeufig"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 36,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In der freien Partnerarbeit übernimmt oft eine Person die Aufgabe, während die andere kaum selbst übt und niemand die Ausführung prüft.",
+  "durchfuehrung": [
+    "Beide Rollen und die Prüfpunkte an einem Beispiel zeigen.",
+    "Die erste Person führt die Aufgabe aus und beschreibt dabei ihr Vorgehen.",
+    "Die zweite Person vergleicht mit den Prüfpunkten und gibt einen Hinweis statt der Lösung.",
+    "Mit einer neuen Aufgabe die Rollen tauschen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Ausführen und Prüfen auf zwei Personen verteilen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Rollen nach jedem Durchgang tauschen"
+    }
+  ],
+  "material": [
+    "Aufgabenpaare für mindestens zwei Durchgänge",
+    "Lösung oder Prüfpunkte für die prüfende Person"
+  ],
+  "variante": [
+    "Fragen und Antworten mit wechselnden Karten üben",
+    "Eine dritte Person beobachtet und meldet am Ende zurück"
+  ],
+  "hinweis": "In der strukturierten Partnerarbeit lösen beide eine Aufgabe gemeinsam. Das Kooperative Skript arbeitet mit Zusammenfassen und Nachfragen am Text. Hier üben beide dieselbe Fertigkeit nacheinander, jeweils mit einer prüfenden Person.",
+  "qualitaetsrisiko": [
+    "Der Rollenwechsel entfällt, sodass nur eine Person übt.",
+    "Die prüfende Person kennt die richtige Lösung nicht und bestätigt Fehler."
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Lernen mit Lernenden als Tutoren verbessert die Leistung. Das zeigt eine Metaanalyse, die auch Formen mit Rollentausch einbezieht. In Mathematik stiegen die Leistungen in einer Studie in Grund- und Sekundarschule ähnlich stark (d = 0,78, ohne Kontrollgruppe).",
+      "quelle": "Leung 2015; Alegre et al. 2020",
+      "geltung": "Grundschule bis Hochschule, vor allem Mathematik und Lesen",
+      "umstritten": "Untersucht wurden längere Tutorenprogramme, nicht die einzelne Übungsphase. Von der Metaanalyse wurde nur die Zusammenfassung gelesen"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Leung 2015 – Determinants of Best Practice for Peer Tutoring (Metaanalyse)",
+      "url": "https://doi.org/10.1037/a0037698",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Alegre et al. 2020 – Academic Achievement and Peer Tutoring in Mathematics",
+      "url": "https://doi.org/10.1177/2158244020929295",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.45,
+    "y": 1.5
+  }
+}

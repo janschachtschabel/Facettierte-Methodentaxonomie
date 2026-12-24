@@ -3195,6 +3195,55 @@
         "allgemein",
         "thema"
       ]
+    },
+    "partneruebung-rollenwechsel": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "pruefen-mit-checkliste": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "allgemein"
+      ]
+    },
+    "kriterienurteil": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "wirkungskette": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "lueckentext": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "bedingung-veraendern": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "entscheidungsmatrix": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
     }
   }
 }

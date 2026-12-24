@@ -6685,6 +6685,120 @@
     "konfrontation"
    ],
    "herkunft": "synthetische_szenarien"
+  },
+  "partneruebung-rollenwechsel": {
+   "klasse": "methode",
+   "kern": [
+    "act.execute_procedure",
+    "act.give_feedback"
+   ],
+   "neben": [
+    "act.compare",
+    "act.describe"
+   ],
+   "aufgabentyp": [
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "pruefen-mit-checkliste": {
+   "klasse": "methode",
+   "kern": [
+    "act.monitor_adjust",
+    "act.judge"
+   ],
+   "neben": [
+    "act.compare",
+    "act.describe"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "kriterienurteil": {
+   "klasse": "methode",
+   "kern": [
+    "act.judge",
+    "act.justify"
+   ],
+   "neben": [
+    "act.read",
+    "act.analyse",
+    "act.present",
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "wirkungskette": {
+   "klasse": "methode",
+   "kern": [
+    "act.analyse",
+    "act.explain"
+   ],
+   "neben": [
+    "act.read",
+    "act.create",
+    "act.justify"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "lueckentext": {
+   "klasse": "methode",
+   "kern": [
+    "act.recall",
+    "act.read"
+   ],
+   "neben": [
+    "act.justify",
+    "act.compare",
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "bedingung-veraendern": {
+   "klasse": "methode",
+   "kern": [
+    "act.investigate",
+    "act.compare"
+   ],
+   "neben": [
+    "act.explain",
+    "act.execute_procedure",
+    "act.justify"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "entscheidungsmatrix": {
+   "klasse": "methode",
+   "kern": [
+    "act.judge",
+    "act.compare"
+   ],
+   "neben": [
+    "act.justify",
+    "act.execute_procedure",
+    "act.analyse"
+   ],
+   "aufgabentyp": [
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
   }
  }
 }

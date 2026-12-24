@@ -54,6 +54,21 @@ Unterricht), `parallelgruppen-synthese` (Befund mahnt eher zur Vorsicht), `fall-
 
 Diese Lücken stehen auch im Eintrag selbst, in `befund` oder `umstritten`.
 
+## Sieben weitere Methoden aus der Auswertung aller Stellen
+
+Nach der Zuordnung aller 197.092 Methodenstellen blieben sieben Vorgehen ohne passenden Eintrag. Die Zahl der Planungen stammt
+aus einer Stichwortsuche und ist ein Richtwert. Gelesen wurden Zusammenfassungen, keine Volltexte.
+
+| Methode | Planungen | Grad | Bezug | Quelle |
+|---|---|---|---|---|
+| `partneruebung-rollenwechsel` | rund 5.000 | B | prinzip | Leung 2015; Alegre et al. 2020 |
+| `pruefen-mit-checkliste` | rund 2.700 | C | prinzip | Dignath et al. 2023; keine Wirkungsstudie zur Methode gefunden |
+| `kriterienurteil` | rund 1.100 | B | methode | De La Paz 2005; Nussbaum & Schraw 2007 |
+| `lueckentext` | rund 380 | C | methode | Folse 2006; Bundeszentrale für politische Bildung 2013 |
+| `bedingung-veraendern` | rund 350 | B | methode | Schwichow et al. 2016 |
+| `wirkungskette` | rund 300 | C | prinzip | McCrudden et al. 2007 |
+| `entscheidungsmatrix` | rund 220 | B | prinzip | Gresch, Hasselhorn & Bögeholz 2013 |
+
 ## Ansatzregister
 
 | Ansatz | Quelle |
