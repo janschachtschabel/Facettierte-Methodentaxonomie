@@ -6,7 +6,7 @@ import threading
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from beschriften import arbeite, aufteilen, ist_kein_ansatz, pruefe, schwache_stellen  # noqa: E402
+from beschriften import arbeite, aufteilen, eingabetext, ist_kein_ansatz, lies_antworten, lies_strom, pruefe, schwache_stellen  # noqa: E402
 
 ERLAUBT = {'zielart': {'konzepte'}, 'kette': {'k1', 'k2'}}
 EIN = {'fall': 'u-1', 'text': 'Ablauf', 'stellen': [{'nr': 1, 'art': 'methode', 'text': 'x', 'kandidaten': ['m1: Eins', 'm2: Zwei']}]}
@@ -14,7 +14,7 @@ EIN = {'fall': 'u-1', 'text': 'Ablauf', 'stellen': [{'nr': 1, 'art': 'methode', 
 
 def antwort(**mehr):
     return {'fall': 'u-1', 'anfrage': 'Bitte planen', 'merkmale': {'zielart': 'konzepte', 'kette': 'k1'}, 'kette_ok': ['k1'],
-            'stellen': [[1, 'm1', 3]], **mehr}
+            'stellen': [[1, 'm1', 9]], **mehr}
 
 
 def usage(ein=100, aus=10):
@@ -32,29 +32,37 @@ class Pruefen(unittest.TestCase):
             'unbekannte Kette k9': antwort(kette_ok=['k9']),
             'anfrage leer': antwort(anfrage=' '),
             'Stellen [1] erwartet': antwort(stellen=[]),
-            'm9 war kein Kandidat': antwort(stellen=[[1, 'm9', 2]]),
-            'Passung 7': antwort(stellen=[[1, 'm1', 7]]),
-            'Stichwort fehlt': antwort(stellen=[[1, 'm1', 1]]),
-            'Passung 0 nur ohne Element': antwort(stellen=[[1, 'm1', 0, 'fehlt']]),
+            'm9 war kein Kandidat': antwort(stellen=[[1, 'm9', 8]]),
+            'Passung 11': antwort(stellen=[[1, 'm1', 11]]),
+            'Passung True': antwort(stellen=[[1, 'm1', True]]),
+            'Lücke fehlt': antwort(stellen=[[1, 'm1', 4]]),
+            'Lücke 12': antwort(stellen=[[1, 'm1', 4, 12, 'x']]),
+            'Stichwort fehlt': antwort(stellen=[[1, 'm1', 4, 3]]),
+            'Passung 0 nur ohne Element': antwort(stellen=[[1, 'm1', 0, 0]]),
         }
         for text, a in faelle.items():
             with self.subTest(text):
                 self.assertIn(text, pruefe(a, EIN, ERLAUBT) or '')
 
     def test_nichts_passt(self):
-        self.assertIsNone(pruefe(antwort(stellen=[[1, None, 0, 'Lerntheke']]), EIN, ERLAUBT))
+        self.assertIsNone(pruefe(antwort(stellen=[[1, None, 0, 9, 'Lerntheke']]), EIN, ERLAUBT))
+
+    def test_schwache_passung_ohne_luecke_braucht_kein_stichwort(self):
+        for s in ([1, None, 0, 0], [1, 'm1', 4, 2], [1, 'm1', 4, 0, '']):
+            with self.subTest(s):
+                self.assertIsNone(pruefe(antwort(stellen=[s]), EIN, ERLAUBT))
 
     def test_festes_vokabular_ohne_kandidaten(self):
         ein = {**EIN, 'stellen': [{'nr': 1, 'art': 'phase', 'text': 'Phase 1'}, {'nr': 2, 'art': 'kette', 'text': 'ganze Stunde'}]}
-        self.assertIsNone(pruefe(antwort(stellen=[[1, 'erwerb', 3], [2, 'k1', 2]]), ein, ERLAUBT))
-        self.assertIn('war kein Kandidat', pruefe(antwort(stellen=[[1, 'k1', 3], [2, 'k1', 2]]), ein, ERLAUBT))
+        self.assertIsNone(pruefe(antwort(stellen=[[1, 'erwerb', 10], [2, 'k1', 7]]), ein, ERLAUBT))
+        self.assertIn('war kein Kandidat', pruefe(antwort(stellen=[[1, 'k1', 10], [2, 'k1', 7]]), ein, ERLAUBT))
 
     def test_kein_ansatz_ist_eine_eigene_antwort(self):
         ein = {**EIN, 'stellen': [{'nr': 1, 'art': 'ansatz', 'text': 'x', 'kandidaten': ['a1: Eins']}, {'nr': 2, 'art': 'methode', 'text': 'y', 'kandidaten': ['m1: Eins']}]}
-        self.assertIsNone(pruefe(antwort(stellen=[[1, 'kein-ansatz', None], [2, 'm1', 3]]), ein, ERLAUBT))
-        self.assertIsNone(pruefe(antwort(stellen=[[1, None, 0, 'fehlt'], [2, 'm1', 3]]), ein, ERLAUBT))
-        self.assertIn('nur bei Ansätzen', pruefe(antwort(stellen=[[1, 'a1', 3], [2, 'kein-ansatz', None]]), ein, ERLAUBT))
-        self.assertIn('ohne Passung', pruefe(antwort(stellen=[[1, 'kein-ansatz', 0, 'x'], [2, 'm1', 3]]), ein, ERLAUBT))
+        self.assertIsNone(pruefe(antwort(stellen=[[1, 'kein-ansatz', None], [2, 'm1', 9]]), ein, ERLAUBT))
+        self.assertIsNone(pruefe(antwort(stellen=[[1, None, 0, 6, 'fehlt'], [2, 'm1', 9]]), ein, ERLAUBT))
+        self.assertIn('nur bei Ansätzen', pruefe(antwort(stellen=[[1, 'a1', 9], [2, 'kein-ansatz', None]]), ein, ERLAUBT))
+        self.assertIn('ohne Passung', pruefe(antwort(stellen=[[1, 'kein-ansatz', 0, 'x'], [2, 'm1', 9]]), ein, ERLAUBT))
 
     def test_kaputte_form_ist_ein_fehler_kein_absturz(self):
         for a in (None, [], {'fall': 'u-1'}, antwort(stellen=[None]), antwort(merkmale=3), antwort(merkmale={'zielart': [], 'kette': 'k1'})):
@@ -99,12 +107,16 @@ class Ablauf(unittest.TestCase):
         self.assertEqual(zeilen[0]['kette_ok'], ['k1', 'k2'])
 
     def test_kennung_mit_name_wird_gekuerzt(self):
-        _, zeilen = self.lauf([EIN], lambda stapel: ([antwort(stellen=[[1, 'm1: Eins', 3]])], usage()))
-        self.assertEqual(zeilen[0]['stellen'], [[1, 'm1', 3]])
+        _, zeilen = self.lauf([EIN], lambda stapel: ([antwort(stellen=[[1, 'm1: Eins', 9]])], usage()))
+        self.assertEqual(zeilen[0]['stellen'], [[1, 'm1', 9]])
 
     def test_element_mit_passung_0_wird_leer(self):
-        _, zeilen = self.lauf([EIN], lambda stapel: ([antwort(stellen=[[1, 'm1', 0, 'fehlt']])], usage()))
-        self.assertEqual(zeilen[0]['stellen'], [[1, None, 0, 'fehlt']])
+        _, zeilen = self.lauf([EIN], lambda stapel: ([antwort(stellen=[[1, 'm1', 0, 6, 'fehlt']])], usage()))
+        self.assertEqual(zeilen[0]['stellen'], [[1, None, 0, 6, 'fehlt']])
+
+    def test_luecke_bei_guter_passung_entfaellt(self):
+        _, zeilen = self.lauf([EIN], lambda stapel: ([antwort(stellen=[[1, 'm1', 5, 0, '']])], usage()))
+        self.assertEqual(zeilen[0]['stellen'], [[1, 'm1', 5]])
 
     def test_grenze_haelt_an(self):
         def ruf(stapel):
@@ -130,8 +142,8 @@ class Ablauf(unittest.TestCase):
 
     def test_einzelne_falsche_stelle_kostet_nicht_den_ganzen_ablauf(self):
         ein = {**EIN, 'stellen': [{**EIN['stellen'][0], 'nr': n} for n in range(1, 9)]}
-        gut = [[n, 'm1', 3] for n in range(1, 8)]
-        for schlecht in ([[8, 'm9', 3]], [[8, 'm1', 1]], []):
+        gut = [[n, 'm1', 9] for n in range(1, 8)]
+        for schlecht in ([[8, 'm9', 9]], [[8, 'm1', 1]], []):
             with self.subTest(schlecht):
                 rufe = []
 
@@ -144,7 +156,7 @@ class Ablauf(unittest.TestCase):
 
     def test_viele_falsche_stellen_werden_wiederholt(self):
         ein = {**EIN, 'stellen': [{**EIN['stellen'][0], 'nr': n} for n in range(1, 5)]}
-        stand, zeilen = self.lauf([ein], lambda f: ([antwort(stellen=[[1, 'm1', 3], [2, 'm1', 3], [3, 'm9', 3], [4, 'm9', 3]])], usage()))
+        stand, zeilen = self.lauf([ein], lambda f: ([antwort(stellen=[[1, 'm1', 9], [2, 'm1', 9], [3, 'm9', 9], [4, 'm9', 9]])], usage()))
         self.assertEqual((zeilen, stand['verbrauch']['aufrufe']), ([], 2))
 
     def test_kontingentfehler_haelt_alles_an(self):
@@ -189,16 +201,81 @@ class Sieb(unittest.TestCase):
 
 
 class Schwach(unittest.TestCase):
-    def test_kein_ansatz_ist_keine_schwache_stelle(self):
-        self.assertEqual(schwache_stellen([{**EIN, 'stellen': [{'nr': 1, 'art': 'ansatz', 'text': 'x'}]}], [antwort(stellen=[[1, 'kein-ansatz', None]])]), [])
+    def test_kein_ansatz_ist_keine_luecke(self):
+        self.assertEqual(schwache_stellen([{**EIN, 'stellen': [{'nr': 1, 'art': 'ansatz', 'text': 'x'}]}], [antwort(stellen=[[1, 'kein-ansatz', None]])], 3), [])
 
-    def test_nach_art_und_haeufigkeit(self):
-        ein = [{**EIN, 'fall': f'u-{i}'} for i in range(4)]
-        erg = [antwort(fall='u-0', stellen=[[1, None, 0, 'Lerntheke']]), antwort(fall='u-1', stellen=[[1, 'm1', 1, 'lerntheke ']]),
-               antwort(fall='u-2', stellen=[[1, None, 0, 'Podcast']]), antwort(fall='u-3')]
-        self.assertEqual(schwache_stellen(ein, erg), [
+    def test_ab_schwelle_nach_art_und_haeufigkeit(self):
+        ein = [{**EIN, 'fall': f'u-{i}'} for i in range(5)]
+        erg = [antwort(fall='u-0', stellen=[[1, None, 0, 9, 'Lerntheke']]), antwort(fall='u-1', stellen=[[1, 'm1', 3, 6, 'lerntheke ']]),
+               antwort(fall='u-2', stellen=[[1, None, 0, 7, 'Podcast']]), antwort(fall='u-3'), antwort(fall='u-4', stellen=[[1, None, 0, 5, 'Rand']])]
+        self.assertEqual(schwache_stellen(ein, erg, 6), [
             {'art': 'methode', 'stichwort': 'lerntheke', 'anzahl': 2, 'nichts_passt': 1, 'naechste': ['m1'], 'stellen': ['u-0#1', 'u-1#1']},
             {'art': 'methode', 'stichwort': 'podcast', 'anzahl': 1, 'nichts_passt': 1, 'naechste': [], 'stellen': ['u-2#1']}])
+
+
+class Eingabe(unittest.TestCase):
+    def test_kandidaten_je_stapel_nur_einmal_beschrieben(self):
+        t = eingabetext([EIN, {**EIN, 'fall': 'u-2', 'stellen': [{'nr': 1, 'art': 'phase', 'text': 'Phase 1'}, *[{**EIN['stellen'][0], 'nr': 2}]]}])
+        self.assertEqual(t.count('m1: Eins'), 1)
+        self.assertIn('=== FALL u-2 ===\nAblauf\n', t)
+        self.assertIn('2 | methode | x | m1, m2', t)
+        self.assertIn('1 | phase | Phase 1\n', t)
+
+
+class Antworten(unittest.TestCase):
+    def test_ein_kaputter_fall_kostet_nicht_den_stapel(self):
+        gut = json.dumps(antwort(), ensure_ascii=False)
+        for t in (f'[{gut},{gut}]', f'[{{"fall":"u-0","anfrage":"„so"",}},{gut},\n{gut}', f'Hier:\n```json\n[{gut}\n{gut}]\n```'):
+            with self.subTest(t[:30]):
+                self.assertEqual(lies_antworten(t), [antwort(), antwort()])
+        self.assertEqual(lies_antworten('nichts'), [])
+
+
+class Kontingent(unittest.TestCase):
+    def strom(self, **info):
+        return '\n'.join(json.dumps(d) for d in ({'type': 'system'}, {'type': 'rate_limit_event', 'rate_limit_info': {'status': 'allowed', **info}},
+                                                 {'type': 'result', 'is_error': False, 'result': '[]', 'usage': usage()}))
+
+    def test_strom_liefert_ergebnis_und_kontingent(self):
+        d, k = lies_strom('Warnung\n' + self.strom(resetsAt=99, isUsingOverage=False, unifiedWindows={'five_hour': {'utilization': 0.4, 'resetsAt': 50}}))
+        self.assertEqual((d['result'], k['fenster']['five_hour'], k['kostenpflichtig'], k['abgelehnt']), ('[]', (0.4, 50), False, False))
+
+    def lauf(self, antworten, n=3, voll=0.95):
+        warten, rufe, ein = [], [], [{**EIN, 'fall': f'u-{i}'} for i in range(n)]
+
+        def ruf(faelle):
+            rufe.append(1)
+            k = antworten[min(len(rufe), len(antworten)) - 1]
+            if isinstance(k, Exception):
+                raise k
+            return [antwort(fall=d['fall']) for d in faelle], {**usage(), 'kontingent': k}
+        with tempfile.TemporaryDirectory() as o:
+            stand = arbeite(ein, os.path.join(o, 'a.jsonl'), ruf, ERLAUBT, stapel=1, parallel=1, warte=warten.append, uhr=lambda: 1000, voll=voll)
+        return stand, warten, len(rufe)
+
+    def k(self, anteil=0.1, **mehr):
+        return {'fenster': {'five_hour': (anteil, 1600)}, 'kostenpflichtig': False, 'abgelehnt': False, 'zurueck': 1600, **mehr}
+
+    def test_volles_kontingent_wartet_und_macht_weiter(self):
+        stand, warten, rufe = self.lauf([self.k(0.97), self.k()])
+        self.assertEqual((stand['fertig'], rufe, len(warten)), (3, 3, 1))
+        self.assertGreaterEqual(warten[0], 600)
+
+    def test_abgelehnter_aufruf_wartet_und_wird_wiederholt(self):
+        from beschriften import Kontingentende
+        stand, warten, _ = self.lauf([Kontingentende(self.k(1.0, abgelehnt=True)), self.k()])
+        self.assertEqual((stand['fertig'], len(warten)), (3, 1))
+
+    def test_langes_warten_haelt_an_statt_tagelang_zu_schlafen(self):
+        k = {**self.k(), 'fenster': {'seven_day': (0.81, 1000 + 6 * 86400)}}
+        stand, warten, rufe = self.lauf([k], voll=0.8)
+        self.assertEqual((stand['fertig'], rufe, warten), (1, 1, []))
+        self.assertIn('81 %', stand['angehalten'])
+
+    def test_kostenpflichtig_haelt_sofort_an(self):
+        stand, warten, rufe = self.lauf([self.k(kostenpflichtig=True)])
+        self.assertEqual((rufe, warten), (1, []))
+        self.assertIn('kostenpflichtig', stand['angehalten'])
 
 
 if __name__ == '__main__':

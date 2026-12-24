@@ -1,22 +1,26 @@
 """Beschriftet Unterrichtsabläufe mit einem Claude-Modell: Stundenmerkmale, Kurzanfrage, Ketten und FMT-Elemente.
 
   python scripts/kettenfix/vergleich/beschriften.py <eingaben.jsonl> <ergebnis.jsonl> --anweisung=<datei.md> --modell=<id>
-      --grenze=<Tokens> [--stapel=10] [--parallel=6] [--aufwand=low] [--schwach=<schwache-stellen.jsonl>]
+      --grenze=<Tokens> [--stapel=10] [--parallel=6] [--aufwand=low] [--voll=0.95] [--schwach=<luecken.jsonl> --luecke=6]
 
 Eingabe je Zeile: fall, text (gekürzter Ablauf) und stellen: [{nr, art, text, kandidaten: ["<id>: <Name>", …]}].
 Ohne kandidaten gilt das feste Vokabular der Elementart (GESCHLOSSEN, bei art „kette“ alle Ketten); es steht in der Anweisung.
 Das Modell antwortet je Stapel mit einer JSON-Liste aus
-  {"fall", "anfrage", "merkmale": {…, "kette"}, "kette_ok": […], "stellen": [[nr, "<id>"|null, Passung, "Stichwort"], …]}
+  {"fall", "anfrage", "merkmale": {…, "kette"}, "kette_ok": […], "stellen": [[nr, "<id>"|null, Passung], [nr, "<id>"|null, Passung, Lücke, "Stichwort"], …]}
 
-Passung des Elements zur Stelle (nicht die Sicherheit des Modells): 3 passt genau, 2 mit Abstrichen, 1 nur notdürftig,
-0 kein Kandidat passt (id null). Bei 0 und 1 nennt ein Stichwort, was fehlt. Ist eine Ansatz-Stelle
-gar kein Ansatz (Lernziel, Material, Regel), lautet die Antwort [nr, "kein-ansatz", null]. Ob dem Katalog etwas fehlt oder nur der
-richtige Kandidat nicht dabei war, klärt danach ein Abgleich mit dem ganzen Katalog.
+Zwei getrennte Angaben, beide 0 bis 10. Passung: wie gut das Element die Stelle trifft (10 genau, 7 kleine Abstriche, 4 nur der
+Grundgedanke, 0 kein Kandidat, id null). Lücke, nur bei Passung bis 4: wie sehr die Stelle ein eigenes, wiederverwendbares
+didaktisches Element zeigt, das kein Kandidat abdeckt (0 Randdetail, 3 Variante, 6 eigenes Element als Nebensache, 9 bis 10 trägt
+die Phase). Ab Lücke 3 nennt ein Stichwort das Element. Ist eine Ansatz-Stelle gar kein Ansatz (Lernziel, Material, Regel), lautet
+die Antwort [nr, "kein-ansatz", null]. Ob dem Katalog etwas fehlt oder nur der richtige Kandidat nicht dabei war, klärt danach ein
+Abgleich mit dem ganzen Katalog.
 
 Aufruf über „claude -p“ ohne Werkzeuge, Einstellungen, MCP und Projektdateien, damit nur Anweisung und Stapel bezahlt
 werden. Jede geprüfte Antwort wird sofort angehängt; derselbe Aufruf setzt fort. Ungültige Antworten werden einmal
 wiederholt; ist nur höchstens ein Viertel der Stellen unbrauchbar, bleibt der Ablauf und diese Stellen heißen „ungültig“.
-Hält an, wenn --grenze (alle Tokens dieses Laufs, laufende Stapel mitgerechnet) erreicht oder das Kontingent aufgebraucht ist.
+Hält an, wenn --grenze (alle Tokens dieses Laufs, laufende Stapel mitgerechnet) erreicht ist, die Anmeldung fehlt oder Aufrufe
+kostenpflichtig würden. Ist das Kontingent des Abos fast voll, wartet der Lauf bis zur Rücksetzzeit
+und beginnt mit einem Stapel; liegt sie mehr als sechs Stunden entfernt, hält er an.
 """
 import collections
 import json
@@ -27,9 +31,12 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 ARTEN_VERBRAUCH = ('input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens')
+VOLL, LANGE = 0.95, 6 * 3600  # ab dieser Auslastung eines Kontingentfensters warten; liegt die Rücksetzzeit ferner, anhalten
+WEICH, LUECKE_MIT_WORT = 4, 3  # bis zu dieser Passung wird die Lücke bewertet; ab dieser Lücke mit Stichwort
 ANHALTEN = ('limit', 'authenticat', 'signed in', 'log in', 'credit')
 GESCHLOSSEN = {
     'phase': {'orientierung', 'erwerb', 'verstehen', 'anwendung', 'problemloesen', 'konsolidierung', 'metakognition', 'diagnose',
@@ -55,6 +62,60 @@ def ist_kein_ansatz(text):
     return bool(SIEB_NAME.search(name) or SIEB_ZIEL.search(beschreibung))
 
 
+def ist_wert(x):
+    return type(x) is int and 0 <= x <= 10
+
+
+class Kontingentende(RuntimeError):
+    """Das Abo-Kontingent lehnt weitere Aufrufe ab; kontingent wie aus lies_strom."""
+
+    def __init__(self, kontingent):
+        super().__init__('Kontingent aufgebraucht')
+        self.kontingent = kontingent
+
+
+def lies_strom(text):
+    """(Ergebnis, Kontingent) aus der stream-json-Ausgabe; das Kontingent nennt je Fenster Auslastung und Rücksetzzeit."""
+    ergebnis = kontingent = None
+    for z in text.splitlines():
+        try:
+            d = json.loads(z)
+        except ValueError:
+            continue
+        if isinstance(d, dict) and d.get('type') == 'result':
+            ergebnis = d
+        elif isinstance(d, dict) and d.get('type') == 'rate_limit_event':
+            i = d['rate_limit_info']
+            kontingent = {'fenster': {n: (f.get('utilization') or 0, f.get('resetsAt')) for n, f in (i.get('unifiedWindows') or {}).items()},
+                          'zurueck': i.get('resetsAt'), 'kostenpflichtig': bool(i.get('isUsingOverage')), 'abgelehnt': i.get('status') == 'rejected'}
+    return ergebnis, kontingent
+
+
+def lies_antworten(text):
+    """Alle lesbaren Fall-Objekte der Antwort; ein Formfehler in einem Fall kostet die übrigen nicht."""
+    antworten, lese = [], json.JSONDecoder().raw_decode
+    for m in re.finditer(r'\{\s*"fall"', text):
+        try:
+            antworten.append(lese(text, m.start())[0])
+        except ValueError:
+            pass
+    return antworten
+
+
+def eingabetext(faelle):
+    """Ein Stapel als knapper Text: jede Kandidatenbeschreibung nur einmal, je Stelle eine Zeile „nr | art | text | kandidaten“."""
+    namen = dict(k.split(': ', 1) for d in faelle for s in d['stellen'] for k in s.get('kandidaten', []))
+    teile = ['ELEMENTE (Kennung: Name)', *(f'{k}: {n}' for k, n in sorted(namen.items()))]
+    for d in faelle:
+        teile += ['', f'=== FALL {d["fall"]} ===', d['text'], 'Stellen:']
+        for s in d['stellen']:
+            zeile = [str(s['nr']), s['art'], ' '.join(s['text'].replace('|', '/').split())]
+            if 'kandidaten' in s:
+                zeile.append(', '.join(k.split(': ', 1)[0] for k in s['kandidaten']) or '–')
+            teile.append(' | '.join(zeile))
+    return '\n'.join(teile) + '\n'
+
+
 def aufteilen(liste, n):
     return [liste[i:i + n] for i in range(0, len(liste), n)]
 
@@ -78,30 +139,37 @@ def pruefe(a, ein, erlaubt):
         if sorted(s[0] for s in a['stellen']) != sorted(soll):
             return f'Stellen {sorted(soll)} erwartet'
         art = {s['nr']: s['art'] for s in ein['stellen']}
-        for nr, element, passung, *stichwort in a['stellen']:
+        for nr, element, passung, *rest in a['stellen']:
             if element == KEIN_ANSATZ:
                 if art[nr] != 'ansatz':
                     return f'Stelle {nr}: {KEIN_ANSATZ} gilt nur bei Ansätzen'
                 if passung is not None:
                     return f'Stelle {nr}: {KEIN_ANSATZ} steht ohne Passung'
                 continue
-            if passung not in (0, 1, 2, 3):
+            if not ist_wert(passung):
                 return f'Stelle {nr}: Passung {passung}'
             if (passung == 0) != (element is None):
                 return f'Stelle {nr}: Passung 0 nur ohne Element'
             if element is not None and element not in soll[nr]:
                 return f'Stelle {nr}: {element} war kein Kandidat'
-            if passung < 2 and not (stichwort and str(stichwort[0]).strip()):
-                return f'Stelle {nr}: Stichwort fehlt'
+            if passung <= WEICH:
+                if not rest:
+                    return f'Stelle {nr}: Lücke fehlt'
+                if not ist_wert(rest[0]):
+                    return f'Stelle {nr}: Lücke {rest[0]}'
+                if rest[0] >= LUECKE_MIT_WORT and not str((rest + [None])[1] or '').strip():
+                    return f'Stelle {nr}: Stichwort fehlt'
     except (TypeError, KeyError, ValueError, AttributeError, IndexError) as e:
         return f'falsche Form: {type(e).__name__} {e}'
     return None
 
 
 def bereinige(a):
-    """Zwei harmlose Formfehler: „kennung: Name“ statt Kennung und ein Element trotz Passung 0 („nichts passt“)."""
+    """Harmlose Formfehler: „kennung: Name“ statt Kennung, ein Element trotz Passung 0, eine Lücke trotz guter Passung."""
     if isinstance(a, dict) and isinstance(a.get('stellen'), list):
         for s in a['stellen']:
+            if isinstance(s, list) and len(s) > 3 and ist_wert(s[2]) and s[2] > WEICH:
+                del s[3:]
             if isinstance(s, list) and len(s) > 1 and isinstance(s[1], str):
                 s[1] = s[1].split(':', 1)[0].strip()
                 if s[1] != KEIN_ANSATZ and len(s) > 2 and s[2] == 0:
@@ -126,7 +194,7 @@ def rette(a, ein, erlaubt):
     return ({**a, 'stellen': neu}, schlecht) if schlecht * 4 <= len(neu) else None
 
 
-def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versuche=2):
+def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versuche=2, warte=time.sleep, uhr=time.time, voll=VOLL):
     """Beschriftet alle noch fehlenden Fälle; rufe(stapel) liefert (Antworten, usage) oder wirft."""
     fertig = set()
     if os.path.exists(aus):
@@ -135,12 +203,38 @@ def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versu
     open(aus, 'a', encoding='utf8').close()  # auch ohne ein einziges Ergebnis lesbar
     schloss, verbrauch = threading.Lock(), collections.Counter()
     stand = {'fertig': len(fertig), 'offen': {}, 'angehalten': None, 'stellen_ungueltig': 0}
-    laufend = [0]
+    laufend, pause = [0], [0]  # pause: Uhrzeit, bis zu der das Kontingent voll ist
+    einzeln = threading.Lock()  # nach einer Pause geht zuerst nur ein Stapel hinaus
+
+    def merke(k):
+        """Kontingent auswerten (im Schloss)."""
+        if not k:
+            return
+        stand['kontingent'] = k['fenster']
+        if k['kostenpflichtig']:
+            stand['angehalten'] = 'Aufrufe würden kostenpflichtig'
+        for name, (a, z) in k['fenster'].items():
+            if a >= voll and z and z - uhr() > LANGE and not stand['angehalten']:
+                stand['angehalten'] = f'Kontingent {name} bei {100 * a:.0f} %'
+        volle = [z for a, z in k['fenster'].values() if a >= voll and z] or ([k['zurueck'] or uhr() + 1800] if k['abgelehnt'] else [])
+        if volle:
+            pause[0] = max(pause[0], *volle)
 
     def summe():
         return sum(verbrauch[k] for k in ARTEN_VERBRAUCH)
 
     def bearbeite(faelle):
+        if pause[0]:
+            with einzeln:
+                if pause[0] and not stand['angehalten']:
+                    dauer = max(0, pause[0] - uhr()) + 60
+                    print(f'Kontingent voll, warte {dauer / 60:.0f} min', flush=True)
+                    warte(dauer)
+                    pause[0] = 0
+                    return einmal(faelle)
+        einmal(faelle)
+
+    def einmal(faelle):
         with schloss:
             # laufende Stapel mitrechnen, sonst überschreiten sie die Grenze noch nach dem Anhalten
             je_stapel = summe() / verbrauch['aufrufe'] if verbrauch['aufrufe'] else 0
@@ -155,12 +249,16 @@ def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versu
             with schloss:
                 laufend[0] -= 1
                 stand['offen'].update({d['fall']: str(e)[:300] for d in faelle})
-                if any(w in str(e).lower() for w in ANHALTEN):
+                if isinstance(e, Kontingentende):
+                    merke(e.kontingent)
+                    abgelehnt[0] = True
+                elif any(w in str(e).lower() for w in ANHALTEN):
                     stand['angehalten'] = str(e)[:300]
             return
         je = {a.get('fall'): bereinige(a) for a in antworten if isinstance(a, dict)}
         with schloss, open(aus, 'a', encoding='utf8', newline='\n') as f:
             laufend[0] -= 1
+            merke(usage.get('kontingent'))
             verbrauch.update({k: usage.get(k) or 0 for k in ARTEN_VERBRAUCH})
             verbrauch.update({'aufrufe': 1, 'denken': (usage.get('output_tokens_details') or {}).get('thinking_tokens') or 0,
                               'dauer_ms': usage.get('dauer_ms') or 0})
@@ -184,24 +282,27 @@ def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versu
                 stand['angehalten'] = 'Tokengrenze erreicht'
             print(f'{len(fertig)} von {len(eingaben)}, {summe()} Tokens', flush=True)
 
-    for _ in range(versuche):
+    abgelehnt = [False]
+    while versuche:
         rest = [d for d in eingaben if d['fall'] not in fertig]
         if not rest or stand['angehalten']:
             break
+        abgelehnt[0] = False
         with ThreadPoolExecutor(parallel) as p:
             list(p.map(bearbeite, aufteilen(rest, stapel)))
+        versuche -= not abgelehnt[0]  # vom Kontingent abgelehnte Stapel zählen nicht als Versuch
     stand['verbrauch'] = dict(verbrauch)
     return stand
 
 
-def schwache_stellen(eingaben, ergebnisse):
-    """Stellen mit Passung 0 oder 1, gruppiert nach Elementart und Stichwort, häufigste zuerst."""
+def schwache_stellen(eingaben, ergebnisse, schwelle):
+    """Stellen mit einer Lücke ab der Schwelle, gruppiert nach Elementart und Stichwort, häufigste zuerst."""
     art = {(d['fall'], s['nr']): s['art'] for d in eingaben for s in d['stellen']}
     gruppen = {}
     for a in ergebnisse:
-        for nr, element, passung, *stichwort in a['stellen']:
-            if passung is not None and passung < 2:
-                k = (art[a['fall'], nr], ' '.join(str(stichwort[0]).casefold().split()))
+        for nr, element, passung, *rest in a['stellen']:
+            if passung is not None and rest and rest[0] >= schwelle:
+                k = (art[a['fall'], nr], ' '.join(str(rest[1]).casefold().split()))
                 g = gruppen.setdefault(k, {'art': k[0], 'stichwort': k[1], 'anzahl': 0, 'nichts_passt': 0, 'naechste': [], 'stellen': []})
                 g['anzahl'] += 1
                 g['nichts_passt'] += passung == 0
@@ -217,23 +318,21 @@ def claude(anweisung, modell, aufwand):
         raise SystemExit('claude nicht gefunden')
 
     def rufe(faelle):
-        felder = ('fall', 'text', 'stellen')
-        frage = json.dumps([{k: d[k] for k in felder} for d in faelle], ensure_ascii=False, separators=(',', ':'))
         r = subprocess.run([programm, '-p', '--model', modell, '--effort', aufwand, '--safe-mode', '--strict-mcp-config', '--tools', '',
-                            '--no-session-persistence', '--output-format', 'json', '--system-prompt-file', anweisung],
-                           input=frage, capture_output=True, text=True, encoding='utf8', cwd=leer, timeout=900)
-        try:
-            d = json.loads(r.stdout)
-        except ValueError:
-            raise RuntimeError((r.stderr or r.stdout or 'keine Antwort').strip()[-300:]) from None
+                            '--no-session-persistence', '--output-format', 'stream-json', '--verbose', '--system-prompt-file', anweisung],
+                           input=eingabetext(faelle), capture_output=True, text=True, encoding='utf8', cwd=leer, timeout=900)
+        d, kontingent = lies_strom(r.stdout)
+        if (not d or d.get('is_error')) and kontingent and kontingent['abgelehnt']:
+            raise Kontingentende(kontingent)
+        if not d:
+            raise RuntimeError((r.stderr or r.stdout or 'keine Antwort').strip()[-300:])
         if d.get('is_error'):
             raise RuntimeError(str(d.get('result')))
-        t = d['result']
-        try:
-            antworten = json.loads(t[t.index('['):t.rindex(']') + 1])
-        except ValueError:
-            antworten = []  # zählt als ungültig, der Verbrauch bleibt erfasst
-        return antworten, {**d['usage'], 'dauer_ms': d.get('duration_ms')}
+        antworten = lies_antworten(d['result'])
+        if len(antworten) < len(faelle):  # zur Ursachensuche; der Verbrauch bleibt erfasst
+            with open(os.path.join(tempfile.gettempdir(), 'beschriften-unlesbar.txt'), 'a', encoding='utf8') as f:
+                f.write(f'##### {len(antworten)} von {len(faelle)} gelesen, Ende: {d.get("stop_reason")}\n{d["result"]}\n')
+        return antworten, {**d['usage'], 'dauer_ms': d.get('duration_ms'), 'kontingent': kontingent}
     return rufe
 
 
@@ -245,10 +344,10 @@ def main():
     alt = lies(os.path.join(SETFIT, 'daten-final.jsonl'))
     erlaubt = {z: w - {None} for z, w in vokabular(alt).items()}
     stand = arbeite(eingaben, aus, claude(os.path.abspath(schalter['anweisung']), schalter['modell'], schalter.get('aufwand', 'low')),
-                    erlaubt, int(schalter.get('stapel', 10)), int(schalter.get('parallel', 6)), int(schalter['grenze']))
+                    erlaubt, int(schalter.get('stapel', 10)), int(schalter.get('parallel', 6)), int(schalter['grenze']), voll=float(schalter.get('voll', VOLL)))
     print(json.dumps(stand, ensure_ascii=False, indent=1))
     if 'schwach' in schalter:
-        schreibe(schalter['schwach'], schwache_stellen(eingaben, lies(aus)))
+        schreibe(schalter['schwach'], schwache_stellen(eingaben, lies(aus), int(schalter.get('luecke', 6))))
 
 
 if __name__ == '__main__':

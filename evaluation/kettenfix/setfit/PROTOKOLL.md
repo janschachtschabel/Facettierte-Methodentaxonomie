@@ -431,3 +431,43 @@ Die automatischen Lernhandlungen sollten deshalb nicht ungeprüft übernommen we
   eigens geschrieben werden.
 
 Schwache Stellen nach Themen: `schwache-stellen.md`.
+
+## Neue Skala: Passung und Lücke getrennt (24.12.2026)
+
+**Anlass:** Mit der alten Skala (0 bis 3) schlugen 94 % der 127 zufälligen Abläufe an (mindestens eine Stelle mit Passung 0 oder 1; mindestens
+zwei: 75 %, drei: 53 %). Nur Passung 0: 72, 34 und 12 %. Bei allen 635: 95, 80, 59 % und 70, 35, 14 %. Eine Schwelle war damit nicht möglich.
+
+**Neu:** Passung 0 bis 10 (wie gut das Element trifft) und, nur bei Passung bis 4, Lücke 0 bis 10 (ob dort ein eigenes, wiederverwendbares
+Element fehlt). „Keine Lücke“ ist in der Anweisung der Normalfall. Kandidatennamen stehen je Stapel nur einmal, Stellen als knappe Zeilen.
+
+**Erprobung:** 60 der 127 zufälligen Abläufe, 40 davon zweimal (geplant waren 20). Rund 530.000 Tokens. Die Grenzen standen vorher fest.
+
+| Bedingung | Grenze | Ergebnis |
+|---|---|---|
+| (a) Werte streuen | nicht auf einem Wert | Passung streut über 0 bis 10; **Lücke ballt sich auf 0, 3 und 6** |
+| (b) Anschlag je Ablauf an einer Schwelle | höchstens etwa 20 % | Lücke ab 6: 20 % (ab 3: 70 %, ab 7: 3 %) |
+| (c) über der Schwelle berechtigt | 80 % von 30 | 17 von 19 (89 %): 13 echte Lücken, 4 mit fehlendem Kandidaten. **Es gab nur 19 Stellen** |
+| (d) unter der Schwelle übersehen | höchstens 20 % von 30 | 4 von 30 (13 %) |
+| (e) doppelte Bewertung gleich, gemeinsame schwache Stellen | 80 % | 49 von 54 (91 %) |
+| (f) Passung 8 bis 10 berechtigt | 80 % von 30 | 28 von 30 (93 %) |
+| Merkmale und Kette wie in der ersten Beschriftung | rund 0,84 | 0,877 |
+
+**Einschränkungen**
+
+- **(e) klingt besser, als es ist.** Die meisten Stellen liegen beide Male unter der Schwelle. Von 14 Stellen, die mindestens einmal
+  darüber lagen, taten das nur 4 beide Male. Eine einzelne Meldung ist deshalb kein Beleg für eine Lücke; auszuwerten sind Themen, die in vielen
+  Abläufen wiederkehren.
+- **Die Lücke ist praktisch dreistufig.** Fast alle Werte sind 0, 3 oder 6, also die Anker der Anweisung. Eine feinere Schwelle als „ab 6“
+  gibt es kaum.
+- Die Stichproben hat eine KI gelesen, ohne die Werte vorher zu sehen (die letzten 7 Stellen über der Schwelle mit Werten). Vier Urteile
+  („Kandidat fehlte“) stützen sich auf den Abgleich mit dem Katalog.
+
+**Verbrauch der 635 Abläufe mit der alten Eingabe**
+
+- Je gültigem Ablauf 7.195 Tokens im großen Lauf: neue Eingabe (Cache-Schreiben) 4.376, Cache-Lesen 1.224, Ausgabe 1.595, davon Denken 702.
+- Eingabe 6.924 Zeichen je Ablauf: Ablauftext 28 %, Stellentexte 37 %, Kandidaten 20 % (Methoden 12, Ansätze 8), Form und Nummern 16 %.
+- 25,1 Stellen je Ablauf; 4,0 Kandidaten je Methoden-Stelle, 2,0 je Ansatz-Stelle. 69 % der Kandidatenzeichen standen im selben Stapel mehrfach,
+  über alle Abläufe 99 % (239 verschiedene Kandidaten).
+- Ausgabe 1.410 Zeichen je Ablauf: Elemente 42 %, Merkmale und Ketten 23 %, Kurzanfrage 23 %, Stichwörter 7 %, Rest 5 %.
+- Der Anteil verworfener Antworten ist nicht getrennt erfasst; der Lauf brauchte 75 Aufrufe, für 700 Abläufe wären 70 nötig gewesen.
+- Mit der neuen Eingabe kostet ein Ablauf rund 5.600 Tokens (erste 140 des großen Laufs).
