@@ -1,0 +1,77 @@
+{
+ "variante": "v5-knn-alle",
+ "verfahren": "moz-embeddings-de-en, kNN, Parameter per 5-fach-KV im Training",
+ "trainingsfaelle": 1638,
+ "ziele": {
+  "ausgangspunkt": {
+   "n_test": 710,
+   "klassen": 8,
+   "genauigkeit": 0.5014,
+   "makro_f1": 0.3659,
+   "mehrheitsklasse_genauigkeit": 0.4366
+  },
+  "arbeitsgegenstand": {
+   "n_test": 710,
+   "klassen": 14,
+   "genauigkeit": 0.3662,
+   "makro_f1": 0.3651,
+   "mehrheitsklasse_genauigkeit": 0.3394
+  },
+  "hauptarbeitsform": {
+   "n_test": 710,
+   "klassen": 13,
+   "genauigkeit": 0.2873,
+   "makro_f1": 0.2671,
+   "mehrheitsklasse_genauigkeit": 0.1831
+  },
+  "stundenprodukt": {
+   "n_test": 710,
+   "klassen": 6,
+   "genauigkeit": 0.3394,
+   "makro_f1": 0.2649,
+   "mehrheitsklasse_genauigkeit": 0.3761
+  },
+  "stundenfunktion": {
+   "n_test": 710,
+   "klassen": 7,
+   "genauigkeit": 0.7606,
+   "makro_f1": 0.1983,
+   "mehrheitsklasse_genauigkeit": 0.8056
+  },
+  "sozialform": {
+   "n_test": 710,
+   "klassen": 6,
+   "genauigkeit": 0.262,
+   "makro_f1": 0.2202,
+   "mehrheitsklasse_genauigkeit": 0.4014
+  },
+  "vorlauf": {
+   "n_test": 710,
+   "klassen": 2,
+   "genauigkeit": 0.9746,
+   "makro_f1": 0.4936,
+   "mehrheitsklasse_genauigkeit": 0.9761
+  },
+  "zielart": {
+   "n_test": 710,
+   "klassen": 12,
+   "genauigkeit": 0.3873,
+   "makro_f1": 0.3057,
+   "mehrheitsklasse_genauigkeit": 0.3423
+  },
+  "handlung": {
+   "n_test": 710,
+   "klassen": 24,
+   "genauigkeit": 0.2408,
+   "makro_f1": 0.1858,
+   "mehrheitsklasse_genauigkeit": 0.1507
+  },
+  "kette": {
+   "n_test": 704,
+   "klassen": 33,
+   "genauigkeit": 0.2301,
+   "makro_f1": 0.1388,
+   "mehrheitsklasse_genauigkeit": 0.223
+  }
+ }
+}
