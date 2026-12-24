@@ -16,7 +16,7 @@ const KOOPERATION: Record<string, string> = { positive_interdependence: 'Positiv
 const AUFGABENRAHMEN: Record<string, string> = { 'context.actual': 'Authentisch', 'context.simulated': 'Simuliert', 'context.abstract': 'Abstrakt' };
 const BEREICH: Record<string, string> = {
   'sector.early': 'Frühe Bildung', 'sector.school': 'Schule', 'sector.vocational': 'Berufliche Bildung', 'sector.higher': 'Hochschule',
-  'sector.adult': 'Erwachsenenbildung', 'sector.informal': 'Außerschulische Bildung'
+  'sector.adult': 'Erwachsenenbildung', 'sector.informal': 'Informelles Lernen'
 };
 /** Kennungen, deren Schreibweise sich nicht aus der Kennung ergibt: Umlaute, Eigennamen, Zusammensetzungen. */
 const WORT: Record<string, string> = {

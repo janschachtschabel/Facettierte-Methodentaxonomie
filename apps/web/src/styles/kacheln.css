@@ -369,3 +369,9 @@ button.kachel[aria-expanded='true'] {
   background: var(--surface-2);
   box-shadow: inset 0 0 0 1px var(--rule);
 }
+
+/* Zeichen mit Erklärung beim Überfahren liegen über der Klickfläche des Titels. */
+article.kachel :is(.grade, .kachel-eckdaten [title], .kachel-marken [title]) {
+  position: relative;
+  z-index: 1;
+}

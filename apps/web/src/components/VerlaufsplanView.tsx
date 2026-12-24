@@ -133,7 +133,7 @@ export function VerlaufsplanView({
             {lead || (
               <>
                 Jede Zeile ist eine Phase mit ihrer Methode: {spalteLehrende} und {spalteLernende}. Alle Angaben stammen aus
-                der Methodendatenbank, ohne KI.
+                des Methodenkatalogs, ohne KI.
               </>
             )}
           </p>

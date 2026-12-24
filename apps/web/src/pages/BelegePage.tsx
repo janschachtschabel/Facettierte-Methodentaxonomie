@@ -217,7 +217,7 @@ export function BelegePage() {
         </KachelListe>
       )}
       {aussage && (
-        <Seitenpanel id="beleg-details" titel={aussage.methode} onSchliessen={panel.schliessen}>
+        <Seitenpanel key={aussage.id} id="beleg-details" titel={aussage.methode} onSchliessen={panel.schliessen}>
           <p className="kachel-marken">
             <span className="range-badge">Grad {aussage.grad}</span>
             <span className="status-badge">{BEZUG_TEXT[aussage.bezug]}</span>

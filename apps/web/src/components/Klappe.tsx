@@ -1,5 +1,5 @@
 import '../styles/klappe.css';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 
 /** Öffnet alle Klappen, in denen das Ziel steckt oder die es selbst enthält, und rollt hin. */
 export function oeffneZiel(id: string) {
@@ -27,8 +27,21 @@ export function Klappe({ kopf, kurz, children }: { kopf: ReactNode; kurz: string
   );
 }
 
+/** Setzt den Fokus an die Überschrift des Ziels, damit die Tastatur dort weitergeht und nicht in der Sprungleiste. */
+function fokussiere(id: string) {
+  const ziel = document.getElementById(id);
+  const kopf = ziel?.querySelector<HTMLElement>(':scope > details > summary') ?? ziel?.querySelector<HTMLElement>('h2') ?? ziel;
+  if (!kopf) return;
+  if (kopf.tagName !== 'SUMMARY') kopf.tabIndex = -1;
+  kopf.focus({ preventScroll: true });
+}
+
 /** „Auf dieser Seite“: Sprungleiste einer langen Seite. Ein zugeklapptes Ziel geht beim Sprung auf. */
 export function Sprungleiste({ ziele, label = 'Auf dieser Seite' }: { ziele: Array<[string, string]>; label?: string }) {
+  // Der Inhalt kommt erst nach dem Laden des Katalogs: Eine Sprungmarke aus der Adresse gilt, sobald die Leiste steht.
+  useEffect(() => {
+    if (window.location.hash) oeffneZiel(decodeURIComponent(window.location.hash.slice(1)));
+  }, []);
   return (
     <nav className="sprungleiste no-print" aria-label={label}>
       <span aria-hidden="true">{label}</span>
@@ -38,9 +51,11 @@ export function Sprungleiste({ ziele, label = 'Auf dieser Seite' }: { ziele: Arr
             <a
               href={`#${id}`}
               onClick={(e) => {
+                if (e.ctrlKey || e.metaKey || e.shiftKey) return;
                 e.preventDefault();
                 window.history.replaceState(window.history.state, '', `#${id}`);
                 oeffneZiel(id);
+                fokussiere(id);
               }}
             >
               {text}

@@ -131,12 +131,13 @@ describe('Katalog-Arten als eigene Seiten', () => {
     expect(readFileSync(path.join(__dirname, '../src/styles/kacheln.css'), 'utf8')).not.toMatch(/first-child[^{]*\{[^}]*span/);
   });
 
-  it('Lange Listen: zuerst 48 Kacheln, „Weitere anzeigen“ und „Alle“ zeigen mehr; eine neue Suche beginnt vorn', () => {
+  it('Lange Listen: zuerst 48 Kacheln, „Weitere anzeigen“ und „Alle“ zeigen mehr; eine neue Suche beginnt vorn', async () => {
     const { container } = zeige('/katalog/belege');
     const n = () => container.querySelectorAll('.kachel').length;
     expect(n()).toBe(48);
     fireEvent.click(screen.getByRole('button', { name: 'Weitere 48 anzeigen' }));
     expect(n()).toBe(96);
+    await vi.waitFor(() => expect(container.querySelectorAll('.kachel')[48]).toBe(document.activeElement));
     // Ein offenes Panel ändert die Länge nicht.
     fireEvent.click(container.querySelectorAll('.kachel')[60]!);
     expect(n()).toBe(96);
@@ -145,9 +146,9 @@ describe('Katalog-Arten als eigene Seiten', () => {
   });
 
   it('Teilgruppen-Regeln: der Umschalter zeigt die Regeln als Kacheln, das Panel nennt die Lernvoraussetzungen', async () => {
-    const { container } = zeige('/katalog/differenzierung');
+    const { container } = zeige('/katalog/differenzierung?source=planner');
     fireEvent.click(await screen.findByRole('button', { name: /^Teilgruppen-Regeln/ }));
-    expect(ort()).toBe('/katalog/differenzierung?ansicht=regeln');
+    expect(ort()).toBe('/katalog/differenzierung?source=planner&ansicht=regeln');
     expect(container.querySelectorAll('.kachel').length).toBe(art('teilgruppen').anzahl);
     fireEvent.click(screen.getByRole('button', { name: /Sprachstand und Ausdruck/ }));
     expect(screen.getByRole('region', { name: 'Sprachstand und Ausdruck' }).textContent).toContain('dieselbe');

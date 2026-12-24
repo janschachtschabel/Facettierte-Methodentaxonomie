@@ -48,7 +48,7 @@ export function AussagenBalken({ zeilen, sichten }: { zeilen: BalkenZeile[]; sic
     <GrafikRahmen
       breiteRef={ref}
       label="Diagramm: Aussagen je Merkmal"
-      beschriftung={<>Das Diagramm zeigt, wie viele Aussagen der Methodendatenbank jedes Merkmal trägt; Merkmale ohne Aussage fehlen.</>}
+      beschriftung={<>Das Diagramm zeigt, wie viele Aussagen des Methodenkatalogs jedes Merkmal trägt; Merkmale ohne Aussage fehlen.</>}
       alternative={
         <table>
           <caption>Aussagen je Merkmal</caption>

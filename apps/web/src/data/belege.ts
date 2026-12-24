@@ -75,6 +75,13 @@ export function belegAussagen(bundle: Quelle): BelegAussage[] {
   return liste.sort((a, b) => GRADE.indexOf(a.grad) - GRADE.indexOf(b.grad) || a.methode.localeCompare(b.methode, 'de'));
 }
 
+/** Kurze feste Kennung aus einem Text (FNV-1a, 32 Bit). */
+const kurzHash = (t: string) => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(36);
+};
+
 /** Alle Quellen, nach Titel; je Titel und Adresse ein Eintrag mit den Methoden, die sie nennen. */
 export function belegQuellen(bundle: Quelle): BelegQuelle[] {
   const gefunden = new Map<string, BelegQuelle>();
@@ -90,8 +97,8 @@ export function belegQuellen(bundle: Quelle): BelegQuelle[] {
     }
   }
   const sortiert = [...gefunden.values()].sort((a, b) => a.titel.localeCompare(b.titel, 'de') || (a.url ?? '').localeCompare(b.url ?? ''));
-  // Kennungen nach der Sortierung vergeben, damit sie unabhängig von der Reihenfolge im Bündel bleiben.
-  return sortiert.map((q, i) => ({ ...q, id: `quelle-${i + 1}` }));
+  // Die Kennung steht in der Adresse des Seitenpanels: aus Titel und Adresse gebildet, bleibt sie bei neuen Quellen gleich.
+  return sortiert.map((q) => ({ ...q, id: `quelle-${kurzHash(`${q.titel}\u0000${q.url ?? ''}`)}` }));
 }
 
 export function belegZahlen(bundle: Quelle): BelegZahlen {

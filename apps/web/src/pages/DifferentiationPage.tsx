@@ -190,6 +190,18 @@ export function DifferentiationPage() {
   const regelTreffer = teilgruppenRegeln.filter((r) => passtRegel(suche, r)).length;
   const merkmalTreffer = MERKMAL_GRUPPEN.reduce((n, g) => n + g.merkmale.filter((m) => passtMerkmal(suche, m)).length, 0);
 
+  const zeigeAnsicht = (id: 'matrix' | 'regeln') =>
+    setSearchParams(
+      (alt) => {
+        const neu = new URLSearchParams(alt);
+        neu.delete('regel');
+        if (id === 'regeln') neu.set('ansicht', id);
+        else neu.delete('ansicht');
+        return neu;
+      },
+      { replace: true }
+    );
+
   return (
     <div className="page-section mx">
       <header className="mx-kopf">
@@ -233,7 +245,7 @@ export function DifferentiationPage() {
           <ul className="kat-segment" role="group" aria-label="Ansicht">
             {([['matrix', 'Matrix nutzen'], ['regeln', `Teilgruppen-Regeln (${art.anzahl ?? '…'})`]] as const).map(([id, text]) => (
               <li key={id}>
-                <button type="button" aria-pressed={ansicht === id} onClick={() => setSearchParams(id === 'regeln' ? { ansicht: 'regeln' } : {}, { replace: true })}>
+                <button type="button" aria-pressed={ansicht === id} onClick={() => zeigeAnsicht(id)}>
                   {text}
                 </button>
               </li>
@@ -244,8 +256,8 @@ export function DifferentiationPage() {
       {ansicht === 'regeln' && <TeilgruppenRegeln suche={suche} />}
       {ansicht === 'matrix' && merkmalTreffer === 0 && <KeineTreffer />}
 
-      {ansicht === 'matrix' && (
-        <>
+      {/* Bleibt beim Wechsel zu den Regeln bestehen, damit Eingaben und das Szenario aus dem Baukasten nicht verloren gehen. */}
+      <div hidden={ansicht !== 'matrix'}>
       <div className="mx-raster">
         <MatrixAuswahlPanel
           suche={suche}
@@ -374,8 +386,7 @@ export function DifferentiationPage() {
         </summary>
         {altOffen && <SzenarioPruefung />}
       </details>
-        </>
-      )}
+      </div>
     </div>
   );
 }

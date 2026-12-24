@@ -1,4 +1,4 @@
-import { Children, useState, type ReactNode } from 'react';
+import { Children, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/kacheln.css';
 
@@ -163,13 +163,16 @@ export function KachelListe({ label, schluessel, children }: { label: string; sc
   const [, neu] = useState(0);
   const zeigt = laengen.get(merk) ?? jeSchub();
   const rest = kinder.length - zeigt;
+  const liste = useRef<HTMLUListElement>(null);
   const mehr = (n: number) => {
     laengen.set(merk, n);
     neu((x) => x + 1);
+    // Der Knopf rückt weg oder verschwindet: Der Fokus geht an die erste neue Kachel.
+    setTimeout(() => liste.current?.children[zeigt]?.querySelector<HTMLElement>('a, button')?.focus({ preventScroll: true }), 0);
   };
   return (
     <>
-      <ul className="kacheln kacheln--liste" aria-label={label}>
+      <ul ref={liste} className="kacheln kacheln--liste" aria-label={label}>
         {kinder.slice(0, zeigt).map((k, i) => (
           <li key={(k as { key?: string }).key ?? i}>{k}</li>
         ))}

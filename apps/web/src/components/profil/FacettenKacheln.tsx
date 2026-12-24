@@ -88,7 +88,7 @@ export function FacettenDetails({ buendel, f }: { buendel: fmt4.ProfilBuendel; f
           {f.w_felder.map((w, i) => (
             <span key={w}>
               {i > 0 && ', '}
-              <Link to={`/katalog/facetten?wfeld=${w}`} replace>
+              <Link to={`/katalog/facetten?wfeld=${w}&facette=${encodeURIComponent(f.id)}`} replace>
                 {buendel.wFelder.find((x) => x.id === w)?.name ?? w}
               </Link>
             </span>

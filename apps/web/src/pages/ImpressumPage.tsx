@@ -103,7 +103,7 @@ export function ImpressumPage() {
 
       <p className="muted" style={{ fontSize: 14.5, marginTop: 20 }}>
         Wie mit deiner E-Mail umgegangen wird, steht in der <Link to="/datenschutz">Datenschutzerklärung</Link>. Für
-        die Nutzung der Methodendatenbank gelten die <Link to="/nutzungsbedingungen">Nutzungsbedingungen</Link>.
+        die Nutzung des Szenariobaukastens gelten die <Link to="/nutzungsbedingungen">Nutzungsbedingungen</Link>.
       </p>
     </div>
   );
