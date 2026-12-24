@@ -1,7 +1,7 @@
 """Setzt den Datensatz des Modellvergleichs zusammen (nur Standardbibliothek).
 
   python scripts/kettenfix/vergleich/datensatz.py <texte.jsonl> <daten-aus.jsonl> <texte-aus.jsonl> <neu.jsonl>...
-      [--textfeld=text] [--herkunftfeld=herkunft]
+      [--textfeld=text] [--herkunftfeld=herkunft]   (herkunft.id für ein Feld in einem Objekt)
 
 texte.jsonl kommt aus scripts/kettenfix/texte.mts, die neuen Dateien haben das Format von daten-final.jsonl und
 zusätzlich Kurzanfrage und Herkunft. Die Ausgaben sind die Eingaben von mehrkopf_lauf.py (--daten=, texte.jsonl) und
@@ -20,6 +20,17 @@ WURZEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.
 SETFIT = os.path.join(WURZEL, 'evaluation', 'kettenfix', 'setfit')
 
 
+def herkunft(d, feld):
+    """Kennung der Vorlage als Text; „herkunft.id“ greift in ein Objekt. Eigens geschriebene Fälle sind ihre eigene Vorlage."""
+    oben, *innen = feld.split('.')
+    w = o = d.get(oben)
+    for teil in innen:
+        w = w.get(teil) if isinstance(w, dict) else None
+    if w is None and isinstance(o, dict) and o.get('art') == 'eigens-geschrieben':
+        return d['fall']
+    return None if w is None or isinstance(w, dict) else str(w)
+
+
 def baue(alt, texte, neu, s2, textfeld, herkunftfeld, erlaubt=None):
     """(Fälle mit neuem split, Fall → Text) aus den bisherigen und den neuen Fällen."""
     daten, alle = [], {}
@@ -31,7 +42,7 @@ def baue(alt, texte, neu, s2, textfeld, herkunftfeld, erlaubt=None):
             raise ValueError(f'doppelte Kennung: {d["fall"]}')
         alle[d['fall']] = (d.get(textfeld) or '').strip()
         rest = {k: d[k] for k in ('fall', 'satz', 'labels', 'kette_ok') if k in d}
-        daten.append({**rest, 'split': 'train', 'herkunft': d.get(herkunftfeld)})
+        daten.append({**rest, 'split': 'train', 'herkunft': herkunft(d, herkunftfeld)})
     if leer := [f for f, t in alle.items() if not t]:
         raise ValueError(f'{len(leer)} Fälle ohne Text (Textfeld {textfeld}): {", ".join(leer[:5])}')
     if ohne := [d['fall'] for d in daten if 'herkunft' in d and d['herkunft'] is None]:

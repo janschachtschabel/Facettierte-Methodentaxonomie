@@ -1,11 +1,12 @@
 """Gelernte Kettenwahl trainieren (Kettenfix 2026-12-16).
 
     npx tsx scripts/kettenmodell/merkmale.mts /tmp/km.jsonl
-    python3 scripts/kettenmodell/trainiere.py /tmp/km.jsonl [--pruefen] [--holdout --ziel=/tmp/modell.json]
+    python3 scripts/kettenmodell/trainiere.py /tmp/km.jsonl [--pruefen] [--holdout|--ohne=w] [--ziel=/tmp/modell.json]
 
 Liest die Merkmale (aus dem Laufzeitcode exportiert) und das Gold (evaluation/kettenfix/ketten-gold.jsonl), meldet
 die Kreuzvalidierung (5 Falten) und den Gruppen-Holdout (Training 300er + WLO-Grundsatz, Test Prüf- und Frischsatz)
 und schreibt das auf allen Fällen trainierte Modell nach data/kettenmodell.json. Mit --pruefen wird nichts geschrieben.
+--ohne=w lässt beim gespeicherten Modell die Fälle mit diesen Anfangsbuchstaben aus (fairer Vergleich auf ihnen).
 Braucht scikit-learn und numpy.
 """
 import collections, json, os, sys
@@ -68,7 +69,8 @@ print(f'Holdout Prüf-/Frischsatz ({len(te)}): Regel {rate([regel[i] for i in te
 
 if '--pruefen' not in sys.argv:
     # --holdout: nur auf 300er + WLO-Grundsatz trainieren (für Blindvergleiche auf Prüf- und Frischsatz)
-    m, v = fit(tr if '--holdout' in sys.argv else alle)
+    ohne = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--ohne=')), 'pf' if '--holdout' in sys.argv else '')
+    m, v = fit([i for i in alle if faelle[i][0] not in ohne])
     namen = list(v.feature_names_)
     modell = {
         'version': '2026-12-16',

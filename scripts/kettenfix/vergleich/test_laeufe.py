@@ -32,6 +32,9 @@ class Laeufe(unittest.TestCase):
             self.assertEqual(offen(['gbert-base', 'gbert-large'], [42, 7], o),
                              [('gbert-large', 42), ('gbert-base', 7), ('gbert-large', 7)])
 
+    def test_zusatz_trennt_datensaetze(self):
+        self.assertEqual(befehl('gbert-base', 42, 'd', 't', zusatz='alt')[2], 'v5-gbert-base-alt-s42')
+
     def test_unbekannter_kandidat(self):
         with self.assertRaisesRegex(ValueError, 'bert-xxl'):
             offen(['bert-xxl'], [42], '.')

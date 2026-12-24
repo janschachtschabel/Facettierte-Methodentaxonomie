@@ -43,6 +43,11 @@ class Datensatz(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'ohne Herkunft.*u-1'):
             baue([], {}, [fall('u-1', t='x')], set(), 't', 'h')
 
+    def test_herkunft_als_objekt(self):
+        neu = [fall('u-1', t='x', h={'art': 'ablauf', 'id': 7}), fall('a-1', t='y', h={'art': 'eigens-geschrieben'})]
+        daten, _ = baue([], {}, neu, set(), 't', 'h.id')
+        self.assertEqual([d['herkunft'] for d in daten], ['7', 'a-1'])
+
     def test_unbekannter_wert_wird_gemeldet(self):
         alt = [fall('w-1', labels={'zielart': 'konzepte'})]
         neu = [fall('u-1', t='x', h='1', labels={'zielart': 'konzpte'})]
