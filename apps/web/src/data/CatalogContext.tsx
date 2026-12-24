@@ -1,13 +1,13 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import {
   createMatcher,
+  planungsDaten,
   KennungIndex,
   createSearch,
   createValidator,
   type Arrangement,
   type Baustein,
   type CatalogBundle,
-  type FmtData,
   type FmtMatcher,
   type FmtSearch,
   type FmtValidator,
@@ -178,30 +178,7 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
     };
     if (!bundle) return empty;
     try {
-      const data: FmtData = {
-        VERSION: bundle.version,
-        NS: bundle.NS,
-        creator: bundle.creator,
-        license: bundle.license,
-        schemes: bundle.schemes,
-        facetten: bundle.facetten,
-        // A bundle cached before the Einsatzprofil has no levels yet.
-        wfelder: bundle.wfelder ?? [],
-        arten: bundle.arten ?? [],
-        merkmale: bundle.merkmale ?? [],
-        ketten: bundle.ketten,
-        kettenmodell: bundle.kettenmodell,
-        methodenmodell: bundle.methodenmodell,
-        regeln: bundle.regeln ?? [],
-        // A bundle cached before the subgroup table has none; empty means no row triggers.
-        teilgruppen: bundle.teilgruppen ?? { merkmale: [], sonst: { antwort: 'hilfe', grundlage: 'U', wohin: '' }, gesperrt: [], gesperrtText: '', abbau: {}, neutral: [] },
-        // A bundle cached before the planning profiles has none; the matcher then names no profile.
-        planungsprofile: bundle.planungsprofile ?? { kernfelder: [], profile: [] },
-        bausteine: bundle.bausteine,
-        beispiele: bundle.beispiele,
-        faecher: bundle.faecher,
-        weiterleitungen: bundle.weiterleitungen
-      };
+      const data = planungsDaten(bundle);
       const validator = createValidator(data);
       const search = createSearch(data, validator);
       const matcher = createMatcher(data, validator);

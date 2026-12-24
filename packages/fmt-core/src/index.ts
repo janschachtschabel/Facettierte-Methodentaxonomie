@@ -11,6 +11,8 @@ export { STUNDENMERKMALE, STUNDENMERKMALE_MIN, stundenmerkmaleGesetzt, werteKett
 export type { Kettenwerte, WerteGrund, WerteWahl } from './kettenwerte.js';
 export { methodenMerkmale, methodenScore, modellUmordnen } from './methodenmodell.js';
 export type { Methodenmodell } from './methodenmodell.js';
+export { mitTextsignalen, planeAblauf, planungsDaten } from './planung.js';
+export type { GeplanterAblauf, TextsignaleEingang } from './planung.js';
 export type { FeldFehler, FmtMatcher, ZahlGrenze } from './zuordnung.js';
 export * from './differentiationMatrix.js';
 export * from './adaptScenario.js';

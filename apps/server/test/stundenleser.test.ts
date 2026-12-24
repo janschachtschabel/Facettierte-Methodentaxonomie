@@ -7,6 +7,7 @@ import {
   STUNDENLESER_FELDER,
   felderAusLesung,
   lesungAusAusgaben,
+  ladeStundenleser,
   ladeStundenleserHerunter,
   stundenleserEinstellung,
   stundenleserVollstaendig,
@@ -73,6 +74,14 @@ describe('Stundenleser herunterladen', () => {
     expect(aufrufe[0][1]).toEqual({ Authorization: 'Bearer geheim' });
     expect(stundenleserVollstaendig(dir, 'fp32')).toBe(true);
     expect(stundenleserVollstaendig(dir, 'int8')).toBe(false);
+  });
+
+  it('meldet im Protokoll, warum der Download scheitert, statt still ohne Leser zu laufen', async () => {
+    const zeilen: string[] = [];
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sl-'));
+    const leser = await ladeStundenleser(d, { FMT_STUNDENLESER_DIR: path.join(d, 'm'), FMT_STUNDENLESER_REPO: 'x/y' }, (z) => zeilen.push(z), async () => ({ ok: false, status: 404, arrayBuffer: async () => new ArrayBuffer(0) }));
+    expect(leser).toBeNull();
+    expect(zeilen.at(-1)).toMatch(/^Stundenleser nicht geladen .*HTTP 404/);
   });
 
   it('Einstellung: Download nur mit Repository', () => {

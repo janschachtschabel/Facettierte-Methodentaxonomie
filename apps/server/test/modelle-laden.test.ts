@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import { loadCatalogStore } from '../src/catalog-store.js';
+import { ladeModelle } from '../src/embeddings/modelle-laden.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const DIST = path.join(ROOT, 'dist-data');
+
+/** Der lokale MCP-Start (stdio) lud nur das Textmodell; der Stundenleser fehlte dort auch dann, wenn er bereitlag. */
+describe('Modelle laden: HTTP-Server und lokaler MCP gleich', () => {
+  it('meldet für beide Modelle, ob sie geladen wurden, und setzt die Schwelle des Lesers', async () => {
+    const store = loadCatalogStore(DIST);
+    const zeilen: string[] = [];
+    const leer = fs.mkdtempSync(path.join(fs.realpathSync('/tmp'), 'fmt-modelle-'));
+    fs.writeFileSync(path.join(leer, 'model.onnx'), 'kaputt'.repeat(20));
+    fs.writeFileSync(path.join(leer, 'tokenizer.json'), 'kaputt'.repeat(20));
+    fs.writeFileSync(path.join(leer, 'koepfe.json'), 'kaputt'.repeat(20));
+    await ladeModelle(store, DIST, {
+      env: { FMT_EMBEDDING_MODEL: 'none', FMT_STUNDENLESER_DIR: leer, FMT_STUNDENLESER_SCHWELLE: '0.7' },
+      log: (z) => zeilen.push(z)
+    });
+    expect(store.stundenleserSchwelle).toBe(0.7);
+    expect(store.stundenleser).toBeNull();
+    expect(zeilen.join('\n')).toMatch(/Stundenleser nicht geladen/);
+  });
+});

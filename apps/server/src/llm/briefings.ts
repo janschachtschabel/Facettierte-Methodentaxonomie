@@ -1,4 +1,4 @@
-import { textsignale } from './textsignale.js';
+import { bevorzugtNachHandlung, textsignale } from './textsignale.js';
 import {
   ENTWURF_LEITPLANKEN,
   wloInhaltstypenFuerMethode,
@@ -7,6 +7,8 @@ import {
   adaptScenario,
   entwurfMarkdown,
   istPruefschritt,
+  mitTextsignalen,
+  planeAblauf,
   type Entwurf,
   computeMultiGroupSynthesis,
   detectLearnerGroupsFromText,
@@ -39,19 +41,7 @@ import { wloPlanBlock, wloPlanOption, wloTrefferFuerPlan, type WloParameter } fr
 import { fachbereichAusFach } from '../kandidaten.js';
 import { entwurfAusTabelle, profilRahmen } from './entwurf.js';
 
-/** An open step that only stays open for lack of minutes: every exclusion is "braucht mindestens N min" above the frame. */
-function zeitAusschluss(grund: string, budget: number): boolean {
-  const teil = /Ausgeschlossen: (.*?)\.?$/.exec(grund)?.[1];
-  if (!teil) return false;
-  const gruende = teil.split(/;\s*/).filter(Boolean);
-  return (
-    gruende.length > 0 &&
-    gruende.every((g) => {
-      const m = /^braucht mindestens (\d+) min/.exec(g);
-      return m != null && Number(m[1]) > budget;
-    })
-  );
-}
+export { bevorzugtNachHandlung };
 
 export interface PromptPair {
   systemPrompt: string;
@@ -842,30 +832,6 @@ export function compactScenarioPlan<T extends Record<string, unknown>>(plan: T):
  * validated FMT arrangement matching, deterministic thematic table, optional WLO OER,
  * and a ready-to-use LLM briefing packet for the caller's own LLM.
  */
-/**
- * Methods whose learning action (FMT 3.0, F03) fits the stated one, in the order of the 3.2.8 search; empty without a
- * learning action. An unknown action is an input error. Only methods with zielpassung erfüllt count: the data names a
- * learning action for few methods, the others are not moved.
- */
-export function bevorzugtNachHandlung(store: CatalogStore, args: Pick<ScenarioPlanArgs, 'handlung' | 'handlung2'>): string[] {
-  const f3 = store.suchkern;
-  for (const [feld, wert] of [['handlung', args.handlung], ['handlung2', args.handlung2]] as const) {
-    if (wert != null && (typeof wert !== 'string' || !f3.suche.aktionen.has(wert))) {
-      throw new FmtRequestError(`Feld „${feld}“: unbekannte Lernhandlung „${String(wert)}“. Erlaubt sind die Kennungen des Vokabulars actions (act.*), siehe describe_vocabulary mit feld "handlung".`);
-    }
-  }
-  if (!args.handlung) {
-    if (args.handlung2) throw new FmtRequestError('Feld „handlung2“: nur zusammen mit „handlung“.');
-    return [];
-  }
-  const angaben: Record<string, unknown> = { handlung: args.handlung };
-  if (args.handlung2 && args.handlung2 !== args.handlung) angaben.handlung2 = args.handlung2;
-  return suchkern.bevorzugtAusSuche(f3.suche32.sucheJson({ id: 'plan', angaben } as never, 'streng'));
-}
-
-/** Phase words that, opening the text with a colon ("Einstieg: …", "Abschluss: …"), ask for one phase. */
-const PHASE_AM_ANFANG = /^\s*((?:Stunden)?einstieg|Eröffnung|Warm-?up|Aufwärmen|Sicherung|Abschluss|Ausstieg|Stundenabschluss|Reflexion)\s*:/i;
-
 /** The chain was named by the text (e.g. "Projektarbeit" → Projektlernen), not only assumed. */
 function zieltypAusText(matched: { erkannt?: Array<{ feld: string }> }): boolean {
   return (matched.erkannt || []).some((e) => e.feld === 'zieltyp');
@@ -900,12 +866,10 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   // M1 (Musterszenarien 2026-12-03): the learning action of FMT 3.0 orders the methods of each chain step.
   // Without a stated action, the one the text names orders them as well (Lesetest 2026-12-04).
   const gelesen = store.matcher.lesen(args.text).kriterien;
-  if (!matchReq.bevorzugt?.length) {
-    // Stated fields are checked as before (an unknown or lone handlung2 is an input error).
-    const angegeben = args.handlung != null || args.handlung2 != null;
-    const bekannt = (x: unknown) => (typeof x === 'string' && store.suchkern.suche.aktionen.has(x) ? x : undefined);
-    const handlungen = angegeben ? args : { handlung: bekannt(gelesen.handlung), handlung2: bekannt(gelesen.handlung) && bekannt(gelesen.handlung2) };
-    const bevorzugt = bevorzugtNachHandlung(store, handlungen);
+  // Stated fields are checked as before (an unknown or lone handlung2 is an input error); the action the text names comes
+  // with the text signals.
+  if (!matchReq.bevorzugt?.length && (args.handlung != null || args.handlung2 != null)) {
+    const bevorzugt = bevorzugtNachHandlung(store, args);
     if (bevorzugt.length) matchReq.bevorzugt = bevorzugt;
   }
   // Learning-goal kind and method scores from the text (verb rules, then the text model or Model2Vec), as in the Baukasten.
@@ -919,104 +883,64 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     e5Zielart: argsRecord.e5Zielart as Array<[string, number]> | undefined,
     e5Methods: argsRecord.e5Methods as Record<string, number> | undefined
   });
-  if (signale.zielart) {
-    matchReq.zielart = signale.zielart;
-    matchReq.zielartAusText = true;
-  }
-  if (signale.semanticScores) matchReq.semanticScores = signale.semanticScores;
-  if (signale.felder) {
-    Object.assign(matchReq, signale.felder);
-    // Goal kind and learning action from the local reader count like stated ones (as measured, Bericht 3.13).
-    if (typeof signale.felder.zielart === 'string') delete matchReq.zielartAusText;
-    if (typeof signale.felder.handlung === 'string' && args.handlung == null && !(argsRecord.bevorzugt as unknown[] | undefined)?.length) {
-      const bevorzugt = bevorzugtNachHandlung(store, { handlung: signale.felder.handlung });
-      if (bevorzugt.length) matchReq.bevorzugt = bevorzugt;
-    }
-  }
-  let matched = store.matcher.zuordnen(matchReq);
-  let angenommenerZieltyp: string | null = null;
-  if (matched.modus !== 'ablauf' || !matched.arrangement) {
-    // Infer sensible default zieltyp from pre-classified ansatz/scales so casual prompts always get a valid plan
-    const ansatzList = Array.isArray(classification.kriterien.ansatz)
-      ? (classification.kriterien.ansatz as string[])
-      : [];
-    const fallbackZieltyp = ansatzList.includes('forschend')
-      ? 'fuenf-e'
-      : ansatzList.includes('uebung')
-        ? 'prozedur'
-        : 'konzeptaufbau';
-    angenommenerZieltyp = fallbackZieltyp;
-    matched = store.matcher.zuordnen({ ...matchReq, zieltyp: fallbackZieltyp });
-  }
-  // A frame too short for any lesson plan ("Abschlussreflexion, 10 Minuten") gets methods for one phase,
-  // like the Baukasten, instead of a plan that overruns the time.
-  const budget = typeof matched.kriterien.zeitMin === 'number' ? matched.kriterien.zeitMin : undefined;
-  // Runde 2, Vorschlag 6: a text that opens with a phase word and a colon ("Einstieg: …") asks for that phase only.
-  const phaseWort = PHASE_AM_ANFANG.exec(args.text)?.[1];
-  // Also too short when a step stays open for lack of time: a plan that leaves out what does not fit is no plan for this
-  // frame (a short lesson drops its closing reflection, so the rest may fit in minutes only by staying open).
-  const zuKurz =
-    matched.modus === 'ablauf' &&
-    budget != null &&
-    ((matched.pruefung?.dauerMin ?? 0) > budget ||
-      (matched.pruefung?.gueltig === false &&
-        (matched.offenGruende || []).some(
-          (o) => /^Zeit reicht nicht/.test(o.grund) || zeitAusschluss(o.grund, budget)
-        )));
-  if (matched.modus === 'ablauf' && (zuKurz || phaseWort)) {
-    const phase = store.matcher.zuordnen({ ...matchReq, modus: 'phase' });
-    if (phase.modus === 'phase' && phase.vorschlaege.length) {
-      // Without a stated time the budget is the assumed lesson: say so, never present it as the request's time.
-      const zeitAngenommen = (matched.pflichtangaben?.angenommen || []).some((x) => x.feld === 'zeit');
-      return {
-        modus: 'phase' as const,
-        // A text that names the phase asks for it, also when the time would not hold a whole plan anyway.
-        hinweis: phaseWort
-          ? `Der Text fragt nach einer Phase („${phaseWort}“): Vorschläge für diese Phase, kein ganzer Ablauf.`
-          : zeitAngenommen
-            ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${matched.pruefung?.dauerMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
-            : `${budget} Minuten reichen nicht für einen vollständigen Ablauf${zieltypAusText(matched) ? ` „${matched.kette?.label}“` : ''
-            } (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
-        // The core's detector first, the topic guess of thema.ts last (an assumed subject stands in pflichtangaben).
-        fach: args.fach?.trim() || phase.fach?.label || extracted.fach || undefined,
-        thema,
-        erkannteKriterien: phase.kriterien,
-        // Like /match: what is missing and what was assumed, also for a single phase.
-        ...(phase.pflichtangaben ? { pflichtangaben: phase.pflichtangaben } : {}),
-        vorschlaege: phase.vorschlaege.slice(0, 10),
-        vorschlaegeGesamt: phase.vorschlaege.length,
-        methodenDetails: phase.vorschlaege.slice(0, 5).map((v) => {
-          const b = store.blocksById.get(v.baustein);
-          const dur = typeof budget === 'number' ? Math.min(budget, Math.max(v.dauerMin, Math.min(v.dauerMax, budget))) : v.dauerMin;
-          return {
-            phase: 'Einzelphase (Vorschlag)',
-            dauerMinGeplant: dur,
-            kennung: v.baustein,
-            name: v.name,
-            status: b?.status || 'entwurf',
-            reichweite: b?.reichweite || null,
-            kurzbeschreibung: b?.kurzbeschreibung || '',
-            durchfuehrung: b?.durchfuehrung || [],
-            kernkomponente: (b?.kernkomponente || []).map((k) => k.name),
-            qualitaetsrisiko: b?.qualitaetsrisiko || [],
-            evidenz: b?.evidenz || [],
-            eintragsart: b?.eintragsart || 'methode',
-            raumbedarf: b?.raumbedarf || [],
-            schriftbedarf: b?.schriftbedarf || [],
-            ...(b?.termineMin != null ? { termineMin: b.termineMin } : {}),
-            ...(b?.eignungsgrund ? { eignungsgrund: b.eignungsgrund } : {})
-          };
-        }),
-        // A single phase plans no subgroups: a subgroup the text names did not go into it.
-        hinweise: [
-          ...(phase.hinweis ? [phase.hinweis] : []),
-          ...(phase.hinweise || []),
-          ...teilgruppenHinweise(args)
-        ],
-        dauerMs: Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100,
-        leitplanken: FMT_GUARDRAILS
-      };
-    }
+  Object.assign(matchReq, mitTextsignalen(matchReq, { text: args.text, ...signale }, gelesen));
+  const ansatzGelesen = classification.kriterien.ansatz;
+  const geplant = planeAblauf(store.matcher, matchReq, Array.isArray(ansatzGelesen) ? (ansatzGelesen as string[]) : []);
+  const angenommenerZieltyp = geplant.angenommenerZieltyp ?? null;
+  const matched = geplant.ergebnis;
+  // One phase asked for by the text, or a frame too short for any lesson plan ("Abschlussreflexion, 10 Minuten"): methods
+  // for one phase, like the Baukasten, instead of a plan that overruns the time.
+  if (geplant.phase && matched.modus === 'phase') {
+    const phase = matched;
+    const { wort: phaseWort, budget, zeitAngenommen, kuerzesterMin, ablauf } = geplant.phase;
+    return {
+      modus: 'phase' as const,
+      // A text that names the phase asks for it, also when the time would not hold a whole plan anyway.
+      hinweis: phaseWort
+        ? `Der Text fragt nach einer Phase („${phaseWort}“): Vorschläge für diese Phase, kein ganzer Ablauf.`
+        : zeitAngenommen
+          ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${kuerzesterMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
+          : `${budget} Minuten reichen nicht für einen vollständigen Ablauf${zieltypAusText(ablauf) && ablauf.modus === 'ablauf' ? ` „${ablauf.kette?.label}“` : ''
+          } (kürzester Vorschlag ${kuerzesterMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
+      // The core's detector first, the topic guess of thema.ts last (an assumed subject stands in pflichtangaben).
+      fach: args.fach?.trim() || phase.fach?.label || extracted.fach || undefined,
+      thema,
+      erkannteKriterien: phase.kriterien,
+      // Like /match: what is missing and what was assumed, also for a single phase.
+      ...(phase.pflichtangaben ? { pflichtangaben: phase.pflichtangaben } : {}),
+      vorschlaege: phase.vorschlaege.slice(0, 10),
+      vorschlaegeGesamt: phase.vorschlaege.length,
+      methodenDetails: phase.vorschlaege.slice(0, 5).map((v) => {
+        const b = store.blocksById.get(v.baustein);
+        const dur = typeof budget === 'number' ? Math.min(budget, Math.max(v.dauerMin, Math.min(v.dauerMax, budget))) : v.dauerMin;
+        return {
+          phase: 'Einzelphase (Vorschlag)',
+          dauerMinGeplant: dur,
+          kennung: v.baustein,
+          name: v.name,
+          status: b?.status || 'entwurf',
+          reichweite: b?.reichweite || null,
+          kurzbeschreibung: b?.kurzbeschreibung || '',
+          durchfuehrung: b?.durchfuehrung || [],
+          kernkomponente: (b?.kernkomponente || []).map((k) => k.name),
+          qualitaetsrisiko: b?.qualitaetsrisiko || [],
+          evidenz: b?.evidenz || [],
+          eintragsart: b?.eintragsart || 'methode',
+          raumbedarf: b?.raumbedarf || [],
+          schriftbedarf: b?.schriftbedarf || [],
+          ...(b?.termineMin != null ? { termineMin: b.termineMin } : {}),
+          ...(b?.eignungsgrund ? { eignungsgrund: b.eignungsgrund } : {})
+        };
+      }),
+      // A single phase plans no subgroups: a subgroup the text names did not go into it.
+      hinweise: [
+        ...(phase.hinweis ? [phase.hinweis] : []),
+        ...(phase.hinweise || []),
+        ...teilgruppenHinweise(args)
+      ],
+      dauerMs: Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100,
+      leitplanken: FMT_GUARDRAILS
+    };
   }
   if (matched.modus !== 'ablauf' || !matched.arrangement) {
     return {

@@ -1,5 +1,4 @@
 import type { TextmodellIndex } from './embeddings/textmodell-index.js';
-import { ladeTextmodell } from './embeddings/textmodell-laden.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import Fastify, { type FastifyInstance } from 'fastify';
@@ -20,7 +19,8 @@ import { registerMcpHttpRoutes } from './mcp/http.js';
 import { registerContactRoutes } from './routes/contact.js';
 import { findTooLongString, tooLongMessage } from './routes/validation.js';
 import { erfasseRouten, registriereAliasse } from './routes/aliasse.js';
-import { ladeStundenleser, stundenleserEinstellung, type Stundenleser } from './embeddings/stundenleser.js';
+import type { Stundenleser } from './embeddings/stundenleser.js';
+import { ladeModelle } from './embeddings/modelle-laden.js';
 
 /** The only request fields that reach the log. */
 export function requestLogFields(req: { method?: string; url?: string }) {
@@ -43,19 +43,8 @@ export interface BuildAppOptions {
 export async function buildApp(options: BuildAppOptions): Promise<FastifyInstance & { fmtStore: CatalogStore }> {
   const config = options.config ?? loadConfig();
   const store = loadCatalogStore(options.distDataDir);
-  // The text model loads in the background (a missing model may be downloaded first): the server answers at once with the
-  // rules and Model2Vec/BM25, and uses the text model as soon as it is ready.
-  if (options.textmodell !== undefined) store.textmodell = options.textmodell;
-  else
-    void ladeTextmodell(options.distDataDir, store.data, process.env, undefined, store.suchkern.data).then((index) => {
-      store.textmodell = index;
-    });
-  store.stundenleserSchwelle = stundenleserEinstellung(options.distDataDir).schwelle;
-  if (options.stundenleser !== undefined) store.stundenleser = options.stundenleser;
-  else
-    void ladeStundenleser(options.distDataDir).then((leser) => {
-      store.stundenleser = leser;
-    });
+  // In the background: the server answers at once and uses each model as soon as it is ready.
+  void ladeModelle(store, options.distDataDir, { textmodell: options.textmodell, stundenleser: options.stundenleser });
 
   const trustProxy =
     typeof config.trustProxy === 'number'

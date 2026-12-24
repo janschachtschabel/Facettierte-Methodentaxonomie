@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
-import { holeTextsignale, mitTextsignalen } from '../src/planner/textsignale.js';
+import { mitTextsignalen } from '@fmt/core';
+import { holeTextsignale } from '../src/planner/textsignale.js';
 
 const antwort = (body: unknown, ok = true) => vi.fn(async () => ({ ok, json: async () => body }));
 
@@ -21,7 +22,7 @@ describe('Textsignale im Baukasten', () => {
 
   it('setzt die Zielart nur, wenn weder Anfrage noch Text eine nennen', () => {
     const sig = { text: 'T', zielart: 'urteilen', semanticScores: { a: 0.3 } };
-    expect(mitTextsignalen({ text: 'T' }, sig, {})).toEqual({ text: 'T', zielart: 'urteilen', semanticScores: { a: 0.3 } });
+    expect(mitTextsignalen({ text: 'T' }, sig, {})).toEqual({ text: 'T', zielart: 'urteilen', zielartAusText: true, semanticScores: { a: 0.3 } });
     expect(mitTextsignalen({ text: 'T', zielart: 'fakten' }, sig, {}).zielart).toBe('fakten');
     expect(mitTextsignalen({ text: 'T', zieltyp: 'prozedur' }, sig, {}).zielart).toBeUndefined();
     expect(mitTextsignalen({ text: 'T' }, sig, { zielart: 'konzepte' }).zielart).toBeUndefined();

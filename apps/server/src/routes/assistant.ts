@@ -1,3 +1,4 @@
+import { bevorzugtNachHandlung } from '../llm/textsignale.js';
 import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { Ajv2020 } from 'ajv/dist/2020.js';
@@ -924,6 +925,10 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
         merged.modus = 'ablauf';
       }
       const anfrage = (validateAnfrage(merged) ? merged : base) as MatchRequest;
+      // As in /api/plan: the learning action (stated, or as the language model read it) orders the methods of each step.
+      const handlung = typeof anfrage.handlung === 'string' && store.suchkern.suche.aktionen.has(anfrage.handlung) ? anfrage.handlung : undefined;
+      const handlung2 = typeof anfrage.handlung2 === 'string' && store.suchkern.suche.aktionen.has(anfrage.handlung2) ? anfrage.handlung2 : undefined;
+      if (handlung && !anfrage.bevorzugt?.length) anfrage.bevorzugt = bevorzugtNachHandlung(store, { handlung, handlung2 });
       const ergebnis = store.matcher.zuordnen(anfrage);
       if (!target.isByok) translateCache.set(cacheKey, { anfrage });
       return reply.send({
@@ -1165,7 +1170,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     if (!target.isByok) {
       const cached = diffCache.get(cacheKey);
       if (cached) {
-        return reply.send({ gecacht: true, vorschlaege: cached, leitplanken: FMT_GUARDRAILS });
+        return reply.send({ quelle: 'llm', gecacht: true, vorschlaege: cached, leitplanken: FMT_GUARDRAILS });
       }
     }
 
@@ -1217,7 +1222,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
           });
       }
       if (!target.isByok) diffCache.set(cacheKey, clean);
-      return reply.send({ gecacht: false, vorschlaege: clean, leitplanken: FMT_GUARDRAILS });
+      return reply.send({ quelle: 'llm', gecacht: false, vorschlaege: clean, leitplanken: FMT_GUARDRAILS });
     } catch (e) {
       return reply.code(502).send({
         fehler: e instanceof Error ? e.message : 'KI-Differenzierung fehlgeschlagen.'

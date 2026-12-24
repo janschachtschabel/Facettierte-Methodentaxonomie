@@ -168,16 +168,23 @@ export async function loadStundenleser(dir: string, variante: StundenleserVarian
 }
 
 /** Loads the reader named by the settings; never throws (a broken model leaves the server running without it). */
-export async function ladeStundenleser(distDataDir: string, env: NodeJS.ProcessEnv = process.env): Promise<Stundenleser | null> {
+export async function ladeStundenleser(
+  distDataDir: string,
+  env: NodeJS.ProcessEnv = process.env,
+  log: (zeile: string) => void = (z) => console.info(`[FMT] ${z}`),
+  abruf?: DownloadOptionen['abruf']
+): Promise<Stundenleser | null> {
   const { dir, variante, repo, revision, token } = stundenleserEinstellung(distDataDir, env);
   if (!dir) return null;
   // FMT_STUNDENLESER_THREADS caps the CPU threads of one read (default: ONNX Runtime's choice).
   const threads = Number(env.FMT_STUNDENLESER_THREADS) || undefined;
   try {
-    if (repo && !stundenleserVollstaendig(dir, variante))
-      await ladeStundenleserHerunter(dir, variante, { modelId: repo, revision, token, log: (z) => console.log(z) });
-    return await loadStundenleser(dir, variante, threads);
-  } catch {
+    if (repo && !stundenleserVollstaendig(dir, variante)) await ladeStundenleserHerunter(dir, variante, { modelId: repo, revision, token, log, abruf });
+    const leser = await loadStundenleser(dir, variante, threads);
+    if (leser) log(`Stundenleser bereit: ${leser.modelId}.`);
+    return leser;
+  } catch (err) {
+    log(`Stundenleser nicht geladen (${dir}, ${variante}): ${(err as Error).message}`);
     return null;
   }
 }
