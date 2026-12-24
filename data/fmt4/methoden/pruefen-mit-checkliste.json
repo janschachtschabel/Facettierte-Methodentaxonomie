@@ -534,9 +534,9 @@
     {
       "grad": "C",
       "evidenzBezug": "prinzip",
-      "befund": "Hilfsmittel, mit denen Lernende ihr eigenes Lernen beobachten, verbessern die Leistung mit mittlerem Effekt (32 Studien, d = 0,42). Eine Wirkungsstudie zur Prüfung mit Checklisten im Unterricht wurde nicht gefunden.",
-      "quelle": "Dignath et al. 2023",
-      "geltung": "Selbstbeobachtung mit Lerntagebüchern und ähnlichen Werkzeugen",
+      "befund": "Werkzeuge, mit denen Lernende ihr eigenes Lernen beobachten, verbessern die Leistung mit mittlerem Effekt (32 Studien, d = 0,42). Eine Wirkungsstudie zur Prüfung mit Checklisten im Unterricht wurde nicht gefunden.",
+      "quelle": "Dignath et al. 2023; Landesinstitut für Schule Nordrhein-Westfalen, Peer-Kontrolle",
+      "geltung": "Selbstbeobachtung mit Lerntagebüchern, Portfolios und Bewertungsrastern",
       "umstritten": "Die Übertragung auf kurze Prüflisten ist eine Annahme",
       "fmt3": {
         "richtung_vorschlag": "für",
@@ -555,6 +555,11 @@
       "titel": "Dignath et al. 2023 – Metaanalyse zu Werkzeugen der Selbstbeobachtung",
       "url": "https://doi.org/10.1007/s10648-023-09718-4",
       "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Landesinstitut für Schule Nordrhein-Westfalen – Peer-Kontrolle mit Checkliste (M 30c)",
+      "url": "https://www.schulentwicklung.nrw.de/cms/upload/ue-englisch/modul_2/leitfaden_3/m-30c.pdf",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

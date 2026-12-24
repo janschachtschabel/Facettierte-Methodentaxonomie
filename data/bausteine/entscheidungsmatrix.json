@@ -136,12 +136,12 @@
   ],
   "evidenz": [
     {
-      "grad": "B",
-      "evidenzBezug": "prinzip",
-      "befund": "Ein Training in Entscheidungsstrategien verbesserte, wie Lernende der Oberstufe Entscheidungen begründen. Der Vorsprung vor der Kontrollgruppe hielt drei Monate (386 Lernende).",
-      "quelle": "Gresch, Hasselhorn & Bögeholz 2013",
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "Ein Training in Entscheidungsstrategien verbesserte in der Oberstufe die Entscheidungskompetenz, auch noch nach drei Monaten (386 Lernende). Die Trainierten schlossen Möglichkeiten aber häufiger ganz aus und nutzten weniger Belege als die Kontrollgruppe.",
+      "quelle": "Gresch, Hasselhorn & Bögeholz 2013; Gresch, Hasselhorn & Bögeholz 2017; ISB Bayern, Entscheidungsmatrix",
       "geltung": "Oberstufe, Fragen nachhaltiger Entwicklung, Lernprogramm am Computer",
-      "umstritten": "Geprüft wurden mehrere Strategien zusammen, nicht die gewichtete Tabelle allein"
+      "umstritten": "Geprüft wurden mehrere Strategien zusammen, nicht die gewichtete Tabelle allein. Gerade das vollständige Abwägen, das die Tabelle verlangt, vermieden die Trainierten eher"
     }
   ],
   "quellen": [
@@ -155,6 +155,16 @@
       "titel": "Gresch, Hasselhorn & Bögeholz 2013 – Training in Decision-Making Strategies",
       "url": "https://doi.org/10.1080/09500693.2011.617789",
       "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Gresch, Hasselhorn & Bögeholz 2017 – Enhancing Decision-Making in STSE Education",
+      "url": "https://doi.org/10.1007/s11165-015-9491-9",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "ISB Bayern – Entscheidungsmatrix (Methode für Gruppenentscheidungen, ohne Gewichtung)",
+      "url": "https://www.schulentwicklung.isb.bayern.de/fileadmin/user_upload/Schulentwicklung/Schulentwicklungsmoderation/Bearbeiten/Entscheidungsmatrix.pdf",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

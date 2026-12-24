@@ -25,7 +25,7 @@
       "Vorgegebene Glieder ordnen oder Lücken in einer Kette ergänzen",
       "Mehrere Ketten zu einem Wirkungsgefüge verbinden"
     ],
-    "hinweis": "Das Ursache-Wirkungs-Diagramm sammelt mögliche Ursachen eines einzelnen Problems nach Bereichen. Hier geht es um die Abfolge der Schritte. Ablaufkarten ordnen zeitlich, ohne eine Begründung zu verlangen.",
+    "hinweis": "Das Ursache-Wirkungs-Diagramm sammelt mögliche Ursachen eines einzelnen Problems nach Bereichen. Hier geht es um die Abfolge der Schritte. Ablaufkarten geben die Schritte vor und fragen nach der Reihenfolge, nicht nach Ursache und Folge.",
     "qualitaetsrisiken": [
       "Zeitliches Nacheinander wird mit Verursachung verwechselt.",
       "Pfeile werden gesetzt, ohne den Zusammenhang zu erklären."
@@ -547,8 +547,8 @@
     {
       "grad": "C",
       "evidenzBezug": "prinzip",
-      "befund": "Wer zu einem Text ein fertiges Ursachendiagramm liest, versteht die beschriebenen Ursachenfolgen besser, auch bei gleicher Lernzeit. Hauptgedanken werden dadurch nicht besser behalten.",
-      "quelle": "McCrudden, Schraw, Lehman & Poliquin 2007",
+      "befund": "Wer zu einem Text ein fertiges Ursachendiagramm liest, versteht die beschriebenen Ursachenfolgen besser, auch bei gleicher Lernzeit. Hauptgedanken werden dadurch nicht besser behalten. Das Diagramm allein wirkte nicht anders als der Text allein.",
+      "quelle": "McCrudden et al. 2007; Diercke, Wirkungsgefüge erstellen",
       "geltung": "Lernen mit Sachtexten, zwei Experimente",
       "umstritten": "Untersucht wurden vorgegebene Diagramme. Ob das eigene Erstellen ebenso wirkt, zeigt die Studie nicht",
       "fmt3": {
@@ -568,6 +568,11 @@
       "titel": "McCrudden et al. 2007 – The Effect of Causal Diagrams on Text Learning",
       "url": "https://doi.org/10.1016/j.cedpsych.2005.11.002",
       "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Diercke (Westermann) – Methode: Wir erstellen ein Wirkungsgefüge bzw. eine Concept Map",
+      "url": "https://diercke.de/node/5209",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {

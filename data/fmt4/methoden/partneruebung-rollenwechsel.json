@@ -519,10 +519,10 @@
     {
       "grad": "B",
       "evidenzBezug": "prinzip",
-      "befund": "Lernen mit Lernenden als Tutoren verbessert die Leistung. Das zeigt eine Metaanalyse, die auch Formen mit Rollentausch einbezieht. In Mathematik stiegen die Leistungen in einer Studie in Grund- und Sekundarschule ähnlich stark (d = 0,78, ohne Kontrollgruppe).",
-      "quelle": "Leung 2015; Alegre et al. 2020",
-      "geltung": "Grundschule bis Hochschule, vor allem Mathematik und Lesen",
-      "umstritten": "Untersucht wurden längere Tutorenprogramme, nicht die einzelne Übungsphase. Von der Metaanalyse wurde nur die Zusammenfassung gelesen",
+      "befund": "Lernen mit Lernenden als Tutoren verbessert die Leistung. Das zeigt eine Metaanalyse, die auch Formen mit Rollentausch vergleicht. In Mathematik stiegen die Leistungen in einer Studie mit 89 Lernenden in Grund- und Sekundarschule ähnlich stark (d = 0,78, ohne Kontrollgruppe).",
+      "quelle": "Leung 2015; Alegre et al. 2020; Dera 2021",
+      "geltung": "Verschiedene Fächer und Altersgruppen (Metaanalyse); Mathematik in Grundschule und Sekundarstufe I (Studie)",
+      "umstritten": "Untersucht wurden Tutorenprogramme, nicht die einzelne Übungsphase. Welche Form am besten wirkt, nennt die gelesene Zusammenfassung der Metaanalyse nicht. Für die Übung im Wechsel selbst gibt es nur Praxisbeispiele",
       "fmt3": {
         "richtung_vorschlag": "für",
         "review": "unreviewed"
@@ -537,7 +537,7 @@
       "lizenz": "CC BY 4.0"
     },
     {
-      "titel": "Leung 2015 – Determinants of Best Practice for Peer Tutoring (Metaanalyse)",
+      "titel": "Leung 2015 – Preliminary empirical model of crucial determinants of best practice for peer tutoring on academic achievement (Metaanalyse)",
       "url": "https://doi.org/10.1037/a0037698",
       "quelltyp": "fachliteratur"
     },
@@ -545,6 +545,16 @@
       "titel": "Alegre et al. 2020 – Academic Achievement and Peer Tutoring in Mathematics",
       "url": "https://doi.org/10.1177/2158244020929295",
       "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Dera 2021 – Wortschatzerwerb mit dem Tandembogen (Universität Potsdam)",
+      "url": "https://zenodo.org/records/4552399/files/Selbsttest_Tandem-Bogen.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Lehrkräftefortbildung Baden-Württemberg – Sprechen 11, Partnerübung mit Kontrolle im Wechsel",
+      "url": "https://www.lehrerfortbildung-bw.de/u_sprachlit/franzoesisch/bs/6bg/fb1/2sprechen/2_sprechen_anlass_11.pdf",
+      "quelltyp": "institution"
     }
   ],
   "darstellung": {
