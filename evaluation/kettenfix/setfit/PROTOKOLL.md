@@ -537,3 +537,58 @@ Darum liest jeder Lauf zusätzlich die 6.863 beschrifteten Abläufe außerhalb d
 - Geprüft: kein gleicher Text und kein gleicher Ablauf im Training, auch kein gleicher Text im Test mit 710 Fällen; jeder vorkommende Wert hat
   Trainingsfälle. Die vier neueren Ketten kommen dort 1.349-mal vor (20 %).
 - `LIESMICH.md` im Paket nennt Zeilenzahlen und SHA-256 jeder Datei.
+
+## Nachbeschriftung und Trainingspaket (25.12.2026)
+
+Die Einträge vom 25.12.2026 (29 Methoden, 8 Ansätze, `act.predict`, `angebot-unter-drei`) kamen in den Beschriftungen noch nicht vor. Nachgefragt
+wurden nur die Stellen, die sie betreffen (`scripts/kettenfix/vergleich/nachbeschriften.py`). Texte und Ergebnisse liegen nur lokal, die
+ursprünglichen Beschriftungen sind unverändert.
+
+| Art | Fragen | nichts passt oder ungültig | Passung unter 6 | altes Element bleibt | übernommen |
+|---|---|---|---|---|---|
+| Methode | 7.922 | 5.103 | 768 | 0 | 2.051 |
+| Ansatz | 5.016 | 3.481 | 495 | 0 | 1.040 |
+| Lernhandlung (Vermuten) | 9.630 | 417 | 2.143 | 1.477 | 5.593 |
+| Kette (unter drei) | 1.367 | 0 | – | 68 | 1.299 |
+| Haupthandlung | 878 | 0 | – | 869 | 9 |
+
+- 24.813 Fragen in 621 Paketen, alle beantwortet, 3 Stellen ungültig. 6,56 Mio. Tokens (264 je Frage), 47 Minuten. Das Wochenkontingent stand danach bei 10 %.
+- 8.729 Abläufe haben mindestens einen neuen Wert. Schwelle: Methode, Ansatz und Lernhandlung ab Passung 6 und nur, wenn besser als das alte Element.
+  In der Probe waren ab Passung 6 11 von 12 Übernahmen richtig, darunter 2 von 6.
+- Methoden: `anfangs-abschlussritual` 360, `loesungsschema` 275, `handlungsbegleitendes-sprechen` 143, `sinneserkundung` 142, `nachsteuern-lernstand` 131,
+  `korrektives-feedback` 121, `position-vorher-nachher` 116, `loesung-selbst-pruefen` 94, `begruenden-nach-schema` 72, `hoeren-und-handeln` 70,
+  `stoerungssuche` 70, `informationsluecke` 63, `bewegungslied-geschichte` 58, `arbeitsplan-freigabe` 53, `pantomime-ratespiel` 49,
+  `global-selektiv-lesen` 43, `schaetzen-nachmessen` 33, `saetze-bauen` 32, `strukturierte-uebergabe` 30, `gefuehlskarten` 26, `menschenmodell` 21,
+  `lernende-erstellen-aufgaben` 18, `alltagsprotokoll` 9, `zeitstrahl` 8, `bibliolog` 6, `comic-fotostory` 5, `karten-auswerten` 3.
+  Nie übernommen: `persona`, `virtuelle-ortserkundung`.
+- Ansätze: multiperspektivisch 286, prozess-vor-produkt 228, diskriminierungssensibel 150, kommunikativ-sprache 147, ethisch-religioes 105,
+  gesundheitsbildung 74, minimale-hilfe 48, bilingualer-sachfachunterricht 2.
+
+**Güte (KI-Urteil, Antwort beim Lesen sichtbar)**
+
+| Stichprobe | richtig | strittig | falsch |
+|---|---|---|---|
+| alle 9 übernommenen Haupthandlungen | 4 | 4 | 1 |
+| 31 zufällige übrige Übernahmen | 27 | 4 | 0 |
+| je 10 weitere der vier häufigsten Methoden und Ansätze | 34 | 6 | 0 |
+
+- `loesungsschema` ist am weitesten gefasst (3 von 10 strittig): auch feste Gesprächsfolgen und Leitfragen fallen darunter.
+- Bei der Haupthandlung ist `act.predict` am unsichersten; dort gilt keine Schwelle.
+
+**Trainingspaket** (Ordner `training-paket-2026-12-25`, nur lokal; der Name bleibt beim Kopieren). **Noch nicht trainiert.**
+
+- 30.538 Trainingsfälle: 27.826 Abläufe, 2.028 WLO-Fälle, 194 eigens geschriebene Anfragen, 490 bisherige. Vorher 28.510. Test 710, zurückgehalten 6.863.
+- Geprüft: Etiketten und Texte des Tests per Prüfsumme gleich wie vorher; kein gleicher Text und keine gleiche Herkunft zwischen Training und Test
+  oder zurückgehaltenen Abläufen; keine der 470 WLO-Testkennungen im Training; kein Wert außerhalb des Vokabulars. Die Trainingstexte haben höchstens
+  140 Tokens (Grenze 384). `gpu_pruefen.py` beanstandet hier nur Grafikkarte und Plattenplatz.
+- Werte unter 30 Trainingsfällen, vorher → nachher: Kette 3 → 0 (`angebot-unter-drei` 0 → 1.060, `auftakt` 26 → 32, `recherche` 18 → 86),
+  Handlung 2 → 2 (`act.predict` 0 → 13, `act.translate` 21 → 22), alle anderen Köpfe 0 → 0. „Vorher“ zählt auch Werte ohne Trainingsfall.
+- Leer, vorher → nachher: Stundenprodukt 0 → 654, Sozialform 0 → 573, Handlung 0 → 535, Stundenfunktion 0 → 375, Zielart 0 → 251, Hauptarbeitsform 0 → 245,
+  Arbeitsgegenstand 0 → 220, Ausgangspunkt 0 → 202, Vorlauf 0 → 11 (WLO-Fälle, bei denen zwei Lesungen nicht übereinstimmten).
+
+**Einschränkungen**
+
+- `act.predict` hat als Haupthandlung nur 13 Trainingsfälle, davon 9 aus den Abläufen und 4 aus WLO, und keinen unter den zurückgehaltenen Abläufen.
+  Ob das Modell es lesen lernt, ist fraglich und in der zweiten Messung nicht messbar.
+- `angebot-unter-drei` kommt im Test mit 710 Fällen nicht vor und zählt dort immer als Fehler, wie die vier neueren Ketten. Bei den zurückgehaltenen
+  Abläufen kommt es 240-mal vor.

@@ -4,14 +4,15 @@
       [--luecke=6] [--paket=40] [--probe=200]
   python scripts/kettenfix/vergleich/beschriften.py <pakete.jsonl> <antworten.jsonl> --anweisung=<anweisung.md> --modell=<id>
       --grenze=<Tokens> --stapel=1 …
-  python scripts/kettenfix/vergleich/nachbeschriften.py uebernehmen <ergebnisse.jsonl> <pakete.jsonl> <antworten.jsonl> <neu.jsonl>
+  python scripts/kettenfix/vergleich/nachbeschriften.py uebernehmen <ergebnisse.jsonl> <pakete.jsonl> <antworten.jsonl> <neu.jsonl> [--ab=6]
 
 eingaben und ergebnisse sind Ein- und Ausgabe von beschriften.py. Gefragt wird nur:
   methode, ansatz   Stellen mit einer Lücke ab --luecke, gegen die neuen Einträge
   lernhandlung      Stellen, deren Name ein Vermuten nennt, gegen act.predict
   haupthandlung     Abläufe, deren Kurzanfrage ein Vermuten nennt: bisherige Handlung oder act.predict
   kette             Angebote für Kinder unter drei: bisherige Kette oder angebot-unter-drei
-Bei den ersten drei Arten ersetzt ein neues Element das alte nur, wenn es besser passt; bei den letzten beiden zählt die Wahl.
+Bei methode, ansatz und lernhandlung ersetzt ein neues Element das alte nur ab Passung --ab und nur, wenn es besser passt; bei
+haupthandlung und kette zählt die Wahl.
 --probe nimmt je Art gleich viele zufällige Fragen, um Verbrauch und Güte vor dem ganzen Lauf zu messen.
 """
 import collections
@@ -35,6 +36,7 @@ NEUE = {
     'lernhandlung': ['act.predict'],
 }
 KETTE = 'angebot-unter-drei'
+FEINE = {'act.write': 'Schreiben', 'act.translate': 'Übersetzen'}  # Merkmalswerte ohne eigenen Eintrag in actions.json
 VERMUTEN = re.compile(r'\bvermut|vorherzusag|\bvorhersag|\bvoraussag|\bprognos|\bprognost|\bhypothes', re.I)
 KRIPPE = re.compile(r'\bkrippe|\bunter[ -]?(?:3|drei)\b(?! ?(?:Personen|Minuten|Stunden))|\bU3\b', re.I)
 JAHRE = re.compile(r'\b(\d)\s*(?:[-–]|bis)\s*(\d)\s*(?:Jahre|jährig)', re.I)
@@ -43,7 +45,10 @@ MONATE = re.compile(r'\b\d+\s*(?:[-–]|bis)\s*(\d+)\s*Monate', re.I)
 
 def unter_drei(text):
     """Ob der Kopf des Ablaufs Kinder unter drei Jahren nennt."""
-    return bool(KRIPPE.search(text) or any(int(bis) <= 3 for _, bis in JAHRE.findall(text)) or any(int(m) <= 36 for m in MONATE.findall(text)))
+    alter = [int(bis) for _, bis in JAHRE.findall(text)]
+    if any(bis <= 3 for bis in alter) or any(int(m) <= 36 for m in MONATE.findall(text)):
+        return True
+    return bool(KRIPPE.search(text)) and not alter and not re.search(r'\bKlasse\b', text)  # sonst ist es eine Weihnachtskrippe
 
 
 def fragen(eingaben, ergebnisse, schwelle=6, kopf=300):
@@ -87,7 +92,7 @@ def eintraege(x):
 
 def packe(liste, groesse):
     """Je Paket ein „Fall“ für beschriften.py; bezug führt jede Frage zu ihrem Ablauf zurück."""
-    namen = {**{k: h['pref_label_de'] for k, h in handlungen().items()}, **{k['id']: k['label'] for k in lade('ketten.json')}}
+    namen = {**FEINE, **{k: h['pref_label_de'] for k, h in handlungen().items()}, **{k['id']: k['label'] for k in lade('ketten.json')}}
     pakete = []
     for i in range(0, len(liste), groesse):
         stellen = []
@@ -136,7 +141,7 @@ Antworte nur mit einer JSON-Liste, ein Objekt je FALL, jede Stelle genau einmal,
 '''
 
 
-def uebernimm(ergebnisse, pakete, antworten):
+def uebernimm(ergebnisse, pakete, antworten, ab=6):
     """(neue Ergebnisse, Zahl der Änderungen je Art); die Eingaben bleiben unverändert."""
     neu, zahl = json.loads(json.dumps(ergebnisse)), collections.Counter()
     je, frage = {a['fall']: a for a in neu}, {(p['fall'], s['nr']): s for p in pakete for s in p['stellen']}
@@ -156,7 +161,7 @@ def uebernimm(ergebnisse, pakete, antworten):
                     ziel['kette_ok'] = list(dict.fromkeys([element, *ziel['kette_ok']]))
             else:
                 i = next(i for i, x in enumerate(ziel['stellen']) if x[0] == stelle)
-                if passung <= (ziel['stellen'][i][2] or 0):
+                if passung < ab or passung <= (ziel['stellen'][i][2] or 0):
                     continue
                 ziel['stellen'][i] = [stelle, element, passung]
             zahl[s['art']] += 1
@@ -183,7 +188,7 @@ def main():
         print(f'{len(liste)} Fragen in {len(pakete)} Paketen')
     elif befehl == 'uebernehmen':
         erg, pakete, antworten, aus = dateien
-        neu, zahl = uebernimm(lies(erg), lies(pakete), lies(antworten))
+        neu, zahl = uebernimm(lies(erg), lies(pakete), lies(antworten), int(schalter.get('ab', 6)))
         schreibe(aus, neu)
         print('Geändert:', dict(zahl))
     else:

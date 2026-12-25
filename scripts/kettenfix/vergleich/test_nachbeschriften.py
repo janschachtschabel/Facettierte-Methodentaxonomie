@@ -45,6 +45,12 @@ class Auswahl(unittest.TestCase):
         for t in ('Alter 3–6 Jahre', 'Dauer 2 Jahre Ausbildung', 'Klasse 1 bis 2', 'Alter 2–6 Jahre', 'unter 30 Personen'):
             self.assertFalse(unter_drei(t), t)
 
+    def test_weihnachtskrippe_ist_keine_kinderkrippe(self):
+        for t in ('Wir gestalten eine Krippenlandschaft, Altersgruppe: 3–6 Jahre', 'Religion – Klasse 3/4, Thema: Krippenfiguren',
+                  'Klasse 1/2: Vom Stall zur Weihnachtskrippe. Warum stellen viele eine Krippe auf?'):
+            self.assertFalse(unter_drei(t), t)
+        self.assertTrue(unter_drei('Weihnachten in der Krippe, 2–3 Jahre'))
+
     def test_fehlendes_ergebnis_wird_uebergangen(self):
         self.assertEqual(fragen([eingabe((1, 'methode', 'a'))], []), [])
 
@@ -63,6 +69,12 @@ class Lauf(unittest.TestCase):
             stand = arbeite([paket], os.path.join(o, 'a.jsonl'), lambda f: ([antwort], {}), {}, grenze=10**9)
         self.assertEqual((stand['fertig'], stand['offen']), (1, {}))
 
+    def test_feine_handlungen_ohne_eintrag_im_vokabular_haben_einen_namen(self):
+        for k in ('act.write', 'act.translate'):
+            m = {'handlung': k, 'kette': 'experiment'}
+            paket, = packe(fragen([eingabe()], [ergebnis(anfrage='Vermutungen aufschreiben', merkmale=m)]), 40)
+            self.assertRegex(paket['stellen'][0]['kandidaten'][0], rf'^{k}: \w+')
+
     def test_ein_paket_mischt_die_arten_nicht_durcheinander(self):
         f = [{'fall': f'u-{i}', 'nr': 1, 'art': 'methode', 'text': 't'} for i in range(5)]
         pakete = packe(f, 2)
@@ -72,9 +84,9 @@ class Lauf(unittest.TestCase):
 
 
 class Uebernahme(unittest.TestCase):
-    def nimm(self, ein, erg, *antworten):
+    def nimm(self, ein, erg, *antworten, **schalter):
         pakete = packe(fragen([ein], [erg]), 40)
-        neu, zahl = uebernimm([erg], pakete, [{'fall': pakete[0]['fall'], 'stellen': list(antworten)}])
+        neu, zahl = uebernimm([erg], pakete, [{'fall': pakete[0]['fall'], 'stellen': list(antworten)}], **schalter)
         return neu[0], zahl
 
     def test_neues_element_nur_wenn_es_besser_passt(self):
@@ -84,6 +96,16 @@ class Uebernahme(unittest.TestCase):
         self.assertEqual(neu['stellen'], [[1, 'sinneserkundung', 8], [2, 'm', 4, 6, 'x'], [3, 'm', 4, 6, 'x']])
         self.assertEqual(zahl['methode'], 1)
         self.assertEqual(erg['stellen'][0][1], 'm')  # Eingabe bleibt unverändert
+
+    def test_unter_der_schwelle_bleibt_das_alte(self):
+        ein = eingabe((1, 'methode', 'a'), (2, 'lernhandlung', 'Vermuten: b'), (3, 'ansatz', 'c'))
+        erg = ergebnis(stellen=[[1, 'm', 3, 6, 'x'], [2, None, None, 'ungültig'], [3, None, 0, 7, 'y']])
+        antworten = [1, 'sinneserkundung', 5], [2, 'act.predict', 6], [3, 'approach.minimale-hilfe', 5]
+        neu, zahl = self.nimm(ein, erg, *antworten)
+        self.assertEqual(neu['stellen'], [[1, 'm', 3, 6, 'x'], [2, 'act.predict', 6], [3, None, 0, 7, 'y']])
+        self.assertEqual(dict(zahl), {'lernhandlung': 1})
+        neu, _ = self.nimm(ein, erg, *antworten, ab=5)
+        self.assertEqual([x[1] for x in neu['stellen']], ['sinneserkundung', 'act.predict', 'approach.minimale-hilfe'])
 
     def test_haupthandlung_und_kette(self):
         erg = ergebnis(anfrage='Vermutungen in der Krippe')
