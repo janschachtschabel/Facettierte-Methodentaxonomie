@@ -133,10 +133,10 @@
     {
       "grad": "C",
       "evidenzBezug": "methode",
-      "befund": "Als Methode für den Sprachunterricht mit fünf Phasen beschrieben. Eine Wirkungsstudie wurde nicht gelesen.",
-      "quelle": "Methodenkartei Universität Oldenburg, Total Physical Response",
+      "befund": "Als Methode für den Sprachunterricht mit fünf Phasen beschrieben. Eine Meta-Analyse von 13 Einzelbefunden nennt im Mittel einen großen Vorteil, der angegebene Bereich reicht aber von einem Nachteil bis zu einem sehr großen Vorteil. In einer Studie mit 44 Schulkindern blieben Wörter besser haften, wenn die Kinder passende Gesten nachmachten.",
+      "quelle": "İnciman Çelik, Çay & Kanadlı 2021 (Zusammenfassung gelesen); Macedonia, Bergmann & Roithmayr 2014; Methodenkartei Universität Oldenburg",
       "geltung": "Fremd- und Zweitsprachenunterricht, vor allem am Anfang",
-      "umstritten": "Frühe Studien der Begründer sind bekannt, lagen aber nicht zum Lesen vor"
+      "umstritten": "Der Vorteil in der Meta-Analyse ist wegen der großen Spannweite nicht gesichert. Die Gestenstudie prüft Wortschatz über vier Tage, nicht die ganze Methode"
     }
   ],
   "quellen": [
@@ -150,6 +150,16 @@
       "titel": "Methodenkartei der Universität Oldenburg – Total Physical Response",
       "url": "https://methodenkartei.uni-oldenburg.de/methode/total-physical-response-tpr/?pdf=2048",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "İnciman Çelik, Çay & Kanadlı 2021 – Meta-Analyse zu Total Physical Response",
+      "url": "https://doi.org/10.5539/elt.v14n12p154",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Macedonia, Bergmann & Roithmayr 2014 – Imitating Gestures (Wortschatz bei Schulkindern)",
+      "url": "https://doi.org/10.11648/j.sjedu.20140205.15",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

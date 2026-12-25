@@ -134,10 +134,10 @@
     {
       "grad": "C",
       "evidenzBezug": "methode",
-      "befund": "Als Lernziel und Unterrichtshinweis für die schriftliche Division belegt: Ergebnisse mit Überschlag oder Umkehraufgabe überprüfen. Eine Wirkungsstudie zur eigenen Kontrolle auf zweitem Weg wurde nicht gelesen.",
-      "quelle": "PIKAS (DZLM) 2022",
-      "geltung": "Mathematik in Klasse 4",
-      "umstritten": "Für andere Fächer ist nur der Bedarf aus Planungen belegt"
+      "befund": "Als Lernziel und Unterrichtshinweis für die schriftliche Division belegt: Ergebnisse mit Überschlag oder Umkehraufgabe überprüfen. In einem Genetikkurs an der Hochschule prüften die meisten Studierenden ihre Lösungen nicht von sich aus, das Prüfen wurde deshalb eigens gelehrt und geübt. Einen Wirkungsnachweis enthält die gelesene Zusammenfassung nicht.",
+      "quelle": "McDonnell & Mullally 2016 (Zusammenfassung gelesen); PIKAS (DZLM) 2022",
+      "geltung": "Mathematik in Klasse 4 (Praxis); Genetik im Studium (Studie)",
+      "umstritten": "Belegt ist der Bedarf, nicht der Lernerfolg"
     }
   ],
   "quellen": [
@@ -151,6 +151,11 @@
       "titel": "PIKAS (DZLM) 2022 – Schriftliche Division, Hinweise zur Umsetzung",
       "url": "https://pikas.dzlm.de/pikasfiles/uploads/upload/Material/unterricht_neu/zahlen_und_operationen/zr_1mio/schriftliche_division/lad_mathematische_themen_klasse_4_komplett_2022_schriftlichedivision.pdf",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "McDonnell & Mullally 2016 – Teaching Students How to Check Their Work While Solving Problems in Genetics",
+      "url": "https://eric.ed.gov/?id=EJ1113314",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

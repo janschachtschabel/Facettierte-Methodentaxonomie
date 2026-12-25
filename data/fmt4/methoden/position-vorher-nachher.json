@@ -523,13 +523,13 @@
   "evidenz": [
     {
       "grad": "C",
-      "evidenzBezug": "methode",
-      "befund": "Als Erweiterung der Positionslinie beschrieben: Nach der Arbeit mit Argumenten wird die Aufstellung wiederholt und besprochen, ob und warum jemand die Meinung geändert hat. Eine Wirkungsstudie zum Unterricht wurde nicht gelesen.",
-      "quelle": "Politische Bildung Bayern, Positionslinie",
-      "geltung": "Politische Bildung in der Schule",
-      "umstritten": "Die Wiederholung ist in der Quelle als freiwilliger Zusatz genannt",
+      "evidenzBezug": "prinzip",
+      "befund": "Als Erweiterung der Positionslinie beschrieben: Nach der Arbeit mit Argumenten wird die Aufstellung wiederholt und besprochen, ob und warum jemand die Meinung geändert hat. Verwandt ist die strukturierte Kontroverse: Klassen, die drei Streitfragen so berieten, nahmen andere Sichtweisen besser ein, und ihre Meinungen rückten zusammen. Beim selbst eingeschätzten Wissen gab es keinen Unterschied.",
+      "quelle": "Avery, Levy & Simmons 2014; Politische Bildung Bayern, Positionslinie",
+      "geltung": "Politische Bildung in der Schule; Studie in Sekundarschulklassen, USA",
+      "umstritten": "Die Studie prüft die Beratung, nicht die wiederholte Aufstellung. Ob Argumente oder Gruppendruck die Meinungen annäherten, blieb offen. In der Praxisquelle ist die Wiederholung ein freiwilliger Zusatz",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "gemischt",
         "review": "unreviewed"
       }
     }
@@ -545,6 +545,11 @@
       "titel": "Politische Bildung Bayern – Positionslinie (mit wiederholter Aufstellung)",
       "url": "https://politischebildung.schule.bayern.de/fileadmin/user_upload/Demokratielernen/Methoden/Positionslinie.pdf",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Avery, Levy & Simmons 2014 – Secondary Students and the Deliberation of Public Issues",
+      "url": "https://doi.org/10.1017/s1049096514001164",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

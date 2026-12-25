@@ -594,13 +594,13 @@
   "evidenz": [
     {
       "grad": "C",
-      "evidenzBezug": "methode",
-      "befund": "Als Praxisform für Kita, Grundschule und Sportverein mit Beispielen beschrieben. Eine Wirkungsstudie zu Bewegungsliedern oder Bewegungsgeschichten wurde nicht gelesen.",
-      "quelle": "Unfallkasse Hessen 2025; Landessportbund NRW (VIBSS)",
-      "geltung": "Kita, Grundschule und Kinderturnen",
-      "umstritten": "Zum Lernerfolg liegt kein gelesener Befund vor",
+      "evidenzBezug": "programm",
+      "befund": "Als Praxisform für Kita, Grundschule und Sportverein mit Beispielen beschrieben. In einem zwölfwöchigen Programm aus Bewegung und Geschichten verbesserten 39 Kinder ihre Bewegungsfertigkeiten. In einer Zufallsstudie mit 111 Vorschulkindern behielt jene Gruppe fremdsprachige Wörter am besten, die sie mit passenden Bewegungen lernte.",
+      "quelle": "Eyre et al. 2020; Mavilidi et al. 2015 (Zusammenfassung gelesen); Unfallkasse Hessen 2025; Landessportbund NRW (VIBSS)",
+      "geltung": "Kita, Grundschule und Kinderturnen; Studien mit Kindern im Vorschul- und Einschulungsalter",
+      "umstritten": "Das Geschichtenprogramm hatte keine Kontrollgruppe ohne Programm, und nur 39 von 87 Kindern schlossen es ab. Zu Bewegungsliedern selbst wurde keine Wirkungsstudie gelesen",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "für",
         "review": "unreviewed"
       }
     }
@@ -621,6 +621,16 @@
       "titel": "Landessportbund Nordrhein-Westfalen (VIBSS) – Bewegungsgeschichten",
       "url": "https://www.vibss.de/sportpraxis/sport-praxis/bewegung-kinder-und-jugendliche/bewegungsgeschichten",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Eyre et al. 2020 – Combined Movement and Storytelling Intervention",
+      "url": "https://doi.org/10.3390/ijerph17103391",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Mavilidi et al. 2015 – Integrated Physical Exercises and Gestures",
+      "url": "https://doi.org/10.1007/s10648-015-9337-z",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

@@ -147,10 +147,10 @@
     {
       "grad": "C",
       "evidenzBezug": "prinzip",
-      "befund": "Als Teil der vollständigen Handlung in der Berufsausbildung beschrieben: Auf die Planung folgt die Entscheidung, in der Regel im Fachgespräch mit der Ausbildungsperson, die den geplanten Ablauf prüft. Eine Wirkungsstudie wurde nicht gelesen.",
-      "quelle": "BIBB 2017",
-      "geltung": "Betriebliche Ausbildung",
-      "umstritten": "Die Quelle spricht von Prüfen und Entscheiden, nicht wörtlich von einer Freigabe"
+      "befund": "Als Teil der vollständigen Handlung in der Berufsausbildung beschrieben: Auf die Planung folgt die Entscheidung, in der Regel im Fachgespräch mit der Ausbildungsperson, die den geplanten Ablauf prüft. Eine Forschungsübersicht hält solche Fachgespräche für notwendig und berichtet, dass Lernende beim selbstständigen Arbeiten ohne Unterstützung oft überfordert sind.",
+      "quelle": "Nickolaus, Riedl & Schelten 2005; BIBB 2017",
+      "geltung": "Betriebliche Ausbildung und Berufsschule, gewerblich-technische Berufe",
+      "umstritten": "Welche Form des Fachgesprächs wirkt, ist laut der Übersicht nicht untersucht. Zur Freigabe vor der Ausführung enthält sie keinen eigenen Befund"
     }
   ],
   "quellen": [
@@ -164,6 +164,11 @@
       "titel": "BIBB 2017 – Ausbildung gestalten: Fachkraft für Veranstaltungstechnik, didaktische Prinzipien",
       "url": "https://www.bibb.de/dienst/berufesuche/de/index_berufesuche.php/practice_examples/sonstiges/AG_FkVt_Kap2_didakt-Prinzipien.pdf",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Nickolaus, Riedl & Schelten 2005 – Ergebnisse und Desiderata zur Lehr-Lernforschung in der gewerblich-technischen Berufsausbildung",
+      "url": "https://www.edu.sot.tum.de/fileadmin/w00bed/ma/pdf/ZBW_507-532_NiRieSche.pdf",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {
