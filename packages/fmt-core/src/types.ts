@@ -627,6 +627,8 @@ export interface FmtData {
   methodenmodell?: import('./methodenmodell.js').Methodenmodell;
   /** Chain choice from lesson features (data/kettenwerte.json, Kettenfix 2026-12-17); applies from three set features. */
   kettenwerte?: import('./kettenwerte.js').Kettenwerte;
+  /** Method choice from features (data/methodenwerte.json, 2026-12-25); applies from three set lesson features. */
+  methodenwerte?: import('./methodenwerte.js').Methodenwerte;
   ketten: Funktionskette[];
   /** Fit rules (Passungsregeln). */
   regeln: Passungsregel[];
@@ -988,6 +990,8 @@ export interface CatalogBundle {
   methodenmodell?: import('./methodenmodell.js').Methodenmodell;
   /** Chain choice from lesson features (data/kettenwerte.json, Kettenfix 2026-12-17); applies from three set features. */
   kettenwerte?: import('./kettenwerte.js').Kettenwerte;
+  /** Method choice from features (data/methodenwerte.json, 2026-12-25); applies from three set lesson features. */
+  methodenwerte?: import('./methodenwerte.js').Methodenwerte;
   ketten: Funktionskette[];
   regeln: Passungsregel[];
   teilgruppen: TeilgruppenRegelsatz;

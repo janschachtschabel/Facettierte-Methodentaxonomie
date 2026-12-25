@@ -1,6 +1,7 @@
 import { modellDarf, modellKette } from './kettenmodell.js';
 import { STUNDENMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
+import { METHODENWERTE_K, nachMethodenwert, stundeFuerWerte } from './methodenwerte.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
   AblaufMatchResult,
@@ -2805,6 +2806,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         let j = 0;
         const neu = kopf.map((b) => (currentMentions.has(b.kennung) ? b : geordnet[j++]));
         reihenfolge.splice(0, neu.length, ...neu);
+      } else if (data.methodenwerte) {
+        // Methodenwahl aus Merkmalen (2026-12-25): in Hauptschritten unter allen Kandidaten, sonst unter den ersten zehn.
+        const stunde = stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id);
+        if (stunde) {
+          const k = step.rolle === 'haupt' ? reihenfolge.length : METHODENWERTE_K;
+          reihenfolge.splice(0, reihenfolge.length, ...nachMethodenwert(data.methodenwerte, stunde, reihenfolge, k, currentMentions));
+        }
       }
       const versuche = [true, false].flatMap((neu) =>
         [true, false].flatMap((imZeitrahmen) =>
