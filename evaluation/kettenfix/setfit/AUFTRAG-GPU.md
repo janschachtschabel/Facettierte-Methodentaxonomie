@@ -43,7 +43,7 @@ python scripts/kettenfix/vergleich/laeufe.py ..\training-paket\daten.jsonl ..\tr
 liest jeder Lauf zusätzlich die 6.863 Abläufe, die nicht im Training sind. Deren Werte stammen von Sonnet: Sie zeigen, wie gut das Modell Sonnet
 nachahmt, die echten WLO-Fälle bleiben der Maßstab für die Wahl.
 
-Danach zum Vergleich dieselben Daten mit `--kandidaten=mmbert-base --seeds=42 --zusatz=voll`; der Lauf auf dem bisherigen PC entfällt.
+Danach zum Vergleich dieselben Daten mit `--kandidaten=geistbert-base,mmbert-base --seeds=42 --zusatz=voll`; GeistBERT lag in der Vorrunde etwa gleichauf mit gbert-base. Liegt eines der beiden vorn, folgen Seeds 7 und 13.
 
 Je Karte ein Lauf. Nach einem Abbruch genügt derselbe Aufruf. Danach zum Vergleich einmal ohne die drei Probeköpfe:
 gleicher Aufruf mit `--seeds=42 --zusatz=voll10` und ohne `--ziele`. Drei Epochen sind vorher festgelegt und werden nicht nach Blick auf den Test geändert.
