@@ -151,3 +151,389 @@ Antwortzeit 233 bis 274 ms, 1,66 GB Arbeitsspeicher (ohne E5).
 
 Dateien: `metriken-v4*`, `vorhersagen-v4*` (`-s2` = Zusatzfälle s-05 bis s-08), `vektoren-*.npz`, `int8-gbert-large-*.json`,
 `server-gbert-large-*`. Skripte: `mehrkopf_lauf.py`, `vektoren.py`, `onnx_export.py`, `int8_pruefung.py`.
+
+# PC 3: Modellvergleich einrichten (24.12.2026)
+
+Auftrag: `AUFTRAG-PC-3.md`, Schritte 3 bis 5 nach Nachtrag gleich mit beiden neuen Dateien. Gleiches Gerät und dieselbe
+Python-Umgebung wie bisher (Python 3.14, torch 2.15 CPU, transformers 5.22). Worktree `..\fmt-modellvergleich`.
+
+## Lokale Dateien und Aufrufe
+
+Alles unter `C:\Users\jan\github\modellvergleich-lokal\` (nicht im Repo): `texte.jsonl` (1.200 Texte),
+`daten-v3-<name>.jsonl`, `texte-v3-<name>.jsonl`, `vektoren-moz-v3.npz`, Logdateien, `starten.py` (startet losgelöst, wo Windows das erlaubt, sonst im Job der Sitzung, mit
+8 Threads und niedriger Priorität). Modelle liegen im Hugging-Face-Cache des Benutzers.
+
+```
+npm ci; npm run build:data
+npx tsx scripts/kettenfix/texte.mts <lokal>/texte.jsonl
+python scripts/kettenfix/vergleich/datensatz.py <lokal>/texte.jsonl <lokal>/daten-v3-<name>.jsonl <lokal>/texte-v3-<name>.jsonl [daten-ablaeufe.jsonl] [daten-anfragen.jsonl] --textfeld=text --herkunftfeld=herkunft.plan
+python <lokal>/starten.py <lokal>/probe.log python scripts/kettenfix/vergleich/laeufe.py <lokal>/daten-v3-alle.jsonl <lokal>/texte-v3-alle.jsonl --probe=5
+```
+
+Felder: Kurzanfrage `text`; Herkunft ist ein Objekt. Abläufe haben `plan`, `auswahl`, `muster` (954 verschiedene Pläne,
+keiner doppelt), die eigens geschriebenen Anfragen `art`, `ziel`, `stufe`, `fach` ohne Vorlage (jede gilt als eigene Herkunft).
+
+## Datensätze
+
+| Name | Test | Training | davon neu |
+|---|---|---|---|
+| alt | 710 (w 178, p 100, f 192, s 240) | 490 (q 300, s 190) | – |
+| ablaeufe | dieselben 710 | 1.444 | u 954 |
+| alle | dieselben 710 | 1.638 | u 954, a 194 |
+
+Zahlen wie im Auftrag erwartet; keine doppelte Kennung, kein Wert außerhalb des Vokabulars, kein gleicher Text in Training
+und Test. Nur in `alt` gibt es Testwerte, die im Training nie vorkommen: `stundenfunktion=einfuehrung` und die Ketten
+`auftakt`, `entscheiden`, `erkundung`, `recherche`. Zahlen je Wert im Training von `alle`:
+
+- ausgangspunkt: koennen 558, sachfrage 414, vorhaben 166, problemfall 146, erfahrung 109, lernstand 98, werk 74, streitfrage 73
+- arbeitsgegenstand: fall-problem 296, aufgaben 239, eigenes-produkt 171, sachinformation 163, sprache 133, koerper 129, versuch 117, werk-medium 81, eigenes-erleben 80, quelle-daten 71, positionen 48, eigenes-lernen 46, produkte-anderer 34, ort-umgebung 30
+- hauptarbeitsform: ueben-anwenden 527, gestalten-bauen 225, zuhoeren-erarbeiten 165, lesen-deuten 126, austauschen-reflektieren 90, rollenspiel-planspiel 85, experimentieren 81, diskutieren-abwaegen 81, erkunden 70, sprechen-ueben 67, trainieren 54, spielen-regeln 36, recherchieren-praesentieren 31
+- stundenprodukt: loesung 396, ergebnissicherung 389, keines 348, eigenes-werk 333, urteil 133, gemeinsames-vorhaben 39
+- stundenfunktion: erarbeitung 1274, vertiefung 103, ueben 88, pruefungsvorbereitung 51, diagnose 48, transfer 46, einfuehrung 28
+- sozialform: gruppen-gleich 463, partner 385, einzeln 300, plenum 244, gruppen-arbeitsteilig 164, stationen 82
+- vorlauf: keiner 1587, selbstlernphase 51
+- zielart: konzepte 382, prozeduren 378, handlung 153, gestalten 132, urteilen 120, problemloesen 105, erfahrung 96, bewegung 83, rezeption 66, fakten 56, kondition 35, simulation 32
+- handlung: act.execute_procedure 315, act.analyse 163, act.explain 159, act.judge 114, act.perform_movement 102, act.investigate 95, act.create 90, act.plan 83, act.write 66, act.describe 58, act.negotiate 54, act.compare 44, act.recall 39, act.ask 38, act.monitor_adjust 38, act.observe 31, act.give_feedback 29, act.read 24, act.justify 23, act.perform_artistic 22, act.explore 21, act.listen_watch 18, act.present 7, act.translate 5
+- kette: konzeptaufbau 186, direkte-instruktion 137, vollstaendige-handlung 100, produktion 96, fertigkeit-bewegung 89, prozedur 88, problemloesen 65, experiment 62, erfahrung 58, urteilsbildung 57, sprechen 55, diagnostizieren-foerdern 49, simulation 47, pruefungsvorbereitung 43, text-medienanalyse 42, kooperatives-lernen 40, kondition-training 37, projektlernen 35, peer-review-feedback 35, spielbasiert 32, flipped-qa 32, rezeption 31, quellenarbeit 29, pbl-siebensprung 26, auftakt 26, design-zyklus 24, sel-regulation 23, aufgabenbasiert 23, fuenf-e 20, erkundung 20, recherche 16, faktenwissen 10, None 3, entscheiden 2
+
+(`None`: keine passende Kette.) Weiter sehr selten: Kette `entscheiden` 2, `act.translate` 5, `act.present` 7, Kette
+`faktenwissen` 10.
+
+## Modelle und Zeitprobe
+
+5 Schritte, Batch 16, 8 Threads, niedrige Priorität, Datensatz `alle` (618 Schritte für 6 Epochen). Lizenz laut
+Modellkarte; MB = Gewichtsdatei.
+
+| Modell | Commit | Lizenz | MB | s je Schritt | Stunden für 6 Epochen |
+|---|---|---|---|---|---|
+| `deepset/gbert-large` | b47b30ca | MIT | 1.347 | 19,95 | 3,4 |
+| `deepset/gbert-base` | d50cb1df | MIT | 442 | 4,31 | 0,7 |
+| `jhu-clsp/mmBERT-small` | abc32620 | MIT | 564 | 3,78 | 0,6 |
+| `Mozilla/moz-embeddings-de-en` | 6fcc0112 | MIT | 123 | 2,01 | 0,3 |
+| `jhu-clsp/mmBERT-base` | c5955035 | MIT | 1.231 | 24,27 | 4,2 |
+| `GeistBERT/GeistBERT_base` | af3f6292 | MIT | 504 | 3,94 | 0,7 |
+| `deepset/gelectra-large` | 0935e33b | MIT | 1.343 | 13,62 | 2,3 |
+
+**Die Zeiten sind grobe Werte und nicht untereinander vergleichbar:** Andere Sitzungen rechneten mit (CPU gesamt 50 bis
+90 %), und bei gbert-large war der Arbeitsspeicher fast voll (Prozess 5,7 GB, zeitweise 0,2 GB frei, Windows komprimierte
+3,3 GB). gelectra-large ist gleich groß, brauchte aber ein Drittel weniger; mmBERT-base lag in PC 2 bei rund 11 s je Schritt.
+
+Prüfung: Alle Repo-Namen stimmen, kein [UNK] im Probesatz (über alle 2.348 Texte höchstens 0,014 % der Tokens), Umlaute
+bleiben erhalten, längster Text 218 Tokens (Grenze 384), Verluste endlich. Bei moz-embeddings und GeistBERT meldet
+transformers neu initialisierte Gewichte, aber nur `pooler.dense`; der Pooler wird beim Mean-Pooling nicht benutzt. Die
+übrigen Encoder-Gewichte sind bei allen sieben vollständig geladen. Der Anfangsverlust von mmBERT-small ist höher (35,7
+gegen 22 bis 25), nach nur 5 Schritten aber ohne Aussage.
+
+## Einschränkungen aus dem LIESMICH
+
+- Alle neuen Fälle sind von Sonnet 5.6 beschriftet und nicht von Menschen geprüft; 151 der 954 Abläufe mit niedriger
+  Sicherheit. Bei nur 15 doppelt bewerteten Fällen stimmten die Merkmale zu 67 bis 100 % überein, die beste Kette zu 67 %.
+- Bei den 150 Fällen der Zufallsprobe war noch nicht verlangt, dass die Merkmale aus der Kurzanfrage erkennbar sind.
+- Die eigens geschriebenen Anfragen ähneln in der Art den 240 seltenen Testfällen; der Gewinn an echten Anfragen kann
+  kleiner sein. WLO-Fälle waren weder Vorlage noch Inhalt.
+
+Die Funktionsprobe `ngramm` (PC 3, Schritt 6) ging in den Läufen von PC 4 auf.
+
+# PC 4: Vorrunde (24./25.12.2026)
+
+Auftrag: `AUFTRAG-PC-4.md`. Zuerst die günstigen Verfahren, die Trainingsläufe stehen darunter:
+
+```
+python scripts/kettenfix/vektoren.py moz-v3 Mozilla/moz-embeddings-de-en "query: " <lokal>/texte-v3-alle.jsonl <lokal>/daten-v3-alle.jsonl
+python scripts/kettenfix/vergleich/guenstig_lauf.py <verfahren> v5-<verfahren>-<daten> <lokal>/texte-v3-<daten>.jsonl --daten=<lokal>/daten-v3-<daten>.jsonl --vektoren=<lokal>/vektoren-moz-v3.npz
+```
+
+Genauigkeit / Makro-F1 auf den 710 Testfällen, Mittel über zehn Ziele; „WLO“ = nur die 470 echten Fälle (w, p, f):
+
+| Verfahren | Daten | Kette | Handlung | Mittel | Mittel WLO |
+|---|---|---|---|---|---|
+| ngramm | alt | 0,193 / 0,094 | 0,204 / 0,158 | 0,425 / 0,241 | 0,430 / 0,211 |
+| ngramm | ablaeufe | 0,375 / 0,196 | 0,284 / 0,201 | 0,518 / 0,322 | 0,537 / 0,301 |
+| ngramm | alle | 0,396 / 0,234 | 0,313 / 0,275 | 0,530 / 0,351 | 0,541 / 0,311 |
+| logreg | alt | 0,212 / 0,163 | 0,251 / 0,184 | 0,446 / 0,295 | 0,455 / 0,276 |
+| logreg | ablaeufe | 0,334 / 0,208 | 0,303 / 0,227 | 0,492 / 0,324 | 0,507 / 0,301 |
+| logreg | alle | 0,295 / 0,196 | 0,291 / 0,231 | 0,488 / 0,332 | 0,493 / 0,292 |
+| knn | alt | 0,111 / 0,091 | 0,176 / 0,138 | 0,376 / 0,233 | 0,384 / 0,233 |
+| knn | ablaeufe | 0,253 / 0,156 | 0,223 / 0,166 | 0,442 / 0,280 | 0,453 / 0,259 |
+| knn | alle | 0,230 / 0,139 | 0,241 / 0,186 | 0,435 / 0,281 | 0,443 / 0,258 |
+
+- Die Abläufe helfen allen drei Verfahren, auch auf den echten WLO-Fällen (Mittel der Genauigkeit +5 bis +11 Punkte).
+- Die 194 eigens geschriebenen Anfragen helfen nur den n-Grammen; bei logreg und knn sinkt die Genauigkeit leicht.
+  Ohne Bootstrap ist offen, ob diese kleinen Unterschiede gesichert sind.
+- Die Zahlen sind nicht mit den Tabellen von PC 1 und PC 2 vergleichbar (anderer Test, anderes Training).
+- Dauer: Vektoren 59 s für 2.348 Texte; ngramm 7 bis 15 min je Datensatz (drei gleichzeitig), logreg unter 20 s, knn unter 10 s.
+- `guenstig_lauf.py` schreibt keine Metriken; `metriken-v5-{ngramm,logreg,knn}-*.json` sind mit denselben Formeln wie in
+  `mehrkopf_lauf.py` nachgerechnet, ohne Zeiten.
+
+## Trainingsläufe (24./25.12.2026)
+
+Genauigkeit / Makro-F1 auf denselben 710 Testfällen; Lesen = ein Text im Mittel mit 1 und mit 8 Threads.
+
+| Modell | Daten | Kette | Handlung | Mittel | Mittel WLO | Training | Lesen 1 / 8 Threads | Größe |
+|---|---|---|---|---|---|---|---|---|
+| gbert-base | alt | 0,345 / 0,232 | 0,351 / 0,325 | 0,564 / 0,392 | 0,572 / 0,335 | 13 min | 300 / 105 ms | 440 MB |
+| gbert-base | ablaeufe | 0,469 / 0,331 | 0,435 / 0,416 | 0,617 / 0,460 | 0,619 / 0,404 | 36 min | 307 / 106 ms | 440 MB |
+| gbert-base | alle | 0,518 / 0,357 | 0,427 / 0,413 | 0,635 / 0,481 | 0,630 / 0,423 | 41 min | 279 / 98 ms | 440 MB |
+| **geistbert-base** | alle | **0,537 / 0,371** | 0,445 / 0,392 | **0,644 / 0,494** | **0,643 / 0,442** | 41 min | 302 / 114 ms | 504 MB |
+| gelectra-large | alle | 0,449 / 0,304 | 0,393 / 0,348 | 0,613 / 0,455 | 0,612 / 0,414 | 149 min | 1.296 / 410 ms | 1.339 MB |
+| mmbert-small | alle | 0,456 / 0,319 | 0,376 / 0,366 | 0,600 / 0,445 | 0,602 / 0,389 | 30 min | 206 / 77 ms | 562 MB |
+| moz-de-en | alle | 0,456 / 0,262 | 0,353 / 0,271 | 0,583 / 0,385 | 0,604 / 0,364 | 19 min | 101 / 40 ms | 124 MB |
+
+Nicht gelaufen: gbert-large (nach Epoche 1 unterbrochen, Zwischenstand liegt lokal) und mmbert-base. Beide werden stattdessen auf dem
+GPU-Rechner mit den neuen Daten trainiert; mit dieser Tabelle sind sie dann nicht direkt vergleichbar.
+
+- GeistBERT liegt vorn, gbert-base knapp dahinter. Der Abstand (0,9 Punkte im Mittel) ist bei nur einem Startwert je Lauf nicht gesichert.
+- Alle trainierten Modelle liegen vor den günstigen Verfahren (bestes Mittel dort 0,530 / 0,351).
+- Mehr Daten helfen gbert-base deutlich: Mittel +7 Punkte Genauigkeit gegenüber `alt`. Gleiche Epochenzahl heißt dabei auch mehr Trainingsschritte.
+- Der Trainingsverlust am Ende zeigt ungleiche Reife: 6,7 moz-de-en (fiel noch), 4,5 gelectra-large, 4,0 GeistBERT, 1,6 gbert-base,
+  0,6 mmbert-small. Mit mehr Epochen könnten die ersten drei zulegen; die Einstellungen blieben wie festgelegt.
+- gelectra-large wurde nach Epoche 4 unterbrochen und vom Zwischenstand fortgesetzt.
+- Nicht mit den Tabellen von PC 1 und PC 2 vergleichbar (anderer Test, anderes Training).
+
+# PC 5: Beschriftungsprobe mit Haiku und Sonnet (24.12.2026)
+
+Auftrag: `AUFTRAG-PC-5.md`, Abschnitte 1 und 2. Merkmale, Kurzanfrage, Kette und FMT-Elemente in einem Aufruf je zehn Fälle,
+über `claude -p` ohne Werkzeuge. Texte und Antworten liegen nur lokal.
+
+**Umfang und Abweichungen**
+- Sonnet 5.6: 88 von 90 geplanten Fällen gültig (38 Abläufe, 50 WLO-Pläne), 2 ungültig (2 %).
+- Haiku 5.5: nur 47 von 200 (28 Abläufe, 19 WLO-Pläne). Haiku denkt trotz `--effort low` rund 5.000 Tokens je Fall, damit
+  war der Rahmen von 700.000 Tokens verbraucht (644.725). `MAX_THINKING_TOKENS=0`, eine neuere Programmversion und die Bitte um
+  zügiges Arbeiten änderten daran nichts.
+- Sonnet hat 443.450 Tokens verbraucht und damit den Rahmen von 400.000 überschritten: Das Skript hält erst nach den laufenden
+  Stapeln an, drei liefen parallel. Für die Portion `--grenze` entsprechend niedriger setzen.
+- Die ersten 15 Haiku-Fälle entstanden ohne den Zusatz zum zügigen Arbeiten, alle übrigen mit ihm.
+- Haiku nannte die beste Kette meist nicht in `kette_ok`; das Skript ergänzt sie jetzt selbst. Phase, Lernhandlung, Hilfe und Kette
+  haben ein festes Vokabular in der Anweisung statt Kandidaten je Stelle. Eine abgelaufene Anmeldung hält den Lauf jetzt an.
+- Phasen: Funktion, Organisation oder Alternative. Ob ein Schritt „haupt“ oder „teil“ ist, wird nicht neu beurteilt. Für Ansätze gibt es
+  nur zwei bis drei Kandidaten, für WLO-Methoden stammen sie nur aus dem Textteil des Methodenmodells.
+
+**Merkmale: Anteil gleich / Kappa**
+
+| Feld | Haiku – Sonnet früher (47) | Haiku – Sonnet neu (37) | Sonnet neu – früher (88) |
+|---|---|---|---|
+| ausgangspunkt | 0,766 / 0,70 | 0,865 / 0,83 | 0,864 / 0,83 |
+| arbeitsgegenstand | 0,723 / 0,69 | 0,892 / 0,88 | 0,784 / 0,76 |
+| hauptarbeitsform | 0,723 / 0,68 | 0,865 / 0,84 | 0,795 / 0,77 |
+| stundenprodukt | 0,809 / 0,75 | 0,757 / 0,68 | 0,852 / 0,81 |
+| stundenfunktion | 0,915 / 0,77 | 0,865 / 0,70 | 0,943 / 0,84 |
+| sozialform | 0,809 / 0,76 | 0,838 / 0,79 | 0,841 / 0,80 |
+| vorlauf | 1,000 / – | 1,000 / – | 1,000 / – |
+| zielart | 0,745 / 0,69 | 0,757 / 0,71 | 0,898 / 0,88 |
+| handlung | 0,702 / 0,68 | 0,622 / 0,59 | 0,807 / 0,79 |
+| kette | 0,574 / 0,56 | 0,514 / 0,49 | 0,739 / 0,73 |
+| Mittel | 0,777 | 0,797 | 0,852 |
+| Kette in `kette_ok` der anderen | 0,702 | 0,757 | 0,943 |
+
+Auf denselben 37 Fällen stimmt Sonnet mit sich selbst zu 0,841 überein. „vorlauf“ hatte in allen Fällen denselben Wert.
+
+**Kette auf WLO-Plänen gegen `ketten-gold.jsonl`**
+
+| Modell | Fälle | beste | beste oder auch_gut |
+|---|---|---|---|
+| Haiku | 19 | 0,579 | 0,684 |
+| Sonnet neu, dieselben Fälle | 19 | 0,579 | 0,842 |
+| Sonnet neu | 50 | 0,740 | 0,920 |
+| Sonnet früher | 50 | 0,660 | 0,840 |
+
+19 Fälle sind wenig: Der Abstand zwischen den Modellen beträgt dort drei Pläne.
+
+**Elemente auf gemeinsamen Stellen**
+
+| Art | Stellen | gleiche Wahl | Haiku 0/1 | Sonnet 0/1 | beide 0/1 |
+|---|---|---|---|---|---|
+| kette | 37 | 0,49 | 0 | 0 | 0 |
+| phase | 230 | 0,77 | 2 | 2 | 1 |
+| methode | 147 | 0,67 | 10 | 38 | 10 |
+| ansatz | 117 | 0,50 | 35 | 83 | 35 |
+| lernhandlung | 74 | 0,66 | 0 | 12 | 0 |
+| hilfe | 48 | 0,73 | 4 | 8 | 4 |
+
+**Passung 0 / 1 / 2 / 3 in Prozent, alle Stellen**
+
+| Art | Haiku | Sonnet |
+|---|---|---|
+| kette | 0 / 0 / 32 / 68 | 0 / 0 / 69 / 31 |
+| phase | 0 / 1 / 26 / 73 | 0 / 1 / 42 / 56 |
+| methode | 1 / 5 / 34 / 60 | 12 / 12 / 44 / 32 |
+| ansatz | 13 / 18 / 42 / 26 | 57 / 13 / 18 / 11 |
+| lernhandlung | 1 / 0 / 54 / 45 | 0 / 19 / 58 / 23 |
+| hilfe | 1 / 7 / 43 / 48 | 4 / 18 / 44 / 34 |
+
+Je 15 Stellen mit Passung 0 oder 1 gelesen (Urteil der auswertenden Sitzung, nicht fachlich geprüft): Die niedrige Bewertung ist bei
+beiden Modellen in allen 15 berechtigt. Haiku nennt in 3 davon trotzdem ein Element, das nicht passt. Was Haiku übersieht, zeigt
+diese Stichprobe nicht: Sonnet meldet bei Methoden und Ansätzen deutlich mehr schwache Stellen. Viele „Ansatz“-Stellen sind
+Lernziele, Materialangaben oder Sicherheitsregeln, also gar kein Ansatz; ein Teil der 57 % ist deshalb keine Lücke im Katalog.
+
+**Kurzanfragen:** Zehn Paare gelesen. Bei Sonnet stehen Sozialform und Stelle im Lernweg fast immer erkennbar im Text. Bei Haiku fehlt in
+mindestens vier von zehn eines davon (etwa Stationen oder arbeitsteilige Gruppen vergeben, aber nicht erwähnt).
+
+**Tokens je Fall** (Mittel; Abläufe sind etwa dreimal so lang wie WLO-Pläne)
+
+| | Haiku 5.5 | Sonnet 5.6 |
+|---|---|---|
+| Anweisung je Aufruf, meist aus dem Cache | rund 9.900 | rund 7.400 |
+| Text und Stellen je Fall | rund 2.700 | rund 2.800 |
+| Ausgabe je Fall | 5.625 | 945 |
+| davon Denken | 5.009 | 377 |
+| Dauer je Stapel von zehn | rund 200 s | rund 52 s |
+
+Der Grundaufwand von Claude Code liegt bei höchstens 980 Tokens je Aufruf (mit Haiku gemessen) und steckt in der ersten Zeile. Der Verbrauch der
+früheren Sonnet-Beschriftung wurde nicht ermittelt.
+
+**Hochrechnung nur für Abläufe** (nach Textlänge umgerechnet, grob; Listenpreise der API vom 24.12.2026, über das Abo fällt
+stattdessen Kontingent an)
+
+| | je Ablauf | 2.000 | 34.689 |
+|---|---|---|---|
+| Sonnet, Tokens | rund 6.600 | 13 Mio. | 230 Mio. |
+| Sonnet, API-Preis | 0,023 $ | rund 46 $ | rund 800 $ |
+| Haiku, Tokens | rund 12.400 | 25 Mio. | 430 Mio. |
+| Haiku, API-Preis | 0,004 $ | rund 8 $ | rund 145 $ |
+
+Über die Stapelschnittstelle der API kostet es die Hälfte. Dauer mit sechs parallelen Aufrufen, ohne Kontingentpausen und mit
+längeren Abläufen als in der Probe: Sonnet etwa 45 bis 60 Minuten für 2.000.
+
+**Lernkurve n-Gramme** (490 bisherige Fälle plus Anteil der 1.148 neuen, Seed 42, Test unverändert; Genauigkeit / Makro-F1 im Mittel)
+
+| Anteil neu | Trainingsfälle | alle 710 | nur WLO |
+|---|---|---|---|
+| 0 % | 490 | 0,425 / 0,241 | – |
+| 25 % | 777 | 0,482 / 0,290 | 0,500 / 0,272 |
+| 50 % | 1.064 | 0,507 / 0,328 | 0,521 / 0,290 |
+| 75 % | 1.351 | 0,522 / 0,350 | 0,536 / 0,308 |
+| 100 % | 1.638 | 0,530 / 0,351 | 0,541 / – |
+
+**Empfehlung:** Sonnet für die Portion. Es trifft die Kette auf den gemeinsamen WLO-Plänen öfter, schreibt brauchbarere Kurzanfragen und
+verbraucht über das Abo etwa halb so viele Tokens. Haiku wäre nur über die API billiger. „Ansatz“-Stellen vorher aussieben oder
+„kein Ansatz“ als eigene Antwort zulassen.
+
+## Portion 1 mit Sonnet (24.12.2026)
+
+Auswahl: 2.000 Abläufe als feste, gemischte Liste (1.600 gezielt nach 87 seltenen Werten, 400 zufällig), davon die ersten 700 (560 + 140)
+beschriftet. Quelle ist nur der Trainingsteil der Abläufe, schon beschriftete sind ausgeschlossen. Für 12 der 87 seltenen Werte fand das
+n-Gramm-Modell keine Kandidaten.
+
+- **Gültig: 635 von 700** (508 gezielt, 127 zufällig). Beim Erreichen der Tokengrenze blieben 65 offen.
+- **Tokens: 4.652.690** einschließlich Prüfstapel (Rahmen 5 Mio.), 7.300 je gültigem Ablauf. Vom großen Lauf (4.568.941 Tokens): 61 % neue Eingabe,
+  17 % Cache, 22 % Ausgabe (davon 44 % Denken).
+- **Dauer: 20 Minuten** mit fünf parallelen Aufrufen, im Mittel 75 s je Stapel von zehn.
+- **125 ungültige Antworten** wurden verworfen oder wiederholt, deutlich mehr als in der Probe. 89 davon waren harmlose Formfehler (Name
+  mitgeschrieben, Element trotz Passung 0). Das Skript bereinigt sie jetzt selbst, das spart bei der nächsten Portion Wiederholungen.
+- Bei 363 von 508 gezielt gewählten Abläufen (71 %) vergab Sonnet den Wert, nach dem gesucht wurde.
+
+**Passung in Prozent, nur die 127 zufällig gewählten Abläufe (unverzerrt)**
+
+| Art | Stellen | 0 | 1 | 2 | 3 | kein Ansatz |
+|---|---|---|---|---|---|---|
+| kette | 127 | 0 | 1,6 | 55,1 | 43,3 | – |
+| phase | 852 | 0 | 1,1 | 35,7 | 63,3 | – |
+| methode | 449 | 7,3 | 15,4 | 53,7 | 23,6 | – |
+| ansatz | 685 | 15,9 | 7,4 | 16,5 | 8,0 | 52,1 |
+| lernhandlung | 416 | 0,5 | 12,3 | 60,1 | 27,2 | – |
+| hilfe | 219 | 5,5 | 12,3 | 41,1 | 41,1 | – |
+
+Bewertet sind vor allem Stellen, die automatisch nicht sicher zugeordnet waren; für alle Stellen fielen die Werte besser aus. Das Sieb
+nahm vorab 11 % der Ansatz-Stellen heraus. Es ist an derselben Probe eingestellt und geprüft: Von 45 gesiebten Stellen hatte Sonnet
+dort 8 doch ein passendes Element gegeben.
+
+**Kontrolle der automatischen Zuordnung ab 0,8 (jeder zehnte Ablauf): gleiche Wahl wie Sonnet**
+
+| phase | methode | ansatz | hilfe | lernhandlung |
+|---|---|---|---|---|
+| 167 von 190 (88 %) | 94 von 106 (89 %) | 49 von 52 (94 %) | 108 von 118 (92 %) | 74 von 133 (56 %) |
+
+Die automatischen Lernhandlungen sollten deshalb nicht ungeprüft übernommen werden, auch nicht ab 0,8.
+
+**Seltene Werte vorher und nachher** (Trainingsfälle; vorher 1.638)
+
+- Unter 100 Fällen: vorher 87 Werte, 26 davon haben jetzt mindestens 100.
+- Unter 30 Fällen: vorher 22, jetzt 12.
+- Stark gewachsen: Streitfrage 73 auf 133, Urteilsbildung 57 auf 111, Sprechen 55 auf 104, Aushandeln 54 auf 95, Begründen 23 auf 46,
+  Abgleich mit Einzelprüfung 18 auf 43.
+- Ohne jeden neuen Fall: Selbstlernphase, Einführungsstunde, Arbeiten anderer, Peer-Review, Projektlernen, Flipped Classroom, Auftakt,
+  Recherche, Übersetzen, Rückmeldung geben, Entscheiden, Diagnose und Nachsteuerung. Solche Fälle liefern die Abläufe kaum; sie müssen
+  eigens geschrieben werden.
+
+Schwache Stellen nach Themen: `schwache-stellen.md`.
+
+## Neue Skala: Passung und Lücke getrennt (24.12.2026)
+
+**Anlass:** Mit der alten Skala (0 bis 3) schlugen 94 % der 127 zufälligen Abläufe an (mindestens eine Stelle mit Passung 0 oder 1; mindestens
+zwei: 75 %, drei: 53 %). Nur Passung 0: 72, 34 und 12 %. Bei allen 635: 95, 80, 59 % und 70, 35, 14 %. Eine Schwelle war damit nicht möglich.
+
+**Neu:** Passung 0 bis 10 (wie gut das Element trifft) und, nur bei Passung bis 4, Lücke 0 bis 10 (ob dort ein eigenes, wiederverwendbares
+Element fehlt). „Keine Lücke“ ist in der Anweisung der Normalfall. Kandidatennamen stehen je Stapel nur einmal, Stellen als knappe Zeilen.
+
+**Erprobung:** 60 der 127 zufälligen Abläufe, 40 davon zweimal (geplant waren 20). Rund 530.000 Tokens. Die Grenzen standen vorher fest.
+
+| Bedingung | Grenze | Ergebnis |
+|---|---|---|
+| (a) Werte streuen | nicht auf einem Wert | Passung streut über 0 bis 10; **Lücke ballt sich auf 0, 3 und 6** |
+| (b) Anschlag je Ablauf an einer Schwelle | höchstens etwa 20 % | Lücke ab 6: 20 % (ab 3: 70 %, ab 7: 3 %) |
+| (c) über der Schwelle berechtigt | 80 % von 30 | 17 von 19 (89 %): 13 echte Lücken, 4 mit fehlendem Kandidaten. **Es gab nur 19 Stellen** |
+| (d) unter der Schwelle übersehen | höchstens 20 % von 30 | 4 von 30 (13 %) |
+| (e) doppelte Bewertung gleich, gemeinsame schwache Stellen | 80 % | 49 von 54 (91 %) |
+| (f) Passung 8 bis 10 berechtigt | 80 % von 30 | 28 von 30 (93 %) |
+| Merkmale und Kette wie in der ersten Beschriftung | rund 0,84 | 0,877 |
+
+**Einschränkungen**
+
+- **(e) klingt besser, als es ist.** Die meisten Stellen liegen beide Male unter der Schwelle. Von 14 Stellen, die mindestens einmal
+  darüber lagen, taten das nur 4 beide Male. Eine einzelne Meldung ist deshalb kein Beleg für eine Lücke; auszuwerten sind Themen, die in vielen
+  Abläufen wiederkehren.
+- **Die Lücke ist praktisch dreistufig.** Fast alle Werte sind 0, 3 oder 6, also die Anker der Anweisung. Eine feinere Schwelle als „ab 6“
+  gibt es kaum.
+- Die Stichproben hat eine KI gelesen, ohne die Werte vorher zu sehen (die letzten 7 Stellen über der Schwelle mit Werten). Vier Urteile
+  („Kandidat fehlte“) stützen sich auf den Abgleich mit dem Katalog.
+
+**Verbrauch der 635 Abläufe mit der alten Eingabe**
+
+- Je gültigem Ablauf 7.195 Tokens im großen Lauf: neue Eingabe (Cache-Schreiben) 4.376, Cache-Lesen 1.224, Ausgabe 1.595, davon Denken 702.
+- Eingabe 6.924 Zeichen je Ablauf: Ablauftext 28 %, Stellentexte 37 %, Kandidaten 20 % (Methoden 12, Ansätze 8), Form und Nummern 16 %.
+- 25,1 Stellen je Ablauf; 4,0 Kandidaten je Methoden-Stelle, 2,0 je Ansatz-Stelle. 69 % der Kandidatenzeichen standen im selben Stapel mehrfach,
+  über alle Abläufe 99 % (239 verschiedene Kandidaten).
+- Ausgabe 1.410 Zeichen je Ablauf: Elemente 42 %, Merkmale und Ketten 23 %, Kurzanfrage 23 %, Stichwörter 7 %, Rest 5 %.
+- Der Anteil verworfener Antworten ist nicht getrennt erfasst; der Lauf brauchte 75 Aufrufe, für 700 Abläufe wären 70 nötig gewesen.
+- Mit der neuen Eingabe kostet ein Ablauf rund 5.600 Tokens (erste 140 des großen Laufs).
+
+## Alle Abläufe beschriftet (24./25.12.2026)
+
+- **Alle 34.689 Abläufe gültig.** Ein Ablauf (`B4-01467`) scheiterte im Lauf und gelang einzeln beim ersten Versuch. 843.487 Stellen; je
+  Portion waren 1,1 bis 2,0 % davon ungültig und sind nicht auswertbar.
+- Katalogstand der Kandidaten: Commit `071b49f8`. Ergebnisse liegen nur lokal, mit einer zweiten, per Prüfsumme verglichenen Kopie.
+- Rund 182 Mio. Tokens über das Abo, 5.200 bis 5.500 je Ablauf. Das Wochenkontingent stieg von 23 auf 65 %.
+
+| Abläufe | Anzahl | Lücke ab 6 | ab 7 | ab 8 |
+|---|---|---|---|---|
+| alle | 34.689 | 28,7 % | 7,7 % | 3,8 % |
+| zufällig gewählt | 33.089 | 28,2 % | 7,5 % | 3,6 % |
+| gezielt nach seltenen Merkmalen | 1.600 | 38,6 % | 11,9 % | 6,9 % |
+
+Lücke ab 6 nach Stufe (alle Abläufe): Elementar 45 %, Erwachsenenbildung 34 %, Primar 28 %, Sek I 25 %, Berufsbildung 24 %, Sek II 23 %, Hochschule 20 %.
+
+- **Die Schwelle „ab 6“ trennt schwächer als in der Probe** (dort 20 %). Sie trifft aber überwiegend berechtigte Stellen: in Stichproben
+  aus drei Portionen rund 65 von 80 (KI-Urteil). Für eine strenge Auswahl eignet sich „ab 7“.
+- Portion 18 (689 Abläufe) lag mit 35,1 % knapp über der Haltegrenze von 35 %. Sie enthält mehr Elementar- und Erwachsenenabläufe; die Stichprobe
+  war unauffällig. Der Lauf war damit ohnehin zu Ende.
+- Auswertung der Lücken: `luecken-gesamt.md`.
+
+## Trainingspaket für den GPU-Rechner (25.12.2026)
+
+Gebaut nach `AUFTRAG-GPU.md`, liegt nur lokal (`daten.jsonl` 16,0 MB, `texte.jsonl` 10,8 MB). **Noch nicht trainiert.**
+
+- 28.510 Trainingsfälle: 27.826 Abläufe, 194 eigens geschriebene Anfragen, 490 bisherige Fälle. Vorher waren es 1.638.
+- Geprüft: Test unverändert 710 Fälle mit gleichen Etiketten, kein Ablauf aus Test- oder Validierungsteil, kein gleicher Text in Training und
+  Test, jeder Ablauf einmal. `gpu_pruefen.py` beanstandet hier nur die fehlende Grafikkarte und den Plattenplatz.
+- Leer, weil nicht eindeutig zuzuordnen: Fachbereich 6.462, Bildungsstufe und Planungsprofil je 4.395 (vor allem Elementarbereich).
+- Werte unter 30 Trainingsfällen: Kette 15 → 2 (Recherche 18, Auftakt 26), Handlung 9 → 1 (Übersetzen 21), Stundenfunktion 1 → 0.
+
+**Neuere Ketten:** Vier neuere Ketten (Anwendung–Sicherung–Transfer 3.018, Abgleich mit Einzelprüfung 1.432, Sicherung vor Anwendung 931,
+Diagnose und Nachsteuerung 64) haben zusammen 5.445 Trainingsfälle, also 19 %. Im Test kommen sie weder als beste noch als erlaubte Kette vor.
+Liest das Modell eine davon, zählt das im Test immer als Fehler, auch wenn es fachlich stimmt. Die Kettenwerte fallen dadurch zu niedrig aus.
+Darum liest jeder Lauf zusätzlich die 6.863 beschrifteten Abläufe außerhalb des Trainings (`AUFTRAG-GPU.md`, zweite Messung).
+
+- Im Paket liegen dafür `texte-zurueckgehalten.jsonl` und `daten-zurueckgehalten.jsonl`: 3.441 Abläufe aus dem Test-, 3.422 aus dem Validierungsteil.
+- Geprüft: kein gleicher Text und kein gleicher Ablauf im Training, auch kein gleicher Text im Test mit 710 Fällen; jeder vorkommende Wert hat
+  Trainingsfälle. Die vier neueren Ketten kommen dort 1.349-mal vor (20 %).
+- `LIESMICH.md` im Paket nennt Zeilenzahlen und SHA-256 jeder Datei.

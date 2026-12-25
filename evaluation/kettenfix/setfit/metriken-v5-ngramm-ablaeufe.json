@@ -1,0 +1,77 @@
+{
+ "variante": "v5-ngramm-ablaeufe",
+ "verfahren": "TF-IDF Zeichen 2-5 + Wörter 1-2, logistische Regression, Parameter per 5-fach-KV im Training",
+ "trainingsfaelle": 1444,
+ "ziele": {
+  "ausgangspunkt": {
+   "n_test": 710,
+   "klassen": 8,
+   "genauigkeit": 0.5634,
+   "makro_f1": 0.3586,
+   "mehrheitsklasse_genauigkeit": 0.4366
+  },
+  "arbeitsgegenstand": {
+   "n_test": 710,
+   "klassen": 14,
+   "genauigkeit": 0.4732,
+   "makro_f1": 0.3747,
+   "mehrheitsklasse_genauigkeit": 0.3394
+  },
+  "hauptarbeitsform": {
+   "n_test": 710,
+   "klassen": 13,
+   "genauigkeit": 0.3592,
+   "makro_f1": 0.3226,
+   "mehrheitsklasse_genauigkeit": 0.1831
+  },
+  "stundenprodukt": {
+   "n_test": 710,
+   "klassen": 6,
+   "genauigkeit": 0.4718,
+   "makro_f1": 0.3698,
+   "mehrheitsklasse_genauigkeit": 0.3761
+  },
+  "stundenfunktion": {
+   "n_test": 710,
+   "klassen": 7,
+   "genauigkeit": 0.8113,
+   "makro_f1": 0.1813,
+   "mehrheitsklasse_genauigkeit": 0.8056
+  },
+  "sozialform": {
+   "n_test": 710,
+   "klassen": 6,
+   "genauigkeit": 0.4056,
+   "makro_f1": 0.379,
+   "mehrheitsklasse_genauigkeit": 0.4014
+  },
+  "vorlauf": {
+   "n_test": 710,
+   "klassen": 2,
+   "genauigkeit": 0.9761,
+   "makro_f1": 0.4939,
+   "mehrheitsklasse_genauigkeit": 0.9761
+  },
+  "zielart": {
+   "n_test": 710,
+   "klassen": 12,
+   "genauigkeit": 0.4634,
+   "makro_f1": 0.3465,
+   "mehrheitsklasse_genauigkeit": 0.3423
+  },
+  "handlung": {
+   "n_test": 710,
+   "klassen": 24,
+   "genauigkeit": 0.2845,
+   "makro_f1": 0.2012,
+   "mehrheitsklasse_genauigkeit": 0.1507
+  },
+  "kette": {
+   "n_test": 704,
+   "klassen": 33,
+   "genauigkeit": 0.375,
+   "makro_f1": 0.1955,
+   "mehrheitsklasse_genauigkeit": 0.223
+  }
+ }
+}
