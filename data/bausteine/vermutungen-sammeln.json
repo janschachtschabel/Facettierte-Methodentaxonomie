@@ -22,7 +22,8 @@
   ],
   "handlung": [
     "act.explain",
-    "act.justify"
+    "act.justify",
+    "act.predict"
   ],
   "handlungNeben": [
     "act.describe",

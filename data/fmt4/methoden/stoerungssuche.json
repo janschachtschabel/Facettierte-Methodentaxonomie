@@ -220,6 +220,18 @@
       }
     },
     {
+      "facette": "performance.action",
+      "wert": "act.predict",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
       "facette": "subject.area",
       "wert": "beruf-praxis",
       "rolle": "angebot",
@@ -501,27 +513,35 @@
     },
     {
       "facette": "education.sector",
-      "wert": "berufsbildung",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "wert": {
+        "sectors": [
+          "sector.vocational",
+          "sector.adult",
+          "sector.school"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
     },
     {
       "facette": "education.sector",
-      "wert": "erwachsenenbildung",
-      "rolle": "angebot",
+      "wert": "primar",
+      "rolle": "hinweis",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
-    },
-    {
-      "facette": "education.sector",
-      "wert": "sek2",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "fmt3:synthetische_szenarien",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Setzt eine Arbeitsaufgabe aus Beruf oder Betrieb voraus.",
+        "grundlage": "S",
+        "quelle": "Synthetic German Lesson Plan Corpus 2026"
+      }
     }
   ],
   "komposition": {
@@ -554,7 +574,8 @@
         "text": "Mögliche Ursachen sammeln und nach Wahrscheinlichkeit ordnen.",
         "akteur": "lernende",
         "handlungen": [
-          "act.analyse"
+          "act.analyse",
+          "act.predict"
         ],
         "afb": null,
         "review": "unreviewed",

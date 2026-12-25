@@ -313,6 +313,11 @@ export interface KettenSchritt {
    * asks of the learners. A method whose core actions (Baustein.handlung) share none of them ranks after those that do.
    */
   handlung?: string[];
+  /**
+   * Only the typical methods (methoden) or a method the teacher names may fill the step. For under-threes the catalogue is
+   * mostly unsuitable (retrieval quiz, written reflection), and there is no stage that could exclude it (Jan, 2026-12-25).
+   */
+  nurTypisch?: boolean;
   /** Task types of the step after Leisen (konfrontation, erarbeitung, vertiefung, uebung, transfer, reflexion). */
   aufgabentyp?: string[];
   /** What the learners have produced at the end of the step (learning product, short phrase). */

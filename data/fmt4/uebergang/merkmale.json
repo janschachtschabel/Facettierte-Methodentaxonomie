@@ -195,6 +195,7 @@
        "act.observe",
        "act.recall",
        "act.describe",
+       "act.predict",
        "act.explain",
        "act.compare",
        "act.analyse",

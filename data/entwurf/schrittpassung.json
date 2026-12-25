@@ -405,7 +405,8 @@
     "act.compare",
     "act.create",
     "act.justify",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.predict"
    ],
    "aufgabentyp": [
     "erarbeitung",
@@ -1422,7 +1423,8 @@
     "act.observe",
     "act.plan",
     "act.justify",
-    "act.explain"
+    "act.explain",
+    "act.predict"
    ],
    "aufgabentyp": [
     "erarbeitung",
@@ -1661,7 +1663,8 @@
    ],
    "neben": [
     "act.compare",
-    "act.describe"
+    "act.describe",
+    "act.predict"
    ],
    "pruefung": "ki_2026-12-17"
   },
@@ -1921,7 +1924,8 @@
    ],
    "neben": [
     "act.compare",
-    "act.explain"
+    "act.explain",
+    "act.predict"
    ],
    "aufgabentyp": [
     "erarbeitung",
@@ -4128,7 +4132,8 @@
     "act.analyse",
     "act.explore",
     "act.judge",
-    "act.justify"
+    "act.justify",
+    "act.predict"
    ],
    "aufgabentyp": [
     "erarbeitung",
@@ -4187,7 +4192,8 @@
    "kern": [
     "act.observe",
     "act.justify",
-    "act.explain"
+    "act.explain",
+    "act.predict"
    ],
    "neben": [
     "act.judge",
@@ -4555,7 +4561,8 @@
     "act.analyse",
     "act.ask",
     "act.describe",
-    "act.explain"
+    "act.explain",
+    "act.predict"
    ],
    "aufgabentyp": [
     "erarbeitung",
@@ -5749,7 +5756,8 @@
    "kern": [
     "act.justify",
     "act.observe",
-    "act.explain"
+    "act.explain",
+    "act.predict"
    ],
    "neben": [
     "act.compare",
@@ -5802,7 +5810,8 @@
     "act.analyse",
     "act.explain",
     "act.monitor_adjust",
-    "act.present"
+    "act.present",
+    "act.predict"
    ],
    "aufgabentyp": [
     "erarbeitung",
@@ -5819,7 +5828,8 @@
    ],
    "neben": [
     "act.explain",
-    "act.investigate"
+    "act.investigate",
+    "act.predict"
    ],
    "aufgabentyp": [
     "erarbeitung",
@@ -5920,7 +5930,8 @@
   "vorhersage-aufgabe": {
    "klasse": "methode",
    "kern": [
-    "act.justify"
+    "act.justify",
+    "act.predict"
    ],
    "neben": [
     "act.compare",
@@ -6581,7 +6592,8 @@
    "klasse": "methode",
    "kern": [
     "act.explain",
-    "act.justify"
+    "act.justify",
+    "act.predict"
    ],
    "neben": [
     "act.describe",
@@ -6941,7 +6953,8 @@
     "act.describe"
    ],
    "neben": [
-    "act.compare"
+    "act.compare",
+    "act.predict"
    ],
    "aufgabentyp": [
     "erarbeitung",
@@ -6958,7 +6971,8 @@
    "neben": [
     "act.recall",
     "act.justify",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.predict"
    ],
    "aufgabentyp": [
     "erarbeitung",
@@ -7023,7 +7037,8 @@
     "act.read",
     "act.plan",
     "act.execute_procedure",
-    "act.explain"
+    "act.explain",
+    "act.predict"
    ],
    "aufgabentyp": [
     "transfer",

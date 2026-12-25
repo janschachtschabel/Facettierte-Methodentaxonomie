@@ -43,6 +43,17 @@ describe('Lernhandlung aus dem Text', () => {
     expect(h('Biologie Klasse 8, 45 Minuten, bitte einen Ablauf planen')).not.toContain('act.plan');
   });
 
+  it('Vermuten und Vorhersagen: allein die Handlung, vor einer Prüfung an zweiter Stelle', () => {
+    expect(h('Physik Klasse 7, 45 Minuten, die Lernenden sagen voraus, welcher Körper schwimmt')).toEqual(['act.predict']);
+    expect(h('Biologie Klasse 6, 45 Minuten, die Kinder sammeln Vermutungen zur Keimung')).toEqual(['act.predict']);
+    expect(h('Chemie Klasse 9, 45 Minuten, Hypothesen aufstellen und mit einem Versuch untersuchen')).toEqual(['act.investigate', 'act.predict']);
+  });
+
+  it('eine Vermutung der Lehrkraft über die Klasse ist keine Lernhandlung', () => {
+    expect(h('Mathe Klasse 8, 45 Minuten, ich vermute, dass viele Lücken haben')).not.toContain('act.predict');
+    expect(h('Mathe Klasse 8, 45 Minuten, vermutlich ist die Klasse unruhig')).not.toContain('act.predict');
+  });
+
   it('Verneintes zählt nicht', () => {
     expect(h('Klasse 9, 45 Minuten, nicht präsentieren, Daten auswerten und vergleichen')).not.toContain('act.present');
   });

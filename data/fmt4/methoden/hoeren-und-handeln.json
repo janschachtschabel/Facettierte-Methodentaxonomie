@@ -435,27 +435,20 @@
     },
     {
       "facette": "education.sector",
-      "wert": "primar",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
-    },
-    {
-      "facette": "education.sector",
-      "wert": "sek1",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
-    },
-    {
-      "facette": "education.sector",
-      "wert": "erwachsenenbildung",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "wert": {
+        "sectors": [
+          "sector.school",
+          "sector.adult"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
     }
   ],
   "komposition": {

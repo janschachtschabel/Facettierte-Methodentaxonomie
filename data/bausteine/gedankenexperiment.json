@@ -29,7 +29,8 @@
   ],
   "handlungNeben": [
     "act.compare",
-    "act.explain"
+    "act.explain",
+    "act.predict"
   ],
   "aufgabentyp": [
     "erarbeitung",

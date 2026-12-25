@@ -95,9 +95,15 @@
   "vorbedingung": [],
   "nachbedingung": [],
   "ungeeignetBeiStufe": [
-    "berufsbildung",
-    "erwachsenenbildung"
+    "primar"
   ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Setzt eine Arbeitsaufgabe aus Beruf oder Betrieb voraus.",
+      "grundlage": "S",
+      "quelle": "Synthetic German Lesson Plan Corpus 2026"
+    }
+  },
   "dauerMin": 20,
   "dauerMax": 120,
   "gruppeMin": 1,

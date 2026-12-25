@@ -2,7 +2,8 @@
 
 Anlass: In 34.689 synthetischen Unterrichtsabläufen fehlten an vielen Stellen passende Einträge
 (`evaluation/kettenfix/setfit/luecken-gesamt.md`). Jan (2026-12-25) hat die Ausarbeitung aller 27 Vorschläge als Entwurf
-beauftragt und gibt die Einträge vor dem Merge frei. Synthetische Abläufe zeigen einen Bedarf, sie belegen keine Verwendung.
+beauftragt und am selben Tag alle freigegeben. Seitdem gilt: Ein neuer Eintrag darf auch ohne Fachquelle in den Katalog, muss dann
+aber als unbelegt erkennbar sein (Test `belege-neue-elemente`). Synthetische Abläufe zeigen einen Bedarf, sie belegen keine Verwendung.
 
 ## Vorgehen
 
@@ -47,6 +48,44 @@ beauftragt und gibt die Einträge vor dem Merge frei. Synthetische Abläufe zeig
 | V13 | Minimale Hilfe (`approach.minimale-hilfe`) | 44 | Prinzip | HTWK Leipzig, MuT-Tipp 39, Das Prinzip der minimalen Hilfe (https://peer-zentrum.htwk-leipzig.de/fileadmin/portal/m_peer_zentrum/MuT_Tipps_Einzelen/039_MuT-Tipp_Das_Prinzip_der_minimalen_Hilfe.pdf; nach Aebli 1981 und Zech 1998); Leiß & Wiegand 2005 (doi:10.1007/s11858-005-0015-3; Forschungslage gering). |
 | V18 | Kommunikativer Sprachunterricht (`approach.kommunikativ-sprache`) | 75 | Ansatzfamilie | Goethe-Institut 2013, Unterrichtsprinzipien (https://www.goethe.de/resources/files/pdf31/Unterrichtsprinzipien12.pdf; Praxisgrundlage, keine Wirkungsstudie). |
 | V19 | Gesundheitsbildung und Prävention (`approach.gesundheitsbildung`) | 63 | Bildungsaufgabe | Kultusministerkonferenz 2012, Empfehlung zur Gesundheitsförderung und Prävention (https://www.lis.bremen.de/sixcms/media.php/13/2012_11_15-Gesundheitsempfehlung.pdf); Langford et al. 2015 (doi:10.1186/s12889-015-1360-y; 67 Studien zu Programmen der ganzen Schule, kleine Effekte, keine Wirkung bei Alkohol, Drogen und psychischer Gesundheit). |
+
+## Lernhandlung „Vermuten oder vorhersagen“ (`act.predict`)
+
+8.320 der 34.689 Abläufe (24 %) enthalten einen Schritt, in dem Lernende vermuten oder vorhersagen. Bisher landete er bei Erklären,
+Beschreiben, Begründen oder Vergleichen.
+
+- **Bedeutung:** Sich vor der Klärung auf eine begründete Erwartung festlegen, die später am Ergebnis, am Text oder an der Beobachtung geprüft wird.
+- **Quelle:** Brod 2021, Predicting as a learning strategy (doi:10.3758/s13423-021-01904-1, gelesen). Der Übersichtsartikel behandelt
+  Vorhersagen als eigene Lernstrategie, getrennt vom Raten, und spricht selbst von ersten Hinweisen („initial evidence“). Er bezieht sich
+  auf einfaches Faktenwissen und setzt etwas Vorwissen voraus.
+- **Zugeordnet:** 15 Methoden mit ausdrücklichem Vermutungsschritt (als Kernhandlung: Vermutungen sammeln, Vorhersage-Aufgabe, VBE,
+  POE im Hörsaal) und der erste Schritt der Kette Experiment. Alles KI-Angaben, `review: unreviewed`.
+- **Setzungen:** ICAP konstruktiv, Bloom Verstehen, Zielart Konzepte.
+
+## Kette „Angebot für Kinder unter drei“ (`angebot-unter-drei`)
+
+1.213 Abläufe gelten Kindern unter drei. 68 % davon passten höchstens mittelmäßig zu einer vorhandenen Kette (Passung bis 6), bei Kindern ab drei Jahren 30 %.
+
+| Schritt | Zeit | Typische Methoden |
+|---|---:|---|
+| Ankommen und gemeinsam beginnen | 15 % | Begrüßungs- und Abschlussritual |
+| Gegenstand oder Handlung zeigen und Neugier wecken | 10 % | Stummer Impuls |
+| Frei erkunden und mitmachen, Zuschauen ist erlaubt | 40 % | Sinneserkundung, Handlungsbegleitendes Sprechen |
+| In einem weiteren Zugang wiederholen | 20 % | Bewegungslied und Bewegungsgeschichte |
+| Ruhig ausklingen, aufräumen und verabschieden | 15 % | Begrüßungs- und Abschlussritual |
+
+- **Quellen:** HighScope 2022 (Gruppenzeit mit Material in drei Teilen: Impuls, Erkunden, Ausklang nach den Signalen der Kinder);
+  Niedersächsisches Kultusministerium 2012 (Freiwilligkeit, Wiederholung, sprachliche Begleitung); Baby-Kirchen-Lieder der EKBO
+  (gleichbleibendes Begrüßungs- und Abschiedslied). Belegt ist die Verwendung, keine Wirkung. Der vierte Schritt ist aus den Abläufen abgeleitet.
+- **Auswahl:** nur auf ausdrückliche Wahl, nie von selbst. Die sechs Bildungsstufen bleiben (Entscheidung vom 2026-11-25). Die Schritte nehmen nur
+  ihre typischen Methoden (`nurTypisch`), sonst schlüge die App hier Abrufquiz und Blitzlicht vor.
+- **Keine Lernkontrolle:** Als Nachweis gilt die Beobachtung der Fachkraft beim Erkunden.
+
+## Korrektur vom selben Tag
+
+Bei den 20 neuen Methoden und zwei älteren (Bewegungsspiel mit Signal, Figurenimpuls) waren die passenden Bildungsstufen als ungeeignet
+gespeichert, die App bot sie dort also gerade nicht an. Jetzt stehen die passenden Bereiche als Vorschlag, und Ausschlüsse gibt es nur bei klaren
+Fällen mit Grund. Ein Test verhindert die Verwechslung.
 
 ## Schwächen der Belege
 

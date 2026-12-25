@@ -31,7 +31,8 @@
     "act.compare",
     "act.create",
     "act.justify",
-    "act.monitor_adjust"
+    "act.monitor_adjust",
+    "act.predict"
   ],
   "aufgabentyp": [
     "erarbeitung",

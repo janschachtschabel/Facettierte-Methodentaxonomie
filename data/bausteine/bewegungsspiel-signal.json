@@ -86,9 +86,6 @@
   ],
   "vorbedingung": [],
   "nachbedingung": [],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
   "dauerMin": 5,
   "dauerMax": 15,
   "gruppeMin": 4,
