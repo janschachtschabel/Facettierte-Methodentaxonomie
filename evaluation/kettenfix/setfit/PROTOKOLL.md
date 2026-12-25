@@ -641,6 +641,118 @@ Kettenwahl der App in % mit 95-%-Bereich (Bootstrap über Fälle), 470 echte WLO
 fp16 halbiert die Datei ohne messbaren Verlust. Einfaches int8 kostet GeistBERT 5,7 Punkte und bringt auf dieser CPU kaum Tempo; auf CPUs mit VNNI kann
 beides anders ausfallen.
 
+## Sechs weitere Merkmale für alle Abläufe (25.12.2026)
+
+Alle 34.689 Kurzanfragen haben zusätzlich Lernzielniveau, Weltbezug, Repräsentation, Vorwissen, Ansatz und Anleitungsgrad. Gelesen wurde nur
+die Kurzanfrage, nicht der Ablauf. Unklare Fälle bleiben leer. Trainingspaket und Training sind unverändert; die Merkmale sind **noch nicht trainiert**.
+Texte und Ergebnisse liegen nicht im Repo.
+
+- Sonnet 5.6, Aufwand niedrig, 20 Anfragen je Aufruf. 1.734 Aufrufe, 16,96 Mio. Tokens (489 je Anfrage), drei Stunden. Alle Antworten formal gültig,
+  einzelne nach Wiederholung.
+- Auswahl aus 16 Merkmalen, die an 200 zufälligen Abläufen erprobt wurden (Seed 42).
+
+| Merkmal | mit Wert | genannt / erschlossen | zwei Lesungen gleich | Kappa | Gesamtlauf gegen Lesung 1 / 2 |
+|---|---|---|---|---|---|
+| Vorwissen | 36,1 % | 11.059 / 1.450 | 97 % | 0,94 | 99 / 98 % |
+| Anleitungsgrad | 98,8 % | 6.690 / 27.594 | 95 % | 0,87 | 95 / 92 % |
+| Weltbezug | 100,0 % | 3.217 / 31.471 | 91 % | 0,85 | 85 / 82 % |
+| Lernzielniveau | 98,6 % | 16.308 / 17.896 | 88 % | 0,84 | 86 / 87 % |
+| Repräsentation | 99,8 % | 5.543 / 29.075 | 87 % | 0,81 | 87 / 84 % |
+| Ansatz | 66,3 % | 6.897 / 16.091 | 81 % | 0,77 | 79 / 82 % |
+
+Übereinstimmung: genau gleicher Wert bei 100 Anfragen, die vor dem Gesamtlauf mit denselben Definitionen zweimal gelesen wurden.
+
+**Verteilung** (Anteil an allen Abläufen, bei Listen mehrfach)
+
+- Lernzielniveau: anwenden 34,0 %, bewerten 25,3, verstehen 15,6, erschaffen 12,8, analysieren 9,5, erinnern 1,4
+- Weltbezug: gegenstand 86,5 %, gesellschaft 19,6, andere 14,5, selbst 13,7
+- Repräsentation: symbolisch 89,2 %, enaktiv 33,7, ikonisch 26,5
+- Vorwissen: mittel 24,4 %, gering 9,2, hoch 2,4
+- Ansatz: forschend 21,9 %, instruktion 12,3, kooperativ 11,0, spiel-simulation 10,1, kreativ 6,4, diskurs 5,1, uebung 3,1, offen 1,4,
+  diagnose-feedback 1,4, reflexion 0,8, digital-ki 0,8, visualisierung 0,3
+- Anleitungsgrad: geleitet 74,7 %, explizit 22,8, offen 1,4
+
+**Einschränkungen**
+
+- Beide Lesungen stammen vom selben Modell. Die Übereinstimmung zeigt, wie stabil es liest, nicht, ob es richtig liest. Von Menschen geprüft ist nichts.
+  Beim Durchsehen von 40 zufälligen Anfragen (KI-Urteil, Antwort sichtbar) waren etwa 5 von 240 Angaben strittig.
+- Die Kurzanfragen hat Sonnet zum fertigen Ablauf geschrieben, im selben Aufruf wie Kette und Stundenmerkmale. Zusammenhänge zwischen Merkmal und
+  Kette können deshalb zu stark aussehen und belegen keine Ursache.
+- Ansatz ist am unsichersten. Seltene Werte (`offen` beim Anleitungsgrad, `visualisierung`) reichen für Einzelaussagen kaum aus.
+
+**SHA-256:** Eingabe `20fd2fb6b18cc86f745bb08631db8ae61e9c25e3642f85633ff2c3d535580b72`, Ergebnis
+`1db66641800a5cbb905f460f150f310a0a702d5385ca8cff282135c8de0b495e`, Auftrag `a71fb5e45123925054fe45bc3c61066bef50b7cb086ee73cf1cc7010fcbfd5b6`.
+
+**Übrige Fälle des Trainingspakets**
+
+Mit demselben Auftrag gelesen: 2.712 Trainingsfälle ohne Ablauf (2.028 WLO, 194 eigens geschriebene, 490 bisherige) einmal, die 710 Testfälle zweimal
+unabhängig. 4.132 Lesungen, 2,00 Mio. Tokens, alle Antworten formal gültig. Übereinstimmung der Testlesungen (470 WLO, 240 geschrieben), „mit Wert“ nach Lesung 1:
+
+| Merkmal | WLO gleich | Kappa | mit Wert | geschrieben gleich | Kappa | mit Wert | Training mit Wert |
+|---|---|---|---|---|---|---|---|
+| Vorwissen | 95,1 % | 0,91 | 46,4 % | 94,2 % | 0,84 | 20,8 % | 24,4 % |
+| Anleitungsgrad | 92,6 % | 0,58 | 94,5 % | 91,7 % | 0,76 | 95,4 % | 91,2 % |
+| Weltbezug | 80,9 % | 0,76 | 100,0 % | 76,2 % | 0,69 | 100,0 % | 100,0 % |
+| Lernzielniveau | 90,2 % | 0,87 | 98,9 % | 86,2 % | 0,83 | 95,0 % | 94,7 % |
+| Repräsentation | 88,9 % | 0,83 | 99,8 % | 95,8 % | 0,93 | 99,6 % | 96,8 % |
+| Ansatz | 82,3 % | 0,72 | 39,6 % | 88,3 % | 0,87 | 70,4 % | 71,8 % |
+
+- Beim Anleitungsgrad sind 91 % der WLO-Testfälle „geleitet“. Trotz hoher Übereinstimmung ist Kappa dort nur 0,58; aussagekräftig ist nur eine
+  Auswertung je Klasse.
+- Vorwissen „hoch“ und Anleitungsgrad „offen“ kommen in den WLO-Testfällen fast nicht vor (0,2 und 0,4 %).
+- Das Fach stammt ohne Modell aus WLO-Metadaten, Falldateien oder Schreibvorgaben. Den 430 geschriebenen Fällen `s-…` fehlt es.
+
+**Auftrag im Wortlaut**
+
+```text
+Du liest kurze Anfragen, mit denen Lehrkräfte eine Unterrichtsstunde beschreiben, und trägst sechs Merkmale ein. Jeder Text steht für sich. Trage nur ein, was dieser Text hergibt, und rate nicht. Fehlt eine Angabe, ist null richtig.
+
+Je Merkmal ein Paar [Wert, Grundlage]. Grundlage 2: Der Text nennt es ausdrücklich (auch mit anderen Worten). Grundlage 1: nicht genannt, folgt aber eindeutig aus dem Beschriebenen. Sonst null statt des Paars.
+Merkmale mit „Liste“ tragen als Wert eine Liste von Kennungen, die übrigen genau eine Kennung.
+
+lernzielniveau (eine Kennung): höchste Stufe, die die Lernenden in dieser Stunde erreichen sollen
+  erinnern: wissen, wiedererkennen, benennen
+  verstehen: erklären, zusammenfassen, vergleichen, einordnen
+  anwenden: ein Verfahren ausführen, eine Regel auf Aufgaben oder Situationen anwenden, eine Fertigkeit üben
+  analysieren: in Bestandteile zerlegen, Zusammenhänge, Fehler oder Ursachen aus Material erschließen
+  bewerten: nach Kriterien prüfen, abwägen, begründet urteilen oder entscheiden
+  erschaffen: etwas Eigenes entwerfen, verfassen oder gestalten, das nicht durch eine Vorlage feststeht
+weltbezug (Liste): worauf sich die Lernhandlung richtet
+  gegenstand: Sache, Material, Fachinhalt
+  selbst: eigene Person, eigener Körper, eigene Gefühle, eigenes Lernen
+  andere: Umgang mit bestimmten Menschen (Kundschaft, Pflege, Gespräch, Mitgefühl). Nicht schon wegen Partner- oder Gruppenarbeit.
+  gesellschaft: Politik, Recht, Umwelt, Kultur oder Wirtschaft als gemeinsame Angelegenheit
+repraesentation (Liste): Formen, in denen die Lernenden wesentlich arbeiten
+  enaktiv: handelnd am Gegenstand oder mit dem Körper
+  ikonisch: mit Bild, Grafik, Modell, Zeichnung, Video
+  symbolisch: mit Sprache, Schrift, Formeln
+vorwissen (eine Kennung): was die Gruppe zum Gegenstand schon mitbringt. Es zählt nur eine Aussage über die Lernenden. „Neu“, „neues Thema“, „neu einführen“ allein sagt nur, dass die Stunde einführt: dann null. Bildungsstufe, Alter und Lehrjahr allein: null.
+  gering: Der Text sagt, dass die Gruppe keine oder kaum Vorkenntnisse hat (Einsteiger, Anfänger, ohne Vorkenntnisse, nur in Grundzügen bekannt).
+  mittel: Der Text nennt Grundlagen, die die Gruppe schon kennt oder kann und auf denen die Stunde aufbaut, auch wenn das eigentliche Thema neu ist.
+  hoch: Die Gruppe ist fortgeschritten oder beherrscht das Thema selbst schon; die Stunde vertieft, übt weiter oder prüft es.
+ansatz (Liste, höchstens zwei): didaktischer Ansatz, der den größten Teil der Stunde prägt. Frage bei jedem Wert: Würde die Stunde ohne ihn ganz anders ablaufen? Prägt keiner deutlich: null.
+  instruktion: Die Lehrkraft erklärt oder macht vor, danach üben die Lernenden es angeleitet nach. Ein „kurzer Input“ vor einer langen anderen Arbeit reicht nicht.
+  kooperativ: Die Gruppe braucht einander: verschiedene Teilaufgaben oder Rollen, die zusammengeführt werden, Expertengruppen, gegenseitiges Lehren. Bloße Partner- oder Gruppenarbeit am selben Auftrag reicht nicht.
+  forschend: Die Lernenden finden etwas selbst heraus, das ihnen vorher nicht gesagt wird: Versuch, Vermutung prüfen, Untersuchung, offenes Problem oder Fall lösen. Eine eben erklärte Regel auf einen Fall anwenden reicht nicht.
+  offen: Freiarbeit, Stationen, Projekt, Werkstatt, freie Wahl von Aufgabe oder Weg
+  diskurs: Debatte, Diskussion, Argumentieren, Perspektiven gegeneinander abwägen im Gespräch
+  kreativ: eigene Ideen finden, frei gestalten
+  visualisierung: Arbeit an Texten mit Lesestrategien, Begriffsnetze, Schaubilder erstellen
+  uebung: Wiederholen, Festigen, Abrufen von schon Bekanntem
+  diagnose-feedback: Lernstand feststellen, Rückmeldung geben und danach überarbeiten als Kern
+  reflexion: das eigene Lernen, Handeln oder Erleben auswerten als Kern
+  spiel-simulation: Rollenspiel, Gesprächssimulation, Planspiel, Lernspiel, Figurenspiel
+  digital-ki: Lernen mit digitalen Werkzeugen oder KI als Kern
+anleitung (eine Kennung): Woher kommt der Kerninhalt der Stunde? Entscheide nach dem Teil mit der meisten Zeit.
+  explizit: Die Lehrkraft (oder ein vorgegebenes Schema) gibt Inhalt oder Vorgehen vollständig vor: erklären, vormachen, Regel nennen, erzählen, dann nachmachen oder anwenden.
+  geleitet: Die Lernenden erarbeiten Inhalt oder Lösung selbst, aber mit vorgegebenem Material, Leitfragen, Fall, Versuch, Kriterien oder Arbeitsschritten.
+  offen: Die Lernenden bestimmen Frage, Weg oder Ergebnis weitgehend selbst, ohne inhaltliche Vorgaben.
+  null nur, wenn der Text nicht erkennen lässt, was Lehrkraft und Lernende tun.
+
+Antworte nur mit einer JSON-Liste, ein Objekt je TEXT, alle sechs Merkmale, ohne Erklärung:
+[{"fall": "X-1", "m": {"lernzielniveau": ["anwenden", 1], "weltbezug": [["gegenstand"], 1], "repraesentation": [["symbolisch"], 1], "vorwissen": null, "ansatz": [["forschend"], 1], "anleitung": ["geleitet", 1]}}]
+```
+
 ## Weitere Merkmale fürs endgültige Modell (25.12.2026)
 
 `merkmale_ergaenzen.py` ergänzt das Paket um Fach, Lernzielniveau, Weltbezug, Repräsentation, Vorwissen, Ansatz und Anleitungsgrad.
