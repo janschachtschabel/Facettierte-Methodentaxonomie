@@ -33,8 +33,8 @@ export interface StundenleserKoepfe {
 export const STUNDENLESER_SCHWELLE_STANDARD = 0.5;
 
 export type StundenleserVariante = 'fp32' | 'fp16' | 'int8';
-/** wert: the most probable value; werte (heads with several values only): all with p ≥ 0.5, the strongest first. */
-export type Lesung = Record<string, { wert: string; p: number; werte?: string[] }>;
+/** wert: the most probable value; werte (heads with several values only): all with p ≥ 0.5, the strongest first; verteilung (the other heads): all values with p ≥ 0.01. */
+export type Lesung = Record<string, { wert: string; p: number; werte?: string[]; verteilung?: Record<string, number> }>;
 
 /** Class of a head that says the text gives nothing: never a value for a field. */
 const KEINE_ANGABE = 'keine-angabe';
@@ -58,6 +58,8 @@ export function lesungAusAusgaben(koepfe: StundenleserKoepfe, outputs: Record<st
     if (koepfe.mehrfach?.includes(ziel)) {
       const ab = klassen.map((k, i) => [k, p[i]] as const).filter(([, x]) => x >= 0.5);
       out[ziel].werte = ab.sort((a, b) => b[1] - a[1]).map(([k]) => k);
+    } else {
+      out[ziel].verteilung = Object.fromEntries(klassen.map((k, i) => [k, p[i]] as const).filter(([, x]) => x >= 0.01));
     }
   }
   return out;

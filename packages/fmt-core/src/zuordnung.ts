@@ -712,7 +712,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   function check(input: MatchRequest): MatchRequest {
     const a = ohneGrossschreibung(input);
     Object.keys(a).forEach((key) => {
-      if (key === 'semanticScores' || key === 'niveau' || key === 'zielartAusText') return;
+      if (key === 'semanticScores' || key === 'merkmalsverteilung' || key === 'niveau' || key === 'zielartAusText') return;
       const f = FIELDS.find((x) => x.feld === (key === 'lernort' ? 'raum' : key));
       if (!f) throw new FmtRequestError(`Unbekanntes Feld „${key}“. Erlaubt: ${FIELDS.map((x) => x.feld).join(', ')}.`);
       const fehler = pruefeFeld(key, a[key]);
@@ -3997,7 +3997,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
               handlung: given(anfrage.handlung) ? String(anfrage.handlung) : undefined,
               handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined
             },
-            (id) => chains.has(id)
+            (id) => chains.has(id),
+            anfrage.merkmalsverteilung
           )
           : null;
       const werteKetteGewaehlt = werteWahl ? chains.get(werteWahl.kette) : undefined;

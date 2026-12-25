@@ -74,7 +74,7 @@ if (process.env.FMT_STUNDENLESER_SIM) {
     lies: async (text: string) => {
       const d = nachText.get(text);
       if (!d) return {};
-      return Object.fromEntries(Object.entries(d).filter(([k, v]: any) => k !== 'fall' && v?.wert).map(([k, v]: any) => [k, { wert: v.wert, p: v.p }]));
+      return Object.fromEntries(Object.entries(d).filter(([k, v]: any) => k !== 'fall' && v?.wert).map(([k, v]: any) => [k, { wert: v.wert, p: v.p, ...(v.top3 ? { verteilung: Object.fromEntries(v.top3) } : {}) }]));
     }
   };
 }

@@ -7,6 +7,8 @@ export interface Textsignale {
   felder?: Record<string, string | string[]>;
   /** Methods whose learning action fits the text, best first. */
   bevorzugt?: string[];
+  /** Features the server's Stundenleser read, each value with its probability (for the chain choice). */
+  merkmalsverteilung?: Record<string, Record<string, number>>;
   /** Everything the local reader read, for the control view (erkannt.ts). */
   lesung?: ModellLesung;
 }
@@ -40,7 +42,7 @@ export async function holeTextsignale(text: string, fach: string, abruf: Abruf, 
       signal
     });
     if (!res.ok) return null;
-    const j = (await res.json()) as { zielart?: unknown; semanticScores?: unknown; felder?: unknown; bevorzugt?: unknown; lesung?: unknown };
+    const j = (await res.json()) as { zielart?: unknown; semanticScores?: unknown; felder?: unknown; bevorzugt?: unknown; lesung?: unknown; merkmalsverteilung?: unknown };
     const istWert = (v: unknown) => typeof v === 'string' || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
     const felder =
       j.felder && typeof j.felder === 'object' ? Object.fromEntries(Object.entries(j.felder as Record<string, unknown>).filter(([, v]) => istWert(v))) : undefined;
@@ -56,6 +58,9 @@ export async function holeTextsignale(text: string, fach: string, abruf: Abruf, 
       ...(scores && Object.keys(scores).length ? { semanticScores: scores as Record<string, number> } : {}),
       ...(felder && Object.keys(felder).length ? { felder: felder as Record<string, string | string[]> } : {}),
       ...(bevorzugt.length ? { bevorzugt } : {}),
+      ...(j.merkmalsverteilung && typeof j.merkmalsverteilung === 'object'
+        ? { merkmalsverteilung: j.merkmalsverteilung as Record<string, Record<string, number>> }
+        : {}),
       ...(lesung ? { lesung } : {})
     };
   } catch {
