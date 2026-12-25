@@ -15,7 +15,7 @@ function Schritt({ s }: { s: SchrittGrund }) {
           {b.dagegen.length > 0 && <p>Dagegen: {b.dagegen.join('; ')}.</p>}
           <p className="muted">
             Platz {b.platz} von {b.kandidaten} möglichen Methoden
-            {b.platzNachRegeln && b.platzNachRegeln !== b.platz ? ` (nach den Regeln allein Platz ${b.platzNachRegeln}, den Rest entschied das gelernte Methodenmodell)` : ''}.
+            {b.platzNachRegeln && b.platzNachRegeln !== b.platz ? ` (nach den Regeln allein Platz ${b.platzNachRegeln}, den Rest entschieden die Merkmale der Stunde)` : ''}.
             {b.davor.length > 0 && ` Davor ausgeschieden: ${b.davor.map((d) => (d.grund ? `${d.name} (${d.grund})` : d.name)).join('; ')}.`}
             {b.danach.length > 0 && ` Danach folgten: ${b.danach.join(', ')}.`}
           </p>

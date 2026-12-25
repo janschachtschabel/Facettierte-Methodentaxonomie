@@ -32,6 +32,13 @@ describe('Begründung der Methodenwahl je Schritt', () => {
     expect(r.schritte!.find((s) => s.baustein === 'fishbowl')?.begruendung?.dafuer[0]).toBe('im Text genannt');
   });
 
+  it('nennt Lernhandlungen mit Namen, nie als Code', () => {
+    const r = plan({ text: 'Politik, Klasse 9, 90 Minuten, Urteil zum Tempolimit mit Fishbowl', zieltyp: 'urteilsbildung' });
+    const gruende = r.schritte!.flatMap((s) => s.begruendung?.dafuer ?? []);
+    expect(gruende.some((t) => t.includes('Begründen'))).toBe(true);
+    expect(gruende.join()).not.toContain('act.');
+  });
+
   it('sagt für und gegen den Ansatz nur, was an der Methode steht', () => {
     const r = plan({ text: 'Biologie, Klasse 8, 90 Minuten, Verdauung', zielart: 'konzepte', ansatz: ['kooperativ'] });
     for (const s of r.schritte!.filter((x) => x.begruendung)) {

@@ -26,6 +26,7 @@ import { useCatalog } from '../data/CatalogContext.js';
 import { holeTextsignale, type Textsignale } from '../planner/textsignale.js';
 import { erkannteMerkmale, type LeseStand } from '../planner/erkannt.js';
 import { ErkannteMerkmale } from '../components/baukasten/ErkannteMerkmale.js';
+import { GrossformVorschlaege } from '../components/baukasten/GrossformVorschlaege.js';
 import { PartiturView } from '../components/PartiturView.js';
 import { VerlaufsplanView } from '../components/VerlaufsplanView.js';
 import { ScenarioStudioPanel, type StudioTab } from '../components/ScenarioStudioPanel.js';
@@ -2754,6 +2755,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                 )}
               </section>
             )}
+            {matchResult?.modus === 'ablauf' && <GrossformVorschlaege vorschlaege={matchResult.grossformen ?? []} />}
             {erkannt && <ErkannteMerkmale erkannt={erkannt} />}
             {matchResult && matchResult.modus === 'phase' && matchResult.vorschlaege.length > 0 && (
               <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--grid)' }}>
@@ -3332,6 +3334,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                   />
                 </Abschnitt>
               ) : null}
+              {matchResult?.modus === 'ablauf' && <GrossformVorschlaege vorschlaege={matchResult.grossformen ?? []} />}
               {erkannt && <ErkannteMerkmale erkannt={erkannt} />}
               <Abschnitt
                 id="bk-angaben"
