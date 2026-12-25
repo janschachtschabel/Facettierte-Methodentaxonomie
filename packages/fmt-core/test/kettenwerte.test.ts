@@ -40,6 +40,27 @@ describe('Wertebasierte Kettenwahl', () => {
     expect(r?.kette).toBe('a');
   });
 
+  it('verrechnet die Kettenschätzung des Lesers gleichgewichtig mit den Werten', () => {
+    const werte = { stundenfunktion: 'diagnose', ausgangspunkt: 'lernstand', sozialform: 'einzeln' };
+    // Einig oder unentschieden: die Werte entscheiden. Klar dagegen: die Schätzung überstimmt.
+    expect(werteKette(klein, werte, undefined, { a: 0.4, d: 0.3, k: 0.3 })?.kette).toBe('d');
+    const r = werteKette(klein, werte, undefined, { a: 0.02, d: 0.02, k: 0.96 });
+    expect(r?.kette).toBe('k');
+    expect(r?.mitLeser).toBe(true);
+    expect(werteKette(klein, werte)?.mitLeser).toBeUndefined();
+  });
+
+  it('eine Kette, die nur der Leser kennt, ist wählbar; eine nicht erlaubte nicht', () => {
+    const werte = { stundenfunktion: 'neu', ausgangspunkt: 'neu', sozialform: 'neu' };
+    expect(werteKette(klein, werte, undefined, { a: 0.0005, neu: 0.9995 })?.kette).toBe('neu');
+    expect(werteKette(klein, werte, (id) => id !== 'neu', { a: 0.0005, neu: 0.9995 })?.kette).not.toBe('neu');
+  });
+
+  it('ohne drei Stundenmerkmale zählt nur eine sichere Kettenschätzung', () => {
+    expect(werteKette(klein, {}, undefined, { a: 0.1, d: 0.1, k: 0.8 })?.kette).toBe('k');
+    expect(werteKette(klein, {}, undefined, { a: 0.35, d: 0.25, k: 0.4 })).toBeNull();
+  });
+
   it('unbekannte Werte tragen nichts bei und werfen nicht', () => {
     const r = werteKette(klein, { stundenfunktion: 'diagnose', ausgangspunkt: 'neu', sozialform: 'neu' });
     expect(r?.kette).toBe('d');

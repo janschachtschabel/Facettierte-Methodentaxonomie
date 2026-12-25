@@ -45,6 +45,12 @@ describe('Stundenleser (lokaler Merkmalsleser, Kettenfix 2026-12-17)', () => {
     expect(felderAusLesung(l, { weltbezug: [] }, 0.5, ['weltbezug'])).toEqual({ weltbezug: ['gegenstand', 'andere'] });
   });
 
+  it('der Kopf „kette“ nennt dazu die ganze Verteilung', () => {
+    const l = lesungAusAusgaben({ ziele: ['kette', 'vorlauf'], klassen: { kette: ['a', 'b'], vorlauf: ['x', 'y'] }, max_len: 8 }, { kette: new Float32Array([0.25, 0.75]), vorlauf: new Float32Array([1, 0]) });
+    expect(l.kette).toEqual({ wert: 'b', p: 0.75, verteilung: { a: 0.25, b: 0.75 } });
+    expect(l.vorlauf.verteilung).toBeUndefined();
+  });
+
   it('die Angabe „keine-angabe“ füllt kein Feld', () => {
     expect(felderAusLesung({ vorwissen: { wert: 'keine-angabe', p: 0.99 } }, {}, 0.5, ['vorwissen'])).toEqual({});
   });

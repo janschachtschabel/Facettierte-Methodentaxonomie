@@ -1,5 +1,5 @@
 import { felderAusLesung, STUNDENLESER_ANFRAGEFELDER } from '../embeddings/stundenleser.js';
-import { FmtRequestError, foldDe, liesLernhandlungen, mitTextsignalen, suchkern, ZIELART_NACH_HANDLUNG, zielklauseln, type MatchRequest } from '@fmt/core';
+import { FmtRequestError, foldDe, liesLernhandlungen, mitTextsignalen, STUNDENMERKMALE, suchkern, ZIELART_NACH_HANDLUNG, zielklauseln, type Kettenleser, type MatchRequest } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import { mitFachAufgeloest } from '../kandidaten.js';
 import type { TextmodellAnalyse } from '../embeddings/textmodell-index.js';
@@ -102,6 +102,8 @@ export interface Textsignale {
   treffer?: Record<string, [string, number]>;
   /** Methods whose learning action fits the one the text names (or the reader found), best first. */
   bevorzugt?: string[];
+  /** Reading of the Stundenleser for the chain choice: its values and its probability per chain. */
+  kettenleser?: Kettenleser;
   /** What the hints come from. */
   engine: 'textmodell' | 'extern' | 'model2vec' | 'regeln';
 }
@@ -177,7 +179,7 @@ async function felderAusStundenleser(
   store: CatalogStore,
   e: TextsignalEingang,
   schonGefuellt: Record<string, unknown>
-): Promise<Pick<Textsignale, 'felder' | 'treffer'>> {
+): Promise<Pick<Textsignale, 'felder' | 'treffer' | 'kettenleser'>> {
   const lesung = await store.stundenleser!.lies(e.text);
   const gesetzt = { ...schonGefuellt, ...(e.gesetzt ?? {}), ...(e.gelesen.zielart ? { zielart: e.gelesen.zielart } : {}) };
   const felder = felderAusLesung(lesung, gesetzt, store.stundenleserSchwelle, STUNDENLESER_ANFRAGEFELDER);
@@ -185,7 +187,14 @@ async function felderAusStundenleser(
   if (felder.handlung && !store.suchkern.suche.aktionen.has(String(felder.handlung))) delete felder.handlung;
   const treffer: Record<string, [string, number]> = {};
   for (const f of Object.keys(felder)) treffer[f] = [lesung[f].wert, Math.round(lesung[f].p * 1000) / 1000];
-  return Object.keys(felder).length ? { felder, treffer } : {};
+  const verteilung = Object.entries(lesung.kette?.verteilung ?? {}).filter(([, p]) => p >= 0.001);
+  const kettenleser: Kettenleser | undefined = verteilung.length
+    ? {
+        werte: felderAusLesung(lesung, e.gesetzt ?? {}, store.stundenleserSchwelle, [...STUNDENMERKMALE, 'zielart']),
+        ketten: Object.fromEntries(verteilung.map(([k, p]) => [k, Math.round(p * 10000) / 10000]))
+      }
+    : undefined;
+  return { ...(Object.keys(felder).length ? { felder, treffer } : {}), ...(kettenleser ? { kettenleser } : {}) };
 }
 
 /**
@@ -284,7 +293,7 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     semanticScores = norm;
   }
   const ausTextmodell = textmodell ? await felderAusTextmodell(store, e, textmodell) : {};
-  const ausLeser = !extern && !(e.vorgegeben && !leer(e.gesetzt?.zieltyp)) && store.stundenleser ? await felderAusStundenleser(store, e, ausTextmodell.felder ?? {}) : {};
+  const ausLeser = !extern && !(e.vorgegeben && !leer(e.gesetzt?.zieltyp)) && store.stundenleser ? await felderAusStundenleser(store, e, ausTextmodell.felder ?? {}) : ({} as Pick<Textsignale, 'felder' | 'treffer' | 'kettenleser'>);
   const felder = { ...(ausTextmodell.felder ?? {}), ...(ausLeser.felder ?? {}) };
   const treffer = { ...(ausTextmodell.treffer ?? {}), ...(ausLeser.treffer ?? {}) };
   // The reader's learning action goes before the one the core reads from the text (as measured, Bericht 3.13). A stated one
@@ -298,6 +307,7 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     ...(bevorzugt.length ? { bevorzugt } : {}),
     ...(semanticScores ? { semanticScores } : {}),
     ...(Object.keys(felder).length ? { felder, treffer } : {}),
+    ...(ausLeser.kettenleser ? { kettenleser: ausLeser.kettenleser } : {}),
     engine
   };
 }

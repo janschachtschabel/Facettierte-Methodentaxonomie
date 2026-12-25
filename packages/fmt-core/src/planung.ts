@@ -1,4 +1,4 @@
-import type { CatalogBundle, FmtData, MatchRequest, MatchResult } from './types.js';
+import type { CatalogBundle, FmtData, Kettenleser, MatchRequest, MatchResult } from './types.js';
 import type { FmtMatcher } from './zuordnung.js';
 
 /**
@@ -47,6 +47,8 @@ export interface TextsignaleEingang {
   felder?: Record<string, unknown>;
   /** Methods whose learning action fits the one read from the text, best first. */
   bevorzugt?: string[];
+  /** Reading of the Stundenleser for the chain choice. */
+  kettenleser?: Kettenleser;
 }
 
 const leer = (v: unknown) => v == null || v === '' || (Array.isArray(v) && !v.length);
@@ -71,6 +73,7 @@ export function mitTextsignalen(req: MatchRequest, sig: TextsignaleEingang | nul
   }
   if (sig.semanticScores && !out.semanticScores) out.semanticScores = sig.semanticScores;
   if (sig.bevorzugt?.length && !out.bevorzugt?.length) out.bevorzugt = sig.bevorzugt;
+  if (sig.kettenleser && !out.kettenleser && leer(req.zieltyp)) out.kettenleser = sig.kettenleser;
   return out;
 }
 

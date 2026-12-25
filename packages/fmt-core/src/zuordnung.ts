@@ -711,7 +711,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   function check(input: MatchRequest): MatchRequest {
     const a = ohneGrossschreibung(input);
     Object.keys(a).forEach((key) => {
-      if (key === 'semanticScores' || key === 'niveau' || key === 'zielartAusText') return;
+      if (key === 'semanticScores' || key === 'kettenleser' || key === 'niveau' || key === 'zielartAusText') return;
       const f = FIELDS.find((x) => x.feld === (key === 'lernort' ? 'raum' : key));
       if (!f) throw new FmtRequestError(`Unbekanntes Feld „${key}“. Erlaubt: ${FIELDS.map((x) => x.feld).join(', ')}.`);
       const fehler = pruefeFeld(key, a[key]);
@@ -3921,17 +3921,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // (etwa vom Sprachmodell der Nutzenden gelesen oder im Baukasten gewählt), wählt eine feste Gewichtstabelle die Kette
       // aus ihnen, der genannten Zielart und den genannten Lernhandlungen. Viele Werte dämpfen eine einzelne Fehlerkennung;
       // die tragenden Werte werden genannt. Ein genannter Zieltyp bleibt; eine aus dem Text gelesene Zielart zählt nicht mit.
+      // Der Stundenleser zählt hier auch dort, wo der Text ein Merkmal selbst nennt: Dessen Lesung gilt für den Plan, die Tabelle
+      // rechnet mit den Werten, an denen sie gemessen ist.
+      const leser = anfrage.kettenleser;
+      const gelesenerWert = (f: string) => (typeof leser?.werte?.[f] === 'string' ? (leser.werte[f] as string) : undefined);
       const werteWahl =
         data.kettenwerte && !given(anfrage.zieltyp)
           ? werteKette(
             data.kettenwerte,
             {
-              ...Object.fromEntries(STUNDENMERKMALE.map((m) => [m, given(anfrage[m]) ? String(anfrage[m]) : undefined])),
-              zielart: given(anfrage.zielart) && anfrage.zielartAusText !== true ? String(anfrage.zielart) : undefined,
+              ...Object.fromEntries(STUNDENMERKMALE.map((m) => [m, given(anfrage[m]) ? String(anfrage[m]) : gelesenerWert(m)])),
+              zielart: given(anfrage.zielart) && anfrage.zielartAusText !== true ? String(anfrage.zielart) : gelesenerWert('zielart'),
               handlung: given(anfrage.handlung) ? String(anfrage.handlung) : undefined,
               handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined
             },
-            (id) => chains.has(id)
+            (id) => chains.has(id),
+            leser?.ketten
           )
           : null;
       const werteKetteGewaehlt = werteWahl ? chains.get(werteWahl.kette) : undefined;
@@ -3943,7 +3948,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         zielAnnahmen.push({
           feld: 'zieltyp',
           wert: werteKetteGewaehlt.id,
-          grund: `Ablauf „${werteKetteGewaehlt.label}“ aus den Stundenmerkmalen gewählt (Gewichtstabelle, ${Math.round(werteWahl.p * 100)} %)${traeger.length ? `; tragend: ${traeger.join(', ')}` : ''}.`
+          grund: `Ablauf „${werteKetteGewaehlt.label}“ aus den Stundenmerkmalen ${werteWahl.mitLeser ? 'und der Schätzung des lokalen Modells ' : ''}gewählt (${werteWahl.mitLeser ? '' : 'Gewichtstabelle, '}${Math.round(werteWahl.p * 100)} %)${traeger.length ? `; tragend: ${traeger.join(', ')}` : ''}.`
         });
         wahl = { kette: werteKetteGewaehlt, grund: 'werte' };
         chainGuessed = true;

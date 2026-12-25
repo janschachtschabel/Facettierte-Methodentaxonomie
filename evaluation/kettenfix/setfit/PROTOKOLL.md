@@ -793,3 +793,39 @@ Vorhersagen und Nachweis: `metriken-…-final-s*.json`, `vorhersagen-v5-geistber
 **Zielart vorgegeben, übrige Merkmale aus dem Leser.** Bisher las der Server gar nicht, sobald Zielart oder Kette vorgegeben waren. Gemessen mit den
 Vorhersagen von `v5-geistbert-base-voll-s42` und der richtigen Zielart als Vorgabe (704 Fälle): nicht lesen 70,5 %, lesen 74,0 %, Abstand +3,6
 (−0,1 bis +7,2); WLO +1,3 (−3,0 bis +5,7), geschrieben +8,1 (+0,9 bis +15,0). Seitdem liest der Server auch dann, nur nicht bei vorgegebener Kette.
+
+## Kettenwahl: Gewichtstabelle und Leser zusammen (25.12.2026)
+
+Der Leser schätzt neben den Stundenmerkmalen auch die Kette selbst (Kopf `kette`). Bisher nutzte die App nur die Merkmale. Gemessen mit den
+Vorhersagen `v5-geistbert-base-voll-s*` (13 Merkmale, Seeds 42, 7, 13), 704 Testfälle, Tabellen je Gruppe ohne die geprüften Fälle.
+
+**Vergleich ohne App** (Mittel der drei Seeds, passende Kette in %, WLO / geschrieben / alle)
+
+| Weg | Ergebnis |
+|---|---|
+| Regeln und Mustererkennung, ohne Leser | 66,6 / 33,3 / 55,5 |
+| nur Kettenkopf von GeistBERT | 76,6 / 74,1 / 75,7 |
+| Tabelle mit gelesenen Merkmalen | 77,8 / 64,4 / 73,3 |
+| **Tabelle × Kettenkopf, gleiche Gewichte** | **80,6 / 75,5 / 78,9** |
+| dazu Stimme der Regeln (0,5 / 1) | 80,4 / 76,1 / 78,9 und 80,9 / 76,2 / 79,3 |
+| dazu n-Gramm-Modell (0,5) | 80,9 / 75,5 / 79,1 |
+| Tabelle mit Wahrscheinlichkeiten statt festen Werten | 80,9 / 76,5 / 79,5 |
+
+Die Mischung ist gesichert besser als der Kettenkopf allein (+3,1; +1,3 bis +5,0). Regeln, n-Gramme und weiche Werte bringen darüber hinaus nichts
+Gesichertes (höchstens +0,6; 0,0 bis +1,2) und bleiben deshalb weg.
+
+**In der App** (`plaene.mts`, `messen.py`, `entscheidung.py --ziel=besser`)
+
+| Seed | bisher | Mischung | Abstand alle |
+|---|---|---|---|
+| 42 | 75,1 / 62,0 / 70,7 | 80,2 / 73,9 / 78,1 | +7,4 (+5,0 bis +9,9) |
+| 7 | 75,3 / 61,5 / 70,7 | 78,9 / 72,6 / 76,8 | +6,1 (+3,8 bis +8,5) |
+| 13 | 76,0 / 60,3 / 70,7 | 79,4 / 76,1 / 78,3 | +7,5 (+5,1 bis +10,1) |
+| Mittel | 75,5 / 61,3 / 70,7 | 79,5 / 74,2 / 77,7 | |
+
+- Auf WLO in allen drei Läufen gesichert besser (+3,4 bis +5,1).
+- Die App liegt etwas unter dem Vergleich ohne App. Bei Seed 42 weichen 13 Fälle ab, bei Seed 7 zwölf. Fast immer lässt sich die gewählte Kette im
+  genannten Rahmen nicht vollständig mit Methoden füllen, dann nimmt die App wie bisher eine planbare.
+- Einschränkung: Die Mischung wurde an denselben Testfällen unter mehreren Wegen ausgesucht. Die gleichen Gewichte wurden nicht angepasst, trotzdem
+  kann der Vorsprung etwas zu günstig sein. Die Etiketten stammen von Sprachmodellen, nicht von Menschen.
+- Das ausgelieferte Modell mit 20 Merkmalen ist in dieser Tabelle nicht enthalten.

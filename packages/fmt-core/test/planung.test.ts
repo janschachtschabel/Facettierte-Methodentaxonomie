@@ -66,3 +66,26 @@ describe('mitTextsignalen: Signale des Servers in der Anfrage', () => {
     expect(mitTextsignalen({ text: 'T' }, { text: 'T', bevorzugt: ['a'] }, {}).bevorzugt).toEqual(['a']);
   });
 });
+
+describe('Kettenwahl mit der Lesung des lokalen Modells (kettenleser)', () => {
+  const text = 'Biologie, Klasse 7, 45 Minuten. Thema: Fotosynthese.';
+  const werte = { ausgangspunkt: 'streitfrage', arbeitsgegenstand: 'positionen', hauptarbeitsform: 'diskutieren-abwaegen', zielart: 'urteilen' };
+  const leser = { werte, ketten: { urteilsbildung: 0.9, konzeptaufbau: 0.1 } };
+
+  it('wählt die Kette aus Werten und Schätzung, ohne andere Angaben der Anfrage zu setzen', () => {
+    const r = matcher.zuordnen({ text, modus: 'ablauf', kettenleser: leser });
+    expect(r.modus === 'ablauf' && r.kette?.id).toBe('urteilsbildung');
+    expect(r.kriterien).not.toHaveProperty('ausgangspunkt');
+  });
+
+  it('eine vorgegebene Kette bleibt', () => {
+    const r = matcher.zuordnen({ text, modus: 'ablauf', zieltyp: 'konzeptaufbau', kettenleser: leser });
+    expect(r.modus === 'ablauf' && r.kette?.id).toBe('konzeptaufbau');
+  });
+
+  it('mitTextsignalen reicht die Lesung weiter, eine gesetzte bleibt', () => {
+    expect(mitTextsignalen({ text }, { text, kettenleser: leser }, {}).kettenleser).toEqual(leser);
+    const eigen = { werte: {}, ketten: { prozedur: 1 } };
+    expect(mitTextsignalen({ text, kettenleser: eigen }, { text, kettenleser: leser }, {}).kettenleser).toEqual(eigen);
+  });
+});
