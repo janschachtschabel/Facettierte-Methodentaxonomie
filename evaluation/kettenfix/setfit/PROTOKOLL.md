@@ -593,6 +593,54 @@ ursprünglichen Beschriftungen sind unverändert.
 - `angebot-unter-drei` kommt im Test mit 710 Fällen nicht vor und zählt dort immer als Fehler, wie die vier neueren Ketten. Bei den zurückgehaltenen
   Abläufen kommt es 240-mal vor.
 
+## Training auf zwei Grafikkarten (25.12.2026)
+
+Zwölf Läufe mit dem Paket vom 25.12.2026 auf zwei RTX 5060 Ti, drei Epochen, vorher festgelegt. Alle Angaben zur Wiederholung (Prüfsummen, Fassungen,
+Modell-Hashes, Aufrufe) und alle Abstände mit 95-%-Bereich stehen in `nachweis-training-2026-12-25.json`. „voll“ hat die drei Probeköpfe, „voll10“ nicht.
+Kettenwahl der App in % mit 95-%-Bereich (Bootstrap über Fälle), 470 echte WLO-Fälle, 234 geschriebene, zusammen 704 Fälle mit passender Kette:
+
+| Lauf | Minuten | echt | geschrieben | gesamt |
+|---|---|---|---|---|
+| `v5-gbert-large-voll-s13` | 31 | 74,5 (70,4 bis 78,5) | 64,5 (58,1 bis 70,5) | 71,2 (67,8 bis 74,4) |
+| `v5-gbert-large-voll-s42` | 35 | 75,3 (71,3 bis 79,4) | 62,4 (56,0 bis 68,4) | 71,0 (67,6 bis 74,4) |
+| `v5-geistbert-base-voll-s42` | 18 | 75,1 (71,1 bis 78,9) | 62,0 (55,6 bis 68,4) | 70,7 (67,3 bis 74,0) |
+| `v5-geistbert-base-voll-s7` | 23 | 75,3 (71,3 bis 79,2) | 61,5 (55,1 bis 68,0) | 70,7 (67,3 bis 74,2) |
+| `v5-geistbert-base-voll-s13` | 22 | 76,0 (71,9 bis 79,8) | 60,3 (53,9 bis 66,7) | 70,7 (67,3 bis 74,2) |
+| `v5-gbert-large-voll-s7` | 34 | 75,1 (71,3 bis 78,9) | 61,1 (54,7 bis 67,5) | 70,5 (67,2 bis 73,9) |
+| `v5-gbert-base-voll10-s42` | 17 | 74,0 (69,8 bis 77,9) | 62,8 (56,4 bis 68,8) | 70,3 (66,9 bis 73,7) |
+| `v5-gbert-large-voll10-s42` | 32 | 74,3 (70,2 bis 78,3) | 61,1 (54,7 bis 67,1) | 69,9 (66,5 bis 73,3) |
+| `v5-gbert-base-voll-s13` | 18 | 73,0 (68,9 bis 77,0) | 60,7 (54,3 bis 66,7) | 68,9 (65,5 bis 72,3) |
+| `v5-gbert-base-voll-s7` | 18 | 70,6 (66,4 bis 74,9) | 64,5 (58,1 bis 70,5) | 68,6 (65,2 bis 71,9) |
+| `v5-gbert-base-voll-s42` | 19 | 70,8 (66,8 bis 74,9) | 63,7 (57,3 bis 69,7) | 68,5 (65,1 bis 71,9) |
+| `v5-mmbert-base-voll-s42` | 32 | 71,9 (67,9 bis 76,0) | 61,5 (55,1 bis 67,5) | 68,5 (64,9 bis 71,7) |
+| ohne Stundenleser | – | 66,6 (62,3 bis 70,8) | 33,3 (27,4 bis 39,7) | 55,5 (51,9 bis 59,2) |
+| bisheriges gbert-large | – | 72,5 (68,7 bis 76,6) | 59,4 (53,0 bis 65,8) | 68,2 (64,8 bis 71,6) |
+
+- Neu gegen bisheriges gbert-large, drei Seeds: +2,7 Punkte gesamt (−0,6 bis +6,1). Alle Seeds liegen vorn, gesichert ist der Abstand nicht.
+- GeistBERT gegen gbert-large, drei Seeds: echt +0,5 (−2,1 bis +3,0), gesamt −0,1 (−2,1 bis +1,8), geschrieben −1,4 (−4,6 bis +1,7). Nach der Regel
+  „leichter“ (Marge 3 Punkte) nicht entscheidbar, weil die Grenze bei den geschriebenen Fällen überschritten ist.
+- GeistBERT gegen gbert-base: echt +4,0 (+1,5 bis +6,5). mmBERT-base liegt mit einem Seed etwa bei gbert-base.
+- GeistBERT bekam die Seeds 7 und 13 erst, nachdem es mit Seed 42 vorn lag. So stand es vorher in `AUFTRAG-GPU.md`; mmBERT-base hat nur einen Seed.
+- Alle Vergleiche nutzen denselben Testsatz, die Bereiche sind nicht für mehrfaches Vergleichen korrigiert.
+
+**Verkleinern** (Seed 42, ONNX, Xeon E5-2698B v3 ohne VNNI, ein Text je Anfrage)
+
+| Fassung | MB | ms, 1 Thread | ms, 4 Threads | Werte wie fp32 in % | echt | gesamt |
+|---|---|---|---|---|---|---|
+| gbert-large fp32 | 1340 | 820 | 247 | 100,0 | 74,7 | 70,5 |
+| gbert-large int8 | 337 | 730 | 217 | 81,9 | 72,1 | 67,9 |
+| gbert-large int8-kanal-rr | 435 | 738 | 218 | 83,39 | 74,0 | 69,3 |
+| gbert-large q8-block | 472 | 1670 | 544 | 99,48 | 74,7 | 71,0 |
+| gbert-large fp16 | 670 | 846 | 268 | 99,96 | 74,7 | 70,6 |
+| geistbert-base fp32 | 502 | 206 | 68 | 100,0 | 75,1 | 70,7 |
+| geistbert-base int8 | 126 | 190 | 61 | 85,86 | 68,9 | 65,1 |
+| geistbert-base int8-kanal-rr | 248 | 192 | 61 | 91,23 | 72,8 | 69,5 |
+| geistbert-base q8-block | 258 | 446 | 147 | 99,56 | 74,9 | 70,6 |
+| geistbert-base fp16 | 251 | 216 | 74 | 99,96 | 75,1 | 70,7 |
+
+fp16 halbiert die Datei ohne messbaren Verlust. Einfaches int8 kostet GeistBERT 5,7 Punkte und bringt auf dieser CPU kaum Tempo; auf CPUs mit VNNI kann
+beides anders ausfallen.
+
 ## Sechs weitere Merkmale für alle Abläufe (25.12.2026)
 
 Alle 34.689 Kurzanfragen haben zusätzlich Lernzielniveau, Weltbezug, Repräsentation, Vorwissen, Ansatz und Anleitungsgrad. Gelesen wurde nur
@@ -634,6 +682,25 @@ Texte und Ergebnisse liegen nicht im Repo.
 
 **SHA-256:** Eingabe `20fd2fb6b18cc86f745bb08631db8ae61e9c25e3642f85633ff2c3d535580b72`, Ergebnis
 `1db66641800a5cbb905f460f150f310a0a702d5385ca8cff282135c8de0b495e`, Auftrag `a71fb5e45123925054fe45bc3c61066bef50b7cb086ee73cf1cc7010fcbfd5b6`.
+
+**Übrige Fälle des Trainingspakets**
+
+Mit demselben Auftrag gelesen: 2.712 Trainingsfälle ohne Ablauf (2.028 WLO, 194 eigens geschriebene, 490 bisherige) einmal, die 710 Testfälle zweimal
+unabhängig. 4.132 Lesungen, 2,00 Mio. Tokens, alle Antworten formal gültig. Übereinstimmung der Testlesungen (470 WLO, 240 geschrieben), „mit Wert“ nach Lesung 1:
+
+| Merkmal | WLO gleich | Kappa | mit Wert | geschrieben gleich | Kappa | mit Wert | Training mit Wert |
+|---|---|---|---|---|---|---|---|
+| Vorwissen | 95,1 % | 0,91 | 46,4 % | 94,2 % | 0,84 | 20,8 % | 24,4 % |
+| Anleitungsgrad | 92,6 % | 0,58 | 94,5 % | 91,7 % | 0,76 | 95,4 % | 91,2 % |
+| Weltbezug | 80,9 % | 0,76 | 100,0 % | 76,2 % | 0,69 | 100,0 % | 100,0 % |
+| Lernzielniveau | 90,2 % | 0,87 | 98,9 % | 86,2 % | 0,83 | 95,0 % | 94,7 % |
+| Repräsentation | 88,9 % | 0,83 | 99,8 % | 95,8 % | 0,93 | 99,6 % | 96,8 % |
+| Ansatz | 82,3 % | 0,72 | 39,6 % | 88,3 % | 0,87 | 70,4 % | 71,8 % |
+
+- Beim Anleitungsgrad sind 91 % der WLO-Testfälle „geleitet“. Trotz hoher Übereinstimmung ist Kappa dort nur 0,58; aussagekräftig ist nur eine
+  Auswertung je Klasse.
+- Vorwissen „hoch“ und Anleitungsgrad „offen“ kommen in den WLO-Testfällen fast nicht vor (0,2 und 0,4 %).
+- Das Fach stammt ohne Modell aus WLO-Metadaten, Falldateien oder Schreibvorgaben. Den 430 geschriebenen Fällen `s-…` fehlt es.
 
 **Auftrag im Wortlaut**
 
@@ -685,3 +752,13 @@ anleitung (eine Kennung): Woher kommt der Kerninhalt der Stunde? Entscheide nach
 Antworte nur mit einer JSON-Liste, ein Objekt je TEXT, alle sechs Merkmale, ohne Erklärung:
 [{"fall": "X-1", "m": {"lernzielniveau": ["anwenden", 1], "weltbezug": [["gegenstand"], 1], "repraesentation": [["symbolisch"], 1], "vorwissen": null, "ansatz": [["forschend"], 1], "anleitung": ["geleitet", 1]}}]
 ```
+
+## Weitere Merkmale fürs endgültige Modell (25.12.2026)
+
+`merkmale_ergaenzen.py` ergänzt das Paket um Fach, Lernzielniveau, Weltbezug, Repräsentation, Vorwissen, Ansatz und Anleitungsgrad.
+
+- Weltbezug, Repräsentation und Ansatz haben mehrere Werte je Fall.
+- Vorwissen nennen 36 % der Anfragen. „keine-angabe“ ist deshalb ein eigener Wert, sonst würde das Modell immer ein Vorwissen behaupten. Beim Ansatz
+  (66 % mit Wert) heißt die leere Liste „keiner“.
+- Fächer mit weniger als 30 Trainingsfällen und Fächer ohne OEH-Zuordnung (berufliche Bildung, Erwachsenenbildung) heißen „anderes-fach“.
+- Bei doppelt gelesenen Testfällen zählt ein Merkmal nur, wenn beide Lesungen gleich sind.

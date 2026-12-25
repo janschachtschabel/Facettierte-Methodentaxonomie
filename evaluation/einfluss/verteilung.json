@@ -1,0 +1,731 @@
+{
+ "synth": {
+  "faelle": 34689,
+  "phasen": {
+   "alle": {
+    "teilschritte": {
+     "faelle": 34689,
+     "mittel": 9.88,
+     "median": 9.0,
+     "q1": 7.0,
+     "q3": 12.0,
+     "min": 4,
+     "max": 40
+    },
+    "schritte_lernweg": {
+     "faelle": 34689,
+     "mittel": 8.69,
+     "median": 8.0,
+     "q1": 7.0,
+     "q3": 10.0,
+     "min": 2,
+     "max": 34
+    },
+    "abschnitte": {
+     "faelle": 34689,
+     "mittel": 6.63,
+     "median": 6.0,
+     "q1": 5.0,
+     "q3": 8.0,
+     "min": 2,
+     "max": 21
+    },
+    "verschiedene_funktionen": {
+     "faelle": 34689,
+     "mittel": 5.43,
+     "median": 5.0,
+     "q1": 5.0,
+     "q3": 6.0,
+     "min": 2,
+     "max": 8
+    }
+   }
+  },
+  "je_fall": {
+   "ansatz": {
+    "alle_faelle": {
+     "faelle": 34689,
+     "mittel": 1.87,
+     "median": 2.0,
+     "q1": 1.0,
+     "q3": 3.0,
+     "min": 0,
+     "max": 8
+    },
+    "faelle_mit_wert": {
+     "faelle": 31479,
+     "mittel": 2.06,
+     "median": 2.0,
+     "q1": 1.0,
+     "q3": 3.0,
+     "min": 1,
+     "max": 8
+    }
+   },
+   "hilfe": {
+    "alle_faelle": {
+     "faelle": 34689,
+     "mittel": 1.87,
+     "median": 2.0,
+     "q1": 1.0,
+     "q3": 2.0,
+     "min": 0,
+     "max": 4
+    },
+    "faelle_mit_wert": {
+     "faelle": 34530,
+     "mittel": 1.87,
+     "median": 2.0,
+     "q1": 1.0,
+     "q3": 2.0,
+     "min": 1,
+     "max": 4
+    }
+   },
+   "lernhandlung": {
+    "alle_faelle": {
+     "faelle": 34689,
+     "mittel": 3.75,
+     "median": 4.0,
+     "q1": 2.0,
+     "q3": 5.0,
+     "min": 0,
+     "max": 12
+    },
+    "faelle_mit_wert": {
+     "faelle": 34398,
+     "mittel": 3.78,
+     "median": 4.0,
+     "q1": 3.0,
+     "q3": 5.0,
+     "min": 1,
+     "max": 12
+    }
+   },
+   "methode": {
+    "alle_faelle": {
+     "faelle": 34689,
+     "mittel": 4.38,
+     "median": 4.0,
+     "q1": 3.0,
+     "q3": 6.0,
+     "min": 0,
+     "max": 13
+    },
+    "faelle_mit_wert": {
+     "faelle": 34380,
+     "mittel": 4.42,
+     "median": 4.0,
+     "q1": 3.0,
+     "q3": 6.0,
+     "min": 1,
+     "max": 13
+    }
+   }
+  },
+  "passung": {
+   "kette": {
+    "stellen": 34469,
+    "ohne_passendes_element": 0.0,
+    "mittel": 7.73,
+    "ab_8": 0.5981,
+    "6_bis_7": 0.3719,
+    "unter_6": 0.03
+   },
+   "phase": {
+    "stellen": 233747,
+    "ohne_passendes_element": 0.0,
+    "mittel": 7.85,
+    "ab_8": 0.6192,
+    "6_bis_7": 0.33,
+    "unter_6": 0.0507
+   },
+   "methode": {
+    "stellen": 128393,
+    "ohne_passendes_element": 0.0616,
+    "mittel": 6.44,
+    "ab_8": 0.2888,
+    "6_bis_7": 0.3917,
+    "unter_6": 0.2579
+   },
+   "lernhandlung": {
+    "stellen": 187504,
+    "ohne_passendes_element": 0.0002,
+    "mittel": 7.11,
+    "ab_8": 0.4136,
+    "6_bis_7": 0.4298,
+    "unter_6": 0.1564
+   },
+   "hilfe": {
+    "stellen": 55797,
+    "ohne_passendes_element": 0.0081,
+    "mittel": 6.77,
+    "ab_8": 0.4048,
+    "6_bis_7": 0.3685,
+    "unter_6": 0.2186
+   },
+   "ansatz": {
+    "stellen": 91050,
+    "ohne_passendes_element": 0.1324,
+    "mittel": 6.17,
+    "ab_8": 0.2626,
+    "6_bis_7": 0.2902,
+    "unter_6": 0.3148
+   }
+  },
+  "verschiedene_werte": {
+   "ansatz": 59,
+   "arbeitsgegenstand": 14,
+   "ausgangspunkt": 8,
+   "bereich": 7,
+   "fach": 245,
+   "fachbereich": 8,
+   "handlung": 26,
+   "hauptarbeitsform": 13,
+   "hilfe": 4,
+   "kette": 37,
+   "lernhandlung": 26,
+   "methode": 237,
+   "phasenfunktion": 10,
+   "sozialform": 6,
+   "stundenfunktion": 7,
+   "stundenprodukt": 6,
+   "vorlauf": 2,
+   "zielart": 12
+  },
+  "belegt": {
+   "ansatz": 31479,
+   "arbeitsgegenstand": 34689,
+   "ausgangspunkt": 34689,
+   "bereich": 34689,
+   "fach": 24779,
+   "fachbereich": 24779,
+   "handlung": 34689,
+   "hauptarbeitsform": 34689,
+   "hilfe": 34530,
+   "kette": 34689,
+   "lernhandlung": 34398,
+   "methode": 34380,
+   "phasenfunktion": 34689,
+   "sozialform": 34689,
+   "stundenfunktion": 34689,
+   "stundenprodukt": 34689,
+   "vorlauf": 34689,
+   "zielart": 34689
+  },
+  "phasen_je_bereich": {
+   "Berufliche Bildung": {
+    "teilschritte": 10.27,
+    "schritte_lernweg": 8.94,
+    "abschnitte": 6.8,
+    "verschiedene_funktionen": 5.69
+   },
+   "Elementarbereich": {
+    "teilschritte": 7.04,
+    "schritte_lernweg": 6.17,
+    "abschnitte": 4.63,
+    "verschiedene_funktionen": 4.29
+   },
+   "Erwachsenenbildung": {
+    "teilschritte": 12.66,
+    "schritte_lernweg": 10.73,
+    "abschnitte": 7.8,
+    "verschiedene_funktionen": 5.77
+   },
+   "Hochschule": {
+    "teilschritte": 10.62,
+    "schritte_lernweg": 9.59,
+    "abschnitte": 7.41,
+    "verschiedene_funktionen": 5.83
+   },
+   "Primarstufe": {
+    "teilschritte": 9.34,
+    "schritte_lernweg": 8.24,
+    "abschnitte": 6.28,
+    "verschiedene_funktionen": 5.31
+   },
+   "Sekundarstufe I": {
+    "teilschritte": 9.69,
+    "schritte_lernweg": 8.64,
+    "abschnitte": 6.77,
+    "verschiedene_funktionen": 5.56
+   },
+   "Sekundarstufe II": {
+    "teilschritte": 9.52,
+    "schritte_lernweg": 8.5,
+    "abschnitte": 6.72,
+    "verschiedene_funktionen": 5.54
+   }
+  },
+  "minuten_wo_alle_phasen_angegeben": {
+   "faelle": 17482,
+   "mittel": 65.01,
+   "median": 60.0,
+   "q1": 45.0,
+   "q3": 90.0,
+   "min": 10.0,
+   "max": 240.0
+  }
+ },
+ "wlo": {
+  "faelle": 3981,
+  "phasen": {
+   "alle": {
+    "teilschritte": {
+     "faelle": 3795,
+     "mittel": 3.28,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 7
+    },
+    "schritte_lernweg": {
+     "faelle": 3795,
+     "mittel": 3.21,
+     "median": 3.0,
+     "q1": 2.0,
+     "q3": 4.0,
+     "min": 0,
+     "max": 7
+    },
+    "abschnitte": {
+     "faelle": 3795,
+     "mittel": 2.93,
+     "median": 3.0,
+     "q1": 2.0,
+     "q3": 4.0,
+     "min": 0,
+     "max": 7
+    },
+    "verschiedene_funktionen": {
+     "faelle": 3795,
+     "mittel": 2.86,
+     "median": 3.0,
+     "q1": 2.0,
+     "q3": 4.0,
+     "min": 0,
+     "max": 6
+    }
+   },
+   "aktivitaet": {
+    "teilschritte": {
+     "faelle": 798,
+     "mittel": 2.31,
+     "median": 2.0,
+     "q1": 2.0,
+     "q3": 3.0,
+     "min": 1,
+     "max": 5
+    },
+    "schritte_lernweg": {
+     "faelle": 798,
+     "mittel": 2.22,
+     "median": 2.0,
+     "q1": 2.0,
+     "q3": 3.0,
+     "min": 1,
+     "max": 5
+    },
+    "abschnitte": {
+     "faelle": 798,
+     "mittel": 2.06,
+     "median": 2.0,
+     "q1": 1.0,
+     "q3": 3.0,
+     "min": 1,
+     "max": 5
+    },
+    "verschiedene_funktionen": {
+     "faelle": 798,
+     "mittel": 2.03,
+     "median": 2.0,
+     "q1": 1.0,
+     "q3": 2.0,
+     "min": 1,
+     "max": 5
+    }
+   },
+   "methode": {
+    "teilschritte": {
+     "faelle": 62,
+     "mittel": 2.98,
+     "median": 3.0,
+     "q1": 2.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 6
+    },
+    "schritte_lernweg": {
+     "faelle": 62,
+     "mittel": 2.92,
+     "median": 3.0,
+     "q1": 2.0,
+     "q3": 4.0,
+     "min": 0,
+     "max": 6
+    },
+    "abschnitte": {
+     "faelle": 62,
+     "mittel": 2.5,
+     "median": 3.0,
+     "q1": 2.0,
+     "q3": 3.0,
+     "min": 0,
+     "max": 4
+    },
+    "verschiedene_funktionen": {
+     "faelle": 62,
+     "mittel": 2.5,
+     "median": 3.0,
+     "q1": 2.0,
+     "q3": 3.0,
+     "min": 0,
+     "max": 4
+    }
+   },
+   "reihe": {
+    "teilschritte": {
+     "faelle": 1161,
+     "mittel": 3.5,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 7
+    },
+    "schritte_lernweg": {
+     "faelle": 1161,
+     "mittel": 3.47,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 7
+    },
+    "abschnitte": {
+     "faelle": 1161,
+     "mittel": 3.16,
+     "median": 3.0,
+     "q1": 2.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 7
+    },
+    "verschiedene_funktionen": {
+     "faelle": 1161,
+     "mittel": 3.08,
+     "median": 3.0,
+     "q1": 2.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 6
+    }
+   },
+   "reihe-stunde": {
+    "teilschritte": {
+     "faelle": 685,
+     "mittel": 3.58,
+     "median": 4.0,
+     "q1": 3.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 7
+    },
+    "schritte_lernweg": {
+     "faelle": 685,
+     "mittel": 3.5,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 7
+    },
+    "abschnitte": {
+     "faelle": 685,
+     "mittel": 3.18,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 6
+    },
+    "verschiedene_funktionen": {
+     "faelle": 685,
+     "mittel": 3.09,
+     "median": 3.0,
+     "q1": 3.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 6
+    }
+   },
+   "stunde": {
+    "teilschritte": {
+     "faelle": 1089,
+     "mittel": 3.58,
+     "median": 4.0,
+     "q1": 3.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 7
+    },
+    "schritte_lernweg": {
+     "faelle": 1089,
+     "mittel": 3.51,
+     "median": 4.0,
+     "q1": 3.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 7
+    },
+    "abschnitte": {
+     "faelle": 1089,
+     "mittel": 3.18,
+     "median": 3.0,
+     "q1": 2.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 7
+    },
+    "verschiedene_funktionen": {
+     "faelle": 1089,
+     "mittel": 3.1,
+     "median": 3.0,
+     "q1": 2.0,
+     "q3": 4.0,
+     "min": 1,
+     "max": 6
+    }
+   }
+  },
+  "je_fall": {
+   "ansatz": {
+    "alle_faelle": {
+     "faelle": 3981,
+     "mittel": 0.62,
+     "median": 1.0,
+     "q1": 0.0,
+     "q3": 1.0,
+     "min": 0,
+     "max": 2
+    },
+    "faelle_mit_wert": {
+     "faelle": 2059,
+     "mittel": 1.19,
+     "median": 1.0,
+     "q1": 1.0,
+     "q3": 1.0,
+     "min": 1,
+     "max": 2
+    }
+   },
+   "hilfe": {
+    "alle_faelle": {
+     "faelle": 3981,
+     "mittel": 0.18,
+     "median": 0.0,
+     "q1": 0.0,
+     "q3": 0.0,
+     "min": 0,
+     "max": 3
+    },
+    "faelle_mit_wert": {
+     "faelle": 658,
+     "mittel": 1.07,
+     "median": 1.0,
+     "q1": 1.0,
+     "q3": 1.0,
+     "min": 1,
+     "max": 3
+    }
+   },
+   "lernhandlung": {
+    "alle_faelle": {
+     "faelle": 3981,
+     "mittel": 1.67,
+     "median": 2.0,
+     "q1": 1.0,
+     "q3": 2.0,
+     "min": 0,
+     "max": 3
+    },
+    "faelle_mit_wert": {
+     "faelle": 3895,
+     "mittel": 1.71,
+     "median": 2.0,
+     "q1": 1.0,
+     "q3": 2.0,
+     "min": 1,
+     "max": 3
+    }
+   },
+   "methode": {
+    "alle_faelle": {
+     "faelle": 3981,
+     "mittel": 1.27,
+     "median": 1.0,
+     "q1": 1.0,
+     "q3": 2.0,
+     "min": 0,
+     "max": 6
+    },
+    "faelle_mit_wert": {
+     "faelle": 3199,
+     "mittel": 1.58,
+     "median": 1.0,
+     "q1": 1.0,
+     "q3": 2.0,
+     "min": 1,
+     "max": 6
+    }
+   }
+  },
+  "passung": {
+   "kette": {
+    "stellen": 3676,
+    "ohne_passendes_element": 0.0433,
+    "mittel": 6.74,
+    "ab_8": 0.2473,
+    "6_bis_7": 0.5661,
+    "unter_6": 0.1434
+   },
+   "phase": {
+    "stellen": 12456,
+    "ohne_passendes_element": 0.0,
+    "mittel": 7.42,
+    "ab_8": 0.5313,
+    "6_bis_7": 0.395,
+    "unter_6": 0.0737
+   },
+   "methode": {
+    "stellen": 6056,
+    "ohne_passendes_element": 0.0419,
+    "mittel": 7.52,
+    "ab_8": 0.534,
+    "6_bis_7": 0.3004,
+    "unter_6": 0.1237
+   },
+   "lernhandlung": {
+    "stellen": 6790,
+    "ohne_passendes_element": 0.0,
+    "mittel": 8.0,
+    "ab_8": 0.699,
+    "6_bis_7": 0.2823,
+    "unter_6": 0.0187
+   },
+   "hilfe": {
+    "stellen": 822,
+    "ohne_passendes_element": 0.028,
+    "mittel": 7.61,
+    "ab_8": 0.5876,
+    "6_bis_7": 0.2847,
+    "unter_6": 0.0998
+   },
+   "ansatz": {
+    "stellen": 2560,
+    "ohne_passendes_element": 0.0059,
+    "mittel": 7.99,
+    "ab_8": 0.6953,
+    "6_bis_7": 0.2641,
+    "unter_6": 0.0348
+   }
+  },
+  "verschiedene_werte": {
+   "ansatz": 66,
+   "arbeitsgegenstand": 14,
+   "art": 5,
+   "ausgangspunkt": 8,
+   "bildungsstufe": 6,
+   "fachbereich": 8,
+   "handlung": 26,
+   "hauptarbeitsform": 13,
+   "hilfe": 4,
+   "kette": 37,
+   "lernhandlung": 26,
+   "methode": 300,
+   "phasenfunktion": 10,
+   "planungsprofil": 4,
+   "sozialform": 6,
+   "stundenfunktion": 7,
+   "stundenprodukt": 6,
+   "vorlauf": 2,
+   "zielart": 12
+  },
+  "belegt": {
+   "ansatz": 2059,
+   "arbeitsgegenstand": 3978,
+   "art": 3981,
+   "ausgangspunkt": 3978,
+   "bildungsstufe": 3314,
+   "fachbereich": 3976,
+   "handlung": 3981,
+   "hauptarbeitsform": 3975,
+   "hilfe": 658,
+   "kette": 3521,
+   "lernhandlung": 3895,
+   "methode": 3199,
+   "phasenfunktion": 3795,
+   "planungsprofil": 3850,
+   "sozialform": 3353,
+   "stundenfunktion": 3920,
+   "stundenprodukt": 3824,
+   "vorlauf": 3976,
+   "zielart": 3980
+  }
+ },
+ "wlo-gold": {
+  "faelle": 470,
+  "phasen": {},
+  "je_fall": {},
+  "passung": {},
+  "verschiedene_werte": {
+   "arbeitsgegenstand": 13,
+   "ausgangspunkt": 8,
+   "bildungsstufe": 6,
+   "fachbereich": 7,
+   "handlung": 21,
+   "hauptarbeitsform": 13,
+   "kette": 26,
+   "planungsprofil": 4,
+   "sozialform": 6,
+   "stundenfunktion": 6,
+   "stundenprodukt": 6,
+   "vorlauf": 2,
+   "zielart": 12
+  },
+  "belegt": {
+   "arbeitsgegenstand": 470,
+   "ausgangspunkt": 470,
+   "bildungsstufe": 429,
+   "fachbereich": 433,
+   "handlung": 470,
+   "hauptarbeitsform": 470,
+   "kette": 470,
+   "planungsprofil": 454,
+   "sozialform": 470,
+   "stundenfunktion": 470,
+   "stundenprodukt": 470,
+   "vorlauf": 470,
+   "zielart": 470
+  },
+  "phasen_im_original": {
+   "faelle": 470,
+   "mittel": 4.51,
+   "median": 4.0,
+   "q1": 3.0,
+   "q3": 5.0,
+   "min": 2,
+   "max": 11
+  },
+  "minuten_wo_alle_phasen_angegeben": {
+   "faelle": 242,
+   "mittel": 72.66,
+   "median": 75.0,
+   "q1": 45.0,
+   "q3": 90.0,
+   "min": 25,
+   "max": 350
+  }
+ }
+}

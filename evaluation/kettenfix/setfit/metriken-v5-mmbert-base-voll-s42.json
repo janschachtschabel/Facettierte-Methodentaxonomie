@@ -1,0 +1,107 @@
+{
+ "variante": "v5-mmbert-base-voll-s42",
+ "basismodell": "jhu-clsp/mmBERT-base",
+ "praefix": "",
+ "seed": 42,
+ "geraet": "cuda",
+ "verfahren": "gemeinsamer Encoder + 13 Köpfe, Mean-Pooling, 3 Epochen, lr 3e-05, lr Köpfe 0.002, Batch 16",
+ "trainingszeit_s": 1928.1,
+ "inferenz_ms_median": {
+  "1thread": 91.5,
+  "alle": 91.1
+ },
+ "groesse_mb": 1228.2,
+ "ziele": {
+  "ausgangspunkt": {
+   "n_test": 710,
+   "klassen": 8,
+   "genauigkeit": 0.7127,
+   "makro_f1": 0.5772,
+   "mehrheitsklasse_genauigkeit": 0.4366
+  },
+  "arbeitsgegenstand": {
+   "n_test": 710,
+   "klassen": 14,
+   "genauigkeit": 0.6901,
+   "makro_f1": 0.6299,
+   "mehrheitsklasse_genauigkeit": 0.3394
+  },
+  "hauptarbeitsform": {
+   "n_test": 710,
+   "klassen": 13,
+   "genauigkeit": 0.6408,
+   "makro_f1": 0.598,
+   "mehrheitsklasse_genauigkeit": 0.1831
+  },
+  "stundenprodukt": {
+   "n_test": 710,
+   "klassen": 6,
+   "genauigkeit": 0.5577,
+   "makro_f1": 0.5226,
+   "mehrheitsklasse_genauigkeit": 0.3761
+  },
+  "stundenfunktion": {
+   "n_test": 710,
+   "klassen": 7,
+   "genauigkeit": 0.8085,
+   "makro_f1": 0.4796,
+   "mehrheitsklasse_genauigkeit": 0.8056
+  },
+  "sozialform": {
+   "n_test": 710,
+   "klassen": 6,
+   "genauigkeit": 0.5197,
+   "makro_f1": 0.509,
+   "mehrheitsklasse_genauigkeit": 0.4014
+  },
+  "vorlauf": {
+   "n_test": 710,
+   "klassen": 2,
+   "genauigkeit": 0.9761,
+   "makro_f1": 0.6244,
+   "mehrheitsklasse_genauigkeit": 0.9761
+  },
+  "zielart": {
+   "n_test": 710,
+   "klassen": 12,
+   "genauigkeit": 0.662,
+   "makro_f1": 0.6032,
+   "mehrheitsklasse_genauigkeit": 0.3423
+  },
+  "handlung": {
+   "n_test": 710,
+   "klassen": 26,
+   "genauigkeit": 0.4887,
+   "makro_f1": 0.4946,
+   "mehrheitsklasse_genauigkeit": 0.1507
+  },
+  "kette": {
+   "n_test": 704,
+   "klassen": 38,
+   "genauigkeit": 0.5284,
+   "makro_f1": 0.396,
+   "mehrheitsklasse_genauigkeit": 0.223
+  },
+  "bildungsstufe": {
+   "n_test": 429,
+   "klassen": 6,
+   "genauigkeit": 0.8159,
+   "makro_f1": 0.7947,
+   "mehrheitsklasse_genauigkeit": 0.5478
+  },
+  "fachbereich": {
+   "n_test": 433,
+   "klassen": 8,
+   "genauigkeit": 0.8637,
+   "makro_f1": 0.7634,
+   "mehrheitsklasse_genauigkeit": 0.3764
+  },
+  "planungsprofil": {
+   "n_test": 454,
+   "klassen": 5,
+   "genauigkeit": 0.9515,
+   "makro_f1": 0.8565,
+   "mehrheitsklasse_genauigkeit": 0.8656
+  }
+ }
+}

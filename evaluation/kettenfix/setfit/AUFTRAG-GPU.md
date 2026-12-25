@@ -10,9 +10,9 @@ Ein gemeinsamer Encoder liest alle Merkmale in einem Durchgang; je Merkmal kommt
 - **Drei Köpfe zur Probe:** bildungsstufe, fachbereich, planungsprofil. Die Werte liegen bei den Abläufen schon vor. Der Server
   nutzt sie erst, wenn sie besser lesen als die Wortregeln und die zehn anderen Köpfe nicht schlechter werden.
 - **Kein Modell nötig:** Minuten, Gruppengröße, Termine, Lehrende, Internet, Vorbereitungszeit. Sie stehen als Zahl oder Wort im Text, dafür sind Regeln da.
-- **Noch ohne Trainingswerte:** Lernzielniveau, Weltbezug, Repräsentation, Vorwissen, Raum, Technik, Ansatz. Sie bekämen im selben Modell weitere
-  Köpfe, sobald sie an den Kurzanfragen beschriftet sind. Für die Kettenwahl zählen Zielart und Lernhandlung am meisten
-  (`docs/qualitaet/2026-12-17-kettenfix-messungen.md`), deshalb ist das kein Hindernis für den Start.
+- **Folgen im endgültigen Lauf:** Fach, Lernzielniveau, Weltbezug, Repräsentation, Vorwissen, Ansatz, Anleitungsgrad. Sie bekommen im selben Modell weitere
+  Köpfe; `merkmale_ergaenzen.py` trägt die Werte ins Paket ein. Für die Kettenwahl zählen Zielart und Lernhandlung am meisten
+  (`docs/qualitaet/2026-12-17-kettenfix-messungen.md`).
 
 ## 1. Einrichten (einmalig, etwa 10 GB Downloads)
 1. Aktueller NVIDIA-Treiber, Python 3.12, Git, mindestens 60 GB freier Platz.
