@@ -43,6 +43,8 @@ class Auswerten(unittest.TestCase):
         a = A.ordne(antwort(), K, ERLAUBT)
         self.assertIsNone(A.S.pruefe(a, {"stellen": []}, ERLAUBT))
         self.assertIsNone(A.ordne(antwort(elemente=[["methode", "s", "falsch", 8]]), K, ERLAUBT))
+        ohne = A.ordne(antwort(elemente=[["methode", "s", None, 2, 6, "Feier"]]), K, ERLAUBT)
+        self.assertEqual((ohne["elemente"], ohne["ungueltig"]), ([["methode", "s", None, 0, 6, "Feier"]], []))
         nein = A.ordne({"fall": "x-1", "brauchbar": False, "grund": "nur Links"}, K, ERLAUBT)
         self.assertIsNone(A.S.pruefe(nein, {"stellen": []}, ERLAUBT))
 

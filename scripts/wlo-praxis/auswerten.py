@@ -247,6 +247,8 @@ def ordne(a, k, erlaubt):
             e[2] = e[2].split(":", 1)[0].strip() or None
             if e[3] == 0:
                 e[2] = None
+        if isinstance(e, list) and len(e) > 3 and e[2] is None and S.ist_wert(e[3]) and e[3] <= S.WEICH:
+            e[3] = 0  # „nichts passt“ mit kleiner Passung: Lücke behalten statt verwerfen
         if isinstance(e, list) and len(e) > 4 and S.ist_wert(e[3]) and e[3] > S.WEICH:
             del e[4:]
         f = pruefe_element(e, k)
