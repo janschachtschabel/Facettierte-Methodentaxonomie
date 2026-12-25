@@ -100,25 +100,22 @@ export function methodenwertGruende(t: Methodenwerte, stunde: readonly string[],
   return out.sort((a, c) => c.beitrag - a.beitrag).slice(0, n);
 }
 
-/** Kandidaten, die in Rand- und Sicherungsschritten umgeordnet werden; in Hauptschritten sind es alle. */
-export const METHODENWERTE_K = 10;
-
 /**
- * Ordnet die ersten k Kandidaten nach der Summe aus ihrem Rang im Ranking und ihrem Rang nach Methodenwert plus Phasenwert. Methoden in
- * `fest` (von der Lehrkraft genannt) behalten ihren Platz.
+ * Ordnet die Kandidaten nach der Summe aus ihrem Rang im Ranking und ihrem Rang nach Methodenwert plus Phasenwert. Methoden
+ * in `fest` behalten ihren Platz.
  */
 export function nachMethodenwert<T extends Baustein>(
   t: Methodenwerte,
   stunde: readonly string[],
   funktionen: readonly string[],
   kandidaten: readonly T[],
-  k: number,
   fest: ReadonlySet<string> = new Set()
 ): T[] {
-  const kopf = kandidaten.slice(0, k);
-  const frei = kopf.filter((b) => !fest.has(b.kennung)).map((b, r) => ({ b, r, w: methodenwert(t, stunde, b) + phasenwert(t, funktionen, b.kennung) }));
+  const frei = kandidaten
+    .filter((b) => !fest.has(b.kennung))
+    .map((b, r) => ({ b, r, w: methodenwert(t, stunde, b) + phasenwert(t, funktionen, b.kennung) }));
   const rang = new Map([...frei].sort((a, c) => c.w - a.w || a.r - c.r).map((x, i) => [x.b.kennung, i]));
   frei.sort((a, c) => a.r + rang.get(a.b.kennung)! - (c.r + rang.get(c.b.kennung)!) || a.r - c.r);
   let j = 0;
-  return [...kopf.map((b) => (fest.has(b.kennung) ? b : frei[j++].b)), ...kandidaten.slice(k)];
+  return kandidaten.map((b) => (fest.has(b.kennung) ? b : frei[j++].b));
 }

@@ -1,7 +1,7 @@
 import { modellDarf, modellKette } from './kettenmodell.js';
 import { STUNDENMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
-import { METHODENWERTE_K, nachMethodenwert, stundeFuerWerte } from './methodenwerte.js';
+import { nachMethodenwert, stundeFuerWerte } from './methodenwerte.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
   AblaufMatchResult,
@@ -2854,11 +2854,26 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         const neu = kopf.map((b) => (currentMentions.has(b.kennung) ? b : geordnet[j++]));
         reihenfolge.splice(0, neu.length, ...neu);
       } else if (data.methodenwerte) {
-        // Methodenwahl aus Merkmalen (2026-12-25): in Hauptschritten unter allen Kandidaten, sonst unter den ersten zehn.
-        const stunde = stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id);
+        // Methodenwahl aus Merkmalen (2026-12-25): in Einstiegs- und Hauptschritten. An ihrem Platz bleiben genannte und für
+        // den Schritt typische Methoden sowie alle, die nicht in die Zeit des Schritts passen (sie drücken sonst die
+        // folgenden Schritte zusammen), eine fremde Handlung verlangen oder ohne Anlass spezialisiert sind.
+        const stunde = step.rolle === 'haupt' || step.rolle === 'rand' ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id) : null;
         if (stunde) {
-          const k = step.rolle === 'haupt' || step.rolle === 'rand' ? reihenfolge.length : 0;
-          reihenfolge.splice(0, reihenfolge.length, ...nachMethodenwert(data.methodenwerte, stunde, step.funktion, reihenfolge, k, currentMentions));
+          const fest = new Set(
+            reihenfolge
+              .filter(
+                (b) =>
+                  currentMentions.has(b.kennung) ||
+                  currentStepMethoden.has(b.kennung) ||
+                  !passtSchritt(b) ||
+                  !passtZeit(b) ||
+                  stark(b) ||
+                  spezialOhneAnlass(b) ||
+                  handlungFremd(b) === 'fremd'
+              )
+              .map((b) => b.kennung)
+          );
+          reihenfolge.splice(0, reihenfolge.length, ...nachMethodenwert(data.methodenwerte, stunde, step.funktion, reihenfolge, fest));
         }
       }
       const versuche = [true, false].flatMap((neu) =>
