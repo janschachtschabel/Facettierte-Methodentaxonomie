@@ -1,0 +1,83 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { buildApp } from '../src/app.js';
+import { loadCatalogStore } from '../src/catalog-store.js';
+import { anfrageMitSignalen, textsignale } from '../src/llm/textsignale.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const TEXT = 'Mathematik, Klasse 7, 45 Minuten. Thema: Bruchrechnung.';
+const LESUNG = {
+  ausgangspunkt: { wert: 'sachfrage', p: 0.9 },
+  arbeitsgegenstand: { wert: 'versuch', p: 0.9 },
+  hauptarbeitsform: { wert: 'experimentieren', p: 0.9 },
+  stundenfunktion: { wert: 'erarbeitung', p: 0.9 },
+  zielart: { wert: 'problemloesen', p: 0.9 },
+  fach: { wert: 'Mathematik', p: 0.9, werte: ['Mathematik'] },
+  ansatz: { wert: 'forschend', p: 0.3, werte: [] },
+  vorwissen: { wert: 'keine-angabe', p: 0.9 },
+  sozialform: { wert: 'partner', p: 0.4 }
+};
+let gelesen = 0;
+const LESER = { modelId: 'test', koepfe: { ziele: [], klassen: {}, max_len: 8 }, lies: async () => (gelesen++, LESUNG) };
+
+describe('Stundenleser auf allen Wegen ohne Sprachmodell', () => {
+  let app: Awaited<ReturnType<typeof buildApp>>;
+  const store = loadCatalogStore(path.join(ROOT, 'dist-data'));
+  beforeAll(async () => {
+    store.textmodell = null;
+    store.stundenleser = LESER;
+    app = await buildApp({ distDataDir: path.join(ROOT, 'dist-data'), textmodell: null, stundenleser: LESER as never });
+  });
+  afterAll(() => app.close());
+  const post = async (url: string, payload: object) => (await app.inject({ method: 'POST', url, payload })).json();
+
+  it('eine vorgegebene Zielart bleibt, die übrigen Merkmale liest das Modell', async () => {
+    const sig = await textsignale(store, { text: TEXT, gelesen: {}, vorgegeben: true, gesetzt: { zielart: 'konzepte' } });
+    expect(sig.felder).toMatchObject({ arbeitsgegenstand: 'versuch', hauptarbeitsform: 'experimentieren' });
+    expect(sig.felder?.zielart).toBeUndefined();
+  });
+
+  it('/api/match wählt für einen Ablauf dieselbe Kette wie /api/plan', async () => {
+    const plan = await post('/api/plan', { text: TEXT });
+    const match = await post('/api/match', { text: TEXT });
+    expect(match.kriterien.arbeitsgegenstand).toBe('versuch');
+    expect(match.kette.id).toBe(plan.maschinenlesbar.arrangement.zieltyp);
+  });
+
+  it('eine Phase, eine vorgegebene Kette und eine Anfrage ohne Text bleiben, wie sie sind', async () => {
+    gelesen = 0;
+    for (const a of [{ text: 'Einstieg: Mathe, Klasse 7, 10 Minuten' }, { text: TEXT, modus: 'phase' as const }, { text: TEXT, zieltyp: 'konzeptaufbau' }, { bildungsstufe: 'sek1' }]) {
+      expect((await anfrageMitSignalen(store, a)).hauptarbeitsform).toBeUndefined();
+    }
+    expect(gelesen).toBe(0);
+  });
+
+  it('der Rückfall von /api/assistant/translate liest wie /api/match', async () => {
+    const r = await post('/api/assistant/translate', { text: TEXT });
+    expect(r.quelle).toBe('regeln-fallback');
+    expect(r.ergebnis.kriterien.arbeitsgegenstand).toBe('versuch');
+  });
+
+  it('/api/classify nennt die gelesenen Merkmale mit Wahrscheinlichkeit, unsichere nicht', async () => {
+    const m = (await post('/api/classify', { text: TEXT })).merkmaleAusModell;
+    expect(m.modell).toBe('test');
+    expect(m.merkmale.fach).toEqual({ werte: ['Mathematik'], p: 0.9 });
+    expect(m.merkmale.zielart).toEqual({ wert: 'problemloesen', p: 0.9 });
+    expect(Object.keys(m.merkmale)).not.toEqual(expect.arrayContaining(['ansatz']));
+    expect(m.merkmale.vorwissen).toBeUndefined();
+    expect(m.merkmale.sozialform).toBeUndefined();
+  });
+
+  it('/api/text-signals gibt die ganze Lesung mit, auch unsichere Werte', async () => {
+    const r = await post('/api/text-signals', { text: TEXT });
+    expect(r.lesung).toEqual({ modell: 'test', schwelle: 0.5, merkmale: LESUNG });
+    expect(r.felder.sozialform).toBeUndefined();
+  });
+
+  it('ohne Stundenleser fehlt der Block', async () => {
+    const ohne = await buildApp({ distDataDir: path.join(ROOT, 'dist-data'), textmodell: null, stundenleser: null as never });
+    expect((await ohne.inject({ method: 'POST', url: '/api/classify', payload: { text: TEXT } })).json().merkmaleAusModell).toBeUndefined();
+    await ohne.close();
+  });
+});

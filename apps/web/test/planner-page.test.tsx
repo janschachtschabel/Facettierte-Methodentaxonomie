@@ -910,6 +910,37 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
     spy.mockRestore();
   });
 
+  it('Kontrollanzeige: nach dem Vorschlag steht zugeklappt, was die App gelesen hat', async () => {
+    const merkmale = {
+      ausgangspunkt: { wert: 'sachfrage', p: 0.9 },
+      arbeitsgegenstand: { wert: 'versuch', p: 0.97 },
+      hauptarbeitsform: { wert: 'experimentieren', p: 0.88 },
+      kette: { wert: 'experiment', p: 0.8 }
+    };
+    const felder = { ausgangspunkt: 'sachfrage', arbeitsgegenstand: 'versuch', hauptarbeitsform: 'experimentieren' };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => ({
+        ok: true,
+        status: 200,
+        json: async () => (url === '/api/text-signals' ? { felder, lesung: { modell: 'test', schwelle: 0.5, merkmale } } : {})
+      }))
+    );
+    renderPlanner();
+    expect(screen.queryByText('Warum dieser Vorschlag?')).toBeNull();
+    fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'Chemie, Klasse 8, 45 Minuten: Warum rostet Eisen?' } });
+    fireEvent.click(screen.getByRole('button', { name: /^Ablauf vorschlagen/ }));
+    await waitFor(() => expect(station(2).getAttribute('aria-current')).toBe('step'));
+    const bereich = screen.getByText('Warum dieser Vorschlag?').closest('details')!;
+    expect(bereich.open).toBe(false);
+    fireEvent.click(screen.getByText('Warum dieser Vorschlag?'));
+    expect(bereich.textContent).toContain('lokales Modell, 97 %');
+    expect(bereich.textContent).toContain('tragend');
+    expect(bereich.textContent).toContain('führt zum Ziel des Schritts');
+    zuSchritt(1);
+    expect(screen.getByText('Warum dieser Vorschlag?')).toBeTruthy();
+  });
+
   it('KI-Weg: die strukturierten Angaben samt Ergänzungen aus „Fehlt noch“ gehen neben dem Text an /assistant/translate', async () => {
     const bodies: Record<string, unknown>[] = [];
     vi.stubGlobal(

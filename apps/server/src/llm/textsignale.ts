@@ -1,6 +1,7 @@
-import { felderAusLesung, STUNDENLESER_ANFRAGEFELDER } from '../embeddings/stundenleser.js';
-import { FmtRequestError, foldDe, liesLernhandlungen, suchkern, ZIELART_NACH_HANDLUNG, zielklauseln } from '@fmt/core';
+import { felderAusLesung, STUNDENLESER_ANFRAGEFELDER, type Lesung } from '../embeddings/stundenleser.js';
+import { FmtRequestError, foldDe, liesLernhandlungen, mitTextsignalen, suchkern, ZIELART_NACH_HANDLUNG, zielklauseln, type MatchRequest } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
+import { mitFachAufgeloest } from '../kandidaten.js';
 import type { TextmodellAnalyse } from '../embeddings/textmodell-index.js';
 import type { TextmodellId } from '../embeddings/textmodell-profile.js';
 
@@ -77,7 +78,11 @@ export interface TextsignalEingang {
   stufe?: string;
   /** What the core read from the text (matcher.lesen). */
   gelesen: Record<string, unknown>;
-  /** Zielart or zieltyp set by the caller (e.g. the user's LLM over MCP): then no rule and no own embedding runs. */
+  /**
+   * Zielart or zieltyp set by the caller (e.g. the user's LLM over MCP): then no rule and no own embedding runs. The
+   * Stundenleser still fills the other fields unless the chain itself is given (measured 2026-12-25 with a given
+   * Zielart: 70,5 → 74,0 % fitting chains).
+   */
   vorgegeben?: boolean;
   /** Fields the request sets itself: the text model never fills them. */
   gesetzt?: Record<string, unknown>;
@@ -97,6 +102,8 @@ export interface Textsignale {
   treffer?: Record<string, [string, number]>;
   /** Methods whose learning action fits the one the text names (or the reader found), best first. */
   bevorzugt?: string[];
+  /** Everything the Stundenleser read, also what stays unused (below schwelle, or stated otherwise): for the control view of the Baukasten. */
+  lesung?: { modell: string; schwelle: number; merkmale: Lesung };
   /** What the hints come from. */
   engine: 'textmodell' | 'extern' | 'model2vec' | 'regeln';
 }
@@ -172,15 +179,23 @@ async function felderAusStundenleser(
   store: CatalogStore,
   e: TextsignalEingang,
   schonGefuellt: Record<string, unknown>
-): Promise<Pick<Textsignale, 'felder' | 'treffer'>> {
+): Promise<Pick<Textsignale, 'felder' | 'treffer' | 'lesung'>> {
   const lesung = await store.stundenleser!.lies(e.text);
   const gesetzt = { ...schonGefuellt, ...(e.gesetzt ?? {}), ...(e.gelesen.zielart ? { zielart: e.gelesen.zielart } : {}) };
   const felder = felderAusLesung(lesung, gesetzt, store.stundenleserSchwelle, STUNDENLESER_ANFRAGEFELDER);
   // A learning action the search core does not know stays out (the model's classes come from older data).
   if (felder.handlung && !store.suchkern.suche.aktionen.has(String(felder.handlung))) delete felder.handlung;
   const treffer: Record<string, [string, number]> = {};
-  for (const f of Object.keys(felder)) treffer[f] = [lesung[f].wert, Math.round(lesung[f].p * 1000) / 1000];
-  return Object.keys(felder).length ? { felder, treffer } : {};
+  const gerundet = (p: number) => Math.round(p * 1000) / 1000;
+  for (const f of Object.keys(felder)) treffer[f] = [lesung[f].wert, gerundet(lesung[f].p)];
+  return {
+    ...(Object.keys(felder).length ? { felder, treffer } : {}),
+    lesung: {
+      modell: store.stundenleser!.modelId,
+      schwelle: store.stundenleserSchwelle,
+      merkmale: Object.fromEntries(Object.entries(lesung).map(([f, l]) => [f, { ...l, p: gerundet(l.p) }]))
+    }
+  };
 }
 
 /**
@@ -279,7 +294,7 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     semanticScores = norm;
   }
   const ausTextmodell = textmodell ? await felderAusTextmodell(store, e, textmodell) : {};
-  const ausLeser = !extern && !e.vorgegeben && store.stundenleser ? await felderAusStundenleser(store, e, ausTextmodell.felder ?? {}) : {};
+  const ausLeser = !extern && !(e.vorgegeben && !leer(e.gesetzt?.zieltyp)) && store.stundenleser ? await felderAusStundenleser(store, e, ausTextmodell.felder ?? {}) : {};
   const felder = { ...(ausTextmodell.felder ?? {}), ...(ausLeser.felder ?? {}) };
   const treffer = { ...(ausTextmodell.treffer ?? {}), ...(ausLeser.treffer ?? {}) };
   // The reader's learning action goes before the one the core reads from the text (as measured, Bericht 3.13). A stated one
@@ -293,6 +308,29 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     ...(bevorzugt.length ? { bevorzugt } : {}),
     ...(semanticScores ? { semanticScores } : {}),
     ...(Object.keys(felder).length ? { felder, treffer } : {}),
+    ...(ausLeser.lesung ? { lesung: ausLeser.lesung } : {}),
     engine
   };
+}
+
+/**
+ * The request of a direct match (REST /api/match, MCP umfang "kandidaten", the translate route) with the text signals the
+ * plan uses, so every way without a language model chooses the same chain. Stated fields win. A request for one phase, for
+ * a given chain or without a text stays as it is.
+ */
+export async function anfrageMitSignalen(store: CatalogStore, roh: MatchRequest): Promise<MatchRequest> {
+  const text = typeof roh.text === 'string' ? roh.text : '';
+  if (!text.trim() || !leer(roh.zieltyp)) return roh;
+  const anfrage = mitFachAufgeloest(store, roh);
+  if (store.matcher.zuordnen(anfrage).modus !== 'ablauf') return roh;
+  const gelesen = store.matcher.lesen(text).kriterien;
+  const signale = await textsignale(store, {
+    text,
+    fachbereich: anfrage.fachbereich as string | undefined,
+    stufe: (anfrage.bildungsstufe ?? gelesen.bildungsstufe) as string | undefined,
+    gelesen,
+    vorgegeben: !leer(anfrage.zielart),
+    gesetzt: anfrage as unknown as Record<string, unknown>
+  });
+  return mitTextsignalen(anfrage, { text, ...signale }, gelesen);
 }

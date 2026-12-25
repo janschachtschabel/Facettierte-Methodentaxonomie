@@ -1,3 +1,4 @@
+import { felderAusLesung } from './embeddings/stundenleser.js';
 import {
   personenspanne,
   DIFF_MATRIX_PERSONAS,
@@ -83,7 +84,23 @@ export function methodenDetail(store: CatalogStore, b: Baustein) {
  * Classification of a free text (REST /classify, MCP resolve_terms (text)): scales, subject and topic, the required
  * details the text leaves open (with their readable names in the next step) and the guardrails.
  */
-export function klassifikationsAntwort(store: CatalogStore, text: string) {
+/**
+ * What the Stundenleser reads from a text with p ≥ the server's threshold, all heads, for /api/classify and the MCP tool
+ * resolve_terms. Information for the caller; planning uses only the measured fields (STUNDENLESER_ANFRAGEFELDER).
+ */
+async function merkmaleAusModell(store: CatalogStore, text: string) {
+  if (!store.stundenleser) return undefined;
+  const lesung = await store.stundenleser.lies(text);
+  const felder = felderAusLesung(lesung, {}, store.stundenleserSchwelle, Object.keys(lesung));
+  const p = (f: string) => Math.round(lesung[f].p * 1000) / 1000;
+  return {
+    modell: store.stundenleser.modelId,
+    merkmale: Object.fromEntries(Object.entries(felder).map(([f, w]) => [f, Array.isArray(w) ? { werte: w, p: p(f) } : { wert: w, p: p(f) }])),
+    hinweis: 'Vom lokalen Modell geschätzt, p ist die Wahrscheinlichkeit des stärksten Werts. Angaben des Nutzers gehen vor; Fach und Anleitungsgrad sind auf echten Plänen wenig verlässlich.'
+  };
+}
+
+export async function klassifikationsAntwort(store: CatalogStore, text: string) {
   const extracted = extractSubjectAndTopicFromText(text);
   const cls = store.classifyText(text);
   // Required details the text leaves open (ask back) and the ones assumed (state them), as the matcher reads them.
@@ -94,8 +111,10 @@ export function klassifikationsAntwort(store: CatalogStore, text: string) {
       ? 'plan_scenario (umfang: "kandidaten", modus: "phase") oder search_methods aufrufen'
       : 'plan_scenario mit den vorab erkannten Kriterien aufrufen';
   const fehlt = (pflichtangaben?.fehlt || []).map((f) => PFLICHTANGABEN_NAMEN[f]);
+  const ausModell = await merkmaleAusModell(store, text);
   return {
     ...cls,
+    ...(ausModell ? { merkmaleAusModell: ausModell } : {}),
     erkanntesFach: extracted.fach,
     erkanntesThema: extracted.thema,
     // Typisierung 3.2.9: Zweck und Ebene aus dem Text, nur für Filter und Hinweise (ändert keine Rangfolge).

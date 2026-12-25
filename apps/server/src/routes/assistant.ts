@@ -1,4 +1,4 @@
-import { bevorzugtNachHandlung } from '../llm/textsignale.js';
+import { anfrageMitSignalen, bevorzugtNachHandlung } from '../llm/textsignale.js';
 import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { Ajv2020 } from 'ajv/dist/2020.js';
@@ -860,8 +860,8 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
 
     const extractedMeta = extractSubjectAndTopicFromText(text);
-    const fallback = (hinweis: string) => {
-      const ergebnis = store.matcher.zuordnen({ ...festgelegt, text } as MatchRequest);
+    const fallback = async (hinweis: string) => {
+      const ergebnis = store.matcher.zuordnen(await anfrageMitSignalen(store, { ...festgelegt, text } as MatchRequest));
       return reply.send({
         quelle: 'regeln-fallback',
         gecacht: false,
@@ -882,7 +882,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     if (!target.isByok) {
       const cached = translateCache.get(cacheKey);
       if (cached) {
-        const ergebnis = store.matcher.zuordnen(cached.anfrage);
+        const ergebnis = store.matcher.zuordnen(await anfrageMitSignalen(store, cached.anfrage));
         return reply.send({
           quelle: 'llm',
           gecacht: true,
@@ -929,7 +929,8 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
       const handlung = typeof anfrage.handlung === 'string' && store.suchkern.suche.aktionen.has(anfrage.handlung) ? anfrage.handlung : undefined;
       const handlung2 = typeof anfrage.handlung2 === 'string' && store.suchkern.suche.aktionen.has(anfrage.handlung2) ? anfrage.handlung2 : undefined;
       if (handlung && !anfrage.bevorzugt?.length) anfrage.bevorzugt = bevorzugtNachHandlung(store, { handlung, handlung2 });
-      const ergebnis = store.matcher.zuordnen(anfrage);
+      // The local reader fills what the language model left open.
+      const ergebnis = store.matcher.zuordnen(await anfrageMitSignalen(store, anfrage));
       if (!target.isByok) translateCache.set(cacheKey, { anfrage });
       return reply.send({
         quelle: 'llm',

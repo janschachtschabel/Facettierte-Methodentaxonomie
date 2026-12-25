@@ -17,6 +17,7 @@ import type {
   MatchFieldDef,
   MatchRequest,
   MatchResult,
+  MethodenBegruendung,
   PhaseMatchResult,
   PhaseProposal,
   Regelmeldung,
@@ -2353,6 +2354,51 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
    * step, so an earlier step takes a shorter method. The pass with fewer open steps wins (fewer open main steps on a tie,
    * else the earlier pass).
    */
+  /**
+   * What spoke for and against a method at the current chain step: the signals of rankOf that apply to it, in plain
+   * words. Only tells what the ranking read; it decides nothing. Call it while the step's state (currentStep…) is set.
+   */
+  function gruendeFuer(b: Baustein, a: MatchRequest, step: PlanStep, nachweisPasst: boolean): Pick<MethodenBegruendung, 'dafuer' | 'dagegen'> {
+    const dafuer: string[] = [];
+    const dagegen: string[] = [];
+    const genannt = currentMentions.has(b.kennung);
+    const typisch = currentStepMethoden.has(b.kennung);
+    const handlungen = (codes: string[] | undefined) =>
+      (codes || []).filter((h) => currentStepHandlung.has(h)).map((h) => ZIELART_NACH_HANDLUNG[h]?.label ?? h);
+    if (genannt) dafuer.push('im Text genannt');
+    if (typisch) dafuer.push('typische Methode für diesen Schritt');
+    if (closure(b.nachbedingung || []).has(step.ziel)) dafuer.push(`führt zum Ziel des Schritts: ${label('lernzustand', step.ziel)}`);
+    else dagegen.push('führt selbst nicht zum Ziel des Schritts, das schon vorher erreicht ist');
+    if (arbeitsSchritt()) {
+      const kern = handlungen(b.handlung);
+      if (kern.length) dafuer.push(`Lernende tun, was der Schritt verlangt: ${kern.join(', ')}`);
+      if (!genannt && !typisch) {
+        const h = handlungFremd(b);
+        if (h === 'neben') dagegen.push('was der Schritt verlangt, tun die Lernenden hier nur nebenbei');
+        if (!h && currentStepHandlung.size && !b.handlung?.length) dagegen.push('für die Methode ist keine Lernhandlung hinterlegt, die Passung zum Schritt blieb offen');
+        if (h === 'fremd') dagegen.push('Lernende tun hier etwas anderes, als der Schritt verlangt');
+        if (aufgabentypFremd(b)) dagegen.push('der Aufgabentyp ist ein anderer als im Schritt vorgesehen');
+      }
+    }
+    const ansatz = list(a.ansatz);
+    if (ansatz.length) {
+      const treffer = ansatz.filter((x) => (b.ansatz || []).includes(x));
+      if (treffer.length) dafuer.push(`passt zum Ansatz ${treffer.map((x) => label('ansatz', x)).join(', ')}`);
+      else dagegen.push(`gehört nicht zum ${currentGuessedAnsatz ? 'vermuteten' : 'gewünschten'} Ansatz`);
+    }
+    if (currentArea && areaFits(b)) dafuer.push(`passt zum Fachbereich ${label('fachbereich', currentArea)}`);
+    else if (fachfremd(b) && !genannt) dagegen.push('kommt aus einem anderen Fachbereich');
+    if (!fachfremd(b) && handlungFremd(b) !== 'fremd' && bevorzugtRang(a, b.kennung) > 0) dafuer.push('passt zur Lernhandlung der Anfrage');
+    if ((currentSemanticScores.get(b.kennung) ?? 0) > 0) dafuer.push('Beschreibung ähnelt dem Text');
+    if (list(a.begleitziel).some((z) => traegtBegleitziel(b, z))) dafuer.push('trägt das Begleitziel');
+    if (nachweisPasst) dafuer.push('liefert die gewünschte Form des Nachweises');
+    const grad = rankingGrade(b.evidenz);
+    if (grad) dafuer.push(`Evidenzgrad ${grad}`);
+    if (hasNegativeEvidence(b)) dagegen.push('es gibt Belege gegen die Wirksamkeit');
+    if (!genannt && passung(b, a).length) dagegen.push('eine Passungsregel warnt');
+    return { dafuer, dagegen };
+  }
+
   function ablauf(a: MatchRequest, kette: Funktionskette): AblaufErgebnis {
     const reserve = new Map<string, number>();
     // The steps actually planned: with an added check step (zusatz), which kette.schritte does not hold.
@@ -2793,6 +2839,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Added after the ordering above so that they never change its regime (a foreign candidate among them would
       // switch on the subject ordering for all). The lesson's time still comes first: a filtered-out method that fits
       // the time left is tried before one that would overrun the lesson.
+      const platzNachRegeln = new Map(reihenfolge.map((b, i) => [b.kennung, i + 1]));
       if (messHaken.umordnen) {
         const neu = messHaken.umordnen({ text: currentRawText, kette: kette.id, schritt: step.id }, reihenfolge);
         reihenfolge.splice(0, reihenfolge.length, ...neu);
@@ -2835,6 +2882,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       let zuLang = false;
       let bedarf = Infinity;
       let chosen: EinsatzNode | null = null;
+      /** Why methods tried before the chosen one were not taken (begruendung). */
+      const verworfen = new Map<string, string>();
       for (const b of versuche) {
         for (const onlyMandatory of [true, false]) {
           if (!onlyMandatory && !(b.slot || []).some((s) => !s.pflicht)) continue;
@@ -2855,10 +2904,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             onlyMandatory
           );
           const j = judge(teile.concat(n), idx === steps.length - 1);
-          if (j.fehler) continue;
-          if (j.zustand.has(step.ziel)) {
+          if (j.fehler) {
+            verworfen.set(b.kennung, 'verletzt an dieser Stelle eine Regel des Ablaufs');
+            continue;
+          }
+          if (!j.zustand.has(step.ziel)) verworfen.set(b.kennung, 'erreicht hier das Ziel des Schritts nicht');
+          else {
             if (!passtMindest(n)) {
               zuLang = true;
+              verworfen.set(b.kennung, 'braucht zu viel Zeit');
               bedarf = Math.min(bedarf, mindestDauer(n));
               continue;
             }
@@ -2874,6 +2928,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         if (zuLang) zeitBedarf.set(step.id, bedarf);
         return;
       }
+      const gewaehlt = blocks.get(chosen.baustein)!;
+      const folge = [...new Set(versuche)];
+      const platz = folge.indexOf(gewaehlt);
+      const begruendung: MethodenBegruendung = {
+        ...gruendeFuer(gewaehlt, a, step, step.id === checkStepId && formPasst(gewaehlt)),
+        platz: platz + 1,
+        kandidaten: folge.length,
+        ...(platzNachRegeln.has(gewaehlt.kennung) ? { platzNachRegeln: platzNachRegeln.get(gewaehlt.kennung)! } : {}),
+        davor: folge.slice(0, platz).slice(0, 3).map((b) => ({ name: b.name, grund: verworfen.get(b.kennung) ?? '' })),
+        danach: folge.slice(platz + 1, platz + 4).map((b) => b.name)
+      };
       teile.push(chosen);
       if (step.id === checkStepId) checkBaustein = chosen.baustein;
       if (ersatzIds.has(chosen.baustein)) {
@@ -2901,7 +2966,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         alternativen: cands
           .filter((b) => b.kennung !== chosen!.baustein)
           .slice(0, 3)
-          .map((b) => b.name)
+          .map((b) => b.name),
+        begruendung
       });
     });
 
