@@ -1,0 +1,947 @@
+{
+ "faelle": 3395,
+ "ohne_pruefbare_folge": 46,
+ "laeufe": {
+  "app": {
+   "grob": {
+    "wert": 0.5897,
+    "von": 0.5735,
+    "bis": 0.605,
+    "n": 3395
+   },
+   "grob_05": {
+    "wert": 0.6436,
+    "von": 0.6286,
+    "bis": 0.6574,
+    "n": 3395
+   },
+   "grob_08": {
+    "wert": 0.3814,
+    "von": 0.3644,
+    "bis": 0.3971,
+    "n": 3395
+   },
+   "kette": {
+    "wert": 0.6604,
+    "von": 0.6451,
+    "bis": 0.6754,
+    "n": 3395
+   },
+   "folge": {
+    "wert": 0.7285,
+    "von": 0.7199,
+    "bis": 0.7372,
+    "n": 3395
+   },
+   "fein": {
+    "wert": 0.5542,
+    "von": 0.5471,
+    "bis": 0.5618,
+    "n": 3395
+   },
+   "zeit": {
+    "wert": 0.6927,
+    "von": 0.687,
+    "bis": 0.6982,
+    "n": 3077
+   },
+   "dauer": {
+    "wert": 0.58,
+    "von": 0.5658,
+    "bis": 0.5965,
+    "n": 3395
+   },
+   "methode": {
+    "wert": 0.0394,
+    "von": 0.0362,
+    "bis": 0.0427,
+    "n": 3372
+   },
+   "methode_auswahl": {
+    "wert": 0.1107,
+    "von": 0.1054,
+    "bis": 0.1158,
+    "n": 3372
+   }
+  },
+  "kette_vorgegeben": {
+   "grob": {
+    "wert": 0.8306,
+    "von": 0.8186,
+    "bis": 0.8436,
+    "n": 3395
+   },
+   "grob_05": {
+    "wert": 0.8895,
+    "von": 0.8789,
+    "bis": 0.8999,
+    "n": 3395
+   },
+   "grob_08": {
+    "wert": 0.5882,
+    "von": 0.5723,
+    "bis": 0.605,
+    "n": 3395
+   },
+   "kette": {
+    "wert": 0.909,
+    "von": 0.9004,
+    "bis": 0.9187,
+    "n": 3395
+   },
+   "folge": {
+    "wert": 0.7403,
+    "von": 0.7312,
+    "bis": 0.7489,
+    "n": 3395
+   },
+   "fein": {
+    "wert": 0.6059,
+    "von": 0.5971,
+    "bis": 0.6146,
+    "n": 3395
+   },
+   "zeit": {
+    "wert": 0.7142,
+    "von": 0.7088,
+    "bis": 0.7199,
+    "n": 3044
+   },
+   "dauer": {
+    "wert": 0.572,
+    "von": 0.5579,
+    "bis": 0.5879,
+    "n": 3395
+   },
+   "methode": {
+    "wert": 0.0586,
+    "von": 0.0549,
+    "bis": 0.0624,
+    "n": 3372
+   },
+   "methode_auswahl": {
+    "wert": 0.1655,
+    "von": 0.1589,
+    "bis": 0.172,
+    "n": 3372
+   }
+  },
+  "immer_konzeptaufbau": {
+   "grob": {
+    "wert": 0.3093,
+    "von": 0.2946,
+    "bis": 0.3234,
+    "n": 3395
+   },
+   "grob_05": {
+    "wert": 0.3334,
+    "von": 0.3178,
+    "bis": 0.3482,
+    "n": 3395
+   },
+   "grob_08": {
+    "wert": 0.2012,
+    "von": 0.1885,
+    "bis": 0.2147,
+    "n": 3395
+   },
+   "kette": {
+    "wert": 0.3402,
+    "von": 0.3246,
+    "bis": 0.3546,
+    "n": 3395
+   },
+   "folge": {
+    "wert": 0.731,
+    "von": 0.7222,
+    "bis": 0.7409,
+    "n": 3395
+   },
+   "fein": {
+    "wert": 0.4975,
+    "von": 0.4906,
+    "bis": 0.5049,
+    "n": 3395
+   },
+   "zeit": {
+    "wert": 0.7366,
+    "von": 0.7319,
+    "bis": 0.7412,
+    "n": 3052
+   },
+   "dauer": {
+    "wert": 0.5667,
+    "von": 0.552,
+    "bis": 0.582,
+    "n": 3395
+   },
+   "methode": {
+    "wert": 0.0541,
+    "von": 0.0504,
+    "bis": 0.0575,
+    "n": 3372
+   },
+   "methode_auswahl": {
+    "wert": 0.1355,
+    "von": 0.1296,
+    "bis": 0.1405,
+    "n": 3372
+   }
+  },
+  "fremder_plan": {
+   "grob": {
+    "wert": 0.1246,
+    "von": 0.1134,
+    "bis": 0.1364,
+    "n": 3395
+   },
+   "grob_05": {
+    "wert": 0.1343,
+    "von": 0.1231,
+    "bis": 0.1464,
+    "n": 3395
+   },
+   "grob_08": {
+    "wert": 0.0822,
+    "von": 0.0728,
+    "bis": 0.0922,
+    "n": 3395
+   },
+   "kette": {
+    "wert": 0.137,
+    "von": 0.1255,
+    "bis": 0.1496,
+    "n": 3395
+   },
+   "folge": {
+    "wert": 0.7268,
+    "von": 0.7168,
+    "bis": 0.7348,
+    "n": 3395
+   },
+   "fein": {
+    "wert": 0.5516,
+    "von": 0.5437,
+    "bis": 0.5587,
+    "n": 3395
+   },
+   "zeit": {
+    "wert": 0.6582,
+    "von": 0.6523,
+    "bis": 0.6638,
+    "n": 3077
+   },
+   "dauer": {
+    "wert": 0.1455,
+    "von": 0.1343,
+    "bis": 0.1576,
+    "n": 3395
+   },
+   "methode": {
+    "wert": 0.0226,
+    "von": 0.0204,
+    "bis": 0.0254,
+    "n": 3372
+   },
+   "methode_auswahl": {
+    "wert": 0.0772,
+    "von": 0.0726,
+    "bis": 0.0819,
+    "n": 3372
+   }
+  }
+ },
+ "zwei_echte_gleiche_kette": {
+  "folge": {
+   "wert": 0.8068,
+   "von": 0.8013,
+   "bis": 0.8115,
+   "n": 3392
+  },
+  "fein": {
+   "wert": 0.6725,
+   "von": 0.6674,
+   "bis": 0.6772,
+   "n": 3392
+  },
+  "zeit": {
+   "wert": 0.7252,
+   "von": 0.7196,
+   "bis": 0.7306,
+   "n": 3392
+  },
+  "methode": {
+   "wert": 0.2619,
+   "von": 0.2535,
+   "bis": 0.2696,
+   "n": 3369
+  }
+ },
+ "ausdrueckbar": {
+  "folge_beurteilte_kette": {
+   "wert": 0.8346,
+   "von": 0.8303,
+   "bis": 0.8388,
+   "n": 3395
+  },
+  "folge_beste_kette": {
+   "wert": 0.9592,
+   "von": 0.9572,
+   "bis": 0.9613,
+   "n": 3395
+  },
+  "folge_beste_kette_gemischt": {
+   "wert": 0.7209,
+   "von": 0.7175,
+   "bis": 0.7244,
+   "n": 3395
+  },
+  "beste_kette_ab_2_3": {
+   "wert": 0.9994,
+   "von": 0.9985,
+   "bis": 1.0,
+   "n": 3395
+  },
+  "gemischt_ab_2_3": {
+   "wert": 0.8015,
+   "von": 0.7885,
+   "bis": 0.8147,
+   "n": 3395
+  },
+  "methodenstellen": 19265,
+  "stellen_ab_7": 0.6786,
+  "stellen_ab_6": 0.7943,
+  "stellen_ohne": 0.0411
+ },
+ "ursachen": {
+  "falsche Kette, Folge passt": 780,
+  "falsche Kette und Folge": 373,
+  "grob nachgebildet": 2002,
+  "Kette passt, Folge weicht ab": 240
+ },
+ "laenge": {
+  "ablauf": {
+   "wert": 4.6622,
+   "von": 4.6256,
+   "bis": 4.7087,
+   "n": 3395
+  },
+  "ablauf_phasen": {
+   "wert": 7.0513,
+   "von": 6.9865,
+   "bis": 7.1252,
+   "n": 3395
+  },
+  "plan_phasen": {
+   "wert": 3.9378,
+   "von": 3.891,
+   "bis": 3.9829,
+   "n": 3395
+  }
+ },
+ "gruppen": {
+  "Einstieg": {
+   "fehlt_im_plan": 0.0925,
+   "nur_im_plan": 0.0297,
+   "zeit_ablauf": 0.136,
+   "zeit_plan": 0.1014
+  },
+  "Erarbeiten": {
+   "fehlt_im_plan": 0.0901,
+   "nur_im_plan": 0.0539,
+   "zeit_ablauf": 0.2841,
+   "zeit_plan": 0.3492
+  },
+  "Anwenden": {
+   "fehlt_im_plan": 0.2719,
+   "nur_im_plan": 0.0745,
+   "zeit_ablauf": 0.3327,
+   "zeit_plan": 0.2701
+  },
+  "Sichern": {
+   "fehlt_im_plan": 0.1237,
+   "nur_im_plan": 0.0312,
+   "zeit_ablauf": 0.2473,
+   "zeit_plan": 0.2792
+  }
+ },
+ "nach_kette": {
+  "konzeptaufbau": {
+   "n": 566,
+   "grob": 0.613,
+   "kette": 0.67,
+   "folge": 0.744
+  },
+  "anwendung-sicherung-transfer": {
+   "n": 375,
+   "grob": 0.269,
+   "kette": 0.336,
+   "folge": 0.762
+  },
+  "direkte-instruktion": {
+   "n": 267,
+   "grob": 0.633,
+   "kette": 0.719,
+   "folge": 0.779
+  },
+  "vollstaendige-handlung": {
+   "n": 206,
+   "grob": 0.84,
+   "kette": 0.879,
+   "folge": 0.876
+  },
+  "urteilsbildung": {
+   "n": 189,
+   "grob": 0.757,
+   "kette": 0.804,
+   "folge": 0.809
+  },
+  "produktion": {
+   "n": 185,
+   "grob": 0.843,
+   "kette": 0.865,
+   "folge": 0.791
+  },
+  "abgleich-einzelpruefung": {
+   "n": 160,
+   "grob": 0.294,
+   "kette": 0.325,
+   "folge": 0.817
+  },
+  "kooperatives-lernen": {
+   "n": 155,
+   "grob": 0.645,
+   "kette": 0.761,
+   "folge": 0.764
+  },
+  "experiment": {
+   "n": 143,
+   "grob": 0.692,
+   "kette": 0.825,
+   "folge": 0.651
+  },
+  "fertigkeit-bewegung": {
+   "n": 125,
+   "grob": 0.744,
+   "kette": 0.808,
+   "folge": 0.714
+  },
+  "sicherung-vor-anwendung": {
+   "n": 110,
+   "grob": 0.5,
+   "kette": 0.573,
+   "folge": 0.768
+  },
+  "angebot-unter-drei": {
+   "n": 105,
+   "grob": 0.038,
+   "kette": 0.095,
+   "folge": 0.03
+  },
+  "sprechen": {
+   "n": 102,
+   "grob": 0.833,
+   "kette": 0.912,
+   "folge": 0.802
+  },
+  "erfahrung": {
+   "n": 100,
+   "grob": 0.34,
+   "kette": 0.51,
+   "folge": 0.44
+  },
+  "text-medienanalyse": {
+   "n": 96,
+   "grob": 0.823,
+   "kette": 0.917,
+   "folge": 0.772
+  },
+  "rezeption": {
+   "n": 84,
+   "grob": 0.714,
+   "kette": 0.774,
+   "folge": 0.695
+  },
+  "prozedur": {
+   "n": 74,
+   "grob": 0.784,
+   "kette": 0.824,
+   "folge": 0.771
+  },
+  "quellenarbeit": {
+   "n": 72,
+   "grob": 0.903,
+   "kette": 0.917,
+   "folge": 0.814
+  },
+  "problemloesen": {
+   "n": 64,
+   "grob": 0.359,
+   "kette": 0.562,
+   "folge": 0.702
+  },
+  "fuenf-e": {
+   "n": 52,
+   "grob": 0.615,
+   "kette": 0.673,
+   "folge": 0.642
+  },
+  "simulation": {
+   "n": 37,
+   "grob": 0.811,
+   "kette": 0.838,
+   "folge": 0.82
+  },
+  "spielbasiert": {
+   "n": 28,
+   "grob": 0.143,
+   "kette": 0.25,
+   "folge": 0.198
+  },
+  "sel-regulation": {
+   "n": 20,
+   "grob": 0.25,
+   "kette": 0.45,
+   "folge": 0.53
+  },
+  "design-zyklus": {
+   "n": 18,
+   "grob": 0.5,
+   "kette": 0.611,
+   "folge": 0.693
+  },
+  "aufgabenbasiert": {
+   "n": 18,
+   "grob": 0.611,
+   "kette": 0.667,
+   "folge": 0.769
+  },
+  "diagnose-nachsteuerung": {
+   "n": 8,
+   "grob": 0.25,
+   "kette": 0.25,
+   "folge": 0.842
+  }
+ },
+ "nach_stufe": {
+  "berufsbildung": {
+   "n": 502,
+   "grob": 0.695,
+   "kette": 0.723,
+   "folge": 0.861
+  },
+  "primar": {
+   "n": 500,
+   "grob": 0.77,
+   "kette": 0.806,
+   "folge": 0.816
+  },
+  "erwachsenenbildung": {
+   "n": 488,
+   "grob": 0.65,
+   "kette": 0.742,
+   "folge": 0.788
+  },
+  "ohne Angabe": {
+   "n": 484,
+   "grob": 0.269,
+   "kette": 0.368,
+   "folge": 0.298
+  },
+  "sek2": {
+   "n": 482,
+   "grob": 0.639,
+   "kette": 0.726,
+   "folge": 0.781
+  },
+  "sek1": {
+   "n": 470,
+   "grob": 0.728,
+   "kette": 0.787,
+   "folge": 0.8
+  },
+  "hochschule": {
+   "n": 469,
+   "grob": 0.365,
+   "kette": 0.461,
+   "folge": 0.749
+  }
+ },
+ "nach_fach": {
+  "gesellschaft": {
+   "n": 777,
+   "grob": 0.625,
+   "kette": 0.686,
+   "folge": 0.747
+  },
+  "ohne Angabe": {
+   "n": 737,
+   "grob": 0.452,
+   "kette": 0.562,
+   "folge": 0.625
+  },
+  "beruf-praxis": {
+   "n": 502,
+   "grob": 0.695,
+   "kette": 0.723,
+   "folge": 0.861
+  },
+  "nawi-technik": {
+   "n": 486,
+   "grob": 0.578,
+   "kette": 0.675,
+   "folge": 0.762
+  },
+  "sprachen": {
+   "n": 381,
+   "grob": 0.693,
+   "kette": 0.753,
+   "folge": 0.764
+  },
+  "mathe-informatik": {
+   "n": 243,
+   "grob": 0.481,
+   "kette": 0.547,
+   "folge": 0.668
+  },
+  "aesthetik": {
+   "n": 177,
+   "grob": 0.667,
+   "kette": 0.701,
+   "folge": 0.683
+  },
+  "sport": {
+   "n": 70,
+   "grob": 0.543,
+   "kette": 0.629,
+   "folge": 0.533
+  },
+  "uebergreifend": {
+   "n": 22,
+   "grob": 0.727,
+   "kette": 0.727,
+   "folge": 0.809
+  }
+ },
+ "verwechslungen": [
+  [
+   "anwendung-sicherung-transfer",
+   "vollstaendige-handlung",
+   136
+  ],
+  [
+   "angebot-unter-drei",
+   null,
+   93
+  ],
+  [
+   "konzeptaufbau",
+   "prozedur",
+   58
+  ],
+  [
+   "anwendung-sicherung-transfer",
+   "prozedur",
+   46
+  ],
+  [
+   "abgleich-einzelpruefung",
+   "vollstaendige-handlung",
+   46
+  ],
+  [
+   "konzeptaufbau",
+   "vollstaendige-handlung",
+   35
+  ],
+  [
+   "erfahrung",
+   null,
+   34
+  ],
+  [
+   "konzeptaufbau",
+   null,
+   32
+  ],
+  [
+   "sicherung-vor-anwendung",
+   "prozedur",
+   30
+  ],
+  [
+   "abgleich-einzelpruefung",
+   "prozedur",
+   26
+  ],
+  [
+   "anwendung-sicherung-transfer",
+   "problemloesen",
+   22
+  ],
+  [
+   "direkte-instruktion",
+   "vollstaendige-handlung",
+   20
+  ],
+  [
+   "experiment",
+   null,
+   18
+  ],
+  [
+   "spielbasiert",
+   null,
+   18
+  ],
+  [
+   "produktion",
+   null,
+   17
+  ]
+ ],
+ "methoden_im_ablauf": [
+  [
+   "exit-ticket",
+   2438,
+   121,
+   105
+  ],
+  [
+   "tps",
+   981,
+   273,
+   95
+  ],
+  [
+   "ergebnissicherung-plenum",
+   964,
+   0,
+   0
+  ],
+  [
+   "partnerarbeit",
+   603,
+   234,
+   58
+  ],
+  [
+   "vermutungen-sammeln",
+   531,
+   0,
+   0
+  ],
+  [
+   "fallstudie",
+   459,
+   1,
+   0
+  ],
+  [
+   "lehrervortrag",
+   389,
+   0,
+   0
+  ],
+  [
+   "partneruebung-rollenwechsel",
+   370,
+   0,
+   0
+  ],
+  [
+   "kontrastvergleich",
+   358,
+   11,
+   0
+  ],
+  [
+   "transferaufgabe",
+   357,
+   481,
+   65
+  ],
+  [
+   "partnerabgleich",
+   320,
+   9,
+   2
+  ],
+  [
+   "getaktete-ergebnisrunde",
+   300,
+   5,
+   0
+  ],
+  [
+   "lautes-denken",
+   245,
+   36,
+   3
+  ],
+  [
+   "lehrgespraech",
+   244,
+   52,
+   2
+  ],
+  [
+   "gruppenarbeit-klassisch",
+   242,
+   37,
+   7
+  ],
+  [
+   "peer-feedback-rubric",
+   242,
+   4,
+   3
+  ],
+  [
+   "fehleranalyse",
+   236,
+   125,
+   2
+  ],
+  [
+   "pruefen-mit-checkliste",
+   214,
+   1,
+   0
+  ],
+  [
+   "rollenspiel",
+   207,
+   103,
+   56
+  ],
+  [
+   "ablaufkarten",
+   203,
+   24,
+   6
+  ]
+ ],
+ "methoden_im_plan": [
+  [
+   "stummer-impuls",
+   1122,
+   15,
+   5
+  ],
+  [
+   "entdeckendes-lernen",
+   767,
+   6,
+   3
+  ],
+  [
+   "blitz-anwendung",
+   749,
+   2,
+   1
+  ],
+  [
+   "transferaufgabe",
+   481,
+   357,
+   65
+  ],
+  [
+   "gradual-release",
+   442,
+   4,
+   2
+  ],
+  [
+   "loesungsbeispiele",
+   415,
+   1,
+   0
+  ],
+  [
+   "einzelarbeit-uebung",
+   413,
+   45,
+   15
+  ],
+  [
+   "peer-tutoring",
+   386,
+   0,
+   0
+  ],
+  [
+   "freihandexperiment",
+   369,
+   1,
+   1
+  ],
+  [
+   "vorfuehrung-rueckmeldung",
+   335,
+   128,
+   9
+  ],
+  [
+   "kompetenzraster-diagnose",
+   310,
+   0,
+   0
+  ],
+  [
+   "tps",
+   273,
+   981,
+   95
+  ],
+  [
+   "abrufquiz",
+   270,
+   21,
+   0
+  ],
+  [
+   "reflexionsprompt",
+   265,
+   76,
+   0
+  ],
+  [
+   "numbered-heads-together",
+   256,
+   0,
+   0
+  ],
+  [
+   "partnerarbeit",
+   234,
+   603,
+   58
+  ],
+  [
+   "strukturierte-gruppenreflexion",
+   223,
+   2,
+   1
+  ],
+  [
+   "kriteriales-rubric",
+   178,
+   28,
+   3
+  ],
+  [
+   "erotematik",
+   164,
+   1,
+   0
+  ],
+  [
+   "brain-dump",
+   160,
+   1,
+   0
+  ]
+ ]
+}
