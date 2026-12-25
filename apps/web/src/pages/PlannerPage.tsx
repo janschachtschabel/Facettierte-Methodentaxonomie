@@ -24,6 +24,8 @@ import {
 } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { holeTextsignale, type Textsignale } from '../planner/textsignale.js';
+import { erkannteMerkmale, type LeseStand } from '../planner/erkannt.js';
+import { ErkannteMerkmale } from '../components/baukasten/ErkannteMerkmale.js';
 import { PartiturView } from '../components/PartiturView.js';
 import { VerlaufsplanView } from '../components/VerlaufsplanView.js';
 import { ScenarioStudioPanel, type StudioTab } from '../components/ScenarioStudioPanel.js';
@@ -295,6 +297,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const [scenarioText, setScenarioText] = useState('');
   const [matchResult, setMatchResult] = useState<MatchResult | null>(null);
   const [matchNotice, setMatchNotice] = useState<string | null>(null);
+  /** What the last proposal was read from (choices, language model, local reader), for the control view. */
+  const [leseStand, setLeseStand] = useState<LeseStand | null>(null);
   // A proposal asked for by an example or the chain select: it runs once the fields of step 1 are set (next render).
   const [matchAuftrag, setMatchAuftrag] = useState<MatchAuftrag | null>(null);
   const runMatchRef = useRef<((a?: MatchAuftrag) => void) | null>(null);
@@ -1127,6 +1131,19 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   };
 
   /**
+   * The sources of the current request, kept with a proposal: `ki` holds the fields a language model answered with. The
+   * path from the browser straight to the user's language model plans without the server's reader, so it names no reading.
+   */
+  const leseStandJetzt = (ki?: Record<string, unknown>, ohneLeser = false): LeseStand => {
+    const sig = ohneLeser ? null : textsignaleRef.current;
+    return {
+      gewaehlt: buildStructuredMatchRequest({ mitSignalen: false }) as unknown as Record<string, unknown>,
+      ...(ki ? { ki } : {}),
+      ...(sig?.text === scenarioText && sig.lesung ? { lesung: sig.lesung } : {})
+    };
+  };
+
+  /**
    * Text for the AI path: the description plus the free-text details that have no request field. Everything with a
    * field (room, size, completions of "Fehlt noch", "Mehr Angaben" …) goes as structured field next to the text.
    */
@@ -1233,6 +1250,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     const geplant = planeAblauf(matcher, buildStructuredMatchRequest());
     const res = geplant.ergebnis;
     setMatchResult(res);
+    setLeseStand(leseStandJetzt());
     // Detected subgroups get their own notice in step 2; only the single-phase result mentions them here.
     const matrixHint = detectedMatrixTriggers.length
       ? ` Erkannte Teilgruppen (${[...new Set(detectedMatrixTriggers)].join(', ')}) kommen im Schritt Teilgruppen dazu.`
@@ -1292,6 +1310,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
         fehler?: string;
         erkanntesFach?: string | null;
         erkanntesThema?: string | null;
+        anfrage?: Record<string, unknown>;
         ergebnis?: MatchResult;
       };
       // The structured fields win over what the language model reads (server and browser path alike).
@@ -1318,7 +1337,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
         return;
       }
       syncTopicFromScenarioText(json.erkanntesFach, json.erkanntesThema);
-      if (json.ergebnis) setMatchResult(json.ergebnis);
+      if (json.ergebnis) {
+        setMatchResult(json.ergebnis);
+        setLeseStand(leseStandJetzt(json.anfrage ?? {}, byok.enabled && byok.directBrowser));
+      }
       if (json.ergebnis?.modus === 'ablauf' && json.ergebnis?.arrangement) {
         setArrangement(json.ergebnis.arrangement as Arrangement);
         resetFlowDerived();
@@ -1641,6 +1663,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       : [];
   // The line "Verstanden" and "Fehlt noch" read back from the last proposal (W13).
   const verstanden = matchResult ? verstandenAus(matchResult, labelOf, extractSubjectAndTopic(scenarioText).thema || undefined) : null;
+  const erkannt = matchResult && leseStand ? erkannteMerkmale(matchResult, leseStand, labelOf, bundle?.ketten ?? [], blocksById, new Set(scenarioRows.map((r) => r.methodId))) : null;
   // Rule messages: only for methods in the arrangement (a proposal not taken or a method swapped out says nothing).
   // Method messages stand at their row in step 2; situation-level ones (no method) and those of a method in the
   // arrangement without a row of its own (e.g. in a slot) stand under "Hinweise zum Ablauf".
@@ -1980,6 +2003,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   };
   const uebernimmZusammenstellung = (z: Zusammenstellung) => {
     setMatchResult(z.result);
+    setLeseStand(leseStandJetzt());
     setArrangement(z.arrangement);
     resetFlowDerived();
     setAlternativen(null);
@@ -2730,6 +2754,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                 )}
               </section>
             )}
+            {erkannt && <ErkannteMerkmale erkannt={erkannt} />}
             {matchResult && matchResult.modus === 'phase' && matchResult.vorschlaege.length > 0 && (
               <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--grid)' }}>
                 <div style={{ fontFamily: 'var(--display)', fontSize: 14, fontWeight: 600, marginBottom: 6 }}>
@@ -3306,6 +3331,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                   />
                 </Abschnitt>
               ) : null}
+              {erkannt && <ErkannteMerkmale erkannt={erkannt} />}
               <Abschnitt
                 id="bk-angaben"
                 titel="Angaben und Hinweise"
