@@ -324,7 +324,7 @@ export function DifferentiationMatrixPanel({
       {/* Prominent Active Selection Bar: ALWAYS shows exact current groups + direct 1-click remove/edit/reset */}
       <div className="diff-active-bar" role="region" aria-label="Aktive Teilgruppen im Konzept">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5, color: 'var(--dA)' }}>
+          <strong style={{ fontFamily: 'var(--display)', fontSize: 14, color: 'var(--dA)' }}>
             {isStandardOnly
               ? 'Deine Lerngruppe: bisher nur die Regelgruppe'
               : `Deine Lerngruppe: Regelgruppe und ${subgroupCount} ${subgroupCount === 1 ? 'Teilgruppe' : 'Teilgruppen'}`}
@@ -590,10 +590,10 @@ export function DifferentiationMatrixPanel({
                           Passung ≥ +{u.minNormalizedScore} %
                         </span>
                       </div>
-                      <div className="muted" style={{ fontSize: 12.5 }}>
+                      <div className="muted" style={{ fontSize: 13 }}>
                         {formatLevelLabel(u.meta.ebene)} · {formatEffortLabel(u.meta.aufwand)} · {u.oberKategorieName}
                       </div>
-                      <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5 }}>{u.meta.umsetzungsimpuls}</p>
+                      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>{u.meta.umsetzungsimpuls}</p>
                     </article>
                   ))}
                 </div>
@@ -618,7 +618,7 @@ export function DifferentiationMatrixPanel({
                       <div className="diff-item-head">
                         <div>
                           <strong style={{ fontSize: 15 }}>{k.measureName}</strong>
-                          <div className="muted" style={{ fontSize: 12.5 }}>{k.kategorieName}</div>
+                          <div className="muted" style={{ fontSize: 13 }}>{k.kategorieName}</div>
                         </div>
                         <span className="diff-pill diff-pill-warn">Zielkonflikt</span>
                       </div>
@@ -630,7 +630,7 @@ export function DifferentiationMatrixPanel({
                           ⚠ Hemmt: {k.hemmendFuer.map((x) => `${x.label} (${x.ausgeschlossen ? 'ausgeschlossen: Zugang' : `${x.normalizedScore} %`})`).join(', ')}
                         </span>
                       </div>
-                      <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5 }}>
+                      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
                         <strong>Auflösung:</strong> {k.aufloesungsstrategie}
                       </p>
                     </article>
@@ -683,7 +683,7 @@ export function DifferentiationMatrixPanel({
                             min={0}
                             max={200}
                             aria-label={`Personenzahl ${g.label}`}
-                            style={{ width: 58, padding: '2px 5px', fontSize: 12.5 }}
+                            style={{ width: 58, padding: '2px 5px', fontSize: 13 }}
                             value={g.count ?? ''}
                             placeholder="Anz."
                             onChange={(e) =>
@@ -720,7 +720,7 @@ export function DifferentiationMatrixPanel({
                       </select>
 
                       {mRes && mRes.topRecommendations.length > 0 && (
-                        <div className="muted" style={{ fontSize: 12.5 }}>
+                        <div className="muted" style={{ fontSize: 13 }}>
                           <strong>Top-Empfehlung:</strong> {mRes.topRecommendations[0].name} (+{mRes.topRecommendations[0].normalizedScore} %)
                           <div style={{ marginTop: 2 }}>{mRes.topRecommendations[0].meta.umsetzungsimpuls}</div>
                         </div>
@@ -746,7 +746,7 @@ export function DifferentiationMatrixPanel({
                 <input
                   type="text"
                   aria-label="Name für neue eigene Teilgruppe"
-                  style={{ flex: '1 1 200px', fontSize: 13.5 }}
+                  style={{ flex: '1 1 200px', fontSize: 13 }}
                   placeholder="Eigene Teilgruppe anlegen (z. B. Sprachanfänger, Projekt-Tutoren)"
                   value={newGroupLabel}
                   onChange={(e) => setNewGroupLabel(e.target.value)}
@@ -756,7 +756,7 @@ export function DifferentiationMatrixPanel({
                   aria-label="Personenzahl neue Teilgruppe"
                   min={1}
                   max={100}
-                  style={{ width: 78, fontSize: 13.5 }}
+                  style={{ width: 78, fontSize: 13 }}
                   value={newGroupCount}
                   onChange={(e) => setNewGroupCount(e.target.value)}
                   placeholder="Pers."
@@ -765,7 +765,7 @@ export function DifferentiationMatrixPanel({
                   aria-label="Vorlage für neue Teilgruppe"
                   value={newGroupPersona}
                   onChange={(e) => setNewGroupPersona(e.target.value)}
-                  style={{ flex: '1 1 210px', fontSize: 13.5 }}
+                  style={{ flex: '1 1 210px', fontSize: 13 }}
                 >
                   {DIFF_MATRIX_PERSONAS.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -854,7 +854,7 @@ export function DifferentiationMatrixPanel({
                   </div>
 
                   <details open={showAllVariables} style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--rule)' }}>
-                    <summary style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, cursor: 'pointer', color: 'var(--dA)' }}>
+                    <summary style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, cursor: 'pointer', color: 'var(--dA)' }}>
                       Anpassungsvariablen für „{selectedGroup.label}“ feinjustieren
                     </summary>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 8, marginTop: 10 }}>
@@ -869,11 +869,11 @@ export function DifferentiationMatrixPanel({
                             return (
                               <label
                                 key={kat.id}
-                                style={{ fontFamily: 'var(--display)', fontSize: 12.5, fontWeight: 600, display: 'flex', flexDirection: 'column', gap: 3 }}
+                                style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 600, display: 'flex', flexDirection: 'column', gap: 3 }}
                               >
                                 {kat.name}
                                 <select
-                                  style={{ fontSize: 12.5, padding: '4px 6px' }}
+                                  style={{ fontSize: 13, padding: '4px 6px' }}
                                   value={curVal}
                                   onChange={(e) => setGroupVariable(selectedGroup.id, kat.id, e.target.value)}
                                 >
@@ -960,7 +960,7 @@ export function DifferentiationMatrixPanel({
                       </div>
 
                       {kernName && (
-                        <div className="muted" style={{ fontSize: 12.5 }}>
+                        <div className="muted" style={{ fontSize: 13 }}>
                           <strong>Kernkomponente wahren:</strong> {kernName}
                         </div>
                       )}
@@ -989,11 +989,11 @@ export function DifferentiationMatrixPanel({
                               }}
                             >
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                                <label htmlFor={textareaId} style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5 }}>
+                                <label htmlFor={textareaId} style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13 }}>
                                   {g.label}
                                   {g.count ? ` (${g.count} Pers.)` : ''}
                                 </label>
-                                <span className="muted" style={{ fontSize: 11.5 }}>
+                                <span className="muted" style={{ fontSize: 12 }}>
                                   {diff?.source === 'ki' ? 'KI' : diff?.source === 'manuell' ? 'Bearbeitet' : 'Empfehlung'}
                                 </span>
                               </div>
@@ -1009,7 +1009,7 @@ export function DifferentiationMatrixPanel({
                                   <label style={{ fontFamily: 'var(--display)', fontSize: 12, fontWeight: 600, display: 'flex', flexDirection: 'column', gap: 3 }}>
                                     Alternative Methode (optional)
                                     <select
-                                      style={{ fontSize: 12.5, padding: '4px 6px' }}
+                                      style={{ fontSize: 13, padding: '4px 6px' }}
                                       value={altId}
                                       onChange={(e) => onSubgroupMethodChange(r.key, g.id, e.target.value || null)}
                                     >

@@ -281,7 +281,7 @@ export function WloOerCards({
           <strong style={{ fontFamily: 'var(--display)', fontSize: 16 }}>
             Freies Material aus WirLernenOnline
           </strong>
-          <p className="muted" style={{ fontSize: 13.5, margin: '2px 0 0' }}>
+          <p className="muted" style={{ fontSize: 13, margin: '2px 0 0' }}>
             Sucht offene Bildungsmaterialien zum Thema, passend zu Fach, Bildungsstufe und der Materialart, die die Methode der Phase braucht.
             Was du zuordnest, kommt mit Link als Anlage in den Plan und in alle Exporte.
           </p>
@@ -292,7 +292,7 @@ export function WloOerCards({
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10, marginBottom: 12 }}>
-        <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
           Ziel-Phase für Zuordnung
           <select
             value={targetStep}
@@ -308,7 +308,7 @@ export function WloOerCards({
             ))}
           </select>
         </label>
-        <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
           Suchbegriff / Thema
           <input
             type="text"
@@ -320,7 +320,7 @@ export function WloOerCards({
             placeholder={thema || 'z. B. Bruchrechnen, Dichte, Fotosynthese'}
           />
         </label>
-        <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
           Medientyp (WLO-Filter)
           <select value={inhaltstyp} onChange={(e) => setInhaltstyp(e.target.value)}>
             {WLO_CONTENT_TYPES.map((t) => (
@@ -330,7 +330,7 @@ export function WloOerCards({
             ))}
           </select>
         </label>
-        <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', alignItems: 'flex-end', paddingBottom: 6 }}>
+        <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', alignItems: 'flex-end', paddingBottom: 6 }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
             <input type="checkbox" checked={nurOffeneLizenz} onChange={(e) => setNurOffeneLizenz(e.target.checked)} />
             Nur freie CC-Lizenzen (CC0 / CC BY)
@@ -465,13 +465,13 @@ export function WloOerCards({
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14.5, lineHeight: 1.25, display: 'block' }}
+                      style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14, lineHeight: 1.25, display: 'block' }}
                     >
                       {item.title} ↗
                     </a>
                     <div
                       style={{
-                        fontSize: 11.5,
+                        fontSize: 12,
                         fontFamily: 'var(--mono)',
                         color: 'var(--dA)',
                         marginTop: 4,
@@ -484,7 +484,7 @@ export function WloOerCards({
                       {href}
                     </div>
                     {item.description && (
-                      <p className="muted" style={{ fontSize: 12.5, margin: '6px 0 0', lineHeight: 1.4 }}>
+                      <p className="muted" style={{ fontSize: 13, margin: '6px 0 0', lineHeight: 1.4 }}>
                         {item.description.length > 130 ? `${item.description.slice(0, 129)}…` : item.description}
                       </p>
                     )}
@@ -502,7 +502,7 @@ export function WloOerCards({
                     background: 'var(--surface)'
                   }}
                 >
-                  <span className="muted" style={{ fontSize: 11.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <span className="muted" style={{ fontSize: 12, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {[item.resourceType, item.license].filter(Boolean).join(' · ') || 'WLO'}
                   </span>
                   <button
@@ -545,7 +545,7 @@ export function WloOerCards({
                   >
                     <select
                       aria-label={`Phase für ${o.title}`}
-                      style={{ fontSize: 12.5 }}
+                      style={{ fontSize: 13 }}
                       value={r.key}
                       onChange={(e) => moveAttachedOer(r.key, e.target.value, o)}
                     >
@@ -562,12 +562,12 @@ export function WloOerCards({
                         </a>{' '}
                         {o.license && <span className="muted" style={{ fontWeight: 400, fontSize: 12 }}>({o.license})</span>}
                       </div>
-                      <div style={{ fontFamily: 'var(--mono)', fontSize: 11.5, color: 'var(--dA)', wordBreak: 'break-all' }}>
+                      <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--dA)', wordBreak: 'break-all' }}>
                         wwwurl: {href}
                       </div>
                       <input
                         type="text"
-                        style={{ width: '100%', marginTop: 4, fontSize: 12.5, padding: '4px 8px' }}
+                        style={{ width: '100%', marginTop: 4, fontSize: 13, padding: '4px 8px' }}
                         value={o.note || ''}
                         onChange={(e) => updateAttachedNote(r.key, href, e.target.value)}
                         placeholder="Einsatzhinweis für diese Phase (fließt in Plan und Export ein)…"

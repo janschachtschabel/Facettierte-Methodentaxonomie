@@ -129,7 +129,7 @@ export function VerlaufsplanView({
           <strong style={{ fontFamily: 'var(--display)', fontSize: 17 }}>
             {heading || 'Dein Ablauf für die ganze Klasse'}
           </strong>
-          <p className="muted" style={{ fontSize: 13.5, margin: '4px 0 0', maxWidth: 760 }}>
+          <p className="muted" style={{ fontSize: 13, margin: '4px 0 0', maxWidth: 760 }}>
             {lead || (
               <>
                 Jede Zeile ist eine Phase mit ihrer Methode: {spalteLehrende} und {spalteLernende}. Alle Angaben stammen aus
@@ -152,7 +152,7 @@ export function VerlaufsplanView({
       </div>
 
       <div className="scroll" style={{ margin: '8px 0 0' }}>
-        <table style={{ width: '100%', fontSize: 13.5, borderCollapse: 'collapse', tableLayout: 'auto' }}>
+        <table style={{ width: '100%', fontSize: 13, borderCollapse: 'collapse', tableLayout: 'auto' }}>
           <thead>
             <tr>
               <th style={{ width: 34 }}>#</th>
@@ -208,13 +208,13 @@ export function VerlaufsplanView({
                   <td>
                     <div style={{ fontFamily: 'var(--display)', fontSize: 12, color: 'var(--ink-2)' }}>{r.phaseLabel}</div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginTop: 2 }}>
-                      <Link to={`/methoden/${r.methodId}`} style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14.5 }}>
+                      <Link to={`/methoden/${r.methodId}`} style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14 }}>
                         {r.methodName}
                       </Link>
                       {r.evidenceGrade && <EvidenceBadge grade={r.evidenceGrade as 'A' | 'B' | 'C'} />}
                       {etikett && r.methodId ? etikett(r.methodId) : null}
                       {r.evidenceGrade && r.evidenceBezug?.length ? (
-                        <span className="muted" aria-label={`Evidenzbezug ${r.methodName}`} style={{ fontSize: 11.5 }}>
+                        <span className="muted" aria-label={`Evidenzbezug ${r.methodName}`} style={{ fontSize: 12 }}>
                           {r.evidenceBezug.join(' · ')}
                         </span>
                       ) : null}
@@ -223,7 +223,7 @@ export function VerlaufsplanView({
                       <span className="chip" style={{ fontSize: 11, padding: '1px 6px' }}>
                         {RANGE_READABLE[r.methodRange] || r.methodRange}
                       </span>
-                      <span className="muted" style={{ fontSize: 11.5 }}>
+                      <span className="muted" style={{ fontSize: 12 }}>
                         {r.socialForm}
                       </span>
                     </div>
@@ -235,11 +235,11 @@ export function VerlaufsplanView({
                     {(() => {
                       const eigene = regelmeldungen.filter((m) => m.baustein === r.methodId);
                       return eigene.length ? (
-                        <ul aria-label={`Hinweise zu ${r.methodName}`} style={{ margin: '6px 0 0', paddingLeft: 16, fontSize: 12.5, lineHeight: 1.4 }}>
+                        <ul aria-label={`Hinweise zu ${r.methodName}`} style={{ margin: '6px 0 0', paddingLeft: 16, fontSize: 13, lineHeight: 1.4 }}>
                           {eigene.map((m, i) => (
                             <li key={i} style={{ color: m.wirkung === 'warnt' ? 'var(--err)' : 'var(--ink)' }}>
                               {m.text}
-                              <div className="muted" style={{ fontSize: 11.5 }}>
+                              <div className="muted" style={{ fontSize: 12 }}>
                                 {regelZeile(m, regeln)}
                               </div>
                             </li>
@@ -263,7 +263,7 @@ export function VerlaufsplanView({
                       <button
                         type="button"
                         className="btn btn-sm btn-ghost"
-                        style={{ fontSize: 11.5, padding: '2px 7px' }}
+                        style={{ fontSize: 12, padding: '2px 7px' }}
                         title="In Schritt 3: WLO-OER für diese Phase suchen oder zuordnen"
                         onClick={() => onOpenResourcesForStep('oer', r.key)}
                       >
@@ -272,7 +272,7 @@ export function VerlaufsplanView({
                       <button
                         type="button"
                         className="btn btn-sm btn-ghost"
-                        style={{ fontSize: 11.5, padding: '2px 7px' }}
+                        style={{ fontSize: 12, padding: '2px 7px' }}
                         title="In Schritt 3: Materialauftrag per KI erstellen"
                         onClick={() => onOpenResourcesForStep('material', r.key)}
                       >
@@ -282,7 +282,7 @@ export function VerlaufsplanView({
                         <button
                           type="button"
                           className="btn btn-sm btn-ghost"
-                          style={{ fontSize: 11.5, padding: '2px 7px' }}
+                          style={{ fontSize: 12, padding: '2px 7px' }}
                           title="Diese Phase direkt anpassen oder parallele Teilgruppen-Methode wählen"
                           onClick={() => setEditingRowKey((k) => (k === r.key ? null : r.key))}
                         >
@@ -355,7 +355,7 @@ export function VerlaufsplanView({
                                 rows={2}
                                 style={{
                                   width: '100%',
-                                  fontSize: 12.5,
+                                  fontSize: 13,
                                   padding: '5px 7px',
                                   lineHeight: 1.4,
                                   background: 'var(--paper)'
@@ -395,11 +395,11 @@ export function VerlaufsplanView({
                             </div>
                           ) : (
                             specific && (
-                              <div style={{ fontSize: 12.5, color: 'var(--ink-2)', lineHeight: 1.45 }}>
+                              <div style={{ fontSize: 13, color: 'var(--ink-2)', lineHeight: 1.45 }}>
                                 {specific.measure}{' '}
                                 <span
                                   className="status-badge"
-                                  style={{ fontSize: 10.5, padding: '0 5px', marginLeft: 3, verticalAlign: 'middle' }}
+                                  style={{ fontSize: 11, padding: '0 5px', marginLeft: 3, verticalAlign: 'middle' }}
                                 >
                                   {sourceTag}
                                 </span>

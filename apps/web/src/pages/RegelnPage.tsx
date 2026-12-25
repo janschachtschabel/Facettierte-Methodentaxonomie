@@ -6,7 +6,7 @@ import { ArtSymbol } from '../components/ArtSymbol.js';
 import { Seitenpanel } from '../components/Seitenpanel.js';
 import { useDetailPanel } from '../data/useDetailPanel.js';
 import { Kachel, KachelListe } from '../components/Kachel.js';
-import { GRUNDLAGE_TEXT, WIRKUNG_TEXT } from '../components/suchkern/systematik/Ablaufplanung.js';
+import { GRUNDLAGE_TEXT, grundlageKurz, WIRKUNG_TEXT } from '../components/suchkern/systematik/Ablaufplanung.js';
 import { useCatalog } from '../data/CatalogContext.js';
 import { useKatalogArt } from '../data/useKatalogArten.js';
 import { regelText } from '../data/regelText.js';
@@ -71,10 +71,10 @@ export function RegelnPage() {
         );
   const pruefungen = teil === 'planung' ? [] : allePruefungen.filter((r) => (!grundlage || r.grundlage === grundlage) && trifftSuche(text, r.prueft, r.begruendung, r.id));
   const grundlagen = [...new Set([...alleRegeln.map((r) => r.grundlage), ...allePruefungen.map((r) => r.grundlage)])].sort();
-  const segment = (wert: string, beschriftung: string) => (
+  const segment = (wert: string, beschriftung: string, n: number) => (
     <li>
       <button type="button" aria-pressed={teil === wert} onClick={() => setze({ teil: wert })}>
-        {beschriftung}
+        {beschriftung} <span className="kat-anzahl">({n})</span>
       </button>
     </li>
   );
@@ -104,9 +104,9 @@ export function RegelnPage() {
         platzhalter="z. B. Bedarf, Vorwissen"
         segment={
           <ul className="kat-segment" role="group" aria-label="Art der Regel">
-            {segment('', `Alle (${gesamt})`)}
-            {segment('planung', `Planungsregeln (${alleRegeln.length})`)}
-            {segment('pruefung', `Ablaufprüfungen (${allePruefungen.length})`)}
+            {segment('', 'Alle', gesamt)}
+            {segment('planung', 'Planungsregeln', alleRegeln.length)}
+            {segment('pruefung', 'Ablaufprüfungen', allePruefungen.length)}
           </ul>
         }
         aktiv={grundlage ? [{ key: 'grundlage', text: `Grundlage: ${GRUNDLAGE_TEXT[grundlage] ?? grundlage}`, weg: () => setze({ grundlage: '' }) }] : []}
@@ -136,7 +136,8 @@ export function RegelnPage() {
                 key={r.id}
                 symbol={<ArtSymbol art="regeln" />}
                 titel={r.name}
-                marken={[{ text: WIRKUNG_TEXT[r.wirkung] ?? r.wirkung, art: 'dunkel' }, GRUNDLAGE_TEXT[r.grundlage] ?? r.grundlage]}
+                marken={[{ text: WIRKUNG_TEXT[r.wirkung] ?? r.wirkung, art: 'dunkel' }]}
+                neben={`Grundlage: ${grundlageKurz(r.grundlage)}`}
                 satz={regelText(r.text)}
                 daten
                 kasten={
@@ -162,7 +163,8 @@ export function RegelnPage() {
                 key={r.id}
                 symbol={<ArtSymbol art="regeln" />}
                 titel={r.prueft}
-                marken={[{ text: r.schwere, art: 'dunkel' }, GRUNDLAGE_TEXT[r.grundlage] ?? r.grundlage]}
+                marken={[{ text: r.schwere, art: 'dunkel' }]}
+                neben={`Grundlage: ${grundlageKurz(r.grundlage)}`}
                 satz={r.begruendung}
                 daten
                 kasten={

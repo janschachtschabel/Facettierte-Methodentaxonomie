@@ -9,6 +9,8 @@ export interface MethodenKachelProps {
   b: Baustein;
   labelOf: (schema: string, code: string) => string;
   reichweite: string;
+  /** Volle Angabe zur Reichweite als Erklärung beim Überfahren. */
+  reichweiteLang?: string;
   grad: EvidenceGrade | null;
   /** Suchtext: Trifft er nur einen Zweitnamen, nennt die Nebenzeile diesen („auch: …“). */
   suche?: string;
@@ -27,18 +29,21 @@ export function nebenzeile(b: Baustein, labelOf: MethodenKachelProps['labelOf'],
   return b.lernfunktion.map((f) => labelOf('lernfunktion', f)).join(', ');
 }
 
-/** Methode, Großform oder Hilfe als Kachel des Katalogs. */
-/** Dauer kurz genug für den Fuß: ab drei Stunden Mindestdauer in Stunden. */
+/** Dauer kurz genug für den Fuß: ab drei Stunden in Stunden („0,75–4,5 h“), sehr kurze Anfänge in Minuten („10 min–4 h“).
+    Umgerechnet wird nur auf volle Viertelstunden, sonst bleiben die Minuten stehen: gerundet wäre die Angabe falsch. */
 export function dauer(b: Pick<Baustein, 'dauerMin' | 'dauerMax'>): string {
-  if (b.dauerMin < 180) return `${b.dauerMin}–${b.dauerMax} min`;
-  const h = (min: number) => (Math.round((min / 60) * 2) / 2).toLocaleString('de-DE');
-  return `${h(b.dauerMin)}–${h(b.dauerMax)} h`;
+  const { dauerMin: von, dauerMax: bis } = b;
+  const kurz = bis < 180 || (bis === 180 && von < 60);
+  if (kurz || bis % 15 !== 0 || (von >= 30 && von % 15 !== 0)) return `${von}–${bis} min`;
+  const h = (min: number) => (min / 60).toLocaleString('de-DE');
+  return von < 30 ? `${von} min–${h(bis)} h` : `${h(von)}–${h(bis)} h`;
 }
 
-export function MethodenKachel({ b, labelOf, reichweite, grad, suche, gemerkt, onMerken, onBaukasten }: MethodenKachelProps) {
+/** Methode, Großform oder Hilfe als Kachel des Katalogs. */
+export function MethodenKachel({ b, labelOf, reichweite, reichweiteLang, grad, suche, gemerkt, onMerken, onBaukasten }: MethodenKachelProps) {
   const hilfe = istHilfe(b);
   const marken: KachelMarke[] = [
-    { text: reichweite, art: 'dunkel' },
+    { text: reichweite, art: 'dunkel', titel: reichweiteLang },
     ...(hilfe ? ['Hilfe'] : []),
     ...(b.komposit ? [{ text: 'Rahmen', titel: 'Rahmenmethode mit Plätzen für andere Methoden' }] : []),
     ...(b.ki ? ['KI'] : []),

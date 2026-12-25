@@ -16,7 +16,7 @@ const POS: Record<string, { pct: number; label: string; color: string }> = {
 
 export function ControlBars({ steuerung }: { steuerung?: Steuerungsprofil }) {
   if (!steuerung) {
-    return <p className="muted" style={{ fontSize: 14.5 }}>Kein explizites 5-Achsen-Steuerungsprofil hinterlegt.</p>;
+    return <p className="muted" style={{ fontSize: 14 }}>Kein explizites 5-Achsen-Steuerungsprofil hinterlegt.</p>;
   }
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
@@ -25,7 +25,7 @@ export function ControlBars({ steuerung }: { steuerung?: Steuerungsprofil }) {
           display: 'flex',
           justifyContent: 'space-between',
           fontFamily: 'var(--display)',
-          fontSize: 12.5,
+          fontSize: 13,
           color: 'var(--ink-2)',
           paddingLeft: 122
         }}
@@ -39,7 +39,7 @@ export function ControlBars({ steuerung }: { steuerung?: Steuerungsprofil }) {
         const p = POS[val] || POS.lehrkraft;
         return (
           <div key={d.key} style={{ display: 'grid', gridTemplateColumns: '116px 1fr 72px', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14.5 }}>{d.label}</span>
+            <span style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14 }}>{d.label}</span>
             <div style={{ position: 'relative', height: 10, background: 'var(--surface-2)', borderRadius: 999, border: '1px solid var(--rule)' }}>
               <div
                 style={{
@@ -66,7 +66,7 @@ export function ControlBars({ steuerung }: { steuerung?: Steuerungsprofil }) {
                 }}
               />
             </div>
-            <span style={{ fontFamily: 'var(--display)', fontSize: 13.5, color: 'var(--ink-2)', textAlign: 'right' }}>
+            <span style={{ fontFamily: 'var(--display)', fontSize: 13, color: 'var(--ink-2)', textAlign: 'right' }}>
               {p.label}
             </span>
           </div>
