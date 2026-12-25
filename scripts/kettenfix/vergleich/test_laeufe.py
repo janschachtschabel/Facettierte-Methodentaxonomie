@@ -48,6 +48,11 @@ class Laeufe(unittest.TestCase):
         self.assertFalse(any('speichern' in a or 'ziele' in a for a in befehl('gbert-base', 42, 'd', 't')))
         self.assertFalse(any('speichern' in a for a in befehl('gbert-base', 42, 'd', 't', probe=5, speichern=True)))
 
+    def test_zweite_messung_auf_zurueckgehaltenen_ablaeufen(self):
+        self.assertIn('--lesen=ab.jsonl', befehl('gbert-base', 42, 'd', 't', lesen='ab.jsonl'))
+        self.assertFalse(any('lesen' in a for a in befehl('gbert-base', 42, 'd', 't')))
+        self.assertFalse(any('lesen' in a for a in befehl('gbert-base', 42, 'd', 't', probe=5, lesen='ab.jsonl')))
+
     def test_verteile_nutzt_alle_karten_und_sammelt_fehler(self):
         barriere, gesehen = threading.Barrier(2, timeout=5), {}
 

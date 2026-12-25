@@ -2,6 +2,7 @@
 
   python scripts/kettenfix/vergleich/laeufe.py <daten.jsonl> <texte.jsonl> [--kandidaten=a,b] [--seeds=42] [--probe=N]
       [--zusatz=<name des Datensatzes>] [--gpus=0,1] [--epochen=6] [--ziele=<weitere Ziele>] [--speichern=ja]
+      [--lesen=<texte2.jsonl>]
 
 daten.jsonl und texte.jsonl kommen aus datensatz.py. Ohne --kandidaten laufen alle, bei mehreren Seeds erst alle
 Kandidaten mit dem ersten Seed. Fertige Läufe (metriken-<variante>.json) werden übersprungen, unterbrochene setzen an
@@ -14,6 +15,7 @@ der Rückgabewert ist dann 1. --probe=N misst nur die Zeit je Trainingsschritt u
 
 --epochen: bei sehr viel mehr Daten genügen weniger. --ziele=a,b gibt dem Modell zusätzliche Köpfe für diese Felder in labels.
 --speichern=ja legt jedes fertige Modell unter models/<variante>/ ab (nie committen).
+--lesen liest danach zusätzliche Fälle (vorhersagen-<variante>-s2.jsonl), etwa zurückgehaltene Abläufe.
 
 THREADS begrenzt die CPU-Threads (Standard hier: 8, das ist die Hälfte von Jans PC).
 """
@@ -44,13 +46,14 @@ def variante(name, seed, zusatz=''):
     return f'v5-{name}-{zusatz}-s{seed}' if zusatz else f'v5-{name}-s{seed}'
 
 
-def befehl(name, seed, daten, texte, probe=0, zusatz='', gpu=False, epochen=EPOCHEN, ziele='', speichern=False):
+def befehl(name, seed, daten, texte, probe=0, zusatz='', gpu=False, epochen=EPOCHEN, ziele='', speichern=False, lesen=''):
     k, v = KANDIDATEN[name], variante(name, seed, zusatz)
     ende = [f'--schritte={probe}'] if probe else [f'--zwischenstand={os.path.join(WURZEL, "models", v + ".pt")}']
     return [sys.executable, os.path.join(WURZEL, 'scripts', 'kettenfix', 'mehrkopf_lauf.py'), v, k['modell'],
             k.get('praefix', ''), texte, str(epochen), str(k['lr']), str(LR_KOEPFE), f'--seed={seed}', f'--daten={daten}',
             *k['schalter'], *([f'--ziele={ziele}'] if ziele else []),
-            *([f'--speichern={os.path.join(WURZEL, "models", v)}'] if speichern and not probe else []), *(['--geraet=cuda'] if gpu else []), *ende]
+            *([f'--speichern={os.path.join(WURZEL, "models", v)}'] if speichern and not probe else []), *([f'--lesen={lesen}'] if lesen and not probe else []),
+            *(['--geraet=cuda'] if gpu else []), *ende]
 
 
 def offen(namen, seeds, ordner, zusatz=''):
@@ -91,7 +94,8 @@ def main():
     probe = int(schalter.get('probe', 0))
     zusatz = schalter.get('zusatz', '')
     mehr = {'epochen': int(schalter.get('epochen', EPOCHEN)), 'ziele': schalter.get('ziele', ''),
-            'speichern': schalter.get('speichern') == 'ja'}
+            'speichern': schalter.get('speichern') == 'ja',
+            'lesen': os.path.abspath(schalter['lesen']) if 'lesen' in schalter else ''}
     os.makedirs(os.path.join(WURZEL, 'models'), exist_ok=True)
     umgebung = {'THREADS': '8', 'PYTHONUTF8': '1', **os.environ}
     gpus = schalter['gpus'].split(',') if 'gpus' in schalter else []

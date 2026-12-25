@@ -26,7 +26,7 @@ pip install torch --index-url https://download.pytorch.org/whl/cu128
 pip install transformers scikit-learn numpy
 ```
 Die RTX 50 braucht eine PyTorch-Fassung mit CUDA 12.8 oder neuer; ältere Fassungen sehen die Karte, rechnen aber nicht darauf.
-3. Den Ordner `training-paket` (`daten.jsonl`, `texte.jsonl`) vom bisherigen PC neben `fmt-training` kopieren.
+3. Den Ordner `training-paket` (`daten.jsonl`, `texte.jsonl`, `texte-zurueckgehalten.jsonl`, `daten-zurueckgehalten.jsonl`) vom bisherigen PC neben `fmt-training` kopieren.
 
 ## 2. Prüfen (Minuten)
 ```
@@ -37,8 +37,14 @@ Der erste Befehl nennt jeden Mangel mit Abhilfe, der zweite misst die Dauer. Es 
 
 ## 3. Trainieren (nach Jans Startsignal)
 ```
-python scripts/kettenfix/vergleich/laeufe.py ..\training-paket\daten.jsonl ..\training-paket\texte.jsonl --kandidaten=gbert-large,gbert-base --seeds=42,7,13 --gpus=0,1 --epochen=3 --zusatz=voll --ziele=bildungsstufe,fachbereich,planungsprofil --speichern=ja
+python scripts/kettenfix/vergleich/laeufe.py ..\training-paket\daten.jsonl ..\training-paket\texte.jsonl --kandidaten=gbert-large,gbert-base --seeds=42,7,13 --gpus=0,1 --epochen=3 --zusatz=voll --ziele=bildungsstufe,fachbereich,planungsprofil --speichern=ja --lesen=..\training-paket\texte-zurueckgehalten.jsonl
 ```
+**Zweite Messung:** Vier neuere Ketten (19 % der Trainingsfälle) kommen im Test mit 710 Fällen nicht vor und zählen dort immer als Fehler. Darum
+liest jeder Lauf zusätzlich die 6.863 Abläufe, die nicht im Training sind. Deren Werte stammen von Sonnet: Sie zeigen, wie gut das Modell Sonnet
+nachahmt, die echten WLO-Fälle bleiben der Maßstab für die Wahl.
+
+Danach zum Vergleich dieselben Daten mit `--kandidaten=mmbert-base --seeds=42 --zusatz=voll`; der Lauf auf dem bisherigen PC entfällt.
+
 Je Karte ein Lauf. Nach einem Abbruch genügt derselbe Aufruf. Danach zum Vergleich einmal ohne die drei Probeköpfe:
 gleicher Aufruf mit `--seeds=42 --zusatz=voll10` und ohne `--ziele`. Drei Epochen sind vorher festgelegt und werden nicht nach Blick auf den Test geändert.
 
