@@ -52,3 +52,11 @@ Ziel: zielart, handlung. Verlauf: ausgangspunkt, arbeitsgegenstand, hauptarbeits
 ## Änderungen nach Beginn der Rechnung
 - **Bereiche (25.12., nach dem ersten Lauf):** Die reinen Bootstrap-Quantile lagen systematisch unter den Punktwerten, weil jede Ziehung nur rund 63 % verschiedene Fälle zum Lernen enthält. Verwendet wird die Streuung der Ziehungen um ihren Mittelwert, angelegt am Punktwert. Punktwerte und Rangfolge ändern sich dadurch nicht.
 - **Verteilungen (25.12., Wunsch von Jan):** beschreibender Teil über Ketten, Methoden, Phasenzahl, Stufen, Fächer, Handlungen, Hilfen, Ansätze und Passung (`scripts/einfluss/verteilung.py`).
+
+## Ergänzung: sechs weitere Merkmale (festgelegt vor dieser Rechnung, 25.12.)
+- **Merkmale:** lernzielniveau, weltbezug, repraesentation, vorwissen, ansatz, anleitung, von Sonnet 5.6 aus den Kurzanfragen aller 34.689 Abläufe gelesen (Auftrag und Protokoll: PR 114). Weltbezug, Repräsentation und Ansatz tragen mehrere Werte, je Wert eine Spalte. Ohne Angabe keine Spalte, wie bisher.
+- **Fragen:** (1) Shapley-Werte aller 18 Parameter für Kette und Methoden (synth, ohne Kita). (2) Was bringen die sechs zusammen und einzeln, wenn die zwölf schon bekannt sind, bei den Methoden auch, wenn dazu die Kette bekannt ist?
+- **Rechenweg:** 2^18 Kombinationen sind zu viele. Shapley über zufällige Reihenfolgen, je Reihenfolge auch ihre Umkehrung: 600 für den Punktwert, 100 je Bootstrap-Ziehung (60 Ziehungen). Der Fehler aus der Ziehung der Reihenfolgen wird mit angegeben. Aufteilung, Ridge und Bereiche wie oben.
+- **Gegenprobe an echten Fällen:** In WLO-Gold liegen fünf der sechs (nicht Anleitungsgrad) aus dem Parameter-Gold vor (Fable, andere Anweisung, teils lückenhaft). Nur Kette, 17 Parameter, 200 Ziehungen.
+- **Regel:** „Gestützt“ wie oben (synth und WLO-Gold über null). Anleitungsgrad kann nicht gestützt werden.
+- **Bekannte Grenze:** Sonnet hat Kurzanfrage, Kette und Stundenmerkmale im selben Aufruf geschrieben; die sechs Merkmale wurden später nur aus der Kurzanfrage gelesen. Zusammenhänge in synth können zu stark aussehen.
