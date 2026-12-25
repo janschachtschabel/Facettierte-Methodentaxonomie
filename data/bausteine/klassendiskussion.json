@@ -95,7 +95,8 @@
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
-    "problem-erschlossen"
+    "problem-erschlossen",
+    "konzept-gesichert"
   ],
   "dauerMin": 20,
   "dauerMax": 45,

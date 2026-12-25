@@ -40,6 +40,21 @@ describe('Jans Szenarien: der Ablaufvorschlag nach der Korrektur', () => {
     expect(einsaetze(physik).map((n) => n.baustein)).not.toContain(w?.baustein);
   });
 
+  it('die Wiederkehr wiederholt verteilt: keine Methode, die nur direkt nach der Arbeit trägt', () => {
+    const texte = [
+      'Mathematik Klasse 4, 45 Minuten: Die Kinder unterscheiden Flächeninhalt und Umfang von Rechtecken.',
+      'Biologie Klasse 6, 45 Minuten: Die Lernenden vergleichen die Merkmale der Wirbeltierklassen.',
+      'Französisch Klasse 8, 45 Minuten: passé composé, die Lernenden erklären die Wahl von avoir oder être.',
+      ...JAN10
+    ];
+    const wieder = texte
+      .flatMap((text) => teile(M.zuordnen({ text }) as AblaufMatchResult))
+      .filter((n): n is WiederkehrNode => n.typ === 'Wiederkehr')
+      .map((n) => blocks.get(n.baustein)!);
+    expect(wieder.length).toBeGreaterThan(3);
+    expect(wieder.filter((b) => b.sequenz?.includes('massiert') && !b.sequenz.includes('verteilt')).map((b) => b.kennung)).toEqual([]);
+  });
+
   it('Einstieg und Abschluss bleiben nahe an der Mindestdauer ihrer Methode', () => {
     for (const r of [geschichte, kunst, biologie]) {
       const kette = D.ketten.find((k) => k.id === r.kette?.id)!;

@@ -3063,7 +3063,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     if (wantsRecurrence) {
       // A repetition in later lessons with a method of its own brings variety (Jan, 2026-12-04).
       const recAlle = candidates(['konsolidierung'], 1, a, null, 'wissen-konsolidiert');
-      const recCands = [...recAlle.filter((c) => !used.has(c.kennung)), ...recAlle.filter((c) => used.has(c.kennung))];
+      // What only works right after the work itself (sequenz massiert, nicht verteilt: das Zusammentragen der Ergebnisse im
+      // Plenum) is no spaced repetition. Blindvergleich 34 zu 8, Bericht 2026-12-25 Methodenwahl, 6.1.
+      const nurDirekt = (c: Baustein) => Boolean(c.sequenz?.includes('massiert')) && !c.sequenz?.includes('verteilt');
+      const recFrei = recAlle.filter((c) => !used.has(c.kennung));
+      const recCands = [...recFrei.filter((c) => !nurDirekt(c)), ...recFrei.filter(nurDirekt), ...recAlle.filter((c) => used.has(c.kennung))];
       const rec =
         totalBudget == null || recurrenceOutside
           ? recCands[0]

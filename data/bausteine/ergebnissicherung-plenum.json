@@ -15,7 +15,6 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "spezialisiert": true,
   "reichweite": "r1",
   "lernfunktion": [
     "konsolidierung"
@@ -88,10 +87,11 @@
     "verstehen"
   ],
   "vorbedingung": [
-    "loesungsversuche"
+    "erstwissen-ungesichert"
   ],
   "nachbedingung": [
-    "konzept-gesichert"
+    "konzept-gesichert",
+    "wissen-konsolidiert"
   ],
   "dauerMin": 5,
   "dauerMax": 15,

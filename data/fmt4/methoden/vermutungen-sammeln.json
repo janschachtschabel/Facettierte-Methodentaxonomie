@@ -433,15 +433,6 @@
       "stand": "aktiv",
       "review": "entwurf",
       "quelle": "fmt3:synthetische_szenarien"
-    },
-    {
-      "facette": "method.specialized",
-      "wert": true,
-      "rolle": "hinweis",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien",
-      "begruendung": "Zurückhaltung: Synthetischer Entwurf. Nur bei explizitem Anlass oder passendem Kettenschritt bevorzugen."
     }
   ],
   "komposition": {
