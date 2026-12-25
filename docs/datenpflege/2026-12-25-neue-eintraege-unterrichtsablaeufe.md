@@ -89,21 +89,44 @@ Fällen mit Grund. Ein Test verhindert die Verwechslung.
 
 ## Schwächen der Belege
 
-- Nur die Verwendung ist belegt, eine Wirkungsstudie wurde nicht gefunden oder nicht gelesen: Eigene Lösung überprüfen (Probe, zweiter Weg), Ausgangsposition später überprüfen, Pantomime und Ratespiel, Sinneserkundung (Tasten, Riechen, Kim-Spiel), Schätzen und Nachmessen, Arbeitsplan mit Freigabe, Bewegungslied und Bewegungsgeschichte, Hören und Handeln (Total Physical Response), Gefühlskarten und Gefühlscheck, Überfliegendes und suchendes Lesen.
+- Nach der zweiten Recherche haben alle zehn zunächst nur als Praxis belegten Methoden eine Studie oder Forschungsübersicht im
+  Eintrag (siehe „Zweite Recherche“). Meist prüft sie etwas Verwandtes, nicht die Methode selbst. Der Grad bleibt deshalb C.
 - Gemischte Befunde: Korrektives Feedback (Aufforderungen wirken stärker als Wiederholen), Nachsteuern nach Lernstand (eine
   Studie mit, eine ohne Vorteil), Systematische Störungssuche (erste Trainingsfassung ohne, zweite mit Wirkung).
 - „Ausgangsposition später überprüfen“: Die Quelle nennt die Wiederholung nur als freiwilligen Zusatz der Positionslinie.
-- „Eigene Lösung überprüfen“: belegt nur für die schriftliche Division in Klasse 4.
+- „Eigene Lösung überprüfen“: als Praxis nur für die schriftliche Division in Klasse 4 belegt.
 - „Diskriminierungssensible Bildung“: Die Quelle beschreibt ein Konzept und enthält keine Wirkungsdaten.
+
+## Zweite Recherche
+
+Jan (2026-12-25): Einträge dürfen ohne Quelle in den Katalog, Quellen und Evidenz sind aber möglichst zu recherchieren. Gelesen
+wurden Zusammenfassungen, bei Avery et al., Eyre et al., Fauzi und Nickolaus et al. eine Auswertung des Volltexts.
+
+| Methode | Neu gelesen | Was die Quelle hergibt | Grenze |
+|---|---|---|---|
+| Hören und Handeln | Meta-Analyse 2021, Macedonia et al. 2014 | großer Mittelwert; Gesten helfen beim Wortschatz | Spannweite von −0,705 bis 3,729 schließt null ein |
+| Überfliegendes und suchendes Lesen | Fauzi 2018 | besseres Verstehen, höheres Tempo | 54 Studierende, Zuteilung nicht als zufällig genannt |
+| Schätzen und Nachmessen | Joram et al. 2005, Joram et al. 1998 | Vergleichsgrößen machen Schätzungen genauer | 44 Kinder, nur Längen |
+| Pantomime und Ratespiel | Macedonia et al. 2014 | Nachmachen von Gesten hilft beim Wortschatz | nicht das Ratespiel |
+| Bewegungslied und Bewegungsgeschichte | Eyre et al. 2020, Mavilidi et al. 2015 | bessere Bewegungsfertigkeiten, mehr Wortschatz | Eyre ohne Kontrollgruppe, 39 von 87 Kindern |
+| Ausgangsposition später überprüfen | Avery et al. 2014 | mehr Perspektivübernahme, Meinungen rücken zusammen | Beratung geprüft, Wissen ohne Unterschied |
+| Sinneserkundung | Kalénine et al. 2010 | Ertasten hilft beim Erkennen von Formen | 72 Kinder, zwei von drei Formen |
+| Gefühlskarten und Gefühlscheck | Rivers et al. 2013 | wärmeres Klassenklima | ganzes Programm RULER |
+| Arbeitsplan mit Freigabe | Nickolaus et al. 2005 | Fachgespräche gelten als notwendig | Freigabe nicht untersucht |
+| Eigene Lösung überprüfen | McDonnell & Mullally 2016 | die meisten prüfen nicht von sich aus | kein Wirkungsnachweis |
+| Diagramm auswerten (PR 92) | Zucker et al. 2014 | besseres Verstehen mit gestuften Hilfen | Software geprüft |
+| Aussagen prüfen (PR 92) | Üner et al. 2022 | Beurteilen und Berichtigen hilft dem Behalten | Studierende, Behalten nach zwei Tagen |
+
+Weiter ohne Wirkungsstudie: `getaktete-ergebnisrunde`, `soll-ist-folgerung`, `ergebnissicherung-plenum`,
+`kriterien-kartensortierung`.
 
 ## Nur bibliografisch geprüft, nicht im Eintrag
 
 Diese Titel sind in OpenAlex nachgewiesen, eine Zusammenfassung lag nicht vor. Sie eignen sich als nächste Lektüre:
-Joram et al. 1998 (doi:10.3102/00346543068004413) und Joram et al. 2005 (doi:10.2307/30034918) zum Schätzen, Schukajlow, Kolter
-& Blum 2015 (doi:10.1007/s11858-015-0707-2) zum Lösungsplan, Asher 1969 (doi:10.1111/j.1540-4781.1969.tb04552.x) zu Total
-Physical Response, Graham & Perin 2007 (doi:10.1037/0022-0663.99.3.445) zum Schreiben, Mavilidi et al. 2015
-(doi:10.1007/s10648-015-9337-z) zu Bewegung und Wortschatz, Beelmann & Heinemann 2014 (doi:10.1016/j.appdev.2013.11.002) zu
-Programmen gegen Vorurteile, Savignon 1987 (doi:10.1080/00405848709543281) zum kommunikativen Sprachunterricht.
+Schukajlow, Kolter & Blum 2015 (doi:10.1007/s11858-015-0707-2) zum Lösungsplan, Asher 1969
+(doi:10.1111/j.1540-4781.1969.tb04552.x) zu Total Physical Response, Graham & Perin 2007 (doi:10.1037/0022-0663.99.3.445) zum
+Schreiben, Beelmann & Heinemann 2014 (doi:10.1016/j.appdev.2013.11.002) zu Programmen gegen Vorurteile, Savignon 1987
+(doi:10.1080/00405848709543281) zum kommunikativen Sprachunterricht.
 
 ## Folge im Code
 

@@ -138,10 +138,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "evidenzBezug": "methode",
-      "befund": "Als schrittweises Vorgehen belegt: Thema, Darstellung, Werte, Erklärung, Bewertung. Eine Forschungsübersicht beschreibt, wovon das Verstehen von Diagrammen abhängt. Eine Wirkungsstudie zur Schrittfolge wurde nicht gefunden.",
-      "quelle": "ISB Bayern, Tabellen und Diagramme auswerten; Friel, Curcio & Bright 2001",
-      "geltung": "Alle Fächer in der Schule, Fassungen für Unterstufe sowie Mittel- und Oberstufe"
+      "evidenzBezug": "programm",
+      "befund": "Als schrittweises Vorgehen belegt: Thema, Darstellung, Werte, Erklärung, Bewertung. Eine Forschungsübersicht beschreibt, wovon das Verstehen von Diagrammen abhängt. In einem Versuch mit zufällig zugeteilten Lehrkräften verstanden Klassen Diagramme besser, wenn sie zusätzlich mit einer Software übten, die schrittweise Hilfen gibt.",
+      "quelle": "Zucker, Kay & Staudt 2014 (Zusammenfassung gelesen); Friel, Curcio & Bright 2001; ISB Bayern, Tabellen und Diagramme auswerten",
+      "geltung": "Alle Fächer in der Schule (Praxis); naturwissenschaftlicher Unterricht, USA (Studie)",
+      "umstritten": "Geprüft ist die Software mit gestuften Hilfen, nicht die Schrittfolge auf Papier"
     }
   ],
   "quellen": [
@@ -159,6 +160,11 @@
     {
       "titel": "Friel, Curcio & Bright 2001 – Making Sense of Graphs",
       "url": "https://doi.org/10.2307/749671",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Zucker, Kay & Staudt 2014 – Helping Students Make Sense of Graphs (SmartGraphs)",
+      "url": "https://doi.org/10.1007/s10956-013-9475-3",
       "quelltyp": "fachliteratur"
     }
   ],

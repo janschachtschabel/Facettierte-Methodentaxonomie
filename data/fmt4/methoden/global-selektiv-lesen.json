@@ -500,12 +500,12 @@
     {
       "grad": "C",
       "evidenzBezug": "methode",
-      "befund": "Als Lesestrategie für fremdsprachliche Texte mit einzelnen Schritten beschrieben. Eine Wirkungsstudie wurde nicht gelesen.",
-      "quelle": "ISB Bayern, Methodenspeicher Lesen",
-      "geltung": "Fremdsprachenunterricht (Praxis)",
-      "umstritten": "Zum Lernerfolg liegt kein gelesener Befund vor",
+      "befund": "Als Lesestrategie für fremdsprachliche Texte mit einzelnen Schritten beschrieben. In einer kleinen Studie mit 54 Studierenden verstanden die Teilnehmenden englische Texte nach dem Training besser und lasen schneller.",
+      "quelle": "Fauzi 2018; ISB Bayern, Methodenspeicher Lesen",
+      "geltung": "Fremdsprachenunterricht (Praxis); Englisch im Studium, Indonesien (Studie)",
+      "umstritten": "Eine zufällige Zuteilung ist nicht genannt, und der Autor unterrichtete die Trainingsgruppe selbst",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "für",
         "review": "unreviewed"
       }
     }
@@ -521,6 +521,11 @@
       "titel": "ISB Bayern – Methodenspeicher Lesen: Fremdsprachliche Texte lesen",
       "url": "https://www.lesen.bayern.de/fileadmin/user_upload/Lesen/Methoden/Textsorten/Fremdsprachliche_Texte_lesen.pdf",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Fauzi 2018 – Skimming und Scanning im Englischstudium",
+      "url": "https://doi.org/10.18326/rgt.v11i1.101-120",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

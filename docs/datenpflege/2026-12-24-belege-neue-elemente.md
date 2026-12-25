@@ -46,7 +46,10 @@ Evidenz und Quellen suchen und mitkuratieren.
 
 ### Lücken
 
-Keine Wirkungsstudie zur Methode gefunden, belegt ist nur die Verwendung: `aussagen-pruefen`, `diagramm-auswerten`, `ergebnissicherung-plenum`, `getaktete-ergebnisrunde`, `kriterien-kartensortierung`, `soll-ist-folgerung`.
+Nachtrag 2026-12-25: Für `aussagen-pruefen` und `diagramm-auswerten` kamen Studien hinzu, siehe
+[zweite Recherche](2026-12-25-neue-eintraege-unterrichtsablaeufe.md#zweite-recherche).
+
+Stand 2026-12-24, keine Wirkungsstudie zur Methode gefunden, belegt ist nur die Verwendung: `aussagen-pruefen`, `diagramm-auswerten`, `ergebnissicherung-plenum`, `getaktete-ergebnisrunde`, `kriterien-kartensortierung`, `soll-ist-folgerung`.
 
 Nur schwache oder verwandte Studien: `ablaufkarten` (Texte und Programmcode statt Abläufe), `begriffe-verkoerpern` (prüft nicht,
 ob Gesten überhaupt helfen), `stationsrotation-getaktet` (schwache Übersicht), `teach-back` (Gesundheitsversorgung, nicht

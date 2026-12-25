@@ -149,11 +149,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "evidenzBezug": "methode",
-      "befund": "Als Spiel für den Sachunterricht beschrieben: verdeckte Papiersorten ertasten und vergleichen. Eine Wirkungsstudie wurde nicht gefunden.",
-      "quelle": "Bildungsserver Hessen 2018",
-      "geltung": "Grundschule, Sachunterricht",
-      "umstritten": "Zum Lernerfolg liegt kein Befund vor"
+      "evidenzBezug": "prinzip",
+      "befund": "Als Spiel für den Sachunterricht beschrieben: verdeckte Papiersorten ertasten und vergleichen. In einer Studie mit 72 Vorschulkindern machten jene beim Erkennen von Rechtecken und Dreiecken größere Fortschritte, die die Formen ansahen und ertasteten, als jene, die sie nur ansahen.",
+      "quelle": "Kalénine, Pinet & Gentaz 2010 (Zusammenfassung gelesen); Bildungsserver Hessen 2018",
+      "geltung": "Grundschule, Sachunterricht (Praxis); geometrische Formen im Vorschulalter (Studie)",
+      "umstritten": "Belegt ist das Ertasten von Formen. Zu Riechen, Schmecken und Kim-Spielen wurde keine Wirkungsstudie gefunden"
     }
   ],
   "quellen": [
@@ -167,6 +167,11 @@
       "titel": "Bildungsserver Hessen 2018 – Spielanleitung Fühl-Kim mit Papier",
       "url": "https://lernarchiv.bildung.hessen.de/grundschule/Sachunterricht/Umwelt/papier/papiernutzung/medien/spielanleitung_03feb18.pdf",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Kalénine, Pinet & Gentaz 2010 – Visual and Visuo-Haptic Exploration of Geometrical Shapes",
+      "url": "https://doi.org/10.1177/0165025410367443",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {
