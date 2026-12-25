@@ -18,7 +18,7 @@ Ein gemeinsamer Encoder liest alle Merkmale in einem Durchgang; je Merkmal kommt
 1. Aktueller NVIDIA-Treiber, Python 3.12, Git, mindestens 60 GB freier Platz.
 2. In einem eigenen Ordner:
 ```
-git clone -b janschachtschabel/project-thread-aquoeg https://github.com/janschachtschabel/Facettierte-Methodentaxonomie.git fmt-training
+git clone https://github.com/janschachtschabel/Facettierte-Methodentaxonomie.git fmt-training
 cd fmt-training
 python -m venv .venv
 .venv\Scripts\activate          (Linux: source .venv/bin/activate)
@@ -26,18 +26,18 @@ pip install torch --index-url https://download.pytorch.org/whl/cu128
 pip install transformers scikit-learn numpy
 ```
 Die RTX 50 braucht eine PyTorch-Fassung mit CUDA 12.8 oder neuer; ältere Fassungen sehen die Karte, rechnen aber nicht darauf.
-3. Den Ordner `training-paket` (`daten.jsonl`, `texte.jsonl`, `texte-zurueckgehalten.jsonl`, `daten-zurueckgehalten.jsonl`) vom bisherigen PC neben `fmt-training` kopieren.
+3. Den Ordner `training-paket-2026-12-25` (`daten.jsonl`, `texte.jsonl`, `texte-zurueckgehalten.jsonl`, `daten-zurueckgehalten.jsonl`) vom bisherigen PC neben `fmt-training` kopieren.
 
 ## 2. Prüfen (Minuten)
 ```
-python scripts/kettenfix/vergleich/gpu_pruefen.py ..\training-paket\daten.jsonl ..\training-paket\texte.jsonl
-python scripts/kettenfix/vergleich/laeufe.py ..\training-paket\daten.jsonl ..\training-paket\texte.jsonl --kandidaten=gbert-large,gbert-base --gpus=0,1 --epochen=3 --probe=100
+python scripts/kettenfix/vergleich/gpu_pruefen.py ..\training-paket-2026-12-25\daten.jsonl ..\training-paket-2026-12-25\texte.jsonl
+python scripts/kettenfix/vergleich/laeufe.py ..\training-paket-2026-12-25\daten.jsonl ..\training-paket-2026-12-25\texte.jsonl --kandidaten=gbert-large,gbert-base --gpus=0,1 --epochen=3 --probe=100
 ```
 Der erste Befehl nennt jeden Mangel mit Abhilfe, der zweite misst die Dauer. Es wird noch nichts trainiert, was bleibt.
 
 ## 3. Trainieren (nach Jans Startsignal)
 ```
-python scripts/kettenfix/vergleich/laeufe.py ..\training-paket\daten.jsonl ..\training-paket\texte.jsonl --kandidaten=gbert-large,gbert-base --seeds=42,7,13 --gpus=0,1 --epochen=3 --zusatz=voll --ziele=bildungsstufe,fachbereich,planungsprofil --speichern=ja --lesen=..\training-paket\texte-zurueckgehalten.jsonl
+python scripts/kettenfix/vergleich/laeufe.py ..\training-paket-2026-12-25\daten.jsonl ..\training-paket-2026-12-25\texte.jsonl --kandidaten=gbert-large,gbert-base --seeds=42,7,13 --gpus=0,1 --epochen=3 --zusatz=voll --ziele=bildungsstufe,fachbereich,planungsprofil --speichern=ja --lesen=..\training-paket-2026-12-25\texte-zurueckgehalten.jsonl
 ```
 **Zweite Messung:** Vier neuere Ketten (19 % der Trainingsfälle) kommen im Test mit 710 Fällen nicht vor und zählen dort immer als Fehler. Darum
 liest jeder Lauf zusätzlich die 6.863 Abläufe, die nicht im Training sind. Deren Werte stammen von Sonnet: Sie zeigen, wie gut das Modell Sonnet
