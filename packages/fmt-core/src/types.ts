@@ -868,6 +868,23 @@ export interface AblaufSchrittResult {
   name: string;
   slots: Array<{ slot: string; baustein: string; name: string }>;
   alternativen: string[];
+  /** Why this method was chosen; missing for a named method placed outside the chain's steps. */
+  begruendung?: MethodenBegruendung;
+}
+
+/** Signals the ranking read for the chosen method, and its place among the candidates of the step. */
+export interface MethodenBegruendung {
+  dafuer: string[];
+  dagegen: string[];
+  /** Place among all candidates tried (1 = first). */
+  platz: number;
+  kandidaten: number;
+  /** Place before the learned method model reordered the first candidates. */
+  platzNachRegeln?: number;
+  /** Up to three candidates placed before it, with the reason they were not taken. */
+  davor: Array<{ name: string; grund: string }>;
+  /** The next three candidates. */
+  danach: string[];
 }
 
 export interface MatchHead {
