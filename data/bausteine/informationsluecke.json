@@ -1,0 +1,164 @@
+{
+  "kennung": "informationsluecke",
+  "name": "Informationslücke",
+  "alternativname": [
+    "Information Gap",
+    "Informationslücken-Aufgabe",
+    "Wechselseitiges Erfragen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Zwei Personen haben verschiedene Informationen und müssen sich gegenseitig befragen, um die Aufgabe zu lösen.",
+  "piktogramm": "dialog",
+  "ansatz": [
+    "kooperativ",
+    "uebung"
+  ],
+  "fachbereich": [
+    "sprachen"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "anwendung",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.ask",
+    "act.communicate"
+  ],
+  "handlungNeben": [
+    "act.read",
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "simulation",
+    "afb2",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 10,
+  "dauerMax": 30,
+  "gruppeMin": 2,
+  "gruppeMax": 32,
+  "vorbereitungMin": 25,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Dialoge im Sprachunterricht wirken künstlich, wenn beide die Antwort schon kennen.",
+  "durchfuehrung": [
+    "Aufgabe und Redemittel klären, das Material bleibt verdeckt.",
+    "Das eigene Material lesen und Fragen vorbereiten.",
+    "Fehlende Informationen im Gespräch erfragen und eintragen.",
+    "Beide Fassungen vergleichen und schwierige Stellen besprechen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Verschieden verteilte Informationen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Austausch ist für die Lösung nötig"
+    }
+  ],
+  "material": [
+    "Zwei Fassungen eines Materials mit verschiedenen Lücken",
+    "Redemittel zum Fragen und Nachfragen"
+  ],
+  "variante": [
+    "Bilder mit Unterschieden",
+    "Halbes Kreuzworträtsel",
+    "Terminabsprache mit zwei Kalendern"
+  ],
+  "hinweis": "Das Partnerpuzzle vermittelt erarbeitetes Wissen. Hier entsteht durch die fehlende Information ein Sprechanlass.",
+  "qualitaetsrisiko": [
+    "Lernende zeigen sich das Material, statt zu sprechen.",
+    "Die Aufgabe lässt sich mit einzelnen Wörtern lösen."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Eine Studie mit sechs Lernpaaren zeigt, dass solche Aufgaben den Austausch anregen und den Blick auf sprachliche Formen lenken. Für den bilingualen Unterricht sind sie mit Beispielen beschrieben.",
+      "quelle": "Pica, Kang & Sauro 2006; Kultusministerium Baden-Württemberg",
+      "geltung": "Englisch als Zweitsprache (Studie); bilingualer Unterricht an Realschulen (Praxis)",
+      "umstritten": "Sehr kleine Studie, untersucht ist die Interaktion und nicht der längerfristige Lernerfolg"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Pica, Kang & Sauro 2006 – Information Gap Tasks",
+      "url": "https://doi.org/10.1017/s027226310606013x",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Kultusministerium Baden-Württemberg – Methoden zur sprachlichen Aktivierung im bilingualen Unterricht",
+      "url": "https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/Bilder/KM/Schule/Realschule/Methoden_zur_sprachlichen_Aktivierung_im_bilingualen_Unterricht.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.5,
+    "y": 2.65
+  }
+}

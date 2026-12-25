@@ -1432,6 +1432,161 @@
       ],
       "quelle": "McNeill et al. 2006 (doi:10.1207/s15327809jls1502_1); Gegenbefund: Belland et al. 2017 (doi:10.3102/0034654316670999). Anlass: Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 280 Planungen genannt. Fachprüfung offen.",
       "parameter": "Stufen der Unterstützung und Kriterium für die Rücknahme"
+    },
+    {
+      "id": "approach.multiperspektivisch",
+      "name": "Multiperspektivisch",
+      "art": "principle",
+      "bereich": "Schule",
+      "einordnung": "prinzip",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "quelleninterpretation",
+        "strukturierte-kontroverse",
+        "rollenspiel"
+      ],
+      "beschreibung": "Ein Gegenstand wird aus mehreren begründeten Sichtweisen erschlossen. Unterschiede bleiben sichtbar und werden am Gegenstand geprüft.",
+      "kennzeichen": [
+        "Mindestens zwei begründete Sichtweisen",
+        "Herkunft und Interessen der Sichtweisen werden geklärt",
+        "Nicht jede Sichtweise ist gleich gut begründet"
+      ],
+      "quelle": "LehrplanPLUS Bayern, Fachprofil Geschichte Realschule (https://www.lehrplanplus.bayern.de/fachprofil/realschule/geschichte; Unterrichtsprinzip); Wansink et al. 2018 (doi:10.1080/00933104.2018.1480439; Interviews mit fünf Lehrkräften, keine Wirkungsstudie). Anlass: Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 450 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Auswahl und Zahl der Sichtweisen"
+    },
+    {
+      "id": "approach.prozess-vor-produkt",
+      "name": "Prozess vor Produkt",
+      "art": "principle",
+      "bereich": "Schule",
+      "einordnung": "prinzip",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "aesthetische-forschung",
+        "lernportfolio",
+        "lerntagebuch"
+      ],
+      "beschreibung": "Beachtet und gewürdigt werden Vorgehen, Ideen und Entwicklung, nicht allein das fertige oder schöne Ergebnis.",
+      "kennzeichen": [
+        "Offener Ausgang ohne Vorlage zum Nachmachen",
+        "Rückmeldung gilt Vorgehen und Ideen",
+        "Bewertung berücksichtigt den Weg"
+      ],
+      "quelle": "Bildungsplan Ästhetische Bildung Bremen 2025 (https://www.lis.bremen.de/sixcms/media.php/13/2025_BP%20%C3%84sthetische%20Bildung.pdf; prozessorientiertes Verständnis, keine Wirkungsstudie). Anlass: Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 170 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Gewicht von Vorgehen und Ergebnis bei Rückmeldung und Bewertung"
+    },
+    {
+      "id": "approach.ethisch-religioes",
+      "name": "Ethische und religiöse Bildung",
+      "art": "education_task",
+      "bereich": "Schule",
+      "einordnung": "bildungsaufgabe",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "dilemmadiskussion",
+        "godly-play",
+        "sokratisches-gespraech"
+      ],
+      "beschreibung": "Lernende klären Werte und lernen Religionen und Weltanschauungen kennen, ohne auf ein Bekenntnis festgelegt zu werden.",
+      "kennzeichen": [
+        "Begründete Urteile zu Wertfragen",
+        "Kenntnis von Religionen und Weltanschauungen",
+        "Respekt vor anderen Überzeugungen"
+      ],
+      "quelle": "Kultusministerkonferenz, Religion, Philosophie, Ethik (https://www.kmk.org/bildungsministerkonferenz/vertiefende-bildungsinhalte/allgemeinbildende-schulen/religion-philosophie-ethik.html; abgerufen 2026; Bildungsauftrag, keine Wirkungsstudie). Anlass: Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 120 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Schwerpunkt (Wertfragen, Religionskunde, Philosophieren)"
+    },
+    {
+      "id": "approach.diskriminierungssensibel",
+      "name": "Diskriminierungssensible Bildung",
+      "art": "education_task",
+      "bereich": "Schule",
+      "einordnung": "bildungsaufgabe",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "aussagen-pruefen",
+        "rollenspiel",
+        "training-sozialer-fertigkeiten"
+      ],
+      "beschreibung": "Lernende erkennen Klischees und Ausgrenzung. Beispiele und Material zeigen Vielfalt als selbstverständlich.",
+      "kennzeichen": [
+        "Klischees und Ausgrenzung werden benannt",
+        "Material zeigt verschiedene Lebensweisen",
+        "Lernende üben, Benachteiligung zu widersprechen"
+      ],
+      "quelle": "Anti-Bias-Netz, Expertise zum Anti-Bias-Ansatz nach Derman-Sparks (https://www.vielfalt-mediathek.de/data/expertise_antibias.pdf; abgerufen 2026; Konzept mit vier Zielen, keine Wirkungsdaten). Anlass: Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 110 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Thema und Schutz betroffener Lernender"
+    },
+    {
+      "id": "approach.minimale-hilfe",
+      "name": "Minimale Hilfe",
+      "art": "principle",
+      "bereich": "Schule",
+      "einordnung": "prinzip",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "entdeckendes-lernen",
+        "problemorientiertes-lernen",
+        "schuelercoaching"
+      ],
+      "beschreibung": "Die Lehrkraft hilft nur so viel wie nötig, zuerst mit Ermutigung und Rückfragen. Die Lösung bleibt bei den Lernenden.",
+      "kennzeichen": [
+        "Hilfe erst nach eigenem Versuch",
+        "Von der Ermutigung bis zur inhaltlichen Hilfe gestuft",
+        "Lernende führen den Lösungsweg selbst fort"
+      ],
+      "quelle": "HTWK Leipzig, MuT-Tipp 39, Das Prinzip der minimalen Hilfe (https://peer-zentrum.htwk-leipzig.de/fileadmin/portal/m_peer_zentrum/MuT_Tipps_Einzelen/039_MuT-Tipp_Das_Prinzip_der_minimalen_Hilfe.pdf; nach Aebli 1981 und Zech 1998); Leiß & Wiegand 2005 (doi:10.1007/s11858-005-0015-3; Forschungslage gering). Anlass: Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 40 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Stufen der Hilfe und Wartezeit"
+    },
+    {
+      "id": "approach.kommunikativ-sprache",
+      "name": "Kommunikativer Sprachunterricht",
+      "art": "approach_family",
+      "bereich": "Schule",
+      "einordnung": "muster",
+      "status": "entwurf",
+      "muster": [
+        "sequence.language_communication"
+      ],
+      "methoden": [
+        "informationsluecke",
+        "rollenspiel",
+        "partneruebung-rollenwechsel"
+      ],
+      "beschreibung": "Verständigung steht im Mittelpunkt. Grammatik und Korrektur dienen dazu, etwas mitteilen zu können.",
+      "kennzeichen": [
+        "Echte oder glaubhafte Sprechanlässe",
+        "Verständlichkeit vor Fehlerfreiheit",
+        "Grammatik im Dienst der Mitteilung"
+      ],
+      "quelle": "Goethe-Institut 2013, Unterrichtsprinzipien (https://www.goethe.de/resources/files/pdf31/Unterrichtsprinzipien12.pdf; Praxisgrundlage, keine Wirkungsstudie). Anlass: Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 70 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Verhältnis von Mitteilung und Arbeit an der Form"
+    },
+    {
+      "id": "approach.gesundheitsbildung",
+      "name": "Gesundheitsbildung und Prävention",
+      "art": "education_task",
+      "bereich": "Schule",
+      "einordnung": "bildungsaufgabe",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "wenn-dann-planung",
+        "training-sozialer-fertigkeiten"
+      ],
+      "beschreibung": "Lernende verstehen, was gesund hält und was gefährdet, und üben, sich und andere zu schützen.",
+      "kennzeichen": [
+        "Wissen über Gesundheit und Risiken",
+        "Einüben von Schutz und Hilfe",
+        "Stärkung statt Abschreckung"
+      ],
+      "quelle": "Kultusministerkonferenz 2012, Empfehlung zur Gesundheitsförderung und Prävention (https://www.lis.bremen.de/sixcms/media.php/13/2012_11_15-Gesundheitsempfehlung.pdf); Langford et al. 2015 (doi:10.1186/s12889-015-1360-y; 67 Studien zu Programmen der ganzen Schule, kleine Effekte, keine Wirkung bei Alkohol, Drogen und psychischer Gesundheit). Anlass: Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 60 Planungen genannt. Fachprüfung offen.",
+      "parameter": "Gesundheitsthema und Beteiligung der ganzen Einrichtung"
     }
   ]
 }

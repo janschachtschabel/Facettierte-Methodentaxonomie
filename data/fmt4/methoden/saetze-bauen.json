@@ -1,0 +1,597 @@
+{
+  "schema_version": "4.0.0",
+  "kennung": "saetze-bauen",
+  "name": "Sätze bauen und umformen",
+  "alternativnamen": [
+    "Satzbaukasten",
+    "Sätze verbinden",
+    "Satzpuzzle"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Lernende setzen Wörter oder Satzteile zu Sätzen zusammen, verbinden kurze Sätze oder formulieren Sätze nach Vorgabe um.",
+    "problem": "Lernende kennen Wörter und Regeln, bilden aber eintönige oder unvollständige Sätze.",
+    "material": [
+      "Wortkarten, Satzteile oder kurze Sätze"
+    ],
+    "durchfuehrung": [
+      "An einem Beispiel zeigen, wie der Satz gebaut wird.",
+      "Satzteile ordnen oder kurze Sätze verbinden.",
+      "Verschiedene Lösungen vergleichen und die Wirkung besprechen.",
+      "Einen eigenen Satz oder Text mit dem Satzbau schreiben."
+    ],
+    "varianten": [
+      "Umstellen, Ersetzen, Weglassen und Erweitern",
+      "Lange Sätze in kurze zerlegen"
+    ],
+    "hinweis": "Satzmuster und Redemittel geben fertige Muster vor. Hier bauen und verändern Lernende die Sätze selbst.",
+    "qualitaetsrisiken": [
+      "Sätze werden nur nach Form zusammengesetzt, ohne auf den Sinn zu achten.",
+      "Es fehlt der Schritt zum eigenen Text."
+    ]
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 10,
+      "max": 40
+    },
+    "gruppe": {
+      "min": 1,
+      "max": 32
+    },
+    "vorbereitung_min": 15
+  },
+  "aussagen": [
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1
+    },
+    {
+      "facette": "method.function",
+      "wert": "konsolidierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.function",
+      "wert": "anwendung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "uebung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "partner",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "enaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.compare",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.create",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.execute_procedure",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": "sprachen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.context",
+      "wert": "abstrakt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "prozeduren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.selectable",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "sequencing.blocking",
+      "wert": "geblockt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "sequencing.spacing",
+      "wert": "massiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erschaffen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien",
+      "begruendung": "Zurückhaltung: Synthetischer Entwurf. Nur bei explizitem Anlass oder passendem Kettenschritt bevorzugen."
+    },
+    {
+      "facette": "education.sector",
+      "wert": {
+        "sectors": [
+          "sector.school",
+          "sector.vocational",
+          "sector.adult"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "kern1",
+        "name": "Sätze aus Teilen bauen oder umformen"
+      },
+      {
+        "kennung": "kern2",
+        "name": "Satzbau in eigenen Sätzen anwenden"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "An einem Beispiel zeigen, wie der Satz gebaut wird.",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 2,
+        "text": "Satzteile ordnen oder kurze Sätze verbinden.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 3,
+        "text": "Verschiedene Lösungen vergleichen und die Wirkung besprechen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 4,
+        "text": "Einen eigenen Satz oder Text mit dem Satzbau schreiben.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "In einer Vergleichsstudie in Klasse 4 konnten Lernende nach dem Üben besser kurze Sätze zu längeren verbinden als nach Grammatikunterricht. Auch ihre Geschichten und Überarbeitungen wurden besser.",
+      "quelle": "Saddler & Graham 2005; ISB Bayern, Methodensammlung",
+      "geltung": "Englisch als Unterrichtssprache, Klasse 4 (Studie); Berufssprache Deutsch (Praxis)",
+      "umstritten": "Untersucht ist das Verbinden kurzer Sätze. Für Wortkarten und Umstellen ist nur die Verwendung belegt",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Saddler & Graham 2005 – The Effects of Peer-Assisted Sentence-Combining Instruction",
+      "url": "https://doi.org/10.1037/0022-0663.97.1.43",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "ISB Bayern – Methodensammlung Berufssprache Deutsch, Satzbaukasten",
+      "url": "https://www.berufssprache-deutsch.bayern.de/fileadmin/user_upload/BSD/Uploads_BSD_und_BV/BSD_Methodensammlungen/Methoden_INTEGRIERTE_GRAMMATIK_mit_gestuften_Hilfen.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "sprache",
+    "plot": {
+      "x": 0.5,
+      "y": 1.94
+    }
+  },
+  "kennzahlen": {},
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Fachprüfung und Vergleich mit Bestandsprofilen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "synthetische_szenarien",
+        "pruefer": "KI-Vorprüfung. Keine Fachfreigabe.",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.execute_procedure",
+            "act.create"
+          ],
+          "braucht": [],
+          "sozialform": [
+            "einzel",
+            "partner"
+          ],
+          "gruppe": {
+            "min": 1,
+            "max": 32
+          },
+          "dauer": {
+            "min": 10,
+            "typisch": 20
+          },
+          "granularitaet": "phase"
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "typisierung": {
+        "ansatz": null,
+        "zweck_gruende": {}
+      }
+    }
+  },
+  "provenienz": {
+    "quelle": "synthetische_szenarien",
+    "pruefstatus": "KI-Vorbewertung",
+    "neu_4_1": {
+      "datum": "2026-12-25",
+      "anlass": "Beschriftung aller 34.689 synthetischen Unterrichtsabläufe: Stellen ohne passenden Eintrag, zusammengefasst nach Bedeutung. Zeitfenster und Einsatzbedingungen sind Entwurfsannahmen."
+    }
+  }
+}

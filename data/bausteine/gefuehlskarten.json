@@ -1,0 +1,159 @@
+{
+  "kennung": "gefuehlskarten",
+  "name": "Gefühlskarten und Gefühlscheck",
+  "alternativname": [
+    "Stimmungskarten",
+    "Gefühlsbarometer",
+    "Wie-geht's-mir-Runde"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende zeigen mit Karten, Bildern oder einem Platz im Raum, wie es ihnen oder einer Figur geht.",
+  "piktogramm": "reflexion",
+  "ansatz": [
+    "reflexion"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "metakognition",
+    "orientierung"
+  ],
+  "handlung": [
+    "act.communicate",
+    "act.judge"
+  ],
+  "handlungNeben": [
+    "act.plan"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "selbst"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lernende"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "kleingruppe-unstrukturiert"
+  ],
+  "repraesentation": [
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "selbstregulationsebene",
+    "formativ",
+    "bn-individuell"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "authentisch",
+    "afb1",
+    "einstellungen"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Gefühle zu benennen fällt schwer, wenn Wörter fehlen oder niemand vor der Gruppe sprechen möchte.",
+  "durchfuehrung": [
+    "Karten vorstellen und Freiwilligkeit vereinbaren.",
+    "Eine Karte für das eigene Befinden oder das einer Figur auswählen.",
+    "Die Karte zeigen und, wer mag, etwas dazu sagen.",
+    "Gemeinsam überlegen, was jetzt guttut oder hilft."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Befinden ohne Sprechzwang zeigen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Freiwillige Mitteilung"
+    }
+  ],
+  "material": [
+    "Karten oder Bilder mit Gefühlen"
+  ],
+  "variante": [
+    "Am Anfang und am Ende des Tages",
+    "Gefühle einer Figur aus einer Geschichte zeigen"
+  ],
+  "hinweis": "Das Blitzlicht verlangt eine mündliche Äußerung. Hier genügt es, eine Karte zu zeigen.",
+  "qualitaetsrisiko": [
+    "Persönliche Belastungen werden vor der Gruppe offengelegt.",
+    "Der Gefühlscheck wird zur Pflichtübung ohne Folgen."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Praxisform beschrieben, etwa als Runde mit Stimmungskarten oder als Gefühlskreis mit Symbolkarten. Eine Wirkungsstudie zur einzelnen Methode wurde nicht gelesen.",
+      "quelle": "TU Dresden, Fundus Inklusion; Methodenkartei Universität Oldenburg, Gefühlskreis",
+      "geltung": "Grundschule und Sekundarstufe I",
+      "umstritten": "Zur Wirkung liegt kein gelesener Befund vor"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "TU Dresden, Fundus Inklusion – Mit Emotionen umgehen, Methoden und Material",
+      "url": "https://tu-dresden.de/zlsb/fundus-inklusion/was-kann-helfen/mit-emotionen-umgehen/methoden-und-material",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Methodenkartei der Universität Oldenburg – Gefühlskreis",
+      "url": "https://methodenkartei.uni-oldenburg.de/methode/gefuehlskreis/?pdf=948",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.53,
+    "y": 1.16
+  }
+}

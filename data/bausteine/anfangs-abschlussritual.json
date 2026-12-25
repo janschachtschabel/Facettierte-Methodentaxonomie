@@ -1,0 +1,157 @@
+{
+  "kennung": "anfangs-abschlussritual",
+  "name": "Begrüßungs- und Abschlussritual",
+  "alternativname": [
+    "Morgenritual",
+    "Begrüßungslied",
+    "Abschlussritual",
+    "Abschiedsritual"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Ein gleichbleibendes Lied, ein Spruch, eine Geste oder ein Zeichen eröffnet oder beendet die gemeinsame Zeit. Die feste Form gibt Orientierung.",
+  "piktogramm": "dialog",
+  "ansatz": [
+    "reflexion"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "orientierung"
+  ],
+  "handlung": [
+    "act.perform_movement",
+    "act.communicate"
+  ],
+  "aufgabentyp": [
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "andere"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "authentisch",
+    "afb1",
+    "einstellungen"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 10,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ohne erkennbaren Anfang und Abschluss kommen Gruppen schwer zusammen und Übergänge bleiben unruhig.",
+  "durchfuehrung": [
+    "Mit einem vereinbarten Zeichen zusammenkommen.",
+    "Das Ritual in der immer gleichen Form gemeinsam ausführen.",
+    "Mit einem Satz oder Zeichen in die nächste Tätigkeit überleiten."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Gleichbleibende, bekannte Form"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Freiwilliges gemeinsames Mitmachen"
+    }
+  ],
+  "material": [
+    "Vereinbartes Lied, Spruch, Geste oder Zeichen"
+  ],
+  "variante": [
+    "Kinder leiten das Ritual abwechselnd",
+    "Begrüßung an der Tür mit Namen und frei gewählter Geste"
+  ],
+  "hinweis": "Im Gesprächskreis wird erzählt und geplant. Hier zählt die feste, wiederkehrende Form.",
+  "qualitaetsrisiko": [
+    "Zu viele Rituale auf einmal werden nicht vertraut.",
+    "Erzwungenes Mitmachen, etwa bei Berührungen, überschreitet Grenzen."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Als Praxisform mit Beispielen für Beginn und Abschluss beschrieben. Eine Studie mit zufällig zugeteilten Lehrkräften fand nach einer freundlichen Begrüßung an der Tür mehr aktive Lernzeit und weniger Störungen. Für feste Abschlussrituale wurde keine Wirkungsstudie gefunden.",
+      "quelle": "ISB Bayern 2020; Cook et al. 2018",
+      "geltung": "Ganztagsschule (Praxis); Sekundarstufe I in den USA (Studie)",
+      "umstritten": "Untersucht ist die persönliche Begrüßung an der Tür, nicht das gemeinsame Ritual"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "ISB Bayern 2020 – Rituale in der Ganztagsschule (Entwurfsfassung)",
+      "url": "https://www.ganztag.isb.bayern.de/fileadmin/user_upload/ganztag/Handreichungen_und_Broschueren_neu/ISB_Rituale_in_der_Ganztagsschule.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Cook et al. 2018 – Positive Greetings at the Door",
+      "url": "https://doi.org/10.1177/1098300717753831",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.79,
+    "y": 1.04
+  }
+}

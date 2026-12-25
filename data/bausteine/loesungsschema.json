@@ -1,0 +1,164 @@
+{
+  "kennung": "loesungsschema",
+  "name": "Arbeiten nach festem Lösungsschema",
+  "alternativname": [
+    "Lösungsplan",
+    "Bearbeitungsschema",
+    "Gegeben-gesucht-Schema"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende bearbeiten einen Aufgabentyp oder Fall in einer festen, wiederverwendbaren Schrittfolge.",
+  "piktogramm": "uebung",
+  "ansatz": [
+    "uebung",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "konsolidierung",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.compare",
+    "act.explain",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 15,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende beginnen Aufgaben ohne Überblick, überspringen Schritte und erkennen den Aufgabentyp nicht wieder.",
+  "durchfuehrung": [
+    "Woran der Aufgabentyp zu erkennen ist, an einem Beispiel klären.",
+    "Die Schrittfolge gemeinsam an einer Aufgabe durchgehen.",
+    "Weitere Aufgaben nach dem Schema bearbeiten.",
+    "Prüfen, bei welchen Aufgaben das Schema passt und wo nicht."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Aufgabentyp erkennen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Gleichbleibende Schrittfolge anwenden"
+    }
+  ],
+  "material": [
+    "Schrittfolge zum Aufgabentyp",
+    "Aufgaben oder Fälle dieses Typs"
+  ],
+  "variante": [
+    "Schema aus gelösten Beispielen selbst ableiten",
+    "Falllösung oder Prüfvorgang statt Rechenaufgabe"
+  ],
+  "hinweis": "Prüfen mit Checkliste prüft ein fertiges Ergebnis. Das Lösungsschema führt zur Lösung hin.",
+  "qualitaetsrisiko": [
+    "Lernende arbeiten die Schritte ab, ohne den Aufgabentyp zu verstehen.",
+    "Das Schema wird auf unpassende Aufgaben übertragen."
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Eine Metaanalyse mit 21 Studien und 3.408 Grundschulkindern fand große Effekte, wenn Kinder lernen, Typen von Textaufgaben zu erkennen und danach zu lösen (g = 1,57; bei Übertragung auf andere Aufgaben 1,09).",
+      "quelle": "Peltier & Vannest 2017; ISB Bayern 2021",
+      "geltung": "Textaufgaben in der Grundschule (Metaanalyse); Mathematik in der Berufsvorbereitung (Praxis)",
+      "umstritten": "Der Befund gilt für das Erkennen von Aufgabentypen. Für feste Schrittfolgen in anderen Fächern wurde keine Wirkungsstudie gelesen"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Peltier & Vannest 2017 – Schema Instruction on the Problem-Solving Performance of Elementary School Students (Metaanalyse)",
+      "url": "https://doi.org/10.3102/0034654317720163",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "ISB Bayern 2021 – Methodensammlung Berufsvorbereitung Mathematik",
+      "url": "https://www.berufsvorbereitung.bayern.de/fileadmin/user_upload/BSD/Uploads_BSD_und_BV/BV_BERUFSVORBEREITUNG/BV_Materialien/Methodensammlungen/Mathematik_Methoden_komplett-2021_02_19.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.85,
+    "y": 2.06
+  }
+}

@@ -206,5 +206,11 @@ Zieltypen mit geordneten Lernfunktionen und Zielzuständen (nach Oser & Baeriswy
 | `sva3` | Die Regel gemeinsam prüfen und festhalten |  |  |
 | `sva4` | Die gesicherte Regel selbstständig anwenden |  |  |
 | `sva5` | Verständnis individuell nachweisen |  |  |
+| `angebot-unter-drei` | Angebot für Kinder unter drei (Ankommen – Zeigen – Erkunden – Wiederholen – Ausklingen) |  |  |
+| `ukd1` | Ankommen und gemeinsam beginnen |  |  |
+| `ukd2` | Gegenstand oder Handlung zeigen und Neugier wecken |  |  |
+| `ukd3` | Frei erkunden und mitmachen, Zuschauen ist erlaubt |  |  |
+| `ukd4` | In einem weiteren Zugang wiederholen |  |  |
+| `ukd5` | Ruhig ausklingen, aufräumen und verabschieden |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

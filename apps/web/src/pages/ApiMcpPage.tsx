@@ -175,7 +175,7 @@ export const SUCHE_ENDPUNKTE: Array<[string, ReactNode]> = [
       Methode stehen <code>klasse</code>, drei <code>achsen</code>, <code>datengrundlage</code>, <code>offen</code> und die
       Nachweise, dazu <code>naechste_frage</code>, <code>zusagegrenzen</code> und <code>katalogstand</code>. Parameter:{' '}
       <code>?modus=streng</code> oder <code>kuratiert</code> (Standard <code>streng</code>, solange keine Aussage geprüft ist;
-      ein anderer Wert ist ein Eingabefehler mit <code>kategorie: "modus"</code>) und <code>?limit=1…400</code> (kürzt nur{' '}
+      ein anderer Wert ist ein Eingabefehler mit <code>kategorie: "modus"</code>) und <code>?limit=1…1000</code> (kürzt nur{' '}
       <code>liste</code>; <code>liste_gesamt</code> nennt dann alle Einträge). Gleich gute Methoden teilen sich einen Platz (
       <code>platz</code>, <code>gleichrang</code>, <code>gleichstand_spitze</code>, <code>hinweis_gleichstand</code>);{' '}
       <code>quittung_3_2</code> sagt je Angabe, wie die Suche sie verwendet hat. <code>?kern=3.0</code> sucht ohne Lernort,

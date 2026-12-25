@@ -1,0 +1,164 @@
+{
+  "kennung": "begruenden-nach-schema",
+  "name": "Begründen nach Schema (These, Beleg, Begründung)",
+  "alternativname": [
+    "Argumentationsschema",
+    "Behauptung-Beleg-Begründung",
+    "Claim-Evidence-Reasoning"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende bauen eine Aussage nach festen Bausteinen auf: These, Beleg und Begründung, auf Wunsch mit Einwand und Entkräftung.",
+  "piktogramm": "diskurs",
+  "ansatz": [
+    "diskurs"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "anwendung",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.judge",
+    "act.read",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "verzoegert",
+    "fb-lehrkraft",
+    "prozessebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "schlecht-strukturiert",
+    "abstrakt",
+    "afb3",
+    "konzepte",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 15,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende äußern Meinungen oder Ergebnisse, lassen aber offen, worauf sie sich stützen und warum der Beleg passt.",
+  "durchfuehrung": [
+    "Die Bausteine an einem Beispiel zeigen.",
+    "Eine eigene These formulieren und passende Belege auswählen.",
+    "Ausführen, warum der Beleg die These stützt.",
+    "Die Begründung mit einem Einwand prüfen und überarbeiten."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Feste Bausteine einer Begründung"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Verbindung zwischen Beleg und These ausformulieren"
+    }
+  ],
+  "material": [
+    "Schema mit den Bausteinen These, Beleg und Begründung",
+    "Frage oder Fall mit Belegmaterial"
+  ],
+  "variante": [
+    "Mit Einwand und Entkräftung als vierter und fünfter Baustein",
+    "Satzanfänge zuerst vorgeben und später weglassen"
+  ],
+  "hinweis": "Die Argumentationsmap ordnet viele Argumente bildlich. Hier entsteht eine einzelne, vollständige Begründung.",
+  "qualitaetsrisiko": [
+    "Das Schema wird ausgefüllt, ohne dass Beleg und These zusammenpassen.",
+    "Bleiben die Satzanfänge dauerhaft vorgegeben, formulieren Lernende nicht selbstständig."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Als Vorgehen im Deutschunterricht beschrieben. Eine Studie im naturwissenschaftlichen Unterricht verglich Schreibhilfen mit den Bausteinen Aussage, Beleg und Begründung: Wurden die Hilfen schrittweise abgebaut, begründeten Lernende später ohne Hilfe besser als nach dauerhafter Hilfe.",
+      "quelle": "McNeill et al. 2006; Lehrkräftefortbildung Baden-Württemberg",
+      "geltung": "Naturwissenschaften in Klasse 7 (Studie); Deutsch am beruflichen Gymnasium (Praxis)",
+      "umstritten": "Verglichen wurden zwei Formen der Hilfe, nicht Unterricht mit und ohne Schema"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Lehrkräftefortbildung Baden-Württemberg – Themeneinheit Argumentieren und diskutieren",
+      "url": "https://www.lehrerfortbildung-bw.de/u_sprachlit/deutsch/bs/6bg/6bg1/4_argumentieren/doc/themeneinheit_argumentieren_und_diskutieren.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "McNeill et al. 2006 – Supporting Students' Construction of Scientific Explanations by Fading Scaffolds",
+      "url": "https://doi.org/10.1207/s15327809jls1502_1",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.47,
+    "y": 2
+  }
+}

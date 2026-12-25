@@ -3244,6 +3244,141 @@
         "thema",
         "vorlage"
       ]
+    },
+    "anfangs-abschlussritual": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "begruenden-nach-schema": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "loesungsschema": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "loesung-selbst-pruefen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "position-vorher-nachher": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "allgemein"
+      ]
+    },
+    "handlungsbegleitendes-sprechen": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "korrektives-feedback": {
+      "bedarf": "standardausstattung",
+      "herkunft": [
+        "allgemein"
+      ]
+    },
+    "nachsteuern-lernstand": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema"
+      ]
+    },
+    "pantomime-ratespiel": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "sinneserkundung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "ausstattung",
+        "ausstattung"
+      ]
+    },
+    "schaetzen-nachmessen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "ausstattung",
+        "werkzeug"
+      ]
+    },
+    "arbeitsplan-freigabe": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "vorlage"
+      ]
+    },
+    "saetze-bauen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "bewegungslied-geschichte": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "ausstattung"
+      ]
+    },
+    "stoerungssuche": {
+      "bedarf": "speziell",
+      "herkunft": [
+        "ausstattung",
+        "thema",
+        "werkzeug"
+      ]
+    },
+    "strukturierte-uebergabe": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "hoeren-und-handeln": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "ausstattung"
+      ]
+    },
+    "informationsluecke": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
+    },
+    "gefuehlskarten": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage"
+      ]
+    },
+    "global-selektiv-lesen": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage"
+      ]
     }
   }
 }

@@ -1,0 +1,619 @@
+{
+  "schema_version": "4.0.0",
+  "kennung": "nachsteuern-lernstand",
+  "name": "Nachsteuern nach Lernstand",
+  "alternativnamen": [
+    "Wenn-dann-Entscheidung nach Kurzcheck",
+    "Datengestützt weiterarbeiten"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Ein vorher festgelegtes Ergebnis entscheidet, ob wiederholt, geübt oder weitergearbeitet wird.",
+    "problem": "Kurze Lernkontrollen bleiben folgenlos, wenn vorher nicht feststeht, was aus dem Ergebnis folgt.",
+    "material": [
+      "Kurze Lernkontrolle zum Ziel",
+      "Material für Wiederholung, Übung und Weiterarbeit"
+    ],
+    "durchfuehrung": [
+      "Ziel und Grenzwert für das Weitergehen festlegen.",
+      "Eine kurze Lernkontrolle bearbeiten.",
+      "Das Ergebnis mit dem Grenzwert vergleichen und den nächsten Schritt bestimmen.",
+      "Mit der passenden Wiederholung, Übung oder Aufgabe weiterarbeiten.",
+      "Den Lernstand am selben Ziel erneut prüfen."
+    ],
+    "varianten": [
+      "Entscheidung gilt für die ganze Gruppe",
+      "Lernende wählen den Weg nach ihrem Ergebnis selbst"
+    ],
+    "hinweis": "Mastery Learning ist ein ganzes Kursmodell. Hier geht es um eine einzelne Wenn-dann-Entscheidung.",
+    "qualitaetsrisiken": [
+      "Feste Gruppen entstehen, statt nach jedem Ergebnis neu zu entscheiden.",
+      "Die Wiederholung bietet nur dieselbe Erklärung noch einmal."
+    ]
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 15,
+      "max": 45
+    },
+    "gruppe": {
+      "min": 1,
+      "max": 32
+    },
+    "vorbereitung_min": 30
+  },
+  "aussagen": [
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1
+    },
+    {
+      "facette": "method.function",
+      "wert": "diagnose",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.function",
+      "wert": "konsolidierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "diagnose-feedback",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "uebung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "kleingruppe-unstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.compare",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.execute_procedure",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.monitor_adjust",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "explizit",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "mikro",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.context",
+      "wert": "abstrakt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "prozeduren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "sequencing.blocking",
+      "wert": "geblockt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "sequencing.spacing",
+      "wert": "massiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien",
+      "begruendung": "Zurückhaltung: Synthetischer Entwurf. Nur bei explizitem Anlass oder passendem Kettenschritt bevorzugen."
+    },
+    {
+      "facette": "education.sector",
+      "wert": {
+        "sectors": [
+          "sector.school",
+          "sector.vocational",
+          "sector.higher"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "kern1",
+        "name": "Vorher festgelegter Grenzwert"
+      },
+      {
+        "kennung": "kern2",
+        "name": "Unterschiedliche Fortsetzung je nach Ergebnis"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Ziel und Grenzwert für das Weitergehen festlegen.",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 2,
+        "text": "Eine kurze Lernkontrolle bearbeiten.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 3,
+        "text": "Das Ergebnis mit dem Grenzwert vergleichen und den nächsten Schritt bestimmen.",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.compare"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 4,
+        "text": "Mit der passenden Wiederholung, Übung oder Aufgabe weiterarbeiten.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure",
+          "act.monitor_adjust"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 5,
+        "text": "Den Lernstand am selben Ziel erneut prüfen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "Die Studienlage ist gemischt. Ein zweijähriges Programm an 53 Grundschulen, das Entscheidungen auf Leistungsdaten stützt, brachte im Mittel etwa einen Lernmonat mehr. Eine andere Studie fand für unterschiedlich zugeschnittenen Unterricht nach Lernstand keinen gesicherten Vorteil, schwächere Gruppen profitierten weniger.",
+      "quelle": "van Geel et al. 2016; Faber, Glas & Visscher 2017",
+      "geltung": "Grundschulen in den Niederlanden",
+      "umstritten": "Untersucht sind schulweite Programme, nicht die einzelne Wenn-dann-Entscheidung in einer Stunde",
+      "fmt3": {
+        "richtung_vorschlag": "gemischt",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "van Geel et al. 2016 – Assessing the Effects of a School-Wide Data-Based Decision-Making Intervention",
+      "url": "https://doi.org/10.3102/0002831216637346",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Faber, Glas & Visscher 2017 – Differentiated Instruction in a Data-Based Decision-Making Context",
+      "url": "https://doi.org/10.1080/09243453.2017.1366342",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "feedback",
+    "plot": {
+      "x": 0.85,
+      "y": 1.22
+    }
+  },
+  "kennzahlen": {},
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Fachprüfung und Vergleich mit Bestandsprofilen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "synthetische_szenarien",
+        "pruefer": "KI-Vorprüfung. Keine Fachfreigabe.",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.execute_procedure",
+            "act.monitor_adjust"
+          ],
+          "braucht": [],
+          "sozialform": [
+            "einzel",
+            "gruppe"
+          ],
+          "gruppe": {
+            "min": 1,
+            "max": 32
+          },
+          "dauer": {
+            "min": 15,
+            "typisch": 30
+          },
+          "granularitaet": "phase"
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "typisierung": {
+        "ansatz": null,
+        "zweck_gruende": {}
+      }
+    }
+  },
+  "provenienz": {
+    "quelle": "synthetische_szenarien",
+    "pruefstatus": "KI-Vorbewertung",
+    "neu_4_1": {
+      "datum": "2026-12-25",
+      "anlass": "Beschriftung aller 34.689 synthetischen Unterrichtsabläufe: Stellen ohne passenden Eintrag, zusammengefasst nach Bedeutung. Zeitfenster und Einsatzbedingungen sind Entwurfsannahmen."
+    }
+  }
+}

@@ -16,6 +16,7 @@ export const HANDLUNG_ICAP: Record<string, IcapStufe> = {
   'act.recall': 'aktiv',
   'act.execute_procedure': 'aktiv',
   'act.describe': 'aktiv',
+  'act.predict': 'konstruktiv',
   'act.present': 'aktiv',
   'act.monitor_adjust': 'aktiv',
   'act.perform_movement': 'aktiv',
@@ -110,6 +111,8 @@ export const HANDLUNG_BLOOM: Record<string, (typeof BLOOM_STUFEN)[number]> = {
   'act.listen_watch': 'erinnern',
   'act.read': 'verstehen',
   'act.describe': 'verstehen',
+  // Anderson & Krathwohl: „predicting“ gehört zum Schlussfolgern, also zum Verstehen.
+  'act.predict': 'verstehen',
   'act.explain': 'verstehen',
   'act.observe': 'verstehen',
   'act.ask': 'verstehen',
@@ -134,7 +137,7 @@ export const HANDLUNG_BLOOM: Record<string, (typeof BLOOM_STUFEN)[number]> = {
 export const NACHWEIS_HANDLUNGEN: Record<string, string[]> = {
   'evidence.work_sample': ['act.create', 'act.plan'],
   'evidence.performance': ['act.execute_procedure', 'act.perform_movement', 'act.perform_artistic', 'act.present', 'act.communicate'],
-  'evidence.response': ['act.recall', 'act.explain', 'act.describe', 'act.justify', 'act.judge', 'act.analyse', 'act.compare', 'act.ask'],
+  'evidence.response': ['act.recall', 'act.predict', 'act.explain', 'act.describe', 'act.justify', 'act.judge', 'act.analyse', 'act.compare', 'act.ask'],
   'evidence.self_report': ['act.monitor_adjust', 'act.judge', 'act.describe', 'act.give_feedback']
 };
 

@@ -1,0 +1,159 @@
+{
+  "kennung": "position-vorher-nachher",
+  "name": "Ausgangsposition später überprüfen",
+  "alternativname": [
+    "Vorher-nachher-Position",
+    "Wiederholte Positionierung",
+    "Vorausurteil prüfen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende legen sich früh auf eine Position fest und prüfen am Ende an derselben Frage, was sich geändert hat und warum.",
+  "piktogramm": "reflexion",
+  "ansatz": [
+    "reflexion",
+    "diskurs"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "metakognition",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.judge",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gesellschaft"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lernende"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "verzoegert",
+    "selbstkontrolle",
+    "selbstregulationsebene",
+    "formativ",
+    "bn-individuell"
+  ],
+  "aufgabe": [
+    "schlecht-strukturiert",
+    "abstrakt",
+    "afb3",
+    "einstellungen",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 20,
+  "dauerMax": 90,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende bemerken oft nicht, ob und wodurch sich ihre Sicht im Unterricht verändert hat.",
+  "durchfuehrung": [
+    "Zur Leitfrage eine erste Position einnehmen und mit Grund festhalten.",
+    "Die Frage mit Material, Argumenten oder Erfahrungen bearbeiten.",
+    "Dieselbe Frage erneut beantworten.",
+    "Beide Positionen vergleichen und erklären, was den Ausschlag gab."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Frühe Festlegung mit Grund"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Erneute Antwort auf dieselbe Frage und Vergleich"
+    }
+  ],
+  "material": [
+    "Eine Streit- oder Urteilsfrage",
+    "Möglichkeit, die erste Position festzuhalten"
+  ],
+  "variante": [
+    "Aufstellung im Raum am Anfang und am Ende",
+    "Schriftlich und nur für die Lernenden selbst"
+  ],
+  "hinweis": "Die Positionslinie ist eine einzelne Aufstellung. Hier zählt der Vergleich von zwei Zeitpunkten.",
+  "qualitaetsrisiko": [
+    "Eine Änderung der Meinung wird als erwünscht dargestellt.",
+    "Persönliche oder politische Haltungen werden gegen den Willen sichtbar."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Erweiterung der Positionslinie beschrieben: Nach der Arbeit mit Argumenten wird die Aufstellung wiederholt und besprochen, ob und warum jemand die Meinung geändert hat. Eine Wirkungsstudie zum Unterricht wurde nicht gelesen.",
+      "quelle": "Politische Bildung Bayern, Positionslinie",
+      "geltung": "Politische Bildung in der Schule",
+      "umstritten": "Die Wiederholung ist in der Quelle als freiwilliger Zusatz genannt"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Politische Bildung Bayern – Positionslinie (mit wiederholter Aufstellung)",
+      "url": "https://politischebildung.schule.bayern.de/fileadmin/user_upload/Demokratielernen/Methoden/Positionslinie.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.56,
+    "y": 1.94
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "kennung": "bewegungslied-geschichte",
+  "name": "Bewegungslied und Bewegungsgeschichte",
+  "alternativname": [
+    "Bewegungslied",
+    "Bewegungsgeschichte",
+    "Mitmachgeschichte"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Ein Lied oder eine erzählte Geschichte wird gemeinsam mit passenden Bewegungen begleitet.",
+  "piktogramm": "spiel",
+  "ansatz": [
+    "spiel-simulation",
+    "kreativ"
+  ],
+  "fachbereich": [
+    "sport",
+    "aesthetik"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "anwendung",
+    "orientierung"
+  ],
+  "handlung": [
+    "act.perform_movement",
+    "act.listen_watch"
+  ],
+  "handlungNeben": [
+    "act.create"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb1",
+    "psychomotorik",
+    "fakten"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "erinnern"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek1",
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Beschrieben und in den ausgewerteten Abläufen verwendet für junge Kinder.",
+      "grundlage": "S",
+      "quelle": "Synthetic German Lesson Plan Corpus 2026"
+    }
+  },
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 3,
+  "gruppeMax": 30,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Jüngere Kinder folgen Liedern und Geschichten im Sitzen oft nur kurz und verbinden Wörter kaum mit Handlungen.",
+  "durchfuehrung": [
+    "Lied oder Geschichte vorstellen und Bewegungen zeigen.",
+    "Gemeinsam singen oder erzählen und sich dazu bewegen.",
+    "Eigene Bewegungen erfinden und ausprobieren.",
+    "Mit einer ruhigen Bewegung abschließen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Lied oder Geschichte als Rahmen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Bewegung passend zum Inhalt"
+    }
+  ],
+  "material": [
+    "Lied oder kurze Geschichte",
+    "Freie Bewegungsfläche"
+  ],
+  "variante": [
+    "Strophen mit wechselndem Tempo",
+    "Kinder erzählen die Geschichte weiter"
+  ],
+  "hinweis": "Begriffe mit Gesten verankern gilt einem einzelnen Begriff. Hier trägt ein ganzes Lied oder eine Geschichte die Bewegung.",
+  "qualitaetsrisiko": [
+    "Zu viele neue Bewegungen auf einmal überfordern die Kinder.",
+    "Zu wenig Platz führt zu Zusammenstößen."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Praxisform für Kita, Grundschule und Sportverein mit Beispielen beschrieben. Eine Wirkungsstudie zu Bewegungsliedern oder Bewegungsgeschichten wurde nicht gelesen.",
+      "quelle": "Unfallkasse Hessen 2025; Landessportbund NRW (VIBSS)",
+      "geltung": "Kita, Grundschule und Kinderturnen",
+      "umstritten": "Zum Lernerfolg liegt kein gelesener Befund vor"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Unfallkasse Hessen 2025 – Das Bewegungslied",
+      "url": "https://www.ukh.de/fileadmin/Medien/Medien/Kita_Schule/Molli_und_Walli/ISU_2025/2-036_MuW_ISU_Bewegungslied_2025.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Landessportbund Nordrhein-Westfalen (VIBSS) – Bewegungsgeschichten",
+      "url": "https://www.vibss.de/sportpraxis/sport-praxis/bewegung-kinder-und-jugendliche/bewegungsgeschichten",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.88,
+    "y": 1.1
+  }
+}

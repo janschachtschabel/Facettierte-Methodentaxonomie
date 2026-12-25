@@ -79,7 +79,12 @@ describe('Modular Scenario Planner Tree Operations', () => {
       expect(res.gueltig, `${k.id}: ${JSON.stringify(res.meldungen)}`).toBe(true);
       // Since Task B3, R-06 reads every fit rule: the invention task (open, no feedback, uniform) triggers
       // „Entdecken nur mit Stütze“ wherever it stands. That one warning is expected; any other is a finding.
-      const andere = res.meldungen.filter((m) => !(m.regel === 'R-06' && m.meldung.startsWith('Erfindungsaufgabe ') && m.meldung.includes('offen angelegt')));
+      // The greeting ritual was studied with older pupils, so the hint on its evidence is right for the under-threes chain.
+      const erwartet = (m: { regel: string; meldung: string }) =>
+        m.regel === 'R-06' &&
+        ((m.meldung.startsWith('Erfindungsaufgabe ') && m.meldung.includes('offen angelegt')) ||
+          (k.id === 'angebot-unter-drei' && m.meldung.startsWith('Die Belege für Begrüßungs- und Abschlussritual ')));
+      const andere = res.meldungen.filter((m) => !erwartet(m));
       expect(andere, `${k.id} warnings`).toEqual([]);
     }
   });

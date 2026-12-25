@@ -37,7 +37,8 @@
     "act.analyse",
     "act.ask",
     "act.describe",
-    "act.explain"
+    "act.explain",
+    "act.predict"
   ],
   "aufgabentyp": [
     "erarbeitung",

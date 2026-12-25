@@ -247,7 +247,7 @@ Alle Endpunkte stehen ohne Versionsnummer unter `/api`; `GET /api/openapi` besch
 | `POST /api/terms` | Begriffe → Codes der Anfragefelder (`{ begriffe: ["Sekundarstufe I", { begriff, feld }] }`) |
 | `GET /api/facets` | Facettenregister (Methoden- und Szenariofacetten) und Anfragevertrag |
 | `GET /api/profiles/:kennung` | Methodenprofil mit Aussagen je Facette, Herkunft und Prüfstand |
-| `POST /api/search` | Suche nach Lernhandlung mit Zusageklassen (`liste` oder `rueckfrage`). Query: `modus=streng\|kuratiert` (Standard `streng`, solange keine Aussage geprüft ist; ein anderer Wert ist ein Eingabefehler mit `kategorie: "modus"`), `limit=1…400` (kürzt nur `liste`, dann mit `liste_gesamt`) |
+| `POST /api/search` | Suche nach Lernhandlung mit Zusageklassen (`liste` oder `rueckfrage`). Query: `modus=streng\|kuratiert` (Standard `streng`, solange keine Aussage geprüft ist; ein anderer Wert ist ein Eingabefehler mit `kategorie: "modus"`), `limit=1…1000` (kürzt nur `liste`, dann mit `liste_gesamt`) |
 | `GET /api/search/examples` | Die sieben Beispielanfragen mit Referenzantwort |
 | `POST /api/checks/differentiation` | Anpassungen für Teilgruppen prüfen: Körper `anfrage`, `variante`, `anpassungen`, optional `verfuegbar`; andere Felder sind Eingabefehler |
 | `POST /api/checks/plan` | Kompositionsplan prüfen (K1–K16): `{plan, bausteine?}`; ohne `bausteine` gilt die Methodendatenbank. Keine Planzusage |

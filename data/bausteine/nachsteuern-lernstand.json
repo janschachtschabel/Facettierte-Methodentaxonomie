@@ -1,0 +1,163 @@
+{
+  "kennung": "nachsteuern-lernstand",
+  "name": "Nachsteuern nach Lernstand",
+  "alternativname": [
+    "Wenn-dann-Entscheidung nach Kurzcheck",
+    "Datengestützt weiterarbeiten"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Ein vorher festgelegtes Ergebnis entscheidet, ob wiederholt, geübt oder weitergearbeitet wird.",
+  "piktogramm": "feedback",
+  "ansatz": [
+    "diagnose-feedback",
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "diagnose",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "mikro"
+  ],
+  "interaktion": [
+    "einzel",
+    "kleingruppe-unstrukturiert"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 30,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Kurze Lernkontrollen bleiben folgenlos, wenn vorher nicht feststeht, was aus dem Ergebnis folgt.",
+  "durchfuehrung": [
+    "Ziel und Grenzwert für das Weitergehen festlegen.",
+    "Eine kurze Lernkontrolle bearbeiten.",
+    "Das Ergebnis mit dem Grenzwert vergleichen und den nächsten Schritt bestimmen.",
+    "Mit der passenden Wiederholung, Übung oder Aufgabe weiterarbeiten.",
+    "Den Lernstand am selben Ziel erneut prüfen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Vorher festgelegter Grenzwert"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Unterschiedliche Fortsetzung je nach Ergebnis"
+    }
+  ],
+  "material": [
+    "Kurze Lernkontrolle zum Ziel",
+    "Material für Wiederholung, Übung und Weiterarbeit"
+  ],
+  "variante": [
+    "Entscheidung gilt für die ganze Gruppe",
+    "Lernende wählen den Weg nach ihrem Ergebnis selbst"
+  ],
+  "hinweis": "Mastery Learning ist ein ganzes Kursmodell. Hier geht es um eine einzelne Wenn-dann-Entscheidung.",
+  "qualitaetsrisiko": [
+    "Feste Gruppen entstehen, statt nach jedem Ergebnis neu zu entscheiden.",
+    "Die Wiederholung bietet nur dieselbe Erklärung noch einmal."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "Die Studienlage ist gemischt. Ein zweijähriges Programm an 53 Grundschulen, das Entscheidungen auf Leistungsdaten stützt, brachte im Mittel etwa einen Lernmonat mehr. Eine andere Studie fand für unterschiedlich zugeschnittenen Unterricht nach Lernstand keinen gesicherten Vorteil, schwächere Gruppen profitierten weniger.",
+      "quelle": "van Geel et al. 2016; Faber, Glas & Visscher 2017",
+      "geltung": "Grundschulen in den Niederlanden",
+      "umstritten": "Untersucht sind schulweite Programme, nicht die einzelne Wenn-dann-Entscheidung in einer Stunde"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "van Geel et al. 2016 – Assessing the Effects of a School-Wide Data-Based Decision-Making Intervention",
+      "url": "https://doi.org/10.3102/0002831216637346",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Faber, Glas & Visscher 2017 – Differentiated Instruction in a Data-Based Decision-Making Context",
+      "url": "https://doi.org/10.1080/09243453.2017.1366342",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.85,
+    "y": 1.22
+  }
+}

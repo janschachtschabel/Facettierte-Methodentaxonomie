@@ -1,0 +1,160 @@
+{
+  "kennung": "loesung-selbst-pruefen",
+  "name": "Eigene Lösung überprüfen (Probe, zweiter Weg)",
+  "alternativname": [
+    "Rechenprobe",
+    "Probe machen",
+    "Zweiter Lösungsweg"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende sichern ihr Ergebnis selbst ab: durch Umkehrung, Überschlag oder einen anderen Lösungsweg.",
+  "piktogramm": "feedback",
+  "ansatz": [
+    "diagnose-feedback",
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "diagnose",
+    "metakognition"
+  ],
+  "handlung": [
+    "act.monitor_adjust",
+    "act.compare"
+  ],
+  "handlungNeben": [
+    "act.execute_procedure",
+    "act.plan",
+    "act.describe"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "reflexion"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lernende"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "selbstkontrolle",
+    "prozessebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "prozeduren",
+    "metakognitiv"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende geben Ergebnisse ab, ohne zu merken, dass sie nicht stimmen können, und verlassen sich auf die Kontrolle durch andere.",
+  "durchfuehrung": [
+    "Das eigene Ergebnis und die Erwartung an seine Größe festhalten.",
+    "Einen passenden Prüfweg wählen.",
+    "Die Prüfung durchführen und beide Ergebnisse vergleichen.",
+    "Bei Abweichungen den Fehler suchen und berichtigen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Unabhängiger zweiter Weg zum Ergebnis"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Abweichung selbst klären"
+    }
+  ],
+  "material": [
+    "Aufgaben, deren Ergebnis sich auf zweitem Weg prüfen lässt"
+  ],
+  "variante": [
+    "Prüfung im Tausch mit einer anderen Person",
+    "Bei Sprache: Umstell- oder Ersatzprobe"
+  ],
+  "hinweis": "Beim Selbstabgleich mit freigegebener Referenz liegt die richtige Lösung vor. Hier gibt es keine vorgegebene Lösung.",
+  "qualitaetsrisiko": [
+    "Der Prüfweg wiederholt denselben Denkfehler.",
+    "Die Probe wird nur nachgetragen, ohne das Ergebnis zu vergleichen."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Lernziel und Unterrichtshinweis für die schriftliche Division belegt: Ergebnisse mit Überschlag oder Umkehraufgabe überprüfen. Eine Wirkungsstudie zur eigenen Kontrolle auf zweitem Weg wurde nicht gelesen.",
+      "quelle": "PIKAS (DZLM) 2022",
+      "geltung": "Mathematik in Klasse 4",
+      "umstritten": "Für andere Fächer ist nur der Bedarf aus Planungen belegt"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "PIKAS (DZLM) 2022 – Schriftliche Division, Hinweise zur Umsetzung",
+      "url": "https://pikas.dzlm.de/pikasfiles/uploads/upload/Material/unterricht_neu/zahlen_und_operationen/zr_1mio/schriftliche_division/lad_mathematische_themen_klasse_4_komplett_2022_schriftlichedivision.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.53,
+    "y": 2.12
+  }
+}
