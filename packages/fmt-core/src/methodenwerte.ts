@@ -85,6 +85,9 @@ export function phasenwert(t: Methodenwerte, funktionen: readonly string[], kenn
   return Math.log(Math.max(summe(p), 0.01) / summe(t.phasen!.basis));
 }
 
+/** Ab diesem Beitrag wird ein Merkmal als Grund genannt; darunter trägt es die Wahl nicht. */
+export const METHODENWERT_GRUND_MIN = 0.1;
+
 /** Bis zu `n` Stundenmerkmale, die am stärksten für die Methode sprechen. */
 export function methodenwertGruende(t: Methodenwerte, stunde: readonly string[], b: Baustein, n = 3): MethodenwertGrund[] {
   const mm = methodenmerkmaleFuerWerte(b);

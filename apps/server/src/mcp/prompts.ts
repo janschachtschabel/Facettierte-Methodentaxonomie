@@ -22,7 +22,7 @@ export function registrierePrompts({ server }: WerkzeugKontext) {
           `Vorgehen (die Werkzeuge wählen die Methoden; du formulierst aus):\n` +
           `1. Rufe \`resolve_terms\` mit text auf. Lies pflichtangaben.fehlt: fehlt etwas (${KI_PFLICHTANGABEN}), stelle eine kurze Frage nach genau diesen Angaben und warte die Antwort ab. Frag nach Optionalem (${KI_OPTIONALE_ANGABEN}) nur, wenn es der Nutzer andeutet; kein Formular.\n` +
           `2. Rufe \`plan_scenario\` mit text, den Kernfeldern (bildungsstufe, zeitMin, gruppe, raum …), weiteren Angaben in facetten (z. B. zielart, fach, thema) und Teilgruppen als teilgruppen mit Anzahl und Merkmalen auf. Nenne pflichtangaben.angenommen dem Nutzer als Annahmen (Feld, Wert, Grund) und gib regelmeldungen mit ihrer Grundlage weiter.\n` +
-          `3. teilgruppenMethoden, zusatzphasen und begleitstrang sind Vorschläge: biete sie an, ändere den Ablauf nicht selbst. Für eine Teilgruppe hilft \`differentiate_plan\`.\n` +
+          `3. teilgruppenMethoden, zusatzphasen, begleitstrang und grossformen (Formen für ein größer angelegtes Vorhaben, mit Gründen) sind Vorschläge: biete sie an, ändere den Ablauf nicht selbst. Für eine Teilgruppe hilft \`differentiate_plan\`.\n` +
           `4. Suche bei Bedarf mit \`search_oer\` freie Materialien (immer die exakte \`wwwurl\` übernehmen) und nutze \`elaborate_plan\` (teil ausarbeitung oder material) für Entwurf und Material.\n` +
           `5. Will der Nutzer eine Methode tauschen, hol Kandidaten über \`check_plan\` mit pruefen ["ersatz"] und der Situation; wähle nie selbst eine Methode.\n` +
           `6. Beachte zwingend die FMT-Leitplanken:\n` +

@@ -62,14 +62,14 @@ if (befehl === 'gold') {
     for (const c of zeilen(path.join(ordner, `faelle-${f}.jsonl`))) {
       if ((text && !text.has(c.fall)) || i++ % von !== teil) continue;
       const { kette, fachbereich, ...m } = c.m;
-      const { teile } = plane({
+      const { teile, reihen } = plane({
         ...m,
         ...(fachbereich && fachbereich !== 'uebergreifend' ? { fachbereich } : {}),
         ...(kette ? { zieltyp: kette } : {}),
         ...(text ? { text: text.get(c.fall) } : {})
       } as MatchRequest);
       const plan = teile.map((t) => t.baustein);
-      out.push(JSON.stringify({ fall: c.fall, gruppe: c.gruppe, methoden: c.methoden, plan }));
+      out.push(JSON.stringify({ fall: c.fall, gruppe: c.gruppe, methoden: c.methoden, plan, gross: (reihen.grossformen || []).map((g: any) => g.baustein) }));
     }
   }
   fs.writeFileSync(aus, out.join('\n') + '\n');
@@ -79,4 +79,9 @@ if (befehl === 'gold') {
   for (const x of d) for (const k of x.plan) zahl.set(k, (zahl.get(k) ?? 0) + 1);
   const oben = [...zahl].sort((a, b) => b[1] - a[1]).slice(0, 10);
   console.log(`${d.length} Fälle: verwendete Methoden im Plan ${pz(q.reduce((a, b) => a + b, 0) / d.length)} %, ${zahl.size} verschiedene Methoden, häufigste ${oben.map(([k, n]) => `${k} ${n}`).join(', ')}`);
+  // Großformen: Fälle, deren Beitrag eine verwendet; Treffer, wenn eine davon unter den Vorschlägen steht.
+  const istGross = new Set(D.bausteine.filter((b) => ['r3', 'r4'].includes(b.reichweite)).map((b) => b.kennung));
+  const g = d.filter((x) => x.methoden.some((k: string) => istGross.has(k)));
+  const treffer = g.filter((x) => x.methoden.some((k: string) => x.gross.includes(k))).length;
+  console.log(`${g.length} Fälle mit Großform: bei ${pz(treffer / g.length)} % steht eine verwendete unter den ${Math.max(0, ...d.map((x) => x.gross.length))} Vorschlägen`);
 }

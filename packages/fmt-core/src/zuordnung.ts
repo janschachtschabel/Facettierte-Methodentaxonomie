@@ -1,7 +1,7 @@
 import { modellDarf, modellKette } from './kettenmodell.js';
 import { STUNDENMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
-import { nachMethodenwert, stundeFuerWerte } from './methodenwerte.js';
+import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, nachMethodenwert, stundeFuerWerte } from './methodenwerte.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
   AblaufMatchResult,
@@ -17,6 +17,7 @@ import type {
   MatchFieldDef,
   MatchRequest,
   MatchResult,
+  GrossformVorschlag,
   MethodenBegruendung,
   PhaseMatchResult,
   PhaseProposal,
@@ -61,7 +62,7 @@ import {
   textdauer,
   zeigtLernstand
 } from './ablaufpruefung.js';
-import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, ZIELART_NACH_HANDLUNG, type Kettenwahl } from './zielart.js';
+import { bewegungsKette, handlungName, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, ZIELART_NACH_HANDLUNG, type Kettenwahl } from './zielart.js';
 import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
 import { liesLernhandlungen } from './lernhandlung.js';
 import { mehrheitDerKlauseln, zielklauseln } from './zielklauseln.js';
@@ -97,7 +98,10 @@ const FELD_BEZEICHNUNG: Record<string, string> = {
   vorlauf: 'Vorlauf',
   zielart: 'Zielart',
   handlung: 'Lernhandlung',
-  handlung2: 'Lernhandlung'
+  handlung2: 'Lernhandlung',
+  bildungsstufe: 'Bildungsstufe',
+  fachbereich: 'Fachbereich',
+  planungsprofil: 'Planungsprofil'
 };
 
 export const messHaken: {
@@ -2150,6 +2154,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const RAND_EIGEN_BIS_MIN = 120;
   /** From this budget on the hard budget clamp fits a plan into the lesson time (never below a method's minimum). */
   const KLEMME_AB_MIN = 25;
+  /** Large forms proposed next to a plan. */
+  const GROSSFORMEN_ANZAHL = 3;
   const midDuration = (b: Baustein) =>
     Math.max(b.dauerMin, Math.min(b.dauerMax, Math.round((b.dauerMin + b.dauerMax) / 2 / 5) * 5));
   const clone = <T>(o: T): T => JSON.parse(JSON.stringify(o)) as T;
@@ -2364,7 +2370,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const genannt = currentMentions.has(b.kennung);
     const typisch = currentStepMethoden.has(b.kennung);
     const handlungen = (codes: string[] | undefined) =>
-      (codes || []).filter((h) => currentStepHandlung.has(h)).map((h) => ZIELART_NACH_HANDLUNG[h]?.label ?? h);
+      (codes || []).filter((h) => currentStepHandlung.has(h)).map(handlungName);
     if (genannt) dafuer.push('im Text genannt');
     if (typisch) dafuer.push('typische Methode für diesen Schritt');
     if (closure(b.nachbedingung || []).has(step.ziel)) dafuer.push(`führt zum Ziel des Schritts: ${label('lernzustand', step.ziel)}`);
@@ -2397,6 +2403,35 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     if (hasNegativeEvidence(b)) dagegen.push('es gibt Belege gegen die Wirksamkeit');
     if (!genannt && passung(b, a).length) dagegen.push('eine Passungsregel warnt');
     return { dafuer, dagegen };
+  }
+
+  /** Features of the lesson that speak most for the method in the weight table (methodenwerte.ts), in plain words. */
+  function merkmaleFuer(b: Baustein, stunde: readonly string[]): string[] {
+    return methodenwertGruende(data.methodenwerte!, stunde, b)
+      .filter((g) => g.beitrag >= METHODENWERT_GRUND_MIN)
+      .map((g) =>
+        g.feld === 'kette'
+          ? `Ablauf „${chains.get(g.wert)?.label ?? g.wert}“`
+          : `${FELD_BEZEICHNUNG[g.feld] ?? g.feld} „${g.feld === 'handlung' ? handlungName(g.wert) : label(g.feld, g.wert)}“`
+      );
+  }
+
+  /**
+   * Large forms (project, stations, WebQuest) that suit the lesson's features, best first. A proposal next to the plan:
+   * they span more than a chain step, so no step takes them. Empty without at least three lesson features.
+   */
+  function grossformenFuer(a: MatchRequest, kette: Funktionskette, imPlan: ReadonlySet<string>): GrossformVorschlag[] {
+    const stunde = data.methodenwerte ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id) : null;
+    if (!stunde) return [];
+    // Without the lesson's time: a large form usually spans several lessons, its duration is stated instead.
+    const ohneZeit: MatchRequest = { ...a, zeitMin: undefined };
+    return methoden
+      .filter((b) => (rang.get(b.reichweite) ?? 0) >= 3 && !imPlan.has(b.kennung) && !currentMentions.has(b.kennung))
+      .filter((b) => !fachfremd(b) && !rahmen(b, ohneZeit) && !stufeAusgeschlossen(b, a))
+      .map((b) => ({ b, w: methodenwert(data.methodenwerte!, stunde, b) }))
+      .sort((x, y) => y.w - x.w)
+      .slice(0, GROSSFORMEN_ANZAHL)
+      .map(({ b }) => ({ baustein: b.kennung, name: b.name, dauerMin: b.dauerMin, dauerMax: b.dauerMax, gruende: merkmaleFuer(b, stunde) }));
   }
 
   function ablauf(a: MatchRequest, kette: Funktionskette): AblaufErgebnis {
@@ -2839,6 +2874,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Added after the ordering above so that they never change its regime (a foreign candidate among them would
       // switch on the subject ordering for all). The lesson's time still comes first: a filtered-out method that fits
       // the time left is tried before one that would overrun the lesson.
+      let werteStunde: string[] | null = null;
+      let werteFest: ReadonlySet<string> = new Set();
       const platzNachRegeln = new Map(reihenfolge.map((b, i) => [b.kennung, i + 1]));
       if (messHaken.umordnen) {
         const neu = messHaken.umordnen({ text: currentRawText, kette: kette.id, schritt: step.id }, reihenfolge);
@@ -2857,9 +2894,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // Methodenwahl aus Merkmalen (2026-12-25): in Einstiegs- und Hauptschritten. An ihrem Platz bleiben genannte und für
         // den Schritt typische Methoden sowie alle, die nicht in die Zeit des Schritts passen (sie drücken sonst die
         // folgenden Schritte zusammen), eine fremde Handlung verlangen oder ohne Anlass spezialisiert sind.
-        const stunde = step.rolle === 'haupt' || step.rolle === 'rand' ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id) : null;
-        if (stunde) {
-          const fest = new Set(
+        werteStunde = step.rolle === 'haupt' || step.rolle === 'rand' ? stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id) : null;
+        if (werteStunde) {
+          werteFest = new Set(
             reihenfolge
               .filter(
                 (b) =>
@@ -2873,7 +2910,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
               )
               .map((b) => b.kennung)
           );
-          reihenfolge.splice(0, reihenfolge.length, ...nachMethodenwert(data.methodenwerte, stunde, step.funktion, reihenfolge, fest));
+          reihenfolge.splice(0, reihenfolge.length, ...nachMethodenwert(data.methodenwerte, werteStunde, step.funktion, reihenfolge, werteFest));
         }
       }
       const versuche = [true, false].flatMap((neu) =>
@@ -2946,8 +2983,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const gewaehlt = blocks.get(chosen.baustein)!;
       const folge = [...new Set(versuche)];
       const platz = folge.indexOf(gewaehlt);
+      const gruende = gruendeFuer(gewaehlt, a, step, step.id === checkStepId && formPasst(gewaehlt));
+      const merkmale = werteStunde && !werteFest.has(gewaehlt.kennung) ? merkmaleFuer(gewaehlt, werteStunde) : [];
+      if (merkmale.length) gruende.dafuer.push(`nach ausgewerteten Unterrichtsbeispielen sprechen dafür: ${merkmale.join(', ')}`);
       const begruendung: MethodenBegruendung = {
-        ...gruendeFuer(gewaehlt, a, step, step.id === checkStepId && formPasst(gewaehlt)),
+        ...gruende,
         platz: platz + 1,
         kandidaten: folge.length,
         ...(platzNachRegeln.has(gewaehlt.kennung) ? { platzNachRegeln: platzNachRegeln.get(gewaehlt.kennung)! } : {}),
@@ -4179,7 +4219,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           }
         }
       }
+      const geplant = new Set((res.schritte || []).map((s) => s.baustein));
+      const grossformen = grossformenFuer(a, ketten.find((k) => k.id === res.kette?.id) ?? ketten[0], geplant);
       return Object.assign(head, res, {
+        ...(grossformen.length ? { grossformen } : {}),
         weitereKetten: ketten.slice(1).map((k) => ({ id: k.id, label: k.label })),
         ...mitNachweis(nachweisWunsch(a, ketten[0])),
         pflichtangaben: pflichtangaben(bewegungsKette(ketten[0]), [

@@ -1,4 +1,4 @@
-import { STUNDENMERKMALE_MIN, ZIELART_NACH_HANDLUNG, type Baustein, type Funktionskette, type MatchResult, type MethodenBegruendung } from '@fmt/core';
+import { STUNDENMERKMALE_MIN, handlungName, type Baustein, type Funktionskette, type MatchResult, type MethodenBegruendung } from '@fmt/core';
 import { STUNDENMERKMAL_FELDER, STUNDENMERKMAL_TITEL } from './mehrAngaben.js';
 import type { ModellLesung } from './textsignale.js';
 
@@ -163,7 +163,7 @@ export function erkannteMerkmale(
     if (code === 'keine-angabe') return 'keine Angabe';
     if (code === 'anderes-fach') return 'anderes Fach';
     if (feld === 'fach') return code;
-    if (feld === 'handlung') return ZIELART_NACH_HANDLUNG[code]?.label ?? code;
+    if (feld === 'handlung') return handlungName(code);
     if (feld === 'kette') return ketten.find((k) => k.id === code)?.label ?? code;
     return labelOf(feld, code);
   };

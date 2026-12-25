@@ -179,3 +179,14 @@ export const ZIELART_NACH_HANDLUNG: Record<string, { zielart: string; ansatz?: s
   'act.present': { zielart: 'gestalten', label: 'Präsentieren' },
   'act.plan': { zielart: 'gestalten', ansatz: ['offen'], label: 'Planen' }
 };
+
+/** Labels of the actions without a goal kind (data/fmt4/vokabulare/actions.json). */
+const HANDLUNG_OHNE_ZIELART: Record<string, string> = {
+  'act.justify': 'Begründen',
+  'act.monitor_adjust': 'Eigenes Vorgehen prüfen und anpassen',
+  'act.give_feedback': 'Rückmeldung geben',
+  'act.ask': 'Fragen stellen'
+};
+
+/** German name of a learning action. */
+export const handlungName = (code: string): string => ZIELART_NACH_HANDLUNG[code]?.label ?? HANDLUNG_OHNE_ZIELART[code] ?? code;

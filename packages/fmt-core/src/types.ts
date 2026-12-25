@@ -879,7 +879,7 @@ export interface MethodenBegruendung {
   /** Place among all candidates tried (1 = first). */
   platz: number;
   kandidaten: number;
-  /** Place before the learned method model reordered the first candidates. */
+  /** Place before the lesson's features (methodenwerte) or the learned method model reordered the candidates. */
   platzNachRegeln?: number;
   /** Up to three candidates placed before it, with the reason they were not taken. */
   davor: Array<{ name: string; grund: string }>;
@@ -937,6 +937,16 @@ export interface PhaseMatchResult extends MatchHead {
   };
 }
 
+/** A large form (r3 and up) that could carry the whole project; a proposal, not part of the plan. */
+export interface GrossformVorschlag {
+  baustein: string;
+  name: string;
+  dauerMin: number;
+  dauerMax: number;
+  /** Features of the request that speak for it, e.g. „Sozialform „Gruppen““. */
+  gruende: string[];
+}
+
 export interface AblaufMatchResult extends MatchHead {
   modus: 'ablauf';
   hinweis?: string;
@@ -970,6 +980,8 @@ export interface AblaufMatchResult extends MatchHead {
    */
   ablaufBefunde?: AblaufBefund[];
   weitereKetten?: Array<{ id: string; label: string }>;
+  /** Large forms that suit the features of the request, best first (only with at least three lesson features). */
+  grossformen?: GrossformVorschlag[];
   /**
    * Short accompanying strand per accompanying goal (selbstregulation, sozial): a proposal to take over, not part of
    * the plan. sprache gets no strand but a note on helps in step 3.
