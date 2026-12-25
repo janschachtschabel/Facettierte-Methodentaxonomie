@@ -3,7 +3,7 @@
  "version": "3.0.0",
  "label_de": "Handlungen: erster fachübergreifender Bestand",
  "closure": "extensible",
- "max_terms_in_this_release": 23,
+ "max_terms_in_this_release": 24,
  "default_decision_use": "descriptive",
  "notes_de": "Offen erweiterbar. Keine Zielhierarchie. Fachverben wie kalibrieren, improvisieren oder übersetzen bleiben mit eigener Definition erhalten, wenn die Oberbegriffe den Auftrag nicht genau tragen.",
  "terms": [
@@ -82,6 +82,35 @@
    "review_status": "proposal_unreviewed",
    "source_refs": [
     "architecture"
+   ]
+  },
+  {
+   "id": "act.predict",
+   "pref_label_de": "Vermuten oder vorhersagen",
+   "definition_de": "Sich vor der Klärung auf eine begründete Erwartung festlegen, die später am Ergebnis, am Text oder an der Beobachtung geprüft wird.",
+   "counterexample_de": "Raten ohne Bezug zu Vorwissen oder Beobachtung genügt nicht; das bekannte Ergebnis nachträglich begründen ist Erklären oder Begründen.",
+   "aliases": [
+    {
+     "label_de": "Hypothese aufstellen",
+     "type": "near",
+     "automatic_label_normalization": false
+    },
+    {
+     "label_de": "vorhersagen",
+     "type": "near",
+     "automatic_label_normalization": false
+    },
+    {
+     "label_de": "voraussagen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Erklären setzt einen bekannten Zusammenhang voraus, Beschreiben bleibt beim Sichtbaren, offenes Erkunden verlangt keine Festlegung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "doi:10.3758/s13423-021-01904-1",
+    "synthetische_szenarien_2026_12_25_jan"
    ]
   },
   {

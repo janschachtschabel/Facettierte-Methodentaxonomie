@@ -38,6 +38,8 @@ const MUSTER: Array<[string, RegExp]> = [
   ['act.compare', /\bvergleich(?:en|t|e)\b|\w+vergleich\b/],
   ['act.analyse', new RegExp(String.raw`\banalysier\w*|\binterpretier\w*|\bdeuten\b|\b${DARSTELLUNG_LESEN}\s+lesen\b|\b${DARSTELLUNG_ZEICHNEN}(?:\s+\([^)]*\))?\s+zeichnen\b`)],
   ['act.describe', /\bbeschreib(?:en|t|e)\b/],
+  // „vermuten“ nur in der Mehrzahl oder als Auftrag: „ich vermute“ und „vermutlich“ sagt die Lehrkraft über die Klasse.
+  ['act.predict', /(?<!\bwir\s)\bvermuten\b|\bvermutung\w*\s+(?:\w+\s+){0,3}(?:aussern|sammeln|aufstellen|formulieren|notieren|anstellen)\b|\b(?:aussern|sammeln|formulieren|notieren)\s+(?:\w+\s+){0,2}vermutung\w*|\bhypothese\w*\s+(?:\w+\s+){0,3}(?:bilden|aufstellen|formulieren|entwickeln)\b|\b(?:bilden|formulieren|entwickeln)\s+(?:\w+\s+){0,2}hypothese\w*|\b(?:vorhersagen|voraussagen)\b|\bsagen\s+(?:\w+\s+){0,4}(?:voraus|vorher)\b/],
   ['act.explain', /\berklar(?:en|t|e)\b|\berlauter\w*|\bzusammenfass(?:en|t)\b|\bfassen\s+(?:\w+\s+){0,2}zusammen\b/],
   ['act.investigate', /\buntersuch(?:en|t|e)\b|\bexperimentier\w*|\bversuche?\s+durchfuhr\w*|\bmess(?:en|t)\b|\brecherchier\w*|\bherausfind\w*|\bfinden\s+(?:\w+\s+){0,2}heraus\b|\bausprobier\w*|\bselbst\s+(?:\w+\s+)?losen\b|\bforsch(?:en|t)\b/],
   ['act.explore', /\berkund(?:en|et)\b/],
@@ -71,7 +73,7 @@ function vonLernenden(t: string, at: number, handlung: string): boolean {
 }
 
 /** Handlungen, die zur eigentlichen Arbeit hinführen: neben einer anderen stehen sie an zweiter Stelle. */
-const VORBEREITEND = new Set(['act.read', 'act.plan', 'act.listen_watch']);
+const VORBEREITEND = new Set(['act.read', 'act.plan', 'act.listen_watch', 'act.predict']);
 
 /**
  * Bis zu zwei Lernhandlungen in der Reihenfolge des Texts. `t` ist der gefaltete Text ohne verneinte Stellen. Eine

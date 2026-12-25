@@ -457,6 +457,18 @@
       }
     },
     {
+      "facette": "performance.action",
+      "wert": "act.predict",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
       "facette": "task.solution_path",
       "wert": "path.prescribed",
       "rolle": "angebot",
@@ -641,7 +653,8 @@
         "akteur": "lernende",
         "handlungen": [
           "act.ask",
-          "act.justify"
+          "act.justify",
+          "act.predict"
         ],
         "afb": 2,
         "review": "unreviewed",

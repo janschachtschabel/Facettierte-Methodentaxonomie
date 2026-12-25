@@ -10,6 +10,7 @@ Offen erweiterbar. Keine Zielhierarchie. Fachverben wie kalibrieren, improvisier
 | `act.observe` | Beobachten | Einen bezeichneten Gegenstand gezielt wahrnehmen und relevante Merkmale aufnehmen. |  |
 | `act.recall` | Abrufen | Eine Information oder Vorgehensweise aus dem Gedächtnis verfügbar machen. |  |
 | `act.describe` | Beschreiben | Merkmale oder einen Verlauf nachvollziehbar darstellen, ohne notwendigerweise Ursachen zu erklären. |  |
+| `act.predict` | Vermuten oder vorhersagen | Sich vor der Klärung auf eine begründete Erwartung festlegen, die später am Ergebnis, am Text oder an der Beobachtung geprüft wird. |  |
 | `act.explain` | Erklären | Einen Zusammenhang durch nachvollziehbare Beziehungen, Gründe oder Mechanismen verständlich machen. |  |
 | `act.compare` | Vergleichen | Mindestens zwei Gegenstände anhand benannter oder zu entwickelnder Vergleichspunkte gegenüberstellen. |  |
 | `act.analyse` | Analysieren | Einen Gegenstand unter einer Frage in Bestandteile und Beziehungen erschließen. |  |

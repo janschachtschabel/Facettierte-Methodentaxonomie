@@ -91,10 +91,23 @@
     "erinnern"
   ],
   "vorbedingung": [],
-  "nachbedingung": [],
-  "ungeeignetBeiStufe": [
-    "primar"
+  "nachbedingung": [
+    "erstwissen-ungesichert"
   ],
+  "ungeeignetBeiStufe": [
+    "sek1",
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Beschrieben und in den ausgewerteten Abläufen verwendet für junge Kinder.",
+      "grundlage": "S",
+      "quelle": "Synthetic German Lesson Plan Corpus 2026"
+    }
+  },
   "dauerMin": 5,
   "dauerMax": 20,
   "gruppeMin": 3,

@@ -90,12 +90,6 @@
   ],
   "vorbedingung": [],
   "nachbedingung": [],
-  "ungeeignetBeiStufe": [
-    "sek1",
-    "sek2",
-    "berufsbildung",
-    "erwachsenenbildung"
-  ],
   "dauerMin": 5,
   "dauerMax": 25,
   "gruppeMin": 1,

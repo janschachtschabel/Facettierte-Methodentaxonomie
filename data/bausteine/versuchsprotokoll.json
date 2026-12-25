@@ -30,7 +30,8 @@
   ],
   "handlungNeben": [
     "act.explain",
-    "act.investigate"
+    "act.investigate",
+    "act.predict"
   ],
   "aufgabentyp": [
     "erarbeitung",

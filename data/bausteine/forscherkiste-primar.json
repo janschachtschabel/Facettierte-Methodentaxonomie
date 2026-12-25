@@ -33,7 +33,8 @@
   ],
   "handlungNeben": [
     "act.compare",
-    "act.describe"
+    "act.describe",
+    "act.predict"
   ],
   "aufgabentyp": [
     "erarbeitung"

@@ -614,6 +614,18 @@
       "entschieden_von": "claude"
     },
     {
+      "facette": "performance.action",
+      "wert": "act.predict",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
       "facette": "task.solution_path",
       "wert": "path.prescribed",
       "rolle": "angebot",
@@ -719,7 +731,8 @@
         "text": "Forscherfrage gemeinsam klären und Vermutungen per Handzeichen oder Bildkarte sammeln",
         "akteur": "lehrkraft_leitet",
         "handlungen": [
-          "act.ask"
+          "act.ask",
+          "act.predict"
         ],
         "afb": 1,
         "review": "unreviewed",

@@ -201,6 +201,18 @@
       }
     },
     {
+      "facette": "performance.action",
+      "wert": "act.predict",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
       "facette": "subject.area",
       "wert": "mathe-informatik",
       "rolle": "angebot",
@@ -474,19 +486,19 @@
     },
     {
       "facette": "education.sector",
-      "wert": "primar",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
-    },
-    {
-      "facette": "education.sector",
-      "wert": "sek1",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "wert": {
+        "sectors": [
+          "sector.school"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
     }
   ],
   "komposition": {
@@ -518,7 +530,8 @@
         "text": "Schätzen und den Schätzwert begründen.",
         "akteur": "lernende",
         "handlungen": [
-          "act.justify"
+          "act.justify",
+          "act.predict"
         ],
         "afb": null,
         "review": "unreviewed",

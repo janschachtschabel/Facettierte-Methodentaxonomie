@@ -86,6 +86,7 @@ const HANDLUNG: Record<string, Record<string, number>> = {
   'act.observe': { erfahrung: 1 },
   'act.recall': { uebung: 1 },
   'act.describe': { erarbeitung: 1 },
+  'act.predict': { einstieg: 1 },
   'act.explain': { erarbeitung: 1 },
   'act.compare': { erarbeitung: 1 },
   'act.analyse': { erarbeitung: 1 },

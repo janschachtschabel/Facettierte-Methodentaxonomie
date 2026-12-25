@@ -3767,6 +3767,110 @@
       "soll_4_0": [],
       "varianten": [],
       "quelle": "Rosenshine 2012 (Principles of Instruction, American Educator 36(1)): angeleitete Übung mit Verständnisprüfung vor selbstständiger Übung. Dort führt die Lehrkraft, das gemeinsame Festhalten der Regel ist nicht eigens belegt. Anlass: Synthetische Unterrichtsplanungen (Entwurf, PR 92)"
+    },
+    {
+      "id": "sequence.under_three_group_time",
+      "label": "Angebot für Kinder unter drei",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette angebot-unter-drei, Entwurf 2026-12-25), nur auf ausdrückliche Wahl",
+      "kette_2_1": "angebot-unter-drei",
+      "zielart": [
+        "erfahrung"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "ukd1",
+          "label": "Ankommen und gemeinsam beginnen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "methoden": [
+            "anfangs-abschlussritual"
+          ]
+        },
+        {
+          "id": "ukd2",
+          "label": "Gegenstand oder Handlung zeigen und Neugier wecken",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true,
+          "methoden": [
+            "stummer-impuls"
+          ]
+        },
+        {
+          "id": "ukd3",
+          "label": "Frei erkunden und mitmachen, Zuschauen ist erlaubt",
+          "funktionen": [
+            "erwerb",
+            "verstehen"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 40,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "fakten"
+          ],
+          "methoden": [
+            "sinneserkundung",
+            "handlungsbegleitendes-sprechen"
+          ],
+          "nachweis": true
+        },
+        {
+          "id": "ukd4",
+          "label": "In einem weiteren Zugang wiederholen",
+          "funktionen": [
+            "erwerb",
+            "anwendung"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "wissensart": [
+            "psychomotorik",
+            "fakten"
+          ],
+          "methoden": [
+            "bewegungslied-geschichte"
+          ]
+        },
+        {
+          "id": "ukd5",
+          "label": "Ruhig ausklingen, aufräumen und verabschieden",
+          "funktionen": [
+            "orientierung",
+            "konsolidierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "methoden": [
+            "anfangs-abschlussritual"
+          ]
+        }
+      ],
+      "nachweis": {
+        "ereignis": "ukd3",
+        "begruendung": "Keine Lernkontrolle: Die Fachkraft beobachtet beim freien Erkunden, was die Kinder tun und wofür sie sich interessieren."
+      },
+      "soll_4_0": [],
+      "varianten": [],
+      "zeitanteile": "Startwerte, nicht kalibriert",
+      "quelle": "Dreiteiliger Ablauf der Gruppenzeit mit Material für Kleinkinder: Einstieg mit kurzem Impuls, freies Erkunden mit Begleitung, Ausklang nach den Signalen der Kinder (HighScope Educational Foundation 2022, Infant and Toddler Group Times With Materials). Freiwilligkeit, Wiederholung und sprachliche Begleitung nach den Handlungsempfehlungen für die Arbeit mit Kindern unter drei Jahren (Niedersächsisches Kultusministerium 2012). Gleichbleibendes Begrüßungs- und Abschiedslied nach dem Arbeitsmaterial Baby-Kirchen-Lieder der EKBO. Belegt ist die Verwendung, keine Wirkung; der Wechsel in einen weiteren Zugang ist aus den Unterrichtsabläufen abgeleitet. Anlass: Synthetische Unterrichtsplanungen (Entwurf, 2026-12-25)"
     }
   ]
 }

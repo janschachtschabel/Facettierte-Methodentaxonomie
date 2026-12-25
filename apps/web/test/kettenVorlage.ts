@@ -425,6 +425,13 @@ export function createChainPreset(zieltyp: string, bundle: CatalogBundle): Arran
       E('abrufquiz', 10, { kettenschritt: 'dif4' }),
       { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 3, abstand: 'P2D', dauerMin: 6, ausserhalbBudget: true }
     ],
+    'angebot-unter-drei': [
+      E('anfangs-abschlussritual', 5, { kettenschritt: 'ukd1' }),
+      E('stummer-impuls', 5, { kettenschritt: 'ukd2' }),
+      E('sinneserkundung', 20, { kettenschritt: 'ukd3' }),
+      E('bewegungslied-geschichte', 10, { kettenschritt: 'ukd4' }),
+      E('anfangs-abschlussritual', 5, { kettenschritt: 'ukd5' })
+    ],
     spielbasiert: [
       E('blitzlicht', 10, { kettenschritt: 'spi1' }),
       E('kooperatives-skript', 45, { kettenschritt: 'spi2' }),
@@ -493,7 +500,7 @@ export function createChainPreset(zieltyp: string, bundle: CatalogBundle): Arran
   if (entwurf2026[zieltyp]) {
     return {
       ...base,
-      kontext: { bildungsstufe: 'sek1', vorwissen: 'mittel', zeitbudgetMin: 90 },
+      kontext: { bildungsstufe: zieltyp === 'angebot-unter-drei' ? 'primar' : 'sek1', vorwissen: 'mittel', zeitbudgetMin: 90 },
       ablauf: { typ: 'Sequenz', teile: entwurf2026[zieltyp] }
     };
   }

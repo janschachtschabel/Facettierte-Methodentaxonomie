@@ -31,7 +31,8 @@
   "handlung": [
     "act.observe",
     "act.justify",
-    "act.explain"
+    "act.explain",
+    "act.predict"
   ],
   "handlungNeben": [
     "act.judge",

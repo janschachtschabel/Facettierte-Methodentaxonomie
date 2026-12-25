@@ -32,7 +32,8 @@
     "act.analyse",
     "act.explain",
     "act.monitor_adjust",
-    "act.present"
+    "act.present",
+    "act.predict"
   ],
   "aufgabentyp": [
     "erarbeitung",

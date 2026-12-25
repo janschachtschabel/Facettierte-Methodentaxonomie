@@ -2593,5 +2593,23 @@
     "gruppe": "teilgruppen",
     "grund": "a",
     "beleg": "Neue Lernhandlung act.communicate an Kugellager (Entscheidung 2026-12-17, Kettenfix) erscheint in den Handlungen der Variante; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "teilgruppen:sehen-erklaeren-assistiv",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "Neue Lernhandlung act.predict an Reziprokes Lesen, dort ist Vorhersagen eine der vier Strategien (Entscheidung 2026-12-25), erscheint in den Handlungen der Variante; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "teilgruppen:sehen-lesen-assistiv",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "Neue Lernhandlung act.predict an Reziprokes Lesen, dort ist Vorhersagen eine der vier Strategien (Entscheidung 2026-12-25), erscheint in den Handlungen der Variante; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "teilgruppen:zustimmung",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "Neue Lernhandlung act.predict an Reziprokes Lesen, dort ist Vorhersagen eine der vier Strategien (Entscheidung 2026-12-25), erscheint in den Handlungen der Variante; die Abweichung kommt aus den Katalogdaten"
   }
 ]
