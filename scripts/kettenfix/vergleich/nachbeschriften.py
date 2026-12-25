@@ -35,6 +35,7 @@ NEUE = {
     'lernhandlung': ['act.predict'],
 }
 KETTE = 'angebot-unter-drei'
+FEINE = {'act.write': 'Schreiben', 'act.translate': 'Übersetzen'}  # Merkmalswerte ohne eigenen Eintrag in actions.json
 VERMUTEN = re.compile(r'\bvermut|vorherzusag|\bvorhersag|\bvoraussag|\bprognos|\bprognost|\bhypothes', re.I)
 KRIPPE = re.compile(r'\bkrippe|\bunter[ -]?(?:3|drei)\b(?! ?(?:Personen|Minuten|Stunden))|\bU3\b', re.I)
 JAHRE = re.compile(r'\b(\d)\s*(?:[-–]|bis)\s*(\d)\s*(?:Jahre|jährig)', re.I)
@@ -43,7 +44,10 @@ MONATE = re.compile(r'\b\d+\s*(?:[-–]|bis)\s*(\d+)\s*Monate', re.I)
 
 def unter_drei(text):
     """Ob der Kopf des Ablaufs Kinder unter drei Jahren nennt."""
-    return bool(KRIPPE.search(text) or any(int(bis) <= 3 for _, bis in JAHRE.findall(text)) or any(int(m) <= 36 for m in MONATE.findall(text)))
+    alter = [int(bis) for _, bis in JAHRE.findall(text)]
+    if any(bis <= 3 for bis in alter) or any(int(m) <= 36 for m in MONATE.findall(text)):
+        return True
+    return bool(KRIPPE.search(text)) and not alter and not re.search(r'\bKlasse\b', text)  # sonst ist es eine Weihnachtskrippe
 
 
 def fragen(eingaben, ergebnisse, schwelle=6, kopf=300):
@@ -87,7 +91,7 @@ def eintraege(x):
 
 def packe(liste, groesse):
     """Je Paket ein „Fall“ für beschriften.py; bezug führt jede Frage zu ihrem Ablauf zurück."""
-    namen = {**{k: h['pref_label_de'] for k, h in handlungen().items()}, **{k['id']: k['label'] for k in lade('ketten.json')}}
+    namen = {**FEINE, **{k: h['pref_label_de'] for k, h in handlungen().items()}, **{k['id']: k['label'] for k in lade('ketten.json')}}
     pakete = []
     for i in range(0, len(liste), groesse):
         stellen = []

@@ -45,6 +45,12 @@ class Auswahl(unittest.TestCase):
         for t in ('Alter 3–6 Jahre', 'Dauer 2 Jahre Ausbildung', 'Klasse 1 bis 2', 'Alter 2–6 Jahre', 'unter 30 Personen'):
             self.assertFalse(unter_drei(t), t)
 
+    def test_weihnachtskrippe_ist_keine_kinderkrippe(self):
+        for t in ('Wir gestalten eine Krippenlandschaft, Altersgruppe: 3–6 Jahre', 'Religion – Klasse 3/4, Thema: Krippenfiguren',
+                  'Klasse 1/2: Vom Stall zur Weihnachtskrippe. Warum stellen viele eine Krippe auf?'):
+            self.assertFalse(unter_drei(t), t)
+        self.assertTrue(unter_drei('Weihnachten in der Krippe, 2–3 Jahre'))
+
     def test_fehlendes_ergebnis_wird_uebergangen(self):
         self.assertEqual(fragen([eingabe((1, 'methode', 'a'))], []), [])
 
@@ -62,6 +68,12 @@ class Lauf(unittest.TestCase):
         with tempfile.TemporaryDirectory() as o:
             stand = arbeite([paket], os.path.join(o, 'a.jsonl'), lambda f: ([antwort], {}), {}, grenze=10**9)
         self.assertEqual((stand['fertig'], stand['offen']), (1, {}))
+
+    def test_feine_handlungen_ohne_eintrag_im_vokabular_haben_einen_namen(self):
+        for k in ('act.write', 'act.translate'):
+            m = {'handlung': k, 'kette': 'experiment'}
+            paket, = packe(fragen([eingabe()], [ergebnis(anfrage='Vermutungen aufschreiben', merkmale=m)]), 40)
+            self.assertRegex(paket['stellen'][0]['kandidaten'][0], rf'^{k}: \w+')
 
     def test_ein_paket_mischt_die_arten_nicht_durcheinander(self):
         f = [{'fall': f'u-{i}', 'nr': 1, 'art': 'methode', 'text': 't'} for i in range(5)]
