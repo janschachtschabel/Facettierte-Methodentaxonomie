@@ -68,20 +68,13 @@ if (process.env.FMT_STUNDENLESER_SIM) {
   const nachText = new Map(faelle.map((f) => [f.text, vorhersage[f.fall]]));
   const s = Number(process.env.FMT_STUNDENLESER_SCHWELLE);
   if (Number.isFinite(s) && process.env.FMT_STUNDENLESER_SCHWELLE) store.stundenleserSchwelle = s;
-  // Die Vorhersagen nennen je Ziel nur die drei stärksten Klassen: der Rest verteilt sich gleich auf die übrigen Ketten.
-  const ketten: string[] = store.bundle.ketten.map((k: any) => k.id);
-  const verteilungAus = (v: any) => {
-    const oben: Record<string, number> = Object.fromEntries(v.top3 ?? [[v.wert, v.p]]);
-    const rest = Math.max(1 - Object.values(oben).reduce((a, b) => a + b, 0), 0) / (ketten.length - Object.keys(oben).length);
-    return Object.fromEntries(ketten.map((k) => [k, oben[k] ?? rest]));
-  };
   store.stundenleser = {
     modelId: 'sim',
     koepfe: { ziele: [], klassen: {}, max_len: 0 },
     lies: async (text: string) => {
       const d = nachText.get(text);
       if (!d) return {};
-      return Object.fromEntries(Object.entries(d).filter(([k, v]: any) => k !== 'fall' && v?.wert).map(([k, v]: any) => [k, { wert: v.wert, p: v.p, ...(k === 'kette' ? { verteilung: verteilungAus(v) } : {}) }]));
+      return Object.fromEntries(Object.entries(d).filter(([k, v]: any) => k !== 'fall' && v?.wert).map(([k, v]: any) => [k, { wert: v.wert, p: v.p, ...(v.top3 ? { verteilung: Object.fromEntries(v.top3) } : {}) }]));
     }
   };
 }

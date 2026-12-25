@@ -28,7 +28,7 @@ describe('Stundenleser (lokaler Merkmalsleser, Kettenfix 2026-12-17)', () => {
       sozialform: Float32Array.from([0.1, 0.3, 0.6]),
       handlung: Float32Array.from([0.55, 0.45])
     });
-    expect(l.ausgangspunkt).toEqual({ wert: 'sachfrage', p: expect.closeTo(0.8, 5) });
+    expect(l.ausgangspunkt).toMatchObject({ wert: 'sachfrage', p: expect.closeTo(0.8, 5) });
     expect(l.sozialform.wert).toBe('einzeln');
     expect(l.handlung.wert).toBe('act.explain');
   });
@@ -45,10 +45,10 @@ describe('Stundenleser (lokaler Merkmalsleser, Kettenfix 2026-12-17)', () => {
     expect(felderAusLesung(l, { weltbezug: [] }, 0.5, ['weltbezug'])).toEqual({ weltbezug: ['gegenstand', 'andere'] });
   });
 
-  it('der Kopf „kette“ nennt dazu die ganze Verteilung', () => {
-    const l = lesungAusAusgaben({ ziele: ['kette', 'vorlauf'], klassen: { kette: ['a', 'b'], vorlauf: ['x', 'y'] }, max_len: 8 }, { kette: new Float32Array([0.25, 0.75]), vorlauf: new Float32Array([1, 0]) });
-    expect(l.kette).toEqual({ wert: 'b', p: 0.75, verteilung: { a: 0.25, b: 0.75 } });
-    expect(l.vorlauf.verteilung).toBeUndefined();
+  it('Köpfe mit einem Wert nennen dazu die Verteilung ab einem Prozent', () => {
+    const l = lesungAusAusgaben({ ziele: ['vorlauf'], klassen: { vorlauf: ['x', 'y', 'z'] }, max_len: 8 }, { vorlauf: new Float32Array([0.25, 0.745, 0.005]) });
+    expect(l.vorlauf.wert).toBe('y');
+    expect(Object.keys(l.vorlauf.verteilung ?? {})).toEqual(['x', 'y']);
   });
 
   it('die Angabe „keine-angabe“ füllt kein Feld', () => {

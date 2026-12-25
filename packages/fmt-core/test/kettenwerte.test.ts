@@ -40,25 +40,21 @@ describe('Wertebasierte Kettenwahl', () => {
     expect(r?.kette).toBe('a');
   });
 
-  it('verrechnet die Kettenschätzung des Lesers gleichgewichtig mit den Werten', () => {
-    const werte = { stundenfunktion: 'diagnose', ausgangspunkt: 'lernstand', sozialform: 'einzeln' };
-    // Einig oder unentschieden: die Werte entscheiden. Klar dagegen: die Schätzung überstimmt.
-    expect(werteKette(klein, werte, undefined, { a: 0.4, d: 0.3, k: 0.3 })?.kette).toBe('d');
-    const r = werteKette(klein, werte, undefined, { a: 0.02, d: 0.02, k: 0.96 });
-    expect(r?.kette).toBe('k');
-    expect(r?.mitLeser).toBe(true);
-    expect(werteKette(klein, werte)?.mitLeser).toBeUndefined();
+  it('gelesene Merkmale zählen mit ihrer Wahrscheinlichkeit, nicht nur der stärkste Wert', () => {
+    const v = { stundenfunktion: { diagnose: 0.5, ueben: 0.5 }, ausgangspunkt: { lernstand: 1 }, sozialform: { einzeln: 1 } };
+    const hart = { stundenfunktion: 'diagnose', ausgangspunkt: 'lernstand', sozialform: 'einzeln' };
+    const beitrag = (r: ReturnType<typeof werteKette>) => r?.gruende.find((g) => g.feld === 'stundenfunktion')?.beitrag ?? 0;
+    const weich = werteKette(klein, {}, undefined, v);
+    expect(weich?.kette).toBe('d');
+    expect(beitrag(weich)).toBeCloseTo(beitrag(werteKette(klein, hart)) / 2);
   });
 
-  it('eine Kette, die nur der Leser kennt, ist wählbar; eine nicht erlaubte nicht', () => {
-    const werte = { stundenfunktion: 'neu', ausgangspunkt: 'neu', sozialform: 'neu' };
-    expect(werteKette(klein, werte, undefined, { a: 0.0005, neu: 0.9995 })?.kette).toBe('neu');
-    expect(werteKette(klein, werte, (id) => id !== 'neu', { a: 0.0005, neu: 0.9995 })?.kette).not.toBe('neu');
-  });
-
-  it('ohne drei Stundenmerkmale zählt nur eine sichere Kettenschätzung', () => {
-    expect(werteKette(klein, {}, undefined, { a: 0.1, d: 0.1, k: 0.8 })?.kette).toBe('k');
-    expect(werteKette(klein, {}, undefined, { a: 0.35, d: 0.25, k: 0.4 })).toBeNull();
+  it('eine Verteilung ersetzt den einzelnen Wert desselben Merkmals und nennt jedes Merkmal nur einmal als Grund', () => {
+    const v = { stundenfunktion: { diagnose: 0.9, neu: 0.1 }, ausgangspunkt: { lernstand: 0.6, neu: 0.4 }, sozialform: { einzeln: 1 } };
+    const r = werteKette(klein, { stundenfunktion: 'neu' }, undefined, v);
+    expect(r?.kette).toBe('d');
+    const felder = r?.gruende.map((g) => g.feld) ?? [];
+    expect(new Set(felder).size).toBe(felder.length);
   });
 
   it('unbekannte Werte tragen nichts bei und werfen nicht', () => {

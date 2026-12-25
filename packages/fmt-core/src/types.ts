@@ -761,12 +761,6 @@ export interface MatchFieldDef {
   werte?: Array<{ code: string; label: string }>;
 }
 
-/** Reading of the Stundenleser for the chain choice: Stundenmerkmale and zielart, and its probability per chain. */
-export interface Kettenleser {
-  werte: Record<string, unknown>;
-  ketten: Record<string, number>;
-}
-
 export interface MatchRequest {
   text?: string;
   modus?: 'phase' | 'ablauf';
@@ -805,8 +799,8 @@ export interface MatchRequest {
   bevorzugt?: string[];
   /** Optional precomputed semantic similarity scores (0..1) per method kennung (e.g. from Model2Vec). */
   semanticScores?: Record<string, number>;
-  /** What the server's local reader (Stundenleser) read from the text; only the chain choice uses it. */
-  kettenleser?: Kettenleser;
+  /** What the server's local reader (Stundenleser) read per feature, with probabilities; only the chain choice uses it. */
+  merkmalsverteilung?: Record<string, Record<string, number>>;
   /** Learning action of FMT 3.0 (F03, e.g. act.execute_procedure): without a goal kind it chooses the chain. */
   handlung?: string;
   maxTechnik?: string;

@@ -67,25 +67,30 @@ describe('mitTextsignalen: Signale des Servers in der Anfrage', () => {
   });
 });
 
-describe('Kettenwahl mit der Lesung des lokalen Modells (kettenleser)', () => {
+describe('Kettenwahl mit den gelesenen Merkmalen und ihren Wahrscheinlichkeiten (merkmalsverteilung)', () => {
   const text = 'Biologie, Klasse 7, 45 Minuten. Thema: Fotosynthese.';
-  const werte = { ausgangspunkt: 'streitfrage', arbeitsgegenstand: 'positionen', hauptarbeitsform: 'diskutieren-abwaegen', zielart: 'urteilen' };
-  const leser = { werte, ketten: { urteilsbildung: 0.9, konzeptaufbau: 0.1 } };
+  const v = {
+    ausgangspunkt: { streitfrage: 0.9, sachfrage: 0.1 },
+    arbeitsgegenstand: { positionen: 0.9, sachinformation: 0.1 },
+    hauptarbeitsform: { 'diskutieren-abwaegen': 0.9, 'zuhoeren-erarbeiten': 0.1 },
+    zielart: { urteilen: 0.9, konzepte: 0.1 }
+  };
 
-  it('wählt die Kette aus Werten und Schätzung, ohne andere Angaben der Anfrage zu setzen', () => {
-    const r = matcher.zuordnen({ text, modus: 'ablauf', kettenleser: leser });
+  it('wählt die Kette aus den Merkmalen, nennt sie als Grund und setzt keine andere Angabe', () => {
+    const r = matcher.zuordnen({ text, modus: 'ablauf', merkmalsverteilung: v });
     expect(r.modus === 'ablauf' && r.kette?.id).toBe('urteilsbildung');
+    expect(JSON.stringify(r)).toContain('tragend');
     expect(r.kriterien).not.toHaveProperty('ausgangspunkt');
   });
 
   it('eine vorgegebene Kette bleibt', () => {
-    const r = matcher.zuordnen({ text, modus: 'ablauf', zieltyp: 'konzeptaufbau', kettenleser: leser });
+    const r = matcher.zuordnen({ text, modus: 'ablauf', zieltyp: 'konzeptaufbau', merkmalsverteilung: v });
     expect(r.modus === 'ablauf' && r.kette?.id).toBe('konzeptaufbau');
   });
 
-  it('mitTextsignalen reicht die Lesung weiter, eine gesetzte bleibt', () => {
-    expect(mitTextsignalen({ text }, { text, kettenleser: leser }, {}).kettenleser).toEqual(leser);
-    const eigen = { werte: {}, ketten: { prozedur: 1 } };
-    expect(mitTextsignalen({ text, kettenleser: eigen }, { text, kettenleser: leser }, {}).kettenleser).toEqual(eigen);
+  it('mitTextsignalen lässt Merkmale weg, die die Anfrage selbst nennt', () => {
+    const out = mitTextsignalen({ text, zielart: 'konzepte' }, { text, merkmalsverteilung: v }, {});
+    expect(Object.keys(out.merkmalsverteilung ?? {})).toEqual(['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform']);
+    expect(mitTextsignalen({ text, zieltyp: 'konzeptaufbau' }, { text, merkmalsverteilung: v }, {}).merkmalsverteilung).toBeUndefined();
   });
 });

@@ -1,5 +1,3 @@
-import type { Kettenleser } from '@fmt/core';
-
 /** What the server reads from a text beyond the core (POST /api/text-signals): verb rules and, when loaded, the text model. */
 export interface Textsignale {
   text: string;
@@ -9,8 +7,8 @@ export interface Textsignale {
   felder?: Record<string, string | string[]>;
   /** Methods whose learning action fits the text, best first. */
   bevorzugt?: string[];
-  /** Reading of the server's Stundenleser for the chain choice. */
-  kettenleser?: Kettenleser;
+  /** Features the server's Stundenleser read, each value with its probability (for the chain choice). */
+  merkmalsverteilung?: Record<string, Record<string, number>>;
 }
 
 type Abruf = (url: string, init: RequestInit) => Promise<Pick<Response, 'ok' | 'json'>>;
@@ -26,7 +24,7 @@ export async function holeTextsignale(text: string, fach: string, abruf: Abruf, 
       signal
     });
     if (!res.ok) return null;
-    const j = (await res.json()) as { zielart?: unknown; semanticScores?: unknown; felder?: unknown; bevorzugt?: unknown; kettenleser?: Partial<Kettenleser> };
+    const j = (await res.json()) as { zielart?: unknown; semanticScores?: unknown; felder?: unknown; bevorzugt?: unknown; merkmalsverteilung?: unknown };
     const istWert = (v: unknown) => typeof v === 'string' || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
     const felder =
       j.felder && typeof j.felder === 'object' ? Object.fromEntries(Object.entries(j.felder as Record<string, unknown>).filter(([, v]) => istWert(v))) : undefined;
@@ -41,7 +39,9 @@ export async function holeTextsignale(text: string, fach: string, abruf: Abruf, 
       ...(scores && Object.keys(scores).length ? { semanticScores: scores as Record<string, number> } : {}),
       ...(felder && Object.keys(felder).length ? { felder: felder as Record<string, string | string[]> } : {}),
       ...(bevorzugt.length ? { bevorzugt } : {}),
-      ...(j.kettenleser?.werte && j.kettenleser.ketten ? { kettenleser: { werte: j.kettenleser.werte, ketten: j.kettenleser.ketten } } : {})
+      ...(j.merkmalsverteilung && typeof j.merkmalsverteilung === 'object'
+        ? { merkmalsverteilung: j.merkmalsverteilung as Record<string, Record<string, number>> }
+        : {})
     };
   } catch {
     return null;
