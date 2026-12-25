@@ -84,9 +84,9 @@ class Lauf(unittest.TestCase):
 
 
 class Uebernahme(unittest.TestCase):
-    def nimm(self, ein, erg, *antworten):
+    def nimm(self, ein, erg, *antworten, **schalter):
         pakete = packe(fragen([ein], [erg]), 40)
-        neu, zahl = uebernimm([erg], pakete, [{'fall': pakete[0]['fall'], 'stellen': list(antworten)}])
+        neu, zahl = uebernimm([erg], pakete, [{'fall': pakete[0]['fall'], 'stellen': list(antworten)}], **schalter)
         return neu[0], zahl
 
     def test_neues_element_nur_wenn_es_besser_passt(self):
@@ -96,6 +96,16 @@ class Uebernahme(unittest.TestCase):
         self.assertEqual(neu['stellen'], [[1, 'sinneserkundung', 8], [2, 'm', 4, 6, 'x'], [3, 'm', 4, 6, 'x']])
         self.assertEqual(zahl['methode'], 1)
         self.assertEqual(erg['stellen'][0][1], 'm')  # Eingabe bleibt unverändert
+
+    def test_unter_der_schwelle_bleibt_das_alte(self):
+        ein = eingabe((1, 'methode', 'a'), (2, 'lernhandlung', 'Vermuten: b'), (3, 'ansatz', 'c'))
+        erg = ergebnis(stellen=[[1, 'm', 3, 6, 'x'], [2, None, None, 'ungültig'], [3, None, 0, 7, 'y']])
+        antworten = [1, 'sinneserkundung', 5], [2, 'act.predict', 6], [3, 'approach.minimale-hilfe', 5]
+        neu, zahl = self.nimm(ein, erg, *antworten)
+        self.assertEqual(neu['stellen'], [[1, 'm', 3, 6, 'x'], [2, 'act.predict', 6], [3, None, 0, 7, 'y']])
+        self.assertEqual(dict(zahl), {'lernhandlung': 1})
+        neu, _ = self.nimm(ein, erg, *antworten, ab=5)
+        self.assertEqual([x[1] for x in neu['stellen']], ['sinneserkundung', 'act.predict', 'approach.minimale-hilfe'])
 
     def test_haupthandlung_und_kette(self):
         erg = ergebnis(anfrage='Vermutungen in der Krippe')
