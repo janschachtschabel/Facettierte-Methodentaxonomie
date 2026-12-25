@@ -175,8 +175,8 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
   });
 
   it('B3: mit genannter Zeit bleibt der bisherige Hinweis', async () => {
-    const p = await rest({ text: 'Deutsch Klasse 1, 22 Kinder, 20 Minuten, Bildergeschichte beschreiben' });
+    const p = await rest({ text: 'Deutsch Klasse 1, 22 Kinder, 8 Minuten, Bildergeschichte beschreiben' });
     expect(p.modus).toBe('phase');
-    expect(p.hinweis).toMatch(/^20 Minuten reichen nicht für einen vollständigen Ablauf/);
+    expect(p.hinweis).toMatch(/^8 Minuten reichen nicht für einen vollständigen Ablauf/);
   });
 });

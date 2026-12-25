@@ -2399,6 +2399,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   }
 
   function ablauf(a: MatchRequest, kette: Funktionskette): AblaufErgebnis {
+    const r = ablaufVersuche(a, kette, false);
+    // A short lesson is planned without looking ahead, so early methods can take the time of the later steps. If the plan
+    // runs over, plan again with the minimum of every later step kept free; a plan that then fits as completely wins.
+    const budget = given(a.zeitMin) ? Number(a.zeitMin) : null;
+    if (budget == null || budget >= KLEMME_AB_MIN || (r.pruefung?.dauerMin ?? 0) <= budget) return r;
+    const knapp = ablaufVersuche(a, kette, true);
+    const passt = (knapp.pruefung?.dauerMin ?? Infinity) <= budget && knapp.pruefung?.gueltig === true;
+    return passt && knapp.offen.length <= r.offen.length ? knapp : r;
+  }
+
+  function ablaufVersuche(a: MatchRequest, kette: Funktionskette, zeitHalten: boolean): AblaufErgebnis {
     const reserve = new Map<string, number>();
     // The steps actually planned: with an added check step (zusatz), which kette.schritte does not hold.
     const steps = planSteps(kette, a);
@@ -2407,7 +2418,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     let best: AblaufErgebnis | null = null;
     for (let pass = 0; pass < 3; pass++) {
       const bedarf = new Map<string, number>();
-      const r = ablaufEinmal(a, kette, reserve, bedarf);
+      const r = ablaufEinmal(a, kette, reserve, bedarf, zeitHalten);
       if (
         !best ||
         r.offen.length < best.offen.length ||
@@ -2425,7 +2436,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     a: MatchRequest,
     kette: Funktionskette,
     zeitReserve: ReadonlyMap<string, number>,
-    zeitBedarf: Map<string, number>
+    zeitBedarf: Map<string, number>,
+    /** Keep the minimum of the later steps free also in a short lesson (below KLEMME_AB_MIN). */
+    zeitHalten: boolean
   ): AblaufErgebnis {
     const kontext: Arrangement['kontext'] = {};
     currentKetteZielarten = kette.zielart || [];
@@ -2868,9 +2881,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         .slice(idx + 1)
         .reduce((x, st) => x + Math.max(minStep, zeitReserve.get(st.id) ?? 0), 0);
       // Only where the budget clamp below works (from KLEMME_AB_MIN minutes): a shorter lesson was never clamped and keeps
-      // its plan, even beyond the time.
+      // its plan, even beyond the time, unless the second try (zeitHalten) finds one that fits.
       const passtMindest = (n: EinsatzNode) =>
-        totalBudget == null || totalBudget < KLEMME_AB_MIN || mindestVorher + mindestDauer(n) + mindestNachher <= totalBudget;
+        totalBudget == null || (totalBudget < KLEMME_AB_MIN && !zeitHalten) || mindestVorher + mindestDauer(n) + mindestNachher <= totalBudget;
       let zuLang = false;
       let bedarf = Infinity;
       let chosen: EinsatzNode | null = null;
