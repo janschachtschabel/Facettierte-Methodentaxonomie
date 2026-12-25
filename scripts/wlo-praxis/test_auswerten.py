@@ -53,7 +53,17 @@ class Auswerten(unittest.TestCase):
         erg = [A.ordne(antwort(fall=f"x-{i}"), K, ERLAUBT) for i in range(5)]
         erg[3]["art"] = "reihe"
         erg[4] = A.ordne({"fall": "x-4", "brauchbar": False}, K, ERLAUBT)
-        self.assertEqual([f["fall"] for f in A.trainingsfaelle(erg, zeilen)], ["x-0"])
+        zweite = [{"fall": a["fall"], "merkmale": {"kette": "experiment", "handlung": "act.read"}, "kette_ok": ["experiment"]} for a in erg]
+        erg[0]["kette_ok"] = ["experiment"]
+        faelle = A.trainingsfaelle(erg, zeilen, zweite)
+        self.assertEqual([f["fall"] for f in faelle], ["x-0"])
+        self.assertIsNone(faelle[0]["labels"]["handlung"])
+        self.assertEqual(A.trainingsfaelle(erg, zeilen, []), [])
+
+    def test_einig(self):
+        a = {"merkmale": {"kette": "a", "handlung": "act.read"}, "kette_ok": ["a", "b"]}
+        self.assertEqual(A.einig(a, {"merkmale": {"kette": "b", "handlung": "act.read"}, "kette_ok": ["b", "a"]}), {"kette": "a", "handlung": "act.read"})
+        self.assertIsNone(A.einig(a, {"merkmale": {"kette": "b", "handlung": None}, "kette_ok": ["b"]})["kette"])
 
 
 if __name__ == "__main__":
