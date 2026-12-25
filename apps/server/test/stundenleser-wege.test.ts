@@ -69,6 +69,12 @@ describe('Stundenleser auf allen Wegen ohne Sprachmodell', () => {
     expect(m.merkmale.sozialform).toBeUndefined();
   });
 
+  it('/api/text-signals gibt die ganze Lesung mit, auch unsichere Werte', async () => {
+    const r = await post('/api/text-signals', { text: TEXT });
+    expect(r.lesung).toEqual({ modell: 'test', schwelle: 0.5, merkmale: LESUNG });
+    expect(r.felder.sozialform).toBeUndefined();
+  });
+
   it('ohne Stundenleser fehlt der Block', async () => {
     const ohne = await buildApp({ distDataDir: path.join(ROOT, 'dist-data'), textmodell: null, stundenleser: null as never });
     expect((await ohne.inject({ method: 'POST', url: '/api/classify', payload: { text: TEXT } })).json().merkmaleAusModell).toBeUndefined();

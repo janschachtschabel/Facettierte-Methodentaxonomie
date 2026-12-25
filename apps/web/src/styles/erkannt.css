@@ -1,0 +1,59 @@
+/* Kontrollanzeige „Warum dieser Vorschlag?“ */
+.bk-erkannt-rahmen {
+  overflow-x: auto;
+  margin: var(--s4) 0;
+}
+.bk-erkannt-tabelle {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.bk-erkannt-tabelle caption {
+  padding-bottom: var(--s2);
+  text-align: left;
+  font-weight: 600;
+}
+.bk-erkannt-tabelle th,
+.bk-erkannt-tabelle td {
+  width: 33.3%;
+  padding: var(--s2) var(--s3) var(--s2) 0;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.bk-erkannt-tabelle thead th {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.bk-erkannt-tabelle td:nth-child(2) {
+  font-weight: 600;
+}
+.bk-erkannt-tabelle [data-leer] td {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.bk-erkannt-tabelle small {
+  display: block;
+  color: var(--ink-2);
+}
+.bk-erkannt .bk-auf-inhalt h3 {
+  margin: var(--s5) 0 var(--s1);
+  font: 600 14px/1.4 var(--display);
+}
+.bk-erkannt-schritte {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.bk-erkannt-schritte > li {
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--rule);
+}
+.bk-erkannt-schritte p {
+  max-width: var(--prosa);
+  margin: var(--s1) 0 0;
+}

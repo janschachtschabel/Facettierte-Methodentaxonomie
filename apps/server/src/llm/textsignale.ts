@@ -1,4 +1,4 @@
-import { felderAusLesung, STUNDENLESER_ANFRAGEFELDER } from '../embeddings/stundenleser.js';
+import { felderAusLesung, STUNDENLESER_ANFRAGEFELDER, type Lesung } from '../embeddings/stundenleser.js';
 import { FmtRequestError, foldDe, liesLernhandlungen, mitTextsignalen, suchkern, ZIELART_NACH_HANDLUNG, zielklauseln, type MatchRequest } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import { mitFachAufgeloest } from '../kandidaten.js';
@@ -102,6 +102,8 @@ export interface Textsignale {
   treffer?: Record<string, [string, number]>;
   /** Methods whose learning action fits the one the text names (or the reader found), best first. */
   bevorzugt?: string[];
+  /** Everything the Stundenleser read, also what stays unused (below schwelle, or stated otherwise): for the control view of the Baukasten. */
+  lesung?: { modell: string; schwelle: number; merkmale: Lesung };
   /** What the hints come from. */
   engine: 'textmodell' | 'extern' | 'model2vec' | 'regeln';
 }
@@ -177,15 +179,23 @@ async function felderAusStundenleser(
   store: CatalogStore,
   e: TextsignalEingang,
   schonGefuellt: Record<string, unknown>
-): Promise<Pick<Textsignale, 'felder' | 'treffer'>> {
+): Promise<Pick<Textsignale, 'felder' | 'treffer' | 'lesung'>> {
   const lesung = await store.stundenleser!.lies(e.text);
   const gesetzt = { ...schonGefuellt, ...(e.gesetzt ?? {}), ...(e.gelesen.zielart ? { zielart: e.gelesen.zielart } : {}) };
   const felder = felderAusLesung(lesung, gesetzt, store.stundenleserSchwelle, STUNDENLESER_ANFRAGEFELDER);
   // A learning action the search core does not know stays out (the model's classes come from older data).
   if (felder.handlung && !store.suchkern.suche.aktionen.has(String(felder.handlung))) delete felder.handlung;
   const treffer: Record<string, [string, number]> = {};
-  for (const f of Object.keys(felder)) treffer[f] = [lesung[f].wert, Math.round(lesung[f].p * 1000) / 1000];
-  return Object.keys(felder).length ? { felder, treffer } : {};
+  const gerundet = (p: number) => Math.round(p * 1000) / 1000;
+  for (const f of Object.keys(felder)) treffer[f] = [lesung[f].wert, gerundet(lesung[f].p)];
+  return {
+    ...(Object.keys(felder).length ? { felder, treffer } : {}),
+    lesung: {
+      modell: store.stundenleser!.modelId,
+      schwelle: store.stundenleserSchwelle,
+      merkmale: Object.fromEntries(Object.entries(lesung).map(([f, l]) => [f, { ...l, p: gerundet(l.p) }]))
+    }
+  };
 }
 
 /**
@@ -298,6 +308,7 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     ...(bevorzugt.length ? { bevorzugt } : {}),
     ...(semanticScores ? { semanticScores } : {}),
     ...(Object.keys(felder).length ? { felder, treffer } : {}),
+    ...(ausLeser.lesung ? { lesung: ausLeser.lesung } : {}),
     engine
   };
 }
