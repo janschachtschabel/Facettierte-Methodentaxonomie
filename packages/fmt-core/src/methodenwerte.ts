@@ -31,7 +31,7 @@ export interface MethodenwertGrund {
   /** Merkmal der Stunde. */
   feld: string;
   wert: string;
-  /** Summe der Gewichte, die dieses Merkmal zu der Methode beiträgt. */
+  /** Summe der Gewichte, die dieses Merkmal zu der Methode beiträgt, über dem Mittel aller Methoden. */
   beitrag: number;
   /** Methodenmerkmal „feld=wert“ mit dem größten Anteil daran. */
   methodenmerkmal: string;
@@ -88,15 +88,29 @@ export function phasenwert(t: Methodenwerte, funktionen: readonly string[], kenn
 /** Ab diesem Beitrag wird ein Merkmal als Grund genannt; darunter trägt es die Wahl nicht. */
 export const METHODENWERT_GRUND_MIN = 0.1;
 
-/** Bis zu `n` Stundenmerkmale, die am stärksten für die Methode sprechen. */
-export function methodenwertGruende(t: Methodenwerte, stunde: readonly string[], b: Baustein, n = 3): MethodenwertGrund[] {
+/** Mittlerer Beitrag jedes Stundenmerkmals über alle `methoden`: So viel hebt es jede Methode, ohne zu unterscheiden. */
+export function mittlereBeitraege(t: Methodenwerte, methoden: readonly Baustein[]): Record<string, number> {
+  const mm = methoden.map(methodenmerkmaleFuerWerte);
+  return Object.fromEntries(
+    Object.entries(t.gewichte).map(([x, zeile]) => [x, mm.reduce((s, m) => s + m.reduce((r, k) => r + (zeile[k] ?? 0), 0), 0) / (mm.length || 1)])
+  );
+}
+
+/** Bis zu `n` Stundenmerkmale, die für diese Methode stärker sprechen als für die anderen (`mittel`). */
+export function methodenwertGruende(
+  t: Methodenwerte,
+  stunde: readonly string[],
+  b: Baustein,
+  mittel: Record<string, number> = {},
+  n = 3
+): MethodenwertGrund[] {
   const mm = methodenmerkmaleFuerWerte(b);
   const out: MethodenwertGrund[] = [];
   for (const x of stunde) {
     const zeile = t.gewichte[x];
     if (!zeile) continue;
     const teile = mm.map((m) => ({ m, w: zeile[m] ?? 0 })).sort((a, c) => c.w - a.w);
-    const beitrag = teile.reduce((s, y) => s + y.w, 0);
+    const beitrag = teile.reduce((s, y) => s + y.w, 0) - (mittel[x] ?? 0);
     const i = x.indexOf('=');
     if (beitrag > 0) out.push({ feld: x.slice(0, i), wert: x.slice(i + 1), beitrag, methodenmerkmal: teile[0].m });
   }

@@ -5,6 +5,7 @@ import {
   methodenmerkmaleFuerWerte,
   methodenwert,
   methodenwertGruende,
+  mittlereBeitraege,
   nachMethodenwert,
   phasenwert,
   stundeFuerWerte,
@@ -53,6 +54,12 @@ describe('Methodenwerte: Tabelle', () => {
     ]);
   });
 
+  it('ein Merkmal, das alle Methoden gleich hebt, ist kein Grund', () => {
+    const alle = [b('a'), b('b')];
+    expect(mittlereBeitraege(T, alle)['sozialform=partner']).toBeCloseTo(2.05);
+    expect(methodenwertGruende(T, ['sozialform=partner'], b('a'), mittlereBeitraege(T, alle))).toEqual([]);
+  });
+
   it('Phasenwert: positiv in der typischen Lernphase, null ohne Angabe', () => {
     expect(phasenwert(T, ['aktivierung'], 'a')).toBeCloseTo(Math.log(4));
     expect(phasenwert(T, ['anwendung'], 'a')).toBeLessThan(0);
@@ -84,6 +91,8 @@ describe('Methodenwerte in der Planung', () => {
     const a = { text, zieltyp: 'urteilsbildung' };
     expect(methoden(plan(mit, a))).toEqual(methoden(plan(ohne, a)));
     expect(plan(mit, a).grossformen).toBeUndefined();
+    const zwei = { ...a, sozialform: 'gruppen-gleich', ausgangspunkt: 'streitfrage' } as MatchRequest;
+    expect({ ...plan(mit, zwei), dauerMs: 0 }).toEqual({ ...plan(ohne, zwei), dauerMs: 0 });
   });
 
   it('nennt die Merkmale, die für eine Methode sprechen', () => {
@@ -108,5 +117,22 @@ describe('Methodenwerte in der Planung', () => {
     expect(r.grossformen!.some((g) => g.dauerMin > 45)).toBe(true);
     const genannt = plan(mit, { ...anfrage, text: `${text} Als Planspiel.` });
     expect(genannt.grossformen!.map((g) => g.baustein)).not.toContain('planspiel');
+  });
+
+  it('schlägt keine Großform vor, die der Text ausschließt', () => {
+    const a = { ...anfrage, hauptarbeitsform: 'rollenspiel-planspiel', sozialform: 'gruppen-arbeitsteilig' } as MatchRequest;
+    const gross = (t: string) => plan(mit, { ...a, text: t }).grossformen!.map((g) => g.baustein);
+    expect(gross(text)).toContain('planspiel');
+    expect(gross(`${text} Kein Planspiel.`)).not.toContain('planspiel');
+  });
+
+  it('holt keine Methode nach vorn, deren einzige Sozialform der Text ausschließt', () => {
+    const t = 'Politik, Klasse 9, 90 Minuten: Die Lernenden beurteilen, ob ein Tempolimit sinnvoll ist. Keine Gruppenarbeit.';
+    for (const kette of ['urteilsbildung', 'konzeptaufbau', 'problemloesen']) {
+      const a = { ...anfrage, text: t, zieltyp: kette, sozialform: undefined } as MatchRequest;
+      const nurGruppe = (r: AblaufMatchResult) =>
+        methoden(r).filter((k) => data.bausteine.find((x) => x.kennung === k)!.interaktion!.every((i) => i.startsWith('kleingruppe'))).length;
+      expect(nurGruppe(plan(mit, a))).toBeLessThanOrEqual(nurGruppe(plan(ohne, a)));
+    }
   });
 });

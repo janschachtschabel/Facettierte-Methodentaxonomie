@@ -22,3 +22,9 @@ Die Zuordnung soll über Merkmale laufen, damit sie erklärbar bleibt.
 
 **Regel:** Eingeschaltet wird die Methodenwahl nur, wenn sie in Schritt 4 mehr Vergleiche gewinnt als verliert (Vorzeichentest p < 0,05)
 und das Methoden-Gold nicht um mehr als zwei Punkte fällt. Sonst bleiben Tabelle und Messweg im Repo, und die App plant wie bisher.
+
+## Nachtrag zur Umsetzung
+
+- Nach der Entwicklung ordnet die Tabelle in Einstiegs-, Schluss- und Hauptschritten alle Kandidaten und in Sicherungsschritten keine; unpassende Methoden behalten ihren Platz.
+- Statt einer Entwicklungsrunde gab es drei (100, 120 und 143 Fälle). Der Abschluss lief danach einmal, am Stand 173bc20.
+- Nach dem Abschluss kamen aus der Code-Prüfung weitere feste Plätze dazu (Bericht, Abschnitt 4).

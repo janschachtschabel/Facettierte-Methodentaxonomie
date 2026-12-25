@@ -32,6 +32,18 @@ describe('Stundenleser auf allen Wegen ohne Sprachmodell', () => {
   afterAll(() => app.close());
   const post = async (url: string, payload: object) => (await app.inject({ method: 'POST', url, payload })).json();
 
+  it('der Plan nennt Großformen mit Gründen; FMT_METHODENWERTE=aus schaltet sie ab', async () => {
+    const plan = await post('/api/plan', { text: TEXT });
+    expect(plan.grossformen).toHaveLength(3);
+    expect(plan.grossformen[0]).toMatchObject({ baustein: expect.any(String), dauerMin: expect.any(Number) });
+    process.env.FMT_METHODENWERTE = 'aus';
+    try {
+      expect(loadCatalogStore(path.join(ROOT, 'dist-data')).data.methodenwerte).toBeUndefined();
+    } finally {
+      delete process.env.FMT_METHODENWERTE;
+    }
+  });
+
   it('eine vorgegebene Zielart bleibt, die übrigen Merkmale liest das Modell', async () => {
     const sig = await textsignale(store, { text: TEXT, gelesen: {}, vorgegeben: true, gesetzt: { zielart: 'konzepte' } });
     expect(sig.felder).toMatchObject({ arbeitsgegenstand: 'versuch', hauptarbeitsform: 'experimentieren' });

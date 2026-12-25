@@ -11,7 +11,7 @@ export { STUNDENMERKMALE, STUNDENMERKMALE_MIN, stundenmerkmaleGesetzt, werteKett
 export type { Kettenwerte, WerteGrund, WerteWahl } from './kettenwerte.js';
 export { methodenMerkmale, methodenScore, modellUmordnen } from './methodenmodell.js';
 export type { Methodenmodell } from './methodenmodell.js';
-export { METHODENWERTE_FELDER, methodenmerkmaleFuerWerte, methodenwert, methodenwertGruende, nachMethodenwert, phasenwert, stundeFuerWerte } from './methodenwerte.js';
+export { METHODENWERTE_FELDER, methodenmerkmaleFuerWerte, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, phasenwert, stundeFuerWerte } from './methodenwerte.js';
 export type { Methodenwerte, MethodenwertGrund } from './methodenwerte.js';
 export { mitTextsignalen, planeAblauf, planungsDaten } from './planung.js';
 export type { GeplanterAblauf, TextsignaleEingang } from './planung.js';

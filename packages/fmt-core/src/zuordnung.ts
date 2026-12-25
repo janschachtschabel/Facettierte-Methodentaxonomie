@@ -1,7 +1,7 @@
 import { modellDarf, modellKette } from './kettenmodell.js';
 import { STUNDENMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
-import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, nachMethodenwert, stundeFuerWerte } from './methodenwerte.js';
+import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, stundeFuerWerte } from './methodenwerte.js';
 import { nurMethoden } from './eintragsart.js';
 import type {
   AblaufMatchResult,
@@ -221,7 +221,14 @@ const NEGATABLE_METHODS: Array<[RegExp, string[]]> = [
   [/^rollenspiel\w*$/, ['rollenspiel']],
   [/^gruppenpuzzle\w*$/, ['gruppenpuzzle']],
   [/^quiz\w*$/, ['abrufquiz']],
-  [/^(?:lehr)?film\w*$|^video\w*$/, ['lehrfilm-rezeption', 'erklaervideo', 'stop-motion-erklaerfilm']]
+  [/^(?:lehr)?film\w*$|^video\w*$/, ['lehrfilm-rezeption', 'erklaervideo', 'stop-motion-erklaerfilm']],
+  [/^planspiel\w*$/, ['planspiel']],
+  [/^station(?:en|enlernen|enarbeit|sarbeit|slernen)$|^lernzirkel$/, ['stationenlernen', 'stationsrotation-getaktet']],
+  [/^exkursion\w*$|^ausflug\w*$|^unterrichtsgang$/, ['exkursion']],
+  [/^projekt(?:e|arbeit|methode|unterricht)?$/, ['projektmethode', 'handlungsorientiertes-projekt', 'videoprojekt']],
+  [/^webquests?$/, ['webquest']],
+  [/^videoprojekt\w*$/, ['videoprojekt']],
+  [/^(?:experten|zeitzeugen)?interviews?$/, ['experteninterview']]
 ];
 /** Chains a task word in the text picks (Test 300): they name the activity of the learners. */
 const AUFGABEN_KETTEN = new Set(['experiment', 'sprechen']);
@@ -1599,6 +1606,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentVariante,
       tolerance
     );
+  /** The request rules the method out by name, or the only interaction form it has („keine Gruppenarbeit“). */
+  const verneint = (b: Baustein): boolean =>
+    currentNegatedMethods.has(b.kennung) ||
+    ((b.interaktion || []).length > 0 && (b.interaktion || []).every((x) => currentNegatedInteractions.has(x)));
+  /** A fit rule warns, or the method uses AI the request does not ask for. */
+  const warnt = (b: Baustein, a: MatchRequest): boolean =>
+    passung(b, a).some((m) => !regeln.regel(m.regel)?.keinTausch) || (!currentKiAsked && setztKiEin(b));
   const needsUnaskedTech = (b: Baustein) =>
     !currentTechAsked && (Boolean(b.internet) || setztKiEin(b) || (techRank.get(b.technik) ?? 0) >= (techRank.get('t-geteilt') ?? 2));
 
@@ -1715,10 +1729,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       hard: [
         extra + (kreativFremd(b, genanntHier) ? 2 : 0),
         // The request rules out the only interaction form the method has ("keine Gruppenarbeit").
-        ((b.interaktion || []).length && (b.interaktion || []).every((x) => currentNegatedInteractions.has(x))) ||
-          currentNegatedMethods.has(b.kennung)
-          ? 1
-          : 0,
+        verneint(b) ? 1 : 0,
         // Runde 2, Vorschlag 2: a creativity technique outside a problem-solving or design chain comes after methods
         // with a fit warning (in primary school the forschend methods warn, the techniques did not and filled the step).
         // In a problem-solving step, a method that does not fit the step's share of the time is no better than such a
@@ -1739,7 +1750,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // named comes before warnings (genannter-wunsch-bleibt): it keeps its warning but is not moved back by it.
         // A rule marked keinTausch warns only (schrift-niedriges-sprachniveau: help for the language, no other method).
         // An AI method the request does not ask for as a tool counts like a fit warning (test 300, KI as topic).
-        !genanntHier && (passung(b, a).some((m) => !regeln.regel(m.regel)?.keinTausch) || (!currentKiAsked && setztKiEin(b))) ? 1 : 0,
+        !genanntHier && warnt(b, a) ? 1 : 0,
         hasNegativeEvidence(b) ? 1 : 0,
         // A method the teacher named is a wish: its domain does not demote it.
         (currentMentions.has(b.kennung) ? 0 : domainPenalty(b)) ||
@@ -2405,9 +2416,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     return { dafuer, dagegen };
   }
 
+  const istGrossform = (b: Baustein) => (rang.get(b.reichweite) ?? 0) >= 3;
+  /** Mean contribution per feature among large forms and among all others, computed at the first plan with features. */
+  const werteMittel = new Map<boolean, Record<string, number>>();
   /** Features of the lesson that speak most for the method in the weight table (methodenwerte.ts), in plain words. */
   function merkmaleFuer(b: Baustein, stunde: readonly string[]): string[] {
-    return methodenwertGruende(data.methodenwerte!, stunde, b)
+    const gross = istGrossform(b);
+    if (!werteMittel.has(gross)) werteMittel.set(gross, mittlereBeitraege(data.methodenwerte!, methoden.filter((m) => istGrossform(m) === gross)));
+    return methodenwertGruende(data.methodenwerte!, stunde, b, werteMittel.get(gross))
       .filter((g) => g.beitrag >= METHODENWERT_GRUND_MIN)
       .map((g) =>
         g.feld === 'kette'
@@ -2426,8 +2442,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // Without the lesson's time: a large form usually spans several lessons, its duration is stated instead.
     const ohneZeit: MatchRequest = { ...a, zeitMin: undefined };
     return methoden
-      .filter((b) => (rang.get(b.reichweite) ?? 0) >= 3 && !imPlan.has(b.kennung) && !currentMentions.has(b.kennung))
-      .filter((b) => !fachfremd(b) && !rahmen(b, ohneZeit) && !stufeAusgeschlossen(b, a))
+      .filter((b) => istGrossform(b) && !imPlan.has(b.kennung) && !currentMentions.has(b.kennung))
+      .filter((b) => !verneint(b) && !hasNegativeEvidence(b) && !fachfremd(b) && !rahmen(b, ohneZeit) && !stufeAusgeschlossen(b, a))
       .map((b) => ({ b, w: methodenwert(data.methodenwerte!, stunde, b) }))
       .sort((x, y) => y.w - x.w)
       .slice(0, GROSSFORMEN_ANZAHL)
@@ -2906,7 +2922,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                   !passtZeit(b) ||
                   stark(b) ||
                   spezialOhneAnlass(b) ||
-                  handlungFremd(b) === 'fremd'
+                  handlungFremd(b) === 'fremd' ||
+                  // What a hard tier of the ranking (rankOf) moved back, the features do not bring forward.
+                  verneint(b) ||
+                  warnt(b, a) ||
+                  hasNegativeEvidence(b) ||
+                  taxonomieKonflikt(b, a) > 0 ||
+                  raumFehlt(b, currentSituation).length > 0 ||
+                  needsUnaskedTech(b)
               )
               .map((b) => b.kennung)
           );

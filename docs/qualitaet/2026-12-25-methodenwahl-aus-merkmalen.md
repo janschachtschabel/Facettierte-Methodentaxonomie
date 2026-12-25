@@ -5,7 +5,7 @@ Der Messplan samt Einschaltregel stand vor dem Abschlusstest fest (`docs/superpo
 ## 1 Ergebnis in Kürze
 
 1. **Methodenwahl:** Eine Tabelle aus Merkmalen verbessert die Pläne. Im einmaligen Blindvergleich an echten WLO-Entwürfen gewann der neue Plan 94-mal, der alte 56-mal (p = 0,002). Sie ist damit nach der vorab festgelegten Regel eingeschaltet.
-2. **Großformen:** Die App nennt jetzt neben dem Ablauf drei Großformen mit Gründen. Bei 69 % der 665 WLO-Beispiele mit Großform ist eine tatsächlich verwendete dabei (95-%-Bereich 65 bis 72 %). Immer die drei häufigsten zu nennen, träfe 33 %.
+2. **Großformen:** Die App nennt jetzt neben dem Ablauf drei Großformen mit Gründen. Bei 69 % der 663 WLO-Beispiele mit Großform ist eine tatsächlich verwendete dabei (95-%-Bereich 65 bis 73 %). Immer die drei häufigsten zu nennen, träfe 33 %.
 3. **Einfluss der Parameter:** Für die Methode zählt unter den Merkmalen die Sozialform am meisten. Alle anderen lassen sich einzeln fast ohne Verlust weglassen, weil sie sich überlappen.
 4. **Synthetische Abläufe:** Welche Methode zu einer echten Stunde passt, lässt sich aus ihnen kaum lernen. Gut nutzbar ist, in welcher Lernphase eine Methode steht.
 5. **Grenze:** Die Methode, die im WLO-Beitrag steht, trifft der Plan weiterhin selten (7,0 % vorher, 7,8 % jetzt, Unterschied nicht gesichert).
@@ -14,17 +14,18 @@ Der Messplan samt Einschaltregel stand vor dem Abschlusstest fest (`docs/superpo
 
 Der Wert einer Methode für eine Stunde ist ein Grundgewicht plus die Summe aller Paare aus Stundenmerkmal und Methodenmerkmal, etwa „Sozialform einzeln × Interaktion einzel“ (Softmax-Modell, L2-Strafe 40). Dazu kommt ein Phasenwert: wie viel häufiger als im Mittel die Methode in der Lernphase des Schritts steht. Jeder Beitrag lässt sich nennen. Auch eine neue Methode bekommt über ihre Merkmale einen Wert.
 
-- **Gelernt an:** 3.123 ausgewerteten WLO-Beispielen von 353 Anbietern (Paare) und den 34.689 synthetischen Abläufen (Lernphase, 133 Methoden beobachtet). Die 710 Testfälle, Beiträge gleicher Herkunft und Einträge mit KI-Trainingsvorbehalt sind ausgeschlossen.
-- **In der Planung:** In Einstiegs-, Schluss- und Hauptschritten ordnet die Summe aus bisherigem Rang und Rang nach Methodenwert die Kandidaten. Ihren Platz behalten genannte und für den Schritt typische Methoden sowie solche, die nicht in die Schrittzeit passen, eine fremde Lernhandlung verlangen oder ohne Anlass spezialisiert sind. Sicherungsschritte bleiben unverändert.
+- **Gelernt an:** 3.123 ausgewerteten WLO-Beispielen von 353 Anbietern (Paare) und den 34.689 synthetischen Abläufen (Lernphase, 133 Methoden beobachtet). Die 470 echten Testfälle, Beiträge gleicher Herkunft und Einträge mit KI-Trainingsvorbehalt sind ausgeschlossen.
+- **In der Planung:** In Einstiegs-, Schluss- und Hauptschritten ordnet die Summe aus bisherigem Rang und Rang nach Methodenwert die Kandidaten. Ihren Platz behalten genannte und für den Schritt typische Methoden sowie solche, die nicht in die Schrittzeit passen, eine fremde Lernhandlung verlangen, ohne Anlass spezialisiert sind oder die das Ranking aus einem harten Grund zurückstellt (vom Text ausgeschlossen, Passungswarnung, negative Evidenz, fehlender Raum, ungefragte Technik). Sicherungsschritte bleiben unverändert.
 - **Voraussetzung:** mindestens drei der sieben Stundenmerkmale, gelesen vom lokalen Modell oder einem Sprachmodell oder von der Lehrkraft gewählt. Sonst plant die App wie vorher.
-- **Großformen:** alle 90 Einträge ab Reichweite r3, nach demselben Wert geordnet. Fachfremde, für die Stufe ungeeignete und am Rahmen scheiternde fallen weg. Die Stundendauer schließt keine aus, der Zeitbedarf steht dabei.
+- **Großformen:** alle 89 Methoden ab Reichweite r3, nach demselben Wert geordnet. Vom Text ausgeschlossene, fachfremde, für die Stufe ungeeignete und am Rahmen scheiternde fallen weg. Die Stundendauer schließt keine aus, der Zeitbedarf steht dabei.
+- **Gründe:** Genannt werden bis zu drei Merkmale, die für diese Methode deutlich stärker sprechen als im Mittel für die anderen.
 - **Abschalten:** `FMT_METHODENWERTE=aus` am Server.
 
 ## 3 Kreuzprüfung an WLO
 
 Anteil der verwendeten Methoden unter den ersten fünf oder zehn von rund 420. Die Falten sind nach Anbieter getrennt, Klammern sind 95-%-Bereiche.
 
-| Modell | alle, erste 5 | alle, erste 10 | Großformen, erste 5 von 90 |
+| Modell | alle, erste 5 | alle, erste 10 | Großformen, erste 5 von 89 |
 |---|---|---|---|
 | immer die häufigsten | 13,3 (10,5–17,0) | 19,0 (15,3–23,7) | 40,9 (33,1–46,8) |
 | nur der Ablauf (Kette) | 38,4 (33,5–46,1) | 47,6 (42,6–54,5) | 67,0 (62,7–70,9) |
@@ -62,11 +63,12 @@ Sonnet 5.6 sah je Szenario beide Pläne ohne Kennzeichnung in zufälliger Reihen
 
 - Nach Runde 2 zeigte sich die Ursache der Verluste: zu lange Methoden drückten spätere Schritte zusammen (Gruppenpuzzle 0:11), und unpassende verdrängten bewährte (Lösungsbeispiele 1:6). Daraus entstanden die festen Plätze in Abschnitt 2. In Runde 3 kommen Szenarien der Runden 1 und 2 erneut vor.
 - Im Abschluss las GeistBERT die Merkmale, wie in der App. Alle drei Teilsätze zeigen in dieselbe Richtung (Prüfsatz 23:15, Frischsatz 35:18, WLO-Grundsatz 36:23). Insgesamt ändert sich der Plan bei 365 von 470 Entwürfen.
-- Methoden-Gold (259 Schritte): akzeptabel 61,4 → 64,5 %, ungeeignet 2,7 → 1,9 %. Der Satz diente schon der Auswahl und ist kein unabhängiger Beleg.
+- **Nach dem Abschluss geändert:** Aus der Code-Prüfung kamen die harten Gründe des Rankings als weitere feste Plätze dazu, und PR 118 änderte die Kettenwahl. Bei 125 der 150 beurteilten Fälle ist der neue Plan gleich geblieben; dort steht es 79:46 (p = 0,004). Die übrigen 25 wurden nicht neu beurteilt.
+- Methoden-Gold (259 Schritte, ausgelieferter Stand): akzeptabel 61,4 → 64,1 %, ungeeignet 2,7 → 1,5 %. Der Satz diente schon der Auswahl und ist kein unabhängiger Beleg.
 
 ## 5 Großformen
 
-- **Treffer in der App** (Tabelle je Falte ohne den eigenen Anbieter): 69,2 % von 665 Beispielen nur mit Merkmalen, 62,7 % der 209 Beispiele mit Text. Im Ablauf selbst standen Großformen vorher fast nie (0,7 %), weil sie länger dauern als ein Schritt.
+- **Treffer in der App** (Tabelle je Falte ohne den eigenen Anbieter): 69,4 % von 663 Beispielen nur mit Merkmalen. Mit Text waren es 62,7 % von 209 (Stand vor der Code-Prüfung). Im Ablauf selbst standen Großformen vorher fast nie (0,7 %), weil sie länger dauern als ein Schritt.
 - **Blind** an 100 API-Szenarien gegen die drei häufigsten (Exkursion, Stationenlernen, Planspiel): besser 54, schlechter 24, gleich 22 (p < 0,001). Im Mittel passen 1,9 von 3 Vorschlägen, bei den häufigsten 1,4.
 - **Schwäche:** Interview und Exkursion kommen häufig, Planspiel eher zu selten.
 
@@ -83,7 +85,7 @@ In den synthetischen Abläufen stehen einige Methoden überwiegend in einer ande
 - Alle Etiketten und Urteile stammen von Claude-Modellen, eine Beurteilung durch Menschen fehlt.
 - Merkmale und Methoden der WLO-Beispiele kommen aus derselben Lesung. Die Werte der Kreuzprüfung können dadurch zu hoch sein, der Abschlusstest ist davon nicht betroffen.
 - Dass eine Methode in einem WLO-Beitrag steht, sagt nichts über ihre Wirkung.
-- Anteil der verwendeten Methoden im Plan an 1.674 WLO-Fällen mit Text: 7,0 → 7,8 %, Unterschied −0,2 bis +1,6 Punkte. Die App wählt je Schritt Passendes, nicht das im Beitrag Übliche.
+- Anteil der verwendeten Methoden im Plan an 1.674 WLO-Fällen mit Text: 7,0 → 7,8 %, Unterschied −0,2 bis +1,6 Punkte (Stand vor der Code-Prüfung). Die App wählt je Schritt Passendes, nicht das im Beitrag Übliche.
 
 ## 9 Nachrechnen
 

@@ -80,7 +80,7 @@ if (befehl === 'gold') {
   const oben = [...zahl].sort((a, b) => b[1] - a[1]).slice(0, 10);
   console.log(`${d.length} Fälle: verwendete Methoden im Plan ${pz(q.reduce((a, b) => a + b, 0) / d.length)} %, ${zahl.size} verschiedene Methoden, häufigste ${oben.map(([k, n]) => `${k} ${n}`).join(', ')}`);
   // Großformen: Fälle, deren Beitrag eine verwendet; Treffer, wenn eine davon unter den Vorschlägen steht.
-  const istGross = new Set(D.bausteine.filter((b) => ['r3', 'r4'].includes(b.reichweite)).map((b) => b.kennung));
+  const istGross = new Set(D.bausteine.filter((b) => ['r3', 'r4'].includes(b.reichweite) && b.eintragsart !== 'hilfe').map((b) => b.kennung));
   const g = d.filter((x) => x.methoden.some((k: string) => istGross.has(k)));
   const treffer = g.filter((x) => x.methoden.some((k: string) => x.gross.includes(k))).length;
   console.log(`${g.length} Fälle mit Großform: bei ${pz(treffer / g.length)} % steht eine verwendete unter den ${Math.max(0, ...d.map((x) => x.gross.length))} Vorschlägen`);
