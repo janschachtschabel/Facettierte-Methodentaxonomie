@@ -137,10 +137,10 @@
     {
       "grad": "C",
       "evidenzBezug": "methode",
-      "befund": "In einer Handreichung für den Mathematikunterricht beschrieben. Entscheidend sind bekannte Vergleichsgrößen, damit Schätzen nicht bloßes Raten bleibt. Eine Wirkungsstudie wurde nicht gelesen.",
-      "quelle": "LISA Sachsen-Anhalt 2026",
-      "geltung": "Mathematik, Größen und Messen",
-      "umstritten": "Zum Lernerfolg liegt kein gelesener Befund vor"
+      "befund": "In einer Handreichung für den Mathematikunterricht beschrieben. Entscheidend sind bekannte Vergleichsgrößen, damit Schätzen nicht bloßes Raten bleibt. Dazu passt eine Studie mit 44 Kindern der dritten Klasse: Wer eine Vergleichsgröße nutzte, schätzte Längen genauer.",
+      "quelle": "Joram et al. 2005 (Zusammenfassung gelesen); Joram, Subrahmanyam & Gelman 1998; LISA Sachsen-Anhalt 2026",
+      "geltung": "Mathematik, Größen und Messen; Studie zu Längen in Klasse 3",
+      "umstritten": "Verglichen wurden Kinder mit und ohne Vergleichsgröße, nicht Unterricht mit und ohne Schätzen. Eine ältere Übersicht nennt die Wirkung von Unterricht zum Schätzen wenig erforscht"
     }
   ],
   "quellen": [
@@ -154,6 +154,16 @@
       "titel": "LISA Sachsen-Anhalt 2026 – Größen und Messen",
       "url": "https://www.bildung-lsa.de/files/74b52d018c4021321c03b3d0e1a7e49a/SPZ_DID_Gr_en_und_Messen.pdf",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Joram et al. 2005 – Children's Use of the Reference Point Strategy",
+      "url": "https://doi.org/10.2307/30034918",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Joram, Subrahmanyam & Gelman 1998 – Measurement Estimation (Übersicht)",
+      "url": "https://doi.org/10.3102/00346543068004413",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

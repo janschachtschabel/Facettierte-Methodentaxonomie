@@ -555,11 +555,12 @@
     {
       "grad": "C",
       "evidenzBezug": "methode",
-      "befund": "Als Aufgabenform belegt: entscheiden, ob eine Aussage stimmt, und das begründen, im Mathematikunterricht auch mit Beispiel und Gegenbeispiel. Eine Wirkungsstudie zur Methode mit Begründung und Berichtigung wurde nicht gefunden.",
-      "quelle": "Swan 2008; ISB Bayern, Sprachliche Hilfen Thesen",
-      "geltung": "Mathematikunterricht (Swan); sprachliche Hilfen für alle Fächer",
+      "befund": "Als Aufgabenform belegt: entscheiden, ob eine Aussage stimmt, und das begründen, im Mathematikunterricht auch mit Beispiel und Gegenbeispiel. In vier Experimenten mit Studierenden half das Beurteilen von Aussagen dem Behalten mehr als erneutes Lesen. Das Berichtigen falscher Aussagen half zusätzlich, wenn es eine Rückmeldung gab.",
+      "quelle": "Üner, Tekin & Roediger 2022 (Zusammenfassung gelesen); Swan 2008; ISB Bayern, Sprachliche Hilfen Thesen",
+      "geltung": "Mathematikunterricht (Swan); Lernen aus Sachtexten im Studium (Experimente)",
+      "umstritten": "Gemessen wurde das Behalten nach zwei Tagen, nicht das Begründen",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "für",
         "review": "unreviewed"
       }
     }
@@ -580,6 +581,11 @@
       "titel": "Lernwirksam unterrichten (Bayern) – Sprachliche Hilfen Thesen",
       "url": "https://www.lernwirksam-unterrichten.bayern.de/fileadmin/user_upload/lernwirksam_unterrichten/Startseite/5_Schuelerorientierung/Sprachliche_und_kognitive_Aktivierung/Material_Download/Sprachliche_Hilfen_Thesen.pdf",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Üner, Tekin & Roediger 2022 – True–false tests enhance retention relative to rereading",
+      "url": "https://doi.org/10.1037/xap0000363",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

@@ -489,13 +489,13 @@
   "evidenz": [
     {
       "grad": "C",
-      "evidenzBezug": "methode",
-      "befund": "Als Praxisform beschrieben, etwa als Runde mit Stimmungskarten oder als Gefühlskreis mit Symbolkarten. Eine Wirkungsstudie zur einzelnen Methode wurde nicht gelesen.",
-      "quelle": "TU Dresden, Fundus Inklusion; Methodenkartei Universität Oldenburg, Gefühlskreis",
-      "geltung": "Grundschule und Sekundarstufe I",
-      "umstritten": "Zur Wirkung liegt kein gelesener Befund vor",
+      "evidenzBezug": "programm",
+      "befund": "Als Praxisform beschrieben, etwa als Runde mit Stimmungskarten oder als Gefühlskreis mit Symbolkarten. Untersucht ist ein ganzes Programm zum Umgang mit Gefühlen (RULER): In einer Zufallsstudie mit 62 Schulen wurde das Klima in den Klassen als wärmer und zugewandter bewertet.",
+      "quelle": "Rivers et al. 2013 (Zusammenfassung gelesen); TU Dresden, Fundus Inklusion; Methodenkartei Universität Oldenburg, Gefühlskreis",
+      "geltung": "Grundschule und Sekundarstufe I (Praxis); Klassen 5 und 6, USA (Studie)",
+      "umstritten": "Geprüft ist das ganze Programm im Sprachunterricht, nicht die einzelne Runde mit Gefühlskarten",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "für",
         "review": "unreviewed"
       }
     }
@@ -516,6 +516,11 @@
       "titel": "Methodenkartei der Universität Oldenburg – Gefühlskreis",
       "url": "https://methodenkartei.uni-oldenburg.de/methode/gefuehlskreis/?pdf=948",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Rivers et al. 2013 – Improving the Social and Emotional Climate of Classrooms (RULER)",
+      "url": "https://doi.org/10.1007/s11121-012-0305-2",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

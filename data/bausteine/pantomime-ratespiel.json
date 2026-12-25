@@ -133,11 +133,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "evidenzBezug": "methode",
-      "befund": "Als Methode für den Unterricht beschrieben. Eine Wirkungsstudie wurde nicht gefunden.",
-      "quelle": "Methodenkartei Universität Oldenburg, Pantomime",
-      "geltung": "Schule allgemein",
-      "umstritten": "Zum Lernerfolg liegt kein Befund vor"
+      "evidenzBezug": "prinzip",
+      "befund": "Als Methode für den Unterricht beschrieben. Verwandt ist das Lernen mit Gesten: 44 Schulkinder behielten fremdsprachige Wörter besser, wenn sie passende Gesten nachmachten, als wenn sie nur zusahen. Zum Ratespiel selbst wurde keine Wirkungsstudie gefunden.",
+      "quelle": "Macedonia, Bergmann & Roithmayr 2014; Methodenkartei Universität Oldenburg, Pantomime",
+      "geltung": "Schule allgemein; Studie zum Wortschatz in der Fremdsprache",
+      "umstritten": "In der Studie werden Gesten nachgemacht, nicht selbst erfunden oder erraten"
     }
   ],
   "quellen": [
@@ -151,6 +151,11 @@
       "titel": "Methodenkartei der Universität Oldenburg – Pantomime",
       "url": "https://methodenkartei.uni-oldenburg.de/methode/pantomime/?pdf=1987",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Macedonia, Bergmann & Roithmayr 2014 – Imitating Gestures (Wortschatz bei Schulkindern)",
+      "url": "https://doi.org/10.11648/j.sjedu.20140205.15",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {
