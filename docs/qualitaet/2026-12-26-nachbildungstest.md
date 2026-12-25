@@ -60,6 +60,25 @@ in einem ist einer zu viel. Bei 40 doppelt beurteilten Stunden (120 Pläne) stim
 5. **Kurze Kita-Angebote bekommen keinen Ablauf.** Bei 280 der 497 Kita-Fälle, fast alle bis 20 Minuten, liefert die App nur Vorschläge für eine
    einzelne Phase. Die echten Angebote haben auch dann mehrere Schritte. Bei Angeboten unter drei Jahren passt die Kette in 10 % der Fälle.
 
+## Nachgeprüft: Liegt der Abstand 66 zu 76 % an der Phasenzahl?
+Anlass war die Vermutung, dass die synthetischen Abläufe Phasen und einzelne Aktionen vermischen. Zahlen: `ausgang-phasenzahl.json`, Skript `phasenzahl.py`.
+
+| Mittel je Ablauf | WLO | synthetisch |
+|---|---:|---:|
+| Phasen mit Lernfunktion (synthetisch nur Einträge mit Minuten) | 4,3 | 7,1 |
+| gleiche Lernfunktion hintereinander zusammengefasst | 3,8 | 5,6 |
+| nach vier Gruppen zusammengefasst (Einstieg, Erarbeiten, Anwenden, Sichern) | 3,6 | 4,7 |
+
+- **Ja, die Zerlegung ist feiner.** Zählt man jeden Eintrag, sind es im ganzen Satz 9,9 je Ablauf; darin stecken auch Organisation und Varianten. Der
+  größere Teil des Unterschieds verschwindet beim Zusammenfassen.
+- **Der Nachbildungstest vergleicht die Phasenfolge bereits zusammengefasst.** Die Kettenetiketten vergab Sonnet dagegen am gekürzten Ablauftext, nicht an einer
+  zusammengefassten Fassung.
+- **Mehr Phasen gehen nicht mit schlechterer Kettenwahl einher.** Bis 5 Phasen passen 79 %, bei 6 bis 7 sind es 73 %, ab 8 sind es 78 % (ohne Elementarbereich
+  und Hochschule). Über alle Fälle steigt der Anteil mit der Phasenzahl sogar, weil die kurzen Kita-Angebote wenige Phasen haben.
+- **Den Abstand erklären die Bildungsstufen.** Im Elementarbereich passen 37 % (484 Fälle), in der Hochschule 46 % (469). Beide machen 28 % der synthetischen, aber nur etwa 1 % der
+  WLO-Fälle aus. Ohne sie sind es synthetisch 75,7 %, mit den Stufenanteilen von WLO gewichtet 76,8 % (74,7 bis 79,0); WLO liegt bei 75,8 %.
+- **Grenze:** Das ist ein Vergleich vorhandener Etiketten. Ob Sonnet an einem zusammengefassten Ablauf eine andere Kette vergäbe, wurde nicht direkt geprüft.
+
 ## Was die Zahlen nicht sagen
 - **Kein Mensch hat die Etiketten und Urteile geprüft;** alle stammen von Claude-Modellen. Funktion und Methode der WLO-Phasen hat Sonnet 5.6 für diesen
   Test zugeordnet (60 Fälle doppelt: Funktion 84 % gleich, Kappa 0,81; Methode 82 % gleich).
