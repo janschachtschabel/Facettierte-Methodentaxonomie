@@ -1,6 +1,6 @@
 {
   "hinweis": "FMT 4.1: Typisierung 3.2.9 als Vorschläge in den Profilen (method.class, method.purpose, method.action_level). Wirkt erst nach Freigabe; Grundlage für den Elementtyp Format (klasse.geruest). Prüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): freigegeben bis auf 19 strittige Einträge; 4 Handlungsebenen korrigiert.",
-  "anzahl": 1565,
+  "anzahl": 1592,
   "eintraege": [
     {
       "kennung": "abc-liste",
@@ -11554,6 +11554,177 @@
     },
     {
       "kennung": "global-selektiv-lesen",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "virtuelle-ortserkundung",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "virtuelle-ortserkundung",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "virtuelle-ortserkundung",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "menschenmodell",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "menschenmodell",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "menschenmodell",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "lernende-erstellen-aufgaben",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "lernende-erstellen-aufgaben",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "lernende-erstellen-aufgaben",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "alltagsprotokoll",
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "alltagsprotokoll",
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "alltagsprotokoll",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "karten-auswerten",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "karten-auswerten",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung.analyse",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "karten-auswerten",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bibliolog",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bibliolog",
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bibliolog",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "zeitstrahl",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "zeitstrahl",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "zeitstrahl",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "comic-fotostory",
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "comic-fotostory",
+      "facette": "method.purpose",
+      "wert": "zweck.gestaltung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "comic-fotostory",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "persona",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "persona",
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "persona",
       "facette": "method.class",
       "wert": "klasse.methode",
       "quelle": "fmt3:typisierung_3.2.9"

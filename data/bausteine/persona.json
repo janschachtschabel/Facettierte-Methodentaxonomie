@@ -1,0 +1,162 @@
+{
+  "kennung": "persona",
+  "name": "Persona",
+  "alternativname": [
+    "Zielgruppensteckbrief",
+    "Persona-Methode"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende beschreiben eine erfundene, typische Person einer Zielgruppe und prüfen daran Entwürfe oder Entscheidungen.",
+  "piktogramm": "gruppen",
+  "ansatz": [
+    "kreativ",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "beruf-praxis",
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "problemloesen",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.create",
+    "act.judge"
+  ],
+  "handlungNeben": [
+    "act.investigate",
+    "act.describe",
+    "act.justify",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "kleingruppe-kooperativ",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "schlecht-strukturiert",
+    "fall",
+    "afb3",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 15,
+  "dauerMax": 60,
+  "gruppeMin": 2,
+  "gruppeMax": 32,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende entwerfen Lösungen aus eigener Sicht und übersehen, für wen sie gedacht sind.",
+  "durchfuehrung": [
+    "Zielgruppe bestimmen und Angaben über sie sammeln.",
+    "Persona mit Bedürfnissen, Zielen und Hindernissen beschreiben.",
+    "Entwurf oder Entscheidung aus Sicht der Persona prüfen.",
+    "Entwurf anpassen und Klischees in der Persona hinterfragen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Steckbrief mit belegten Angaben"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Entwurf aus Sicht der Persona prüfen"
+    }
+  ],
+  "material": [
+    "Steckbriefvorlage",
+    "Angaben über die Zielgruppe, etwa aus Befragung oder Statistik"
+  ],
+  "variante": [
+    "Vorgegebene Personas statt eigener",
+    "Zwei gegensätzliche Personas vergleichen"
+  ],
+  "hinweis": "Design Thinking umfasst den ganzen Entwurfsablauf. Beim Rollenspiel wird die Person gespielt, hier dient sie als Prüfmaßstab.",
+  "qualitaetsrisiko": [
+    "Die Persona besteht aus Klischees statt aus Angaben.",
+    "Der Steckbrief wird erstellt, aber später nicht genutzt."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "In einer Handreichung zur Schulentwicklung als 15-minütiges Vorgehen beschrieben: Zielgruppe klären, Persona anlegen, an ihr prüfen. Ein Unterrichtsmaterial ab Klasse 7 lässt Gruppen vorgegebene Personas zu ihrem Lebensstil beraten.",
+      "quelle": "ISB Bayern (um 2024); Umweltbundesamt, Denkwerkstatt Konsum (abgerufen 2026)",
+      "geltung": "Schulentwicklung; Unterricht ab Klasse 7",
+      "umstritten": "Belegt ist die Verwendung, keine Wirkungsstudie gefunden"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "ISB Bayern – Persona (Schulentwicklungsmoderation)",
+      "url": "https://schulentwicklung.isb.bayern.de/fileadmin/user_upload/Schulentwicklung/Schulentwicklungsmoderation/Bearbeiten/Persona.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Umweltbundesamt, Denkwerkstatt Konsum – LifestyleCheck mit Personas",
+      "url": "https://denkwerkstatt-konsum.umweltbundesamt.de/sites/default/files/bildungsmaterial/Persona%20Gesamtmaterial.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.7,
+    "y": 2.5
+  }
+}

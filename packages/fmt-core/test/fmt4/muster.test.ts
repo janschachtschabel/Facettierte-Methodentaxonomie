@@ -73,8 +73,8 @@ describe('Ablaufmuster und Ansätze', () => {
     expect(di.ansaetze.map((a) => a.id)).toContain('approach.deduktiv');
   });
 
-  it('78 Ansätze mit Art im Klartext, aufgelösten Mustern und Methoden; unbekannte Methoden fallen weg', () => {
-    expect(A.ansaetze.length).toBe(78);
+  it('79 Ansätze mit Art im Klartext, aufgelösten Mustern und Methoden; unbekannte Methoden fallen weg', () => {
+    expect(A.ansaetze.length).toBe(79);
     expect(A.arten.map((a) => a.id)).toEqual(['approach_family', 'principle', 'education_task', 'frame']);
     const sp = A.ansaetze.find((a) => a.id === 'approach.spielbasiert')!;
     expect(sp.artLabel).toBe('Ansatzfamilie');

@@ -1,0 +1,163 @@
+{
+  "kennung": "karten-auswerten",
+  "name": "Karten und Satellitenbilder auswerten",
+  "alternativname": [
+    "Kartenauswertung",
+    "Luftbildauswertung",
+    "Thematische Karte lesen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende entnehmen thematischen Karten, Luft- oder Satellitenbildern Informationen und erklären räumliche Muster.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "forschend",
+    "visualisierung"
+  ],
+  "fachbereich": [
+    "gesellschaft",
+    "nawi-technik"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.analyse",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.read",
+    "act.describe",
+    "act.compare",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "authentisch",
+    "afb2",
+    "konzepte",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende lesen einzelne Zeichen ab, erkennen aber die räumlichen Muster einer Karte nicht.",
+  "durchfuehrung": [
+    "Thema, Raum, Maßstab und Legende klären.",
+    "Verteilungen und Auffälligkeiten beschreiben.",
+    "Muster mit Vorwissen oder einer zweiten Karte erklären.",
+    "Aussagekraft beurteilen: Stand, Quelle und Auswahl der Darstellung."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Beschreiben vor dem Erklären"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Räumliche Muster an der Karte belegen"
+    }
+  ],
+  "material": [
+    "Karte, Luft- oder Satellitenbild mit Legende und Maßstab",
+    "Leitfragen zur Auswertung"
+  ],
+  "variante": [
+    "Satellitenbilder aus zwei Jahren vergleichen",
+    "Zwei Karten zum selben Raum mit verschiedenen Themen verbinden"
+  ],
+  "hinweis": "Bei der Kartierung erheben Lernende Daten vor Ort. Die Bildanalyse arbeitet ohne Maßstab, Legende und Lage. Diagramme haben keinen Raumbezug.",
+  "qualitaetsrisiko": [
+    "Lernende zählen Einzelheiten auf und erklären sie nicht.",
+    "Maßstab oder Höhenlinien bleiben unverstanden."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Eine Handreichung für das Fach Geographie beschreibt die Schritte Entschlüsseln, Beschreiben, Erklären und Beurteilen. In einer Untersuchung mit 322 Lernenden stieg bei der digitalen Arbeit mit Satellitenbildern die Motivation.",
+      "quelle": "Universität Münster 2021; Ditter 2013",
+      "geltung": "Geographie (Praxis); Lernende von 12 bis 17 Jahren (Untersuchung)",
+      "umstritten": "Gemessen wurde die Motivation per Fragebogen, nicht der Lernerfolg"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Universität Münster 2021 – Strategien zum Verstehen von Karten",
+      "url": "https://www.uni-muenster.de/Textverstehen-im-Fach/faecher/geographie/strategienzumverstehenvonkarten/index.html",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Ditter 2013 – Dissertation zur Arbeit mit Satellitenbildern",
+      "url": "https://opus.ph-heidelberg.de/files/45/Dissertation_Ditter.pdf",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.4,
+    "y": 2.1
+  }
+}

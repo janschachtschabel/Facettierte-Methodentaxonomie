@@ -1,0 +1,150 @@
+{
+  "kennung": "bibliolog",
+  "name": "Bibliolog",
+  "alternativname": [
+    "Historiolog"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Die Leitung unterbricht eine Erzählung und spricht die Gruppe als Figuren an. Einzelne antworten in der Rolle, die Leitung gibt die Antworten wieder.",
+  "piktogramm": "dialog",
+  "ansatz": [
+    "diskurs",
+    "spiel-simulation"
+  ],
+  "fachbereich": [
+    "gesellschaft"
+  ],
+  "faecher": [
+    "520"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "verstehen"
+  ],
+  "handlung": [
+    "act.communicate",
+    "act.listen_watch"
+  ],
+  "handlungNeben": [
+    "act.read",
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "selbst",
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "aufgabe": [
+    "schlecht-strukturiert",
+    "fall",
+    "afb2",
+    "einstellungen",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "gruppeMin": 5,
+  "gruppeMax": 60,
+  "vorbereitungMin": 60,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Eine biblische oder historische Erzählung bleibt fremd, und Lernende finden keinen eigenen Zugang.",
+  "durchfuehrung": [
+    "Ablauf erklären und in die Situation der Erzählung einführen.",
+    "Erzählung anhalten, die Gruppe als Figur ansprechen und eine offene Frage stellen.",
+    "Antworten aus der Rolle aufnehmen, mit eigenen Worten wiedergeben und nachfragen.",
+    "Rollen ablegen und zum Text zurückkehren."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Ansprache der ganzen Gruppe als eine Figur"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Wiedergabe der Antworten ohne Bewertung"
+    }
+  ],
+  "material": [
+    "Erzähltext mit vorbereiteten Haltepunkten und Fragen"
+  ],
+  "variante": [
+    "Mit historischen Quellen oder Literatur (Historiolog)",
+    "Kurzform mit nur einer Figur"
+  ],
+  "hinweis": "Anders als beim Rollenspiel wird keine Szene gespielt. Godly Play erzählt mit Material. Für die Leitung wird eine Ausbildung empfohlen.",
+  "qualitaetsrisiko": [
+    "Die Leitung lenkt oder bewertet Antworten.",
+    "Es äußern sich nur wenige, und Stille wird nicht ausgehalten."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Im wissenschaftlichen Bibellexikon mit festem Ablauf beschrieben, entwickelt von Peter Pitzele. Eine Beobachtung in zwei vierten Klassen (21 und 14 Kinder) zeigt persönliche und theologisch gehaltvolle Antworten, aber auch, wie leicht Signale der Leitung die Antworten beeinflussen.",
+      "quelle": "Pohl-Patalong 2010; Trenda 2017",
+      "geltung": "Religionsunterricht, Gemeinde; Beobachtung in der Volksschule in Österreich",
+      "umstritten": "Zwei ausgewertete Stunden ohne Vergleichsgruppe, keine Wirkungsstudie gefunden"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Pohl-Patalong 2010 – Bibliolog (WiBiLex)",
+      "url": "https://www.die-bibel.de/ressourcen/wibilex/neues-testament/bibliolog-nt",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Trenda 2017 – Lernchancen mit dem Bibliolog im Religionsunterricht",
+      "url": "https://oerf-journal.eu/index.php/oerf/article/download/92/45",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.65,
+    "y": 2.4
+  }
+}

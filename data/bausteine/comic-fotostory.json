@@ -1,0 +1,166 @@
+{
+  "kennung": "comic-fotostory",
+  "name": "Comic oder Fotostory gestalten",
+  "alternativname": [
+    "Fotostory",
+    "Comic zeichnen",
+    "Bildergeschichte gestalten"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende setzen einen Text oder Sachverhalt in eine Folge von Bildern mit kurzen Texten um.",
+  "piktogramm": "kreativ",
+  "ansatz": [
+    "kreativ",
+    "visualisierung"
+  ],
+  "fachbereich": [
+    "sprachen",
+    "aesthetik",
+    "gesellschaft"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "anwendung",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.plan",
+    "act.perform_artistic",
+    "act.read",
+    "act.analyse",
+    "act.present",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "vertiefung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "geteilt",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "kleingruppe-kooperativ",
+    "einzel"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "verzoegert",
+    "peer",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "schlecht-strukturiert",
+    "fall",
+    "afb3",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "erschaffen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 45,
+  "dauerMax": 180,
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 30,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende geben einen Text oder Sachverhalt wieder, ohne das Wesentliche auszuwählen und zu deuten.",
+  "durchfuehrung": [
+    "Schlüsselstellen auswählen.",
+    "Bildfolge mit Einstellungen und Texten planen.",
+    "Bilder zeichnen oder fotografieren und beschriften.",
+    "Ergebnisse vorstellen und Auswahl begründen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Auswahl der Schlüsselstellen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Bild und Text ergänzen sich"
+    }
+  ],
+  "material": [
+    "Textgrundlage oder Sachinformation",
+    "Vorlage für die Bildfolge",
+    "Zeichenmaterial oder Kamera"
+  ],
+  "variante": [
+    "Nur das Storyboard als Kurzform",
+    "Sachcomic zu einem Vorgang",
+    "Ein anderes Ende gestalten"
+  ],
+  "hinweis": "Kreatives Schreiben kommt ohne Bildfolge aus, der Trickfilm zeigt bewegte Bilder. Fotos brauchen das Einverständnis der Abgebildeten.",
+  "qualitaetsrisiko": [
+    "Die Gestaltung kostet viel Zeit, der Inhalt bleibt oberflächlich.",
+    "Wer sich beim Zeichnen unsicher fühlt, zieht sich zurück."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Für den Literaturunterricht ab Klasse 5 und für die politische Bildung mit Planung, Aufnahme und Vorstellung beschrieben.",
+      "quelle": "Bildungsserver Berlin-Brandenburg (abgerufen 2026); bpb 2013",
+      "geltung": "Klasse 5 bis 12; politische Bildung",
+      "umstritten": "Belegt ist die Verwendung, eine Wirkungsstudie wurde nicht geprüft"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Bildungsserver Berlin-Brandenburg – Fotostory zu einem literarischen Text",
+      "url": "https://bildungsserver.berlin-brandenburg.de/fotostory-zu-text",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "bpb 2013 – Fotostory erstellen",
+      "url": "https://www.bpb.de/lernen/angebote/grafstat/partizipation-vor-ort/157901/fotostory-erstellen/",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.75,
+    "y": 2.9
+  }
+}

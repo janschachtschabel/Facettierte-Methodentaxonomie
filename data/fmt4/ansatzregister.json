@@ -1587,6 +1587,27 @@
       ],
       "quelle": "Kultusministerkonferenz 2012, Empfehlung zur Gesundheitsförderung und Prävention (https://www.lis.bremen.de/sixcms/media.php/13/2012_11_15-Gesundheitsempfehlung.pdf); Langford et al. 2015 (doi:10.1186/s12889-015-1360-y; 67 Studien zu Programmen der ganzen Schule, kleine Effekte, keine Wirkung bei Alkohol, Drogen und psychischer Gesundheit). Anlass: Synthetische Unterrichtsplanungen, eigene Auswertung der Stellen ohne passenden Eintrag. In rund 60 Planungen genannt. Fachprüfung offen.",
       "parameter": "Gesundheitsthema und Beteiligung der ganzen Einrichtung"
+    },
+    {
+      "id": "approach.bilingualer-sachfachunterricht",
+      "name": "Bilingualer Sachfachunterricht (CLIL)",
+      "art": "approach_family",
+      "bereich": "Schule",
+      "einordnung": "muster",
+      "status": "entwurf",
+      "muster": [],
+      "methoden": [
+        "satzmuster-redemittel",
+        "scaffolding-hilfen"
+      ],
+      "beschreibung": "Ein Sachfach wird ganz oder teilweise in einer Fremdsprache unterrichtet. Fachlernen und Sprachlernen haben eigene Ziele, bewertet wird vor allem die Leistung im Fach.",
+      "kennzeichen": [
+        "Fachziele und Sprachziele getrennt benannt",
+        "Sprachliche Hilfen für Fachaufgaben",
+        "Deutsch gezielt, wo es dem Verstehen dient"
+      ],
+      "quelle": "Kultusministerkonferenz 2006, Konzepte für den bilingualen Unterricht (https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2006/2006_04_10-Konzepte-bilingualer-Unterricht.pdf); Dallinger et al. 2015 (doi:10.1016/j.learninstruc.2015.09.003; Zusammenfassung gelesen, 1.806 Lernende in Klasse 8: besseres englisches Hörverstehen, nicht bessere allgemeine Englischkompetenz, in Geschichte gleicher Zuwachs bei drei statt zwei Wochenstunden). Anlass: WLO-Auswertung vom 25.12.2026, Stellen ohne passenden Eintrag, in 6 Einträgen von drei Anbietern. Fachprüfung offen.",
+      "parameter": "Anteil der Fremdsprache und sprachliche Hilfen"
     }
   ]
 }

@@ -58,15 +58,15 @@ describe('FMT 4.0 Ablaufmuster', () => {
 });
 
 describe('FMT 4.0 Ansatzregister', () => {
-  it('führt 78 typisierte Ansätze mit gültigen Muster- und Methodenverweisen', () => {
-    expect(ansaetze.length).toBe(78);
+  it('führt 79 typisierte Ansätze mit gültigen Muster- und Methodenverweisen', () => {
+    expect(ansaetze.length).toBe(79);
     const ids = new Set(muster.map((m) => m.id));
     for (const a of ansaetze) {
       expect(['approach_family', 'principle', 'education_task', 'frame']).toContain(a.art);
       for (const m of a.muster) expect(ids.has(m), `${a.name}: ${m}`).toBe(true);
       for (const k of a.methoden) expect(methode(k), `${a.name}: ${k}`).toBe(true);
     }
-    expect(new Set(ansaetze.map((a) => a.id)).size).toBe(78);
+    expect(new Set(ansaetze.map((a) => a.id)).size).toBe(79);
   });
 });
 

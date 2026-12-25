@@ -1,0 +1,159 @@
+{
+  "kennung": "zeitstrahl",
+  "name": "Arbeit am Zeitstrahl",
+  "alternativname": [
+    "Zeitstrahl",
+    "Zeitleiste",
+    "Zeitachse gestalten"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende ordnen Ereignisse maßstäblich auf einer Zeitachse und deuten Abstände, Dauer und Gleichzeitigkeit.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "visualisierung",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "gesellschaft",
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "verstehen",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.create",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.read",
+    "act.plan",
+    "act.execute_procedure",
+    "act.explain"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "kleingruppe-kooperativ",
+    "partner"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "fakten",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 20,
+  "dauerMax": 90,
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende kennen einzelne Daten, können Ereignisse aber zeitlich nicht einordnen.",
+  "durchfuehrung": [
+    "Ereignisse aus Quellen auswählen und mit Datum sammeln.",
+    "Zeitraum und Maßstab festlegen.",
+    "Ereignisse maßstäblich eintragen und kurz beschriften.",
+    "Abstände, Dauer und Gleichzeitigkeit deuten."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Maßstäbliche Zeitachse"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Deutung der Abstände und Gleichzeitigkeit"
+    }
+  ],
+  "material": [
+    "Ereigniskarten oder Quellen",
+    "Papierstreifen, Schnur oder digitale Zeitleiste"
+  ],
+  "variante": [
+    "Mehrere Ebenen, etwa Politik, Alltag und Technik",
+    "Begehbarer Zeitstrahl im Raum",
+    "Zuerst die eigene Lebensgeschichte als Zeitstrahl"
+  ],
+  "hinweis": "Ablaufkarten ordnen Reihenfolge und Bedingungen ohne Zeitmaß. Hier zählen die maßstäblichen Abstände.",
+  "qualitaetsrisiko": [
+    "Der Zeitstrahl wird gestaltet, aber nicht gedeutet.",
+    "Zu viele Ereignisse machen ihn unübersichtlich."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "In einer Methodenkartei beschrieben: Quellen sichten, Ereignisse auflisten, Zeitraum und Maßstab festlegen, eintragen.",
+      "quelle": "Methodenkartei Universitäten Oldenburg und Vechta, Zeitstrahl (abgerufen 2026)",
+      "geltung": "Fachübergreifend, vor allem Geschichte",
+      "umstritten": "Belegt ist die Verwendung, keine Wirkungsstudie gefunden"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Methodenkartei Universitäten Oldenburg und Vechta – Zeitstrahl",
+      "url": "https://methodenkartei.uni-oldenburg.de/methode/zeitstrahl/?pdf=2784",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.45,
+    "y": 2.2
+  }
+}
