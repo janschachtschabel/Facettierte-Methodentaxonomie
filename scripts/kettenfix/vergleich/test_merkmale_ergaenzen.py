@@ -33,13 +33,19 @@ class Etiketten(unittest.TestCase):
 
 class Faecher(unittest.TestCase):
     def test_seltene_und_nicht_zugeordnete_werden_anderes_fach(self):
-        zeilen = [{'fall': f'm{i}', 'oeh_label': 'Mathematik'} for i in range(3)] + [{'fall': 'x', 'oeh_label': 'Komposition'}, {'fall': 'y', 'oeh_label': None}]
+        zeilen = [{'fall': f'm{i}', 'oeh_label': 'Mathematik'} for i in range(3)] + [{'fall': 'x', 'oeh_label': 'Komposition'},
+                  {'fall': 'y', 'oeh_label': None, 'bereich': 'Berufliche Bildung'}]
         f = faecher(zeilen, {'m0', 'm1', 'm2', 'x', 'y'}, mindestens=3)
-        self.assertEqual((f['m0'], f['x'], f['y']), ('Mathematik', 'anderes-fach', 'anderes-fach'))
+        self.assertEqual((f['m0'], f['x'], f['y']), (['Mathematik'], ['anderes-fach'], ['anderes-fach']))
+
+    def test_mehrere_faecher_aus_wlo_zaehlen_alle_ohne_angabe_ist_unbekannt(self):
+        f = faecher([{'fall': 'a', 'oeh_label': None, 'quelle': 'wlo', 'oeh_alle': [['u', 'Kunst', 'x'], ['u', 'Geschichte', 'x'], ['u', 'Kunst', 'x']]},
+                     {'fall': 's', 'oeh_label': None, 'quelle': None, 'oeh_alle': []}], {'a'}, mindestens=1)
+        self.assertEqual(f, {'a': ['Geschichte', 'Kunst']})
 
     def test_haeufigkeit_zaehlt_nur_im_training(self):
         f = faecher([{'fall': 'a', 'oeh_label': 'Musik'}, {'fall': 'b', 'oeh_label': 'Musik'}], {'a'}, mindestens=2)
-        self.assertEqual(f['a'], 'anderes-fach')
+        self.assertEqual(f['a'], ['anderes-fach'])
 
 
 class Paket(unittest.TestCase):
@@ -56,7 +62,7 @@ class Paket(unittest.TestCase):
             bericht = baue(o, os.path.join(o, 'neu'), [m1], [fach], mindestens=1)
             with open(os.path.join(o, 'neu', 'daten.jsonl'), encoding='utf8') as f:
                 a, t = map(json.loads, f)
-            self.assertEqual((a['labels']['anleitung'], a['labels']['fach'], a['labels']['kette'], a['kette_ok']), ('offen', 'Musik', 'k', ['k']))
+            self.assertEqual((a['labels']['anleitung'], a['labels']['fach'], a['labels']['kette'], a['kette_ok']), ('offen', ['Musik'], 'k', ['k']))
             self.assertEqual(t['labels'], {'kette': 'k'})
             self.assertEqual(bericht['ohne_merkmale'], {'train': 0, 'test': 1, 'zurueckgehalten': 0})
             self.assertEqual(bericht['werte']['anleitung'], {'offen': 1})

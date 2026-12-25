@@ -762,3 +762,34 @@ Antworte nur mit einer JSON-Liste, ein Objekt je TEXT, alle sechs Merkmale, ohne
   (66 % mit Wert) heißt die leere Liste „keiner“.
 - Fächer mit weniger als 30 Trainingsfällen und Fächer ohne OEH-Zuordnung (berufliche Bildung, Erwachsenenbildung) heißen „anderes-fach“.
 - Bei doppelt gelesenen Testfällen zählt ein Merkmal nur, wenn beide Lesungen gleich sind.
+
+- Das Fach ist ein Merkmal mit mehreren Werten, weil WLO-Einträge oft mehrere Fächer nennen. Nennt die Quelle keines, fehlt das Etikett.
+
+## Endgültiges Modell: GeistBERT mit 20 Merkmalen (25.12.2026)
+
+Vorher festgelegt: GeistBERT-base, Seeds 42, 7 und 13, 3 Epochen, Lernrate 3e-5 (Köpfe 2e-3), Batch 16, 384 Tokens, ausgeliefert wird Seed 42.
+30.538 Trainingsfälle: 27.826 synthetische Abläufe, 2.028 WLO, 684 geschriebene. Test: 710 Fälle, dazu 6.863 zurückgehaltene Abläufe. Metriken,
+Vorhersagen und Nachweis: `metriken-…-final-s*.json`, `vorhersagen-v5-geistbert-base-final-s*.jsonl`, `nachweis-training-final-2026-12-25.json`.
+
+**Passende Kette in %** (WLO / geschrieben / alle)
+
+| Seed | 20 Merkmale | 13 Merkmale |
+|---|---|---|
+| 42 | 75,7 / 62,0 / 71,2 | 75,1 / 62,0 / 70,7 |
+| 7 | 75,5 / 64,1 / 71,7 | 75,3 / 61,5 / 70,7 |
+| 13 | 73,6 / 65,0 / 70,7 | 76,0 / 60,3 / 70,7 |
+| Mittel | 75,0 / 63,7 / 71,2 | 75,5 / 61,3 / 70,7 |
+
+- Die sieben neuen Köpfe schaden der Kettenwahl nicht (Regel „leichter“, Marge 3, drei Seeds): WLO −0,5 (−2,4 bis +1,4), geschrieben +2,4
+  (−0,4 bis +5,4), alle +0,5 (−1,1 bis +2,1). Gegen das bisherige gbert-large alle +3,0 (−0,2 bis +6,3), knapp nicht gesichert.
+- Gesichert schlechter auf WLO: Bildungsstufe −7,9 Punkte, Sozialform −4,8, Ausgangspunkt und Stundenfunktion je −1,7, Planungsprofil −1,6.
+  Gesichert besser: Hauptarbeitsform +2,6. Warum, ist nicht untersucht.
+- Neue Merkmale auf WLO (Seed 42, exakte Treffer; in Klammern der häufigste Trainingswert): Vorwissen 93,3 (53,0), Repräsentation 79,0 (38,8),
+  Weltbezug 77,6 (42,4), Lernzielniveau 77,0 (14,0), Ansatz 75,4 (64,9), Anleitung 96,2 (96,9), Fach 27,9 (1,4). Außer beim Fach zählen nur
+  Fälle mit zwei gleichen Lesungen; schwierige fehlen, die Werte sind eher zu günstig. Vollständige Tabelle: `modellkarte-geistbert.md`.
+- Export Seed 42: fp32 503 MB, fp16 251 MB, 69 und 75 ms bei 4 Threads. Der Leser im Server weicht bei 27 (fp32) und 28 (fp16) von 14.200 Werten vom
+  Training ab, fp16 von fp32 bei 5. int8 wurde für dieses Modell nicht gemessen und wird nicht ausgeliefert.
+
+**Zielart vorgegeben, übrige Merkmale aus dem Leser.** Bisher las der Server gar nicht, sobald Zielart oder Kette vorgegeben waren. Gemessen mit den
+Vorhersagen von `v5-geistbert-base-voll-s42` und der richtigen Zielart als Vorgabe (704 Fälle): nicht lesen 70,5 %, lesen 74,0 %, Abstand +3,6
+(−0,1 bis +7,2); WLO +1,3 (−3,0 bis +5,7), geschrieben +8,1 (+0,9 bis +15,0). Seitdem liest der Server auch dann, nur nicht bei vorgegebener Kette.
