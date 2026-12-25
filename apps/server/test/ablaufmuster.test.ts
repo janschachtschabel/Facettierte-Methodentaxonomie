@@ -57,9 +57,9 @@ describe('Ablaufmuster und Ansätze über REST und MCP', () => {
     expect(n.json()).toEqual({ fehler: 'Unbekanntes Ablaufmuster „gibt-es-nicht“.' });
   });
 
-  it('GET /api/ansaetze: 71 Ansätze mit Art, Mustern und Methoden; Arten in fester Reihenfolge', async () => {
+  it('GET /api/ansaetze: 78 Ansätze mit Art, Mustern und Methoden; Arten in fester Reihenfolge', async () => {
     const j = (await app.inject({ method: 'GET', url: '/api/ansaetze' })).json();
-    expect(j.ansaetze).toHaveLength(71);
+    expect(j.ansaetze).toHaveLength(78);
     expect(j.arten.map((a: { label: string }) => a.label)).toEqual(['Ansatzfamilie', 'Querschnittsprinzip', 'Bildungsaufgabe', 'Rahmen']);
     expect(j.ansaetze.find((a: { id: string }) => a.id === 'approach.spielbasiert').muster[0]).toEqual({ id: 'sequence.play_based', label: 'Spielbasiert lernen', imBaukasten: true });
   });
@@ -75,6 +75,6 @@ describe('Ablaufmuster und Ansätze über REST und MCP', () => {
     const m = JSON.parse(((await client.readResource({ uri: 'fmt://sequence-patterns' })).contents[0] as { text: string }).text);
     expect(m.muster).toHaveLength(41);
     const a = JSON.parse(((await client.readResource({ uri: 'fmt://approaches' })).contents[0] as { text: string }).text);
-    expect(a.ansaetze).toHaveLength(71);
+    expect(a.ansaetze).toHaveLength(78);
   });
 });

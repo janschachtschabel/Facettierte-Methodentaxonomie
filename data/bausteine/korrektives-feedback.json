@@ -1,0 +1,166 @@
+{
+  "kennung": "korrektives-feedback",
+  "name": "Korrektives Feedback (Aufgreifen und Erweitern)",
+  "alternativname": [
+    "Indirektes Korrigieren",
+    "Recast",
+    "Umformulierende Rückmeldung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine Äußerung wird richtig oder erweitert wiederholt, ohne den Fehler zu benennen oder das Gespräch zu unterbrechen.",
+  "piktogramm": "sprache",
+  "ansatz": [
+    "diagnose-feedback"
+  ],
+  "fachbereich": [
+    "sprachen"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "erwerb",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.communicate",
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "andere"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "authentisch",
+    "afb1",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1",
+    "erwachsenenbildung"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 20,
+  "vorbereitungMin": 0,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ausdrückliches Verbessern unterbricht das Gespräch und kann die Sprechfreude nehmen, bleibt es aus, fehlt das sprachliche Vorbild.",
+  "durchfuehrung": [
+    "Einen Anlass schaffen, bei dem Lernende frei sprechen.",
+    "Die Äußerung in richtiger oder erweiterter Form wiederholen.",
+    "Das Gespräch fortsetzen und Gelegenheit geben, die Form selbst zu verwenden."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Inhalt bestätigen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Richtige oder erweiterte Form anbieten"
+    }
+  ],
+  "material": [
+    "Gesprächsanlass aus dem Alltag oder Unterricht"
+  ],
+  "variante": [
+    "Durch Nachfragen zur eigenen Verbesserung anregen",
+    "Nur eine vorher gewählte Form aufgreifen"
+  ],
+  "hinweis": "Die produktive Fehleranalyse untersucht den Fehler ausdrücklich. Hier bleibt das Gespräch beim Inhalt.",
+  "qualitaetsrisiko": [
+    "Lernende bemerken die Verbesserung nicht.",
+    "Zu viele aufgegriffene Fehler stören das Gespräch."
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Eine Metaanalyse mit 15 Unterrichtsstudien (827 Lernende) zeigt, dass korrektives Feedback in der Zweitsprache wirkt. Aufforderungen zur eigenen Verbesserung wirkten stärker als das umformulierende Wiederholen. Eine Übersicht zu Kindern mit Sprachentwicklungsstörung stützt das Wiederholen in richtiger Form, nennt die Beweislage aber begrenzt.",
+      "quelle": "Lyster & Saito 2010; Cleave et al. 2015; Bremen 2024",
+      "geltung": "Zweitspracherwerb im Unterricht; Kinder mit Sprachentwicklungsstörung",
+      "umstritten": "Für Kinder ohne Sprachstörung im Kita-Alltag ist nur die Verwendung belegt. Ob Aufforderungen besser sind als Wiederholen, hängt vermutlich vom Alter ab"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Lyster & Saito 2010 – Oral Feedback in Classroom SLA (Metaanalyse)",
+      "url": "https://doi.org/10.1017/s0272263109990520",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Cleave et al. 2015 – The Efficacy of Recasts in Language Intervention (Übersicht und Metaanalyse)",
+      "url": "https://doi.org/10.1044/2015_ajslp-14-0105",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Senatorin für Kinder und Bildung Bremen 2024 – Gezielte alltagsintegrierte Sprachförderung im Elementarbereich",
+      "url": "https://www.bildung.bremen.de/sixcms/media.php/13/Sprachf%C3%B6rderung%2010052024pdf.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.82,
+    "y": 2.71
+  }
+}

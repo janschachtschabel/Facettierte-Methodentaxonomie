@@ -1,0 +1,631 @@
+{
+  "schema_version": "4.0.0",
+  "kennung": "strukturierte-uebergabe",
+  "name": "Strukturierte Übergabe (SBAR)",
+  "alternativnamen": [
+    "SBAR-Übergabe",
+    "Übergabe nach Schema",
+    "Meldung nach Schema"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Lernende geben Informationen in fester, knapper Reihenfolge weiter: Situation, Hintergrund, Einschätzung, Empfehlung.",
+    "problem": "Bei Übergaben gehen wichtige Angaben verloren, wenn jede Person anders berichtet.",
+    "material": [
+      "Fallbeispiel",
+      "Merkkarte mit den vier Punkten"
+    ],
+    "durchfuehrung": [
+      "Die vier Punkte an einer Beispielübergabe zeigen.",
+      "Einen Fall lesen und die Angaben ordnen.",
+      "Die Übergabe zu zweit durchführen, die zuhörende Person wiederholt das Wichtigste.",
+      "Rückmeldung zu Vollständigkeit und Kürze geben und Rollen tauschen."
+    ],
+    "varianten": [
+      "Übergabe am Telefon",
+      "Andere Berufe: Schichtübergabe oder Störmeldung"
+    ],
+    "hinweis": "Ein Rollenskript bereitet ein Gespräch vor. Hier wird eine knappe Meldung in fester Reihenfolge geübt.",
+    "qualitaetsrisiken": [
+      "Die Einschätzung wird mit der Beobachtung vermischt.",
+      "Echte Personendaten werden verwendet."
+    ]
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 20,
+      "max": 60
+    },
+    "gruppe": {
+      "min": 2,
+      "max": 30
+    },
+    "vorbereitung_min": 20
+  },
+  "aussagen": [
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1
+    },
+    {
+      "facette": "method.function",
+      "wert": "anwendung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.function",
+      "wert": "konsolidierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "uebung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "spiel-simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "partner",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "kleingruppe-kooperativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.analyse",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.communicate",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.give_feedback",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.listen_watch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.read",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": "beruf-praxis",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "interaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "andere",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "explizit",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "peer",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.context",
+      "wert": "simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "prozeduren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "sequencing.blocking",
+      "wert": "geblockt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "sequencing.spacing",
+      "wert": "massiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien",
+      "begruendung": "Zurückhaltung: Synthetischer Entwurf. Nur bei explizitem Anlass oder passendem Kettenschritt bevorzugen."
+    },
+    {
+      "facette": "education.sector",
+      "wert": "berufsbildung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "hochschule",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "erwachsenenbildung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien"
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "kern1",
+        "name": "Feste Reihenfolge der Angaben"
+      },
+      {
+        "kennung": "kern2",
+        "name": "Rückwiederholung durch die empfangende Person"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Die vier Punkte an einer Beispielübergabe zeigen.",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 2,
+        "text": "Einen Fall lesen und die Angaben ordnen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.analyse"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 3,
+        "text": "Die Übergabe zu zweit durchführen, die zuhörende Person wiederholt das Wichtigste.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.communicate"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      },
+      {
+        "nr": 4,
+        "text": "Rückmeldung zu Vollständigkeit und Kürze geben und Rollen tauschen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.give_feedback"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "synthetische_szenarien"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Eine systematische Übersicht mit 11 Studien findet mäßige Hinweise, dass SBAR die Patientensicherheit verbessert, vor allem bei Meldungen am Telefon. Eine deutsche Fachgesellschaft empfiehlt das Schema und seine Vermittlung in Studium und Ausbildung.",
+      "quelle": "Müller et al. 2018; Fliegenschmidt et al. 2023",
+      "geltung": "Krankenhaus und Gesundheitsberufe",
+      "umstritten": "Gemessen wurde die Versorgung, nicht der Lernerfolg. Hochwertige Studien fehlen und die Überlegenheit gegenüber anderen Schemata ist nicht belegt",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Müller et al. 2018 – Impact of the Communication and Patient Hand-off Tool SBAR on Patient Safety (Übersicht)",
+      "url": "https://doi.org/10.1136/bmjopen-2018-022202",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Fliegenschmidt et al. 2023 – Übergabe nach SBAR",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9974695/",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "dialog",
+    "plot": {
+      "x": 0.79,
+      "y": 2.77
+    }
+  },
+  "kennzahlen": {},
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Fachprüfung und Vergleich mit Bestandsprofilen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "synthetische_szenarien",
+        "pruefer": "KI-Vorprüfung. Keine Fachfreigabe.",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.communicate",
+            "act.analyse"
+          ],
+          "braucht": [],
+          "sozialform": [
+            "partner",
+            "gruppe"
+          ],
+          "gruppe": {
+            "min": 2,
+            "max": 30
+          },
+          "dauer": {
+            "min": 20,
+            "typisch": 30
+          },
+          "granularitaet": "phase"
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "typisierung": {
+        "ansatz": null,
+        "zweck_gruende": {}
+      }
+    }
+  },
+  "provenienz": {
+    "quelle": "synthetische_szenarien",
+    "pruefstatus": "KI-Vorbewertung",
+    "neu_4_1": {
+      "datum": "2026-12-25",
+      "anlass": "Beschriftung aller 34.689 synthetischen Unterrichtsabläufe: Stellen ohne passenden Eintrag, zusammengefasst nach Bedeutung. Zeitfenster und Einsatzbedingungen sind Entwurfsannahmen."
+    }
+  }
+}

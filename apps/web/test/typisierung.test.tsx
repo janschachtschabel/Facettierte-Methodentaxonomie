@@ -68,7 +68,7 @@ describe('Web: Typisierung 3.2.9', () => {
     expect(screen.getByTestId('typ-filter')).toBeTruthy();
     expect(document.body.textContent).toMatch(/Art \(KI-Vorschlag\): Ablaufgerüst/);
     for (const name of ['Flipped Classroom', 'Productive Failure']) expect(screen.getAllByText(new RegExp(name)).length).toBeGreaterThan(0);
-    expect(screen.queryByText(/^Brainstorming$/)).toBeNull();
+    expect(screen.queryByText(/^Advance Organizer$/)).toBeNull();
   }, 60_000);
 
   it('ein unbekannter Wert im Link wirkt nicht und der Chip sagt es', () => {
@@ -80,6 +80,6 @@ describe('Web: Typisierung 3.2.9', () => {
       </SuchdatenProvider>
     );
     expect(document.body.textContent).toMatch(/Handlungsebene: ebene\.jahr \(unbekannt, ohne Wirkung\)/);
-    expect(screen.getAllByText(/^Brainstorming$/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/^Advance Organizer$/).length).toBeGreaterThan(0);
   }, 60_000);
 });

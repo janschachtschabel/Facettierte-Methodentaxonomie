@@ -109,7 +109,7 @@ describe('API-Seite: Vokabular, Suche und Prüfungen oben, Ablaufplanung darunte
     zeige();
     const tabelle = within(teilSuche()).getByRole('table', { name: 'Endpunkte für Vokabular, Suche und Prüfungen' });
     const suche = within(tabelle).getByText('POST /api/search').closest('tr')!.textContent || '';
-    for (const w of ['modus', 'streng', 'kuratiert', 'limit', '400', 'liste_gesamt']) expect(suche, w).toContain(w);
+    for (const w of ['modus', 'streng', 'kuratiert', 'limit', '1000', 'liste_gesamt']) expect(suche, w).toContain(w);
     const fehler = screen.getByLabelText('Fehler der Suche').textContent || '';
     expect(fehler).toContain('413');
     expect(fehler).toContain('100 kB');

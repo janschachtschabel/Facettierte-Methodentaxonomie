@@ -1,0 +1,167 @@
+{
+  "kennung": "saetze-bauen",
+  "name": "Sätze bauen und umformen",
+  "alternativname": [
+    "Satzbaukasten",
+    "Sätze verbinden",
+    "Satzpuzzle"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende setzen Wörter oder Satzteile zu Sätzen zusammen, verbinden kurze Sätze oder formulieren Sätze nach Vorgabe um.",
+  "piktogramm": "sprache",
+  "ansatz": [
+    "uebung"
+  ],
+  "fachbereich": [
+    "sprachen"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "konsolidierung",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.create"
+  ],
+  "handlungNeben": [
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch",
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb2",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "erschaffen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1",
+    "berufsbildung",
+    "erwachsenenbildung"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 40,
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 15,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende kennen Wörter und Regeln, bilden aber eintönige oder unvollständige Sätze.",
+  "durchfuehrung": [
+    "An einem Beispiel zeigen, wie der Satz gebaut wird.",
+    "Satzteile ordnen oder kurze Sätze verbinden.",
+    "Verschiedene Lösungen vergleichen und die Wirkung besprechen.",
+    "Einen eigenen Satz oder Text mit dem Satzbau schreiben."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Sätze aus Teilen bauen oder umformen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Satzbau in eigenen Sätzen anwenden"
+    }
+  ],
+  "material": [
+    "Wortkarten, Satzteile oder kurze Sätze"
+  ],
+  "variante": [
+    "Umstellen, Ersetzen, Weglassen und Erweitern",
+    "Lange Sätze in kurze zerlegen"
+  ],
+  "hinweis": "Satzmuster und Redemittel geben fertige Muster vor. Hier bauen und verändern Lernende die Sätze selbst.",
+  "qualitaetsrisiko": [
+    "Sätze werden nur nach Form zusammengesetzt, ohne auf den Sinn zu achten.",
+    "Es fehlt der Schritt zum eigenen Text."
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "In einer Vergleichsstudie in Klasse 4 konnten Lernende nach dem Üben besser kurze Sätze zu längeren verbinden als nach Grammatikunterricht. Auch ihre Geschichten und Überarbeitungen wurden besser.",
+      "quelle": "Saddler & Graham 2005; ISB Bayern, Methodensammlung",
+      "geltung": "Englisch als Unterrichtssprache, Klasse 4 (Studie); Berufssprache Deutsch (Praxis)",
+      "umstritten": "Untersucht ist das Verbinden kurzer Sätze. Für Wortkarten und Umstellen ist nur die Verwendung belegt"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Saddler & Graham 2005 – The Effects of Peer-Assisted Sentence-Combining Instruction",
+      "url": "https://doi.org/10.1037/0022-0663.97.1.43",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "ISB Bayern – Methodensammlung Berufssprache Deutsch, Satzbaukasten",
+      "url": "https://www.berufssprache-deutsch.bayern.de/fileadmin/user_upload/BSD/Uploads_BSD_und_BV/BSD_Methodensammlungen/Methoden_INTEGRIERTE_GRAMMATIK_mit_gestuften_Hilfen.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.5,
+    "y": 1.94
+  }
+}

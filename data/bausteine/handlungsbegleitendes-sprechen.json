@@ -1,0 +1,164 @@
+{
+  "kennung": "handlungsbegleitendes-sprechen",
+  "name": "Handlungsbegleitendes Sprechen",
+  "alternativname": [
+    "Self-Talking",
+    "Parallel-Talking",
+    "Sprachbegleitetes Handeln"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Die pädagogische Fachkraft benennt in kurzen Sätzen, was sie selbst oder das Kind gerade tut, und verknüpft so Wörter mit Handlungen.",
+  "piktogramm": "sprache",
+  "ansatz": [
+    "instruktion"
+  ],
+  "fachbereich": [
+    "sprachen"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.listen_watch",
+    "act.communicate"
+  ],
+  "handlungNeben": [
+    "act.perform_movement"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "kleingruppe-unstrukturiert"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "authentisch",
+    "afb1",
+    "fakten"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "erinnern"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 8,
+  "vorbereitungMin": 0,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Kinder am Anfang des Spracherwerbs hören zu wenige Wörter genau dann, wenn sie die Sache sehen und anfassen.",
+  "durchfuehrung": [
+    "Wahrnehmen, worauf das Kind seine Aufmerksamkeit richtet.",
+    "Die eigene Handlung oder die des Kindes in kurzen Sätzen begleiten.",
+    "Pausen lassen und Äußerungen des Kindes aufgreifen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Gemeinsame Aufmerksamkeit auf dieselbe Sache"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Kurze Sätze gleichzeitig zur Handlung"
+    }
+  ],
+  "material": [
+    "Alltagshandlung oder Gegenstand, mit dem das Kind beschäftigt ist"
+  ],
+  "variante": [
+    "Nur die eigene Handlung begleiten",
+    "Beim Basteln, Aufräumen, Anziehen oder Essen einsetzen"
+  ],
+  "hinweis": "Lautes Denken macht Denkwege sichtbar. Hier geht es um Wortschatz und ein Sprachvorbild.",
+  "qualitaetsrisiko": [
+    "Dauerndes Kommentieren lässt dem Kind keinen Raum für eigene Äußerungen.",
+    "Die Sprache löst sich von dem, was das Kind gerade beachtet."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "programm",
+      "befund": "In einer Handreichung zur alltagsintegrierten Sprachförderung mit Beispielen beschrieben. Ein Training für Fachkräfte, das solche Strategien bündelt, verbesserte laut Projektbericht die Sprachproduktion der Kinder. Der Anteil dieser einzelnen Strategie ist nicht untersucht.",
+      "quelle": "Bremen 2024; Projekt MAUS, PH Heidelberg",
+      "geltung": "Kita und Vorschulalter",
+      "umstritten": "Untersucht ist ein ganzes Fortbildungsprogramm"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Senatorin für Kinder und Bildung Bremen 2024 – Gezielte alltagsintegrierte Sprachförderung im Elementarbereich",
+      "url": "https://www.bildung.bremen.de/sixcms/media.php/13/Sprachf%C3%B6rderung%2010052024pdf.pdf",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Pädagogische Hochschule Heidelberg – Broschüre zum Projekt MAUS",
+      "url": "https://www.ph-heidelberg.de/fileadmin/wp/wp-sachse/Forschungsprojekte/MAUS/MAUS_Broschuere.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.79,
+    "y": 1.1
+  }
+}

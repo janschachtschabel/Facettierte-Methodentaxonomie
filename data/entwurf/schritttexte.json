@@ -3499,6 +3499,186 @@
     { "gewicht": 3, "lehrkraft": "", "lernende": "Benennen am Produkt ihres Partners zwei konkrete Stärken als Sterne." },
     { "gewicht": 3, "lehrkraft": "Achtet darauf, dass jeder Wunsch umsetzbar formuliert ist.", "lernende": "Formulieren für ihren Partner einen umsetzbaren nächsten Schritt als Wunsch." }
    ]
+  },
+  "anfangs-abschlussritual": {
+   "basis": "c8688fe8",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Gibt das vereinbarte Zeichen und wartet, bis alle da sind.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "Führt das Ritual an und achtet darauf, dass niemand mitmachen muss.", "lernende": "Singen, sprechen oder bewegen sich in der vertrauten Form mit." },
+    { "gewicht": 1, "lehrkraft": "Leitet mit einem Satz {zumThema} über oder verabschiedet die Gruppe.", "lernende": "" }
+   ]
+  },
+  "begruenden-nach-schema": {
+   "basis": "84edadb4",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Zeigt an einem Beispiel {zumThema}, was These, Beleg und Begründung leisten.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "Fragt nach, worauf sich die These stützt.", "lernende": "Formulieren eine These und wählen passende Belege aus." },
+    { "gewicht": 4, "lehrkraft": "Hilft mit Satzanfängen, wo die Begründung fehlt.", "lernende": "Schreiben oder sagen, warum der Beleg die These stützt." },
+    { "gewicht": 2, "lehrkraft": "Bringt einen Einwand ein oder lässt Paare Einwände austauschen.", "lernende": "Prüfen ihre Begründung an einem Einwand und überarbeiten sie." }
+   ]
+  },
+  "loesungsschema": {
+   "basis": "1cb4e309",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Klärt an einem Beispiel {zumThema}, woran der Aufgabentyp zu erkennen ist.", "lernende": "Nennen Merkmale, an denen sie den Aufgabentyp erkennen." },
+    { "gewicht": 3, "lehrkraft": "Geht die Schritte laut an einer Aufgabe durch und fragt nach dem Grund für jeden Schritt.", "lernende": "Erklären, wozu die einzelnen Schritte dienen." },
+    { "gewicht": 5, "lehrkraft": "Beobachtet, bei welchem Schritt Lernende stocken, und hilft dort.", "lernende": "Bearbeiten weitere Aufgaben Schritt für Schritt." },
+    { "gewicht": 2, "lehrkraft": "Legt eine Aufgabe vor, die nicht zum Schema passt.", "lernende": "Begründen, wann das Schema passt und wann nicht." }
+   ]
+  },
+  "loesung-selbst-pruefen": {
+   "basis": "7246ba14",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Fragt, in welchem Bereich das Ergebnis {zumThema} liegen müsste.", "lernende": "Halten ihr Ergebnis fest und schätzen ein, ob die Größe stimmen kann." },
+    { "gewicht": 2, "lehrkraft": "Erinnert an Umkehraufgabe, Überschlag und zweiten Weg, ohne die Wahl vorzugeben.", "lernende": "Wählen einen Prüfweg und begründen die Wahl kurz." },
+    { "gewicht": 4, "lehrkraft": "", "lernende": "Führen die Prüfung durch und vergleichen beide Ergebnisse." },
+    { "gewicht": 3, "lehrkraft": "Lässt eine Abweichung erklären, statt sie selbst zu berichtigen.", "lernende": "Suchen die Ursache der Abweichung und berichtigen die Lösung." }
+   ]
+  },
+  "position-vorher-nachher": {
+   "basis": "7f8116a2",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Stellt die Leitfrage {zumThema} und sichert die ersten Positionen, ohne sie zu bewerten.", "lernende": "Legen sich auf eine Position fest und notieren einen Grund." },
+    { "gewicht": 5, "lehrkraft": "Achtet darauf, dass Argumente für verschiedene Positionen vorkommen.", "lernende": "Bearbeiten Material und Argumente zur Frage." },
+    { "gewicht": 1, "lehrkraft": "Stellt die Frage im gleichen Wortlaut noch einmal.", "lernende": "Nehmen erneut Position ein." },
+    { "gewicht": 3, "lehrkraft": "Fragt nach den Gründen und stellt klar, dass auch eine unveränderte Position gut begründet sein kann.", "lernende": "Vergleichen beide Positionen und erklären, was sich geändert hat oder warum sie dabei bleiben." }
+   ]
+  },
+  "handlungsbegleitendes-sprechen": {
+   "basis": "f3e0df16",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Beobachtet, womit das Kind beschäftigt ist, und wendet sich derselben Sache {zumThema} zu.", "lernende": "" },
+    { "gewicht": 4, "lehrkraft": "Benennt in kurzen, vollständigen Sätzen, was gerade geschieht.", "lernende": "Handeln weiter und hören die passenden Wörter dazu." },
+    { "gewicht": 3, "lehrkraft": "Lässt Pausen und greift jede Äußerung auf, auch Blicke und Gesten.", "lernende": "Antworten mit Blick, Geste, Laut oder Wort, wenn sie möchten." }
+   ]
+  },
+  "korrektives-feedback": {
+   "basis": "dc4c634b",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Gibt einen Gesprächsanlass {zumThema} und hört zu.", "lernende": "Sprechen frei über den Anlass." },
+    { "gewicht": 3, "lehrkraft": "Wiederholt die Äußerung richtig oder um ein Wort erweitert und bestätigt den Inhalt.", "lernende": "Hören die richtige Form im Gespräch." },
+    { "gewicht": 3, "lehrkraft": "Fragt inhaltlich weiter, sodass die Form noch einmal gebraucht wird.", "lernende": "Sprechen weiter und verwenden die gehörte Form, wenn sie möchten." }
+   ]
+  },
+  "nachsteuern-lernstand": {
+   "basis": "16c2ff16",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Nennt Ziel und Grenzwert {zumThema} vor der Kontrolle.", "lernende": "" },
+    { "gewicht": 3, "lehrkraft": "Beobachtet, welche Aufgaben Schwierigkeiten machen.", "lernende": "Bearbeiten die kurze Kontrolle allein." },
+    { "gewicht": 1, "lehrkraft": "Wertet aus und ordnet Wiederholung, Übung oder Weiterarbeit zu.", "lernende": "Vergleichen ihr Ergebnis mit dem Ziel." },
+    { "gewicht": 5, "lehrkraft": "Arbeitet mit denen, die eine neue Erklärung brauchen.", "lernende": "Arbeiten an der zugewiesenen Aufgabe weiter." },
+    { "gewicht": 1, "lehrkraft": "Prüft, ob das Ziel jetzt erreicht ist.", "lernende": "Lösen eine weitere Aufgabe zum selben Ziel." }
+   ]
+  },
+  "pantomime-ratespiel": {
+   "basis": "b0ded4f8",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Erklärt die Regeln und nennt das Begriffsfeld {zumThema}.", "lernende": "" },
+    { "gewicht": 1, "lehrkraft": "", "lernende": "Ziehen einen Begriff und überlegen, woran andere ihn erkennen." },
+    { "gewicht": 5, "lehrkraft": "Achtet auf die Zeit und darauf, dass verschiedene Lernende raten.", "lernende": "Stellen den Begriff dar oder raten mit." },
+    { "gewicht": 2, "lehrkraft": "Fragt nach den Merkmalen, die geholfen haben.", "lernende": "Nennen die Merkmale, an denen sie den Begriff erkannt haben." }
+   ]
+  },
+  "sinneserkundung": {
+   "basis": "bc061244",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Zeigt einen verdeckten Gegenstand {zumThema} und vereinbart, dass niemand etwas anfassen muss.", "lernende": "" },
+    { "gewicht": 4, "lehrkraft": "Gibt Zeit und lenkt den Blick auf einzelne Eigenschaften.", "lernende": "Tasten, riechen oder hören und achten auf Einzelheiten." },
+    { "gewicht": 3, "lehrkraft": "Bietet passende Wörter an.", "lernende": "Beschreiben, was sie wahrnehmen, und vermuten, was es ist." },
+    { "gewicht": 2, "lehrkraft": "Deckt den Gegenstand auf.", "lernende": "Vergleichen den Gegenstand mit ihren Beschreibungen." }
+   ]
+  },
+  "schaetzen-nachmessen": {
+   "basis": "1213ef81",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Fragt nach bekannten Vergleichsgrößen {zumThema}.", "lernende": "Nennen Dinge, deren Größe sie kennen." },
+    { "gewicht": 3, "lehrkraft": "Fragt nach dem Vergleich hinter der Schätzung.", "lernende": "Notieren einen Schätzwert und begründen ihn mit einem Vergleich." },
+    { "gewicht": 3, "lehrkraft": "Achtet auf richtiges Messen.", "lernende": "Messen oder zählen nach und notieren das Ergebnis." },
+    { "gewicht": 2, "lehrkraft": "Lässt eine zweite Schätzung mit dem neuen Wissen folgen.", "lernende": "Vergleichen beide Werte und merken sich eine neue Vergleichsgröße." }
+   ]
+  },
+  "arbeitsplan-freigabe": {
+   "basis": "8050460b",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Stellt den Auftrag {zumThema} und die Kriterien für die Freigabe vor.", "lernende": "" },
+    { "gewicht": 4, "lehrkraft": "Beantwortet Rückfragen, ohne den Plan vorzugeben.", "lernende": "Planen Schritte, Material, Zeit und Schutzmaßnahmen." },
+    { "gewicht": 2, "lehrkraft": "Prüft den Plan und fragt nach Gründen und Risiken.", "lernende": "Erklären und begründen ihren Plan." },
+    { "gewicht": 2, "lehrkraft": "Gibt den Plan frei oder nennt offene Punkte.", "lernende": "Bessern die offenen Punkte nach." },
+    { "gewicht": 3, "lehrkraft": "Beobachtet den Beginn und hält bei Gefahr an.", "lernende": "Beginnen die Arbeit nach dem Plan." }
+   ]
+  },
+  "saetze-bauen": {
+   "basis": "41a2e062",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Zeigt an einem Beispielsatz {zumThema}, wie die Teile zusammengehören.", "lernende": "" },
+    { "gewicht": 4, "lehrkraft": "Beobachtet und gibt bei Bedarf einen Satzanfang.", "lernende": "Ordnen Satzteile oder verbinden kurze Sätze." },
+    { "gewicht": 3, "lehrkraft": "Stellt zwei Lösungen nebeneinander und fragt nach dem Unterschied.", "lernende": "Vergleichen Lösungen und beschreiben, wie sie wirken." },
+    { "gewicht": 3, "lehrkraft": "Gibt Rückmeldung zum Satzbau.", "lernende": "Schreiben eigene Sätze mit diesem Satzbau." }
+   ]
+  },
+  "bewegungslied-geschichte": {
+   "basis": "f48c5ac4",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Singt oder erzählt den Anfang {zumThema} und zeigt die Bewegungen.", "lernende": "Hören zu und schauen sich die Bewegungen an." },
+    { "gewicht": 4, "lehrkraft": "Führt an und passt das Tempo an.", "lernende": "Singen oder hören mit und bewegen sich dazu." },
+    { "gewicht": 3, "lehrkraft": "Greift Ideen auf und lässt sie von allen ausprobieren.", "lernende": "Erfinden eigene Bewegungen zu einer Stelle." },
+    { "gewicht": 1, "lehrkraft": "Leitet eine ruhige Schlussbewegung an.", "lernende": "Kommen mit einer ruhigen Bewegung zur Ruhe." }
+   ]
+  },
+  "stoerungssuche": {
+   "basis": "db399d98",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Stellt die Störung {zumThema} vor und weist auf Sicherheitsregeln hin.", "lernende": "Beschreiben, was nicht funktioniert, und lesen die Unterlagen." },
+    { "gewicht": 2, "lehrkraft": "Fragt, was gegen eine vermutete Ursache spricht.", "lernende": "Sammeln mögliche Ursachen und ordnen sie." },
+    { "gewicht": 5, "lehrkraft": "Achtet auf sicheres Arbeiten und darauf, dass jede Messung eine Frage klärt.", "lernende": "Messen oder testen gezielt und schließen Ursachen aus." },
+    { "gewicht": 2, "lehrkraft": "Lässt die Funktion nachweisen.", "lernende": "Beheben die Ursache und prüfen die Funktion." },
+    { "gewicht": 2, "lehrkraft": "Vergleicht zwei Suchwege.", "lernende": "Erklären ihren Suchweg und nennen Verbesserungen." }
+   ]
+  },
+  "strukturierte-uebergabe": {
+   "basis": "417cd416",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Führt eine Übergabe {zumThema} vor und benennt die vier Punkte.", "lernende": "Hören zu und ordnen die Angaben den vier Punkten zu." },
+    { "gewicht": 3, "lehrkraft": "Hilft, Beobachtung und Einschätzung zu trennen.", "lernende": "Lesen den Fall und ordnen die Angaben." },
+    { "gewicht": 4, "lehrkraft": "Beobachtet und achtet auf Zeit und Reihenfolge.", "lernende": "Übergeben den Fall und wiederholen das Verstandene." },
+    { "gewicht": 3, "lehrkraft": "Ergänzt die Rückmeldungen zu fehlenden Angaben.", "lernende": "Geben Rückmeldung und tauschen die Rollen." }
+   ]
+  },
+  "hoeren-und-handeln": {
+   "basis": "ff149d29",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Spricht kurze Anweisungen {zumThema} und macht die Handlung vor.", "lernende": "Hören zu und sehen die Handlung." },
+    { "gewicht": 2, "lehrkraft": "Wiederholt die Anweisungen und handelt mit.", "lernende": "Führen die Handlung gemeinsam aus." },
+    { "gewicht": 4, "lehrkraft": "Spricht die Anweisungen in neuer Reihenfolge, ohne sie vorzumachen.", "lernende": "Zeigen durch ihre Handlung, was sie verstanden haben." },
+    { "gewicht": 2, "lehrkraft": "Hilft mit Wörtern, wenn jemand sie braucht.", "lernende": "Geben einander Anweisungen und handeln danach." }
+   ]
+  },
+  "informationsluecke": {
+   "basis": "4ed77955",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Erklärt die Aufgabe {zumThema} und zeigt Redemittel zum Nachfragen.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "Klärt unbekannte Wörter.", "lernende": "Lesen ihr Material und überlegen, was sie erfragen müssen." },
+    { "gewicht": 5, "lehrkraft": "Hört zu, hilft bei Verständigungsproblemen und notiert auffällige Formen.", "lernende": "Fragen, antworten und tragen die Angaben ein." },
+    { "gewicht": 2, "lehrkraft": "Greift ein bis zwei beobachtete Formen auf.", "lernende": "Vergleichen ihr Material und klären Unterschiede." }
+   ]
+  },
+  "gefuehlskarten": {
+   "basis": "23e85525",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Stellt die Karten {zumThema} vor und sagt, dass Passen erlaubt ist.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "Lässt Zeit und wählt selbst eine Karte.", "lernende": "Wählen eine Karte aus oder passen." },
+    { "gewicht": 4, "lehrkraft": "Hört zu, ohne zu bewerten, und bietet Gefühlswörter an.", "lernende": "Zeigen ihre Karte und sagen etwas dazu, wenn sie möchten." },
+    { "gewicht": 2, "lehrkraft": "Greift Wünsche auf und spricht bei Sorgen später allein mit dem Kind.", "lernende": "Nennen, was ihnen oder der Figur helfen kann." }
+   ]
+  },
+  "global-selektiv-lesen": {
+   "basis": "fb3755e8",
+   "schritte": [
+    { "gewicht": 1, "lehrkraft": "Nennt das Leseziel {zumThema} und die Zeit.", "lernende": "" },
+    { "gewicht": 2, "lehrkraft": "Zeigt an einer Stelle, wie Überschriften beim Lesen helfen.", "lernende": "Betrachten Überschriften und Bilder und sagen, was sie erwarten." },
+    { "gewicht": 4, "lehrkraft": "Achtet auf die Zeit und ermutigt, unbekannte Wörter zu überspringen.", "lernende": "Überfliegen den Text oder suchen die Information." },
+    { "gewicht": 2, "lehrkraft": "Fragt nach der Textstelle und dem Weg dorthin.", "lernende": "Nennen ihr Ergebnis und zeigen die Textstelle." }
+   ]
   }
  }
 }

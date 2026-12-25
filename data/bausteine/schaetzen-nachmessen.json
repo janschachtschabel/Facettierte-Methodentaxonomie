@@ -1,0 +1,166 @@
+{
+  "kennung": "schaetzen-nachmessen",
+  "name": "Schätzen und Nachmessen",
+  "alternativname": [
+    "Schätzaufgabe",
+    "Schätzen und Prüfen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende schätzen eine Größe oder Menge mithilfe bekannter Vergleichsgrößen, messen oder zählen nach und vergleichen.",
+  "piktogramm": "experiment",
+  "ansatz": [
+    "forschend",
+    "uebung"
+  ],
+  "fachbereich": [
+    "mathe-informatik",
+    "nawi-technik"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.compare",
+    "act.execute_procedure"
+  ],
+  "handlungNeben": [
+    "act.recall",
+    "act.justify",
+    "act.monitor_adjust"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "selbstkontrolle",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "authentisch",
+    "afb2",
+    "konzepte",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 15,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende rechnen mit Größen, ohne eine Vorstellung davon zu haben, wie viel das ist.",
+  "durchfuehrung": [
+    "Bekannte Vergleichsgrößen sammeln.",
+    "Schätzen und den Schätzwert begründen.",
+    "Nachmessen oder nachzählen.",
+    "Schätzung und Messung vergleichen und daraus eine neue Vergleichsgröße gewinnen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Schätzen mit Vergleichsgrößen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Messwert und Schätzwert vergleichen"
+    }
+  ],
+  "material": [
+    "Gegenstände oder Mengen zum Schätzen",
+    "Passende Messgeräte"
+  ],
+  "variante": [
+    "Schätzstationen zu Länge, Masse, Zeit und Menge",
+    "Schätzen mit Unter- und Obergrenze"
+  ],
+  "hinweis": "Die Vorhersage-Aufgabe fragt nach einem Ablauf oder Ergebnis. Hier geht es um eine Größe oder Menge.",
+  "qualitaetsrisiko": [
+    "Es wird geraten, ohne einen Vergleich heranzuziehen.",
+    "Nur der genaueste Wert zählt und mindert den Mut zum Schätzen."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "In einer Handreichung für den Mathematikunterricht beschrieben. Entscheidend sind bekannte Vergleichsgrößen, damit Schätzen nicht bloßes Raten bleibt. Eine Wirkungsstudie wurde nicht gelesen.",
+      "quelle": "LISA Sachsen-Anhalt 2026",
+      "geltung": "Mathematik, Größen und Messen",
+      "umstritten": "Zum Lernerfolg liegt kein gelesener Befund vor"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "LISA Sachsen-Anhalt 2026 – Größen und Messen",
+      "url": "https://www.bildung-lsa.de/files/74b52d018c4021321c03b3d0e1a7e49a/SPZ_DID_Gr_en_und_Messen.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.44,
+    "y": 2.06
+  }
+}
