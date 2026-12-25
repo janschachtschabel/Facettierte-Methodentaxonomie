@@ -51,6 +51,11 @@ jobs:
       - name: Entscheidungsregel des Modellvergleichs testen
         run: python3 -m unittest discover -s scripts/kettenfix/vergleich -p "test_*.py"
 
+      - name: Rechenweg der Einflussanalyse testen
+        run: |
+          "$RUNNER_TEMP/skos/bin/pip" install --quiet numpy
+          "$RUNNER_TEMP/skos/bin/python" -m unittest discover -s scripts/einfluss -p "test_*.py"
+
       - name: Validate Hostinger Docker Compose configs
         run: |
           docker compose -f docker-compose.yml config -q
