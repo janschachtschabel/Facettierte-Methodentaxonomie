@@ -23,6 +23,8 @@ import sys
 import threading
 import urllib.parse
 
+import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gemeinsam as g  # noqa: E402
 import pakete as P  # noqa: E402
@@ -37,7 +39,7 @@ VORGABE = os.path.join(g.HIER, "anweisung-auswertung.md")
 ARTEN = ("stunde", "reihe-stunde", "reihe", "aktivitaet", "methode")
 WEITERE = ("bildungsstufe", "fachbereich", "planungsprofil")
 ZEICHEN, MINDEST = 8000, 600
-NAEHE = 0.3  # Anteil gemeinsamer Fünf-Wort-Folgen am kürzeren Text, ab dem zwei Einträge dieselbe Herkunft haben
+NAEHE = 0.2  # Anteil gemeinsamer Fünf-Wort-Folgen am kürzeren Text, ab dem zwei Einträge dieselbe Herkunft haben
 START = 20261225
 
 
@@ -61,17 +63,28 @@ def folgen(text):
     return {hash(tuple(w[i:i + 5])) for i in range(len(w) - 4)}
 
 
+def enthalten(x, sortiert):
+    """Je Wert, ob er in der sortierten Liste steht (np.isin sortiert sie bei jedem Aufruf neu)."""
+    if not len(sortiert):
+        return np.zeros(len(x), bool)
+    return sortiert[np.minimum(np.searchsorted(sortiert, x), len(sortiert) - 1)] == x
+
+
 def gleiche_herkunft(texte, test, naehe=NAEHE):
     """wlo_ids, deren Text sich mit einem Testfall überschneidet; Folgen aus mehr als zehn Einträgen (Menüs, Standardblätter) zählen nicht."""
-    f = {i: folgen(t) for i, t in texte.items()}
+    f = {i: np.fromiter(folgen(t), np.int64) for i, t in texte.items()}  # Zahlenfelder statt Mengen: sonst mehrere GB
+    alle = np.sort(np.concatenate([np.empty(0, np.int64), *f.values()]))
+    haeufig = np.unique(alle[10:][alle[10:] == alle[:-10]])  # elfmal oder öfter
+    del alle
+    f = {i: x[~enthalten(x, haeufig)] for i, x in f.items()}
     wo = collections.defaultdict(set)
-    for i, fs in f.items():
-        for x in fs:
-            wo[x].add(i)
-    f = {i: {x for x in fs if len(wo[x]) <= 10} for i, fs in f.items()}
+    im_test = np.unique(np.concatenate([f[t] for t in test & f.keys()] or [haeufig[:0]]))
+    for i, x in f.items():
+        for y in x[enthalten(x, im_test)].tolist():
+            wo[y].add(i)
     out = set()
     for t in test & f.keys():
-        zahl = collections.Counter(i for x in f[t] for i in wo[x])
+        zahl = collections.Counter(i for x in f[t].tolist() for i in wo[x])
         out |= {i for i, n in zahl.items() if i not in test and n >= 20 and n / min(len(f[i]), len(f[t])) >= naehe}
     return out
 
