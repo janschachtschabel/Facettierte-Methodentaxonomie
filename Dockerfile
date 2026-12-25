@@ -33,12 +33,12 @@ ENV PORT=8080
 # The text model (Mozilla moz-embeddings-de-en, q8, about 32 MB) is not part of the image: the server downloads it in the background at the first
 # start into the volume /app/models and keeps answering meanwhile (FMT_EMBEDDING_DOWNLOAD=0 or FMT_EMBEDDING_MODEL=none turn it off).
 ENV FMT_EMBEDDING_DOWNLOAD=1
-# Stundenleser (gbert-large, ONNX, ca. 1,3 GB, MIT): liest Stundenmerkmale für die Kettenwahl ohne LLM. Wird wie das Textmodell beim
+# Stundenleser (GeistBERT, ONNX fp16, ca. 0,25 GB, MIT): liest Stundenmerkmale für die Kettenwahl ohne LLM. Wird wie das Textmodell beim
 # ersten Start im Hintergrund ins Volume /app/models geladen; FMT_STUNDENLESER_REPO= (leer) oder FMT_STUNDENLESER_DIR=none
 # schalten ihn ab.
-ENV FMT_STUNDENLESER_REPO=JanSchachtschabel/fmt-stundenleser-gbert-large
-ENV FMT_STUNDENLESER_REVISION=07f51d03501a1fe48751b237e918ab5eb723ff69
-ENV FMT_STUNDENLESER_DTYPE=fp32
+ENV FMT_STUNDENLESER_REPO=JanSchachtschabel/fmt-stundenleser-geistbert-base
+ENV FMT_STUNDENLESER_REVISION=9b33c853f4d9fe1e0b596363c41157c5d8448604
+ENV FMT_STUNDENLESER_DTYPE=fp16
 ENV HOST=0.0.0.0
 
 COPY --from=builder /app/package.json ./
