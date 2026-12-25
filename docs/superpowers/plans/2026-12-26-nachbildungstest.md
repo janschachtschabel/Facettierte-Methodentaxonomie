@@ -21,7 +21,7 @@ Frage von Jan: Können Systematik und App vorhandene Abläufe (WLO und synthetis
   passt, wenn eine davon passt. Zusätzlich dasselbe mit den acht feinen Funktionen.
 - **Grob nachgebildet:** passende Kette (`kette_ok`) und Phasenfolge mindestens 2/3. Schwellen 0,5 und 0,8 werden mitgezeigt.
 - **Kette:** Anteil Pläne mit einer passenden Kette.
-- **Methoden:** Anteil der zugeordneten Methoden (Passung ab 6), die im Plan stehen, und die in den ersten zehn Vorschlägen irgendeines Schritts stehen.
+- **Methoden:** Anteil der zugeordneten Methoden (Passung ab 6), die im Plan stehen, und die im Plan oder unter den drei angezeigten Alternativen je Schritt stehen.
 - **Zeit:** Überlappung der Zeitanteile je Gruppe (1 − halbe Summe der Abstände), nur bei Abläufen mit Minuten; Gesamtdauer Plan gegen Ablauf.
 
 ## Vergleichswerte
