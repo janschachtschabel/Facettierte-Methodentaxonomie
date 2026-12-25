@@ -5,6 +5,8 @@
 
 Eingabe je Zeile: fall, text (gekürzter Ablauf) und stellen: [{nr, art, text, kandidaten: ["<id>: <Name>", …]}].
 Ohne kandidaten gilt das feste Vokabular der Elementart (GESCHLOSSEN, bei art „kette“ alle Ketten); es steht in der Anweisung.
+Trägt eine Zeile ein eigenes „vokabular“ (Elementart → Kennungen), fragt sie nur Stellen ab, ohne Kurzanfrage, Merkmale und Lücke
+(nachbeschriften.py).
 Das Modell antwortet je Stapel mit einer JSON-Liste aus
   {"fall", "anfrage", "merkmale": {…, "kette"}, "kette_ok": […], "stellen": [[nr, "<id>"|null, Passung], [nr, "<id>"|null, Passung, Lücke, "Stichwort"], …]}
 
@@ -121,20 +123,26 @@ def aufteilen(liste, n):
     return [liste[i:i + n] for i in range(0, len(liste), n)]
 
 
+def pruefe_merkmale(a, erlaubt):
+    if not (a['anfrage'] or '').strip():
+        return 'anfrage leer'
+    m = a['merkmale']
+    if fehlt := [z for z in erlaubt if z not in m]:
+        return f'merkmale fehlen: {", ".join(fehlt)}'
+    for z, werte in erlaubt.items():
+        if m[z] is not None and m[z] not in werte:
+            return f'unbekannter Wert {z}={m[z]}'
+    if falsch := [k for k in a['kette_ok'] if k not in erlaubt['kette']]:
+        return f'unbekannte Kette {falsch[0]}'
+
+
 def pruefe(a, ein, erlaubt):
     """Fehlertext oder None, wenn die Antwort vollständig und im Vokabular ist."""
     try:
-        if not (a['anfrage'] or '').strip():
-            return 'anfrage leer'
-        m = a['merkmale']
-        if fehlt := [z for z in erlaubt if z not in m]:
-            return f'merkmale fehlen: {", ".join(fehlt)}'
-        for z, werte in erlaubt.items():
-            if m[z] is not None and m[z] not in werte:
-                return f'unbekannter Wert {z}={m[z]}'
-        if falsch := [k for k in a['kette_ok'] if k not in erlaubt['kette']]:
-            return f'unbekannte Kette {falsch[0]}'
-        fest = {**GESCHLOSSEN, 'kette': erlaubt['kette']}
+        nur_stellen = 'vokabular' in ein
+        if not nur_stellen and (fehler := pruefe_merkmale(a, erlaubt)):
+            return fehler
+        fest = ein['vokabular'] if nur_stellen else {**GESCHLOSSEN, 'kette': erlaubt['kette']}
         soll = {s['nr']: {k.split(':', 1)[0].strip() for k in s['kandidaten']} if 'kandidaten' in s else fest[s['art']]
                 for s in ein['stellen']}
         if sorted(s[0] for s in a['stellen']) != sorted(soll):
@@ -153,7 +161,7 @@ def pruefe(a, ein, erlaubt):
                 return f'Stelle {nr}: Passung 0 nur ohne Element'
             if element is not None and element not in soll[nr]:
                 return f'Stelle {nr}: {element} war kein Kandidat'
-            if passung <= WEICH:
+            if passung <= WEICH and not nur_stellen:
                 if not rest:
                     return f'Stelle {nr}: Lücke fehlt'
                 if not ist_wert(rest[0]):
@@ -273,8 +281,9 @@ def arbeite(eingaben, aus, rufe, erlaubt, stapel=10, parallel=6, grenze=0, versu
                     print(f'ungültig {d["fall"]}: {fehler}', flush=True)
                     continue
                 a = je[d['fall']]
-                k = a['merkmale']['kette']
-                a['kette_ok'] = list(dict.fromkeys([k] * (k is not None) + a['kette_ok']))  # manche Modelle nennen nur die weiteren
+                if 'vokabular' not in d:
+                    k = a['merkmale']['kette']
+                    a['kette_ok'] = list(dict.fromkeys([k] * (k is not None) + a['kette_ok']))  # manche Modelle nennen nur die weiteren
                 f.write(json.dumps(a, ensure_ascii=False) + '\n')
                 stand['offen'].pop(d['fall'], None)
                 fertig.add(d['fall'])
