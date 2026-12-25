@@ -3,7 +3,7 @@
   python scripts/kettenfix/onnx_export.py <modellordner> <zielordner> <texte.jsonl>
 
 Eingänge `input_ids`, `attention_mask` (int64, [Batch, Länge]); je Ziel ein Ausgang mit dem Namen des Ziels:
-Wahrscheinlichkeiten (Softmax) in der Klassenreihenfolge aus koepfe.json. Mean-Pooling ist im Graphen.
+Wahrscheinlichkeiten (Softmax, bei Köpfen mit mehreren Werten Sigmoid) in der Klassenreihenfolge aus koepfe.json. Mean-Pooling ist im Graphen.
 Legt model.onnx, model.int8.onnx, tokenizer.json, koepfe.json und export.json (Parität gegen PyTorch, Inferenzzeit mit
 onnxruntime bei 1 und 4 Threads, Größen, SHA-256) im Zielordner ab. Gewichte nie committen.
 """
@@ -24,7 +24,7 @@ from transformers import AutoModel, AutoTokenizer, BertModel, BertTokenizerFast
 quelle, ziel, texte_datei = sys.argv[1:4]
 os.makedirs(ziel, exist_ok=True)
 meta = json.load(open(os.path.join(quelle, "koepfe.json"), encoding="utf8"))
-ZIELE, klassen = meta["ziele"], meta["klassen"]
+ZIELE, klassen, mehrfach = meta["ziele"], meta["klassen"], meta.get("mehrfach", [])
 bert = meta.get("tokenizer") == "bert"
 tok = BertTokenizerFast.from_pretrained(quelle, do_lower_case=False) if bert else AutoTokenizer.from_pretrained(quelle)
 enc = (BertModel if bert else AutoModel).from_pretrained(quelle, attn_implementation="eager")
@@ -42,7 +42,7 @@ class Export(torch.nn.Module):
         o = self.enc(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
         m = attention_mask.unsqueeze(-1).to(o.dtype)
         v = (o * m).sum(1) / m.sum(1).clamp(min=1e-9)
-        return tuple(torch.softmax(k(v), -1) for k in self.koepfe)
+        return tuple(torch.sigmoid(k(v)) if z in mehrfach else torch.softmax(k(v), -1) for z, k in zip(ZIELE, self.koepfe))
 
 
 modell = Export().eval()
