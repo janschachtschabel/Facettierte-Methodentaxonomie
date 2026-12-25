@@ -1,8 +1,9 @@
 MIT License
 
-Copyright (c) 2025 Jan Schachtschabel (fine-tuning, classification heads, ONNX export)
-Base model GeistBERT: Copyright (c) 2025 Raphael Scheible-Schmitt, Johann Frei
-(https://huggingface.co/GeistBERT/GeistBERT_base, released under the MIT License)
+Copyright (c) 2026 Jan Schachtschabel (fine-tuning, classification heads, ONNX export)
+Base model GeistBERT by Raphael Scheible-Schmitt and Johann Frei, 2025
+(https://huggingface.co/GeistBERT/GeistBERT_base, released under the MIT License;
+the original repository gives no copyright notice)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

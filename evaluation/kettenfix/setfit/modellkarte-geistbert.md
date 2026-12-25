@@ -27,7 +27,7 @@ Class names in the output are German. Heads marked *multiple* can return several
 | `vorlauf` | Is there a self-study phase beforehand? | `keiner` no, `selbstlernphase` yes |
 | `zielart` | What kind of learning goal is it? | `bewegung` movement, `erfahrung` experience, `fakten` facts, `gestalten` creating, `handlung` professional action, `kondition` fitness, `konzepte` concepts, `problemloesen` problem solving, `prozeduren` procedures, `rezeption` reception, `simulation`, `urteilen` judging |
 | `handlung` | What is the main learning action? | 26 classes `act.*` with English names, such as `act.analyse`, `act.explain`, `act.predict` |
-| `kette` | Which lesson sequence fits? | 36 FMT sequences, such as `konzeptaufbau` concept building, `experiment`, `urteilsbildung` forming a judgement, `direkte-instruktion` direct instruction |
+| `kette` | Which lesson sequence fits? | 38 FMT sequences, such as `konzeptaufbau` concept building, `experiment`, `urteilsbildung` forming a judgement, `direkte-instruktion` direct instruction |
 | `bildungsstufe` | Which educational level? | `primar` primary, `sek1` lower secondary, `sek2` upper secondary, `berufsbildung` vocational, `hochschule` higher education, `erwachsenenbildung` adult education |
 | `fachbereich` | Which subject area? | `aesthetik` arts, `beruf-praxis` vocational practice, `gesellschaft` society, `mathe-informatik` maths and computing, `nawi-technik` science and technology, `sport`, `sprachen` languages, `uebergreifend` cross-curricular |
 | `planungsprofil` | Which planning context? | `schule` school, `berufsschule` vocational school, `betrieb` company, `hochschule` higher education, `erwachsenenbildung` adult education |
@@ -100,7 +100,7 @@ Times are per text. Both files gave the same class in all but 5 of 14,200 predic
 - `tokenizer.json`, `koepfe.json`: tokenizer, heads, classes
 - `LICENSE`: MIT license
 
-There is no int8 version, because it lost about six percentage points in our tests.
+There is no int8 version, because int8 lost about six percentage points in the sequence choice in our tests with an earlier 13-head version.
 
 ## How to use it
 
@@ -137,7 +137,7 @@ The outputs are probabilities, and mean pooling is part of the ONNX graph. With 
 
 ## Limitations
 
-- **Labels are not human-checked.** Scores show agreement with mostly model-assigned labels, not with teachers. For the six heads from `lernzielniveau` to `anleitung`, two model readings of the 710 test cases agreed with a Cohen's kappa between 0.58 and 0.93. That measures consistency, not correctness.
+- **Labels are not human-checked.** Scores show agreement with mostly model-assigned labels, not with teachers. For the six heads from `lernzielniveau` to `anleitung`, two model readings of the 710 test cases agreed with a Cohen's kappa between 0.67 (`anleitung`) and 0.90 (`vorwissen`), comparing the full selection per head. That measures consistency, not correctness.
 - **Mostly synthetic training data.** Real lesson descriptions can be worded differently. Rare classes have few examples and are less reliable.
 - **Some heads add little.** On real plans, `stundenfunktion` and `anleitung` are no better than the majority class, and `vorlauf` is level with it.
 - **`fach` is unreliable on real plans.** The full selection of subjects matches in 28% of cases. Use `fachbereich` if a broad subject area is enough.
@@ -148,7 +148,7 @@ The outputs are probabilities, and mean pooling is part of the ONNX graph. With 
 
 ## License and citation
 
-The model is released under the MIT license. It is a fine-tuned version of [GeistBERT](https://huggingface.co/GeistBERT/GeistBERT_base), which is also MIT-licensed. Please cite the base model:
+The model is released under the MIT license. It is a fine-tuned version of [GeistBERT](https://huggingface.co/GeistBERT/GeistBERT_base), which is also MIT-licensed and builds on GottBERT (`TUM/GottBERT_filtered_base_best`, MIT). Please cite the base model:
 
 ```bibtex
 @inproceedings{geistbert2025,
