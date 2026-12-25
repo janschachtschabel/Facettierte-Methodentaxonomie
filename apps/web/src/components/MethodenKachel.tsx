@@ -9,6 +9,8 @@ export interface MethodenKachelProps {
   b: Baustein;
   labelOf: (schema: string, code: string) => string;
   reichweite: string;
+  /** Volle Angabe zur Reichweite als Erklärung beim Überfahren. */
+  reichweiteLang?: string;
   grad: EvidenceGrade | null;
   /** Suchtext: Trifft er nur einen Zweitnamen, nennt die Nebenzeile diesen („auch: …“). */
   suche?: string;
@@ -27,18 +29,18 @@ export function nebenzeile(b: Baustein, labelOf: MethodenKachelProps['labelOf'],
   return b.lernfunktion.map((f) => labelOf('lernfunktion', f)).join(', ');
 }
 
-/** Methode, Großform oder Hilfe als Kachel des Katalogs. */
-/** Dauer kurz genug für den Fuß: ab drei Stunden Mindestdauer in Stunden. */
+/** Dauer kurz genug für den Fuß: reicht sie bis drei Stunden oder weiter, steht sie in Stunden („0,75–4,5 h“), sehr kurze Anfänge bleiben in Minuten („10 min–4 h“). */
 export function dauer(b: Pick<Baustein, 'dauerMin' | 'dauerMax'>): string {
-  if (b.dauerMin < 180) return `${b.dauerMin}–${b.dauerMax} min`;
-  const h = (min: number) => (Math.round((min / 60) * 2) / 2).toLocaleString('de-DE');
-  return `${h(b.dauerMin)}–${h(b.dauerMax)} h`;
+  if (b.dauerMax < 180 || (b.dauerMax === 180 && b.dauerMin < 60)) return `${b.dauerMin}–${b.dauerMax} min`;
+  const h = (min: number, teile = 2) => (Math.round((min / 60) * teile) / teile).toLocaleString('de-DE');
+  return b.dauerMin < 30 ? `${b.dauerMin} min–${h(b.dauerMax)} h` : `${h(b.dauerMin, b.dauerMin < 60 ? 4 : 2)}–${h(b.dauerMax)} h`;
 }
 
-export function MethodenKachel({ b, labelOf, reichweite, grad, suche, gemerkt, onMerken, onBaukasten }: MethodenKachelProps) {
+/** Methode, Großform oder Hilfe als Kachel des Katalogs. */
+export function MethodenKachel({ b, labelOf, reichweite, reichweiteLang, grad, suche, gemerkt, onMerken, onBaukasten }: MethodenKachelProps) {
   const hilfe = istHilfe(b);
   const marken: KachelMarke[] = [
-    { text: reichweite, art: 'dunkel' },
+    { text: reichweite, art: 'dunkel', titel: reichweiteLang },
     ...(hilfe ? ['Hilfe'] : []),
     ...(b.komposit ? [{ text: 'Rahmen', titel: 'Rahmenmethode mit Plätzen für andere Methoden' }] : []),
     ...(b.ki ? ['KI'] : []),

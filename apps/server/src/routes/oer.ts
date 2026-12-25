@@ -858,11 +858,12 @@ export function registerOerRoutes(app: FastifyInstance, config: ServerConfig, ma
         });
         return reply.send(result);
       } catch (e) {
+        req.log.warn({ err: e }, 'WirLernenOnline-Suche fehlgeschlagen');
         return reply.code(502).send({
           fehler:
             e instanceof Error && e.name === 'AbortError'
               ? 'Zeitüberschreitung bei der WirLernenOnline-Suche (9 s).'
-              : `WirLernenOnline-Suche derzeit nicht verfügbar (${e instanceof Error ? e.message : 'Netzwerkfehler'}).`
+              : 'WirLernenOnline ist gerade nicht erreichbar. Versuch es später noch einmal oder ergänze einen eigenen Link.'
         });
       }
     }

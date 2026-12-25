@@ -465,7 +465,7 @@ export function TimelineBandSvg({
           </text>
         </svg>
       </div>
-      <div className="muted" style={{ fontSize: 12.5, fontFamily: 'var(--display)', display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 4 }}>
+      <div className="muted" style={{ fontSize: 13, fontFamily: 'var(--display)', display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 4 }}>
         <span><span style={{ color: 'var(--dA)' }}>■</span> explizit</span>
         <span><span style={{ color: 'var(--dC)' }}>■</span> geleitet</span>
         <span><span style={{ color: 'var(--dB)' }}>■</span> offen</span>

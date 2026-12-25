@@ -1,3 +1,4 @@
+import { dauer } from '../src/components/MethodenKachel.js';
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach, vi } from 'vitest';
@@ -214,12 +215,36 @@ describe('Katalog-Arten als eigene Seiten', () => {
 
   it('Facetten: ?wfeld= wählt das W-Feld; ein unbekannter Wert zeigt alle', () => {
     const { container } = zeige('/katalog/facetten?wfeld=zeit');
-    const gruppe = screen.getByRole('group', { name: 'W-Felder' });
-    expect(within(gruppe).getByRole('button', { name: /^Zeit/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole<HTMLSelectElement>('combobox', { name: 'W-Feld', hidden: true }).value).toBe('zeit');
+    expect(screen.getByRole('button', { name: 'Filter, 1 gesetzt' })).toBeTruthy();
     expect(container.querySelectorAll('.kachel').length).toBe(PROFILE.facetten.filter((f) => f.w_felder.includes('zeit')).length);
     cleanup();
     zeige('/katalog/facetten?wfeld=gibtesnicht');
-    expect(within(screen.getByRole('group', { name: 'W-Felder' })).getByRole('button', { name: /^Alle/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole<HTMLSelectElement>('combobox', { name: 'W-Feld', hidden: true }).value).toBe('');
+    fireEvent.change(screen.getByRole('combobox', { name: 'W-Feld', hidden: true }), { target: { value: 'zeit' } });
+    fireEvent.click(screen.getByRole('button', { name: /^W-Feld: Zeit entfernen/ }));
+    expect(screen.getByRole<HTMLSelectElement>('combobox', { name: 'W-Feld', hidden: true }).value).toBe('');
+  });
+
+  it.each(['/katalog/methoden', '/katalog/grossformen', '/katalog/hilfen', '/katalog/ablaufmuster', '/katalog/ansaetze', '/katalog/differenzierung?ansicht=regeln', '/katalog/facetten', '/katalog/belege', '/katalog/belege?ansicht=quellen', '/katalog/regeln'])(
+    'Einheitliche Kacheln: %s füllt auf jeder Kachel dieselben Plätze',
+    async (pfad) => {
+      const { container } = zeige(pfad);
+      await vi.waitFor(() => expect(container.querySelector('.kachel')).toBeTruthy());
+      for (const k of container.querySelectorAll('.kachel')) {
+        for (const platz of ['.kachel-symbol, .kachel-kopf svg', '.kachel-marken', '.kachel-titel', '.kachel-neben', '.kachel-satz', '.kachel-kasten', '.kachel-fuss'])
+          expect(k.querySelector(platz), `${platz} fehlt: ${k.textContent!.slice(0, 60)}`).toBeTruthy();
+        expect(k.querySelector('.kachel-neben')!.textContent!.trim(), k.textContent!.slice(0, 60)).not.toBe('');
+      }
+    }
+  );
+
+  it('Dauer im Fuß: kurz in Minuten, lange in Stunden', () => {
+    expect(dauer({ dauerMin: 5, dauerMax: 180 })).toBe('5–180 min');
+    expect(dauer({ dauerMin: 90, dauerMax: 180 })).toBe('1,5–3 h');
+    expect(dauer({ dauerMin: 45, dauerMax: 270 })).toBe('0,75–4,5 h');
+    expect(dauer({ dauerMin: 90, dauerMax: 270 })).toBe('1,5–4,5 h');
+    expect(dauer({ dauerMin: 10, dauerMax: 240 })).toBe('10 min–4 h');
   });
 
   it.each(['methoden', 'grossformen', 'hilfen', 'ablaufmuster', 'ansaetze', 'teilgruppen', 'facetten'] as ArtId[])(

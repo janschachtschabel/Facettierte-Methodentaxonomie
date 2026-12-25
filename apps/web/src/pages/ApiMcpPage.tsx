@@ -736,7 +736,7 @@ export function ApiMcpPage() {
           <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 14 }}>
             <span className="muted">Eigene KI-Anbindung direkt in der App nutzen:</span>
             <button type="button" className="btn btn-sm" onClick={() => setLlmSettingsOpen(true)}>
-              ⚙ KI-Einstellungen öffnen
+              KI-Einstellungen öffnen
             </button>
             <InfoKnopf thema="Eigene KI-Anbindung" rechts>
               {KI_ANBINDUNG_INFO}

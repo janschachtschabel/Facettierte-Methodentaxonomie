@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArtKopf } from '../components/ArtKopf.js';
 import { ArtSuche, KeineTreffer, trifftSuche } from '../components/ArtSuche.js';
+import { AnsichtWahl } from '../components/AnsichtWahl.js';
 import { Seitenpanel } from '../components/Seitenpanel.js';
 import { FacettenDetails, FacettenKacheln } from '../components/profil/FacettenKacheln.js';
 import { FacettenTabelle } from '../components/profil/FacettenTabelle.js';
@@ -21,6 +22,7 @@ export function FacettenPage() {
   const [suche, setSuche] = useState('');
   const [ansicht, setAnsicht] = useState<'kacheln' | 'tabelle'>('kacheln');
   const panel = useDetailPanel('facette');
+  const wFeldId = useId();
   const wFeld = buendel?.wFelder.find((w) => w.id === params.get('wfeld'));
   const setWFeld = (id: string) => {
     const neu = new URLSearchParams(params);
@@ -39,11 +41,6 @@ export function FacettenPage() {
 
   const treffer = buendel.facetten.filter((f) => (!wFeld || f.w_felder.includes(wFeld.id)) && trifftSuche(suche, f.label, f.id, f.definition));
   const gewaehlt = buendel.facetten.find((f) => f.id === panel.offen);
-  const chip = (id: string, name: string, n: number, frage?: string) => (
-    <button key={id} type="button" className="kat-chip" aria-pressed={(wFeld?.id ?? '') === id} title={frage} onClick={() => setWFeld(id)}>
-      {name} <span className="kat-anzahl">({n})</span>
-    </button>
-  );
 
   return (
     <div className="page-section suchkern-systematik kat">
@@ -69,25 +66,34 @@ export function FacettenPage() {
         gesamt={buendel.facetten.length}
         einheit="Facetten"
         platzhalter="z. B. Gruppengröße, Raum"
-        segment={
-          <div className="kat-ansicht" role="group" aria-label="Ansicht der Treffer">
-            {(['kacheln', 'tabelle'] as const).map((a) => (
-              <button key={a} type="button" className="bk-btn bk-btn--klein" aria-pressed={ansicht === a} onClick={() => setAnsicht(a)}>
-                {a === 'kacheln' ? 'Kacheln' : 'Tabelle'}
-              </button>
+        aktiv={wFeld ? [{ key: 'wfeld', text: `W-Feld: ${wFeld.name}`, weg: () => setWFeld('') }] : []}
+        onZuruecksetzen={() => {
+          setWFeld('');
+          setSuche('');
+        }}
+      >
+        <div className="art-suche-filter">
+          <label htmlFor={wFeldId} className="bk-lbl">
+            W-Feld
+          </label>
+          <select id={wFeldId} className="bk-feld" value={wFeld?.id ?? ''} onChange={(e) => setWFeld(e.target.value)}>
+            <option value="">alle</option>
+            {buendel.wFelder.map((w) => (
+              <option key={w.id} value={w.id}>
+                {w.name} ({buendel.facetten.filter((f) => f.w_felder.includes(w.id)).length})
+              </option>
             ))}
-          </div>
-        }
-      />
-      <div className="facetten-wfelder" role="group" aria-label="W-Felder">
-        {chip('', 'Alle', buendel.facetten.length)}
-        {buendel.wFelder.map((w) => chip(w.id, w.name, buendel.facetten.filter((f) => f.w_felder.includes(w.id)).length, w.frage))}
+          </select>
+        </div>
+      </ArtSuche>
+      <div className="kat-ergebniskopf">
+        {wFeld && (
+          <p className="facetten-frage">
+            <strong>{wFeld.name}:</strong> {wFeld.frage}
+          </p>
+        )}
+        <AnsichtWahl tabelle={ansicht === 'tabelle'} onTabelle={(t) => setAnsicht(t ? 'tabelle' : 'kacheln')} />
       </div>
-      {wFeld && (
-        <p className="facetten-frage">
-          <strong>{wFeld.name}:</strong> {wFeld.frage}
-        </p>
-      )}
       {treffer.length === 0 ? (
         <KeineTreffer />
       ) : ansicht === 'kacheln' ? (

@@ -497,7 +497,8 @@ function AnsatzTeil({
                   <Kachel
                     key={a.id}
                     titel={a.name}
-                    marken={[{ text: a.artLabel, art: 'dunkel' }, a.bereich]}
+                    marken={[{ text: a.artLabel, art: 'dunkel' }]}
+                    neben={a.bereich}
                     symbol={<ArtSymbol art="ansaetze" />}
                     satz={a.beschreibung ?? ''}
                     daten

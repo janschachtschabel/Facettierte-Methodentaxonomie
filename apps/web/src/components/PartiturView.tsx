@@ -233,12 +233,12 @@ export function PartiturView({
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 4 }}>
                           {b && <span style={rangeBadgeStyle(b.reichweite)}>{RANGE_LABELS[b.reichweite] || b.reichweite.toUpperCase()}</span>}
                           {slots.length > 0 && (
-                            <span className="chip" style={{ fontSize: 11.5, padding: '1px 7px' }}>
+                            <span className="chip" style={{ fontSize: 12, padding: '1px 7px' }}>
                               ▣ Container mit {slots.length} {slots.length === 1 ? 'Slot' : 'Slots'}
                             </span>
                           )}
                           {chainStep && (
-                            <span style={{ fontFamily: 'var(--display)', fontSize: 12.5, fontWeight: 600, color: 'var(--ink-2)' }}>
+                            <span style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 600, color: 'var(--ink-2)' }}>
                               {chainStep.id.toUpperCase()} · {chainStep.label} (Ziel: {labelOf('lernzustand', chainStep.ziel)})
                             </span>
                           )}
@@ -371,7 +371,7 @@ export function PartiturView({
                         Hinweis: Ein Ersatz hält das Arrangement strukturell gültig – gleiche didaktische Wirkung ist damit nicht garantiert (Loibl et al. 2024).
                       </p>
                       {swapTarget.candidates.length === 0 ? (
-                        <p className="muted" style={{ fontSize: 13.5, margin: 0 }}>
+                        <p className="muted" style={{ fontSize: 13, margin: 0 }}>
                           An dieser Stelle hält kein anderer Katalog-Baustein alle Vor- und Nachbedingungen gültig.
                         </p>
                       ) : (
@@ -466,7 +466,7 @@ export function PartiturView({
                                 <span style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 600 }}>
                                   ↳ Teil von {b.name.replace(/ \(.*\)$/, '')}: Slot „{sl.name}“
                                 </span>
-                                <span style={{ fontFamily: 'var(--display)', fontSize: 11.5, color: sl.pflicht ? 'var(--dB)' : 'var(--ink-2)' }}>
+                                <span style={{ fontFamily: 'var(--display)', fontSize: 12, color: sl.pflicht ? 'var(--dB)' : 'var(--ink-2)' }}>
                                   max. {sl.reichweite.toUpperCase()} · {sl.pflicht ? 'Pflicht' : 'optional'}
                                 </span>
                               </div>
@@ -491,7 +491,7 @@ export function PartiturView({
                                 <PasstHierNicht liste={slotPasstNicht} aktuell={innerId} />
                               </select>
                               {innerBlock && (
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginTop: 6, fontSize: 12.5 }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginTop: 6, fontSize: 13 }}>
                                   <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontFamily: 'var(--display)', fontWeight: 600 }}>
                                     <input
                                       type="number"
@@ -527,7 +527,7 @@ export function PartiturView({
                           style={{
                             padding: '8px 10px',
                             borderRadius: 6,
-                            fontSize: 13.5,
+                            fontSize: 13,
                             background: em.raw.schwere === 'Fehler' ? 'var(--dD-soft)' : 'var(--dB-soft)',
                             borderLeft: `4px solid ${em.raw.schwere === 'Fehler' ? 'var(--err)' : 'var(--dB)'}`
                           }}
@@ -549,7 +549,7 @@ export function PartiturView({
                               </button>
                             )}
                           </div>
-                          <div className="muted" style={{ fontSize: 12.5, marginTop: 3 }}>
+                          <div className="muted" style={{ fontSize: 13, marginTop: 3 }}>
                             <strong>Hinweis:</strong> {em.howToFix}
                           </div>
                         </div>
@@ -568,7 +568,7 @@ export function PartiturView({
                     <strong style={{ fontFamily: 'var(--display)', fontSize: 17 }}>
                       ⑂ Adaptive Alternative {chainStep ? `· ${chainStep.label}` : ''}
                     </strong>
-                    <div className="muted" style={{ fontSize: 13.5 }}>
+                    <div className="muted" style={{ fontSize: 13 }}>
                       Kriterium: {node.kriterium || 'Differenzierung nach Lernstand'}
                     </div>
                   </div>
@@ -610,7 +610,7 @@ export function PartiturView({
                           <PasstHierNicht liste={altWahl.ausgeschlossen} aktuell={optId} />
                         </select>
                         {optB && (
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 6, fontSize: 12.5 }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 6, fontSize: 13 }}>
                             <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontFamily: 'var(--display)' }}>
                               <input
                                 type="number"

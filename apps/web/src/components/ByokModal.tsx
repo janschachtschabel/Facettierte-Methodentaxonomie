@@ -147,7 +147,7 @@ export function ByokModal({ open, onClose, value, onSave, meta }: Props) {
     >
       <div className="card" style={{ maxWidth: 560, width: '100%', maxHeight: '92vh', overflowY: 'auto', padding: 22 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-          <h2 style={{ margin: 0 }}>⚙ KI-Einstellungen (OpenAI-kompatibel)</h2>
+          <h2 style={{ margin: 0 }}>KI-Einstellungen (OpenAI-kompatibel)</h2>
           <button type="button" className="btn btn-sm btn-ghost" onClick={onClose} aria-label="Schließen">
             ✕
           </button>

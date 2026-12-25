@@ -11,7 +11,7 @@ import type { Arrangement, Baustein, MatchResult } from '@fmt/core';
 import { Zeitleiste, type SpurEintrag } from '../src/components/baukasten/Zeitleiste.js';
 import { Seitenleiste, type TauschZustand } from '../src/components/baukasten/Seitenleiste.js';
 import { Alternativen } from '../src/components/baukasten/Alternativen.js';
-import { Vorschau } from '../src/components/baukasten/Vorschau.js';
+import { DruckKnoepfe, Vorschau } from '../src/components/baukasten/Vorschau.js';
 import { Blatt, fokusZiele, naechstesZiel } from '../src/components/baukasten/Blatt.js';
 import { TeilgruppenEntscheidung } from '../src/components/TeilgruppenEntscheidung.js';
 import { zeitleistenModell } from '../src/planner/zeitleiste.js';
@@ -343,17 +343,13 @@ describe('Alternativen', () => {
 });
 
 describe('Vorschau', () => {
-  it('Verlaufsplan mit Zeit, Methode und Rollen; Teilgruppen als Randzeile; genau ein Hauptknopf; Kurz und Voll drucken', () => {
-    const onKurz = vi.fn();
-    const onVoll = vi.fn();
-    const { container } = render(
+  it('Verlaufsplan mit Zeit, Methode und Rollen; Teilgruppen als Randzeile', () => {
+    render(
       <Vorschau
         titel="Mathe"
         rows={ROWS}
         spalten={{ lehrende: 'Tätigkeit der Lehrkraft', lernende: 'Tätigkeit der Lernenden' }}
         gruppenZeilen={(k) => (k === 'step-2' ? [{ gruppe: 'DaZ', text: 'Hilfe: Wortliste' }] : [])}
-        onKurz={onKurz}
-        onVoll={onVoll}
         material={null}
       />
     );
@@ -362,6 +358,12 @@ describe('Vorschau', () => {
     expect(zeilen[2].textContent).toContain('10–40 min');
     expect(zeilen[2].textContent).toContain('DaZ: Hilfe: Wortliste');
     expect(zeilen[2].textContent).toContain('Lehrkraft in step-2');
+  });
+
+  it('Druckknöpfe für die Fußleiste: genau ein Hauptknopf; Kurz und Voll drucken', () => {
+    const onKurz = vi.fn();
+    const onVoll = vi.fn();
+    const { container } = render(<DruckKnoepfe onKurz={onKurz} onVoll={onVoll} />);
     expect(container.querySelectorAll('.bk-btn--haupt')).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: 'Kurzfassung drucken' }));
     fireEvent.click(screen.getByRole('button', { name: 'Vollständige Fassung drucken' }));

@@ -25,7 +25,7 @@
    * darauf 4,1:1. --rule (1,4:1 hell, 1,65:1 dunkel) bleibt für rein dekorative Trennlinien.
    */
   --bk-rand: #6f7d74;
-  font-size: 14.5px;
+  font-size: 14px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .bk {
@@ -55,16 +55,20 @@
   margin-bottom: 6px;
 }
 .bk h1 {
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 30px;
+  font-weight: 400;
 }
 .bk h2 {
-  font-size: 23px;
+  font-size: 24px;
   margin: 0;
 }
+@media (max-width: 760px) {
+  .bk h2 {
+    font-size: 20px;
+  }
+}
 .bk h3 {
-  font-size: 16.5px;
+  font-size: 16px;
   margin: 0;
 }
 
@@ -76,9 +80,10 @@
   justify-content: center;
   gap: 8px;
   min-height: 36px;
-  padding: 0 18px;
+  padding: 0 16px;
   border-radius: var(--bk-r);
-  border: 1px solid var(--bk-rand);
+  /* Knöpfe tragen ihren Namen als Text: der Rand darf leise sein. Eingabefelder behalten --bk-rand. */
+  border: 1px solid var(--rule);
   background: var(--surface);
   color: var(--ink);
   font: 600 14px/1.2 var(--display);
@@ -233,7 +238,7 @@ textarea.bk-feld {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font: 500 12.5px/1.2 var(--display);
+  font: 500 13px/1.2 var(--display);
   white-space: nowrap;
 }
 .bk-klasse i {
@@ -463,7 +468,7 @@ html.bk-aktiv {
   height: 24px;
   border-radius: 50%;
   border: 1px solid var(--rule);
-  font: 600 11.5px var(--display);
+  font: 600 12px var(--display);
 }
 .bk-schritt[aria-current='step'] {
   color: var(--ink);
@@ -562,11 +567,11 @@ html.bk-aktiv {
 .bk-mehr-frage p {
   margin: 0;
   max-width: 260px;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
-.bk-meldung {
+.bk p.bk-meldung {
   margin-top: var(--s3);
   font: 400 14px/1.45 var(--display);
   color: var(--ink-2);
@@ -614,7 +619,7 @@ html.bk-aktiv {
 }
 .bk-einstieg textarea.bk-feld {
   min-height: 120px;
-  font-size: 16.5px;
+  font-size: 16px;
 }
 .bk-einstieg-aktionen {
   display: flex;
@@ -678,7 +683,7 @@ html.bk-aktiv {
 }
 
 .bk-zeile-rueckfrage {
-  margin-top: var(--s5);
+  margin-top: var(--s3);
   display: flex;
   flex-wrap: wrap;
   gap: var(--s3) var(--s4);
@@ -689,6 +694,7 @@ html.bk-aktiv {
   max-width: var(--prosa);
 }
 .bk-antwort {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   gap: var(--s2);
@@ -696,7 +702,7 @@ html.bk-aktiv {
 }
 
 .bk-hinweiszeile {
-  margin-top: var(--s4);
+  margin-top: var(--s3);
 }
 .bk-hinweiszeile-kopf {
   display: flex;
@@ -752,7 +758,9 @@ html.bk-aktiv {
   align-items: center;
   margin-bottom: var(--s4);
   color: var(--ink-2);
-  min-height: 24px;
+}
+.bk-katalogzeile:empty {
+  display: none;
 }
 
 /* Zeitleiste */
@@ -817,6 +825,7 @@ html.bk-aktiv {
 .bk-spurname--gruppe > span:first-child {
   overflow-wrap: break-word;
   hyphens: auto;
+  hyphenate-limit-chars: 9 4 4;
 }
 .bk-spur-steuer {
   display: flex;
@@ -839,7 +848,7 @@ html.bk-aktiv {
   min-width: 0;
 }
 .bk-lineal {
-  font: 500 11.5px/1 var(--display);
+  font: 500 12px/1 var(--display);
   color: var(--ink-2);
 }
 .bk-lineal span {
@@ -882,6 +891,7 @@ html.bk-aktiv {
   font: 600 15px/1.15 var(--display);
   overflow-wrap: anywhere;
   hyphens: auto;
+  hyphenate-limit-chars: 9 4 4;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -934,6 +944,7 @@ html.bk-aktiv {
   justify-content: flex-start;
   gap: 2px;
   hyphens: auto;
+  hyphenate-limit-chars: 9 4 4;
 }
 .bk-zelle--diff b {
   font: 600 13px/1.2 var(--display);
@@ -948,7 +959,7 @@ html.bk-aktiv {
 }
 .bk-zelle--diff small {
   margin-top: auto;
-  font: 500 11.5px/1.2 var(--display);
+  font: 500 12px/1.2 var(--display);
   color: var(--ink-2);
 }
 .bk-zelle--diff[data-status='uebernommen'],
@@ -1055,7 +1066,7 @@ html.bk-aktiv {
 .bk-alternative ul {
   margin: 0;
   padding-left: 1.2em;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 @media (max-width: 760px) {
   .bk-mini {
@@ -1086,7 +1097,7 @@ html.bk-aktiv {
   margin-bottom: var(--s3);
 }
 .bk-seite-kopf h2 {
-  font-size: 21px;
+  font-size: 20px;
   overflow-wrap: anywhere;
 }
 @media (max-width: 1100px) {
@@ -1217,7 +1228,7 @@ html.bk-aktiv {
   border-bottom: 1px solid var(--rule);
 }
 .bk-blatt-kopf h2 {
-  font-size: 21px;
+  font-size: 20px;
 }
 .bk-blatt-inhalt {
   flex: 1;
@@ -1266,9 +1277,19 @@ html.bk-aktiv {
 .bk-druck {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s3);
+  gap: var(--s2);
   align-items: center;
-  margin: var(--s5) 0;
+}
+.bk-druck-kurz {
+  display: none;
+}
+@media (max-width: 760px) {
+  .bk-druck-lang {
+    display: none;
+  }
+  .bk-druck-kurz {
+    display: inline;
+  }
 }
 .bk-plan {
   width: 100%;
@@ -1378,7 +1399,7 @@ html.bk-aktiv {
   align-items: center;
   margin-bottom: var(--s3);
 }
-.bk-bahnen-leiste .bk-meldung {
+.bk .bk-bahnen-leiste .bk-meldung {
   margin: 0;
 }
 .bk-bahnen-rolle {
@@ -1420,8 +1441,9 @@ html.bk-aktiv {
   border: 1px solid var(--bk-rand);
   border-radius: var(--bk-r);
   background: var(--surface);
-  font: 600 13.5px/1.25 var(--display);
+  font: 600 13px/1.25 var(--display);
   hyphens: auto;
+  hyphenate-limit-chars: 9 4 4;
 }
 .bk-bahn-zelle {
   display: flex;
@@ -1432,7 +1454,7 @@ html.bk-aktiv {
   border-radius: var(--bk-r);
   border: 1px solid var(--rule);
   background: var(--surface);
-  font: 500 12.5px/1.3 var(--display);
+  font: 500 13px/1.3 var(--display);
 }
 .bk-bahn-zelle[data-art='hilfe'],
 .bk-bahn-zelle[data-art='tausch'],
@@ -1447,7 +1469,7 @@ html.bk-aktiv {
   border-color: var(--bk-rand);
 }
 .bk-bahn-kopf {
-  font: 600 12.5px/1.2 var(--display);
+  font: 600 13px/1.2 var(--display);
   color: var(--ink-2);
 }
 .bk-bahn-zelle[data-art='hilfe'] .bk-bahn-kopf,
@@ -1520,10 +1542,9 @@ html.bk-aktiv {
   gap: var(--s4) var(--s6);
   align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--s6);
-  padding: var(--s5);
-  border: 1px solid var(--bk-rand);
-  border-left: 4px solid var(--dA);
+  margin: var(--s4) 0 var(--s5);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--rule);
   border-radius: var(--bk-r);
   background: var(--surface);
 }
@@ -1531,11 +1552,14 @@ html.bk-aktiv {
   flex: 1 1 480px;
   min-width: 0;
 }
-.bk-ki-karte h2 {
-  font-size: 19px;
+.bk-ki-karte h3 {
+  font-size: 14px;
+  font-weight: 600;
 }
 .bk-ki-karte p {
-  margin-top: var(--s2);
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-2);
   max-width: var(--prosa);
 }
 .bk-bahnen-neben {
@@ -1574,7 +1598,7 @@ html.bk-aktiv {
   padding: 3px 10px;
   background: var(--dB-soft);
   color: var(--dB);
-  font: 600 13.5px var(--display);
+  font: 600 13px var(--display);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
@@ -1619,8 +1643,18 @@ html.bk-aktiv {
 /* „Du bist hier“ über dem Schritttitel */
 .bk-hier {
   margin: 0 0 var(--s1);
-  font: 600 12.5px/1.35 var(--display);
+  font: 600 13px/1.35 var(--display);
   color: var(--ink-2);
+}
+/* Breit genug, nennt die Schrittleiste direkt darüber Nummer, Namen und Ziel; Screenreader bekommen die Zeile weiter. */
+@media (min-width: 760.02px) {
+  .bk-hier {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 .bk-schrittkopf p {
   margin-top: var(--s2);
@@ -1722,8 +1756,7 @@ html.bk-aktiv {
 }
 .bk-mat-zeile {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: var(--s2) var(--s4);
+  gap: var(--s2);
   padding: var(--s4);
   border: 1px solid var(--rule);
   border-radius: var(--bk-r);
@@ -1790,7 +1823,7 @@ html.bk-aktiv {
   background: var(--surface);
 }
 .bk-mat-seite h3 {
-  font-size: 16.5px;
+  font-size: 16px;
   margin: 2px 0 var(--s3);
   overflow-wrap: anywhere;
 }
@@ -1907,6 +1940,10 @@ html.bk-aktiv {
   border-right: 1px solid var(--rule);
   font-weight: 400;
 }
+/* Offene Vorschläge sind ganze Sätze: in normaler Stärke, damit die Entscheidungen der Klasse vorn stehen. */
+.bk-pt-eintrag[data-offen] .bk-pt-titel strong {
+  font-weight: 400;
+}
 .bk-pt-phase strong {
   display: block;
   font: 600 14px/1.3 var(--display);
@@ -1967,7 +2004,7 @@ html.bk-aktiv {
   border-radius: 999px;
   color: var(--ink);
   background: var(--dB-soft);
-  font: 600 11.5px/1.5 var(--display);
+  font: 600 12px/1.5 var(--display);
 }
 .bk-pt-schritte {
   margin: 4px 0 0;
@@ -2168,7 +2205,7 @@ html.bk-aktiv {
 .bk-feld-link {
   display: inline-block;
   margin-top: 4px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .bk-angabe-feld-mit-link {
   display: flex;

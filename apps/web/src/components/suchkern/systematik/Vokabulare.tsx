@@ -24,7 +24,7 @@ export function Vokabulare({ suchkern: b }: { suchkern: suchkern.SuchkernBundle 
       {vok.map((v) => (
         <details key={v.id} role="listitem" open={OFFEN.has(v.id)} className="card" style={{ padding: '10px 14px' }}>
           <summary style={{ cursor: 'pointer', fontFamily: 'var(--display)', fontSize: 16 }}>
-            <strong data-daten>{v.label_de}</strong> <code style={{ fontSize: 12.5 }}>{v.id}</code>{' '}
+            <strong data-daten>{v.label_de}</strong> <code style={{ fontSize: 13 }}>{v.id}</code>{' '}
             <span className="muted">
               · {v.terms.length} {v.terms.length === 1 ? 'Begriff' : 'Begriffe'}
               {v.closure ? ` · ${ABSCHLUSS[v.closure] ?? v.closure}` : ''}

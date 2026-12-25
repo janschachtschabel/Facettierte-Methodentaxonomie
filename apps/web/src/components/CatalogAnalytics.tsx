@@ -179,28 +179,28 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
         <div className="card" style={{ padding: 14, borderTop: '3px solid var(--dA)' }}>
           <div className="muted" style={{ fontSize: 13, fontFamily: 'var(--display)' }}>Bausteine gesamt</div>
           <div style={{ fontFamily: 'var(--display)', fontSize: 30, fontWeight: 600 }}>{blocks.length}</div>
-          <div className="muted" style={{ fontSize: 12.5 }}>{totalCurated} kuratiert · {blocks.length - totalCurated} Ersterfassung</div>
+          <div className="muted" style={{ fontSize: 13 }}>{totalCurated} kuratiert · {blocks.length - totalCurated} Ersterfassung</div>
         </div>
         <div className="card" style={{ padding: 14, borderTop: '3px solid var(--dC)' }}>
           <div className="muted" style={{ fontSize: 13, fontFamily: 'var(--display)' }}>Evidenzverteilung</div>
           <div style={{ fontFamily: 'var(--display)', fontSize: 22, fontWeight: 600, marginTop: 4 }}>
             A: {totalA} · B: {totalB} · C: {totalC}
           </div>
-          <div className="muted" style={{ fontSize: 12.5 }}>Grad A = ≥ 2 unabhängige Synthesen</div>
+          <div className="muted" style={{ fontSize: 13 }}>Grad A = ≥ 2 unabhängige Synthesen</div>
         </div>
         <div className="card" style={{ padding: 14, borderTop: '3px solid var(--dB)' }}>
           <div className="muted" style={{ fontSize: 13, fontFamily: 'var(--display)' }}>Reichweiten (Granularität)</div>
           <div style={{ fontFamily: 'var(--display)', fontSize: 18, fontWeight: 600, marginTop: 6 }}>
             {reichweiten.map((r) => `${r.id.toUpperCase()}: ${blocks.filter((b) => b.reichweite === r.id).length}`).join(' · ')}
           </div>
-          <div className="muted" style={{ fontSize: 12.5 }}>Interaktion → Szenario → Reihe → Modul</div>
+          <div className="muted" style={{ fontSize: 13 }}>Interaktion → Szenario → Reihe → Modul</div>
         </div>
         <div className="card" style={{ padding: 14, borderTop: '3px solid var(--dD)' }}>
           <div className="muted" style={{ fontSize: 13, fontFamily: 'var(--display)' }}>Ohne Technik einsetzbar</div>
           <div style={{ fontFamily: 'var(--display)', fontSize: 30, fontWeight: 600 }}>
             {blocks.filter((b) => b.technik === 't-keine').length}
           </div>
-          <div className="muted" style={{ fontSize: 12.5 }}>
+          <div className="muted" style={{ fontSize: 13 }}>
             {blocks.filter((b) => b.ki).length} Bausteine mit KI-Beteiligung
           </div>
         </div>
@@ -214,12 +214,12 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
               1. Lenkung ist nicht Aktivität (alle {katalogZahlenText(blocks)} im Raum
               {hasHighlight ? ` · ${fgBlocks.length} hervorgehoben` : ''})
             </h3>
-            <p className="muted" style={{ fontSize: 14.5, margin: '4px 0 0', maxWidth: 'var(--prosa)' }}>
+            <p className="muted" style={{ fontSize: 14, margin: '4px 0 0', maxWidth: 'var(--prosa)' }}>
               Anleitungsgrad (B1) und Engagementmodus (A2) sind unabhängig kodiert. Alle {katalogZahlenText(blocks)} bleiben stets sichtbar; Auswahl hebt Teilmengen hervor.
             </p>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               Ansatz hervorheben:
               <select value={plotAnsatz} onChange={(e) => setPlotAnsatz(e.target.value)}>
                 <option value="">Alle {blocks.length} Einträge</option>
@@ -230,7 +230,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
                 ))}
               </select>
             </label>
-            <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
               Reichweite hervorheben:
               <select value={plotReichweite} onChange={(e) => setPlotReichweite(e.target.value)}>
                 <option value="">Alle (R1–R4)</option>
@@ -440,7 +440,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
       {/* 2. Heatmap: Reichweite x Lernfunktion */}
       <div className="card" style={{ padding: 18 }}>
         <h3 style={{ margin: 0 }}>2. Abdeckungs-Heatmap: Reichweite (R1–R4) × Lernfunktion (A1)</h3>
-        <p className="muted" style={{ fontSize: 14.5, margin: '4px 0 12px', maxWidth: 'var(--prosa)' }}>
+        <p className="muted" style={{ fontSize: 14, margin: '4px 0 12px', maxWidth: 'var(--prosa)' }}>
           Zeigt auf einen Blick, wie viele Bausteine je Granularitätsstufe und Lernfunktion zur Verfügung stehen. Klick auf eine Zelle filtert den Katalog direkt.
         </p>
         <div className="scroll">
@@ -449,7 +449,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
               <tr>
                 <th>Reichweite</th>
                 {lernfunktionen.map((lf) => (
-                  <th key={lf.id} style={{ fontSize: 13.5, textAlign: 'center' }}>
+                  <th key={lf.id} style={{ fontSize: 13, textAlign: 'center' }}>
                     {lf.label.split(' ')[0]}
                   </th>
                 ))}
@@ -511,7 +511,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
                 style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
                 title={`${r.label} im Katalog filtern`}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--display)', fontSize: 13.5, marginBottom: 2 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--display)', fontSize: 13, marginBottom: 2 }}>
                   <strong>{r.label}</strong>
                   <span className="muted">
                     {r.total} (A:{r.gA} · B:{r.gB} · C:{r.gC})
@@ -584,13 +584,13 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
               <div style={{ fontFamily: 'var(--display)', fontSize: 24, fontWeight: 600, color: 'var(--dA)', marginTop: 4 }}>
                 {b.count} Methoden
               </div>
-              <div className="muted" style={{ fontSize: 12.5 }}>
+              <div className="muted" style={{ fontSize: 13 }}>
                 {Math.round((b.count / blocks.length) * 100)} % des Katalogs
               </div>
             </Link>
           ))}
         </div>
-        <p className="muted" style={{ fontSize: 13.5, marginTop: 10, marginBottom: 0 }}>
+        <p className="muted" style={{ fontSize: 13, marginTop: 10, marginBottom: 0 }}>
           Reichweiten-Skala: {reichweiten.map((r) => `${r.id.toUpperCase()} ${labelOf('reichweite', r.id)} (${r.definition})`).join(' · ')}
         </p>
       </div>

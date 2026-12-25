@@ -55,7 +55,7 @@ import { MaterialSchritt, type MaterialPhase } from '../components/baukasten/Mat
 import { AnlagenListe, PlanTabelle } from '../components/baukasten/PlanTabelle.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { Seitenleiste, type TauschZustand } from '../components/baukasten/Seitenleiste.js';
-import { Vorschau } from '../components/baukasten/Vorschau.js';
+import { DruckKnoepfe, Vorschau } from '../components/baukasten/Vorschau.js';
 import { Zeitleiste, type SpurEintrag } from '../components/baukasten/Zeitleiste.js';
 import { TeilgruppenBahnen } from '../components/baukasten/TeilgruppenBahnen.js';
 import { useSchmal } from '../components/baukasten/useSchmal.js';
@@ -152,7 +152,7 @@ import { situationsAnfrage, type KandidatenRahmen } from '../planner/kandidaten.
 /** Fünf Stationen, je eine Aufgabe: 1 Vorhaben, 2 Methoden, 3 Teilgruppen, 4 Material, 5 Szenario. */
 type PlannerStep = StationId;
 /** Überschrift je Schritt; sie bekommt nach einem Schrittwechsel den Fokus. */
-const SCHRITT_TITEL: Record<StationId, string> = { 1: 'bk-einstieg-titel', 2: 'bk-ablauf-titel', 3: 'bk-tg-titel', 4: 'bk-mat-titel', 5: 'bk-ki-titel' };
+const SCHRITT_TITEL: Record<StationId, string> = { 1: 'bk-einstieg-titel', 2: 'bk-ablauf-titel', 3: 'bk-tg-titel', 4: 'bk-mat-titel', 5: 'bk-vorschau-titel' };
 /** Ziel jedes Schritts für „Du bist hier“ (die Schrittleiste zeigt dort, solange nichts gezählt ist, denselben Text). */
 const SCHRITT_ZIEL: Record<StationId, string> = {
   1: 'Was du unterrichten willst',
@@ -1799,7 +1799,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
   const ausschlussBlock = () =>
     ausschluesse.length > 0 ? (
       <section aria-label="Nicht eingeplant" className="card" style={{ padding: '10px 14px', marginTop: 10, borderLeft: '4px solid var(--grid)' }}>
-        <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>
+        <strong style={{ fontFamily: 'var(--display)', fontSize: 14 }}>
           {matchResult?.modus === 'ablauf' ? 'Genannt, aber nicht eingeplant' : 'Nicht vorgeschlagen, weil der Bedarf nicht gedeckt ist'}
         </strong>
         <ul style={{ margin: '4px 0 0', paddingLeft: 20, fontSize: 14 }}>
@@ -2610,7 +2610,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                     )}
                     {/* A guessed goal can be corrected like a missing one; nothing is preselected (W13). */}
                     {verstanden.zielVermutet && !verstanden.fehlt.some((f) => f.feld === 'ziel') && (
-                      <select aria-label="Ziel ergänzen" style={{ fontSize: 13.5, padding: '2px 6px' }} value={zielErg} onChange={(e) => setZielErg(e.target.value)}>
+                      <select aria-label="Ziel ergänzen" style={{ fontSize: 13, padding: '2px 6px' }} value={zielErg} onChange={(e) => setZielErg(e.target.value)}>
                         <option value="">Ziel …</option>
                         {valuesOf('zielart').map((w) => (
                           <option key={w.id} value={w.id}>
@@ -2620,7 +2620,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                       </select>
                     )}
                     {verstanden.fehlt.map((f) => {
-                      const feldStil = { fontSize: 13.5, padding: '2px 6px' };
+                      const feldStil = { fontSize: 13, padding: '2px 6px' };
                       if (f.feld === 'ziel')
                         return (
                           <select key={f.feld} aria-label="Ziel ergänzen" style={feldStil} value={zielErg} onChange={(e) => setZielErg(e.target.value)}>
@@ -3178,7 +3178,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                           .
                         </span>
                       ) : suchkernSuche.art === 'leer' || suchkernSuche.art === 'rueckfrage' ? (
-                        <span>Prüfung: wartet auf die Lernhandlung.</span>
+                        // Steht die Rückfrage nach der Lernhandlung schon darüber, sagt sie dasselbe.
+                        rueckfrage?.art === 'handlung' ? null : <span>Prüfung: wartet auf die Lernhandlung.</span>
                       ) : suchkernSuche.art === 'fehler' || suchkernSuche.art === 'eingabefehler' ? (
                         <span>Prüfung: gerade nicht erreichbar; der Ablauf bleibt ungeprüft.</span>
                       ) : (
@@ -3311,7 +3312,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                 titel="Angaben und Hinweise"
                 zusatz={[
                   annahmenListe.length ? `${annahmenListe.length} angenommen` : '',
-                  ablaufHinweise.length + ablaufRegelmeldungen.length ? `${ablaufHinweise.length + ablaufRegelmeldungen.length} Hinweise` : '',
+                  ablaufHinweise.length + ablaufRegelmeldungen.length ? `${ablaufHinweise.length + ablaufRegelmeldungen.length} ${ablaufHinweise.length + ablaufRegelmeldungen.length === 1 ? 'Hinweis' : 'Hinweise'}` : '',
                   offeneSchritte.length ? `${offeneSchritte.length} offen` : '',
                   begleitstraenge.length ? 'Begleitziele' : ''
                 ]
@@ -3769,47 +3770,6 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
         {step === 5 && (
           <section>
             {duBistHier(5)}
-            <section className="bk-ki-karte no-print" aria-labelledby="bk-ki-titel">
-              <div>
-                <h2 id="bk-ki-titel" tabIndex={-1}>Feinschliff mit KI</h2>
-                <p>
-                  Die KI schneidet jede Phase inhaltlich auf dein Thema zu: Aufgaben, Impulse und Beispiele für {thema ? `„${thema}“` : 'dein Thema'}, die
-                  Hinweise für deine Teilgruppen eingeschlossen. Dazu erstellt sie Materialien je Phase. Sie läuft erst auf Klick; die Methoden des
-                  Ablaufs bleiben dieselben.
-                </p>
-                {!llmAvailable && <p className="muted bk-klein">Ohne verbundene KI ist der Ablauf schon ausgearbeitet: wer was tut, Schritt für Schritt. Fachliche Aufgaben und Beispiele ergänzt du selbst; du kannst Tabelle und Text auch von Hand bearbeiten.</p>}
-              </div>
-              <div className="bk-aktionen">
-                {llmAvailable ? (
-                  <>
-                    <button
-                      type="button"
-                      className="bk-btn bk-btn--haupt"
-                      onClick={() => {
-                        setEntwurfAuf(true);
-                        requestAnimationFrame(() => document.getElementById('bk-entwurf')?.scrollIntoView?.({ block: 'start' }));
-                      }}
-                    >
-                      Phasen inhaltlich ausarbeiten
-                    </button>
-                    <button
-                      type="button"
-                      className="bk-btn"
-                      onClick={() => {
-                        setResourceTab('material');
-                        zuStation(4);
-                      }}
-                    >
-                      Material erstellen
-                    </button>
-                  </>
-                ) : (
-                  <button type="button" className="bk-btn bk-btn--haupt" onClick={() => setLlmSettingsOpen(true)}>
-                    KI verbinden
-                  </button>
-                )}
-              </div>
-            </section>
             <Vorschau
               titel={planTitel}
               kernzeile={
@@ -3832,8 +3792,48 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
               rows={scenarioRows}
               spalten={verlaufSpalten || { lehrende: `Tätigkeit ${begriffe.lehrende}`, lernende: `Tätigkeit ${begriffe.lernende}` }}
               gruppenZeilen={gruppenZeilen}
-              onKurz={handlePrintOnePage}
-              onVoll={handlePrintPdf}
+              oben={
+              <section className="bk-ki-karte no-print" aria-labelledby="bk-ki-titel">
+                <div>
+                  <h3 id="bk-ki-titel">Feinschliff mit KI</h3>
+                  <p>
+                    {llmAvailable
+                      ? `Schneidet Aufgaben, Impulse und Beispiele auf ${thema ? `„${thema}“` : 'dein Thema'} zu, auch für Teilgruppen. Die Methoden bleiben dieselben.`
+                      : `Der Plan steht auch ohne KI. Verbunden ergänzt sie Aufgaben und Beispiele zu ${thema ? `„${thema}“` : 'deinem Thema'}.`}
+                  </p>
+                </div>
+                <div className="bk-aktionen">
+                  {llmAvailable ? (
+                    <>
+                      <button
+                        type="button"
+                        className="bk-btn bk-btn--klein"
+                        onClick={() => {
+                          setEntwurfAuf(true);
+                          requestAnimationFrame(() => document.getElementById('bk-entwurf')?.scrollIntoView?.({ block: 'start' }));
+                        }}
+                      >
+                        Phasen inhaltlich ausarbeiten
+                      </button>
+                      <button
+                        type="button"
+                        className="bk-btn bk-btn--klein"
+                        onClick={() => {
+                          setResourceTab('material');
+                          zuStation(4);
+                        }}
+                      >
+                        Material erstellen
+                      </button>
+                    </>
+                  ) : (
+                    <button type="button" className="bk-btn bk-btn--klein" onClick={() => setLlmSettingsOpen(true)}>
+                      KI verbinden
+                    </button>
+                  )}
+                </div>
+              </section>
+              }
               plan={
                 <>
                   {subgroups.length > 0 && !pruefungJetzt && (
@@ -3876,7 +3876,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                 </>
               }
             />
-            {schrittFuss({ zurueck: 4 })}
+            {schrittFuss({
+              zurueck: 4,
+              neben: <DruckKnoepfe onKurz={handlePrintOnePage} onVoll={handlePrintPdf} />
+            })}
           </section>
         )}
       </div>

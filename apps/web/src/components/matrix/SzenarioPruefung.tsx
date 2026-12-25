@@ -685,7 +685,7 @@ export function SzenarioPruefung() {
             </InfoKnopf>
           </div>
           {!livePlannerDraft && (
-            <Link to="/" className="muted" style={{ fontSize: 13.5 }}>
+            <Link to="/" className="muted" style={{ fontSize: 13 }}>
               Oder direkt im Szenariobaukasten planen →
             </Link>
           )}
@@ -695,7 +695,7 @@ export function SzenarioPruefung() {
         <div style={{ marginBottom: 18 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
             <span className="diff-section-num" aria-hidden="true">1</span>
-            <label htmlFor="diff-scenario-input" style={{ fontSize: 15.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
+            <label htmlFor="diff-scenario-input" style={{ fontSize: 15, fontWeight: 600, fontFamily: 'var(--display)' }}>
               Unterrichtsszenario
             </label>
           </div>
@@ -704,7 +704,7 @@ export function SzenarioPruefung() {
             <div className="diff-live-banner">
               <div>
                 <strong style={{ fontSize: 15 }}>{livePlannerDraft.title}</strong>
-                <div className="muted" style={{ fontSize: 13.5, marginTop: 2 }}>
+                <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>
                   Live aus dem Szenariobaukasten · {result ? result.phasenAnpassungen.length : 0} Phasen ·{' '}
                   {livePlannerDraft.groups.filter((g) => g.active).length} Teilgruppen voreingestellt
                 </div>
@@ -760,7 +760,7 @@ export function SzenarioPruefung() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
             <span className="diff-section-num" aria-hidden="true">2</span>
-            <label htmlFor="diff-groups-input" style={{ fontSize: 15.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
+            <label htmlFor="diff-groups-input" style={{ fontSize: 15, fontWeight: 600, fontFamily: 'var(--display)' }}>
               Lerngruppe &amp; Voraussetzungen
             </label>
             <span className="muted" style={{ fontSize: 13 }}>
@@ -899,7 +899,7 @@ export function SzenarioPruefung() {
                 <h2 style={{ margin: 0, fontSize: 22, fontFamily: 'var(--display)' }}>
                   Dein Anpassungsplan
                 </h2>
-                <div className="muted" style={{ fontSize: 13.5, marginTop: 2 }}>
+                <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>
                   Aktiv für:{' '}
                   {result.teilgruppen.map((tg) => `${tg.label}${tg.count ? ` (${tg.count})` : ''}`).join(' · ')}
                 </div>
@@ -1100,12 +1100,12 @@ export function SzenarioPruefung() {
                     {result.udlBasis.map((u) => (
                       <article key={u.id} className="diff-item-card">
                         <div className="diff-item-head">
-                          <strong style={{ fontSize: 15.5, lineHeight: 1.3 }}>{u.name}</strong>
+                          <strong style={{ fontSize: 15, lineHeight: 1.3 }}>{u.name}</strong>
                           <span className="diff-pill">
                             Matrixwert ≥ +{u.minNormalizedScore} %
                           </span>
                         </div>
-                        <div className="muted" style={{ fontSize: 12.5 }}>
+                        <div className="muted" style={{ fontSize: 13 }}>
                           {formatLevelLabel(u.meta.ebene)} · {formatEffortLabel(u.meta.aufwand)} · {u.oberKategorieName}
                         </div>
                         <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>{u.meta.umsetzungsimpuls}</p>
@@ -1137,8 +1137,8 @@ export function SzenarioPruefung() {
                       <article key={k.measureId} className="diff-item-card">
                         <div className="diff-item-head">
                           <div>
-                            <strong style={{ fontSize: 15.5 }}>{k.measureName}</strong>
-                            <div className="muted" style={{ fontSize: 12.5 }}>{k.kategorieName}</div>
+                            <strong style={{ fontSize: 15 }}>{k.measureName}</strong>
+                            <div className="muted" style={{ fontSize: 13 }}>{k.kategorieName}</div>
                           </div>
                           <span className="diff-pill diff-pill-warn">Zielkonflikt</span>
                         </div>
@@ -1175,7 +1175,7 @@ export function SzenarioPruefung() {
                   {result.teilgruppen.map((tg) => (
                     <article key={tg.id} className="diff-item-card">
                       <div className="diff-item-head">
-                        <strong style={{ fontSize: 15.5 }}>
+                        <strong style={{ fontSize: 15 }}>
                           {tg.label}
                           {tg.count ? ` (${tg.count})` : ''}
                         </strong>
@@ -1188,7 +1188,7 @@ export function SzenarioPruefung() {
                         {tg.spezifischeMassnahmen.map((m) => (
                           <li key={m.id}>
                             <strong>{m.name}</strong>{' '}
-                            <span className="muted" style={{ fontSize: 12.5 }}>
+                            <span className="muted" style={{ fontSize: 13 }}>
                               (+{m.normalizedScore} % · {formatEffortLabel(m.meta.aufwand)})
                             </span>
                             <div className="muted" style={{ fontSize: 13, marginTop: 1 }}>{m.meta.umsetzungsimpuls}</div>
@@ -1221,7 +1221,7 @@ export function SzenarioPruefung() {
 
                 <div role="region" aria-label="Passt, Hilfe oder andere Methode" style={{ marginTop: 14 }}>
                   <h4 style={{ margin: '0 0 4px', fontFamily: 'var(--display)' }}>Passt, Hilfe oder andere Methode</h4>
-                  <p className="muted" style={{ margin: '0 0 10px', fontSize: 13.5, maxWidth: 'var(--prosa)' }}>
+                  <p className="muted" style={{ margin: '0 0 10px', fontSize: 13, maxWidth: 'var(--prosa)' }}>
                     Je Teilgruppe und Phase entscheidet der Kern nach der Tabelle „Tausch oder Hilfe“: zuerst passt die
                     Methode, sonst eine Hilfe in derselben Methode, nur mit Beleg eine andere Methode. Jede Hilfe sagt, wann
                     sie entfällt. Übernehmen kannst du im Baukasten unter „Ablauf“ im Bereich „Teilgruppen“.
@@ -1285,7 +1285,7 @@ export function SzenarioPruefung() {
                   {result.phasenAnpassungen.map((p) => (
                     <article key={p.key} className="diff-item-card">
                       <div className="diff-item-head">
-                        <strong style={{ fontSize: 15.5 }}>
+                        <strong style={{ fontSize: 15 }}>
                           {p.orderLabel}. {p.phaseLabel}
                           {p.bausteinName ? ` – ${p.bausteinName}` : ''}
                         </strong>
@@ -1337,7 +1337,7 @@ export function SzenarioPruefung() {
                           <div
                             key={ti.groupId}
                             style={{
-                              fontSize: 13.5,
+                              fontSize: 13,
                               padding: '10px 12px',
                               background: 'var(--surface)',
                               borderRadius: 6,
@@ -1352,7 +1352,7 @@ export function SzenarioPruefung() {
                               </div>
                             )}
                             {ti.alternativeMethoden.length > 0 && (
-                              <div className="muted" style={{ fontSize: 12.5, marginTop: 5 }}>
+                              <div className="muted" style={{ fontSize: 13, marginTop: 5 }}>
                                 Gleichwertige andere Methode: {ti.alternativeMethoden.slice(0, 2).map((a) => a.name).join(', ')}
                               </div>
                             )}

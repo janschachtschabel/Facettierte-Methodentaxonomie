@@ -99,10 +99,10 @@ export function BelegePage() {
   const quelle = aussageAnsicht ? undefined : alleQuellen.find((q) => q.id === panel.offen);
   const anteil = z.nennungen ? Math.round((z.jeQuelltyp.wikipedia / z.nennungen) * 100) : 0;
 
-  const knopf = (wert: Ansicht, beschriftung: string): ReactNode => (
+  const knopf = (wert: Ansicht, beschriftung: string, n: number): ReactNode => (
     <li>
       <button type="button" aria-pressed={ansicht === wert} onClick={() => setze({ ansicht: wert === 'aussagen' ? '' : wert })}>
-        {beschriftung}
+        {beschriftung} <span className="kat-anzahl">({n})</span>
       </button>
     </li>
   );
@@ -143,8 +143,8 @@ export function BelegePage() {
         platzhalter={aussageAnsicht ? 'z. B. Gruppenpuzzle, Feedback' : 'z. B. Hattie, Wikipedia'}
         segment={
           <ul className="kat-segment" role="group" aria-label="Ansicht">
-            {knopf('aussagen', `Evidenzaussagen (${z.aussagen})`)}
-            {knopf('quellen', `Quellen (${z.quellen})`)}
+            {knopf('aussagen', 'Evidenzaussagen', z.aussagen)}
+            {knopf('quellen', 'Quellen', z.quellen)}
           </ul>
         }
         aktiv={aktiv}
@@ -196,7 +196,8 @@ export function BelegePage() {
                 key={q.id}
                 symbol={<ArtSymbol art="belege" />}
                 titel={q.titel}
-                marken={[{ text: QUELLTYP_TEXT[q.quelltyp], art: 'dunkel' as const }, ...(q.lizenz ? [q.lizenz] : [])]}
+                marken={[{ text: QUELLTYP_TEXT[q.quelltyp], art: 'dunkel' as const }]}
+                neben={q.lizenz ? `Lizenz: ${q.lizenz}` : 'ohne Lizenzangabe'}
                 satz={`Genannt bei: ${q.methoden.map((m) => m.name).join(', ')}`}
                 daten
                 kasten={
