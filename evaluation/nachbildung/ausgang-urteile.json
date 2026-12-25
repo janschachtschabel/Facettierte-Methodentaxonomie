@@ -1,0 +1,118 @@
+{
+ "faelle": 100,
+ "app": {
+  "ablauf_grob": {
+   "wert": 0.36,
+   "von": 0.27,
+   "bis": 0.45,
+   "n": 100
+  },
+  "taetigkeit_verwandt": {
+   "wert": 0.22,
+   "von": 0.14,
+   "bis": 0.3,
+   "n": 100
+  },
+  "beides": {
+   "wert": 0.19,
+   "von": 0.12,
+   "bis": 0.27,
+   "n": 100
+  },
+  "ablauf": {
+   "0": 3,
+   "1": 61,
+   "2": 35,
+   "3": 1
+  },
+  "taetigkeit": {
+   "0": 12,
+   "1": 66,
+   "2": 21,
+   "3": 1
+  },
+  "grund": {
+   "methode-unpassend": 38,
+   "falsche-taetigkeit": 38,
+   "andere-schritte": 17,
+   "schritt-fehlt": 6,
+   "schritt-zu-viel": 1
+  }
+ },
+ "kette": {
+  "ablauf_grob": {
+   "wert": 0.48,
+   "von": 0.38,
+   "bis": 0.57,
+   "n": 100
+  },
+  "taetigkeit_verwandt": {
+   "wert": 0.31,
+   "von": 0.22,
+   "bis": 0.4,
+   "n": 100
+  },
+  "beides": {
+   "wert": 0.28,
+   "von": 0.2,
+   "bis": 0.37,
+   "n": 100
+  },
+  "ablauf": {
+   "0": 2,
+   "1": 50,
+   "2": 47,
+   "3": 1
+  },
+  "taetigkeit": {
+   "0": 10,
+   "1": 59,
+   "2": 29,
+   "3": 2
+  },
+  "grund": {
+   "methode-unpassend": 47,
+   "falsche-taetigkeit": 27,
+   "andere-schritte": 15,
+   "schritt-fehlt": 9,
+   "schritt-zu-viel": 2
+  }
+ },
+ "fremd": {
+  "ablauf_grob": {
+   "wert": 0.08,
+   "von": 0.03,
+   "bis": 0.14,
+   "n": 100
+  },
+  "taetigkeit_verwandt": {
+   "wert": 0.08,
+   "von": 0.03,
+   "bis": 0.14,
+   "n": 100
+  },
+  "beides": {
+   "wert": 0.04,
+   "von": 0.01,
+   "bis": 0.08,
+   "n": 100
+  },
+  "ablauf": {
+   "0": 29,
+   "1": 63,
+   "2": 8
+  },
+  "taetigkeit": {
+   "0": 47,
+   "1": 45,
+   "2": 8
+  },
+  "grund": {
+   "falsche-taetigkeit": 50,
+   "andere-schritte": 24,
+   "methode-unpassend": 17,
+   "schritt-fehlt": 7,
+   "schritt-zu-viel": 2
+  }
+ }
+}
