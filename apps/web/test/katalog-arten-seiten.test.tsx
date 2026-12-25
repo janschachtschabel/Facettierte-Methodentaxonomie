@@ -244,6 +244,8 @@ describe('Katalog-Arten als eigene Seiten', () => {
     expect(dauer({ dauerMin: 90, dauerMax: 180 })).toBe('1,5–3 h');
     expect(dauer({ dauerMin: 45, dauerMax: 270 })).toBe('0,75–4,5 h');
     expect(dauer({ dauerMin: 90, dauerMax: 270 })).toBe('1,5–4,5 h');
+    expect(dauer({ dauerMin: 135, dauerMax: 450 })).toBe('2,25–7,5 h');
+    expect(dauer({ dauerMin: 50, dauerMax: 200 })).toBe('50–200 min');
     expect(dauer({ dauerMin: 10, dauerMax: 240 })).toBe('10 min–4 h');
   });
 

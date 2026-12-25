@@ -29,11 +29,14 @@ export function nebenzeile(b: Baustein, labelOf: MethodenKachelProps['labelOf'],
   return b.lernfunktion.map((f) => labelOf('lernfunktion', f)).join(', ');
 }
 
-/** Dauer kurz genug für den Fuß: reicht sie bis drei Stunden oder weiter, steht sie in Stunden („0,75–4,5 h“), sehr kurze Anfänge bleiben in Minuten („10 min–4 h“). */
+/** Dauer kurz genug für den Fuß: ab drei Stunden in Stunden („0,75–4,5 h“), sehr kurze Anfänge in Minuten („10 min–4 h“).
+    Umgerechnet wird nur auf volle Viertelstunden, sonst bleiben die Minuten stehen: gerundet wäre die Angabe falsch. */
 export function dauer(b: Pick<Baustein, 'dauerMin' | 'dauerMax'>): string {
-  if (b.dauerMax < 180 || (b.dauerMax === 180 && b.dauerMin < 60)) return `${b.dauerMin}–${b.dauerMax} min`;
-  const h = (min: number, teile = 2) => (Math.round((min / 60) * teile) / teile).toLocaleString('de-DE');
-  return b.dauerMin < 30 ? `${b.dauerMin} min–${h(b.dauerMax)} h` : `${h(b.dauerMin, b.dauerMin < 60 ? 4 : 2)}–${h(b.dauerMax)} h`;
+  const { dauerMin: von, dauerMax: bis } = b;
+  const kurz = bis < 180 || (bis === 180 && von < 60);
+  if (kurz || bis % 15 !== 0 || (von >= 30 && von % 15 !== 0)) return `${von}–${bis} min`;
+  const h = (min: number) => (min / 60).toLocaleString('de-DE');
+  return von < 30 ? `${von} min–${h(bis)} h` : `${h(von)}–${h(bis)} h`;
 }
 
 /** Methode, Großform oder Hilfe als Kachel des Katalogs. */
