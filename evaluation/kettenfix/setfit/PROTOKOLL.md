@@ -160,7 +160,7 @@ Python-Umgebung wie bisher (Python 3.14, torch 2.15 CPU, transformers 5.22). Wor
 ## Lokale Dateien und Aufrufe
 
 Alles unter `C:\Users\jan\github\modellvergleich-lokal\` (nicht im Repo): `texte.jsonl` (1.200 Texte),
-`daten-v3-<name>.jsonl`, `texte-v3-<name>.jsonl`, `vektoren-moz-v3.npz`, Logdateien, `starten.py` (startet losgelöst mit
+`daten-v3-<name>.jsonl`, `texte-v3-<name>.jsonl`, `vektoren-moz-v3.npz`, Logdateien, `starten.py` (startet losgelöst, wo Windows das erlaubt, sonst im Job der Sitzung, mit
 8 Threads und niedriger Priorität). Modelle liegen im Hugging-Face-Cache des Benutzers.
 
 ```
@@ -236,7 +236,7 @@ Die Funktionsprobe `ngramm` (PC 3, Schritt 6) ging in den Läufen von PC 4 auf.
 
 # PC 4: Vorrunde, Zwischenstand (24.12.2026)
 
-Auftrag: `AUFTRAG-PC-4.md`. **Trainingsläufe noch nicht gestartet.** Fertig sind die günstigen Verfahren:
+Auftrag: `AUFTRAG-PC-4.md`. Zuerst die günstigen Verfahren, die Trainingsläufe stehen darunter:
 
 ```
 python scripts/kettenfix/vektoren.py moz-v3 Mozilla/moz-embeddings-de-en "query: " <lokal>/texte-v3-alle.jsonl <lokal>/daten-v3-alle.jsonl
@@ -264,6 +264,30 @@ Genauigkeit / Makro-F1 auf den 710 Testfällen, Mittel über zehn Ziele; „WLO�
 - Dauer: Vektoren 59 s für 2.348 Texte; ngramm 7 bis 15 min je Datensatz (drei gleichzeitig), logreg unter 20 s, knn unter 10 s.
 - `guenstig_lauf.py` schreibt keine Metriken; `metriken-v5-{ngramm,logreg,knn}-*.json` sind mit denselben Formeln wie in
   `mehrkopf_lauf.py` nachgerechnet, ohne Zeiten.
+
+## Trainingsläufe (24./25.12.2026)
+
+Genauigkeit / Makro-F1 auf denselben 710 Testfällen; Lesen = ein Text im Mittel mit 1 und mit 8 Threads.
+
+| Modell | Daten | Kette | Handlung | Mittel | Mittel WLO | Training | Lesen 1 / 8 Threads | Größe |
+|---|---|---|---|---|---|---|---|---|
+| gbert-base | alt | 0,345 / 0,232 | 0,351 / 0,325 | 0,564 / 0,392 | 0,572 / 0,335 | 13 min | 300 / 105 ms | 440 MB |
+| gbert-base | ablaeufe | 0,469 / 0,331 | 0,435 / 0,416 | 0,617 / 0,460 | 0,619 / 0,404 | 36 min | 307 / 106 ms | 440 MB |
+| gbert-base | alle | 0,518 / 0,357 | 0,427 / 0,413 | 0,635 / 0,481 | 0,630 / 0,423 | 41 min | 279 / 98 ms | 440 MB |
+| **geistbert-base** | alle | **0,537 / 0,371** | 0,445 / 0,392 | **0,644 / 0,494** | **0,643 / 0,442** | 41 min | 302 / 114 ms | 504 MB |
+| gelectra-large | alle | 0,449 / 0,304 | 0,393 / 0,348 | 0,613 / 0,455 | 0,612 / 0,414 | 149 min | 1.296 / 410 ms | 1.339 MB |
+| mmbert-small | alle | 0,456 / 0,319 | 0,376 / 0,366 | 0,600 / 0,445 | 0,602 / 0,389 | 30 min | 206 / 77 ms | 562 MB |
+| moz-de-en | alle | 0,456 / 0,262 | 0,353 / 0,271 | 0,583 / 0,385 | 0,604 / 0,364 | 19 min | 101 / 40 ms | 124 MB |
+
+Offen: gbert-large (nach Epoche 1 unterbrochen, wird fortgesetzt) und mmbert-base.
+
+- GeistBERT liegt vorn, gbert-base knapp dahinter. Der Abstand (0,9 Punkte im Mittel) ist bei nur einem Startwert je Lauf nicht gesichert.
+- Alle trainierten Modelle liegen vor den günstigen Verfahren (bestes Mittel dort 0,530 / 0,351).
+- Mehr Daten helfen gbert-base deutlich: Mittel +7 Punkte Genauigkeit gegenüber `alt`. Gleiche Epochenzahl heißt dabei auch mehr Trainingsschritte.
+- Der Trainingsverlust am Ende zeigt ungleiche Reife: 6,7 moz-de-en (fiel noch), 4,5 gelectra-large, 4,0 GeistBERT, 1,6 gbert-base,
+  0,6 mmbert-small. Mit mehr Epochen könnten die ersten drei zulegen; die Einstellungen blieben wie festgelegt.
+- gelectra-large wurde nach Epoche 4 unterbrochen und vom Zwischenstand fortgesetzt.
+- Nicht mit den Tabellen von PC 1 und PC 2 vergleichbar (anderer Test, anderes Training).
 
 # PC 5: Beschriftungsprobe mit Haiku und Sonnet (24.12.2026)
 
@@ -471,3 +495,39 @@ Element fehlt). „Keine Lücke“ ist in der Anweisung der Normalfall. Kandidat
 - Ausgabe 1.410 Zeichen je Ablauf: Elemente 42 %, Merkmale und Ketten 23 %, Kurzanfrage 23 %, Stichwörter 7 %, Rest 5 %.
 - Der Anteil verworfener Antworten ist nicht getrennt erfasst; der Lauf brauchte 75 Aufrufe, für 700 Abläufe wären 70 nötig gewesen.
 - Mit der neuen Eingabe kostet ein Ablauf rund 5.600 Tokens (erste 140 des großen Laufs).
+
+## Alle Abläufe beschriftet (24./25.12.2026)
+
+- **34.688 von 34.689 Abläufen gültig**, ein Ablauf (`B4-01467`) blieb ohne Ergebnis. 843.461 beurteilte Stellen; je Portion waren 1,1 bis 2,0 % der
+  Stellen ungültig und fehlen.
+- Katalogstand der Kandidaten: Commit `071b49f8`. Ergebnisse liegen nur lokal, mit einer zweiten, per Prüfsumme verglichenen Kopie.
+- Rund 182 Mio. Tokens über das Abo, 5.200 bis 5.500 je Ablauf. Das Wochenkontingent stieg von 23 auf 65 %.
+
+| Abläufe | Anzahl | Lücke ab 6 | ab 7 | ab 8 |
+|---|---|---|---|---|
+| alle | 34.688 | 28,7 % | 7,7 % | 3,8 % |
+| zufällig gewählt | 33.088 | 28,2 % | 7,5 % | 3,6 % |
+| gezielt nach seltenen Merkmalen | 1.600 | 38,6 % | 11,9 % | 6,9 % |
+
+Lücke ab 6 nach Stufe (alle Abläufe): Elementar 45 %, Erwachsenenbildung 34 %, Primar 28 %, Sek I 25 %, Berufsbildung 24 %, Sek II 23 %, Hochschule 20 %.
+
+- **Die Schwelle „ab 6“ trennt schwächer als in der Probe** (dort 20 %). Sie trifft aber überwiegend berechtigte Stellen: in Stichproben
+  aus drei Portionen rund 65 von 80 (KI-Urteil). Für eine strenge Auswahl eignet sich „ab 7“.
+- Portion 18 (689 Abläufe) lag mit 35,1 % knapp über der Haltegrenze von 35 %. Sie enthält mehr Elementar- und Erwachsenenabläufe; die Stichprobe
+  war unauffällig. Der Lauf war damit ohnehin zu Ende.
+- Auswertung der Lücken: `luecken-gesamt.md`.
+
+## Trainingspaket für den GPU-Rechner (25.12.2026)
+
+Gebaut nach `AUFTRAG-GPU.md`, liegt nur lokal (`daten.jsonl` 16,0 MB, `texte.jsonl` 10,8 MB). **Noch nicht trainiert.**
+
+- 28.509 Trainingsfälle: 27.825 Abläufe, 194 eigens geschriebene Anfragen, 490 bisherige Fälle. Vorher waren es 1.638.
+- Geprüft: Test unverändert 710 Fälle mit gleichen Etiketten, kein Ablauf aus Test- oder Validierungsteil, kein gleicher Text in Training und
+  Test, jeder Ablauf einmal. `gpu_pruefen.py` beanstandet hier nur die fehlende Grafikkarte und den Plattenplatz.
+- Leer, weil nicht eindeutig zuzuordnen: Fachbereich 6.462, Bildungsstufe und Planungsprofil je 4.395 (vor allem Elementarbereich).
+- Werte unter 30 Trainingsfällen: Kette 15 → 2 (Recherche 18, Auftakt 26), Handlung 9 → 1 (Übersetzen 21), Stundenfunktion 1 → 0.
+
+**Vor dem Training zu klären:** Vier neuere Ketten (Anwendung–Sicherung–Transfer 3.018, Abgleich mit Einzelprüfung 1.432, Sicherung vor Anwendung 931,
+Diagnose und Nachsteuerung 64) haben zusammen 5.445 Trainingsfälle, also 19 %. Im Test kommen sie weder als beste noch als erlaubte Kette vor.
+Liest das Modell eine davon, zählt das im Test immer als Fehler, auch wenn es fachlich stimmt. Die Kettenwerte fallen dadurch zu niedrig aus.
+Abhilfe: zusätzlich auf den 6.863 beschrifteten Abläufen aus Test- und Validierungsteil messen; sie sind nicht im Training.
