@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { suchkern, type MatchRequest } from '@fmt/core';
 import { zuordnungsAntwort } from '../../antworten.js';
+import { anfrageMitSignalen } from '../../llm/textsignale.js';
 import { buildScenarioPlanZeroLlm } from '../../llm/briefings.js';
 import { WLO_PRO_PHASE } from '../../wlo-plan.js';
 import { MAX_TEXT_CHARS } from '../../routes/validation.js';
@@ -61,7 +62,8 @@ export function registriere(ctx: WerkzeugKontext) {
         if (gruppen || alteGruppen) return errorResult('Teilgruppen gelten nur für den Plan (umfang kompakt oder voll) und differentiate_plan.');
         try {
           // Dieselbe Antwort wie REST /api/match (gemeinsamer Baustein).
-          return textResult({ ...zuordnungsAntwort(store, { ...(t !== undefined ? { text: t } : {}), ...n.anfrage } as MatchRequest, limit ?? 10), ...extra });
+          const anfrage = await anfrageMitSignalen(store, { ...(t !== undefined ? { text: t } : {}), ...n.anfrage } as MatchRequest);
+          return textResult({ ...zuordnungsAntwort(store, anfrage, limit ?? 10), ...extra });
         } catch (e) {
           return errorResult(e instanceof Error ? e.message : 'Ungültige Anfrage.');
         }

@@ -31,7 +31,7 @@ export function registriere(ctx: WerkzeugKontext) {
         if (typeof liste === 'string') return errorResult(liste);
         out.aufloesungen = store.begriffe.aufloesen(liste);
       }
-      if (t) Object.assign(out, klassifikationsAntwort(store, t));
+      if (t) Object.assign(out, await klassifikationsAntwort(store, t));
       return textResult(out);
     }
   );
