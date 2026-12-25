@@ -152,7 +152,7 @@ Gemessen ohne LLM: passende Kette auf echten Unterrichtsplänen 67 → 76 %, auf
 
 Das Modell (`model.fp16.onnx`, `tokenizer.json`, `koepfe.json`, erzeugt von `scripts/kettenfix/onnx_export.py`) liegt in `models/stundenleser` (`FMT_STUNDENLESER_DIR`, `none` schaltet ab). Mit `FMT_STUNDENLESER_REPO=<hf-repository>` lädt der Server ein fehlendes Modell beim Start im Hintergrund herunter (private Repositories mit `FMT_STUNDENLESER_TOKEN`). Im Docker-Image ist das öffentliche Modell [`JanSchachtschabel/fmt-stundenleser-geistbert-base`](https://huggingface.co/JanSchachtschabel/fmt-stundenleser-geistbert-base) als fp16 (251 MB) voreingestellt, `FMT_STUNDENLESER_REPO=` (leer) schaltet den Download ab. `GET /api/meta` meldet es unter `stundenleser`.
 
-**Update einer vorhandenen Docker-Installation:** Nach `docker compose up -d --build` lädt der Server das neue Modell beim Start selbst, denn jedes Modell hat im Volume einen eigenen Ordner. Stehen in der `.env` noch eigene Werte für `FMT_STUNDENLESER_REPO`, `_REVISION` oder `_DTYPE`, gehen sie vor und sollten gelöscht werden. Das frühere Modell (gbert-large, 1,3 GB) bleibt im Volume liegen und lässt sich entfernen:
+**Update einer vorhandenen Docker-Installation:** Nach `docker compose pull` und `docker compose up -d` lädt der Server das neue Modell beim Start selbst, denn jedes Modell hat im Volume einen eigenen Ordner. Stehen in der `.env` noch eigene Werte für `FMT_STUNDENLESER_REPO`, `_REVISION` oder `_DTYPE`, gehen sie vor und sollten gelöscht werden. Das frühere Modell (gbert-large, 1,3 GB) bleibt im Volume liegen und lässt sich entfernen:
 
 ```bash
 docker compose exec fmt sh -c 'cd /app/models/stundenleser && rm -f model.onnx tokenizer.json koepfe.json'
