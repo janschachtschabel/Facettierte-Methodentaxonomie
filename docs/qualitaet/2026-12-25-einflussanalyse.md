@@ -9,6 +9,7 @@ Der Messplan wurde vor der Rechnung festgelegt (`docs/superpowers/plans/2026-12-
 3. **Methodenwahl:** Die zwölf Parameter erklären nur rund 11 bis 12 % der Methoden. Welche Methode in einer Stunde steht, lässt sich aus diesen Angaben mit einem linearen Modell also überwiegend nicht ableiten. Am meisten sagen Hauptarbeitsform, Arbeitsgegenstand, Sozialform und Lernhandlung.
 4. **Die App nutzt für die Methoden andere Hebel:** Bei fester Kette ändern vor allem Zeit, Fachbereich, Bildungsstufe, Ansatz und Interaktion die Methoden. Die sieben Stundenmerkmale wirken fast nur über die Kette (höchstens 2 % der Schritte ändern sich bei fester Kette).
 5. **Vom Modell mitgeprägt?** Gibt dasselbe Modell Merkmale und Kette an, erklären die Parameter 34,8 statt 31,9 %. Der Unterschied von 3,0 Punkten (−1,6 bis 8,2) ist nicht gesichert. Eine Prüfung durch Menschen ersetzt das nicht, weil alle Beurteilungen von Claude-Modellen stammen.
+6. **Sechs weitere Merkmale bringen kaum etwas dazu** (Lernzielniveau, Weltbezug, Repräsentation, Vorwissen, Ansatz, Anleitungsgrad): synthetisch 1,3 Punkte bei der Kette und 0,7 bei den Methoden, in den echten Plänen kein messbarer Zusatz. Am ehesten zählt der Ansatz.
 
 ## 2 Daten
 
@@ -139,7 +140,30 @@ Zahlen je Wert in `evaluation/einfluss/verteilung.csv`, Kennwerte in `verteilung
 - **Kein Befund** ist die gleiche Zahl je Bildungsstufe in den synthetischen Abläufen, sie war vorgegeben. Mehrere Ketten und Methoden wurden aus diesen Daten heraus ergänzt; dass der Katalog sie abdeckt, ist deshalb kein unabhängiger Beleg.
 - **Vergleichbarkeit:** Für WLO galten engere Regeln (höchstens sechs Methoden und zwei Ansätze, Gruppenarbeit und Unterrichtsgespräch nicht als Methode). Die Zahlen je Fall sind zwischen den Sätzen nicht direkt vergleichbar.
 
-## 8 Grenzen
+## 8 Sechs weitere Merkmale
+
+Sonnet 5.6 hat Lernzielniveau, Weltbezug, Repräsentation, Vorwissen, Ansatz und Anleitungsgrad aus den Kurzanfragen aller 34.689 Abläufe gelesen (Auftrag und Protokoll: PR 114). Fragen und Rechenweg standen vor der Rechnung im Messplan. Prozent erklärter Streuung, WLO-Gold ohne Anleitungsgrad:
+
+| Bekannt | Kette, synthetisch | Methoden, synthetisch | Kette, WLO-Gold |
+|---|---:|---:|---:|
+| zwölf Parameter | 43,8 (42,8 bis 45,0) | 10,6 (10,3 bis 11,0) | 23,9 (17,4 bis 29,7) |
+| nur die neuen | 19,3 (18,7 bis 20,1) | 6,2 (6,0 bis 6,5) | 12,7 (8,6 bis 16,6) |
+| alle | 45,1 (44,2 bis 46,2) | 11,3 (11,0 bis 11,7) | 23,1 (16,2 bis 29,9) |
+| Zusatz der neuen | 1,3 (1,1 bis 1,5) | 0,7 (0,6 bis 0,8) | −0,8 (−3,3 bis 1,8) |
+| zwölf und Kette | – | 11,0 (10,8 bis 11,4) | – |
+| alle und Kette | – | 11,6 (11,3 bis 12,0) | – |
+| Zusatz der neuen, Kette bekannt | – | 0,6 (0,5 bis 0,7) | – |
+
+- **Überwiegend dieselbe Information:** Allein erklären die sechs synthetisch 19,3 % der Kette, zusätzlich zu den zwölf aber nur 1,3 Punkte.
+- **Ansatz** ist das stärkste der sechs: im Shapley-Wert über alle 18 Parameter Platz sechs bei der Kette (3,2 Punkte), bei den Methoden gleichauf mit Lernhandlung, Sozialform und Bildungsstufe (1,0). Als Zusatz bleiben 0,8 und 0,3 Punkte.
+- **Vorwissen und Anleitungsgrad** sagen fast nichts. Vorwissen steht nur in 42 % der Anfragen, der Anleitungsgrad ist zu rund drei Vierteln „geleitet“.
+- **Gestützt ist nach der vorab festgelegten Regel keines:** In WLO-Gold schließt kein Bereich die Null aus, das Lernzielniveau verfehlt es knapp. Dort sind die Angaben aber lückenhaft (Lernzielniveau 94 %, Weltbezug 49 %, Ansatz 47 %, Vorwissen 34 %, Repräsentation 32 %) und nach einer anderen Anweisung gelesen. Ein kleiner Einfluss ist damit nicht ausgeschlossen.
+- **Die Rangfolge der ersten fünf Parameter bei der Kette bleibt synthetisch gleich.**
+- **In der App** wirkt der Ansatz stärker als in den Daten: Ein fremder Ansatz ändert bei fester Kette 23 % der Methoden (Abschnitt 6).
+
+Der Fehler durch die gezogenen Reihenfolgen liegt je Parameter bei höchstens 0,17 Punkten (Standardfehler). Alle Werte je Merkmal stehen in `evaluation/einfluss/tabellen.md`.
+
+## 9 Grenzen
 
 - Alle Merkmale, Ketten und Methoden stammen von Claude-Modellen. Menschliche Urteile fehlen. Für das Paper wäre eine von Fachpersonen beurteilte Stichprobe der wichtigste nächste Beleg.
 - Die Zielart ist Teil der Kettendefinition. Ihr Anteil ist damit teils vorgegeben.
@@ -147,17 +171,18 @@ Zahlen je Wert in `evaluation/einfluss/verteilung.csv`, Kennwerte in `verteilung
 - Zusammenhang ist keine Ursache. Abschnitt 6 misst Wirkung, aber nur die der App.
 - Ein lineares Modell sieht keine Wechselwirkungen zwischen Parametern.
 - In den Abläufen standen je Methodenstelle höchstens fünf Kandidaten zur Wahl. Eine fehlende Methode heißt nicht, dass sie nicht vorkommt.
-- Lernzielniveau, Weltbezug, Repräsentation, Ansatz, Vorwissen und Anleitungsgrad fehlen im großen Satz noch.
+- Sonnet hat Kurzanfrage, Kette und Stundenmerkmale der synthetischen Abläufe im selben Aufruf geschrieben. Zusammenhänge können dort zu stark aussehen, auch bei den sechs weiteren Merkmalen, die später aus der Kurzanfrage gelesen wurden.
 
 **Abweichung vom Messplan:** Die 95-%-Bereiche werden um den Punktwert gelegt, weil reine Bootstrap-Quantile durch die kleinere Lernmenge zu tief lagen. Entdeckt nach dem ersten Lauf, Punktwerte unverändert. Die Verteilungen kamen auf Jans Wunsch dazu.
 
-## 9 Nachrechnen
+## 10 Nachrechnen
 
 ```
 python scripts/einfluss/zusammenhang.py <paket> <eingang> evaluation/einfluss/zusammenhang.json
 python scripts/einfluss/eingriff.py <paket> evaluation/einfluss/eingriff.json
 python scripts/einfluss/verteilung.py <paket> <eingang> evaluation/einfluss/verteilung.json evaluation/einfluss/verteilung.csv
-python scripts/einfluss/bericht.py evaluation/einfluss/zusammenhang.json evaluation/einfluss/eingriff.json docs/qualitaet/2026-12-25-einflussanalyse.svg > evaluation/einfluss/tabellen.md
+python scripts/einfluss/weitere.py <paket> <eingang> <sechs-merkmale.jsonl> evaluation/einfluss/weitere-merkmale.json
+python scripts/einfluss/bericht.py evaluation/einfluss/zusammenhang.json evaluation/einfluss/eingriff.json docs/qualitaet/2026-12-25-einflussanalyse.svg evaluation/einfluss/weitere-merkmale.json > evaluation/einfluss/tabellen.md
 ```
 
-`<paket>` ist das Trainingspaket vom 25.12.2026, `<eingang>` der Ordner mit den Zuordnungen je Ablauf. Beide enthalten Falldaten und liegen nicht im Repo; ihre SHA-256-Prüfsummen, Softwarestände und Startwerte stehen in den Ergebnisdateien. `zusammenhang-kreuztabelle.csv` enthält die Häufigkeiten Parameterwert × Kette und × Methode (Zellen ab fünf Fällen) zur freien Nachnutzung.
+`<paket>` ist das Trainingspaket vom 25.12.2026, `<eingang>` der Ordner mit den Zuordnungen je Ablauf. `<sechs-merkmale.jsonl>` ist die Beschriftung der sechs Merkmale. Alle drei enthalten Falldaten und liegen nicht im Repo; ihre SHA-256-Prüfsummen, Softwarestände und Startwerte stehen in den Ergebnisdateien. `zusammenhang-kreuztabelle.csv` enthält die Häufigkeiten Parameterwert × Kette und × Methode (Zellen ab fünf Fällen) zur freien Nachnutzung.

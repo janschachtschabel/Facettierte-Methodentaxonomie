@@ -10,13 +10,13 @@ import numpy as np
 
 
 def einheitsspalten(werte):
-    """Fälle × Werte als 0/1; None bekommt keine Spalte. Gibt (Matrix, Namen) zurück."""
-    namen = sorted({w for w in werte if w is not None})
+    """Fälle × Werte als 0/1; None bekommt keine Spalte, eine Liste mehrere. Gibt (Matrix, Namen) zurück."""
+    listen = [[] if w is None else w if isinstance(w, list) else [w] for w in werte]
+    namen = sorted({w for ws in listen for w in ws})
     ort = {w: i for i, w in enumerate(namen)}
-    m = np.zeros((len(werte), len(namen)), dtype=np.float32)
-    for i, w in enumerate(werte):
-        if w is not None:
-            m[i, ort[w]] = 1
+    m = np.zeros((len(listen), len(namen)), dtype=np.float32)
+    for i, ws in enumerate(listen):
+        m[i, [ort[w] for w in ws]] = 1
     return m, namen
 
 
@@ -68,6 +68,29 @@ def shapley(anteile):
         ohne = masken[(masken >> i & 1) == 0]
         aus[i] = (gewicht[groesse[ohne]] * (anteile[ohne | 1 << i] - anteile[ohne])).sum()
     return aus
+
+
+def shapley_gezogen(wert, k, reihenfolgen, seed):
+    """Shapley-Werte aus zufälligen Reihenfolgen, je mit ihrer Umkehrung. Gibt (Werte, Standardfehler der Ziehung) zurück.
+
+    wert(frozenset von Merkmalsnummern) ist der erklärte Anteil; gleiche Mengen werden nur einmal gerechnet.
+    """
+    zufall, bekannt, paare = np.random.default_rng(seed), {}, []
+
+    def v(wahl):
+        wahl = frozenset(wahl)
+        if wahl not in bekannt:
+            bekannt[wahl] = wert(wahl)
+        return bekannt[wahl]
+
+    for _ in range(reihenfolgen // 2):
+        folge, zug = zufall.permutation(k).tolist(), np.zeros(k)
+        for f in (folge, folge[::-1]):
+            for j, i in enumerate(f):
+                zug[i] += (v(f[:j + 1]) - v(f[:j])) / 2
+        paare.append(zug)
+    z = np.array(paare)
+    return z.mean(0), z.std(0, ddof=1) / np.sqrt(len(z)) if len(z) > 1 else np.full(k, np.nan)
 
 
 def kennzahlen(anteile):

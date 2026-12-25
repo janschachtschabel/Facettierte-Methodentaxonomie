@@ -1,6 +1,6 @@
 """Schreibt aus den Ergebnissen die Tabellen (Markdown) und die Abbildung des Berichts.
 
-  python scripts/einfluss/bericht.py <zusammenhang.json> <eingriff.json> <abbildung.svg> > tabellen.md
+  python scripts/einfluss/bericht.py <zusammenhang.json> <eingriff.json> <abbildung.svg> <weitere-merkmale.json> > tabellen.md
 
 Braucht matplotlib nur für die Abbildung.
 """
@@ -13,7 +13,9 @@ KAPPA = {'zielart': 0.71, 'handlung': 0.60, 'ausgangspunkt': 0.77, 'arbeitsgegen
          'stundenfunktion': 0.72, 'sozialform': 0.59, 'vorlauf': 1.0, 'bildungsstufe': 1.0, 'fachbereich': 0.97, 'planungsprofil': 1.0}
 NAMEN = {'zielart': 'Zielart', 'handlung': 'Lernhandlung', 'ausgangspunkt': 'Ausgangspunkt', 'arbeitsgegenstand': 'Arbeitsgegenstand',
          'hauptarbeitsform': 'Hauptarbeitsform', 'stundenprodukt': 'Stundenprodukt', 'stundenfunktion': 'Stundenfunktion', 'sozialform': 'Sozialform',
-         'vorlauf': 'Vorlauf', 'bildungsstufe': 'Bildungsstufe', 'fachbereich': 'Fachbereich', 'planungsprofil': 'Planungsprofil'}
+         'vorlauf': 'Vorlauf', 'bildungsstufe': 'Bildungsstufe', 'fachbereich': 'Fachbereich', 'planungsprofil': 'Planungsprofil',
+         'lernzielniveau': 'Lernzielniveau', 'weltbezug': 'Weltbezug', 'repraesentation': 'Repräsentation', 'vorwissen': 'Vorwissen',
+         'ansatz': 'Ansatz', 'anleitung': 'Anleitungsgrad'}
 SAETZE = {'synth': 'synthetisch', 'wlo-praxis': 'WLO-Praxis', 'wlo-gold': 'WLO-Gold'}
 
 
@@ -82,6 +84,28 @@ def eingriff(e):
                                                                        sorted(g['felder'].items(), key=lambda x: x[1].get('tausch', x[1]['weg'])['wert'])])
 
 
+def weitere(d):
+    S, spalten = d['saetze'], {'synth|kette': 'Kette, synthetisch', 'synth|methoden': 'Methoden, synthetisch', 'wlo-gold|kette': 'Kette, WLO-Gold'}
+    alle, neu = S['synth|kette']['parameter'], d['neu']
+
+    def zelle(name, mass, p, ab=0):
+        pp = S[name]['parameter']
+        return spanne(S[name]['anteil'][mass], pp.index(p) - ab) if p in pp else '–'
+
+    print('### Sechs weitere Merkmale\n\nShapley über alle 18 Parameter (WLO-Gold: 17):\n')
+    folge = sorted(alle, key=lambda p: -S['synth|kette']['anteil']['shapley']['wert'][alle.index(p)])
+    tabelle(['Parameter', *spalten.values()], [[NAMEN[p] + (' (neu)' if p in neu else ''), *[zelle(n, 'shapley', p) for n in spalten]] for p in folge])
+    print('Neue Merkmale allein und als Zusatz zu den zwölf bekannten:\n')
+    tabelle(['Merkmal', *[f'{t}: {a}' for t in spalten.values() for a in ('allein', 'Zusatz')]],
+            [[NAMEN[p], *[zelle(n, m, p, ab) for n in spalten for m, ab in (('allein', 0), ('zusatz_einzeln', len(alle) - len(neu)))]] for p in neu])
+    print('Zusammen (Prozent erklärter Streuung):\n')
+    tabelle(['Bekannt', *spalten.values()], [[t, *[spanne(S[n]['anteil'][m]) if m in S[n]['anteil'] else '–' for n in spalten]] for m, t in (
+        ('zwoelf', 'zwölf Parameter'), ('nur_neu', 'nur die neuen'), ('gesamt', 'alle'), ('zusatz_neu', 'Zusatz der neuen'),
+        ('kette_zwoelf', 'zwölf und Kette'), ('kette_alle', 'alle und Kette'), ('kette_zusatz_neu', 'Zusatz der neuen, Kette bekannt'))])
+    f = max(x for n in S for x in S[n]['fehler_reihenfolgen'])
+    print(f'Größter Standardfehler durch die Ziehung der Reihenfolgen: {zahl(f, 2)} Punkte.')
+
+
 def abbildung(z, pfad):
     import matplotlib
     matplotlib.use('Agg')
@@ -121,3 +145,4 @@ if __name__ == '__main__':
     zusammenhang(z)
     eingriff(e)
     abbildung(z, sys.argv[3])
+    weitere(json.load(open(sys.argv[4], encoding='utf8')))

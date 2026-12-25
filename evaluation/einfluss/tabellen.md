@@ -371,3 +371,52 @@ Methoden-Gold (40 Szenarien, feste Gold-Kette, Ausgang 58,0 % akzeptabel), Ände
 | zielart | 40 | 0,0 (0,0 bis 0,0) | 0,0 (0,0 bis 0,0) |
 | reichweite | 38 | 2,4 (0,5 bis 4,9) | – |
 
+### Sechs weitere Merkmale
+
+Shapley über alle 18 Parameter (WLO-Gold: 17):
+
+| Parameter | Kette, synthetisch | Methoden, synthetisch | Kette, WLO-Gold |
+|---|---:|---:|---:|
+| Zielart | 9,1 (8,6 bis 9,6) | 0,8 (0,7 bis 0,9) | 5,1 (2,9 bis 8,0) |
+| Hauptarbeitsform | 7,1 (6,6 bis 7,6) | 0,9 (0,9 bis 1,0) | 2,8 (1,0 bis 4,8) |
+| Arbeitsgegenstand | 5,6 (5,2 bis 5,9) | 1,2 (1,1 bis 1,3) | 3,4 (1,5 bis 5,4) |
+| Ausgangspunkt | 4,8 (4,5 bis 5,1) | 0,7 (0,6 bis 0,7) | 2,5 (1,1 bis 4,3) |
+| Lernhandlung | 4,5 (4,2 bis 4,8) | 1,1 (0,9 bis 1,1) | 2,9 (1,1 bis 4,9) |
+| Ansatz (neu) | 3,2 (3,0 bis 3,4) | 1,0 (0,9 bis 1,1) | 1,3 (−0,4 bis 3,1) |
+| Stundenprodukt | 1,9 (1,7 bis 2,1) | 0,6 (0,5 bis 0,6) | 1,7 (0,4 bis 3,3) |
+| Fachbereich | 1,7 (1,6 bis 1,9) | 0,7 (0,7 bis 0,8) | 0,7 (−0,5 bis 1,9) |
+| Lernzielniveau (neu) | 1,3 (1,2 bis 1,5) | 0,4 (0,4 bis 0,5) | 1,4 (−0,0 bis 2,8) |
+| Bildungsstufe | 1,3 (1,1 bis 1,4) | 1,0 (0,9 bis 1,1) | 0,1 (−0,6 bis 0,8) |
+| Sozialform | 1,2 (1,0 bis 1,3) | 1,1 (1,0 bis 1,2) | 0,4 (−0,8 bis 1,4) |
+| Planungsprofil | 1,0 (0,9 bis 1,1) | 0,5 (0,5 bis 0,6) | 0,4 (−0,1 bis 1,0) |
+| Repräsentation (neu) | 1,0 (0,8 bis 1,1) | 0,4 (0,4 bis 0,5) | 0,2 (−0,3 bis 0,6) |
+| Weltbezug (neu) | 0,6 (0,5 bis 0,7) | 0,5 (0,4 bis 0,5) | 0,4 (−0,5 bis 1,4) |
+| Anleitungsgrad (neu) | 0,5 (0,4 bis 0,6) | 0,2 (0,1 bis 0,2) | – |
+| Stundenfunktion | 0,2 (0,1 bis 0,3) | 0,1 (0,0 bis 0,1) | −0,5 (−1,1 bis 0,0) |
+| Vorwissen (neu) | 0,1 (0,1 bis 0,2) | 0,1 (0,1 bis 0,1) | −0,2 (−0,6 bis 0,3) |
+| Vorlauf | −0,0 (−0,0 bis 0,0) | −0,0 (−0,0 bis 0,0) | 0,3 (−0,0 bis 0,8) |
+
+Neue Merkmale allein und als Zusatz zu den zwölf bekannten:
+
+| Merkmal | Kette, synthetisch: allein | Kette, synthetisch: Zusatz | Methoden, synthetisch: allein | Methoden, synthetisch: Zusatz | Kette, WLO-Gold: allein | Kette, WLO-Gold: Zusatz |
+|---|---:|---:|---:|---:|---:|---:|
+| Lernzielniveau | 7,0 (6,5 bis 7,5) | 0,2 (0,1 bis 0,3) | 2,3 (2,1 bis 2,4) | 0,1 (0,1 bis 0,1) | 7,6 (5,0 bis 9,6) | −0,4 (−1,7 bis 1,3) |
+| Weltbezug | 3,4 (3,0 bis 3,7) | 0,1 (0,1 bis 0,2) | 1,8 (1,7 bis 2,0) | 0,2 (0,2 bis 0,3) | 2,0 (0,7 bis 3,4) | −0,0 (−1,1 bis 1,2) |
+| Repräsentation | 4,0 (3,5 bis 4,4) | 0,2 (0,1 bis 0,3) | 1,6 (1,5 bis 1,8) | 0,1 (0,1 bis 0,2) | 1,7 (0,4 bis 2,9) | −0,1 (−0,7 bis 0,4) |
+| Vorwissen | 0,7 (0,6 bis 0,9) | 0,0 (0,0 bis 0,1) | 0,3 (0,2 bis 0,4) | 0,0 (0,0 bis 0,1) | −0,2 (−0,8 bis 0,4) | −0,2 (−0,7 bis 0,6) |
+| Ansatz | 11,3 (10,7 bis 12,0) | 0,8 (0,6 bis 0,9) | 3,5 (3,3 bis 3,7) | 0,3 (0,3 bis 0,4) | 5,4 (2,5 bis 8,5) | −0,1 (−1,5 bis 1,5) |
+| Anleitungsgrad | 2,5 (2,2 bis 2,8) | 0,2 (0,1 bis 0,4) | 1,0 (0,9 bis 1,1) | 0,0 (0,0 bis 0,1) | – | – |
+
+Zusammen (Prozent erklärter Streuung):
+
+| Bekannt | Kette, synthetisch | Methoden, synthetisch | Kette, WLO-Gold |
+|---|---:|---:|---:|
+| zwölf Parameter | 43,8 (42,8 bis 45,0) | 10,6 (10,3 bis 11,0) | 23,9 (17,4 bis 29,7) |
+| nur die neuen | 19,3 (18,7 bis 20,1) | 6,2 (6,0 bis 6,5) | 12,7 (8,6 bis 16,6) |
+| alle | 45,1 (44,2 bis 46,2) | 11,3 (11,0 bis 11,7) | 23,1 (16,2 bis 29,9) |
+| Zusatz der neuen | 1,3 (1,1 bis 1,5) | 0,7 (0,6 bis 0,8) | −0,8 (−3,3 bis 1,8) |
+| zwölf und Kette | – | 11,0 (10,8 bis 11,4) | – |
+| alle und Kette | – | 11,6 (11,3 bis 12,0) | – |
+| Zusatz der neuen, Kette bekannt | – | 0,6 (0,5 bis 0,7) | – |
+
+Größter Standardfehler durch die Ziehung der Reihenfolgen: 0,17 Punkte.

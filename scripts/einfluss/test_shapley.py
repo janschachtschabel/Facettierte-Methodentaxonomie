@@ -20,6 +20,17 @@ class Shapley(unittest.TestCase):
         v = np.concatenate([[0], np.random.default_rng(1).random(31)])
         self.assertAlmostEqual(s.shapley(v).sum(), v[-1])
 
+    def test_gezogene_reihenfolgen_treffen_die_exakte_rechnung(self):
+        v = np.concatenate([[0], np.sort(np.random.default_rng(1).random(31))])
+        wert = lambda wahl: v[sum(1 << i for i in wahl)]
+        gezogen, fehler = s.shapley_gezogen(wert, 5, 4000, 7)
+        self.assertAlmostEqual(gezogen.sum(), v[-1])
+        self.assertTrue((abs(gezogen - s.shapley(v)) < 4 * fehler + 1e-9).all())
+
+    def test_umkehrung_gleicht_paarweise_ueberlappung_ganz_aus(self):
+        wert = lambda wahl: 0.4 if wahl else 0.0
+        np.testing.assert_allclose(s.shapley_gezogen(wert, 2, 2, 1)[0], [0.2, 0.2])
+
 
 class Anteil(unittest.TestCase):
     def setUp(self):
@@ -56,6 +67,10 @@ class Anteil(unittest.TestCase):
     def test_fehlender_wert_hat_keine_spalte(self):
         m, namen = s.einheitsspalten(['a', None, 'b'])
         self.assertEqual((namen, m.sum(1).tolist()), (['a', 'b'], [1, 0, 1]))
+
+    def test_mehrere_werte_je_fall(self):
+        m, namen = s.einheitsspalten([['a', 'b'], None, ['b']])
+        self.assertEqual((namen, m.tolist()), (['a', 'b'], [[1, 1], [0, 0], [0, 1]]))
 
 
 if __name__ == '__main__':
