@@ -3379,6 +3379,72 @@
         "thema",
         "vorlage"
       ]
+    },
+    "virtuelle-ortserkundung": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "ausstattung",
+        "werkzeug",
+        "thema"
+      ]
+    },
+    "menschenmodell": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "thema",
+        "ausstattung"
+      ]
+    },
+    "lernende-erstellen-aufgaben": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "allgemein",
+        "vorlage"
+      ]
+    },
+    "alltagsprotokoll": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
+    },
+    "karten-auswerten": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "allgemein"
+      ]
+    },
+    "bibliolog": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema"
+      ]
+    },
+    "zeitstrahl": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "allgemein"
+      ]
+    },
+    "comic-fotostory": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "thema",
+        "vorlage",
+        "ausstattung"
+      ]
+    },
+    "persona": {
+      "bedarf": "vorzubereiten",
+      "herkunft": [
+        "vorlage",
+        "thema"
+      ]
     }
   }
 }

@@ -1,0 +1,659 @@
+{
+  "schema_version": "4.0.0",
+  "kennung": "menschenmodell",
+  "name": "Vorgang mit dem Körper nachspielen (Menschenmodell)",
+  "alternativnamen": [
+    "Menschenmodell",
+    "Lebendes Modell",
+    "Algorithmus nachspielen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Lernende übernehmen die Rollen von Teilen eines Systems und spielen einen Ablauf nach festen Regeln durch, etwa ein Sortierverfahren oder ein Nahrungsnetz.",
+    "problem": "Ein Ablauf ist unsichtbar, sehr schnell oder abstrakt, und Lernende können ihn sich nicht vorstellen.",
+    "material": [
+      "Rollen- oder Zahlenkarten",
+      "Regeln für jede Rolle",
+      "Freie Fläche"
+    ],
+    "durchfuehrung": [
+      "Rollen und Regeln klären: Wer steht wofür, und was darf die Rolle tun?",
+      "Den Ablauf langsam und schrittweise durchspielen.",
+      "Eine Bedingung ändern und erneut spielen.",
+      "Das Spiel auf den echten Vorgang übertragen und Grenzen des Modells benennen."
+    ],
+    "varianten": [
+      "Ein Teil der Gruppe spielt, die anderen beobachten und protokollieren",
+      "Lernende entwickeln die Regeln selbst"
+    ],
+    "hinweis": "Das Rollenspiel zeigt Personen und Haltungen, das Standbild hat keinen Ablauf. Bei Begriffe verkörpern steht eine Geste für ein Wort, hier spielen viele zusammen einen Vorgang.",
+    "qualitaetsrisiken": [
+      "Das Spiel macht Spaß, wird aber nicht auf den echten Vorgang bezogen.",
+      "Einzelne Rollen haben nichts zu tun, und es wird unruhig."
+    ]
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 20,
+      "max": 60
+    },
+    "gruppe": {
+      "min": 8,
+      "max": 32
+    },
+    "vorbereitung_min": 30
+  },
+  "aussagen": [
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1
+    },
+    {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "spiel-simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "visualisierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lehrergeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "kleingruppe-kooperativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "enaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.execute_procedure",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.explain",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.perform_movement",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.observe",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.predict",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.compare",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.listen_watch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": "mathe-informatik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "nawi-technik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "task.context",
+      "wert": "simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "prozeduren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "sequencing.blocking",
+      "wert": "geblockt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "sequencing.spacing",
+      "wert": "massiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25",
+      "begruendung": "Zurückhaltung: Entwurf aus der WLO-Auswertung. Nur bei explizitem Anlass oder passendem Kettenschritt bevorzugen."
+    },
+    {
+      "facette": "education.sector",
+      "wert": {
+        "sectors": [
+          "sector.school",
+          "sector.informal"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_wlo_auswertung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "kern1",
+        "name": "Rollen mit festen Regeln"
+      },
+      {
+        "kennung": "kern2",
+        "name": "Rückbezug auf den echten Vorgang"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Rollen und Regeln klären: Wer steht wofür, und was darf die Rolle tun?",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "ki_wlo_auswertung"
+      },
+      {
+        "nr": 2,
+        "text": "Den Ablauf langsam und schrittweise durchspielen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_movement",
+          "act.execute_procedure"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "ki_wlo_auswertung"
+      },
+      {
+        "nr": 3,
+        "text": "Eine Bedingung ändern und erneut spielen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.predict",
+          "act.observe"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "ki_wlo_auswertung"
+      },
+      {
+        "nr": 4,
+        "text": "Das Spiel auf den echten Vorgang übertragen und Grenzen des Modells benennen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.compare"
+        ],
+        "afb": null,
+        "review": "unreviewed",
+        "stand": "vorschlag",
+        "quelle": "ki_wlo_auswertung"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "In Unterrichtsvorschlägen für Informatik und Umweltbildung beschrieben, etwa Bubblesort mit nach Größe sortierten Personen oder ein Nahrungsnetz aus Wollfäden. In einem Quasi-Experiment an zwei Grundschulen verbesserten Aktivitäten ohne Computer das informatische Denken stärker als der übliche Unterricht.",
+      "quelle": "bpb 2017; Umwelt im Unterricht 2019; Brackmann et al. 2017 (Zusammenfassung gelesen)",
+      "geltung": "Ab 12 Jahren (bpb); Grundschule in Spanien (Studie)",
+      "umstritten": "Die Studie prüfte Informatik ohne Computer insgesamt, nicht das Nachspielen mit dem Körper",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "bpb 2017 – Was sind Algorithmen? Bubblesort",
+      "url": "https://www.bpb.de/lernen/digitale-bildung/medienpaedagogik/bigdata/253045/bubblesort",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Umwelt im Unterricht 2019 – Verschwundene Tiere und Pflanzen",
+      "url": "https://www.umwelt-im-unterricht.de/unterrichtsvorschlaege/verschwundene-tiere-und-pflanzen/",
+      "quelltyp": "oer",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Brackmann et al. 2017 – Computational Thinking durch Aktivitäten ohne Computer",
+      "url": "https://doi.org/10.1145/3137065.3137069",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "rolle",
+    "plot": {
+      "x": 0.6,
+      "y": 2.0
+    }
+  },
+  "kennzahlen": {},
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Fachprüfung und Vergleich mit Bestandsprofilen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_wlo_auswertung",
+        "pruefer": "KI-Vorprüfung. Keine Fachfreigabe.",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.execute_procedure",
+            "act.explain"
+          ],
+          "braucht": [],
+          "sozialform": [
+            "plenum",
+            "gruppe"
+          ],
+          "gruppe": {
+            "min": 8,
+            "max": 32
+          },
+          "dauer": {
+            "min": 20,
+            "typisch": 30
+          },
+          "granularitaet": "phase"
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "typisierung": {
+        "ansatz": null,
+        "zweck_gruende": {}
+      }
+    }
+  },
+  "provenienz": {
+    "quelle": "ki_wlo_auswertung",
+    "pruefstatus": "KI-Vorbewertung",
+    "neu_4_1": {
+      "datum": "2026-12-25",
+      "anlass": "WLO-Auswertung vom 25.12.2026: Vorgehen in 11 Einträgen von neun Anbietern beschrieben, im Katalog ohne passenden Eintrag. Zeitfenster und Einsatzbedingungen sind Entwurfsannahmen."
+    }
+  }
+}

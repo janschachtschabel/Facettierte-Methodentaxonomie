@@ -18,11 +18,12 @@ const neue = fs
   .readdirSync(DIR)
   .filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')) as Methode)
-  .filter((m) => m.quellen.some((q) => SYNTHETISCH.test(q.titel)));
+  // WLO-Auswertung vom 25.12.2026: echtes Material zeigt ebenfalls nur den Bedarf, deshalb gilt dieselbe Regel.
+  .filter((m) => m.quellen.some((q) => SYNTHETISCH.test(q.titel)) || m.provenienz?.quelle === 'ki_wlo_auswertung');
 
 const ansaetze = (
   JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt4', 'ansatzregister.json'), 'utf8')) as { ansaetze: Array<{ id: string; quelle?: string }> }
-).ansaetze.filter((a) => a.quelle?.includes('Synthetische Unterrichtsplanungen'));
+).ansaetze.filter((a) => /Anlass: (Synthetische|WLO-Auswertung)/.test(a.quelle ?? ''));
 
 const muster = (
   JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt4', 'ablaufmuster.json'), 'utf8')) as {
@@ -37,7 +38,7 @@ const NEUE_MUSTER = ['application_consolidation_transfer', 'comparison_individua
  * source of its own, but then it must say so: a method carries no finding (the app shows "keine Evidenz erfasst"), an
  * approach or pattern starts its source with "Fachquelle fehlt".
  */
-const belegtOderOffen = (quelle: string) => /\b(19|20)\d\d\b/.test(quelle.split('Anlass: Synthetische')[0]) || quelle.startsWith('Fachquelle fehlt');
+const belegtOderOffen = (quelle: string) => /\b(19|20)\d\d\b/.test(quelle.split(/Anlass: (?:Synthetische|WLO-Auswertung)/)[0]) || quelle.startsWith('Fachquelle fehlt');
 
 describe('Belege für Elemente aus synthetischen Unterrichtsplanungen', () => {
   it('findet die Elemente', () => {

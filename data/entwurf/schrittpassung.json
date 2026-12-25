@@ -7122,6 +7122,167 @@
     "uebung"
    ],
    "herkunft": "synthetische_szenarien"
+  },
+  "virtuelle-ortserkundung": {
+   "klasse": "methode",
+   "kern": [
+    "act.explore",
+    "act.observe"
+   ],
+   "neben": [
+    "act.describe",
+    "act.compare",
+    "act.predict",
+    "act.judge"
+   ],
+   "aufgabentyp": [
+    "erarbeitung"
+   ],
+   "herkunft": "ki_wlo_auswertung"
+  },
+  "menschenmodell": {
+   "klasse": "methode",
+   "kern": [
+    "act.execute_procedure",
+    "act.explain"
+   ],
+   "neben": [
+    "act.perform_movement",
+    "act.observe",
+    "act.predict",
+    "act.compare",
+    "act.listen_watch"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "ki_wlo_auswertung"
+  },
+  "lernende-erstellen-aufgaben": {
+   "klasse": "methode",
+   "kern": [
+    "act.create",
+    "act.monitor_adjust"
+   ],
+   "neben": [
+    "act.analyse",
+    "act.recall",
+    "act.execute_procedure",
+    "act.give_feedback"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+   ],
+   "herkunft": "ki_wlo_auswertung"
+  },
+  "alltagsprotokoll": {
+   "klasse": "methode",
+   "kern": [
+    "act.observe",
+    "act.analyse"
+   ],
+   "neben": [
+    "act.plan",
+    "act.compare",
+    "act.judge",
+    "act.predict"
+   ],
+   "aufgabentyp": [
+    "reflexion",
+    "erarbeitung"
+   ],
+   "herkunft": "ki_wlo_auswertung"
+  },
+  "karten-auswerten": {
+   "klasse": "methode",
+   "kern": [
+    "act.analyse",
+    "act.explain"
+   ],
+   "neben": [
+    "act.read",
+    "act.describe",
+    "act.compare",
+    "act.judge"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+   ],
+   "herkunft": "ki_wlo_auswertung"
+  },
+  "bibliolog": {
+   "klasse": "methode",
+   "kern": [
+    "act.communicate",
+    "act.listen_watch"
+   ],
+   "neben": [
+    "act.read",
+    "act.compare"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "ki_wlo_auswertung"
+  },
+  "zeitstrahl": {
+   "klasse": "methode",
+   "kern": [
+    "act.create",
+    "act.analyse"
+   ],
+   "neben": [
+    "act.read",
+    "act.plan",
+    "act.execute_procedure",
+    "act.explain"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "ki_wlo_auswertung"
+  },
+  "comic-fotostory": {
+   "klasse": "methode",
+   "kern": [
+    "act.create"
+   ],
+   "neben": [
+    "act.plan",
+    "act.perform_artistic",
+    "act.read",
+    "act.analyse",
+    "act.present",
+    "act.justify"
+   ],
+   "aufgabentyp": [
+    "vertiefung",
+    "transfer"
+   ],
+   "herkunft": "ki_wlo_auswertung"
+  },
+  "persona": {
+   "klasse": "methode",
+   "kern": [
+    "act.create",
+    "act.judge"
+   ],
+   "neben": [
+    "act.investigate",
+    "act.describe",
+    "act.justify",
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+   ],
+   "herkunft": "ki_wlo_auswertung"
   }
  }
 }

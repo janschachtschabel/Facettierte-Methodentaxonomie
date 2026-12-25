@@ -1,0 +1,164 @@
+{
+  "kennung": "alltagsprotokoll",
+  "name": "Alltagsprotokoll zur Selbstbeobachtung",
+  "alternativname": [
+    "Medientagebuch",
+    "Ernährungstagebuch",
+    "Selbstbeobachtungsprotokoll"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende halten über Tage oder Wochen eigenes Verhalten fest, etwa Mediennutzung oder Ernährung, und werten es aus.",
+  "piktogramm": "reflexion",
+  "ansatz": [
+    "reflexion",
+    "forschend"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r3",
+  "lernfunktion": [
+    "metakognition",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.observe",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.plan",
+    "act.compare",
+    "act.judge",
+    "act.predict"
+  ],
+  "aufgabentyp": [
+    "reflexion",
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "selbst"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lernende"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron",
+    "asynchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "verzoegert",
+    "selbstkontrolle",
+    "selbstregulationsebene",
+    "formativ",
+    "bn-individuell"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "authentisch",
+    "afb2",
+    "metakognitiv",
+    "einstellungen"
+  ],
+  "sequenz": [
+    "geblockt",
+    "verteilt"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 30,
+  "dauerMax": 90,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "termineMin": 2,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende schätzen ihr eigenes Verhalten falsch ein, weil Gewohnheiten nicht auffallen.",
+  "durchfuehrung": [
+    "Eigenes Verhalten schätzen und festlegen, was notiert wird.",
+    "Über mehrere Tage außerhalb des Unterrichts protokollieren.",
+    "Das eigene Protokoll auswerten und mit der Schätzung vergleichen.",
+    "Muster besprechen und freiwillig eine Änderung vornehmen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Eigenes Verhalten laufend festhalten"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Auswertung im Vergleich zur eigenen Schätzung"
+    }
+  ],
+  "material": [
+    "Protokollvorlage mit wenigen Spalten",
+    "Fremde oder erfundene Daten als Ersatz"
+  ],
+  "variante": [
+    "Zusammengefasste Auswertung ohne Namen für die ganze Gruppe",
+    "Zweites Protokoll nach einigen Wochen"
+  ],
+  "hinweis": "Das Lerntagebuch beobachtet das Lernen. Hier geht es um den Alltag. Wer eigene Daten nicht teilen möchte, wertet fremde Daten aus.",
+  "qualitaetsrisiko": [
+    "Private Angaben werden offengelegt oder bewertet.",
+    "Das Protokoll wird nachträglich ausgefüllt und stimmt nicht."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Als Medientagebuch für den Ethikunterricht in Klasse 7 und 8 beschrieben. Eine Metaanalyse mit 138 Studien zeigt: Wer den eigenen Fortschritt beobachtet, erreicht Ziele eher (d = 0,40), vor allem wenn er schriftlich festgehalten wird.",
+      "quelle": "Bildungsserver Sachsen-Anhalt, Medientagebuch (um 2020); Harkin et al. 2016 (Zusammenfassung gelesen)",
+      "geltung": "Klasse 7 und 8 (Praxis); überwiegend gesetzte Ziele außerhalb der Schule (Metaanalyse)",
+      "umstritten": "Die Metaanalyse betrifft das Beobachten von Fortschritten bei einem Ziel, nicht das Lernen im Unterricht. Zu ihr gibt es eine korrigierte Fassung"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Bildungsserver Sachsen-Anhalt – Medientagebuch, Ethik 7/8",
+      "url": "https://www.bildung-lsa.de/files/133ca9f5ccab9e97adfeb3f83492388d/NbA_SKS_Ethik_Medientagebuch_78_LK_Final.pdf",
+      "quelltyp": "oer",
+      "lizenz": "CC BY-SA 3.0"
+    },
+    {
+      "titel": "Harkin et al. 2016 – Does Monitoring Goal Progress Promote Goal Attainment?",
+      "url": "https://doi.org/10.1037/bul0000025",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.55,
+    "y": 2.9
+  }
+}

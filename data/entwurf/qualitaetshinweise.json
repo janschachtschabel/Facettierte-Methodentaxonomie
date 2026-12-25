@@ -557,6 +557,24 @@
     "Persönliche Belastungen werden vor der Gruppe offengelegt.": "unterstuetzung",
     "Der Gefühlscheck wird zur Pflichtübung ohne Folgen.": "aktivierung",
     "Zeitdruck benachteiligt langsam Lesende.": "unterstuetzung",
-    "Lernende halten das Überfliegen für ausreichend, wenn genaues Lesen nötig ist.": "aktivierung"
+    "Lernende halten das Überfliegen für ausreichend, wenn genaues Lesen nötig ist.": "aktivierung",
+    "Lernende klicken sich ohne Auftrag durch die Bilder.": "aktivierung",
+    "Aufnahmen werden für aktuell oder vollständig gehalten.": "sonstiges",
+    "Das Spiel macht Spaß, wird aber nicht auf den echten Vorgang bezogen.": "aktivierung",
+    "Einzelne Rollen haben nichts zu tun, und es wird unruhig.": "klassenfuehrung",
+    "Es entstehen nur einfache Wissensfragen.": "aktivierung",
+    "Falsche Lösungen bleiben unbemerkt und werden mitgelernt.": "unterstuetzung",
+    "Private Angaben werden offengelegt oder bewertet.": "unterstuetzung",
+    "Das Protokoll wird nachträglich ausgefüllt und stimmt nicht.": "sonstiges",
+    "Lernende zählen Einzelheiten auf und erklären sie nicht.": "aktivierung",
+    "Maßstab oder Höhenlinien bleiben unverstanden.": "unterstuetzung",
+    "Die Leitung lenkt oder bewertet Antworten.": "unterstuetzung",
+    "Es äußern sich nur wenige, und Stille wird nicht ausgehalten.": "aktivierung",
+    "Der Zeitstrahl wird gestaltet, aber nicht gedeutet.": "aktivierung",
+    "Zu viele Ereignisse machen ihn unübersichtlich.": "unterstuetzung",
+    "Die Gestaltung kostet viel Zeit, der Inhalt bleibt oberflächlich.": "aktivierung",
+    "Wer sich beim Zeichnen unsicher fühlt, zieht sich zurück.": "unterstuetzung",
+    "Die Persona besteht aus Klischees statt aus Angaben.": "unterstuetzung",
+    "Der Steckbrief wird erstellt, aber später nicht genutzt.": "aktivierung"
   }
 }

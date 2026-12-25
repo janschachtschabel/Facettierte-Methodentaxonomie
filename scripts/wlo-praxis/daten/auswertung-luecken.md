@@ -5,9 +5,9 @@ Grundlage: 4.830 WLO-Einträge, ausgewertet von Sonnet 5.6. In 4.028 davon fand 
 **Das Wichtigste**
 
 - Der Katalog deckt die Praxis weitgehend ab: 265 von 4.028 Einträgen (6,6 %) enthalten eine Lücke ab 6.
-- Zehn Vorschläge für neue Einträge: neun Methoden und ein Ansatz. Am Katalog ist nichts geändert.
+- Zehn Vorschläge für neue Einträge: neun Methoden und ein Ansatz. Jan hat alle am 25.12.2026 freigegeben, siehe `docs/datenpflege/2026-12-25-neue-eintraege-wlo.md`.
 - Keine neue Phase, Lernhandlung oder Hilfe. Bei den Ketten fehlt nur der Ablauf einer Feier oder Andacht; er kommt fast nur bei einem Anbieter vor.
-- Die Vorschläge stammen von einer KI und sind für die fachliche Prüfung gedacht. Quellen sind noch nicht recherchiert.
+- Die Vorschläge stammen von einer KI und sind für die fachliche Prüfung gedacht.
 
 **So gelesen**
 

@@ -1,0 +1,169 @@
+{
+  "kennung": "menschenmodell",
+  "name": "Vorgang mit dem Körper nachspielen (Menschenmodell)",
+  "alternativname": [
+    "Menschenmodell",
+    "Lebendes Modell",
+    "Algorithmus nachspielen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende übernehmen die Rollen von Teilen eines Systems und spielen einen Ablauf nach festen Regeln durch, etwa ein Sortierverfahren oder ein Nahrungsnetz.",
+  "piktogramm": "rolle",
+  "ansatz": [
+    "spiel-simulation",
+    "visualisierung"
+  ],
+  "fachbereich": [
+    "mathe-informatik",
+    "nawi-technik"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "verstehen"
+  ],
+  "handlung": [
+    "act.execute_procedure",
+    "act.explain"
+  ],
+  "handlungNeben": [
+    "act.perform_movement",
+    "act.observe",
+    "act.predict",
+    "act.compare",
+    "act.listen_watch"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "simulation",
+    "afb2",
+    "konzepte",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 20,
+  "dauerMax": 60,
+  "gruppeMin": 8,
+  "gruppeMax": 32,
+  "vorbereitungMin": 30,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ein Ablauf ist unsichtbar, sehr schnell oder abstrakt, und Lernende können ihn sich nicht vorstellen.",
+  "durchfuehrung": [
+    "Rollen und Regeln klären: Wer steht wofür, und was darf die Rolle tun?",
+    "Den Ablauf langsam und schrittweise durchspielen.",
+    "Eine Bedingung ändern und erneut spielen.",
+    "Das Spiel auf den echten Vorgang übertragen und Grenzen des Modells benennen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Rollen mit festen Regeln"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Rückbezug auf den echten Vorgang"
+    }
+  ],
+  "material": [
+    "Rollen- oder Zahlenkarten",
+    "Regeln für jede Rolle",
+    "Freie Fläche"
+  ],
+  "variante": [
+    "Ein Teil der Gruppe spielt, die anderen beobachten und protokollieren",
+    "Lernende entwickeln die Regeln selbst"
+  ],
+  "hinweis": "Das Rollenspiel zeigt Personen und Haltungen, das Standbild hat keinen Ablauf. Bei Begriffe verkörpern steht eine Geste für ein Wort, hier spielen viele zusammen einen Vorgang.",
+  "qualitaetsrisiko": [
+    "Das Spiel macht Spaß, wird aber nicht auf den echten Vorgang bezogen.",
+    "Einzelne Rollen haben nichts zu tun, und es wird unruhig."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "In Unterrichtsvorschlägen für Informatik und Umweltbildung beschrieben, etwa Bubblesort mit nach Größe sortierten Personen oder ein Nahrungsnetz aus Wollfäden. In einem Quasi-Experiment an zwei Grundschulen verbesserten Aktivitäten ohne Computer das informatische Denken stärker als der übliche Unterricht.",
+      "quelle": "bpb 2017; Umwelt im Unterricht 2019; Brackmann et al. 2017 (Zusammenfassung gelesen)",
+      "geltung": "Ab 12 Jahren (bpb); Grundschule in Spanien (Studie)",
+      "umstritten": "Die Studie prüfte Informatik ohne Computer insgesamt, nicht das Nachspielen mit dem Körper"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "bpb 2017 – Was sind Algorithmen? Bubblesort",
+      "url": "https://www.bpb.de/lernen/digitale-bildung/medienpaedagogik/bigdata/253045/bubblesort",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Umwelt im Unterricht 2019 – Verschwundene Tiere und Pflanzen",
+      "url": "https://www.umwelt-im-unterricht.de/unterrichtsvorschlaege/verschwundene-tiere-und-pflanzen/",
+      "quelltyp": "oer",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Brackmann et al. 2017 – Computational Thinking durch Aktivitäten ohne Computer",
+      "url": "https://doi.org/10.1145/3137065.3137069",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.6,
+    "y": 2
+  }
+}

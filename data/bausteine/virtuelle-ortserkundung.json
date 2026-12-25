@@ -1,0 +1,162 @@
+{
+  "kennung": "virtuelle-ortserkundung",
+  "name": "Virtuelle Ortserkundung",
+  "alternativname": [
+    "Virtuelle Exkursion",
+    "Erkundung mit digitalem Globus",
+    "360-Grad-Rundgang"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende erkunden einen Ort über Straßenansichten, digitale Globen oder Rundgänge und halten Beobachtungen zu Leitfragen fest.",
+  "piktogramm": "digital",
+  "ansatz": [
+    "forschend",
+    "digital-ki"
+  ],
+  "fachbereich": [
+    "gesellschaft",
+    "nawi-technik"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.explore",
+    "act.observe"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.compare",
+    "act.predict",
+    "act.judge"
+  ],
+  "aufgabentyp": [
+    "erarbeitung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "verzoegert",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "authentisch",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 30,
+  "dauerMax": 90,
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 45,
+  "technik": "t-geteilt",
+  "internet": true,
+  "problem": "Ein Ort ist wichtig für das Thema, aber zu weit entfernt, nicht zugänglich oder nicht mehr erhalten.",
+  "durchfuehrung": [
+    "Den Ort auf der Karte einordnen und Erwartungen sammeln.",
+    "Den Ort mit Leitfragen erkunden.",
+    "Beobachtungen mit Bildausschnitt und Standort festhalten.",
+    "Ergebnisse vergleichen und klären, was der virtuelle Besuch nicht zeigt."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Raum selbst mit Leitfragen erkunden"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Grenzen der digitalen Darstellung klären"
+    }
+  ],
+  "material": [
+    "Geräte mit Internetzugang",
+    "Geprüfter Rundgang, Globus- oder Kartendienst",
+    "Beobachtungsbogen mit Leitfragen"
+  ],
+  "variante": [
+    "Als Vorbereitung oder Nachbereitung eines echten Besuchs",
+    "Lernende gestalten selbst einen Rundgang für andere"
+  ],
+  "hinweis": "Die Exkursion findet vor Ort statt. Das Webquest führt durch Texte und Seiten, nicht durch einen Raum.",
+  "qualitaetsrisiko": [
+    "Lernende klicken sich ohne Auftrag durch die Bilder.",
+    "Aufnahmen werden für aktuell oder vollständig gehalten."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Für den Sachunterricht in Klasse 3 und 4 mit fünf Phasen beschrieben. In einer Studie mit Studierenden unterschied sich der Lernerfolg nach einer virtuellen und einer realen Exkursion nicht bedeutsam.",
+      "quelle": "Peter & Sprenger 2023; Garner & Gallo 2005 (Zusammenfassung gelesen)",
+      "geltung": "Grundschule, Raumanalyse (Praxis); Studierende in einem naturwissenschaftlichen Kurs (Studie)",
+      "umstritten": "Verglichen wurde eine einzelne Exkursion in der Hochschule. Für die Schule liegt hier keine Wirkungsstudie vor"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Peter & Sprenger 2023 – Raumanalyse mit virtuellen Exkursionen",
+      "url": "https://www.pedocs.de/volltexte/2023/27150/pdf/Peter_Sprenger_2023_Raumanalyse_mit_virtuellen.pdf",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Garner & Gallo 2005 – Vergleich realer und virtueller Exkursion",
+      "url": "https://eric.ed.gov/?id=EJ752546",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.5,
+    "y": 1.85
+  }
+}

@@ -3679,6 +3679,87 @@
     { "gewicht": 4, "lehrkraft": "Achtet auf die Zeit und ermutigt, unbekannte Wörter zu überspringen.", "lernende": "Überfliegen den Text oder suchen die Information." },
     { "gewicht": 2, "lehrkraft": "Fragt nach der Textstelle und dem Weg dorthin.", "lernende": "Nennen ihr Ergebnis und zeigen die Textstelle." }
    ]
+  },
+  "virtuelle-ortserkundung": {
+   "basis": "7e69600d",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Zeigt die Lage des Ortes {zumThema} und klärt die Bedienung.", "lernende": "Ordnen den Ort ein und notieren, was sie dort erwarten." },
+    { "gewicht": 4, "lehrkraft": "Hilft bei der Bedienung und lenkt den Blick auf die Leitfragen.", "lernende": "Bewegen sich durch den Ort und suchen Antworten auf die Leitfragen." },
+    { "gewicht": 3, "lehrkraft": "Achtet darauf, dass Beobachtung und Vermutung getrennt bleiben.", "lernende": "Halten Beobachtungen mit Standort und Bildausschnitt fest." },
+    { "gewicht": 3, "lehrkraft": "Fragt nach Aufnahmezeit, Ausschnitt und fehlenden Eindrücken.", "lernende": "Vergleichen ihre Beobachtungen und benennen Grenzen der Bilder." }
+   ]
+  },
+  "menschenmodell": {
+   "basis": "c3e2f359",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Stellt die Rollen und Regeln {zumThema} vor.", "lernende": "Erklären, wofür ihre Rolle steht und was sie tun darf." },
+    { "gewicht": 3, "lehrkraft": "Gibt das Tempo vor und hält an wichtigen Stellen an.", "lernende": "Führen den Ablauf nach den Regeln ihrer Rolle aus." },
+    { "gewicht": 3, "lehrkraft": "Ändert eine Regel oder nimmt einen Teil heraus.", "lernende": "Sagen voraus, was geschieht, und spielen den geänderten Ablauf." },
+    { "gewicht": 3, "lehrkraft": "Fragt, was im echten Vorgang anders ist.", "lernende": "Erklären den echten Vorgang und nennen, was das Modell weglässt." }
+   ]
+  },
+  "lernende-erstellen-aufgaben": {
+   "basis": "35f1d1ac",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Zeigt eine einfache und eine anspruchsvolle Frage {zumThema}.", "lernende": "Vergleichen die Beispiele und nennen Merkmale guter Fragen." },
+    { "gewicht": 4, "lehrkraft": "Berät und achtet auf Fragen, die über das Abschreiben hinausgehen.", "lernende": "Entwickeln Aufgaben und schreiben die Lösungen dazu." },
+    { "gewicht": 3, "lehrkraft": "Organisiert den Tausch und sammelt strittige Fragen.", "lernende": "Lösen die Aufgaben der anderen." },
+    { "gewicht": 3, "lehrkraft": "Klärt fachliche Fehler und wählt gelungene Aufgaben aus.", "lernende": "Prüfen die Lösungen, geben Rückmeldung und überarbeiten unklare Aufgaben." }
+   ]
+  },
+  "alltagsprotokoll": {
+   "basis": "c4dcf559",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Stellt die Vorlage {zumThema} vor und klärt, was privat bleibt.", "lernende": "Schätzen ihr Verhalten und legen fest, was sie notieren." },
+    { "gewicht": 0, "wann": "zuhause", "lehrkraft": "Erinnert zwischendurch an das Protokoll.", "lernende": "Notieren ihr Verhalten kurz und regelmäßig." },
+    { "gewicht": 3, "lehrkraft": "Gibt Auswertungsfragen vor und bietet Ersatzdaten an.", "lernende": "Werten ihr Protokoll aus und vergleichen es mit der Schätzung." },
+    { "gewicht": 3, "lehrkraft": "Führt das Gespräch über Muster, nicht über einzelne Personen.", "lernende": "Benennen Muster und entscheiden, ob sie etwas ändern wollen." }
+   ]
+  },
+  "karten-auswerten": {
+   "basis": "1fddc3d5",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Zeigt an einem Beispiel, wie Legende und Maßstab {zumThema} zu lesen sind.", "lernende": "Benennen Thema, Raum, Maßstab und Zeichen." },
+    { "gewicht": 3, "lehrkraft": "Achtet auf genaue Ortsangaben.", "lernende": "Beschreiben Verteilungen mit Himmelsrichtungen und Ortsangaben." },
+    { "gewicht": 4, "lehrkraft": "Gibt eine zweite Karte oder weitere Angaben dazu.", "lernende": "Erklären die Muster und belegen sie an der Karte." },
+    { "gewicht": 2, "lehrkraft": "Fragt nach Herkunft, Stand und Auswahl der Daten.", "lernende": "Nennen, was die Karte zeigt und was sie weglässt." }
+   ]
+  },
+  "bibliolog": {
+   "basis": "3242c15a",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Erklärt die Regeln und führt in die Welt des Textes {zumThema} ein.", "lernende": "Hören zu und stellen sich den Ort und die Lage vor." },
+    { "gewicht": 2, "lehrkraft": "Liest bis zum Haltepunkt und spricht alle als dieselbe Figur an.", "lernende": "Versetzen sich in die Figur." },
+    { "gewicht": 4, "lehrkraft": "Gibt jede Antwort wertschätzend wieder und fragt behutsam nach.", "lernende": "Antworten freiwillig als Figur in der Ich-Form oder denken still mit." },
+    { "gewicht": 2, "lehrkraft": "Entlässt alle aus den Rollen und liest den Text noch einmal.", "lernende": "Verlassen die Rolle und hören den Text neu." }
+   ]
+  },
+  "zeitstrahl": {
+   "basis": "4ad92488",
+   "schritte": [
+    { "gewicht": 3, "lehrkraft": "Stellt Quellen {zumThema} bereit und begrenzt die Auswahl.", "lernende": "Suchen wichtige Ereignisse und notieren die Daten." },
+    { "gewicht": 2, "lehrkraft": "Fragt, wie viel Platz ein Jahr oder Jahrhundert braucht.", "lernende": "Legen Anfang, Ende und Maßstab fest." },
+    { "gewicht": 3, "lehrkraft": "Achtet auf richtige Abstände.", "lernende": "Tragen die Ereignisse ein und beschriften sie." },
+    { "gewicht": 3, "lehrkraft": "Fragt nach Häufungen, Lücken und Zusammenhängen.", "lernende": "Erklären, was am Zeitstrahl auffällt." }
+   ]
+  },
+  "comic-fotostory": {
+   "basis": "b1167dc3",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Fragt nach Stellen {zumThema}, ohne die die Geschichte nicht verständlich ist.", "lernende": "Wählen die wichtigsten Stellen aus." },
+    { "gewicht": 3, "lehrkraft": "Zeigt, wie Bildausschnitt, Sprechblase und Erzähltext wirken.", "lernende": "Skizzieren die Bilder und schreiben kurze Texte dazu." },
+    { "gewicht": 5, "lehrkraft": "Achtet auf die Zeit und auf das Einverständnis der Fotografierten.", "lernende": "Zeichnen oder fotografieren und setzen die Texte ein." },
+    { "gewicht": 3, "lehrkraft": "Fragt nach Gründen für Auswahl und Gestaltung.", "lernende": "Zeigen ihre Bildfolge und begründen Entscheidungen." }
+   ]
+  },
+  "persona": {
+   "basis": "127b81d4",
+   "schritte": [
+    { "gewicht": 2, "lehrkraft": "Hilft, die Zielgruppe {zumThema} einzugrenzen, und stellt Angaben bereit.", "lernende": "Sammeln, was über die Zielgruppe bekannt ist." },
+    { "gewicht": 4, "lehrkraft": "Fragt, worauf sich die Angaben stützen.", "lernende": "Füllen den Steckbrief aus und kennzeichnen Annahmen." },
+    { "gewicht": 3, "lehrkraft": "Fordert Begründungen aus Sicht der Persona ein.", "lernende": "Prüfen, was der Persona hilft und was nicht." },
+    { "gewicht": 2, "lehrkraft": "Lenkt den Blick auf Verallgemeinerungen.", "lernende": "Verbessern den Entwurf und streichen Klischees." }
+   ]
   }
  }
 }

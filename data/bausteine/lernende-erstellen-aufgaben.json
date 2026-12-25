@@ -1,0 +1,171 @@
+{
+  "kennung": "lernende-erstellen-aufgaben",
+  "name": "Lernende erstellen Aufgaben oder ein Quiz",
+  "alternativname": [
+    "Quiz selbst erstellen",
+    "Aufgaben füreinander entwickeln",
+    "Frage-Antwort-Spiel entwerfen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende entwickeln zum Stoff eigene Fragen, Übungen oder Fehleraufgaben, tauschen sie und prüfen die Lösungen.",
+  "piktogramm": "quiz",
+  "ansatz": [
+    "uebung",
+    "kooperativ"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "konsolidierung",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.create",
+    "act.monitor_adjust"
+  ],
+  "handlungNeben": [
+    "act.analyse",
+    "act.recall",
+    "act.execute_procedure",
+    "act.give_feedback"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "geteilt",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "schlecht-strukturiert",
+    "abstrakt",
+    "afb2",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "erschaffen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "dauerMin": 30,
+  "dauerMax": 90,
+  "gruppeMin": 2,
+  "gruppeMax": 32,
+  "vorbereitungMin": 20,
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende bearbeiten nur fertige Aufgaben und merken nicht, was am Stoff wichtig oder schwierig ist.",
+  "durchfuehrung": [
+    "An Beispielen klären, was eine gute Aufgabe ausmacht.",
+    "Aufgaben mit Lösung entwickeln.",
+    "Aufgaben tauschen und bearbeiten.",
+    "Lösungen prüfen und Aufgaben verbessern."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Aufgabe samt Lösung selbst entwickeln"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Tausch und Prüfung der Lösungen"
+    }
+  ],
+  "material": [
+    "Lernstoff zum Nachschlagen",
+    "Karten, Papier oder Quizprogramm",
+    "Merkmale guter Fragen"
+  ],
+  "variante": [
+    "Aufgaben mit eingebauten Fehlern",
+    "Gemeinsame Sammlung zur Vorbereitung auf eine Prüfung",
+    "Digitales Quiz für die Gruppe"
+  ],
+  "hinweis": "Beim Abrufquiz kommen die Aufgaben von der Lehrkraft. Lernen durch Lehren umfasst ganze Unterrichtsabschnitte.",
+  "qualitaetsrisiko": [
+    "Es entstehen nur einfache Wissensfragen.",
+    "Falsche Lösungen bleiben unbemerkt und werden mitgelernt."
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Eine Übersicht zeigt: Wer lernt, Fragen zu Texten zu stellen, versteht Texte besser. Der mittlere Effekt lag bei 0,36 in standardisierten und 0,86 in selbst entwickelten Tests. In einer Studie mit 133 Studierenden brachte das Erstellen von Fragen insgesamt keinen bedeutsamen Zuwachs, nur bei anspruchsvolleren Fragen.",
+      "quelle": "Rosenshine, Meister & Chapman 1996; Aflalo 2018 (Zusammenfassungen gelesen); bpb 2004",
+      "geltung": "Leseverstehen (Übersicht); Hochschule (Studie); politische Bildung (Praxis)",
+      "umstritten": "Die Übersicht prüfte ein Training zum Fragenstellen, nicht das Erstellen eines Quiz für andere"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Rosenshine, Meister & Chapman 1996 – Teaching Students to Generate Questions",
+      "url": "https://doi.org/10.3102/00346543066002181",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Aflalo 2018 – Von Studierenden erstellte Fragen",
+      "url": "https://doi.org/10.1177/1469787418769120",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "bpb 2004 – Frage-Antwort-Spiel entwerfen",
+      "url": "https://www.bpb.de/lernen/methoden/46872/1-frage-antwort-spiel-entwerfen/",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.7,
+    "y": 2.6
+  }
+}
