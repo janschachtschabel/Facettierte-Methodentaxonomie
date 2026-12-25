@@ -2810,8 +2810,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // Methodenwahl aus Merkmalen (2026-12-25): in Hauptschritten unter allen Kandidaten, sonst unter den ersten zehn.
         const stunde = stundeFuerWerte(a as unknown as Record<string, unknown>, kette.id);
         if (stunde) {
-          const k = step.rolle === 'haupt' ? reihenfolge.length : METHODENWERTE_K;
-          reihenfolge.splice(0, reihenfolge.length, ...nachMethodenwert(data.methodenwerte, stunde, reihenfolge, k, currentMentions));
+          const k = step.rolle === 'haupt' || step.rolle === 'rand' ? reihenfolge.length : 0;
+          reihenfolge.splice(0, reihenfolge.length, ...nachMethodenwert(data.methodenwerte, stunde, step.funktion, reihenfolge, k, currentMentions));
         }
       }
       const versuche = [true, false].flatMap((neu) =>

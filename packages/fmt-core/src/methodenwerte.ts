@@ -18,6 +18,13 @@ export interface Methodenwerte {
   grundNeu: number;
   /** Stundenmerkmal „feld=wert“ → Methodenmerkmal „feld=wert“ → Gewicht. */
   gewichte: Record<string, Record<string, number>>;
+  /** In welcher Lernphase eine Methode steht, gezählt an den synthetischen Abläufen: Anteile je Lernfunktion. */
+  phasen?: {
+    basis: Record<string, number>;
+    methoden: Record<string, Record<string, number>>;
+    /** Zahl der Beobachtungen je Methode; ohne Eintrag stammt die Verteilung nur aus den Lernfunktionen im Katalog. */
+    beobachtet?: Record<string, number>;
+  };
 }
 
 export interface MethodenwertGrund {
@@ -69,6 +76,15 @@ export function methodenwert(t: Methodenwerte, stunde: readonly string[], b: Bau
   return s;
 }
 
+/** Wie viel häufiger als im Mittel die Methode in den Lernphasen des Schritts steht (Logarithmus); 0 ohne Angabe. */
+export function phasenwert(t: Methodenwerte, funktionen: readonly string[], kennung: string): number {
+  const p = t.phasen?.methoden[kennung];
+  const bekannt = t.phasen ? funktionen.filter((f) => t.phasen!.basis[f]) : [];
+  if (!p || !bekannt.length) return 0;
+  const summe = (r: Record<string, number>) => bekannt.reduce((s, f) => s + (r[f] ?? 0), 0);
+  return Math.log(Math.max(summe(p), 0.01) / summe(t.phasen!.basis));
+}
+
 /** Bis zu `n` Stundenmerkmale, die am stärksten für die Methode sprechen. */
 export function methodenwertGruende(t: Methodenwerte, stunde: readonly string[], b: Baustein, n = 3): MethodenwertGrund[] {
   const mm = methodenmerkmaleFuerWerte(b);
@@ -88,18 +104,19 @@ export function methodenwertGruende(t: Methodenwerte, stunde: readonly string[],
 export const METHODENWERTE_K = 10;
 
 /**
- * Ordnet die ersten k Kandidaten nach der Summe aus ihrem Rang im Ranking und ihrem Rang nach Methodenwert. Methoden in
+ * Ordnet die ersten k Kandidaten nach der Summe aus ihrem Rang im Ranking und ihrem Rang nach Methodenwert plus Phasenwert. Methoden in
  * `fest` (von der Lehrkraft genannt) behalten ihren Platz.
  */
 export function nachMethodenwert<T extends Baustein>(
   t: Methodenwerte,
   stunde: readonly string[],
+  funktionen: readonly string[],
   kandidaten: readonly T[],
   k: number,
   fest: ReadonlySet<string> = new Set()
 ): T[] {
   const kopf = kandidaten.slice(0, k);
-  const frei = kopf.filter((b) => !fest.has(b.kennung)).map((b, r) => ({ b, r, w: methodenwert(t, stunde, b) }));
+  const frei = kopf.filter((b) => !fest.has(b.kennung)).map((b, r) => ({ b, r, w: methodenwert(t, stunde, b) + phasenwert(t, funktionen, b.kennung) }));
   const rang = new Map([...frei].sort((a, c) => c.w - a.w || a.r - c.r).map((x, i) => [x.b.kennung, i]));
   frei.sort((a, c) => a.r + rang.get(a.b.kennung)! - (c.r + rang.get(c.b.kennung)!) || a.r - c.r);
   let j = 0;

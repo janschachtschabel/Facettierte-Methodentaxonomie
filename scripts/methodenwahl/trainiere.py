@@ -75,6 +75,51 @@ def synthetisch(eingang):
     return aus
 
 
+PHASEN = ['orientierung', 'erwerb', 'verstehen', 'anwendung', 'konsolidierung', 'problemloesen', 'metakognition', 'diagnose']
+ALPHA = 20
+
+
+def phasen(eingang, katalog):
+    """In welcher Lernphase steht eine Methode? Gezählt an den sicheren Zuordnungen der synthetischen Abläufe.
+
+    Je Methode die Anteile der acht Lernfunktionen. Wenige Beobachtungen werden mit ALPHA gedachten Beobachtungen zur Verteilung
+    gezogen, die Methoden mit denselben Lernfunktionen im Katalog im Mittel zeigen.
+    """
+    stellen = {d['fall']: [k for _, art, k, *_ in d['stellen'] if art == 'phase'] for d in zeilen(eingang, 'ablaeufe-stellen.jsonl')}
+    zahl, basis = collections.defaultdict(collections.Counter), collections.Counter()
+    for d in zeilen(eingang, 'sichere-zuordnungen.jsonl'):
+        offen = [p for p in d['phasen'] if p[2] is None]
+        if len(offen) != len(stellen[d['fall']]):
+            continue
+        fkt = {p[0]: p[2] for p in d['phasen']}
+        fkt.update({p[0]: x for p, x in zip(offen, stellen[d['fall']])})
+        basis.update(x for x in fkt.values() if x in PHASEN)
+        for art, k, _, nummern in d['elemente']:
+            orte = [fkt[n] for n in nummern if fkt.get(n) in PHASEN]
+            if art == 'methode' and k in katalog:
+                for x in orte:
+                    zahl[k][x] += 1 / len(orte)
+    lf = {k: [m.split('=')[1] for m in v['merkmale'] if m.startswith('lernfunktion=')] for k, v in katalog.items()}
+    # Verteilung nach Platz im Katalog: erste, zweite, weitere Lernfunktion, keine davon
+    platz = lambda k, x: min(lf[k].index(x), 2) if x in lf[k] else 3
+    summe, n = np.zeros(4), np.zeros(4)
+    for k, c in zahl.items():
+        g = sum(c.values())
+        if g >= ALPHA:
+            for x in PHASEN:
+                summe[platz(k, x)] += c[x] / g
+                n[platz(k, x)] += 1
+    anteil = summe / n
+    aus = {}
+    for k in katalog:
+        vor = np.array([anteil[platz(k, x)] for x in PHASEN])
+        c = np.array([zahl[k][x] for x in PHASEN])
+        p = (c + ALPHA * vor / vor.sum()) / (c.sum() + ALPHA)
+        aus[k] = {x: round(float(v), 3) for x, v in zip(PHASEN, p)}
+    g = sum(basis.values())
+    return {'basis': {x: round(basis[x] / g, 3) for x in PHASEN}, 'methoden': aus, 'beobachtet': {k: round(sum(c.values())) for k, c in zahl.items() if sum(c.values()) >= 0.5}}
+
+
 class Modell:
     """art: 'merkmale' (Stundenmerkmal × Methodenmerkmal) oder 'methode' (Stundenmerkmal × einzelne Methode, zum Vergleich)."""
 
@@ -126,7 +171,7 @@ class Modell:
     def werte(self, faelle):
         return self.b + (self.matrix(faelle) @ self.W) @ self.V.T
 
-    def tabelle(self, faelle, katalog):
+    def tabelle(self, faelle, katalog, phasenwerte):
         haeufig = {k for f in faelle for k in f['methoden']}
         gew = {}
         for i, x in enumerate(self.sm):
@@ -136,7 +181,7 @@ class Modell:
         grund = {k: round(float(v), 3) for k, v in zip(self.methoden, self.b) if k in katalog}
         nie = [v for k, v in grund.items() if k not in haeufig]
         return {'version': 1, 'hinweis': 'Erzeugt von scripts/methodenwahl/trainiere.py; nicht von Hand ändern.', 'faelle': len(faelle),
-                'grundNeu': round(float(np.median(nie)), 3), 'grund': grund, 'gewichte': gew}
+                'grundNeu': round(float(np.median(nie)), 3), 'grund': grund, 'gewichte': gew, 'phasen': phasenwerte}
 
 
 class Beliebt:
@@ -237,15 +282,16 @@ def hauptprogramm():
     katalog = json.load(open(kat, encoding='utf8'))
     if befehl == 'pruefen':
         return pruefen(eingang, katalog, aus)
-    W = wlo(eingang)
+    W, P = wlo(eingang), phasen(eingang, katalog)
+    P.pop('beobachtet') if befehl == 'falten' else None
     schreib = lambda t, p: json.dump(t, open(p, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     if befehl == 'schreiben':
-        return schreib(Modell(W, katalog).tabelle(W, katalog), aus)
+        return schreib(Modell(W, katalog).tabelle(W, katalog, P), aus)
     os.makedirs(aus, exist_ok=True)
     ort = falten(W)
     for i in range(5):
         t = [f for f, o in zip(W, ort) if o != i]
-        schreib(Modell(t, katalog).tabelle(t, katalog), os.path.join(aus, f'werte-{i}.json'))
+        schreib(Modell(t, katalog).tabelle(t, katalog, P), os.path.join(aus, f'werte-{i}.json'))
         with open(os.path.join(aus, f'faelle-{i}.jsonl'), 'w', encoding='utf8') as f:
             for x, o in zip(W, ort):
                 if o == i:
