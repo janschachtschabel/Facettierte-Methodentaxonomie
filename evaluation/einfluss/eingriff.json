@@ -1,0 +1,3207 @@
+{
+ "stand": "2026-12-25",
+ "seed": 20261225,
+ "min_faelle": 20,
+ "pruefsummen": {
+  "daten.jsonl": "c66d7c6a4f5816f816059288af98886fa9cf03508859161d18fdb0db63d42766"
+ },
+ "repo": "bdd0a09125d35bb71a2e643c4bbe575865e1616d",
+ "mit_text": {
+  "faelle": 470,
+  "passende_kette": 0.7915,
+  "felder": {
+   "ansatz": {
+    "faelle": 219,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.2302,
+      "tief": 0.1994,
+      "hoch": 0.2613
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.2302,
+      "tief": 0.1994,
+      "hoch": 0.2613
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1368,
+      "tief": 0.11,
+      "hoch": 0.1658
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1368,
+      "tief": 0.11,
+      "hoch": 0.1658
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "arbeitsgegenstand": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.2638,
+      "tief": 0.2255,
+      "hoch": 0.3021
+     },
+     "andere_methoden": {
+      "wert": 0.2638,
+      "tief": 0.2255,
+      "hoch": 0.3021
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0067,
+      "tief": 0.0019,
+      "hoch": 0.0123
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0383,
+      "tief": -0.0745,
+      "hoch": -0.0021
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1851,
+      "tief": 0.1511,
+      "hoch": 0.2213
+     },
+     "andere_methoden": {
+      "wert": 0.1851,
+      "tief": 0.1511,
+      "hoch": 0.2213
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.004,
+      "tief": 0.0009,
+      "hoch": 0.0083
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0106,
+      "tief": -0.0383,
+      "hoch": 0.0191
+     }
+    }
+   },
+   "ausgangspunkt": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.2319,
+      "tief": 0.1936,
+      "hoch": 0.2681
+     },
+     "andere_methoden": {
+      "wert": 0.2319,
+      "tief": 0.1936,
+      "hoch": 0.2681
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0035,
+      "tief": 0.0005,
+      "hoch": 0.0071
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0447,
+      "tief": -0.0787,
+      "hoch": -0.0128
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1447,
+      "tief": 0.1149,
+      "hoch": 0.1766
+     },
+     "andere_methoden": {
+      "wert": 0.1447,
+      "tief": 0.1149,
+      "hoch": 0.1766
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0019,
+      "tief": 0.0,
+      "hoch": 0.0049
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0298,
+      "tief": -0.0553,
+      "hoch": -0.0021
+     }
+    }
+   },
+   "begleitziel": {
+    "faelle": 30,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0617,
+      "tief": 0.015,
+      "hoch": 0.1233
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0617,
+      "tief": 0.015,
+      "hoch": 0.1233
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0533,
+      "tief": 0.0133,
+      "hoch": 0.11
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0533,
+      "tief": 0.0133,
+      "hoch": 0.11
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "bildungsstufe": {
+    "faelle": 429,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0023,
+      "tief": 0.0,
+      "hoch": 0.007
+     },
+     "andere_methoden": {
+      "wert": 0.2279,
+      "tief": 0.2038,
+      "hoch": 0.2515
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.2268,
+      "tief": 0.2033,
+      "hoch": 0.25
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0023,
+      "tief": 0.0,
+      "hoch": 0.007
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0057,
+      "tief": 0.0009,
+      "hoch": 0.0115
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0057,
+      "tief": 0.0009,
+      "hoch": 0.0115
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "engagement": {
+    "faelle": 26,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.2269,
+      "tief": 0.1423,
+      "hoch": 0.3115
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.2269,
+      "tief": 0.1423,
+      "hoch": 0.3115
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1462,
+      "tief": 0.0808,
+      "hoch": 0.2192
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1462,
+      "tief": 0.0808,
+      "hoch": 0.2192
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "fachausstattungArt": {
+    "faelle": 20,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.03,
+      "tief": 0.0,
+      "hoch": 0.08
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.03,
+      "tief": 0.0,
+      "hoch": 0.08
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "fachbereich": {
+    "faelle": 433,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0762,
+      "tief": 0.0531,
+      "hoch": 0.1016
+     },
+     "andere_methoden": {
+      "wert": 0.2504,
+      "tief": 0.2224,
+      "hoch": 0.2814
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1973,
+      "tief": 0.1746,
+      "hoch": 0.2201
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0416,
+      "tief": -0.0647,
+      "hoch": -0.0208
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0046,
+      "tief": 0.0,
+      "hoch": 0.0115
+     },
+     "andere_methoden": {
+      "wert": 0.0114,
+      "tief": 0.0045,
+      "hoch": 0.0202
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0074,
+      "tief": 0.0029,
+      "hoch": 0.013
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0023,
+      "tief": 0.0,
+      "hoch": 0.0069
+     }
+    }
+   },
+   "handlung": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.1957,
+      "tief": 0.1596,
+      "hoch": 0.2319
+     },
+     "andere_methoden": {
+      "wert": 0.2149,
+      "tief": 0.1786,
+      "hoch": 0.2514
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0232,
+      "tief": 0.0138,
+      "hoch": 0.0337
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0383,
+      "tief": -0.0702,
+      "hoch": -0.0106
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.134,
+      "tief": 0.1021,
+      "hoch": 0.1638
+     },
+     "andere_methoden": {
+      "wert": 0.1504,
+      "tief": 0.117,
+      "hoch": 0.1814
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0172,
+      "tief": 0.0088,
+      "hoch": 0.0266
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0149,
+      "tief": -0.0404,
+      "hoch": 0.0106
+     }
+    }
+   },
+   "hauptarbeitsform": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.2,
+      "tief": 0.166,
+      "hoch": 0.2362
+     },
+     "andere_methoden": {
+      "wert": 0.2,
+      "tief": 0.166,
+      "hoch": 0.2362
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0035,
+      "tief": 0.0005,
+      "hoch": 0.0079
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0404,
+      "tief": -0.0702,
+      "hoch": -0.0128
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1617,
+      "tief": 0.1298,
+      "hoch": 0.1957
+     },
+     "andere_methoden": {
+      "wert": 0.1617,
+      "tief": 0.1298,
+      "hoch": 0.1957
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0024,
+      "tief": 0.0,
+      "hoch": 0.0065
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0085,
+      "tief": -0.017,
+      "hoch": 0.034
+     }
+    }
+   },
+   "interaktion": {
+    "faelle": 91,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1941,
+      "tief": 0.1484,
+      "hoch": 0.244
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1941,
+      "tief": 0.1484,
+      "hoch": 0.244
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.137,
+      "tief": 0.0967,
+      "hoch": 0.181
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.137,
+      "tief": 0.0967,
+      "hoch": 0.181
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "lernfunktion": {
+    "faelle": 396,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "lernzielniveau": {
+    "faelle": 441,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.044,
+      "tief": 0.0338,
+      "hoch": 0.055
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.044,
+      "tief": 0.0338,
+      "hoch": 0.055
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0645,
+      "tief": 0.0524,
+      "hoch": 0.0772
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0645,
+      "tief": 0.0524,
+      "hoch": 0.0772
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "liefert": {
+    "faelle": 31,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0226,
+      "tief": 0.0,
+      "hoch": 0.05
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0226,
+      "tief": 0.0,
+      "hoch": 0.05
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0145,
+      "tief": 0.0,
+      "hoch": 0.0371
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0145,
+      "tief": 0.0,
+      "hoch": 0.0371
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "maxTechnik": {
+    "faelle": 279,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0036,
+      "tief": 0.0,
+      "hoch": 0.0108
+     },
+     "andere_methoden": {
+      "wert": 0.0591,
+      "tief": 0.0425,
+      "hoch": 0.0781
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0556,
+      "tief": 0.0394,
+      "hoch": 0.0729
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0036,
+      "tief": 0.0,
+      "hoch": 0.0108
+     },
+     "andere_methoden": {
+      "wert": 0.0253,
+      "tief": 0.014,
+      "hoch": 0.0378
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0217,
+      "tief": 0.0127,
+      "hoch": 0.0319
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0036,
+      "tief": 0.0,
+      "hoch": 0.0108
+     }
+    }
+   },
+   "planungsprofil": {
+    "faelle": 454,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "raum": {
+    "faelle": 37,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.3919,
+      "tief": 0.2838,
+      "hoch": 0.4986
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.3919,
+      "tief": 0.2838,
+      "hoch": 0.4986
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.027,
+      "tief": 0.0,
+      "hoch": 0.0811
+     },
+     "andere_methoden": {
+      "wert": 0.1081,
+      "tief": 0.0324,
+      "hoch": 0.2
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0973,
+      "tief": 0.0297,
+      "hoch": 0.1784
+     },
+     "passende_kette_differenz": {
+      "wert": 0.027,
+      "tief": 0.0,
+      "hoch": 0.0811
+     }
+    }
+   },
+   "raumBietet": {
+    "faelle": 29,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0931,
+      "tief": 0.0431,
+      "hoch": 0.1466
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0931,
+      "tief": 0.0431,
+      "hoch": 0.1466
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.4259,
+      "tief": 0.3103,
+      "hoch": 0.55
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.4259,
+      "tief": 0.3103,
+      "hoch": 0.55
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "raumzeit": {
+    "faelle": 31,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.1935,
+      "tief": 0.0645,
+      "hoch": 0.3226
+     },
+     "andere_methoden": {
+      "wert": 0.5634,
+      "tief": 0.4199,
+      "hoch": 0.6989
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.5441,
+      "tief": 0.407,
+      "hoch": 0.6774
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0645,
+      "tief": -0.1935,
+      "hoch": 0.0645
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0323,
+      "tief": 0.0,
+      "hoch": 0.0968
+     },
+     "andere_methoden": {
+      "wert": 0.2403,
+      "tief": 0.1129,
+      "hoch": 0.3855
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.2403,
+      "tief": 0.1129,
+      "hoch": 0.3855
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "reichweite": {
+    "faelle": 353,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0826,
+      "tief": 0.0645,
+      "hoch": 0.1012
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0826,
+      "tief": 0.0645,
+      "hoch": 0.1012
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0636,
+      "tief": 0.0489,
+      "hoch": 0.0797
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0636,
+      "tief": 0.0489,
+      "hoch": 0.0797
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "repraesentation": {
+    "faelle": 152,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1332,
+      "tief": 0.1036,
+      "hoch": 0.1625
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1332,
+      "tief": 0.1036,
+      "hoch": 0.1625
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0852,
+      "tief": 0.0589,
+      "hoch": 0.1138
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0852,
+      "tief": 0.0589,
+      "hoch": 0.1138
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "sozialform": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.1809,
+      "tief": 0.1447,
+      "hoch": 0.2128
+     },
+     "andere_methoden": {
+      "wert": 0.1809,
+      "tief": 0.1447,
+      "hoch": 0.2128
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0035,
+      "tief": 0.0005,
+      "hoch": 0.0072
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0298,
+      "tief": -0.0574,
+      "hoch": -0.0021
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1191,
+      "tief": 0.0915,
+      "hoch": 0.1489
+     },
+     "andere_methoden": {
+      "wert": 0.1191,
+      "tief": 0.0915,
+      "hoch": 0.1489
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0019,
+      "tief": 0.0,
+      "hoch": 0.0049
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0064,
+      "tief": -0.0298,
+      "hoch": 0.017
+     }
+    }
+   },
+   "stundenfunktion": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.1574,
+      "tief": 0.1255,
+      "hoch": 0.1894
+     },
+     "andere_methoden": {
+      "wert": 0.1574,
+      "tief": 0.1255,
+      "hoch": 0.1894
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0051,
+      "tief": 0.0011,
+      "hoch": 0.0101
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0447,
+      "tief": -0.0745,
+      "hoch": -0.017
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1,
+      "tief": 0.0745,
+      "hoch": 0.1277
+     },
+     "andere_methoden": {
+      "wert": 0.1,
+      "tief": 0.0745,
+      "hoch": 0.1277
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0019,
+      "tief": 0.0,
+      "hoch": 0.0049
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0064,
+      "tief": -0.0149,
+      "hoch": 0.0277
+     }
+    }
+   },
+   "stundenprodukt": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.1702,
+      "tief": 0.1383,
+      "hoch": 0.2043
+     },
+     "andere_methoden": {
+      "wert": 0.1702,
+      "tief": 0.1383,
+      "hoch": 0.2043
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0024,
+      "tief": 0.0,
+      "hoch": 0.0055
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0213,
+      "tief": -0.0511,
+      "hoch": 0.0085
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1191,
+      "tief": 0.0915,
+      "hoch": 0.1489
+     },
+     "andere_methoden": {
+      "wert": 0.1191,
+      "tief": 0.0915,
+      "hoch": 0.1489
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0009,
+      "tief": 0.0,
+      "hoch": 0.0026
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0064,
+      "tief": -0.0298,
+      "hoch": 0.017
+     }
+    }
+   },
+   "vorlauf": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.583,
+      "tief": 0.5383,
+      "hoch": 0.6255
+     },
+     "andere_methoden": {
+      "wert": 0.583,
+      "tief": 0.5383,
+      "hoch": 0.6255
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0162,
+      "tief": 0.0078,
+      "hoch": 0.0254
+     },
+     "passende_kette_differenz": {
+      "wert": -0.3957,
+      "tief": -0.4447,
+      "hoch": -0.3511
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1085,
+      "tief": 0.0809,
+      "hoch": 0.1362
+     },
+     "andere_methoden": {
+      "wert": 0.1085,
+      "tief": 0.0809,
+      "hoch": 0.1362
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0023,
+      "tief": 0.0,
+      "hoch": 0.0062
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0277,
+      "tief": -0.0511,
+      "hoch": -0.0043
+     }
+    }
+   },
+   "vorwissen": {
+    "faelle": 159,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0374,
+      "tief": 0.0236,
+      "hoch": 0.0531
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0374,
+      "tief": 0.0236,
+      "hoch": 0.0531
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0129,
+      "tief": 0.0047,
+      "hoch": 0.0226
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0129,
+      "tief": 0.0047,
+      "hoch": 0.0226
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "weltbezug": {
+    "faelle": 228,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1463,
+      "tief": 0.1208,
+      "hoch": 0.1713
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1463,
+      "tief": 0.1208,
+      "hoch": 0.1713
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1397,
+      "tief": 0.1156,
+      "hoch": 0.1656
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1397,
+      "tief": 0.1156,
+      "hoch": 0.1656
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "zeitMin": {
+    "faelle": 334,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.021,
+      "tief": 0.006,
+      "hoch": 0.0389
+     },
+     "andere_methoden": {
+      "wert": 0.4607,
+      "tief": 0.4317,
+      "hoch": 0.4893
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.45,
+      "tief": 0.4212,
+      "hoch": 0.4773
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": -0.012,
+      "hoch": 0.012
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.003,
+      "tief": 0.0,
+      "hoch": 0.009
+     },
+     "andere_methoden": {
+      "wert": 0.0082,
+      "tief": 0.0007,
+      "hoch": 0.0187
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0076,
+      "tief": 0.0007,
+      "hoch": 0.0169
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "zielart": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.2383,
+      "tief": 0.2,
+      "hoch": 0.2766
+     },
+     "andere_methoden": {
+      "wert": 0.2507,
+      "tief": 0.2118,
+      "hoch": 0.2911
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0172,
+      "tief": 0.0088,
+      "hoch": 0.0266
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0553,
+      "tief": -0.0872,
+      "hoch": -0.0234
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1809,
+      "tief": 0.1489,
+      "hoch": 0.217
+     },
+     "andere_methoden": {
+      "wert": 0.1824,
+      "tief": 0.15,
+      "hoch": 0.2181
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0048,
+      "tief": 0.0011,
+      "hoch": 0.0096
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0489,
+      "tief": -0.0809,
+      "hoch": -0.0213
+     }
+    }
+   }
+  },
+  "methoden_gold": {
+   "ausgang": 0.6287,
+   "szenarien": 40,
+   "felder": {
+    "arbeitsgegenstand": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "ausgangspunkt": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "bildungsstufe": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": -0.0613,
+      "tief": -0.1125,
+      "hoch": -0.0138
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "fachbereich": {
+     "szenarien": 36,
+     "tausch": {
+      "wert": -0.0583,
+      "tief": -0.1208,
+      "hoch": -0.0028
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "gruppe": {
+     "szenarien": 36,
+     "tausch": {
+      "wert": -0.0194,
+      "tief": -0.0417,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "handlung": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "hauptarbeitsform": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "lernfunktion": {
+     "szenarien": 24,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "lernzielniveau": {
+     "szenarien": 23,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": -0.0,
+      "tief": -0.0261,
+      "hoch": 0.0261
+     }
+    },
+    "planungsprofil": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "reichweite": {
+     "szenarien": 38,
+     "weg": {
+      "wert": -0.0132,
+      "tief": -0.0329,
+      "hoch": 0.0
+     }
+    },
+    "repraesentation": {
+     "szenarien": 22,
+     "tausch": {
+      "wert": -0.0273,
+      "tief": -0.0841,
+      "hoch": 0.025
+     },
+     "weg": {
+      "wert": -0.0182,
+      "tief": -0.0455,
+      "hoch": 0.0
+     }
+    },
+    "sozialform": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "stundenfunktion": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "stundenprodukt": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "vorlauf": {
+     "szenarien": 40,
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "zeitMin": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": -0.0738,
+      "tief": -0.1425,
+      "hoch": -0.0025
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "zielart": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   }
+  }
+ },
+ "ohne_text": {
+  "faelle": 470,
+  "passende_kette": 0.7915,
+  "felder": {
+   "ansatz": {
+    "faelle": 219,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.2815,
+      "tief": 0.2489,
+      "hoch": 0.3149
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.2815,
+      "tief": 0.2489,
+      "hoch": 0.3149
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.2056,
+      "tief": 0.1767,
+      "hoch": 0.2362
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.2056,
+      "tief": 0.1767,
+      "hoch": 0.2362
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "arbeitsgegenstand": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.2702,
+      "tief": 0.2298,
+      "hoch": 0.3106
+     },
+     "andere_methoden": {
+      "wert": 0.2702,
+      "tief": 0.2298,
+      "hoch": 0.3106
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0069,
+      "tief": 0.0027,
+      "hoch": 0.0119
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0404,
+      "tief": -0.0766,
+      "hoch": -0.0043
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1894,
+      "tief": 0.1532,
+      "hoch": 0.2277
+     },
+     "andere_methoden": {
+      "wert": 0.1894,
+      "tief": 0.1532,
+      "hoch": 0.2277
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0027,
+      "tief": 0.0005,
+      "hoch": 0.0053
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0106,
+      "tief": -0.0383,
+      "hoch": 0.0191
+     }
+    }
+   },
+   "ausgangspunkt": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.2298,
+      "tief": 0.1915,
+      "hoch": 0.2681
+     },
+     "andere_methoden": {
+      "wert": 0.2298,
+      "tief": 0.1915,
+      "hoch": 0.2681
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0056,
+      "tief": 0.0015,
+      "hoch": 0.0114
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0404,
+      "tief": -0.0745,
+      "hoch": -0.0085
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1468,
+      "tief": 0.117,
+      "hoch": 0.1787
+     },
+     "andere_methoden": {
+      "wert": 0.1468,
+      "tief": 0.117,
+      "hoch": 0.1787
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0031,
+      "tief": 0.0,
+      "hoch": 0.0083
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0277,
+      "tief": -0.0532,
+      "hoch": 0.0
+     }
+    }
+   },
+   "begleitziel": {
+    "faelle": 30,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0317,
+      "tief": 0.0067,
+      "hoch": 0.065
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0317,
+      "tief": 0.0067,
+      "hoch": 0.065
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0367,
+      "tief": 0.0067,
+      "hoch": 0.075
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0367,
+      "tief": 0.0067,
+      "hoch": 0.075
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "bildungsstufe": {
+    "faelle": 429,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0023,
+      "tief": 0.0,
+      "hoch": 0.007
+     },
+     "andere_methoden": {
+      "wert": 0.2102,
+      "tief": 0.187,
+      "hoch": 0.2332
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.2096,
+      "tief": 0.1864,
+      "hoch": 0.2322
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0023,
+      "tief": 0.0,
+      "hoch": 0.007
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0979,
+      "tief": 0.0815,
+      "hoch": 0.1148
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0979,
+      "tief": 0.0815,
+      "hoch": 0.1148
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "engagement": {
+    "faelle": 26,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.2538,
+      "tief": 0.1635,
+      "hoch": 0.3558
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.2538,
+      "tief": 0.1635,
+      "hoch": 0.3558
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1442,
+      "tief": 0.0692,
+      "hoch": 0.225
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1442,
+      "tief": 0.0692,
+      "hoch": 0.225
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "fachausstattungArt": {
+    "faelle": 20,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.01,
+      "tief": 0.0,
+      "hoch": 0.03
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.01,
+      "tief": 0.0,
+      "hoch": 0.03
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "fachbereich": {
+    "faelle": 433,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0393,
+      "tief": 0.0231,
+      "hoch": 0.0577
+     },
+     "andere_methoden": {
+      "wert": 0.311,
+      "tief": 0.2856,
+      "hoch": 0.3363
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.2909,
+      "tief": 0.2669,
+      "hoch": 0.3145
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0254,
+      "tief": -0.0439,
+      "hoch": -0.0092
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0185,
+      "tief": 0.0069,
+      "hoch": 0.0323
+     },
+     "andere_methoden": {
+      "wert": 0.2092,
+      "tief": 0.1864,
+      "hoch": 0.2323
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1975,
+      "tief": 0.1771,
+      "hoch": 0.2187
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0046,
+      "tief": -0.0046,
+      "hoch": 0.0139
+     }
+    }
+   },
+   "handlung": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.1957,
+      "tief": 0.1596,
+      "hoch": 0.2319
+     },
+     "andere_methoden": {
+      "wert": 0.2215,
+      "tief": 0.1847,
+      "hoch": 0.2568
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0317,
+      "tief": 0.0217,
+      "hoch": 0.0425
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0383,
+      "tief": -0.0702,
+      "hoch": -0.0106
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.134,
+      "tief": 0.1021,
+      "hoch": 0.1638
+     },
+     "andere_methoden": {
+      "wert": 0.1558,
+      "tief": 0.1234,
+      "hoch": 0.1874
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0222,
+      "tief": 0.0144,
+      "hoch": 0.0309
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0128,
+      "tief": -0.0383,
+      "hoch": 0.0128
+     }
+    }
+   },
+   "hauptarbeitsform": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.2,
+      "tief": 0.166,
+      "hoch": 0.2362
+     },
+     "andere_methoden": {
+      "wert": 0.2,
+      "tief": 0.166,
+      "hoch": 0.2362
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0041,
+      "tief": 0.0011,
+      "hoch": 0.0083
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0404,
+      "tief": -0.0702,
+      "hoch": -0.0128
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1617,
+      "tief": 0.1298,
+      "hoch": 0.1957
+     },
+     "andere_methoden": {
+      "wert": 0.1617,
+      "tief": 0.1298,
+      "hoch": 0.1957
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.002,
+      "tief": 0.0,
+      "hoch": 0.0049
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0085,
+      "tief": -0.017,
+      "hoch": 0.034
+     }
+    }
+   },
+   "interaktion": {
+    "faelle": 91,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.2991,
+      "tief": 0.2469,
+      "hoch": 0.356
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.2991,
+      "tief": 0.2469,
+      "hoch": 0.356
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1947,
+      "tief": 0.1451,
+      "hoch": 0.2476
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1947,
+      "tief": 0.1451,
+      "hoch": 0.2476
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "lernfunktion": {
+    "faelle": 396,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "lernzielniveau": {
+    "faelle": 441,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0427,
+      "tief": 0.033,
+      "hoch": 0.0533
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0427,
+      "tief": 0.033,
+      "hoch": 0.0533
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0415,
+      "tief": 0.0311,
+      "hoch": 0.052
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0415,
+      "tief": 0.0311,
+      "hoch": 0.052
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "liefert": {
+    "faelle": 31,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0468,
+      "tief": 0.0065,
+      "hoch": 0.1016
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0468,
+      "tief": 0.0065,
+      "hoch": 0.1016
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0387,
+      "tief": 0.0,
+      "hoch": 0.0871
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0387,
+      "tief": 0.0,
+      "hoch": 0.0871
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "maxTechnik": {
+    "faelle": 279,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0036,
+      "tief": 0.0,
+      "hoch": 0.0108
+     },
+     "andere_methoden": {
+      "wert": 0.0507,
+      "tief": 0.0367,
+      "hoch": 0.0663
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0486,
+      "tief": 0.036,
+      "hoch": 0.062
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0219,
+      "tief": 0.0133,
+      "hoch": 0.031
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0219,
+      "tief": 0.0133,
+      "hoch": 0.031
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "planungsprofil": {
+    "faelle": 454,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "raum": {
+    "faelle": 37,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.405,
+      "tief": 0.3005,
+      "hoch": 0.509
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.405,
+      "tief": 0.3005,
+      "hoch": 0.509
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.2595,
+      "tief": 0.1703,
+      "hoch": 0.3473
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.2595,
+      "tief": 0.1703,
+      "hoch": 0.3473
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "raumBietet": {
+    "faelle": 29,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1,
+      "tief": 0.0414,
+      "hoch": 0.169
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1,
+      "tief": 0.0414,
+      "hoch": 0.169
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.5276,
+      "tief": 0.4138,
+      "hoch": 0.6345
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.5276,
+      "tief": 0.4138,
+      "hoch": 0.6345
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "raumzeit": {
+    "faelle": 31,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.1613,
+      "tief": 0.0323,
+      "hoch": 0.2903
+     },
+     "andere_methoden": {
+      "wert": 0.5457,
+      "tief": 0.4145,
+      "hoch": 0.6785
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.5328,
+      "tief": 0.4054,
+      "hoch": 0.6608
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0968,
+      "tief": -0.1935,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1032,
+      "tief": 0.0387,
+      "hoch": 0.1758
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1032,
+      "tief": 0.0387,
+      "hoch": 0.1758
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "reichweite": {
+    "faelle": 353,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0652,
+      "tief": 0.0502,
+      "hoch": 0.0804
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0652,
+      "tief": 0.0502,
+      "hoch": 0.0804
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0534,
+      "tief": 0.0395,
+      "hoch": 0.0678
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0534,
+      "tief": 0.0395,
+      "hoch": 0.0678
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "repraesentation": {
+    "faelle": 152,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1718,
+      "tief": 0.1373,
+      "hoch": 0.2091
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1718,
+      "tief": 0.1373,
+      "hoch": 0.2091
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0912,
+      "tief": 0.0639,
+      "hoch": 0.1231
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0912,
+      "tief": 0.0639,
+      "hoch": 0.1231
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "sozialform": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.183,
+      "tief": 0.1468,
+      "hoch": 0.217
+     },
+     "andere_methoden": {
+      "wert": 0.183,
+      "tief": 0.1468,
+      "hoch": 0.217
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0038,
+      "tief": 0.001,
+      "hoch": 0.0073
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0277,
+      "tief": -0.0553,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1191,
+      "tief": 0.0915,
+      "hoch": 0.1489
+     },
+     "andere_methoden": {
+      "wert": 0.1191,
+      "tief": 0.0915,
+      "hoch": 0.1489
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0015,
+      "tief": 0.0,
+      "hoch": 0.0034
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0064,
+      "tief": -0.0298,
+      "hoch": 0.017
+     }
+    }
+   },
+   "stundenfunktion": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.1574,
+      "tief": 0.1255,
+      "hoch": 0.1894
+     },
+     "andere_methoden": {
+      "wert": 0.1574,
+      "tief": 0.1255,
+      "hoch": 0.1894
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0084,
+      "tief": 0.0034,
+      "hoch": 0.0148
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0426,
+      "tief": -0.0702,
+      "hoch": -0.0149
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1,
+      "tief": 0.0745,
+      "hoch": 0.1277
+     },
+     "andere_methoden": {
+      "wert": 0.1,
+      "tief": 0.0745,
+      "hoch": 0.1277
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0015,
+      "tief": 0.0,
+      "hoch": 0.004
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0085,
+      "tief": -0.0128,
+      "hoch": 0.0298
+     }
+    }
+   },
+   "stundenprodukt": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.1723,
+      "tief": 0.1404,
+      "hoch": 0.2064
+     },
+     "andere_methoden": {
+      "wert": 0.1723,
+      "tief": 0.1404,
+      "hoch": 0.2064
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0038,
+      "tief": 0.0011,
+      "hoch": 0.0073
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0213,
+      "tief": -0.0511,
+      "hoch": 0.0085
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1213,
+      "tief": 0.0936,
+      "hoch": 0.1511
+     },
+     "andere_methoden": {
+      "wert": 0.1213,
+      "tief": 0.0936,
+      "hoch": 0.1511
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0036,
+      "tief": 0.0004,
+      "hoch": 0.009
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0064,
+      "tief": -0.0298,
+      "hoch": 0.017
+     }
+    }
+   },
+   "vorlauf": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.5851,
+      "tief": 0.5404,
+      "hoch": 0.6277
+     },
+     "andere_methoden": {
+      "wert": 0.5851,
+      "tief": 0.5404,
+      "hoch": 0.6277
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0206,
+      "tief": 0.0132,
+      "hoch": 0.0291
+     },
+     "passende_kette_differenz": {
+      "wert": -0.3936,
+      "tief": -0.4426,
+      "hoch": -0.3447
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1106,
+      "tief": 0.083,
+      "hoch": 0.1383
+     },
+     "andere_methoden": {
+      "wert": 0.1106,
+      "tief": 0.083,
+      "hoch": 0.1383
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0046,
+      "tief": 0.0009,
+      "hoch": 0.0104
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0255,
+      "tief": -0.0511,
+      "hoch": -0.0021
+     }
+    }
+   },
+   "vorwissen": {
+    "faelle": 159,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0425,
+      "tief": 0.027,
+      "hoch": 0.0594
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0425,
+      "tief": 0.027,
+      "hoch": 0.0594
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.0189,
+      "tief": 0.0079,
+      "hoch": 0.0318
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0189,
+      "tief": 0.0079,
+      "hoch": 0.0318
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "weltbezug": {
+    "faelle": 228,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1823,
+      "tief": 0.1549,
+      "hoch": 0.2121
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1823,
+      "tief": 0.1549,
+      "hoch": 0.2121
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "andere_methoden": {
+      "wert": 0.1905,
+      "tief": 0.1634,
+      "hoch": 0.2169
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.1905,
+      "tief": 0.1634,
+      "hoch": 0.2169
+     },
+     "passende_kette_differenz": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   },
+   "zeitMin": {
+    "faelle": 334,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.021,
+      "tief": 0.006,
+      "hoch": 0.0389
+     },
+     "andere_methoden": {
+      "wert": 0.4311,
+      "tief": 0.4013,
+      "hoch": 0.4612
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.4222,
+      "tief": 0.3935,
+      "hoch": 0.4509
+     },
+     "passende_kette_differenz": {
+      "wert": 0.003,
+      "tief": -0.006,
+      "hoch": 0.015
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.018,
+      "tief": 0.006,
+      "hoch": 0.0329
+     },
+     "andere_methoden": {
+      "wert": 0.3522,
+      "tief": 0.3174,
+      "hoch": 0.3871
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.3462,
+      "tief": 0.3133,
+      "hoch": 0.3809
+     },
+     "passende_kette_differenz": {
+      "wert": 0.003,
+      "tief": -0.006,
+      "hoch": 0.015
+     }
+    }
+   },
+   "zielart": {
+    "faelle": 470,
+    "tausch": {
+     "andere_kette": {
+      "wert": 0.2404,
+      "tief": 0.2021,
+      "hoch": 0.2809
+     },
+     "andere_methoden": {
+      "wert": 0.2571,
+      "tief": 0.2198,
+      "hoch": 0.2972
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0227,
+      "tief": 0.0147,
+      "hoch": 0.0314
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0574,
+      "tief": -0.0894,
+      "hoch": -0.0255
+     }
+    },
+    "weg": {
+     "andere_kette": {
+      "wert": 0.1766,
+      "tief": 0.1447,
+      "hoch": 0.2128
+     },
+     "andere_methoden": {
+      "wert": 0.1782,
+      "tief": 0.1463,
+      "hoch": 0.2138
+     },
+     "andere_methoden_feste_kette": {
+      "wert": 0.0079,
+      "tief": 0.0032,
+      "hoch": 0.0141
+     },
+     "passende_kette_differenz": {
+      "wert": -0.0447,
+      "tief": -0.0766,
+      "hoch": -0.017
+     }
+    }
+   }
+  },
+  "methoden_gold": {
+   "ausgang": 0.58,
+   "szenarien": 40,
+   "felder": {
+    "arbeitsgegenstand": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "ausgangspunkt": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "bildungsstufe": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": -0.0613,
+      "tief": -0.1163,
+      "hoch": -0.0088
+     },
+     "weg": {
+      "wert": -0.0488,
+      "tief": -0.0938,
+      "hoch": -0.0063
+     }
+    },
+    "fachbereich": {
+     "szenarien": 36,
+     "tausch": {
+      "wert": -0.0417,
+      "tief": -0.1111,
+      "hoch": 0.0292
+     },
+     "weg": {
+      "wert": 0.0375,
+      "tief": -0.0139,
+      "hoch": 0.0861
+     }
+    },
+    "gruppe": {
+     "szenarien": 36,
+     "tausch": {
+      "wert": -0.0056,
+      "tief": -0.0167,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": -0.0208,
+      "tief": -0.0486,
+      "hoch": 0.0
+     }
+    },
+    "handlung": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "hauptarbeitsform": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "lernfunktion": {
+     "szenarien": 24,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "lernzielniveau": {
+     "szenarien": 23,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0087,
+      "tief": 0.0,
+      "hoch": 0.0261
+     }
+    },
+    "planungsprofil": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "reichweite": {
+     "szenarien": 38,
+     "weg": {
+      "wert": 0.0237,
+      "tief": 0.0053,
+      "hoch": 0.0487
+     }
+    },
+    "repraesentation": {
+     "szenarien": 22,
+     "tausch": {
+      "wert": -0.0409,
+      "tief": -0.0955,
+      "hoch": 0.0114
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": -0.0341,
+      "hoch": 0.0341
+     }
+    },
+    "sozialform": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "stundenfunktion": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "stundenprodukt": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "vorlauf": {
+     "szenarien": 40,
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    },
+    "zeitMin": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": -0.0675,
+      "tief": -0.1325,
+      "hoch": 0.0013
+     },
+     "weg": {
+      "wert": -0.065,
+      "tief": -0.125,
+      "hoch": -0.0013
+     }
+    },
+    "zielart": {
+     "szenarien": 40,
+     "tausch": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     },
+     "weg": {
+      "wert": 0.0,
+      "tief": 0.0,
+      "hoch": 0.0
+     }
+    }
+   }
+  }
+ }
+}

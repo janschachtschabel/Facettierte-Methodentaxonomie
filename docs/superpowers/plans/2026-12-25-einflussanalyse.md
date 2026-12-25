@@ -44,7 +44,11 @@ Ziel: zielart, handlung. Verlauf: ausgangspunkt, arbeitsgegenstand, hauptarbeits
 - Eine fehlende Methode in den Abläufen heißt nicht, dass sie nicht vorkommt.
 
 ## Schritte
-- [ ] `scripts/einfluss/shapley.py` mit Tests (bekannte Lösung, Summe der Anteile, Rauschmerkmal nahe null)
-- [ ] `scripts/einfluss/daten.py` und `zusammenhang.py` (Kette und Methoden)
-- [ ] `scripts/einfluss/eingriff.mts` und `eingriff.py`
-- [ ] Bericht, Prüfsummen, Aufruf zum Nachrechnen; CI führt die Tests aus
+- [x] `scripts/einfluss/shapley.py` mit Tests (bekannte Lösung, Summe der Anteile, Rauschmerkmal nahe null)
+- [x] `scripts/einfluss/daten.py` und `zusammenhang.py` (Kette und Methoden)
+- [x] `scripts/einfluss/eingriff.mts` und `eingriff.py`
+- [x] Bericht, Prüfsummen, Aufruf zum Nachrechnen; CI führt die Tests aus
+
+## Änderungen nach Beginn der Rechnung
+- **Bereiche (25.12., nach dem ersten Lauf):** Die reinen Bootstrap-Quantile lagen systematisch unter den Punktwerten, weil jede Ziehung nur rund 63 % verschiedene Fälle zum Lernen enthält. Verwendet wird die Streuung der Ziehungen um ihren Mittelwert, angelegt am Punktwert. Punktwerte und Rangfolge ändern sich dadurch nicht.
+- **Verteilungen (25.12., Wunsch von Jan):** beschreibender Teil über Ketten, Methoden, Phasenzahl, Stufen, Fächer, Handlungen, Hilfen, Ansätze und Passung (`scripts/einfluss/verteilung.py`).
