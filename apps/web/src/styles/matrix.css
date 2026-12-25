@@ -26,7 +26,7 @@
 }
 .mx-verweis {
   margin: var(--s2) 0 0;
-  font: 500 13.5px/1.5 var(--display);
+  font: 500 13px/1.5 var(--display);
   color: var(--ink-2);
 }
 .mx-verweis a,
@@ -114,7 +114,7 @@
   border-radius: 18px;
   background: var(--surface);
   color: var(--ink);
-  font: 500 12.5px/1.25 var(--display);
+  font: 500 13px/1.25 var(--display);
   text-align: left;
   cursor: pointer;
   transition: transform 150ms var(--mx-ease);
@@ -173,7 +173,7 @@
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--ink-2);
-  font: 600 11.5px/1.4 var(--display);
+  font: 600 12px/1.4 var(--display);
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -206,7 +206,7 @@
   border-radius: var(--mx-r);
   background: var(--surface);
   color: var(--ink);
-  font: 400 13.5px/1.4 var(--text);
+  font: 400 13px/1.4 var(--text);
 }
 .mx-eingabe:focus {
   outline: 0;
@@ -326,7 +326,7 @@
   align-items: center;
   flex-wrap: wrap;
   margin: var(--s3) 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--ink-2);
 }
 .mx-tafel {
@@ -367,7 +367,7 @@ ol.mx-liste .mx-massnahme-name::before {
   font-variant-numeric: tabular-nums;
 }
 .mx-massnahme-name {
-  font: 700 14.5px/1.3 var(--display);
+  font: 700 14px/1.3 var(--display);
 }
 .mx-massnahme-bereich {
   margin-top: 2px;
@@ -500,11 +500,11 @@ ol.mx-liste .mx-massnahme-name::before {
 }
 .mx-tab-name {
   display: block;
-  font: 600 12.5px/1.3 var(--display);
+  font: 600 13px/1.3 var(--display);
 }
 .mx-tab-bereich {
   display: block;
-  font: 500 11.5px/1.3 var(--display);
+  font: 500 12px/1.3 var(--display);
   color: var(--ink-2);
 }
 .mx-tab-kopf {
@@ -525,7 +525,7 @@ ol.mx-liste .mx-massnahme-name::before {
   text-align: center;
 }
 .mx-tab-summe {
-  font: 700 12.5px/1 var(--display);
+  font: 700 13px/1 var(--display);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -534,7 +534,7 @@ ol.mx-liste .mx-massnahme-name::before {
   position: sticky;
   left: 0;
   background: var(--surface-2);
-  font: 700 12.5px/1.3 var(--display);
+  font: 700 13px/1.3 var(--display);
   text-align: left;
 }
 
@@ -559,7 +559,7 @@ ol.mx-liste .mx-massnahme-name::before {
 /* Leerer Zustand */
 .mx-leer h2 {
   margin: 0 0 var(--s2);
-  font: 700 17.5px/1.3 var(--display);
+  font: 700 18px/1.3 var(--display);
 }
 .mx-leer ol {
   margin: 0;

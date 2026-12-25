@@ -73,15 +73,6 @@ function Rahmen({ children }: { children: React.ReactNode }) {
 
   const fuss = (
     <>
-      {bundle && (
-        <span
-          className="status-badge"
-          title={`Katalog v${bundle.version} · Hash ${bundle.versionHash.slice(0, 8)} · ${fromCache ? 'aus Browser-Cache (abgeglichen)' : 'frisch geladen'}`}
-        >
-          <span className="status-punkt" data-stand={fromCache ? 'cache' : 'live'} aria-hidden="true" />
-          {fromCache ? 'Cache' : 'Live'}
-        </span>
-      )}
       <button
         type="button"
         className="btn btn-sm"
@@ -169,7 +160,9 @@ function Rahmen({ children }: { children: React.ReactNode }) {
             <div className="wrap footer-inner">
               <div>
                 <strong>{APP_NAME}</strong> · Grundlage: Facettierte Methodentaxonomie (FMT)
-                {bundle?.version ? ` · Version ${bundle.version}` : ''}
+                {bundle?.version && (
+                  <span title={`Hash ${bundle.versionHash.slice(0, 8)} · ${fromCache ? 'aus Browser-Cache (abgeglichen)' : 'frisch geladen'}`}> · Version {bundle.version}</span>
+                )}
                 <br />
                 Inhalte, Daten, Vokabulare &amp; Grafiken:{' '}
                 <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noreferrer">

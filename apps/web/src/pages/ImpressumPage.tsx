@@ -31,7 +31,7 @@ function ContactForm({ address }: { address: string | null | undefined }) {
 
   return (
     <form className="contact-form" onSubmit={submit}>
-      <p className="muted" style={{ margin: 0, fontSize: 14.5 }}>
+      <p className="muted" style={{ margin: 0, fontSize: 14 }}>
         Das Formular verschickt nichts selbst: Es öffnet dein E-Mail-Programm mit der vorbereiteten Nachricht, und du
         sendest sie von dort ab. Diese Website empfängt und speichert den Text nicht.
       </p>
@@ -101,7 +101,7 @@ export function ImpressumPage() {
       </h2>
       <ContactForm address={address} />
 
-      <p className="muted" style={{ fontSize: 14.5, marginTop: 20 }}>
+      <p className="muted" style={{ fontSize: 14, marginTop: 20 }}>
         Wie mit deiner E-Mail umgegangen wird, steht in der <Link to="/datenschutz">Datenschutzerklärung</Link>. Für
         die Nutzung des Szenariobaukastens gelten die <Link to="/nutzungsbedingungen">Nutzungsbedingungen</Link>.
       </p>

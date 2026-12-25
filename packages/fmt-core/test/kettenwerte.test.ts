@@ -40,6 +40,23 @@ describe('Wertebasierte Kettenwahl', () => {
     expect(r?.kette).toBe('a');
   });
 
+  it('gelesene Merkmale zählen mit ihrer Wahrscheinlichkeit, nicht nur der stärkste Wert', () => {
+    const v = { stundenfunktion: { diagnose: 0.5, ueben: 0.5 }, ausgangspunkt: { lernstand: 1 }, sozialform: { einzeln: 1 } };
+    const hart = { stundenfunktion: 'diagnose', ausgangspunkt: 'lernstand', sozialform: 'einzeln' };
+    const beitrag = (r: ReturnType<typeof werteKette>) => r?.gruende.find((g) => g.feld === 'stundenfunktion')?.beitrag ?? 0;
+    const weich = werteKette(klein, {}, undefined, v);
+    expect(weich?.kette).toBe('d');
+    expect(beitrag(weich)).toBeCloseTo(beitrag(werteKette(klein, hart)) / 2);
+  });
+
+  it('eine Verteilung ersetzt den einzelnen Wert desselben Merkmals und nennt jedes Merkmal nur einmal als Grund', () => {
+    const v = { stundenfunktion: { diagnose: 0.9, neu: 0.1 }, ausgangspunkt: { lernstand: 0.6, neu: 0.4 }, sozialform: { einzeln: 1 } };
+    const r = werteKette(klein, { stundenfunktion: 'neu' }, undefined, v);
+    expect(r?.kette).toBe('d');
+    const felder = r?.gruende.map((g) => g.feld) ?? [];
+    expect(new Set(felder).size).toBe(felder.length);
+  });
+
   it('unbekannte Werte tragen nichts bei und werfen nicht', () => {
     const r = werteKette(klein, { stundenfunktion: 'diagnose', ausgangspunkt: 'neu', sozialform: 'neu' });
     expect(r?.kette).toBe('d');

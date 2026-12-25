@@ -243,10 +243,11 @@ export function DifferentiationPage() {
         platzhalter="z. B. Sprache, Konzentration"
         segment={
           <ul className="kat-segment" role="group" aria-label="Ansicht">
-            {([['matrix', 'Matrix nutzen'], ['regeln', `Teilgruppen-Regeln (${art.anzahl ?? '…'})`]] as const).map(([id, text]) => (
+            {([['matrix', 'Matrix nutzen', null], ['regeln', 'Teilgruppen-Regeln', art.anzahl ?? '…']] as const).map(([id, text, n]) => (
               <li key={id}>
                 <button type="button" aria-pressed={ansicht === id} onClick={() => zeigeAnsicht(id)}>
                   {text}
+                  {n !== null && <span className="kat-anzahl"> ({n})</span>}
                 </button>
               </li>
             ))}

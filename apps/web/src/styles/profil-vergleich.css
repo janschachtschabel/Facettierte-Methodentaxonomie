@@ -126,7 +126,7 @@
   border: 1px solid var(--ink-2);
   border-radius: 4px;
   font-family: var(--display);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1;
   color: var(--ink);
@@ -209,14 +209,14 @@
   color: var(--ink);
 }
 .pv-merkmal .suchkern-kennung {
-  font-size: 10.5px;
+  font-size: 11px;
 }
 .pv-status {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   font-family: var(--display);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-2);
 }
 .pv-zeile--gleich .pv-status,
@@ -242,7 +242,7 @@
 }
 .pv-balken-seite {
   font-family: var(--display);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -281,7 +281,7 @@
   justify-content: space-between;
   margin-left: 20px;
   font-family: var(--display);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }

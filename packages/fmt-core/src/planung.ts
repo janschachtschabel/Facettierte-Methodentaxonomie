@@ -47,6 +47,8 @@ export interface TextsignaleEingang {
   felder?: Record<string, unknown>;
   /** Methods whose learning action fits the one read from the text, best first. */
   bevorzugt?: string[];
+  /** Features the reader read, each value with its probability (for the chain choice). */
+  merkmalsverteilung?: Record<string, Record<string, number>>;
 }
 
 const leer = (v: unknown) => v == null || v === '' || (Array.isArray(v) && !v.length);
@@ -71,6 +73,10 @@ export function mitTextsignalen(req: MatchRequest, sig: TextsignaleEingang | nul
   }
   if (sig.semanticScores && !out.semanticScores) out.semanticScores = sig.semanticScores;
   if (sig.bevorzugt?.length && !out.bevorzugt?.length) out.bevorzugt = sig.bevorzugt;
+  if (sig.merkmalsverteilung && !out.merkmalsverteilung && leer(req.zieltyp)) {
+    const offen = Object.entries(sig.merkmalsverteilung).filter(([feld]) => leer((req as Record<string, unknown>)[feld]));
+    if (offen.length) out.merkmalsverteilung = Object.fromEntries(offen);
+  }
   return out;
 }
 

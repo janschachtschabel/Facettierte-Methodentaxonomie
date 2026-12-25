@@ -793,3 +793,119 @@ Vorhersagen und Nachweis: `metriken-…-final-s*.json`, `vorhersagen-v5-geistber
 **Zielart vorgegeben, übrige Merkmale aus dem Leser.** Bisher las der Server gar nicht, sobald Zielart oder Kette vorgegeben waren. Gemessen mit den
 Vorhersagen von `v5-geistbert-base-voll-s42` und der richtigen Zielart als Vorgabe (704 Fälle): nicht lesen 70,5 %, lesen 74,0 %, Abstand +3,6
 (−0,1 bis +7,2); WLO +1,3 (−3,0 bis +5,7), geschrieben +8,1 (+0,9 bis +15,0). Seitdem liest der Server auch dann, nur nicht bei vorgegebener Kette.
+
+## Kettenwahl: Gewichtstabelle und Leser zusammen (25.12.2026)
+
+Der Leser schätzt neben den Stundenmerkmalen auch die Kette selbst (Kopf `kette`). Bisher nutzte die App nur die Merkmale. Gemessen mit den
+Vorhersagen `v5-geistbert-base-voll-s*` (13 Merkmale, Seeds 42, 7, 13), 704 Testfälle, Tabellen je Gruppe ohne die geprüften Fälle.
+
+**Vergleich ohne App** (Mittel der drei Seeds, passende Kette in %, WLO / geschrieben / alle)
+
+| Weg | Ergebnis |
+|---|---|
+| Regeln und Mustererkennung, ohne Leser | 66,6 / 33,3 / 55,5 |
+| nur Kettenkopf von GeistBERT | 76,6 / 74,1 / 75,7 |
+| Tabelle mit gelesenen Merkmalen | 77,8 / 64,4 / 73,3 |
+| **Tabelle × Kettenkopf, gleiche Gewichte** | **80,6 / 75,5 / 78,9** |
+| dazu Stimme der Regeln (0,5 / 1) | 80,4 / 76,1 / 78,9 und 80,9 / 76,2 / 79,3 |
+| dazu n-Gramm-Modell (0,5) | 80,9 / 75,5 / 79,1 |
+| Tabelle mit Wahrscheinlichkeiten statt festen Werten | 80,9 / 76,5 / 79,5 |
+
+Die Mischung ist gesichert besser als der Kettenkopf allein (+3,1; +1,3 bis +5,0). Regeln, n-Gramme und weiche Werte bringen darüber hinaus nichts
+Gesichertes (höchstens +0,6; 0,0 bis +1,2) und bleiben deshalb weg.
+
+**In der App** gemessen kam die Mischung auf 79,5 / 74,2 / 77,7 (bisher 75,5 / 61,3 / 70,7), mit den drei 20-Merkmale-Modellen auf 79,7 / 73,6 / 77,7
+(bisher 75,0 / 63,7 / 71,2). In jedem der sechs Läufe gesichert besser.
+
+**Entscheidung (Jan, 25.12.2026): nicht übernommen.** Die Zuordnung soll möglichst über die Merkmale laufen, damit sie erklärbar bleibt. Der
+Kettenkopf nennt eine Kette, aber keinen Grund. Er läuft nur zur Kontrolle mit und wird in der App als abweichende Schätzung angezeigt.
+
+## Kettenwahl nur über Merkmale, mit Wahrscheinlichkeiten (25.12.2026)
+
+Die Gewichtstabelle rechnet jetzt mit allen gelesenen Werten je Merkmal, gewichtet mit ihrer Wahrscheinlichkeit, statt nur mit dem stärksten Wert ab
+0,5. Unsicher Gelesenes wiegt damit weniger. Die Gewichte selbst sind unverändert. In der App, `v5-geistbert-base-voll-s*`:
+
+| Seed | bisher (WLO / geschrieben / alle) | mit Wahrscheinlichkeiten | Abstand alle |
+|---|---|---|---|
+| 42 | 75,1 / 62,0 / 70,7 | 76,6 / 65,8 / 73,0 | +2,3 (+0,4 bis +4,1) |
+| 7 | 75,3 / 61,5 / 70,7 | 76,6 / 65,0 / 72,7 | +2,0 (0,0 bis +4,0) |
+| 13 | 76,0 / 60,3 / 70,7 | 78,1 / 68,4 / 74,9 | +4,1 (+2,3 bis +6,1) |
+| Mittel | 75,5 / 61,3 / 70,7 | 77,1 / 66,4 / 73,5 | |
+
+Auf WLO allein ist der Vorsprung in zwei der drei Läufe nicht gesichert.
+
+**Was das Erkennen der Merkmale begrenzt** (außerhalb der App, dieselben 704 Fälle)
+
+- Die Merkmalsetiketten der Testfälle sind reine Haiku-Lesungen. Mit ihnen statt der GeistBERT-Lesung trifft die Tabelle 78,3 %. Dieselbe
+  Lesart steckt auch in den Trainingsfällen der Tabelle, das begünstigt Haiku.
+- An 127 Fällen mit Fable-Lesung, gleicher Wert in % (Haiku–Fable / GeistBERT–Haiku / GeistBERT–Fable, Seed 42): Ausgangspunkt 85 / 76 / 81,
+  Arbeitsgegenstand 76 / 77 / 67, Hauptarbeitsform 69 / 56 / 66, Stundenprodukt 66 / 53 / 74, Stundenfunktion 94 / 84 / 87, Sozialform 72 / 57 / 54.
+- n-Gramme, logistische Regression auf Vektoren und nächste Nachbarn (Trainingsdaten „alle“) als Zusatz ändern die Merkmale um höchstens rund zwei
+  Punkte in beide Richtungen; stark gewichtet schaden sie.
+- Feste Textregeln gibt es nur für Zielart und Lernhandlung. Wo sie etwas lesen, liegen sie unter GeistBERT: Zielart WLO 53 gegen 60 %, geschrieben
+  35 gegen 63 %; Lernhandlung 41 gegen 51 % und 42 gegen 59 %.
+
+**Was die Gewichtung begrenzt** (außerhalb der App; Mittel der drei Seeds, WLO / geschrieben / alle)
+
+| Tabelle, jeweils mit Wahrscheinlichkeiten | Ergebnis | gegen heutige Gewichte mit festen Werten |
+|---|---|---|
+| heutige Gewichte | 78,0 / 67,9 / 74,7 | +1,8 (+0,8 bis +3,1) |
+| dazu 34.689 Abläufe und 2.028 WLO-Fälle (Gold-Fälle 20fach, WLO 3fach) | 77,4 / 72,1 / 75,6 | +2,8 (+0,8 bis +5,0) |
+| dazu sechs Merkmalspaare | 77,4 / 72,8 / 75,9 | +3,0 (+0,9 bis +5,2) |
+
+Weitere Merkmale zur zweiten Zeile, als Etikett gesetzt: Ansatz +1,2 (−0,1 bis +2,6), Lernzielniveau +1,1 (0,0 bis +2,2), alle sechs +1,5 (−0,3 bis
++3,3); Weltbezug, Repräsentation, Vorwissen und Anleitungsgrad einzeln nichts. Alle Varianten wurden am selben Testsatz verglichen; übernommen
+sind bisher nur die Wahrscheinlichkeiten.
+
+## Unabhängiger Maßstab: zwei Sonnet-Lesungen des Testsatzes (25.12.2026)
+
+Sonnet 5.6 hat alle 710 Testfälle zweimal unabhängig gelesen und je Wert die Grundlage angegeben (2 = im Text genannt, 1 = erschlossen, 0 = nur
+vermutet). Auftrag: `../llm/neun-merkmale-grundlage-AUFTRAG.md`, Werte: `../llm/neun-merkmale-sonnet-zweifach.jsonl` (SHA-256 f93b6cc6…), 1,12 Mio. Tokens.
+Die Kette stand nicht im Auftrag, Merkmale und Gold-Kette sind also getrennt entstanden. Nachrechnen: `scripts/kettenfix/vergleich/merkmale_messen.py`.
+
+Beide Lesungen gleich in % (WLO / geschrieben): Vorlauf 99,8 / 100, Stundenfunktion 95,1 / 94,6, Stundenprodukt 92,3 / 90,8, Ausgangspunkt 92,1 / 92,5,
+Hauptarbeitsform 90,6 / 96,7, Zielart 90,2 / 92,5, Arbeitsgegenstand 88,1 / 93,8, Lernhandlung 85,1 / 88,3, Sozialform 83,6 / 89,2.
+
+**GeistBERT (13 Merkmale, drei Seeds) gegen den gemeinsamen Wert, in % (Fälle), WLO**
+
+| Merkmal | alle | im Text genannt | erschlossen | nur vermutet |
+|---|---|---|---|---|
+| Zielart | 79 (424) | 98 (130) | 73 (265) | 48 (29) |
+| Ausgangspunkt | 82 (433) | 95 (201) | 71 (212) | 57 (20) |
+| Arbeitsgegenstand | 76 (414) | 94 (103) | 72 (276) | 59 (35) |
+| Hauptarbeitsform | 69 (426) | 94 (65) | 68 (271) | 56 (90) |
+| Vorlauf | 98 (469) | 91 (45) | 99 (416) | 100 (8) |
+| Stundenfunktion | 87 (447) | 89 (87) | 88 (333) | 70 (27) |
+| Stundenprodukt | 78 (434) | 87 (61) | 81 (264) | 65 (109) |
+| Lernhandlung | 62 (400) | 82 (119) | 57 (229) | 39 (52) |
+| Sozialform | 42 (393) | 76 (42) | 52 (94) | 33 (257) |
+
+Was im Text steht, liest GeistBERT auf WLO-Plänen meist richtig. Schwach ist es, wo erschlossen werden muss. Die Sozialform nennt der Text in 68 % der
+WLO-Fälle gar nicht. Geschriebene Fälle: genannt 62 (Stundenfunktion) bis 94 % (Zielart).
+
+**Passende Kette nur aus Merkmalen in %** (WLO / geschrieben / alle, außerhalb der App)
+
+| Merkmale gelesen von | heutige Tabelle | dazu 34.689 Abläufe und 2.028 WLO-Fälle |
+|---|---|---|
+| Haiku | 78,5 / 77,4 / 78,1 | 76,8 / 77,4 / 77,0 |
+| Sonnet, beide Lesungen | 80,0 / 72,6 / 77,6 | 78,7 / 81,2 / 79,5 |
+| GeistBERT, mit Wahrscheinlichkeiten | 77,6 / 67,9 / 74,4 | 77,2 / 72,1 / 75,5 |
+
+Allein über Merkmale sind also rund 80 % erreichbar, etwa so viel wie mit der nicht erklärbaren Mischung. Rund vier Punkte davon fehlen beim Lesen.
+
+**Welche Merkmale tragen die Kette?** 2.027 WLO-Fälle mit Sonnet-Etiketten, fünffach geprüft, ohne Testfälle; passende Kette mit allen neun 93,9 %.
+
+| Merkmal weggelassen | Punkte | Merkmal zusätzlich | Punkte |
+|---|---|---|---|
+| Arbeitsgegenstand | −3,2 ± 0,9 | Bildungsstufe | +0,5 ± 0,6 |
+| Hauptarbeitsform | −3,2 ± 0,9 | Planungsprofil | +0,5 ± 0,6 |
+| Zielart | −2,6 ± 1,0 | Fachbereich | +0,3 ± 0,7 |
+| Sozialform | −1,1 ± 0,8 | Weltbezug | +0,2 ± 0,5 |
+| Ausgangspunkt | −0,8 ± 0,7 | Vorwissen | 0,0 ± 0,4 |
+| Stundenfunktion | −0,6 ± 0,5 | Anleitungsgrad | −0,1 ± 0,4 |
+| Lernhandlung | −0,6 ± 0,7 | Ansatz | −0,2 ± 0,7 |
+| Stundenprodukt | −0,1 ± 0,5 | Lernzielniveau | −0,4 ± 0,5 |
+| Vorlauf | 0,0 ± 0,3 | Repräsentation | −0,5 ± 0,6 |
+
+Auf 3.000 synthetischen Abläufen zählen dieselben Merkmale am meisten (Zielart −3,7, Arbeitsgegenstand −1,6, Hauptarbeitsform −1,5); alle sechs
+Zusatzmerkmale zusammen bringen +0,8 ± 0,9. Die 93,9 % sind zu günstig: Sonnet hat Merkmale und Kette dort im selben Aufruf vergeben.

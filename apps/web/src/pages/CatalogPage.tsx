@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { suchkern, istHilfe, type EvidenceGrade, type SearchCriteria } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { KachelListe } from '../components/Kachel.js';
+import { AnsichtWahl } from '../components/AnsichtWahl.js';
 import { MethodenKachel } from '../components/MethodenKachel.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
 import { AnsatzLeiste } from '../components/AnsatzLeiste.js';
@@ -64,6 +65,9 @@ const GRANULARITY_READABLE: Record<string, string> = {
   r4: 'Modul / Kurs (R4)',
   r5: 'Curriculum (R5)'
 };
+
+/** Kurzform für die Kopfzeile der Kachel; die volle Angabe steht im Titel, in der Tabelle und in der Legende. */
+const GRANULARITY_KURZ: Record<string, string> = { r1: 'Interaktion', r2: 'Szenario', r3: 'Reihe', r4: 'Modul', r5: 'Curriculum' };
 
 /** Filter der Typisierung (Vorschlag einer KI); sie wirken erst, wenn die Suchdaten geladen sind. */
 const TYP_SCHLUESSEL = ['klasse', 'zweck', 'ebene'];
@@ -322,30 +326,18 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
 
   return (
     <div className="page-section kat">
-      <div className="kat-kopf">
-        <div>
-          <ArtKopf
-            art={artDaten}
-            info={
-              <>
-                <p>
-                  {bundle.bausteine.length - hilfenAnzahl} Unterrichtsmethoden und {hilfenAnzahl} Hilfen für Bildung im deutschsprachigen Raum, beschrieben
-                  in Facetten nach W-Feldern, verknüpfbar über Lernzustände und maschinenlesbar unter CC BY 4.0 (Jan Schachtschabel).
-                </p>
-                {f3.suchkern && <SuchkernBestandSatz data={f3.suchkern} />}
-              </>
-            }
-          />
-        </div>
-        <div className="kat-kopf-aktionen">
-          <Link to="/" className="btn btn-primary">
-            Szenario im Baukasten planen
-          </Link>
-          <Link to="/systematik" className="btn">
-            Systematik
-          </Link>
-        </div>
-      </div>
+      <ArtKopf
+        art={artDaten}
+        info={
+          <>
+            <p>
+              {bundle.bausteine.length - hilfenAnzahl} Unterrichtsmethoden und {hilfenAnzahl} Hilfen für Bildung im deutschsprachigen Raum, beschrieben
+              in Facetten nach W-Feldern, verknüpfbar über Lernzustände und maschinenlesbar unter CC BY 4.0 (Jan Schachtschabel).
+            </p>
+            {f3.suchkern && <SuchkernBestandSatz data={f3.suchkern} />}
+          </>
+        }
+      />
 
       {/* Eine Suchzeile: Suche, Methoden/Hilfen, Knopf „Filter“, Treffer. Alle Filter stehen im Feld darunter; alles in der Adresse. */}
       <section className="bk kat-suche art-suche" aria-label="Such- und Facettenfilter">
@@ -593,14 +585,7 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
             </p>
           </InfoKnopf>
         </span>
-        <div className="kat-ansicht" role="group" aria-label="Ansicht der Treffer">
-          <button type="button" className="bk-btn bk-btn--klein" aria-pressed={viewMode === 'cards'} onClick={() => setViewMode('cards')}>
-            Kacheln
-          </button>
-          <button type="button" className="bk-btn bk-btn--klein" aria-pressed={viewMode === 'table'} onClick={() => setViewMode('table')}>
-            Tabelle
-          </button>
-        </div>
+        <AnsichtWahl tabelle={viewMode === 'table'} onTabelle={(t) => setViewMode(t ? 'table' : 'cards')} />
       </div>
 
       {hits.length === 0 ? (
@@ -617,7 +602,8 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
               key={b.kennung}
               b={b}
               labelOf={labelOf}
-              reichweite={GRANULARITY_READABLE[b.reichweite] || b.reichweite.toUpperCase()}
+              reichweite={GRANULARITY_KURZ[b.reichweite] || b.reichweite.toUpperCase()}
+              reichweiteLang={`Granularität: ${GRANULARITY_READABLE[b.reichweite] || b.reichweite.toUpperCase()}`}
               grad={search.bestGrade(b)}
               suche={typeof filters.text === 'string' ? filters.text : ''}
               gemerkt={merkliste.kennungen.includes(b.kennung)}

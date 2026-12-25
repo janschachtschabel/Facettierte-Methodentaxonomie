@@ -145,14 +145,15 @@ describe('Katalog-Arten Ablaufmuster und Ansätze', () => {
     expect(within(entwurf).getAllByRole('button').every((b) => b.querySelector('.kachel-marken')!.textContent!.startsWith('Entwurf'))).toBe(true);
   });
 
-  it('Ansatzkacheln: gleiche Spaltenbreite wie die übrigen Kacheln, Art und Bereich als Marken', async () => {
+  it('Ansatzkacheln: gleiche Spaltenbreite wie die übrigen Kacheln, Art in der Kopfzeile, Bereich in der Nebenzeile', async () => {
     zeige('/katalog/ansaetze');
     const art = ANSICHT.arten[0];
     const liste = await screen.findByRole('list', { name: `Ansätze: ${art.label}` });
     expect(liste.className).not.toContain('kacheln--klein');
     const a = ANSICHT.ansaetze.find((x) => x.art === art.id)!;
     const k = within(liste).getAllByRole('button')[0];
-    expect([...k.querySelector('.kachel-marken')!.children].map((x) => x.textContent)).toEqual([a.artLabel, a.bereich]);
+    expect([...k.querySelector('.kachel-marken')!.children].map((x) => x.textContent)).toEqual([a.artLabel]);
+    expect(k.querySelector('.kachel-neben')!.textContent).toBe(a.bereich);
   });
 
   it('Nachgetragener Nachweisschritt nennt Begründung und Prüfstand; Beispielmethoden verlinken die Methode', async () => {

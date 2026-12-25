@@ -138,7 +138,7 @@ export function SuchkernSchritt1({
     <fieldset className="suchkern-bk-schritt1" data-suchkern-bereich="lernhandlung">
       <legend>Was sollen die Lernenden selbst tun?</legend>
       <p className="muted suchkern-bk-klein" style={{ margin: '0 0 8px' }}>
-        Einzige Pflichtangabe für die Prüfung.
+        Freiwillig. Damit prüft der Baukasten die Methoden genauer.
       </p>
       <div className="suchkern-bk-felder">
         <div className="suchkern-bk-feld">

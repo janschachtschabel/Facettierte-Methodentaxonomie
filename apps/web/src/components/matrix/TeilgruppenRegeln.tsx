@@ -6,7 +6,7 @@ import { ArtSymbol } from '../ArtSymbol.js';
 import { Kachel, KachelListe } from '../Kachel.js';
 import { KeineTreffer, trifftSuche } from '../ArtSuche.js';
 import { Seitenpanel } from '../Seitenpanel.js';
-import { GRUNDLAGE_TEXT } from '../suchkern/systematik/Ablaufplanung.js';
+import { GRUNDLAGE_TEXT, grundlageKurz } from '../suchkern/systematik/Ablaufplanung.js';
 import { auspraegungText } from './matrixRechnung.js';
 
 const ANTWORT: Record<string, { marke: string; satz: string }> = {
@@ -38,7 +38,8 @@ export function TeilgruppenRegeln({ suche }: { suche: string }) {
             key={r.id}
             symbol={<ArtSymbol art="teilgruppen" />}
             titel={name(r.id)}
-            marken={[{ text: ANTWORT[r.antwort]?.marke ?? r.antwort, art: 'dunkel' }, GRUNDLAGE_TEXT[r.grundlage] ?? r.grundlage]}
+            marken={[{ text: ANTWORT[r.antwort]?.marke ?? r.antwort, art: 'dunkel' }]}
+            neben={`Grundlage: ${grundlageKurz(r.grundlage)}`}
             satz={gross(r.wohin)}
             daten
             kasten={
