@@ -12,9 +12,6 @@ import json
 import os
 import sys
 
-from sklearn.feature_extraction import DictVectorizer
-from sklearn.linear_model import LogisticRegression
-
 WURZEL = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 E = os.path.join(WURZEL, 'evaluation', 'kettenfix')
 FELDER = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf', 'zielart', 'handlung']
@@ -66,6 +63,9 @@ def gruppe(fall):
 
 
 def lerne(faelle):
+    # Erst hier: Die Tests und die Auswertung je Merkmal laufen auch ohne scikit-learn (CI).
+    from sklearn.feature_extraction import DictVectorizer
+    from sklearn.linear_model import LogisticRegression
     dv = DictVectorizer()
     x = dv.fit_transform([hart(d['m']) for d in faelle])
     return dv, LogisticRegression(C=1, max_iter=1000, tol=1e-3).fit(x, [d['kette'] for d in faelle], sample_weight=[d['gewicht'] for d in faelle])
