@@ -53,6 +53,15 @@ class Laeufe(unittest.TestCase):
         self.assertFalse(any('lesen' in a for a in befehl('gbert-base', 42, 'd', 't')))
         self.assertFalse(any('lesen' in a for a in befehl('gbert-base', 42, 'd', 't', probe=5, lesen='ab.jsonl')))
 
+    def test_gewichte_werden_weitergereicht(self):
+        self.assertIn('--gewichte=wlo:5', befehl('gbert-base', 42, 'd', 't', gewichte='wlo:5'))
+        self.assertFalse(any('gewichte' in a for a in befehl('gbert-base', 42, 'd', 't')))
+
+    def test_weitertrainieren_nimmt_das_modell_mit_gleichem_seed(self):
+        b = befehl('geistbert-base', 7, 'd', 't', zusatz='neu', von='alt', lr_faktor=0.5)
+        self.assertTrue(any(a.startswith('--start=') and a.endswith('v5-geistbert-base-alt-s7') for a in b))
+        self.assertEqual([float(x) for x in b[7:9]], [1.5e-5, 1e-3])
+
     def test_verteile_nutzt_alle_karten_und_sammelt_fehler(self):
         barriere, gesehen = threading.Barrier(2, timeout=5), {}
 

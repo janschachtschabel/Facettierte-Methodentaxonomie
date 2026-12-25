@@ -54,6 +54,20 @@ def mehrfach_werte(wahr, gelesen):
             'makro_f1': round(sum(x['f1'] for x in je.values()) / len(je), 4) if je else 0.0, 'je_klasse': je}
 
 
+def gewichte_lesen(schalter):
+    """„satz:5,anderer:0.5“ → {satz: Gewicht}."""
+    return {k: float(v) for k, v in (t.rsplit(':', 1) for t in schalter.split(',') if t)}
+
+
+def fallgewichte(faelle, je_satz):
+    """Gewicht je Fall nach seinem `satz` (Standard 1), auf Mittel 1 gebracht: Die Lernrate wirkt so wie ohne Gewichte."""
+    if fremd := set(je_satz) - {d['satz'] for d in faelle}:
+        raise ValueError(f'Gewicht für unbekannten Satz: {", ".join(sorted(fremd))}')
+    roh = [je_satz.get(d['satz'], 1) for d in faelle]
+    mittel = sum(roh) / len(roh)
+    return [g / mittel for g in roh]
+
+
 def fassung(paket):
     try:
         return metadata.version(paket)
