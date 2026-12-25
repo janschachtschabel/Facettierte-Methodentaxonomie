@@ -1,6 +1,6 @@
 # Lücken im Katalog nach der Beschriftung aller Unterrichtsabläufe (25.12.2026)
 
-Grundlage: 34.688 Abläufe, beschriftet von Sonnet 5.6. An jeder Stelle bekam das Modell bis zu fünf Kandidaten und vergab eine Passung (0 bis 10) und, wenn wenig passte, eine Lücke (0 bis 10). Ausgewertet sind alle Stellen ab Lücke 6: 13.077 Stellen in 9.956 Abläufen.
+Grundlage: 34.689 Abläufe, beschriftet von Sonnet 5.6. An jeder Stelle bekam das Modell bis zu fünf Kandidaten und vergab eine Passung (0 bis 10) und, wenn wenig passte, eine Lücke (0 bis 10). Ausgewertet sind alle Stellen ab Lücke 6: 13.077 Stellen in 9.956 Abläufen.
 
 **Das Wichtigste**
 
@@ -13,7 +13,7 @@ Grundlage: 34.688 Abläufe, beschriftet von Sonnet 5.6. An jeder Stelle bekam da
 
 - Die Themen fassen Stichwörter mit ähnlichem Wortlaut zusammen; die erste passende Regel gilt. Ein Ablauf kann in mehreren Gruppen vorkommen.
 - Je Gruppe habe ich zehn zufällige Stellen gelesen und das Thema mit dem ganzen Katalog (395 Methoden, 71 Ansätze), `data/vocab.json` und `data/fmt4` verglichen. Die Urteile stammen von einer KI und sind Vorschläge für die fachliche Prüfung.
-- „Zufällig“ und „gezielt“: 1.600 Abläufe waren nach seltenen Merkmalen ausgewählt. Für Häufigkeiten gelten nur die 33.088 zufälligen.
+- „Zufällig“ und „gezielt“: 1.600 Abläufe waren nach seltenen Merkmalen ausgewählt. Für Häufigkeiten gelten nur die 33.089 zufälligen.
 - „Ab 7“ zählt Abläufe mit einer deutlichen Lücke. Einzelne Urteile schwanken, belastbar sind nur Themen, die oft vorkommen.
 - Das Fach ist aus dem Text geschätzt und fehlt bei vielen Abläufen; genannt ist nur das häufigste.
 
@@ -90,8 +90,8 @@ Die Zahl der Abläufe ist die Größe der Gruppe. In Sammelgruppen meint nur ein
 | Hören und Zeigen oder Handeln (TPR) | 49 | 45 / 4 | 17 | Primar 53 %, Elementar 22 % | Deutsch/Sprache 31 % | Bewegungsspiel auf Signal, Mehrmaliges Hören | **fehlt**: V24 |
 | Übergabe und Meldung nach festem Schema (SBAR) | 49 | 48 / 1 | 32 | Beruf 47 %, Hochschule 27 % | Beruf, Pflege, Pädagogik 69 % | Rollenskript und Gesprächsleitfaden, Teach-back | **fehlt**: V23 |
 | Gefühle, Koregulation, Selbstregulation | 43 | 38 / 5 | 4 | Elementar 86 %, Primar 7 % | Gesellschaft, Ethik, Religion 28 % | Training sozialer Fertigkeiten, Blitzlicht | **fehlt**: V26 |
-| Lesestrategien (global, selektiv) | 41 | 34 / 7 | 10 | Erwachsene 63 %, Sek I 12 % | Deutsch/Sprache 61 % | Fünf-Schritt-Lesemethode, Codierendes Lesen | **fehlt**: V27; feste Leseschritte für Pläne und Datenblätter gehören zu V5 |
-| Lösungsbeispiel und Vormachen mit Übergabe | 41 | 39 / 2 | 12 | Beruf 29 %, Hochschule 29 % | Beruf, Pflege, Pädagogik 24 % | Lösungsbeispiele mit Fading, Direkte Instruktion, Gradual Release | **vorhanden, Kandidat fehlte** |
+| Lesestrategien (global, selektiv) | 41 | 34 / 7 | 10 | Erwachsene 63 %, Beruf 12 % | Deutsch/Sprache 61 % | Fünf-Schritt-Lesemethode, Codierendes Lesen | **fehlt**: V27; feste Leseschritte für Pläne und Datenblätter gehören zu V5 |
+| Lösungsbeispiel und Vormachen mit Übergabe | 41 | 39 / 2 | 12 | Hochschule 29 %, Beruf 29 % | Beruf, Pflege, Pädagogik 24 % | Lösungsbeispiele mit Fading, Direkte Instruktion, Gradual Release | **vorhanden, Kandidat fehlte** |
 | Urteilsbildung, Zielkonflikte abwägen | 40 | 37 / 3 | 10 | Sek II 35 %, Sek I 22 % | Gesellschaft, Ethik, Religion 42 % | Begründetes Urteil mit Kriterien, Entscheidungsmatrix, Dynamische Urteilsbildung | **vorhanden, Kandidat fehlte** |
 | Demokratiebildung, Partizipation | 33 | 29 / 4 | 6 | Elementar 42 %, Primar 36 % | Gesellschaft, Ethik, Religion 36 % | Klassenrat, Deliberative Beratung | **vorhanden, Kandidat fehlte**: Regeln gemeinsam vereinbaren ist nicht eigens beschrieben |
 
@@ -100,7 +100,7 @@ Die Zahl der Abläufe ist die Größe der Gruppe. In Sammelgruppen meint nur ein
 | Thema | Abläufe | zufällig / gezielt | ab 7 | Stufen | Fach | Nächstes Element | Urteil |
 |---|---|---|---|---|---|---|---|
 | Multiperspektivität und Perspektivwechsel | 452 | 425 / 27 | 162 | Sek II 27 %, Sek I 25 % | Gesellschaft, Ethik, Religion 60 % | Demokratisch, Interkulturell | **fehlt**: V2; bisher nur als Zweck `zweck.diskurs.perspektive` |
-| Formative Rückmeldung und Diagnose ohne Note | 358 | 346 / 12 | 45 | Hochschule 20 %, Beruf 17 % | Beruf, Pflege, Pädagogik 20 % | Rückmeldegestützte Revision | **vorhanden an anderer Stelle**: `formativ` im Vokabular, `zweck.lernstand.kurzcheck`; offen ist, ob es auch als Ansatz wählbar sein soll |
+| Formative Rückmeldung und Diagnose ohne Note | 358 | 346 / 12 | 45 | Hochschule 20 %, Erwachsene 17 % | Beruf, Pflege, Pädagogik 20 % | Rückmeldegestützte Revision | **vorhanden an anderer Stelle**: `formativ` im Vokabular, `zweck.lernstand.kurzcheck`; offen ist, ob es auch als Ansatz wählbar sein soll |
 | Handlungsorientierung (allgemein, beruflich) | 336 | 320 / 16 | 124 | Beruf 46 %, Elementar 18 % | Beruf, Pflege, Pädagogik 37 % | Handlungsorientiert (Werkstück), Arbeitsprozessorientiert | **vorhanden an anderer Stelle**: Methode „Handlungsorientierter Unterricht (Vollständige Handlung)“; der Ansatz ist auf das Werkstück verengt, eine weitere Fassung würde genügen |
 | Modellgrenzen, Modellkritik | 193 | 193 / 0 | 26 | Sek II 29 %, Primar 27 % | Naturwissenschaften, Technik 67 % | Didaktische Reduktion | **vorhanden an anderer Stelle**: Methode „Modellbildung und Modellkritik“; auch die Didaktische Reduktion nennt die Grenzen des Modells |
 | Lebenswelt- und Alltagsbezug | 177 | 163 / 14 | 63 | Erwachsene 47 %, Primar 20 % | Gesellschaft, Ethik, Religion 20 % | Situiert, Situationsorientiert | **vorhanden an anderer Stelle**: `zweck.einstieg.ziel` und `problem.methodik.praxis` nennen den Lebensweltbezug; der Kandidat „Situiert“ fehlte meist |
@@ -111,12 +111,12 @@ Die Zahl der Abläufe ist die Größe der Gruppe. In Sammelgruppen meint nur ein
 | Kognitiver Konflikt als Einstieg | 89 | 89 / 0 | 34 | Sek II 48 %, Hochschule 28 % | Naturwissenschaften, Technik 43 % | Konzeptwechsel durch kognitiven Konflikt | **vorhanden, Kandidat fehlte** |
 | Ergebnisoffenes, freies Gestalten | 87 | 80 / 7 | 8 | Elementar 54 %, Sek I 13 % | Kunst, Musik, Sport 33 % | Offener Unterricht, Selbstbildungsorientiert | **vorhanden an anderer Stelle**: `path.develop` („offener Lösungsweg“); in vielen Stellen dasselbe Anliegen wie V4 |
 | Ressourcen, Selbstwirksamkeit, Wertschätzung | 78 | 75 / 3 | 10 | Elementar 62 %, Beruf 14 % | Beruf, Pflege, Pädagogik 18 % | Freiwillige und geschützte Beteiligung, Sozial | **keine Lücke**: Haltung der Lehrkraft, kein unterscheidbarer Ansatz |
-| Verständigung vor Sprachrichtigkeit, kommunikativer Sprachunterricht | 75 | 64 / 11 | 15 | Erwachsene 44 %, Sek II 20 % | Fremdsprachen 48 % | Aufgabenbasiert (TBLT), Sprachsensibel | **fehlt**: V18; bisher nur im Ablaufmuster `sequence.language_communication` |
+| Verständigung vor Sprachrichtigkeit, kommunikativer Sprachunterricht | 75 | 64 / 11 | 15 | Erwachsene 44 %, Sek I 20 % | Fremdsprachen 48 % | Aufgabenbasiert (TBLT), Sprachsensibel | **fehlt**: V18; bisher nur im Ablaufmuster `sequence.language_communication` |
 | Variablenkontrolle, fairer Versuch | 75 | 72 / 3 | 26 | Primar 25 %, Elementar 21 % | Naturwissenschaften, Technik 57 % | Forschend | **vorhanden an anderer Stelle**: Methoden „Experiment planen (Variablenkontrolle)“ und „Eine Bedingung gezielt verändern“ |
 | Urteilsbildung, Zielkonflikte abwägen | 69 | 65 / 4 | 2 | Sek II 30 %, Sek I 29 % | Gesellschaft, Ethik, Religion 58 % | Demokratisch, Belegorientiert | **vorhanden an anderer Stelle**: Methoden „Begründetes Urteil mit Kriterien“ und „Dynamische Urteilsbildung“ |
 | Urteil bilden und später revidieren | 65 | 63 / 2 | 3 | Hochschule 34 %, Sek II 26 % | Gesellschaft, Ethik, Religion 46 % | Konzeptwechsel durch kognitiven Konflikt | **vorhanden an anderer Stelle**: der Ansatz gilt nur für Erklärungen, nicht für Meinungen; durch V7 abgedeckt |
 | Demokratiebildung, Partizipation | 64 | 58 / 6 | 23 | Primar 39 %, Elementar 30 % | Gesellschaft, Ethik, Religion 41 % | Demokratisch, Offener Unterricht | **vorhanden, Kandidat fehlte** |
-| Gesundheitsbildung, Prävention, Kinderschutz | 63 | 58 / 5 | 13 | Elementar 65 %, Erwachsene 13 % | Naturwissenschaften, Technik 16 % | Global (BNE), Sozial | **fehlt**: V19 |
+| Gesundheitsbildung, Prävention, Kinderschutz | 63 | 58 / 5 | 13 | Elementar 65 %, Erwachsene 13 % | Kunst, Musik, Sport 16 % | Global (BNE), Sozial | **fehlt**: V19 |
 | Darstellungen wechseln und vernetzen | 53 | 53 / 0 | 18 | Sek II 43 %, Sek I 28 % | Mathematik 45 % | Anschaulich | **vorhanden an anderer Stelle**: Methode „Darstellungswechsel (Darstellungen vernetzen)“ |
 | Fehlerkorrektur dosieren (verzögert, fokussiert) | 44 | 35 / 9 | 3 | Erwachsene 70 %, Sek I 16 % | Deutsch/Sprache 68 % | Fehler als Lernanlass | **keine Lücke**: durch V9 und V18 abgedeckt |
 | Fragende, zurückhaltende Lernbegleitung | 44 | 41 / 3 | 1 | Beruf 34 %, Erwachsene 18 % | Beruf, Pflege, Pädagogik 43 % | Hilfen schrittweise abbauen | **fehlt**: V13 |

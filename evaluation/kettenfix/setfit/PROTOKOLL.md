@@ -234,7 +234,7 @@ gegen 22 bis 25), nach nur 5 Schritten aber ohne Aussage.
 
 Die Funktionsprobe `ngramm` (PC 3, Schritt 6) ging in den Läufen von PC 4 auf.
 
-# PC 4: Vorrunde, Zwischenstand (24.12.2026)
+# PC 4: Vorrunde (24./25.12.2026)
 
 Auftrag: `AUFTRAG-PC-4.md`. Zuerst die günstigen Verfahren, die Trainingsläufe stehen darunter:
 
@@ -279,7 +279,8 @@ Genauigkeit / Makro-F1 auf denselben 710 Testfällen; Lesen = ein Text im Mittel
 | mmbert-small | alle | 0,456 / 0,319 | 0,376 / 0,366 | 0,600 / 0,445 | 0,602 / 0,389 | 30 min | 206 / 77 ms | 562 MB |
 | moz-de-en | alle | 0,456 / 0,262 | 0,353 / 0,271 | 0,583 / 0,385 | 0,604 / 0,364 | 19 min | 101 / 40 ms | 124 MB |
 
-Offen: gbert-large (nach Epoche 1 unterbrochen, wird fortgesetzt) und mmbert-base.
+Nicht gelaufen: gbert-large (nach Epoche 1 unterbrochen, Zwischenstand liegt lokal) und mmbert-base. Beide werden stattdessen auf dem
+GPU-Rechner mit den neuen Daten trainiert; mit dieser Tabelle sind sie dann nicht direkt vergleichbar.
 
 - GeistBERT liegt vorn, gbert-base knapp dahinter. Der Abstand (0,9 Punkte im Mittel) ist bei nur einem Startwert je Lauf nicht gesichert.
 - Alle trainierten Modelle liegen vor den günstigen Verfahren (bestes Mittel dort 0,530 / 0,351).
@@ -498,15 +499,15 @@ Element fehlt). „Keine Lücke“ ist in der Anweisung der Normalfall. Kandidat
 
 ## Alle Abläufe beschriftet (24./25.12.2026)
 
-- **34.688 von 34.689 Abläufen gültig**, ein Ablauf (`B4-01467`) blieb ohne Ergebnis. 843.461 beurteilte Stellen; je Portion waren 1,1 bis 2,0 % der
-  Stellen ungültig und fehlen.
+- **Alle 34.689 Abläufe gültig.** Ein Ablauf (`B4-01467`) scheiterte im Lauf und gelang einzeln beim ersten Versuch. 843.487 Stellen; je
+  Portion waren 1,1 bis 2,0 % davon ungültig und sind nicht auswertbar.
 - Katalogstand der Kandidaten: Commit `071b49f8`. Ergebnisse liegen nur lokal, mit einer zweiten, per Prüfsumme verglichenen Kopie.
 - Rund 182 Mio. Tokens über das Abo, 5.200 bis 5.500 je Ablauf. Das Wochenkontingent stieg von 23 auf 65 %.
 
 | Abläufe | Anzahl | Lücke ab 6 | ab 7 | ab 8 |
 |---|---|---|---|---|
-| alle | 34.688 | 28,7 % | 7,7 % | 3,8 % |
-| zufällig gewählt | 33.088 | 28,2 % | 7,5 % | 3,6 % |
+| alle | 34.689 | 28,7 % | 7,7 % | 3,8 % |
+| zufällig gewählt | 33.089 | 28,2 % | 7,5 % | 3,6 % |
 | gezielt nach seltenen Merkmalen | 1.600 | 38,6 % | 11,9 % | 6,9 % |
 
 Lücke ab 6 nach Stufe (alle Abläufe): Elementar 45 %, Erwachsenenbildung 34 %, Primar 28 %, Sek I 25 %, Berufsbildung 24 %, Sek II 23 %, Hochschule 20 %.
@@ -521,13 +522,18 @@ Lücke ab 6 nach Stufe (alle Abläufe): Elementar 45 %, Erwachsenenbildung 34 %,
 
 Gebaut nach `AUFTRAG-GPU.md`, liegt nur lokal (`daten.jsonl` 16,0 MB, `texte.jsonl` 10,8 MB). **Noch nicht trainiert.**
 
-- 28.509 Trainingsfälle: 27.825 Abläufe, 194 eigens geschriebene Anfragen, 490 bisherige Fälle. Vorher waren es 1.638.
+- 28.510 Trainingsfälle: 27.826 Abläufe, 194 eigens geschriebene Anfragen, 490 bisherige Fälle. Vorher waren es 1.638.
 - Geprüft: Test unverändert 710 Fälle mit gleichen Etiketten, kein Ablauf aus Test- oder Validierungsteil, kein gleicher Text in Training und
   Test, jeder Ablauf einmal. `gpu_pruefen.py` beanstandet hier nur die fehlende Grafikkarte und den Plattenplatz.
 - Leer, weil nicht eindeutig zuzuordnen: Fachbereich 6.462, Bildungsstufe und Planungsprofil je 4.395 (vor allem Elementarbereich).
 - Werte unter 30 Trainingsfällen: Kette 15 → 2 (Recherche 18, Auftakt 26), Handlung 9 → 1 (Übersetzen 21), Stundenfunktion 1 → 0.
 
-**Vor dem Training zu klären:** Vier neuere Ketten (Anwendung–Sicherung–Transfer 3.018, Abgleich mit Einzelprüfung 1.432, Sicherung vor Anwendung 931,
+**Neuere Ketten:** Vier neuere Ketten (Anwendung–Sicherung–Transfer 3.018, Abgleich mit Einzelprüfung 1.432, Sicherung vor Anwendung 931,
 Diagnose und Nachsteuerung 64) haben zusammen 5.445 Trainingsfälle, also 19 %. Im Test kommen sie weder als beste noch als erlaubte Kette vor.
 Liest das Modell eine davon, zählt das im Test immer als Fehler, auch wenn es fachlich stimmt. Die Kettenwerte fallen dadurch zu niedrig aus.
-Abhilfe: zusätzlich auf den 6.863 beschrifteten Abläufen aus Test- und Validierungsteil messen; sie sind nicht im Training.
+Darum liest jeder Lauf zusätzlich die 6.863 beschrifteten Abläufe außerhalb des Trainings (`AUFTRAG-GPU.md`, zweite Messung).
+
+- Im Paket liegen dafür `texte-zurueckgehalten.jsonl` und `daten-zurueckgehalten.jsonl`: 3.441 Abläufe aus dem Test-, 3.422 aus dem Validierungsteil.
+- Geprüft: kein gleicher Text und kein gleicher Ablauf im Training, auch kein gleicher Text im Test mit 710 Fällen; jeder vorkommende Wert hat
+  Trainingsfälle. Die vier neueren Ketten kommen dort 1.349-mal vor (20 %).
+- `LIESMICH.md` im Paket nennt Zeilenzahlen und SHA-256 jeder Datei.
