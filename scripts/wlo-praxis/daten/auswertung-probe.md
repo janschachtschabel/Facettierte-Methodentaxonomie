@@ -77,3 +77,21 @@ Alle 9 Lücken ab 6 (6 aus Abläufen, 3 aus Testfällen). Keine steht schon im K
 Zehn Einträge „nicht brauchbar“: 9 zu Recht. x-4b0ddbbc ist ein Grenzfall, dort steht ein Schülerexperiment in Stichworten.
 
 Zehn Anfragen: Die Merkmale sind bei 9 ablesbar. Bei x-5f38e5cc bleibt die Sozialform offen („in Partnern oder kleinen Gruppen“). Abgeschrieben ist nichts: Die längsten gemeinsamen Wortfolgen aller 133 Anfragen haben 9 Wörter (drei Personennamen) und 8 Wörter (ein Lernziel), sonst höchstens 7.
+
+## Abweichende Merkmale an den 24 Einzelstunden
+
+Sozialform, Hauptarbeitsform und Handlung stimmen in 43 von 72 Werten überein (60 %). Alle 29 Abweichungen am Verlauf des Testfalls und am Text gelesen, mit Blick auf beide Werte, also nicht blind:
+
+| Merkmal | Abweichungen | Sonnet falsch | Gold falsch | beides vertretbar | andere Stunde |
+|---|---|---|---|---|---|
+| sozialform | 12 | 1 | 7 | 2 | 2 |
+| hauptarbeitsform | 8 | 0 | 2 | 5 | 1 |
+| handlung | 9 | 0 | 2 | 5 | 2 |
+| zusammen | 29 | 1 | 11 | 12 | 5 |
+
+- „Gold falsch“ heißt: Der im Testfall gespeicherte Verlauf widerspricht dem Etikett. Häufigster Fall: Etikett plenum oder einzeln, obwohl der längste Abschnitt Partner- oder arbeitsteilige Gruppenarbeit ist (x-548f5450, x-548b097a, x-a2d1dc58, x-d72848b5, x-6050cc2f).
+- „Andere Stunde“ (x-8ff6e3b2, x-9cb82f19): Die Seite enthält zwei Stunden, der Testfall beschreibt nur die erste.
+- Sonnet falsch: x-e9143650, arbeitsteilige Einzelarbeit als Gruppenarbeit eingeordnet.
+- An der Kurzanfrage liegt keine Abweichung. Sie entsteht nach den Merkmalen und passt in diesen Fällen zu ihnen.
+
+Diese 24 Testfälle stehen in `daten-final.jsonl` im Trainingsteil. Dort sind demnach 11 von 72 geprüften Werten (15 %) falsch.
