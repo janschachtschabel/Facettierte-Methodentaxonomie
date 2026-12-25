@@ -1,5 +1,5 @@
 import { fachbereichAusFach } from '../kandidaten.js';
-import { textsignale } from '../llm/textsignale.js';
+import { anfrageMitSignalen, textsignale } from '../llm/textsignale.js';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   DIFF_MATRIX_PERSONAS,
@@ -136,7 +136,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     return req;
   };
 
-  const handleMatch = (anfrage: MatchRequest, reply: FastifyReply) => {
+  const handleMatch = async (anfrage: MatchRequest, reply: FastifyReply) => {
     if (typeof anfrage.text === 'string' && anfrage.text.length > MAX_TEXT_CHARS) {
       return reply.code(400).send({ fehler: tooLongMessage('text') });
     }
@@ -148,7 +148,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     const badLimit = zahlenFehler({ limit }, { limit: MATCH_LIMIT });
     if (badLimit) return reply.code(400).send(badLimit);
     try {
-      return reply.send(zuordnungsAntwort(store, rest, limit != null && limit !== '' ? Number(limit) : undefined));
+      return reply.send(zuordnungsAntwort(store, await anfrageMitSignalen(store, rest), limit != null && limit !== '' ? Number(limit) : undefined));
     } catch (e) {
       return reply.code(400).send({ fehler: e instanceof Error ? e.message : 'Ungültige Anfrage.' });
     }

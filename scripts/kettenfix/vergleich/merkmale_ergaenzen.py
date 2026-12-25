@@ -6,8 +6,8 @@ Schreibt daten.jsonl, daten-zurueckgehalten.jsonl und bericht.json. Die Textdate
 
 Merkmale je Zeile: {"fall", "m": {Merkmal: [Wert oder Liste, Grundlage] | null}}, bei zweifach gelesenen Testfällen zusätzlich "m2".
 Dort zählt ein Merkmal nur, wenn beide Lesungen gleich sind. null heißt bei vorwissen „keine-angabe“ und bei ansatz „keiner“ (leere
-Liste), sonst unbekannt. Fach je Zeile: {"fall", "oeh_label"}; Fächer mit weniger als 30 Trainingsfällen und Fächer ohne
-OEH-Zuordnung werden „anderes-fach“. Fälle ohne Angabe bekommen kein Etikett und zählen beim Training nicht.
+Liste), sonst unbekannt. Fach je Zeile: {"fall", "oeh_label"} oder bei mehreren Fächern "oeh_alle" ([[URI, Name, Bereich], …]); das
+Etikett ist eine Liste. Fächer mit weniger als 30 Trainingsfällen und Abläufe ohne OEH-Zuordnung werden „anderes-fach“. Fälle ohne Angabe bekommen kein Etikett und zählen beim Training nicht.
 """
 import collections
 import json
@@ -38,8 +38,14 @@ def etiketten(m, m2=None):
 
 
 def faecher(zeilen, train, mindestens=30):
-    zahl = collections.Counter(z['oeh_label'] for z in zeilen if z['fall'] in train)
-    return {z['fall']: z['oeh_label'] if z['oeh_label'] and zahl[z['oeh_label']] >= mindestens else ANDERES for z in zeilen}
+    """Fächer je Fall als Liste. Ohne Eintrag: Fälle, deren Quelle kein Fach nennt (nur die Abläufe tragen „bereich“ und immer ein Fach)."""
+    namen = {}
+    for z in zeilen:
+        alle = {z['oeh_label']} if z['oeh_label'] else {f[1] for f in z.get('oeh_alle') or []}
+        if alle or z.get('bereich'):
+            namen[z['fall']] = alle
+    zahl = collections.Counter(n for fall in namen.keys() & train for n in namen[fall])
+    return {fall: sorted({n if zahl[n] >= mindestens else ANDERES for n in alle}) or [ANDERES] for fall, alle in namen.items()}
 
 
 def baue(paket, ziel, merkmaldateien, fachdateien, mindestens=30):
