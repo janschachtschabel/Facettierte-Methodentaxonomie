@@ -352,6 +352,14 @@
       "quelle": "fmt3:synthetische_szenarien"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "wissen-konsolidiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude"
+    },
+    {
       "facette": "requirements.technology",
       "wert": "t-keine",
       "rolle": "angebot",
@@ -431,21 +439,12 @@
       "quelle": "fmt3:synthetische_szenarien"
     },
     {
-      "facette": "method.specialized",
-      "wert": true,
-      "rolle": "hinweis",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien",
-      "begruendung": "Zurückhaltung: Synthetischer Entwurf. Nur bei explizitem Anlass oder passendem Kettenschritt bevorzugen."
-    },
-    {
       "facette": "learning_state.requires",
-      "wert": "loesungsversuche",
+      "wert": "erstwissen-ungesichert",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "entscheidung:claude"
     }
   ],
   "komposition": {

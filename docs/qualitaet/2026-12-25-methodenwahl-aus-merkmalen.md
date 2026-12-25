@@ -76,6 +76,17 @@ Sonnet 5.6 sah je Szenario beide Pläne ohne Kennzeichnung in zufälliger Reihen
 
 18 Methoden haben keine Lernhandlung, darunter Meldekette, Partnerarbeit und Einzelarbeit. Sozialformen sind seit Bericht 4.11 bewusst neutral. In den 770 geprüften Plänen kommt die Meldekette dreimal vor. Gehäuft tritt sie nur auf, wenn Merkmale ohne Text geschickt werden. Es wurde deshalb nichts geändert.
 
+### 6.1 Alltagsmethoden, die nie im Plan standen
+
+Hinweis aus dem Nachbildungstest: „Ergebnissicherung im Plenum“ ist in echten Stunden die häufigste Methode und stand in keinem Plan. Abgestimmt wurde nicht an dessen Fällen, sondern an den 300 Kurzanfragen (Satz q). Die 710 Testfälle blieben unberührt.
+
+- **Ursache:** Der Eintrag trug „spezialisiert“ mit der pauschalen Begründung „Synthetischer Entwurf, nur bei explizitem Anlass“. Das Merkmal ist für anlassgebundene Formate gedacht. Dazu fehlte der Zielzustand „Wissen konsolidiert“, obwohl die Lernfunktion Konsolidierung ist.
+- **Korrigiert:** Ergebnissicherung im Plenum (nicht spezialisiert, führt auch zu „Wissen konsolidiert“, setzt nur erstes Wissen voraus), Vermutungen sammeln (nicht spezialisiert), Klassendiskussion (führt auch zu „Konzept gesichert“, passend zur Lernfunktion Verstehen).
+- **Erster Blindvergleich:** 19 neu, 15 alt (34 geänderte Pläne). In der Sicherung gewann die Ergebnissicherung drei von vier Fällen, in der Wiederkehr in Folgestunden verlor sie fünf von sechs: Sie trägt Ergebnisse zusammen, ruft aber nichts verteilt ab. Selbstabgleich mit Referenz, ebenfalls freigegeben, lag bei 16 zu 10 und bleibt deshalb zurückhaltend.
+- **Neue Regel:** Für die Wiederkehr in Folgestunden kommen Methoden, deren Sequenz nur „massiert“ ist, zuletzt. Das betrifft auch Partnerarbeit und Feynman-Methode; an ihre Stelle treten meist Freier Abruf, Abrufquiz und Nummerierte Köpfe.
+- **Zweiter Blindvergleich:** 34 neu, 8 alt (42 geänderte Pläne, p < 0,001). Alle acht verlorenen Fälle betreffen Nummerierte Köpfe oder den Zweitversuch in der Wiederkehr. Beide Vergleiche nutzen denselben Entwicklungssatz, der zweite ist also keine unabhängige Bestätigung.
+- **Grenze:** Ergebnissicherung im Plenum steht jetzt in 4 von 300 Plänen. In echten Stunden ist sie viel häufiger. Die Kette sieht nach der Erarbeitung meist Üben oder Abruf vor, die Lehrkräfte sichern im Gespräch.
+
 ## 7 Datenvorschläge (nicht umgesetzt)
 
 In den synthetischen Abläufen stehen einige Methoden überwiegend in einer anderen Lernphase, als der Katalog angibt. Zu prüfen sind Transferaufgabe (77 % Problemlösen), Partnerarbeit (48 % Anwendung), Museumsgang, Blitzlicht und Feedbackmethoden (Konsolidierung), Lückentext (Anwendung) sowie Satzmuster und Redemittel (ohne Lernfunktion).
