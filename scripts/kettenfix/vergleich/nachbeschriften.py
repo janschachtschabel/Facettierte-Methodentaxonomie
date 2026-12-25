@@ -27,9 +27,11 @@ NEUE = {
     'methode': '''anfangs-abschlussritual arbeitsplan-freigabe begruenden-nach-schema bewegungslied-geschichte gefuehlskarten
         global-selektiv-lesen handlungsbegleitendes-sprechen hoeren-und-handeln informationsluecke korrektives-feedback
         loesung-selbst-pruefen loesungsschema nachsteuern-lernstand pantomime-ratespiel position-vorher-nachher saetze-bauen
-        schaetzen-nachmessen sinneserkundung stoerungssuche strukturierte-uebergabe'''.split(),
+        schaetzen-nachmessen sinneserkundung stoerungssuche strukturierte-uebergabe
+        alltagsprotokoll bibliolog comic-fotostory karten-auswerten lernende-erstellen-aufgaben menschenmodell persona
+        virtuelle-ortserkundung zeitstrahl'''.split(),
     'ansatz': ['approach.' + a for a in '''multiperspektivisch prozess-vor-produkt ethisch-religioes diskriminierungssensibel minimale-hilfe
-        kommunikativ-sprache gesundheitsbildung'''.split()],
+        kommunikativ-sprache gesundheitsbildung bilingualer-sachfachunterricht'''.split()],
     'lernhandlung': ['act.predict'],
 }
 KETTE = 'angebot-unter-drei'

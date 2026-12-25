@@ -54,6 +54,9 @@ gleicher Aufruf mit `--seeds=42 --zusatz=voll10` und ohne `--ziele`. Drei Epoche
 
 ## Daten bauen (auf dem bisherigen PC)
 Trainingsfälle sind die alten Fälle, die 194 eigens geschriebenen Anfragen und alle beschrifteten Abläufe mit `teil=train`; Test bleiben die 710 Fälle.
+Dazu kommen 2.028 echte WLO-Fälle (`wlo-training.jsonl`). Darin stehen Kurzanfragen und Merkmale, keine Volltexte; die 470 Testfälle, alles gleicher
+Herkunft und Einträge mit KI-Vorbehalt fehlen. Merkmale, bei denen zwei Lesungen nicht übereinstimmten, sind leer.
+Vor dem Bau die Abläufe nachbeschriften (`scripts/kettenfix/vergleich/nachbeschriften.py`), sonst fehlen die Einträge vom 25.12.2026.
 Je Ablauf genau eine Beschriftung (die neue Skala). `labels` enthält die zehn Merkmale und bildungsstufe, fachbereich, planungsprofil aus den
 Angaben des Ablaufs, übersetzt in die Werte aus `data/vocab.json`; ohne eindeutige Zuordnung bleibt der Wert leer. Aufruf von `datensatz.py` mit
 `--weitere=bildungsstufe,fachbereich,planungsprofil`.
