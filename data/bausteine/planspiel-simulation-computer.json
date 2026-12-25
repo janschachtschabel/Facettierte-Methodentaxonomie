@@ -39,7 +39,8 @@
     "act.analyse",
     "act.explore",
     "act.judge",
-    "act.justify"
+    "act.justify",
+    "act.predict"
   ],
   "aufgabentyp": [
     "erarbeitung",

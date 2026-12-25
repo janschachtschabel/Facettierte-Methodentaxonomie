@@ -93,11 +93,6 @@
   ],
   "vorbedingung": [],
   "nachbedingung": [],
-  "ungeeignetBeiStufe": [
-    "primar",
-    "sek1",
-    "erwachsenenbildung"
-  ],
   "dauerMin": 10,
   "dauerMax": 25,
   "gruppeMin": 4,

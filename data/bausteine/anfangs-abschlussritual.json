@@ -84,9 +84,8 @@
     "erinnern"
   ],
   "vorbedingung": [],
-  "nachbedingung": [],
-  "ungeeignetBeiStufe": [
-    "primar"
+  "nachbedingung": [
+    "vorwissen-aktiviert"
   ],
   "dauerMin": 3,
   "dauerMax": 10,

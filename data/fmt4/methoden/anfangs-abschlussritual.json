@@ -390,7 +390,24 @@
     },
     {
       "facette": "education.sector",
-      "wert": "primar",
+      "wert": {
+        "sectors": [
+          "sector.early",
+          "sector.school"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "vorwissen-aktiviert",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",

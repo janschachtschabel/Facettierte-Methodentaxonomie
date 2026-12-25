@@ -229,7 +229,8 @@ describe('FMT Core: Validator, Search, Matcher', () => {
     }
 
     for (const k of D.ketten) {
-      const r = M.zuordnen({ zieltyp: k.id, bildungsstufe: 'sek1', vorwissen: 'gering' });
+      // Das Angebot für Kinder unter drei hat keine eigene Bildungsstufe; am nächsten liegt die Grundschule.
+      const r = M.zuordnen({ zieltyp: k.id, bildungsstufe: k.id === 'angebot-unter-drei' ? 'primar' : 'sek1', vorwissen: 'gering' });
       expect(r.modus).toBe('ablauf');
       if (r.modus === 'ablauf' && r.pruefung) {
         expect(r.pruefung.gueltig).toBe(true);

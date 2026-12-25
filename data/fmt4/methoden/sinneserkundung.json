@@ -184,6 +184,18 @@
       }
     },
     {
+      "facette": "performance.action",
+      "wert": "act.predict",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-25",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
       "facette": "subject.area",
       "wert": "uebergreifend",
       "rolle": "angebot",
@@ -433,7 +445,80 @@
     },
     {
       "facette": "education.sector",
-      "wert": "primar",
+      "wert": {
+        "sectors": [
+          "sector.early",
+          "sector.school"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:synthetische_szenarien",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "sek2",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Beschrieben und in den ausgewerteten Abläufen verwendet für junge Kinder.",
+        "grundlage": "S",
+        "quelle": "Synthetic German Lesson Plan Corpus 2026"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "berufsbildung",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Beschrieben und in den ausgewerteten Abläufen verwendet für junge Kinder.",
+        "grundlage": "S",
+        "quelle": "Synthetic German Lesson Plan Corpus 2026"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "hochschule",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Beschrieben und in den ausgewerteten Abläufen verwendet für junge Kinder.",
+        "grundlage": "S",
+        "quelle": "Synthetic German Lesson Plan Corpus 2026"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": "erwachsenenbildung",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt3:synthetische_szenarien",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Beschrieben und in den ausgewerteten Abläufen verwendet für junge Kinder.",
+        "grundlage": "S",
+        "quelle": "Synthetic German Lesson Plan Corpus 2026"
+      }
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "erstwissen-ungesichert",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
@@ -480,7 +565,8 @@
         "text": "Wahrnehmungen beschreiben und eine Vermutung äußern.",
         "akteur": "lernende",
         "handlungen": [
-          "act.describe"
+          "act.describe",
+          "act.predict"
         ],
         "afb": null,
         "review": "unreviewed",

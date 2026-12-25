@@ -166,6 +166,7 @@ export const ZIELART_NACH_HANDLUNG: Record<string, { zielart: string; ansatz?: s
   'act.observe': { zielart: 'konzepte', ansatz: ['forschend'], label: 'Beobachten' },
   'act.explore': { zielart: 'konzepte', ansatz: ['forschend'], label: 'Offen erkunden' },
   'act.describe': { zielart: 'konzepte', label: 'Beschreiben' },
+  'act.predict': { zielart: 'konzepte', label: 'Vermuten oder vorhersagen' },
   'act.compare': { zielart: 'konzepte', label: 'Vergleichen' },
   'act.analyse': { zielart: 'konzepte', label: 'Analysieren' },
   'act.explain': { zielart: 'konzepte', label: 'Erklären' },

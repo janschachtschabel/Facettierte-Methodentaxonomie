@@ -91,9 +91,6 @@
   "nachbedingung": [
     "vorwissen-aktiviert"
   ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
   "dauerMin": 5,
   "dauerMax": 15,
   "gruppeMin": 3,

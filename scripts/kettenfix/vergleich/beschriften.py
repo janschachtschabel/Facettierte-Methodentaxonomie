@@ -44,7 +44,7 @@ GESCHLOSSEN = {
               'organisation', 'alternative'},
     'lernhandlung': {'act.' + h for h in (
         'analyse ask communicate compare create describe execute_procedure explain explore give_feedback investigate judge justify '
-        'listen_watch monitor_adjust negotiate observe perform_artistic perform_movement plan present read recall translate write').split()},
+        'listen_watch monitor_adjust negotiate observe perform_artistic perform_movement plan predict present read recall translate write').split()},
     'hilfe': {'support.access', 'support.guidance', 'support.scaffold', 'support.delegation'},
 }
 

@@ -30,7 +30,8 @@
     "act.describe"
   ],
   "handlungNeben": [
-    "act.compare"
+    "act.compare",
+    "act.predict"
   ],
   "aufgabentyp": [
     "erarbeitung",
@@ -91,10 +92,22 @@
     "verstehen"
   ],
   "vorbedingung": [],
-  "nachbedingung": [],
-  "ungeeignetBeiStufe": [
-    "primar"
+  "nachbedingung": [
+    "erstwissen-ungesichert"
   ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Beschrieben und in den ausgewerteten Abläufen verwendet für junge Kinder.",
+      "grundlage": "S",
+      "quelle": "Synthetic German Lesson Plan Corpus 2026"
+    }
+  },
   "dauerMin": 10,
   "dauerMax": 30,
   "gruppeMin": 2,

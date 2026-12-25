@@ -43,5 +43,6 @@ Vokabular „Ablaufmuster (Zieltyp)“ der Facettierten Methodentaxonomie.
 | `abgleich-einzelpruefung` | Anwenden, gemeinsam sichern und einzeln prüfen |  |  |
 | `diagnose-nachsteuerung` | Nach gemeinsamer Sicherung prüfen und gezielt nachbessern |  |  |
 | `sicherung-vor-anwendung` | Erarbeiten, gemeinsam sichern, anwenden und einzeln prüfen |  |  |
+| `angebot-unter-drei` | Angebot für Kinder unter drei |  |  |
 
 _Erzeugt mit `npm run build:vokabulare`; nicht von Hand ändern._

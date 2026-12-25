@@ -30,18 +30,27 @@ const muster = (
   }
 ).muster;
 const ketten = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'ketten.json'), 'utf8')) as Array<{ id: string; quelle?: string }>;
-const NEUE_MUSTER = ['application_consolidation_transfer', 'comparison_individual_check', 'diagnosis_follow_up', 'consolidate_before_practice'];
+const NEUE_MUSTER = ['application_consolidation_transfer', 'comparison_individual_check', 'diagnosis_follow_up', 'consolidate_before_practice', 'under_three_group_time'];
 
-/** Synthetic lesson plans show a need, not a use: every element drawn from them needs a source of its own. */
+/**
+ * Synthetic lesson plans show a need, not a use. Since 2026-12-25 (Jan) an element may enter the catalogue without a
+ * source of its own, but then it must say so: a method carries no finding (the app shows "keine Evidenz erfasst"), an
+ * approach or pattern starts its source with "Fachquelle fehlt".
+ */
+const belegtOderOffen = (quelle: string) => /\b(19|20)\d\d\b/.test(quelle.split('Anlass: Synthetische')[0]) || quelle.startsWith('Fachquelle fehlt');
+
 describe('Belege für Elemente aus synthetischen Unterrichtsplanungen', () => {
   it('findet die Elemente', () => {
     expect(neue.length).toBeGreaterThan(0);
     expect(ansaetze.length).toBeGreaterThan(0);
   });
 
-  it.each(neue.map((m) => [m.kennung, m] as const))('%s: eigene Quelle und eingeordneter Befund', (_k, m) => {
+  it.each(neue.map((m) => [m.kennung, m] as const))('%s: eigene Quelle mit eingeordnetem Befund oder erkennbar ohne Beleg', (_k, m) => {
     const eigene = m.quellen.filter((q) => !SYNTHETISCH.test(q.titel));
-    expect(eigene.length).toBeGreaterThan(0);
+    if (!eigene.length) {
+      expect(m.evidenz).toEqual([]);
+      return;
+    }
     for (const q of eigene) expect(q.url).toMatch(/^https:\/\//);
     expect(m.evidenz.length).toBeGreaterThan(0);
     for (const e of m.evidenz) {
@@ -51,13 +60,13 @@ describe('Belege für Elemente aus synthetischen Unterrichtsplanungen', () => {
     }
   });
 
-  it.each(ansaetze.map((a) => [a.id, a.quelle ?? ''] as const))('%s: Fachquelle vor dem Anlass', (_id, quelle) => {
-    expect(quelle.split('Anlass: Synthetische')[0]).toMatch(/\b(19|20)\d\d\b/);
+  it.each(ansaetze.map((a) => [a.id, a.quelle ?? ''] as const))('%s: Fachquelle vor dem Anlass oder als fehlend benannt', (_id, quelle) => {
+    expect(belegtOderOffen(quelle), quelle).toBe(true);
   });
 
   it.each(NEUE_MUSTER)('sequence.%s: Fachquelle, gleichlautend an Muster und Kette', (id) => {
     const m = muster.find((x) => x.id === `sequence.${id}`);
-    expect(m?.quelle?.split('Anlass: Synthetische')[0]).toMatch(/\b(19|20)\d\d\b/);
+    expect(belegtOderOffen(m?.quelle ?? ''), m?.quelle).toBe(true);
     expect(ketten.find((k) => k.id === m?.kette_2_1)?.quelle).toBe(m?.quelle);
   });
 });

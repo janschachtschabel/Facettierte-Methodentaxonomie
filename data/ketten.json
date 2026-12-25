@@ -1567,6 +1567,7 @@
         ],
         "handlung": [
           "act.ask",
+          "act.predict",
           "act.observe",
           "act.describe",
           "act.explain"
@@ -4232,5 +4233,140 @@
       "uebung"
     ],
     "quelle": "Rosenshine 2012 (Principles of Instruction, American Educator 36(1)): angeleitete Übung mit Verständnisprüfung vor selbstständiger Übung. Dort führt die Lehrkraft, das gemeinsame Festhalten der Regel ist nicht eigens belegt. Anlass: Synthetische Unterrichtsplanungen (Entwurf, PR 92)"
+  },
+  {
+    "id": "angebot-unter-drei",
+    "label": "Angebot für Kinder unter drei (Ankommen – Zeigen – Erkunden – Wiederholen – Ausklingen)",
+    "status": "entwurf",
+    "quelle": "Dreiteiliger Ablauf der Gruppenzeit mit Material für Kleinkinder: Einstieg mit kurzem Impuls, freies Erkunden mit Begleitung, Ausklang nach den Signalen der Kinder (HighScope Educational Foundation 2022, Infant and Toddler Group Times With Materials). Freiwilligkeit, Wiederholung und sprachliche Begleitung nach den Handlungsempfehlungen für die Arbeit mit Kindern unter drei Jahren (Niedersächsisches Kultusministerium 2012). Gleichbleibendes Begrüßungs- und Abschiedslied nach dem Arbeitsmaterial Baby-Kirchen-Lieder der EKBO. Belegt ist die Verwendung, keine Wirkung; der Wechsel in einen weiteren Zugang ist aus den Unterrichtsabläufen abgeleitet. Anlass: Synthetische Unterrichtsplanungen (Entwurf, 2026-12-25)",
+    "schritte": [
+      {
+        "id": "ukd1",
+        "label": "Ankommen und gemeinsam beginnen",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.listen_watch",
+          "act.perform_artistic",
+          "act.perform_movement"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "vertrauter Beginn",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "nurTypisch": true,
+        "methoden": [
+          "anfangs-abschlussritual"
+        ]
+      },
+      {
+        "id": "ukd2",
+        "label": "Gegenstand oder Handlung zeigen und Neugier wecken",
+        "funktion": [
+          "orientierung"
+        ],
+        "handlung": [
+          "act.observe",
+          "act.listen_watch"
+        ],
+        "aufgabentyp": [
+          "konfrontation"
+        ],
+        "lernprodukt": "Aufmerksamkeit für Gegenstand oder Handlung",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 10,
+        "nurTypisch": true,
+        "methoden": [
+          "stummer-impuls"
+        ]
+      },
+      {
+        "id": "ukd3",
+        "label": "Frei erkunden und mitmachen, Zuschauen ist erlaubt",
+        "funktion": [
+          "erwerb",
+          "verstehen"
+        ],
+        "handlung": [
+          "act.explore",
+          "act.observe",
+          "act.perform_movement"
+        ],
+        "aufgabentyp": [
+          "erarbeitung"
+        ],
+        "lernprodukt": "eigene Erfahrungen mit Material oder Bewegung",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 40,
+        "nurTypisch": true,
+        "wissensart": [
+          "konzepte",
+          "fakten"
+        ],
+        "methoden": [
+          "sinneserkundung",
+          "handlungsbegleitendes-sprechen"
+        ]
+      },
+      {
+        "id": "ukd4",
+        "label": "In einem weiteren Zugang wiederholen",
+        "funktion": [
+          "erwerb",
+          "anwendung"
+        ],
+        "handlung": [
+          "act.perform_movement",
+          "act.perform_artistic",
+          "act.recall",
+          "act.create"
+        ],
+        "aufgabentyp": [
+          "uebung"
+        ],
+        "lernprodukt": "wiederholte Handlung, Bewegung oder Klang",
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 20,
+        "nurTypisch": true,
+        "wissensart": [
+          "psychomotorik",
+          "fakten"
+        ],
+        "methoden": [
+          "bewegungslied-geschichte"
+        ]
+      },
+      {
+        "id": "ukd5",
+        "label": "Ruhig ausklingen, aufräumen und verabschieden",
+        "funktion": [
+          "orientierung",
+          "konsolidierung"
+        ],
+        "handlung": [
+          "act.recall",
+          "act.perform_artistic",
+          "act.listen_watch"
+        ],
+        "aufgabentyp": [
+          "reflexion"
+        ],
+        "lernprodukt": "gemeinsamer Abschluss",
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 15,
+        "nurTypisch": true,
+        "methoden": [
+          "anfangs-abschlussritual"
+        ]
+      }
+    ]
   }
 ]

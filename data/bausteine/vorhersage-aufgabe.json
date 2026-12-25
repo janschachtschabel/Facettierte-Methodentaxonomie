@@ -26,7 +26,8 @@
     "diagnose"
   ],
   "handlung": [
-    "act.justify"
+    "act.justify",
+    "act.predict"
   ],
   "handlungNeben": [
     "act.compare",

@@ -90,13 +90,6 @@
   ],
   "vorbedingung": [],
   "nachbedingung": [],
-  "ungeeignetBeiStufe": [
-    "primar",
-    "sek1",
-    "sek2",
-    "berufsbildung",
-    "hochschule"
-  ],
   "dauerMin": 15,
   "dauerMax": 45,
   "gruppeMin": 1,

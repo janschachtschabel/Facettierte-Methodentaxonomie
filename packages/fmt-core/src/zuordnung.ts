@@ -1546,6 +1546,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentStepGebunden = false;
   /** Methods the current chain step names as typical (KettenSchritt.methoden); empty when it names none. */
   let currentStepMethoden: ReadonlySet<string> = new Set();
+  /** The step takes only its typical methods (KettenSchritt.nurTypisch). */
+  let currentStepNurTypisch = false;
   /** Profile of the current chain step (Schrittpassung 2026-12-12): learning actions and task types it asks for. */
   let currentStepHandlung: ReadonlySet<string> = new Set();
   /** Learning actions the request states or the text names (handlung, handlung2); they specify the practice steps. */
@@ -2170,6 +2172,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
    * stays open instead (Kettenfix 2026-12-16: stage-bound new methods filled steps a suitable method could not reach).
    */
   const stufeAusgeschlossen = (b: Baustein, a: MatchRequest) =>
+    (currentStepNurTypisch && !currentStepMethoden.has(b.kennung) && !currentMentions.has(b.kennung)) ||
     given(a.bildungsstufe) && (b.ungeeignetBeiStufe || []).includes(String(a.bildungsstufe)) && !currentMentions.has(b.kennung);
 
   function candidates(
@@ -2565,6 +2568,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentStepRole = step.id === checkStepId ? 'pruefung' : step.rolle || '';
       currentStepGebunden = gebunden(step);
       currentStepMethoden = new Set(step.methoden || []);
+      currentStepNurTypisch = Boolean(step.nurTypisch);
       currentStepHandlung = new Set(step.handlung || []);
       currentStepAufgabentyp = new Set(step.aufgabentyp || []);
       // A named learning action of the same goal kind specifies a practice or transfer step: speaking in a language is
@@ -2895,6 +2899,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
 
     currentStepIndex = -1;
     currentStepMethoden = new Set();
+    currentStepNurTypisch = false;
     currentStepHandlung = new Set();
     currentStepAufgabentyp = new Set();
     currentStepRole = '';
@@ -4107,6 +4112,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentAnchorStep = new Map();
       currentStepIndex = -1;
       currentStepMethoden = new Set();
+      currentStepNurTypisch = false;
       currentStepHandlung = new Set();
       currentGenannteHandlungen = [];
     currentStepAufgabentyp = new Set();

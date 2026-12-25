@@ -41,6 +41,13 @@ describe('FMT 4.0 Datenkern', () => {
     expect(abweichend.map((p) => p.kennung)).toEqual([]);
   });
 
+  it('eine einzelne Bildungsstufe steht nur als Ausschluss, sonst schließt die Projektion gerade die passenden Stufen aus', () => {
+    const verdreht = profile.flatMap((p) =>
+      p.aussagen.filter((a) => a.facette === 'education.sector' && typeof a.wert === 'string' && a.eignung !== 'not_recommended').map((a) => `${p.kennung}: ${a.wert}`)
+    );
+    expect(verdreht).toEqual([]);
+  });
+
   it('jede Aussage nennt eine registrierte Facette, einen gültigen Stand und eine Quelle', () => {
     const fehler: string[] = [];
     for (const p of profile) {
