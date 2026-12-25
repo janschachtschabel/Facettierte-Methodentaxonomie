@@ -25,7 +25,10 @@ Mit --schritte=N: Zeitprobe. Trainiert nur N Schritte, meldet Sekunden je Schrit
 Mit --geraet=cuda: auf der Grafikkarte trainieren und lesen, gerechnet in bfloat16 (Gewichte bleiben fp32). Standard: cpu.
 Umgebungsvariable THREADS begrenzt die CPU-Threads (Standard: Hälfte der logischen Kerne).
 
-Mit --ziele=a,b: zusätzliche Köpfe für diese Felder in labels (Fälle ohne Wert zählen dort nicht).
+Mit --ziele=a,b: zusätzliche Köpfe für diese Felder in labels (Fälle ohne Wert zählen dort nicht). Sind die Etiketten eines
+Felds Listen, hat es mehrere Werte je Fall: binäre Kreuzentropie je Klasse (summiert) statt Softmax, vorhergesagt wird jede Klasse
+ab p 0,5, die Vorhersage steht als {"werte": […], "p": {Klasse: p}}. Eine leere Liste heißt „keiner der Werte“.
+Die Metrikdatei nennt unter „nachweis“ Prüfsummen der Daten, Softwarestand, Commit, Modellfassung und Aufruf.
 Mit --daten=<datei.jsonl>: andere Falldatei im Format von daten.jsonl (Standard: daten.jsonl).
 Mit --zwischenstand=<datei.pt>: nach jeder Epoche Modell, Optimierer und Zufallszustände ablegen; liegt die Datei beim
 Start schon vor, dort weitermachen. Je Lauf eine eigene Datei; sie wird gelöscht, sobald die Ergebnisse geschrieben sind.
@@ -45,6 +48,9 @@ import torch
 from sklearn.metrics import accuracy_score, f1_score
 from transformers import (AutoModel, AutoTokenizer, BertModel, BertTokenizerFast, ElectraModel,
                           get_linear_schedule_with_warmup)
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vergleich"))
+from laufhilfen import klassen_je_ziel, laufangaben, mehrfach_vorhersage, mehrfach_werte, vektor  # noqa: E402
 
 schalter = dict((a[2:] + "=").split("=")[:2] if "=" not in a else a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
 argv = [a for a in sys.argv if not a.startswith("--")]
@@ -74,7 +80,9 @@ test = [d for d in daten if d["split"] == "test"]
 ALLE = "alle" in schalter
 if ALLE:
     train = list(daten)
-klassen = {z: sorted({d["labels"][z] for d in train if d["labels"].get(z) is not None}) for z in ZIELE}
+klassen, MEHRFACH = klassen_je_ziel(train, ZIELE)
+nachweis = laufangaben([schalter.get("daten") or os.path.join(AUS, "daten.jsonl"), texte_datei, *([LESEN] if LESEN else [])],
+                       ["torch", "transformers", "tokenizers", "numpy", "scikit-learn"], sys.argv)
 extra = []
 if LESEN:
     extra = [{"fall": x["fall"], "labels": {}} for x in map(json.loads, open(LESEN, encoding="utf8"))]
@@ -89,7 +97,17 @@ if OOF:
 
 
 def ziel_ids(d):
-    return [klassen[z].index(d["labels"][z]) if d["labels"].get(z) in klassen[z] else -100 for z in ZIELE]
+    return [klassen[z].index(d["labels"][z]) if z not in MEHRFACH and d["labels"].get(z) in klassen[z] else -100 for z in ZIELE]
+
+
+def mehrfach_verlust(ausgabe, ds, z):
+    """Summe der binären Kreuzentropien über die Klassen, gemittelt über die Fälle mit bekanntem Etikett."""
+    bekannt = [(j, v) for j, d in enumerate(ds) if (v := vektor(d["labels"].get(z), klassen[z])) is not None]
+    if not bekannt:
+        return 0
+    j, y = zip(*bekannt)
+    return torch.nn.functional.binary_cross_entropy_with_logits(ausgabe[list(j)], torch.tensor(y, device=ausgabe.device),
+                                                                reduction="sum") / len(j)
 
 
 if schalter.get("tokenizer") == "bert":
@@ -160,6 +178,7 @@ for ep in range(start_ep, EPOCHEN):
         y = torch.tensor([ziel_ids(d) for d in ds]).to(GERAET)
         out = rechnen(ds)
         loss = sum(ce(o, y[:, k]) for k, o in enumerate(out) if (y[:, k] != -100).any())
+        loss = loss + sum(mehrfach_verlust(out[ZIELE.index(z)], ds, z) for z in MEHRFACH)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step(), sched.step(), opt.zero_grad()
@@ -184,7 +203,7 @@ if schalter.get("speichern"):
     tok.save_pretrained(ziel_ordner)
     torch.save(model.koepfe.state_dict(), os.path.join(ziel_ordner, "koepfe.pt"))
     with open(os.path.join(ziel_ordner, "koepfe.json"), "w", encoding="utf8") as f:
-        json.dump({"basismodell": basis, "variante": variante, "ziele": ZIELE, "klassen": klassen, "pooling": "mean",
+        json.dump({"basismodell": basis, "variante": variante, "ziele": ZIELE, "klassen": klassen, "mehrfach": MEHRFACH, "pooling": "mean",
                    "max_len": 384, "praefix": praefix, "tokenizer": schalter.get("tokenizer", "auto"),
                    "seed": SEED, "trainingsfaelle": len(train), "epochen": EPOCHEN, "lr": LR, "lr_koepfe": LR_KOPF},
                   f, ensure_ascii=False, indent=1)
@@ -202,8 +221,15 @@ def lesen(ds):
         for i in range(0, len(ds), 32):
             out = rechnen(ds[i:i + 32])
             for k, z in enumerate(ZIELE):
-                pr[z].extend(torch.softmax(out[k], -1).cpu().numpy())
+                pr[z].extend((torch.sigmoid(out[k]) if z in MEHRFACH else torch.softmax(out[k], -1)).cpu().numpy())
     return pr
+
+
+def vorhersage(z, p):
+    if z in MEHRFACH:
+        return mehrfach_vorhersage(p, klassen[z])
+    o = p.argsort()[::-1]
+    return {"wert": klassen[z][o[0]], "p": round(float(p[o[0]]), 4), "top3": [[klassen[z][i], round(float(p[i]), 4)] for i in o[:3]]}
 
 
 def schreiben(datei, ds, pr, modus="w"):
@@ -211,10 +237,7 @@ def schreiben(datei, ds, pr, modus="w"):
         for j, d in enumerate(ds):
             zeile = {"fall": d["fall"]}
             for z in ZIELE:
-                p = pr[z][j]
-                o = p.argsort()[::-1]
-                zeile[z] = {"wert": klassen[z][o[0]], "p": round(float(p[o[0]]), 4),
-                            "top3": [[klassen[z][i], round(float(p[i]), 4)] for i in o[:3]]}
+                zeile[z] = vorhersage(z, pr[z][j])
             f.write(json.dumps(zeile, ensure_ascii=False) + "\n")
 
 
@@ -243,13 +266,15 @@ ergebnis = {}
 for z in ZIELE:
     yt, yp = [], []
     for d, p in zip(test, probs[z]):
-        o = p.argsort()[::-1]
-        zeilen[d["fall"]][z] = {"wert": klassen[z][o[0]], "p": round(float(p[o[0]]), 4),
-                                "top3": [[klassen[z][i], round(float(p[i]), 4)] for i in o[:3]]}
+        v = zeilen[d["fall"]][z] = vorhersage(z, p)
         if d["labels"].get(z) is not None:
             yt.append(d["labels"][z])
-            yp.append(klassen[z][o[0]])
+            yp.append(v["werte" if z in MEHRFACH else "wert"])
     if not yt:  # Ziel ohne einen einzigen Testfall mit Wert
+        continue
+    if z in MEHRFACH:
+        ergebnis[z] = {"klassen": len(klassen[z]), **mehrfach_werte(yt, yp)}
+        print(z, ergebnis[z], flush=True)
         continue
     ergebnis[z] = {"n_test": len(yt), "klassen": len(klassen[z]), "genauigkeit": round(accuracy_score(yt, yp), 4),
                    "makro_f1": round(f1_score(yt, yp, average="macro", zero_division=0), 4),
@@ -263,6 +288,9 @@ with open(os.path.join(AUS, f"metriken-{variante}.json"), "w", encoding="utf8") 
     json.dump({"variante": variante, "basismodell": basis, "praefix": praefix, "seed": SEED, "geraet": GERAET.type,
                "verfahren": f"gemeinsamer Encoder + {len(ZIELE)} Köpfe, Mean-Pooling, {EPOCHEN} Epochen, lr {LR}, lr Köpfe {LR_KOPF}, Batch 16",
                "trainingszeit_s": round(t_train, 1), "inferenz_ms_median": zeiten, "groesse_mb": round(groesse, 1),
+               "faelle": {"train": len(train), "test": len(test)},
+               "nachweis": {**nachweis, "modellfassung": getattr(model.enc.config, "_commit_hash", None),
+                            "grafikkarte": torch.cuda.get_device_name(GERAET) if GPU else None},
                "ziele": ergebnis}, f, ensure_ascii=False, indent=1)
 if extra:
     torch.set_num_threads(THREADS)

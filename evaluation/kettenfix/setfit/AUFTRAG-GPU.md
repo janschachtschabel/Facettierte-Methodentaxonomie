@@ -31,9 +31,10 @@ Die RTX 50 braucht eine PyTorch-Fassung mit CUDA 12.8 oder neuer; ältere Fassun
 ## 2. Prüfen (Minuten)
 ```
 python scripts/kettenfix/vergleich/gpu_pruefen.py ..\training-paket-2026-12-25\daten.jsonl ..\training-paket-2026-12-25\texte.jsonl
-python scripts/kettenfix/vergleich/laeufe.py ..\training-paket-2026-12-25\daten.jsonl ..\training-paket-2026-12-25\texte.jsonl --kandidaten=gbert-large,gbert-base --gpus=0,1 --epochen=3 --probe=100
+python scripts/kettenfix/vergleich/laeufe.py ..\training-paket-2026-12-25\daten.jsonl ..\training-paket-2026-12-25\texte.jsonl --kandidaten=gbert-large,gbert-base --gpus=0,1 --epochen=3 --probe=300 --zusatz=voll --ziele=bildungsstufe,fachbereich,planungsprofil
 ```
-Der erste Befehl nennt jeden Mangel mit Abhilfe, der zweite misst die Dauer. Es wird noch nichts trainiert, was bleibt.
+Der erste Befehl nennt jeden Mangel mit Abhilfe, der zweite misst die Dauer. Ohne `--zusatz` überspringt er
+gbert-base, weil dazu schon ein Ergebnis im Repo liegt; kurze Proben zeigen zu lange Zeiten, weil sie den Anlauf mitzählen. Es wird noch nichts trainiert, was bleibt.
 
 ## 3. Trainieren (nach Jans Startsignal)
 ```
