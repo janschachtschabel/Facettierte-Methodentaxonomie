@@ -614,7 +614,7 @@ export function SystematikPage() {
         <DifferenzierungGrafik daten={abgeleitet.diff} />
         <details style={{ marginTop: 10 }}>
           <summary style={{ cursor: 'pointer', fontFamily: 'var(--display)', fontWeight: 600 }}>Die Regeln D1 bis D{(bk.binnendifferenzierung?.regeln ?? []).length} im Wortlaut</summary>
-          <ul style={{ ...text, fontSize: 14.5 }}>
+          <ul style={{ ...text, fontSize: 14 }}>
             {(bk.binnendifferenzierung?.regeln ?? []).map((r) => (
               <li key={r.id}>
                 <strong>{r.id}</strong> {ohneCodes(r.regel)}
@@ -685,7 +685,7 @@ export function SystematikPage() {
         <p className="suchkern-text">
           Offen ist, ob Fachleute die Facetten übereinstimmend vergeben. Das ist noch nicht geprüft.
         </p>
-        <ul aria-label="Quellen" data-zitat className="muted" style={{ ...text, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <ul aria-label="Quellen" data-zitat className="muted" style={{ ...text, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
           {FORSCHUNG_QUELLEN.map((q) => (
             <li key={q.doi}>
               {q.kurz}: {q.titel}.{' '}

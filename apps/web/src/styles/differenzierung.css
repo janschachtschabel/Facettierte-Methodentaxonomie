@@ -26,7 +26,7 @@
 .diff-einleitung {
   margin: 8px 0 0;
   max-width: var(--prosa);
-  font-size: 14.5px;
+  font-size: 14px;
   color: var(--ink-2);
 }
 
@@ -36,7 +36,7 @@
   padding: 0 16px;
   border-radius: 8px;
   border-color: var(--diff-rand);
-  font-size: 13.5px;
+  font-size: 13px;
   transition:
     transform 150ms var(--diff-ease-out),
     background-color 150ms ease,
@@ -45,7 +45,7 @@
 .diff-seite .btn-sm {
   min-height: 36px;
   padding: 0 12px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .diff-seite .btn-primary {
   border-color: var(--dA);
@@ -98,7 +98,7 @@
 }
 .diff-suchkern-stand-leer {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .diff-suchkern-stand-liste {
   list-style: none;
@@ -118,7 +118,7 @@
 .diff-suchkern-stand-name {
   font-family: var(--display);
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 13px;
   min-width: 0;
   overflow-wrap: anywhere;
 }

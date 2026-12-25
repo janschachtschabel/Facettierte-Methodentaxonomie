@@ -44,7 +44,7 @@ function RasterTabelle({ label, zeilen }: { label: string; zeilen: RasterZeile[]
             <tr key={row.wfeld}>
               <th scope="row" style={{ width: '24%', verticalAlign: 'top' }}>
                 {row.name}
-                <div className="muted" style={{ fontSize: 12.5, fontWeight: 400 }}>
+                <div className="muted" style={{ fontSize: 13, fontWeight: 400 }}>
                   {row.frage}
                 </div>
               </th>
@@ -600,7 +600,7 @@ export function MethodDetailPage() {
                     <tr key={row.wfeld}>
                       <th scope="row" style={{ width: '24%', verticalAlign: 'top' }}>
                         {row.name}
-                        <div className="muted" style={{ fontSize: 12.5, fontWeight: 400 }}>
+                        <div className="muted" style={{ fontSize: 13, fontWeight: 400 }}>
                           {row.frage}
                         </div>
                       </th>

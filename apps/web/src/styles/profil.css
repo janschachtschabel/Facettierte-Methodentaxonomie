@@ -59,7 +59,7 @@
 }
 .profil-rolle,
 .profil-vorschlag-marke {
-  font-size: 11.5px;
+  font-size: 12px;
 }
 @media (max-width: 640px) {
   .profil-feld {
@@ -75,14 +75,8 @@
 }
 
 /* ------------------------------------------------------------------ Facettenseite */
-.facetten-wfelder {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 16px;
-}
 .facetten-frage {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 14px;
   color: var(--ink-2);
 }
@@ -104,7 +98,7 @@
 .profil-facetten-tabelle {
   border-collapse: collapse;
   width: 100%;
-  font-size: 14.5px;
+  font-size: 14px;
 }
 .profil-facetten-tabelle th,
 .profil-facetten-tabelle td {

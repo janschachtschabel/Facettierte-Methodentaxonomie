@@ -710,13 +710,13 @@ export function ScenarioStudioPanel({
             <strong style={{ fontFamily: 'var(--display)', fontSize: 16 }}>
               Materialauftrag an die KI (Arbeitsblatt, Quiz, Checkliste, Karten)
             </strong>
-            <p className="muted" style={{ fontSize: 13.5, margin: '3px 0 12px' }}>
+            <p className="muted" style={{ fontSize: 13, margin: '3px 0 12px' }}>
               Erzeugt druckfertiges Material zur Methode der Phase, zu deinem Thema und zu deinen Teilgruppen. Du kannst den
               Entwurf bearbeiten und an die Phase anhängen; im Szenario steht er dann als Anlage des Plans.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, marginBottom: 10 }}>
-              <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
                 Phase / Methode
                 <select
                   value={matStepKey}
@@ -732,7 +732,7 @@ export function ScenarioStudioPanel({
                   ))}
                 </select>
               </label>
-              <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
                 Materialtyp
                 <select value={matType} onChange={(e) => setMatType(e.target.value)}>
                   {MATERIAL_TYPES.map((t) => (
@@ -746,7 +746,7 @@ export function ScenarioStudioPanel({
               </label>
             </div>
 
-            <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 12 }}>
+            <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4, marginBottom: 12 }}>
               Auftrag / Zusatzwunsch fürs Material (optional)
               <input
                 type="text"
@@ -918,7 +918,7 @@ export function ScenarioStudioPanel({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 14, flexWrap: 'wrap' }}>
           <div>
             <h2 style={{ margin: 0, fontSize: 23 }}>4. Fertiges thematisches Unterrichtsszenario &amp; Export</h2>
-            <p className="muted" style={{ margin: '4px 0 0', fontSize: 14.5 }}>
+            <p className="muted" style={{ margin: '4px 0 0', fontSize: 14 }}>
               {fach || 'Fach'} · {thema || arrangement.name} · {validation.dauerMin} min · {usedBlocks.length} Methoden
               {totalAttachedOer > 0 ? ` · ${totalAttachedOer} WLO-OER` : ''}
               {generatedMaterials.length > 0 ? ` · ${generatedMaterials.length} KI-Materialien` : ''}
@@ -955,15 +955,15 @@ export function ScenarioStudioPanel({
 
         {/* Quick Metadata inline polish */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, marginTop: 14 }}>
-          <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
             Fach
             <input type="text" value={fach} onChange={(e) => onFachChange(e.target.value)} />
           </label>
-          <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
             Thema
             <input type="text" value={thema} onChange={(e) => onThemaChange(e.target.value)} />
           </label>
-          <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
             Zusatzhinweise für thematische Ausarbeitung
             <input
               type="text"
@@ -1069,7 +1069,7 @@ export function ScenarioStudioPanel({
           </div>
         )}
         {elabStatus && !elabError && (
-          <div style={{ marginTop: 8, fontSize: 12.5, fontFamily: 'var(--display)', color: 'var(--dA)' }}>
+          <div style={{ marginTop: 8, fontSize: 13, fontFamily: 'var(--display)', color: 'var(--dA)' }}>
             {elabStatus}
           </div>
         )}
@@ -1090,7 +1090,7 @@ export function ScenarioStudioPanel({
               flexWrap: 'wrap'
             }}
           >
-            <div style={{ fontSize: 13.5, flex: '1 1 360px' }}>
+            <div style={{ fontSize: 13, flex: '1 1 360px' }}>
               <strong style={{ fontFamily: 'var(--display)' }}>
                 ℹ Sofort-Ausarbeitung ohne KI.
               </strong>{' '}
@@ -1125,7 +1125,7 @@ export function ScenarioStudioPanel({
                 {thematicRows ? 'Thematisch angepasst' : 'Vorbelegt aus FMT + Matrix + OER'}
               </span>
             </div>
-            <p className="muted" style={{ fontSize: 13.5, margin: '3px 0 0' }}>
+            <p className="muted" style={{ fontSize: 13, margin: '3px 0 0' }}>
               Zeigt die konkrete Anwendung jeder Methode auf dein Thema – inklusive Teilgruppen-Anpassungen,
               erstellter Materialien und WLO-OER-Links (<strong>mit wwwurl</strong>). Jede Zelle ist anpassbar.
             </p>
@@ -1143,7 +1143,7 @@ export function ScenarioStudioPanel({
         </div>
 
         <div className="scroll">
-          <table style={{ width: '100%', fontSize: 13.5, borderCollapse: 'collapse' }}>
+          <table style={{ width: '100%', fontSize: 13, borderCollapse: 'collapse' }}>
             <thead>
               <tr>
                 <th style={{ width: 32 }}>#</th>
@@ -1176,7 +1176,7 @@ export function ScenarioStudioPanel({
                         {tr.methodName}
                       </Link>
                       {scRow && Object.keys(scRow.subgroupMethods).length > 0 && (
-                        <div style={{ marginTop: 4, fontSize: 11.5, color: 'var(--dD)' }}>
+                        <div style={{ marginTop: 4, fontSize: 12, color: 'var(--dD)' }}>
                           {Object.entries(scRow.subgroupMethods).map(([gid, sm]) => {
                             const g = groups.find((x) => x.id === gid);
                             return (
@@ -1190,11 +1190,11 @@ export function ScenarioStudioPanel({
                       )}
                     </td>
                     <td style={{ whiteSpace: 'nowrap', fontFamily: 'var(--display)', fontWeight: 600 }}>{tr.durationMin} min</td>
-                    <td style={{ background: 'color-mix(in srgb, var(--dC-soft) 16%, transparent)', fontSize: 12.5 }}>
+                    <td style={{ background: 'color-mix(in srgb, var(--dC-soft) 16%, transparent)', fontSize: 13 }}>
                       {editingTable ? (
                         <textarea
                           rows={4}
-                          style={{ width: '100%', fontSize: 12.5 }}
+                          style={{ width: '100%', fontSize: 13 }}
                           value={tr.methodProcedure}
                           onChange={(e) => updateThematicCell(tr.key, 'methodProcedure', e.target.value)}
                         />
@@ -1202,11 +1202,11 @@ export function ScenarioStudioPanel({
                         <InlineMarkdown text={tr.methodProcedure} />
                       )}
                     </td>
-                    <td style={{ background: 'color-mix(in srgb, var(--dA-soft) 18%, transparent)', fontSize: 12.5 }}>
+                    <td style={{ background: 'color-mix(in srgb, var(--dA-soft) 18%, transparent)', fontSize: 13 }}>
                       {editingTable ? (
                         <textarea
                           rows={3}
-                          style={{ width: '100%', fontSize: 12.5 }}
+                          style={{ width: '100%', fontSize: 13 }}
                           value={tr.teacherAction}
                           onChange={(e) => updateThematicCell(tr.key, 'teacherAction', e.target.value)}
                         />
@@ -1218,7 +1218,7 @@ export function ScenarioStudioPanel({
                       {editingTable ? (
                         <textarea
                           rows={3}
-                          style={{ width: '100%', fontSize: 12.5 }}
+                          style={{ width: '100%', fontSize: 13 }}
                           value={tr.learnerAction}
                           onChange={(e) => updateThematicCell(tr.key, 'learnerAction', e.target.value)}
                         />
@@ -1232,7 +1232,7 @@ export function ScenarioStudioPanel({
                           {activeGroups.map((g) => {
                             const val = tr.groupAdaptations[g.id] || '';
                             return (
-                              <div key={g.id} style={{ fontSize: 12.5 }}>
+                              <div key={g.id} style={{ fontSize: 13 }}>
                                 <strong style={{ fontFamily: 'var(--display)' }}>
                                   {g.label}
                                   {g.count ? ` (${g.count})` : ''}:
@@ -1259,12 +1259,12 @@ export function ScenarioStudioPanel({
                       {editingTable ? (
                         <textarea
                           rows={3}
-                          style={{ width: '100%', fontSize: 12.5 }}
+                          style={{ width: '100%', fontSize: 13 }}
                           value={tr.materialsAndOer}
                           onChange={(e) => updateThematicCell(tr.key, 'materialsAndOer', e.target.value)}
                         />
                       ) : (
-                        <div style={{ fontSize: 12.5 }}>
+                        <div style={{ fontSize: 13 }}>
                           <InlineMarkdown text={tr.materialsAndOer} />
                         </div>
                       )}
@@ -1278,7 +1278,7 @@ export function ScenarioStudioPanel({
                                 borderRadius: 5,
                                 background: 'var(--dC-soft)',
                                 border: '1px solid var(--dC)',
-                                fontSize: 11.5
+                                fontSize: 12
                               }}
                             >
                               <div style={{ fontWeight: 600, fontFamily: 'var(--display)' }}>{m.title}</div>
@@ -1316,13 +1316,13 @@ export function ScenarioStudioPanel({
                                   borderRadius: 5,
                                   background: 'var(--paper)',
                                   border: '1px solid var(--dA)',
-                                  fontSize: 11.5
+                                  fontSize: 12
                                 }}
                               >
                                 <a href={href} target="_blank" rel="noreferrer" style={{ fontWeight: 600 }}>
                                   {o.title} ↗
                                 </a>
-                                <div style={{ fontFamily: 'var(--mono)', fontSize: 10.5, wordBreak: 'break-all', color: 'var(--ink-2)' }}>
+                                <div style={{ fontFamily: 'var(--mono)', fontSize: 11, wordBreak: 'break-all', color: 'var(--ink-2)' }}>
                                   {href}
                                 </div>
                                 <div className="no-print" style={{ marginTop: 3 }}>
@@ -1404,7 +1404,7 @@ export function ScenarioStudioPanel({
         {editingText ? (
           <textarea
             rows={22}
-            style={{ width: '100%', fontFamily: 'var(--mono)', fontSize: 13.5 }}
+            style={{ width: '100%', fontFamily: 'var(--mono)', fontSize: 13 }}
             value={effectiveNarrativeText}
             onChange={(e) => onElaborationChange(e.target.value)}
           />
@@ -1415,7 +1415,7 @@ export function ScenarioStudioPanel({
         {/* Always-visible attached generated materials directory (clickable modal + new tab + isolated PDF print!) */}
         {generatedMaterials.length > 0 && (
           <div style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
-            <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--display)', fontSize: 15.5 }}>
+            <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--display)', fontSize: 15 }}>
               Erstellte Unterrichtsmaterialien ({generatedMaterials.length}) — im PDF-Druck jeweils auf eigener Seite
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -1437,7 +1437,7 @@ export function ScenarioStudioPanel({
                     }}
                   >
                     <div>
-                      <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>{m.title}</strong>
+                      <strong style={{ fontFamily: 'var(--display)', fontSize: 14 }}>{m.title}</strong>
                       <div className="muted" style={{ fontSize: 12 }}>
                         Zugeordnete Phase: {row ? `${row.orderLabel} · ${row.methodName}` : m.stepKey}
                       </div>
@@ -1471,10 +1471,10 @@ export function ScenarioStudioPanel({
         {/* Always-visible verified WLO-OER & FMT source directories */}
         {totalAttachedOer > 0 && (
           <div style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
-            <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--display)', fontSize: 15.5 }}>
+            <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--display)', fontSize: 15 }}>
               Verknüpfte WLO / OER-Ressourcen (inkl. wwwurl) ({totalAttachedOer})
             </h4>
-            <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 5 }}>
+            <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 5 }}>
               {scenarioRows.flatMap((r) =>
                 r.oerResources.map((o) => {
                   const href = getOerWwwUrl(o);
@@ -1497,10 +1497,10 @@ export function ScenarioStudioPanel({
 
         {usedBlocks.length > 0 && (
           <div style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
-            <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--display)', fontSize: 15.5 }}>
+            <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--display)', fontSize: 15 }}>
               Verlinkte Methoden &amp; verifiziertes Quellenverzeichnis ({usedBlocks.length})
             </h4>
-            <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
+            <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13, display: 'flex', flexDirection: 'column', gap: 4 }}>
               {usedBlocks.map((b) => (
                 <li key={b.kennung}>
                   <Link to={`/methoden/${b.kennung}`} style={{ fontWeight: 600 }}>

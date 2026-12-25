@@ -1,8 +1,10 @@
 /* Eine Kachel für alle Katalog-Arten (components/Kachel.tsx). Feste Plätze mit fester Zeilenzahl, damit Kacheln in jeder
-   Reihe und auf jeder Seite gleich hoch sind: Kopf, Titel (2), Nebenzeile (1), Satz (3), Kasten, Fuß. */
+   Reihe und auf jeder Seite gleich hoch sind: Kopf (1), Titel (bis 2), Nebenzeile (1), Satz (bis 3), Kasten, Fuß.
+   Kasten und Fuß sitzen unten; freier Platz sammelt sich darüber statt zwischen den Textzeilen. */
 .kacheln {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* So viele Spalten, wie bei lesbarer Kachelbreite passen; mit und ohne Seitenleiste. */
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 16px;
   margin: 0;
   padding: 0 0 16px;
@@ -10,22 +12,7 @@
 }
 /* Neun Arten in drei Reihen */
 .kacheln--uebersicht {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-@media (max-width: 1280px) {
-  .kacheln {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 1080px) {
-  .kacheln {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 600px) {
-  .kacheln {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
 }
 .kacheln > li {
   display: flex;
@@ -38,7 +25,7 @@
   gap: 8px;
   width: 100%;
   min-width: 0;
-  padding: 16px 16px 12px;
+  padding: 12px 16px;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   background: var(--surface);
@@ -89,8 +76,8 @@ button.kachel[aria-expanded='true'] {
 .kachel-kopf {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 42px;
+  gap: 8px;
+  min-height: 32px;
 }
 .kachel-symbol {
   flex: none;
@@ -99,29 +86,54 @@ button.kachel[aria-expanded='true'] {
   width: 32px;
   height: 32px;
   border: 1px solid var(--rule);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--paper);
 }
 .kachel-marken {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
+  flex: 1;
   min-width: 0;
+  overflow: hidden;
+  font: 500 12px/1.5 var(--display);
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Marken auf der Kachel und im Seitenpanel sind Text in einer Zeile, keine Plaketten; die erste trägt die Hauptangabe. */
+.kachel-marken > :is(.range-badge, .status-badge) {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+.kachel-marken > .range-badge {
+  font-weight: 600;
+  color: var(--ink);
+}
+.kachel-marken > .status-kuratiert {
+  color: var(--dC);
+}
+.kachel-marken > .kachel-marke-hinweis {
+  color: var(--dB);
+}
+.kachel-marken > * + *::before {
+  content: '·';
+  padding: 0 5px;
+  color: var(--ink-2);
 }
 .kachel-marke-hinweis {
   border-style: dashed;
 }
 .kachel-ecke {
   margin-left: auto;
-  align-self: flex-start;
 }
 .kachel-merken {
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
-  margin: -4px -6px 0 0;
+  margin: 0 -8px 0 0;
   border: 0;
   border-radius: 8px;
   background: none;
@@ -148,7 +160,6 @@ button.kachel[aria-expanded='true'] {
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
-  min-height: calc(2 * 1.25em);
   margin: 0;
   font: 600 16px/1.25 var(--display);
   color: var(--ink);
@@ -156,7 +167,7 @@ button.kachel[aria-expanded='true'] {
 }
 .kachel-neben {
   overflow: hidden;
-  font: 500 12.5px/1.4 var(--display);
+  font: 500 13px/1.4 var(--display);
   color: var(--ink-2);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -167,7 +178,6 @@ button.kachel[aria-expanded='true'] {
   -webkit-line-clamp: 3;
   line-clamp: 3;
   overflow: hidden;
-  min-height: calc(3 * 1.5em);
   font: 400 13px/1.5 var(--text);
   color: var(--ink-2);
   overflow-wrap: break-word;
@@ -178,6 +188,7 @@ button.kachel[aria-expanded='true'] {
   align-content: center;
   gap: 4px;
   min-height: 60px;
+  margin-top: auto;
   padding: 8px 12px;
   border: 1px solid var(--grid);
   border-radius: 8px;
@@ -199,7 +210,7 @@ button.kachel[aria-expanded='true'] {
   overflow-wrap: break-word;
 }
 .kachel-pruef {
-  font: 400 12.5px var(--display);
+  font: 400 13px var(--display);
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
@@ -209,7 +220,6 @@ button.kachel[aria-expanded='true'] {
   justify-content: space-between;
   gap: 8px;
   min-height: 40px;
-  margin-top: auto;
   padding-top: 8px;
   border-top: 1px solid var(--grid);
   font: 500 12px/1.4 var(--display);
@@ -224,16 +234,19 @@ button.kachel[aria-expanded='true'] {
 .kachel-aktionen {
   flex: none;
 }
+.kachel-aktionen .btn {
+  padding: 4px 6px;
+}
 .kachel-eckdaten {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
   white-space: nowrap;
 }
 .kachel-eckdaten > span:not(.grade) {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 .kachel-eckdaten svg {
   flex: none;
@@ -261,8 +274,10 @@ button.kachel[aria-expanded='true'] {
 }
 
 /* Übersicht: Zahl neben dem Symbol, der Satz braucht nur zwei Zeilen */
+.kacheln--uebersicht .kachel-fuss {
+  margin-top: auto;
+}
 .kacheln--uebersicht .kachel-titel {
-  min-height: 0;
   font-size: 18px;
 }
 .kacheln--uebersicht .kachel-satz {
@@ -281,7 +296,7 @@ button.kachel[aria-expanded='true'] {
 
 /* Kopf einer Katalog-Art */
 .art-kopf {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 .art-kopf h1 {
   margin: 4px 0 6px;
@@ -306,8 +321,9 @@ button.kachel[aria-expanded='true'] {
   color: var(--ink-2);
 }
 .art-kennzahlen {
-  margin: 6px 0 0;
-  font: 600 15px var(--display);
+  margin: 4px 0 0;
+  font: 500 13px var(--display);
+  color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
 

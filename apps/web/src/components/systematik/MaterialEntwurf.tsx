@@ -26,7 +26,7 @@ function VokabularTabelle({ v }: { v: MaterialVokabular }) {
   return (
     <details id={v.id} className="card" style={{ padding: '10px 14px' }} open={typeof window !== 'undefined' && window.location.hash === `#${v.id}`}>
       <summary style={{ cursor: 'pointer', fontFamily: 'var(--display)', fontSize: 16 }}>
-        <strong data-daten>{v.titel}</strong> <code style={{ fontSize: 12.5 }}>{v.id}</code>{' '}
+        <strong data-daten>{v.titel}</strong> <code style={{ fontSize: 13 }}>{v.id}</code>{' '}
         <span className="muted">· {v.werte.length} Werte</span>
       </summary>
       <p data-daten className="muted" style={{ fontSize: 14, margin: '8px 0' }}>

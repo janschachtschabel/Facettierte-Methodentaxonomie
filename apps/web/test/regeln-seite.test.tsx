@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
 import { ProfileProvider } from '../src/data/ProfileContext.js';
 import { regelText } from '../src/data/regelText.js';
-import { GRUNDLAGE_TEXT, WIRKUNG_TEXT } from '../src/components/suchkern/systematik/Ablaufplanung.js';
+import { grundlageKurz, WIRKUNG_TEXT } from '../src/components/suchkern/systematik/Ablaufplanung.js';
 import { BUNDLE, SUCHKERN } from './katalogMock.js';
 import { PROFILE } from './suchkern-hilfe.js';
 
@@ -65,7 +65,7 @@ describe('Seite Regeln', () => {
     const k = kacheln(screen.getByRole('region', { name: /Planungsregeln/ }))[0]!;
     expect(k.textContent).toContain(r.name);
     expect(k.textContent).toContain(WIRKUNG_TEXT[r.wirkung]);
-    expect(k.textContent).toContain(GRUNDLAGE_TEXT[r.grundlage]);
+    expect(k.textContent).toContain(grundlageKurz(r.grundlage));
     for (const id of r.wfelder) expect(k.textContent).toContain(BUNDLE.wfelder.find((w) => w.id === id)!.name);
   });
 
@@ -85,7 +85,7 @@ describe('Seite Regeln', () => {
     zeige();
     const r = BUNDLE.rules[0]!;
     const k = kacheln(screen.getByRole('region', { name: /Ablaufprüfungen/ }))[0]!;
-    for (const t of [r.prueft, r.schwere, GRUNDLAGE_TEXT[r.grundlage], r.id]) expect(k.textContent).toContain(t);
+    for (const t of [r.prueft, r.schwere, grundlageKurz(r.grundlage), r.id]) expect(k.textContent).toContain(t);
   });
 
   it('Suche zählt, filtert und meldet keine Treffer', () => {

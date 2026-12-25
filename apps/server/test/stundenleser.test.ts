@@ -28,7 +28,7 @@ describe('Stundenleser (lokaler Merkmalsleser, Kettenfix 2026-12-17)', () => {
       sozialform: Float32Array.from([0.1, 0.3, 0.6]),
       handlung: Float32Array.from([0.55, 0.45])
     });
-    expect(l.ausgangspunkt).toEqual({ wert: 'sachfrage', p: expect.closeTo(0.8, 5) });
+    expect(l.ausgangspunkt).toMatchObject({ wert: 'sachfrage', p: expect.closeTo(0.8, 5) });
     expect(l.sozialform.wert).toBe('einzeln');
     expect(l.handlung.wert).toBe('act.explain');
   });
@@ -43,6 +43,12 @@ describe('Stundenleser (lokaler Merkmalsleser, Kettenfix 2026-12-17)', () => {
     expect(felderAusLesung(l, {}, 0.1, ['ansatz'])).toEqual({});
     expect(felderAusLesung(l, { weltbezug: ['selbst'] }, 0.5, ['weltbezug'])).toEqual({});
     expect(felderAusLesung(l, { weltbezug: [] }, 0.5, ['weltbezug'])).toEqual({ weltbezug: ['gegenstand', 'andere'] });
+  });
+
+  it('Köpfe mit einem Wert nennen dazu die Verteilung ab einem Prozent', () => {
+    const l = lesungAusAusgaben({ ziele: ['vorlauf'], klassen: { vorlauf: ['x', 'y', 'z'] }, max_len: 8 }, { vorlauf: new Float32Array([0.25, 0.745, 0.005]) });
+    expect(l.vorlauf.wert).toBe('y');
+    expect(Object.keys(l.vorlauf.verteilung ?? {})).toEqual(['x', 'y']);
   });
 
   it('die Angabe „keine-angabe“ füllt kein Feld', () => {

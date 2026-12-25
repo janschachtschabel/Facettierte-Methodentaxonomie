@@ -39,6 +39,9 @@ export const GRUNDLAGE_TEXT: Record<string, string> = {
   Recht: 'Recht'
 };
 
+/** Grundlage ohne Kürzel in Klammern, für die Nebenzeile der Kacheln. */
+export const grundlageKurz = (g: string): string => (GRUNDLAGE_TEXT[g] ?? g).replace(/ \(.*\)$/, '');
+
 export const WIRKUNG_TEXT: Record<string, string> = {
   'schliesst-aus': 'schließt aus',
   warnt: 'warnt',
@@ -188,7 +191,7 @@ export function Ablaufplanung() {
             <div key={op.id} className="card" style={{ padding: 16 }}>
               <OperatorGlyph id={op.id} />
               <strong style={{ fontFamily: 'var(--display)', fontSize: 18 }}>{op.label}</strong>
-              <p className="muted" style={{ fontSize: 14.5, margin: '4px 0 0' }}>
+              <p className="muted" style={{ fontSize: 14, margin: '4px 0 0' }}>
                 {op.definition}
               </p>
             </div>
@@ -197,7 +200,7 @@ export function Ablaufplanung() {
 
         <div className="card" style={{ padding: 16, marginTop: 18 }}>
           <h4 style={{ marginBottom: 6 }}>Die {lernzustaende.length} Lernzustände als Schnittstelle</h4>
-          <p className="muted" style={{ fontSize: 14.5, marginBottom: 10 }}>
+          <p className="muted" style={{ fontSize: 14, marginBottom: 10 }}>
             Die Zustände modellieren grobes Zwischenwissen zwischen Phasen; stärkere Zustände implizieren schwächere.{' '}
             <strong>Wichtig:</strong> Hilfe zählt nicht als Lernen – ein ungeführter KI-Antwortgeber erzeugt keinen Lernzustand.{' '}
             <InfoKnopf thema="Lernzustände">
@@ -220,7 +223,7 @@ export function Ablaufplanung() {
             ))}
           </ul>
           <h5 style={{ margin: '16px 0 6px', fontSize: 15 }}>Lesarten je Zielart</h5>
-          <p className="muted" style={{ fontSize: 14.5, marginBottom: 8 }}>
+          <p className="muted" style={{ fontSize: 14, marginBottom: 8 }}>
             Je Zielart bekommt ein Lernstand eine Lesart, damit Anzeige und Entwurf die Sprache des Fachs sprechen. Wo keine
             eigene Lesart steht, gilt die Bezeichnung des Lernstands.{' '}
             <InfoKnopf thema="Lesarten">
@@ -293,9 +296,9 @@ export function Ablaufplanung() {
                 return (
                   <tr key={z.id}>
                     <td style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>{z.label}</td>
-                    <td style={{ fontSize: 13.5 }}>{(z.wissensart || []).map((x) => labelOf('aufgabenstruktur', x)).join(', ')}</td>
-                    <td style={{ fontSize: 13.5 }}>{(z.nachweis || []).map((x) => labelOf('nachweisform', x)).join(', ') || 'offen'}</td>
-                    <td style={{ fontSize: 13.5 }}>
+                    <td style={{ fontSize: 13 }}>{(z.wissensart || []).map((x) => labelOf('aufgabenstruktur', x)).join(', ')}</td>
+                    <td style={{ fontSize: 13 }}>{(z.nachweis || []).map((x) => labelOf('nachweisform', x)).join(', ') || 'offen'}</td>
+                    <td style={{ fontSize: 13 }}>
                       {ketten.length === 0
                         ? '–'
                         : ketten.map((k) => (
@@ -536,7 +539,7 @@ export function Ablaufplanung() {
                 <tr key={r.id}>
                   <td style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>
                     {r.name}
-                    <div className="muted" style={{ fontFamily: 'var(--mono)', fontWeight: 400, fontSize: 11.5 }}>
+                    <div className="muted" style={{ fontFamily: 'var(--mono)', fontWeight: 400, fontSize: 12 }}>
                       {r.id}
                     </div>
                   </td>
@@ -549,7 +552,7 @@ export function Ablaufplanung() {
                       // The goal is filled in when the rule fires; in the table it stays general.
                       .replace(/\{Begleitziel\}/g, 'ein Begleitziel')}
                     {r.keinTausch && (
-                      <div className="muted" style={{ fontSize: 12.5 }}>
+                      <div className="muted" style={{ fontSize: 13 }}>
                         Warnt und zeigt Hilfe, die Methode bleibt im Ablauf.
                       </div>
                     )}
@@ -558,7 +561,7 @@ export function Ablaufplanung() {
                   <td>
                     {GRUNDLAGE_TEXT[r.grundlage] || r.grundlage}
                     {r.quelle && (
-                      <div className="muted" style={{ fontSize: 12.5 }} data-zitat>
+                      <div className="muted" style={{ fontSize: 13 }} data-zitat>
                         {r.quelle}
                       </div>
                     )}
@@ -603,7 +606,7 @@ export function Ablaufplanung() {
                   <td>
                     {GRUNDLAGE_TEXT[m.grundlage] || m.grundlage}
                     {m.quelle && (
-                      <div className="muted" style={{ fontSize: 12.5 }} data-zitat>
+                      <div className="muted" style={{ fontSize: 13 }} data-zitat>
                         {m.quelle}
                       </div>
                     )}
@@ -653,7 +656,7 @@ export function Ablaufplanung() {
           Bereichs und ergänzt eigene Module. Es folgt aus der Bildungsstufe (in der Berufsbildung auch aus Wörtern wie
           „Betrieb“ im Text) oder wird angegeben; ein nur angenommenes Profil nennt die Antwort unter <code>pflichtangaben</code>.
         </p>
-        <ol aria-label="Kernfelder des Entwurfs" style={{ paddingLeft: 20, fontSize: 14.5 }}>
+        <ol aria-label="Kernfelder des Entwurfs" style={{ paddingLeft: 20, fontSize: 14 }}>
           {bundle.planungsprofile.kernfelder.map((k) => (
             <li key={k.id}>{k.name}</li>
           ))}
@@ -679,7 +682,7 @@ export function Ablaufplanung() {
                   <td>{p.bildungsstufe.map((x) => labelOf('bildungsstufe', x)).join(', ')}</td>
                   <td>
                     {p.einheit}
-                    <div className="muted" style={{ fontSize: 12.5 }}>
+                    <div className="muted" style={{ fontSize: 13 }}>
                       in: {p.groessereEinheit}
                     </div>
                   </td>

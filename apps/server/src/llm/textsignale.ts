@@ -102,6 +102,8 @@ export interface Textsignale {
   treffer?: Record<string, [string, number]>;
   /** Methods whose learning action fits the one the text names (or the reader found), best first. */
   bevorzugt?: string[];
+  /** Features the Stundenleser read, each value with its probability (for the chain choice). */
+  merkmalsverteilung?: Record<string, Record<string, number>>;
   /** Everything the Stundenleser read, also what stays unused (below schwelle, or stated otherwise): for the control view of the Baukasten. */
   lesung?: { modell: string; schwelle: number; merkmale: Lesung };
   /** What the hints come from. */
@@ -179,7 +181,7 @@ async function felderAusStundenleser(
   store: CatalogStore,
   e: TextsignalEingang,
   schonGefuellt: Record<string, unknown>
-): Promise<Pick<Textsignale, 'felder' | 'treffer' | 'lesung'>> {
+): Promise<Pick<Textsignale, 'felder' | 'treffer' | 'lesung' | 'merkmalsverteilung'>> {
   const lesung = await store.stundenleser!.lies(e.text);
   const gesetzt = { ...schonGefuellt, ...(e.gesetzt ?? {}), ...(e.gelesen.zielart ? { zielart: e.gelesen.zielart } : {}) };
   const felder = felderAusLesung(lesung, gesetzt, store.stundenleserSchwelle, STUNDENLESER_ANFRAGEFELDER);
@@ -188,13 +190,19 @@ async function felderAusStundenleser(
   const treffer: Record<string, [string, number]> = {};
   const gerundet = (p: number) => Math.round(p * 1000) / 1000;
   for (const f of Object.keys(felder)) treffer[f] = [lesung[f].wert, gerundet(lesung[f].p)];
+  const verteilung = STUNDENLESER_ANFRAGEFELDER.filter((f) => lesung[f]?.verteilung).map(
+    (f) => [f, Object.fromEntries(Object.entries(lesung[f].verteilung!).map(([w, p]) => [w, gerundet(p)]))] as const
+  );
+  // The distribution goes out once, as merkmalsverteilung.
+  const ohneVerteilung = ({ wert, p, werte }: Lesung[string]) => ({ wert, p: gerundet(p), ...(werte ? { werte } : {}) });
   return {
     ...(Object.keys(felder).length ? { felder, treffer } : {}),
     lesung: {
       modell: store.stundenleser!.modelId,
       schwelle: store.stundenleserSchwelle,
-      merkmale: Object.fromEntries(Object.entries(lesung).map(([f, l]) => [f, { ...l, p: gerundet(l.p) }]))
-    }
+      merkmale: Object.fromEntries(Object.entries(lesung).map(([f, l]) => [f, ohneVerteilung(l)]))
+    },
+    ...(verteilung.length ? { merkmalsverteilung: Object.fromEntries(verteilung) } : {})
   };
 }
 
@@ -294,7 +302,7 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     semanticScores = norm;
   }
   const ausTextmodell = textmodell ? await felderAusTextmodell(store, e, textmodell) : {};
-  const ausLeser = !extern && !(e.vorgegeben && !leer(e.gesetzt?.zieltyp)) && store.stundenleser ? await felderAusStundenleser(store, e, ausTextmodell.felder ?? {}) : {};
+  const ausLeser = !extern && !(e.vorgegeben && !leer(e.gesetzt?.zieltyp)) && store.stundenleser ? await felderAusStundenleser(store, e, ausTextmodell.felder ?? {}) : ({} as Pick<Textsignale, 'felder' | 'treffer' | 'lesung' | 'merkmalsverteilung'>);
   const felder = { ...(ausTextmodell.felder ?? {}), ...(ausLeser.felder ?? {}) };
   const treffer = { ...(ausTextmodell.treffer ?? {}), ...(ausLeser.treffer ?? {}) };
   // The reader's learning action goes before the one the core reads from the text (as measured, Bericht 3.13). A stated one
@@ -308,6 +316,7 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     ...(bevorzugt.length ? { bevorzugt } : {}),
     ...(semanticScores ? { semanticScores } : {}),
     ...(Object.keys(felder).length ? { felder, treffer } : {}),
+    ...(ausLeser.merkmalsverteilung ? { merkmalsverteilung: ausLeser.merkmalsverteilung } : {}),
     ...(ausLeser.lesung ? { lesung: ausLeser.lesung } : {}),
     engine
   };

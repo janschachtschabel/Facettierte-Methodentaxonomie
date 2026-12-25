@@ -37,7 +37,7 @@ export function FacettenTabelle({
                   <strong data-daten>{f.label}</strong>
                 )}
                 <div>
-                  <code style={{ fontSize: 12.5 }}>{f.id}</code>
+                  <code style={{ fontSize: 13 }}>{f.id}</code>
                 </div>
               </td>
               <td>{f.w_felder.map((w) => wName.get(w) ?? w).join(', ')}</td>

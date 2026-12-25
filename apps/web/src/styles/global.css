@@ -147,7 +147,7 @@ input[type='email'],
 select,
 textarea {
   font-family: var(--text);
-  font-size: 13.5px;
+  font-size: 13px;
   padding: 7px 10px;
   border: 1px solid var(--rule);
   border-radius: 6px;
@@ -245,7 +245,7 @@ textarea {
 
 .status-badge {
   font-family: var(--display);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   padding: 1px 7px;
   border-radius: 4px;
@@ -289,7 +289,7 @@ td {
 th {
   font-family: var(--display);
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 tr.diff td:not(:first-child) {
@@ -305,7 +305,7 @@ tr.diff td:not(:first-child) {
   border-bottom: 1px solid var(--rule);
   border-radius: 0 var(--radius) var(--radius) 0;
   padding: 12px 16px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .guardrails summary {
@@ -428,7 +428,7 @@ tr.diff td:not(:first-child) {
   background: var(--surface);
   margin-bottom: 6px;
   border-radius: 0 6px 6px 0;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .msgs li.err {
@@ -438,7 +438,7 @@ tr.diff td:not(:first-child) {
 
 .basis-tag {
   font-family: var(--display);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   padding: 1px 6px;
   border-radius: 4px;
@@ -450,7 +450,7 @@ tr.diff td:not(:first-child) {
 /* Pre / Code */
 pre {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.48;
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -481,7 +481,7 @@ code {
   line-height: 1.25;
 }
 .md-view h1 {
-  font-size: 18.5px;
+  font-size: 18px;
   border-bottom: 2px solid var(--dA);
   padding-bottom: 4px;
 }
@@ -492,7 +492,7 @@ code {
   padding-bottom: 3px;
 }
 .md-view h3 {
-  font-size: 14.5px;
+  font-size: 14px;
   color: var(--ink);
 }
 .md-view h4,
@@ -545,7 +545,7 @@ code {
   border-radius: 6px;
   padding: 10px 12px;
   overflow-x: auto;
-  font-size: 11.5px;
+  font-size: 12px;
   margin: 10px 0;
 }
 .md-view code {
@@ -717,7 +717,7 @@ code {
   padding: 2px 6px;
   border-radius: 4px;
   font-family: var(--display);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--dA);
   cursor: pointer;
@@ -833,7 +833,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -841,7 +841,7 @@ code {
 .diff-constraints-grid select,
 .diff-constraints-grid input[type='number'] {
   width: 100%;
-  font-size: 12.5px;
+  font-size: 13px;
   padding: 6px 9px;
 }
 
@@ -916,7 +916,7 @@ code {
 
 .diff-section-lead {
   margin: 4px 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--ink-2);
   max-width: 820px;
 }
@@ -981,7 +981,7 @@ code {
   height: 20px;
   padding: 0;
   line-height: 1;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--ink);
   cursor: pointer;
   display: inline-flex;
@@ -1085,14 +1085,14 @@ code {
   display: block;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .planner-step.is-active .planner-step-label {
   color: var(--dA);
 }
 .planner-step-sub {
   display: block;
-  font-size: 10.5px;
+  font-size: 11px;
   margin-top: 2px;
   color: var(--ink-2);
 }
@@ -1145,7 +1145,7 @@ code {
 }
 .planner-stage-title {
   font-family: var(--display);
-  font-size: 16.5px;
+  font-size: 16px;
 }
 .planner-adjust-list {
   list-style: none;
@@ -1241,7 +1241,7 @@ code {
   border-left-color: var(--dD);
 }
 .tg-karte-phase {
-  font-size: 10.5px;
+  font-size: 11px;
 }
 .tg-karte-titel {
   font-family: var(--display);
@@ -1254,7 +1254,7 @@ code {
 .tg-hilfen {
   margin: 2px 0;
   padding-left: 18px;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .tg-hilfen strong {
   font-weight: 600;
@@ -1281,7 +1281,7 @@ code {
   cursor: pointer;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--dA);
 }
 
