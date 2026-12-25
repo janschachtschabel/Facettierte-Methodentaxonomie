@@ -181,7 +181,7 @@ def katalog():
     methoden = [lade("fmt4", "methoden", f) for f in sorted(os.listdir(ordner)) if f.endswith(".json")]
     return {"methode": {m["kennung"]: "; ".join([m["name"], *(m.get("alternativnamen") or [])]) for m in methoden},
             "ansatz": {a["id"]: a["name"] for a in lade("fmt4", "ansatzregister.json")["ansaetze"]},
-            "kette": {k["id"]: k["label"] + ": " + " – ".join(s["label"] for s in k["schritte"]) for k in lade("ketten.json")},
+            "kette": {k["id"]: k["label"] + ": " + " → ".join(s["label"] for s in k["schritte"]) for k in lade("ketten.json")},
             **{a: dict.fromkeys(w, "") for a, w in S.GESCHLOSSEN.items()}}
 
 
