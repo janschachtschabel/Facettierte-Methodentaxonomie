@@ -252,9 +252,9 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 | `FMT_EMBEDDING_DTYPE` | je Modell | Variante des Textmodells: `q8` (Standard bei `moz-de-en` und `arctic-embed-m-v2`) oder `fp32` (Standard bei `e5-small`). |
 | `FMT_EMBEDDING_DOWNLOAD` | lokal aus, Docker `1` | Lädt ein fehlendes Textmodell beim Start im Hintergrund von Hugging Face. |
 | `FMT_EMBEDDING_THREADS` | alle Kerne | Höchstzahl der CPU-Threads für das Textmodell. |
-| `FMT_STUNDENLESER_DIR` | `./models/stundenleser` | Ordner des Stundenlesers (ONNX). Mit `none` abschaltbar; ohne Modell aus. |
+| `FMT_STUNDENLESER_DIR` | `./models/stundenleser`, mit `FMT_STUNDENLESER_REPO` darin ein Unterordner je Repository und Fassung | Ordner des Stundenlesers (ONNX). Mit `none` abschaltbar; ohne Modell aus. |
 | `FMT_STUNDENLESER_REPO` | lokal leer, Docker `JanSchachtschabel/fmt-stundenleser-gbert-large` | Hugging-Face-Repository, aus dem ein fehlender Stundenleser beim Start geladen wird (`FMT_STUNDENLESER_TOKEN` für private). |
-| `FMT_STUNDENLESER_DTYPE` | `fp32` | `fp32` oder `int8` (int8 kleiner, liest aber spürbar schlechter). |
+| `FMT_STUNDENLESER_DTYPE` | `fp32` | `fp32`, `fp16` (halb so groß, liest gleich) oder `int8` (am kleinsten, liest aber spürbar schlechter). |
 | `FMT_STUNDENLESER_SCHWELLE` | `0.5` | Mindestwahrscheinlichkeit, ab der ein gelesener Wert ein Feld füllt. |
 | `FMT_STUNDENLESER_THREADS` | Laufzeit-Standard | CPU-Threads je Lesung. |
 | `FMT_M2V_MODEL_DIR` | `./models/m2v-qwen3-4b-256-edu` (Docker: `/app/models/m2v-qwen3-4b-256-edu`) | Verzeichnis für das optionale statische Model2Vec-Modell (`npm run download:m2v`). Mit `none` explizit abschaltbar (Fallback: `hybrid-bm25-trigram`). |

@@ -3,8 +3,8 @@ import path from 'node:path';
 import { ladeHfDateien, type DownloadOptionen } from './textmodell-download.js';
 
 /**
- * Local reader of the Stundenmerkmale (Kettenfix 2026-12-17): a fine-tuned encoder with one softmax head per
- * feature, exported to ONNX by scripts/kettenfix/onnx_export.py. It lets the value-based chain choice work without
+ * Local reader of the Stundenmerkmale (Kettenfix 2026-12-17): a fine-tuned encoder with one head per
+ * feature (softmax, or sigmoid where a text can carry several values), exported to ONNX by scripts/kettenfix/onnx_export.py. It lets the value-based chain choice work without
  * an LLM. The server runs on without it (null), like the text model.
  */
 export const STUNDENLESER_FELDER = [
@@ -22,6 +22,8 @@ export type StundenleserFeld = (typeof STUNDENLESER_FELDER)[number];
 export interface StundenleserKoepfe {
   ziele: string[];
   klassen: Record<string, string[]>;
+  /** Heads with several values per text (sigmoid instead of softmax). */
+  mehrfach?: string[];
   max_len: number;
   praefix?: string;
   basismodell?: string;
@@ -30,8 +32,12 @@ export interface StundenleserKoepfe {
 /** p ≥ 0.5 was the best cut of the first measurement (Bericht 3.12); FMT_STUNDENLESER_SCHWELLE sets another. */
 export const STUNDENLESER_SCHWELLE_STANDARD = 0.5;
 
-export type StundenleserVariante = 'fp32' | 'int8';
-export type Lesung = Record<string, { wert: string; p: number }>;
+export type StundenleserVariante = 'fp32' | 'fp16' | 'int8';
+/** wert: the most probable value; werte (heads with several values only): all with p ≥ 0.5, the strongest first. */
+export type Lesung = Record<string, { wert: string; p: number; werte?: string[] }>;
+
+/** Class of a head that says the text gives nothing: never a value for a field. */
+const KEINE_ANGABE = 'keine-angabe';
 
 export interface Stundenleser {
   modelId: string;
@@ -49,6 +55,10 @@ export function lesungAusAusgaben(koepfe: StundenleserKoepfe, outputs: Record<st
     let best = 0;
     for (let i = 1; i < Math.min(p.length, klassen.length); i++) if (p[i] > p[best]) best = i;
     out[ziel] = { wert: klassen[best], p: p[best] };
+    if (koepfe.mehrfach?.includes(ziel)) {
+      const ab = klassen.map((k, i) => [k, p[i]] as const).filter(([, x]) => x >= 0.5);
+      out[ziel].werte = ab.sort((a, b) => b[1] - a[1]).map(([k]) => k);
+    }
   }
   return out;
 }
@@ -66,14 +76,14 @@ export function felderAusLesung(
   gesetzt: Record<string, unknown>,
   schwelle: number,
   felder: readonly string[] = STUNDENLESER_FELDER
-): Record<string, string> {
-  const out: Record<string, string> = {};
+): Record<string, string | string[]> {
+  const out: Record<string, string | string[]> = {};
   for (const f of felder) {
     const l = lesung[f];
-    if (!l || l.p < schwelle) continue;
+    if (!l || l.p < schwelle || l.wert === KEINE_ANGABE || l.werte?.length === 0) continue;
     const vorhanden = gesetzt[f];
-    if (vorhanden !== undefined && vorhanden !== null && vorhanden !== '') continue;
-    out[f] = l.wert;
+    if (vorhanden !== undefined && vorhanden !== null && vorhanden !== '' && !(Array.isArray(vorhanden) && !vorhanden.length)) continue;
+    out[f] = l.werte ?? l.wert;
   }
   return out;
 }
@@ -91,24 +101,28 @@ export interface StundenleserEinstellung {
 
 /**
  * FMT_STUNDENLESER_DIR (default models/stundenleser next to dist-data; "none" turns it off), FMT_STUNDENLESER_DTYPE
- * fp32|int8 (default fp32: int8 changed 11 % of the top values of gbert-large, Bericht 3.13), FMT_STUNDENLESER_SCHWELLE.
+ * fp32|fp16|int8 (fp16: half the size, same values; int8 cost 3 to 6 points of the chain choice, PROTOKOLL.md
+ * 2026-12-25), FMT_STUNDENLESER_SCHWELLE. A model to download gets its own folder per repository and revision: files of a
+ * former model in the volume are never mixed with a new one.
  */
 export function stundenleserEinstellung(distDataDir: string, env: NodeJS.ProcessEnv = process.env): StundenleserEinstellung {
-  const variante: StundenleserVariante = env.FMT_STUNDENLESER_DTYPE === 'int8' ? 'int8' : 'fp32';
+  const variante: StundenleserVariante = env.FMT_STUNDENLESER_DTYPE === 'int8' || env.FMT_STUNDENLESER_DTYPE === 'fp16' ? env.FMT_STUNDENLESER_DTYPE : 'fp32';
   const s = Number(env.FMT_STUNDENLESER_SCHWELLE);
   const schwelle = env.FMT_STUNDENLESER_SCHWELLE && Number.isFinite(s) ? s : STUNDENLESER_SCHWELLE_STANDARD;
   if (env.FMT_STUNDENLESER_DIR === 'none') return { dir: null, variante, schwelle };
   const repo = env.FMT_STUNDENLESER_REPO?.trim() || undefined;
   const token = env.FMT_STUNDENLESER_TOKEN || env.HF_TOKEN || undefined;
+  const revision = env.FMT_STUNDENLESER_REVISION || undefined;
+  const eigener = repo ? [`${repo.split('/').pop()}-${(revision ?? 'main').slice(0, 8)}`] : [];
   return {
-    dir: env.FMT_STUNDENLESER_DIR || path.join(distDataDir, '..', 'models', 'stundenleser'),
+    dir: env.FMT_STUNDENLESER_DIR || path.join(distDataDir, '..', 'models', 'stundenleser', ...eigener),
     variante,
     schwelle,
-    ...(repo ? { repo, revision: env.FMT_STUNDENLESER_REVISION || undefined, token } : {})
+    ...(repo ? { repo, revision, token } : {})
   };
 }
 
-const DATEIEN: Record<StundenleserVariante, string> = { fp32: 'model.onnx', int8: 'model.int8.onnx' };
+const DATEIEN: Record<StundenleserVariante, string> = { fp32: 'model.onnx', fp16: 'model.fp16.onnx', int8: 'model.int8.onnx' };
 
 /** Files the reader needs for one variant. */
 export const stundenleserDateien = (variante: StundenleserVariante) => ['tokenizer.json', 'koepfe.json', DATEIEN[variante]];

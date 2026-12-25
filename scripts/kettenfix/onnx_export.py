@@ -1,10 +1,10 @@
-"""Exportiert ein mit mehrkopf_lauf.py --speichern abgelegtes Mehrkopf-Modell nach ONNX (fp32 und int8).
+"""Exportiert ein mit mehrkopf_lauf.py --speichern abgelegtes Mehrkopf-Modell nach ONNX (fp32, fp16 und int8).
 
   python scripts/kettenfix/onnx_export.py <modellordner> <zielordner> <texte.jsonl>
 
 Eingänge `input_ids`, `attention_mask` (int64, [Batch, Länge]); je Ziel ein Ausgang mit dem Namen des Ziels:
 Wahrscheinlichkeiten (Softmax, bei Köpfen mit mehreren Werten Sigmoid) in der Klassenreihenfolge aus koepfe.json. Mean-Pooling ist im Graphen.
-Legt model.onnx, model.int8.onnx, tokenizer.json, koepfe.json und export.json (Parität gegen PyTorch, Inferenzzeit mit
+Legt model.onnx, model.fp16.onnx (halbe Größe, Ein- und Ausgaben bleiben fp32), model.int8.onnx, tokenizer.json, koepfe.json und export.json (Parität gegen PyTorch, Inferenzzeit mit
 onnxruntime bei 1 und 4 Threads, Größen, SHA-256) im Zielordner ab. Gewichte nie committen.
 """
 import hashlib
@@ -16,8 +16,10 @@ import sys
 import time
 
 import numpy as np
+import onnx
 import onnxruntime as ort
 import torch
+from onnxconverter_common import float16
 from onnxruntime.quantization import QuantType, quantize_dynamic
 from transformers import AutoModel, AutoTokenizer, BertModel, BertTokenizerFast
 
@@ -64,6 +66,10 @@ torch.onnx.export(modell, (ids, maske), fp32, input_names=["input_ids", "attenti
 print("exportiert", round(time.time() - t0, 1), "s", flush=True)
 int8 = os.path.join(ziel, "model.int8.onnx")
 quantize_dynamic(fp32, int8, weight_type=QuantType.QInt8)
+fp16 = os.path.join(ziel, "model.fp16.onnx")
+# Umwandlungen nach fp32 im Graphen bleiben, sonst passt ihr Ausgabetyp nicht mehr.
+onnx.save(float16.convert_float_to_float16(onnx.load(fp32), keep_io_types=True,
+                                           op_block_list=[*float16.DEFAULT_OP_BLOCK_LIST, "Cast"]), fp16)
 tok.backend_tokenizer.save(os.path.join(ziel, "tokenizer.json"))
 shutil.copy(os.path.join(quelle, "koepfe.json"), os.path.join(ziel, "koepfe.json"))
 
@@ -78,7 +84,7 @@ with torch.no_grad():
 
 bericht = {"quelle": quelle, "basismodell": meta["basismodell"], "ziele": ZIELE, "dateien": {}, "paritaet": {},
            "inferenz_ms_median_batch1": {}}
-for name, pfad in [("fp32", fp32), ("int8", int8)]:
+for name, pfad in [("fp32", fp32), ("fp16", fp16), ("int8", int8)]:
     s = ort.InferenceSession(pfad, providers=["CPUExecutionProvider"])
     aus = {z: [] for z in ZIELE}
     for i in range(0, len(texte), 8):
