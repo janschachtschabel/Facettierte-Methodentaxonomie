@@ -1,6 +1,6 @@
 {
   "hinweis": "FMT 4.1: Typisierung 3.2.9 als Vorschläge in den Profilen (method.class, method.purpose, method.action_level). Wirkt erst nach Freigabe; Grundlage für den Elementtyp Format (klasse.geruest). Prüfung 2026-12-11 (docs/datenpflege/2026-12-11-typisierung-pruefung.md): freigegeben bis auf 19 strittige Einträge; 4 Handlungsebenen korrigiert.",
-  "anzahl": 1505,
+  "anzahl": 1565,
   "eintraege": [
     {
       "kennung": "abc-liste",
@@ -11174,6 +11174,386 @@
     },
     {
       "kennung": "entscheidungsmatrix",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "anfangs-abschlussritual",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "anfangs-abschlussritual",
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "anfangs-abschlussritual",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "begruenden-nach-schema",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "begruenden-nach-schema",
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "begruenden-nach-schema",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "loesungsschema",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "loesungsschema",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "loesungsschema",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "loesung-selbst-pruefen",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "loesung-selbst-pruefen",
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "loesung-selbst-pruefen",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "position-vorher-nachher",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "position-vorher-nachher",
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "position-vorher-nachher",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "handlungsbegleitendes-sprechen",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "handlungsbegleitendes-sprechen",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "handlungsbegleitendes-sprechen",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "korrektives-feedback",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "korrektives-feedback",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "korrektives-feedback",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "nachsteuern-lernstand",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "nachsteuern-lernstand",
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "nachsteuern-lernstand",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "pantomime-ratespiel",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "pantomime-ratespiel",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "pantomime-ratespiel",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "sinneserkundung",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "sinneserkundung",
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "sinneserkundung",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "schaetzen-nachmessen",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "schaetzen-nachmessen",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "schaetzen-nachmessen",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "arbeitsplan-freigabe",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "arbeitsplan-freigabe",
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "arbeitsplan-freigabe",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "saetze-bauen",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "saetze-bauen",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "saetze-bauen",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bewegungslied-geschichte",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bewegungslied-geschichte",
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "bewegungslied-geschichte",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "stoerungssuche",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "stoerungssuche",
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "stoerungssuche",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "strukturierte-uebergabe",
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "strukturierte-uebergabe",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "strukturierte-uebergabe",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "hoeren-und-handeln",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "hoeren-und-handeln",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "hoeren-und-handeln",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "informationsluecke",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "informationsluecke",
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "informationsluecke",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "gefuehlskarten",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "gefuehlskarten",
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "gefuehlskarten",
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "global-selektiv-lesen",
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "global-selektiv-lesen",
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rang": 1,
+      "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "kennung": "global-selektiv-lesen",
       "facette": "method.class",
       "wert": "klasse.methode",
       "quelle": "fmt3:typisierung_3.2.9"

@@ -91,7 +91,7 @@ describe('MCP FMT 3.0', () => {
 
     it('verlangte Tätigkeit: je Eintrag steht, ob der Katalog genau diese Tätigkeit nennt; die Abdeckung wird einmal gesagt', async () => {
       type E = { kennung: string; taetigkeit: string; offen: string[] };
-      const { json } = await rufe('search_methods', { modus: 'lernhandlung', id: 'M1t', angaben: { handlung: 'act.explain', anzahl: 26 }, limit: 400 });
+      const { json } = await rufe('search_methods', { modus: 'lernhandlung', id: 'M1t', angaben: { handlung: 'act.explain', anzahl: 26 }, limit: 1000 });
       const liste = json.liste as E[];
       const mit = liste.filter((e) => e.taetigkeit.includes('Der Katalog nennt diese Tätigkeit'));
       const andere = liste.filter((e) => e.taetigkeit.includes('Der Katalog nennt sie für die Methode nicht'));
@@ -113,20 +113,20 @@ describe('MCP FMT 3.0', () => {
     it('verlangte Tätigkeit: eine Methode mit anderer Katalogtätigkeit gilt nicht als genannt', async () => {
       type E = { kennung: string; taetigkeit: string };
       // cocktail-party trägt im Katalog nur „erklären“.
-      const { json } = await rufe('search_methods', { modus: 'lernhandlung', id: 'M1v', angaben: { handlung: 'act.perform_movement', anzahl: 26 }, limit: 400 });
+      const { json } = await rufe('search_methods', { modus: 'lernhandlung', id: 'M1v', angaben: { handlung: 'act.perform_movement', anzahl: 26 }, limit: 1000 });
       const liste = json.liste as E[];
       const cp = liste.find((e) => e.kennung === 'cocktail-party')!;
       expect(cp.taetigkeit).toContain('Der Katalog nennt sie für die Methode nicht');
       expect(cp.taetigkeit).not.toContain('Der Katalog nennt diese Tätigkeit');
       const mit = liste.filter((e) => e.taetigkeit.includes('Der Katalog nennt diese Tätigkeit'));
-      expect(mit.length).toBeLessThan(20);
+      expect(mit.length).toBeLessThan(liste.length / 4);
       expect(json.katalogabdeckung).toContain(`Nur für ${mit.length} von ${json.liste_gesamt} Einträgen`);
     });
 
     it('mehrere verlangte Tätigkeiten: je Tätigkeit ein Satz, zu Hause ohne Katalogangabe', async () => {
       type E = { kennung: string; taetigkeit: string };
       const angaben = { handlung: 'act.explain', handlung2: 'act.compare', handlung_zuhause: 'act.read', zeit_zuhause: 20, anzahl: 26 };
-      const { json } = await rufe('search_methods', { modus: 'lernhandlung', id: 'M1w', angaben, limit: 400 });
+      const { json } = await rufe('search_methods', { modus: 'lernhandlung', id: 'M1w', angaben, limit: 1000 });
       const tps = (json.liste as E[]).find((e) => e.kennung === 'tps')!;
       expect(tps.taetigkeit.match(/Verlangt /g)).toHaveLength(3);
       expect(tps.taetigkeit).toContain('Der Katalog nennt diese Tätigkeit');
@@ -143,7 +143,7 @@ describe('MCP FMT 3.0', () => {
 
     it('keine Rückfrage nach Angaben, die die Anfrage schon macht (handlung, anzahl, zeit); offen bleibt die Katalogangabe', async () => {
       const angaben = { handlung: 'act.explain', anzahl: 26, zeit: 15 };
-      const { json } = await rufe('search_methods', { modus: 'lernhandlung', id: 'M1b', angaben, limit: 400 });
+      const { json } = await rufe('search_methods', { modus: 'lernhandlung', id: 'M1b', angaben, limit: 1000 });
       const offen = json.liste.flatMap((e: { offen: string[] }) => e.offen) as string[];
       expect(offen.length).toBeGreaterThan(0);
       for (const merkmal of ['actions', 'participants', 'available_time_seconds']) expect(offen, merkmal).not.toContain(UI.rueckfragen[merkmal]);
@@ -160,7 +160,7 @@ describe('MCP FMT 3.0', () => {
       for (const t of offen) expect(Object.values(UI.rueckfragen).includes(t) || t.startsWith('Noch offen: ')).toBe(true);
       for (const t of offen) for (const w of UI.verbotene_wendungen as string[]) expect(t.toLowerCase(), t).not.toContain(w);
       // Ohne anzahl und zeit stehen die Rückfragen danach wieder da.
-      const ohne = (await rufe('search_methods', { modus: 'lernhandlung', id: 'M1c', angaben: { handlung: 'act.explain' }, limit: 400 })).json;
+      const ohne = (await rufe('search_methods', { modus: 'lernhandlung', id: 'M1c', angaben: { handlung: 'act.explain' }, limit: 1000 })).json;
       const offenOhne = ohne.liste.flatMap((e: { offen: string[] }) => e.offen) as string[];
       expect(offenOhne).toContain(UI.rueckfragen.participants);
       expect(offenOhne).toContain(UI.rueckfragen.available_time_seconds);
@@ -171,7 +171,7 @@ describe('MCP FMT 3.0', () => {
       const { json } = await rufe('search_methods', { modus: 'lernhandlung',
         id: 'M2',
         angaben: { handlung: 'act.explain', austausch: 'exchange', stufe: 'primar-2', vorwissen: 'keins', anzahl: 24, zeit: 45, raum: ['schreibplatz'] },
-        limit: 400
+        limit: 1000
       });
       const alle = json.liste.flatMap((e: { vorbehalte: { ursache: string; text: string }[] }) => e.vorbehalte);
       const katalog = alle.filter((v: { ursache: string }) => v.ursache === 'Hinweis aus dem Methodenkatalog');

@@ -1,0 +1,167 @@
+{
+  "kennung": "arbeitsplan-freigabe",
+  "name": "Arbeitsplan mit Freigabe",
+  "alternativname": [
+    "Planfreigabe",
+    "Arbeitsplanung mit Fachgespräch"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende planen eine Arbeit und beginnen erst, wenn die Lehrkraft oder Ausbildungsperson den Plan geprüft hat.",
+  "piktogramm": "projekt",
+  "ansatz": [
+    "diagnose-feedback",
+    "offen"
+  ],
+  "fachbereich": [
+    "beruf-praxis",
+    "nawi-technik"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "problemloesen",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.plan",
+    "act.justify"
+  ],
+  "handlungNeben": [
+    "act.explain",
+    "act.monitor_adjust",
+    "act.execute_procedure"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "verzoegert",
+    "fb-lehrkraft",
+    "prozessebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "schlecht-strukturiert",
+    "authentisch",
+    "afb2",
+    "prozeduren",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "berufsbildung",
+    "erwachsenenbildung"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 120,
+  "gruppeMin": 1,
+  "gruppeMax": 24,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Fehler in der Planung fallen erst bei der Ausführung auf, wenn Material verbraucht ist oder Gefahren entstehen.",
+  "durchfuehrung": [
+    "Auftrag und Kriterien für die Freigabe klären.",
+    "Arbeitsschritte, Material, Zeit und Sicherheit planen.",
+    "Den Plan im Gespräch begründen.",
+    "Den Plan nachbessern, bis er freigegeben ist.",
+    "Die Arbeit nach dem freigegebenen Plan beginnen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Eigenständige Planung vor der Ausführung"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Prüfung des Plans als Bedingung für den Beginn"
+    }
+  ],
+  "material": [
+    "Arbeitsauftrag",
+    "Vorlage für den Arbeitsplan",
+    "Kriterien für die Freigabe"
+  ],
+  "variante": [
+    "Zuerst prüft eine andere Gruppe den Plan",
+    "Freigabe in Abschnitten bei längeren Arbeiten"
+  ],
+  "hinweis": "Der Laborführerschein weist eine Fertigkeit nach. Hier wird ein einzelner Plan geprüft.",
+  "qualitaetsrisiko": [
+    "Lange Wartezeiten, wenn alle gleichzeitig eine Freigabe brauchen.",
+    "Die Freigabe wird zur Formsache ohne inhaltliche Prüfung."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Als Teil der vollständigen Handlung in der Berufsausbildung beschrieben: Auf die Planung folgt die Entscheidung, in der Regel im Fachgespräch mit der Ausbildungsperson, die den geplanten Ablauf prüft. Eine Wirkungsstudie wurde nicht gelesen.",
+      "quelle": "BIBB 2017",
+      "geltung": "Betriebliche Ausbildung",
+      "umstritten": "Die Quelle spricht von Prüfen und Entscheiden, nicht wörtlich von einer Freigabe"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "BIBB 2017 – Ausbildung gestalten: Fachkraft für Veranstaltungstechnik, didaktische Prinzipien",
+      "url": "https://www.bibb.de/dienst/berufesuche/de/index_berufesuche.php/practice_examples/sonstiges/AG_FkVt_Kap2_didakt-Prinzipien.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.47,
+    "y": 2.12
+  }
+}

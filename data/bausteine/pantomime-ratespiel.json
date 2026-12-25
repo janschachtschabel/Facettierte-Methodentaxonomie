@@ -1,0 +1,165 @@
+{
+  "kennung": "pantomime-ratespiel",
+  "name": "Pantomime und Ratespiel",
+  "alternativname": [
+    "Begriffe raten",
+    "Scharade",
+    "Begriffe pantomimisch darstellen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine Person stellt einen Begriff ohne Worte dar oder umschreibt ihn, die anderen erraten ihn.",
+  "piktogramm": "spiel",
+  "ansatz": [
+    "spiel-simulation",
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "konsolidierung",
+    "verstehen"
+  ],
+  "handlung": [
+    "act.perform_artistic",
+    "act.describe"
+  ],
+  "handlungNeben": [
+    "act.plan",
+    "act.explain"
+  ],
+  "aufgabentyp": [
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lernendengeleitet",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb1",
+    "konzepte",
+    "fakten"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1",
+    "erwachsenenbildung"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 4,
+  "gruppeMax": 32,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Begriffe werden schnell genannt, aber selten so genau durchdacht, dass andere sie ohne das Wort erkennen.",
+  "durchfuehrung": [
+    "Regeln und Begriffsfeld klären.",
+    "Einen Begriff ziehen und die Darstellung kurz überlegen.",
+    "Den Begriff darstellen oder umschreiben, während die anderen raten.",
+    "Besprechen, welche Merkmale zum richtigen Begriff geführt haben."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Begriff ohne das Wort darstellen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Über Merkmale erraten"
+    }
+  ],
+  "material": [
+    "Karten mit Begriffen"
+  ],
+  "variante": [
+    "Umschreiben mit verbotenen Wörtern",
+    "Zeichnen statt darstellen",
+    "In Teams mit wechselnden Darstellenden"
+  ],
+  "hinweis": "Ein Lernspiel braucht Spielmaterial und eigene Regeln. Ein Standbild wird gedeutet und nicht erraten.",
+  "qualitaetsrisiko": [
+    "Einzelne fühlen sich vor der Gruppe bloßgestellt.",
+    "Es wird nur geraten, ohne die Merkmale des Begriffs zu besprechen."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Methode für den Unterricht beschrieben. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Methodenkartei Universität Oldenburg, Pantomime",
+      "geltung": "Schule allgemein",
+      "umstritten": "Zum Lernerfolg liegt kein Befund vor"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Methodenkartei der Universität Oldenburg – Pantomime",
+      "url": "https://methodenkartei.uni-oldenburg.de/methode/pantomime/?pdf=1987",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.88,
+    "y": 1.94
+  }
+}

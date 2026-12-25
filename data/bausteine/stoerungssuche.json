@@ -1,0 +1,172 @@
+{
+  "kennung": "stoerungssuche",
+  "name": "Systematische Störungssuche",
+  "alternativname": [
+    "Fehlerdiagnose an Anlagen",
+    "Troubleshooting",
+    "Fehlereingrenzung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende grenzen die Ursache einer Störung an Geräten, Anlagen oder Programmen durch Vermutung, Messung und erneute Prüfung ein.",
+  "piktogramm": "forschen",
+  "ansatz": [
+    "forschend"
+  ],
+  "fachbereich": [
+    "beruf-praxis",
+    "nawi-technik",
+    "mathe-informatik"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "problemloesen",
+    "anwendung"
+  ],
+  "handlung": [
+    "act.investigate",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.describe",
+    "act.read",
+    "act.plan",
+    "act.execute_procedure",
+    "act.explain"
+  ],
+  "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "prozessebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "schlecht-strukturiert",
+    "authentisch",
+    "afb3",
+    "prozeduren",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "anwenden"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "berufsbildung",
+    "erwachsenenbildung",
+    "sek2"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 120,
+  "gruppeMin": 1,
+  "gruppeMax": 16,
+  "vorbereitungMin": 45,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende tauschen Teile auf Verdacht, statt die Ursache einer Störung schrittweise einzugrenzen.",
+  "durchfuehrung": [
+    "Die Störung genau beschreiben und Informationen einholen.",
+    "Mögliche Ursachen sammeln und nach Wahrscheinlichkeit ordnen.",
+    "Eine Prüfung planen, durchführen und das Ergebnis deuten.",
+    "Die Störung beheben und die Funktion erneut prüfen.",
+    "Den Suchweg festhalten und besprechen, was schneller zum Ziel geführt hätte."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Ursachen vermuten und ordnen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Durch gezielte Prüfung eingrenzen"
+    }
+  ],
+  "material": [
+    "Gerät, Anlage, Programm oder Simulation mit Störung",
+    "Schaltplan, Datenblatt oder Dokumentation",
+    "Mess- oder Prüfmittel"
+  ],
+  "variante": [
+    "Computersimulation statt echter Anlage",
+    "Suchweg mit gelöstem Beispiel vorbereiten"
+  ],
+  "hinweis": "Die produktive Fehleranalyse untersucht fehlerhafte Lösungen. Hier geht es um Störungen an Geräten, Anlagen oder Programmen.",
+  "qualitaetsrisiko": [
+    "Arbeiten an Anlagen ohne Freischaltung oder Aufsicht gefährdet Lernende.",
+    "Lernende raten so lange, bis es funktioniert, und können den Weg nicht erklären."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Ein Projekt zur Ausbildung im Kfz-Handwerk beschreibt die Fehlersuche als Folge aus Vermutung, Messung und Bewertung. Die erste Fassung eines Trainings brachte keinen besseren Diagnoseerfolg (67 Auszubildende), die überarbeitete Fassung wirkte (119 Auszubildende).",
+      "quelle": "DigiDIn-Kfz, Abschlussbericht",
+      "geltung": "Kfz-Ausbildung mit Computersimulation",
+      "umstritten": "Geprüft wurden bestimmte Trainingsfassungen in einem Beruf"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "DigiDIn-Kfz – Abschlussbericht",
+      "url": "https://www.iqb.hu-berlin.de/fdz/studies/DigiDIn-Kfz/Abschlussbericht.pdf",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.56,
+    "y": 2.06
+  }
+}

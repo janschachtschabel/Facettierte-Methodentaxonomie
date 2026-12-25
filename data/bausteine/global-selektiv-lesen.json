@@ -1,0 +1,163 @@
+{
+  "kennung": "global-selektiv-lesen",
+  "name": "Überfliegendes und suchendes Lesen",
+  "alternativname": [
+    "Skimming und Scanning",
+    "Globales und selektives Lesen",
+    "Orientierendes Lesen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende lesen einen Text zuerst auf den Hauptgedanken oder gezielt nach einer Information, nicht Wort für Wort.",
+  "piktogramm": "sprache",
+  "ansatz": [
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen",
+    "orientierung"
+  ],
+  "handlung": [
+    "act.read"
+  ],
+  "handlungNeben": [
+    "act.observe",
+    "act.justify"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "prozessebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb1",
+    "prozeduren",
+    "metakognitiv"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "sek1",
+    "sek2",
+    "berufsbildung",
+    "erwachsenenbildung"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 25,
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende lesen jeden Text gleich langsam und bleiben an unbekannten Wörtern hängen.",
+  "durchfuehrung": [
+    "Leseziel klären: Überblick oder gesuchte Information.",
+    "Überschriften, Bilder und Hervorhebungen nutzen und eine Erwartung bilden.",
+    "Den Text zügig nach Hauptgedanken oder Suchwörtern lesen.",
+    "Ergebnis mit Textstelle nennen und das Vorgehen besprechen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Leseweise nach Leseziel wählen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Text nicht vollständig lesen"
+    }
+  ],
+  "material": [
+    "Text mit Überschriften oder klaren Suchstellen",
+    "Leseauftrag"
+  ],
+  "variante": [
+    "Suchauftrag im Fahrplan oder Datenblatt",
+    "Erst überfliegen, dann genau lesen"
+  ],
+  "hinweis": "Die Fünf-Schritt-Lesemethode ist ein vollständiger Durchgang mit Notizen. Hier genügt ein Überblick oder eine Information.",
+  "qualitaetsrisiko": [
+    "Zeitdruck benachteiligt langsam Lesende.",
+    "Lernende halten das Überfliegen für ausreichend, wenn genaues Lesen nötig ist."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Lesestrategie für fremdsprachliche Texte mit einzelnen Schritten beschrieben. Eine Wirkungsstudie wurde nicht gelesen.",
+      "quelle": "ISB Bayern, Methodenspeicher Lesen",
+      "geltung": "Fremdsprachenunterricht (Praxis)",
+      "umstritten": "Zum Lernerfolg liegt kein gelesener Befund vor"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "ISB Bayern – Methodenspeicher Lesen: Fremdsprachliche Texte lesen",
+      "url": "https://www.lesen.bayern.de/fileadmin/user_upload/Lesen/Methoden/Textsorten/Fremdsprachliche_Texte_lesen.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.56,
+    "y": 1.22
+  }
+}

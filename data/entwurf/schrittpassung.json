@@ -6799,6 +6799,314 @@
     "vertiefung"
    ],
    "herkunft": "synthetische_szenarien"
+  },
+  "anfangs-abschlussritual": {
+   "klasse": "methode",
+   "kern": [
+    "act.perform_movement",
+    "act.communicate"
+   ],
+   "neben": [],
+   "aufgabentyp": [
+    "reflexion"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "begruenden-nach-schema": {
+   "klasse": "methode",
+   "kern": [
+    "act.justify"
+   ],
+   "neben": [
+    "act.judge",
+    "act.read",
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "loesungsschema": {
+   "klasse": "methode",
+   "kern": [
+    "act.execute_procedure"
+   ],
+   "neben": [
+    "act.compare",
+    "act.explain",
+    "act.judge"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "erarbeitung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "loesung-selbst-pruefen": {
+   "klasse": "methode",
+   "kern": [
+    "act.monitor_adjust",
+    "act.compare"
+   ],
+   "neben": [
+    "act.execute_procedure",
+    "act.plan",
+    "act.describe"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "reflexion"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "position-vorher-nachher": {
+   "klasse": "methode",
+   "kern": [
+    "act.judge",
+    "act.justify"
+   ],
+   "neben": [
+    "act.analyse",
+    "act.compare"
+   ],
+   "aufgabentyp": [
+    "reflexion",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "handlungsbegleitendes-sprechen": {
+   "klasse": "methode",
+   "kern": [
+    "act.listen_watch",
+    "act.communicate"
+   ],
+   "neben": [
+    "act.perform_movement"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "korrektives-feedback": {
+   "klasse": "methode",
+   "kern": [
+    "act.communicate",
+    "act.listen_watch"
+   ],
+   "neben": [],
+   "aufgabentyp": [
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "nachsteuern-lernstand": {
+   "klasse": "methode",
+   "kern": [
+    "act.execute_procedure",
+    "act.monitor_adjust"
+   ],
+   "neben": [
+    "act.compare"
+   ],
+   "aufgabentyp": [
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "pantomime-ratespiel": {
+   "klasse": "methode",
+   "kern": [
+    "act.perform_artistic",
+    "act.describe"
+   ],
+   "neben": [
+    "act.plan",
+    "act.explain"
+   ],
+   "aufgabentyp": [
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "sinneserkundung": {
+   "klasse": "methode",
+   "kern": [
+    "act.explore",
+    "act.observe",
+    "act.describe"
+   ],
+   "neben": [
+    "act.compare"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "schaetzen-nachmessen": {
+   "klasse": "methode",
+   "kern": [
+    "act.compare",
+    "act.execute_procedure"
+   ],
+   "neben": [
+    "act.recall",
+    "act.justify",
+    "act.monitor_adjust"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "arbeitsplan-freigabe": {
+   "klasse": "methode",
+   "kern": [
+    "act.plan",
+    "act.justify"
+   ],
+   "neben": [
+    "act.explain",
+    "act.monitor_adjust",
+    "act.execute_procedure"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "transfer"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "saetze-bauen": {
+   "klasse": "methode",
+   "kern": [
+    "act.execute_procedure",
+    "act.create"
+   ],
+   "neben": [
+    "act.compare"
+   ],
+   "aufgabentyp": [
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "bewegungslied-geschichte": {
+   "klasse": "methode",
+   "kern": [
+    "act.perform_movement",
+    "act.listen_watch"
+   ],
+   "neben": [
+    "act.create"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "konfrontation"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "stoerungssuche": {
+   "klasse": "methode",
+   "kern": [
+    "act.investigate",
+    "act.analyse"
+   ],
+   "neben": [
+    "act.describe",
+    "act.read",
+    "act.plan",
+    "act.execute_procedure",
+    "act.explain"
+   ],
+   "aufgabentyp": [
+    "transfer",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "strukturierte-uebergabe": {
+   "klasse": "methode",
+   "kern": [
+    "act.communicate",
+    "act.analyse"
+   ],
+   "neben": [
+    "act.listen_watch",
+    "act.read",
+    "act.give_feedback"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "transfer"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "hoeren-und-handeln": {
+   "klasse": "methode",
+   "kern": [
+    "act.listen_watch",
+    "act.perform_movement"
+   ],
+   "neben": [
+    "act.communicate"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "informationsluecke": {
+   "klasse": "methode",
+   "kern": [
+    "act.ask",
+    "act.communicate"
+   ],
+   "neben": [
+    "act.read",
+    "act.compare"
+   ],
+   "aufgabentyp": [
+    "uebung",
+    "vertiefung"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "gefuehlskarten": {
+   "klasse": "methode",
+   "kern": [
+    "act.communicate",
+    "act.judge"
+   ],
+   "neben": [
+    "act.plan"
+   ],
+   "aufgabentyp": [
+    "reflexion"
+   ],
+   "herkunft": "synthetische_szenarien"
+  },
+  "global-selektiv-lesen": {
+   "klasse": "methode",
+   "kern": [
+    "act.read"
+   ],
+   "neben": [
+    "act.observe",
+    "act.justify"
+   ],
+   "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+   ],
+   "herkunft": "synthetische_szenarien"
   }
  }
 }

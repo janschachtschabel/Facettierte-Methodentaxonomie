@@ -1,0 +1,163 @@
+{
+  "kennung": "sinneserkundung",
+  "name": "Sinneserkundung (Tasten, Riechen, Kim-Spiel)",
+  "alternativname": [
+    "Kim-Spiel",
+    "Fühlsack",
+    "Tastspiel",
+    "Fühl-Kim"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende untersuchen einen Gegenstand mit mehreren Sinnen, auch verdeckt, und beschreiben, was sie wahrnehmen.",
+  "piktogramm": "forschen",
+  "ansatz": [
+    "forschend",
+    "spiel-simulation"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen",
+    "orientierung"
+  ],
+  "handlung": [
+    "act.explore",
+    "act.observe",
+    "act.describe"
+  ],
+  "handlungNeben": [
+    "act.compare"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "konfrontation"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "kleingruppe-unstrukturiert",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "authentisch",
+    "afb1",
+    "konzepte"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 30,
+  "gruppeMin": 2,
+  "gruppeMax": 25,
+  "vorbereitungMin": 15,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Gegenstände werden oft nur angesehen und benannt, ihre Eigenschaften bleiben unbemerkt und ohne passende Wörter.",
+  "durchfuehrung": [
+    "Einen verdeckten Gegenstand vorstellen und Regeln vereinbaren.",
+    "Den Gegenstand mit einem ausgewählten Sinn erkunden.",
+    "Wahrnehmungen beschreiben und eine Vermutung äußern.",
+    "Den Gegenstand aufdecken und mit den Beschreibungen vergleichen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Wahrnehmen mit ausgewählten Sinnen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Eigenschaften in Worte fassen"
+    }
+  ],
+  "material": [
+    "Gegenstände zum Tasten, Riechen oder Hören",
+    "Tuch, Beutel oder Karton zum Verdecken"
+  ],
+  "variante": [
+    "Merkspiel: Ein Gegenstand fehlt",
+    "Paare gleicher Oberflächen finden",
+    "Geräusche erraten"
+  ],
+  "hinweis": "Die kriteriengeleitete Beobachtung folgt festgelegten Kriterien und wird festgehalten. Hier steht das Wahrnehmen mit mehreren Sinnen im Vordergrund.",
+  "qualitaetsrisiko": [
+    "Allergien, Hygiene oder Ekel werden nicht beachtet.",
+    "Es bleibt beim Erraten, ohne dass Eigenschaften benannt werden."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Spiel für den Sachunterricht beschrieben: verdeckte Papiersorten ertasten und vergleichen. Eine Wirkungsstudie wurde nicht gefunden.",
+      "quelle": "Bildungsserver Hessen 2018",
+      "geltung": "Grundschule, Sachunterricht",
+      "umstritten": "Zum Lernerfolg liegt kein Befund vor"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Bildungsserver Hessen 2018 – Spielanleitung Fühl-Kim mit Papier",
+      "url": "https://lernarchiv.bildung.hessen.de/grundschule/Sachunterricht/Umwelt/papier/papiernutzung/medien/spielanleitung_03feb18.pdf",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.56,
+    "y": 1.1
+  }
+}

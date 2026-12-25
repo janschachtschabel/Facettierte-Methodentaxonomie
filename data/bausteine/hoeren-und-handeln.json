@@ -1,0 +1,164 @@
+{
+  "kennung": "hoeren-und-handeln",
+  "name": "Hören und Handeln (Total Physical Response)",
+  "alternativname": [
+    "Total Physical Response",
+    "TPR",
+    "Hören und Zeigen"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende zeigen durch Handeln, Zeigen oder Zeichnen, dass sie eine sprachliche Anweisung verstanden haben.",
+  "piktogramm": "sprache",
+  "ansatz": [
+    "uebung",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "sprachen"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r1",
+  "lernfunktion": [
+    "erwerb",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.listen_watch",
+    "act.perform_movement"
+  ],
+  "handlungNeben": [
+    "act.communicate"
+  ],
+  "aufgabentyp": [
+    "erarbeitung",
+    "uebung"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "plenum-lehrergeleitet",
+    "partner"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "instrukteur"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "abstrakt",
+    "afb1",
+    "fakten"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "erinnern"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1",
+    "erwachsenenbildung"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 25,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Anfängerinnen und Anfänger verstehen in einer neuen Sprache mehr, als sie schon sagen können, und schweigen deshalb.",
+  "durchfuehrung": [
+    "Anweisungen sprechen und die Handlung dazu vormachen.",
+    "Gemeinsam mit der Lehrkraft handeln.",
+    "Auf Anweisungen ohne Vormachen reagieren.",
+    "Wer möchte, gibt selbst Anweisungen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Verstehen durch Handeln zeigen"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Sprechen erst, wenn Lernende bereit sind"
+    }
+  ],
+  "material": [
+    "Kurze Anweisungen in der Zielsprache",
+    "Gegenstände oder Bilder zum Zeigen"
+  ],
+  "variante": [
+    "Zeichnen nach Ansage",
+    "Kurze Handlungsfolge oder Geschichte nachspielen"
+  ],
+  "hinweis": "Beim Bewegungsspiel auf Signal hat das Signal keine sprachliche Bedeutung. Hier zeigt die Handlung das Sprachverstehen.",
+  "qualitaetsrisiko": [
+    "Lernende ahmen andere nach, ohne die Anweisung zu verstehen.",
+    "Es bleibt bei Befehlen, das Sprechen kommt zu kurz."
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Als Methode für den Sprachunterricht mit fünf Phasen beschrieben. Eine Wirkungsstudie wurde nicht gelesen.",
+      "quelle": "Methodenkartei Universität Oldenburg, Total Physical Response",
+      "geltung": "Fremd- und Zweitsprachenunterricht, vor allem am Anfang",
+      "umstritten": "Frühe Studien der Begründer sind bekannt, lagen aber nicht zum Lesen vor"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Methodenkartei der Universität Oldenburg – Total Physical Response",
+      "url": "https://methodenkartei.uni-oldenburg.de/methode/total-physical-response-tpr/?pdf=2048",
+      "quelltyp": "institution"
+    }
+  ],
+  "plot": {
+    "x": 0.82,
+    "y": 1.04
+  }
+}

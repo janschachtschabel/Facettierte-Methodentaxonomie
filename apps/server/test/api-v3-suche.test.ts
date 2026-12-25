@@ -7,6 +7,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import type { FastifyInstance } from 'fastify';
 import { ladeSuche32 } from '@fmt/core/suchkern-suche-laden';
 import { buildApp } from '../src/app.js';
+import { SUCHE_LIMIT_MAX } from '../src/routes/openapi.js';
 import { KATALOG, NEUAUFNAHMEN } from '../../../packages/fmt-core/test/neuaufnahmen.js';
 
 // REST: Suche, Differenzierung, Ablauf- und Auftragsprüfung, Beispiele und OpenAPI (früher /api/v3).
@@ -154,12 +155,16 @@ describe('REST: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     expect(kopfK).toEqual(kopfV);
   });
 
+  it('die Obergrenze von limit reicht für den ganzen Katalog', () => {
+    expect(SUCHE_LIMIT_MAX).toBeGreaterThanOrEqual(KATALOG);
+  });
+
   it('Query modus: streng ausdrücklich geht, pilot und Unbekanntes sind Eingabefehler (422)', async () => {
     const eingabe = objektform(BEISPIELE[0].eingabe);
     const s = await post('/api/search?modus=streng', eingabe);
     expect(s.statusCode).toBe(200);
     expect(s.json().katalogstand.modus).toBe('streng');
-    for (const q of ['modus=pilot', 'modus=x', 'limit=0', 'limit=401', 'limit=abc']) {
+    for (const q of ['modus=pilot', 'modus=x', 'limit=0', 'limit=1001', 'limit=abc']) {
       const r = await post(`/api/search?${q}`, eingabe);
       expect(r.statusCode, q).toBe(422);
       expect(gueltig(pruefeFehler, r.json()), q).toBe(true);

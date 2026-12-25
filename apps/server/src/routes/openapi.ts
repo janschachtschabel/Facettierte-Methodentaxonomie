@@ -117,7 +117,7 @@ const wloPlanBlock: Schema = {
 const fehlerText = { type: 'object', required: ['fehler'], properties: { fehler: { type: 'string' } } };
 
 /** Grenzen der Suche, die Route und Beschreibung teilen. */
-export const SUCHE_LIMIT_MAX = 400;
+export const SUCHE_LIMIT_MAX = 1000;
 export const V3_KOERPER_MAX = 100 * 1024;
 
 

@@ -1,0 +1,170 @@
+{
+  "kennung": "strukturierte-uebergabe",
+  "name": "Strukturierte Übergabe (SBAR)",
+  "alternativname": [
+    "SBAR-Übergabe",
+    "Übergabe nach Schema",
+    "Meldung nach Schema"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende geben Informationen in fester, knapper Reihenfolge weiter: Situation, Hintergrund, Einschätzung, Empfehlung.",
+  "piktogramm": "dialog",
+  "ansatz": [
+    "uebung",
+    "spiel-simulation"
+  ],
+  "fachbereich": [
+    "beruf-praxis"
+  ],
+  "spezialisiert": true,
+  "reichweite": "r2",
+  "lernfunktion": [
+    "anwendung",
+    "konsolidierung"
+  ],
+  "handlung": [
+    "act.communicate",
+    "act.analyse"
+  ],
+  "handlungNeben": [
+    "act.listen_watch",
+    "act.read",
+    "act.give_feedback"
+  ],
+  "aufgabentyp": [
+    "uebung",
+    "transfer"
+  ],
+  "schrittklasse": "methode",
+  "engagement": [
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "andere"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "wohlstrukturiert",
+    "simulation",
+    "afb2",
+    "prozeduren"
+  ],
+  "sequenz": [
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "ungeeignetBeiStufe": [
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 60,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bei Übergaben gehen wichtige Angaben verloren, wenn jede Person anders berichtet.",
+  "durchfuehrung": [
+    "Die vier Punkte an einer Beispielübergabe zeigen.",
+    "Einen Fall lesen und die Angaben ordnen.",
+    "Die Übergabe zu zweit durchführen, die zuhörende Person wiederholt das Wichtigste.",
+    "Rückmeldung zu Vollständigkeit und Kürze geben und Rollen tauschen."
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "kern1",
+      "name": "Feste Reihenfolge der Angaben"
+    },
+    {
+      "kennung": "kern2",
+      "name": "Rückwiederholung durch die empfangende Person"
+    }
+  ],
+  "material": [
+    "Fallbeispiel",
+    "Merkkarte mit den vier Punkten"
+  ],
+  "variante": [
+    "Übergabe am Telefon",
+    "Andere Berufe: Schichtübergabe oder Störmeldung"
+  ],
+  "hinweis": "Ein Rollenskript bereitet ein Gespräch vor. Hier wird eine knappe Meldung in fester Reihenfolge geübt.",
+  "qualitaetsrisiko": [
+    "Die Einschätzung wird mit der Beobachtung vermischt.",
+    "Echte Personendaten werden verwendet."
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Eine systematische Übersicht mit 11 Studien findet mäßige Hinweise, dass SBAR die Patientensicherheit verbessert, vor allem bei Meldungen am Telefon. Eine deutsche Fachgesellschaft empfiehlt das Schema und seine Vermittlung in Studium und Ausbildung.",
+      "quelle": "Müller et al. 2018; Fliegenschmidt et al. 2023",
+      "geltung": "Krankenhaus und Gesundheitsberufe",
+      "umstritten": "Gemessen wurde die Versorgung, nicht der Lernerfolg. Hochwertige Studien fehlen und die Überlegenheit gegenüber anderen Schemata ist nicht belegt"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Synthetic German Lesson Plan Annotations – Entwurf aus Szenarien",
+      "url": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-lesson-plan-annotations",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Müller et al. 2018 – Impact of the Communication and Patient Hand-off Tool SBAR on Patient Safety (Übersicht)",
+      "url": "https://doi.org/10.1136/bmjopen-2018-022202",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Fliegenschmidt et al. 2023 – Übergabe nach SBAR",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9974695/",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.79,
+    "y": 2.77
+  }
+}
