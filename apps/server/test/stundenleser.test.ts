@@ -9,6 +9,7 @@ import {
   lesungAusAusgaben,
   ladeStundenleser,
   ladeStundenleserHerunter,
+  stundenleserDateien,
   stundenleserEinstellung,
   stundenleserVollstaendig,
   type StundenleserKoepfe
@@ -30,6 +31,22 @@ describe('Stundenleser (lokaler Merkmalsleser, Kettenfix 2026-12-17)', () => {
     expect(l.ausgangspunkt).toEqual({ wert: 'sachfrage', p: expect.closeTo(0.8, 5) });
     expect(l.sozialform.wert).toBe('einzeln');
     expect(l.handlung.wert).toBe('act.explain');
+  });
+
+  it('ein Kopf mit mehreren Werten nennt alle ab 0,5, der stärkste zuerst', () => {
+    const koepfe: StundenleserKoepfe = { ziele: ['weltbezug', 'ansatz'], klassen: { weltbezug: ['andere', 'gegenstand', 'selbst'], ansatz: ['forschend', 'offen'] }, mehrfach: ['weltbezug', 'ansatz'], max_len: 384 };
+    const l = lesungAusAusgaben(koepfe, { weltbezug: Float32Array.from([0.625, 0.875, 0.25]), ansatz: Float32Array.from([0.25, 0.125]) });
+    expect(l.weltbezug).toEqual({ wert: 'gegenstand', p: 0.875, werte: ['gegenstand', 'andere'] });
+    // „Keiner davon“ ist eine Aussage: kein Wert, der ein Feld füllen könnte.
+    expect(l.ansatz).toEqual({ wert: 'forschend', p: 0.25, werte: [] });
+    expect(felderAusLesung(l, {}, 0.5, ['weltbezug', 'ansatz'])).toEqual({ weltbezug: ['gegenstand', 'andere'] });
+    expect(felderAusLesung(l, {}, 0.1, ['ansatz'])).toEqual({});
+    expect(felderAusLesung(l, { weltbezug: ['selbst'] }, 0.5, ['weltbezug'])).toEqual({});
+    expect(felderAusLesung(l, { weltbezug: [] }, 0.5, ['weltbezug'])).toEqual({ weltbezug: ['gegenstand', 'andere'] });
+  });
+
+  it('die Angabe „keine-angabe“ füllt kein Feld', () => {
+    expect(felderAusLesung({ vorwissen: { wert: 'keine-angabe', p: 0.99 } }, {}, 0.5, ['vorwissen'])).toEqual({});
   });
 
   it('ein Kopf ohne Ausgabe fehlt in der Lesung', () => {
@@ -55,6 +72,16 @@ describe('Stundenleser (lokaler Merkmalsleser, Kettenfix 2026-12-17)', () => {
     expect(stundenleserEinstellung(d, { FMT_STUNDENLESER_DIR: 'none' }).dir).toBeNull();
     expect(stundenleserEinstellung(d, { FMT_STUNDENLESER_DTYPE: 'int8' }).variante).toBe('int8');
     expect(stundenleserEinstellung(d, {}).variante).toBe('fp32');
+    expect(stundenleserEinstellung(d, { FMT_STUNDENLESER_DTYPE: 'fp16' }).variante).toBe('fp16');
+    expect(stundenleserDateien('fp16')).toContain('model.fp16.onnx');
+  });
+
+  it('ein Modell zum Herunterladen bekommt je Repository und Fassung einen eigenen Ordner', () => {
+    // Sonst bliebe nach einem Modellwechsel koepfe.json des alten Modells im Volume liegen und würde weiterbenutzt.
+    const o = (env: NodeJS.ProcessEnv) => path.relative(path.join('/a', 'models', 'stundenleser'), stundenleserEinstellung(path.join('/a', 'dist-data'), env).dir!);
+    expect(o({ FMT_STUNDENLESER_REPO: 'jan/leser-neu', FMT_STUNDENLESER_REVISION: '07f51d03501a1fe4' })).toBe('leser-neu-07f51d03');
+    expect(o({ FMT_STUNDENLESER_REPO: 'jan/leser-neu' })).toBe('leser-neu-main');
+    expect(stundenleserEinstellung('/a/dist-data', { FMT_STUNDENLESER_REPO: 'jan/x', FMT_STUNDENLESER_DIR: '/eigener' }).dir).toBe('/eigener');
   });
 });
 

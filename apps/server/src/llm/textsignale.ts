@@ -177,7 +177,7 @@ async function felderAusStundenleser(
   const gesetzt = { ...schonGefuellt, ...(e.gesetzt ?? {}), ...(e.gelesen.zielart ? { zielart: e.gelesen.zielart } : {}) };
   const felder = felderAusLesung(lesung, gesetzt, store.stundenleserSchwelle, STUNDENLESER_ANFRAGEFELDER);
   // A learning action the search core does not know stays out (the model's classes come from older data).
-  if (felder.handlung && !store.suchkern.suche.aktionen.has(felder.handlung)) delete felder.handlung;
+  if (felder.handlung && !store.suchkern.suche.aktionen.has(String(felder.handlung))) delete felder.handlung;
   const treffer: Record<string, [string, number]> = {};
   for (const f of Object.keys(felder)) treffer[f] = [lesung[f].wert, Math.round(lesung[f].p * 1000) / 1000];
   return Object.keys(felder).length ? { felder, treffer } : {};
