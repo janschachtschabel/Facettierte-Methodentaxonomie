@@ -575,7 +575,7 @@ ursprünglichen Beschriftungen sind unverändert.
 - `loesungsschema` ist am weitesten gefasst (3 von 10 strittig): auch feste Gesprächsfolgen und Leitfragen fallen darunter.
 - Bei der Haupthandlung ist `act.predict` am unsichersten; dort gilt keine Schwelle.
 
-**Trainingspaket** (Ordner `training-paket-2026-12-25`, nur lokal; beim Kopieren auf den GPU-Rechner in `training-paket` umbenennen). **Noch nicht trainiert.**
+**Trainingspaket** (Ordner `training-paket-2026-12-25`, nur lokal; der Name bleibt beim Kopieren). **Noch nicht trainiert.**
 
 - 30.538 Trainingsfälle: 27.826 Abläufe, 2.028 WLO-Fälle, 194 eigens geschriebene Anfragen, 490 bisherige. Vorher 28.510. Test 710, zurückgehalten 6.863.
 - Geprüft: Etiketten und Texte des Tests per Prüfsumme gleich wie vorher; kein gleicher Text und keine gleiche Herkunft zwischen Training und Test
