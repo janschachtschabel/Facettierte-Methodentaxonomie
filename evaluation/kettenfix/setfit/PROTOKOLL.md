@@ -887,9 +887,9 @@ WLO-Fälle gar nicht. Geschriebene Fälle: genannt 62 (Stundenfunktion) bis 94 %
 
 | Merkmale gelesen von | heutige Tabelle | dazu 34.689 Abläufe und 2.028 WLO-Fälle |
 |---|---|---|
-| Haiku | 78,7 / 77,4 / 78,3 | 77,0 / 77,4 / 77,1 |
-| Sonnet, beide Lesungen | 79,6 / 72,6 / 77,3 | 79,4 / 81,2 / 80,0 |
-| GeistBERT, mit Wahrscheinlichkeiten | 78,0 / 67,9 / 74,7 | 77,4 / 72,1 / 75,6 |
+| Haiku | 78,5 / 77,4 / 78,1 | 76,8 / 77,4 / 77,0 |
+| Sonnet, beide Lesungen | 80,0 / 72,6 / 77,6 | 78,7 / 81,2 / 79,5 |
+| GeistBERT, mit Wahrscheinlichkeiten | 77,6 / 67,9 / 74,4 | 77,2 / 72,1 / 75,5 |
 
 Allein über Merkmale sind also rund 80 % erreichbar, etwa so viel wie mit der nicht erklärbaren Mischung. Rund vier Punkte davon fehlen beim Lesen.
 
