@@ -31,3 +31,12 @@ Wert ohne Zeichen: Kern. `+`: möglich. `-`: unvereinbar oder ungünstig. Leere 
    tatsächlich verwendeten Methoden, Ansätze und Ketten?
 
 Alle Lesungen sind Urteile eines Sprachmodells, nicht von Menschen geprüft.
+
+## Vorgemerkt für die Fassung nach der Probe
+
+Die Probe läuft mit der jetzigen Fassung, deshalb wird bis zur Auswertung nichts an `merkmale.txt` geändert.
+
+- `unterschied`: `sprache` teilen in `deutsch-gering` (spricht kaum Deutsch) und `fachsprache` (versteht Fachbegriffe nicht), weil andere Hilfen folgen. `ausdruck` nur für das eigene Sprechen und Schreiben.
+- `unterschied`: `leistung` nur, wenn der Text allgemein „unterschiedlich leistungsstark“ sagt und keine Richtung nennt.
+- `gruppenbildung`: prüfen, ob gemischt, nach Lernstand und nach Interesse abgedeckt sind.
+- Nur etwa 10 % der Anfragen sagen etwas über Unterschiede (51 von 490). Für das Training braucht es dort gezielt geschriebene Texte.
