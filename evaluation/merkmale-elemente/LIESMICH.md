@@ -11,6 +11,8 @@ Unterrichtsabläufe und Trainingstexte folgen erst in kleinen Tests und vollstä
 | `elemente.jsonl` | erzeugt: Methoden, Großmethoden, Ketten, Ansätze, Hilfen und Teilgruppen als Text |
 | `E1` bis `E4`, `H` | erzeugt: Aufträge und erlaubte Werte. E für Methoden, Ansätze und Ketten, H für Hilfen und Teilgruppen |
 | `probe-E.jsonl`, `probe-H.jsonl` | Stichprobe für den ersten Durchgang (13 und 4 bekannte Vertreter, Rest Zufall) |
+| `zweit-E.jsonl`, `zweit-H.jsonl` | 100 und 40 Elemente für die zweite Lesung im vollen Lauf (Probe und Zufall, Seed 44) |
+| `lesungen/` | Antworten des Sprachmodells mit Protokoll und Auswertung |
 | `messwerte.json` | bisher gemessene Zahlen je Merkmal, soweit vorhanden |
 | `auswerten.py` | prüft Lesungen, zählt Festlegung, Trennschärfe und Übereinstimmung |
 
@@ -25,18 +27,30 @@ Wert ohne Zeichen: Kern. `+`: möglich. `-`: unvereinbar oder ungünstig. Leere 
 
 ## Vorgehen
 
-1. Probe: 60 Elemente, zwei getrennte Lesungen. Merkmale mit Kappa unter 0,6 oder ohne Trennschärfe bekommen eine schärfere Frage.
+1. Probe: 60 Elemente, zwei getrennte Lesungen. Merkmale mit Kappa unter 0,6 oder ohne Trennschärfe bekommen eine schärfere Frage. Erledigt, siehe unten.
 2. Alle 784 Elemente einmal lesen, ein Teil zweimal.
 3. Prüfen: Welche Merkmale unterscheiden Elemente, stimmen mit vorhandenen Angaben im Katalog überein und finden bei bekannten Werten die
    tatsächlich verwendeten Methoden, Ansätze und Ketten?
 
 Alle Lesungen sind Urteile eines Sprachmodells, nicht von Menschen geprüft.
 
-## Vorgemerkt für die Fassung nach der Probe
+## Probe vom 26.12.2026
 
-Die Probe läuft mit der jetzigen Fassung, deshalb wird bis zur Auswertung nichts an `merkmale.txt` geändert.
+60 Elemente, zwei getrennte Lesungen von Sonnet 5.6 (`lesungen/`, Fassung 21a8fa98).
 
-- `unterschied`: `sprache` teilen in `deutsch-gering` (spricht kaum Deutsch) und `fachsprache` (versteht Fachbegriffe nicht), weil andere Hilfen folgen. `ausdruck` nur für das eigene Sprechen und Schreiben.
-- `unterschied`: `leistung` nur, wenn der Text allgemein „unterschiedlich leistungsstark“ sagt und keine Richtung nennt.
-- `gruppenbildung`: prüfen, ob gemischt, nach Lernstand und nach Interesse abgedeckt sind.
-- Nur etwa 10 % der Anfragen sagen etwas über Unterschiede (51 von 490). Für das Training braucht es dort gezielt geschriebene Texte.
+- Methoden, Ansätze, Ketten: strenges Kappa im Median 0,81, abgestuft nach Kern, möglich, unpassend im Median 0,88. Beide Lesungen stammen vom selben
+  Modell, die Werte sind also eine Obergrenze.
+- Dort, wo der Katalog dieselben Werte kennt, stimmen Lesung und vorhandene Angabe meist überein (24 Methoden, Katalogwert ist Kern):
+  Ansatz 22, Lernhandlung, Aktivitätsmodus und Fachbereich je 21, Funktion im Lernprozess und Weltbezug je 20.
+- Uneinig waren die Lesungen vor allem dort, wo der Normalfall gilt (Vorlauf, Vorgaben, Rolle einer KI, Personal), und bei der Bildungsstufe.
+
+Danach geändert, vor dem vollen Lauf:
+
+- Regel für den Normalfall (`keine`, `nichts`, `allein`) in den Aufträgen E, engere Regel für Maßnahmen im Auftrag H.
+- Schärfere Fragen: Entdeckbarkeit, Lernhandlung, Bildungsstufe, Fachbereich, Personal, Vorwissen, Vorgaben.
+- `unterschied`: `sprache` geteilt in `deutsch-gering` und `fachsprache`, weil andere Hilfen folgen. `leistung` nur ohne genannte Richtung,
+  `ausdruck` nur für eigenes Sprechen und Schreiben.
+- In `handlungsfolge` darf ein Schritt wiederkehren. `personal` entfällt bei Hilfen und Teilgruppen.
+
+Nur etwa 10 % der Anfragen sagen etwas über Unterschiede in der Gruppe (51 von 490, Thread Binnendifferenzierung). Für ein Training braucht es
+dort gezielt geschriebene Texte.

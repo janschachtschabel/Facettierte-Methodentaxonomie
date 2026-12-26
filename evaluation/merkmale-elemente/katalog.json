@@ -258,7 +258,7 @@
    "id": "entdeckbarkeit",
    "name": "Entdeckbarkeit",
    "frage": "Können die Lernenden den Inhalt durch eigenes Untersuchen oder Nachdenken herausfinden?",
-   "frageElement": "Verlangt das Element einen Inhalt, den man selbst herausfinden kann?",
+   "frageElement": "Verlangt das Element einen Inhalt, den man selbst herausfinden kann? Kern nur, wenn es sonst nicht funktioniert.",
    "facette": "neu",
    "weg": "lernen",
    "seite": "B",
@@ -772,7 +772,7 @@
    "id": "handlung",
    "name": "Lernhandlung",
    "frage": "Welche beobachtbare Handlung der Lernenden trägt die Stunde?",
-   "frageElement": "Welche beobachtbaren Handlungen der Lernenden tragen das Element?",
+   "frageElement": "Welche beobachtbaren Handlungen der Lernenden tragen das Element? Höchstens drei als Kern.",
    "facette": "performance.action",
    "weg": "lernen",
    "seite": "B",
@@ -1960,18 +1960,19 @@
    "gruppe": "Unterschiede in der Lerngruppe",
    "werte": {
     "grundlagen": "einigen fehlen Grundlagen",
-    "leistung": "verschieden leistungsstark",
+    "leistung": "verschieden leistungsstark, ohne dass gesagt wird, worin oder in welche Richtung",
     "unterforderung": "einige sind weit voraus oder langweilen sich",
     "tempo-langsam": "einige brauchen mehr Zeit",
     "tempo-schnell": "einige sind früh fertig",
-    "sprache": "Deutsch oder Fachsprache fällt einigen schwer",
+    "deutsch-gering": "einige sprechen oder verstehen kaum Deutsch",
+    "fachsprache": "Fachbegriffe und Bildungssprache fallen einigen schwer",
     "lesen": "Lesen fällt einigen schwer",
     "anschauung": "einige brauchen Anschauung oder konkretes Material",
     "selbststaendigkeit": "einige brauchen enge Führung",
     "konzentration": "einige können sich nur kurz konzentrieren",
     "motivation": "einige sind schwer zu gewinnen",
     "interesse": "verschiedene Interessen",
-    "ausdruck": "einige können ihr Wissen schwer zeigen",
+    "ausdruck": "einige können ihr Wissen schwer sagen oder aufschreiben",
     "zusammenarbeit": "Zusammenarbeit fällt einigen schwer",
     "zurueckhaltung": "einige trauen sich nicht, vor anderen zu sprechen",
     "alter": "verschiedene Altersstufen"
@@ -2124,7 +2125,7 @@
    "id": "vorwissen",
    "name": "Vorwissen",
    "frage": "Wie viel Vorwissen bringt die Gruppe mit?",
-   "frageElement": "Für wie viel Vorwissen passt das Element?",
+   "frageElement": "Wie viel Vorwissen setzt das Element voraus, oder bringt die Teilgruppe mit?",
    "facette": "learner.prior_knowledge",
    "weg": "rueckfrage",
    "seite": "B",
@@ -2427,7 +2428,7 @@
    "id": "bildungsstufe",
    "name": "Bildungsstufe",
    "frage": "Für welche Bildungsstufe ist die Stunde?",
-   "frageElement": "Für welche Bildungsstufen passt das Element?",
+   "frageElement": "Für welche Bildungsstufen ist das Element besonders geeignet? Passt es überall gleich gut, leere Liste.",
    "facette": "education.sector",
    "weg": "muster",
    "seite": "B",
@@ -2448,7 +2449,7 @@
    "id": "fachbereich",
    "name": "Fachbereich",
    "frage": "Zu welchem Fachbereich gehört die Stunde?",
-   "frageElement": "Für welche Fachbereiche ist das Element besonders geeignet?",
+   "frageElement": "Für welche Fachbereiche ist das Element besonders geeignet? Passt es überall gleich gut, nur uebergreifend.",
    "facette": "subject.area",
    "weg": "lernen",
    "seite": "B",
@@ -2524,7 +2525,7 @@
    "id": "personal",
    "name": "Wer unterrichtet",
    "frage": "Wer unterrichtet?",
-   "frageElement": "Wer kann oder muss das Element leiten?",
+   "frageElement": "Wer muss das Element leiten?",
    "facette": "scenario.staff",
    "weg": "muster",
    "seite": "B",
@@ -2586,7 +2587,7 @@
    "id": "vorgaben",
    "name": "Bindende Vorgaben",
    "frage": "Gibt es bindende Vorgaben?",
-   "frageElement": "Wofür bereitet das Element gezielt vor?",
+   "frageElement": "Dient das Element gezielt der Vorbereitung auf eine Prüfung oder dem Erfüllen einer Vorgabe?",
    "facette": "neu",
    "weg": "muster",
    "seite": "B",
@@ -5728,7 +5729,7 @@
       "sprachanforderung"
      ],
      "wege": [],
-     "bemerkung": "Wert sprache"
+     "bemerkung": "Werte deutsch-gering und fachsprache"
     },
     {
      "nr": 7,
@@ -6858,7 +6859,7 @@
       "unterschied"
      ],
      "wege": [],
-     "bemerkung": "Wert sprache"
+     "bemerkung": "Werte deutsch-gering und fachsprache"
     },
     {
      "nr": 8,
@@ -7216,7 +7217,7 @@
       "unterschied"
      ],
      "wege": [],
-     "bemerkung": "Wert sprache"
+     "bemerkung": "Werte deutsch-gering und fachsprache"
     },
     {
      "nr": 5,

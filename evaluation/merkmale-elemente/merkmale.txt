@@ -33,7 +33,7 @@ keines: rein fachlich
 teilbar: in unabhängige Teile
 ganz: die Teile bauen aufeinander auf
 # strittigkeit | Strittigkeit | | Welche Art von Sache braucht das Element? | lesson.contestedness | lernen | B | 1
-# entdeckbarkeit | Entdeckbarkeit | Können die Lernenden den Inhalt durch eigenes Untersuchen oder Nachdenken herausfinden? | Verlangt das Element einen Inhalt, den man selbst herausfinden kann? | neu | lernen | B | 1
+# entdeckbarkeit | Entdeckbarkeit | Können die Lernenden den Inhalt durch eigenes Untersuchen oder Nachdenken herausfinden? | Verlangt das Element einen Inhalt, den man selbst herausfinden kann? Kern nur, wenn es sonst nicht funktioniert. | neu | lernen | B | 1
 erschliessbar: durch Untersuchen, Vergleichen oder Nachdenken zu finden
 setzung: Namen, Festlegungen oder Regeln, die man mitteilen muss
 # lernfunktion | Funktion im Lernprozess | Wofür ist der Schritt oder die Stunde da? | Welche Funktion im Lernprozess erfüllt das Element? | method.function | rechnen | E | n
@@ -136,7 +136,7 @@ gemischt: verschiedene Aufgabentypen wechseln sich ab
 
 == Tätigkeit und Gegenstand
 # hauptarbeitsform | Hauptarbeitsform | Was tun die Lernenden die meiste Zeit? | = | lesson.main_activity | lernen | B | 1
-# handlung | Lernhandlung | Welche beobachtbare Handlung der Lernenden trägt die Stunde? | Welche beobachtbaren Handlungen der Lernenden tragen das Element? | performance.action | lernen | B | 1
+# handlung | Lernhandlung | Welche beobachtbare Handlung der Lernenden trägt die Stunde? | Welche beobachtbaren Handlungen der Lernenden tragen das Element? Höchstens drei als Kern. | performance.action | lernen | B | 1
 # handlungsfolge | Handlungsfolge | Welche Tätigkeiten der Lernenden folgen aufeinander? | Welche Tätigkeiten der Lernenden folgen im Element aufeinander? In der Reihenfolge nennen. | neu | sprachmodell | B | n
 aufnehmen: Erklärung, Text oder Vorführung aufnehmen
 sammeln: Ideen, Wissen oder Fragen sammeln
@@ -348,18 +348,19 @@ nein: es ist in der Stunde abgeschlossen
 == Unterschiede in der Lerngruppe
 # unterschied | Worin sich Lernende unterscheiden | Worin unterscheiden sich die Lernenden laut Text? | Welche Unterschiede zwischen Lernenden fängt das Element gut auf? | neu | sprachmodell | B | n
 grundlagen: einigen fehlen Grundlagen
-leistung: verschieden leistungsstark
+leistung: verschieden leistungsstark, ohne dass gesagt wird, worin oder in welche Richtung
 unterforderung: einige sind weit voraus oder langweilen sich
 tempo-langsam: einige brauchen mehr Zeit
 tempo-schnell: einige sind früh fertig
-sprache: Deutsch oder Fachsprache fällt einigen schwer
+deutsch-gering: einige sprechen oder verstehen kaum Deutsch
+fachsprache: Fachbegriffe und Bildungssprache fallen einigen schwer
 lesen: Lesen fällt einigen schwer
 anschauung: einige brauchen Anschauung oder konkretes Material
 selbststaendigkeit: einige brauchen enge Führung
 konzentration: einige können sich nur kurz konzentrieren
 motivation: einige sind schwer zu gewinnen
 interesse: verschiedene Interessen
-ausdruck: einige können ihr Wissen schwer zeigen
+ausdruck: einige können ihr Wissen schwer sagen oder aufschreiben
 zusammenarbeit: Zusammenarbeit fällt einigen schwer
 zurueckhaltung: einige trauen sich nicht, vor anderen zu sprechen
 alter: verschiedene Altersstufen
@@ -401,7 +402,7 @@ keine: das Element ist keine Hilfe
 # heterogenitaet | Verschiedenheit der Gruppe | | Mit welcher Lerngruppe kommt das Element zurecht? | neu | rueckfrage | B | 1
 aehnlich: ähnlicher Stand
 verschieden: deutlich verschiedener Stand oder verschiedenes Alter
-# vorwissen | Vorwissen | Wie viel Vorwissen bringt die Gruppe mit? | Für wie viel Vorwissen passt das Element? | learner.prior_knowledge | rueckfrage | B | 1
+# vorwissen | Vorwissen | Wie viel Vorwissen bringt die Gruppe mit? | Wie viel Vorwissen setzt das Element voraus, oder bringt die Teilgruppe mit? | learner.prior_knowledge | rueckfrage | B | 1
 gering: kaum Vorwissen
 mittel: Grundlagen sind da
 hoch: viel Vorwissen
@@ -464,14 +465,14 @@ rueckmeldung: gibt Rückmeldung
 erklaerhilfe: erklärt oder berät
 lernende-ki: die Lernenden erklären der KI etwas
 gegenstand: KI ist selbst das Thema
-# bildungsstufe | Bildungsstufe | Für welche Bildungsstufe ist die Stunde? | Für welche Bildungsstufen passt das Element? | education.sector | muster | B | 1
+# bildungsstufe | Bildungsstufe | Für welche Bildungsstufe ist die Stunde? | Für welche Bildungsstufen ist das Element besonders geeignet? Passt es überall gleich gut, leere Liste. | education.sector | muster | B | 1
 primar: Grundschule
 sek1: Klasse 5 bis 10
 sek2: Oberstufe
 berufsbildung: berufliche Bildung
 hochschule: Hochschule
 erwachsenenbildung: Erwachsenenbildung
-# fachbereich | Fachbereich | Zu welchem Fachbereich gehört die Stunde? | Für welche Fachbereiche ist das Element besonders geeignet? | subject.area | lernen | B | 1
+# fachbereich | Fachbereich | Zu welchem Fachbereich gehört die Stunde? | Für welche Fachbereiche ist das Element besonders geeignet? Passt es überall gleich gut, nur uebergreifend. | subject.area | lernen | B | 1
 mathe-informatik: Mathematik, Informatik
 nawi-technik: Naturwissenschaften, Technik
 sprachen: Deutsch, Fremdsprachen
@@ -483,7 +484,7 @@ uebergreifend: in allen Fächern
 # fach | Fach | Welches Fach unterrichtet die Stunde? | | subject.discipline | lernen | T | 1
 # planungsprofil | Planungsprofil | In welchem Rahmen wird geplant? | | plan.profile | lernen | T | 1
 # gruppengroesse | Gruppengröße | | | scenario.group_size | muster | T | 1
-# personal | Wer unterrichtet | | Wer kann oder muss das Element leiten? | scenario.staff | muster | B | n
+# personal | Wer unterrichtet | | Wer muss das Element leiten? | scenario.staff | muster | B | n
 allein: eine Lehrkraft genügt
 team: mehrere Personen nötig oder sehr hilfreich
 fachfremd: auch ohne Fachkenntnis gut zu leiten
@@ -494,7 +495,7 @@ nein: nein
 # aufwand | Vorbereitungsaufwand | | Wie viel Vorbereitung braucht das Element? | scenario.preparation | muster | B | 1
 gering: wenig, etwa bis 15 Minuten
 hoch: viel, etwa eigenes Material oder Absprachen
-# vorgaben | Bindende Vorgaben | | Wofür bereitet das Element gezielt vor? | neu | muster | B | 1
+# vorgaben | Bindende Vorgaben | | Dient das Element gezielt der Vorbereitung auf eine Prüfung oder dem Erfüllen einer Vorgabe? | neu | muster | B | 1
 pruefung: eine Prüfung oder Klassenarbeit
 lehrplan: Lehrplan, Norm, Prüfungsordnung
 keine: keine besondere Vorgabe

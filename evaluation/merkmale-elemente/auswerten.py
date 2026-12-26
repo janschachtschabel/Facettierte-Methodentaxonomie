@@ -8,6 +8,8 @@ import collections, json, math, sys
 from pathlib import Path
 
 HIER = Path(__file__).parent
+FOLGEN = {'handlungsfolge'}  # Reihenfolgen: ein Schritt darf wiederkehren
+STUFE = {'+': .5, '-': -.5}
 
 
 def zeilen(pfad):
@@ -25,7 +27,7 @@ def fehler(zeile, erlaubt):
         else:
             blank = [w.lstrip('+-') for w in werte]
             aus += [f'{k}: unbekannter Wert {w}' for w in blank if w not in erlaubt[k]]
-            if len(set(blank)) < len(blank):
+            if k not in FOLGEN and len(set(blank)) < len(blank):
                 aus.append(f'{k}: Wert doppelt')
     return aus
 
@@ -44,6 +46,24 @@ def kappa(a, b):
     return 1.0 if zufall == 1 else (gleich - zufall) / (1 - zufall)
 
 
+def stufen(antwort, werte):
+    """Je Wert 1 für Kern, 0,5 für möglich, 0 für nicht genannt, -0,5 für unpassend."""
+    zahl = {w.lstrip('+-'): STUFE.get(w[0], 1.) for w in antwort}
+    return [zahl.get(w, 0.) for w in werte]
+
+
+def wertmass(paare, werte):
+    """Übereinstimmung je Wert mit Abstufung, um den Zufall bereinigt (1 = gleich, 0 = wie zufällig zugeordnet).
+
+    Strenge Kappa-Werte zählen ein zusätzliches Nebenkreuz als ganzen Fehler. Für den Vergleich von Elementen zählt der Abstand."""
+    a = [stufen(x, werte) for x, _ in paare]
+    b = [stufen(y, werte) for _, y in paare]
+    n = len(paare)
+    ist = sum((x - y) ** 2 for za, zb in zip(a, b) for x, y in zip(za, zb)) / n
+    zufall = sum((za[i] - zb[i]) ** 2 for i in range(len(werte)) for za in a for zb in b) / n ** 2
+    return None if zufall == 0 else 1 - ist / zufall
+
+
 def trennschaerfe(mengen):
     """Entropie der Kernmengen in Bit: 0 heißt, alle Elemente sind gleich."""
     n = len(mengen)
@@ -60,7 +80,7 @@ def lies(pfade):
 
 def merkmale(erste, zweite):
     katalog = json.loads((HIER / 'katalog.json').read_text())['merkmale']
-    print('| Merkmal | Elemente | legt sich fest | Trennschärfe (Bit) | häufigster Kern | Kappa |\n|---|---:|---:|---:|---|---:|')
+    print('| Merkmal | Elemente | legt sich fest | Trennschärfe (Bit) | häufigster Kern | Kappa | Werte gleich |\n|---|---:|---:|---:|---|---:|---:|')
     for m in katalog:
         ids = [e for e in erste if m['id'] in erste[e]]
         if not ids:
@@ -68,10 +88,12 @@ def merkmale(erste, zweite):
         mengen = [kern(erste[e][m['id']]) for e in ids]
         fest = [x for x in mengen if x]
         haeufig = collections.Counter(w for x in fest for w in x).most_common(1)
+        roh = [(erste[e][m['id']], zweite[e][m['id']]) for e in ids if m['id'] in zweite.get(e, {})]
+        w = wertmass(roh, sorted({x.lstrip('+-') for p in roh for y in p for x in y})) if roh else None
         paare = [(kern(erste[e][m['id']]), kern(zweite[e][m['id']])) for e in ids if m['id'] in zweite.get(e, {})]
         k = kappa([a for a, _ in paare], [b for _, b in paare])
         print(f"| {m['id']} | {len(ids)} | {100 * len(fest) / len(ids):.0f} % | {trennschaerfe(mengen):.2f} | "
-              f"{haeufig[0][0] + ' ' + format(100 * haeufig[0][1] / len(ids), '.0f') + ' %' if haeufig else '–'} | {'–' if k is None else format(k, '.2f')} |")
+              f"{haeufig[0][0] + ' ' + format(100 * haeufig[0][1] / len(ids), '.0f') + ' %' if haeufig else '–'} | {'–' if k is None else format(k, '.2f')} | {'–' if w is None else format(w, '.2f')} |")
 
 
 def pruefen(block, datei, liste=None):

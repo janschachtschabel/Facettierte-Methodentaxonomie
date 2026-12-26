@@ -4,6 +4,10 @@ Jeder TEXT beschreibt ein Element aus einem Katalog für Unterrichtsplanung: ein
 für eine Stunde. Bestimme je Merkmal, welche Werte zu diesem Element gehören. Urteile über das Element, so wie es üblicherweise
 durchgeführt wird, nicht über ein einzelnes Thema.
 
+Werte wie `keine`, `keiner`, `nichts`, `nein` oder `allein` (eine Lehrkraft genügt) beschreiben den Normalfall. Nenne sie als Kern, wenn das
+Element das Gefragte üblicherweise nicht hat oder nicht braucht, auch wenn die Beschreibung dazu schweigt. Die leere Liste gilt nur, wenn beides
+gleich gut vorkommt.
+
 So antwortest du je Merkmal, mit einer Liste von Werten:
 
 - Wert ohne Zeichen: gehört zum Kern. Ohne ihn wäre es ein anderes Element. Bei den meisten Merkmalen ist das einer, selten sind es zwei.
@@ -29,7 +33,7 @@ hergeben, ist die leere Liste richtig. Verwende nur die genannten Werte, genau s
   - recherchieren-praesentieren: selbst recherchieren und die Ergebnisse vorstellen.
   - austauschen-reflektieren: über Erfahrungen, Gefühle oder das eigene Lernen sprechen.
 
-- `handlung` (Welche beobachtbaren Handlungen der Lernenden tragen das Element?)
+- `handlung` (Welche beobachtbaren Handlungen der Lernenden tragen das Element? Höchstens drei als Kern.)
   - act.explore: Offen erkunden: Einen bezeichneten Gegenstand, ein Material oder Ausdrucksmöglichkeiten erproben, ohne dass dafür eine vorab bestimmte Antwort oder ein festes Produkt verlangt sein muss.
   - act.observe: Beobachten: Einen bezeichneten Gegenstand gezielt wahrnehmen und relevante Merkmale aufnehmen.
   - act.recall: Abrufen: Eine Information oder Vorgehensweise aus dem Gedächtnis verfügbar machen.

@@ -186,7 +186,8 @@
   "unterforderung",
   "tempo-langsam",
   "tempo-schnell",
-  "sprache",
+  "deutsch-gering",
+  "fachsprache",
   "lesen",
   "anschauung",
   "selbststaendigkeit",
@@ -306,12 +307,6 @@
   "erklaerhilfe",
   "lernende-ki",
   "gegenstand"
- ],
- "personal": [
-  "allein",
-  "team",
-  "fachfremd",
-  "externe"
  ],
  "aufwand": [
   "gering",

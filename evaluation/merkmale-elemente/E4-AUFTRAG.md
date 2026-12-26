@@ -4,6 +4,10 @@ Jeder TEXT beschreibt ein Element aus einem Katalog für Unterrichtsplanung: ein
 für eine Stunde. Bestimme je Merkmal, welche Werte zu diesem Element gehören. Urteile über das Element, so wie es üblicherweise
 durchgeführt wird, nicht über ein einzelnes Thema.
 
+Werte wie `keine`, `keiner`, `nichts`, `nein` oder `allein` (eine Lehrkraft genügt) beschreiben den Normalfall. Nenne sie als Kern, wenn das
+Element das Gefragte üblicherweise nicht hat oder nicht braucht, auch wenn die Beschreibung dazu schweigt. Die leere Liste gilt nur, wenn beides
+gleich gut vorkommt.
+
 So antwortest du je Merkmal, mit einer Liste von Werten:
 
 - Wert ohne Zeichen: gehört zum Kern. Ohne ihn wäre es ein anderes Element. Bei den meisten Merkmalen ist das einer, selten sind es zwei.
@@ -16,18 +20,19 @@ hergeben, ist die leere Liste richtig. Verwende nur die genannten Werte, genau s
 
 - `unterschied` (Welche Unterschiede zwischen Lernenden fängt das Element gut auf?)
   - grundlagen: einigen fehlen Grundlagen
-  - leistung: verschieden leistungsstark
+  - leistung: verschieden leistungsstark, ohne dass gesagt wird, worin oder in welche Richtung
   - unterforderung: einige sind weit voraus oder langweilen sich
   - tempo-langsam: einige brauchen mehr Zeit
   - tempo-schnell: einige sind früh fertig
-  - sprache: Deutsch oder Fachsprache fällt einigen schwer
+  - deutsch-gering: einige sprechen oder verstehen kaum Deutsch
+  - fachsprache: Fachbegriffe und Bildungssprache fallen einigen schwer
   - lesen: Lesen fällt einigen schwer
   - anschauung: einige brauchen Anschauung oder konkretes Material
   - selbststaendigkeit: einige brauchen enge Führung
   - konzentration: einige können sich nur kurz konzentrieren
   - motivation: einige sind schwer zu gewinnen
   - interesse: verschiedene Interessen
-  - ausdruck: einige können ihr Wissen schwer zeigen
+  - ausdruck: einige können ihr Wissen schwer sagen oder aufschreiben
   - zusammenarbeit: Zusammenarbeit fällt einigen schwer
   - zurueckhaltung: einige trauen sich nicht, vor anderen zu sprechen
   - alter: verschiedene Altersstufen
@@ -80,7 +85,7 @@ hergeben, ist die leere Liste richtig. Verwende nur die genannten Werte, genau s
   - aehnlich: ähnlicher Stand
   - verschieden: deutlich verschiedener Stand oder verschiedenes Alter
 
-- `vorwissen` (Für wie viel Vorwissen passt das Element?)
+- `vorwissen` (Wie viel Vorwissen setzt das Element voraus, oder bringt die Teilgruppe mit?)
   - gering: kaum Vorwissen
   - mittel: Grundlagen sind da
   - hoch: viel Vorwissen
@@ -171,7 +176,7 @@ hergeben, ist die leere Liste richtig. Verwende nur die genannten Werte, genau s
   - lernende-ki: die Lernenden erklären der KI etwas
   - gegenstand: KI ist selbst das Thema
 
-- `bildungsstufe` (Für welche Bildungsstufen passt das Element?)
+- `bildungsstufe` (Für welche Bildungsstufen ist das Element besonders geeignet? Passt es überall gleich gut, leere Liste.)
   - primar: Grundschule
   - sek1: Klasse 5 bis 10
   - sek2: Oberstufe
@@ -179,7 +184,7 @@ hergeben, ist die leere Liste richtig. Verwende nur die genannten Werte, genau s
   - hochschule: Hochschule
   - erwachsenenbildung: Erwachsenenbildung
 
-- `fachbereich` (Für welche Fachbereiche ist das Element besonders geeignet?)
+- `fachbereich` (Für welche Fachbereiche ist das Element besonders geeignet? Passt es überall gleich gut, nur uebergreifend.)
   - mathe-informatik: Mathematik, Informatik
   - nawi-technik: Naturwissenschaften, Technik
   - sprachen: Deutsch, Fremdsprachen
@@ -189,7 +194,7 @@ hergeben, ist die leere Liste richtig. Verwende nur die genannten Werte, genau s
   - beruf-praxis: berufliche Praxis, Unterweisung
   - uebergreifend: in allen Fächern
 
-- `personal` (Wer kann oder muss das Element leiten?)
+- `personal` (Wer muss das Element leiten?)
   - allein: eine Lehrkraft genügt
   - team: mehrere Personen nötig oder sehr hilfreich
   - fachfremd: auch ohne Fachkenntnis gut zu leiten
@@ -203,7 +208,7 @@ hergeben, ist die leere Liste richtig. Verwende nur die genannten Werte, genau s
   - gering: wenig, etwa bis 15 Minuten
   - hoch: viel, etwa eigenes Material oder Absprachen
 
-- `vorgaben` (Wofür bereitet das Element gezielt vor?)
+- `vorgaben` (Dient das Element gezielt der Vorbereitung auf eine Prüfung oder dem Erfüllen einer Vorgabe?)
   - pruefung: eine Prüfung oder Klassenarbeit
   - lehrplan: Lehrplan, Norm, Prüfungsordnung
   - keine: keine besondere Vorgabe

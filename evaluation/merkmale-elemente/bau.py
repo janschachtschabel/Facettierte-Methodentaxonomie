@@ -23,7 +23,7 @@ HILFEN = '''anforderungsbereich begleitziel komplexitaet sprachanforderung input
 repraesentation anleitung entscheidungsrecht themenwahl loesungsweg ablaufwahl problemstruktur sozialform wer-mit-wem gruppenbildung
 lernendenrolle exposition rueckmeldung rueckmeldeform rueckmeldezeit rueckmeldebezug rueckmeldegehalt beurteilung bezugsnorm unterschied zielstruktur
 differenzierungsart zuweisung lernstandskenntnis unterstuetzung hilfefunktion vorwissen selbststaendigkeit konzentration motivation
-zugangsvoraussetzung gruppensituation material raumbedarf technik ki-rolle personal aufwand'''.split()
+zugangsvoraussetzung gruppensituation material raumbedarf technik ki-rolle aufwand'''.split()
 
 
 def lies_json(pfad):
@@ -176,12 +176,18 @@ KOPF = '''# Auftrag: Merkmale an unseren Elementen bestimmen, Block {block} (26.
 Jeder TEXT beschreibt ein Element aus einem Katalog für Unterrichtsplanung: eine Methode, einen didaktischen Ansatz oder eine Ablaufkette
 für eine Stunde. Bestimme je Merkmal, welche Werte zu diesem Element gehören. Urteile über das Element, so wie es üblicherweise
 durchgeführt wird, nicht über ein einzelnes Thema.
+
+Werte wie `keine`, `keiner`, `nichts`, `nein` oder `allein` (eine Lehrkraft genügt) beschreiben den Normalfall. Nenne sie als Kern, wenn das
+Element das Gefragte üblicherweise nicht hat oder nicht braucht, auch wenn die Beschreibung dazu schweigt. Die leere Liste gilt nur, wenn beides
+gleich gut vorkommt.
 '''
 KOPF_H = '''# Auftrag: Merkmale an Hilfen und Teilgruppen bestimmen, Block H (26.12.2026)
 
 Jeder TEXT nennt entweder eine Maßnahme der Binnendifferenzierung oder eine Teilgruppe der Klasse mit einer Eigenschaft.
 Bei einer Maßnahme: Welche Werte bringt sie mit oder bewirkt sie? Bei einer Teilgruppe: Welche Werte helfen diesen Lernenden, und welche
 sind für sie ungünstig? Lies „das Element“ in den Fragen entsprechend. Bei einer Teilgruppe nennt `unterschied` die Eigenschaft selbst.
+Eine Maßnahme verändert meist nur weniges: Nenne nur, was sie selbst bestimmt, und lass alles andere leer. Schließe nicht aus, was sie bloß
+nicht erwähnt.
 '''
 REGELN = '''
 So antwortest du je Merkmal, mit einer Liste von Werten:

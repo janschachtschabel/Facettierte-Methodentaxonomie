@@ -1,0 +1,40 @@
+{"id": "hilfe:zielniveau-mittel", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Lernziele & Leistungsniveaus, Zielniveau. Maßnahme: Mittlere Anforderungen"}
+{"id": "hilfe:themenwahl-individuell", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Inhalte und Themen, Thematische Wahlmöglichkeit. Maßnahme: Individuelle Themenwahl nach Interesse"}
+{"id": "hilfe:themenwahl-aktuell", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Inhalte und Themen, Thematische Wahlmöglichkeit. Maßnahme: Aktuelle gesellschaftliche Fragestellungen"}
+{"id": "hilfe:tiefe-breite-tief", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Inhalte und Themen, Thematische Tiefe und Breite. Maßnahme: Tiefere Einblicke in wenige Themen (intensive Auseinandersetzung)"}
+{"id": "hilfe:aufgabentypen-kreativ", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Aufgaben, Aufgabentypen. Maßnahme: Kreative Aufgaben"}
+{"id": "hilfe:modifikation-hilfe", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Aufgaben, Aufgabenmodifikation. Maßnahme: Gestufte Hilfestellungen"}
+{"id": "hilfe:medienformate-audiovisuell", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Lernmaterialien und Medien, Medienformate. Maßnahme: Audiovisuelle Medien (Videos, Animationen)"}
+{"id": "hilfe:authentizitaet-original", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Lernmaterialien und Medien, Authentizität vs. Anpassung. Maßnahme: Originalmaterialien (z. B. Zeitungstexte)"}
+{"id": "hilfe:pruefungsformate-praktisch", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Feedback, Leistungserfassung und Bewertung, Prüfungsformate. Maßnahme: Praktische Leistungsnachweise (Experimente, Aufführungen)"}
+{"id": "teilgruppe:vorwissen-gering", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Vorwissen: gering (kaum Vorwissen)"}
+{"id": "teilgruppe:leistungsniveau-gering", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Leistungsniveau / Kompetenzstand: gering"}
+{"id": "teilgruppe:leistungsniveau-hoch", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Leistungsniveau / Kompetenzstand: hoch"}
+{"id": "teilgruppe:lernstrategien-gelegentlich", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Lernstrategien: gelegentlich angewendet"}
+{"id": "teilgruppe:arbeitsformen-wettbewerb", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Präferierte Arbeitsformen / Soziale Einbindung: Wettbewerbssituationen"}
+{"id": "teilgruppe:strukturierung-moderat", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Strukturierungsbedürfnis: moderat strukturiert"}
+{"id": "teilgruppe:werte-vermeidung", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Lernbezogene Werte und Ziele: Vermeidungsziele (Angst vor Misserfolg)"}
+{"id": "teilgruppe:sprachkompetenz-gering", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Sprachkompetenz (Unterrichtssprache / Fachsprache): gering"}
+{"id": "teilgruppe:ausdrucksfaehigkeit-eingeschraenkt", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Ausdrucksfähigkeit: eingeschränkt"}
+{"id": "teilgruppe:foerderbedarf-autismus-leicht", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Autismus: leichte Ausprägung"}
+{"id": "teilgruppe:werte-kompetenz", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Lernbezogene Werte und Ziele: Kompetenzorientierung (Wunsch nach Wissenserwerb)"}
+{"id": "teilgruppe:foerderbedarf-sehen-leicht", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Sehen: leichte Sehbeeinträchtigung"}
+{"id": "hilfe:pruefungsformate-klausuren", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Feedback, Leistungserfassung und Bewertung, Prüfungsformate. Maßnahme: Klausuren mit offenen Fragen"}
+{"id": "hilfe:offenheit-frei", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Aufgaben, Offenheitsgrad. Maßnahme: Freigebende Aufgaben (hohe Eigenverantwortung, z. B. Projekt)"}
+{"id": "hilfe:unterstuetzungsintensitaet-intensiv", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Unterstützungssysteme, Unterstützungsintensität. Maßnahme: Intensive Einzelförderung (z. B. sonderpädagogische Unterstützung)"}
+{"id": "teilgruppe:arbeitsformen-gruppe", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Präferierte Arbeitsformen / Soziale Einbindung: Gruppenarbeit"}
+{"id": "hilfe:modifikation-erwartungen", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Aufgaben, Aufgabenmodifikation. Maßnahme: Gleiche Aufgabe mit unterschiedlichen Erwartungen"}
+{"id": "hilfe:zielbestimmung-analyse", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Lernziele & Leistungsniveaus, Zielbestimmung. Maßnahme: Ziele basierend auf individueller Lernstandsanalyse"}
+{"id": "hilfe:kompetenzfokus-kognitiv-transfer", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Lernziele & Leistungsniveaus, Kompetenzfokus (kognitiver Anforderungsbereich). Maßnahme: Transfer (Übertragen auf neue Kontexte)"}
+{"id": "teilgruppe:emotionale-stabilitaet-schwankend", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Emotionale Stabilität: schwankend"}
+{"id": "teilgruppe:psychische-gesundheit-gelegentlich", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Psychische Gesundheit: gelegentlich belastet"}
+{"id": "hilfe:aufgabentypen-problemloesung", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Aufgaben, Aufgabentypen. Maßnahme: Problemlöseaufgaben"}
+{"id": "hilfe:unterstuetzungsintensitaet-temporaer", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Unterstützungssysteme, Unterstützungsintensität. Maßnahme: Temporäre Kleingruppenförderung"}
+{"id": "hilfe:zieltypen-standard", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Lernziele & Leistungsniveaus, Zieltypen. Maßnahme: Standardziele"}
+{"id": "teilgruppe:foerderbedarf-sprache-erheblich", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Sprache: erhebliche Schwierigkeiten"}
+{"id": "hilfe:bewertungsformen-verbal", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Feedback, Leistungserfassung und Bewertung, Bewertungsformen. Maßnahme: Verbale Beurteilungen / Entwicklungsberichte"}
+{"id": "hilfe:medienformate-interaktiv", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Lernmaterialien und Medien, Medienformate. Maßnahme: Interaktive digitale Medien (Apps, Lernspiele)"}
+{"id": "hilfe:komplexitaet-grundlegend", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Aufgaben, Komplexität und Schwierigkeitsgrad. Maßnahme: Aufgaben mit grundlegenden Anforderungen"}
+{"id": "hilfe:schwerpunkte-praktisch", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Inhalte und Themen, Inhaltliche Schwerpunkte. Maßnahme: Fokus auf praktische Anwendungen"}
+{"id": "teilgruppe:methoden-entdeckend", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Präferierte Methoden und Formate: entdeckendes Lernen"}
+{"id": "teilgruppe:denkverarbeitung-langsam", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Denk- und Verarbeitungsfähigkeit: langsam (z. B. niedrige Konzentrations- oder Problemlösefähigkeit)"}

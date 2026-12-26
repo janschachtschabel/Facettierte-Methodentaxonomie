@@ -344,7 +344,7 @@ unterschied vorwissen | Wert grundlagen
 unterschied | Wert leistung
 unterschied | Werte tempo-langsam und tempo-schnell
 @teilgruppen unterschied
-unterschied sprachanforderung | Wert sprache
+unterschied sprachanforderung | Werte deutsch-gering und fachsprache
 unterschied unterstuetzung | Wert selbststaendigkeit
 zielstruktur
 heterogenitaet
@@ -466,7 +466,7 @@ unterschied | Wert grundlagen
 unterschied | Wert leistung
 unterschied | Werte tempo-langsam und tempo-schnell
 unterschied | Wert selbststaendigkeit
-unterschied | Wert sprache
+unterschied | Werte deutsch-gering und fachsprache
 unterschied | Wert lesen
 unterschied selbststaendigkeit
 unterschied motivation
@@ -506,7 +506,7 @@ lernstandskenntnis
 unterschied | Wert grundlagen
 unterschied | Wert leistung
 unterschied | Werte tempo-langsam und tempo-schnell
-unterschied | Wert sprache
+unterschied | Werte deutsch-gering und fachsprache
 unterschied | Wert lesen
 unterschied | Wert selbststaendigkeit
 unterschied | Wert konzentration

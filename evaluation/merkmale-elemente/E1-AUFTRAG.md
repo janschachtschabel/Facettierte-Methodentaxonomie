@@ -4,6 +4,10 @@ Jeder TEXT beschreibt ein Element aus einem Katalog für Unterrichtsplanung: ein
 für eine Stunde. Bestimme je Merkmal, welche Werte zu diesem Element gehören. Urteile über das Element, so wie es üblicherweise
 durchgeführt wird, nicht über ein einzelnes Thema.
 
+Werte wie `keine`, `keiner`, `nichts`, `nein` oder `allein` (eine Lehrkraft genügt) beschreiben den Normalfall. Nenne sie als Kern, wenn das
+Element das Gefragte üblicherweise nicht hat oder nicht braucht, auch wenn die Beschreibung dazu schweigt. Die leere Liste gilt nur, wenn beides
+gleich gut vorkommt.
+
 So antwortest du je Merkmal, mit einer Liste von Werten:
 
 - Wert ohne Zeichen: gehört zum Kern. Ohne ihn wäre es ein anderes Element. Bei den meisten Merkmalen ist das einer, selten sind es zwei.
@@ -103,7 +107,7 @@ hergeben, ist die leere Liste richtig. Verwende nur die genannten Werte, genau s
   - deutbar: mehrere Deutungen, aber kein Streit
   - strittig: Werte oder Interessen stehen gegeneinander
 
-- `entdeckbarkeit` (Verlangt das Element einen Inhalt, den man selbst herausfinden kann?)
+- `entdeckbarkeit` (Verlangt das Element einen Inhalt, den man selbst herausfinden kann? Kern nur, wenn es sonst nicht funktioniert.)
   - erschliessbar: durch Untersuchen, Vergleichen oder Nachdenken zu finden
   - setzung: Namen, Festlegungen oder Regeln, die man mitteilen muss
 
