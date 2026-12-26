@@ -20,6 +20,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | P1.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 311 | 2026-12-26 14:43:19 | 2026-12-26 15:52:50 | 1608430 (580670) | 0 | 0 | 57,0 % | `0c4a276ac7c25ce2d1938b97893e1089a3c7fb87277f05e0f92100c29efa49e7` |
 | P2.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 312 | 2026-12-26 15:52:54 | 2026-12-26 16:06:40 | 1136316 (307083) | 0 | 0 | 58,0 % | `d052c4ab0a63619981af3c216fb1aa411baa1762ba7f66abcc24e6799509f012` |
 | P3.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 313 | 2026-12-26 16:07:05 | 2026-12-26 16:20:21 | 1114008 (260608) | 0 | 0 | 58,0 % | `0f43229e5fa90376527b509d43ec4db9dde543e3169bcd4a4c5e43a34e8ccef3` |
+| N.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 20 | 321 | 2026-12-26 16:20:26 | 2026-12-26 17:01:41 | 1745009 (458472) | 0 | 0 | 59,0 % | `a75e9f5196033d678bb9a7e4ae3e96ad7ace80ae63710b960c7c45f5cd1f6b65` |
 
 ## Anweisungen
 
@@ -306,3 +307,17 @@ Ohne zweite Wahl: 2,2 %
 | aufwand | 99,8 % | gering 4 (0,2 %) |
 | personal | 99,0 % | team 18 (0,7 %), fachfremd 7 (0,3 %) |
 | vorliebe | 88,8 % | spielerisch 134 (5,3 %), offen 50 (2,0 %), bewegt 49 (1,9 %), ruhig 26 (1,0 %), strukturiert 24 (1,0 %) |
+
+### N (2518 Zeilen)
+
+| Merkmal | ohne Angabe (Grundlage 0) | Werte |
+|---|---:|---|
+| ausgangspunkt | 2,6 % | sachfrage 1053 (41,8 %), koennen 390 (15,5 %), werk 277 (11,0 %), vorhaben 234 (9,3 %), erfahrung 205 (8,1 %), streitfrage 180 (7,1 %), problemfall 126 (5,0 %), lernstand 53 (2,1 %) |
+| arbeitsgegenstand | 5,6 % | sachinformation 457 (18,1 %), versuch 340 (13,5 %), eigenes-produkt 285 (11,3 %), fall-problem 254 (10,1 %), aufgaben 240 (9,5 %), quelle-daten 221 (8,8 %), werk-medium 220 (8,7 %), eigenes-erleben 170 (6,8 %), positionen 127 (5,0 %), sprache 79 (3,1 %), koerper 61 (2,4 %), ort-umgebung 36 (1,4 %), produkte-anderer 15 (0,6 %), eigenes-lernen 13 (0,5 %) |
+| hauptarbeitsform | 8,9 % | gestalten-bauen 368 (14,6 %), zuhoeren-erarbeiten 367 (14,6 %), lesen-deuten 282 (11,2 %), ueben-anwenden 281 (11,2 %), experimentieren 264 (10,5 %), recherchieren-praesentieren 173 (6,9 %), erkunden 166 (6,6 %), diskutieren-abwaegen 144 (5,7 %), rollenspiel-planspiel 140 (5,6 %), austauschen-reflektieren 140 (5,6 %), spielen-regeln 107 (4,2 %), trainieren 45 (1,8 %), sprechen-ueben 41 (1,6 %) |
+| stundenprodukt | 23,1 % | ergebnissicherung 826 (32,8 %), eigenes-werk 513 (20,4 %), loesung 447 (17,8 %), keines 358 (14,2 %), urteil 324 (12,9 %), gemeinsames-vorhaben 50 (2,0 %) |
+| stundenfunktion | 18,3 % | erarbeitung 1833 (72,8 %), ueben 228 (9,1 %), vertiefung 189 (7,5 %), transfer 120 (4,8 %), einfuehrung 99 (3,9 %), pruefungsvorbereitung 29 (1,2 %), diagnose 20 (0,8 %) |
+| sozialform | 27,3 % | gruppen-gleich 717 (28,5 %), einzeln 683 (27,1 %), plenum 457 (18,1 %), partner 367 (14,6 %), gruppen-arbeitsteilig 240 (9,5 %), stationen 54 (2,1 %) |
+| vorlauf | 8,2 % | keiner 2491 (98,9 %), selbstlernphase 27 (1,1 %) |
+| zielart | 5,4 % | konzepte 845 (33,6 %), prozeduren 343 (13,6 %), urteilen 287 (11,4 %), erfahrung 218 (8,7 %), rezeption 209 (8,3 %), gestalten 198 (7,9 %), fakten 127 (5,0 %), problemloesen 92 (3,7 %), handlung 78 (3,1 %), simulation 64 (2,5 %), bewegung 40 (1,6 %), kondition 17 (0,7 %) |
+| handlung | 9,9 % | act.investigate 325 (12,9 %), act.analyse 295 (11,7 %), act.create 289 (11,5 %), act.explain 280 (11,1 %), act.execute_procedure 261 (10,4 %), act.judge 167 (6,6 %), act.justify 105 (4,2 %), act.describe 95 (3,8 %), act.compare 85 (3,4 %), act.negotiate 75 (3,0 %), act.explore 72 (2,9 %), act.write 64 (2,5 %), act.listen_watch 60 (2,4 %), act.recall 58 (2,3 %), act.perform_movement 51 (2,0 %), act.perform_artistic 51 (2,0 %), act.read 51 (2,0 %), act.observe 41 (1,6 %), act.plan 36 (1,4 %), act.present 16 (0,6 %), act.give_feedback 14 (0,6 %), act.translate 11 (0,4 %), act.ask 10 (0,4 %), act.monitor_adjust 6 (0,2 %) |
