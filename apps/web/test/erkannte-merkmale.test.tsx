@@ -53,6 +53,14 @@ describe('Warum dieser Vorschlag?', () => {
     expect(zeile(e, 'handlung').herkunft).toBe('lokales Modell, 70 %');
   });
 
+  it('zeigt Lernmerkmale nur, wenn sie angegeben oder gelesen sind', () => {
+    const e = lies({ lernprozess: 'urteilen' }, { lesung: LESUNG, ki: { verfahren: 'debatte' } });
+    expect(e.merkmale).toHaveLength(10);
+    expect(zeile(e, 'lernprozess')).toMatchObject({ titel: 'Art des Lernens', wert: labelOf('lernprozess', 'urteilen'), herkunft: 'von dir gewählt' });
+    const mitKi = lies({ verfahren: 'debatte' }, { lesung: LESUNG, gewaehlt: {}, ki: { verfahren: 'debatte' } });
+    expect(zeile(mitKi, 'verfahren')).toMatchObject({ wert: labelOf('verfahren', 'debatte'), herkunft: 'Sprachmodell' });
+  });
+
   it('zeigt unsichere Lesungen als nicht verwendet', () => {
     expect(zeile(lies(), 'sozialform')).toMatchObject({ wert: null, herkunft: 'zu unsicher, nicht verwendet', nebenbei: expect.stringContaining('41 %') });
   });

@@ -4,7 +4,7 @@
  * geht über `aendern` an die Seite, die sie wie bisher in Anfrage und Kontext schreibt.
  */
 import { InfoKnopf } from '../InfoKnopf.js';
-import { STUNDENMERKMAL_FELDER, STUNDENMERKMAL_TITEL } from '../../planner/mehrAngaben.js';
+import { LERNMERKMAL_FELDER, LERNMERKMAL_TITEL, STUNDENMERKMAL_FELDER, STUNDENMERKMAL_TITEL } from '../../planner/mehrAngaben.js';
 import type { ReactNode } from 'react';
 import type { MehrAngaben } from '../../planner/mehrAngaben.js';
 import { SCHRIFT_ORDER } from '../../planner/rahmen.js';
@@ -295,6 +295,16 @@ export function MehrAngabenFelder({
             </Feld>
           ))}
         </div>
+        <details className="bk-angabe-weitere" open={LERNMERKMAL_FELDER.some((f) => w.mehr[f]) || undefined}>
+          <summary>Art des Lernens genauer angeben</summary>
+          <div className="bk-angabe-raster">
+            {LERNMERKMAL_FELDER.map((f) => (
+              <Feld key={f} titel={LERNMERKMAL_TITEL[f]}>
+                {codeAuswahl(f, w.mehr[f], (v) => a.mehr(f, v))}
+              </Feld>
+            ))}
+          </div>
+        </details>
       </div>
 
       {/* Begleitziele (D3): nichts vorausgewählt, nichts sperrt. */}

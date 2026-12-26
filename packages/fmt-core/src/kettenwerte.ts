@@ -16,7 +16,17 @@ export const STUNDENMERKMALE = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbe
  * Weitere Merkmale, die mitzählen, sobald die Tabelle Gewichte für sie hat; ein Text kann mehrere Werte tragen. Sie zählen
  * nicht zur Schwelle STUNDENMERKMALE_MIN.
  */
-export const ZUSATZMERKMALE = ['ansatz'] as const;
+export const ZUSATZMERKMALE = [
+  'ansatz',
+  'lernprozess',
+  'wissensart',
+  'kompetenzbereich',
+  'facharbeitsweise',
+  'strittigkeit',
+  'diskurs',
+  'praxis',
+  'verfahren'
+] as const;
 
 /** Mindestzahl gesetzter Stundenmerkmale, ab der die Tabelle die Kette wählt. */
 export const STUNDENMERKMALE_MIN = 3;

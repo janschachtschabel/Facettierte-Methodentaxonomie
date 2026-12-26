@@ -153,10 +153,10 @@ describe('Systematik mit vier Schaubildern', () => {
   it('Kopf und Abschnitte: Zahlen aus den Daten, 12 Abschnitte mit Sprungnavigation in der Reihenfolge der Seite', () => {
     zeige();
     expect(PROFILE.facetten.length).toBe(65);
-    expect(PROFILE.szenarioFacetten.length).toBe(16);
+    expect(PROFILE.szenarioFacetten.length).toBe(24);
     const kopf = screen.getByRole('heading', { level: 1 }).nextElementSibling?.textContent ?? '';
     expect(kopf).toContain('65 Methodenfacetten');
-    expect(kopf).toContain('16 Szenariofacetten');
+    expect(kopf).toContain('24 Szenariofacetten');
     expect(kopf).toContain('9 W-Felder');
     expect(kopf).toContain(`${SUCHKERN.vokabulare.length} Vokabulare`);
     const nav = screen.getByRole('navigation', { name: 'Abschnitte der Seite' });

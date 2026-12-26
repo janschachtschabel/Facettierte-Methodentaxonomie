@@ -338,6 +338,13 @@ textarea.bk-feld {
   margin-top: var(--s2);
   align-items: end;
 }
+.bk-angabe-weitere {
+  margin-top: var(--s3);
+}
+.bk-angabe-weitere > summary {
+  cursor: pointer;
+  font: 600 13px/1.4 var(--display);
+}
 .bk-angabe-raster--breit {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   margin-top: var(--s3);

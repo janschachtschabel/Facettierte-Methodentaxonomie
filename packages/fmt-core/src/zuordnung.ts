@@ -87,6 +87,17 @@ const KETTENMODELL_ALLE = typeof process !== 'undefined' && process.env?.FMT_KET
  * Nur für Messungen (scripts/modell-messung/methodengold.mts): ordnet die Kandidaten eines Kettenschritts vor der Wahl
  * um, z. B. nach einem Reranker. Im Betrieb nie gesetzt.
  */
+/** Lernmerkmale der Stunde (Parameterlisten 2026-12-26): Anfragefelder, die bei der Kettenwahl mitzählen, mit ihrer Lesefrage. */
+const LERNMERKMALE: ReadonlyArray<{ feld: Exclude<(typeof ZUSATZMERKMALE)[number], 'ansatz'>; frage: string }> = [
+  { feld: 'lernprozess', frage: 'Welche Art von Lernen trägt die Hauptarbeit der Stunde?' },
+  { feld: 'wissensart', frage: 'Was für Wissen oder Können steht im Mittelpunkt der Stunde?' },
+  { feld: 'kompetenzbereich', frage: 'Welcher Kompetenzbereich steht in der Stunde vorn?' },
+  { feld: 'facharbeitsweise', frage: 'Welche fachtypische Arbeitsweise trägt die Stunde?' },
+  { feld: 'strittigkeit', frage: 'Ist die Sache der Stunde umstritten?' },
+  { feld: 'diskurs', frage: 'Wie viel wird in der Stunde miteinander verhandelt?' },
+  { feld: 'praxis', frage: 'Wie nah ist die Hauptarbeit der Stunde am Handeln?' },
+  { feld: 'verfahren', frage: 'Welches Unterrichtsverfahren nennt die Lehrkraft ausdrücklich?' }
+];
 /** Bezeichnungen der Felder in der Begründung der wertebasierten Kettenwahl. */
 const FELD_BEZEICHNUNG: Record<string, string> = {
   ausgangspunkt: 'Ausgangspunkt',
@@ -98,6 +109,14 @@ const FELD_BEZEICHNUNG: Record<string, string> = {
   vorlauf: 'Vorlauf',
   zielart: 'Zielart',
   ansatz: 'Ansatz',
+  lernprozess: 'Lernprozess',
+  wissensart: 'Wissensart',
+  kompetenzbereich: 'Kompetenzbereich',
+  facharbeitsweise: 'Facharbeitsweise',
+  strittigkeit: 'Strittigkeit',
+  diskurs: 'Diskurs',
+  praxis: 'Praxisnähe',
+  verfahren: 'Verfahren',
   handlung: 'Lernhandlung',
   handlung2: 'Lernhandlung',
   bildungsstufe: 'Bildungsstufe',
@@ -653,6 +672,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         'Vorlauf: ob die Lernenden den Input vor der Stunde selbst aufgenommen haben (Selbstlernphase, z. B. Flipped Classroom). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
       werte: opts(values(scheme('vorlauf')))
     },
+    ...LERNMERKMALE.map(({ feld, frage }) => ({
+      feld,
+      typ: 'code' as const,
+      bedeutung: `${frage} Nur setzen, wenn der Text es sagt oder klar nahelegt. Zählt bei der Kettenwahl nach Stundenmerkmalen mit`,
+      werte: opts(values(scheme(feld)))
+    })),
     {
       feld: 'planungsprofil',
       typ: 'code',

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { werteKette, STUNDENMERKMALE } from '../src/index.js';
+import { werteKette, STUNDENMERKMALE, ZUSATZMERKMALE } from '../src/index.js';
 import type { Kettenwerte } from '../src/index.js';
 
 /** Kleine Tabelle: Diagnose und Lernstand ziehen zu „d“, Training zu „k“. */
@@ -45,6 +45,14 @@ describe('Wertebasierte Kettenwahl', () => {
     // Der Ansatz ist kein Stundenmerkmal und hilft nicht über die Schwelle.
     expect(werteKette(mitAnsatz, { sozialform: 'einzeln', vorlauf: 'keiner', ansatz: 'uebung' })).toBeNull();
     expect(werteKette(klein, { ...drei, ansatz: 'uebung' })?.p).toBe(werteKette(klein, drei)?.p);
+  });
+
+  it('die acht bestätigten Lernmerkmale zählen wie der Ansatz mit, nicht zur Schwelle', () => {
+    expect(ZUSATZMERKMALE).toEqual(['ansatz', 'lernprozess', 'wissensart', 'kompetenzbereich', 'facharbeitsweise', 'strittigkeit', 'diskurs', 'praxis', 'verfahren']);
+    const mitVerfahren: Kettenwerte = { ...klein, gewichte: { ...klein.gewichte, 'verfahren=stationen': [0, 3, 0] } };
+    const drei = { hauptarbeitsform: 'gibt-es-nicht', sozialform: 'einzeln', vorlauf: 'keiner' };
+    expect(werteKette(mitVerfahren, { ...drei, verfahren: 'stationen' })).toMatchObject({ kette: 'd', gruende: [{ feld: 'verfahren', wert: 'stationen' }] });
+    expect(werteKette(mitVerfahren, { sozialform: 'einzeln', vorlauf: 'keiner', verfahren: 'stationen' })).toBeNull();
   });
 
   it('überspringt Ketten, die nicht erlaubt sind (z. B. nicht mehr im Katalog)', () => {

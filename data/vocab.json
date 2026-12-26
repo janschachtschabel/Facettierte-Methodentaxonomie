@@ -2770,6 +2770,342 @@
         }
       ],
       "beschreibung": "Arbeiten die Lernenden vor der Stunde selbst Inhalt auf? Szenario-Merkmal der Stunde (Anfragefeld, Kettenfix 2026-12-17): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Ablaufkette über eine feste Gewichtstabelle (data/kettenwerte.json). Verwandte Methodenmerkmale stehen als skos:relatedMatch an den Werten."
+    },
+    {
+      "id": "lernprozess",
+      "titel": "Art des Lernens",
+      "werte": [
+        {
+          "id": "begriffsaufbau",
+          "label": "Verstehen aufbauen",
+          "definition": "Einen Begriff, Sachverhalt oder Zusammenhang verstehen."
+        },
+        {
+          "id": "fertigkeit",
+          "label": "Können einüben",
+          "definition": "Ein Verfahren oder Können einüben, bis es sitzt."
+        },
+        {
+          "id": "problemloesen",
+          "label": "Problem lösen",
+          "definition": "Für ein neues Problem selbst einen Weg finden."
+        },
+        {
+          "id": "erfahrung",
+          "label": "Erleben und auswerten",
+          "definition": "Etwas erleben und danach auswerten."
+        },
+        {
+          "id": "urteilen",
+          "label": "Abwägen und urteilen",
+          "definition": "Positionen und Werte abwägen."
+        },
+        {
+          "id": "gestalten",
+          "label": "Eigenes gestalten",
+          "definition": "Etwas Eigenes herstellen oder ausdrücken."
+        },
+        {
+          "id": "werkverstehen",
+          "label": "Werk oder Quelle deuten",
+          "definition": "Einen Text, ein Bild oder eine Quelle deuten."
+        },
+        {
+          "id": "strategie",
+          "label": "Lernen verbessern",
+          "definition": "Das eigene Lernen oder Arbeiten verbessern."
+        },
+        {
+          "id": "miteinander",
+          "label": "Miteinander lernen",
+          "definition": "Umgang und Zusammenleben in der Gruppe."
+        }
+      ],
+      "beschreibung": "Welche Art von Lernen trägt die Hauptarbeit der Stunde? Lernmerkmal der Stunde (Anfragefeld, Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Zählt bei der Kettenwahl nach Stundenmerkmalen mit (data/kettenwerte.json), nicht zur Schwelle von drei Stundenmerkmalen. Messung: evaluation/kettenfix/parameterlisten."
+    },
+    {
+      "id": "wissensart",
+      "titel": "Wissensart",
+      "werte": [
+        {
+          "id": "fakten",
+          "label": "Fakten",
+          "definition": "Einzelne Kenntnisse, Namen, Vokabeln."
+        },
+        {
+          "id": "konzept",
+          "label": "Konzepte",
+          "definition": "Begriffe, Zusammenhänge, Modelle."
+        },
+        {
+          "id": "verfahren",
+          "label": "Verfahrenswissen",
+          "definition": "Regeln, Rechenwege, Techniken."
+        },
+        {
+          "id": "strategie",
+          "label": "Strategien",
+          "definition": "Vorgehen beim Lernen, Lesen, Problemlösen."
+        },
+        {
+          "id": "koerperlich",
+          "label": "Körperliches Können",
+          "definition": "Bewegung oder Handgriff."
+        },
+        {
+          "id": "haltung",
+          "label": "Haltungen",
+          "definition": "Einstellungen, Werte, Gefühle."
+        }
+      ],
+      "beschreibung": "Was für Wissen oder Können steht im Mittelpunkt der Stunde? Lernmerkmal der Stunde (Anfragefeld, Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Zählt bei der Kettenwahl nach Stundenmerkmalen mit (data/kettenwerte.json), nicht zur Schwelle von drei Stundenmerkmalen. Messung: evaluation/kettenfix/parameterlisten."
+    },
+    {
+      "id": "kompetenzbereich",
+      "titel": "Kompetenzbereich",
+      "werte": [
+        {
+          "id": "fachwissen",
+          "label": "Fachwissen",
+          "definition": "Wissen aufbauen und nutzen."
+        },
+        {
+          "id": "erkenntnisgewinnung",
+          "label": "Erkenntnisgewinnung",
+          "definition": "Untersuchen, modellieren, Methoden des Fachs anwenden."
+        },
+        {
+          "id": "kommunikation",
+          "label": "Kommunikation",
+          "definition": "Sprechen, schreiben, verstehen, darstellen."
+        },
+        {
+          "id": "bewertung",
+          "label": "Bewertung",
+          "definition": "Urteilen und entscheiden."
+        },
+        {
+          "id": "gestaltung",
+          "label": "Gestaltung und Bewegung",
+          "definition": "Gestalten, musizieren, bauen, bewegen."
+        },
+        {
+          "id": "personal-sozial",
+          "label": "Personale und soziale Kompetenz",
+          "definition": "Mit sich und anderen umgehen."
+        }
+      ],
+      "beschreibung": "Welcher Kompetenzbereich steht in der Stunde vorn? Lernmerkmal der Stunde (Anfragefeld, Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Zählt bei der Kettenwahl nach Stundenmerkmalen mit (data/kettenwerte.json), nicht zur Schwelle von drei Stundenmerkmalen. Messung: evaluation/kettenfix/parameterlisten."
+    },
+    {
+      "id": "facharbeitsweise",
+      "titel": "Fachliche Arbeitsweise",
+      "werte": [
+        {
+          "id": "experiment",
+          "label": "Versuch oder Beobachtung",
+          "definition": "Einen Versuch durchführen oder gezielt beobachten."
+        },
+        {
+          "id": "quellenarbeit",
+          "label": "Quellen und Daten auswerten",
+          "definition": "Historische Quellen, Daten oder Karten auswerten."
+        },
+        {
+          "id": "textarbeit",
+          "label": "Texte oder Medien deuten",
+          "definition": "Texte oder Medien lesen und deuten."
+        },
+        {
+          "id": "modellieren",
+          "label": "Modellieren",
+          "definition": "Ein Modell oder eine Rechnung zu einer Wirklichkeit bilden."
+        },
+        {
+          "id": "rechnen-beweisen",
+          "label": "Rechnen und begründen",
+          "definition": "Rechnen, herleiten, begründen."
+        },
+        {
+          "id": "sprachpraxis",
+          "label": "Sprachpraxis",
+          "definition": "Eine Sprache sprechen, hören, schreiben."
+        },
+        {
+          "id": "werken-gestalten",
+          "label": "Herstellen und gestalten",
+          "definition": "Herstellen, malen, musizieren, programmieren."
+        },
+        {
+          "id": "bewegungspraxis",
+          "label": "Bewegungspraxis",
+          "definition": "Sport, Tanz, Bewegung."
+        },
+        {
+          "id": "berufspraxis",
+          "label": "Berufspraxis",
+          "definition": "Eine berufliche Handlung ausführen."
+        },
+        {
+          "id": "recherche",
+          "label": "Recherche",
+          "definition": "Informationen suchen und prüfen."
+        },
+        {
+          "id": "spiel",
+          "label": "Spiel",
+          "definition": "Spiel, Rollenspiel, Planspiel."
+        },
+        {
+          "id": "gespraech",
+          "label": "Gespräch",
+          "definition": "Gespräch oder Diskussion."
+        }
+      ],
+      "beschreibung": "Welche fachtypische Arbeitsweise trägt die Stunde? Lernmerkmal der Stunde (Anfragefeld, Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Zählt bei der Kettenwahl nach Stundenmerkmalen mit (data/kettenwerte.json), nicht zur Schwelle von drei Stundenmerkmalen. Messung: evaluation/kettenfix/parameterlisten."
+    },
+    {
+      "id": "strittigkeit",
+      "titel": "Strittigkeit der Sache",
+      "werte": [
+        {
+          "id": "unstrittig",
+          "label": "Unstrittig",
+          "definition": "Es gibt anerkannte Antworten."
+        },
+        {
+          "id": "deutbar",
+          "label": "Deutbar",
+          "definition": "Mehrere Deutungen sind möglich, aber es gibt keinen Streit."
+        },
+        {
+          "id": "strittig",
+          "label": "Strittig",
+          "definition": "Werte oder Interessen stehen gegeneinander."
+        }
+      ],
+      "beschreibung": "Ist die Sache der Stunde umstritten? Lernmerkmal der Stunde (Anfragefeld, Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Zählt bei der Kettenwahl nach Stundenmerkmalen mit (data/kettenwerte.json), nicht zur Schwelle von drei Stundenmerkmalen. Messung: evaluation/kettenfix/parameterlisten."
+    },
+    {
+      "id": "diskurs",
+      "titel": "Gespräch untereinander",
+      "werte": [
+        {
+          "id": "keiner",
+          "label": "Kaum Gespräch",
+          "definition": "Die Lernenden sprechen kaum über die Sache."
+        },
+        {
+          "id": "austausch",
+          "label": "Austausch",
+          "definition": "Ergebnisse oder Erfahrungen werden ausgetauscht."
+        },
+        {
+          "id": "argumentieren",
+          "label": "Argumentieren",
+          "definition": "Es wird begründet diskutiert."
+        }
+      ],
+      "beschreibung": "Wie viel wird in der Stunde miteinander verhandelt? Lernmerkmal der Stunde (Anfragefeld, Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Zählt bei der Kettenwahl nach Stundenmerkmalen mit (data/kettenwerte.json), nicht zur Schwelle von drei Stundenmerkmalen. Messung: evaluation/kettenfix/parameterlisten."
+    },
+    {
+      "id": "praxis",
+      "titel": "Praxisnähe",
+      "werte": [
+        {
+          "id": "theoretisch",
+          "label": "Theoretisch",
+          "definition": "Arbeit am Text, am Begriff, an der Aufgabe."
+        },
+        {
+          "id": "nachgestellt",
+          "label": "Nachgestellt",
+          "definition": "Simulation, Rolle, Modell."
+        },
+        {
+          "id": "praktisch",
+          "label": "Praktisch",
+          "definition": "Mit den Händen oder dem Körper."
+        },
+        {
+          "id": "echt",
+          "label": "Für einen echten Zweck",
+          "definition": "Für einen wirklichen Zweck oder Abnehmer."
+        }
+      ],
+      "beschreibung": "Wie nah ist die Hauptarbeit der Stunde am Handeln? Lernmerkmal der Stunde (Anfragefeld, Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Zählt bei der Kettenwahl nach Stundenmerkmalen mit (data/kettenwerte.json), nicht zur Schwelle von drei Stundenmerkmalen. Messung: evaluation/kettenfix/parameterlisten."
+    },
+    {
+      "id": "verfahren",
+      "titel": "Genanntes Verfahren",
+      "werte": [
+        {
+          "id": "kooperativ",
+          "label": "Kooperatives Verfahren",
+          "definition": "Gruppenpuzzle, Think-Pair-Share, Placemat und Ähnliches."
+        },
+        {
+          "id": "stationen",
+          "label": "Stationen oder Wochenplan",
+          "definition": "Stationen, Lerntheke, Wochenplan."
+        },
+        {
+          "id": "rollenspiel",
+          "label": "Rollen- oder Planspiel",
+          "definition": "Rollenspiel, Planspiel, Simulation."
+        },
+        {
+          "id": "experiment",
+          "label": "Versuch",
+          "definition": "Einen Versuch durchführen."
+        },
+        {
+          "id": "debatte",
+          "label": "Debatte",
+          "definition": "Debatte, Fishbowl, Pro und Contra."
+        },
+        {
+          "id": "projekt",
+          "label": "Projekt",
+          "definition": "Projektarbeit."
+        },
+        {
+          "id": "flipped",
+          "label": "Flipped Classroom",
+          "definition": "Vorbereitung zu Hause, Klärung in der Stunde."
+        },
+        {
+          "id": "vortrag",
+          "label": "Vortrag oder Unterweisung",
+          "definition": "Lehrervortrag oder Unterweisung."
+        },
+        {
+          "id": "spiel",
+          "label": "Lern- oder Bewegungsspiel",
+          "definition": "Lernspiel oder Bewegungsspiel."
+        },
+        {
+          "id": "erkundung",
+          "label": "Erkundung",
+          "definition": "Exkursion, Rundgang."
+        },
+        {
+          "id": "schreibwerkstatt",
+          "label": "Schreibwerkstatt",
+          "definition": "Schreiben mit Überarbeiten."
+        },
+        {
+          "id": "anderes",
+          "label": "Anderes Verfahren",
+          "definition": "Ein anderes benanntes Verfahren."
+        },
+        {
+          "id": "keines",
+          "label": "Keines genannt",
+          "definition": "Es ist kein Verfahren genannt."
+        }
+      ],
+      "beschreibung": "Welches Unterrichtsverfahren nennt die Lehrkraft ausdrücklich? Lernmerkmal der Stunde (Anfragefeld, Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der geplanten Stunde, nicht Methoden. Zählt bei der Kettenwahl nach Stundenmerkmalen mit (data/kettenwerte.json), nicht zur Schwelle von drei Stundenmerkmalen. Messung: evaluation/kettenfix/parameterlisten."
     }
   ],
   "facetten": [

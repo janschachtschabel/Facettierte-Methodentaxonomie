@@ -45,7 +45,7 @@ gehen nicht in die Rechnung ein.
 
 Die 710 Testfälle bleiben unberührt, bis eine Änderung nach diesen Regeln feststeht. Dann wird sie dort genau einmal gemessen.
 
-## Nachtrag 26.12.2026, 18 Uhr: Ergebnis der Auswahl und festgelegte Änderungen
+## Nachtrag 26.12.2026, 17 Uhr: Ergebnis der Auswahl und festgelegte Änderungen
 
 Auswahl und Bestätigung liefen wie oben festgelegt (`auswahl-bestaetigung.json`). Bestätigt: ansatz, facharbeitsweise, lernprozess, verfahren, diskurs, strittigkeit,
 wissensart, kompetenzbereich, praxis. Zusammen +3,9 Punkte passende Ketten (2,2 bis 5,6) und +0,25 Bit im Bestätigungsdrittel, die Regel ist erfüllt.
@@ -57,7 +57,7 @@ Daraus zwei Änderungen, jede wird **einmal** am Testsatz gemessen. Festgelegt a
 2. **Aufsatz mit den acht übrigen Merkmalen:** auf der fertigen Grundtabelle gelernt (`--aufsatz`, Strafe 3), damit sich ohne Sprachmodell nichts ändert. Messung,
    sobald die acht Merkmale an den Testfällen gelesen sind.
 
-### Ergebnis Änderung 1 und neue Fassung von Änderung 2 (18:20 Uhr)
+### Ergebnis Änderung 1 und neue Fassung von Änderung 2 (17:15 Uhr)
 
 Änderung 1 ist **verworfen**. Am Testsatz mit GeistBERTs Lesung 75,8 statt 77,3 % (−1,5, −3,0 bis 0,0), Haiku und GeistBERT 81,0 statt 82,3 % (−1,3, −3,2 bis 0,7),
 Sonnet 79,7 statt 79,4 %. Der Vorteil an den Falten kam wohl daher, dass die Tabelle Opus' Lesart der Ketten lernte, an der dort auch gemessen wurde.

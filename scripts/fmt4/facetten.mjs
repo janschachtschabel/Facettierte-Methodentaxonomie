@@ -230,7 +230,15 @@ export const SZENARIO_FACETTEN = [
   { id: 'lesson.product', label: 'Produkt der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'stundenprodukt' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
   { id: 'lesson.function', label: 'Funktion der Stunde im Lernweg', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'stundenfunktion' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
   { id: 'lesson.social_form', label: 'Sozialform der Hauptarbeit', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'sozialform' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
-  { id: 'lesson.pre_phase', label: 'Vorlauf vor der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'vorlauf' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' }
+  { id: 'lesson.pre_phase', label: 'Vorlauf vor der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'vorlauf' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
+  { id: 'lesson.learning_process', label: 'Art des Lernens', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'lernprozess' }, anmerkung: 'Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.' },
+  { id: 'lesson.knowledge_type', label: 'Wissensart', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'wissensart' }, anmerkung: 'Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.' },
+  { id: 'lesson.competence_area', label: 'Kompetenzbereich', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'kompetenzbereich' }, anmerkung: 'Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.' },
+  { id: 'lesson.disciplinary_practice', label: 'Fachliche Arbeitsweise', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'facharbeitsweise' }, anmerkung: 'Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.' },
+  { id: 'lesson.contestedness', label: 'Strittigkeit der Sache', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'strittigkeit' }, anmerkung: 'Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.' },
+  { id: 'lesson.discourse', label: 'Gespräch untereinander', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'diskurs' }, anmerkung: 'Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.' },
+  { id: 'lesson.practice_proximity', label: 'Praxisnähe', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'praxis' }, anmerkung: 'Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.' },
+  { id: 'lesson.named_procedure', label: 'Genanntes Verfahren', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'verfahren' }, anmerkung: 'Lernmerkmal (Parameterlisten 2026-12-26): beschreibt die Hauptarbeit der Stunde, nicht Methoden; zählt bei der Kettenwahl nach Stundenmerkmalen mit, nicht zur Schwelle von drei Stundenmerkmalen.' }
 ];
 
 /**
@@ -292,7 +300,15 @@ export const ANFRAGEVERTRAG = [
   { feld: 'stundenprodukt', facette: 'lesson.product', traeger: 'szenario', w_felder: ['ueberpruefung'] },
   { feld: 'stundenfunktion', facette: 'lesson.function', traeger: 'szenario', w_felder: ['lernziele'] },
   { feld: 'sozialform', facette: 'lesson.social_form', traeger: 'szenario', w_felder: ['methode'] },
-  { feld: 'vorlauf', facette: 'lesson.pre_phase', traeger: 'szenario', w_felder: ['zeit'] }
+  { feld: 'vorlauf', facette: 'lesson.pre_phase', traeger: 'szenario', w_felder: ['zeit'] },
+  { feld: 'lernprozess', facette: 'lesson.learning_process', traeger: 'szenario', w_felder: ['lernziele', 'methode'] },
+  { feld: 'wissensart', facette: 'lesson.knowledge_type', traeger: 'szenario', w_felder: ['lerninhalte', 'lernziele'] },
+  { feld: 'kompetenzbereich', facette: 'lesson.competence_area', traeger: 'szenario', w_felder: ['lernziele'] },
+  { feld: 'facharbeitsweise', facette: 'lesson.disciplinary_practice', traeger: 'szenario', w_felder: ['lerninhalte', 'methode'] },
+  { feld: 'strittigkeit', facette: 'lesson.contestedness', traeger: 'szenario', w_felder: ['lerninhalte'] },
+  { feld: 'diskurs', facette: 'lesson.discourse', traeger: 'szenario', w_felder: ['methode'] },
+  { feld: 'praxis', facette: 'lesson.practice_proximity', traeger: 'szenario', w_felder: ['methode', 'lernumgebung'] },
+  { feld: 'verfahren', facette: 'lesson.named_procedure', traeger: 'szenario', w_felder: ['methode'] }
 ];
 
 /**
