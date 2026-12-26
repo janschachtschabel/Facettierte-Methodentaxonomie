@@ -29,6 +29,7 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | SP3.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 413 | 2026-12-26 17:10:09 | 2026-12-26 17:11:32 | 90675 (21278) | 0 | 0 | 59,0 % | `dcf1d0e442b1b5f80a8051b05b1db26bb9b910fff2b760f9874eb1d9b1332a0f` |
 | D1.jsonl | 400 / 400 | claude-opus-5-6 | low | 20 | 501 | 2026-12-26 17:11:39 | 2026-12-26 17:19:59 | 286236 (78779) | 0 | 0 | 59,0 % | `eaf26c2d6e455a0f93957db96553daa7d3000946063002f7698e7ea293878dbc` |
 | D2.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 502 | 2026-12-26 17:20:04 | 2026-12-26 17:35:25 | 452131 (237135) | 4 | 0 | 60,0 % | `67e3b8f864acfa5983170465c2399f1d494313a9269f0075dac42ae09d17190c` |
+| TZ.jsonl (Testfälle) | 710 / 710 | claude-sonnet-5-6 | low | 15 | 601 | 2026-12-26 17:36:54 | 2026-12-26 17:43:36 | 397732 (96625) | 0 | 0 | 60,0 % | `ba9d2b3e1415bf8c89e5fc4ac5ba6b3c81205b7c678eaa550a090a717ff49707` |
 
 ## Anweisungen
 
@@ -542,3 +543,16 @@ Ohne zweite Wahl: 2,0 %
 | vorlauf | 6,0 % | keiner 397 (99,2 %), selbstlernphase 3 (0,8 %) |
 | zielart | 1,2 % | konzepte 130 (32,5 %), urteilen 57 (14,2 %), erfahrung 43 (10,8 %), prozeduren 39 (9,8 %), rezeption 35 (8,8 %), gestalten 33 (8,2 %), fakten 27 (6,8 %), problemloesen 20 (5,0 %), simulation 12 (3,0 %), bewegung 4 (1,0 %) |
 | handlung | 1,5 % | act.create 49 (12,2 %), act.analyse 43 (10,8 %), act.investigate 36 (9,0 %), act.explain 35 (8,8 %), act.judge 32 (8,0 %), act.justify 31 (7,8 %), act.execute_procedure 23 (5,8 %), act.compare 20 (5,0 %), act.explore 17 (4,2 %), act.describe 17 (4,2 %), act.recall 16 (4,0 %), act.write 15 (3,8 %), act.listen_watch 13 (3,2 %), act.observe 13 (3,2 %), act.negotiate 8 (2,0 %), act.plan 7 (1,8 %), act.read 7 (1,8 %), act.perform_movement 7 (1,8 %), act.perform_artistic 4 (1,0 %), act.ask 4 (1,0 %), act.present 3 (0,8 %) |
+
+### TZ (710 Zeilen, Testfälle)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| lernprozess | 0,6 % | begriffsaufbau 293 (41,3 %), urteilen 119 (16,8 %), fertigkeit 103 (14,5 %), erfahrung 57 (8,0 %), werkverstehen 46 (6,5 %), gestalten 45 (6,3 %), strategie 20 (2,8 %), problemloesen 15 (2,1 %), miteinander 8 (1,1 %) |
+| wissensart | 6,3 % | konzept 383 (53,9 %), verfahren 143 (20,1 %), haltung 56 (7,9 %), strategie 34 (4,8 %), fakten 31 (4,4 %), koerperlich 18 (2,5 %) |
+| kompetenzbereich | 4,8 % | fachwissen 255 (35,9 %), bewertung 128 (18,0 %), kommunikation 103 (14,5 %), erkenntnisgewinnung 95 (13,4 %), gestaltung 56 (7,9 %), personal-sozial 39 (5,5 %) |
+| facharbeitsweise | 23,5 % | textarbeit 101 (14,2 %), gespraech 77 (10,8 %), recherche 67 (9,4 %), werken-gestalten 54 (7,6 %), quellenarbeit 45 (6,3 %), sprachpraxis 44 (6,2 %), spiel 38 (5,4 %), experiment 37 (5,2 %), rechnen-beweisen 24 (3,4 %), bewegungspraxis 22 (3,1 %), modellieren 20 (2,8 %), berufspraxis 14 (2,0 %) |
+| strittigkeit | 15,1 % | unstrittig 317 (44,6 %), deutbar 176 (24,8 %), strittig 110 (15,5 %) |
+| diskurs | 36,3 % | austausch 303 (42,7 %), argumentieren 136 (19,2 %), keiner 13 (1,8 %) |
+| praxis | 10,3 % | theoretisch 409 (57,6 %), praktisch 109 (15,4 %), nachgestellt 78 (11,0 %), echt 41 (5,8 %) |
+| verfahren | 0,3 % | keines 523 (73,7 %), rollenspiel 43 (6,1 %), kooperativ 34 (4,8 %), anderes 26 (3,7 %), experiment 22 (3,1 %), spiel 14 (2,0 %), projekt 12 (1,7 %), stationen 11 (1,5 %), erkundung 8 (1,1 %), vortrag 7 (1,0 %), debatte 3 (0,4 %), schreibwerkstatt 3 (0,4 %), flipped 2 (0,3 %) |
