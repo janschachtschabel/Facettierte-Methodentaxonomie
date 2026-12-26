@@ -17,7 +17,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | K.jsonl | 2518 / 2518 | claude-opus-5-6 | low | 20 | 301 | 2026-12-26 14:41:52 | 2026-12-26 15:10:46 | 1182410 (103786) | 0 | 0 | 56,0 % | `eabaf2619743f4e510594ab23c838fe36f25e77ff412f9d206902d21e874f086` |
 | KP1.jsonl | 38 / 38 | claude-opus-5-6 | medium | 5 | 302 | 2026-12-26 14:42:46 | 2026-12-26 15:12:53 | 76243 (30060) | 0 | 0 | 56,0 % | `6fe95897da1c5aa5f716b46b8f4273a50b45c61ef161dc535e3cbc5d3b704fa9` |
 | KP2.jsonl | 38 / 38 | claude-opus-5-6 | medium | 5 | 303 | 2026-12-26 15:12:57 | 2026-12-26 15:16:29 | 79500 (33286) | 0 | 0 | 56,0 % | `e3505ec76f590e6da1a3272074dd67ad2d0fd1c091bc8acd7ab7515f97cde2a6` |
-| P1.jsonl | 15 / 2518 | claude-sonnet-5-6 | low | 15 | 311 | 2026-12-26 14:43:19 | 2026-12-26 14:43:45 | 9842 (3721) | 0 | 0 | 55,0 % | `43359766a9aaa960b825dc13690b6410db3ef53cabf6b3e6da9ced79585ad758` |
+| P1.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 311 | 2026-12-26 14:43:19 | 2026-12-26 15:52:50 | 1608430 (580670) | 0 | 0 | 57,0 % | `0c4a276ac7c25ce2d1938b97893e1089a3c7fb87277f05e0f92100c29efa49e7` |
 
 ## Anweisungen
 
@@ -239,26 +239,26 @@ Ohne zweite Wahl: 2,2 %
 | personal | 0 | 100,0 % |  |  |  |
 | vorliebe | 7 | 81,6 % | spielerisch 3, bewegt 3, ruhig 1, strukturiert 1 | ruhig 5, offen 1, spielerisch 1 | 1: 4, 2: 2, 3: 1 |
 
-### P1 (15 Zeilen)
+### P1 (2518 Zeilen)
 
 | Merkmal | ohne Angabe (weggelassen) | Werte |
 |---|---:|---|
-| lernprozess | 0,0 % | begriffsaufbau 6 (40,0 %), urteilen 3 (20,0 %), fertigkeit 2 (13,3 %), erfahrung 2 (13,3 %), werkverstehen 1 (6,7 %), gestalten 1 (6,7 %) |
-| wissensart | 0,0 % | konzept 6 (40,0 %), verfahren 4 (26,7 %), fakten 2 (13,3 %), haltung 2 (13,3 %), koerperlich 1 (6,7 %) |
-| anforderungsbereich | 0,0 % | zwei 6 (40,0 %), drei 5 (33,3 %), eins 4 (26,7 %) |
-| kompetenzbereich | 0,0 % | kommunikation 4 (26,7 %), erkenntnisgewinnung 4 (26,7 %), fachwissen 4 (26,7 %), bewertung 2 (13,3 %), gestaltung 1 (6,7 %) |
-| facharbeitsweise | 6,7 % | experiment 4 (26,7 %), textarbeit 2 (13,3 %), recherche 2 (13,3 %), spiel 2 (13,3 %), werken-gestalten 1 (6,7 %), gespraech 1 (6,7 %), sprachpraxis 1 (6,7 %), berufspraxis 1 (6,7 %) |
-| aktivitaet | 0,0 % | konstruktiv 7 (46,7 %), aktiv 4 (26,7 %), aufnehmend 2 (13,3 %), interaktiv 2 (13,3 %) |
-| rolle | 13,3 % | begleiten 8 (53,3 %), anleiten 2 (13,3 %), moderieren 2 (13,3 %), erklaeren 1 (6,7 %) |
-| input | 33,3 % | kurz 5 (33,3 %), ausfuehrlich 3 (20,0 %), keiner 2 (13,3 %) |
-| uebung | 53,3 % | einmal 4 (26,7 %), keine 2 (13,3 %), wiederholt 1 (6,7 %) |
-| transfer | 66,7 % | aehnlich 2 (13,3 %), neu 2 (13,3 %), keiner 1 (6,7 %) |
-| komplexitaet | 13,3 % | mehrschrittig 7 (46,7 %), vernetzt 5 (33,3 %), einfach 1 (6,7 %) |
-| kreativitaet | 13,3 % | wiedergabe 7 (46,7 %), eigenes 4 (26,7 %), abwandlung 2 (13,3 %) |
-| perspektiven | 73,3 % | eine 2 (13,3 %), mehrere 1 (6,7 %), rollenuebernahme 1 (6,7 %) |
-| strittigkeit | 13,3 % | unstrittig 9 (60,0 %), strittig 3 (20,0 %), deutbar 1 (6,7 %) |
-| diskurs | 33,3 % | keiner 4 (26,7 %), austausch 4 (26,7 %), argumentieren 2 (13,3 %) |
-| reflexion | 66,7 % | ergebnis 5 (33,3 %) |
-| entdeckbarkeit | 46,7 % | erschliessbar 6 (40,0 %), setzung 2 (13,3 %) |
-| praxis | 0,0 % | theoretisch 10 (66,7 %), praktisch 2 (13,3 %), echt 2 (13,3 %), nachgestellt 1 (6,7 %) |
-| produktart | 6,7 % | urteil 4 (26,7 %), notiz 3 (20,0 %), text 3 (20,0 %), auffuehrung 1 (6,7 %), praesentation 1 (6,7 %), loesung 1 (6,7 %), werkstueck 1 (6,7 %) |
+| lernprozess | 0,8 % | begriffsaufbau 812 (32,2 %), fertigkeit 422 (16,8 %), urteilen 326 (12,9 %), werkverstehen 257 (10,2 %), erfahrung 251 (10,0 %), gestalten 235 (9,3 %), problemloesen 126 (5,0 %), miteinander 41 (1,6 %), strategie 28 (1,1 %) |
+| wissensart | 2,8 % | konzept 1290 (51,2 %), verfahren 497 (19,7 %), haltung 347 (13,8 %), fakten 146 (5,8 %), strategie 89 (3,5 %), koerperlich 79 (3,1 %) |
+| anforderungsbereich | 7,0 % | zwei 1270 (50,4 %), drei 718 (28,5 %), eins 353 (14,0 %) |
+| kompetenzbereich | 5,5 % | fachwissen 728 (28,9 %), erkenntnisgewinnung 528 (21,0 %), bewertung 416 (16,5 %), gestaltung 259 (10,3 %), kommunikation 255 (10,1 %), personal-sozial 193 (7,7 %) |
+| facharbeitsweise | 10,6 % | experiment 331 (13,1 %), textarbeit 323 (12,8 %), gespraech 281 (11,2 %), werken-gestalten 246 (9,8 %), quellenarbeit 237 (9,4 %), spiel 218 (8,7 %), recherche 162 (6,4 %), sprachpraxis 148 (5,9 %), rechnen-beweisen 134 (5,3 %), berufspraxis 61 (2,4 %), bewegungspraxis 58 (2,3 %), modellieren 53 (2,1 %) |
+| aktivitaet | 9,1 % | konstruktiv 906 (36,0 %), interaktiv 781 (31,0 %), aktiv 555 (22,0 %), aufnehmend 48 (1,9 %) |
+| rolle | 27,8 % | begleiten 1167 (46,3 %), moderieren 412 (16,4 %), anleiten 189 (7,5 %), erklaeren 51 (2,0 %) |
+| input | 48,2 % | kurz 719 (28,6 %), keiner 347 (13,8 %), ausfuehrlich 239 (9,5 %) |
+| uebung | 49,5 % | einmal 506 (20,1 %), keine 393 (15,6 %), wiederholt 373 (14,8 %) |
+| transfer | 61,5 % | aehnlich 530 (21,0 %), neu 269 (10,7 %), keiner 171 (6,8 %) |
+| komplexitaet | 11,8 % | vernetzt 1152 (45,8 %), mehrschrittig 846 (33,6 %), einfach 224 (8,9 %) |
+| kreativitaet | 38,1 % | wiedergabe 823 (32,7 %), eigenes 490 (19,5 %), abwandlung 245 (9,7 %) |
+| perspektiven | 55,7 % | mehrere 602 (23,9 %), eine 302 (12,0 %), rollenuebernahme 211 (8,4 %) |
+| strittigkeit | 26,4 % | unstrittig 1031 (40,9 %), deutbar 447 (17,8 %), strittig 374 (14,9 %) |
+| diskurs | 42,9 % | austausch 719 (28,6 %), argumentieren 368 (14,6 %), keiner 352 (14,0 %) |
+| reflexion | 78,4 % | ergebnis 290 (11,5 %), vorgehen 212 (8,4 %), keine 43 (1,7 %) |
+| entdeckbarkeit | 49,2 % | erschliessbar 1013 (40,2 %), setzung 266 (10,6 %) |
+| praxis | 7,6 % | theoretisch 1339 (53,2 %), praktisch 530 (21,0 %), nachgestellt 317 (12,6 %), echt 140 (5,6 %) |
+| produktart | 27,3 % | notiz 405 (16,1 %), loesung 317 (12,6 %), urteil 248 (9,8 %), werkstueck 175 (6,9 %), praesentation 172 (6,8 %), text 143 (5,7 %), digital 139 (5,5 %), auffuehrung 131 (5,2 %), keines 100 (4,0 %) |
