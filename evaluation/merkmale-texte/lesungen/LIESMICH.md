@@ -67,5 +67,9 @@ Kein Testfall, kein Fall mit dem Text eines Testfalls, kein KI-Vorbehalt (GW gep
 | GE-G1.jsonl | 2712 | 0 | 10.1 | 0 | 0 | 0 | 181 | 1213719 | 671040 | 529495 | 22:39 | 65 % | `cc1b307cc59e8b8e65a3074c96c81ba4550a8b0430d5a466e5d03b42a689c733` |
 | GE-G2.jsonl | 2712 | 0 | 8.4 | 0 | 0 | 1 | 182 | 1227657 | 683456 | 440805 | 22:46 | 66 % | `60c35080c9a7843bb366191fb8e708af9fa151e21effc5681bd0f783ae5ce3bb` |
 | GE-G3.jsonl | 2712 | 0 | 5.1 | 2 | 2 | 0 | 181 | 1240053 | 697500 | 295953 | 22:52 | 66 % | `d12a62ccc4cb18c15c767e887dc3da7abceedbd30038375484d95edf14dd0967` |
+| GW-G1.jsonl | 515 | 0 | 10.1 | 0 | 0 | 1 | 36 | 240595 | 134208 | 100608 | 22:57 | 66 % | `f47c6b89b1d738476c5e205b6e8f5c72cd9784d8a7f4e72b87f1d26c32f2aefc` |
+| GW-G2.jsonl | 515 | 0 | 8.9 | 1 | 1 | 14 | 36 | 244539 | 135936 | 88781 | 22:58 | 66 % | `ff486eacc5ee2087d54248647867426ced05852e5371223d9cdeecca06b9fdbd` |
+| GW-G3.jsonl | 515 | 0 | 5.3 | 0 | 0 | 0 | 35 | 241139 | 135625 | 56531 | 23:00 | 66 % | `7378144a57a0ffe13ed76948e07825b9829ee013d8a2e9b506dd6e959dbd9814` |
 
 - GE: 8136 Zeilen, 4947682 Tokens, 1824 Tokens je Fall (alle drei Blöcke). Häufigste Verstöße: ? (unbekannt) 1, gruppenbildung (keine Grundlage) 1.
+- GW: 1545 Zeilen, 972193 Tokens, 1888 Tokens je Fall (alle drei Blöcke). Häufigste Verstöße: facharbeitsweise (keine Grundlage) 1.

@@ -72,7 +72,7 @@ Erwarteter Verbrauch: rund 2.100 Tokens je Fall. Am 26.12. ließen sich mindeste
 
 ### Stand: echte Stunden und geschriebene Anfragen (26.12.2026)
 
-2.712 Fälle, G1 bis G3 mit Sonnet, 2 Verstöße, 1.824 Tokens je Fall. Lesungen `GE-G1` bis `GE-G3`.
+2.712 Fälle, G1 bis G3 mit Sonnet, 2 Verstöße, 1.824 Tokens je Fall. Lesungen `GE-G1` bis `GE-G3`. Dazu die 515 weiteren WLO-Stunden (`GW-G1` bis `GW-G3`, 1 Verstoß).
 
 - Am häufigsten genannt: Facharbeitsweise (92 %), Anlass (91 %), Stoffumfang (89 %), Kompetenzbereich (85 %), Material (78 %).
 - Selten genannt: Sicherung (4,5 %), Rückmeldeform (5,5 %), Unterstützung (6,8 %), Beurteilung (7,7 %), Vorliebe (8,1 %). Hier entscheiden die Abläufe und die Lesung von Haiku, ob

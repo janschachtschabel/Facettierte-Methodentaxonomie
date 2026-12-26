@@ -1,0 +1,314 @@
+{
+ "Haiku | Maßstab Opus": {
+  "faelle": 400,
+  "erste_passt": {
+   "Merkmale": [
+    87.5,
+    84.3,
+    90.7
+   ],
+   "direkt": [
+    76.2,
+    72.1,
+    80.4
+   ],
+   "gemischt": [
+    89.2,
+    86.2,
+    92.3
+   ],
+   "gemischt, nur erste genannte": [
+    76.2,
+    72.1,
+    80.4
+   ]
+  },
+  "eine_von_zweien_passt": {
+   "Merkmale": [
+    95.2,
+    93.2,
+    97.3
+   ],
+   "direkt": [
+    89.8,
+    86.8,
+    92.7
+   ],
+   "gemischt": [
+    95.5,
+    93.5,
+    97.5
+   ],
+   "gemischt, nur erste genannte": [
+    96.0,
+    94.1,
+    97.9
+   ]
+  },
+  "gegen_merkmale": {
+   "direkt": [
+    -11.2,
+    -16.3,
+    -6.2
+   ],
+   "gemischt": [
+    1.8,
+    -1.2,
+    4.7
+   ],
+   "gemischt, nur erste genannte": [
+    -11.2,
+    -16.3,
+    -6.2
+   ]
+  },
+  "gemischt_gegen_direkt": [
+   13.0,
+   8.6,
+   17.4
+  ],
+  "einigkeit": {
+   "einig": 191,
+   "einig_passend": 188,
+   "uneins": 209,
+   "nur_merkmale": 77,
+   "nur_direkt": 32,
+   "beide": 85,
+   "keiner": 15
+  }
+ },
+ "Haiku | Maßstab Sonnet, frühere Lesung": {
+  "faelle": 399,
+  "erste_passt": {
+   "Merkmale": [
+    88.0,
+    84.8,
+    91.2
+   ],
+   "direkt": [
+    69.4,
+    64.9,
+    74.0
+   ],
+   "gemischt": [
+    87.7,
+    84.5,
+    90.9
+   ],
+   "gemischt, nur erste genannte": [
+    69.4,
+    64.9,
+    74.0
+   ]
+  },
+  "eine_von_zweien_passt": {
+   "Merkmale": [
+    95.7,
+    93.8,
+    97.7
+   ],
+   "direkt": [
+    86.2,
+    82.8,
+    89.6
+   ],
+   "gemischt": [
+    95.5,
+    93.4,
+    97.5
+   ],
+   "gemischt, nur erste genannte": [
+    96.7,
+    95.0,
+    98.5
+   ]
+  },
+  "gegen_merkmale": {
+   "direkt": [
+    -18.5,
+    -23.9,
+    -13.2
+   ],
+   "gemischt": [
+    -0.3,
+    -3.2,
+    2.7
+   ],
+   "gemischt, nur erste genannte": [
+    -18.5,
+    -23.9,
+    -13.2
+   ]
+  },
+  "gemischt_gegen_direkt": [
+   18.3,
+   13.5,
+   23.1
+  ],
+  "einigkeit": {
+   "einig": 191,
+   "einig_passend": 184,
+   "uneins": 208,
+   "nur_merkmale": 103,
+   "nur_direkt": 29,
+   "beide": 64,
+   "keiner": 12
+  }
+ },
+ "Sonnet | Maßstab Opus": {
+  "faelle": 400,
+  "erste_passt": {
+   "Merkmale": [
+    88.8,
+    85.6,
+    91.9
+   ],
+   "direkt": [
+    95.5,
+    93.5,
+    97.5
+   ],
+   "gemischt": [
+    94.0,
+    91.7,
+    96.3
+   ],
+   "gemischt, nur erste genannte": [
+    95.5,
+    93.5,
+    97.5
+   ]
+  },
+  "eine_von_zweien_passt": {
+   "Merkmale": [
+    94.8,
+    92.6,
+    96.9
+   ],
+   "direkt": [
+    99.8,
+    99.3,
+    100.2
+   ],
+   "gemischt": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "gemischt, nur erste genannte": [
+    98.5,
+    97.3,
+    99.7
+   ]
+  },
+  "gegen_merkmale": {
+   "direkt": [
+    6.8,
+    3.5,
+    10.0
+   ],
+   "gemischt": [
+    5.2,
+    2.8,
+    7.7
+   ],
+   "gemischt, nur erste genannte": [
+    6.8,
+    3.5,
+    10.0
+   ]
+  },
+  "gemischt_gegen_direkt": [
+   -1.5,
+   -4.2,
+   1.2
+  ],
+  "einigkeit": {
+   "einig": 287,
+   "einig_passend": 284,
+   "uneins": 113,
+   "nur_merkmale": 10,
+   "nur_direkt": 37,
+   "beide": 61,
+   "keiner": 5
+  }
+ },
+ "Sonnet | Maßstab Sonnet, frühere Lesung": {
+  "faelle": 399,
+  "erste_passt": {
+   "Merkmale": [
+    88.0,
+    84.8,
+    91.2
+   ],
+   "direkt": [
+    94.7,
+    92.5,
+    96.9
+   ],
+   "gemischt": [
+    93.5,
+    91.1,
+    95.9
+   ],
+   "gemischt, nur erste genannte": [
+    94.7,
+    92.5,
+    96.9
+   ]
+  },
+  "eine_von_zweien_passt": {
+   "Merkmale": [
+    94.7,
+    92.5,
+    96.9
+   ],
+   "direkt": [
+    99.7,
+    99.3,
+    100.2
+   ],
+   "gemischt": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "gemischt, nur erste genannte": [
+    98.7,
+    97.7,
+    99.8
+   ]
+  },
+  "gegen_merkmale": {
+   "direkt": [
+    6.8,
+    3.2,
+    10.4
+   ],
+   "gemischt": [
+    5.5,
+    3.2,
+    7.9
+   ],
+   "gemischt, nur erste genannte": [
+    6.8,
+    3.2,
+    10.4
+   ]
+  },
+  "gemischt_gegen_direkt": [
+   -1.3,
+   -4.3,
+   1.8
+  ],
+  "einigkeit": {
+   "einig": 286,
+   "einig_passend": 284,
+   "uneins": 113,
+   "nur_merkmale": 14,
+   "nur_direkt": 41,
+   "beide": 53,
+   "keiner": 5
+  }
+ }
+}
