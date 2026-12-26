@@ -1,5 +1,5 @@
 import unittest
-from endstand import mit_urteil, streitfall, vereine
+from endstand import luecken, mit_urteil, streitfall, vereine
 
 
 class Vereine(unittest.TestCase):
@@ -39,6 +39,11 @@ class Vereine(unittest.TestCase):
         self.assertEqual(f, {'frage': 'Welches?', 'werte': {'a': 'A', 'b': 'B', 'c': 'C'}, 'vorschlaege': [['a'], ['b', '+c']]})
         # Der Widerspruch zum Katalog ist nur zu entscheiden, wenn auch dessen Angabe dasteht.
         self.assertEqual(streitfall(merkmal, {'lesung1': ['b'], 'lesung2': ['b'], 'katalog': ['a']})['vorschlaege'], [['a'], ['b']])
+
+    def test_antwort_muss_genau_die_strittigen_merkmale_mit_erlaubten_werten_nennen(self):
+        eingang = [{'fall': 'x', 'm': {'m': {'werte': {'a': 'A'}}, 'n': {'werte': {'b': 'B'}}}}, {'fall': 'y', 'm': {'m': {'werte': {'a': 'A'}}}}]
+        self.assertEqual(luecken(eingang, [{'fall': 'x', 'm': {'m': ['a'], 'n': ['-b']}}, {'fall': 'y', 'm': {'m': []}}]), {})
+        self.assertEqual(luecken(eingang, [{'fall': 'x', 'm': {'m': ['b']}}]), {'x': ['fehlt: n', 'm: unbekannter Wert b'], 'y': ['fehlt ganz']})
 
 
 if __name__ == '__main__':

@@ -1,6 +1,7 @@
 """Führt zwei Lesungen je Element zu einem Endstand zusammen und listet, was strittig ist.
 
 Aufruf: python3 endstand.py ERSTE … --zweit ZWEITE … [--urteile DATEI …]
+        python3 endstand.py pruefen DATEI      (Antworten auf den Auftrag gegen strittig.jsonl)
 Schreibt endstand.json und strittig.jsonl (Eingang für S-AUFTRAG.md). Mit den Antworten auf den Auftrag sind die strittigen Stellen entschieden.
 
 Kern ist, was beide Lesungen als Kern nennen. Was nur eine als Kern nennt, wird „möglich“. Unpassend ist nur, was beide so nennen.
@@ -9,7 +10,7 @@ geprüfte Kern der Angabe im Katalog widerspricht. Strittige Merkmale entscheide
 """
 import collections, json, sys
 from abgleich import ABBILDUNG, katalogwerte, vergleiche
-from auswerten import HIER, lies, zeilen
+from auswerten import HIER, fehler, lies, zeilen
 
 
 def teile(antwort):
@@ -40,6 +41,12 @@ def streitfall(merkmal, streit):
     return {'frage': merkmal['frageElement'] or merkmal['frage'], 'werte': merkmal['werte'], 'vorschlaege': sorted(a for i, a in enumerate(antworten) if a not in antworten[:i])}
 
 
+def luecken(eingang, antworten):
+    da = {z['fall']: z for z in antworten}
+    aus = {z['fall']: fehler(da[z['fall']], {k: m['werte'] for k, m in z['m'].items()}) if z['fall'] in da else ['fehlt ganz'] for z in eingang}
+    return {e: f for e, f in aus.items() if f}
+
+
 def main(erste, zweite, urteile):
     stand = {e: {k: vereine(w, zweite[e][k]) for k, w in m.items() if k in zweite[e]} for e, m in erste.items() if e in zweite}
     grund = {(e, k): {} for e, m in stand.items() for k, z in m.items() if z['strittig']}
@@ -66,7 +73,16 @@ def main(erste, zweite, urteile):
     print(collections.Counter(k for _, k in grund).most_common(15))
 
 
-if __name__ == '__main__':
+def pruefen(datei):
+    schlecht = luecken(zeilen(HIER / 'strittig.jsonl'), zeilen(datei))
+    for e, f in schlecht.items():
+        print(e, '; '.join(f))
+    print(len(schlecht), 'Elemente mit Verstößen')
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['pruefen']:
+    pruefen(sys.argv[2])
+elif __name__ == '__main__':
     gruppen = {'erste': [], '--zweit': [], '--urteile': []}
     ziel = 'erste'
     for x in sys.argv[1:]:

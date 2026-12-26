@@ -16,7 +16,7 @@ Unterrichtsabläufe und Trainingstexte folgen erst in kleinen Tests und vollstä
 | `abgleich.py` | vergleicht die Lesungen der Methoden mit den Angaben im Katalog |
 | `ERGEBNIS.md`, `AUSWAHL.md` | Helfen die Merkmale, und welches gehört wohin (`nutzen.py`, `auswahl.py`) |
 | `lesetest.py`, `LESETEST.md` | entscheidet Merkmale ohne messbaren Nutzen danach, ob Texte etwas dazu sagen und verschiedene Modelle es gleich lesen |
-| `endstand.py`, `S-AUFTRAG.md` | führt beide Lesungen zusammen und legt Opus 5.6 nur die strittigen Angaben vor (`strittig.jsonl`) |
+| `endstand.py`, `S-AUFTRAG.md` | führt beide Lesungen zusammen und legt Opus 5.6 nur die strittigen Angaben vor (`strittig.jsonl`, 1.556 von 77.723); 60 Elemente zweimal (`strittig-zweit.txt`) |
 | `messwerte.json` | bisher gemessene Zahlen je Merkmal, soweit vorhanden |
 | `auswerten.py` | prüft Lesungen, zählt Festlegung, Trennschärfe und Übereinstimmung |
 
