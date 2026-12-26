@@ -70,3 +70,12 @@ jeder Messung an den Testfällen:
 - An den Falten +4,4 Punkte (±1,4) gegen Opus und +4,6 (±1,4) gegen die bisherigen Etiketten, im Bestätigungsdrittel +5,4 (±1,9) und +5,2 (±1,9), jeweils
   gegen die heutige Tabelle und mit bekannten Werten.
 - Messung einmal mit `zwei_leser.py --gegen --ansatz --sonnet --haiku`, dazu gegen Opus' Kette der Testfälle (`--ketten`). Maßgeblich bleibt das Gold-Etikett.
+
+### Nachtrag 17:50 Uhr, vor der Messung von Änderung 2 (Hinweise der unabhängigen Prüfung)
+
+- Der Aufsatz ist an **2.515 Fällen** gelernt, ein nicht genanntes Merkmal zählt als 0. Die Eingabedatei führte fehlende Merkmale ausdrücklich als leer. Mit den
+  Lesungen P1 und P3 direkt wären es nur die 860 Fälle mit allen acht Angaben gewesen, und bei mehreren Dateien wäre der Ansatz verloren gegangen. Beides ist im
+  Skript behoben und getestet. Die vier Tabellen sind damit aus Ansatz, P1 und P3 Byte für Byte gleich neu entstanden.
+- Erwartung am Testsatz: eher +1,3 bis +3,5 Punkte als die +5,4 aus dem Bestätigungsdrittel, weil die Grundtabelle dort eigene Fälle kannte.
+- Der Vergleich gegen Opus' Kette der Testfälle (TK) beschreibt nur. Entschieden wird am Gold-Etikett.
+- Nach dieser Messung wird am Testsatz nichts mehr ausgewählt. Weitere Fassungen werden außerhalb verglichen, gemessen wird dort nur eine vorher festgelegte.

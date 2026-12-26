@@ -16,7 +16,7 @@ gemeinsam gelesenen Werten liegen in `vorlaeufig/`. Bereiche in Klammern sind 95
 | zweiter Leser der ganzen Stunde (Sonnet, getrennt) | 96,5 % |
 
 Bekannte Werte sind nicht besser als gelesene (Unterschied −1,0, −4,9 bis 2,9). Der Abstand zum zweiten Leser liegt also nicht am Lesen der heutigen Merkmale,
-sondern an dem, was sie nicht erfassen. Auch der bekannte Wert ist nur eine Lesung: Opus und Sonnet geben je Merkmal in 79 bis 95 % der Fälle denselben Wert an.
+sondern an dem, was sie nicht erfassen. Auch der bekannte Wert ist nur eine Lesung: Opus und Sonnet geben je Merkmal in 79 bis 95 % der Fälle denselben Wert an (beim Vorlauf in 99,5 %).
 
 ## Je Merkmal
 

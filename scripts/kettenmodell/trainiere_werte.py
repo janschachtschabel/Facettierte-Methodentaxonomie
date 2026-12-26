@@ -11,7 +11,8 @@
 # --lesung=<jsonl> ersetzt die Haiku-Lesung je Fall durch eine andere (Format wie FMT_LESEN, z. B. kreuzvalidierte
 # Lesungen eines lokalen Modells, Bericht 3.13); Fälle ohne Zeile dort fallen weg.
 # --zusatz=ansatz[,…] mit --zusatzlesung=<jsonl>[,…] nimmt weitere Merkmale auf (ZUSATZMERKMALE in kettenwerte.ts), je Wert
-# eine Spalte; Zeilen {"fall","m":{feld:[wert oder Liste, Sicherheit]}}. Fälle ohne Lesung bleiben ohne diese Merkmale.
+# eine Spalte; Zeilen {"fall","m":{feld:[wert oder Liste, Sicherheit]}}. Fälle ohne Lesung bleiben ohne diese Merkmale. Mehrere
+# Dateien ergänzen sich je Fall; ein Merkmal, das eine Datei bei anderen Fällen führt und hier nicht, zählt als gelesen ohne Angabe.
 # --aufsatz=<merkmale> mit --strafe=<L2> lernt weitere Merkmale auf der fertigen Tabelle: nur an Fällen, die eine Lesung aller
 # dieser Merkmale haben (--zusatzlesung). Die übrige Tabelle bleibt, wie sie ist; nennt eine Anfrage keins der Merkmale, ändert
 # sich nichts. Dafür nennen --neun=<N.jsonl> und --ketten=<jsonl> je Fall getrennte Lesungen der neun Merkmale und der Kette
@@ -47,7 +48,10 @@ def merkmale(f):
     if V.get(f,{}).get(k): d[f'{feld}={V[f][k]}']=1
   return d
 ZUSATZ=[k for k in arg.get('zusatz','').split(',') if k]
-ZL={f:d['m'] for p in arg.get('zusatzlesung','').split(',') if p for f,d in L(p).items()}
+ZL={}
+for p in filter(None,arg.get('zusatzlesung','').split(',')): # jede Datei ergänzt ihre Merkmale; ein weggelassenes ist gelesen, aber ohne Angabe
+  D=L(p); alle={k for d in D.values() for k in d['m']}
+  for f,d in D.items(): ZL.setdefault(f,{}).update({k:d['m'].get(k) for k in alle})
 def zusatz(f):
   werte=((k,(ZL.get(f,{}).get(k) or [None])[0]) for k in ZUSATZ)
   return {f'{k}={x}':1 for k,v in werte if v for x in (v if isinstance(v,list) else [v])}

@@ -66,6 +66,15 @@ class Zusatzmerkmale(unittest.TestCase):
         self.assertLess(mit['gewichte']['ansatz=uebung'][k], 0)
         self.assertEqual(mit['aufsatz'], {'merkmale': ['ansatz'], 'faelle': 40})
 
+    def test_mehrere_lesungen_ergaenzen_sich(self):
+        """Je Datei andere Merkmale: Keins geht verloren, und ein weggelassenes Merkmal heißt gelesen, aber ohne Angabe."""
+        zweite = self.ordner / 'diskurs.jsonl'
+        zweite.write_text(''.join(json.dumps({'fall': f'u-{i}', 'm': {'diskurs': ['austausch', 2]} if i % 4 == 1 else {}}) + '\n' for i in range(40)), encoding='utf8')
+        t = self.lerne('--zusatz=ansatz', f'--zusatzlesung={self.ordner / "zusatz.jsonl"},{zweite}', '--gold=1', '--aufsatz=diskurs')
+        self.assertIn('ansatz=uebung', t['gewichte'])
+        self.assertIn('diskurs=austausch', t['gewichte'])
+        self.assertEqual(t['aufsatz']['faelle'], 40)
+
 
 if __name__ == '__main__':
     unittest.main()
