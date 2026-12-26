@@ -23,6 +23,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | N.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 20 | 321 | 2026-12-26 16:20:26 | 2026-12-26 17:01:41 | 1745009 (458472) | 0 | 0 | 59,0 % | `a75e9f5196033d678bb9a7e4ae3e96ad7ace80ae63710b960c7c45f5cd1f6b65` |
 | SK.jsonl | 200 / 200 | claude-opus-5-6 | low | 20 | 401 | 2026-12-26 17:01:48 | 2026-12-26 17:02:49 | 93756 (8259) | 0 | 0 | 59,0 % | `f4e0b07e30c880d68710000bd45badb6e3ad2c781c6c8af2e0af3f2e583ad7a8` |
 | SP1.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 411 | 2026-12-26 17:02:55 | 2026-12-26 17:07:05 | 129784 (45762) | 0 | 0 | 59,0 % | `5d86450c64c8f8747f76f27bf1eace5f87e779b83b3206ef98e412b230950dc8` |
+| SP2.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 412 | 2026-12-26 17:07:48 | 2026-12-26 17:10:05 | 90592 (23118) | 0 | 0 | 59,0 % | `d930e7724c3a6549e07daff98e1130b31da318191c2a31a9e204b7a0e08056eb` |
 
 ## Anweisungen
 
@@ -67,6 +68,27 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | entdeckbarkeit | 76,0 % | 0,58 |
 | praxis | 88,0 % | 0,81 |
 | produktart | 87,5 % | 0,85 |
+
+### P2 gegen SP2 (200 Fälle)
+
+| Merkmal | gleich | Kappa |
+|---|---:|---:|
+| granularitaet | 88,0 % | 0,83 |
+| stoffumfang | 91,5 % | 0,84 |
+| anwendungsfeld | 87,0 % | 0,83 |
+| aufhaenger | 85,0 % | 0,79 |
+| erfahrungslernen | 80,0 % | 0,71 |
+| aktivierung | 92,5 % | 0,84 |
+| fehlvorstellungen | 99,5 % | 0,80 |
+| unterstuetzung | 91,5 % | 0,74 |
+| differenzierung | 76,0 % | 0,53 |
+| heterogenitaet | 99,5 % | 0,95 |
+| selbststaendigkeit | 98,5 % | 0,25 |
+| rueckmeldung | 92,0 % | 0,69 |
+| affektives-ziel | 88,0 % | 0,68 |
+| sprachanforderung | 78,5 % | 0,70 |
+| konzentration | 92,5 % | 0,45 |
+| motivation | 99,5 % | 0,66 |
 
 ### KP1 gegen KP2
 
@@ -423,3 +445,24 @@ Ohne zweite Wahl: 2,0 %
 | entdeckbarkeit | 52,0 % | erschliessbar 80 (40,0 %), setzung 16 (8,0 %) |
 | praxis | 7,5 % | theoretisch 109 (54,5 %), praktisch 41 (20,5 %), nachgestellt 22 (11,0 %), echt 13 (6,5 %) |
 | produktart | 28,5 % | notiz 30 (15,0 %), loesung 26 (13,0 %), werkstueck 20 (10,0 %), praesentation 14 (7,0 %), urteil 14 (7,0 %), digital 12 (6,0 %), text 11 (5,5 %), keines 9 (4,5 %), auffuehrung 7 (3,5 %) |
+
+### SP2 (200 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| granularitaet | 36,0 % | einzelstunde 59 (29,5 %), doppelstunde 43 (21,5 %), mehrere-termine 18 (9,0 %), teilstunde 7 (3,5 %), projekt 1 (0,5 %) |
+| stoffumfang | 0,0 % | thema 113 (56,5 %), einzelaspekt 78 (39,0 %), themenfeld 9 (4,5 %) |
+| anwendungsfeld | 11,5 % | keiner 63 (31,5 %), gesellschaft 53 (26,5 %), alltag 43 (21,5 %), beruf 18 (9,0 %) |
+| aufhaenger | 32,0 % | auftrag 74 (37,0 %), geschichte 28 (14,0 %), leitfrage 17 (8,5 %), phaenomen 15 (7,5 %), keiner 2 (1,0 %) |
+| erfahrungslernen | 36,0 % | ausprobieren 72 (36,0 %), erleben 31 (15,5 %), keines 25 (12,5 %) |
+| aktivierung | 69,0 % | ja 46 (23,0 %), nein 16 (8,0 %) |
+| fehlvorstellungen | 99,0 % | ja 2 (1,0 %) |
+| unterstuetzung | 82,5 % | hilfen 29 (14,5 %), eng 5 (2,5 %), gering 1 (0,5 %) |
+| differenzierung | 66,0 % | keine 45 (22,5 %), individuell 18 (9,0 %), niveaus 5 (2,5 %) |
+| heterogenitaet | 94,5 % | verschieden 10 (5,0 %), aehnlich 1 (0,5 %) |
+| selbststaendigkeit | 99,0 % | mittel 2 (1,0 %) |
+| rueckmeldung | 85,0 % | peer 18 (9,0 %), selbst 9 (4,5 %), lehrkraft 3 (1,5 %) |
+| affektives-ziel | 78,0 % | haltung 26 (13,0 %), selbstvertrauen 5 (2,5 %), gemeinschaft 5 (2,5 %), keines 4 (2,0 %), interesse 4 (2,0 %) |
+| sprachanforderung | 43,0 % | argumentation 50 (25,0 %), fachsprache 38 (19,0 %), gering 14 (7,0 %), viel-text 12 (6,0 %) |
+| konzentration | 91,5 % | kurz 14 (7,0 %), lang 3 (1,5 %) |
+| motivation | 99,5 % | gering 1 (0,5 %) |
