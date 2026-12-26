@@ -49,13 +49,15 @@ describe('Plan mit Stundenmerkmalen', () => {
     expect(texte).not.toMatch(/selbstlernphase/i);
   });
 
-  it('der Stundenleser liest nicht, wenn das LLM die Kette vorgibt, und überschreibt keine gesetzten Felder', async () => {
+  it('der Stundenleser liest auch bei vorgegebener Kette, ändert sie nicht und überschreibt keine gesetzten Felder', async () => {
     const s3 = loadCatalogStore(path.join(ROOT, 'dist-data'));
     s3.textmodell = null;
     let n = 0;
     s3.stundenleser = { modelId: 'test', koepfe: { ziele: [], klassen: {}, max_len: 8 }, lies: async () => (n++, { sozialform: { wert: 'plenum', p: 0.99 } }) };
-    await buildScenarioPlanZeroLlm(s3, { text: 'Mathematik, Klasse 7, 45 Minuten.', umfang: 'kompakt', zieltyp: 'konzeptaufbau' } as any);
-    expect(n).toBe(0);
+    // Until 2026-12-26 it did not read here; since the features also choose the methods, a stated chain needs them too.
+    const plan: any = await buildScenarioPlanZeroLlm(s3, { text: 'Mathematik, Klasse 7, 45 Minuten.', umfang: 'voll', zieltyp: 'konzeptaufbau' } as any);
+    expect(n).toBe(1);
+    expect(plan.maschinenlesbar.arrangement.zieltyp).toBe('konzeptaufbau');
     const { textsignale } = await import('../src/llm/textsignale.js');
     const sig = await textsignale(s3, { text: 'Mathematik, Klasse 7.', gelesen: {}, gesetzt: { sozialform: 'einzeln' } });
     expect(sig.felder?.sozialform).toBeUndefined();

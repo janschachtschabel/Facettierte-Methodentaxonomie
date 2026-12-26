@@ -98,6 +98,12 @@ Hinweis aus dem Nachbildungstest: „Ergebnissicherung im Plenum“ ist in echte
 - **Grenze:** Alle Fassungen wurden am selben Satz ausgewählt und beurteilt. Die Merkmale las dabei ein Sprachmodell, nicht GeistBERT. Eine unabhängige Bestätigung steht aus.
 - **Methoden-Gold:** 64,1 → 62,9 % akzeptabel, ungeeignet unverändert 1,5 %. Der Goldsatz vom 17.12. kennt die am 24.12. ergänzten Methoden nicht und wertet sie immer als falsch.
 
+### 6.2 Vorgegebene Kette
+
+Gab der Aufrufer über API oder MCP die Kette vor (`zieltyp`), las der Server den Text nicht mit dem Stundenleser. Ohne Stundenmerkmale griff die Methodenwahl aus Merkmalen dort nicht, in der Web-App schon. Aufgefallen ist das im Nachbildungstest. Seit dem 26.12. liest der Server auch dann. Die vorgegebene Kette bleibt (300 von 300 Plänen), Zielart und Wahrscheinlichkeiten der Lesung bleiben außen vor, angegebene Merkmale gehen vor.
+
+An den 300 Kurzanfragen mit vorgegebener Kette ändern sich 228 Pläne. Blind beurteilt sind 100 davon: 56 neu, 44 alt (p = 0,27). Der Vorteil ist damit nicht gesichert. Übernommen ist die Änderung, damit App, API und MCP bei gleicher Angabe dieselben Methoden wählen.
+
 ## 7 Lernfunktionen im Katalog
 
 Verglichen wurde die Lernfunktion laut Katalog mit der Lernphase, in der eine Methode in den synthetischen Abläufen steht. Bei 19 von 54 Methoden mit mindestens 20 Nennungen fehlt eine Funktion mit 30 % oder mehr. Die Phase sagt aber, wann eine Methode vorkommt, nicht immer, was sie bewirkt. Korrigiert ist nur, was auch der Definition im Vokabular oder der Beschreibung der Methode widerspricht.
