@@ -3,9 +3,6 @@ import { useEffect, useState } from 'react';
 import type { ElementAngabe, ElementWert } from '@fmt/core';
 import { Klappe } from './Klappe.js';
 
-/** Kennung eines Ansatzes des Registers (approach.spielbasiert) als Element mit Merkmalen. */
-export const ansatzElement = (id: string) => `ansatz:${id.replace(/^approach\./, '')}`;
-
 /** Viele Bezeichnungen enthalten selbst Kommas, manche enden mit einem Punkt. */
 const liste = (werte: ElementWert[]) => werte.map((w) => w.label.replace(/\.$/, '')).join('; ');
 

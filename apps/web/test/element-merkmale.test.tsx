@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { ElementMerkmale, ansatzElement } from '../src/components/ElementMerkmale.js';
+import { ElementMerkmale } from '../src/components/ElementMerkmale.js';
 
 const angabe = (id: string, name: string, gruppe: string, rest: object) => ({ id, name, frage: `${name}?`, gruppe, kern: [], moeglich: [], nicht: [], ...rest });
 const ANTWORT = {
@@ -56,9 +56,5 @@ describe('ElementMerkmale', () => {
     rerender(<ElementMerkmale element="methode:y" />);
     await act(async () => {});
     expect(container.innerHTML).toBe('');
-  });
-
-  it('kürzt die Kennung der Ansätze', () => {
-    expect(ansatzElement('approach.spielbasiert')).toBe('ansatz:spielbasiert');
   });
 });

@@ -48,9 +48,13 @@ export function elementAngaben(daten: Elementmerkmale, element: string): Element
   });
 }
 
-/** Kennung eines Elements mit Angaben. Bei Methoden geht es auch ohne Vorsilbe und mit früherer Kennung. */
+/** Kennung eines Ansatzes des Registers (approach.spielbasiert) als Element mit Merkmalen. */
+export const ansatzElement = (id: string) => `ansatz:${id.replace(/^approach\./, '')}`;
+
+/** Kennung eines Elements mit Angaben. Bei Methoden geht es auch ohne Vorsilbe und mit früherer Kennung, bei Ansätzen mit der Kennung des Registers. */
 export function elementKennung(daten: Elementmerkmale, eingabe: string, weiterleitungen?: Record<string, string>): string | undefined {
   if (Object.hasOwn(daten.elemente, eingabe)) return eingabe;
+  if (eingabe.startsWith('approach.')) return Object.hasOwn(daten.elemente, ansatzElement(eingabe)) ? ansatzElement(eingabe) : undefined;
   const [, vorsilbe, rest] = eingabe.match(/^(?:([^:]+):)?(.+)$/) ?? [];
   if (!rest || (vorsilbe && vorsilbe !== 'methode' && vorsilbe !== 'grossmethode')) return undefined;
   const kennung = resolveKennung(rest, weiterleitungen);

@@ -42,4 +42,9 @@ describe('elementKennung', () => {
     expect(elementKennung(DATEN, 'alt', { alt: 'x' })).toBe('methode:x');
     expect(elementKennung(DATEN, 'ansatz:x')).toBeUndefined();
   });
+  it('nimmt Ansätze auch mit der Kennung aus GET /api/ansaetze', () => {
+    const daten = { ...DATEN, elemente: { 'ansatz:spielbasiert': { n: ['a'] } } };
+    expect(elementKennung(daten, 'approach.spielbasiert')).toBe('ansatz:spielbasiert');
+    expect(elementKennung(daten, 'approach.fehlt')).toBeUndefined();
+  });
 });

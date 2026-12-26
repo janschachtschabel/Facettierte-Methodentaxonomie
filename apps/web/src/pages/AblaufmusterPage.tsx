@@ -1,6 +1,7 @@
-import { ElementMerkmale, ansatzElement } from '../components/ElementMerkmale.js';
+import { ElementMerkmale } from '../components/ElementMerkmale.js';
 import { useId, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { ansatzElement } from '@fmt/core';
 import type { fmt4 } from '@fmt/core';
 import { Seitenpanel } from '../components/Seitenpanel.js';
 import { ArtKopf } from '../components/ArtKopf.js';
