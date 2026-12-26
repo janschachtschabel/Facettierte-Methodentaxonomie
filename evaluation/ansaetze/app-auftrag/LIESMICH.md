@@ -57,3 +57,16 @@ direkte Nennung bisher mit einem eigenen Auftrag (`../../kettenfix/parameterlist
 - **Regel:** Liest der Auftrag die Kette aus den Merkmalen oder den Ansatz gesichert schlechter als `neu`, fragt die App die Nennung in einem eigenen Aufruf ab. Liegt einer von
   beiden Abläufen mit der Nennung gesichert unter den zwei besten der Tabelle, bietet die App bei Haiku weiter die zweitbeste Kette der Tabelle an. Sonst bleibt es beim Einbau.
 - **Auswertung:** `scripts/kettenfix/vergleich/ein_auftrag.py`, liest `TKN.jsonl` mit, wenn die Datei da ist.
+
+### Ergebnis (26.12.2026, 200 Fälle)
+
+| je zur Hälfte mit GeistBERT | `neu` | `kette` | Unterschied |
+|---|---:|---:|---:|
+| Kette aus den Merkmalen passt, % | 87,5 | 86,5 | −1,0 (−5,5 bis 3,5) |
+| einer von zwei Ansätzen passt, % | 89,0 | 87,0 | −2,0 (−6,5 bis 2,5) |
+| gesetzte der neun Merkmale | 8,41 | 8,46 | |
+
+- **Es bleibt beim Einbau in einem Auftrag.** Kein Unterschied ist gesichert. Ein Verlust von wenigen Punkten ist mit 200 Fällen aber auch nicht ausgeschlossen.
+- **Der zweite Ablauf ist mit Haiku so gut wie die zweitbeste Kette der Tabelle, nicht besser:** Einer von beiden passt in 95,0 % statt 95,5 % (−0,5; −2,5 bis 1,5). Haiku nannte in 189 Fällen
+  eine Kette, 82-mal eine andere als die Merkmale. Die genannte allein passt in 77,0 %. Einen Gewinn verspricht die Nennung nur mit stärkeren Modellen (Sonnet mit eigenem Auftrag 98,0 %).
+- Haiku setzt `zieltyp` seltener ungefragt, 43- statt 70-mal. Das ändert in der App nichts, weil eine solche Angabe seit PR 135 nur zählt, wenn der Text die Kette nennt.
