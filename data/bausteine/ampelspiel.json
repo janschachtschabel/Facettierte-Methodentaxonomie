@@ -153,9 +153,10 @@
     {
       "grad": "B",
       "evidenzBezug": "prinzip",
-      "befund": "All-Student-Response-Systeme (gleichzeitige Rückmeldung aller Lernenden) stärken formative Diagnose und Beteiligung",
-      "quelle": "Wiliam 2011 (Embedded Formative Assessment)",
-      "geltung": "Schule, fächerübergreifend"
+      "befund": "Antwortkarten, die alle gleichzeitig hochhalten, verbessern Testleistung und Beteiligung deutlich gegenüber dem Melden per Handzeichen (18 Arbeiten).",
+      "quelle": "Randolph 2007",
+      "geltung": "Unterricht mit Antwortkarten, Vergleich mit Handheben",
+      "umstritten": "Gemessen wurden Test- und Quizleistung sowie Beteiligung. Zum Ampelspiel mit Einschätzungen und Positionen wurde keine Studie gefunden"
     }
   ],
   "quellen": [
@@ -164,6 +165,11 @@
       "url": "https://deutsch-lernen.zum.de/wiki/Ampelspiel",
       "quelltyp": "oer",
       "lizenz": "CC BY 4.0"
+    },
+    {
+      "titel": "Randolph 2007 – Metaanalyse zu Antwortkarten",
+      "url": "https://doi.org/10.1177/10983007070090020201",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

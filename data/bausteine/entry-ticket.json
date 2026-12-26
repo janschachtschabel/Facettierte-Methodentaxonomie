@@ -128,11 +128,12 @@
   ],
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung"
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Formative Diagnose verbessert die Leistung im Mittel wenig (0,20) und damit deutlich schwächer als oft behauptet (0,40 bis 0,70).",
+      "quelle": "Kingston & Nash 2011",
+      "geltung": "Schule, alle Stufen; nur 13 Studien waren auswertbar",
+      "umstritten": "Untersucht ist formative Diagnose allgemein. Zum Entry-Ticket selbst wurde keine Studie gefunden"
     }
   ],
   "quellen": [
@@ -141,6 +142,11 @@
       "url": "https://de.wikipedia.org/wiki/Diagnostik",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Kingston & Nash 2011 – Metaanalyse zur formativen Diagnose",
+      "url": "https://doi.org/10.1111/j.1745-3992.2011.00220.x",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

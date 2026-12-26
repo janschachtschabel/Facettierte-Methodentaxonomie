@@ -776,10 +776,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul-, Berufs- und Hochschulbereich",
-      "umstritten": "Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung",
+      "evidenzBezug": "methode",
+      "befund": "Das Verfahren wurde als Prüfungsform der Medizin eingeführt: Studierende durchlaufen Stationen und werden mit Checklisten beobachtet. Die Autoren berichten bessere Rückmeldungen an Studierende und Lehrende.",
+      "quelle": "Harden et al. 1975",
+      "geltung": "Medizinstudium",
+      "umstritten": "Beschreibung eines neuen Verfahrens, keine Vergleichsstudie zum Lernerfolg",
       "fmt3": {
         "richtung_vorschlag": "unklar",
         "review": "unreviewed"
@@ -792,6 +793,11 @@
       "url": "https://en.wikipedia.org/wiki/Objective_structured_clinical_examination",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Harden et al. 1975 – Strukturierte klinische Prüfung an Stationen",
+      "url": "https://doi.org/10.1136/bmj.1.5955.447",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

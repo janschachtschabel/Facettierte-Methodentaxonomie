@@ -848,6 +848,11 @@
       "url": "https://de.wikipedia.org/wiki/Simulation",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wieman, Adams & Perkins 2008 – PhET-Simulationen",
+      "url": "https://doi.org/10.1126/science.1161948",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

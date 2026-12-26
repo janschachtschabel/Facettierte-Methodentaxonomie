@@ -159,6 +159,11 @@
       "url": "https://de.wikipedia.org/wiki/Mindmap",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Scholz 2020 – Methoden-Kiste (bpb, 9. Auflage)",
+      "url": "https://www.bpb.de/system/files/dokument_pdf/methoden-kiste_aufl9_online.pdf",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

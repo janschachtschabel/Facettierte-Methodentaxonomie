@@ -140,11 +140,12 @@
   ],
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung"
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Fälle zu vergleichen führt zu besserem Lernen als Einzelfälle, Fälle nacheinander oder üblicher Unterricht (57 Experimente, d = 0,50). Besonders hilft es, nach Gemeinsamkeiten zu fragen und die Regel nach dem Vergleich zu nennen.",
+      "quelle": "Alfieri, Nokes-Malach & Schunn 2013",
+      "geltung": "Labor und Unterricht",
+      "umstritten": "Untersucht ist das Vergleichen von Fällen, nicht das eigenständige Finden einer Regel"
     }
   ],
   "quellen": [
@@ -153,6 +154,11 @@
       "url": "https://de.wikipedia.org/wiki/Induktion_(Denken)",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Alfieri, Nokes-Malach & Schunn 2013 – Metaanalyse zu Fallvergleichen",
+      "url": "https://doi.org/10.1080/00461520.2013.775712",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

@@ -141,10 +141,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul-, Berufs- und Hochschulbereich",
-      "umstritten": "Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung"
+      "evidenzBezug": "prinzip",
+      "befund": "Kurze Abrufaufgaben im Unterricht verbessern die Leistung mit mittlerem Effekt (222 Studien, g = 0,50).",
+      "quelle": "Yang et al. 2021",
+      "geltung": "Unterricht außerhalb des Labors",
+      "umstritten": "Untersucht sind Abrufaufgaben allgemein. Ob eine kurze Aufgabe direkt nach der Erklärung den Transfer auf veränderte Fälle fördert, wurde nicht geprüft"
     }
   ],
   "quellen": [
@@ -153,6 +154,11 @@
       "url": "https://de.wikipedia.org/wiki/Lerntransfer",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Yang et al. 2021 – Metaanalyse zu Abrufaufgaben im Unterricht",
+      "url": "https://doi.org/10.1037/bul0000309",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

@@ -627,11 +627,12 @@
     {
       "grad": "A",
       "evidenzBezug": "prinzip",
-      "befund": "Regelmäßiger kurzer Abruf zu Stundenbeginn stärkt Langzeitbehalten und reduziert kognitive Überlastung beim Anknüpfen neuen Wissens.",
-      "quelle": "Rosenshine (2012): Principles of Instruction; Roediger & Karpicke (2006)",
-      "geltung": "Allgemeinbildende Schule und Hochschule, besonders bei aufbauenden Fächern.",
+      "befund": "Kurze Abrufaufgaben im Unterricht verbessern die Leistung mit mittlerem Effekt (222 Studien, g = 0,50). Üben mit Tests ist auch dem Wiederlesen überlegen.",
+      "quelle": "Yang et al. 2021; Adesope, Trevisan & Sundararajan 2017",
+      "geltung": "Unterricht außerhalb des Labors",
+      "umstritten": "Untersucht sind Abrufaufgaben allgemein. Der Rückblick am Stundenbeginn beruht auf Rosenshine 2012, einer Übersicht für die Praxis ohne eigene Wirkungsstudie dazu",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "für",
         "review": "unreviewed"
       }
     }
@@ -648,6 +649,16 @@
       "url": "https://en.wikipedia.org/wiki/Testing_effect",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Yang et al. 2021 – Metaanalyse zu Abrufaufgaben im Unterricht",
+      "url": "https://doi.org/10.1037/bul0000309",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Adesope, Trevisan & Sundararajan 2017 – Metaanalyse zum Üben mit Tests",
+      "url": "https://doi.org/10.3102/0034654316689306",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

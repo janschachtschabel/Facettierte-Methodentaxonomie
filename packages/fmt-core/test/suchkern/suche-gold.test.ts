@@ -53,8 +53,11 @@ beforeAll(() => {
   const ersatz = (JSON.parse(fs.readFileSync(FIX('aufgegangen_texte.json'), 'utf8')) as {
     bausteine: Record<string, { kurzbeschreibung: string; durchfuehrung: unknown }>;
   }).bausteine;
-  const baustein = (k: string) =>
-    ersatz[k] ?? (JSON.parse(fs.readFileSync(path.join(DATA, 'bausteine', `${k}.json`), 'utf8')) as { kurzbeschreibung?: unknown; durchfuehrung?: unknown });
+  const baustein = (k: string) => {
+    const b = ersatz[k] ?? (JSON.parse(fs.readFileSync(path.join(DATA, 'bausteine', `${k}.json`), 'utf8')) as { kurzbeschreibung?: unknown; durchfuehrung?: unknown });
+    // Seit 2026-12-27 steht dort nicht mehr „Evidenzstarkes“ (der Beleg trägt das nicht). Die Goldantworten kennen den alten Text.
+    return k === 'kooperatives-skript' ? { ...b, kurzbeschreibung: `Evidenzstarkes ${b.kurzbeschreibung}` } : b;
+  };
   // Seit FMT 3.2 führt data/fmt3 die Methodendatenbank 3.2.7. Die Goldantworten stammen vom Katalog 3.0: Dessen operative
   // Varianten liegen dafür unverändert in katalog_3.0.operativ.json.gz (Vertrag und Vokabulare sind in 3.2 byteidentisch).
   const katalog30 = (JSON.parse(zlib.gunzipSync(fs.readFileSync(FIX('katalog_3.0.operativ.json.gz'))).toString('utf8')) as {

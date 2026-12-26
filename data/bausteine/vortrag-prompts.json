@@ -155,11 +155,11 @@
   "evidenz": [
     {
       "grad": "A",
-      "evidenzBezug": "methode",
+      "evidenzBezug": "prinzip",
       "befund": "Selbsterklärung g ≈ 0,55",
       "quelle": "Bisra et al. 2018; Rittle-Johnson et al. 2017",
       "geltung": "Schule und Hochschule, überwiegend Nordamerika; Rittle-Johnson et al.: Mathematik",
-      "umstritten": "In Verbindung mit Lösungsbeispielen in Mathematik negativer Moderator (Barbieri et al. 2023)"
+      "umstritten": "Untersucht sind Aufforderungen zum Selbsterklären, nicht der Vortrag in Abschnitten. In Verbindung mit Lösungsbeispielen in Mathematik negativer Moderator (Barbieri et al. 2023)"
     }
   ],
   "quellen": [
@@ -171,7 +171,8 @@
     },
     {
       "titel": "Bisra et al. (2018): Inducing Self-Explanation (Educational Psychology Review)",
-      "quelltyp": "fachliteratur"
+      "quelltyp": "fachliteratur",
+      "url": "https://doi.org/10.1007/s10648-018-9434-x"
     }
   ],
   "plot": {

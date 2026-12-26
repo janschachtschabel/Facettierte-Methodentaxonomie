@@ -144,11 +144,12 @@
   ],
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung"
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Gegenseitiges Beurteilen unter Lernenden verbessert die Leistung mit kleinem bis mittlerem Effekt (54 Studien, g = 0,31). Es wirkt nicht nachweisbar anders als Selbstbewertung.",
+      "quelle": "Double, McGrane & Hopfenbeck 2020",
+      "geltung": "Primarstufe bis Hochschule, verschiedene Fächer",
+      "umstritten": "Untersucht ist Peer-Assessment allgemein. Zur festen Form mit zwei Stärken und einem Wunsch wurde keine Studie gefunden"
     }
   ],
   "quellen": [
@@ -157,6 +158,11 @@
       "url": "https://de.wikipedia.org/wiki/R%C3%BCckkopplung",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Double, McGrane & Hopfenbeck 2020 – Metaanalyse zu Peer-Assessment",
+      "url": "https://doi.org/10.1007/s10648-019-09510-3",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

@@ -537,13 +537,14 @@
   },
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung",
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Die Schlüsselwortmethode hilft nur bei wenigen Arten von Lernstoff und nur für kurze Zeit. In einem großen Überblick gilt sie als wenig nützlich.",
+      "quelle": "Dunlosky et al. 2013",
+      "geltung": "Lerntechniken, Schule und Hochschule",
+      "umstritten": "Untersucht ist die Schlüsselwortmethode, nicht selbst erfundene Merkverse oder Akronyme",
       "fmt3": {
-        "richtung_vorschlag": "für",
+        "richtung_vorschlag": "gemischt",
         "review": "unreviewed"
       }
     }
@@ -554,6 +555,16 @@
       "url": "https://de.wikipedia.org/wiki/Mnemotechnik",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Dunlosky et al. 2013 – Überblick über zehn Lerntechniken",
+      "url": "https://doi.org/10.1177/1529100612453266",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Atkinson 1975 – Merktechniken beim Lernen von Fremdsprachen",
+      "url": "https://doi.org/10.1037/h0077029",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

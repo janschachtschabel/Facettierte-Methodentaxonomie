@@ -730,6 +730,11 @@
       "url": "https://de.wikipedia.org/wiki/Netzplantechnik",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Kelley & Walker 1959 – Methode des kritischen Pfads",
+      "url": "https://doi.org/10.1145/1460299.1460318",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

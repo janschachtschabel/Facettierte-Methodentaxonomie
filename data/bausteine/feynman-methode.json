@@ -152,7 +152,7 @@
       "befund": "Kombiniert Selbsterklärung (g ≈ 0,55, Bisra et al. 2018) und Abrufpraxis (g ≈ 0,50, Yang et al. 2021).",
       "quelle": "Bisra et al. 2018; Fiorella & Mayer 2013",
       "geltung": "Sekundarstufe und Hochschule",
-      "umstritten": "Ohne Korrektur können Fehlvorstellungen unentdeckt bleiben"
+      "umstritten": "Das Erklären ohne Publikum wirkt nicht zuverlässig: Mehrere neuere Studien fanden keinen Effekt (Lachner et al. 2022). Ohne Korrektur können Fehlvorstellungen unentdeckt bleiben"
     }
   ],
   "quellen": [
@@ -161,6 +161,11 @@
       "url": "https://en.wikipedia.org/wiki/Learning_by_teaching",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Lachner et al. 2022 – Überblick zum Lernen durch Erklären ohne Publikum",
+      "url": "https://doi.org/10.1007/s10648-021-09643-4",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

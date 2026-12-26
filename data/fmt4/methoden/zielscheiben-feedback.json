@@ -567,11 +567,24 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Standardinstrument der Unterrichtsevaluation und Erwachsenenbildung",
+      "befund": "Verbreitet in Unterricht und Erwachsenenbildung; keine Studie zur Methode selbst gefunden.",
       "quelle": "Bastian et al. 2003; bpb Methodenkoffer",
       "geltung": "Alle Bildungsstufen, DACH",
       "fmt3": {
         "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      },
+      "evidenzBezug": "methode"
+    },
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Rückmeldungen von Lernenden an die Lehrkraft verbessern den Unterricht im Mittel wenig (23 Studien, d = 0,27). Mehr bringen sie, wenn die Lehrkraft Unterstützung beim Auswerten bekommt und die Ergebnisse mit der Klasse bespricht.",
+      "quelle": "Röhl, Bijlsma & Schwichow 2025",
+      "geltung": "Primar- und Sekundarstufe",
+      "umstritten": "Gemessen wurde die Unterrichtsqualität, nicht die Leistung",
+      "fmt3": {
+        "richtung_vorschlag": "für",
         "review": "unreviewed"
       }
     }
@@ -587,6 +600,11 @@
       "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
       "url": "https://www.bpb.de/lernen/",
       "quelltyp": "institution"
+    },
+    {
+      "titel": "Röhl, Bijlsma & Schwichow 2025 – Metaanalyse zu Rückmeldungen von Lernenden an Lehrkräfte",
+      "url": "https://doi.org/10.1007/s11092-024-09450-9",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

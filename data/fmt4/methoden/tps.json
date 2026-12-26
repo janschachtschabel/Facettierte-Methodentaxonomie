@@ -500,11 +500,13 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Keine belastbare methodenspezifische Wirkungsevidenz; der Mechanismus (Denkzeit, Peer-Diskussion) ist durch Peer Instruction gestützt",
-      "quelle": "Crouch & Mazur 2001",
-      "geltung": "Hochschulphysik, ein Standort",
+      "evidenzBezug": "methode",
+      "befund": "In einer Studie schnitten Studierende mit Think-Pair-Share nicht besser ab als Studierende, die dieselben Aufgaben allein lösten. Auch Interesse und Einstellung unterschieden sich nicht.",
+      "quelle": "Emerson, English & McGoldrick 2015",
+      "geltung": "Hochschule, Einführung in die Mikroökonomik, eine quasi-experimentelle Studie",
+      "umstritten": "Studien zu Peer Instruction gehören zu einem anderen Verfahren und belegen Think-Pair-Share nicht",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "kein Unterschied",
         "review": "unreviewed"
       }
     }
@@ -515,6 +517,16 @@
       "url": "https://de.wikipedia.org/wiki/Think-pair-share",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Emerson, English & McGoldrick 2015 – Quasi-experimentelle Studie zu Think-Pair-Share",
+      "url": "https://doi.org/10.1080/00220485.2014.978923",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Brüning & Saum 2011 – Schüleraktivierendes Lehren und Kooperatives Lernen",
+      "url": "https://sts-ghrf-offenbach.bildung.hessen.de/modul/brh/bruening-saum-2011-kooperatives-lernen-ein-gesamtkonzept.pdf",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

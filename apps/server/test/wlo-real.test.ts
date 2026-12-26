@@ -15,9 +15,11 @@ import { eingabeText, ladeFaelleReal, pruefeReal, type ErgebnisReal } from './wl
  * Nach V1/V2 (Schlussreflexion entfällt bis 50 min, Spezialformate nur mit Anlass): 276 von 389. Zeit gedeckt 100/109:
  * ein 90-Minuten-Plan (Physik, Streitfrage) ersetzt das im Gutachten unpassend genannte Aktive Zuhören, verteilt die
  * Zeit neu und kommt mit der Transferaufgabe (höchstens 35 min) auf 81 statt 90 min; bewusst hingenommen.
+ * 2026-12-27 (Belege berichtigt): Zeit gedeckt 99/109. Zwei Pläne wählen eine kürzere Methode, weil das Kooperative Skript nicht
+ * mehr Grad A und das Entry-Ticket Grad B trägt; sie kommen auf 83 und 82 statt 90 min und weisen den Rest als frei aus.
  */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const GRENZEN = { faelle: 178, stufe: 170, fachbereich: 137, zeit: 107, zeitgedeckt: 100, fehlbesetzt: 276 };
+const GRENZEN = { faelle: 178, stufe: 170, fachbereich: 137, zeit: 107, zeitgedeckt: 99, fehlbesetzt: 276 };
 
 describe('Realer WLO-Testsatz: Planung ohne LLM', () => {
   let app: FastifyInstance;
