@@ -22,6 +22,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | P3.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 313 | 2026-12-26 16:07:05 | 2026-12-26 16:20:21 | 1114008 (260608) | 0 | 0 | 58,0 % | `0f43229e5fa90376527b509d43ec4db9dde543e3169bcd4a4c5e43a34e8ccef3` |
 | N.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 20 | 321 | 2026-12-26 16:20:26 | 2026-12-26 17:01:41 | 1745009 (458472) | 0 | 0 | 59,0 % | `a75e9f5196033d678bb9a7e4ae3e96ad7ace80ae63710b960c7c45f5cd1f6b65` |
 | SK.jsonl | 200 / 200 | claude-opus-5-6 | low | 20 | 401 | 2026-12-26 17:01:48 | 2026-12-26 17:02:49 | 93756 (8259) | 0 | 0 | 59,0 % | `f4e0b07e30c880d68710000bd45badb6e3ad2c781c6c8af2e0af3f2e583ad7a8` |
+| SP1.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 411 | 2026-12-26 17:02:55 | 2026-12-26 17:07:05 | 129784 (45762) | 0 | 0 | 59,0 % | `5d86450c64c8f8747f76f27bf1eace5f87e779b83b3206ef98e412b230950dc8` |
 
 ## Anweisungen
 
@@ -42,6 +43,30 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 |---|---:|---:|
 | kette | 91,0 % | 0,90 |
 | zweite | 70,0 % | 0,68 |
+
+### P1 gegen SP1 (200 Fälle)
+
+| Merkmal | gleich | Kappa |
+|---|---:|---:|
+| lernprozess | 89,0 % | 0,86 |
+| wissensart | 95,5 % | 0,93 |
+| anforderungsbereich | 90,0 % | 0,84 |
+| kompetenzbereich | 89,0 % | 0,87 |
+| facharbeitsweise | 89,5 % | 0,88 |
+| aktivitaet | 81,5 % | 0,74 |
+| rolle | 89,5 % | 0,84 |
+| input | 83,0 % | 0,74 |
+| uebung | 75,5 % | 0,63 |
+| transfer | 80,5 % | 0,67 |
+| komplexitaet | 83,0 % | 0,75 |
+| kreativitaet | 78,0 % | 0,69 |
+| perspektiven | 85,5 % | 0,75 |
+| strittigkeit | 82,5 % | 0,75 |
+| diskurs | 93,5 % | 0,90 |
+| reflexion | 90,5 % | 0,75 |
+| entdeckbarkeit | 76,0 % | 0,58 |
+| praxis | 88,0 % | 0,81 |
+| produktart | 87,5 % | 0,85 |
 
 ### KP1 gegen KP2
 
@@ -374,3 +399,27 @@ Ohne zweite Wahl: 2,0 %
 | diagnose-nachsteuerung | 0 (0,0 %) | 1 (0,5 %) |
 | sicherung-vor-anwendung | 2 (1,0 %) | 4 (2,0 %) |
 | angebot-unter-drei | 0 (0,0 %) | 0 (0,0 %) |
+
+### SP1 (200 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| lernprozess | 0,5 % | begriffsaufbau 71 (35,5 %), fertigkeit 30 (15,0 %), werkverstehen 24 (12,0 %), gestalten 23 (11,5 %), urteilen 22 (11,0 %), erfahrung 18 (9,0 %), problemloesen 7 (3,5 %), strategie 4 (2,0 %) |
+| wissensart | 2,5 % | konzept 109 (54,5 %), verfahren 37 (18,5 %), haltung 23 (11,5 %), fakten 12 (6,0 %), strategie 7 (3,5 %), koerperlich 7 (3,5 %) |
+| anforderungsbereich | 5,0 % | zwei 109 (54,5 %), drei 55 (27,5 %), eins 26 (13,0 %) |
+| kompetenzbereich | 8,0 % | fachwissen 59 (29,5 %), erkenntnisgewinnung 39 (19,5 %), gestaltung 30 (15,0 %), kommunikation 22 (11,0 %), bewertung 21 (10,5 %), personal-sozial 13 (6,5 %) |
+| facharbeitsweise | 11,5 % | werken-gestalten 27 (13,5 %), experiment 25 (12,5 %), textarbeit 22 (11,0 %), quellenarbeit 21 (10,5 %), spiel 18 (9,0 %), gespraech 15 (7,5 %), sprachpraxis 11 (5,5 %), recherche 11 (5,5 %), berufspraxis 8 (4,0 %), rechnen-beweisen 8 (4,0 %), bewegungspraxis 6 (3,0 %), modellieren 5 (2,5 %) |
+| aktivitaet | 13,0 % | konstruktiv 77 (38,5 %), interaktiv 56 (28,0 %), aktiv 37 (18,5 %), aufnehmend 4 (2,0 %) |
+| rolle | 30,5 % | begleiten 93 (46,5 %), moderieren 28 (14,0 %), anleiten 14 (7,0 %), erklaeren 4 (2,0 %) |
+| input | 49,5 % | kurz 49 (24,5 %), ausfuehrlich 27 (13,5 %), keiner 25 (12,5 %) |
+| uebung | 50,5 % | einmal 43 (21,5 %), wiederholt 28 (14,0 %), keine 28 (14,0 %) |
+| transfer | 55,5 % | aehnlich 52 (26,0 %), neu 25 (12,5 %), keiner 12 (6,0 %) |
+| komplexitaet | 13,5 % | vernetzt 82 (41,0 %), mehrschrittig 71 (35,5 %), einfach 20 (10,0 %) |
+| kreativitaet | 35,5 % | wiedergabe 67 (33,5 %), eigenes 36 (18,0 %), abwandlung 26 (13,0 %) |
+| perspektiven | 59,5 % | mehrere 47 (23,5 %), eine 23 (11,5 %), rollenuebernahme 11 (5,5 %) |
+| strittigkeit | 28,0 % | unstrittig 80 (40,0 %), deutbar 41 (20,5 %), strittig 23 (11,5 %) |
+| diskurs | 48,0 % | austausch 53 (26,5 %), keiner 30 (15,0 %), argumentieren 21 (10,5 %) |
+| reflexion | 77,5 % | ergebnis 20 (10,0 %), vorgehen 15 (7,5 %), keine 10 (5,0 %) |
+| entdeckbarkeit | 52,0 % | erschliessbar 80 (40,0 %), setzung 16 (8,0 %) |
+| praxis | 7,5 % | theoretisch 109 (54,5 %), praktisch 41 (20,5 %), nachgestellt 22 (11,0 %), echt 13 (6,5 %) |
+| produktart | 28,5 % | notiz 30 (15,0 %), loesung 26 (13,0 %), werkstueck 20 (10,0 %), praesentation 14 (7,0 %), urteil 14 (7,0 %), digital 12 (6,0 %), text 11 (5,5 %), keines 9 (4,5 %), auffuehrung 7 (3,5 %) |
