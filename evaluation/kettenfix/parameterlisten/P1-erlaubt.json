@@ -1,0 +1,126 @@
+{
+ "lernprozess": [
+  "begriffsaufbau",
+  "fertigkeit",
+  "problemloesen",
+  "erfahrung",
+  "urteilen",
+  "gestalten",
+  "werkverstehen",
+  "strategie",
+  "miteinander"
+ ],
+ "wissensart": [
+  "fakten",
+  "konzept",
+  "verfahren",
+  "strategie",
+  "koerperlich",
+  "haltung"
+ ],
+ "anforderungsbereich": [
+  "eins",
+  "zwei",
+  "drei"
+ ],
+ "kompetenzbereich": [
+  "fachwissen",
+  "erkenntnisgewinnung",
+  "kommunikation",
+  "bewertung",
+  "gestaltung",
+  "personal-sozial"
+ ],
+ "facharbeitsweise": [
+  "experiment",
+  "quellenarbeit",
+  "textarbeit",
+  "modellieren",
+  "rechnen-beweisen",
+  "sprachpraxis",
+  "werken-gestalten",
+  "bewegungspraxis",
+  "berufspraxis",
+  "recherche",
+  "spiel",
+  "gespraech"
+ ],
+ "aktivitaet": [
+  "aufnehmend",
+  "aktiv",
+  "konstruktiv",
+  "interaktiv"
+ ],
+ "rolle": [
+  "erklaeren",
+  "anleiten",
+  "moderieren",
+  "begleiten"
+ ],
+ "input": [
+  "keiner",
+  "kurz",
+  "ausfuehrlich"
+ ],
+ "uebung": [
+  "keine",
+  "einmal",
+  "wiederholt"
+ ],
+ "transfer": [
+  "keiner",
+  "aehnlich",
+  "neu"
+ ],
+ "komplexitaet": [
+  "einfach",
+  "mehrschrittig",
+  "vernetzt"
+ ],
+ "kreativitaet": [
+  "wiedergabe",
+  "abwandlung",
+  "eigenes"
+ ],
+ "perspektiven": [
+  "eine",
+  "mehrere",
+  "rollenuebernahme"
+ ],
+ "strittigkeit": [
+  "unstrittig",
+  "deutbar",
+  "strittig"
+ ],
+ "diskurs": [
+  "keiner",
+  "austausch",
+  "argumentieren"
+ ],
+ "reflexion": [
+  "keine",
+  "ergebnis",
+  "vorgehen"
+ ],
+ "entdeckbarkeit": [
+  "erschliessbar",
+  "setzung"
+ ],
+ "praxis": [
+  "theoretisch",
+  "nachgestellt",
+  "praktisch",
+  "echt"
+ ],
+ "produktart": [
+  "loesung",
+  "notiz",
+  "text",
+  "praesentation",
+  "werkstueck",
+  "auffuehrung",
+  "digital",
+  "urteil",
+  "keines"
+ ]
+}

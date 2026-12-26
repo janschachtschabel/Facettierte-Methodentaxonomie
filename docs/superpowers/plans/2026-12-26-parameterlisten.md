@@ -1,0 +1,46 @@
+# Messplan: Welche weiteren Parameter verbessern die Kettenwahl? (26.12.2026)
+
+Festgelegt vor jeder Lesung und Rechnung. Anlass: zwei Listen mit je 50 Parametern, von Sprachmodellen geschätzt. Ihre Zahlen sind Annahmen und
+gehen nicht in die Rechnung ein.
+
+## Fragen
+
+1. Welche Parameter beider Listen erkennt die FMT schon, welche fehlen? (`evaluation/kettenfix/parameterlisten/katalog.json`)
+2. Welche davon sagen etwas über die passende Kette, allein und zusätzlich zu den neun heutigen Merkmalen?
+3. Tragen die zehn genannten Wechselwirkungen mehr als die Summe ihrer Teile?
+4. Hilft es, jeder Kette typische Merkmalswerte zuzuordnen und als Startgewichte zu nutzen?
+5. Wer liest ein Merkmal am besten: GeistBERT, Sprachmodell, Wortmuster oder eine Mischung?
+
+## Daten
+
+- Fälle: 2.028 WLO-Einträge (x) und 490 geschriebene Fälle (q, s) aus dem Training. Kein Testfall.
+- Merkmale: Sonnet 5.6 liest die neun heutigen Merkmale (Auftrag `llm/neun-merkmale-grundlage-AUFTRAG.md`) und die 51 neuen (Blöcke P1 bis P3), jeder
+  Block in einem eigenen Aufruf. Die sechs und die sieben früher gelesenen Merkmale liegen vor.
+- Kette: Opus 5.6 liest sie in einem eigenen Aufruf (Auftrag wie `llm/kette-AUFTRAG.md`, 38 Ketten), mit erster und zweiter Wahl. Damit stammen
+  Merkmal und Kette weder aus derselben Antwort noch vom selben Modell. Passend heißt: erste oder zweite Wahl von Opus.
+- Stabilität: 200 Fälle werden je Block und bei der Kette zweimal gelesen.
+- Kettenprofile: Opus 5.6 nennt je Kette typische und unpassende Werte, zweimal, ohne Fälle zu sehen (`profil-AUFTRAG.md`).
+
+## Auswahl und Bestätigung
+
+- Ein fester Drittelteil der Fälle (`bestaetigung` in `parameterlisten.py`) dient nur der Bestätigung.
+- Auswahl auf den übrigen zwei Dritteln: logistische Regression (C = 1) mit den neun Merkmalen gegen neun plus Kandidat, fünffach geprüft, drei
+  Mischungen. Maß ist der Gewinn an Log-Wahrscheinlichkeit der Opus-Kette je Fall, gepaart. Benjamini-Hochberg über alle Kandidaten und
+  Wechselwirkungen, Falschfundrate 10 %, einseitig.
+- Bestätigung: gelernt auf der Auswahl, geprüft auf dem Drittel. Bestätigt ist ein Kandidat, wenn der 95-%-Bereich des Gewinns über null liegt.
+- Berichtet wird immer auch der Anteil passender Ketten.
+- In die App kommt ein Merkmal nur, wenn die bestätigten Merkmale zusammen den Anteil passender Ketten im Bestätigungsteil heben (Punktwert
+  mindestens +1 und Gewinn an Log-Wahrscheinlichkeit gesichert) und die App es lesen kann.
+- Startgewichte aus Profilen: Mischgewicht und Glättung nur auf der Auswahl festgelegt, dann bestätigt. Getrennt nach häufigen und seltenen Ketten
+  (unter 20 Fälle).
+
+## Leser je Merkmal
+
+- 400 WLO-Fälle, die GeistBERT in der Entwicklungsfassung nicht gelernt hat. Leser: GeistBERT, Sonnet, Haiku, Wortmuster (Zeichen- und Wortfolgen,
+  ohne diese Fälle gelernt). Vergleichsmaß: eigene Lesung von Opus 5.6.
+- Mischgewichte je Merkmal in Schritten von 0,25, gewählt nach Log-Wahrscheinlichkeit, fünffach geprüft. Vergleich mit der heutigen Regel (je zur
+  Hälfte) und mit dem besten Einzelleser, je Merkmal und an der Kette.
+
+## Testsatz
+
+Die 710 Testfälle bleiben unberührt, bis eine Änderung nach diesen Regeln feststeht. Dann wird sie dort genau einmal gemessen.
