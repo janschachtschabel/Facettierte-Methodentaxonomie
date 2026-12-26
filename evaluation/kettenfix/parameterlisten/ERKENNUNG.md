@@ -1,6 +1,6 @@
 # Welche Merkmale der Taxonomie erkennt die App aus der Eingabe? (26.12.2026)
 
-Grundlage sind die 54 Anfragefelder in `data/fmt4/facetten.json` und der Programmstand main 503f02e2 (`zuordnung.ts`, `textsignale.ts`,
+Grundlage sind die damals 54 Anfragefelder in `data/fmt4/facetten.json` und der Programmstand main 503f02e2 (`zuordnung.ts`, `textsignale.ts`,
 `stundenleser.ts`). „Regeln“ sind feste Wortmuster. Wie treffsicher ein Muster ist, sagt die Tabelle nicht. Ein Sprachmodell kann alle Felder füllen.
 
 | Stand ohne Sprachmodell | Felder |
@@ -12,6 +12,9 @@ Grundlage sind die 54 Anfragefelder in `data/fmt4/facetten.json` und der Program
 | nur Regeln, Überprüfung (2) | nachweis, bewertet |
 | nichts (7) | feedback, sequenz, rolle, dqr, vorhanden, raumBietet, fachausstattungArt |
 | keine Eigenschaft der Eingabe (3) | text, variante, bevorzugt |
+
+Seit dem Nachmittag gibt es acht weitere Felder (lernprozess, wissensart, kompetenzbereich, facharbeitsweise, strittigkeit, diskurs, praxis, verfahren). Ein
+Sprachmodell und die Nutzenden können sie angeben. GeistBERT liest sie erst nach einem weiteren Training.
 
 Dazu kommen Angaben, die die Taxonomie für Anfragen vorsieht, aber noch nicht oder nur teilweise als Feld führt (`szenario_vorgesehen`): Auftrag zu
 Test oder Benotung, Grenze für Offenlegung, Teilgruppen mit Bedarf, Wahlmöglichkeiten der Lernenden, Handlung der Lehrkraft, Zweck des Nachweises,
