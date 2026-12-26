@@ -44,14 +44,16 @@ class Zusatzmerkmale(unittest.TestCase):
         self.assertGreater(mit['gewichte']['ansatz=uebung'][u], mit['gewichte']['ansatz=uebung'][k])
         self.assertEqual(ohne['faelle'], mit['faelle'])
 
-    def test_neue_lesungen_ersetzen_kette_und_merkmale(self):
-        neu = self.ordner / 'neun.jsonl'
-        neu.write_text(json.dumps({'fall': 'x-1', 'm': {**{k: [v, 1] for k, v in WERTE.items()}, 'zielart': ['bewegung', 2], 'handlung': None}}) + '\n', encoding='utf8')
+    def test_aufsatz_lernt_an_den_getrennten_lesungen(self):
+        """Mit umgedrehten Ketten der getrennten Lesung drehen sich die Gewichte des Aufsatzes, die Grundtabelle nicht."""
         kette = self.ordner / 'kette.jsonl'
-        kette.write_text(json.dumps({'fall': 'x-1', 'kette': 'erkundung', 'zweite': ''}) + '\n', encoding='utf8')
-        alt, t = self.lerne('--gold=0.001'), self.lerne('--gold=0.001', f'--neun={neu}', f'--ketten={kette}')
-        e = t['ketten'].index('erkundung')
-        self.assertGreater(t['gewichte']['zielart=bewegung'][e], alt['gewichte']['zielart=bewegung'][e] + 0.1)
+        kette.write_text(''.join(json.dumps({'fall': f'u-{i}', 'kette': ['uebungssequenz', 'konzeptaufbau'][i % 2]}) + '\n' for i in range(40)), encoding='utf8')
+        optionen = [f'--zusatzlesung={self.ordner / "zusatz.jsonl"}', '--gold=1', '--aufsatz=ansatz']
+        a, b = self.lerne(*optionen), self.lerne(*optionen, f'--ketten={kette}')
+        u = a['ketten'].index('uebungssequenz')
+        self.assertGreater(a['gewichte']['ansatz=uebung'][u], 0)
+        self.assertLess(b['gewichte']['ansatz=uebung'][u], 0)
+        self.assertEqual(a['achsen'], b['achsen'])
 
     def test_aufsatz_laesst_die_grundtabelle_stehen(self):
         lesung = f'--zusatzlesung={self.ordner / "zusatz.jsonl"}'

@@ -56,3 +56,17 @@ Daraus zwei Änderungen, jede wird **einmal** am Testsatz gemessen. Festgelegt a
    Sonnet) die alten Etiketten. Gewicht eines Gold-Falls 10 statt 50. Messung mit `zwei_leser.py --gegen=<bisherige Tabellen>`, Tabellen je Gruppe ohne deren Fälle.
 2. **Aufsatz mit den acht übrigen Merkmalen:** auf der fertigen Grundtabelle gelernt (`--aufsatz`, Strafe 3), damit sich ohne Sprachmodell nichts ändert. Messung,
    sobald die acht Merkmale an den Testfällen gelesen sind.
+
+### Ergebnis Änderung 1 und neue Fassung von Änderung 2 (18:20 Uhr)
+
+Änderung 1 ist **verworfen**. Am Testsatz mit GeistBERTs Lesung 75,8 statt 77,3 % (−1,5, −3,0 bis 0,0), Haiku und GeistBERT 81,0 statt 82,3 % (−1,3, −3,2 bis 0,7),
+Sonnet 79,7 statt 79,4 %. Der Vorteil an den Falten kam wohl daher, dass die Tabelle Opus' Lesart der Ketten lernte, an der dort auch gemessen wurde.
+
+Lehre: Eine Tabelle wird außerhalb des Testsatzes an **zwei** Etiketten geprüft (Opus und die bisherigen: Sonnet getrennt oder Gold). Änderung 2 ist deshalb neu festgelegt, vor
+jeder Messung an den Testfällen:
+
+- Grundtabelle wie ausgeliefert (Gewichte und Etiketten unverändert), dazu der Ansatz.
+- Aufsatz mit den acht Merkmalen, Strafe 3, gelernt an den bisherigen Etiketten (Gold, sonst Sonnets getrennte Kette `K-sonnet.jsonl`) und den Lesungen N, P1, P3.
+- An den Falten +4,4 Punkte (±1,4) gegen Opus und +4,6 (±1,4) gegen die bisherigen Etiketten, im Bestätigungsdrittel +5,4 (±1,9) und +5,2 (±1,9), jeweils
+  gegen die heutige Tabelle und mit bekannten Werten.
+- Messung einmal mit `zwei_leser.py --gegen --ansatz --sonnet --haiku`, dazu gegen Opus' Kette der Testfälle (`--ketten`). Maßgeblich bleibt das Gold-Etikett.

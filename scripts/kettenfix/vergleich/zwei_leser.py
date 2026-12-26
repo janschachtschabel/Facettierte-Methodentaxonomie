@@ -1,11 +1,13 @@
 """Zwei Lesungen derselben Merkmale zusammen: Ergänzen sich ein Sprachmodell und der Stundenleser bei der Kettenwahl?
 
   python scripts/kettenfix/vergleich/zwei_leser.py <Ordner der Tabellen> <vorhersagen.jsonl> [<weitere Seeds> …] [--gegen=<Ordner früherer Tabellen>] [--ansatz=<merkmale-uebrige.jsonl>]
+      [--sonnet=<TZ.jsonl>] [--haiku=<TZH.jsonl>] [--ketten=<TK.jsonl>]
 
 Tabellen: kw-pf.json, kw-w.json und kw-s2.json, jeweils ohne die geprüfte Gruppe des Testsatzes gelernt (trainiere_werte.py). Jede Lesung zählt zur
 Hälfte, der Stundenleser mit seinen Wahrscheinlichkeiten. Das Verhältnis wurde an den Entwicklungsfällen festgelegt, nicht hier.
 Kennt die Tabelle den Ansatz, zählt GeistBERTs Lesung mit, Sonnets nur mit --ansatz; Haiku hat ihn am Testsatz nicht gelesen. --gegen misst dieselben
-Lesungen auch mit den früheren Tabellen und nennt den Unterschied je Fall gepaart.
+Lesungen auch mit den früheren Tabellen und nennt den Unterschied je Fall gepaart. --sonnet und --haiku nennen Lesungen der weiteren Merkmale (Z-AUFTRAG.md) am Testsatz;
+GeistBERT kennt diese Merkmale nicht. --ketten misst zusätzlich gegen die erste und zweite Kette einer getrennten Lesung statt gegen das Gold-Etikett.
 """
 import json
 import os
@@ -32,9 +34,13 @@ def vorhersage(v, merkmale):
     return {k: [x for x in werte(v[k]) if x[0] != 'keine-angabe'] for k in merkmale if v.get(k)}
 
 
-def sonnet_ansatz(lesung):
+def ansatz_gelesen(lesung):
     v = lesung['m'].get('ansatz')
     return {'ansatz': [(w, 1) for w in v[0]] if v else []}
+
+
+def weitere_gelesen(lesung, merkmale):
+    return {k: [(lesung['m'][k][0], 1)] if lesung['m'].get(k) else [] for k in merkmale}
 
 
 def lade_tabellen(ordner):
@@ -45,11 +51,17 @@ def lade_tabellen(ordner):
     return tabellen
 
 
-def main(ordner, dateien, gegen=None, ansatz=None):
+def main(ordner, dateien, gegen=None, ansatz=None, sonnet=None, haiku=None, ketten=None):
     fassungen = [lade_tabellen(x) for x in (ordner, gegen) if x]
     ansaetze = lies(ansatz) if ansatz else {}
-    gold, sonnet, seeds = gold_faelle(), lies(E, 'llm', 'neun-merkmale-sonnet-zweifach.jsonl'), [lies(d) for d in dateien]
-    faelle = [f for f in gold if f in sonnet and all(f in s for s in seeds)]
+    mehr = {name: lies(p) if p else {} for name, p in (('Haiku', haiku), ('Sonnet', sonnet))}
+    gold, neun, seeds = gold_faelle(), lies(E, 'llm', 'neun-merkmale-sonnet-zweifach.jsonl'), [lies(d) for d in dateien]
+    faelle = [f for f in gold if f in neun and all(f in s for s in seeds)]
+
+    if ketten:
+        k = lies(ketten)
+        for f in faelle:
+            gold[f]['ok'] = {k[f]['kette'], k[f].get('zweite')} - {'', None}
 
     def treffer(lesung, t=0):
         return [float(rangfolge(fassungen[t][gruppe(f)], lesung(f))[0][0] in gold[f]['ok']) for f in faelle]
@@ -76,7 +88,10 @@ def main(ordner, dateien, gegen=None, ansatz=None):
     geistbert = mittel(modell)
     zeile('GeistBERT', geistbert)
     frueher('GeistBERT', geistbert, mittel, modell)
-    for name, lesung in (('Haiku', lambda f: {k: [(v, 1)] for k, v in gold[f]['m'].items() if v}), ('Sonnet', lambda f: {**{k: [(sonnet[f]['m'][k][0], 1)] for k in MERKMALE}, **(sonnet_ansatz(ansaetze[f]) if f in ansaetze else {})})):
+    for name, lesung in (('Haiku', lambda f: {k: [(v, 1)] for k, v in gold[f]['m'].items() if v}), ('Sonnet', lambda f: {**{k: [(neun[f]['m'][k][0], 1)] for k in MERKMALE}, **(ansatz_gelesen(ansaetze[f]) if f in ansaetze else {})})):
+        if mehr[name]:
+            acht = sorted({m for d in mehr[name].values() for m in d['m']})
+            lesung = lambda f, neun_=lesung, name=name: {**neun_(f), **weitere_gelesen(mehr[name][f], acht)}
         allein = treffer(lesung)
         zeile(name, allein)
         frueher(name, allein, treffer, lesung)

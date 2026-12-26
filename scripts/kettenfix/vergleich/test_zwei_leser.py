@@ -1,6 +1,6 @@
 import unittest
 
-from zwei_leser import halb, sonnet_ansatz, vorhersage
+from zwei_leser import ansatz_gelesen, halb, vorhersage, weitere_gelesen
 
 
 class Halb(unittest.TestCase):
@@ -20,9 +20,12 @@ class Ansatz(unittest.TestCase):
     def test_vorhersage_mit_allen_wahrscheinlichkeiten_ab_einem_prozent(self):
         self.assertEqual(vorhersage({'ansatz': {'werte': [], 'p': {'offen': .2, 'uebung': .004}}}, ['ansatz']), {'ansatz': [('offen', .2)]})
 
-    def test_sonnet_ansatz(self):
-        self.assertEqual(sonnet_ansatz({'m': {'ansatz': [['forschend', 'offen'], 2]}}), {'ansatz': [('forschend', 1), ('offen', 1)]})
-        self.assertEqual(sonnet_ansatz({'m': {'ansatz': None}}), {'ansatz': []})
+    def test_weitere_merkmale_fehlende_bleiben_leer(self):
+        self.assertEqual(weitere_gelesen({'m': {'diskurs': ['keiner', 1]}}, ['diskurs', 'praxis']), {'diskurs': [('keiner', 1)], 'praxis': []})
+
+    def test_ansatz_gelesen(self):
+        self.assertEqual(ansatz_gelesen({'m': {'ansatz': [['forschend', 'offen'], 2]}}), {'ansatz': [('forschend', 1), ('offen', 1)]})
+        self.assertEqual(ansatz_gelesen({'m': {'ansatz': None}}), {'ansatz': []})
 
 
 if __name__ == '__main__':
