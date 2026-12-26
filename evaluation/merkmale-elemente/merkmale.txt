@@ -1,0 +1,502 @@
+// Quelle des Merkmalskatalogs. bau.py macht daraus katalog.json, die Aufträge und die Tabellen.
+// Kopfzeile: # kennung | Name | Frage an den Text | Frage an das Element | Facette (FMT 4.1) oder neu | Weg | Seite | Werte
+// Frage an das Element: = heißt wie beim Text.  Seite: B beide, E nur Element, T nur Text.  Werte: 1 = einer je Text, n = mehrere.
+// Weg (wie der Wert aus dem Text kommt): lernen, muster, sprachmodell, name, rueckfrage, rechnen, katalog.
+// Ohne Wertzeilen gelten die Werte aus der bisherigen Quelle (P1 bis P3, Block M, neun Stundenmerkmale, Vokabular).
+
+== Ziel und Anspruch
+# zielart | Art des Lernziels | Welche Art Lernziel hat die Stunde? | Für welche Art Lernziel ist das Element gemacht? | objective.kind | lernen | B | 1
+# lernzielniveau | Lernzielniveau | Welche Stufe des Denkens verlangt das Hauptziel? | = | objective.process | lernen | B | 1
+erinnern: Gelerntes wiedergeben
+verstehen: in eigenen Worten erklären, Beispiele finden
+anwenden: ein bekanntes Vorgehen ausführen
+analysieren: zerlegen, vergleichen, Zusammenhänge herausarbeiten
+bewerten: nach Maßstäben urteilen
+erschaffen: etwas Neues entwerfen
+# kompetenzbereich | Kompetenzbereich | | = | lesson.competence_area | lernen | B | 1
+# wissensart | Wissensart | | = | task.knowledge_type | lernen | B | 1
+# lernprozess | Art des Lernens | | = | lesson.learning_process | lernen | B | 1
+# anforderungsbereich | Anforderungsbereich | | = | task.demand_level | lernen | B | 1
+# begleitziel | Ziel jenseits des Fachs | Gibt es ein ausdrückliches Ziel jenseits des Fachs? | Welches Ziel jenseits des Fachs fördert das Element gezielt? | objective.companion | lernen | B | n
+interesse: Interesse oder Freude wecken
+haltung: Einstellung oder Wert
+gemeinschaft: Zusammenhalt, Umgang miteinander
+selbstvertrauen: sich etwas zutrauen
+sprache: Sprachkönnen neben dem Fachziel
+zusammenarbeiten: Teamarbeit als eigenes Lernziel
+selbstregulation: das eigene Lernen planen und steuern
+keines: rein fachlich
+# stoffumfang | Stoffumfang | | = | neu | lernen | B | 1
+# komplexitaet | Komplexität | | Mit wie verwickelten Gegenständen kommt das Element zurecht? | scenario.complexity | lernen | B | 1
+# sprachanforderung | Sprachliche Anforderung | | = | neu | lernen | B | n
+# zerlegbarkeit | Zerlegbarkeit des Themas | | Braucht das Element ein Thema, das sich in Teile zerlegen lässt? | neu | lernen | B | 1
+teilbar: in unabhängige Teile
+ganz: die Teile bauen aufeinander auf
+# strittigkeit | Strittigkeit | | Welche Art von Sache braucht das Element? | lesson.contestedness | lernen | B | 1
+# entdeckbarkeit | Entdeckbarkeit | Können die Lernenden den Inhalt durch eigenes Untersuchen oder Nachdenken herausfinden? | Verlangt das Element einen Inhalt, den man selbst herausfinden kann? Kern nur, wenn es sonst nicht funktioniert. | neu | lernen | B | 1
+erschliessbar: durch Untersuchen, Vergleichen oder Nachdenken zu finden
+setzung: Namen, Festlegungen oder Regeln, die man mitteilen muss
+# lernfunktion | Funktion im Lernprozess | Wofür ist der Schritt oder die Stunde da? | Welche Funktion im Lernprozess erfüllt das Element? | method.function | rechnen | E | n
+orientierung: Ziel klären, Vorwissen aktivieren, Interesse wecken
+erwerb: neue Information aufnehmen
+verstehen: Zusammenhänge aufbauen, ein Konzept durcharbeiten
+problemloesen: Wissen auf neuartige Probleme übertragen
+konsolidierung: durch Abruf und Übung behalten und geläufig machen
+anwendung: Wissen nutzen, ein Produkt erstellen
+metakognition: das eigene Lernen planen, überwachen, bewerten
+diagnose: den Lernstand sichtbar machen
+# stundenfunktion | Stelle im Lernweg | Welche Stelle im Lernweg hat die Stunde? | An welcher Stelle im Lernweg passt das Element? | lesson.function | lernen | B | 1
+# voraussetzung | Was vorher da sein muss | | Welcher Lernzustand muss vorher erreicht sein? | learning_state.requires | katalog | E | n
+nichts: ohne besondere Voraussetzung einsetzbar
+vorwissen-aktiviert: Vorwissen ist aktiviert
+problem-erschlossen: das Problem ist verstanden
+erstwissen: erstes Wissen ist da, aber nicht gesichert
+konzept-gesichert: der Zusammenhang ist verstanden und gesichert
+verfahren-gelaeufig: das Verfahren sitzt
+eigene-arbeiten: eigene Lösungen, Texte oder Produkte liegen vor
+# wirkung | Was danach da ist | | Welcher Lernzustand ist danach erreicht? | learning_state.produces | katalog | E | n
+vorwissen-aktiviert: Vorwissen ist aktiviert
+fehlvorstellungen-sichtbar: falsche Vorstellungen sind sichtbar
+problem-erschlossen: das Problem ist verstanden
+loesungsversuche: eigene Lösungsversuche liegen vor
+erstwissen: erstes Wissen ist da, aber nicht gesichert
+konzept-gesichert: der Zusammenhang ist verstanden und gesichert
+verfahren-gelaeufig: das Verfahren sitzt
+wissen-gefestigt: Wissen ist durch Abruf oder Übung gefestigt
+produkt-transfer: ein Produkt liegt vor oder Übertragung ist gezeigt
+lernstand-bekannt: der Lernstand ist bekannt
+lernen-reflektiert: das eigene Lernen ist durchdacht
+koerper-trainiert: die körperliche Leistung ist trainiert
+
+== Anstoß und Weg zum Wissen
+# ausgangspunkt | Ausgangspunkt | Wovon geht die Hauptarbeit aus? | = | lesson.starting_point | lernen | B | 1
+# anlass | Anlass | Woraus entsteht die Stunde? | = | neu | lernen | B | 1
+fachinhalt: ein Thema, Begriff oder Verfahren des Fachs
+werk: ein bestimmter Text, ein Kunstwerk, ein Film oder eine Quelle
+lebenssituation: eine Alltags-, Berufs- oder Handlungssituation, die bewältigt werden soll
+gruppensituation: etwas in der Lerngruppe selbst, etwa Kennenlernen oder Konflikt
+vorhaben: ein geplantes Produkt, Projekt oder Ereignis
+# aufhaenger | Anstoß am Anfang | | Wodurch stößt das Element das Lernen an? | neu | lernen | B | 1
+leitfrage: eine ausformulierte Frage
+phaenomen: eine Beobachtung oder ein Widerspruch
+auftrag: ein Auftrag oder Problem
+geschichte: Erzählung, Bild, Lied, Film
+keiner: kein besonderer Anstoß
+# problemfunktion | Rolle eines Problems oder Falls | Welche Rolle spielt ein Problem oder Fall? | = | neu | lernen | B | 1
+keine: es kommt kein Problem oder Fall vor
+aufhaenger: es weckt nur Interesse, danach wird erklärt
+lernanlass: um es zu lösen, müssen sich die Lernenden neues Wissen erarbeiten
+anwendung: bekanntes Wissen wird daran angewendet
+# erkenntnisweg | Weg zum neuen Wissen | Wie kommen die Lernenden zu neuem Wissen? | = | neu | lernen | B | 1
+vermittelt: Lehrkraft, Text oder Film erklären es
+beispiel-zur-regel: aus Beispielen selbst eine Regel oder ein Muster ableiten
+untersuchen: eine Frage mit Versuch, Daten oder Quellen klären
+problem-loesen: beim Lösen eines Problems das nötige Wissen erarbeiten
+vormachen: zusehen und nachmachen
+erleben: etwas erleben und danach auswerten
+austausch: im Gespräch oder durch Erklären voneinander lernen
+umdenken: eine falsche oder zu einfache Vorstellung wird widerlegt und ersetzt
+nichts-neues: es wird geübt, gesammelt, geprüft oder reflektiert
+# reihenfolge | Erklären oder Tun zuerst | Was kommt bei der Hauptsache zuerst? | = | sequencing.order | lernen | B | 1
+erklaerung-zuerst: erst wird erklärt oder vorgemacht, danach damit gearbeitet
+aufgabe-zuerst: erst Aufgabe, Problem oder Fall, danach die Erklärung
+erkunden-zuerst: erst frei probieren, beobachten, untersuchen, danach benennen
+nur-anwendung: nichts Neues, Bekanntes wird abgerufen, geübt oder angewendet
+# untersuchung | Anteil an einer Untersuchung | Welchen Teil einer Untersuchung übernehmen die Lernenden? | = | neu | lernen | B | 1
+keine: es wird nichts untersucht
+zusehen: eine Vorführung wird beobachtet
+nach-anleitung: selbst durchführen, Frage und Weg sind vorgegeben
+selbst-geplant: eigene Vermutungen aufstellen und den Weg selbst planen
+# input | Neuer Input | | Wie viel neuen Input gibt das Element? | neu | lernen | B | 1
+# wissensquelle | Woher das Wissen kommt | Woher kommt das Wissen, mit dem gearbeitet wird? | = | neu | lernen | B | n
+lehrkraft: Erklärung oder Vorführung der Lehrkraft
+bereitgestellt: vorbereitete Texte, Filme, Materialien
+selbst-gesucht: eigene Suche in Büchern, Internet, bei Fachleuten
+mitlernende: die anderen Lernenden
+eigene-daten: eigene Beobachtung, Messung, Befragung
+eigenes-wissen: Vorwissen, Ideen oder Erfahrungen
+# fehlvorstellungen | Falsche Vorstellungen | | Arbeitet das Element gezielt mit falschen Vorstellungen oder Fehlern? | neu | sprachmodell | B | 1
+ja: typische Fehler oder falsche Vorstellungen werden aufgegriffen
+nein: sie spielen keine besondere Rolle
+# aktivierung | Vorwissen aufgreifen | | Greift das Element Vorwissen ausdrücklich auf? | neu | lernen | B | 1
+ja: Vorwissen wird gesammelt oder genutzt
+nein: es beginnt ohne
+# vorlauf | Vorbereitung vor der Stunde | Arbeiten die Lernenden vor der Stunde selbst Inhalt auf? | Setzt das Element voraus, dass die Lernenden vorher selbst Inhalt aufnehmen? | lesson.pre_phase | lernen | B | 1
+# erfahrungslernen | Lernen durch Erfahrung | | = | neu | lernen | B | 1
+# reflexion | Nachdenken über | | = | neu | sprachmodell | B | 1
+# transfer | Übertragung | | = | neu | sprachmodell | B | 1
+# uebung | Rolle des Übens | | = | neu | sprachmodell | B | 1
+# verteilung | Verteilung über die Zeit | Findet es an einem Termin statt oder kehrt es wieder? | = | sequencing.spacing | muster | B | 1
+am-stueck: an einem Termin
+verteilt: über mehrere Termine mit Abstand wiederholt oder fortgeführt
+# aufgabenmischung | Mischung der Aufgaben | | Folgen gleichartige oder gemischte Aufgaben aufeinander? | sequencing.blocking | katalog | E | 1
+gleichartig: gleiche Aufgaben hintereinander
+gemischt: verschiedene Aufgabentypen wechseln sich ab
+# ansatz | Ansatzfeld | Welchem Feld lässt sich das Vorgehen zuordnen? | = | method.approach | lernen | B | n
+
+== Tätigkeit und Gegenstand
+# hauptarbeitsform | Hauptarbeitsform | Was tun die Lernenden die meiste Zeit? | = | lesson.main_activity | lernen | B | 1
+# handlung | Lernhandlung | Welche beobachtbare Handlung der Lernenden trägt die Stunde? | Welche beobachtbaren Handlungen der Lernenden tragen das Element? Höchstens drei als Kern. | performance.action | lernen | B | 1
+# handlungsfolge | Handlungsfolge | Welche Tätigkeiten der Lernenden folgen aufeinander? | Welche Tätigkeiten der Lernenden folgen im Element aufeinander? In der Reihenfolge nennen. | neu | sprachmodell | B | n
+aufnehmen: Erklärung, Text oder Vorführung aufnehmen
+sammeln: Ideen, Wissen oder Fragen sammeln
+erkunden: ausprobieren, beobachten, untersuchen
+erarbeiten: sich Inhalt selbst erschließen
+ueben: anwenden und wiederholen
+herstellen: schreiben, bauen, gestalten
+austauschen: Ergebnisse oder Gedanken austauschen
+vorstellen: anderen zeigen oder vortragen
+diskutieren: Positionen begründen und abwägen
+sichern: Ergebnisse festhalten und ordnen
+reflektieren: über Ergebnis oder Vorgehen nachdenken
+ueberpruefen: Lernstand oder Ergebnis prüfen
+# facharbeitsweise | Fachliche Arbeitsweise | | = | lesson.disciplinary_practice | lernen | B | n
+# aktivitaet | Aktivitätsmodus | | = | engagement.icap | lernen | B | 1
+# kreativitaet | Eigenes | | = | neu | lernen | B | 1
+# arbeitsgegenstand | Arbeitsgegenstand | Woran hängt die meiste Arbeitszeit? | = | lesson.work_object | lernen | B | 1
+# ausdruck | Form des Arbeitens | | = | neu | lernen | B | n
+# repraesentation | Darstellungsebene | Auf welcher Ebene wird gearbeitet? | = | representation.form | lernen | B | n
+enaktiv: handelnd am Gegenstand
+ikonisch: mit Bild, Grafik, Modell, Film
+symbolisch: mit Sprache, Schrift, Formel
+# diskurs | Gespräch untereinander | | = | lesson.discourse | lernen | B | 1
+# perspektiven | Sichtweisen | | = | neu | lernen | B | 1
+# weltbezug | Weltbezug | Womit setzen sich die Lernenden auseinander? | = | world.reference | lernen | B | n
+gegenstand: mit einer Sache oder einem Material
+selbst: mit sich selbst
+andere: mit anderen Menschen in der Gruppe
+gesellschaft: mit Politik, Kultur, Umwelt
+# praxis | Praxisnähe | | = | lesson.practice_proximity | lernen | B | 1
+# anwendungsfeld | Bezug zur Wirklichkeit | | = | task.context | lernen | B | 1
+# spielform | Spiel oder Simulation | Welche Rolle spielt ein Spiel? | = | neu | lernen | B | 1
+keine: es wird nicht gespielt
+spielelemente: Punkte, Wettbewerb oder Rätsel in einer Aufgabe
+regelspiel: ein Spiel mit festen Regeln trägt die Arbeit
+rolle: Personen oder Figuren werden gespielt
+simulation: ein System oder Ablauf wird mit Entscheidungen und Folgen nachgestellt
+freispiel: freies Spiel ohne feste Vorgabe
+# verfahren | Unterrichtsverfahren | | Zu welcher Gruppe von Verfahren gehört das Element? | lesson.named_procedure | lernen | B | 1
+
+== Wer bestimmt
+# anleitung | Anleitungsgrad | Wie viel wird vorgegeben, bevor die Lernenden arbeiten? | = | guidance.level | lernen | B | 1
+explizit: alles Nötige wird erklärt oder vorgemacht
+geleitet: eigene Erarbeitung mit Hinweisen und Struktur
+offen: eigene Erarbeitung ohne inhaltliche Hilfen
+# entscheidungsrecht | Entscheidungsrecht insgesamt | Wer entscheidet über Thema, Weg oder Produkt? | = | decision.authority | lernen | B | 1
+lehrkraft: alles Wesentliche ist vorgegeben
+auswahl: die Lernenden wählen aus Vorgaben
+lernende: die Lernenden entscheiden Wesentliches selbst
+# themenwahl | Wahl von Thema oder Frage | Wer bestimmt Thema oder Frage? | = | decision.authority (Inhalt) | lernen | B | 1
+lehrkraft: Thema und Frage sind vorgegeben
+auswahl: die Lernenden wählen aus einer Liste oder innerhalb eines Rahmens
+lernende: sie bringen Thema oder Frage selbst ein
+# loesungsweg | Vorgabe des Wegs | Wie fest ist der Lösungs- oder Arbeitsweg vorgegeben? | = | task.solution_path | lernen | B | 1
+vorgegeben: der Weg steht fest
+waehlbar: die Lernenden wählen aus Wegen
+selbst-entwickeln: sie finden den Weg selbst
+# ablaufwahl | Wahl von Reihenfolge und Tempo | Wer bestimmt Reihenfolge und Tempo? | = | decision.authority (Organisation) | lernen | B | 1
+lehrkraft: Reihenfolge und Zeit sind für alle gleich
+teilweise: ein Teil ist frei, etwa die Reihenfolge der Stationen
+lernende: jede Person teilt sich Arbeit und Zeit selbst ein
+# problemstruktur | Offenheit des Ergebnisses | Welche Art Lösung verlangt die Hauptaufgabe? | = | task.structure | lernen | B | 1
+eine-loesung: es gibt ein richtiges Ergebnis
+mehrere-loesungen: mehrere vertretbare Lösungen oder Deutungen, die begründet werden
+offen: das Ergebnis legen die Lernenden selbst fest
+keine-loesung: es geht um Aufnehmen, Erleben, Bewegen oder Austausch
+# rolle | Rolle der Lehrkraft | | = | teacher.role | lernen | B | 1
+# regelung | Festigkeit des Ablaufs | | = | neu | lernen | B | 1
+# lernwegorganisation | Ordnung der Arbeit im Ganzen | | = | neu | lernen | B | 1
+# phasenfolge | Eigener Ablauf | | Bringt das Element einen eigenen Ablauf mit? | neu | lernen | B | 1
+keine: nein, ein einzelner Schritt
+teilweise: zwei oder drei Schritte
+vollstaendig: ein ganzer Ablauf vom Einstieg bis zum Abschluss
+
+== Zusammenarbeit
+# sozialform | Sozialform | Welche Sozialform hat die Hauptarbeit? | = | lesson.social_form | lernen | B | 1
+plenum: alle gemeinsam
+einzeln: jede Person für sich
+partner: zu zweit
+gruppen-gleich: Gruppen mit gleicher Aufgabe
+gruppen-arbeitsteilig: Gruppen mit verschiedenen Teilen
+stationen: Stationen oder Lernzirkel
+# wer-mit-wem | Wer arbeitet mit wem | Wer arbeitet hauptsächlich mit wem? | = | activity.grouping | lernen | B | 1
+# sozialformwechsel | Wechsel der Sozialform | | = | neu | lernen | B | 1
+keiner: sie bleibt gleich
+allein-dann-austausch: erst allein, dann zu zweit oder in der Gruppe
+gruppe-dann-plenum: erst Paare oder Gruppen, dann alle
+stufenweise: allein, dann zu zweit oder in der Gruppe, dann alle
+neue-gruppen: die Gruppen werden zwischendurch neu gemischt
+# zusammenarbeit | Bedeutung der Zusammenarbeit | Welche Rolle spielt das gemeinsame Arbeiten? | = | cooperation.condition | lernen | B | 1
+strukturiert: feste Rollen oder geregelter Wechsel, jede Person trägt etwas bei
+einfach: Partner- oder Gruppenarbeit ohne besondere Regelung
+gemeinschaft: Miteinander, Regeln oder Konflikte sind selbst das Thema
+keine: einzeln oder im Plenum
+# abhaengigkeit | Gegenseitige Abhängigkeit | | = | cooperation.condition | lernen | B | 1
+# lernendenrolle | Rollen der Lernenden | | = | neu | lernen | B | n
+# arbeitsteilung | Arbeitsteilung | | = | neu | lernen | B | 1
+# informationsverteilung | Verteilung der Information | | = | neu | lernen | B | 1
+# informationsfluss | Fluss der Information | Wie fließen Informationen zwischen den Beteiligten? | = | neu | sprachmodell | B | 1
+einseitig: von einer Seite zu den anderen
+gegenseitig: hin und her
+weitergereicht: Beiträge wandern weiter und werden ergänzt
+zusammenlaufend: viele Beiträge kommen an einer Stelle zusammen
+keiner: jede Person bleibt bei ihrer Arbeit
+# wechselprinzip | Was wechselt | Was wechselt während der Arbeit? | = | neu | sprachmodell | B | n
+nichts: es bleibt alles gleich
+partner: die Gesprächspartner
+gruppen: die Gruppen werden neu gebildet
+stationen: Personen gehen zu anderen Stationen oder Ergebnissen
+material: Blätter, Aufgaben oder Gegenstände wandern
+rollen: die Rollen
+# beteiligung | Gleichzeitige Beteiligung | | = | neu | lernen | B | 1
+# gruppenbildung | Bildung der Gruppen | Wie finden Paare oder Gruppen zusammen? | = | grouping_rules (Vokabular) | lernen | B | 1
+keine: es gibt keine Paare oder Gruppen
+fest: feste Gruppen
+wechselnd: wechselnde Partner oder Gruppen
+gemischt: bewusst verschieden zusammengesetzt
+nach-stand: nach Lernstand oder Tempo
+nach-interesse: nach Interesse oder Thema
+zufall: nach Zufall
+frei: die Lernenden wählen selbst
+# zusammenfuehrung | Umgang mit den Beiträgen | | = | neu | lernen | B | 1
+keine: sie bleiben bei den Einzelnen
+vorstellen: sie werden nacheinander vorgestellt
+sammeln-ordnen: sie werden gesammelt und geordnet
+ergaenzen: andere führen sie weiter oder ergänzen sie
+einigen: die Gruppe einigt sich auf ein Ergebnis
+abstimmen: es wird abgestimmt oder ausgewählt
+zusammensetzen: Teile ergeben zusammen das Ganze
+vergleichen: Lösungen werden verglichen oder geprüft
+# ergebnistraeger | Wessen Ergebnis | | = | neu | lernen | B | 1
+# bewegungsmuster | Bewegung im Raum | | = | requirements.space | lernen | B | 1
+
+== Ergebnis und Rückmeldung
+# stundenprodukt | Ergebnis der Hauptarbeit | Was steht am Ende der Hauptarbeit? | = | lesson.product | lernen | B | 1
+# produktart | Art des Ergebnisses | | = | neu | lernen | B | 1
+# darstellungsform | Form des Festhaltens | | = | neu | lernen | B | n
+text: Text, Heft, Protokoll
+liste-tabelle: Liste oder Tabelle
+netz: Mindmap, Schaubild, Struktur
+diagramm-skala: Diagramm, Zeitstrahl, Skala
+karten: Karten oder Zettel
+plakat-tafel: Plakat, Tafel, Wand
+digital: Folien, Video, digitales Dokument
+gegenstand: Modell oder Werkstück
+nichts: es wird nichts festgehalten
+# sicherung | Sicherung des Ergebnisses | Wie und wann werden Ergebnisse geprüft oder festgehalten? | = | feedback.follow_up | sprachmodell | B | 1
+vor-anwendung: ein gemeinsames Ergebnis wird gesichert, bevor es angewendet wird
+nach-anwendung: erst wird bearbeitet, dann gemeinsam ausgewertet und festgehalten
+vergleich-dann-einzeln: Ergebnisse werden verglichen, danach zeigt jede Person einzeln, was sie kann
+rueckmeldung-ueberarbeitung: Rückmeldung führt zu einer Überarbeitung
+# oeffentlichkeit | Wer das Ergebnis sieht | Wer sieht das Ergebnis der Einzelnen? | = | participation.exposure | lernen | B | 1
+niemand: es bleibt bei der Person
+anonym: es wird ohne Namen gezeigt
+klasse: die eigene Gruppe oder Klasse
+oeffentlich: andere Klassen, Eltern, Publikum
+# exposition | Wie sehr sich Einzelne zeigen | | Was müssen Einzelne vor anderen von sich zeigen? | participation.exposure | katalog | E | n
+nichts: niemand muss sich zeigen
+meinung: die eigene Meinung wird sichtbar
+leistung: das eigene Können oder Fehler werden sichtbar
+persoenliches: Gefühle oder Erlebnisse werden erzählt
+vergleich: es gibt Gewinner, Plätze oder Punkte
+auftritt: allein vor anderen sprechen, spielen oder vorführen
+# rueckmeldung | Wer Rückmeldung gibt | | = | feedback.source | sprachmodell | B | n
+lehrkraft: die Lehrkraft
+peer: die Lernenden einander
+selbst: Selbstkontrolle, Lösungen, eigene Einschätzung
+programm: ein Programm oder eine KI
+sache: das Ergebnis selbst zeigt es, etwa Versuch oder Spiel
+keine: Rückmeldung gehört nicht dazu
+# rueckmeldeform | Form der Rückmeldung | | = | neu | sprachmodell | B | n
+# rueckmeldezeit | Zeitpunkt der Rückmeldung | | Wann kommt die Rückmeldung? | feedback.timing | katalog | E | 1
+sofort: während der Arbeit oder direkt danach
+spaeter: mit Abstand, etwa am nächsten Tag
+# rueckmeldebezug | Bezug der Rückmeldung | | Worauf bezieht sich die Rückmeldung? | feedback.level | katalog | E | n
+aufgabe: auf richtig, falsch oder das Ergebnis
+vorgehen: auf den Lösungsweg oder die Strategie
+selbststeuerung: auf das eigene Planen und Prüfen
+# rueckmeldegehalt | Gehalt der Rückmeldung | | Was sagt die Rückmeldung? | feedback.information | katalog | E | n
+nur-ergebnis: richtig oder falsch, Punktzahl
+loesung: die richtige Lösung
+begruendung: warum etwas stimmt oder nicht
+naechster-schritt: was als Nächstes zu tun ist
+# rueckmeldenutzung | Nutzung der Rückmeldung | | Was geschieht mit der Rückmeldung? | feedback.follow_up | katalog | E | n
+ueberarbeiten: das Ergebnis wird verbessert
+weiterueben: gezielt nochmals üben oder wiederholen
+naechste-schritte: Ziele oder nächste Schritte werden festgelegt
+unterricht-anpassen: die Lehrkraft passt den Unterricht an
+nichts: es folgt nichts Geplantes
+# beurteilung | Zweck der Leistungsschau | Wozu wird eine Leistung angeschaut? | = | assessment.function | sprachmodell | B | 1
+lernstand: Vorwissen oder Lernstand klären
+rueckmeldung: Rückmeldung zum Weiterlernen
+pruefung: auf eine Prüfung vorbereiten oder benoten
+keine: es wird keine Leistung angeschaut
+# bezugsnorm | Maßstab | | Woran wird eine Leistung gemessen? | assessment.norm | katalog | E | 1
+kriterien: an vorher bekannten Kriterien
+eigener-fortschritt: am eigenen früheren Stand
+gruppe: am Vergleich mit anderen
+# nachweisart | Art des Nachweises | Woran sieht man, was gelernt wurde? | = | evidence.method | muster | B | n
+arbeitsprobe: ein Text, Produkt oder eine Lösung
+vorfuehrung: eine Handlung oder ein Auftritt
+antwort: Antworten auf Fragen
+selbstauskunft: die eigene Einschätzung
+keiner: es entsteht kein Nachweis
+# nachbereitung | Weiterarbeit danach | | Geht die Arbeit nach der Stunde weiter? | neu | sprachmodell | B | 1
+ja: Hausaufgabe oder Weiterarbeit gehört dazu
+nein: es ist in der Stunde abgeschlossen
+
+== Unterschiede in der Lerngruppe
+# unterschied | Worin sich Lernende unterscheiden | Worin unterscheiden sich die Lernenden laut Text? | Welche Unterschiede zwischen Lernenden fängt das Element gut auf? | neu | sprachmodell | B | n
+grundlagen: einigen fehlen Grundlagen
+leistung: verschieden leistungsstark, ohne dass gesagt wird, worin oder in welche Richtung
+unterforderung: einige sind weit voraus oder langweilen sich
+tempo-langsam: einige brauchen mehr Zeit
+tempo-schnell: einige sind früh fertig
+deutsch-gering: einige sprechen oder verstehen kaum Deutsch
+fachsprache: Fachbegriffe und Bildungssprache fallen einigen schwer
+lesen: Lesen fällt einigen schwer
+anschauung: einige brauchen Anschauung oder konkretes Material
+selbststaendigkeit: einige brauchen enge Führung
+konzentration: einige können sich nur kurz konzentrieren
+motivation: einige sind schwer zu gewinnen
+interesse: verschiedene Interessen
+ausdruck: einige können ihr Wissen schwer sagen oder aufschreiben
+zusammenarbeit: Zusammenarbeit fällt einigen schwer
+zurueckhaltung: einige trauen sich nicht, vor anderen zu sprechen
+alter: verschiedene Altersstufen
+# zielstruktur | Gleiches Ziel für alle | Sollen alle dasselbe Lernziel erreichen? | Welche Zielstruktur trägt das Element? | neu | rueckfrage | B | 1
+gemeinsam: alle erreichen dasselbe Ziel
+mindestziel: gemeinsamer Kern, einige gehen weiter
+zieldifferent: einzelne haben eigene Ziele, im Text nur bei ausdrücklicher Nennung
+# differenzierungsart | Was verschieden ist | Was bekommen oder tun Lernende verschieden? | Worin lässt das Element Unterschiede zu, ohne dass man es umbauen muss? | differentiation.object | sprachmodell | B | n
+nichts: alle tun dasselbe
+niveaus: Aufgaben auf mehreren Schwierigkeitsstufen
+hilfen: verschieden viele oder starke Hilfen
+umfang: verschieden viele Aufgaben, Pflicht und Zusatz
+zeit: verschiedenes Tempo
+sprache: sprachlich verschiedene Fassungen
+zugang: verschiedene Darstellung, etwa Bild, Handlung, Text
+lernweg: verschiedene Wege zum Ziel
+thema: verschiedene Themen oder Beispiele
+produkt: verschiedene Formen des Ergebnisses
+gruppen: verschiedene Zusammensetzung der Gruppen
+rueckmeldung: verschieden viel Rückmeldung
+umgebung: verschiedener Arbeitsplatz, etwa ruhige Ecke
+# zuweisung | Wer teilt zu | Wer entscheidet, wer was bekommt? | = | choice_holders (Vokabular) | sprachmodell | B | 1
+lehrkraft: die Lehrkraft teilt zu
+lernende: die Lernenden wählen
+beide: gemeinsam
+entfaellt: es wird nichts Verschiedenes verteilt
+# lernstandskenntnis | Kenntnis des Lernstands | Woher kennt die Lehrkraft den Lernstand? | Welche Angaben zum Lernstand liefert das Element? | neu | rueckfrage | B | n
+test: durch Aufgaben oder Test
+beobachtung: durch Beobachten
+selbsteinschaetzung: durch Einschätzung der Lernenden
+unbekannt: im Text ausdrücklich unbekannt, beim Element: es liefert keine
+# unterstuetzung | Enge der Hilfe | | = | support.function | lernen | B | 1
+# hilfefunktion | Funktion der Hilfe | | Wobei hilft das Element den Lernenden? | support.function | katalog | E | n
+zugang: eine Barriere abbauen, etwa Sprache oder Sehen
+orientierung: zeigen, was wann zu tun ist
+geruest: einen Schritt stützen, den die Lernenden noch nicht allein schaffen
+uebernahme: einen Teil der Arbeit abnehmen
+keine: das Element ist keine Hilfe
+# heterogenitaet | Verschiedenheit der Gruppe | | Mit welcher Lerngruppe kommt das Element zurecht? | neu | rueckfrage | B | 1
+aehnlich: ähnlicher Stand
+verschieden: deutlich verschiedener Stand oder verschiedenes Alter
+# vorwissen | Vorwissen | Wie viel Vorwissen bringt die Gruppe mit? | Wie viel Vorwissen setzt das Element voraus, oder bringt die Teilgruppe mit? | learner.prior_knowledge | rueckfrage | B | 1
+gering: kaum Vorwissen
+mittel: Grundlagen sind da
+hoch: viel Vorwissen
+# selbststaendigkeit | Selbstständigkeit | Was sagt der Text ausdrücklich über die Übung im selbstständigen Arbeiten? | Wie viel Übung im selbstständigen Arbeiten setzt das Element voraus? | neu | rueckfrage | B | 1
+gering: ungeübt, braucht Führung
+geuebt: geübt, arbeitet allein weiter
+# konzentration | Ausdauer | Was sagt der Text über Aufmerksamkeit oder Ausdauer der Gruppe? Nicht die Dauer der Stunde. | Wie lange müssen Lernende am Stück bei einer Sache bleiben? | neu | rueckfrage | B | 1
+kurz: nur kurze Abschnitte gelingen
+lang: lange ruhige Arbeit gelingt
+# motivation | Ausgangslage Motivation | | Zu welcher Ausgangslage passt das Element? | neu | rueckfrage | B | 1
+gering: wenig Interesse, die Gruppe muss gewonnen werden
+hoch: schon interessiert oder neugierig
+# foerderbedarf | Förderbedarf | | | capabilities (Vokabular) | muster | T | 1
+# zugangsvoraussetzung | Was man können muss, um mitzumachen | | Was müssen Lernende können, damit sie überhaupt mitmachen können? | requirements.literacy, representation.channel | katalog | E | n
+sehen: Bilder, Schrift oder Vorgänge sehen
+hoeren: Gesprochenes oder Klänge hören
+sprechen: vor anderen sprechen
+lesen: zusammenhängenden Text lesen
+schreiben: zusammenhängend schreiben
+fortbewegen: sich frei im Raum bewegen
+hantieren: mit den Händen geschickt arbeiten
+nichts-besonderes: nichts davon ist unverzichtbar
+# gruppensituation | Lage der Gruppe | | Zu welcher Lage der Gruppe passt das Element? | neu | rueckfrage | B | 1
+neu: kennt sich noch nicht
+vertraut: kennt sich gut, Vertrauen ist da
+konflikt: es gibt Spannungen
+
+== Rahmen
+# granularitaet | Größe | | Wie viel Zeit nimmt das Element ein? | method.action_level | muster | B | 1
+# einsatzstelle | Stelle im Ablauf | | Wo in einem Ablauf steht das Element? | sequencing.position | katalog | E | n
+einstieg: am Anfang
+hauptteil: in der Mitte
+abschluss: am Ende
+uebergang: zwischen zwei Teilen, als Unterbrechung
+ganzer-ablauf: es füllt den ganzen Ablauf
+# material | Material | | = | requirements.equipment | lernen | B | n
+# lernort | Lernort | Wo wird gearbeitet, wenn der Text es sagt? | Wo findet das Element statt? | requirements.space | muster | B | 1
+# raumbedarf | Platzbedarf | | Welchen Platz braucht das Element? | requirements.space | katalog | E | n
+keiner: ein normaler Sitzplatz genügt
+schreibplatz: Tisch zum Schreiben für jede Person
+stellflaeche: Platz zum Stehen, Gehen oder für einen Stuhlkreis
+wandflaeche: Wand, Tafel oder Pinnwand
+bewegungsflaeche: große freie Fläche
+fachausstattung: Werkstatt, Labor, Küche, Instrumente, Rechner
+aussenort: Ort außerhalb des Gebäudes
+# raumzeit | Ort und Zeit gemeinsam | Arbeiten alle zur gleichen Zeit am gleichen Ort? | = | delivery.place, delivery.time | muster | B | n
+vor-ort: alle am gleichen Ort
+online-gleichzeitig: online zur gleichen Zeit
+zeitversetzt: jede Person zu ihrer Zeit
+# technik | Geräte | Welche Geräte gibt es? | Welche Geräte braucht das Element? | requirements.technology | muster | B | 1
+keine: Tafel und Papier genügen
+projektion: ein Gerät mit Projektion
+je-gruppe: ein Gerät je Paar oder Gruppe
+je-person: ein Gerät je Person
+# ki-rolle | Rolle einer KI | Welche Rolle hat eine KI? | = | ai.role | muster | B | n
+keine: keine KI
+werkzeug: Texte, Bilder oder Code erzeugen
+gespraechspartner: Gegenüber in einem Gespräch oder einer Rolle
+rueckmeldung: gibt Rückmeldung
+erklaerhilfe: erklärt oder berät
+lernende-ki: die Lernenden erklären der KI etwas
+gegenstand: KI ist selbst das Thema
+# bildungsstufe | Bildungsstufe | Für welche Bildungsstufe ist die Stunde? | Für welche Bildungsstufen ist das Element besonders geeignet? Passt es überall gleich gut, leere Liste. | education.sector | muster | B | 1
+primar: Grundschule
+sek1: Klasse 5 bis 10
+sek2: Oberstufe
+berufsbildung: berufliche Bildung
+hochschule: Hochschule
+erwachsenenbildung: Erwachsenenbildung
+# fachbereich | Fachbereich | Zu welchem Fachbereich gehört die Stunde? | Für welche Fachbereiche ist das Element besonders geeignet? Passt es überall gleich gut, nur uebergreifend. | subject.area | lernen | B | 1
+mathe-informatik: Mathematik, Informatik
+nawi-technik: Naturwissenschaften, Technik
+sprachen: Deutsch, Fremdsprachen
+gesellschaft: Geschichte, Politik, Erdkunde, Wirtschaft, Ethik, Religion
+aesthetik: Kunst, Musik, Theater
+sport: Sport und Bewegung
+beruf-praxis: berufliche Praxis, Unterweisung
+uebergreifend: in allen Fächern
+# fach | Fach | Welches Fach unterrichtet die Stunde? | | subject.discipline | lernen | T | 1
+# planungsprofil | Planungsprofil | In welchem Rahmen wird geplant? | | plan.profile | lernen | T | 1
+# gruppengroesse | Gruppengröße | | | scenario.group_size | muster | T | 1
+# personal | Wer unterrichtet | | Wer muss das Element leiten? | scenario.staff | muster | B | n
+allein: eine Lehrkraft genügt
+team: mehrere Personen nötig oder sehr hilfreich
+fachfremd: auch ohne Fachkenntnis gut zu leiten
+externe: Fachleute oder Betreuung von außen nötig
+# sicherheit | Sicherheit | | Verlangt das Element Schutzmaßnahmen oder Unterweisung? | risk.exclusion | muster | B | 1
+ja: Unterweisung, Gefahren, Schutzmaßnahmen
+nein: nein
+# aufwand | Vorbereitungsaufwand | | Wie viel Vorbereitung braucht das Element? | scenario.preparation | muster | B | 1
+gering: wenig, etwa bis 15 Minuten
+hoch: viel, etwa eigenes Material oder Absprachen
+# vorgaben | Bindende Vorgaben | | Dient das Element gezielt der Vorbereitung auf eine Prüfung oder dem Erfüllen einer Vorgabe? | neu | muster | B | 1
+pruefung: eine Prüfung oder Klassenarbeit
+lehrplan: Lehrplan, Norm, Prüfungsordnung
+keine: keine besondere Vorgabe
+# vorliebe | Charakter | | Welchen Charakter hat das Element? | neu | lernen | B | n

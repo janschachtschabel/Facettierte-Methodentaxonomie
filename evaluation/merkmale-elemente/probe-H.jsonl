@@ -1,0 +1,18 @@
+{"id": "hilfe:zielniveau-mittel", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Lernziele & Leistungsniveaus, Zielniveau. Maßnahme: Mittlere Anforderungen"}
+{"id": "hilfe:themenwahl-individuell", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Inhalte und Themen, Thematische Wahlmöglichkeit. Maßnahme: Individuelle Themenwahl nach Interesse"}
+{"id": "hilfe:themenwahl-aktuell", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Inhalte und Themen, Thematische Wahlmöglichkeit. Maßnahme: Aktuelle gesellschaftliche Fragestellungen"}
+{"id": "hilfe:tiefe-breite-tief", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Inhalte und Themen, Thematische Tiefe und Breite. Maßnahme: Tiefere Einblicke in wenige Themen (intensive Auseinandersetzung)"}
+{"id": "hilfe:aufgabentypen-kreativ", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Aufgaben, Aufgabentypen. Maßnahme: Kreative Aufgaben"}
+{"id": "hilfe:modifikation-hilfe", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Aufgaben, Aufgabenmodifikation. Maßnahme: Gestufte Hilfestellungen"}
+{"id": "hilfe:medienformate-audiovisuell", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Lernmaterialien und Medien, Medienformate. Maßnahme: Audiovisuelle Medien (Videos, Animationen)"}
+{"id": "hilfe:authentizitaet-original", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Lernmaterialien und Medien, Authentizität vs. Anpassung. Maßnahme: Originalmaterialien (z. B. Zeitungstexte)"}
+{"id": "hilfe:pruefungsformate-praktisch", "art": "hilfe", "text": "Maßnahme der Binnendifferenzierung. Bereich: Feedback, Leistungserfassung und Bewertung, Prüfungsformate. Maßnahme: Praktische Leistungsnachweise (Experimente, Aufführungen)"}
+{"id": "teilgruppe:vorwissen-gering", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Vorwissen: gering (kaum Vorwissen)"}
+{"id": "teilgruppe:leistungsniveau-gering", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Leistungsniveau / Kompetenzstand: gering"}
+{"id": "teilgruppe:leistungsniveau-hoch", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Leistungsniveau / Kompetenzstand: hoch"}
+{"id": "teilgruppe:lernstrategien-gelegentlich", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Lernstrategien: gelegentlich angewendet"}
+{"id": "teilgruppe:arbeitsformen-wettbewerb", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Präferierte Arbeitsformen / Soziale Einbindung: Wettbewerbssituationen"}
+{"id": "teilgruppe:strukturierung-moderat", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Strukturierungsbedürfnis: moderat strukturiert"}
+{"id": "teilgruppe:werte-vermeidung", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Lernbezogene Werte und Ziele: Vermeidungsziele (Angst vor Misserfolg)"}
+{"id": "teilgruppe:sprachkompetenz-gering", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Sprachkompetenz (Unterrichtssprache / Fachsprache): gering"}
+{"id": "teilgruppe:ausdrucksfaehigkeit-eingeschraenkt", "art": "teilgruppe", "text": "Teilgruppe der Klasse. Ausdrucksfähigkeit: eingeschränkt"}

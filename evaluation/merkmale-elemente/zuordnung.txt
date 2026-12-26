@@ -1,0 +1,545 @@
+// Zuordnung jeder Zeile aus Jans Listen. Eine Zeile je Listenzeile, gleiche Reihenfolge. Links Kennungen, nach | eine Bemerkung.
+// @name Namensabgleich, @zeit @klasse @gruppe @thema feste Muster, @kette aus dem Ablauf, @rechnen abgeleitet, @teilgruppen Liste von Teilgruppen,
+// @regel sprachliche Hinweise für Muster und Sprachmodell, @aus bewusst nicht verwendet.
+
+== A1 | Ansatz | Ansatz, Liste 1 (13 Merkmalstypen) | 0:9-21
+aufhaenger ausgangspunkt reihenfolge
+rolle entscheidungsrecht
+handlung handlungsfolge
+problemstruktur loesungsweg entscheidungsrecht
+produktart
+@name ansatz | genannter Ansatz bleibt getrennt vom empfohlenen
+lernendenrolle abhaengigkeit
+strittigkeit diskurs
+reihenfolge input
+aufhaenger
+material arbeitsgegenstand
+granularitaet verteilung
+sozialform | allein schwach, für Einzelmethoden stark
+
+== A2 | Ansatz | Ansatz, Liste 1: Signale für problemorientiert | 0:36-41
+problemfunktion reihenfolge
+loesungsweg untersuchung
+praxis anwendungsfeld komplexitaet
+problemstruktur zusammenfuehrung
+problemfunktion entscheidungsrecht | Wert lernanlass schließt eigene Wissenslücken ein
+@regel | das Wort allein löst nichts aus
+
+== A3 | Ansatz | Ansatz, Liste 2 (50 Merkmale) | 0:75-84,87-96,99-108,111-120,123-132
+erkenntnisweg
+ausgangspunkt
+reihenfolge
+handlung handlungsfolge
+problemfunktion
+loesungsweg
+anlass aufhaenger arbeitsgegenstand
+stundenprodukt produktart
+problemstruktur
+erkenntnisweg reihenfolge | Wert beispiel-zur-regel
+rolle
+lernendenrolle
+entscheidungsrecht ablaufwahl
+themenwahl
+wissensquelle input
+problemfunktion | Wert lernanlass
+loesungsweg
+unterstuetzung hilfefunktion
+loesungsweg
+rueckmeldung
+praxis anwendungsfeld
+aufhaenger anlass
+untersuchung
+untersuchung wissensquelle
+arbeitsgegenstand ausgangspunkt
+fehlvorstellungen aufhaenger erkenntnisweg | Wert umdenken
+strittigkeit ausgangspunkt
+perspektiven
+komplexitaet problemstruktur
+produktart lernprozess
+produktart stundenprodukt
+sicherung rueckmeldung | Wert rueckmeldung-ueberarbeitung
+erfahrungslernen erkenntnisweg
+reflexion
+wer-mit-wem informationsfluss
+abhaengigkeit
+aktivitaet zusammenfuehrung
+diskurs
+erkenntnisweg | Wert vormachen
+uebung
+rueckmeldung rueckmeldebezug rueckmeldenutzung
+ablaufwahl lernwegorganisation differenzierungsart
+lernort
+granularitaet verteilung
+oeffentlichkeit praxis
+spielform regelung
+vorlauf
+fachbereich fach
+sozialform
+material
+
+== A4 | Ansatz | Ansatz, Liste 2: zehn Dimensionen | 0:141-150
+aufhaenger ausgangspunkt anlass
+erkenntnisweg
+handlung handlungsfolge
+reihenfolge
+entscheidungsrecht themenwahl loesungsweg ablaufwahl
+problemstruktur problemfunktion komplexitaet
+produktart stundenprodukt
+rolle
+wer-mit-wem abhaengigkeit
+reflexion
+
+== A5 | Ansatz | Ansatz, Liste 2: Hinweise auf problemorientiertes Lernen | 0:187-198
+problemfunktion aufhaenger
+problemfunktion
+problemfunktion entscheidungsrecht
+wissensquelle erkenntnisweg
+loesungsweg
+transfer sicherung | Rückbezug auf das Ausgangsproblem
+praxis anwendungsfeld
+komplexitaet problemstruktur
+rolle
+wer-mit-wem diskurs
+reflexion
+problemstruktur
+
+== A6 | Ansatz | Ansatz, Liste 2: sprachliche Merkmalsarten | 0:254-260
+@regel problemfunktion
+@regel reihenfolge handlungsfolge
+@regel anlass
+@regel rolle entscheidungsrecht
+@regel loesungsweg themenwahl ablaufwahl
+@regel handlung
+@regel | einzelne Wörter sind schwach
+
+== A7 | Ansatz | Ansatz, Liste 2: sieben Dimensionen der Zuordnung | 0:303-309
+ansatz
+erkenntnisweg
+entscheidungsrecht anleitung
+sozialform zusammenarbeit
+aktivitaet kreativitaet reflexion uebung
+praxis anwendungsfeld
+stundenprodukt produktart
+
+== A8 | Ansatz | Ansatz, Liste 2: fünf wichtigste Merkmale | 0:364-368
+aufhaenger ausgangspunkt
+erkenntnisweg
+handlung handlungsfolge
+handlungsfolge reihenfolge
+entscheidungsrecht loesungsweg
+
+== M1 | Großmethode und Methode | Methoden, Liste 1 (50 Parameter) | 0:413-462
+handlungsfolge phasenfolge
+wer-mit-wem informationsfluss
+handlung
+lernwegorganisation
+informationsverteilung
+sozialformwechsel
+lernendenrolle
+arbeitsteilung zerlegbarkeit problemstruktur
+produktart stundenprodukt
+abhaengigkeit
+erkenntnisweg wissensquelle
+entscheidungsrecht ablaufwahl
+beteiligung lernwegorganisation
+informationsfluss wer-mit-wem
+arbeitsteilung
+bewegungsmuster raumbedarf
+@zeit
+hauptarbeitsform problemfunktion
+problemstruktur loesungsweg
+rolle
+gruppenbildung
+zusammenfuehrung
+lernfunktion @kette
+zusammenfuehrung oeffentlichkeit exposition
+lernort
+wer-mit-wem beteiligung informationsfluss
+wechselprinzip
+differenzierungsart ablaufwahl
+stoffumfang
+sicherung darstellungsform
+material
+unterstuetzung anleitung
+praxis anwendungsfeld
+anforderungsbereich lernzielniveau
+@gruppe gruppengroesse
+rueckmeldung rueckmeldeform rueckmeldezeit
+raumzeit
+heterogenitaet unterschied
+vorwissen
+@klasse bildungsstufe
+selbststaendigkeit
+reflexion
+technik
+selbststaendigkeit | Methodenkompetenz: Übung mit offenen Formen
+heterogenitaet unterschied
+sprachanforderung zugangsvoraussetzung
+motivation begleitziel
+gruppensituation
+fachbereich fach
+@thema
+
+== M2 | Großmethode | Großmethoden, Liste 1: stärkste Merkmale | 0:469-483
+handlungsfolge
+wer-mit-wem
+handlung
+lernwegorganisation
+informationsverteilung
+sozialformwechsel
+lernendenrolle
+problemstruktur zerlegbarkeit
+produktart ergebnistraeger
+abhaengigkeit
+wissensquelle erkenntnisweg
+ablaufwahl entscheidungsrecht
+beteiligung arbeitsteilung
+informationsfluss wechselprinzip
+arbeitsteilung
+
+== M3 | Methode | Einzelmethoden, Liste 1: stärkste Merkmale | 0:504-523
+handlung
+lernfunktion einsatzstelle
+wer-mit-wem
+informationsfluss
+sozialformwechsel
+@zeit
+beteiligung wer-mit-wem
+produktart darstellungsform
+sicherung darstellungsform
+zusammenfuehrung
+rueckmeldeform rueckmeldung
+handlungsfolge
+@gruppe gruppengroesse
+zusammenfuehrung oeffentlichkeit
+material
+lernendenrolle
+beteiligung
+gruppenbildung
+bewegungsmuster
+wechselprinzip
+
+== M4 | Großmethode und Methode | Methoden, Liste 1: 25 technische Parameter | 0:627-651
+handlung handlungsfolge
+lernfunktion einsatzstelle
+wer-mit-wem
+sozialform
+sozialformwechsel
+informationsverteilung
+informationsfluss
+ausdruck
+beteiligung
+gruppenbildung
+@gruppe gruppengroesse
+lernendenrolle
+arbeitsteilung
+abhaengigkeit zerlegbarkeit
+wechselprinzip
+bewegungsmuster
+produktart
+zusammenfuehrung
+darstellungsform
+@zeit
+rolle
+selbststaendigkeit entscheidungsrecht
+rueckmeldung rueckmeldeform oeffentlichkeit
+material
+handlungsfolge phasenfolge
+
+== M5 | Methode | Methoden, Liste 1: acht unterschätzte Merkmale | T:Wer bewegt sich, was wird weitergegeben;Wie verändern sich die Gruppengrößen;Wie werden Einzelergebnisse zusammengeführt;Gleichzeitigkeit;Sichtbarkeit;Verbindlichkeit;Richtung der Kommunikation;Veränderung des Materials
+wechselprinzip bewegungsmuster
+sozialformwechsel
+zusammenfuehrung
+beteiligung
+oeffentlichkeit exposition
+beteiligung exposition
+wer-mit-wem informationsfluss
+zusammenfuehrung handlungsfolge
+
+== M6 | Großmethode und Methode | Methoden, Liste 1: zwölf Parametergruppen | 0:699-710
+handlung erkenntnisweg
+handlungsfolge phasenfolge reihenfolge
+wer-mit-wem diskurs
+informationsverteilung informationsfluss
+lernendenrolle arbeitsteilung
+sozialform gruppenbildung
+problemstruktur problemfunktion
+zielart lernfunktion
+produktart sicherung
+entscheidungsrecht ablaufwahl
+@zeit lernwegorganisation
+material raumbedarf lernort
+
+== M7 | Großmethode und Methode | Methoden, Liste 1: Erkennen und Empfehlen | 0:732-747
+handlungsfolge
+wer-mit-wem
+sozialformwechsel
+informationsverteilung
+lernendenrolle
+bewegungsmuster
+produktart
+lernfunktion
+zielart lernzielniveau
+@zeit
+@gruppe gruppengroesse
+material technik
+@klasse bildungsstufe
+vorwissen
+heterogenitaet
+selbststaendigkeit
+
+== M8 | alle Elemente | Gemeinsames Kernmodell: 20 Kernparameter | 0:834-853
+handlung
+handlungsfolge
+lernfunktion stundenfunktion
+zielart
+erkenntnisweg
+produktart stundenprodukt
+problemstruktur arbeitsteilung
+wer-mit-wem
+entscheidungsrecht loesungsweg ablaufwahl
+informationsverteilung
+lernendenrolle
+sozialformwechsel
+informationsfluss beteiligung
+vorwissen
+@zeit
+sicherung
+rueckmeldung rueckmeldeform rueckmeldebezug
+@gruppe gruppengroesse
+bewegungsmuster raumbedarf lernort
+material technik
+
+== M9 | Großmethode | Großmethoden, Liste 2 (12 Merkmale) | 0:880-891
+@name verfahren
+granularitaet verteilung @zeit
+lernwegorganisation arbeitsteilung
+produktart praxis
+spielform praxis lernendenrolle
+lernort
+material lernwegorganisation differenzierungsart
+themenwahl entscheidungsrecht
+arbeitsgegenstand problemfunktion
+handlungsfolge phasenfolge @name
+fachbereich bildungsstufe
+sozialform
+
+== M10 | Methode | Einzelmethoden, Liste 2 (12 Merkmale) | 0:912-923
+@name
+lernfunktion @kette
+wer-mit-wem sozialformwechsel wechselprinzip
+sozialform @gruppe gruppengroesse
+ausdruck
+material darstellungsform
+facharbeitsweise
+@kette | die Dauer des Schritts kommt aus dem Ablauf
+beteiligung
+regelung
+bewegungsmuster raumbedarf
+@klasse bildungsstufe
+
+== B1 | Binnendifferenzierung | Binnendifferenzierung, Liste 1 (50 Parameter) | 1:30-83
+unterschied | Wert leistung
+unterschied vorwissen | Wert grundlagen
+unterschied | Wert leistung
+unterschied | Werte tempo-langsam und tempo-schnell
+@teilgruppen unterschied
+unterschied sprachanforderung | Werte deutsch-gering und fachsprache
+unterschied unterstuetzung | Wert selbststaendigkeit
+zielstruktur
+heterogenitaet
+unterschied selbststaendigkeit
+unterschied zugangsvoraussetzung | Wert lesen
+fehlvorstellungen @teilgruppen
+unterschied | Wert anschauung, fehlte bisher ganz
+foerderbedarf @teilgruppen | nur der Bedarf, keine Diagnose
+unterschied | Wert unterforderung
+zielstruktur
+anforderungsbereich lernzielniveau
+komplexitaet
+wissensart
+unterschied | Wert selbststaendigkeit, Lernstrategien
+konzentration unterschied
+motivation unterschied
+unterschied | Wert interesse
+uebung unterschied | Wert grundlagen
+transfer unterschied | Wert leistung
+problemstruktur loesungsweg
+zerlegbarkeit voraussetzung
+sprachanforderung
+stoffumfang
+produktart sprachanforderung
+lernstandskenntnis
+lernstandskenntnis | Wert unbekannt löst eine Standortbestimmung aus
+unterschied | Wert ausdruck
+unterschied zusammenarbeit | Wert zusammenarbeit
+selbststaendigkeit unterschied
+@zeit
+personal
+@gruppe gruppengroesse
+@teilgruppen
+gruppenbildung
+differenzierungsart hilfefunktion
+technik
+rueckmeldung | Wert selbst
+beurteilung bezugsnorm
+@kette lernfunktion
+@klasse bildungsstufe unterschied | Wert alter nur bei gemischtem Alter
+raumbedarf lernort
+selbststaendigkeit
+fachbereich fach
+@thema
+
+== B2 | Binnendifferenzierung | Binnendifferenzierung, Liste 1: 16 Dimensionen | 1:92-107
+differenzierungsart | Wert niveaus
+differenzierungsart | Wert hilfen
+differenzierungsart | Wert zeit
+differenzierungsart | Wert umfang
+differenzierungsart | Wert sprache
+zielstruktur
+differenzierungsart | Wert lernweg
+differenzierungsart | Wert zugang
+differenzierungsart repraesentation | Wert zugang
+differenzierungsart repraesentation | Wert zugang
+differenzierungsart | Wert produkt
+differenzierungsart gruppenbildung | Wert gruppen
+differenzierungsart themenwahl | Wert thema
+unterstuetzung zuweisung
+differenzierungsart rueckmeldung | Wert rueckmeldung
+differenzierungsart | Wert umgebung
+
+== B3 | Binnendifferenzierung | Binnendifferenzierung, Liste 1: 15 sprachliche Merkmale | 1:145-159
+@regel @teilgruppen
+@regel @teilgruppen unterschied
+@regel unterschied zielstruktur
+@regel unterschied | Wert selbststaendigkeit
+@regel unterschied | Werte tempo-langsam und tempo-schnell
+@regel unterschied | Wert unterforderung
+@regel zielstruktur | Wert mindestziel
+@regel @teilgruppen
+@regel @teilgruppen
+@regel @teilgruppen
+@regel unterschied | Wert tempo-schnell
+@regel zuweisung
+@regel differenzierungsart unterschied | Werte zugang und anschauung
+@regel lernstandskenntnis
+@regel heterogenitaet | löst eine Rückfrage aus
+
+== B4 | Binnendifferenzierung | Binnendifferenzierung, Liste 1: zehn Vergleichsmuster | 1:164-173
+@regel @teilgruppen
+@regel @teilgruppen
+@regel unterschied
+@regel unterschied
+@regel unterstuetzung unterschied
+@regel zielstruktur
+@regel zielstruktur zuweisung
+@regel unterschied
+@regel uebung
+@regel @teilgruppen
+
+== B5 | Binnendifferenzierung | Binnendifferenzierung, Liste 1: gemeinsames Parametermodell | 1:360-379
+zielart lernzielniveau
+vorwissen
+heterogenitaet unterschied
+unterschied
+unterstuetzung
+sprachanforderung unterschied
+selbststaendigkeit
+anforderungsbereich lernzielniveau
+komplexitaet
+handlung
+handlungsfolge
+erkenntnisweg
+wer-mit-wem
+informationsverteilung
+sozialform
+unterschied vorliebe
+motivation
+fehlvorstellungen
+@zeit
+material
+
+== B6 | Binnendifferenzierung | Binnendifferenzierung, Liste 1: 25 technische Felder | 1:386-410
+unterschied
+heterogenitaet | zwei statt vier Stufen, feiner sagt es kein Text
+unterschied | Wert grundlagen
+unterschied | Wert leistung
+unterschied | Werte tempo-langsam und tempo-schnell
+unterschied | Wert selbststaendigkeit
+unterschied | Werte deutsch-gering und fachsprache
+unterschied | Wert lesen
+unterschied selbststaendigkeit
+unterschied motivation
+unterschied | Wert interesse
+@teilgruppen
+fehlvorstellungen
+unterschied @rechnen | Wert unterforderung
+unterschied @rechnen | Wert grundlagen
+zielstruktur
+zielstruktur | Wert mindestziel
+zielstruktur | Wert mindestziel
+lernstandskenntnis
+@teilgruppen
+personal
+differenzierungsart hilfefunktion
+zuweisung
+beurteilung bezugsnorm
+differenzierungsart @regel | ausgeschlossene Maßnahmen als Vorgabe lesen
+
+== B7 | Binnendifferenzierung | Binnendifferenzierung, Liste 1: 14 Parametergruppen | 1:509-522
+unterschied
+unterschied vorwissen
+@teilgruppen
+unterschied unterstuetzung
+unterschied
+zielstruktur
+unterschied sprachanforderung
+selbststaendigkeit
+komplexitaet anforderungsbereich
+unterschied @rechnen
+motivation unterschied
+lernstandskenntnis
+@kette
+@gruppe personal raumbedarf
+
+== B8 | Binnendifferenzierung | Binnendifferenzierung, Liste 1: Auswahl zur Rückfrage | T:Fachliches Vorwissen;Leistungsniveau;Lerntempo;Sprachverständnis;Lesekompetenz;Selbstständigkeit;Konzentration;Motivation;Interessen;Abstraktionsfähigkeit;Unterstützungsbedarf;Unterschiedliche Lernziele;Noch nicht bekannt
+unterschied | Wert grundlagen
+unterschied | Wert leistung
+unterschied | Werte tempo-langsam und tempo-schnell
+unterschied | Werte deutsch-gering und fachsprache
+unterschied | Wert lesen
+unterschied | Wert selbststaendigkeit
+unterschied | Wert konzentration
+unterschied | Wert motivation
+unterschied | Wert interesse
+unterschied | Wert anschauung
+unterschied | Wert selbststaendigkeit
+zielstruktur
+lernstandskenntnis
+
+== B9 | Binnendifferenzierung | Binnendifferenzierung, Liste 1: fünf Vorhersageaufgaben | T:Differenzierungsbedarf;Differenzierungsdimension;Differenzierungsstrategie;Differenzierungszeitpunkt;Differenzierungsmethode
+heterogenitaet unterschied
+unterschied
+@rechnen | aus Unterschied, Ziel und Methode
+@rechnen @kette | je Schritt des Ablaufs
+@rechnen | aus den annotierten Hilfen
+
+== B10 | Binnendifferenzierung | Binnendifferenzierung, Liste 2 (18 Merkmale) | 1:608-625
+differenzierungsart @name
+@teilgruppen
+unterschied
+heterogenitaet
+zuweisung | Wert lernende
+zuweisung | Wert lehrkraft
+differenzierungsart problemstruktur
+zielstruktur
+differenzierungsart hilfefunktion | Wert hilfen
+differenzierungsart unterschied | Wert umfang
+gruppenbildung
+lernwegorganisation differenzierungsart
+lernstandskenntnis
+stundenfunktion lernfunktion
+fachbereich fach
+@klasse planungsprofil bildungsstufe
+personal
+@aus | Lerntypen sind wissenschaftlich nicht haltbar und lösen keine Zuordnung aus
