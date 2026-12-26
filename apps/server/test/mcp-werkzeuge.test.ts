@@ -63,7 +63,7 @@ describe('MCP-Werkzeuge (neuer Zuschnitt)', () => {
 
   it('Merkmalsblatt: describe_vocabulary und GET /api/stundenmerkmale liefern dieselben Werte, der genannte Ansatz kommt im Plan an', async () => {
     const blatt = (await rufe('describe_vocabulary', { feld: 'stundenmerkmale' })).json;
-    expect(blatt.merkmale).toHaveLength(10);
+    expect(blatt.merkmale).toHaveLength(11);
     expect(blatt.merkmale.find((m: { feld: string }) => m.feld === 'ansatzfamilie').hoechstens).toBe(2);
     const app = await buildApp({ distDataDir: path.join(ROOT, 'dist-data') });
     try {
@@ -83,11 +83,14 @@ describe('MCP-Werkzeuge (neuer Zuschnitt)', () => {
       vorlauf: 'keiner',
       zielart: 'konzepte',
       handlung: 'act.investigate',
-      ansatzfamilie: ['approach.forschend']
+      ansatzfamilie: ['approach.forschend'],
+      kettennennung: ['problemloesen']
     };
     const plan = await rufe('plan_scenario', { text: 'Chemie, Klasse 8, 45 Minuten. Thema: Verbrennung.', facetten });
     expect(plan.fehler, plan.text.slice(0, 300)).toBe(false);
     expect(plan.json.ansatzVorschlaege[0]).toMatchObject({ id: 'approach.forschend', genannt: true });
+    expect(plan.json.pflichtangaben.angenommen).toContainEqual(expect.objectContaining({ feld: 'zieltyp', wert: 'experiment' }));
+    expect(plan.json.weitereKetten[0]).toMatchObject({ id: 'problemloesen', genannt: true });
   });
 
   describe('Werkzeugliste', () => {

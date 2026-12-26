@@ -110,7 +110,7 @@ export function translateSystemPrompt(store: CatalogStore, extra: { vorfilterung
     'Verwende NUR erlaubte Enum-Codes aus dem Schema. Setze das Feld "text" NICHT. Wähle keine Methoden aus.\n' +
     'Wichtige Zuordnungsregeln:\n' +
     '- Wenn eine ganze Stunde, Doppelstunde (90 min), Einzelstunde (45 min) oder Unterrichtsreihe beschrieben wird, setze "modus": "ablauf" und lies die Merkmale der Stunde (unten): Sie wählen den Ablauf und die passenden didaktischen Ansätze.\n' +
-    `- Setze "zieltyp" nur, wenn ausdrücklich eine bestimmte Funktionskette gewünscht ist (${ketten}); z. B. "vollstaendige-handlung" für eine berufliche Handlung nach dem Modell der vollständigen Handlung.\n` +
+    `- Setze "zieltyp" nur, wenn ausdrücklich eine bestimmte Funktionskette gewünscht ist (${ketten}); z. B. "vollstaendige-handlung" für eine berufliche Handlung nach dem Modell der vollständigen Handlung. Deine eigene Einschätzung des Ablaufs gehört immer in "kettennennung", nie in "zieltyp".\n` +
     `- "begleitziel": was nebenbei gefördert werden soll (${codesOf(store, 'begleitziel')}); es wählt nie die Kette.\n` +
     `- "raum": der Raumtyp der Stunde (${codesOf(store, 'raumtyp')}); Eigenschaften des Raums darüber hinaus in "raumBietet".\n` +
     '- "ohneSchrift": ["lesen"] und/oder ["schreiben"], wenn die Lernenden (noch) nicht lesen oder schreiben können.\n' +
@@ -1263,9 +1263,10 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     ...(matched.nachweis ? { nachweis: matched.nachweis } : {}),
     // Accompanying strand per accompanying goal: a proposal to take over, not part of the plan (D3).
     ...(matched.modus === 'ablauf' && matched.begleitstrang?.length ? { begleitstrang: matched.begleitstrang } : {}),
-    // The next best sequences from the lesson features; when the choice was close, the client offers the first of them.
-    ...(matched.modus === 'ablauf' && matched.weitereKetten?.some((k) => k.p !== undefined)
-      ? { weitereKetten: matched.weitereKetten.filter((k) => k.p !== undefined), ...(matched.kettenWahlKnapp ? { kettenWahlKnapp: true } : {}) }
+    // The next best sequences from the lesson features, before them the one the language model named (genannt); when the
+    // choice was close or a sequence is named, the client offers the first of them.
+    ...(matched.modus === 'ablauf' && matched.weitereKetten?.some((k) => k.p !== undefined || k.genannt)
+      ? { weitereKetten: matched.weitereKetten.filter((k) => k.p !== undefined || k.genannt), ...(matched.kettenWahlKnapp ? { kettenWahlKnapp: true } : {}) }
       : {}),
     // Didactic approaches that suit the lesson features: a hint, the plan stays as it is.
     ...(matched.modus === 'ablauf' && matched.ansatzVorschlaege?.length ? { ansatzVorschlaege: matched.ansatzVorschlaege } : {}),

@@ -294,7 +294,8 @@ export const ANFRAGEVERTRAG = [
   { feld: 'stundenfunktion', facette: 'lesson.function', traeger: 'szenario', w_felder: ['lernziele'] },
   { feld: 'sozialform', facette: 'lesson.social_form', traeger: 'szenario', w_felder: ['methode'] },
   { feld: 'vorlauf', facette: 'lesson.pre_phase', traeger: 'szenario', w_felder: ['zeit'] },
-  { feld: 'ansatzfamilie', facette: 'lesson.approach_family', traeger: 'szenario', w_felder: ['methode'] }
+  { feld: 'ansatzfamilie', facette: 'lesson.approach_family', traeger: 'szenario', w_felder: ['methode'] },
+  { feld: 'kettennennung', facette: 'objective.chain', traeger: 'lernziel', w_felder: ['lernziele'], anmerkung: 'Vom Sprachmodell genannt; entscheidet nicht, sondern steht bei Abweichung als zweiter Ablauf in weitereKetten.' }
 ];
 
 /**

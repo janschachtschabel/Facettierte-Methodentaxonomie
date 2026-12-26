@@ -51,3 +51,57 @@ describe('Weitere Abläufe zur Wahl aus den Merkmalen', () => {
     expect(r.weitereKetten![0].gruende!.length).toBeGreaterThan(0);
   });
 });
+
+describe('Vom Sprachmodell direkt genannte Kette (kettennennung)', () => {
+  it('entscheidet nicht, sondern steht als zweiter Ablauf vorn', () => {
+    const ohne = plane(KLAR);
+    const r = plane({ ...KLAR, kettennennung: ['problemloesen'] });
+    expect(r.kette?.id).toBe('experiment');
+    expect(r.kettenGrund).toBe(ohne.kettenGrund);
+    expect(r.weitereKetten![0]).toMatchObject({ id: 'problemloesen', genannt: true });
+    expect(new Set(r.weitereKetten!.map((k) => k.id)).size).toBe(r.weitereKetten!.length);
+    expect(r.weitereKetten!.filter((k) => k.genannt)).toHaveLength(1);
+  });
+
+  it('steht schon eine der nächstbesten Ketten da, behält sie Wahrscheinlichkeit und Gründe', () => {
+    const zweite = plane(KLAR).weitereKetten![1];
+    expect(plane({ ...KLAR, kettennennung: zweite.id }).weitereKetten![0]).toEqual({ ...zweite, genannt: true });
+  });
+
+  it('nennt das Modell zuerst die gewählte Kette, zählt seine zweite nicht', () => {
+    const r = plane({ ...KLAR, kettennennung: ['experiment', 'problemloesen'] });
+    expect(r.weitereKetten!.some((k) => k.genannt)).toBe(false);
+  });
+
+  it('verdrängt die Nennung die knappe zweite Kette, gilt die Wahl nicht mehr als knapp zur ersten der Liste', () => {
+    const knapp: Partial<MatchRequest> = {
+      merkmalsverteilung: {
+        arbeitsgegenstand: { versuch: 0.5, 'quelle-daten': 0.5 },
+        hauptarbeitsform: { experimentieren: 0.5, analysieren: 0.5 },
+        stundenfunktion: { erarbeitung: 1 },
+        zielart: { konzepte: 1 }
+      }
+    };
+    const zweite = plane(knapp).weitereKetten![0].id;
+    expect(plane({ ...knapp, kettennennung: [zweite] }).kettenWahlKnapp).toBe(true);
+    const r = plane({ ...knapp, kettennennung: ['diagnose-nachsteuerung'] });
+    expect(r.weitereKetten!.slice(0, 2).map((k) => k.id)).toEqual(['diagnose-nachsteuerung', zweite]);
+    expect(r.kettenWahlKnapp).toBeUndefined();
+  });
+
+  it('neben einer gewünschten Kette zählt die Nennung nicht', () => {
+    const r = plane({ ...KLAR, zieltyp: 'konzeptaufbau', kettennennung: ['problemloesen'] });
+    expect(r.kette?.id).toBe('konzeptaufbau');
+    expect(r.weitereKetten!.some((k) => k.genannt)).toBe(false);
+  });
+
+  it('eine Kette, die nicht in die Zeit passt, wird nicht angeboten', () => {
+    const r = plane({ ...KLAR, zeitMin: 25, kettennennung: ['diagnose-nachsteuerung'] });
+    expect(r.weitereKetten!.some((k) => k.genannt)).toBe(false);
+  });
+
+  it('lehnt erfundene Ketten ab und führt das Feld mit allen Ketten', () => {
+    expect(() => plane({ ...KLAR, kettennennung: ['erfunden'] })).toThrow(/kettennennung/);
+    expect(matcher.felder().find((f) => f.feld === 'kettennennung')!.werte).toHaveLength(data.ketten.length);
+  });
+});

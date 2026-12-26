@@ -662,6 +662,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       werte: [...(data.ansatzfamilien ?? []).map((a) => ({ code: a.id, label: a.label })), { code: KEINER, label: 'Kein Ansatz passt' }]
     },
     {
+      feld: 'kettennennung',
+      typ: 'codes',
+      bedeutung:
+        'Kette, die ein Sprachmodell aus dem Text für passend hält, höchstens zwei, die bessere zuerst. Sie entscheidet nicht: Weicht sie von der Wahl aus den Merkmalen ab, steht sie in weitereKetten vorn (genannt: true)',
+      werte: data.ketten.map((k) => ({ code: k.id, label: k.label }))
+    },
+    {
       feld: 'planungsprofil',
       typ: 'code',
       stufe: 4,
@@ -4268,18 +4275,26 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
       const geplant = new Set((res.schritte || []).map((s) => s.baustein));
       // The next best sequences of the value table, as far as their phases fit the time; beside a stated chain also the best.
+      const passtInZeit = (k: Funktionskette) => planSteps(k, { ...a, zeitMin: undefined }).length * 5 <= Number(a.zeitMin);
       const naechste = (werteWahl ? werteWahl.weitere : nachMerkmalen ? [nachMerkmalen, ...nachMerkmalen.weitere] : []).flatMap((w) => {
         const k = chains.get(w.kette);
-        if (!k || k.id === res.kette?.id || planSteps(k, { ...a, zeitMin: undefined }).length * 5 > Number(a.zeitMin)) return [];
+        if (!k || k.id === res.kette?.id || !passtInZeit(k)) return [];
         return [{ id: k.id, label: k.label, p: Math.round(w.p * 1000) / 1000, gruende: w.gruende.map(grundText) }];
       });
+      const andere: NonNullable<AblaufMatchResult['weitereKetten']> = [...naechste, ...ketten.slice(1).filter((k) => !naechste.some((n) => n.id === k.id)).map((k) => ({ id: k.id, label: k.label }))];
+      // The features decide; a chain the language model names instead comes second (evaluation/kettenfix/parameterlisten/DIREKTE-KETTE.md).
+      const genannt = given(anfrage.zieltyp) ? undefined : chains.get(String(list(anfrage.kettennennung)[0]));
+      const zweite = genannt && genannt.id !== res.kette?.id && passtInZeit(genannt) ? genannt : undefined;
+      const weitereKetten = zweite
+        ? [{ ...(andere.find((k) => k.id === zweite.id) ?? { id: zweite.id, label: zweite.label }), genannt: true as const }, ...andere.filter((k) => k.id !== zweite.id)]
+        : andere;
       const grossformen = grossformenFuer(a, ketten.find((k) => k.id === res.kette?.id) ?? ketten[0], geplant);
       const ansaetze = data.ansatzwerte ? ansatzVorschlaege(data.ansatzwerte, angaben, anfrage.merkmalsverteilung, list(anfrage.ansatzfamilie).map(String), data.ansatzfamilien) : [];
       return Object.assign(head, res, {
         ...(grossformen.length ? { grossformen } : {}),
         ...(ansaetze.length ? { ansatzVorschlaege: ansaetze.map((x) => ({ id: x.id, label: x.label, p: Math.round(x.p * 1000) / 1000, gruende: x.gruende.map(grundText), ...(x.genannt ? { genannt: true as const } : {}) })) } : {}),
-        weitereKetten: [...naechste, ...ketten.slice(1).filter((k) => !naechste.some((n) => n.id === k.id)).map((k) => ({ id: k.id, label: k.label }))],
-        ...(werteWahl?.knapp && res.kette?.id === werteWahl.kette && naechste[0]?.id === werteWahl.weitere[0].kette ? { kettenWahlKnapp: true } : {}),
+        weitereKetten,
+        ...(werteWahl?.knapp && res.kette?.id === werteWahl.kette && weitereKetten[0]?.id === werteWahl.weitere[0].kette ? { kettenWahlKnapp: true } : {}),
         ...mitNachweis(nachweisWunsch(a, ketten[0])),
         pflichtangaben: pflichtangaben(bewegungsKette(ketten[0]), [
           ...zielAnnahmen,
