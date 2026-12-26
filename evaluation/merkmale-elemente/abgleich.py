@@ -55,14 +55,20 @@ def vergleiche(katalog, lesung, werte):
     return aus
 
 
-def main(dateien):
-    lesung = lies(dateien)
+def katalogwerte():
+    """Je Facette und Methode die Werte, die der Katalog heute nennt."""
     katalog = collections.defaultdict(dict)
     for pfad in (HIER.parents[1] / 'data/fmt4/methoden').glob('*.json'):
         m = json.loads(pfad.read_text())
         for a in m['aussagen']:
             w = a['wert'] if isinstance(a['wert'], list) else [a['wert']]
             katalog[a['facette']].setdefault(f"methode:{m['kennung']}", set()).update(x for x in w if isinstance(x, str))
+    return katalog
+
+
+def main(dateien):
+    lesung = lies(dateien)
+    katalog = katalogwerte()
     print('| Merkmal | Methoden | ist Kern | ist möglich | keine Festlegung | widerspricht | Beispiele |\n|---|---:|---:|---:|---:|---:|---|')
     for k, (facette, werte) in ABBILDUNG.items():
         e = vergleiche(katalog[facette], {x: m[k] for x, m in lesung.items() if k in m}, werte)

@@ -1,0 +1,77 @@
+"""Führt zwei Lesungen je Element zu einem Endstand zusammen und listet, was strittig ist.
+
+Aufruf: python3 endstand.py ERSTE … --zweit ZWEITE … [--urteile DATEI …]
+Schreibt endstand.json und strittig.jsonl (Eingang für S-AUFTRAG.md). Mit den Antworten auf den Auftrag sind die strittigen Stellen entschieden.
+
+Kern ist, was beide Lesungen als Kern nennen. Was nur eine als Kern nennt, wird „möglich“. Unpassend ist nur, was beide so nennen.
+Strittig ist ein Merkmal, wenn die Kerne sich ausschließen, wenn eine Lesung einen Wert als Kern und die andere ihn als unpassend nennt oder wenn der
+geprüfte Kern der Angabe im Katalog widerspricht. Strittige Merkmale entscheidet Opus 5.6; bis dahin gelten sie nur als möglich.
+"""
+import collections, json, sys
+from abgleich import ABBILDUNG, katalogwerte, vergleiche
+from auswerten import HIER, lies, zeilen
+
+
+def teile(antwort):
+    t = {'': [], '+': [], '-': []}
+    for w in antwort:
+        t[w[0] if w[0] in '+-' else ''].append(w.lstrip('+-'))
+    return t
+
+
+def vereine(a, b):
+    ta, tb = teile(a), teile(b)
+    alle = list(dict.fromkeys(w.lstrip('+-') for w in [*a, *b]))
+    kern = [w for w in alle if w in ta[''] and w in tb['']]
+    unpassend = [w for w in alle if w in ta['-'] and w in tb['-']]
+    streit = [w for w in alle if (w in ta[''] and w in tb['-']) or (w in ta['-'] and w in tb[''])]
+    moeglich = [w for w in alle if w not in kern and (w in streit or (w in ta[''] + ta['+'] + tb[''] + tb['+'] and w not in ta['-'] + tb['-']))]
+    return {'kern': kern, 'moeglich': moeglich, 'unpassend': unpassend, 'strittig': bool(streit or (ta[''] and tb[''] and not kern))}
+
+
+def mit_urteil(antwort):
+    t = teile(antwort)
+    return {'kern': t[''], 'moeglich': t['+'], 'unpassend': t['-'], 'strittig': False}
+
+
+def streitfall(merkmal, streit):
+    """Was der Prüfer sieht: die verschiedenen Antworten in alphabetischer Folge, ohne Herkunft, damit keine bevorzugt wird."""
+    antworten = [streit[q] for q in ('lesung1', 'lesung2', 'katalog') if q in streit]
+    return {'frage': merkmal['frageElement'] or merkmal['frage'], 'werte': merkmal['werte'], 'vorschlaege': sorted(a for i, a in enumerate(antworten) if a not in antworten[:i])}
+
+
+def main(erste, zweite, urteile):
+    stand = {e: {k: vereine(w, zweite[e][k]) for k, w in m.items() if k in zweite[e]} for e, m in erste.items() if e in zweite}
+    grund = {(e, k): {} for e, m in stand.items() for k, z in m.items() if z['strittig']}
+    katalog = katalogwerte()
+    for k, (facette, werte) in ABBILDUNG.items():
+        # Nur wo beide Lesungen einig sind, spricht ein Widerspruch zum Katalog für einen Fehler auf einer der beiden Seiten.
+        einig = {e: m[k]['kern'] + ['+' + w for w in m[k]['moeglich']] for e, m in stand.items() if k in m and m[k]['kern'] and not m[k]['strittig']}
+        for e in vergleiche(katalog[facette], einig, werte)['widerspruch']:
+            stand[e][k]['strittig'] = True
+            grund[e, k] = {'katalog': sorted({z for w in katalog[facette][e] for z in (werte.get(w, '').split() if werte else [w])})}
+    merkmale = {m['id']: m for m in json.loads((HIER / 'katalog.json').read_text())['merkmale']}
+    texte = {z['id']: z['text'] for z in zeilen(HIER / 'elemente.jsonl')}
+    offen = collections.defaultdict(dict)
+    for (e, k), g in grund.items():
+        offen[e][k] = streitfall(merkmale[k], {'lesung1': erste[e][k], 'lesung2': zweite[e][k], **g})
+        if k in urteile.get(e, {}):
+            stand[e][k] = mit_urteil(urteile[e][k])
+    (HIER / 'endstand.json').write_text(json.dumps(stand, ensure_ascii=False, separators=(',', ':')) + '\n')
+    (HIER / 'strittig.jsonl').write_text(''.join(json.dumps({'fall': e, 'text': texte[e], 'm': m}, ensure_ascii=False) + '\n' for e, m in offen.items()))
+    felder = sum(map(len, stand.values()))
+    print(f'{len(stand)} Elemente, {felder} Angaben, strittig {len(grund)} ({100 * len(grund) / felder:.1f} %) an {len(offen)} Elementen, '
+          f"davon gegen den Katalog {sum(map(bool, grund.values()))}")
+    print('noch offen:', sum(z['strittig'] for m in stand.values() for z in m.values()))
+    print(collections.Counter(k for _, k in grund).most_common(15))
+
+
+if __name__ == '__main__':
+    gruppen = {'erste': [], '--zweit': [], '--urteile': []}
+    ziel = 'erste'
+    for x in sys.argv[1:]:
+        if x in gruppen:
+            ziel = x
+        else:
+            gruppen[ziel].append(x)
+    main(*(lies(g) for g in gruppen.values()))
