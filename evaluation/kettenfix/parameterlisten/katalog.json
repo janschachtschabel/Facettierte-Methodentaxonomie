@@ -1,0 +1,1393 @@
+{
+ "abgleich": [
+  {
+   "name": "Didaktische Hauptintention",
+   "liste1": [
+    1
+   ],
+   "liste2": [
+    1
+   ],
+   "stand": "erkannt",
+   "fmt": "Stundenfunktion, Zielart",
+   "kandidat": null
+  },
+  {
+   "name": "Angestrebter Lernzustand",
+   "liste1": [
+    2
+   ],
+   "liste2": [],
+   "stand": "erkannt",
+   "fmt": "Zielart (in der Planung auch liefert)",
+   "kandidat": null
+  },
+  {
+   "name": "Vorwissen",
+   "liste1": [
+    3
+   ],
+   "liste2": [
+    14
+   ],
+   "stand": "gemessen",
+   "fmt": "vorwissen",
+   "kandidat": null
+  },
+  {
+   "name": "Art des Lernprozesses (Basismodell)",
+   "liste1": [
+    4
+   ],
+   "liste2": [
+    3
+   ],
+   "stand": "ungelesen",
+   "fmt": "Hauptarbeitsform und Zielart zusammen",
+   "kandidat": "lernprozess"
+  },
+  {
+   "name": "Kognitives Niveau",
+   "liste1": [
+    5
+   ],
+   "liste2": [],
+   "stand": "gemessen",
+   "fmt": "Lernzielniveau",
+   "kandidat": null
+  },
+  {
+   "name": "Anforderungsbereich I bis III",
+   "liste1": [],
+   "liste2": [
+    15
+   ],
+   "stand": "fehlt",
+   "fmt": "nur über Lernzielniveau",
+   "kandidat": "anforderungsbereich"
+  },
+  {
+   "name": "Operatoren im Text",
+   "liste1": [],
+   "liste2": [
+    2
+   ],
+   "stand": "erkannt",
+   "fmt": "Lernhandlung",
+   "kandidat": null
+  },
+  {
+   "name": "Art des Lerngegenstands, Wissensart",
+   "liste1": [
+    6
+   ],
+   "liste2": [
+    12
+   ],
+   "stand": "ungelesen",
+   "fmt": "Zielart enthält sie teilweise",
+   "kandidat": "wissensart"
+  },
+  {
+   "name": "Position in der Reihe",
+   "liste1": [
+    7
+   ],
+   "liste2": [
+    17
+   ],
+   "stand": "erkannt",
+   "fmt": "Stundenfunktion",
+   "kandidat": null
+  },
+  {
+   "name": "Lernprodukt",
+   "liste1": [
+    8
+   ],
+   "liste2": [
+    10
+   ],
+   "stand": "erkannt",
+   "fmt": "Stundenprodukt (sechs Werte), feiner neu",
+   "kandidat": "produktart"
+  },
+  {
+   "name": "Zeitbudget",
+   "liste1": [
+    9
+   ],
+   "liste2": [
+    4
+   ],
+   "stand": "erkannt",
+   "fmt": "zeitMin, wirkt auf Methoden und Zeitgrenzen",
+   "kandidat": "granularitaet"
+  },
+  {
+   "name": "Granularität (Stunde, Sequenz, Projekt)",
+   "liste1": [],
+   "liste2": [
+    13
+   ],
+   "stand": "ungelesen",
+   "fmt": "termine, reichweite",
+   "kandidat": "granularitaet"
+  },
+  {
+   "name": "Lernendensteuerung, Lenkungsgrad",
+   "liste1": [
+    10
+   ],
+   "liste2": [
+    6
+   ],
+   "stand": "gemessen",
+   "fmt": "Anleitungsgrad, Entscheidungsrecht",
+   "kandidat": null
+  },
+  {
+   "name": "Öffnungsgrad (Wahl von Tempo, Weg, Inhalt)",
+   "liste1": [],
+   "liste2": [
+    30
+   ],
+   "stand": "gemessen",
+   "fmt": "Entscheidungsrecht",
+   "kandidat": null
+  },
+  {
+   "name": "Problemorientierung",
+   "liste1": [
+    11
+   ],
+   "liste2": [],
+   "stand": "erkannt",
+   "fmt": "Ausgangspunkt problemfall",
+   "kandidat": null
+  },
+  {
+   "name": "Problem-, Phänomen- oder Leitfragenbezug",
+   "liste1": [],
+   "liste2": [
+    24
+   ],
+   "stand": "ungelesen",
+   "fmt": "Ausgangspunkt, Weltbezug",
+   "kandidat": "aufhaenger"
+  },
+  {
+   "name": "Offenheit der Aufgabe, Lösungsoffenheit",
+   "liste1": [
+    12
+   ],
+   "liste2": [
+    18
+   ],
+   "stand": "gemessen",
+   "fmt": "Problemstruktur",
+   "kandidat": null
+  },
+  {
+   "name": "Nötiger Wissensinput",
+   "liste1": [
+    13
+   ],
+   "liste2": [],
+   "stand": "ungelesen",
+   "fmt": "Reihenfolge enthält ihn teilweise",
+   "kandidat": "input"
+  },
+  {
+   "name": "Reihenfolge Erklärung und Problem",
+   "liste1": [],
+   "liste2": [
+    20
+   ],
+   "stand": "gemessen",
+   "fmt": "sequenz, Reihenfolge",
+   "kandidat": null
+  },
+  {
+   "name": "Handlungs- und Praxisorientierung",
+   "liste1": [
+    14
+   ],
+   "liste2": [],
+   "stand": "fehlt",
+   "fmt": "nur über Hauptarbeitsform",
+   "kandidat": "praxis"
+  },
+  {
+   "name": "Ergebnissicherung",
+   "liste1": [
+    15
+   ],
+   "liste2": [
+    27
+   ],
+   "stand": "gemessen",
+   "fmt": "Sicherung",
+   "kandidat": null
+  },
+  {
+   "name": "Übung und Automatisierung",
+   "liste1": [
+    16
+   ],
+   "liste2": [],
+   "stand": "erkannt",
+   "fmt": "Hauptarbeitsform üben oder trainieren",
+   "kandidat": "uebung"
+  },
+  {
+   "name": "Transfer",
+   "liste1": [
+    17
+   ],
+   "liste2": [
+    38
+   ],
+   "stand": "ungelesen",
+   "fmt": "Stundenfunktion transfer, liefert",
+   "kandidat": "transfer"
+  },
+  {
+   "name": "Leistungsüberprüfung, Diagnose, Bewertung",
+   "liste1": [
+    18
+   ],
+   "liste2": [
+    25
+   ],
+   "stand": "gemessen",
+   "fmt": "Beurteilung, Stundenfunktion diagnose",
+   "kandidat": null
+  },
+  {
+   "name": "Komplexität",
+   "liste1": [
+    19
+   ],
+   "liste2": [
+    35
+   ],
+   "stand": "ungelesen",
+   "fmt": "komplexitaet",
+   "kandidat": "komplexitaet"
+  },
+  {
+   "name": "Kooperationsbedarf",
+   "liste1": [
+    20
+   ],
+   "liste2": [],
+   "stand": "gemessen",
+   "fmt": "Zusammenarbeit, Sozialform",
+   "kandidat": null
+  },
+  {
+   "name": "Vorwissensaktivierung",
+   "liste1": [
+    21
+   ],
+   "liste2": [],
+   "stand": "fehlt",
+   "fmt": "nur als Schritt der Ketten",
+   "kandidat": "aktivierung"
+  },
+  {
+   "name": "Fehlvorstellungen",
+   "liste1": [
+    22
+   ],
+   "liste2": [],
+   "stand": "ungelesen",
+   "fmt": "liefert, vorhanden",
+   "kandidat": "fehlvorstellungen"
+  },
+  {
+   "name": "Lernunterstützung",
+   "liste1": [
+    23
+   ],
+   "liste2": [],
+   "stand": "gemessen",
+   "fmt": "Anleitungsgrad, feiner neu",
+   "kandidat": "unterstuetzung"
+  },
+  {
+   "name": "Reflexion, metakognitives Ziel",
+   "liste1": [
+    24
+   ],
+   "liste2": [
+    43
+   ],
+   "stand": "ungelesen",
+   "fmt": "Zielart metakognitiv, Begleitziel",
+   "kandidat": "reflexion"
+  },
+  {
+   "name": "Diskurs- und Argumentationsbedarf",
+   "liste1": [
+    25
+   ],
+   "liste2": [],
+   "stand": "fehlt",
+   "fmt": "nur über Hauptarbeitsform",
+   "kandidat": "diskurs"
+  },
+  {
+   "name": "Kontroversität",
+   "liste1": [],
+   "liste2": [
+    29
+   ],
+   "stand": "erkannt",
+   "fmt": "Ausgangspunkt streitfrage",
+   "kandidat": "strittigkeit"
+  },
+  {
+   "name": "Alter, Jahrgang",
+   "liste1": [
+    26
+   ],
+   "liste2": [
+    7
+   ],
+   "stand": "gemessen",
+   "fmt": "Bildungsstufe",
+   "kandidat": null
+  },
+  {
+   "name": "Selbstlernkompetenz, Methodenerfahrung",
+   "liste1": [
+    27,
+    47
+   ],
+   "liste2": [
+    37
+   ],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "selbststaendigkeit"
+  },
+  {
+   "name": "Heterogenität",
+   "liste1": [
+    28
+   ],
+   "liste2": [
+    26
+   ],
+   "stand": "ungelesen",
+   "fmt": "Teilgruppen",
+   "kandidat": "heterogenitaet"
+  },
+  {
+   "name": "Differenzierung",
+   "liste1": [
+    29
+   ],
+   "liste2": [
+    26
+   ],
+   "stand": "ungelesen",
+   "fmt": "Teilgruppen",
+   "kandidat": "differenzierung"
+  },
+  {
+   "name": "Fachtypische Arbeitsweise",
+   "liste1": [
+    30
+   ],
+   "liste2": [
+    9
+   ],
+   "stand": "ungelesen",
+   "fmt": "Hauptarbeitsform und Arbeitsgegenstand zusammen",
+   "kandidat": "facharbeitsweise"
+  },
+  {
+   "name": "Rückmeldung",
+   "liste1": [
+    31
+   ],
+   "liste2": [
+    25
+   ],
+   "stand": "ungelesen",
+   "fmt": "feedback",
+   "kandidat": "rueckmeldung"
+  },
+  {
+   "name": "Motivation",
+   "liste1": [
+    32
+   ],
+   "liste2": [],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "motivation"
+  },
+  {
+   "name": "Affektives Ziel",
+   "liste1": [],
+   "liste2": [
+    36
+   ],
+   "stand": "ungelesen",
+   "fmt": "Zielart einstellungen",
+   "kandidat": "affektives-ziel"
+  },
+  {
+   "name": "Lebenswelt- und Anwendungsbezug",
+   "liste1": [
+    33
+   ],
+   "liste2": [
+    24
+   ],
+   "stand": "gemessen",
+   "fmt": "Weltbezug, Anlass",
+   "kandidat": "anwendungsfeld"
+  },
+  {
+   "name": "Erfahrungsorientierung",
+   "liste1": [
+    34
+   ],
+   "liste2": [],
+   "stand": "erkannt",
+   "fmt": "Ausgangspunkt erfahrung",
+   "kandidat": "erfahrungslernen"
+  },
+  {
+   "name": "Abstraktionsgrad",
+   "liste1": [
+    35
+   ],
+   "liste2": [],
+   "stand": "gemessen",
+   "fmt": "Repräsentation",
+   "kandidat": null
+  },
+  {
+   "name": "Perspektivwechsel",
+   "liste1": [
+    36
+   ],
+   "liste2": [],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "perspektiven"
+  },
+  {
+   "name": "Kreativität",
+   "liste1": [
+    37
+   ],
+   "liste2": [],
+   "stand": "ungelesen",
+   "fmt": "Zielart gestalten, Ansatz kreativ",
+   "kandidat": "kreativitaet"
+  },
+  {
+   "name": "Sprachliche Anforderungen und Voraussetzungen",
+   "liste1": [
+    38
+   ],
+   "liste2": [
+    44
+   ],
+   "stand": "ungelesen",
+   "fmt": "sprachniveau, ohneSchrift",
+   "kandidat": "sprachanforderung"
+  },
+  {
+   "name": "Umfang des Stoffs",
+   "liste1": [
+    39
+   ],
+   "liste2": [],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "stoffumfang"
+  },
+  {
+   "name": "Zerlegbarkeit in Teilthemen",
+   "liste1": [],
+   "liste2": [
+    32
+   ],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "zerlegbarkeit"
+  },
+  {
+   "name": "Unterrichtsformat, Lernort",
+   "liste1": [
+    40
+   ],
+   "liste2": [
+    31
+   ],
+   "stand": "ungelesen",
+   "fmt": "raumzeit, raum",
+   "kandidat": "lernort"
+  },
+  {
+   "name": "Konzentration",
+   "liste1": [
+    41
+   ],
+   "liste2": [],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "konzentration"
+  },
+  {
+   "name": "Material, Medien",
+   "liste1": [
+    42
+   ],
+   "liste2": [
+    23
+   ],
+   "stand": "ungelesen",
+   "fmt": "maxTechnik, Arbeitsgegenstand",
+   "kandidat": "material"
+  },
+  {
+   "name": "Digitale Ausstattung",
+   "liste1": [
+    45
+   ],
+   "liste2": [
+    23
+   ],
+   "stand": "ungelesen",
+   "fmt": "maxTechnik",
+   "kandidat": "material"
+  },
+  {
+   "name": "Gruppengröße",
+   "liste1": [
+    43
+   ],
+   "liste2": [
+    34
+   ],
+   "stand": "ungelesen",
+   "fmt": "gruppe, wirkt auf Methoden",
+   "kandidat": "gruppengroesse"
+  },
+  {
+   "name": "Dynamik der Gruppe, Sozialklima",
+   "liste1": [
+    44
+   ],
+   "liste2": [
+    45
+   ],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "gruppensituation"
+  },
+  {
+   "name": "Raum",
+   "liste1": [
+    46
+   ],
+   "liste2": [
+    41
+   ],
+   "stand": "ungelesen",
+   "fmt": "raum, raumBietet, wirkt auf Methoden",
+   "kandidat": "lernort"
+  },
+  {
+   "name": "Fach",
+   "liste1": [
+    48
+   ],
+   "liste2": [
+    5
+   ],
+   "stand": "gemessen",
+   "fmt": "Fachbereich",
+   "kandidat": null
+  },
+  {
+   "name": "Schulform",
+   "liste1": [],
+   "liste2": [
+    22
+   ],
+   "stand": "gemessen",
+   "fmt": "Bildungsstufe, Planungsprofil",
+   "kandidat": null
+  },
+  {
+   "name": "Sozialform",
+   "liste1": [
+    49
+   ],
+   "liste2": [
+    8
+   ],
+   "stand": "erkannt",
+   "fmt": "Sozialform",
+   "kandidat": null
+  },
+  {
+   "name": "Arbeitsteilig oder arbeitsgleich",
+   "liste1": [],
+   "liste2": [
+    39
+   ],
+   "stand": "erkannt",
+   "fmt": "Sozialform",
+   "kandidat": "arbeitsteilung"
+  },
+  {
+   "name": "Vorlieben der Lehrkraft",
+   "liste1": [
+    50
+   ],
+   "liste2": [],
+   "stand": "gemessen",
+   "fmt": "Ansatz",
+   "kandidat": "vorliebe"
+  },
+  {
+   "name": "Genannte Ankermethode",
+   "liste1": [],
+   "liste2": [
+    11
+   ],
+   "stand": "erkannt",
+   "fmt": "genannte Methoden im Text",
+   "kandidat": "verfahren"
+  },
+  {
+   "name": "Phasen- und Zeitmarker im Text",
+   "liste1": [],
+   "liste2": [
+    21
+   ],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "phasenfolge"
+  },
+  {
+   "name": "Aktivitätsmodus (ICAP)",
+   "liste1": [],
+   "liste2": [
+    16
+   ],
+   "stand": "ungelesen",
+   "fmt": "engagement",
+   "kandidat": "aktivitaet"
+  },
+  {
+   "name": "Kompetenzbereich",
+   "liste1": [],
+   "liste2": [
+    19
+   ],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "kompetenzbereich"
+  },
+  {
+   "name": "Entdeckbarkeit des Inhalts",
+   "liste1": [],
+   "liste2": [
+    28
+   ],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "entdeckbarkeit"
+  },
+  {
+   "name": "Rolle der Lehrkraft",
+   "liste1": [],
+   "liste2": [
+    33
+   ],
+   "stand": "ungelesen",
+   "fmt": "rolle",
+   "kandidat": "rolle"
+  },
+  {
+   "name": "Vor- und Nachbereitung",
+   "liste1": [],
+   "liste2": [
+    40
+   ],
+   "stand": "erkannt",
+   "fmt": "Vorlauf",
+   "kandidat": "nachbereitung"
+  },
+  {
+   "name": "Curriculare und Prüfungsvorgaben",
+   "liste1": [],
+   "liste2": [
+    42
+   ],
+   "stand": "ungelesen",
+   "fmt": "Stundenfunktion pruefungsvorbereitung, bewertet",
+   "kandidat": "vorgaben"
+  },
+  {
+   "name": "Förderbedarf",
+   "liste1": [],
+   "liste2": [
+    46
+   ],
+   "stand": "ungelesen",
+   "fmt": "Teilgruppen",
+   "kandidat": "foerderbedarf"
+  },
+  {
+   "name": "Öffentlichkeit des Produkts",
+   "liste1": [],
+   "liste2": [
+    47
+   ],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "oeffentlichkeit"
+  },
+  {
+   "name": "Vorbereitungsaufwand",
+   "liste1": [],
+   "liste2": [
+    48
+   ],
+   "stand": "ungelesen",
+   "fmt": "maxVorbereitung",
+   "kandidat": "aufwand"
+  },
+  {
+   "name": "Sicherheit",
+   "liste1": [],
+   "liste2": [
+    49
+   ],
+   "stand": "fehlt",
+   "fmt": "",
+   "kandidat": "sicherheit"
+  },
+  {
+   "name": "Personal",
+   "liste1": [],
+   "liste2": [
+    50
+   ],
+   "stand": "ungelesen",
+   "fmt": "lehrende",
+   "kandidat": "personal"
+  }
+ ],
+ "kandidaten": [
+  {
+   "id": "lernprozess",
+   "block": "P1",
+   "frage": "Welche Art von Lernen trägt die Hauptarbeit?",
+   "werte": {
+    "begriffsaufbau": "einen Begriff, Sachverhalt oder Zusammenhang verstehen",
+    "fertigkeit": "ein Verfahren oder Können einüben, bis es sitzt",
+    "problemloesen": "für ein neues Problem selbst einen Weg finden",
+    "erfahrung": "etwas erleben und auswerten",
+    "urteilen": "Positionen und Werte abwägen",
+    "gestalten": "etwas Eigenes herstellen oder ausdrücken",
+    "werkverstehen": "einen Text, ein Bild oder eine Quelle deuten",
+    "strategie": "das eigene Lernen oder Arbeiten verbessern",
+    "miteinander": "Umgang und Zusammenleben in der Gruppe"
+   }
+  },
+  {
+   "id": "wissensart",
+   "block": "P1",
+   "frage": "Was für Wissen oder Können steht im Mittelpunkt?",
+   "werte": {
+    "fakten": "einzelne Kenntnisse, Namen, Vokabeln",
+    "konzept": "Begriffe, Zusammenhänge, Modelle",
+    "verfahren": "Regeln, Rechenwege, Techniken",
+    "strategie": "Vorgehen beim Lernen, Lesen, Problemlösen",
+    "koerperlich": "Bewegung oder Handgriff",
+    "haltung": "Einstellungen, Werte, Gefühle"
+   }
+  },
+  {
+   "id": "anforderungsbereich",
+   "block": "P1",
+   "frage": "Welche Anforderung stellt die Hauptaufgabe?",
+   "werte": {
+    "eins": "wiedergeben und Bekanntes ausführen",
+    "zwei": "Zusammenhänge erklären, Gelerntes anwenden",
+    "drei": "verallgemeinern, begründet urteilen, eigene Lösungen entwickeln"
+   }
+  },
+  {
+   "id": "kompetenzbereich",
+   "block": "P1",
+   "frage": "Welcher Kompetenzbereich steht vorn?",
+   "werte": {
+    "fachwissen": "Wissen aufbauen und nutzen",
+    "erkenntnisgewinnung": "untersuchen, modellieren, Methoden des Fachs",
+    "kommunikation": "sprechen, schreiben, verstehen, darstellen",
+    "bewertung": "urteilen und entscheiden",
+    "gestaltung": "gestalten, musizieren, bauen, bewegen",
+    "personal-sozial": "mit sich und anderen umgehen"
+   }
+  },
+  {
+   "id": "facharbeitsweise",
+   "block": "P1",
+   "frage": "Welche fachtypische Arbeitsweise trägt die Stunde?",
+   "werte": {
+    "experiment": "Versuch oder Beobachtung",
+    "quellenarbeit": "historische Quellen, Daten, Karten auswerten",
+    "textarbeit": "Texte oder Medien deuten",
+    "modellieren": "Modell oder Rechnung zu einer Wirklichkeit bilden",
+    "rechnen-beweisen": "rechnen, herleiten, begründen",
+    "sprachpraxis": "eine Sprache sprechen, hören, schreiben",
+    "werken-gestalten": "herstellen, malen, musizieren, programmieren",
+    "bewegungspraxis": "Sport, Tanz, Bewegung",
+    "berufspraxis": "eine berufliche Handlung ausführen",
+    "recherche": "Informationen suchen und prüfen",
+    "spiel": "Spiel, Rollenspiel, Planspiel",
+    "gespraech": "Gespräch oder Diskussion"
+   }
+  },
+  {
+   "id": "aktivitaet",
+   "block": "P1",
+   "frage": "Was tun die Lernenden mit dem Inhalt überwiegend?",
+   "werte": {
+    "aufnehmend": "zuhören, zusehen, lesen",
+    "aktiv": "ausführen, üben, markieren, nachmachen",
+    "konstruktiv": "selbst etwas erzeugen, erklären, folgern",
+    "interaktiv": "gemeinsam im Austausch etwas erzeugen, das keiner allein hätte"
+   }
+  },
+  {
+   "id": "rolle",
+   "block": "P1",
+   "frage": "Was tut die Lehrkraft überwiegend?",
+   "werte": {
+    "erklaeren": "vortragen, vormachen, erklären",
+    "anleiten": "Schritt für Schritt führen",
+    "moderieren": "Gespräch und Austausch leiten",
+    "begleiten": "beraten, während die Lernenden selbst arbeiten"
+   }
+  },
+  {
+   "id": "input",
+   "block": "P1",
+   "frage": "Wie viel neuer Input wird gegeben?",
+   "werte": {
+    "keiner": "Bekanntes wird genutzt",
+    "kurz": "ein kurzer Impuls oder eine kurze Erklärung",
+    "ausfuehrlich": "ein großer Teil der Zeit"
+   }
+  },
+  {
+   "id": "uebung",
+   "block": "P1",
+   "frage": "Welche Rolle spielt Üben?",
+   "werte": {
+    "keine": "kommt nicht vor",
+    "einmal": "das Neue wird kurz angewendet",
+    "wiederholt": "Üben oder Automatisieren trägt die Stunde"
+   }
+  },
+  {
+   "id": "transfer",
+   "block": "P1",
+   "frage": "Wird das Gelernte übertragen?",
+   "werte": {
+    "keiner": "bleibt beim behandelten Gegenstand",
+    "aehnlich": "auf ähnliche Fälle",
+    "neu": "auf eine neue Situation"
+   }
+  },
+  {
+   "id": "komplexitaet",
+   "block": "P1",
+   "frage": "Wie verwickelt ist der Gegenstand für diese Lerngruppe?",
+   "werte": {
+    "einfach": "ein Aspekt oder Schritt",
+    "mehrschrittig": "mehrere Schritte nacheinander",
+    "vernetzt": "mehrere Einflüsse zugleich"
+   }
+  },
+  {
+   "id": "kreativitaet",
+   "block": "P1",
+   "frage": "Wie viel Eigenes entsteht?",
+   "werte": {
+    "wiedergabe": "Vorgegebenes wird aufgenommen oder ausgeführt",
+    "abwandlung": "ein Muster wird verändert",
+    "eigenes": "die Lernenden entwickeln etwas Neues"
+   }
+  },
+  {
+   "id": "perspektiven",
+   "block": "P1",
+   "frage": "Werden Sichtweisen gewechselt?",
+   "werte": {
+    "eine": "nur eine Sichtweise",
+    "mehrere": "verschiedene Sichtweisen werden verglichen",
+    "rollenuebernahme": "die Lernenden handeln oder sprechen in einer Rolle"
+   }
+  },
+  {
+   "id": "strittigkeit",
+   "block": "P1",
+   "frage": "Ist die Sache umstritten?",
+   "werte": {
+    "unstrittig": "es gibt anerkannte Antworten",
+    "deutbar": "mehrere Deutungen, aber kein Streit",
+    "strittig": "Werte oder Interessen stehen gegeneinander"
+   }
+  },
+  {
+   "id": "diskurs",
+   "block": "P1",
+   "frage": "Wie viel wird miteinander verhandelt?",
+   "werte": {
+    "keiner": "kaum Gespräch",
+    "austausch": "Ergebnisse oder Erfahrungen werden ausgetauscht",
+    "argumentieren": "es wird begründet diskutiert"
+   }
+  },
+  {
+   "id": "reflexion",
+   "block": "P1",
+   "frage": "Worüber wird nachgedacht?",
+   "werte": {
+    "keine": "kommt nicht vor",
+    "ergebnis": "über das Ergebnis",
+    "vorgehen": "über das eigene Vorgehen, Lernen oder Verhalten"
+   }
+  },
+  {
+   "id": "entdeckbarkeit",
+   "block": "P1",
+   "frage": "Können die Lernenden den Inhalt selbst herausfinden?",
+   "werte": {
+    "erschliessbar": "durch Untersuchen, Vergleichen oder Nachdenken",
+    "setzung": "es sind Festlegungen, Namen oder Regeln, die man mitteilen muss"
+   }
+  },
+  {
+   "id": "praxis",
+   "block": "P1",
+   "frage": "Wie nah ist die Hauptarbeit am Handeln?",
+   "werte": {
+    "theoretisch": "am Text, am Begriff, an der Aufgabe",
+    "nachgestellt": "Simulation, Rolle, Modell",
+    "praktisch": "mit den Händen oder dem Körper",
+    "echt": "für einen wirklichen Zweck oder Abnehmer"
+   }
+  },
+  {
+   "id": "produktart",
+   "block": "P1",
+   "frage": "Welches Ergebnis entsteht?",
+   "werte": {
+    "loesung": "gelöste Aufgaben",
+    "notiz": "Merksatz, Mitschrift, Tabelle, Protokoll",
+    "text": "eigener Text",
+    "praesentation": "Plakat, Vortrag, Schaubild",
+    "werkstueck": "Bauwerk, Bild, Modell, Speise",
+    "auffuehrung": "Szene, Lied, Bewegung, Gespräch",
+    "digital": "Film, Programm, Internetseite",
+    "urteil": "begründete Entscheidung oder Stellungnahme",
+    "keines": "kein greifbares Ergebnis"
+   }
+  },
+  {
+   "id": "granularitaet",
+   "block": "P2",
+   "frage": "Wie groß ist die Einheit?",
+   "werte": {
+    "teilstunde": "unter 30 Minuten",
+    "einzelstunde": "30 bis 60 Minuten",
+    "doppelstunde": "über 60 bis 120 Minuten",
+    "mehrere-termine": "mehrere Stunden oder Termine",
+    "projekt": "ein Projekt über Tage oder Wochen"
+   }
+  },
+  {
+   "id": "stoffumfang",
+   "block": "P2",
+   "frage": "Wie viel Stoff wird behandelt?",
+   "werte": {
+    "einzelaspekt": "ein Begriff, eine Regel, ein Text",
+    "thema": "ein Thema mit mehreren Aspekten",
+    "themenfeld": "ein ganzes Gebiet"
+   }
+  },
+  {
+   "id": "anwendungsfeld",
+   "block": "P2",
+   "frage": "Woher kommt der Bezug zur Wirklichkeit?",
+   "werte": {
+    "keiner": "rein fachlich",
+    "alltag": "Alltag der Lernenden",
+    "beruf": "Beruf oder Ausbildung",
+    "gesellschaft": "Politik, Umwelt, Kultur"
+   }
+  },
+  {
+   "id": "aufhaenger",
+   "block": "P2",
+   "frage": "Wodurch wird die Stunde angestoßen?",
+   "werte": {
+    "leitfrage": "eine ausformulierte Frage",
+    "phaenomen": "eine Beobachtung oder ein Widerspruch",
+    "auftrag": "ein Auftrag oder Problem",
+    "geschichte": "Erzählung, Bild, Lied, Film",
+    "keiner": "kein Anstoß genannt"
+   }
+  },
+  {
+   "id": "erfahrungslernen",
+   "block": "P2",
+   "frage": "Lernen die Lernenden durch eigenes Tun oder Erleben?",
+   "werte": {
+    "keines": "nein",
+    "ausprobieren": "sie probieren aus",
+    "erleben": "sie bringen eigene Erlebnisse ein oder machen neue"
+   }
+  },
+  {
+   "id": "aktivierung",
+   "block": "P2",
+   "frage": "Wird Vorwissen ausdrücklich aufgegriffen?",
+   "werte": {
+    "ja": "das ist im Text vorgesehen",
+    "nein": "der Text beginnt ausdrücklich ohne"
+   }
+  },
+  {
+   "id": "fehlvorstellungen",
+   "block": "P2",
+   "frage": "Sind falsche Vorstellungen ein Thema?",
+   "werte": {
+    "ja": "der Text nennt typische Fehler oder falsche Vorstellungen",
+    "nein": "ausdrücklich nicht"
+   }
+  },
+  {
+   "id": "unterstuetzung",
+   "block": "P2",
+   "frage": "Wie eng ist die Hilfe?",
+   "werte": {
+    "gering": "die Lernenden kommen allein zurecht",
+    "hilfen": "es gibt Hilfen, Beispiele, Gerüste",
+    "eng": "enge Begleitung in kleinen Schritten"
+   }
+  },
+  {
+   "id": "differenzierung",
+   "block": "P2",
+   "frage": "Bekommen Lernende Verschiedenes?",
+   "werte": {
+    "keine": "alle dasselbe",
+    "niveaus": "Aufgaben auf mehreren Niveaus",
+    "individuell": "eigene Wege oder eigenes Tempo"
+   }
+  },
+  {
+   "id": "heterogenitaet",
+   "block": "P2",
+   "frage": "Wie verschieden ist die Lerngruppe?",
+   "werte": {
+    "aehnlich": "ähnlicher Stand",
+    "verschieden": "deutlich verschiedener Stand oder verschiedenes Alter"
+   }
+  },
+  {
+   "id": "selbststaendigkeit",
+   "block": "P2",
+   "frage": "Wie geübt ist die Gruppe im selbstständigen Arbeiten?",
+   "werte": {
+    "gering": "ungeübt",
+    "mittel": "mit Anleitung",
+    "hoch": "geübt"
+   }
+  },
+  {
+   "id": "rueckmeldung",
+   "block": "P2",
+   "frage": "Wer gibt Rückmeldung?",
+   "werte": {
+    "lehrkraft": "die Lehrkraft",
+    "peer": "die Lernenden einander",
+    "selbst": "Selbstkontrolle oder Lösungen"
+   }
+  },
+  {
+   "id": "affektives-ziel",
+   "block": "P2",
+   "frage": "Gibt es ein Ziel jenseits des Fachs?",
+   "werte": {
+    "interesse": "Interesse oder Freude wecken",
+    "haltung": "Einstellung oder Wert",
+    "gemeinschaft": "Zusammenhalt",
+    "selbstvertrauen": "sich etwas zutrauen",
+    "keines": "rein fachlich"
+   }
+  },
+  {
+   "id": "sprachanforderung",
+   "block": "P2",
+   "frage": "Was wird sprachlich verlangt?",
+   "werte": {
+    "gering": "kaum Sprache nötig",
+    "fachsprache": "Fachwörter",
+    "argumentation": "zusammenhängend begründen",
+    "viel-text": "lange Texte lesen oder schreiben"
+   }
+  },
+  {
+   "id": "konzentration",
+   "block": "P2",
+   "frage": "Wie lange arbeitet die Gruppe an einem Stück?",
+   "werte": {
+    "kurz": "kurze, wechselnde Abschnitte",
+    "lang": "lange, ruhige Arbeitsphasen"
+   }
+  },
+  {
+   "id": "motivation",
+   "block": "P2",
+   "frage": "Welche Ausgangslage hat die Gruppe?",
+   "werte": {
+    "gering": "wenig Interesse",
+    "hoch": "interessiert oder neugierig"
+   }
+  },
+  {
+   "id": "verfahren",
+   "block": "P3",
+   "frage": "Welches Unterrichtsverfahren nennt der Text ausdrücklich?",
+   "werte": {
+    "kooperativ": "Gruppenpuzzle, Think-Pair-Share, Placemat und Ähnliches",
+    "stationen": "Stationen, Lerntheke, Wochenplan",
+    "rollenspiel": "Rollenspiel, Planspiel, Simulation",
+    "experiment": "Versuch",
+    "debatte": "Debatte, Fishbowl, Pro und Contra",
+    "projekt": "Projektarbeit",
+    "flipped": "Vorbereitung zu Hause, Klärung in der Stunde",
+    "vortrag": "Lehrervortrag oder Unterweisung",
+    "spiel": "Lernspiel oder Bewegungsspiel",
+    "erkundung": "Exkursion, Rundgang",
+    "schreibwerkstatt": "Schreiben mit Überarbeiten",
+    "anderes": "ein anderes benanntes Verfahren",
+    "keines": "keines genannt"
+   }
+  },
+  {
+   "id": "phasenfolge",
+   "block": "P3",
+   "frage": "Nennt der Text einen Ablauf?",
+   "werte": {
+    "keine": "keine Schritte",
+    "teilweise": "einzelne Schritte",
+    "vollstaendig": "vom Einstieg bis zum Abschluss"
+   }
+  },
+  {
+   "id": "arbeitsteilung",
+   "block": "P3",
+   "frage": "Bearbeiten Gruppen Gleiches oder Verschiedenes?",
+   "werte": {
+    "gleich": "alle dasselbe",
+    "geteilt": "Teilthemen werden aufgeteilt"
+   }
+  },
+  {
+   "id": "zerlegbarkeit",
+   "block": "P3",
+   "frage": "Lässt sich das Thema in Teilthemen aufteilen?",
+   "werte": {
+    "teilbar": "in unabhängige Teile",
+    "ganz": "die Teile bauen aufeinander auf"
+   }
+  },
+  {
+   "id": "lernort",
+   "block": "P3",
+   "frage": "Wo findet die Stunde statt?",
+   "werte": {
+    "klassenraum": "Klassen- oder Seminarraum",
+    "fachraum": "Labor, Werkstatt, Küche, Computerraum",
+    "bewegungsraum": "Sporthalle, Sportplatz",
+    "aussen": "draußen oder an einem anderen Ort",
+    "online": "online oder hybrid"
+   }
+  },
+  {
+   "id": "material",
+   "block": "P3",
+   "frage": "Womit wird hauptsächlich gearbeitet?",
+   "werte": {
+    "text": "Texte, Buch, Arbeitsblatt mit Text",
+    "bild-film": "Bilder, Film, Ton",
+    "gegenstaende": "Gegenstände, Geräte, Naturmaterial",
+    "digital": "Programme, Apps, Internet",
+    "aufgaben": "Aufgabenblätter",
+    "karten-spiel": "Karten, Spielmaterial",
+    "ohne": "ohne Material"
+   }
+  },
+  {
+   "id": "gruppengroesse",
+   "block": "P3",
+   "frage": "Wie groß ist die Gruppe?",
+   "werte": {
+    "einzeln": "ein bis drei",
+    "klein": "vier bis zwölf",
+    "klasse": "13 bis 35",
+    "gross": "über 35"
+   }
+  },
+  {
+   "id": "gruppensituation",
+   "block": "P3",
+   "frage": "Wie steht die Gruppe zueinander?",
+   "werte": {
+    "neu": "kennt sich noch nicht",
+    "vertraut": "kennt sich gut",
+    "konflikt": "es gibt Spannungen"
+   }
+  },
+  {
+   "id": "nachbereitung",
+   "block": "P3",
+   "frage": "Geht die Arbeit nach der Stunde weiter?",
+   "werte": {
+    "ja": "Hausaufgabe oder Weiterarbeit",
+    "nein": "ausdrücklich nicht"
+   }
+  },
+  {
+   "id": "oeffentlichkeit",
+   "block": "P3",
+   "frage": "Wer sieht das Ergebnis?",
+   "werte": {
+    "niemand": "bleibt bei der Person",
+    "klasse": "die eigene Gruppe",
+    "oeffentlich": "andere Klassen, Eltern, Publikum"
+   }
+  },
+  {
+   "id": "vorgaben",
+   "block": "P3",
+   "frage": "Gibt es bindende Vorgaben?",
+   "werte": {
+    "pruefung": "eine Prüfung oder Klassenarbeit",
+    "lehrplan": "Lehrplan, Norm, Prüfungsordnung",
+    "keine": "ausdrücklich keine"
+   }
+  },
+  {
+   "id": "foerderbedarf",
+   "block": "P3",
+   "frage": "Wird besonderer Förderbedarf genannt?",
+   "werte": {
+    "ja": "Förderbedarf, Behinderung, Deutsch als Zweitsprache",
+    "nein": "ausdrücklich nicht"
+   }
+  },
+  {
+   "id": "sicherheit",
+   "block": "P3",
+   "frage": "Spielt Sicherheit eine Rolle?",
+   "werte": {
+    "ja": "Unterweisung, Gefahren, Schutzmaßnahmen",
+    "nein": "ausdrücklich nicht"
+   }
+  },
+  {
+   "id": "aufwand",
+   "block": "P3",
+   "frage": "Was sagt der Text zum Vorbereitungsaufwand?",
+   "werte": {
+    "gering": "soll wenig sein",
+    "hoch": "darf hoch sein"
+   }
+  },
+  {
+   "id": "personal",
+   "block": "P3",
+   "frage": "Wer unterrichtet?",
+   "werte": {
+    "team": "mehrere Personen",
+    "fachfremd": "fachfremd oder Vertretung"
+   }
+  },
+  {
+   "id": "vorliebe",
+   "block": "P3",
+   "frage": "Welche Art wünscht sich die Lehrkraft ausdrücklich?",
+   "werte": {
+    "spielerisch": "spielerisch",
+    "strukturiert": "klar strukturiert",
+    "bewegt": "mit Bewegung",
+    "offen": "offen und frei",
+    "ruhig": "ruhig und konzentriert"
+   }
+  }
+ ],
+ "wechselwirkungen": [
+  [
+   "zielart",
+   "vorwissen"
+  ],
+  [
+   "zielart",
+   "wissensart"
+  ],
+  [
+   "lernprozess",
+   "lernzielniveau"
+  ],
+  [
+   "vorwissen",
+   "entscheidungsrecht"
+  ],
+  [
+   "zielart",
+   "stundenfunktion"
+  ],
+  [
+   "produktart",
+   "problemstruktur"
+  ],
+  [
+   "komplexitaet",
+   "granularitaet"
+  ],
+  [
+   "ausgangspunkt",
+   "unterstuetzung"
+  ],
+  [
+   "heterogenitaet",
+   "selbststaendigkeit"
+  ],
+  [
+   "facharbeitsweise",
+   "praxis"
+  ]
+ ]
+}

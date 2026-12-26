@@ -12,6 +12,12 @@
 /** Die sieben Stundenmerkmale (Anfragefelder, Schemas gleichen Namens in data/vocab.json). */
 export const STUNDENMERKMALE = ['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform', 'stundenprodukt', 'stundenfunktion', 'sozialform', 'vorlauf'] as const;
 
+/**
+ * Weitere Merkmale, die mitzählen, sobald die Tabelle Gewichte für sie hat; ein Text kann mehrere Werte tragen. Sie zählen
+ * nicht zur Schwelle STUNDENMERKMALE_MIN.
+ */
+export const ZUSATZMERKMALE = ['ansatz'] as const;
+
 /** Mindestzahl gesetzter Stundenmerkmale, ab der die Tabelle die Kette wählt. */
 export const STUNDENMERKMALE_MIN = 3;
 
@@ -69,7 +75,7 @@ interface Merkmal {
   p: number;
 }
 
-/** Merkmale „feld=wert“ der Angaben: Stundenmerkmale, Zielart und beide Lernhandlungen (als handlung). */
+/** Merkmale „feld=wert“ der Angaben: Stundenmerkmale, Zielart, beide Lernhandlungen (als handlung) und Zusatzmerkmale. */
 function merkmale(angaben: Record<string, unknown>, verteilung: Merkmalsverteilung): Merkmal[] {
   const out: Merkmal[] = [];
   const nimm = (feld: string, name: string, wert: unknown) => {
@@ -81,6 +87,10 @@ function merkmale(angaben: Record<string, unknown>, verteilung: Merkmalsverteilu
   nimm('zielart', 'zielart', angaben.zielart);
   nimm('handlung', 'handlung', angaben.handlung);
   if (!verteilung.handlung && angaben.handlung2 !== angaben.handlung) nimm('handlung2', 'handlung', angaben.handlung2);
+  for (const m of ZUSATZMERKMALE) {
+    if (verteilung[m]) nimm(m, m, undefined);
+    else for (const wert of [angaben[m]].flat()) nimm(m, m, wert);
+  }
   return out;
 }
 

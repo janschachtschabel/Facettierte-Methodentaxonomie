@@ -1,0 +1,495 @@
+{
+ "ausgangspunkt": [
+  "sachfrage",
+  "erfahrung",
+  "problemfall",
+  "streitfrage",
+  "werk",
+  "vorhaben",
+  "koennen",
+  "lernstand"
+ ],
+ "arbeitsgegenstand": [
+  "sachinformation",
+  "werk-medium",
+  "quelle-daten",
+  "fall-problem",
+  "positionen",
+  "versuch",
+  "ort-umgebung",
+  "aufgaben",
+  "sprache",
+  "koerper",
+  "eigenes-produkt",
+  "produkte-anderer",
+  "eigenes-erleben",
+  "eigenes-lernen"
+ ],
+ "hauptarbeitsform": [
+  "zuhoeren-erarbeiten",
+  "lesen-deuten",
+  "diskutieren-abwaegen",
+  "experimentieren",
+  "erkunden",
+  "ueben-anwenden",
+  "trainieren",
+  "sprechen-ueben",
+  "gestalten-bauen",
+  "spielen-regeln",
+  "rollenspiel-planspiel",
+  "recherchieren-praesentieren",
+  "austauschen-reflektieren"
+ ],
+ "stundenprodukt": [
+  "ergebnissicherung",
+  "loesung",
+  "eigenes-werk",
+  "gemeinsames-vorhaben",
+  "urteil",
+  "keines"
+ ],
+ "stundenfunktion": [
+  "einfuehrung",
+  "erarbeitung",
+  "ueben",
+  "vertiefung",
+  "transfer",
+  "pruefungsvorbereitung",
+  "diagnose"
+ ],
+ "sozialform": [
+  "plenum",
+  "einzeln",
+  "partner",
+  "gruppen-gleich",
+  "gruppen-arbeitsteilig",
+  "stationen"
+ ],
+ "vorlauf": [
+  "keiner",
+  "selbstlernphase"
+ ],
+ "zielart": [
+  "fakten",
+  "konzepte",
+  "prozeduren",
+  "problemloesen",
+  "bewegung",
+  "kondition",
+  "urteilen",
+  "gestalten",
+  "handlung",
+  "erfahrung",
+  "simulation",
+  "rezeption"
+ ],
+ "handlung": [
+  "act.explore",
+  "act.observe",
+  "act.recall",
+  "act.describe",
+  "act.explain",
+  "act.compare",
+  "act.analyse",
+  "act.justify",
+  "act.judge",
+  "act.execute_procedure",
+  "act.perform_movement",
+  "act.investigate",
+  "act.create",
+  "act.plan",
+  "act.monitor_adjust",
+  "act.negotiate",
+  "act.present",
+  "act.read",
+  "act.listen_watch",
+  "act.perform_artistic",
+  "act.give_feedback",
+  "act.ask",
+  "act.write",
+  "act.translate"
+ ],
+ "lernzielniveau": [
+  "erinnern",
+  "verstehen",
+  "anwenden",
+  "analysieren",
+  "bewerten",
+  "erschaffen"
+ ],
+ "weltbezug": [
+  "gegenstand",
+  "selbst",
+  "andere",
+  "gesellschaft"
+ ],
+ "repraesentation": [
+  "enaktiv",
+  "ikonisch",
+  "symbolisch"
+ ],
+ "vorwissen": [
+  "gering",
+  "mittel",
+  "hoch"
+ ],
+ "ansatz": [
+  "instruktion",
+  "kooperativ",
+  "forschend",
+  "offen",
+  "diskurs",
+  "kreativ",
+  "visualisierung",
+  "uebung",
+  "diagnose-feedback",
+  "reflexion",
+  "spiel-simulation",
+  "digital-ki"
+ ],
+ "anleitung": [
+  "explizit",
+  "geleitet",
+  "offen"
+ ],
+ "reihenfolge": [
+  "erklaerung-zuerst",
+  "aufgabe-zuerst",
+  "erkunden-zuerst",
+  "nur-anwendung"
+ ],
+ "sicherung": [
+  "vor-anwendung",
+  "nach-anwendung",
+  "vergleich-dann-einzeln",
+  "rueckmeldung-ueberarbeitung"
+ ],
+ "zusammenarbeit": [
+  "strukturiert",
+  "einfach",
+  "gemeinschaft",
+  "keine"
+ ],
+ "problemstruktur": [
+  "eine-loesung",
+  "mehrere-loesungen",
+  "offen",
+  "keine-loesung"
+ ],
+ "beurteilung": [
+  "lernstand",
+  "rueckmeldung",
+  "pruefung"
+ ],
+ "entscheidungsrecht": [
+  "lehrkraft",
+  "auswahl",
+  "lernende"
+ ],
+ "anlass": [
+  "fachinhalt",
+  "werk",
+  "lebenssituation",
+  "gruppensituation",
+  "vorhaben"
+ ],
+ "lernprozess": [
+  "begriffsaufbau",
+  "fertigkeit",
+  "problemloesen",
+  "erfahrung",
+  "urteilen",
+  "gestalten",
+  "werkverstehen",
+  "strategie",
+  "miteinander"
+ ],
+ "wissensart": [
+  "fakten",
+  "konzept",
+  "verfahren",
+  "strategie",
+  "koerperlich",
+  "haltung"
+ ],
+ "anforderungsbereich": [
+  "eins",
+  "zwei",
+  "drei"
+ ],
+ "kompetenzbereich": [
+  "fachwissen",
+  "erkenntnisgewinnung",
+  "kommunikation",
+  "bewertung",
+  "gestaltung",
+  "personal-sozial"
+ ],
+ "facharbeitsweise": [
+  "experiment",
+  "quellenarbeit",
+  "textarbeit",
+  "modellieren",
+  "rechnen-beweisen",
+  "sprachpraxis",
+  "werken-gestalten",
+  "bewegungspraxis",
+  "berufspraxis",
+  "recherche",
+  "spiel",
+  "gespraech"
+ ],
+ "aktivitaet": [
+  "aufnehmend",
+  "aktiv",
+  "konstruktiv",
+  "interaktiv"
+ ],
+ "rolle": [
+  "erklaeren",
+  "anleiten",
+  "moderieren",
+  "begleiten"
+ ],
+ "input": [
+  "keiner",
+  "kurz",
+  "ausfuehrlich"
+ ],
+ "uebung": [
+  "keine",
+  "einmal",
+  "wiederholt"
+ ],
+ "transfer": [
+  "keiner",
+  "aehnlich",
+  "neu"
+ ],
+ "komplexitaet": [
+  "einfach",
+  "mehrschrittig",
+  "vernetzt"
+ ],
+ "kreativitaet": [
+  "wiedergabe",
+  "abwandlung",
+  "eigenes"
+ ],
+ "perspektiven": [
+  "eine",
+  "mehrere",
+  "rollenuebernahme"
+ ],
+ "strittigkeit": [
+  "unstrittig",
+  "deutbar",
+  "strittig"
+ ],
+ "diskurs": [
+  "keiner",
+  "austausch",
+  "argumentieren"
+ ],
+ "reflexion": [
+  "keine",
+  "ergebnis",
+  "vorgehen"
+ ],
+ "entdeckbarkeit": [
+  "erschliessbar",
+  "setzung"
+ ],
+ "praxis": [
+  "theoretisch",
+  "nachgestellt",
+  "praktisch",
+  "echt"
+ ],
+ "produktart": [
+  "loesung",
+  "notiz",
+  "text",
+  "praesentation",
+  "werkstueck",
+  "auffuehrung",
+  "digital",
+  "urteil",
+  "keines"
+ ],
+ "granularitaet": [
+  "teilstunde",
+  "einzelstunde",
+  "doppelstunde",
+  "mehrere-termine",
+  "projekt"
+ ],
+ "stoffumfang": [
+  "einzelaspekt",
+  "thema",
+  "themenfeld"
+ ],
+ "anwendungsfeld": [
+  "keiner",
+  "alltag",
+  "beruf",
+  "gesellschaft"
+ ],
+ "aufhaenger": [
+  "leitfrage",
+  "phaenomen",
+  "auftrag",
+  "geschichte",
+  "keiner"
+ ],
+ "erfahrungslernen": [
+  "keines",
+  "ausprobieren",
+  "erleben"
+ ],
+ "aktivierung": [
+  "ja",
+  "nein"
+ ],
+ "fehlvorstellungen": [
+  "ja",
+  "nein"
+ ],
+ "unterstuetzung": [
+  "gering",
+  "hilfen",
+  "eng"
+ ],
+ "differenzierung": [
+  "keine",
+  "niveaus",
+  "individuell"
+ ],
+ "heterogenitaet": [
+  "aehnlich",
+  "verschieden"
+ ],
+ "selbststaendigkeit": [
+  "gering",
+  "mittel",
+  "hoch"
+ ],
+ "rueckmeldung": [
+  "lehrkraft",
+  "peer",
+  "selbst"
+ ],
+ "affektives-ziel": [
+  "interesse",
+  "haltung",
+  "gemeinschaft",
+  "selbstvertrauen",
+  "keines"
+ ],
+ "sprachanforderung": [
+  "gering",
+  "fachsprache",
+  "argumentation",
+  "viel-text"
+ ],
+ "konzentration": [
+  "kurz",
+  "lang"
+ ],
+ "motivation": [
+  "gering",
+  "hoch"
+ ],
+ "verfahren": [
+  "kooperativ",
+  "stationen",
+  "rollenspiel",
+  "experiment",
+  "debatte",
+  "projekt",
+  "flipped",
+  "vortrag",
+  "spiel",
+  "erkundung",
+  "schreibwerkstatt",
+  "anderes",
+  "keines"
+ ],
+ "phasenfolge": [
+  "keine",
+  "teilweise",
+  "vollstaendig"
+ ],
+ "arbeitsteilung": [
+  "gleich",
+  "geteilt"
+ ],
+ "zerlegbarkeit": [
+  "teilbar",
+  "ganz"
+ ],
+ "lernort": [
+  "klassenraum",
+  "fachraum",
+  "bewegungsraum",
+  "aussen",
+  "online"
+ ],
+ "material": [
+  "text",
+  "bild-film",
+  "gegenstaende",
+  "digital",
+  "aufgaben",
+  "karten-spiel",
+  "ohne"
+ ],
+ "gruppengroesse": [
+  "einzeln",
+  "klein",
+  "klasse",
+  "gross"
+ ],
+ "gruppensituation": [
+  "neu",
+  "vertraut",
+  "konflikt"
+ ],
+ "nachbereitung": [
+  "ja",
+  "nein"
+ ],
+ "oeffentlichkeit": [
+  "niemand",
+  "klasse",
+  "oeffentlich"
+ ],
+ "vorgaben": [
+  "pruefung",
+  "lehrplan",
+  "keine"
+ ],
+ "foerderbedarf": [
+  "ja",
+  "nein"
+ ],
+ "sicherheit": [
+  "ja",
+  "nein"
+ ],
+ "aufwand": [
+  "gering",
+  "hoch"
+ ],
+ "personal": [
+  "team",
+  "fachfremd"
+ ],
+ "vorliebe": [
+  "spielerisch",
+  "strukturiert",
+  "bewegt",
+  "offen",
+  "ruhig"
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "faelle": [
+  1315,
+  712
+ ],
+ "neun_bestaetigung": 90.4494382022472,
+ "je_groesse": [
+  {
+   "merkmale": [
+    "hauptarbeitsform"
+   ],
+   "auswahl": {
+    "log2": -2.3221591523936542,
+    "passend": 74.3726235741445
+   },
+   "bestaetigung_passend": 73.45505617977528,
+   "gegen_neun": {
+    "log2": [
+     -0.9753059580559201,
+     -1.0923577886787663,
+     -0.8582541274330739
+    ],
+    "passend": [
+     -16.99438202247191,
+     -20.1163324925173,
+     -13.872431552426518
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "arbeitsgegenstand",
+    "ansatz"
+   ],
+   "auswahl": {
+    "log2": -1.8090418542294993,
+    "passend": 80.15209125475286
+   },
+   "bestaetigung_passend": 82.02247191011236,
+   "gegen_neun": {
+    "log2": [
+     -0.4494599089048807,
+     -0.5641930889483057,
+     -0.3347267288614557
+    ],
+    "passend": [
+     -8.426966292134832,
+     -11.082742853626353,
+     -5.77118973064331
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "arbeitsgegenstand",
+    "zielart",
+    "ansatz"
+   ],
+   "auswahl": {
+    "log2": -1.5431112214364373,
+    "passend": 85.0190114068441
+   },
+   "bestaetigung_passend": 88.76404494382022,
+   "gegen_neun": {
+    "log2": [
+     -0.20038661073528122,
+     -0.2993167864899606,
+     -0.10145643498060185
+    ],
+    "passend": [
+     -1.6853932584269662,
+     -3.986845644603646,
+     0.6160591277497136
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "zielart",
+    "ansatz"
+   ],
+   "auswahl": {
+    "log2": -1.3822296360409567,
+    "passend": 88.74524714828897
+   },
+   "bestaetigung_passend": 91.01123595505618,
+   "gegen_neun": {
+    "log2": [
+     -0.03362979600489386,
+     -0.10815944317197584,
+     0.04089985116218812
+    ],
+    "passend": [
+     0.5617977528089888,
+     -1.3856627580545753,
+     2.5092582636725527
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "stundenprodukt",
+    "zielart",
+    "ansatz"
+   ],
+   "auswahl": {
+    "log2": -1.346922163882505,
+    "passend": 89.1254752851711
+   },
+   "bestaetigung_passend": 90.58988764044943,
+   "gegen_neun": {
+    "log2": [
+     -0.03176731521353234,
+     -0.10135304766888509,
+     0.03781841724182041
+    ],
+    "passend": [
+     0.1404494382022472,
+     -1.7074602976141904,
+     1.9883591740186848
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "sozialform",
+    "zielart",
+    "ansatz"
+   ],
+   "auswahl": {
+    "log2": -1.314143117341318,
+    "passend": 89.73384030418251
+   },
+   "bestaetigung_passend": 90.87078651685393,
+   "gegen_neun": {
+    "log2": [
+     0.008850228468373671,
+     -0.05338911130533752,
+     0.07108956824208487
+    ],
+    "passend": [
+     0.42134831460674155,
+     -1.2987100589700034,
+     2.1414066881834866
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "sozialform",
+    "zielart",
+    "ansatz",
+    "problemstruktur"
+   ],
+   "auswahl": {
+    "log2": -1.2854667241458984,
+    "passend": 89.9619771863118
+   },
+   "bestaetigung_passend": 91.43258426966293,
+   "gegen_neun": {
+    "log2": [
+     0.05752389445118388,
+     -0.007488584376770087,
+     0.12253637327913786
+    ],
+    "passend": [
+     0.9831460674157303,
+     -0.6909403196771204,
+     2.657232454508581
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "sozialform",
+    "zielart",
+    "handlung",
+    "ansatz",
+    "problemstruktur"
+   ],
+   "auswahl": {
+    "log2": -1.2596668890622311,
+    "passend": 90.34220532319391
+   },
+   "bestaetigung_passend": 91.99438202247191,
+   "gegen_neun": {
+    "log2": [
+     0.07326195446046603,
+     0.019949929338355446,
+     0.1265739795825766
+    ],
+    "passend": [
+     1.544943820224719,
+     0.1722612308996344,
+     2.9176264095498037
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "stundenfunktion",
+    "sozialform",
+    "zielart",
+    "handlung",
+    "ansatz",
+    "problemstruktur"
+   ],
+   "auswahl": {
+    "log2": -1.241592609510187,
+    "passend": 89.65779467680608
+   },
+   "bestaetigung_passend": 91.99438202247191,
+   "gegen_neun": {
+    "log2": [
+     0.09128917928181036,
+     0.04051694938012095,
+     0.14206140918349977
+    ],
+    "passend": [
+     1.544943820224719,
+     0.3495608015863055,
+     2.7403268388631328
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "stundenprodukt",
+    "stundenfunktion",
+    "sozialform",
+    "zielart",
+    "handlung",
+    "ansatz",
+    "problemstruktur"
+   ],
+   "auswahl": {
+    "log2": -1.232800234867741,
+    "passend": 89.9619771863118
+   },
+   "bestaetigung_passend": 92.13483146067416,
+   "gegen_neun": {
+    "log2": [
+     0.0825072322395691,
+     0.037249410254336875,
+     0.12776505422480133
+    ],
+    "passend": [
+     1.6853932584269662,
+     0.45967904311728597,
+     2.9111074737366467
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "stundenprodukt",
+    "stundenfunktion",
+    "sozialform",
+    "vorlauf",
+    "zielart",
+    "handlung",
+    "ansatz",
+    "problemstruktur"
+   ],
+   "auswahl": {
+    "log2": -1.2293892117234582,
+    "passend": 90.11406844106465
+   },
+   "bestaetigung_passend": 91.85393258426966,
+   "gegen_neun": {
+    "log2": [
+     0.08881652367713015,
+     0.04324653106995676,
+     0.13438651628430354
+    ],
+    "passend": [
+     1.4044943820224718,
+     0.2403240244161189,
+     2.568664739628825
+    ]
+   }
+  }
+ ]
+}

@@ -35,6 +35,18 @@ describe('Wertebasierte Kettenwahl', () => {
     expect(werteKette(klein, { hauptarbeitsform: 'trainieren', sozialform: 'einzeln', vorlauf: 'keiner', zielart: 'kondition' })?.kette).toBe('k');
   });
 
+  it('der didaktische Ansatz zählt mit, sobald die Tabelle ihn kennt: jeder Wert, gewählt oder mit Wahrscheinlichkeit gelesen', () => {
+    const mitAnsatz: Kettenwerte = { ...klein, gewichte: { ...klein.gewichte, 'ansatz=diagnose-feedback': [0, 3, 0], 'ansatz=uebung': [0, 0, 3] } };
+    const drei = { hauptarbeitsform: 'gibt-es-nicht', sozialform: 'einzeln', vorlauf: 'keiner' };
+    expect(werteKette(mitAnsatz, drei)?.kette).toBe('a');
+    expect(werteKette(mitAnsatz, { ...drei, ansatz: 'diagnose-feedback' })?.kette).toBe('d');
+    expect(werteKette(mitAnsatz, { ...drei, ansatz: ['forschend', 'uebung'] })).toMatchObject({ kette: 'k', gruende: [{ feld: 'ansatz', wert: 'uebung', beitrag: 3 }] });
+    expect(werteKette(mitAnsatz, drei, undefined, { ansatz: { uebung: 0.9, 'diagnose-feedback': 0.1 } })?.kette).toBe('k');
+    // Der Ansatz ist kein Stundenmerkmal und hilft nicht über die Schwelle.
+    expect(werteKette(mitAnsatz, { sozialform: 'einzeln', vorlauf: 'keiner', ansatz: 'uebung' })).toBeNull();
+    expect(werteKette(klein, { ...drei, ansatz: 'uebung' })?.p).toBe(werteKette(klein, drei)?.p);
+  });
+
   it('überspringt Ketten, die nicht erlaubt sind (z. B. nicht mehr im Katalog)', () => {
     const r = werteKette(klein, { stundenfunktion: 'diagnose', ausgangspunkt: 'lernstand', sozialform: 'einzeln' }, (id) => id !== 'd');
     expect(r?.kette).toBe('a');

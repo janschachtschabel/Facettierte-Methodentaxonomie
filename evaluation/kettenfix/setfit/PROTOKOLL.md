@@ -1154,3 +1154,28 @@ Phasen (im Mittel 9,6) und zweimal zusammengefasst (4,2, Inhalt wörtlich gleich
 Die Zusammenfassung ändert die Kette nicht nachweisbar öfter als eine zweite Lesung. Von 72 Abläufen, die in beiden Fassungen stabil gelesen wurden, wechseln 3 die Kette. Eine
 neue Beschriftung der künstlichen Abläufe wegen der Phasenzahl ist nicht nötig. Einschränkungen: 108 Fälle, kleine Unterschiede bis etwa zehn Punkte sind nicht
 ausgeschlossen; gelesen wurde die ausgewertete Fassung der Phasen, die auch deren Zweck nennt.
+
+## Weitere Merkmale für die Kette: bei bekannten Werten ja, am Testsatz nicht gesichert (26.12.2026)
+
+**Frage.** Tragen Merkmale außerhalb der neun zur Kettenwahl bei? Anlass waren zwei Listen mit je 50 Parametern (`evaluation/kettenfix/parameterlisten/`, Plan und
+Regeln vorab in `docs/superpowers/plans/2026-12-26-parameterlisten.md`).
+
+**Bei bekannten Werten** (2.518 Fälle, Merkmale von Sonnet, Kette getrennt von Opus 5.6 gelesen): Neun von 64 Kandidaten sind bestätigt, nämlich Ansatz, Lernprozess, Wissensart,
+Kompetenzbereich, Facharbeitsweise, Strittigkeit, Diskurs, Praxisnähe und genanntes Verfahren. Zusammen 91,1 statt 87,2 % (+3,9, 2,2 bis 5,6). Keine der zehn Wechselwirkungen trägt
+mehr als ihre Teile.
+
+**Am Testsatz** (704 Fälle, zwei vorher festgelegte Fassungen, je einmal gemessen, Unterschied zur ausgelieferten Tabelle):
+
+| Fassung | GeistBERT | Haiku und GeistBERT | Sonnet und GeistBERT |
+|---|---|---|---|
+| 1: Tabelle neu mit Opus' Ketten, dazu Ansatz | −1,5 (−3,0 bis 0,0) | −1,3 (−3,2 bis 0,7) | |
+| 2: Tabelle wie bisher, dazu Ansatz und acht Merkmale | 0,0 (−0,8 bis 0,9) | −2,6 (−4,8 bis −0,4) | +1,0 (−0,9 bis 3,0) |
+
+Beide Fassungen sind verworfen, die ausgelieferte Tabelle bleibt.
+
+**Grenze des Maßstabs.** Gegen Opus' getrennte Kettenlesung derselben Testfälle bringt Fassung 2 mit Sonnet und GeistBERT +4,3 (2,3 bis 6,2). Opus' eigene erste Wahl, direkt aus dem
+Text, passt nur in 83,1 % (80,1 bis 85,8) zum Gold-Etikett. Die App erreicht mit Sprachmodell und GeistBERT rund 82 %. Weitere Verbesserungen lassen sich an diesem Etikett kaum noch
+zeigen; dafür braucht es Urteile von Menschen oder mehrere unabhängige Etiketten.
+
+**Wer liest was?** Je Merkmal ist Sonnet näher an Opus als GeistBERT und Haiku. An der Kette bleibt die Mischung je zur Hälfte mindestens so gut wie eigene Gewichte je Merkmal
+(`parameterlisten/VORHERSAGEKRAFT.md`).

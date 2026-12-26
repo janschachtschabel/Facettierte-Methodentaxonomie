@@ -1,5 +1,5 @@
 import { modellDarf, modellKette } from './kettenmodell.js';
-import { STUNDENMERKMALE, werteKette } from './kettenwerte.js';
+import { STUNDENMERKMALE, ZUSATZMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
 import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, stundeFuerWerte } from './methodenwerte.js';
 import { nurMethoden } from './eintragsart.js';
@@ -97,6 +97,7 @@ const FELD_BEZEICHNUNG: Record<string, string> = {
   sozialform: 'Sozialform',
   vorlauf: 'Vorlauf',
   zielart: 'Zielart',
+  ansatz: 'Ansatz',
   handlung: 'Lernhandlung',
   handlung2: 'Lernhandlung',
   bildungsstufe: 'Bildungsstufe',
@@ -4098,6 +4099,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             data.kettenwerte,
             {
               ...Object.fromEntries(STUNDENMERKMALE.map((m) => [m, given(anfrage[m]) ? String(anfrage[m]) : undefined])),
+              ...Object.fromEntries(ZUSATZMERKMALE.map((m) => [m, anfrage[m]])),
               zielart: given(anfrage.zielart) && anfrage.zielartAusText !== true ? String(anfrage.zielart) : undefined,
               handlung: given(anfrage.handlung) ? String(anfrage.handlung) : undefined,
               handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined

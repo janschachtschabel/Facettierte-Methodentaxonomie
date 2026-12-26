@@ -105,6 +105,15 @@ describe('Kettenwahl mit den gelesenen Merkmalen und ihren Wahrscheinlichkeiten 
       expect(out).toMatchObject({ hauptarbeitsform: 'experimentieren', zielart: 'konzepte' });
     });
 
+    it('ein Feld mit mehreren Werten: jeder vom Sprachmodell genannte Ansatz zählt zur Hälfte, ein gewählter ganz', () => {
+      const va = { ...v, ansatz: { forschend: 0.8, uebung: 0.1 } };
+      const ansatz = ['forschend', 'offen'];
+      const out = mitTextsignalen({ ...anfrage, ansatz, merkmaleAusText: true }, { text, merkmalsverteilung: va }, {});
+      expect(out.merkmalsverteilung?.ansatz).toEqual({ forschend: 0.9, uebung: 0.05, offen: 0.5 });
+      expect(mitTextsignalen({ ...anfrage, ansatz }, { text, merkmalsverteilung: va }, {}).merkmalsverteilung?.ansatz).toBeUndefined();
+      expect(mitTextsignalen({ text }, { text, merkmalsverteilung: va }, {}).merkmalsverteilung?.ansatz).toEqual(va.ansatz);
+    });
+
     it('eine Liste nennt nur die gelesenen Felder, die übrigen gelten als gewählt', () => {
       const out = mitTextsignalen({ ...anfrage, merkmaleAusText: ['zielart'] }, { text, merkmalsverteilung: v }, {});
       expect(Object.keys(out.merkmalsverteilung ?? {}).sort()).toEqual(['arbeitsgegenstand', 'ausgangspunkt', 'zielart']);

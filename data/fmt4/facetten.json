@@ -2502,6 +2502,82 @@
       ],
       "stand": "vorgesehen",
       "anmerkung": "Prüfung 4. 12.: struktur."
+    },
+    {
+      "id": "lesson.learning_process",
+      "label": "Art des Lernens",
+      "w_felder": [
+        "lernziele",
+        "methode"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal lernprozess."
+    },
+    {
+      "id": "lesson.knowledge_type",
+      "label": "Wissensart",
+      "w_felder": [
+        "lerninhalte",
+        "lernziele"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal wissensart."
+    },
+    {
+      "id": "lesson.competence_area",
+      "label": "Kompetenzbereich",
+      "w_felder": [
+        "lernziele"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal kompetenzbereich."
+    },
+    {
+      "id": "lesson.disciplinary_practice",
+      "label": "Fachliche Arbeitsweise",
+      "w_felder": [
+        "lerninhalte",
+        "methode"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal facharbeitsweise."
+    },
+    {
+      "id": "lesson.contestedness",
+      "label": "Strittigkeit der Sache",
+      "w_felder": [
+        "lerninhalte"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal strittigkeit."
+    },
+    {
+      "id": "lesson.discourse",
+      "label": "Gespräch untereinander",
+      "w_felder": [
+        "methode"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal diskurs."
+    },
+    {
+      "id": "lesson.practice_proximity",
+      "label": "Praxisnähe",
+      "w_felder": [
+        "methode",
+        "lernumgebung"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal praxis."
+    },
+    {
+      "id": "lesson.named_procedure",
+      "label": "Genanntes Unterrichtsverfahren",
+      "w_felder": [
+        "methode"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Sagt bei bekanntem Wert etwas über die Ablaufkette aus, am Testsatz ohne gesicherten Gewinn (26. 12. 2026); Werte in evaluation/kettenfix/parameterlisten/Z-AUFTRAG.md, Merkmal verfahren."
     }
   ]
 }

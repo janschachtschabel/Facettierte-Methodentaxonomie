@@ -1,0 +1,339 @@
+{
+ "faelle": [
+  1648,
+  870
+ ],
+ "neun_bestaetigung": 87.24137931034483,
+ "je_groesse": [
+  {
+   "merkmale": [
+    "hauptarbeitsform"
+   ],
+   "auswahl": {
+    "log2": -2.5818214266296877,
+    "passend": 70.93446601941747
+   },
+   "bestaetigung_passend": 73.10344827586206,
+   "gegen_neun": {
+    "log2": [
+     -1.058960113192399,
+     -1.1755615164132727,
+     -0.9423587099715252
+    ],
+    "passend": [
+     -14.13793103448276,
+     -17.274471075108224,
+     -11.001390993857298
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "arbeitsgegenstand",
+    "ansatz"
+   ],
+   "auswahl": {
+    "log2": -2.0078721995748143,
+    "passend": 77.9126213592233
+   },
+   "bestaetigung_passend": 78.73563218390804,
+   "gegen_neun": {
+    "log2": [
+     -0.6478147443958185,
+     -0.7560421800069946,
+     -0.5395873087846424
+    ],
+    "passend": [
+     -8.505747126436782,
+     -11.263820358447802,
+     -5.747673894425761
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "arbeitsgegenstand",
+    "zielart",
+    "ansatz"
+   ],
+   "auswahl": {
+    "log2": -1.7169406247434582,
+    "passend": 83.07038834951457
+   },
+   "bestaetigung_passend": 84.13793103448276,
+   "gegen_neun": {
+    "log2": [
+     -0.3721015966374359,
+     -0.4680871398650722,
+     -0.2761160534097996
+    ],
+    "passend": [
+     -3.103448275862069,
+     -5.4040495483135516,
+     -0.8028470034105867
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "zielart",
+    "ansatz"
+   ],
+   "auswahl": {
+    "log2": -1.5243688270723748,
+    "passend": 86.6504854368932
+   },
+   "bestaetigung_passend": 88.04597701149424,
+   "gegen_neun": {
+    "log2": [
+     -0.14277698462561475,
+     -0.22165882874936488,
+     -0.06389514050186462
+    ],
+    "passend": [
+     0.8045977011494253,
+     -1.2483514944613958,
+     2.857546896760246
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "zielart",
+    "ansatz"
+   ],
+   "auswahl": {
+    "log2": -1.4461577895063307,
+    "passend": 87.37864077669903
+   },
+   "bestaetigung_passend": 87.70114942528735,
+   "gegen_neun": {
+    "log2": [
+     -0.10817812186652909,
+     -0.17903965312406553,
+     -0.037316590608992645
+    ],
+    "passend": [
+     0.45977011494252873,
+     -1.3149014080882162,
+     2.2344416379732737
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "zielart",
+    "ansatz",
+    "facharbeitsweise"
+   ],
+   "auswahl": {
+    "log2": -1.3941956606129156,
+    "passend": 87.68203883495146
+   },
+   "bestaetigung_passend": 89.88505747126436,
+   "gegen_neun": {
+    "log2": [
+     -0.017529791364514356,
+     -0.09526586371652013,
+     0.06020628098749142
+    ],
+    "passend": [
+     2.6436781609195403,
+     0.7257527796786404,
+     4.56160354216044
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "stundenfunktion",
+    "zielart",
+    "ansatz",
+    "facharbeitsweise"
+   ],
+   "auswahl": {
+    "log2": -1.3463438606438374,
+    "passend": 87.80339805825243
+   },
+   "bestaetigung_passend": 88.85057471264368,
+   "gegen_neun": {
+    "log2": [
+     0.0056549210546617025,
+     -0.06698291376333364,
+     0.07829275587265704
+    ],
+    "passend": [
+     1.6091954022988506,
+     -0.21897231856609528,
+     3.437363123163796
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "stundenfunktion",
+    "vorlauf",
+    "zielart",
+    "ansatz",
+    "facharbeitsweise"
+   ],
+   "auswahl": {
+    "log2": -1.306758623099821,
+    "passend": 88.10679611650485
+   },
+   "bestaetigung_passend": 88.96551724137932,
+   "gegen_neun": {
+    "log2": [
+     0.05777349532445324,
+     -0.010030333063799739,
+     0.12557732371270622
+    ],
+    "passend": [
+     1.7241379310344827,
+     -0.08961250858801582,
+     3.5378883706569817
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "stundenfunktion",
+    "sozialform",
+    "vorlauf",
+    "zielart",
+    "ansatz",
+    "facharbeitsweise"
+   ],
+   "auswahl": {
+    "log2": -1.2699101580644516,
+    "passend": 88.89563106796116
+   },
+   "bestaetigung_passend": 87.816091954023,
+   "gegen_neun": {
+    "log2": [
+     0.07140329238835647,
+     0.01075786405708088,
+     0.13204872071963206
+    ],
+    "passend": [
+     0.5747126436781609,
+     -1.0965873820442764,
+     2.246012669400598
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "stundenfunktion",
+    "sozialform",
+    "vorlauf",
+    "zielart",
+    "ansatz",
+    "facharbeitsweise",
+    "lernprozess"
+   ],
+   "auswahl": {
+    "log2": -1.2392907430349707,
+    "passend": 89.50242718446601
+   },
+   "bestaetigung_passend": 89.65517241379311,
+   "gegen_neun": {
+    "log2": [
+     0.11555337552302958,
+     0.05112864698978792,
+     0.17997810405627124
+    ],
+    "passend": [
+     2.413793103448276,
+     0.6318140157405557,
+     4.195772191155996
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "stundenfunktion",
+    "sozialform",
+    "vorlauf",
+    "zielart",
+    "handlung",
+    "ansatz",
+    "facharbeitsweise",
+    "lernprozess"
+   ],
+   "auswahl": {
+    "log2": -1.2143879031122258,
+    "passend": 89.80582524271846
+   },
+   "bestaetigung_passend": 90.0,
+   "gegen_neun": {
+    "log2": [
+     0.14518027198370523,
+     0.08798567976465735,
+     0.2023748642027531
+    ],
+    "passend": [
+     2.7586206896551726,
+     1.1752703352477707,
+     4.341971044062574
+    ]
+   }
+  },
+  {
+   "merkmale": [
+    "ausgangspunkt",
+    "arbeitsgegenstand",
+    "hauptarbeitsform",
+    "stundenprodukt",
+    "stundenfunktion",
+    "sozialform",
+    "vorlauf",
+    "zielart",
+    "handlung",
+    "ansatz",
+    "facharbeitsweise",
+    "lernprozess"
+   ],
+   "auswahl": {
+    "log2": -1.2060630997054254,
+    "passend": 89.92718446601941
+   },
+   "bestaetigung_passend": 90.0,
+   "gegen_neun": {
+    "log2": [
+     0.144836496522266,
+     0.09475225070123644,
+     0.19492074234329554
+    ],
+    "passend": [
+     2.7586206896551726,
+     1.2746659887971923,
+     4.242575390513152
+    ]
+   }
+  }
+ ]
+}

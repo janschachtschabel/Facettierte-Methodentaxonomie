@@ -69,6 +69,19 @@ describe('Stundenleser auf allen Wegen ohne Sprachmodell', () => {
     }
   });
 
+  it('der gelesene Ansatz geht mit Wahrscheinlichkeit in die Kettenwahl, füllt aber kein Feld', async () => {
+    store.stundenleser = { ...LESER, lies: async () => ({ ...LESUNG, ansatz: { wert: 'forschend', p: 0.9, werte: ['forschend'], verteilung: { forschend: 0.9, offen: 0.0204 } } }) } as never;
+    try {
+      const anfrage = await anfrageMitSignalen(store, { text: TEXT });
+      expect(anfrage.merkmalsverteilung?.ansatz).toEqual({ forschend: 0.9, offen: 0.02 });
+      expect(anfrage.ansatz).toBeUndefined();
+      // Von Nutzenden gewählt: gilt allein.
+      expect((await anfrageMitSignalen(store, { text: TEXT, ansatz: ['uebung'] })).merkmalsverteilung?.ansatz).toBeUndefined();
+    } finally {
+      store.stundenleser = LESER as never;
+    }
+  });
+
   it('eine vorgegebene Zielart bleibt, die übrigen Merkmale liest das Modell', async () => {
     const sig = await textsignale(store, { text: TEXT, gelesen: {}, vorgegeben: true, gesetzt: { zielart: 'konzepte' } });
     expect(sig.felder).toMatchObject({ arbeitsgegenstand: 'versuch', hauptarbeitsform: 'experimentieren' });

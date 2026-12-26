@@ -36,9 +36,9 @@ describe('Stundenleser (lokaler Merkmalsleser, Kettenfix 2026-12-17)', () => {
   it('ein Kopf mit mehreren Werten nennt alle ab 0,5, der stärkste zuerst', () => {
     const koepfe: StundenleserKoepfe = { ziele: ['weltbezug', 'ansatz'], klassen: { weltbezug: ['andere', 'gegenstand', 'selbst'], ansatz: ['forschend', 'offen'] }, mehrfach: ['weltbezug', 'ansatz'], max_len: 384 };
     const l = lesungAusAusgaben(koepfe, { weltbezug: Float32Array.from([0.625, 0.875, 0.25]), ansatz: Float32Array.from([0.25, 0.125]) });
-    expect(l.weltbezug).toEqual({ wert: 'gegenstand', p: 0.875, werte: ['gegenstand', 'andere'] });
+    expect(l.weltbezug).toEqual({ wert: 'gegenstand', p: 0.875, werte: ['gegenstand', 'andere'], verteilung: { andere: 0.625, gegenstand: 0.875, selbst: 0.25 } });
     // „Keiner davon“ ist eine Aussage: kein Wert, der ein Feld füllen könnte.
-    expect(l.ansatz).toEqual({ wert: 'forschend', p: 0.25, werte: [] });
+    expect(l.ansatz).toEqual({ wert: 'forschend', p: 0.25, werte: [], verteilung: { forschend: 0.25, offen: 0.125 } });
     expect(felderAusLesung(l, {}, 0.5, ['weltbezug', 'ansatz'])).toEqual({ weltbezug: ['gegenstand', 'andere'] });
     expect(felderAusLesung(l, {}, 0.1, ['ansatz'])).toEqual({});
     expect(felderAusLesung(l, { weltbezug: ['selbst'] }, 0.5, ['weltbezug'])).toEqual({});

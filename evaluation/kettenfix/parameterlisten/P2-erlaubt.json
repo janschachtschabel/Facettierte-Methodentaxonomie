@@ -1,0 +1,85 @@
+{
+ "granularitaet": [
+  "teilstunde",
+  "einzelstunde",
+  "doppelstunde",
+  "mehrere-termine",
+  "projekt"
+ ],
+ "stoffumfang": [
+  "einzelaspekt",
+  "thema",
+  "themenfeld"
+ ],
+ "anwendungsfeld": [
+  "keiner",
+  "alltag",
+  "beruf",
+  "gesellschaft"
+ ],
+ "aufhaenger": [
+  "leitfrage",
+  "phaenomen",
+  "auftrag",
+  "geschichte",
+  "keiner"
+ ],
+ "erfahrungslernen": [
+  "keines",
+  "ausprobieren",
+  "erleben"
+ ],
+ "aktivierung": [
+  "ja",
+  "nein"
+ ],
+ "fehlvorstellungen": [
+  "ja",
+  "nein"
+ ],
+ "unterstuetzung": [
+  "gering",
+  "hilfen",
+  "eng"
+ ],
+ "differenzierung": [
+  "keine",
+  "niveaus",
+  "individuell"
+ ],
+ "heterogenitaet": [
+  "aehnlich",
+  "verschieden"
+ ],
+ "selbststaendigkeit": [
+  "gering",
+  "mittel",
+  "hoch"
+ ],
+ "rueckmeldung": [
+  "lehrkraft",
+  "peer",
+  "selbst"
+ ],
+ "affektives-ziel": [
+  "interesse",
+  "haltung",
+  "gemeinschaft",
+  "selbstvertrauen",
+  "keines"
+ ],
+ "sprachanforderung": [
+  "gering",
+  "fachsprache",
+  "argumentation",
+  "viel-text"
+ ],
+ "konzentration": [
+  "kurz",
+  "lang"
+ ],
+ "motivation": [
+  "gering",
+  "hoch"
+ ]
+}
