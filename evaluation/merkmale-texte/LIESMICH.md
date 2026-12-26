@@ -80,3 +80,5 @@ Erwarteter Verbrauch: rund 2.100 Tokens je Fall. Am 26.12. ließen sich mindeste
 - Nie gewählt: „vergleich-dann-einzeln“ (Sicherung), „keine“ (Rückmeldung), „zufall“ und „frei“ (Gruppenbildung), „keiner“ (Aufhänger), „freispiel“ (Spielform).
 
 Alle Lesungen sind Urteile eines Sprachmodells, nicht von Menschen geprüft.
+
+Haiku hat 1.400 dieser Fälle ebenso gelesen (`GH-G1` bis `GH-G3`). Wie verlässlich es liest und was die neuen Merkmale bei Kette und Ansatz bringen, steht in `KETTE-UND-ANSATZ.md`.
