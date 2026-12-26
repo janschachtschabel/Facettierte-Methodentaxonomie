@@ -1,0 +1,94 @@
+{
+ "faelle": 3395,
+ "kette": {
+  "n": 3395,
+  "vorher": 0.6604,
+  "nachher": 0.7782,
+  "differenz": {
+   "wert": 0.1178,
+   "von": 0.1046,
+   "bis": 0.1311,
+   "n": 3395
+  },
+  "besser": 524,
+  "schlechter": 124
+ },
+ "grob": {
+  "n": 3395,
+  "vorher": 0.5897,
+  "nachher": 0.7096,
+  "differenz": {
+   "wert": 0.1199,
+   "von": 0.1078,
+   "bis": 0.1337,
+   "n": 3395
+  },
+  "besser": 520,
+  "schlechter": 113
+ },
+ "folge": {
+  "n": 3395,
+  "vorher": 0.7285,
+  "nachher": 0.7552,
+  "differenz": {
+   "wert": 0.0267,
+   "von": 0.0217,
+   "bis": 0.0314,
+   "n": 3395
+  },
+  "besser": 554,
+  "schlechter": 352
+ },
+ "methode": {
+  "n": 3372,
+  "vorher": 0.0394,
+  "nachher": 0.0742,
+  "differenz": {
+   "wert": 0.0349,
+   "von": 0.0309,
+   "bis": 0.0392,
+   "n": 3372
+  },
+  "besser": 617,
+  "schlechter": 139
+ },
+ "methode_auswahl": {
+  "n": 3372,
+  "vorher": 0.1107,
+  "nachher": 0.174,
+  "differenz": {
+   "wert": 0.0633,
+   "von": 0.0578,
+   "bis": 0.0681,
+   "n": 3372
+  },
+  "besser": 770,
+  "schlechter": 139
+ },
+ "zeit": {
+  "n": 3076,
+  "vorher": 0.6927,
+  "nachher": 0.7042,
+  "differenz": {
+   "wert": 0.0115,
+   "von": 0.0075,
+   "bis": 0.0156,
+   "n": 3076
+  },
+  "besser": 843,
+  "schlechter": 752
+ },
+ "dauer": {
+  "n": 3395,
+  "vorher": 0.58,
+  "nachher": 0.5944,
+  "differenz": {
+   "wert": 0.0144,
+   "von": 0.0088,
+   "bis": 0.0203,
+   "n": 3395
+  },
+  "besser": 74,
+  "schlechter": 25
+ }
+}

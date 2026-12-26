@@ -14,7 +14,7 @@ fehlt = set(schluessel) - set(urteile)
 if fehlt:
     raise SystemExit(f'ohne Urteil: {sorted(fehlt)}')
 aus = {'faelle': len(schluessel)}
-for art in ('app', 'kette', 'fremd'):
+for art in [a for a in ('app', 'app_alt', 'kette', 'fremd') if a in next(iter(schluessel.values())).values()]:
     u = [urteile[f][b] for f, s in schluessel.items() for b, a in s.items() if a == art]
     aus[art] = {'ablauf_grob': bereich([float(x['ablauf'] >= 2) for x in u]), 'taetigkeit_verwandt': bereich([float(x['taetigkeit'] >= 2) for x in u]),
                 'beides': bereich([float(x['ablauf'] >= 2 and x['taetigkeit'] >= 2) for x in u]), 'ablauf': dict(sorted(Counter(x['ablauf'] for x in u).items())),
