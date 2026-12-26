@@ -25,6 +25,7 @@ import {
 import { useCatalog } from '../data/CatalogContext.js';
 import { holeTextsignale, type Textsignale } from '../planner/textsignale.js';
 import { erkannteMerkmale, type LeseStand } from '../planner/erkannt.js';
+import { AnsatzVorschlaege } from '../components/baukasten/AnsatzVorschlaege.js';
 import { ErkannteMerkmale } from '../components/baukasten/ErkannteMerkmale.js';
 import { KnappeWahl } from '../components/baukasten/KnappeWahl.js';
 import { GrossformVorschlaege } from '../components/baukasten/GrossformVorschlaege.js';
@@ -2756,6 +2757,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                 )}
               </section>
             )}
+            {matchResult?.modus === 'ablauf' && <AnsatzVorschlaege vorschlaege={matchResult.ansatzVorschlaege ?? []} />}
             {matchResult?.modus === 'ablauf' && <GrossformVorschlaege vorschlaege={matchResult.grossformen ?? []} />}
             {erkannt && <ErkannteMerkmale erkannt={erkannt} />}
             {matchResult && matchResult.modus === 'phase' && matchResult.vorschlaege.length > 0 && (
@@ -3338,6 +3340,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                   />
                 </Abschnitt>
               ) : null}
+              {matchResult?.modus === 'ablauf' && <AnsatzVorschlaege vorschlaege={matchResult.ansatzVorschlaege ?? []} />}
               {matchResult?.modus === 'ablauf' && <GrossformVorschlaege vorschlaege={matchResult.grossformen ?? []} />}
               {erkannt && <ErkannteMerkmale erkannt={erkannt} />}
               <Abschnitt

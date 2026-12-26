@@ -9,6 +9,8 @@ export { kettenMerkmale, kettenWahrscheinlichkeiten, modellDarf, modellKette } f
 export type { Kettenmodell } from './kettenmodell.js';
 export { STUNDENMERKMALE, ZUSATZMERKMALE, STUNDENMERKMALE_MIN, stundenmerkmaleGesetzt, werteKette, KNAPPER_VORSPRUNG } from './kettenwerte.js';
 export type { Kettenwerte, WerteGrund, WerteWahl } from './kettenwerte.js';
+export { ansatzVorschlaege } from './ansatzwerte.js';
+export type { Ansatzwerte, AnsatzWahl } from './ansatzwerte.js';
 export { methodenMerkmale, methodenScore, modellUmordnen } from './methodenmodell.js';
 export type { Methodenmodell } from './methodenmodell.js';
 export { METHODENWERTE_FELDER, methodenmerkmaleFuerWerte, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, phasenwert, stundeFuerWerte } from './methodenwerte.js';

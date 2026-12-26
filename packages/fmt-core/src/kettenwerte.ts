@@ -67,7 +67,7 @@ export interface WerteWahl extends WerteKette {
 /** Je Merkmal die gelesenen Werte mit ihrer Wahrscheinlichkeit. */
 export type Merkmalsverteilung = Record<string, Record<string, number>>;
 
-interface Merkmal {
+export interface Merkmal {
   feld: string;
   wert: string;
   name: string;
@@ -76,7 +76,7 @@ interface Merkmal {
 }
 
 /** Merkmale „feld=wert“ der Angaben: Stundenmerkmale, Zielart, beide Lernhandlungen (als handlung) und Zusatzmerkmale. */
-function merkmale(angaben: Record<string, unknown>, verteilung: Merkmalsverteilung): Merkmal[] {
+export function merkmale(angaben: Record<string, unknown>, verteilung: Merkmalsverteilung): Merkmal[] {
   const out: Merkmal[] = [];
   const nimm = (feld: string, name: string, wert: unknown) => {
     if (verteilung[feld]) {
@@ -99,6 +99,39 @@ export function stundenmerkmaleGesetzt(angaben: Record<string, unknown>, verteil
   return STUNDENMERKMALE.filter((m) => verteilung[m] || (typeof angaben[m] === 'string' && angaben[m])).length;
 }
 
+export interface Rang {
+  /** Spalte der Tabelle. */
+  i: number;
+  /** Summe der Gewichte. */
+  z: number;
+  /** Wahrscheinlichkeit unter den erlaubten Spalten. */
+  p: number;
+  /** Bis zu drei Werte mit dem größten positiven Beitrag, je Merkmal einer. */
+  gruende: WerteGrund[];
+}
+
+/** Verrechnet die Merkmale mit einer Gewichtstabelle: die erlaubten Spalten nach ihrer Summe, beste zuerst. */
+export function rangNachWerten(m: { achsen: number[]; gewichte: Record<string, number[]> }, ms: Merkmal[], erlaubt: (i: number) => boolean = () => true): Rang[] {
+  const rang = m.achsen
+    .map((achse, i) => ({ i, z: ms.reduce((s, x) => s + x.p * (m.gewichte[x.name]?.[i] ?? 0), achse) }))
+    .filter(({ i }) => erlaubt(i))
+    .sort((a, b) => b.z - a.z);
+  if (!rang.length) return [];
+  const max = rang[0].z;
+  const total = rang.reduce((s, x) => s + Math.exp(x.z - max), 0);
+  return rang.map(({ i, z }) => ({
+    i,
+    z,
+    p: Math.exp(z - max) / total,
+    gruende: ms
+      .map((x) => ({ feld: x.feld, wert: x.wert, beitrag: x.p * (m.gewichte[x.name]?.[i] ?? 0) }))
+      .filter((g) => g.beitrag > 0)
+      .sort((a, b) => b.beitrag - a.beitrag)
+      .filter((g, n, alle) => alle.findIndex((x) => x.feld === g.feld) === n)
+      .slice(0, 3)
+  }));
+}
+
 /**
  * Kette aus den Werten, oder null, wenn weniger als drei Stundenmerkmale gesetzt sind oder keine Kette erlaubt ist.
  * @param verteilung gelesene Merkmale; sie gehen dem einzelnen Wert in `angaben` vor.
@@ -111,26 +144,12 @@ export function werteKette(
   verteilung: Merkmalsverteilung = {}
 ): WerteWahl | null {
   if (stundenmerkmaleGesetzt(angaben, verteilung) < STUNDENMERKMALE_MIN) return null;
-  const ms = merkmale(angaben, verteilung);
-  const idx = m.ketten.map((_, i) => i).filter((i) => erlaubt(m.ketten[i]));
-  if (!idx.length) return null;
-  const summe = (i: number) => ms.reduce((s, x) => s + x.p * (m.gewichte[x.name]?.[i] ?? 0), m.achsen[i]);
-  const rang = idx.map((i) => ({ i, z: summe(i) })).sort((a, b) => b.z - a.z);
-  const max = rang[0].z;
-  const total = rang.reduce((s, x) => s + Math.exp(x.z - max), 0);
-  const ergebnis = ({ i, z }: { i: number; z: number }): WerteKette => ({
-    kette: m.ketten[i],
-    p: Math.exp(z - max) / total,
-    gruende: ms
-      .map((x) => ({ feld: x.feld, wert: x.wert, beitrag: x.p * (m.gewichte[x.name]?.[i] ?? 0) }))
-      .filter((g) => g.beitrag > 0)
-      .sort((a, b) => b.beitrag - a.beitrag)
-      .filter((g, n, alle) => alle.findIndex((x) => x.feld === g.feld) === n)
-      .slice(0, 3)
-  });
+  const rang = rangNachWerten(m, merkmale(angaben, verteilung), (i) => erlaubt(m.ketten[i]));
+  if (!rang.length) return null;
+  const ergebnis = ({ i, p, gruende }: Rang): WerteKette => ({ kette: m.ketten[i], p, gruende });
   return {
     ...ergebnis(rang[0]),
     weitere: rang.slice(1, 1 + WEITERE).map(ergebnis),
-    knapp: rang.length > 1 && max - rang[1].z < KNAPPER_VORSPRUNG
+    knapp: rang.length > 1 && rang[0].z - rang[1].z < KNAPPER_VORSPRUNG
   };
 }

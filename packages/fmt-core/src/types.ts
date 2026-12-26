@@ -627,6 +627,8 @@ export interface FmtData {
   methodenmodell?: import('./methodenmodell.js').Methodenmodell;
   /** Chain choice from lesson features (data/kettenwerte.json, Kettenfix 2026-12-17); applies from three set features. */
   kettenwerte?: import('./kettenwerte.js').Kettenwerte;
+  /** Didactic approaches suggested from the same features (data/ansatzwerte.json). */
+  ansatzwerte?: import('./ansatzwerte.js').Ansatzwerte;
   /** Method choice from features (data/methodenwerte.json, 2026-12-25); applies from three set lesson features. */
   methodenwerte?: import('./methodenwerte.js').Methodenwerte;
   ketten: Funktionskette[];
@@ -994,6 +996,11 @@ export interface AblaufMatchResult extends MatchHead {
   weitereKetten?: Array<{ id: string; label: string; p?: number; gruende?: string[] }>;
   /** The first of weitereKetten fits almost as well as the chosen sequence: offer both. */
   kettenWahlKnapp?: boolean;
+  /**
+   * Up to two didactic approaches of the register (GET /api/ansaetze) that suit the lesson features, best first, with the
+   * features that speak for them. A hint next to the plan: they change neither sequence nor methods.
+   */
+  ansatzVorschlaege?: Array<{ id: string; label: string; p: number; gruende: string[] }>;
   /** Large forms that suit the features of the request, best first (only with at least three lesson features). */
   grossformen?: GrossformVorschlag[];
   /**
@@ -1033,6 +1040,8 @@ export interface CatalogBundle {
   methodenmodell?: import('./methodenmodell.js').Methodenmodell;
   /** Chain choice from lesson features (data/kettenwerte.json, Kettenfix 2026-12-17); applies from three set features. */
   kettenwerte?: import('./kettenwerte.js').Kettenwerte;
+  /** Didactic approaches suggested from the same features (data/ansatzwerte.json). */
+  ansatzwerte?: import('./ansatzwerte.js').Ansatzwerte;
   /** Method choice from features (data/methodenwerte.json, 2026-12-25); applies from three set lesson features. */
   methodenwerte?: import('./methodenwerte.js').Methodenwerte;
   ketten: Funktionskette[];

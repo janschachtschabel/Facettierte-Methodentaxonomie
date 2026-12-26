@@ -11,7 +11,7 @@ Jede fachliche Eigenschaft ist genau einmal definiert (`facetten.json`) und wird
 | `facetten.json` | Facettenregister: ID, Definition, Werttyp, Vokabular, Rolle, Kraft, Wirkung im Matching, Herkunft (2.1-Feld, FMT-3-Code) | ja |
 | `methoden/<kennung>.json` | Methodenprofile: `beschreibung`, `ausfuehrung`, `aussagen[]`, `komposition`, `evidenz`, `quellen`, `kuration`, `provenienz` | ja |
 | `ablaufmuster.json` | Ablaufmuster mit Pflichtereignissen, Zeitregeln und Zuordnung der 16 bisherigen Ketten | ja |
-| `ansatzregister.json` | 50 didaktische Ansätze, typisiert (Ansatzfamilie, Prinzip, Bildungsaufgabe, Rahmen) | ja |
+| `ansatzregister.json` | 83 didaktische Ansätze, typisiert (Ansatzfamilie, Prinzip, Bildungsaufgabe, Rahmen) | ja |
 | `kompetenzrahmen.json` | Register der Kompetenz- und Qualifikationsrahmen (ohne erfundene Kompetenz-IDs) | ja |
 | `zielarchitektur.json` | Soll-Ist-Verzeichnis der Zielgliederung (FMT 4.1): Elemente je Ebene mit Status, Fundstelle, Änderungsbedarf und benannten Beziehungen | ja |
 | `vokabulare/` | Begriffsvokabulare der Suche und Prüfungen (Bezeichnung, Definition, `altLabels`, Verweise) | ja |

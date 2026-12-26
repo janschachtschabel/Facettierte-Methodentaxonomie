@@ -1608,6 +1608,104 @@
       ],
       "quelle": "Kultusministerkonferenz 2006, Konzepte für den bilingualen Unterricht (https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2006/2006_04_10-Konzepte-bilingualer-Unterricht.pdf); Dallinger et al. 2015 (doi:10.1016/j.learninstruc.2015.09.003; Zusammenfassung gelesen, 1.806 Lernende in Klasse 8: besseres englisches Hörverstehen, nicht bessere allgemeine Englischkompetenz, in Geschichte gleicher Zuwachs bei drei statt zwei Wochenstunden). Anlass: WLO-Auswertung vom 25.12.2026, Stellen ohne passenden Eintrag, in 6 Einträgen von drei Anbietern. Fachprüfung offen.",
       "parameter": "Anteil der Fremdsprache und sprachliche Hilfen"
+    },
+    {
+      "id": "approach.diskursiv",
+      "name": "Diskursiv",
+      "art": "approach_family",
+      "bereich": "Schule",
+      "einordnung": "muster",
+      "status": "entwurf",
+      "muster": [
+        "sequence.argumentation_judgment"
+      ],
+      "methoden": [
+        "pro-contra-debatte",
+        "fishbowl",
+        "dilemmadiskussion",
+        "klassendiskussion"
+      ],
+      "beschreibung": "Eine strittige Frage steht im Mittelpunkt. Lernende tauschen Positionen und Gründe aus, wägen ab und kommen zu einem eigenen Urteil.",
+      "kennzeichen": [
+        "Streitfrage oder Dilemma als Anlass",
+        "Argumente und Gegenargumente im Austausch",
+        "begründetes eigenes Urteil am Ende"
+      ],
+      "quelle": "Murphy et al. 2009 (doi:10.1037/a0015576; Zusammenfassung gelesen, Meta-Analyse zu Gesprächen über Texte: mehr Redeanteil der Lernenden und besseres Textverständnis, kritisches Denken und Begründen fördern nur wenige Gesprächsformen). Anlass: Messung der didaktischen Ansätze vom 26.12.2026 (evaluation/ansaetze/ERGEBNIS.md): in 192 von 2.427 Unterrichtsanfragen mit erkennbarem Ansatz erste Wahl, bisher ohne Eintrag. Beschreibung und Kennzeichen sind Entwurf (Claude), Fachprüfung offen.",
+      "parameter": "Strittigkeit der Frage und Verbindlichkeit des Urteils"
+    },
+    {
+      "id": "approach.uebend",
+      "name": "Übend und festigend",
+      "art": "approach_family",
+      "bereich": "Schule",
+      "einordnung": "muster",
+      "status": "entwurf",
+      "muster": [
+        "sequence.procedure_skill",
+        "sequence.retrieval_facts",
+        "sequence.exam_preparation"
+      ],
+      "methoden": [
+        "abrufquiz",
+        "uebung-variation",
+        "verschachteltes-ueben",
+        "spiral-wiederholung"
+      ],
+      "beschreibung": "Schon Bekanntes wird wiederholt, gefestigt oder abgerufen, zum Beispiel mit Aufgabenserien oder vor einer Prüfung.",
+      "kennzeichen": [
+        "kein neuer Inhalt",
+        "viele Gelegenheiten zum Üben und Abrufen",
+        "Rückmeldung zur Richtigkeit"
+      ],
+      "quelle": "Dunlosky et al. 2013 (doi:10.1177/1529100612453266; Zusammenfassung gelesen, Übersicht zu zehn Lerntechniken: hoher Nutzen für Abrufübung und verteiltes Üben, mittlerer für gemischtes Üben, geringer für wiederholtes Lesen und Markieren). Anlass: Messung der didaktischen Ansätze vom 26.12.2026 (evaluation/ansaetze/ERGEBNIS.md): in 155 von 2.427 Unterrichtsanfragen mit erkennbarem Ansatz erste Wahl, bisher ohne Eintrag. Beschreibung und Kennzeichen sind Entwurf (Claude), Fachprüfung offen.",
+      "parameter": "Abstand, Mischung und Schwierigkeit der Übungen"
+    },
+    {
+      "id": "approach.fragend-entwickelnd",
+      "name": "Fragend-entwickelnd",
+      "art": "approach_family",
+      "bereich": "Schule",
+      "einordnung": "muster",
+      "status": "entwurf",
+      "muster": [
+        "sequence.concept_building"
+      ],
+      "methoden": [
+        "lehrgespraech",
+        "stummer-impuls"
+      ],
+      "beschreibung": "Die Lehrkraft entwickelt den Inhalt mit der Klasse Schritt für Schritt im gelenkten Gespräch, ohne ihn vorher zu erklären.",
+      "kennzeichen": [
+        "Lehrkraft führt mit Fragen und Impulsen",
+        "Ergebnis steht vorher fest",
+        "gemeinsame Sicherung im Plenum"
+      ],
+      "quelle": "Gröschner et al. 2020, Einleitung zu Weil et al., Dialogische Gesprächsführung im Unterricht (doi:10.25656/01:21510; Einleitung ausgewertet: eng geführte Gespräche aus Frage, Antwort und Bewertung sind verbreitet und gehen häufig mit schwächeren Lernergebnissen und geringer Motivation einher). Anlass: Messung der didaktischen Ansätze vom 26.12.2026 (evaluation/ansaetze/ERGEBNIS.md): in 116 von 2.427 Unterrichtsanfragen mit erkennbarem Ansatz erste Wahl, bisher ohne Eintrag. Beschreibung und Kennzeichen sind Entwurf (Claude), Fachprüfung offen.",
+      "parameter": "Offenheit der Fragen und Redeanteil der Lernenden"
+    },
+    {
+      "id": "approach.flipped",
+      "name": "Flipped Classroom",
+      "art": "approach_family",
+      "bereich": "Schule",
+      "einordnung": "muster",
+      "status": "entwurf",
+      "muster": [
+        "sequence.flipped_qa"
+      ],
+      "methoden": [
+        "flipped",
+        "erklaervideo"
+      ],
+      "beschreibung": "Lernende erarbeiten den neuen Inhalt vor der Stunde selbst. Die gemeinsame Zeit dient Fragen, Anwendung und Vertiefung.",
+      "kennzeichen": [
+        "Vorbereitung mit Video oder Text zu Hause",
+        "Klärung offener Fragen zu Beginn",
+        "Anwendung in der gemeinsamen Zeit"
+      ],
+      "quelle": "van Alten et al. 2019 (doi:10.1016/j.edurev.2019.05.003; Zusammenfassung gelesen, Meta-Analyse über 114 Studien ab der Sekundarstufe: kleiner positiver Effekt, stark verschieden, größer mit Quizfragen und bei ungekürzter Präsenzzeit). Anlass: Messung der didaktischen Ansätze vom 26.12.2026 (evaluation/ansaetze/ERGEBNIS.md): in 21 von 2.427 Unterrichtsanfragen mit erkennbarem Ansatz erste Wahl, bisher ohne Eintrag. Beschreibung und Kennzeichen sind Entwurf (Claude), Fachprüfung offen.",
+      "parameter": "Umfang der Vorbereitung und Nutzung der Präsenzzeit"
     }
   ]
 }

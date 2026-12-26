@@ -1277,6 +1277,8 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     ...(matched.modus === 'ablauf' && matched.weitereKetten?.some((k) => k.p !== undefined)
       ? { weitereKetten: matched.weitereKetten.filter((k) => k.p !== undefined), ...(matched.kettenWahlKnapp ? { kettenWahlKnapp: true } : {}) }
       : {}),
+    // Didactic approaches that suit the lesson features: a hint, the plan stays as it is.
+    ...(matched.modus === 'ablauf' && matched.ansatzVorschlaege?.length ? { ansatzVorschlaege: matched.ansatzVorschlaege } : {}),
     // Large forms that suit the features of the request: a proposal next to the plan, not part of it.
     ...(matched.modus === 'ablauf' && matched.grossformen?.length ? { grossformen: matched.grossformen } : {}),
     annahmen: matched.annahmen || [],

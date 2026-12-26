@@ -61,10 +61,16 @@ Das zwölfwertige Ansatzfeld liest GeistBERT in 54,5 % genau wie Opus, Sonnet in
 ## Lücken im Register
 
 Die vier Kandidaten sind in 484 von 2.427 Fällen mit Ansatz die erste Wahl, also in jedem fünften: diskursiv 192, übend 155, fragend-entwickelnd 116, flipped 21. Drei von ihnen
-gehören zu den sechs häufigsten Ansätzen. In 91 Fällen (3,6 %) passt keiner der 44. Selbstorganisiert, Freinet, Montessori und fünf weitere kommen fast nie oder nie als erste Wahl vor.
+gehören zu den sechs häufigsten Ansätzen. In 91 Fällen (3,6 %) passt keiner der 44. Sechs Familien (selbstbildungsorientiert, selbstorganisiert, adaptiv, Montessori, Freinet, schrittweise Verhaltensformung) sind nie die erste Wahl.
 
 ## Folgerung nach den Regeln des Messplans
 
 - Ein einzelner Vorschlag reicht nicht (74,6 statt 75 %), zwei Vorschläge schon (86,6 statt 85 %). Auch GeistBERT allein erreicht das mit 86,5 %.
 - Der Vorschlag entsteht aus den neun Merkmalen und dem Ansatzfeld und nennt die Merkmale, die ihn tragen. An der Kettenwahl ändert er nichts.
 - Nennt ein Sprachmodell den Ansatz zusätzlich selbst, steigt der Wert auf 92 bis 95 %. Das ist die nächste Stufe für die Wege mit Sprachmodell.
+
+## In der App
+
+Die App schlägt seit dem 26.12.2026 bis zu zwei Ansätze mit Gründen vor (Abschnitt „Passende didaktische Ansätze“, Feld `ansatzVorschlaege` in API und MCP). Die Tabelle
+`data/ansatzwerte.json` lernt `scripts/kettenmodell/trainiere_ansatzwerte.py` aus allen 2.518 Fällen; die Prozentwerte oben stammen aus Durchläufen, in denen die geprüften Fälle nicht
+zum Lernen dienten. Passt am ehesten kein Ansatz oder liegen weniger als drei Stundenmerkmale vor, bleibt der Vorschlag weg.

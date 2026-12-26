@@ -1,0 +1,226 @@
+{
+ "konzeptaufbau": {
+  "name": "Konzeptaufbau",
+  "schritte": [
+   "Vorwissen und Fehlvorstellungen sichtbar machen",
+   "Konzept generieren oder darbieten und sichern",
+   "Konsolidieren",
+   "Transfer",
+   "Reflexion"
+  ]
+ },
+ "prozedur": {
+  "name": "Prozedur / Fertigkeit",
+  "schritte": [
+   "Vorwissen aktivieren",
+   "Modellieren und erklären",
+   "Geleitete, dann selbstständige Übung",
+   "Verteilt und verschachtelt wiederholen"
+  ]
+ },
+ "problemloesen": {
+  "name": "Problemlösen / Transfer",
+  "schritte": [
+   "Problem erschließen",
+   "Lösungsversuche",
+   "Vergleich und Instruktion",
+   "Anwendung auf neue Fälle"
+  ]
+ },
+ "faktenwissen": {
+  "name": "Faktenwissen",
+  "schritte": [
+   "Vorwissen aktivieren",
+   "Erwerb",
+   "Abrufen und verteilt wiederholen",
+   "Lernstand prüfen"
+  ]
+ },
+ "fuenf-e": {
+  "name": "5E (Engage – Explore – Explain – Elaborate – Evaluate)",
+  "schritte": [
+   "Engage: Interesse wecken, Vorwissen aktivieren",
+   "Explore: eigenständig erkunden",
+   "Explain: Konzept klären und sichern",
+   "Elaborate: auf neue Situationen anwenden",
+   "Evaluate: Lernstand feststellen"
+  ]
+ },
+ "kooperatives-lernen": {
+  "name": "Kooperatives Lernen (Individuell → Team → Sicherung)",
+  "schritte": [
+   "Vorwissen & Perspektiven aktivieren",
+   "Kooperative Erarbeitung (Team/Experten)",
+   "Gegenseitige Konsolidierung & Abruf",
+   "Gemeinsame Reflexion & Diagnose"
+  ]
+ },
+ "produktion": {
+  "name": "Produktion (Schreiben, Gestalten, Programmieren)",
+  "schritte": [
+   "Auftrag, Anlass und Kriterien klären",
+   "Vorbilder, Muster und Techniken erschließen",
+   "Entwerfen und ausarbeiten",
+   "Rückmeldung einholen, überarbeiten und reflektieren"
+  ]
+ },
+ "projektlernen": {
+  "name": "Projektbasiertes & handlungsorientiertes Lernen",
+  "schritte": [
+   "Projektanlass & Problemstellung klären",
+   "Planung, Recherche & Konzeptsicherung",
+   "Produktentwicklung, Erprobung & Präsentation",
+   "Projekt- & Prozessreflexion"
+  ]
+ },
+ "urteilsbildung": {
+  "name": "Urteilsbildung (Streitfrage – Argumente – Kontroverse – Urteil)",
+  "schritte": [
+   "Streitfrage erschließen und erste Position beziehen",
+   "Sachwissen und Argumente erarbeiten",
+   "Kontrovers diskutieren und abwägen",
+   "Urteil begründen und reflektieren"
+  ]
+ },
+ "vollstaendige-handlung": {
+  "name": "Berufliche Handlung (vollständige Handlung)",
+  "schritte": [
+   "Auftrag analysieren, informieren",
+   "Planen und entscheiden",
+   "Ausführen",
+   "Kontrollieren",
+   "Bewerten und reflektieren"
+  ]
+ },
+ "sprechen": {
+  "name": "Sprechen üben (Situation – Vorbild – gelenkte Übung – freie Anwendung – Rückmeldung)",
+  "schritte": [
+   "Situation klären und Redemittel sammeln",
+   "Vorbild hören und nachsprechen",
+   "Gelenkt üben",
+   "Frei anwenden",
+   "Rückmeldung geben und reflektieren"
+  ]
+ },
+ "text-medienanalyse": {
+  "name": "Text- und Medienanalyse (Leitfrage – Erschließen – Analysieren – Deuten – Sichern)",
+  "schritte": [
+   "Kontext und Leitfrage klären",
+   "Erstes Erschließen",
+   "Analysieren nach Kriterien",
+   "Deuten und Urteil begründen",
+   "Ergebnisse sichern und reflektieren"
+  ]
+ },
+ "spielbasiert": {
+  "name": "Spielbasiert lernen (Spiel rahmen – Spielen – Erlebtes versprachlichen)",
+  "schritte": [
+   "Spiel rahmen und Regeln klären",
+   "Spielen und handelnd üben",
+   "Erlebtes versprachlichen und sichern"
+  ]
+ },
+ "design-zyklus": {
+  "name": "Entwerfen, bauen, testen, verbessern (Designzyklus)",
+  "schritte": [
+   "Aufgabe und Kriterien klären",
+   "Entwerfen",
+   "Bauen und Prototyp erstellen",
+   "Gegen Kriterien testen",
+   "Verbessern und begründen"
+  ]
+ },
+ "erfahrung": {
+  "name": "Erfahrung reflektieren (Impuls – Erfahrungen äußern – austauschen – einordnen)",
+  "schritte": [
+   "Impuls aufnehmen und an eigene Erfahrungen anknüpfen",
+   "Eigene Erfahrungen und Sichtweisen äußern und austauschen",
+   "Einordnen, Perspektiven vergleichen und deuten",
+   "Konsequenzen für das eigene Handeln ableiten"
+  ]
+ },
+ "simulation": {
+  "name": "Simulieren (Szenario einführen – Rollen einarbeiten – Spielen – Auswerten)",
+  "schritte": [
+   "Szenario, Rollen und Regeln einführen",
+   "Rollen einarbeiten und Vorgehen planen",
+   "Simulation spielen",
+   "Rollen verlassen, auswerten und auf die Wirklichkeit übertragen"
+  ]
+ },
+ "rezeption": {
+  "name": "Werk oder Text erschließen (Erwartung – Begegnung – Verstehen sichern – Deuten – Anschluss)",
+  "schritte": [
+   "Erwartungen aufbauen und vorentlasten",
+   "Werk oder Text wahrnehmen: lesen, hören, betrachten",
+   "Verstehen sichern und deuten",
+   "Persönlichen Bezug herstellen und anschließen"
+  ]
+ },
+ "quellenarbeit": {
+  "name": "Quellenarbeit (Fragestellung – Erschließen – Kontext und Vergleich – Deutung und Urteil)",
+  "schritte": [
+   "Fragestellung klären und Quelle einordnen",
+   "Quelle beschreiben und erschließen",
+   "Analysieren, in den Kontext stellen und mit anderen Quellen vergleichen",
+   "Deuten und Sach- oder Werturteil begründen"
+  ]
+ },
+ "erkundung": {
+  "name": "Erkundung vor Ort (Vorbereiten – Erkunden – Auswerten – Reflektieren)",
+  "schritte": [
+   "Erkundung vorbereiten: Fragen und Aufträge",
+   "Vor Ort erkunden und festhalten",
+   "Befunde auswerten und ordnen",
+   "Erkundung reflektieren"
+  ]
+ },
+ "recherche": {
+  "name": "Recherchieren (Frage – Suchen – Prüfen – Ordnen – Darstellen)",
+  "schritte": [
+   "Frage klären und Suchplan aufstellen",
+   "Informationen suchen",
+   "Quellen prüfen und auswählen",
+   "Ordnen und darstellen"
+  ]
+ },
+ "auftakt": {
+  "name": "Auftakt einer Einheit (Ankommen – Erwartungen – Überblick – Vorhaben planen)",
+  "schritte": [
+   "Ankommen und Vorwissen zeigen",
+   "Erwartungen und Fragen sammeln",
+   "Überblick über das Vorhaben",
+   "Vorhaben und Ziele vereinbaren"
+  ]
+ },
+ "entscheiden": {
+  "name": "Gemeinsam entscheiden (Anliegen – Kriterien – Aushandeln – Beschluss festhalten)",
+  "schritte": [
+   "Anliegen und Optionen sammeln",
+   "Kriterien vereinbaren und Optionen prüfen",
+   "Aushandeln und beschließen",
+   "Beschluss festhalten und Umsetzung vereinbaren"
+  ]
+ },
+ "anwendung-sicherung-transfer": {
+  "name": "Anwenden, sichern und auf einen neuen Fall übertragen",
+  "schritte": [
+   "Anlass und Vorwissen klären",
+   "Grundlage oder Verfahren einführen",
+   "An einer ersten Aufgabe anwenden",
+   "Lösungswege abgleichen und Regel sichern",
+   "Auf einen veränderten Fall übertragen",
+   "Verständnis individuell nachweisen"
+  ]
+ },
+ "sicherung-vor-anwendung": {
+  "name": "Erarbeiten, gemeinsam sichern, anwenden und einzeln prüfen",
+  "schritte": [
+   "Ausgangsfrage und Vorwissen klären",
+   "Eine Regel an Beispielen erarbeiten",
+   "Die Regel gemeinsam prüfen und festhalten",
+   "Die gesicherte Regel selbstständig anwenden",
+   "Verständnis individuell nachweisen"
+  ]
+ }
+}

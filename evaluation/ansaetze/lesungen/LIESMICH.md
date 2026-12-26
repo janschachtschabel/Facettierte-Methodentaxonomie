@@ -284,3 +284,8 @@ Ohne Angabe (null): 2,8 %. Mit zwei Werten: 19,0 %.
 | reflexion | 24 (6,0 %) |
 | spiel-simulation | 44 (11,0 %) |
 | digital-ki | 38 (9,5 %) |
+
+## Nachtrag: F-sonnet.jsonl
+
+Das zwölfwertige Ansatzfeld der 2.518 Fälle aus der früheren Beschriftung der sechs Merkmale (Sonnet 5.6, `evaluation/kettenfix/setfit/PROTOKOLL.md`), hier nur die erste
+Lesung ohne Texte. Daran und an den neun Merkmalen (`parameterlisten/lesungen/N.jsonl`) lernt `scripts/kettenmodell/trainiere_ansatzwerte.py` die Tabelle der App.

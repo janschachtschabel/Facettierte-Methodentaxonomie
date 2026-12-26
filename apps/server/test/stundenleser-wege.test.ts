@@ -54,6 +54,22 @@ describe('Stundenleser auf allen Wegen ohne Sprachmodell', () => {
     expect(plan.kettenWahlKnapp).toBe(match.kettenWahlKnapp);
   });
 
+  it('der Plan nennt zwei passende Ansätze des Registers mit Gründen; FMT_ANSATZWERTE=aus schaltet sie ab', async () => {
+    const plan = await post('/api/plan', { text: TEXT });
+    expect(plan.ansatzVorschlaege).toHaveLength(2);
+    const { ansaetze } = (await app.inject({ url: '/api/ansaetze' })).json();
+    for (const a of plan.ansatzVorschlaege) {
+      expect(ansaetze.find((x: { id: string }) => x.id === a.id)?.name).toBe(a.label);
+      expect(a.gruende.length).toBeGreaterThan(0);
+    }
+    process.env.FMT_ANSATZWERTE = 'aus';
+    try {
+      expect(loadCatalogStore(path.join(ROOT, 'dist-data')).data.ansatzwerte).toBeUndefined();
+    } finally {
+      delete process.env.FMT_ANSATZWERTE;
+    }
+  });
+
   it('Merkmale eines Sprachmodells und des Stundenlesers zählen je zur Hälfte, vom Nutzer gewählte ganz', async () => {
     const mitVerteilung = Object.fromEntries(Object.entries(LESUNG).map(([f, l]) => [f, { ...l, verteilung: { [l.wert]: l.p } }]));
     store.stundenleser = { ...LESER, lies: async () => mitVerteilung } as never;
