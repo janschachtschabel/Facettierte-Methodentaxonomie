@@ -86,3 +86,13 @@ Quelle: `evaluation/merkmale-texte/lesungen` (Lauf T mit fünf Blöcken, Nachtes
   Das belegt Fehler im Katalog nur eingeschränkt: Beide Modelle stammen vom selben Anbieter, und die Angabe des Katalogs war im Auftrag daran zu erkennen,
   dass sie kein `+` enthielt. Am häufigsten betrifft es Reihenfolge, Offenheit des Ergebnisses, Rückmeldung und Vorgabe des Wegs.
 - Kein Mensch hat die Angaben geprüft. Suche und Planung lesen sie nicht.
+
+## Berichtigung des Katalogs
+
+`korrektur.py` prüft die 440 Stellen aus ABWEICHUNGEN.md gegen die Bedeutung der Katalogwerte und trägt echte Fehler in `data/fmt4/methoden` ein (KORREKTUREN.md). Die alten Aussagen stehen in `provenienz.korrekturen_4_0` jedes Profils, `python3 korrektur.py --zurueck` stellt sie wieder her.
+
+Vor dem Blindvergleich festgelegt (27.12.2026), damit das Ergebnis die Regel nicht bestimmt:
+
+- Verglichen werden die 300 Kurzanfragen mit gelesenen Merkmalen (Entwicklungssatz, die 710 Testfälle bleiben unberührt). Sonnet 5.6 urteilt, ohne zu wissen, welcher Plan neu ist.
+- Durchgang x: alle Berichtigungen ohne den Raumbedarf des Zickzack-Dialogs. Übernommen, wenn neu mindestens so oft gewinnt wie alt. Verliert ein einzelnes Merkmal oder eine einzelne Methode bei mindestens acht Urteilen zwei Drittel oder mehr, bleibt dort der alte Wert.
+- Durchgang y: zusätzlich der Raumbedarf des Zickzack-Dialogs (Stellfläche statt Bewegungsfläche). Er allein setzt die Methode in 48 von 300 Plänen neu ein. Übernommen nur, wenn neu öfter gewinnt als alt.
