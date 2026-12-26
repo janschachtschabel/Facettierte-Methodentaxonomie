@@ -284,11 +284,13 @@ describe('teilgruppenHinweise', () => {
   it('Teilgruppe ohne Tausch und ohne Hilfe bekommt den Hinweis gruppierung-nur-mit-anpassung', () => {
     const g: MethodAdjustmentGroup = { id: 'basis', label: 'Basis', selectedValues: { vorwissen: 'vorwissen-gering' } };
     const gruppen = [MAIN, g];
-    const adj = proposeMethodAdjustments(D.bausteine, PHASES, gruppen, {}, R);
-    const sup = proposeSupports(PHASES, gruppen, R, { allBlocks: D.bausteine });
+    // Nur Zuhören: hier gibt es für geringes Vorwissen keine Stütze (in Arbeitsphasen schon, hilfen-passend.test.ts).
+    const phasen: MethodAdjustmentPhase[] = [{ key: 'v', label: 'Erklären', block: block('lehrervortrag'), durationMin: 10 }];
+    const adj = proposeMethodAdjustments(D.bausteine, phasen, gruppen, {}, R);
+    const sup = proposeSupports(phasen, gruppen, R, { allBlocks: D.bausteine });
     expect(adj).toEqual([]);
     expect(sup).toEqual([]);
-    const h = teilgruppenHinweise(PHASES, gruppen, adj, sup, R).find((m) => m.regel === 'gruppierung-nur-mit-anpassung');
+    const h = teilgruppenHinweise(phasen, gruppen, adj, sup, R).find((m) => m.regel === 'gruppierung-nur-mit-anpassung');
     expect(h).toMatchObject({ wirkung: 'weist-hin', grundlage: 'E' });
     expect(h!.quelle).toContain('Lou');
     expect(h!.text).toContain('Basis');
@@ -318,7 +320,8 @@ describe('Qualitätsfälle n07 bis n10 als Kerntests', () => {
     const tg = impulse(papier, 'vorwissen-gering');
     expect(tg.length).toBeGreaterThan(0);
     for (const t of tg) {
-      expect(t.antwort, t.phase.baustein!).toBe('passt');
+      // Seit 2026-12-26 bekommt die Gruppe dort, wo sie selbst arbeitet, eine Stütze in derselben Methode statt „wie alle“.
+      expect(['passt', 'hilfe'], t.phase.baustein!).toContain(t.antwort);
       expect(block(t.phase.baustein!).anleitung.some((a) => a === 'explizit' || a === 'geleitet')).toBe(true);
     }
     expect(papier.teilgruppenMethoden).toEqual([]);

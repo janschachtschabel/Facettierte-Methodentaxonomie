@@ -1,0 +1,456 @@
+{
+ "hinweis": "Prüfsatz für die Erkennung von Teilgruppen in Alltagssprache. Von Claude geschrieben, bevor die Regeln entstanden (2026-12-26); an ihm werden keine Regeln angepasst. Keine echten Anfragen.",
+ "faelle": [
+  {
+   "id": "tp-01",
+   "text": "Mathe Klasse 7, 45 Minuten, 26 Kinder, Terme umformen. Fünf Kinder kommen mit den negativen Zahlen noch gar nicht zurecht.",
+   "erwartet": [
+    {
+     "id": "vorwissen-gering",
+     "anzahl": 5
+    }
+   ]
+  },
+  {
+   "id": "tp-02",
+   "text": "Physik Klasse 9, Ohmsches Gesetz, 90 Minuten. Drei Jugendliche kennen das Thema schon aus der AG und brauchen etwas Anspruchsvolleres.",
+   "erwartet": [
+    {
+     "id": "vertiefung",
+     "anzahl": 3
+    }
+   ]
+  },
+  {
+   "id": "tp-03",
+   "text": "Englisch Klasse 5, 28 SuS, Vokabeln zum Thema Schule. Die eine Hälfte ist ruckzuck durch, die andere wird nie fertig.",
+   "erwartet": [
+    {
+     "id": "tempo-schnell"
+    },
+    {
+     "id": "tempo-langsam"
+    }
+   ]
+  },
+  {
+   "id": "tp-04",
+   "text": "Deutsch Klasse 4, Sachtext zu Igeln, 45 min. Vier Kinder lesen noch sehr stockend.",
+   "erwartet": [
+    {
+     "id": "lesen",
+     "anzahl": 4
+    }
+   ]
+  },
+  {
+   "id": "tp-05",
+   "text": "Biologie Klasse 8, Zellaufbau, 45 Minuten, 25 SuS. Zwei sind erst seit Kurzem in Deutschland und verstehen nur wenig.",
+   "erwartet": [
+    {
+     "id": "daz",
+     "anzahl": 2
+    }
+   ]
+  },
+  {
+   "id": "tp-06",
+   "text": "Geschichte Klasse 10, Weimarer Republik, 90 Minuten. Etliche verlieren bei langen Arbeitsaufträgen den Faden.",
+   "erwartet": [
+    {
+     "id": "struktur"
+    }
+   ]
+  },
+  {
+   "id": "tp-07",
+   "text": "Chemie Klasse 9, Säuren und Basen, 45 min, 24 SuS. Ein paar Schüler haben überhaupt keine Lust auf Chemie.",
+   "erwartet": [
+    {
+     "id": "motivation-gering"
+    }
+   ]
+  },
+  {
+   "id": "tp-08",
+   "text": "Sachunterricht Klasse 3, Magnetismus, 90 Minuten, 22 Kinder. Drei Kinder können sich kaum länger als zehn Minuten konzentrieren.",
+   "erwartet": [
+    {
+     "id": "konzentration",
+     "anzahl": 3
+    }
+   ]
+  },
+  {
+   "id": "tp-09",
+   "text": "Mathe Klasse 6, Dezimalzahlen, 45 Minuten. Manche Kinder rechnen das schon im Kopf, bei anderen fehlen noch die Grundlagen.",
+   "erwartet": [
+    {
+     "id": "vertiefung"
+    },
+    {
+     "id": "vorwissen-gering"
+    }
+   ]
+  },
+  {
+   "id": "tp-10",
+   "text": "Berufsschule Elektro, 2. Lehrjahr, 18 Azubis, Schaltpläne lesen, 90 Minuten. Sechs Azubis arbeiten deutlich langsamer als der Rest.",
+   "erwartet": [
+    {
+     "id": "tempo-langsam",
+     "anzahl": 6
+    }
+   ]
+  },
+  {
+   "id": "tp-11",
+   "text": "VHS-Kurs Excel, 10 Teilnehmende, 90 Minuten. Zwei Teilnehmende sind den anderen weit voraus.",
+   "erwartet": [
+    {
+     "id": "vertiefung",
+     "anzahl": 2
+    }
+   ]
+  },
+  {
+   "id": "tp-12",
+   "text": "Deutsch Klasse 6, Personenbeschreibung, 45 min, 27 Kinder. Acht Kinder finden beim Schreiben keinen Anfang.",
+   "erwartet": [
+    {
+     "id": "struktur",
+     "anzahl": 8
+    }
+   ]
+  },
+  {
+   "id": "tp-13",
+   "text": "Politik Klasse 9, Wahlen, 90 Minuten, 24 SuS. Einige Lernende haben Mühe mit den Fachwörtern im Schulbuchtext.",
+   "erwartet": [
+    {
+     "id": "sprache"
+    }
+   ]
+  },
+  {
+   "id": "tp-14",
+   "text": "Mathe Klasse 8, Prozentrechnung, 45 Minuten. Ein Drittel der Klasse hat den Dreisatz noch nicht verstanden.",
+   "erwartet": [
+    {
+     "id": "vorwissen-gering"
+    }
+   ]
+  },
+  {
+   "id": "tp-15",
+   "text": "Kunst Klasse 7, Perspektive zeichnen, 90 Minuten, 25 SuS. Wer schon eher fertig ist, sitzt sonst herum.",
+   "erwartet": [
+    {
+     "id": "tempo-schnell"
+    }
+   ]
+  },
+  {
+   "id": "tp-16",
+   "text": "Musik Klasse 5, Rhythmus, 45 min. Zwei Kinder streiten in Gruppen ständig.",
+   "erwartet": [
+    {
+     "id": "zusammenarbeit",
+     "anzahl": 2
+    }
+   ]
+  },
+  {
+   "id": "tp-17",
+   "text": "Erdkunde Klasse 7, Klimazonen, 45 Minuten, 26 SuS. Mehrere brauchen für Texte doppelt so viel Zeit.",
+   "erwartet": [
+    {
+     "id": "tempo-langsam"
+    }
+   ]
+  },
+  {
+   "id": "tp-18",
+   "text": "Informatik Klasse 10, Schleifen in Python, 90 Minuten, 20 SuS. Fünf programmieren bereits in ihrer Freizeit, sieben haben noch nie eine Zeile Code geschrieben.",
+   "erwartet": [
+    {
+     "id": "vertiefung",
+     "anzahl": 5
+    },
+    {
+     "id": "vorwissen-gering",
+     "anzahl": 7
+    }
+   ]
+  },
+  {
+   "id": "tp-19",
+   "text": "Religion Klasse 4, Gleichnisse, 45 Minuten. Ein Teil der Kinder arbeitet nur, wenn ich danebenstehe.",
+   "erwartet": [
+    {
+     "id": "struktur"
+    }
+   ]
+  },
+  {
+   "id": "tp-20",
+   "text": "Deutsch Klasse 8, Erörterung, 90 min, 28 SuS. Vielen fehlen die Worte, um ihre Meinung zu begründen.",
+   "erwartet": [
+    {
+     "id": "sprache"
+    }
+   ]
+  },
+  {
+   "id": "tp-21",
+   "text": "Mathe Klasse 3, Einmaleins, 45 Minuten, 21 Kinder. Drei Kinder zählen noch mit den Fingern, zwei rechnen schon bis 1000.",
+   "erwartet": [
+    {
+     "id": "vorwissen-gering",
+     "anzahl": 3
+    },
+    {
+     "id": "vertiefung",
+     "anzahl": 2
+    }
+   ]
+  },
+  {
+   "id": "tp-22",
+   "text": "Englisch Klasse 9, Bewerbung schreiben, 45 Minuten. Manche trauen sich nicht, vor der Klasse zu sprechen.",
+   "erwartet": [
+    {
+     "id": "schuechtern"
+    }
+   ]
+  },
+  {
+   "id": "tp-23",
+   "text": "Biologie Klasse 6, Wirbeltiere, 45 min, 27 Kinder. Einige Kinder lassen sich schnell ablenken.",
+   "erwartet": [
+    {
+     "id": "konzentration"
+    }
+   ]
+  },
+  {
+   "id": "tp-24",
+   "text": "Sport Klasse 8, Volleyball, 90 Minuten, 26 SuS. Vier spielen im Verein, sechs können noch keinen Aufschlag.",
+   "erwartet": [
+    {
+     "id": "vertiefung",
+     "anzahl": 4
+    },
+    {
+     "id": "vorwissen-gering",
+     "anzahl": 6
+    }
+   ]
+  },
+  {
+   "id": "tp-25",
+   "text": "Deutsch Klasse 2, Lesespurgeschichte, 45 Minuten. Zwei Kinder können noch nicht sinnentnehmend lesen.",
+   "erwartet": [
+    {
+     "id": "lesen",
+     "anzahl": 2
+    }
+   ]
+  },
+  {
+   "id": "tp-26",
+   "text": "Mathe Klasse 10, quadratische Funktionen, 45 min. Die Stärkeren unterfordere ich regelmäßig.",
+   "erwartet": [
+    {
+     "id": "vertiefung"
+    }
+   ]
+  },
+  {
+   "id": "tp-27",
+   "text": "Geschichte Klasse 7, Burgen, 45 Minuten. Fünf Schülerinnen und Schüler sprechen zu Hause kein Deutsch.",
+   "erwartet": [
+    {
+     "id": "daz",
+     "anzahl": 5
+    }
+   ]
+  },
+  {
+   "id": "tp-28",
+   "text": "Pflegeausbildung, 1. Lehrjahr, 22 Auszubildende, Vitalzeichen, 90 Minuten. Manche Auszubildende kommen mit dem Lerntempo nicht mit.",
+   "erwartet": [
+    {
+     "id": "tempo-langsam"
+    }
+   ]
+  },
+  {
+   "id": "tp-29",
+   "text": "Mathe Klasse 5, Flächen, 45 Minuten, 25 Kinder. Drei benötigen kleinschrittige Anleitungen.",
+   "erwartet": [
+    {
+     "id": "struktur",
+     "anzahl": 3
+    }
+   ]
+  },
+  {
+   "id": "tp-30",
+   "text": "Physik Klasse 8, Optik, 90 Minuten. Einige sind mit den Standardaufgaben sehr rasch durch.",
+   "erwartet": [
+    {
+     "id": "tempo-schnell"
+    }
+   ]
+  },
+  {
+   "id": "tp-31",
+   "text": "Deutsch Klasse 9, Kurzgeschichte, 45 min, 25 SuS. Sieben tun sich mit dem Lesen schwer.",
+   "erwartet": [
+    {
+     "id": "lesen",
+     "anzahl": 7
+    }
+   ]
+  },
+  {
+   "id": "tp-32",
+   "text": "Latein Klasse 7, Ablativ, 45 Minuten. Bei etwa zehn Kindern sitzen die Kasusendungen nicht.",
+   "erwartet": [
+    {
+     "id": "vorwissen-gering",
+     "anzahl": 10
+    }
+   ]
+  },
+  {
+   "id": "tp-33",
+   "text": "Technik Klasse 8, Fahrradschaltung, 90 Minuten, 20 SuS. Ein Junge hat wenig Interesse am Unterricht.",
+   "erwartet": [
+    {
+     "id": "motivation-gering",
+     "anzahl": 1
+    }
+   ]
+  },
+  {
+   "id": "tp-34",
+   "text": "Sozialkunde Klasse 11, Grundrechte, 90 min. Einzelne haben große Lücken aus dem letzten Schuljahr.",
+   "erwartet": [
+    {
+     "id": "vorwissen-gering"
+    }
+   ]
+  },
+  {
+   "id": "tp-35",
+   "text": "Mathe Klasse 4, Sachaufgaben, 45 Minuten. Zwei Kinder verstehen die Aufgabentexte nicht.",
+   "erwartet": [
+    {
+     "id": "lesen",
+     "anzahl": 2
+    }
+   ]
+  },
+  {
+   "id": "tp-36",
+   "text": "Chemie Klasse 10, Redoxreaktionen, 45 Minuten, 24 SuS. Schnelle Schüler sollen eine Zusatzaufgabe bekommen.",
+   "erwartet": [
+    {
+     "id": "tempo-schnell"
+    }
+   ]
+  },
+  {
+   "id": "tp-37",
+   "text": "Deutsch Klasse 8, Balladen, 45 Minuten. Einige Strophen lesen wir gemeinsam, andere in Partnerarbeit.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-38",
+   "text": "Mathe Klasse 6, Brüche addieren, 45 Minuten, 26 Kinder. Drei Gruppen bearbeiten je eine Station.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-39",
+   "text": "Biologie Klasse 9, Immunsystem. Einige Erreger verbreiten sich schneller als andere.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-40",
+   "text": "Physik Klasse 10: Warum fallen schwere Körper nicht schneller als leichte?",
+   "erwartet": []
+  },
+  {
+   "id": "tp-41",
+   "text": "Geschichte Klasse 9, Industrialisierung, 90 Minuten. Die Kinder arbeiteten damals zwölf Stunden, einige konnten weder lesen noch schreiben.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-42",
+   "text": "Sport Klasse 7, Sprint. Die SuS sollen lernen, wie man schneller startet.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-43",
+   "text": "Keine besonderen Förderbedarfe, 24 SuS, Mathe Klasse 6, Umfang und Fläche, 45 Minuten.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-44",
+   "text": "Englisch Klasse 8, Vergleichsformen: faster, slower. 45 Minuten, 25 SuS, keine DaZ-Kinder.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-45",
+   "text": "Pädagogik LK 12, 90 Minuten: Hochbegabung und Underachievement als Thema, Fallbeispiele auswerten.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-46",
+   "text": "Wir haben noch nicht mit Funktionen gearbeitet. Mathe Klasse 8, 45 Minuten, Einführung lineare Funktionen.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-47",
+   "text": "Lehrerfortbildung, 180 Minuten, 20 Lehrkräfte: Umgang mit unmotivierten Schülern.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-48",
+   "text": "Musik Klasse 6, 45 Minuten. Zwei Lieder sind schneller, eins ist langsamer; die Kinder ordnen zu.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-49",
+   "text": "Deutsch Klasse 5, Märchen, 45 Minuten, 26 Kinder. Alle können den Text flüssig lesen.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-50",
+   "text": "Ethik Klasse 10, Gerechtigkeit, 90 Minuten. Manche Philosophen sehen das anders, die SuS vergleichen drei Positionen.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-51",
+   "text": "Mathe Klasse 9, Satz des Pythagoras, 45 Minuten, 25 SuS. Die Lernenden sollen Aufgaben selbstständig lösen können.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-52",
+   "text": "Geografie Klasse 8, Entwicklungsländer. Einige Länder haben große Schwierigkeiten bei der Wasserversorgung.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-53",
+   "text": "Biologie Klasse 7: Tiere mit langsamer und schneller Fortbewegung vergleichen, 45 Minuten, 24 Kinder.",
+   "erwartet": []
+  },
+  {
+   "id": "tp-54",
+   "text": "Die Klasse ist leistungsstark und homogen. Mathe Klasse 10, Potenzen, 45 Minuten.",
+   "erwartet": []
+  }
+ ]
+}

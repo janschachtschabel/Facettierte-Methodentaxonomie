@@ -1,0 +1,51 @@
+// @vitest-environment jsdom
+/** Schritt Teilgruppen: Gelesenes mit Textstelle zeigen, bei „heterogen“ nachfragen (Binnendifferenzierung 2026-12-26). */
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { TeilgruppenAusText } from '../src/components/TeilgruppenAusText.js';
+import { gruppenAusText, type LearnerGroup } from '../src/planner/scenarioModel.js';
+
+afterEach(cleanup);
+
+describe('gruppenAusText', () => {
+  it('übernimmt auch Gruppen, für die die Matrix kein Stichwort hat, mit Regelgruppe und Textstelle', () => {
+    const g = gruppenAusText('Deutsch Klasse 4, 24 Kinder, drei schüchterne Kinder')!;
+    expect(g.map((x) => [x.id, x.count])).toEqual([['regel', undefined], ['schuechtern', 3]]);
+    expect(g[1].beleg).toBe('drei schüchterne Kinder');
+  });
+  it('schnell fertige Lernende bekommen den Schwerpunkt Vertiefung', () => {
+    expect(gruppenAusText('Manche sind nach fünf Minuten fertig.')![1].focus).toBe('vertiefung');
+  });
+  it('ohne Teilgruppe im Text bleibt die Auswahl der Lehrkraft unberührt', () => {
+    expect(gruppenAusText('Mathe Klasse 6, Klasse mit geringem Vorwissen')).toBeNull();
+  });
+});
+
+describe('TeilgruppenAusText', () => {
+  const regel: LearnerGroup = { id: 'regel', label: 'Regelgruppe', profile: '', focus: 'regel', active: true };
+
+  it('nennt zu jeder gelesenen Gruppe die Textstelle', () => {
+    const text = 'Vier Kinder brauchen mehr Zeit.';
+    render(<TeilgruppenAusText text={text} groups={gruppenAusText(text)!} onHinzufuegen={() => {}} />);
+    expect(screen.getByText(/„Vier Kinder brauchen mehr Zeit“/)).toBeTruthy();
+  });
+
+  it('fragt bei „heterogen“ nach und fügt nur auf Klick hinzu', () => {
+    const add = vi.fn();
+    render(<TeilgruppenAusText text="Die Klasse ist sehr heterogen." groups={[regel]} onHinzufuegen={add} />);
+    expect(screen.getByText(/Worin unterscheiden sich/)).toBeTruthy();
+    expect(add).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /Arbeitet langsamer/ }));
+    expect(add).toHaveBeenCalledWith(expect.objectContaining({ id: 'tempo-langsam', active: true }));
+  });
+
+  it('sagt nichts, wenn der Text nichts über Unterschiede sagt', () => {
+    const { container } = render(<TeilgruppenAusText text="Mathe Klasse 6, Brüche" groups={[regel]} onHinzufuegen={() => {}} />);
+    expect(container.textContent).toBe('');
+  });
+
+  it('weist bei zieldifferent darauf hin, dass der Baukasten kein eigenes Ziel plant', () => {
+    render(<TeilgruppenAusText text="Zwei Kinder werden zieldifferent unterrichtet." groups={[regel]} onHinzufuegen={() => {}} />);
+    expect(screen.getByText(/amtlich/)).toBeTruthy();
+  });
+});

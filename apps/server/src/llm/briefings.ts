@@ -11,7 +11,8 @@ import {
   planeAblauf,
   type Entwurf,
   computeMultiGroupSynthesis,
-  detectLearnerGroupsFromText,
+  frageNachUnterschied,
+  teilgruppenAusText,
   isRegularGroupId,
   phasesForAdjustment,
   proposeAdditionalPhases,
@@ -729,9 +730,6 @@ export interface ScenarioPlanArgs {
 
 type PlanGroup = NonNullable<ScenarioPlanArgs['gruppen']>[number];
 
-/** Whole-class statements such as "geringes Vorwissen" only count as a subgroup when a headcount is given. */
-const CLASS_WIDE_GROUP_IDS = new Set(['vorwissen-gering', 'motivation-gering']);
-
 /** Persona that supplies the remaining traits of a named group; its own detected traits take precedence. */
 const GROUP_PERSONA: Record<string, string> = {
   daz: 'languageAndCulture',
@@ -747,7 +745,7 @@ const GROUP_PERSONA: Record<string, string> = {
  * Empty when the text names none, so the caller falls back to the three standard groups.
  */
 export function subgroupsFromText(text: string, groupSize?: number): PlanGroup[] {
-  const named = detectLearnerGroupsFromText(text).groups.filter((g) => !CLASS_WIDE_GROUP_IDS.has(g.id) || g.count);
+  const named = teilgruppenAusText(text);
   if (!named.length) return [];
   const counted = named.reduce((sum, g) => sum + (g.count || 0), 0);
   const allCounted = named.every((g) => g.count);
@@ -782,6 +780,12 @@ export function teilgruppenHinweise(
 ): string[] {
   if (args.gruppen?.length) return [];
   const out: string[] = [];
+  const frage = frageNachUnterschied(args.text);
+  if (frage) {
+    out.push(
+      `Der Text nennt Unterschiede in der Lerngruppe („${frage.beleg}“), aber nicht, worin sie für einzelne Teilgruppen bestehen. Frag nach und gib die Teilgruppen im Feld gruppen an, zum Beispiel: ${frage.vorschlaege.map((v) => v.label).join('; ')}.`
+    );
+  }
   for (const { stichwort, gruppe } of teilgruppenStichworte(args.text)) {
     if (gruppe && geprueft.has(gruppe)) {
       out.push(

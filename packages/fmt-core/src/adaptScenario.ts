@@ -1,4 +1,5 @@
 import { nurMethoden } from './eintragsart.js';
+import { alltagsGruppen, bedarfeZurAuswahl, istVerneint, leseDifferenzierung, mitZiffern, satzteilUm, type Bedarfsvorlage } from './lerngruppe.js';
 import {
   DEFAULT_CLASSROOM_LEVELS,
   DIFF_MATRIX_MEASURES,
@@ -53,6 +54,8 @@ export interface AdaptGroupInput {
    * decide the table rows, the others only order the matrix. Undefined: every value of selectedValues counts.
    */
   genannt?: string[];
+  /** Satzteil des Textes, aus dem die Gruppe gelesen ist (nur bei erkannten Gruppen). */
+  beleg?: string;
 }
 
 export interface AdaptPhaseInput {
@@ -229,6 +232,40 @@ export const QUICK_LEARNER_GROUP_PROFILES: QuickLearnerGroupProfile[] = [
       arbeitsformen: 'arbeitsformen-partner'
     },
     kern: ['soziale-kompetenzen-eingeschraenkt', 'selbstwirksamkeit-gering']
+  },
+  // Binnendifferenzierung 2026-12-26: Tempo und Struktur sind die häufigsten Unterschiede, hatten aber keine Vorlage.
+  {
+    id: 'struktur',
+    label: 'Braucht klare Schritte und Begleitung',
+    chipLabel: 'Braucht klare Schritte',
+    snippet: 'Lernende, die klare Schritte brauchen',
+    profile: 'Schrittfolge zum Abhaken, kurze Etappen mit Zwischenziel, fester Ansprechpartner',
+    focus: 'basis',
+    defaultCount: 4,
+    selectedValues: { metakognitive: 'metakognitive-gering', lernstrategien: 'lernstrategien-kaum', strukturierung: 'strukturierung-stark' },
+    kern: ['metakognitive-gering', 'strukturierung-stark']
+  },
+  {
+    id: 'tempo-langsam',
+    label: 'Arbeitet langsamer, braucht mehr Zeit',
+    chipLabel: 'Arbeitet langsamer',
+    snippet: 'Lernende, die langsamer arbeiten',
+    profile: 'Pflichtkern statt voller Aufgabenmenge, gleiches Ziel, weniger Abschreiben',
+    focus: 'basis',
+    defaultCount: 4,
+    selectedValues: { denkverarbeitung: 'denkverarbeitung-langsam' },
+    kern: ['denkverarbeitung-langsam']
+  },
+  {
+    id: 'tempo-schnell',
+    label: 'Arbeitet schnell, früh fertig',
+    chipLabel: 'Schnell fertig',
+    snippet: 'Lernende, die früh fertig sind',
+    profile: 'Weiterführende Aufgabe zum selben Inhalt statt mehr vom Gleichen',
+    focus: 'vertiefung',
+    defaultCount: 4,
+    selectedValues: { denkverarbeitung: 'denkverarbeitung-schnell' },
+    kern: ['denkverarbeitung-schnell']
   },
   // M6 (Musterszenarien 2026-12-03): Sehen, Hören und Motorik als drei Vorlagen; zusammen löste nur Sehen eine Hilfe aus.
   {
@@ -419,8 +456,8 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
     id: 'daz',
     label: 'DaZ & Sprachsensibel',
     // „Sprachförderung als Thema“, „zum Thema Sprachförderung“ oder „über Sprachförderung“ ist ein Inhalt, keine Gruppe.
-    re: /\b(?:daz|deutsch als zweitsprache|sprachsensib\w*|(?<!(?:^|[^a-zäöüß])(?:[uü]ber|thema)\s+)sprachf[oö]rder(?!\w*\s+als\s+thema)\w*|wenig\s+deutsch|mehrsprachig\w*|nicht-?muttersprach\w*)/i,
-    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:daz|deutsch als zweitsprache|sprachf[oö]rder\w*)/i,
+    re: /\b(?:daz(?![a-zäöüß])|deutsch als zweitsprache|sprachsensib\w*|(?<!(?:^|[^a-zäöüß])(?:[uü]ber|thema)\s+)sprachf[oö]rder(?!\w*\s+als\s+thema)\w*|wenig\s+deutsch|mehrsprachig\w*|nicht-?muttersprach\w*)/i,
+    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:daz(?![a-zäöüß])|deutsch als zweitsprache|sprachf[oö]rder\w*)/i,
     selectedValues: {
       sprachkompetenz: 'sprachkompetenz-gering',
       ausdrucksfaehigkeit: 'ausdrucksfaehigkeit-eingeschraenkt'
@@ -444,8 +481,8 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'adhs',
     label: 'ADHS & Fokusstrukturierung',
-    re: /\b(?:adhs|ads\b|konzentrations\w*|stark\s+ablenkbar\w*|kurze\s+aufmerksamkeit)/i,
-    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:adhs|ads\b|konzentrations\w*)/i,
+    re: /\b(?:adhs|ads\b)/i,
+    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:adhs|ads\b)/i,
     selectedValues: {
       strukturierung: 'strukturierung-stark',
       'foerderbedarf-emotional-sozial': 'foerderbedarf-emotional-sozial-gelegentlich',
@@ -471,7 +508,7 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'foerder-lernen',
     label: 'Förderbedarf Lernen & Kleinschrittigkeit',
-    re: /\b(?:f[oö]rderbedarf\s+lernen|lernschwach\w*|lernschwierig\w*|langsames?\s+(?:lern)?tempo|sonderp[aä]dagog\w*)/i,
+    re: /\b(?:f[oö]rderbedarf\s+lernen|lernschwach\w*|lernschwierig\w*|sonderp[aä]dagog\w*)/i,
     countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:f[oö]rderbedarf\s+lernen|lernschwierig\w*)/i,
     selectedValues: {
       'foerderbedarf-lernen': 'foerderbedarf-lernen-umfassend',
@@ -627,8 +664,8 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'vertiefung',
     label: 'Leistungsstark & Vertiefung',
-    re: /\b(?:hochbegabt\w*|leistungsstark\w*|sehr\s+schnell\w*|unterfordert\w*|begabungsf[oö]rder\w*|fortgeschritten\w*)/i,
-    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:sehr\s+)?(?:hochbegabt\w*|leistungsstark\w*|schnell\w*)/i,
+    re: /\b(?:hochbegabt\w*|leistungsstark\w*|unterfordert\w*|begabungsf[oö]rder\w*|fortgeschritten\w*)/i,
+    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:sehr\s+)?(?:hochbegabt\w*|leistungsstark\w*)/i,
     selectedValues: {
       leistungsniveau: 'leistungsniveau-hoch',
       vorwissen: 'vorwissen-hoch',
@@ -641,31 +678,88 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   }
 ];
 
+/** Abgestufte Merkmale: ohne Mengenangabe („Klasse mit geringem Vorwissen“) meint der Text die ganze Klasse. */
+const KLASSENWEIT_OHNE_MENGE = new Set(['vorwissen-gering', 'motivation-gering']);
+/** „Die Klasse ist leistungsstark“, „leistungsstarke Lerngruppe“: ausdrücklich die ganze Klasse. */
+const GANZE_KLASSE =
+  /\b(?:klasse|gruppe|lerngruppe|kurs|alle)\b(?:\s+(?:kinder|sch[uü]ler\w*|sus))?\s+(?:ist|sind)\b|\b(?:leistungsstark|fortgeschritten|sch[uü]chtern|zur[uü]ckhaltend|unmotiviert|unterfordert)\w*\s+(?:klasse|gruppe|lerngruppe|kurs)\b|\bf[uü]r\s+(?:fortgeschrittene|einsteiger\w*)\b/i;
+/** „Umgang mit unmotivierten Schülern“, „zum Thema Autismus“: ein Inhalt, keine Teilgruppe dieser Lernenden. */
+const INHALT_DAVOR = /\b(?:umgang\s+mit|(?:zum|das)\s+thema)\s+(?:[\wäöüß-]+\s+){0,2}$/i;
+
+/** Erste Nennung des Musters, die weder verneint noch Inhalt ist. */
+function nennung(re: RegExp, text: string): RegExpExecArray | null {
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : `${re.flags}g`);
+  for (let m = g.exec(text); m; m = g.exec(text)) {
+    if (!istVerneint(text, m.index) && !INHALT_DAVOR.test(text.slice(0, m.index))) return m;
+    if (!m[0]) g.lastIndex++;
+  }
+  return null;
+}
+
+/**
+ * Teilgruppen des Textes: Stichwörter („LRS“, „DaZ“) und Alltagssprache („vier brauchen mehr Zeit“, lerngruppe.ts).
+ * klassenweit nennt die Gruppen, die nach dem Text die ganze Klasse meinen; wer Teilgruppen plant, lässt sie weg
+ * (teilgruppenAusText).
+ */
 export function detectLearnerGroupsFromText(text: string): {
   groups: AdaptGroupInput[];
   signalsByGroupId: Record<string, string[]>;
+  klassenweit: string[];
 } {
   const raw = (text || '').trim();
   const groups: AdaptGroupInput[] = [];
   const signalsByGroupId: Record<string, string[]> = {};
-  if (!raw) return { groups, signalsByGroupId };
+  const klassenweit: string[] = [];
+  if (!raw) return { groups, signalsByGroupId, klassenweit };
 
+  const gezaehlt = mitZiffern(raw);
+  const alltag = new Map(alltagsGruppen(raw).map((g) => [g.id, g]));
   for (const pat of SUBGROUP_PATTERNS) {
-    if (pat.re.test(raw)) {
-      const cm = pat.countRe.exec(raw);
-      const count = cm ? Number(cm[1]) : undefined;
-      groups.push({
-        id: pat.id,
-        label: pat.label,
-        ...(count && count > 0 ? { count } : {}),
-        selectedValues: { ...pat.selectedValues },
-        genannt: [...pat.kern]
-      });
-      signalsByGroupId[pat.id] = [pat.signalLabel];
-    }
+    const m = nennung(pat.re, raw);
+    if (!m) continue;
+    const { teil, menge } = satzteilUm(raw, m.index);
+    const cm = pat.countRe.exec(gezaehlt);
+    // „Klasse 5 DaZ“: die Zahl davor ist der Jahrgang.
+    const genau = cm && !/\b(?:klassen?|kl|jahrgang\w*|jgst|stufe)\.?\s*$/i.test(gezaehlt.slice(0, cm.index)) ? Number(cm[1]) : undefined;
+    const selbe = alltag.get(pat.id);
+    const count = genau || menge?.count || selbe?.count;
+    groups.push({
+      id: pat.id,
+      label: pat.label,
+      ...(count ? { count } : {}),
+      selectedValues: { ...pat.selectedValues },
+      genannt: [...pat.kern],
+      ...(teil ? { beleg: teil } : {})
+    });
+    signalsByGroupId[pat.id] = [pat.signalLabel];
+    if (!count && !menge && !selbe && (KLASSENWEIT_OHNE_MENGE.has(pat.id) || GANZE_KLASSE.test(teil))) klassenweit.push(pat.id);
+    alltag.delete(pat.id);
   }
+  // Eine benannte Diagnose oder Leseschwäche sagt schon, was die Alltagsregel im selben Satzteil allgemeiner liest.
+  const belegt = new Set(groups.map((g) => g.beleg));
+  for (const g of alltag.values()) {
+    if (belegt.has(g.beleg)) continue;
+    groups.push(g);
+    signalsByGroupId[g.id] = [g.label];
+  }
+  return { groups, signalsByGroupId, klassenweit };
+}
 
-  return { groups, signalsByGroupId };
+/** Nur Teilgruppen: ohne Aussagen, die nach dem Text für die ganze Klasse gelten. */
+export function teilgruppenAusText(text: string): AdaptGroupInput[] {
+  const { groups, klassenweit } = detectLearnerGroupsFromText(text);
+  return groups.filter((g) => !klassenweit.includes(g.id));
+}
+
+/**
+ * Der Text nennt Unterschiede in der Lerngruppe („sehr heterogen“, „unterschiedliches Tempo“), aber keine Teilgruppe:
+ * Textstelle und passende Bedarfe für die Rückfrage, worin sich die Lernenden unterscheiden. Sonst null.
+ */
+export function frageNachUnterschied(text: string): { beleg: string; vorschlaege: Bedarfsvorlage[] } | null {
+  const angaben = leseDifferenzierung(text);
+  const vorschlaege = bedarfeZurAuswahl(angaben);
+  if (!vorschlaege.length || teilgruppenAusText(text).length) return null;
+  return { beleg: angaben.spannweite!.beleg, vorschlaege };
 }
 
 /** A part of the group named by a quantifier ("zwei", "einige", "ein Kind", "3 Lernende"). */

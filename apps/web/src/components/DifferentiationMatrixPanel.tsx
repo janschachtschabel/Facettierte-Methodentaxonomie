@@ -16,6 +16,7 @@ import {
   DEFAULT_LEARNER_GROUPS,
   QUICK_DIFF_GROUP_TEMPLATES,
   STANDARD_LEARNER_GROUPS,
+  lerngruppeAus,
   type LearnerGroup,
   type QuickDiffGroupTemplate,
   type ScenarioPhaseRow,
@@ -239,23 +240,10 @@ export function DifferentiationMatrixPanel({
   const applyQuickTextGroups = () => {
     const trimmed = quickText.trim();
     if (!trimmed) return;
-    const det = detectLearnerGroupsFromText(trimmed);
-    if (!det.groups.length) return;
-    const mapped: LearnerGroup[] = det.groups.map((g) => ({
-      id: g.id,
-      label: g.label,
-      profile: g.label,
-      focus: g.id === 'vertiefung' ? 'vertiefung' : g.id === 'regel' ? 'regel' : g.id === 'daz' ? 'sprachsensibel' : 'basis',
-      active: true,
-      count: g.count ?? 4,
-      personaId: g.personaId,
-      matrixValues: g.selectedValues || {},
-      ...(g.genannt ? { genannt: g.genannt } : {})
-    }));
-    const hasRegel = mapped.some((g) => g.focus === 'regel');
-    const next = hasRegel
-      ? mapped
-      : [{ ...STANDARD_LEARNER_GROUPS[0], label: 'Regelgruppe' }, ...mapped];
+    // Hier beschreibt die Lehrkraft Teilgruppen; auch „geringes Vorwissen“ ohne Zahl zählt deshalb als eine.
+    const mapped = detectLearnerGroupsFromText(trimmed).groups.map(lerngruppeAus);
+    if (!mapped.length) return;
+    const next = [{ ...STANDARD_LEARNER_GROUPS[0], label: 'Regelgruppe' }, ...mapped];
     onGroupsChange(rebalanceMainGroupCount(next, totalClassSize));
     setSelectedGroupId(mapped[0].id);
     setQuickText('');
