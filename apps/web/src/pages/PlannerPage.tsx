@@ -19,7 +19,8 @@ import {
   type PhasenAntwort,
   waehlePlanungsprofil,
   suchkern,
-  pruefeAblauf
+  pruefeAblauf,
+  wunschAusText
 } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { holeTextsignale, type Textsignale } from '../planner/textsignale.js';
@@ -919,7 +920,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       ohneInternet,
       ohneKI,
       bildungsstufe: arrangement.kontext?.bildungsstufe || undefined,
-      fachbereich: planFachbereich
+      fachbereich: planFachbereich,
+      wunsch: wunschAusText(scenarioText)
     },
     matchResult?.kriterien
   );

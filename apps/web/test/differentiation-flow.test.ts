@@ -133,6 +133,7 @@ describe('Vorschläge übernehmen und zurücknehmen', () => {
     expect(adjustmentSignature([{ key: 'step-0', methodId: 'b' }] as ScenarioPhaseRow[], [regel, daz], {})).not.toBe(base);
     expect(adjustmentSignature(rows, [regel, daz, stark], {})).not.toBe(base);
     expect(adjustmentSignature(rows, [regel, daz], { ohneKI: true })).not.toBe(base);
+    expect(adjustmentSignature(rows, [regel, daz], { wunsch: { gewuenscht: ['hilfen'], ausgeschlossen: [] } })).not.toBe(base);
   });
 });
 

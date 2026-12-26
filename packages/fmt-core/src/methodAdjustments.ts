@@ -1,7 +1,8 @@
 import { istMethode } from './eintragsart.js';
 import type { Baustein, Grundlage, MatchRequest, Passungsregel, Regelmeldung, Scheme, TeilgruppenRegelsatz } from './types.js';
 import { TECH_RANK } from './technik.js';
-import { methodenHilfen } from './methodenHilfen.js';
+import { ausgeschlosseneHilfen, mitWunsch, type Differenzierungswunsch } from './wuensche.js';
+import { lernendeArbeiten, methodenHilfen } from './methodenHilfen.js';
 import { mehrTechnikAls, setztKiEin } from './bedarf.js';
 import {
   getPersonaValues,
@@ -59,9 +60,13 @@ export interface Hilfe {
   quelle?: string;
   /** 'methode': derived from what this method asks for (methodenHilfen); otherwise a general help of the matrix. */
   bezug?: 'methode';
+  /** The teacher's text asks for this kind of help (wuensche.ts). */
+  wunsch?: true;
 }
 
 export interface MethodAdjustmentConstraints {
+  /** Goals and kinds of help the teacher's text asks for or rules out (wunschAusText). */
+  wunsch?: Differenzierungswunsch;
   maxTechnik?: string;
   ohneInternet?: boolean;
   ohneKI?: boolean;
@@ -346,6 +351,7 @@ export function teilgruppenAntworten(
   const t = regelsatz.teilgruppen;
   const regeln = erstelleRegeln(regelsatz.regeln);
   const planned = new Set(phases.map((p) => p.block?.kennung).filter(Boolean) as string[]);
+  const ohne = ausgeschlosseneHilfen(constraints.wunsch);
 
   for (const g of groups) {
     if (g.isMain || !hasAdjustmentProfile(g)) continue;
@@ -366,8 +372,8 @@ export function teilgruppenAntworten(
         // M6: a high-achieving group the method fits gets a deepening in the same method instead of „wie alle“;
         // a group with little prior knowledge gets a worked example where the learners work on their own.
         const genannt = genannteWerte(profil);
-        const vertiefung = methodenHilfen(p.block, genannt.filter((w) => STARKE.includes(w)), p.durationMin);
-        const stuetze = methodenHilfen(p.block, genannt.filter((w) => SCHWACHE.includes(w)), p.durationMin);
+        const vertiefung = methodenHilfen(p.block, genannt.filter((w) => STARKE.includes(w)), p.durationMin, undefined, ohne);
+        const stuetze = methodenHilfen(p.block, genannt.filter((w) => SCHWACHE.includes(w)), p.durationMin, undefined, ohne);
         const eigene = vertiefung.length ? vertiefung : stuetze;
         if (eigene.length) {
           const wozu = vertiefung.length ? 'Vertiefung in derselben Methode, damit die Gruppe gefordert bleibt.' : 'Eine Stütze in derselben Methode, damit die Gruppe den Einstieg schafft.';
@@ -379,11 +385,11 @@ export function teilgruppenAntworten(
       }
       if (e.merkmal === ARBEITET_SCHNELL) {
         // Früh fertig sein kann nur, wer selbst arbeitet; und „mehr Aufgaben“ aus der Matrix wäre das Gegenteil der Zeile.
-        const weiter = methodenHilfen(p.block, e.werte || [], p.durationMin);
+        const weiter = methodenHilfen(p.block, e.werte || [], p.durationMin, undefined, ohne);
         out.push(
           weiter.length
             ? { ...basis, antwort: 'hilfe', grund: e.grund, hilfen: weiter, alternativen: [] }
-            : { ...basis, antwort: 'passt', grund: 'In dieser Phase gehen alle im selben Takt, das Arbeitstempo spielt keine Rolle.', hilfen: [], alternativen: [] }
+            : { ...basis, antwort: 'passt', grund: ohne.size && lernendeArbeiten(p.block) ? 'Weiterführende Aufgaben hast du im Text ausgeschlossen, etwas anderes ist für diese Gruppe nicht hinterlegt.' : 'In dieser Phase gehen alle im selben Takt, das Arbeitstempo spielt keine Rolle.', hilfen: [], alternativen: [] }
         );
         continue;
       }
@@ -413,7 +419,10 @@ export function teilgruppenAntworten(
       out.push({ ...basis, antwort: 'hilfe', grund: e.grund, hilfen, alternativen: [] });
     }
   }
-  return out;
+  if (!constraints.wunsch) return out;
+  const blockVon = new Map(phases.map((p) => [p.key, p]));
+  const werteVon = new Map(groups.map((g) => [g.id, genannteWerte(teilgruppenProfil(g, t))]));
+  return out.map((a) => mitWunsch(a, blockVon.get(a.stepKey)?.block, werteVon.get(a.groupId) ?? [], constraints.wunsch!, t.abbau));
 }
 
 /**
@@ -588,7 +597,8 @@ export function hilfenDerEntscheidung(
   // Formal needs (cannot read, write, move) carry no matrix value; their direction counts as a need of its own.
   const formal = { 'kann-nicht-lesen': 'ohne-lesen', 'kann-nicht-schreiben': 'ohne-schreiben', 'kann-sich-nicht-bewegen': 'ohne-bewegung' } as Record<string, string>;
   const richtung = (e.merkmal && (t.merkmale.find((m) => m.id === e.merkmal)?.richtung ?? formal[e.merkmal])) || '';
-  const eigene = block ? methodenHilfen(block, richtung.startsWith('ohne-') ? [...werte, richtung] : werte, dauerMin) : [];
+  const ausgeschlossen = ausgeschlosseneHilfen(constraints.wunsch);
+  const eigene = block ? methodenHilfen(block, richtung.startsWith('ohne-') ? [...werte, richtung] : werte, dauerMin, undefined, ausgeschlossen) : [];
   // The row's own help (with its source) stays first; then the helps for this method, then the matrix.
   const mitEigenen = (allgemein: Hilfe[]) => {
     const zeile = erste && allgemein[0]?.id === erste.id ? [allgemein[0]] : [];
@@ -605,7 +615,7 @@ export function hilfenDerEntscheidung(
     limit: 50
   });
   const foerderbedarf = [...werte].some((w) => STARKER_FOERDERBEDARF.has(w));
-  const ohne = new Set(foerderbedarf ? [] : NUR_BEI_FOERDERBEDARF);
+  const ohne = new Set([...ausgeschlossen, ...(foerderbedarf ? [] : NUR_BEI_FOERDERBEDARF)]);
   if (![...werte].some((w) => w.startsWith('foerderbedarf-sehen-'))) ohne.add(NUR_BEI_SEHBEDARF);
   if (werte.has('anschauung-noetig')) ohne.add(STATT_ANSCHAUUNG);
   return mitEigenen(hilfenFuer(block, matrix, t, wohinVon(e, t), erste, ohne));

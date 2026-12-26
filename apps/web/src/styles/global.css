@@ -1259,6 +1259,14 @@ code {
 .tg-hilfen strong {
   font-weight: 600;
 }
+.tg-wunsch {
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 11px;
+  white-space: nowrap;
+}
 .tg-aktion {
   display: flex;
   align-items: center;

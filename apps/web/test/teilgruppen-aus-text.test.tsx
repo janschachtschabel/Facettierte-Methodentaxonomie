@@ -48,4 +48,20 @@ describe('TeilgruppenAusText', () => {
     render(<TeilgruppenAusText text="Zwei Kinder werden zieldifferent unterrichtet." groups={[regel]} onHinzufuegen={() => {}} />);
     expect(screen.getByText(/amtlich/)).toBeTruthy();
   });
+
+  it('Wunsch ohne Teilgruppe: fragt, für wen, und verspricht nichts ohne Gruppe', () => {
+    const add = vi.fn();
+    render(<TeilgruppenAusText text="Tippkarten liegen bereit." groups={[regel]} onHinzufuegen={add} />);
+    expect(screen.getByText(/Für wen ist das gedacht/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Geringes Vorwissen/ }));
+    expect(add).toHaveBeenCalledWith(expect.objectContaining({ id: 'vorwissen-gering' }));
+  });
+
+  it('sagt, dass genannte und ausgeschlossene Hilfen eingerechnet werden', () => {
+    const text = 'Vier Kinder brauchen mehr Zeit. Es gibt Zusatzaufgaben, aber keine Tippkarten.';
+    render(<TeilgruppenAusText text={text} groups={gruppenAusText(text)!} onHinzufuegen={() => {}} />);
+    expect(screen.getByText(/Du wünschst dir: Zusatzaufgaben\./)).toBeTruthy();
+    expect(screen.getByText(/Das möchtest du nicht: Tipp- oder Hilfekarten\./)).toBeTruthy();
+    expect(screen.queryByText(/rechnet es noch nicht ein/)).toBeNull();
+  });
 });
