@@ -1,5 +1,5 @@
 import unittest
-from endstand import luecken, mit_urteil, streitfall, vereine
+from endstand import abweichungen, luecken, mit_urteil, streitfall, vereine
 
 
 class Vereine(unittest.TestCase):
@@ -44,6 +44,11 @@ class Vereine(unittest.TestCase):
         eingang = [{'fall': 'x', 'm': {'m': {'werte': {'a': 'A'}}, 'n': {'werte': {'b': 'B'}}}}, {'fall': 'y', 'm': {'m': {'werte': {'a': 'A'}}}}]
         self.assertEqual(luecken(eingang, [{'fall': 'x', 'm': {'m': ['a'], 'n': ['-b']}}, {'fall': 'y', 'm': {'m': []}}]), {})
         self.assertEqual(luecken(eingang, [{'fall': 'x', 'm': {'m': ['b']}}]), {'x': ['fehlt: n', 'm: unbekannter Wert b'], 'y': ['fehlt ganz']})
+
+    def test_abweichung_vom_katalog_nur_wenn_das_urteil_ihm_keinen_kern_laesst(self):
+        grund = {('x', 'm'): {'katalog': ['a']}, ('y', 'm'): {'katalog': ['a']}, ('z', 'm'): {}}
+        urteile = {'x': {'m': ['b', '+a']}, 'y': {'m': ['a', 'b']}, 'z': {'m': ['b']}}
+        self.assertEqual(abweichungen(grund, urteile), [('x', 'm', ['a'], ['b', '+a'])])
 
 
 if __name__ == '__main__':

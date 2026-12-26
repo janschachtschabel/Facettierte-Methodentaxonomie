@@ -1,0 +1,482 @@
+{"fall": "methode:abc-liste", "m": {"hauptarbeitsform": ["ueben-anwenden", "+austauschen-reflektieren"], "anleitung": ["offen", "+geleitet"], "loesungsweg": ["vorgegeben", "+waehlbar"], "rolle": ["moderieren", "+anleiten"], "informationsverteilung": ["selbst-erzeugt"], "lernstandskenntnis": ["beobachtung", "+selbsteinschaetzung", "+test"], "vorliebe": ["strukturiert", "+ruhig", "+spielerisch"]}}
+{"fall": "methode:ablaufkarten", "m": {"verfahren": ["anderes", "+kooperativ"]}}
+{"fall": "methode:abrufquiz", "m": {"arbeitsgegenstand": ["aufgaben", "+eigenes-lernen"], "zusammenfuehrung": ["vergleichen", "+keine"], "stundenprodukt": ["loesung", "+keines"], "raumbedarf": ["keiner", "+schreibplatz"]}}
+{"fall": "methode:advance-organizer", "m": {"phasenfolge": ["teilweise"], "raumbedarf": ["keiner", "+wandflaeche"], "problemstruktur": ["keine-loesung"], "rolle": ["erklaeren", "+anleiten"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:aesthetische-forschung", "m": {"rueckmeldenutzung": ["naechste-schritte", "+ueberarbeiten"]}}
+{"fall": "methode:agile-retrospektive", "m": {"sozialform": ["plenum", "+gruppen-gleich", "+einzeln"], "rueckmeldung": ["peer", "+selbst"], "nachweisart": ["selbstauskunft", "+keiner"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:aktives-zuhoeren", "m": {"lernfunktion": ["anwendung", "+konsolidierung", "+verstehen"], "uebung": ["wiederholt", "+einmal"], "verfahren": ["kooperativ", "+anderes", "+rollenspiel"], "lernwegorganisation": ["runden", "+parallel"], "problemstruktur": ["keine-loesung"], "rueckmeldung": ["peer"]}}
+{"fall": "methode:aktuelle-stunde", "m": {"entscheidungsrecht": ["lernende", "+auswahl"], "rolle": ["begleiten", "+moderieren"], "produktart": ["praesentation", "+auffuehrung"]}}
+{"fall": "methode:alltagsprotokoll", "m": {"kompetenzbereich": ["personal-sozial", "+erkenntnisgewinnung", "+bewertung"], "input": ["keiner", "+kurz"], "verfahren": ["anderes"], "problemstruktur": ["offen", "+mehrere-loesungen"]}}
+{"fall": "methode:ampelabfrage", "m": {"handlung": ["act.monitor_adjust", "+act.judge"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:ampelspiel", "m": {"aktivitaet": ["konstruktiv", "+aktiv", "+interaktiv"], "anleitung": ["geleitet"], "zugangsvoraussetzung": ["sehen", "+hoeren", "+sprechen"]}}
+{"fall": "methode:analogiebildung", "m": {"diskurs": ["austausch", "+argumentieren"], "phasenfolge": ["vollstaendig", "+teilweise"], "loesungsweg": ["vorgegeben", "+waehlbar"]}}
+{"fall": "methode:anfangs-abschlussritual", "m": {"regelung": ["regeln", "+schritte"], "verteilung": ["verteilt"], "problemstruktur": ["keine-loesung"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:ankerfall", "m": {"stoffumfang": ["thema", "+themenfeld", "-einzelaspekt"], "aufhaenger": ["geschichte", "+auftrag", "+phaenomen"], "verfahren": ["anderes"], "hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "methode:arbeitsplan-freigabe", "m": {"lernzielniveau": ["erschaffen", "+anwenden", "+analysieren"], "anforderungsbereich": ["drei", "+zwei"], "diskurs": ["argumentieren", "+austausch"], "lernstandskenntnis": ["beobachtung"], "rueckmeldezeit": ["sofort"]}}
+{"fall": "methode:argumentationsmap", "m": {"wissensart": ["strategie", "+konzept", "+verfahren"], "wirkung": ["produkt-transfer", "+konzept-gesichert", "+fehlvorstellungen-sichtbar"], "ablaufwahl": ["lehrkraft", "+teilweise"], "fachbereich": ["gesellschaft", "sprachen", "+nawi-technik"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:aufwaermen", "m": {"aufhaenger": ["keiner", "+auftrag"], "weltbezug": ["selbst", "+andere"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:aussagen-pruefen", "m": {"loesungsweg": ["waehlbar", "+vorgegeben", "+selbst-entwickeln"], "stundenprodukt": ["loesung", "+urteil"], "produktart": ["urteil", "+loesung", "+notiz"]}}
+{"fall": "methode:autogrammjagd", "m": {"wirkung": ["vorwissen-aktiviert", "+wissen-gefestigt", "+fehlvorstellungen-sichtbar"], "hauptarbeitsform": ["ueben-anwenden", "+austauschen-reflektieren", "+spielen-regeln"], "anleitung": ["geleitet"], "stundenprodukt": ["loesung", "+ergebnissicherung", "+keines"]}}
+{"fall": "methode:barcamp", "m": {"lernwegorganisation": ["parallel", "+stationen"], "darstellungsform": ["digital", "+text", "+plakat-tafel", "+karten"], "granularitaet": ["mehrere-termine", "+doppelstunde", "+projekt"], "problemstruktur": ["offen", "+keine-loesung"]}}
+{"fall": "methode:bedingung-veraendern", "m": {"verfahren": ["experiment", "+anderes"], "fachbereich": ["nawi-technik", "mathe-informatik", "+gesellschaft", "+beruf-praxis"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:begriffe-verkoerpern", "m": {"kreativitaet": ["abwandlung", "+wiedergabe", "+eigenes"], "abhaengigkeit": ["hilfreich"], "stundenprodukt": ["keines", "+ergebnissicherung"], "loesungsweg": ["vorgegeben", "+waehlbar"]}}
+{"fall": "methode:begruenden-nach-schema", "m": {"ansatz": ["diskurs", "+instruktion"], "verfahren": ["anderes", "+schreibwerkstatt"], "rolle": ["begleiten", "+anleiten", "+erklaeren"], "fachbereich": ["sprachen", "gesellschaft", "+nawi-technik", "+mathe-informatik"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:belehrbarer-ki-agent", "m": {"arbeitsgegenstand": ["sachinformation", "+eigenes-lernen"], "praxis": ["theoretisch", "+nachgestellt"], "ablaufwahl": ["lernende", "+teilweise"], "produktart": ["notiz", "+auffuehrung", "+text"], "raumbedarf": ["keiner", "+fachausstattung"], "rueckmeldebezug": ["aufgabe", "+selbststeuerung"]}}
+{"fall": "methode:beobachtungsbogen", "m": {"verfahren": ["anderes", "+keines"], "ansatz": ["diagnose-feedback"], "raumbedarf": ["keiner"]}}
+{"fall": "methode:bestimmungsuebung", "m": {"uebung": ["einmal", "+wiederholt"], "hauptarbeitsform": ["ueben-anwenden", "+erkunden"], "ablaufwahl": ["teilweise", "+lehrkraft"], "hilfefunktion": ["keine"], "lernort": ["+klassenraum", "+fachraum", "+aussen"]}}
+{"fall": "methode:bewegungslied-geschichte", "m": {"erfahrungslernen": ["ausprobieren", "+erleben"], "zusammenarbeit": ["keine", "+gemeinschaft"], "bewegungsmuster": ["+kreis", "+frei"], "weltbezug": ["gegenstand", "+selbst", "+andere"], "wissensart": ["koerperlich"], "loesungsweg": ["vorgegeben", "+selbst-entwickeln"], "problemstruktur": ["keine-loesung"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:bewegungsparcours-primar", "m": {"wirkung": ["verfahren-gelaeufig", "+koerper-trainiert", "+wissen-gefestigt"], "weltbezug": ["selbst", "+gegenstand"], "regelung": ["schritte", "+regeln"], "bewegungsmuster": ["rundgang", "frei", "+kreis"], "produktart": ["keines", "+auffuehrung"], "zielstruktur": ["mindestziel", "+gemeinsam"], "wissensart": ["koerperlich"], "problemstruktur": ["keine-loesung"]}}
+{"fall": "methode:bewegungspause", "m": {"phasenfolge": ["keine"]}}
+{"fall": "methode:bewegungsspiel-signal", "m": {"problemstruktur": ["eine-loesung", "+keine-loesung"], "nachweisart": ["vorfuehrung", "+keiner"], "lernfunktion": ["konsolidierung", "+orientierung"], "weltbezug": ["selbst", "+andere"], "wissensart": ["koerperlich", "+fakten"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:bibliolog", "m": {"begleitziel": ["+haltung", "+interesse", "+selbstvertrauen", "+sprache", "+gemeinschaft"], "verfahren": ["rollenspiel", "+anderes"], "regelung": ["regeln", "+schritte"], "zusammenfuehrung": ["vorstellen", "-abstimmen", "-einigen"]}}
+{"fall": "methode:bild-leitfrage", "m": {"abhaengigkeit": ["hilfreich", "+keine"], "loesungsweg": ["vorgegeben"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:bildkarten-zuordnung", "m": {"aktivitaet": ["aktiv", "+konstruktiv", "+interaktiv"], "rolle": ["anleiten", "+moderieren", "+begleiten"], "zusammenfuehrung": ["sammeln-ordnen", "+vergleichen", "+zusammensetzen", "+einigen"]}}
+{"fall": "methode:black-box-experiment", "m": {"aufhaenger": ["phaenomen", "+auftrag"], "entscheidungsrecht": ["auswahl", "+lernende"], "reihenfolge": ["erkunden-zuerst"]}}
+{"fall": "methode:blitz-anwendung", "m": {"lernfunktion": ["anwendung", "+verstehen", "+konsolidierung", "+diagnose"], "ansatz": ["uebung", "+instruktion"], "beurteilung": ["rueckmeldung", "+lernstand"], "raumbedarf": ["schreibplatz", "+keiner"]}}
+{"fall": "methode:blitzlicht", "m": {"ansatz": ["diagnose-feedback", "+reflexion"], "aktivitaet": ["konstruktiv", "-interaktiv"]}}
+{"fall": "methode:brain-dump", "m": {"verfahren": ["anderes"], "rolle": ["anleiten", "+begleiten"]}}
+{"fall": "methode:brainstorming", "m": {"zusammenarbeit": ["keine", "+einfach"]}}
+{"fall": "methode:brainwriting-635", "m": {"zielart": ["problemloesen", "+gestalten"], "problemstruktur": ["offen", "+mehrere-loesungen"]}}
+{"fall": "methode:british-parliamentary-debate", "m": {"spielform": ["rolle", "+regelspiel", "+spielelemente"], "rueckmeldebezug": ["vorgehen", "+aufgabe"], "reihenfolge": ["nur-anwendung", "+aufgabe-zuerst"]}}
+{"fall": "methode:buddy-book", "m": {"entscheidungsrecht": ["lehrkraft", "+auswahl"], "produktart": ["notiz", "+text", "+werkstueck"], "einsatzstelle": ["abschluss", "+hauptteil"]}}
+{"fall": "methode:case-based-learning", "m": {"lernprozess": ["problemloesen", "+urteilen"], "rueckmeldebezug": ["vorgehen", "+aufgabe"], "fachbereich": ["beruf-praxis", "gesellschaft", "+nawi-technik"]}}
+{"fall": "methode:catwoe-analyse", "m": {"anforderungsbereich": ["drei", "+zwei"], "reihenfolge": ["aufgabe-zuerst", "+erklaerung-zuerst", "+nur-anwendung"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:chorsprechen", "m": {"ansatz": ["uebung", "+instruktion"]}}
+{"fall": "methode:clustering-schreiben", "m": {"stundenprodukt": ["eigenes-werk", "+keines"], "nachweisart": ["arbeitsprobe", "+keiner"], "fachbereich": ["sprachen", "+uebergreifend"], "anforderungsbereich": ["eins"], "reihenfolge": ["nur-anwendung"], "loesungsweg": ["vorgegeben"], "problemstruktur": ["offen"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:cocktail-party", "m": {"lernzielniveau": ["verstehen", "+erinnern"], "abhaengigkeit": ["notwendig", "+hilfreich"], "produktart": ["keines", "+auffuehrung"], "raumbedarf": ["stellflaeche", "+bewegungsflaeche"]}}
+{"fall": "methode:codierendes-lesen", "m": {"anleitung": ["geleitet", "+explizit"], "rolle": ["begleiten", "+moderieren", "+anleiten"], "hilfefunktion": ["geruest", "+orientierung"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:cognitive-apprenticeship", "m": {"einsatzstelle": ["ganzer-ablauf", "+hauptteil"], "fachbereich": ["uebergreifend"]}}
+{"fall": "methode:collective-notebook", "m": {"input": ["keiner", "+kurz"], "verfahren": ["kooperativ", "+anderes"], "raumbedarf": ["keiner"], "anforderungsbereich": ["drei"], "verteilung": ["verteilt", "-am-stueck"], "reihenfolge": ["aufgabe-zuerst", "+nur-anwendung"], "problemstruktur": ["offen", "+mehrere-loesungen"], "rueckmeldezeit": ["spaeter"]}}
+{"fall": "methode:comic-fotostory", "m": {"phasenfolge": ["vollstaendig", "+teilweise"], "fachbereich": ["sprachen", "+aesthetik", "+gesellschaft", "+uebergreifend"], "loesungsweg": ["waehlbar", "+selbst-entwickeln"]}}
+{"fall": "methode:computerunterstuetztes-lernen", "m": {"wissensquelle": ["bereitgestellt", "+eigenes-wissen"], "fachbereich": ["mathe-informatik", "+sprachen", "+nawi-technik"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:concept-cartoon", "m": {"diskurs": ["austausch", "+argumentieren"], "stundenprodukt": ["keines", "+urteil"], "lernstandskenntnis": ["test", "+beobachtung", "+selbsteinschaetzung"], "hilfefunktion": ["keine", "+zugang"], "raumbedarf": ["keiner"]}}
+{"fall": "methode:concept-mapping", "m": {"loesungsweg": ["+vorgegeben", "+selbst-entwickeln"], "stundenprodukt": ["eigenes-werk", "+ergebnissicherung"], "lernstandskenntnis": ["beobachtung", "+test"], "granularitaet": ["einzelstunde", "+teilstunde"]}}
+{"fall": "methode:cool-down-auswertung", "m": {"zielart": ["erfahrung", "+bewegung", "+kondition"], "aufhaenger": ["keiner", "+leitfrage"], "weltbezug": ["selbst"], "anforderungsbereich": ["eins", "+zwei"]}}
+{"fall": "methode:cooperatives-offenes-lernen", "m": {"stoffumfang": ["thema", "+themenfeld", "-einzelaspekt"], "stundenprodukt": ["+loesung", "+eigenes-werk"], "produktart": ["+loesung", "+text", "+notiz", "+praesentation", "+digital"], "rueckmeldebezug": ["selbststeuerung", "aufgabe", "+vorgehen"], "verteilung": ["verteilt", "+am-stueck"], "aufgabenmischung": ["gemischt"]}}
+{"fall": "methode:daltonplan", "m": {"hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "methode:darstellungswechsel", "m": {"lernwegorganisation": ["parallel", "+gleichschritt"]}}
+{"fall": "methode:dauer-intervallmethode", "m": {"input": ["kurz", "+keiner", "-ausfuehrlich"], "wissensquelle": ["lehrkraft", "+eigene-daten", "+eigenes-wissen"], "lernwegorganisation": ["parallel", "+gleichschritt", "+eigener-plan"], "weltbezug": ["selbst"], "wissensart": ["koerperlich"], "rueckmeldebezug": ["vorgehen", "+selbststeuerung"]}}
+{"fall": "methode:daumen-feedback-primar", "m": {"exposition": ["leistung", "+persoenliches", "+meinung"], "problemstruktur": ["keine-loesung"]}}
+{"fall": "methode:debriefing-deroling", "m": {"aktivitaet": ["interaktiv", "+konstruktiv"], "problemstruktur": ["mehrere-loesungen", "+keine-loesung"], "reihenfolge": ["erkunden-zuerst"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:deduktives-erlaeutern", "m": {"lernprozess": ["begriffsaufbau", "+fertigkeit"], "komplexitaet": ["einfach", "+mehrschrittig"], "input": ["kurz", "+ausfuehrlich"], "unterstuetzung": ["hilfen", "+eng"]}}
+{"fall": "methode:demonstration-nachmachen", "m": {"hauptarbeitsform": ["ueben-anwenden", "+trainieren"], "differenzierungsart": ["rueckmeldung", "+hilfen", "+niveaus", "+zeit"], "zuweisung": ["lehrkraft", "+entfaellt"]}}
+{"fall": "methode:demonstrationsexperiment", "m": {"vorwissen": ["gering", "+mittel"], "raumbedarf": ["fachausstattung", "+keiner"]}}
+{"fall": "methode:design-thinking", "m": {"diskurs": ["argumentieren", "+austausch"], "themenwahl": ["auswahl", "+lehrkraft", "+lernende"], "ablaufwahl": ["lehrkraft", "+teilweise"], "wissensart": ["strategie"]}}
+{"fall": "methode:diagramm-auswerten", "m": {"verfahren": ["anderes", "+keines"], "fachbereich": ["gesellschaft", "nawi-technik", "mathe-informatik"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:dialogisches-lernen", "m": {"kompetenzbereich": ["erkenntnisgewinnung", "+kommunikation", "+fachwissen"], "sprachanforderung": ["argumentation", "+viel-text", "-gering"], "ansatz": ["forschend", "+offen", "+reflexion", "+diskurs"], "lernstandskenntnis": ["beobachtung", "+selbsteinschaetzung"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:differenzielles-lernen", "m": {"verfahren": ["anderes"], "regelung": ["auftrag", "+schritte"], "lernwegorganisation": ["parallel", "+gleichschritt", "+stationen"], "wissensart": ["koerperlich"], "reihenfolge": ["erkunden-zuerst", "+nur-anwendung"]}}
+{"fall": "methode:digitale-messwerterfassung", "m": {"aktivitaet": ["konstruktiv", "+aktiv", "+interaktiv"], "phasenfolge": ["vollstaendig"]}}
+{"fall": "methode:diktat-klassisch", "m": {"stundenprodukt": ["loesung"], "produktart": ["loesung", "+text"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:dilemmadiskussion", "m": {"entscheidungsrecht": ["lehrkraft", "+auswahl"]}}
+{"fall": "methode:direkte-instruktion", "m": {"rueckmeldegehalt": ["begruendung", "+loesung", "+naechster-schritt"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil"]}}
+{"fall": "methode:drei-stufen-lektion", "m": {"sprachanforderung": ["fachsprache", "-argumentation", "-viel-text"], "verfahren": ["anderes", "+vortrag"], "beurteilung": ["lernstand", "+rueckmeldung"], "unterschied": ["fachsprache", "anschauung", "+deutsch-gering", "+grundlagen", "+selbststaendigkeit", "+konzentration"], "zuweisung": ["entfaellt", "+lehrkraft"]}}
+{"fall": "methode:dual-praxismodul", "m": {"problemstruktur": ["mehrere-loesungen", "+offen"], "lernwegorganisation": ["eigener-plan", "+parallel"], "verteilung": ["verteilt", "-am-stueck"], "reihenfolge": ["erkunden-zuerst", "+nur-anwendung"]}}
+{"fall": "methode:dynamische-urteilsbildung", "m": {"aufhaenger": ["leitfrage", "+auftrag", "+geschichte"], "aktivitaet": ["konstruktiv", "+interaktiv"], "raumbedarf": ["schreibplatz"], "reihenfolge": ["aufgabe-zuerst"]}}
+{"fall": "methode:e-portfolio-kurs", "m": {"zielstruktur": ["mindestziel", "+gemeinsam"]}}
+{"fall": "methode:ecriture-automatique", "m": {"verfahren": ["anderes", "+schreibwerkstatt"], "anleitung": ["offen", "+geleitet"], "loesungsweg": ["vorgegeben"], "problemstruktur": ["offen", "-eine-loesung"], "rueckmeldung": ["keine", "+peer"]}}
+{"fall": "methode:eduscrum", "m": {"problemstruktur": ["offen", "+mehrere-loesungen"], "hilfefunktion": ["orientierung"]}}
+{"fall": "methode:einzelarbeit-uebung", "m": {"phasenfolge": ["teilweise", "+keine"]}}
+{"fall": "methode:elevator-pitch", "m": {"kreativitaet": ["abwandlung", "+eigenes"], "raumbedarf": ["keiner", "+stellflaeche"]}}
+{"fall": "methode:entdeckendes-lernen", "m": {"ablaufwahl": ["teilweise", "+lehrkraft"], "hilfefunktion": ["keine", "+geruest"]}}
+{"fall": "methode:entry-ticket", "m": {"verfahren": ["anderes"], "zusammenfuehrung": ["sammeln-ordnen", "+keine"], "produktart": ["loesung", "+notiz"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:entscheidungsmatrix", "m": {"aufhaenger": ["leitfrage", "+auftrag"], "rolle": ["begleiten", "+moderieren", "+anleiten"], "fachbereich": ["gesellschaft", "+beruf-praxis", "+nawi-technik", "+uebergreifend"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:erfindungsaufgabe", "m": {"lernfunktion": ["problemloesen", "+orientierung", "+verstehen"], "raumbedarf": ["schreibplatz"]}}
+{"fall": "methode:ergebnissicherung-plenum", "m": {"sprachanforderung": ["argumentation", "+fachsprache"], "input": ["keiner", "+kurz"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:erklaervideo", "m": {"verfahren": ["anderes", "+flipped"], "rolle": ["begleiten", "+moderieren", "+erklaeren"], "stundenprodukt": ["loesung", "+ergebnissicherung"], "raumbedarf": ["schreibplatz"]}}
+{"fall": "methode:eselsbruecken-mnemonik", "m": {"lernprozess": ["strategie", "+fertigkeit", "+gestalten"], "verfahren": ["anderes", "+keines"], "problemstruktur": ["offen", "+mehrere-loesungen"], "regelung": ["auftrag", "+schritte"], "reihenfolge": ["nur-anwendung"], "rueckmeldung": ["peer", "+selbst", "+sache"]}}
+{"fall": "methode:exkursion", "m": {"bewegungsmuster": ["rundgang", "+frei", "-sitzplatz"], "fachbereich": ["gesellschaft", "nawi-technik", "+aesthetik", "+beruf-praxis"], "reihenfolge": ["erkunden-zuerst", "+aufgabe-zuerst"]}}
+{"fall": "methode:exkursionsfuehrung-rezeptiv", "m": {"phasenfolge": ["vollstaendig", "+teilweise"], "informationsverteilung": ["gleich", "+an-orten"], "aktivitaet": ["aufnehmend"], "fachbereich": ["gesellschaft", "+nawi-technik", "+aesthetik", "+beruf-praxis"], "anleitung": ["explizit"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:experiment", "m": {"untersuchung": ["selbst-geplant", "+nach-anleitung"], "ablaufwahl": ["lehrkraft", "+teilweise"], "hilfefunktion": ["keine"], "lernfunktion": ["verstehen", "+erwerb", "+problemloesen", "+anwendung"]}}
+{"fall": "methode:experteninterview", "m": {"voraussetzung": ["erstwissen", "+vorwissen-aktiviert"], "loesungsweg": ["+vorgegeben", "+waehlbar", "+selbst-entwickeln"]}}
+{"fall": "methode:expose-peer-review", "m": {"input": ["kurz", "+keiner"], "wechselprinzip": ["material", "+rollen"], "zusammenfuehrung": ["vergleichen", "+ergaenzen"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:fall-in-etappen", "m": {"stoffumfang": ["einzelaspekt", "+thema"], "uebung": ["einmal", "+keine"], "raumbedarf": ["keiner", "+schreibplatz"], "ansatz": ["forschend", "+diskurs", "+kooperativ"], "aktivitaet": ["interaktiv", "+konstruktiv"], "fachbereich": ["gesellschaft", "beruf-praxis", "+nawi-technik"], "anforderungsbereich": ["drei"]}}
+{"fall": "methode:fall-simulation-osce", "m": {"erkenntnisweg": ["erleben", "+nichts-neues", "+austausch"], "transfer": ["aehnlich", "+neu"], "phasenfolge": ["vollstaendig", "+teilweise"], "raumbedarf": ["stellflaeche", "+fachausstattung"], "reihenfolge": ["nur-anwendung", "+aufgabe-zuerst"]}}
+{"fall": "methode:fantasiereise", "m": {"repraesentation": ["symbolisch", "+ikonisch"], "aktivitaet": ["aufnehmend", "+konstruktiv"], "raumbedarf": ["keiner"], "problemstruktur": ["keine-loesung"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:fehleranalyse", "m": {"abhaengigkeit": ["keine", "+hilfreich"], "hilfefunktion": ["keine"], "fachbereich": ["mathe-informatik", "+sprachen", "+nawi-technik"], "reihenfolge": ["aufgabe-zuerst", "+nur-anwendung"]}}
+{"fall": "methode:feldprotokoll-kartierung", "m": {"zielart": ["konzepte", "+prozeduren", "+problemloesen"], "lernprozess": ["begriffsaufbau", "+erfahrung", "+fertigkeit"], "lernfunktion": ["erwerb", "+verstehen", "+anwendung"], "facharbeitsweise": ["experiment", "+quellenarbeit"], "aktivitaet": ["konstruktiv", "+aktiv", "+interaktiv"], "kreativitaet": ["wiedergabe", "+abwandlung"], "phasenfolge": ["vollstaendig", "+teilweise"], "informationsverteilung": ["an-orten", "+selbst-gesucht", "+verteilt"]}}
+{"fall": "methode:feynman-methode", "m": {"lernwegorganisation": ["parallel", "+eigener-plan"], "reihenfolge": ["nur-anwendung"], "loesungsweg": ["vorgegeben"], "rueckmeldung": ["selbst", "+peer", "+programm"]}}
+{"fall": "methode:figurenimpuls", "m": {"raumbedarf": ["keiner", "+stellflaeche"]}}
+{"fall": "methode:fishbowl", "m": {"phasenfolge": ["vollstaendig", "+teilweise"], "abhaengigkeit": ["notwendig"]}}
+{"fall": "methode:flashcard-spaced-repetition", "m": {"phasenfolge": ["teilweise"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:flipped", "m": {"anleitung": ["explizit", "+geleitet"], "granularitaet": ["mehrere-termine", "+einzelstunde", "+doppelstunde"]}}
+{"fall": "methode:forschendes-lernen", "m": {"stundenfunktion": ["erarbeitung", "+vertiefung", "+transfer", "-pruefungsvorbereitung"], "diskurs": ["argumentieren", "+austausch"], "vorwissen": ["hoch", "+mittel"], "fachbereich": ["nawi-technik", "+gesellschaft", "+uebergreifend"], "reihenfolge": ["erkunden-zuerst"]}}
+{"fall": "methode:forscherkiste-primar", "m": {"phasenfolge": ["vollstaendig", "+teilweise"], "hilfefunktion": ["keine", "+zugang"], "reihenfolge": ["erkunden-zuerst"]}}
+{"fall": "methode:forumtheater", "m": {"aufhaenger": ["geschichte", "+auftrag"], "reihenfolge": ["aufgabe-zuerst", "+erkunden-zuerst"], "kreativitaet": ["eigenes", "+abwandlung"], "lernwegorganisation": ["runden", "+gemeinsames-vorhaben"], "wer-mit-wem": ["gegenueberstellung", "+vortragen", "+gemeinsam-loesen"], "zusammenfuehrung": ["vergleichen", "+ergaenzen", "+sammeln-ordnen"]}}
+{"fall": "methode:fragenzirkel", "m": {"produktart": ["notiz", "+text"], "hilfefunktion": ["keine", "+geruest"], "wissensart": ["strategie"]}}
+{"fall": "methode:freewriting", "m": {"lernwegorganisation": ["parallel", "+gleichschritt"], "phasenfolge": ["keine", "+teilweise"], "handlung": ["act.write", "act.recall", "+act.explore"], "anforderungsbereich": ["eins"], "reihenfolge": ["nur-anwendung"], "problemstruktur": ["offen"], "rueckmeldung": ["keine", "+selbst"]}}
+{"fall": "methode:freie-internetrecherche", "m": {"regelung": ["auftrag", "+frei"], "phasenfolge": ["keine", "+teilweise"], "rolle": ["begleiten"], "rueckmeldung": ["keine", "+lehrkraft"]}}
+{"fall": "methode:freies-stoebern-leseecke", "m": {"verfahren": ["anderes"], "entscheidungsrecht": ["auswahl", "+lernende"], "ablaufwahl": ["teilweise", "+lernende"], "phasenfolge": ["keine", "+teilweise"], "aktivitaet": ["aufnehmend"], "reihenfolge": ["+nur-anwendung"], "problemstruktur": ["keine-loesung"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:freihandexperiment", "m": {"informationsverteilung": ["gleich", "+selbst-erzeugt"], "reihenfolge": ["erkunden-zuerst"]}}
+{"fall": "methode:freinet-druckerei", "m": {"begleitziel": ["selbstvertrauen", "+interesse", "+gemeinschaft", "+sprache", "+zusammenarbeiten", "+selbstregulation"], "zusammenfuehrung": ["zusammensetzen", "+abstimmen", "+ergaenzen", "+sammeln-ordnen"], "ergebnistraeger": ["klasse", "+person"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil"], "wissensart": ["verfahren", "+strategie", "+haltung"], "reihenfolge": ["nur-anwendung", "+erkunden-zuerst"], "problemstruktur": ["offen"]}}
+{"fall": "methode:freispiel-primar", "m": {"granularitaet": ["einzelstunde", "+teilstunde"], "reihenfolge": ["erkunden-zuerst"]}}
+{"fall": "methode:fuenf-e-zyklus", "m": {"hilfefunktion": ["keine", "+orientierung", "+geruest"], "fachbereich": ["nawi-technik", "+mathe-informatik"], "reihenfolge": ["erkunden-zuerst"]}}
+{"fall": "methode:gamification", "m": {"hilfefunktion": ["keine", "+orientierung"], "granularitaet": ["doppelstunde", "+einzelstunde", "+mehrere-termine", "+projekt"]}}
+{"fall": "methode:gedankenexperiment", "m": {"produktart": ["notiz", "+urteil", "+text"], "raumbedarf": ["keiner", "+schreibplatz"]}}
+{"fall": "methode:gefuehlskarten", "m": {"aktivitaet": ["aktiv", "+konstruktiv", "+interaktiv"], "beteiligung": ["reihum", "+alle"], "raumbedarf": ["keiner", "+stellflaeche"], "handlung": ["act.describe", "+act.observe", "+act.explain", "+act.listen_watch"], "loesungsweg": ["waehlbar"], "problemstruktur": ["keine-loesung"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:gemeinschaftliche-wissenskonstruktion", "m": {"reihenfolge": ["aufgabe-zuerst", "+erkunden-zuerst"], "darstellungsform": ["text", "+digital", "+plakat-tafel", "+netz", "+karten"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil"], "anforderungsbereich": ["drei"], "verteilung": ["verteilt", "-am-stueck"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:gerichtssimulation", "m": {"anlass": ["fachinhalt", "+lebenssituation", "+werk"], "loesungsweg": ["vorgegeben", "+selbst-entwickeln"], "rueckmeldezeit": ["sofort"]}}
+{"fall": "methode:gespraechskreis", "m": {"phasenfolge": ["vollstaendig"], "raumbedarf": ["stellflaeche"]}}
+{"fall": "methode:gestaltungsaufgabe-gruppen", "m": {"verfahren": ["anderes", "+kooperativ", "+projekt"], "entscheidungsrecht": ["lernende", "+auswahl"], "informationsverteilung": ["selbst-erzeugt", "+gleich"], "raumbedarf": ["stellflaeche", "+schreibplatz", "+wandflaeche", "+fachausstattung"], "rueckmeldezeit": ["sofort"]}}
+{"fall": "methode:getaktete-ergebnisrunde", "m": {"produktart": ["praesentation"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:global-selektiv-lesen", "m": {"lernzielniveau": ["verstehen", "+anwenden"], "hilfefunktion": ["keine", "+orientierung"], "ansatz": ["visualisierung"], "loesungsweg": ["vorgegeben"], "rolle": ["anleiten", "+begleiten"]}}
+{"fall": "methode:godly-play", "m": {"lernprozess": ["werkverstehen", "+erfahrung", "+gestalten"], "stundenprodukt": ["keines", "+eigenes-werk"], "zugangsvoraussetzung": ["hoeren", "+sehen"], "problemstruktur": ["offen", "+keine-loesung"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:gradual-release", "m": {"fachbereich": ["uebergreifend"]}}
+{"fall": "methode:gruppen-karussell", "m": {"lernfunktion": ["verstehen", "+erwerb", "+anwendung"], "hauptarbeitsform": ["recherchieren-praesentieren", "+austauschen-reflektieren"], "regelung": ["regeln", "+schritte"], "lernwegorganisation": ["stationen", "+runden"], "raumbedarf": ["stellflaeche", "+wandflaeche"]}}
+{"fall": "methode:gruppenarbeit-klassisch", "m": {"ablaufwahl": ["teilweise", "+lehrkraft"]}}
+{"fall": "methode:gruppenpuzzle", "m": {"hauptarbeitsform": ["recherchieren-praesentieren", "+zuhoeren-erarbeiten", "+lesen-deuten"], "phasenfolge": ["vollstaendig", "+teilweise"]}}
+{"fall": "methode:gruppenrallye", "m": {"aufhaenger": ["keiner", "+auftrag"], "reflexion": ["ergebnis", "+vorgehen"], "nachweisart": ["arbeitsprobe", "+antwort"], "anleitung": ["explizit"], "rolle": ["erklaeren", "begleiten"]}}
+{"fall": "methode:gruppenturnier", "m": {"erkenntnisweg": ["nichts-neues", "+austausch"], "rolle": ["begleiten", "+moderieren", "+anleiten"]}}
+{"fall": "methode:handlungsbegleitendes-sprechen", "m": {"erkenntnisweg": ["vormachen", "+erleben"], "verteilung": ["verteilt"], "problemstruktur": ["keine-loesung"], "rolle": ["begleiten", "+erklaeren"]}}
+{"fall": "methode:handlungsorientiertes-projekt", "m": {"zusammenarbeit": ["strukturiert", "+einfach"], "reihenfolge": ["aufgabe-zuerst"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:heimexperiment", "m": {"lernzielniveau": ["analysieren", "+verstehen", "+anwenden"], "raumbedarf": ["keiner"]}}
+{"fall": "methode:herausforderung-projekt", "m": {"input": ["keiner", "+kurz", "-ausfuehrlich"], "anleitung": ["offen", "+geleitet", "-explizit"], "regelung": ["frei", "+auftrag"], "zusammenarbeit": ["gemeinschaft", "+strukturiert", "+einfach", "-keine"], "anforderungsbereich": ["drei"], "reihenfolge": ["aufgabe-zuerst", "+erkunden-zuerst"], "problemstruktur": ["offen"], "rueckmeldebezug": ["selbststeuerung", "+vorgehen"]}}
+{"fall": "methode:hoeren-hoerauftraege", "m": {"lernfunktion": ["verstehen", "+erwerb"], "reihenfolge": ["aufgabe-zuerst", "+erkunden-zuerst"], "aktivitaet": ["aktiv", "+aufnehmend", "+konstruktiv"], "loesungsweg": ["vorgegeben"], "rolle": ["anleiten", "+moderieren"], "technik": ["projektion", "+je-gruppe", "+je-person"]}}
+{"fall": "methode:hoeren-und-handeln", "m": {"exposition": ["leistung", "+auftritt"], "rueckmeldegehalt": ["loesung", "+nur-ergebnis"]}}
+{"fall": "methode:induktives-entdecken", "m": {"arbeitsgegenstand": ["aufgaben", "+sprache", "+quelle-daten"], "granularitaet": ["einzelstunde", "+teilstunde"], "reihenfolge": ["erkunden-zuerst"]}}
+{"fall": "methode:informationsluecke", "m": {"komplexitaet": ["einfach", "+mehrschrittig"], "transfer": ["keiner", "+aehnlich"], "wer-mit-wem": ["gemeinsam-loesen", "+gegenseitig-erklaeren"], "material": ["aufgaben", "+text", "+bild-film", "+karten-spiel"], "loesungsweg": ["vorgegeben", "+waehlbar"]}}
+{"fall": "methode:interaktives-whiteboard", "m": {"aktivitaet": ["konstruktiv", "+interaktiv"], "ablaufwahl": ["teilweise", "+lehrkraft"], "ergebnistraeger": ["klasse", "+gruppe"], "produktart": ["digital", "+notiz", "+praesentation"], "technik": ["je-person", "+je-gruppe"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:jenaplan-kreis", "m": {"hilfefunktion": ["orientierung", "+keine"], "verteilung": ["verteilt"], "aufgabenmischung": ["gemischt"]}}
+{"fall": "methode:jeux-dramatiques", "m": {"anleitung": ["offen", "+geleitet"], "ablaufwahl": ["teilweise", "+lehrkraft"], "rolle": ["begleiten", "+anleiten", "+moderieren"], "regelung": ["regeln", "+schritte", "+frei"], "lernwegorganisation": ["gemeinsames-vorhaben", "+parallel"], "abhaengigkeit": ["hilfreich", "+keine"], "reihenfolge": ["erkunden-zuerst"], "problemstruktur": ["keine-loesung", "+offen", "-eine-loesung"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:juniorfirma-schuelerfirma", "m": {"erkenntnisweg": ["problem-loesen", "+erleben", "+austausch"], "diskurs": ["austausch", "+argumentieren"], "aufgabenmischung": ["gemischt"]}}
+{"fall": "methode:just-in-time-teaching", "m": {"stoffumfang": ["einzelaspekt", "+thema"], "arbeitsgegenstand": ["eigenes-lernen", "+sachinformation", "+aufgaben"], "fachbereich": ["uebergreifend", "+nawi-technik", "+mathe-informatik"], "raumbedarf": ["keiner"]}}
+{"fall": "methode:kanban-lernboard", "m": {"aufhaenger": ["keiner", "+auftrag"], "erfahrungslernen": ["keines", "+ausprobieren"], "ablaufwahl": ["lernende", "+teilweise"], "regelung": ["auftrag", "+schritte"], "raumbedarf": ["wandflaeche"]}}
+{"fall": "methode:karikatur-bildanalyse", "m": {"komplexitaet": ["mehrschrittig", "+vernetzt"], "input": ["kurz", "+keiner"], "phasenfolge": ["vollstaendig", "+teilweise"]}}
+{"fall": "methode:karteikarten-leitner", "m": {"darstellungsform": ["karten", "+digital"]}}
+{"fall": "methode:karten-auswerten", "m": {"lernprozess": ["werkverstehen", "+begriffsaufbau", "+fertigkeit"], "komplexitaet": ["vernetzt", "+mehrschrittig"], "ansatz": ["visualisierung", "+forschend"], "raumbedarf": ["schreibplatz", "+keiner"]}}
+{"fall": "methode:kartierung", "m": {"kreativitaet": ["wiedergabe", "+abwandlung"], "produktart": ["praesentation", "+notiz", "+digital"], "darstellungsform": ["netz", "+plakat-tafel", "+digital", "-nichts"]}}
+{"fall": "methode:ki-chat", "m": {"aufhaenger": ["keiner", "+auftrag"], "aktivitaet": ["aufnehmend", "-konstruktiv", "-interaktiv"], "rueckmeldung": ["keine", "+programm"]}}
+{"fall": "methode:ki-lernbegleiter-adaptiv", "m": {"problemfunktion": ["anwendung", "+keine"], "ablaufwahl": ["teilweise", "+lernende"], "rueckmeldenutzung": ["ueberarbeiten", "+weiterueben", "+unterricht-anpassen"], "fachbereich": ["mathe-informatik", "+nawi-technik", "+sprachen"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:ki-prompt-werkstatt", "m": {"problemfunktion": ["keine", "+anwendung"], "phasenfolge": ["vollstaendig", "+teilweise"], "informationsverteilung": ["selbst-gesucht", "+widerspruechlich", "+selbst-erzeugt"], "rueckmeldung": ["selbst", "+programm", "+lehrkraft", "+peer"], "rueckmeldeform": ["kriterien", "+schriftlich", "+automatisch"], "technik": ["+je-gruppe", "+je-person"], "anforderungsbereich": ["drei"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:ki-simulationsdialog", "m": {"ablaufwahl": ["lehrkraft", "+teilweise"], "fachbereich": ["gesellschaft", "sprachen", "+beruf-praxis"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:ki-textfeedback", "m": {"komplexitaet": ["mehrschrittig", "+vernetzt"], "loesungsweg": ["vorgegeben"], "informationsverteilung": ["selbst-erzeugt"]}}
+{"fall": "methode:ki-tutor", "m": {"regelung": ["auftrag", "+schritte"], "aktivitaet": ["konstruktiv", "+aktiv", "+interaktiv"]}}
+{"fall": "methode:kj-methode", "m": {"aktivitaet": ["konstruktiv", "+interaktiv"], "nachweisart": ["arbeitsprobe"], "problemstruktur": ["mehrere-loesungen", "+offen"], "rueckmeldung": ["keine", "+peer"]}}
+{"fall": "methode:klanggeschichte", "m": {"begleitziel": ["zusammenarbeiten", "+interesse", "+gemeinschaft", "+selbstvertrauen", "+sprache"], "problemstruktur": ["mehrere-loesungen", "+offen"], "informationsverteilung": ["gleich", "+selbst-erzeugt"], "informationsfluss": ["gegenseitig", "+zusammenlaufend"]}}
+{"fall": "methode:klassen-glossar", "m": {"stoffumfang": ["thema", "+themenfeld"], "problemstruktur": ["eine-loesung", "+mehrere-loesungen"], "rolle": ["anleiten", "+moderieren", "+begleiten"], "ansatz": ["visualisierung", "+uebung"]}}
+{"fall": "methode:klassenarbeit-summativ", "m": {"lernwegorganisation": ["parallel", "+gleichschritt"], "anleitung": ["offen"], "aufgabenmischung": ["gemischt"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:klassendiskussion", "m": {"abhaengigkeit": ["notwendig"], "raumbedarf": ["keiner", "+stellflaeche", "+wandflaeche"]}}
+{"fall": "methode:klassenmusizieren", "m": {"komplexitaet": ["mehrschrittig", "+vernetzt"], "erfahrungslernen": ["erleben", "+ausprobieren"], "problemstruktur": ["keine-loesung", "+eine-loesung"], "wer-mit-wem": ["gemeinsam-loesen", "+lehrkraft-klasse"]}}
+{"fall": "methode:klassenrat", "m": {"stundenprodukt": ["urteil", "+gemeinsames-vorhaben", "+ergebnissicherung"], "verteilung": ["verteilt", "-am-stueck"]}}
+{"fall": "methode:kofferpacken", "m": {"phasenfolge": ["teilweise", "+keine"], "bewegungsmuster": ["+kreis", "+sitzplatz"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:kollegiale-fallberatung", "m": {"reihenfolge": ["aufgabe-zuerst", "+nur-anwendung"], "rolle": ["begleiten", "+moderieren"], "rueckmeldung": ["peer"], "rueckmeldebezug": ["vorgehen", "+selbststeuerung"]}}
+{"fall": "methode:kompetenzraster-checkliste", "m": {"aktivitaet": ["aktiv", "+konstruktiv"]}}
+{"fall": "methode:kompetenzraster-diagnose", "m": {"verfahren": ["anderes", "+stationen"], "lernwegorganisation": ["parallel", "+eigener-plan"], "stundenprodukt": ["loesung"], "produktart": ["loesung", "+notiz", "+digital"]}}
+{"fall": "methode:kontrastvergleich", "m": {"wirkung": ["erstwissen", "+konzept-gesichert"], "hauptarbeitsform": ["erkunden", "+lesen-deuten", "+zuhoeren-erarbeiten"], "verfahren": ["anderes", "+keines"], "abhaengigkeit": ["hilfreich"], "hilfefunktion": ["keine", "+geruest"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:kooperatives-skript", "m": {"aufhaenger": ["auftrag"], "ablaufwahl": ["teilweise", "+lehrkraft"], "lernendenrolle": ["arbeitsrollen", "+lehrende"], "ergebnistraeger": ["person", "+gruppe"], "stundenprodukt": ["keines", "+ergebnissicherung"], "produktart": ["keines", "+notiz"], "nachweisart": ["vorfuehrung", "+antwort"], "verteilung": ["am-stueck", "+verteilt"]}}
+{"fall": "methode:korrektives-feedback", "m": {"input": ["kurz", "+keiner"], "uebung": ["einmal", "+wiederholt"], "phasenfolge": ["teilweise"], "produktart": ["keines", "+auffuehrung"], "handlung": ["act.describe", "+act.explain", "+act.monitor_adjust", "+act.listen_watch"], "problemstruktur": ["keine-loesung", "+offen"], "rolle": ["moderieren", "+begleiten"]}}
+{"fall": "methode:kraftfeldanalyse", "m": {"anforderungsbereich": ["drei", "+zwei"], "stoffumfang": ["einzelaspekt", "+thema"], "input": ["keiner", "+kurz"], "darstellungsform": ["diagramm-skala", "+plakat-tafel"], "material": ["text", "+aufgaben"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:kreatives-schreiben", "m": {"input": ["kurz", "+keiner"], "praxis": ["theoretisch", "+nachgestellt"], "entscheidungsrecht": ["lehrkraft", "+auswahl"], "loesungsweg": ["selbst-entwickeln", "+waehlbar"], "zusammenarbeit": ["keine", "+einfach"], "reihenfolge": ["nur-anwendung"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:kriteriales-rubric", "m": {"aufhaenger": ["keiner", "+auftrag"], "wissensquelle": ["bereitgestellt", "+eigenes-wissen", "+mitlernende"], "lernwegorganisation": ["parallel", "+gleichschritt", "+eigener-plan"], "zielstruktur": ["gemeinsam", "+mindestziel"], "raumbedarf": ["schreibplatz", "+keiner"], "wissensart": ["strategie"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:kriterien-kartensortierung", "m": {"sprachanforderung": ["argumentation", "+fachsprache", "-viel-text"], "aktivitaet": ["konstruktiv", "+interaktiv", "+aktiv"], "loesungsweg": ["vorgegeben", "+waehlbar"], "problemstruktur": ["mehrere-loesungen", "+eine-loesung"], "hilfefunktion": ["keine", "+geruest"]}}
+{"fall": "methode:kriteriengeleitete-beobachtung", "m": {"zielart": ["prozeduren", "+konzepte", "+fakten", "+rezeption"], "aktivitaet": ["konstruktiv", "+aktiv", "+interaktiv"], "repraesentation": ["symbolisch", "+enaktiv", "+ikonisch"], "reihenfolge": ["erkunden-zuerst"]}}
+{"fall": "methode:kriterienurteil", "m": {"verfahren": ["anderes", "+debatte"], "abhaengigkeit": ["hilfreich"], "lernfunktion": ["anwendung", "+verstehen", "+diagnose"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:kwl-methode", "m": {"rolle": ["anleiten", "+moderieren", "+begleiten"]}}
+{"fall": "methode:laborfuehrerschein", "m": {"ansatz": ["uebung", "+instruktion", "+offen", "+diagnose-feedback"], "rolle": ["begleiten", "+erklaeren", "+anleiten"], "hilfefunktion": ["keine", "+geruest", "+orientierung"]}}
+{"fall": "methode:laufdiktat", "m": {"lernwegorganisation": ["parallel", "+eigener-plan"], "wechselprinzip": ["nichts", "+rollen", "+stationen"], "produktart": ["loesung"], "rolle": ["begleiten"]}}
+{"fall": "methode:lautleseverfahren", "m": {"wirkung": ["verfahren-gelaeufig", "+wissen-gefestigt"], "rolle": ["begleiten", "+anleiten"], "wer-mit-wem": ["gemeinsam-loesen", "+gegenseitig-erklaeren"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:lehrfilm-rezeption", "m": {"anforderungsbereich": ["eins", "+zwei"], "regelung": ["schritte", "+auftrag"], "wer-mit-wem": ["lehrkraft-klasse", "+allein"]}}
+{"fall": "methode:lehrgang", "m": {"anforderungsbereich": ["zwei", "+eins"], "verteilung": ["verteilt"]}}
+{"fall": "methode:lehrgespraech", "m": {"sprachanforderung": ["argumentation", "+fachsprache"], "verfahren": ["anderes"], "phasenfolge": ["vollstaendig", "+teilweise"]}}
+{"fall": "methode:lehrkunst", "m": {"hauptarbeitsform": ["erkunden", "+zuhoeren-erarbeiten", "+diskutieren-abwaegen", "+experimentieren", "+lesen-deuten"], "reihenfolge": ["aufgabe-zuerst", "+erkunden-zuerst"]}}
+{"fall": "methode:leittextmethode", "m": {"ablaufwahl": ["teilweise", "+lernende"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil"], "reihenfolge": ["aufgabe-zuerst"]}}
+{"fall": "methode:lern-bingo", "m": {"wer-mit-wem": ["allein", "+lehrkraft-klasse"], "produktart": ["loesung", "+keines"], "raumbedarf": ["schreibplatz", "+keiner"]}}
+{"fall": "methode:lernbuero", "m": {"einsatzstelle": ["ganzer-ablauf", "+hauptteil"]}}
+{"fall": "methode:lernen-am-modell", "m": {"input": ["ausfuehrlich", "+kurz"], "verfahren": ["anderes", "+vortrag"], "phasenfolge": ["vollstaendig", "+teilweise"], "rueckmeldebezug": ["vorgehen", "+selbststeuerung", "+aufgabe"]}}
+{"fall": "methode:lernen-durch-lehren", "m": {"entscheidungsrecht": ["lernende", "+auswahl"]}}
+{"fall": "methode:lernende-erstellen-aufgaben", "m": {"lernzielniveau": ["erschaffen", "+analysieren", "+verstehen", "+anwenden", "+bewerten"], "zielstruktur": ["gemeinsam", "+mindestziel"]}}
+{"fall": "methode:lernentwicklungsgespraech", "m": {"phasenfolge": ["vollstaendig"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:lernfeld-curriculum", "m": {"transfer": ["aehnlich", "+neu"], "kreativitaet": ["abwandlung", "+eigenes"], "verteilung": ["verteilt", "-am-stueck"], "aufgabenmischung": ["gemischt"], "reihenfolge": ["aufgabe-zuerst"]}}
+{"fall": "methode:lernplakat", "m": {"phasenfolge": ["teilweise", "+vollstaendig"]}}
+{"fall": "methode:lernpodcast-hoeren", "m": {"verfahren": ["anderes", "+flipped"], "fachbereich": ["uebergreifend"]}}
+{"fall": "methode:lernportfolio", "m": {"ablaufwahl": ["lernende", "+teilweise"], "regelung": ["auftrag", "+schritte"], "zuweisung": ["lernende", "+beide"], "vorliebe": ["ruhig", "+offen", "+strukturiert"]}}
+{"fall": "methode:lernprodukt-galerie", "m": {"zusammenfuehrung": ["vergleichen", "+ergaenzen"], "einsatzstelle": ["abschluss", "+hauptteil"], "verteilung": ["am-stueck"]}}
+{"fall": "methode:lernspiel", "m": {"wer-mit-wem": ["gegenueberstellung", "+gemeinsam-loesen", "+gegenseitig-erklaeren"], "raumbedarf": ["keiner", "+schreibplatz"], "reihenfolge": ["nur-anwendung"], "rolle": ["begleiten"]}}
+{"fall": "methode:lerntempo-duett", "m": {"lernwegorganisation": ["eigener-plan"], "wechselprinzip": ["partner"]}}
+{"fall": "methode:lerntheke", "m": {"aufhaenger": ["auftrag", "+keiner"], "regelung": ["auftrag", "+schritte"]}}
+{"fall": "methode:lernvertrag", "m": {"regelung": ["schritte", "+auftrag"], "produktart": ["notiz", "+text"], "granularitaet": ["mehrere-termine", "+einzelstunde", "+projekt"]}}
+{"fall": "methode:lernwerkstatt", "m": {"lernprozess": ["problemloesen", "+begriffsaufbau", "+erfahrung"], "sozialform": ["stationen", "+einzeln", "+partner", "+gruppen-gleich"], "abhaengigkeit": ["keine", "+hilfreich"], "reihenfolge": ["erkunden-zuerst", "-erklaerung-zuerst"], "problemstruktur": ["offen", "+mehrere-loesungen"]}}
+{"fall": "methode:lesetagebuch", "m": {"ablaufwahl": ["teilweise", "+lernende"], "rueckmeldeform": ["kriterien", "+schriftlich", "+muendlich"], "einsatzstelle": ["hauptteil", "+ganzer-ablauf"]}}
+{"fall": "methode:literaturkreis", "m": {"arbeitsteilung": ["geteilt"], "beteiligung": ["alle", "+reihum"], "ergebnistraeger": ["gruppe", "+person"], "bewegungsmuster": ["kreis", "+sitzplatz"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil"], "raumbedarf": ["keiner", "+stellflaeche"]}}
+{"fall": "methode:live-coding-uebung", "m": {"anleitung": ["explizit", "+geleitet"], "ablaufwahl": ["lehrkraft", "+teilweise"]}}
+{"fall": "methode:loci-methode", "m": {"stoffumfang": ["einzelaspekt", "+thema"], "input": ["kurz", "+keiner"], "rolle": ["anleiten", "+erklaeren", "+begleiten"]}}
+{"fall": "methode:loesung-selbst-pruefen", "m": {"lernzielniveau": ["bewerten", "+anwenden", "+analysieren"], "rueckmeldebezug": ["aufgabe", "+vorgehen", "+selbststeuerung"], "fachbereich": ["mathe-informatik", "+nawi-technik", "+sprachen"]}}
+{"fall": "methode:loesungsbeispiele", "m": {"rolle": ["begleiten", "+anleiten", "+erklaeren"]}}
+{"fall": "methode:loesungsschema", "m": {"aufhaenger": ["auftrag", "+keiner"], "fachbereich": ["mathe-informatik", "+nawi-technik", "+gesellschaft", "+beruf-praxis", "+sprachen"]}}
+{"fall": "methode:lueckentext", "m": {"rolle": ["begleiten", "+anleiten"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:makerspace-tueftelwerkstatt", "m": {"rueckmeldeform": ["muendlich", "+automatisch", "+kriterien"]}}
+{"fall": "methode:markt-der-moeglichkeiten", "m": {"sozialform": ["gruppen-arbeitsteilig", "+stationen"], "zusammenarbeit": ["strukturiert", "+einfach"]}}
+{"fall": "methode:marshmallow-challenge", "m": {"zielart": ["problemloesen", "+gestalten", "+erfahrung"], "komplexitaet": ["vernetzt", "+mehrschrittig"], "lernfunktion": ["problemloesen", "+metakognition", "+orientierung"], "wirkung": ["loesungsversuche", "+lernen-reflektiert", "+problem-erschlossen"], "ausgangspunkt": ["problemfall", "+erfahrung", "+vorhaben"], "reihenfolge": ["aufgabe-zuerst", "+erkunden-zuerst"], "input": ["keiner", "+kurz"], "ansatz": ["forschend", "+kreativ", "+spiel-simulation", "+reflexion"], "rolle": ["begleiten", "+moderieren"], "anforderungsbereich": ["drei"], "problemstruktur": ["mehrere-loesungen"], "bezugsnorm": ["gruppe", "+kriterien"]}}
+{"fall": "methode:mastery-learning-bloom", "m": {"wirkung": ["konzept-gesichert", "lernstand-bekannt", "+verfahren-gelaeufig", "+wissen-gefestigt"], "lernwegorganisation": ["parallel", "+eigener-plan", "+gleichschritt"], "fachbereich": ["uebergreifend"]}}
+{"fall": "methode:materialarbeit-enaktiv", "m": {"kompetenzbereich": ["fachwissen", "+erkenntnisgewinnung", "+kommunikation"], "facharbeitsweise": ["rechnen-beweisen", "+modellieren"], "verfahren": ["anderes"], "anleitung": ["geleitet", "+explizit"], "regelung": ["auftrag", "+schritte"], "informationsverteilung": ["gleich", "+selbst-erzeugt"]}}
+{"fall": "methode:meldekette", "m": {"weltbezug": ["gegenstand", "+andere"], "lernwegorganisation": ["gleichschritt", "+runden"]}}
+{"fall": "methode:menschenmodell", "m": {"phasenfolge": ["vollstaendig", "+teilweise"], "zugangsvoraussetzung": ["fortbewegen", "+sehen", "+hoeren"]}}
+{"fall": "methode:methodische-uebungsreihe", "m": {"weltbezug": ["selbst", "+gegenstand"], "phasenfolge": ["vollstaendig", "+teilweise"], "rueckmeldebezug": ["vorgehen", "+aufgabe"]}}
+{"fall": "methode:microlearning-spaced", "m": {"phasenfolge": ["teilweise", "+vollstaendig"], "stundenprodukt": ["loesung", "+keines"]}}
+{"fall": "methode:microteaching", "m": {"lernfunktion": ["anwendung", "+konsolidierung", "+metakognition"], "aktivitaet": ["konstruktiv", "+interaktiv"], "arbeitsgegenstand": ["eigenes-produkt", "produkte-anderer", "+eigenes-lernen"], "repraesentation": ["enaktiv", "+symbolisch"], "phasenfolge": ["vollstaendig", "+teilweise"], "stundenprodukt": ["keines", "+eigenes-werk"], "hilfefunktion": ["keine"], "raumbedarf": ["stellflaeche", "+keiner"], "reihenfolge": ["nur-anwendung"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:mind-mapping", "m": {"phasenfolge": ["teilweise"], "zugangsvoraussetzung": ["sehen", "+schreiben"], "vorliebe": ["strukturiert", "+ruhig", "+offen"]}}
+{"fall": "methode:model-united-nations", "m": {"wissensart": ["konzept", "+strategie", "+haltung"], "anforderungsbereich": ["drei"], "reihenfolge": ["aufgabe-zuerst"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:modellbildung", "m": {"komplexitaet": ["mehrschrittig", "+vernetzt"]}}
+{"fall": "methode:modellexperiment", "m": {"wirkung": ["erstwissen", "+konzept-gesichert"], "rolle": ["begleiten", "+anleiten", "+moderieren", "+erklaeren"]}}
+{"fall": "methode:morphologischer-kasten", "m": {"input": ["keiner", "+kurz"], "wissensart": ["strategie"], "anforderungsbereich": ["drei"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:multiple-choice-test", "m": {"sprachanforderung": ["gering", "+fachsprache"], "aufhaenger": ["keiner", "+leitfrage"], "arbeitsgegenstand": ["aufgaben", "+eigenes-lernen"], "zusammenfuehrung": ["vergleichen", "+keine"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:museumsgang", "m": {"lernzielniveau": ["bewerten", "+analysieren", "+verstehen"], "zusammenfuehrung": ["vorstellen", "ergaenzen", "+vergleichen"]}}
+{"fall": "methode:musik-bewegung-hoeren", "m": {"anforderungsbereich": ["eins", "+zwei"], "strittigkeit": ["deutbar", "+unstrittig"], "verfahren": ["keines", "+spiel"], "loesungsweg": ["waehlbar", "+vorgegeben", "+selbst-entwickeln"], "reihenfolge": ["erkunden-zuerst"]}}
+{"fall": "methode:mystery-methode", "m": {"spielform": ["spielelemente"], "ablaufwahl": ["teilweise", "+lehrkraft"], "regelung": ["auftrag", "+schritte"]}}
+{"fall": "methode:netzplantechnik-projekt", "m": {"hauptarbeitsform": ["ueben-anwenden", "+gestalten-bauen"], "hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "methode:nominal-group-technique", "m": {"aktivitaet": ["konstruktiv", "+interaktiv"], "problemstruktur": ["offen", "+mehrere-loesungen", "-eine-loesung"], "lernwegorganisation": ["gleichschritt", "+runden"], "rueckmeldung": ["keine", "+peer"]}}
+{"fall": "methode:one-minute-paper", "m": {"darstellungsform": ["karten", "+digital", "+text"], "raumbedarf": ["keiner"], "reihenfolge": ["nur-anwendung"], "rolle": ["anleiten"], "rueckmeldebezug": ["+aufgabe", "+selbststeuerung"]}}
+{"fall": "methode:open-space", "m": {"input": ["keiner", "+kurz", "-ausfuehrlich"], "diskurs": ["austausch", "+argumentieren"], "abhaengigkeit": ["notwendig", "+hilfreich"], "problemstruktur": ["offen"]}}
+{"fall": "methode:osborn-checkliste", "m": {"problemstruktur": ["offen", "+mehrere-loesungen", "-eine-loesung"], "wissensart": ["strategie"], "anforderungsbereich": ["drei"], "rueckmeldung": ["keine", "+selbst", "+peer"]}}
+{"fall": "methode:pair-programming", "m": {"arbeitsgegenstand": ["aufgaben", "+eigenes-produkt"], "ablaufwahl": ["lehrkraft", "+teilweise"]}}
+{"fall": "methode:pantomime-ratespiel", "m": {"lernzielniveau": ["verstehen", "+erinnern"], "ansatz": ["spiel-simulation", "+uebung"], "diskurs": ["austausch"], "anleitung": ["geleitet"], "rueckmeldung": ["sache", "+peer", "+lehrkraft"], "rueckmeldeform": ["automatisch", "+muendlich"]}}
+{"fall": "methode:papiercomputer", "m": {"anforderungsbereich": ["drei", "+zwei"], "hauptarbeitsform": ["ueben-anwenden", "+diskutieren-abwaegen"], "rolle": ["begleiten", "+anleiten", "+moderieren"], "stundenprodukt": ["ergebnissicherung", "+urteil", "+loesung"]}}
+{"fall": "methode:parallelgruppen-synthese", "m": {"rolle": ["begleiten", "+moderieren"], "aktivitaet": ["interaktiv", "+konstruktiv"], "lernfunktion": ["verstehen", "+erwerb", "+problemloesen"]}}
+{"fall": "methode:parlamentssimulation", "m": {"problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:partnerabgleich", "m": {"hauptarbeitsform": ["ueben-anwenden", "+diskutieren-abwaegen"], "arbeitsgegenstand": ["aufgaben", "+produkte-anderer", "+eigenes-lernen"], "ergebnistraeger": ["gruppe", "+person"]}}
+{"fall": "methode:partnerpuzzle", "m": {"granularitaet": ["einzelstunde", "+teilstunde"]}}
+{"fall": "methode:partneruebung-rollenwechsel", "m": {"transfer": ["aehnlich", "+keiner"], "anleitung": ["explizit"], "wissensart": ["verfahren", "+fakten", "+koerperlich"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:pecha-kucha", "m": {"erfahrungslernen": ["keines", "+ausprobieren"], "loesungsweg": ["waehlbar", "+vorgegeben"], "sozialform": ["einzeln", "+partner", "+plenum", "+gruppen-gleich"]}}
+{"fall": "methode:peer-assessment", "m": {"lernprozess": ["strategie", "+urteilen"], "hauptarbeitsform": ["ueben-anwenden", "+austauschen-reflektieren", "+lesen-deuten"], "verfahren": ["kooperativ", "+schreibwerkstatt", "+anderes"], "zusammenfuehrung": ["vergleichen", "+ergaenzen"], "reihenfolge": ["erklaerung-zuerst"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:peer-feedback-rubric", "m": {"input": ["kurz"], "hauptarbeitsform": ["ueben-anwenden", "+gestalten-bauen", "+lesen-deuten", "+austauschen-reflektieren"], "verfahren": ["kooperativ", "+schreibwerkstatt"], "wer-mit-wem": ["gegenseitig-erklaeren", "+allein"], "granularitaet": ["einzelstunde", "+teilstunde"]}}
+{"fall": "methode:peer-instruction", "m": {"ansatz": ["kooperativ", "+diagnose-feedback", "+diskurs"], "zusammenarbeit": ["strukturiert", "+einfach"]}}
+{"fall": "methode:peer-tutoring", "m": {"phasenfolge": ["teilweise", "+vollstaendig"], "produktart": ["loesung", "+keines", "+notiz"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:persona", "m": {"lernzielniveau": ["analysieren", "+bewerten", "+erschaffen"], "stoffumfang": ["einzelaspekt", "+thema"], "stundenfunktion": ["vertiefung", "+erarbeitung", "+transfer"], "loesungsweg": ["vorgegeben", "+waehlbar"]}}
+{"fall": "methode:pinnwandmoderation", "m": {"aktivitaet": ["konstruktiv", "+interaktiv"], "reihenfolge": ["+aufgabe-zuerst", "+nur-anwendung"], "problemstruktur": ["offen", "+mehrere-loesungen"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:placemat", "m": {"hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "methode:planspiel-simulation-computer", "m": {"phasenfolge": ["vollstaendig", "+teilweise"], "abhaengigkeit": ["keine", "+hilfreich"], "raumbedarf": ["fachausstattung", "+keiner"], "reihenfolge": ["erkunden-zuerst"]}}
+{"fall": "methode:planspiel", "m": {"wirkung": ["konzept-gesichert", "+produkt-transfer", "+lernen-reflektiert"], "reihenfolge": ["aufgabe-zuerst", "+erkunden-zuerst"], "ablaufwahl": ["lehrkraft", "+teilweise"], "rueckmeldezeit": ["sofort"]}}
+{"fall": "methode:podcast-produktion", "m": {"sprachanforderung": ["viel-text", "+fachsprache", "+argumentation", "-gering"], "sozialform": ["gruppen-gleich", "+gruppen-arbeitsteilig", "+partner"], "abhaengigkeit": ["notwendig", "+hilfreich"], "fachbereich": ["sprachen", "gesellschaft", "+uebergreifend"], "loesungsweg": ["waehlbar", "+selbst-entwickeln"]}}
+{"fall": "methode:poe-hoersaalexperiment", "m": {"reihenfolge": ["aufgabe-zuerst", "+erkunden-zuerst"], "abhaengigkeit": ["hilfreich", "+keine"]}}
+{"fall": "methode:pomodoro-lernzyklus", "m": {"weltbezug": ["gegenstand", "+selbst"], "ablaufwahl": ["teilweise", "+lernende"], "reihenfolge": ["+nur-anwendung"], "rueckmeldung": ["selbst"], "rueckmeldebezug": ["selbststeuerung"]}}
+{"fall": "methode:position-vorher-nachher", "m": {"ansatz": ["reflexion", "+diskurs"], "weltbezug": ["selbst", "+gegenstand", "+gesellschaft", "+andere"], "verfahren": ["anderes", "+debatte"]}}
+{"fall": "methode:positionslinie", "m": {"informationsfluss": ["zusammenlaufend", "+gegenseitig"], "fachbereich": ["gesellschaft", "+sprachen", "+uebergreifend"]}}
+{"fall": "methode:poster-session", "m": {"phasenfolge": ["teilweise", "+vollstaendig"], "sozialform": ["gruppen-arbeitsteilig", "+partner", "+einzeln"], "vorwissen": ["mittel", "+hoch"], "granularitaet": ["doppelstunde", "+einzelstunde", "+mehrere-termine"], "reihenfolge": ["nur-anwendung"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:praxisauftrag-arbeitsplatz", "m": {"begleitziel": ["selbstregulation", "+selbstvertrauen"], "voraussetzung": ["verfahren-gelaeufig", "+konzept-gesichert", "+erstwissen", "-nichts"], "loesungsweg": ["+vorgegeben", "+waehlbar"], "unterstuetzung": ["gering", "+hilfen", "-eng"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:praxistraining-schamfrei", "m": {"rueckmeldebezug": ["vorgehen", "+aufgabe"], "fachbereich": ["beruf-praxis", "+sprachen"]}}
+{"fall": "methode:praxisunterweisung-visuell", "m": {"zielart": ["prozeduren", "handlung", "+bewegung", "+fakten"], "stoffumfang": ["thema", "+einzelaspekt"], "arbeitsgegenstand": ["versuch", "+sachinformation", "+koerper", "+ort-umgebung"], "produktart": ["keines", "+auffuehrung"]}}
+{"fall": "methode:pro-contra-debatte", "m": {"stoffumfang": ["einzelaspekt", "+thema"], "loesungsweg": ["vorgegeben"], "sozialform": ["gruppen-arbeitsteilig", "+plenum"], "rueckmeldezeit": ["sofort"]}}
+{"fall": "methode:problemorientiertes-lernen", "m": {"entscheidungsrecht": ["lernende", "+auswahl"], "abhaengigkeit": ["notwendig", "+hilfreich"], "zusammenfuehrung": ["zusammensetzen", "+sammeln-ordnen", "+einigen", "+ergaenzen", "+vergleichen"], "produktart": ["loesung", "+notiz", "+praesentation"]}}
+{"fall": "methode:productive-failure", "m": {"kompetenzbereich": ["fachwissen", "+erkenntnisgewinnung"], "rolle": ["begleiten", "erklaeren", "+moderieren"], "lernwegorganisation": ["parallel", "+gleichschritt"], "phasenfolge": ["teilweise", "+vollstaendig"], "stundenprodukt": ["ergebnissicherung", "+loesung"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil", "+einstieg"]}}
+{"fall": "methode:produktives-lernen", "m": {"weltbezug": ["gegenstand", "+gesellschaft", "+selbst", "+andere"], "verteilung": ["verteilt", "-am-stueck"], "reihenfolge": ["erkunden-zuerst", "+aufgabe-zuerst"], "problemstruktur": ["offen"], "rueckmeldezeit": ["spaeter", "+sofort"]}}
+{"fall": "methode:programmierte-unterweisung", "m": {"lernzielniveau": ["verstehen", "+erinnern", "+anwenden", "-bewerten", "-erschaffen"], "lernprozess": ["begriffsaufbau", "+fertigkeit"], "hauptarbeitsform": ["zuhoeren-erarbeiten", "+ueben-anwenden"], "phasenfolge": ["vollstaendig", "+teilweise"], "informationsfluss": ["keiner", "+einseitig"], "rueckmeldegehalt": ["nur-ergebnis", "+loesung", "+begruendung", "+naechster-schritt"]}}
+{"fall": "methode:projektmethode", "m": {"stoffumfang": ["thema", "+themenfeld", "-einzelaspekt"], "input": ["keiner", "+kurz"], "diskurs": ["argumentieren", "+austausch"], "ablaufwahl": ["lernende", "+teilweise", "-lehrkraft"], "oeffentlichkeit": ["klasse", "+oeffentlich", "-niemand"]}}
+{"fall": "methode:provokationstechnik", "m": {"aufhaenger": ["phaenomen", "+auftrag"], "loesungsweg": ["vorgegeben", "+selbst-entwickeln"], "wissensart": ["strategie"], "anforderungsbereich": ["drei"], "problemstruktur": ["offen", "+mehrere-loesungen", "-eine-loesung"]}}
+{"fall": "methode:pruefen-mit-checkliste", "m": {"raumbedarf": ["schreibplatz", "+keiner"], "wissensart": ["strategie", "+verfahren"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:quelleninterpretation", "m": {"verfahren": ["anderes"], "hilfefunktion": ["keine"], "loesungsweg": ["vorgegeben"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:quellenkritik-faktencheck", "m": {"lernfunktion": ["anwendung", "+erwerb", "+verstehen"], "weltbezug": ["gesellschaft", "+gegenstand"], "fachbereich": ["gesellschaft", "+sprachen", "+uebergreifend"]}}
+{"fall": "methode:redestabrunde", "m": {"produktart": ["keines", "+notiz"], "reihenfolge": ["nur-anwendung"], "problemstruktur": ["keine-loesung"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:referat", "m": {"stoffumfang": ["einzelaspekt", "+thema"], "beurteilung": ["rueckmeldung", "+pruefung", "-keine"], "aktivitaet": ["konstruktiv", "+aufnehmend"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:referenz-selbstabgleich", "m": {"lernzielniveau": ["anwenden", "+analysieren", "+bewerten"], "verfahren": ["anderes"], "nachweisart": ["arbeitsprobe", "+selbstauskunft"]}}
+{"fall": "methode:reflexionsprompt", "m": {"raumbedarf": ["schreibplatz", "+keiner"]}}
+{"fall": "methode:relevanzbaum", "m": {"anforderungsbereich": ["drei", "+zwei"], "lernfunktion": ["problemloesen", "+verstehen", "+anwendung"], "hauptarbeitsform": ["ueben-anwenden", "+diskutieren-abwaegen", "+gestalten-bauen"], "informationsverteilung": ["selbst-erzeugt", "+gleich"], "stundenprodukt": ["urteil", "+ergebnissicherung", "+loesung"], "granularitaet": ["einzelstunde", "+teilstunde"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:revision-zweitversuch", "m": {"erkenntnisweg": ["nichts-neues", "+austausch"], "aktivitaet": ["aktiv", "+interaktiv", "+konstruktiv"], "diskurs": ["austausch", "+argumentieren"], "verfahren": ["anderes", "+kooperativ"], "zusammenfuehrung": ["vergleichen"], "wissensart": ["verfahren", "+koerperlich", "+strategie"]}}
+{"fall": "methode:reziprokes-lesen", "m": {"anlass": ["fachinhalt", "+werk"], "aufhaenger": ["keiner", "+auftrag"], "hauptarbeitsform": ["lesen-deuten", "+zuhoeren-erarbeiten"], "ablaufwahl": ["lehrkraft", "+teilweise"], "lernendenrolle": ["arbeitsrollen", "+lehrende"], "beteiligung": ["alle", "+reihum"], "fachbereich": ["sprachen", "gesellschaft", "+nawi-technik"]}}
+{"fall": "methode:rollenskript-leitfaden", "m": {"hauptarbeitsform": ["gestalten-bauen", "+rollenspiel-planspiel", "+sprechen-ueben"], "kreativitaet": ["abwandlung", "+eigenes"], "entscheidungsrecht": ["lehrkraft", "+auswahl"], "loesungsweg": ["vorgegeben", "+waehlbar"], "lernfunktion": ["anwendung", "+orientierung"], "fachbereich": ["beruf-praxis", "sprachen", "+gesellschaft"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:rollenspiel", "m": {"lernfunktion": ["anwendung", "+verstehen", "+orientierung"], "phasenfolge": ["vollstaendig", "+teilweise"], "rueckmeldezeit": ["sofort"]}}
+{"fall": "methode:rosenshine-daily-review", "m": {"anleitung": ["+explizit", "+geleitet"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:saetze-bauen", "m": {"strittigkeit": ["unstrittig", "+deutbar"], "arbeitsgegenstand": ["sprache", "+aufgaben"]}}
+{"fall": "methode:satzmuster-redemittel", "m": {"reihenfolge": ["+erklaerung-zuerst", "+nur-anwendung"], "verfahren": ["keines", "+anderes"], "material": ["text", "+karten-spiel"], "fachbereich": ["sprachen", "+uebergreifend"]}}
+{"fall": "methode:scaffolding-hilfen", "m": {"regelung": ["auftrag", "+schritte"], "granularitaet": ["einzelstunde", "+teilstunde"], "reihenfolge": ["aufgabe-zuerst", "+nur-anwendung"]}}
+{"fall": "methode:scamper", "m": {"aufhaenger": ["leitfrage", "+auftrag"], "problemstruktur": ["offen", "+mehrere-loesungen", "-eine-loesung"], "wissensart": ["strategie"], "anforderungsbereich": ["drei"]}}
+{"fall": "methode:schaetzen-nachmessen", "m": {"input": ["keiner", "+kurz"], "hauptarbeitsform": ["ueben-anwenden", "+erkunden", "+experimentieren"]}}
+{"fall": "methode:schneeball-verfahren", "m": {"stoffumfang": ["thema", "+einzelaspekt"], "entscheidungsrecht": ["lehrkraft", "+auswahl"], "lernwegorganisation": ["runden", "+parallel"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:schnitzeljagd", "m": {"aktivitaet": ["aktiv", "+konstruktiv", "+interaktiv"], "sozialform": ["gruppen-gleich", "stationen"], "aufgabenmischung": ["gemischt"], "reihenfolge": ["nur-anwendung"], "rolle": ["begleiten"]}}
+{"fall": "methode:schreiben-mit-schreibrahmen", "m": {"lernwegorganisation": ["parallel", "+gleichschritt"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:schreibgespraech", "m": {"stoffumfang": ["einzelaspekt", "+thema"], "weltbezug": ["+gegenstand", "+andere", "+gesellschaft"]}}
+{"fall": "methode:schreibkonferenz", "m": {"begleitziel": ["zusammenarbeiten", "+sprache", "+selbstregulation", "+selbstvertrauen"], "transfer": ["keiner", "+aehnlich"], "facharbeitsweise": ["sprachpraxis", "+textarbeit", "+gespraech"], "kreativitaet": ["eigenes", "+abwandlung"], "loesungsweg": ["vorgegeben", "+waehlbar"], "ablaufwahl": ["teilweise", "+lehrkraft"], "beteiligung": ["reihum", "+alle"], "granularitaet": ["einzelstunde", "+teilstunde"]}}
+{"fall": "methode:schuelerlabor-frei", "m": {"stoffumfang": ["einzelaspekt", "+thema"]}}
+{"fall": "methode:sechs-denkhuete", "m": {"verfahren": ["anderes", "+kooperativ", "+debatte"], "lernwegorganisation": ["runden", "+gleichschritt", "+parallel"]}}
+{"fall": "methode:selbstevaluation-bogen", "m": {"verfahren": ["anderes", "+keines"], "darstellungsform": ["liste-tabelle", "+text"], "reihenfolge": ["nur-anwendung"], "problemstruktur": ["offen"]}}
+{"fall": "methode:serious-game", "m": {"spielform": ["simulation", "+regelspiel", "+rolle"], "raumbedarf": ["fachausstattung", "+keiner"]}}
+{"fall": "methode:service-learning", "m": {"stoffumfang": ["thema", "+themenfeld"], "themenwahl": ["auswahl", "+lernende"], "ergebnistraeger": ["+gruppe", "+klasse"]}}
+{"fall": "methode:siebensprung-pbl", "m": {"anforderungsbereich": ["drei", "+zwei"], "wirkung": ["konzept-gesichert", "+erstwissen", "+problem-erschlossen", "+produkt-transfer"], "entscheidungsrecht": ["lernende", "+auswahl"], "loesungsweg": ["selbst-entwickeln", "+waehlbar"], "hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "methode:silben-rhythmus-klatschen", "m": {"produktart": ["keines", "+auffuehrung"]}}
+{"fall": "methode:simulation-globale", "m": {"anforderungsbereich": ["drei", "+zwei"], "sozialform": ["gruppen-arbeitsteilig", "+plenum", "+einzeln", "+partner"]}}
+{"fall": "methode:sinneserkundung", "m": {"zusammenfuehrung": ["vergleichen", "+sammeln-ordnen", "+vorstellen"], "fachbereich": ["nawi-technik", "+sprachen", "+aesthetik"], "loesungsweg": ["vorgegeben", "+waehlbar"], "rolle": ["anleiten", "+moderieren"]}}
+{"fall": "methode:sketchnotes", "m": {"kompetenzbereich": ["kommunikation", "+fachwissen"], "kreativitaet": ["abwandlung", "+eigenes"], "ablaufwahl": ["lehrkraft", "+teilweise"]}}
+{"fall": "methode:sokratisches-gespraech", "m": {"stundenfunktion": ["vertiefung", "+erarbeitung"], "ausgangspunkt": ["sachfrage", "+streitfrage", "+erfahrung"], "ablaufwahl": ["lehrkraft"], "wer-mit-wem": ["gemeinsam-loesen", "+lehrkraft-klasse"], "informationsverteilung": ["selbst-erzeugt", "+gleich"], "stundenprodukt": ["ergebnissicherung", "+urteil"]}}
+{"fall": "methode:soll-ist-folgerung", "m": {"verfahren": ["anderes", "+keines"], "fachbereich": ["beruf-praxis", "nawi-technik", "+mathe-informatik"], "loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:sos-modell", "m": {"anforderungsbereich": ["drei", "+zwei"], "wirkung": ["erstwissen", "+konzept-gesichert"], "lernwegorganisation": ["gleichschritt", "+parallel"], "phasenfolge": ["vollstaendig", "+teilweise"], "sozialformwechsel": ["stufenweise", "+gruppe-dann-plenum"], "zusammenfuehrung": ["vergleichen", "+sammeln-ordnen", "+vorstellen", "+einigen"], "rueckmeldegehalt": ["loesung", "+begruendung"], "reihenfolge": ["erkunden-zuerst"], "loesungsweg": ["vorgegeben", "+selbst-entwickeln"]}}
+{"fall": "methode:soziometrie-aufstellung", "m": {"erkenntnisweg": ["nichts-neues", "+austausch"], "anleitung": ["geleitet"], "abhaengigkeit": ["hilfreich"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:spielform-zielspiel", "m": {"transfer": ["aehnlich", "+neu"], "problemstruktur": ["keine-loesung", "+mehrere-loesungen"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:spiral-wiederholung", "m": {"aufhaenger": ["auftrag", "+leitfrage"], "verfahren": ["anderes", "+keines"], "raumbedarf": ["schreibplatz"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:sportmotorischer-test", "m": {"phasenfolge": ["vollstaendig", "+teilweise"]}}
+{"fall": "methode:sprachvergleich", "m": {"verfahren": ["anderes"]}}
+{"fall": "methode:sq3r-lesemethode", "m": {"kompetenzbereich": ["kommunikation", "+fachwissen"], "hauptarbeitsform": ["lesen-deuten", "+zuhoeren-erarbeiten"], "lernwegorganisation": ["eigener-plan", "+gleichschritt"], "phasenfolge": ["vollstaendig", "+teilweise"], "hilfefunktion": ["geruest", "+orientierung"], "granularitaet": ["einzelstunde", "+teilstunde"]}}
+{"fall": "methode:standbild", "m": {"wissensquelle": ["bereitgestellt", "+eigenes-wissen", "+mitlernende"]}}
+{"fall": "methode:station-rotation-blended", "m": {"gruppenbildung": ["fest", "+nach-stand", "+gemischt"], "zielstruktur": ["gemeinsam", "+mindestziel"], "aufgabenmischung": ["gemischt"]}}
+{"fall": "methode:stationenlernen", "m": {"ablaufwahl": ["lernende", "+teilweise", "-lehrkraft"], "raumbedarf": ["stellflaeche", "+schreibplatz"], "aufgabenmischung": ["gemischt"], "rolle": ["begleiten"]}}
+{"fall": "methode:stationsrotation-getaktet", "m": {"aktivitaet": ["+aktiv", "+konstruktiv", "+interaktiv"], "phasenfolge": ["vollstaendig", "+teilweise"]}}
+{"fall": "methode:stationstraining-bewegung", "m": {"phasenfolge": ["vollstaendig"], "hilfefunktion": ["keine"], "wissensart": ["koerperlich"], "problemstruktur": ["keine-loesung"]}}
+{"fall": "methode:stegreiftheater", "m": {"begleitziel": ["sprache", "haltung", "+selbstvertrauen", "+gemeinschaft", "+interesse"], "entscheidungsrecht": ["lernende", "+auswahl"], "wer-mit-wem": ["gegenueberstellung", "+vortragen", "+gemeinsam-loesen"], "problemstruktur": ["offen", "+mehrere-loesungen"]}}
+{"fall": "methode:stilleuebung", "m": {"aufhaenger": ["keiner", "+auftrag"], "arbeitsgegenstand": ["koerper", "+eigenes-erleben"], "phasenfolge": ["teilweise"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:stoerungssuche", "m": {"anforderungsbereich": ["drei", "+zwei"], "problemstruktur": ["eine-loesung", "-keine-loesung"]}}
+{"fall": "methode:stop-motion-erklaerfilm", "m": {"anlass": ["fachinhalt", "+vorhaben"], "uebung": ["einmal", "+keine"], "zuweisung": ["lernende", "+beide", "+lehrkraft"]}}
+{"fall": "methode:storyline-methode", "m": {"lernprozess": ["gestalten", "+begriffsaufbau", "+problemloesen", "+erfahrung"], "anlass": ["vorhaben", "+fachinhalt", "+lebenssituation"], "wissensquelle": ["eigenes-wissen", "+bereitgestellt", "+selbst-gesucht", "+mitlernende"], "verteilung": ["verteilt"], "reihenfolge": ["aufgabe-zuerst", "+erkunden-zuerst"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:storytelling", "m": {"arbeitsgegenstand": ["sachinformation", "+fall-problem"], "anleitung": ["geleitet", "+explizit"], "ansatz": ["instruktion"]}}
+{"fall": "methode:strukturierte-gruppenreflexion", "m": {"arbeitsgegenstand": ["eigenes-lernen", "+eigenes-erleben"], "verfahren": ["kooperativ", "+anderes"], "stundenprodukt": ["urteil", "+ergebnissicherung"], "beurteilung": ["rueckmeldung", "-pruefung"]}}
+{"fall": "methode:strukturierte-kontroverse", "m": {"sozialform": ["gruppen-arbeitsteilig", "+partner"], "lernendenrolle": ["experten", "+figuren"], "exposition": ["meinung", "+auftritt"], "granularitaet": ["doppelstunde", "+einzelstunde"]}}
+{"fall": "methode:strukturierte-uebergabe", "m": {"lernfunktion": ["anwendung", "+konsolidierung", "+erwerb"], "uebung": ["einmal", "+wiederholt"], "kreativitaet": ["wiedergabe", "+abwandlung"], "spielform": ["rolle"], "exposition": ["leistung", "+auftritt"], "granularitaet": ["einzelstunde", "+teilstunde"]}}
+{"fall": "methode:strukturlegetechnik", "m": {"regelung": ["auftrag", "+schritte"], "stundenprodukt": ["loesung", "+ergebnissicherung"], "unterschied": ["anschauung", "+ausdruck", "+fachsprache", "+zurueckhaltung"]}}
+{"fall": "methode:studio-pinup-kritik", "m": {"hauptarbeitsform": ["diskutieren-abwaegen", "+austauschen-reflektieren"]}}
+{"fall": "methode:supervision-gruppe", "m": {"problemstruktur": ["mehrere-loesungen", "+offen"], "rueckmeldebezug": ["vorgehen", "+selbststeuerung"]}}
+{"fall": "methode:survey-feedback", "m": {"beurteilung": ["+lernstand", "+rueckmeldung", "-pruefung"], "reihenfolge": [], "problemstruktur": ["keine-loesung", "+offen"]}}
+{"fall": "methode:switch-rollentausch", "m": {"lernprozess": ["urteilen", "+erfahrung", "+fertigkeit"], "erfahrungslernen": ["ausprobieren", "+erleben"], "ansatz": ["spiel-simulation", "+diskurs"], "kreativitaet": ["eigenes", "+abwandlung"], "lernwegorganisation": ["runden", "+parallel"]}}
+{"fall": "methode:swot-analyse", "m": {"wissensart": ["konzept", "+strategie"], "verfahren": ["anderes", "+kooperativ"], "phasenfolge": ["vollstaendig"]}}
+{"fall": "methode:synektik", "m": {"granularitaet": ["einzelstunde", "+teilstunde"], "anforderungsbereich": ["drei"], "reihenfolge": ["aufgabe-zuerst"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:szenario-technik", "m": {"aufhaenger": ["leitfrage", "+auftrag"], "hauptarbeitsform": ["gestalten-bauen", "+diskutieren-abwaegen", "+recherchieren-praesentieren"], "vorwissen": ["mittel", "+hoch"], "vorliebe": ["strukturiert", "+offen"]}}
+{"fall": "methode:szenische-interpretation", "m": {"anforderungsbereich": ["drei", "+zwei"], "input": ["kurz"], "kreativitaet": ["eigenes", "+abwandlung"], "diskurs": ["austausch", "+argumentieren"], "wer-mit-wem": ["gemeinsam-loesen", "+vortragen", "+allein", "+lehrkraft-klasse", "+gegenueberstellung"], "loesungsweg": ["vorgegeben"], "rueckmeldezeit": ["sofort"]}}
+{"fall": "methode:tafelbild-entwicklung", "m": {"erkenntnisweg": ["vermittelt", "+austausch", "+nichts-neues"], "aktivitaet": ["aktiv", "+konstruktiv", "+aufnehmend"], "rolle": ["moderieren", "+erklaeren", "+anleiten"], "phasenfolge": ["teilweise"]}}
+{"fall": "methode:tandem-lernen", "m": {"ablaufwahl": ["teilweise"], "raumbedarf": ["keiner"], "reihenfolge": ["nur-anwendung"], "problemstruktur": ["keine-loesung", "+offen"], "rueckmeldung": ["peer"]}}
+{"fall": "methode:teach-back", "m": {"produktart": ["keines", "+auffuehrung"], "beurteilung": ["lernstand", "+rueckmeldung"], "fachbereich": ["beruf-praxis", "+uebergreifend"], "anleitung": ["explizit"], "loesungsweg": ["vorgegeben"], "rolle": ["erklaeren", "+anleiten", "+moderieren"]}}
+{"fall": "methode:team-based-learning", "m": {"anforderungsbereich": ["drei", "+zwei"], "input": ["kurz", "+keiner"], "hauptarbeitsform": ["ueben-anwenden", "+diskutieren-abwaegen"], "sicherung": ["vor-anwendung", "+nach-anwendung"], "aufgabenmischung": ["+gemischt"]}}
+{"fall": "methode:teil-ganz-ueben", "m": {"handlung": ["+act.perform_movement", "+act.perform_artistic", "act.execute_procedure", "+act.observe", "+act.recall"], "rolle": ["anleiten", "+erklaeren"]}}
+{"fall": "methode:text-exzerpieren", "m": {"hauptarbeitsform": ["lesen-deuten", "+zuhoeren-erarbeiten"], "kreativitaet": ["wiedergabe", "+abwandlung"], "zusammenarbeit": ["einfach", "+keine"], "ansatz": ["visualisierung"]}}
+{"fall": "methode:textlupe", "m": {"erfahrungslernen": ["keines", "+ausprobieren"], "wer-mit-wem": ["gegenseitig-erklaeren", "+allein", "+gemeinsam-loesen"], "rueckmeldezeit": ["sofort"]}}
+{"fall": "methode:tps", "m": {"begleitziel": ["+selbstvertrauen", "+sprache", "+zusammenarbeiten"], "informationsverteilung": ["gleich", "+selbst-erzeugt"], "raumbedarf": ["keiner"]}}
+{"fall": "methode:training-sozialer-fertigkeiten", "m": {"kreativitaet": ["wiedergabe", "+abwandlung"], "unterstuetzung": ["eng", "+hilfen"]}}
+{"fall": "methode:transferaufgabe", "m": {"anforderungsbereich": ["zwei", "+drei"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:transferauftrag-variation", "m": {"lernprozess": ["fertigkeit", "+problemloesen"], "transfer": ["aehnlich", "+neu"], "aktivitaet": ["aktiv", "+konstruktiv"], "nachweisart": ["vorfuehrung", "+arbeitsprobe"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:uebung-variation", "m": {"voraussetzung": ["erstwissen", "+konzept-gesichert", "+verfahren-gelaeufig", "-nichts"], "wirkung": ["verfahren-gelaeufig", "+konzept-gesichert", "+wissen-gefestigt"], "reihenfolge": ["nur-anwendung", "+erkunden-zuerst"]}}
+{"fall": "methode:umfrage", "m": {"zielart": ["problemloesen", "+prozeduren", "+gestalten", "+urteilen"], "lernzielniveau": ["analysieren", "+erschaffen", "+bewerten"], "komplexitaet": ["mehrschrittig", "+vernetzt"], "uebung": ["einmal", "+keine"], "loesungsweg": ["waehlbar", "+vorgegeben", "+selbst-entwickeln"], "lernwegorganisation": ["gemeinsames-vorhaben", "+parallel"], "zusammenfuehrung": ["vorstellen", "+sammeln-ordnen", "+zusammensetzen"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil"]}}
+{"fall": "methode:unangeleitete-gruppenarbeit", "m": {"verfahren": ["anderes", "-kooperativ"]}}
+{"fall": "methode:ursache-wirkungs-diagramm", "m": {"diskurs": ["argumentieren", "+austausch"], "rolle": ["begleiten", "+moderieren", "+anleiten"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "methode:vbe", "m": {"einsatzstelle": ["hauptteil", "+einstieg"], "rueckmeldung": ["sache", "+lehrkraft", "+peer"]}}
+{"fall": "methode:vergleichende-instruktion", "m": {"diskurs": ["argumentieren", "+austausch"], "anleitung": ["geleitet", "+explizit"], "raumbedarf": ["keiner", "+wandflaeche"], "fachbereich": ["mathe-informatik", "nawi-technik"], "rolle": ["moderieren", "erklaeren"]}}
+{"fall": "methode:vermutungen-sammeln", "m": {"verfahren": ["anderes", "+kooperativ"], "problemstruktur": ["mehrere-loesungen", "+eine-loesung"]}}
+{"fall": "methode:verschachteltes-ueben", "m": {"voraussetzung": ["erstwissen", "+konzept-gesichert", "-nichts"], "verfahren": ["anderes"], "anleitung": ["geleitet", "+explizit"]}}
+{"fall": "methode:versuchsplanung", "m": {"uebung": ["einmal", "+keine"], "zusammenfuehrung": ["vergleichen", "+vorstellen", "+einigen"], "produktart": ["notiz", "+loesung"]}}
+{"fall": "methode:versuchsprotokoll", "m": {"vorwissen": ["mittel", "+gering"], "reihenfolge": ["erkunden-zuerst", "+aufgabe-zuerst"]}}
+{"fall": "methode:videoprojekt", "m": {"zuweisung": ["lernende", "+beide"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil"]}}
+{"fall": "methode:vier-ecken-methode", "m": {"informationsverteilung": ["gleich", "+widerspruechlich", "+selbst-erzeugt"]}}
+{"fall": "methode:virtuelle-ortserkundung", "m": {"aktivitaet": ["aktiv", "+konstruktiv"]}}
+{"fall": "methode:vokabeltest-kurzkontrolle", "m": {"arbeitsgegenstand": ["aufgaben", "+eigenes-lernen"], "verfahren": ["anderes"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:vorfuehrung-rueckmeldung", "m": {"aufhaenger": ["keiner", "+auftrag"], "lernwegorganisation": ["runden", "+gleichschritt"], "reihenfolge": ["nur-anwendung"], "rolle": ["moderieren"]}}
+{"fall": "methode:vorhersage-aufgabe", "m": {"input": ["keiner", "+kurz"], "verfahren": ["anderes", "+experiment"], "rueckmeldegehalt": ["loesung", "+begruendung"], "fachbereich": ["nawi-technik", "+mathe-informatik", "+uebergreifend"], "raumbedarf": ["keiner"], "rueckmeldezeit": ["spaeter"]}}
+{"fall": "methode:vorlesung-klassisch", "m": {"aufhaenger": ["leitfrage", "+keiner"], "aktivitaet": ["aufnehmend"], "problemstruktur": ["keine-loesung"], "rolle": ["erklaeren"]}}
+{"fall": "methode:votum-ei", "m": {"darstellungsform": ["diagramm-skala", "+plakat-tafel"], "exposition": ["meinung", "+nichts"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:waldpaedagogik", "m": {"regelung": ["auftrag", "+schritte"], "reihenfolge": ["erkunden-zuerst"]}}
+{"fall": "methode:walt-disney-methode", "m": {"wirkung": ["loesungsversuche", "+produkt-transfer"], "aktivitaet": ["interaktiv", "+konstruktiv"], "lernwegorganisation": ["runden", "+stationen", "+gemeinsames-vorhaben", "+gleichschritt"]}}
+{"fall": "methode:wandzeitung", "m": {"ansatz": ["visualisierung", "+offen", "+kooperativ"], "verfahren": ["anderes", "+projekt", "+kooperativ"], "verteilung": ["verteilt"], "problemstruktur": ["offen", "+mehrere-loesungen"]}}
+{"fall": "methode:webquest", "m": {"input": ["ausfuehrlich", "+kurz"], "reflexion": ["vorgehen", "+ergebnis"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil"], "fachbereich": ["uebergreifend"], "reihenfolge": ["aufgabe-zuerst"]}}
+{"fall": "methode:wenn-dann-planung", "m": {"verfahren": ["anderes"], "anleitung": ["geleitet", "+explizit"], "raumbedarf": ["keiner", "+schreibplatz"], "weltbezug": ["selbst"], "loesungsweg": ["vorgegeben"], "problemstruktur": ["offen"], "rueckmeldebezug": ["selbststeuerung"]}}
+{"fall": "methode:wiki-kollaboration", "m": {"lernzielniveau": ["verstehen", "+analysieren", "+bewerten", "+erschaffen"], "kompetenzbereich": ["fachwissen", "+kommunikation"], "anlass": ["vorhaben", "+fachinhalt"], "stundenprodukt": ["gemeinsames-vorhaben", "+eigenes-werk", "+ergebnissicherung"], "rueckmeldegehalt": ["naechster-schritt", "+begruendung"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil"], "technik": ["je-gruppe", "+je-person"]}}
+{"fall": "methode:wirbelgruppe", "m": {"lernzielniveau": ["analysieren", "+bewerten", "+verstehen"], "anforderungsbereich": ["zwei", "+drei"], "stoffumfang": ["einzelaspekt", "+thema"], "produktart": ["notiz", "+urteil"], "raumbedarf": ["stellflaeche"]}}
+{"fall": "methode:wirkungskette", "m": {"verfahren": ["anderes"], "problemstruktur": ["mehrere-loesungen", "+eine-loesung"], "stundenprodukt": ["loesung", "+ergebnissicherung"], "fachbereich": ["nawi-technik", "gesellschaft"]}}
+{"fall": "methode:wochenplanarbeit", "m": {"hilfefunktion": ["keine", "+orientierung"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil"]}}
+{"fall": "methode:woerterwiese", "m": {"problemstruktur": ["offen", "+mehrere-loesungen"]}}
+{"fall": "methode:world-cafe", "m": {"begleitziel": ["+zusammenarbeiten", "+gemeinschaft", "+sprache"], "diskurs": ["austausch", "+argumentieren", "-keiner"], "wer-mit-wem": ["wechselnde-partner", "+gemeinsam-loesen"]}}
+{"fall": "methode:wortwolke", "m": {"problemstruktur": ["offen", "+keine-loesung"], "phasenfolge": ["teilweise"], "reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:zeitstrahl", "m": {"kompetenzbereich": ["fachwissen", "+erkenntnisgewinnung", "+kommunikation"], "komplexitaet": ["mehrschrittig", "+vernetzt"], "produktart": ["praesentation", "+notiz", "+digital"], "loesungsweg": ["vorgegeben", "+waehlbar"]}}
+{"fall": "methode:zickzack-dialog", "m": {"produktart": ["auffuehrung", "+keines"], "beurteilung": ["rueckmeldung", "+keine"], "raumbedarf": ["stellflaeche", "+keiner"], "rolle": ["anleiten", "+moderieren", "+begleiten"]}}
+{"fall": "methode:zielscheiben-feedback", "m": {"phasenfolge": ["teilweise"], "nachweisart": ["selbstauskunft", "+keiner"], "reihenfolge": []}}
+{"fall": "methode:zielsetzung-planungsbogen", "m": {"aufhaenger": ["keiner", "+auftrag"], "verfahren": ["keines", "+anderes"]}}
+{"fall": "methode:zukunftskonferenz", "m": {"wissensart": ["strategie", "+haltung"], "zusammenarbeit": ["strukturiert", "+gemeinschaft"], "anforderungsbereich": ["drei"], "problemstruktur": ["offen"]}}
+{"fall": "methode:zukunftswerkstatt", "m": {"ausgangspunkt": ["problemfall", "+vorhaben", "+erfahrung"], "ergebnistraeger": ["gruppe", "+klasse"]}}
+{"fall": "methode:zwei-sterne-ein-wunsch", "m": {"differenzierungsart": ["rueckmeldung"], "reihenfolge": ["nur-anwendung"], "problemstruktur": ["mehrere-loesungen"]}}
+{"fall": "kette:konzeptaufbau", "m": {"kreativitaet": ["wiedergabe", "+abwandlung"], "lernstandskenntnis": ["selbsteinschaetzung", "+beobachtung", "+test"]}}
+{"fall": "kette:prozedur", "m": {"vorwissen": ["gering", "+mittel"]}}
+{"fall": "kette:problemloesen", "m": {"reflexion": ["ergebnis", "+vorgehen"], "sicherung": ["vor-anwendung"]}}
+{"fall": "kette:fuenf-e", "m": {"hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "kette:pbl-siebensprung", "m": {"input": ["kurz", "+keiner"], "verfahren": ["anderes", "+kooperativ"], "themenwahl": ["auswahl", "+lehrkraft"]}}
+{"fall": "kette:direkte-instruktion", "m": {"rueckmeldegehalt": ["begruendung", "+loesung", "+naechster-schritt"]}}
+{"fall": "kette:projektlernen", "m": {"regelung": ["auftrag", "+schritte", "+frei"], "stundenprodukt": ["eigenes-werk", "+gemeinsames-vorhaben"], "hilfefunktion": ["keine"]}}
+{"fall": "kette:fertigkeit-bewegung", "m": {"rueckmeldenutzung": ["weiterueben", "+ueberarbeiten", "+naechste-schritte"], "unterstuetzung": ["eng", "+hilfen"], "hilfefunktion": ["keine"]}}
+{"fall": "kette:kondition-training", "m": {"input": ["keiner", "+kurz"]}}
+{"fall": "kette:vollstaendige-handlung", "m": {"anforderungsbereich": ["drei", "+zwei"], "komplexitaet": ["vernetzt", "+mehrschrittig"]}}
+{"fall": "kette:experiment", "m": {"hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "kette:sprechen", "m": {"begleitziel": ["selbstvertrauen", "+sprache"]}}
+{"fall": "kette:text-medienanalyse", "m": {"kompetenzbereich": ["kommunikation", "+erkenntnisgewinnung", "+bewertung"], "wissensart": ["strategie", "+konzept", "+verfahren"], "stundenprodukt": ["ergebnissicherung", "+urteil"], "produktart": ["urteil", "+notiz", "+text"], "raumbedarf": ["schreibplatz", "+keiner"]}}
+{"fall": "kette:diagnostizieren-foerdern", "m": {"ablaufwahl": ["lehrkraft", "+teilweise"], "differenzierungsart": ["niveaus", "hilfen", "+umfang", "+rueckmeldung", "+lernweg", "+zeit", "-nichts"]}}
+{"fall": "kette:spielbasiert", "m": {"erfahrungslernen": ["ausprobieren", "+erleben"]}}
+{"fall": "kette:design-zyklus", "m": {"ablaufwahl": ["teilweise", "+lehrkraft"], "hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "kette:erfahrung", "m": {"problemstruktur": ["mehrere-loesungen", "+offen", "+keine-loesung", "-eine-loesung"]}}
+{"fall": "kette:simulation", "m": {"lernzielniveau": ["analysieren", "+anwenden", "+bewerten"], "kreativitaet": ["abwandlung", "+eigenes"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "kette:rezeption", "m": {"raumbedarf": ["keiner", "+schreibplatz"]}}
+{"fall": "kette:aufgabenbasiert", "m": {"problemfunktion": ["anwendung", "+lernanlass"], "erkenntnisweg": ["austausch", "+problem-loesen", "+beispiel-zur-regel"], "lernwegorganisation": ["gleichschritt", "+parallel"]}}
+{"fall": "kette:quellenarbeit", "m": {"wissensart": ["verfahren", "+konzept", "+strategie"], "hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "kette:peer-review-feedback", "m": {"hauptarbeitsform": ["lesen-deuten", "+austauschen-reflektieren", "+gestalten-bauen"], "sozialform": ["partner", "+einzeln", "+gruppen-gleich"], "wer-mit-wem": ["gegenseitig-erklaeren", "+allein"]}}
+{"fall": "kette:pruefungsvorbereitung", "m": {"anforderungsbereich": ["eins", "+zwei"], "differenzierungsart": ["thema", "+umfang", "+zeit", "+niveaus", "+hilfen"]}}
+{"fall": "kette:sel-regulation", "m": {"problemstruktur": ["mehrere-loesungen", "+keine-loesung"]}}
+{"fall": "kette:erkundung", "m": {"ablaufwahl": ["teilweise", "+lehrkraft"], "hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "kette:recherche", "m": {"zielart": ["problemloesen", "+konzepte", "+urteilen", "+fakten", "+gestalten"], "lernprozess": ["strategie", "+begriffsaufbau", "+problemloesen"], "verfahren": ["keines", "+anderes", "+projekt"]}}
+{"fall": "kette:auftakt", "m": {"erkenntnisweg": ["nichts-neues", "+vermittelt", "+austausch"], "stundenprodukt": ["gemeinsames-vorhaben", "+ergebnissicherung"], "darstellungsform": ["liste-tabelle", "+netz", "+plakat-tafel", "+karten"]}}
+{"fall": "kette:entscheiden", "m": {"begleitziel": ["gemeinschaft", "+zusammenarbeiten", "+haltung", "-keines"], "anlass": ["gruppensituation", "+lebenssituation", "+vorhaben"], "loesungsweg": ["vorgegeben", "+waehlbar"]}}
+{"fall": "kette:anwendung-sicherung-transfer", "m": {"ausgangspunkt": ["koennen", "+sachfrage"], "hilfefunktion": ["keine"]}}
+{"fall": "kette:abgleich-einzelpruefung", "m": {"wissensquelle": ["lehrkraft", "+bereitgestellt", "+mitlernende"], "reflexion": ["ergebnis", "+vorgehen"], "aktivitaet": ["konstruktiv", "+aktiv", "+interaktiv"], "hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "kette:diagnose-nachsteuerung", "m": {"sprachanforderung": ["argumentation", "+fachsprache"], "hilfefunktion": ["geruest", "+orientierung"], "fachbereich": ["mathe-informatik", "+nawi-technik", "+uebergreifend"]}}
+{"fall": "kette:sicherung-vor-anwendung", "m": {"sprachanforderung": ["argumentation", "+fachsprache"], "beurteilung": ["lernstand", "+rueckmeldung"]}}
+{"fall": "kette:angebot-unter-drei", "m": {"zielart": ["erfahrung", "+bewegung", "+gestalten"], "raumbedarf": ["stellflaeche", "+bewegungsflaeche"], "vorliebe": ["spielerisch", "+offen", "+bewegt", "+strukturiert"]}}
+{"fall": "ansatz:sinnlich-aesthetisch", "m": {"verfahren": ["keines", "+anderes"]}}
+{"fall": "ansatz:forschend", "m": {"komplexitaet": ["vernetzt", "+mehrschrittig"], "stundenprodukt": ["ergebnissicherung", "+eigenes-werk", "+urteil"]}}
+{"fall": "ansatz:projektorientiert", "m": {"stoffumfang": ["thema", "+themenfeld", "-einzelaspekt"], "anleitung": ["geleitet", "+offen", "-explizit"], "regelung": ["auftrag", "+frei", "-regeln"]}}
+{"fall": "ansatz:problemorientiert", "m": {"diskurs": ["argumentieren", "+austausch", "-keiner"], "verfahren": ["+kooperativ", "+projekt", "+experiment"]}}
+{"fall": "ansatz:fallbasiert", "m": {"rolle": ["begleiten", "+moderieren"]}}
+{"fall": "ansatz:exemplarisch", "m": {"transfer": ["aehnlich", "+neu"]}}
+{"fall": "ansatz:genetisch", "m": {"phasenfolge": ["teilweise", "+vollstaendig"]}}
+{"fall": "ansatz:deduktiv", "m": {"anforderungsbereich": ["zwei", "+eins"], "hilfefunktion": ["keine"], "raumbedarf": ["schreibplatz", "+keiner"]}}
+{"fall": "ansatz:sprachsensibel", "m": {"phasenfolge": ["keine", "+teilweise"]}}
+{"fall": "ansatz:interdisziplinaer", "m": {"lernfunktion": ["verstehen", "+problemloesen", "+anwendung"]}}
+{"fall": "ansatz:arbeitsprozessorientiert", "m": {"anforderungsbereich": ["zwei", "+drei"], "transfer": ["aehnlich", "+neu"], "verfahren": ["anderes", "+projekt"], "hilfefunktion": ["keine", "+orientierung"]}}
+{"fall": "ansatz:berufsorientiert", "m": {"anforderungsbereich": ["drei", "+zwei"]}}
+{"fall": "ansatz:service-learning", "m": {"entscheidungsrecht": ["lernende", "+auswahl", "-lehrkraft"]}}
+{"fall": "ansatz:selbstgesteuert", "m": {"phasenfolge": ["+teilweise", "+vollstaendig"]}}
+{"fall": "ansatz:selbstorganisiert", "m": {"verfahren": ["projekt", "+kooperativ", "+anderes"]}}
+{"fall": "ansatz:biografieorientiert", "m": {"fachbereich": ["gesellschaft", "+sprachen", "+aesthetik"]}}
+{"fall": "ansatz:erfahrungsorientiert", "m": {"sicherung": ["vor-anwendung", "+nach-anwendung"]}}
+{"fall": "ansatz:hybrid-blended", "m": {"verfahren": ["flipped"]}}
+{"fall": "ansatz:adaptiv", "m": {"verfahren": ["anderes"]}}
+{"fall": "ansatz:offener-unterricht", "m": {"entscheidungsrecht": ["auswahl", "+lernende", "-lehrkraft"], "regelung": ["frei", "+auftrag", "-schritte"]}}
+{"fall": "ansatz:konstruktivistisch", "m": {"diskurs": ["austausch", "+argumentieren", "-keiner"]}}
+{"fall": "ansatz:montessori", "m": {"anleitung": ["geleitet", "+explizit"], "entscheidungsrecht": ["auswahl", "+lernende"]}}
+{"fall": "ansatz:waldorf", "m": {"granularitaet": ["mehrere-termine", "+projekt"]}}
+{"fall": "ansatz:jenaplan", "m": {"granularitaet": ["mehrere-termine", "+projekt"]}}
+{"fall": "ansatz:freinet", "m": {"fachbereich": ["sprachen", "+gesellschaft", "+uebergreifend"]}}
+{"fall": "ansatz:gesicherter-transfer", "m": {"reflexion": ["vorgehen", "+ergebnis"], "rueckmeldebezug": ["vorgehen", "+aufgabe"], "einsatzstelle": ["ganzer-ablauf", "+hauptteil"]}}
+{"fall": "ansatz:rueckmeldegestuetzte-revision", "m": {"arbeitsgegenstand": ["eigenes-produkt", "+eigenes-lernen", "+produkte-anderer"]}}
+{"fall": "ansatz:didaktische-reduktion", "m": {"hilfefunktion": ["geruest", "+zugang"], "fachbereich": ["uebergreifend"]}}
+{"fall": "ansatz:konzeptwechsel-konflikt", "m": {"phasenfolge": ["teilweise", "+vollstaendig"], "hilfefunktion": ["keine"]}}
+{"fall": "ansatz:schrittweise-verhaltensformung", "m": {"zuweisung": ["lehrkraft", "+beide"]}}
+{"fall": "ansatz:transparente-kriterien", "m": {"anleitung": ["geleitet", "+explizit", "-offen"]}}
+{"fall": "ansatz:beobachtung-deutung", "m": {"fachbereich": ["nawi-technik", "gesellschaft", "aesthetik", "+sprachen", "+beruf-praxis"]}}
+{"fall": "ansatz:fehler-als-lernanlass", "m": {"phasenfolge": ["teilweise", "+keine"]}}
+{"fall": "ansatz:bilingualer-sachfachunterricht", "m": {"hilfefunktion": ["geruest", "+zugang"]}}
+{"fall": "ansatz:diskursiv", "m": {"phasenfolge": ["teilweise"]}}
+{"fall": "ansatz:fragend-entwickelnd", "m": {"erkenntnisweg": ["austausch", "+vermittelt", "+beispiel-zur-regel"], "hilfefunktion": ["keine", "+geruest"]}}
+{"fall": "hilfe:kompetenzfokus-kognitiv-transfer", "m": {"anforderungsbereich": ["drei", "+zwei", "-eins"]}}
+{"fall": "hilfe:schwerpunkte-vertiefung", "m": {"unterschied": ["interesse", "unterforderung", "+leistung", "+tempo-schnell"]}}
+{"fall": "hilfe:offenheit-detailliert", "m": {"anleitung": ["explizit", "+geleitet", "-offen"]}}
+{"fall": "hilfe:aufgabentypen-kreativ", "m": {"problemstruktur": ["offen", "+mehrere-loesungen", "-eine-loesung"]}}
+{"fall": "hilfe:komplexitaet-struktur-einfach", "m": {"hilfefunktion": ["zugang", "+orientierung"]}}
+{"fall": "hilfe:komplexitaet-struktur-schritt", "m": {"hilfefunktion": ["geruest", "+orientierung"]}}
+{"fall": "hilfe:unterstuetzungsanpassung-flexibel", "m": {"unterschied": ["selbststaendigkeit", "+leistung", "+grundlagen", "+tempo-langsam"]}}
+{"fall": "methode:lehrervortrag", "m": {"aktivitaet": ["aufnehmend"], "problemstruktur": ["keine-loesung"], "rolle": ["erklaeren"]}}
+{"fall": "methode:vorlesen-lesung", "m": {"aktivitaet": ["aufnehmend"], "problemstruktur": ["keine-loesung"], "rolle": ["erklaeren"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:lautes-denken", "m": {"aktivitaet": ["aufnehmend"], "rolle": ["erklaeren"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:impulsreferat", "m": {"aktivitaet": ["aufnehmend"], "rolle": ["erklaeren"]}}
+{"fall": "methode:fallstudie", "m": {"fachbereich": ["gesellschaft", "beruf-praxis"]}}
+{"fall": "methode:schuelercoaching", "m": {"raumbedarf": ["keiner"]}}
+{"fall": "methode:drei-schritt-interview", "m": {"raumbedarf": ["keiner", "+schreibplatz", "+stellflaeche"], "problemstruktur": ["keine-loesung", "+mehrere-loesungen"], "rueckmeldung": ["keine", "+peer"]}}
+{"fall": "methode:bisoziation", "m": {"wissensart": ["strategie"], "anforderungsbereich": ["drei"], "loesungsweg": ["vorgegeben"], "problemstruktur": ["offen", "+mehrere-loesungen"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:galeriemethode", "m": {"anforderungsbereich": ["drei"], "reihenfolge": ["aufgabe-zuerst"], "problemstruktur": ["mehrere-loesungen", "+offen"]}}
+{"fall": "methode:blended-learning", "m": {"verteilung": ["verteilt", "-am-stueck"]}}
+{"fall": "methode:numbered-heads-together", "m": {"verteilung": ["am-stueck"]}}
+{"fall": "methode:epochenunterricht", "m": {"verteilung": ["verteilt", "-am-stueck"]}}
+{"fall": "methode:erotematik", "m": {"reihenfolge": ["aufgabe-zuerst"]}}
+{"fall": "methode:muendliche-leistungsabfrage", "m": {"reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:exit-ticket", "m": {"reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:fuenf-finger-feedback", "m": {"reihenfolge": []}}
+{"fall": "methode:erlebnispaedagogik", "m": {"reihenfolge": ["aufgabe-zuerst", "+erkunden-zuerst"], "rueckmeldebezug": ["vorgehen", "+selbststeuerung"]}}
+{"fall": "methode:punktabfrage", "m": {"reihenfolge": ["nur-anwendung"]}}
+{"fall": "methode:input-anwendungs-wechsel", "m": {"loesungsweg": ["vorgegeben"]}}
+{"fall": "methode:reverse-brainstorming", "m": {"problemstruktur": ["mehrere-loesungen", "+offen"], "rueckmeldung": ["keine", "+peer", "+lehrkraft"]}}
+{"fall": "methode:thinking-at-the-edge", "m": {"problemstruktur": ["offen", "+mehrere-loesungen"], "rueckmeldung": ["peer", "+selbst"]}}
+{"fall": "methode:gruppenbildung-zufall", "m": {"problemstruktur": ["keine-loesung"], "rolle": ["anleiten"], "rueckmeldung": ["keine"]}}
+{"fall": "methode:vortrag-prompts", "m": {"rolle": ["erklaeren", "+anleiten"], "rueckmeldebezug": ["aufgabe", "+vorgehen"]}}
+{"fall": "methode:microlearning-impuls", "m": {"rolle": ["erklaeren", "+begleiten"]}}
+{"fall": "methode:live-abstimmung", "m": {"rolle": ["moderieren", "+erklaeren"]}}
+{"fall": "methode:stummer-impuls", "m": {"rueckmeldung": ["keine"]}}
+{"fall": "methode:cornell-methode", "m": {"rueckmeldung": ["selbst", "+keine"]}}
+{"fall": "methode:tafelabschrift-abschreiben", "m": {"rueckmeldung": ["keine", "+lehrkraft"]}}
+{"fall": "methode:partnerarbeit", "m": {"rueckmeldung": ["peer", "+selbst"]}}
+{"fall": "methode:podiumsdiskussion", "m": {"rueckmeldezeit": ["sofort"]}}

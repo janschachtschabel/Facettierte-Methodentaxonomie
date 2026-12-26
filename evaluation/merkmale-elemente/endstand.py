@@ -10,7 +10,7 @@ geprüfte Kern der Angabe im Katalog widerspricht. Strittige Merkmale entscheide
 """
 import collections, json, sys
 from abgleich import ABBILDUNG, katalogwerte, vergleiche
-from auswerten import HIER, fehler, lies, zeilen
+from auswerten import HIER, fehler, kern, lies, zeilen
 
 
 def teile(antwort):
@@ -47,6 +47,11 @@ def luecken(eingang, antworten):
     return {e: f for e, f in aus.items() if f}
 
 
+def abweichungen(grund, urteile):
+    """Stellen, an denen zwei Lesungen und das Urteil dem Katalog widersprechen: Kandidaten für eine Korrektur."""
+    return [(e, k, g['katalog'], urteile[e][k]) for (e, k), g in grund.items() if 'katalog' in g and k in urteile.get(e, {}) and not kern(urteile[e][k]) & set(g['katalog'])]
+
+
 def main(erste, zweite, urteile):
     stand = {e: {k: vereine(w, zweite[e][k]) for k, w in m.items() if k in zweite[e]} for e, m in erste.items() if e in zweite}
     grund = {(e, k): {} for e, m in stand.items() for k, z in m.items() if z['strittig']}
@@ -66,6 +71,12 @@ def main(erste, zweite, urteile):
             stand[e][k] = mit_urteil(urteile[e][k])
     (HIER / 'endstand.json').write_text(json.dumps(stand, ensure_ascii=False, separators=(',', ':')) + '\n')
     (HIER / 'strittig.jsonl').write_text(''.join(json.dumps({'fall': e, 'text': texte[e], 'm': m}, ensure_ascii=False) + '\n' for e, m in offen.items()))
+    if urteile:
+        zeile = lambda x: f"| {x[1]} | {x[0].split(':')[1]} | {', '.join(x[2])} | {', '.join(x[3]) or 'legt sich nicht fest'} |"
+        liste = sorted(abweichungen(grund, urteile), key=lambda x: (x[1], x[0]))
+        (HIER / 'ABWEICHUNGEN.md').write_text('# Angaben im Katalog, denen die Lesungen widersprechen\n\nErzeugt von `endstand.py`. Zwei Lesungen von Sonnet und das Urteil von '
+            f'Opus nennen einen anderen Kern als der Katalog ({len(liste)} Stellen). Der Katalog ist nicht geändert: Er steuert Suche und Planung.\n\n'
+            '| Merkmal | Methode | Katalog | Urteil |\n|---|---|---|---|\n' + '\n'.join(map(zeile, liste)) + '\n')
     felder = sum(map(len, stand.values()))
     print(f'{len(stand)} Elemente, {felder} Angaben, strittig {len(grund)} ({100 * len(grund) / felder:.1f} %) an {len(offen)} Elementen, '
           f"davon gegen den Katalog {sum(map(bool, grund.values()))}")

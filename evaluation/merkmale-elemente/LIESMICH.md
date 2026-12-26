@@ -17,6 +17,8 @@ Unterrichtsabläufe und Trainingstexte folgen erst in kleinen Tests und vollstä
 | `ERGEBNIS.md`, `AUSWAHL.md` | Helfen die Merkmale, und welches gehört wohin (`nutzen.py`, `auswahl.py`) |
 | `lesetest.py`, `LESETEST.md` | entscheidet Merkmale ohne messbaren Nutzen danach, ob Texte etwas dazu sagen und verschiedene Modelle es gleich lesen |
 | `endstand.py`, `S-AUFTRAG.md` | führt beide Lesungen zusammen und legt Opus 5.6 nur die strittigen Angaben vor (`strittig.jsonl`, 1.556 von 77.723); 60 Elemente zweimal (`strittig-zweit.txt`) |
+| `einbau.py` | schreibt den geprüften Endstand nach `data/elementmerkmale.json` (Infoseiten, API, MCP) |
+| `ABWEICHUNGEN.md` | wo die Lesungen und das Urteil dem Katalog widersprechen |
 | `messwerte.json` | bisher gemessene Zahlen je Merkmal, soweit vorhanden |
 | `auswerten.py` | prüft Lesungen, zählt Festlegung, Trennschärfe und Übereinstimmung |
 
@@ -75,3 +77,12 @@ Quelle: `evaluation/merkmale-texte/lesungen` (Lauf T mit fünf Blöcken, Nachtes
   Bei mehreren Werten zählt der gemeinsame Anteil statt genauer Gleichheit (betrifft `wissensquelle`: 56 % genau gleich, 75 % Deckung).
 - Die bestätigten Merkmale bleiben alle in der Liste. Knapp ist dort `begleitziel` (69 % Deckung). Selten, aber nützlich sind `sicherung`, `beurteilung`,
   `rueckmeldeform` und `vorliebe` (4 bis 8 % der Texte); ihre Zuverlässigkeit ist mit unter zehn gemeinsamen Angaben nicht belegt.
+
+## Endstand (26.12.2026)
+
+- 784 Elemente, 77.723 Angaben aus zwei Lesungen von Sonnet 5.6. 1.556 davon (2,0 %) waren strittig, Opus 5.6 hat sie entschieden.
+- Bei 60 Elementen urteilte Opus zweimal: Der Kern stimmt in 169 von 194 Angaben überein (87 %).
+- An 446 Stellen waren sich beide Lesungen einig, widersprachen aber dem Katalog. Opus gab in 424 davon den Lesungen recht, in 6 dem Katalog.
+  Das belegt Fehler im Katalog nur eingeschränkt: Beide Modelle stammen vom selben Anbieter, und die Angabe des Katalogs war im Auftrag daran zu erkennen,
+  dass sie kein `+` enthielt. Am häufigsten betrifft es Reihenfolge, Offenheit des Ergebnisses, Rückmeldung und Vorgabe des Wegs.
+- Kein Mensch hat die Angaben geprüft. Suche und Planung lesen sie nicht.
