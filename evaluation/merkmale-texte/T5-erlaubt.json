@@ -1,0 +1,210 @@
+[
+ {
+  "id": "heterogenitaet",
+  "name": "Verschiedenheit der Gruppe",
+  "frage": "Wie verschieden ist die Lerngruppe?",
+  "werteJeText": "1",
+  "werte": {
+   "aehnlich": "ähnlicher Stand",
+   "verschieden": "deutlich verschiedener Stand oder verschiedenes Alter"
+  }
+ },
+ {
+  "id": "selbststaendigkeit",
+  "name": "Selbstständigkeit",
+  "frage": "Was sagt der Text ausdrücklich über die Übung im selbstständigen Arbeiten?",
+  "werteJeText": "1",
+  "werte": {
+   "gering": "ungeübt, braucht Führung",
+   "geuebt": "geübt, arbeitet allein weiter"
+  }
+ },
+ {
+  "id": "konzentration",
+  "name": "Ausdauer",
+  "frage": "Was sagt der Text über Aufmerksamkeit oder Ausdauer der Gruppe? Nicht die Dauer der Stunde.",
+  "werteJeText": "1",
+  "werte": {
+   "kurz": "nur kurze Abschnitte gelingen",
+   "lang": "lange ruhige Arbeit gelingt"
+  }
+ },
+ {
+  "id": "motivation",
+  "name": "Ausgangslage Motivation",
+  "frage": "Welche Ausgangslage hat die Gruppe?",
+  "werteJeText": "1",
+  "werte": {
+   "gering": "wenig Interesse, die Gruppe muss gewonnen werden",
+   "hoch": "schon interessiert oder neugierig"
+  }
+ },
+ {
+  "id": "foerderbedarf",
+  "name": "Förderbedarf",
+  "frage": "Wird besonderer Förderbedarf genannt?",
+  "werteJeText": "1",
+  "werte": {
+   "ja": "Förderbedarf, Behinderung, Deutsch als Zweitsprache",
+   "nein": "ausdrücklich nicht"
+  }
+ },
+ {
+  "id": "gruppensituation",
+  "name": "Lage der Gruppe",
+  "frage": "Wie steht die Gruppe zueinander?",
+  "werteJeText": "1",
+  "werte": {
+   "neu": "kennt sich noch nicht",
+   "vertraut": "kennt sich gut, Vertrauen ist da",
+   "konflikt": "es gibt Spannungen"
+  }
+ },
+ {
+  "id": "granularitaet",
+  "name": "Größe",
+  "frage": "Wie groß ist die Einheit?",
+  "werteJeText": "1",
+  "werte": {
+   "teilstunde": "unter 30 Minuten",
+   "einzelstunde": "30 bis 60 Minuten",
+   "doppelstunde": "über 60 bis 120 Minuten",
+   "mehrere-termine": "mehrere Stunden oder Termine",
+   "projekt": "ein Projekt über Tage oder Wochen"
+  }
+ },
+ {
+  "id": "material",
+  "name": "Material",
+  "frage": "Womit wird hauptsächlich gearbeitet?",
+  "werteJeText": "n",
+  "werte": {
+   "text": "Texte, Buch, Arbeitsblatt mit Text",
+   "bild-film": "Bilder, Film, Ton",
+   "gegenstaende": "Gegenstände, Geräte, Naturmaterial",
+   "digital": "Programme, Apps, Internet",
+   "aufgaben": "Aufgabenblätter",
+   "karten-spiel": "Karten, Spielmaterial",
+   "ohne": "ohne Material"
+  }
+ },
+ {
+  "id": "lernort",
+  "name": "Lernort",
+  "frage": "Wo wird gearbeitet, wenn der Text es sagt?",
+  "werteJeText": "1",
+  "werte": {
+   "klassenraum": "Klassen- oder Seminarraum",
+   "fachraum": "Labor, Werkstatt, Küche, Computerraum",
+   "bewegungsraum": "Sporthalle, Sportplatz",
+   "aussen": "draußen oder an einem anderen Ort",
+   "online": "online oder hybrid"
+  }
+ },
+ {
+  "id": "raumzeit",
+  "name": "Ort und Zeit gemeinsam",
+  "frage": "Arbeiten alle zur gleichen Zeit am gleichen Ort?",
+  "werteJeText": "n",
+  "werte": {
+   "vor-ort": "alle am gleichen Ort",
+   "online-gleichzeitig": "online zur gleichen Zeit",
+   "zeitversetzt": "jede Person zu ihrer Zeit"
+  }
+ },
+ {
+  "id": "technik",
+  "name": "Geräte",
+  "frage": "Welche Geräte gibt es?",
+  "werteJeText": "1",
+  "werte": {
+   "keine": "Tafel und Papier genügen",
+   "projektion": "ein Gerät mit Projektion",
+   "je-gruppe": "ein Gerät je Paar oder Gruppe",
+   "je-person": "ein Gerät je Person"
+  }
+ },
+ {
+  "id": "ki-rolle",
+  "name": "Rolle einer KI",
+  "frage": "Welche Rolle hat eine KI?",
+  "werteJeText": "n",
+  "werte": {
+   "keine": "keine KI",
+   "werkzeug": "Texte, Bilder oder Code erzeugen",
+   "gespraechspartner": "Gegenüber in einem Gespräch oder einer Rolle",
+   "rueckmeldung": "gibt Rückmeldung",
+   "erklaerhilfe": "erklärt oder berät",
+   "lernende-ki": "die Lernenden erklären der KI etwas",
+   "gegenstand": "KI ist selbst das Thema"
+  }
+ },
+ {
+  "id": "gruppengroesse",
+  "name": "Gruppengröße",
+  "frage": "Wie groß ist die Gruppe?",
+  "werteJeText": "1",
+  "werte": {
+   "einzeln": "ein bis drei",
+   "klein": "vier bis zwölf",
+   "klasse": "13 bis 35",
+   "gross": "über 35"
+  }
+ },
+ {
+  "id": "personal",
+  "name": "Wer unterrichtet",
+  "frage": "Wer unterrichtet?",
+  "werteJeText": "n",
+  "werte": {
+   "allein": "eine Lehrkraft genügt",
+   "team": "mehrere Personen nötig oder sehr hilfreich",
+   "fachfremd": "auch ohne Fachkenntnis gut zu leiten",
+   "externe": "Fachleute oder Betreuung von außen nötig"
+  }
+ },
+ {
+  "id": "sicherheit",
+  "name": "Sicherheit",
+  "frage": "Spielt Sicherheit eine Rolle?",
+  "werteJeText": "1",
+  "werte": {
+   "ja": "Unterweisung, Gefahren, Schutzmaßnahmen",
+   "nein": "nein"
+  }
+ },
+ {
+  "id": "aufwand",
+  "name": "Vorbereitungsaufwand",
+  "frage": "Was sagt der Text zum Vorbereitungsaufwand?",
+  "werteJeText": "1",
+  "werte": {
+   "gering": "wenig, etwa bis 15 Minuten",
+   "hoch": "viel, etwa eigenes Material oder Absprachen"
+  }
+ },
+ {
+  "id": "vorgaben",
+  "name": "Bindende Vorgaben",
+  "frage": "Gibt es bindende Vorgaben?",
+  "werteJeText": "1",
+  "werte": {
+   "pruefung": "eine Prüfung oder Klassenarbeit",
+   "lehrplan": "Lehrplan, Norm, Prüfungsordnung",
+   "keine": "keine besondere Vorgabe"
+  }
+ },
+ {
+  "id": "vorliebe",
+  "name": "Charakter",
+  "frage": "Welche Art wünscht sich die Lehrkraft ausdrücklich?",
+  "werteJeText": "n",
+  "werte": {
+   "spielerisch": "spielerisch",
+   "strukturiert": "klar strukturiert",
+   "bewegt": "mit Bewegung",
+   "offen": "offen und frei",
+   "ruhig": "ruhig und konzentriert"
+  }
+ }
+]

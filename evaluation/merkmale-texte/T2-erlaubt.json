@@ -1,0 +1,245 @@
+[
+ {
+  "id": "fehlvorstellungen",
+  "name": "Falsche Vorstellungen",
+  "frage": "Sind falsche Vorstellungen ein Thema?",
+  "werteJeText": "1",
+  "werte": {
+   "ja": "typische Fehler oder falsche Vorstellungen werden aufgegriffen",
+   "nein": "sie spielen keine besondere Rolle"
+  }
+ },
+ {
+  "id": "aktivierung",
+  "name": "Vorwissen aufgreifen",
+  "frage": "Wird Vorwissen ausdrücklich aufgegriffen?",
+  "werteJeText": "1",
+  "werte": {
+   "ja": "Vorwissen wird gesammelt oder genutzt",
+   "nein": "es beginnt ohne"
+  }
+ },
+ {
+  "id": "erfahrungslernen",
+  "name": "Lernen durch Erfahrung",
+  "frage": "Lernen die Lernenden durch eigenes Tun oder Erleben?",
+  "werteJeText": "1",
+  "werte": {
+   "keines": "nein",
+   "ausprobieren": "sie probieren aus",
+   "erleben": "sie bringen eigene Erlebnisse ein oder machen neue"
+  }
+ },
+ {
+  "id": "reflexion",
+  "name": "Nachdenken über",
+  "frage": "Worüber wird nachgedacht?",
+  "werteJeText": "1",
+  "werte": {
+   "keine": "kommt nicht vor",
+   "ergebnis": "über das Ergebnis",
+   "vorgehen": "über das eigene Vorgehen, Lernen oder Verhalten"
+  }
+ },
+ {
+  "id": "transfer",
+  "name": "Übertragung",
+  "frage": "Wird das Gelernte übertragen?",
+  "werteJeText": "1",
+  "werte": {
+   "keiner": "bleibt beim behandelten Gegenstand",
+   "aehnlich": "auf ähnliche Fälle",
+   "neu": "auf eine neue Situation"
+  }
+ },
+ {
+  "id": "uebung",
+  "name": "Rolle des Übens",
+  "frage": "Welche Rolle spielt Üben?",
+  "werteJeText": "1",
+  "werte": {
+   "keine": "kommt nicht vor",
+   "einmal": "das Neue wird kurz angewendet",
+   "wiederholt": "Üben oder Automatisieren trägt die Stunde"
+  }
+ },
+ {
+  "id": "verteilung",
+  "name": "Verteilung über die Zeit",
+  "frage": "Findet es an einem Termin statt oder kehrt es wieder?",
+  "werteJeText": "1",
+  "werte": {
+   "am-stueck": "an einem Termin",
+   "verteilt": "über mehrere Termine mit Abstand wiederholt oder fortgeführt"
+  }
+ },
+ {
+  "id": "handlungsfolge",
+  "name": "Handlungsfolge",
+  "frage": "Welche Tätigkeiten der Lernenden folgen aufeinander?",
+  "werteJeText": "n",
+  "werte": {
+   "aufnehmen": "Erklärung, Text oder Vorführung aufnehmen",
+   "sammeln": "Ideen, Wissen oder Fragen sammeln",
+   "erkunden": "ausprobieren, beobachten, untersuchen",
+   "erarbeiten": "sich Inhalt selbst erschließen",
+   "ueben": "anwenden und wiederholen",
+   "herstellen": "schreiben, bauen, gestalten",
+   "austauschen": "Ergebnisse oder Gedanken austauschen",
+   "vorstellen": "anderen zeigen oder vortragen",
+   "diskutieren": "Positionen begründen und abwägen",
+   "sichern": "Ergebnisse festhalten und ordnen",
+   "reflektieren": "über Ergebnis oder Vorgehen nachdenken",
+   "ueberpruefen": "Lernstand oder Ergebnis prüfen"
+  }
+ },
+ {
+  "id": "facharbeitsweise",
+  "name": "Fachliche Arbeitsweise",
+  "frage": "Welche fachtypische Arbeitsweise trägt die Stunde?",
+  "werteJeText": "n",
+  "werte": {
+   "experiment": "Versuch oder Beobachtung",
+   "quellenarbeit": "historische Quellen, Daten, Karten auswerten",
+   "textarbeit": "Texte oder Medien deuten",
+   "modellieren": "Modell oder Rechnung zu einer Wirklichkeit bilden",
+   "rechnen-beweisen": "rechnen, herleiten, begründen",
+   "sprachpraxis": "eine Sprache sprechen, hören, schreiben",
+   "werken-gestalten": "herstellen, malen, musizieren, programmieren",
+   "bewegungspraxis": "Sport, Tanz, Bewegung",
+   "berufspraxis": "eine berufliche Handlung ausführen",
+   "recherche": "Informationen suchen und prüfen",
+   "spiel": "Spiel, Rollenspiel, Planspiel",
+   "gespraech": "Gespräch oder Diskussion"
+  }
+ },
+ {
+  "id": "aktivitaet",
+  "name": "Aktivitätsmodus",
+  "frage": "Was tun die Lernenden mit dem Inhalt überwiegend?",
+  "werteJeText": "1",
+  "werte": {
+   "aufnehmend": "zuhören, zusehen, lesen",
+   "aktiv": "ausführen, üben, markieren, nachmachen",
+   "konstruktiv": "selbst etwas erzeugen, erklären, folgern",
+   "interaktiv": "gemeinsam im Austausch etwas erzeugen, das keiner allein hätte"
+  }
+ },
+ {
+  "id": "kreativitaet",
+  "name": "Eigenes",
+  "frage": "Wie viel Eigenes entsteht?",
+  "werteJeText": "1",
+  "werte": {
+   "wiedergabe": "Vorgegebenes wird aufgenommen oder ausgeführt",
+   "abwandlung": "ein Muster wird verändert",
+   "eigenes": "die Lernenden entwickeln etwas Neues"
+  }
+ },
+ {
+  "id": "ausdruck",
+  "name": "Form des Arbeitens",
+  "frage": "In welcher Form arbeiten oder antworten die Lernenden hauptsächlich?",
+  "werteJeText": "n",
+  "werte": {
+   "muendlich": "sprechen, erzählen, diskutieren",
+   "schriftlich": "schreiben, rechnen, notieren",
+   "bildlich": "zeichnen, ordnen, grafisch darstellen",
+   "koerperlich": "bewegen, darstellen, musizieren",
+   "hantieren": "bauen, versuchen, Geräte bedienen",
+   "digital": "am Gerät erstellen oder bearbeiten"
+  }
+ },
+ {
+  "id": "diskurs",
+  "name": "Gespräch untereinander",
+  "frage": "Wie viel wird miteinander verhandelt?",
+  "werteJeText": "1",
+  "werte": {
+   "keiner": "kaum Gespräch",
+   "austausch": "Ergebnisse oder Erfahrungen werden ausgetauscht",
+   "argumentieren": "es wird begründet diskutiert"
+  }
+ },
+ {
+  "id": "perspektiven",
+  "name": "Sichtweisen",
+  "frage": "Werden Sichtweisen gewechselt?",
+  "werteJeText": "1",
+  "werte": {
+   "eine": "nur eine Sichtweise",
+   "mehrere": "verschiedene Sichtweisen werden verglichen",
+   "rollenuebernahme": "die Lernenden handeln oder sprechen in einer Rolle"
+  }
+ },
+ {
+  "id": "praxis",
+  "name": "Praxisnähe",
+  "frage": "Wie nah ist die Hauptarbeit am Handeln?",
+  "werteJeText": "1",
+  "werte": {
+   "theoretisch": "am Text, am Begriff, an der Aufgabe",
+   "nachgestellt": "Simulation, Rolle, Modell",
+   "praktisch": "mit den Händen oder dem Körper",
+   "echt": "für einen wirklichen Zweck oder Abnehmer"
+  }
+ },
+ {
+  "id": "anwendungsfeld",
+  "name": "Bezug zur Wirklichkeit",
+  "frage": "Woher kommt der Bezug zur Wirklichkeit?",
+  "werteJeText": "1",
+  "werte": {
+   "keiner": "rein fachlich",
+   "alltag": "Alltag der Lernenden",
+   "beruf": "Beruf oder Ausbildung",
+   "gesellschaft": "Politik, Umwelt, Kultur"
+  }
+ },
+ {
+  "id": "spielform",
+  "name": "Spiel oder Simulation",
+  "frage": "Welche Rolle spielt ein Spiel?",
+  "werteJeText": "1",
+  "werte": {
+   "keine": "es wird nicht gespielt",
+   "spielelemente": "Punkte, Wettbewerb oder Rätsel in einer Aufgabe",
+   "regelspiel": "ein Spiel mit festen Regeln trägt die Arbeit",
+   "rolle": "Personen oder Figuren werden gespielt",
+   "simulation": "ein System oder Ablauf wird mit Entscheidungen und Folgen nachgestellt",
+   "freispiel": "freies Spiel ohne feste Vorgabe"
+  }
+ },
+ {
+  "id": "verfahren",
+  "name": "Unterrichtsverfahren",
+  "frage": "Welches Unterrichtsverfahren nennt der Text ausdrücklich?",
+  "werteJeText": "1",
+  "werte": {
+   "kooperativ": "Gruppenpuzzle, Think-Pair-Share, Placemat und Ähnliches",
+   "stationen": "Stationen, Lerntheke, Wochenplan",
+   "rollenspiel": "Rollenspiel, Planspiel, Simulation",
+   "experiment": "Versuch",
+   "debatte": "Debatte, Fishbowl, Pro und Contra",
+   "projekt": "Projektarbeit",
+   "flipped": "Vorbereitung zu Hause, Klärung in der Stunde",
+   "vortrag": "Lehrervortrag oder Unterweisung",
+   "spiel": "Lernspiel oder Bewegungsspiel",
+   "erkundung": "Exkursion, Rundgang",
+   "schreibwerkstatt": "Schreiben mit Überarbeiten",
+   "anderes": "ein anderes benanntes Verfahren",
+   "keines": "keines genannt"
+  }
+ },
+ {
+  "id": "entscheidungsrecht",
+  "name": "Entscheidungsrecht insgesamt",
+  "frage": "Wer entscheidet über Thema, Weg oder Produkt?",
+  "werteJeText": "1",
+  "werte": {
+   "lehrkraft": "alles Wesentliche ist vorgegeben",
+   "auswahl": "die Lernenden wählen aus Vorgaben",
+   "lernende": "die Lernenden entscheiden Wesentliches selbst"
+  }
+ }
+]
