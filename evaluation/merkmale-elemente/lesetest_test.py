@@ -1,0 +1,22 @@
+"""Aufruf: python3 lesetest_test.py"""
+from lesetest import urteil, zaehle
+
+
+def lesung(werte):
+    return {f'x{i}': ({'m': [w, 2]} if w else {}) for i, w in enumerate(werte)}
+
+
+def fall(a, b):
+    return urteil(zaehle(lesung(a), lesung(b), 'm'))[0]
+
+
+ja = ['a'] * 10 + ['b'] * 10 + [None] * 20
+assert fall(ja, ja) == 'text'
+assert fall(ja, ['b'] * 10 + ['a'] * 10 + [None] * 20) == 'element', 'Modelle nennen verschiedene Werte'
+assert fall(['a', 'b'] + [None] * 38, ['a', 'b'] + [None] * 38) == 'element', 'zu selten'
+assert fall(['a'] * 39 + ['b'], ['a'] * 39 + ['b']) == 'element', 'fast immer derselbe Wert'
+assert fall(ja, [None] * 40) == 'offen', 'ohne gemeinsame Angaben kein Urteil'
+# Mehrere Werte: die Reihenfolge der Nennung zählt nicht, ein fehlender Wert schon.
+assert zaehle(lesung([['a', 'b']]), lesung([['b', 'a']]), 'm')['gleich'] == 1
+assert zaehle(lesung([['a', 'b']]), lesung([['a']]), 'm')['gleich'] == 0
+print('ok')

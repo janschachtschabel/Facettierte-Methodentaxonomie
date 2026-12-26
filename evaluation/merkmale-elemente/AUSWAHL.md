@@ -1,10 +1,10 @@
-# Vorschlag: Welches Merkmal gehört wohin?
+# Welches Merkmal gehört wohin?
 
-Erzeugt von `auswahl.py`. Herleitung und Grenzen: `ERGEBNIS.md`.
+Erzeugt von `auswahl.py`. Herleitung und Grenzen: `ERGEBNIS.md`. Die Aufteilung ist von Jan bestätigt (26.12.2026).
 
 Zahlen: Gewinn in Punkten, wenn nur dieses Merkmal bekannt ist, gegen die häufigsten Elemente. Dahinter der Gewinn zusätzlich zu den neun Merkmalen der Kettenwahl. Fett: gesichert, ohne Korrektur für viele Vergleiche. Strich: nicht messbar oder schon in den neun.
 
-## Aus dem Text lesen, beschriften und trainieren (68)
+## Aus dem Text lesen, beschriften und trainieren (74)
 
 | Merkmal | Frage | Kette | Ansatz | Großmethode | Methode |
 |---|---|---:|---:|---:|---:|
@@ -75,6 +75,12 @@ Zahlen: Gewinn in Punkten, wenn nur dieses Merkmal bekannt ist, gegen die häufi
 | Vorbereitung vor der Stunde (`vorlauf`) | Arbeiten die Lernenden vor der Stunde selbst Inhalt auf? | **+0,8** / – | **+0,8** / – | +0,0 / – | +0,0 / – |
 | Sicherung des Ergebnisses (`sicherung`) | Wie und wann werden Ergebnisse geprüft oder festgehalten? | **+0,7** / +0,4 | **+0,6** / +0,0 | +0,0 / +0,0 | +0,2 / +0,0 |
 | Nachdenken über (`reflexion`) | Worüber wird nachgedacht? | **+0,7** / **+0,4** | **+0,5** / +0,5 | −0,5 / +0,0 | **+0,7** / −0,1 |
+| Rolle eines Problems oder Falls (`problemfunktion`) | Welche Rolle spielt ein Problem oder Fall? | – | – | – | – |
+| Weg zum neuen Wissen (`erkenntnisweg`) | Wie kommen die Lernenden zu neuem Wissen? | – | – | – | – |
+| Anteil an einer Untersuchung (`untersuchung`) | Welchen Teil einer Untersuchung übernehmen die Lernenden? | – | – | – | – |
+| Spiel oder Simulation (`spielform`) | Welche Rolle spielt ein Spiel? | – | – | – | – |
+| Vorgabe des Wegs (`loesungsweg`) | Wie fest ist der Lösungs- oder Arbeitsweg vorgegeben? | – | – | – | – |
+| Fluss der Information (`informationsfluss`) | Wie fließen Informationen zwischen den Beteiligten? | – | – | – | – |
 | Fach (`fach`) | Welches Fach unterrichtet die Stunde? | – | – | – | – |
 
 ## Für die Binnendifferenzierung, mit gezielt geschriebenen Texten (6)
@@ -113,23 +119,13 @@ Zahlen: Gewinn in Punkten, wenn nur dieses Merkmal bekannt ist, gegen die häufi
 | Rolle einer KI (`ki-rolle`) | Welche Rolle hat eine KI? | – | – | – | – |
 | Planungsprofil (`planungsprofil`) | In welchem Rahmen wird geplant? | – | – | – | – |
 
-## Entscheidet der Lesetest an Texten (11)
+## Entscheidet der Lesetest an Texten (1)
 
 | Merkmal | Frage | Kette | Ansatz | Großmethode | Methode |
 |---|---|---:|---:|---:|---:|
-| Rolle eines Problems oder Falls (`problemfunktion`) | Welche Rolle spielt ein Problem oder Fall? | – | – | – | – |
-| Weg zum neuen Wissen (`erkenntnisweg`) | Wie kommen die Lernenden zu neuem Wissen? | – | – | – | – |
-| Anteil an einer Untersuchung (`untersuchung`) | Welchen Teil einer Untersuchung übernehmen die Lernenden? | – | – | – | – |
 | Woher das Wissen kommt (`wissensquelle`) | Woher kommt das Wissen, mit dem gearbeitet wird? | – | – | – | – |
-| Handlungsfolge (`handlungsfolge`) | Welche Tätigkeiten der Lernenden folgen aufeinander? | – | – | – | – |
-| Spiel oder Simulation (`spielform`) | Welche Rolle spielt ein Spiel? | – | – | – | – |
-| Wahl von Thema oder Frage (`themenwahl`) | Wer bestimmt Thema oder Frage? | – | – | – | – |
-| Vorgabe des Wegs (`loesungsweg`) | Wie fest ist der Lösungs- oder Arbeitsweg vorgegeben? | – | – | – | – |
-| Wahl von Reihenfolge und Tempo (`ablaufwahl`) | Wer bestimmt Reihenfolge und Tempo? | – | – | – | – |
-| Fluss der Information (`informationsfluss`) | Wie fließen Informationen zwischen den Beteiligten? | – | – | – | – |
-| Was wechselt (`wechselprinzip`) | Was wechselt während der Arbeit? | – | – | – | – |
 
-## Nur an unseren Elementen, für Filter und Begründungen (21)
+## Nur an unseren Elementen, für Filter und Begründungen (25)
 
 | Merkmal | Frage | Kette | Ansatz | Großmethode | Methode |
 |---|---|---:|---:|---:|---:|
@@ -144,6 +140,10 @@ Zahlen: Gewinn in Punkten, wenn nur dieses Merkmal bekannt ist, gegen die häufi
 | Was vorher da sein muss (`voraussetzung`) | Welcher Lernzustand muss vorher erreicht sein? | – | – | – | – |
 | Was danach da ist (`wirkung`) | Welcher Lernzustand ist danach erreicht? | – | – | – | – |
 | Mischung der Aufgaben (`aufgabenmischung`) | Folgen gleichartige oder gemischte Aufgaben aufeinander? | – | – | – | – |
+| Handlungsfolge (`handlungsfolge`) | Welche Tätigkeiten der Lernenden folgen aufeinander? | – | – | – | – |
+| Wahl von Thema oder Frage (`themenwahl`) | Wer bestimmt Thema oder Frage? | – | – | – | – |
+| Wahl von Reihenfolge und Tempo (`ablaufwahl`) | Wer bestimmt Reihenfolge und Tempo? | – | – | – | – |
+| Was wechselt (`wechselprinzip`) | Was wechselt während der Arbeit? | – | – | – | – |
 | Wie sehr sich Einzelne zeigen (`exposition`) | Was müssen Einzelne vor anderen von sich zeigen? | – | – | – | – |
 | Zeitpunkt der Rückmeldung (`rueckmeldezeit`) | Wann kommt die Rückmeldung? | – | – | – | – |
 | Bezug der Rückmeldung (`rueckmeldebezug`) | Worauf bezieht sich die Rückmeldung? | – | – | – | – |
@@ -155,3 +155,20 @@ Zahlen: Gewinn in Punkten, wenn nur dieses Merkmal bekannt ist, gegen die häufi
 | Stelle im Ablauf (`einsatzstelle`) | Wo in einem Ablauf steht das Element? | – | – | – | – |
 | Platzbedarf (`raumbedarf`) | Welchen Platz braucht das Element? | – | – | – | – |
 
+## Vom Lesetest entschieden
+
+Nutzen nicht messbar, deshalb zählt, ob Texte etwas dazu sagen und verschiedene Modelle es gleich lesen (`LESETEST.md`).
+
+| Merkmal | Ergebnis | Grund |
+|---|---|---|
+| Rolle eines Problems oder Falls (`problemfunktion`) | Aus dem Text lesen, beschriften und trainieren | Zu 18 % der Texte gibt es eine Angabe, die Modelle stimmen zu 73 % überein. |
+| Weg zum neuen Wissen (`erkenntnisweg`) | Aus dem Text lesen, beschriften und trainieren | Zu 52 % der Texte gibt es eine Angabe, die Modelle stimmen zu 77 % überein. |
+| Anteil an einer Untersuchung (`untersuchung`) | Aus dem Text lesen, beschriften und trainieren | Zu 50 % der Texte gibt es eine Angabe, die Modelle stimmen zu 90 % überein. |
+| Woher das Wissen kommt (`wissensquelle`) | Entscheidet der Lesetest an Texten | Nur 3 gemeinsame Angaben beider Modelle, noch kein Urteil. |
+| Handlungsfolge (`handlungsfolge`) | Nur an unseren Elementen, für Filter und Begründungen | Die Modelle nennen nur in 31 % der gemeinsamen Fälle dasselbe. |
+| Spiel oder Simulation (`spielform`) | Aus dem Text lesen, beschriften und trainieren | Zu 34 % der Texte gibt es eine Angabe, die Modelle stimmen zu 84 % überein. |
+| Wahl von Thema oder Frage (`themenwahl`) | Nur an unseren Elementen, für Filter und Begründungen | Fast immer derselbe Wert (lehrkraft, 95 %), es unterscheidet kaum. |
+| Vorgabe des Wegs (`loesungsweg`) | Aus dem Text lesen, beschriften und trainieren | Zu 18 % der Texte gibt es eine Angabe, die Modelle stimmen zu 100 % überein. |
+| Wahl von Reihenfolge und Tempo (`ablaufwahl`) | Nur an unseren Elementen, für Filter und Begründungen | Nur 5 % der Texte sagen etwas dazu. |
+| Fluss der Information (`informationsfluss`) | Aus dem Text lesen, beschriften und trainieren | Zu 15 % der Texte gibt es eine Angabe, die Modelle stimmen zu 80 % überein. |
+| Was wechselt (`wechselprinzip`) | Nur an unseren Elementen, für Filter und Begründungen | Nur 4 % der Texte sagen etwas dazu. |

@@ -15,6 +15,7 @@ Unterrichtsabläufe und Trainingstexte folgen erst in kleinen Tests und vollstä
 | `lesungen/` | Antworten des Sprachmodells mit Protokoll und Auswertung |
 | `abgleich.py` | vergleicht die Lesungen der Methoden mit den Angaben im Katalog |
 | `ERGEBNIS.md`, `AUSWAHL.md` | Helfen die Merkmale, und welches gehört wohin (`nutzen.py`, `auswahl.py`) |
+| `lesetest.py`, `LESETEST.md` | entscheidet Merkmale ohne messbaren Nutzen danach, ob Texte etwas dazu sagen und verschiedene Modelle es gleich lesen |
 | `messwerte.json` | bisher gemessene Zahlen je Merkmal, soweit vorhanden |
 | `auswerten.py` | prüft Lesungen, zählt Festlegung, Trennschärfe und Übereinstimmung |
 
@@ -61,3 +62,13 @@ Kontrolle der geschärften Fassung (zweite Lesung, 100 und 40 Elemente): Die Mer
 69 statt 54 %), und die Übereinstimmung mit vorhandenen Katalogangaben ist an jetzt 69 Methoden überwiegend höher als in der Probe an 24
 (`abgleich.py`, etwa Darstellungsebene 97 statt 75 %, Anforderungsbereich 78 statt 62 %). Die Fassung bleibt deshalb für den vollen Lauf.
 Reihenfolge und Problemstruktur weichen oft vom Katalog ab (47 und 24 % Widerspruch). Dort ist zu klären, ob die Lesung oder die alte Angabe stimmt.
+
+## Lesetest an 200 Texten (26.12.2026)
+
+Quelle: `evaluation/merkmale-texte/lesungen` (Lauf T, erste drei von fünf Blöcken). Ergebnis in `LESETEST.md`, Folgen in `AUSWAHL.md`.
+
+- Die Regel stand vor der Auswertung fest, bis auf eine Bedingung: Ausgeschlossen wird auch, was fast immer denselben Wert hat. Sie kam erst dazu, als
+  `themenwahl` sonst mit 95 % „Lehrkraft“ aufgenommen worden wäre.
+- Merkmale mit mehreren Werten sind zwischen den Modellen noch nicht beurteilbar: Haiku antwortete dort meist in ungültiger Form. Offen ist deshalb `wissensquelle`.
+- `transfer` erfüllt die Regel nicht (47 %), weil Haiku „ähnlich“ und „neu“ vermischt. Bei `aktivitaet` (69 %) nennt Haiku Gespräche oft konstruktiv statt interaktiv.
+  Beide bleiben wie bestätigt in der Liste und brauchen vor der großen Beschriftung eine klarere Abgrenzung.
