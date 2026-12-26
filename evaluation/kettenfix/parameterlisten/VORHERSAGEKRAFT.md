@@ -98,3 +98,8 @@ Besseres Lesen der neun Merkmale oder ein Nachstellen ihrer Gewichte bringt weni
 Am Testsatz mit wirklich gelesenen Werten bleibt davon am Gold-Etikett nichts Gesichertes übrig: GeistBERT 0,0, Sonnet und GeistBERT +1,0 (−0,9 bis 3,0), Haiku und GeistBERT
 −2,6 (−4,8 bis −0,4). Gegen Opus' Ketten sind es mit Sonnet +4,3 (2,3 bis 6,2). Vorhersagekraft und Lesbarkeit fallen hier also auseinander, und die zwei Etiketten
 urteilen verschieden streng: Opus' eigene erste Wahl passt nur in 83 % zum Gold. Einzelheiten im Plan `docs/superpowers/plans/2026-12-26-parameterlisten.md`.
+
+Mögliche Erklärung für das Minus mit Haiku (Hinweis der unabhängigen Prüfung, an `lesungen/TZ.jsonl` und `TZH.jsonl` nachgezählt, nicht als Ursache gemessen): Der Aufsatz
+ist an Sonnets Lesungen gelernt, und Haiku liest anders. Ein Verfahren nennt Haiku in 473 von 710 Fällen, Sonnet in 708 (meist „keines“), eine Strittigkeit in 360 gegen 603.
+Bei Facharbeitsweise und Kompetenzbereich nennt umgekehrt Haiku öfter etwas. Wo beide einen Wert nennen, stimmen sie je Merkmal in 72 bis 87 % überein. Spätere Fassungen
+sollten an mehreren Lesern lernen und „keines“ wie eine fehlende Angabe behandeln, geprüft außerhalb des Testsatzes.
