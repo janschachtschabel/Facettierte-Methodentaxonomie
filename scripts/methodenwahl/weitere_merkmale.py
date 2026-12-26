@@ -33,6 +33,8 @@ def werte(m):
     aus = {}
     for p, x in m.items():
         w = x[0] if x else None
+        if isinstance(w, list) and len(w) == 2 and isinstance(w[1], float):  # Wortmuster: [[wert, p], …], der erste zählt
+            w = w[0]
         w = [y for y in (w if isinstance(w, list) else [w]) if y and y != 'keine-angabe']
         if w:
             aus[p] = w
@@ -90,6 +92,17 @@ def eine_falte(auftrag):
     return name, art, aus
 
 
+def leser_laden(pfade):
+    """Lesungen ({'m': {p: [wert, grundlage]}}) oder Vorhersagen von GeistBERT ({p: {'wert'}} bzw. {p: {'werte'}})."""
+    aus = collections.defaultdict(lambda: {'m': {}, 'felder': set()})
+    for pfad in pfade:
+        for d in zeilen(pfad):
+            m = d['m'] if 'm' in d else {p: [x.get('werte', x.get('wert')), 1] for p, x in d.items() if isinstance(x, dict)}
+            aus[d['fall']]['m'].update(werte(m))
+            aus[d['fall']]['felder'] |= set(m)
+    return dict(aus)
+
+
 def bereich(D, gruppen):
     namen, inv = np.unique(gruppen, return_inverse=True)
     S = np.zeros((len(namen), D.shape[1]))
@@ -130,6 +143,46 @@ def bericht(erg, faelle, art):
     return aus
 
 
+def leservergleich(faelle, katalog, leser, felder, lam):
+    """Gleiche Modelle, gelernt an bekannten Werten: Wie viel bleibt, wenn ein anderer Leser die Merkmale der Prüffälle liest?"""
+    aus = {}
+    for art in STELLEN:
+        F, kat = ziel(faelle, katalog, art)
+        ort, zeilen_, gruppen = falten(F), [], []
+        for i in range(5):
+            p = [f for f, o in zip(F, ort) if o == i and f['fall'] in leser]
+            modell = Mehrwertig([f for f, o in zip(F, ort) if o != i], kat, felder, lam=lam)
+            ix = {k: j for j, k in enumerate(modell.methoden)}
+            anders = [{**f, 'm': {**{q: w for q, w in f['m'].items() if q not in leser[f['fall']]['felder']}, **leser[f['fall']]['m']}} for f in p]
+            for f, z, y in zip(p, modell.werte(p), modell.werte(anders)):
+                zeilen_.append([np.mean([(s >= s[ix[k]]).sum() <= STELLEN[art][1] for k in f['methoden']]) for s in (z, y)])
+                gruppen.append(f['gruppe'])
+        A = 100 * np.array(zeilen_, float)
+        mi, lo, hi = bereich(np.c_[A, A[:, 1] - A[:, 0]], np.array(gruppen))
+        aus[art] = {'faelle': len(A), **{n: [round(float(x[i]), 1) for x in (mi, lo, hi)] for i, n in enumerate(('bekannt', 'gelesen', 'unterschied'))}}
+    return aus
+
+
+def lesen():
+    """weitere_merkmale.py lesen <eingang> /tmp/merkmale.json <kandidaten> <sechs> <ausgabe.json> <zusatz.jsonl|-> <name>=<datei>[,<datei>…] …"""
+    eingang, kat, kandidaten, sechs, ziel_datei, zusatz, *leser = sys.argv[2:]
+    katalog = json.load(open(kat, encoding='utf8'))
+    faelle, kand, _ = laden(eingang, kandidaten, sechs, () if zusatz == '-' else zusatz.split(','))
+    aus, laeufe = {}, {}
+    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 1)) as pool:
+        for x in leser:
+            name, pfade = x.split('=', 1)
+            L = leser_laden(pfade.split(','))
+            kann = set().union(*(m['felder'] for m in L.values()))
+            aus[name] = {'merkmale': sorted(kann & set(NEUN + RAHMEN + kand))}
+            for satz, felder in (('gelesene', [p for p in NEUN + RAHMEN + kand if p in kann or p in RAHMEN]), ('neun_plus_rahmen', NEUN + RAHMEN)):
+                laeufe[name, satz] = pool.submit(leservergleich, faelle, katalog, L, felder, 2 * LAMBDA)
+        for (name, satz), lauf in laeufe.items():
+            aus[name][satz] = lauf.result()
+            print(name, satz, len(aus[name]['merkmale']), aus[name][satz], flush=True)
+    json.dump(aus, open(ziel_datei, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+
+
 def hauptprogramm():
     global DATEN
     eingang, kat, kandidaten, sechs, ziel_datei, *zusatz = sys.argv[1:]
@@ -151,4 +204,4 @@ def hauptprogramm():
 
 
 if __name__ == '__main__':
-    hauptprogramm()
+    lesen() if sys.argv[1] == 'lesen' else hauptprogramm()
