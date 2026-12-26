@@ -23,7 +23,7 @@ describe('FMT Hybrid LLM Assistant (OpenAI-compatible, Cache, Fallback, BYOK SSR
   let mockBaseUrl = '';
   let mockCalls = 0;
   let lastMockBody: Record<string, unknown> | null = null;
-  let mockBehavior: 'valid' | 'ablauf' | 'bad-json' | 'hallucinated-enum' | 'error' = 'valid';
+  let mockBehavior: 'valid' | 'ablauf' | 'bad-json' | 'hallucinated-enum' | 'teils-erfunden' | 'error' = 'valid';
   let appWithKey: FastifyInstance;
   let appNoKey: FastifyInstance;
 
@@ -71,6 +71,22 @@ describe('FMT Hybrid LLM Assistant (OpenAI-compatible, Cache, Fallback, BYOK SSR
           content = JSON.stringify({ modus: 'ablauf', zieltyp: 'kooperatives-lernen', zeitMin: 90 });
         } else if (mockBehavior === 'bad-json') {
           content = 'Das ist kein JSON!';
+        } else if (mockBehavior === 'teils-erfunden') {
+          content = JSON.stringify({
+            modus: 'ablauf',
+            zeitMin: 45,
+            ausgangspunkt: 'mondbasis',
+            arbeitsgegenstand: 'versuch',
+            hauptarbeitsform: 'experimentieren',
+            stundenprodukt: 'ergebnissicherung',
+            stundenfunktion: 'erarbeitung',
+            sozialform: 'gruppen-gleich',
+            vorlauf: 'keiner',
+            zielart: 'konzepte',
+            handlung: 'act.investigate',
+            ansatzfamilie: ['approach.forschend', 'approach.erfunden'],
+            frei: 'erfundenes Feld'
+          });
         } else if (mockBehavior === 'hallucinated-enum') {
           content = JSON.stringify({ bildungsstufe: 'hogwarts', lernfunktion: ['zaubern'], zeitMin: 45 });
         } else {
@@ -229,6 +245,56 @@ describe('FMT Hybrid LLM Assistant (OpenAI-compatible, Cache, Fallback, BYOK SSR
     });
     expect(rErr.statusCode).toBe(200);
     expect(rErr.json().quelle).toBe('regeln-fallback');
+  });
+
+  it('ein erfundener Wert kostet nur sein Feld; der genannte Ansatz steht unter den Vorschlägen (2026-12-26)', async () => {
+    mockBehavior = 'teils-erfunden';
+    const r = await appWithKey.inject({
+      method: 'POST',
+      url: '/api/assistant/translate',
+      payload: { text: 'Chemie Klasse 8: Die Lernenden untersuchen in Gruppen, was eine Kerze zum Brennen braucht.' }
+    });
+    mockBehavior = 'valid';
+    const j = r.json();
+    expect(j.quelle).toBe('llm');
+    expect(j.anfrage).toMatchObject({ arbeitsgegenstand: 'versuch', handlung: 'act.investigate', ansatzfamilie: ['approach.forschend'] });
+    expect(j.anfrage).not.toHaveProperty('ausgangspunkt');
+    expect(j.anfrage).not.toHaveProperty('frei');
+    expect(j.weggelassen).toEqual(['ausgangspunkt', 'ansatzfamilie', 'frei']);
+    expect(j.ergebnis.ansatzVorschlaege[0]).toMatchObject({ id: 'approach.forschend', genannt: true });
+  });
+
+  it('wertet die Antwort eines Modells aus dem Browser aus wie die eigene (gleiche Anfrage, gleicher Ablauf)', async () => {
+    mockBehavior = 'teils-erfunden';
+    const text = 'Chemie Klasse 8: Die Lernenden untersuchen in Gruppen, was eine Kerze zum Brennen braucht.';
+    const server = (await appWithKey.inject({ method: 'POST', url: '/api/assistant/translate', payload: { text, raum: 'fachraum-nawi' } })).json();
+    mockBehavior = 'valid';
+    const antwort = {
+      modus: 'ablauf',
+      zeitMin: 45,
+      ausgangspunkt: 'mondbasis',
+      arbeitsgegenstand: 'versuch',
+      hauptarbeitsform: 'experimentieren',
+      stundenprodukt: 'ergebnissicherung',
+      stundenfunktion: 'erarbeitung',
+      sozialform: 'gruppen-gleich',
+      vorlauf: 'keiner',
+      zielart: 'konzepte',
+      handlung: 'act.investigate',
+      ansatzfamilie: ['approach.forschend', 'approach.erfunden'],
+      frei: 'erfundenes Feld'
+    };
+    const auswerten = (payload: Record<string, unknown>) =>
+      appNoKey.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'translate-auswerten', payload } });
+    const r = await auswerten({ text, raum: 'fachraum-nawi', antwort });
+    expect(r.statusCode).toBe(200);
+    const browser = r.json();
+    expect(server.anfrage.raum).toBe('fachraum-nawi');
+    expect(browser).toMatchObject({ quelle: 'llm', anfrage: server.anfrage, weggelassen: server.weggelassen });
+    expect(browser.ergebnis).toEqual(server.ergebnis);
+
+    expect((await auswerten({ text, antwort: { bildungsstufe: 'hogwarts' } })).json().quelle).toBe('regeln-fallback');
+    expect((await auswerten({ text })).statusCode).toBe(400);
   });
 
   it('works in zero-key mode (translate via fallback, elaborate answers with the instant version and says so)', async () => {

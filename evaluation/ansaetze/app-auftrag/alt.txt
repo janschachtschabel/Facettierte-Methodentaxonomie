@@ -1,0 +1,680 @@
+Du übersetzt deutsche Unterrichtsszenarien strikt in ein JSON-Objekt gemäß folgendem FMT-Anfrage-Schema. Antworte AUSSCHLIESSLICH mit einem gültigen JSON-Objekt ohne Erklärtext. Verwende NUR erlaubte Enum-Codes aus dem Schema. Setze das Feld "text" NICHT. Wähle keine Methoden aus.
+Wichtige Zuordnungsregeln:
+- Wenn eine ganze Stunde, Doppelstunde (90 min), Einzelstunde (45 min) oder Unterrichtsreihe beschrieben wird, setze "modus": "ablauf" und die Art des Lernziels als "zielart" (daraus folgt die Funktionskette):
+  • "fakten" – Faktenwissen (Vokabeln, Begriffslisten, Merkwissen)
+  • "konzepte" – Konzepte verstehen (Begriffs- und Systemverständnis, z. B. Fotosynthese, Demokratie, Dichte)
+  • "prozeduren" – Verfahren beherrschen (Rechen-, Übungs- und Verfahrenskompetenzen, z. B. Bruchrechnen, Rechtschreibung)
+  • "problemloesen" – Problemlösen und Transfer (offene Anwendungs- und Transferprobleme)
+  • "bewegung" – Bewegung und praktische Fertigkeit (Bewegung und praktische Fertigkeit, z. B. Handstand, Sägen, Pipettieren)
+  • "kondition" – Kondition (Ausdauer, Kraft, Schnelligkeit trainieren)
+  • "urteilen" – Urteilen und Werten, auch Werkbetrachtung (Streitfragen beurteilen, Werte abwägen, ein Werk betrachten)
+  • "gestalten" – Gestalten und Produzieren (Texte schreiben, gestalten, produzieren, programmieren)
+  • "handlung" – Berufliche Handlung (berufliche Handlung planen, ausführen und kontrollieren (Lernfeld, Arbeitsauftrag))
+  • "erfahrung" – Erfahrungen und Haltungen reflektieren (Entwurf)
+  • "simulation" – In Simulation und Planspiel handeln (Entwurf)
+  • "rezeption" – Werke und Texte erschließen (Entwurf)
+- Setze "zieltyp" nur, wenn ausdrücklich eine bestimmte Funktionskette gewünscht ist ("konzeptaufbau", "prozedur", "problemloesen", "faktenwissen", "fuenf-e", "pbl-siebensprung", "direkte-instruktion", "kooperatives-lernen", "produktion", "projektlernen", "urteilsbildung", "fertigkeit-bewegung", "kondition-training", "vollstaendige-handlung", "experiment", "sprechen", "text-medienanalyse", "diagnostizieren-foerdern", "spielbasiert", "design-zyklus", "erfahrung", "simulation", "rezeption", "aufgabenbasiert", "quellenarbeit", "peer-review-feedback", "pruefungsvorbereitung", "flipped-qa", "sel-regulation", "erkundung", "recherche", "auftakt", "entscheiden", "anwendung-sicherung-transfer", "abgleich-einzelpruefung", "diagnose-nachsteuerung", "sicherung-vor-anwendung", "angebot-unter-drei"); z. B. "vollstaendige-handlung" für eine berufliche Handlung nach dem Modell der vollständigen Handlung.
+- "begleitziel": was nebenbei gefördert werden soll ("sprache" (Fach- und Bildungssprache), "sozial" (Soziales Lernen), "selbstregulation" (Selbstregulation)); es wählt nie die Kette.
+- "raum": der Raumtyp der Stunde ("klassenraum" (Klassen- oder Seminarraum), "hoersaal" (Hörsaal), "bewegungsraum" (Sporthalle, Sportplatz), "fachraum-nawi" (Fachraum Naturwissenschaften), "musikraum" (Musikraum), "werkraum" (Kunst- oder Werkraum, Werkstatt), "lehrkueche" (Lehrküche), "computerraum" (Computerraum), "draussen" (Außengelände), "ausserschulisch" (Außerschulischer Ort, Arbeitsplatz im Betrieb), "digital" (Digitaler Raum), "fachraum" (Fachraum oder Werkstatt)); Eigenschaften des Raums darüber hinaus in "raumBietet".
+- "ohneSchrift": ["lesen"] und/oder ["schreiben"], wenn die Lernenden (noch) nicht lesen oder schreiben können.
+- "termine": Anzahl der Termine (Sitzungen, Stunden) einer Einheit, wenn genannt.
+- "nachweis": woran sich der Lernerfolg zeigen soll ("schriftlich" (schriftlich), "muendlich" (mündlich), "praktisch" (praktisch), "produkt" (Produkt)).
+- "planungsprofil": nur wenn der Rahmen ausdrücklich genannt ist ("schule" (Schule), "berufsschule" (Berufsschule), "betrieb" (Betrieb), "hochschule" (Hochschule), "erwachsenenbildung" (Erwachsenenbildung)); sonst folgt es aus der Bildungsstufe.
+- "bewertet": true, wenn die Stunde oder ihr Ergebnis benotet wird; "einheit": die größere Einheit (Lernfeld, Unterrichtsreihe, Modul).
+- Wenn ein didaktischer Ansatz erwähnt wird (z. B. problemorientiertes Lernen -> ["forschend"], kooperatives Lernen -> ["kooperativ"], direkte Instruktion -> ["instruktion"]), setze das Array "ansatz".
+- Wenn nur eine einzelne Phase gesucht wird (z. B. Einstieg, Sicherung, Diagnose), setze "modus": "phase" und die passende "lernfunktion".
+- Was du nicht aus dem Text liest, lässt du weg; die Zuordnung nennt fehlende Pflichtangaben selbst.
+
+Schema:
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://w3id.org/fmt/anfrage.schema.json",
+  "title": "FMT-Anfrage",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "text": {
+      "description": "Anfrage in freiem Text; ausdrücklich gesetzte Felder haben Vorrang",
+      "type": "string"
+    },
+    "modus": {
+      "description": "phase: Bausteine für eine Phase; ablauf: geprüfter Ablauf für einen Zieltyp",
+      "enum": [
+        "phase",
+        "ablauf"
+      ]
+    },
+    "zieltyp": {
+      "description": "Zieltyp des Ablaufs; legt die Funktionskette fest",
+      "enum": [
+        "konzeptaufbau",
+        "prozedur",
+        "problemloesen",
+        "faktenwissen",
+        "fuenf-e",
+        "pbl-siebensprung",
+        "direkte-instruktion",
+        "kooperatives-lernen",
+        "produktion",
+        "projektlernen",
+        "urteilsbildung",
+        "fertigkeit-bewegung",
+        "kondition-training",
+        "vollstaendige-handlung",
+        "experiment",
+        "sprechen",
+        "text-medienanalyse",
+        "diagnostizieren-foerdern",
+        "spielbasiert",
+        "design-zyklus",
+        "erfahrung",
+        "simulation",
+        "rezeption",
+        "aufgabenbasiert",
+        "quellenarbeit",
+        "peer-review-feedback",
+        "pruefungsvorbereitung",
+        "flipped-qa",
+        "sel-regulation",
+        "erkundung",
+        "recherche",
+        "auftakt",
+        "entscheiden",
+        "anwendung-sicherung-transfer",
+        "abgleich-einzelpruefung",
+        "diagnose-nachsteuerung",
+        "sicherung-vor-anwendung",
+        "angebot-unter-drei"
+      ]
+    },
+    "zielart": {
+      "description": "Art des Lernziels; daraus folgt der Zieltyp. Die alten Wissensart-Codes werden weiter angenommen.",
+      "enum": [
+        "fakten",
+        "konzepte",
+        "prozeduren",
+        "problemloesen",
+        "bewegung",
+        "kondition",
+        "urteilen",
+        "gestalten",
+        "handlung",
+        "erfahrung",
+        "simulation",
+        "rezeption",
+        "metakognitiv",
+        "einstellungen",
+        "psychomotorik"
+      ]
+    },
+    "ansatz": {
+      "description": "Bevorzugter didaktischer Ansatz / Lernform (z. B. problemorientiert, kooperativ, forschend)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "instruktion",
+          "kooperativ",
+          "forschend",
+          "offen",
+          "diskurs",
+          "kreativ",
+          "visualisierung",
+          "uebung",
+          "diagnose-feedback",
+          "reflexion",
+          "spiel-simulation",
+          "digital-ki"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "lernfunktion": {
+      "description": "Was die Phase leisten soll",
+      "type": "array",
+      "items": {
+        "enum": [
+          "orientierung",
+          "erwerb",
+          "verstehen",
+          "problemloesen",
+          "konsolidierung",
+          "anwendung",
+          "metakognition",
+          "diagnose"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "anleitung": {
+      "description": "Gewünschter Anleitungsgrad (explizit, geleitet, offen)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "explizit",
+          "geleitet",
+          "offen"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "engagement": {
+      "description": "Gewünschter Engagementmodus (passiv, aktiv, konstruktiv, interaktiv)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "passiv",
+          "aktiv",
+          "konstruktiv",
+          "interaktiv"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "interaktion": {
+      "description": "Gewünschte Sozialform / Interaktion (Einzel, Partner, Kleingruppe, Plenum)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "einzel",
+          "partner",
+          "kleingruppe-unstrukturiert",
+          "kleingruppe-kooperativ",
+          "plenum-lehrergeleitet",
+          "plenum-lernendengeleitet"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "reichweite": {
+      "description": "Gewünschte Granularität / Reichweite (R1 Interaktion bis R4 Kurs)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "weltbezug": {
+      "description": "Gewünschter Weltbezug (Gegenstand, Selbst, Andere, Gesellschaft)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "gegenstand",
+          "selbst",
+          "andere",
+          "gesellschaft"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "repraesentation": {
+      "description": "Gewünschte Repräsentationsform / FMT 3.0 F24 (enaktiv, ikonisch, symbolisch)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "enaktiv",
+          "ikonisch",
+          "symbolisch"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "feedback": {
+      "description": "Gewünschte Feedbackform / FMT 3.0 F31/F33 (Peer, Selbstkontrolle, Lehrkraft, unmittelbar, formativ …)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "fb-lehrkraft",
+          "peer",
+          "selbstkontrolle",
+          "system",
+          "unmittelbar",
+          "verzoegert",
+          "aufgabenebene",
+          "prozessebene",
+          "selbstregulationsebene",
+          "fb-kr",
+          "fb-kcr",
+          "fb-elaboriert",
+          "formativ",
+          "summativ",
+          "diagnostisch",
+          "bn-kriterial",
+          "bn-individuell",
+          "bn-sozial"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "sequenz": {
+      "description": "Gewünschte Sequenzlogik (Instruktion vor Problem, Problem vor Instruktion, geblockt, verschachtelt, verteilt)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "instruktion-vor-problem",
+          "problem-vor-instruktion",
+          "geblockt",
+          "verschachtelt",
+          "massiert",
+          "verteilt"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "rolle": {
+      "description": "Gewünschte Rolle der Lehrperson / FMT 3.0 F16 (Instrukteur, Moderator, Coach, Ko-Lernende …)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "instrukteur",
+          "moderator",
+          "coach",
+          "ko-lernende",
+          "ki-keine",
+          "werkzeug",
+          "tutor",
+          "feedbackgeber",
+          "dialogpartner",
+          "simulationsrolle",
+          "belehrbarer-agent",
+          "antwortgeber"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "lernzielniveau": {
+      "description": "Gewünschte Lernzielniveaustufe nach Bloom / Anderson & Krathwohl (erinnern bis erschaffen)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "erinnern",
+          "verstehen",
+          "anwenden",
+          "analysieren",
+          "bewerten",
+          "erschaffen"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "dqr": {
+      "description": "Genanntes DQR-/EQR-Niveau (dqr-1 bis dqr-8) – Kontext der Anfrage, wirkt nicht auf die Methodenwahl",
+      "type": "array",
+      "items": {
+        "enum": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7",
+          "dqr-8"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "liefert": {
+      "description": "Lernzustand, den der Baustein liefern soll",
+      "type": "array",
+      "items": {
+        "enum": [
+          "vorwissen-aktiviert",
+          "fehlvorstellungen-sichtbar",
+          "problem-erschlossen",
+          "loesungsversuche",
+          "erstwissen-ungesichert",
+          "konzept-gesichert",
+          "prozedur-gelaeufig",
+          "leistung-trainiert",
+          "wissen-konsolidiert",
+          "transfer-gezeigt",
+          "lernstand-diagnostiziert",
+          "lernen-reflektiert"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "zeitMin": {
+      "description": "Verfügbare Minuten: für die Phase oder als Zeitbudget des Ablaufs",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20000
+    },
+    "gruppe": {
+      "description": "Größe der Lerngruppe",
+      "type": "integer",
+      "minimum": 0
+    },
+    "variante": {
+      "description": "Nummer eines gleichwertigen alternativen Vorschlags (0 = Standard, 1 = nächster Vorschlag usw.)",
+      "type": "integer",
+      "minimum": 0
+    },
+    "bevorzugt": {
+      "description": "Kennungen von Methoden in einer Rangfolge von außen (z. B. FMT 3.0 nach Lernhandlung): bei ähnlicher Eignung steht eine frühere Methode vorn; im ersten Hauptschritt kommt eine davon vor andere, wenn sie dort passt; schließt nichts aus",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "handlung": {
+      "description": "Lernhandlung nach FMT 3.0 (F03, z. B. act.execute_procedure): ohne Zielart wählt sie die Kette (z. B. Verfahren ausführen → Prozeduren üben); eine angegebene Zielart oder ein genannter Zieltyp bleibt",
+      "type": "string"
+    },
+    "handlung2": {
+      "description": "Zweite Lernhandlung nach FMT 3.0 in derselben Einheit (z. B. erst vergleichen, dann begründen); ordnet nur, wählt keine Kette",
+      "type": "string"
+    },
+    "maxTechnik": {
+      "description": "Geräte, die höchstens verfügbar sind",
+      "enum": [
+        "t-keine",
+        "t-projektion",
+        "t-geteilt",
+        "t-einzeln"
+      ]
+    },
+    "ohneInternet": {
+      "description": "Keine Internetverbindung",
+      "type": "boolean"
+    },
+    "ohneKI": {
+      "description": "Keine Bausteine mit KI",
+      "type": "boolean"
+    },
+    "maxVorbereitung": {
+      "description": "Minuten für die erstmalige Vorbereitung",
+      "type": "integer",
+      "minimum": 0
+    },
+    "raumzeit": {
+      "description": "Ort und Zeit, die der Baustein erlauben muss",
+      "type": "array",
+      "items": {
+        "enum": [
+          "praesenz",
+          "distanz",
+          "synchron",
+          "asynchron"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "raum": {
+      "description": "Raum der Stunde (Klassenraum, Sporthalle, Fachraum, draußen, Hörsaal); Methoden, deren Raumbedarf er nicht deckt, scheiden aus",
+      "enum": [
+        "klassenraum",
+        "hoersaal",
+        "bewegungsraum",
+        "fachraum-nawi",
+        "musikraum",
+        "werkraum",
+        "lehrkueche",
+        "computerraum",
+        "draussen",
+        "ausserschulisch",
+        "digital",
+        "fachraum"
+      ]
+    },
+    "raumBietet": {
+      "description": "Raumeigenschaften, die der Raum abweichend vom Raumtyp bietet (z. B. Bewegungsfläche, Wandfläche)",
+      "type": "array",
+      "items": {
+        "enum": [
+          "schreibplatz",
+          "stellflaeche",
+          "bewegungsflaeche",
+          "wandflaeche",
+          "fachausstattung",
+          "aussenort"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "fachausstattungArt": {
+      "description": "Art der Fachausstattung, die der Raum bietet (Sport, Musik, Labor, Werkstatt, Küche, Rechner)",
+      "enum": [
+        "sport",
+        "musik",
+        "labor",
+        "werkstatt",
+        "kueche",
+        "rechner"
+      ]
+    },
+    "ohneSchrift": {
+      "description": "Was die Lernenden noch nicht können (lesen, schreiben); Methoden mit diesem Schriftbedarf scheiden aus",
+      "type": "array",
+      "items": {
+        "enum": [
+          "lesen",
+          "schreiben"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "termine": {
+      "description": "Anzahl der Termine (Sitzungen, Stunden) der Einheit",
+      "type": "integer",
+      "minimum": 0
+    },
+    "nachweis": {
+      "description": "Woran sich der Lernerfolg zeigen soll (schriftlich, mündlich, praktisch, Produkt); ordnet die Prüfmethode",
+      "enum": [
+        "schriftlich",
+        "muendlich",
+        "praktisch",
+        "produkt"
+      ]
+    },
+    "begleitziel": {
+      "description": "Was nebenbei gefördert werden soll (Fach- und Bildungssprache, soziales Lernen, Selbstregulation); wählt nie die Kette, ordnet nur unter gleichwertigen Methoden und schlägt einen kurzen Begleitstrang vor",
+      "type": "array",
+      "items": {
+        "enum": [
+          "sprache",
+          "sozial",
+          "selbstregulation"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "vorhanden": {
+      "description": "Lernzustände, die die Lerngruppe schon erreicht hat",
+      "type": "array",
+      "items": {
+        "enum": [
+          "vorwissen-aktiviert",
+          "fehlvorstellungen-sichtbar",
+          "problem-erschlossen",
+          "loesungsversuche",
+          "erstwissen-ungesichert",
+          "konzept-gesichert",
+          "prozedur-gelaeufig",
+          "leistung-trainiert",
+          "wissen-konsolidiert",
+          "transfer-gezeigt",
+          "lernstand-diagnostiziert",
+          "lernen-reflektiert"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "vorwissen": {
+      "description": "Vorwissen zum Zielgegenstand",
+      "enum": [
+        "gering",
+        "mittel",
+        "hoch"
+      ]
+    },
+    "komplexitaet": {
+      "description": "Komplexität des Inhalts für die Lerngruppe (gering, mittel, hoch); Methoden mit hoher Eigenverantwortung warnen bei hoher Komplexität",
+      "enum": [
+        "gering",
+        "mittel",
+        "hoch"
+      ]
+    },
+    "sprachniveau": {
+      "description": "Sprachniveau der ganzen Lerngruppe (A1 bis C2); nicht für eine Teilgruppe angeben",
+      "enum": [
+        "a1",
+        "a2",
+        "b1",
+        "b2",
+        "c1",
+        "c2"
+      ]
+    },
+    "lehrende": {
+      "description": "Anzahl der Lehrenden oder Begleitpersonen im Raum (Teamteaching: 2)",
+      "type": "integer",
+      "minimum": 0
+    },
+    "thema": {
+      "description": "Thema der Stunde in freiem Text; ergänzt oder ersetzt das aus dem Text gelesene Thema",
+      "type": "string"
+    },
+    "einheit": {
+      "description": "Einheit, zu der die Stunde gehört (z. B. Lernfeld 3, Unterrichtsreihe zu Ökologie, Modul Datenanalyse)",
+      "type": "string"
+    },
+    "bewertet": {
+      "description": "Die Stunde oder ihr Ergebnis wird benotet oder bewertet",
+      "type": "boolean"
+    },
+    "bildungsstufe": {
+      "description": "Bildungsstufe",
+      "enum": [
+        "primar",
+        "sek1",
+        "sek2",
+        "berufsbildung",
+        "hochschule",
+        "erwachsenenbildung"
+      ]
+    },
+    "ausgangspunkt": {
+      "description": "Ausgangspunkt der Stunde: wovon die Hauptarbeit ausgeht (Sachfrage, Erfahrung, Problem oder Fall, Streitfrage, Werk, Vorhaben, Können, Lernstand). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt",
+      "enum": [
+        "sachfrage",
+        "erfahrung",
+        "problemfall",
+        "streitfrage",
+        "werk",
+        "vorhaben",
+        "koennen",
+        "lernstand"
+      ]
+    },
+    "arbeitsgegenstand": {
+      "description": "Arbeitsgegenstand der Stunde: woran die Lernenden hauptsächlich arbeiten. Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt",
+      "enum": [
+        "sachinformation",
+        "werk-medium",
+        "quelle-daten",
+        "fall-problem",
+        "positionen",
+        "versuch",
+        "ort-umgebung",
+        "aufgaben",
+        "sprache",
+        "koerper",
+        "eigenes-produkt",
+        "produkte-anderer",
+        "eigenes-erleben",
+        "eigenes-lernen"
+      ]
+    },
+    "hauptarbeitsform": {
+      "description": "Hauptarbeitsform der Stunde: was die Lernenden die meiste Zeit tun. Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt",
+      "enum": [
+        "zuhoeren-erarbeiten",
+        "lesen-deuten",
+        "diskutieren-abwaegen",
+        "experimentieren",
+        "erkunden",
+        "ueben-anwenden",
+        "trainieren",
+        "sprechen-ueben",
+        "gestalten-bauen",
+        "spielen-regeln",
+        "rollenspiel-planspiel",
+        "recherchieren-praesentieren",
+        "austauschen-reflektieren"
+      ]
+    },
+    "stundenprodukt": {
+      "description": "Produkt der Stunde: was am Ende der Hauptarbeit steht. Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt",
+      "enum": [
+        "ergebnissicherung",
+        "loesung",
+        "eigenes-werk",
+        "gemeinsames-vorhaben",
+        "urteil",
+        "keines"
+      ]
+    },
+    "stundenfunktion": {
+      "description": "Funktion der Stunde im Lernweg (Einführung, Erarbeitung, Üben, Vertiefung, Transfer, Prüfungsvorbereitung, Diagnose). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt",
+      "enum": [
+        "einfuehrung",
+        "erarbeitung",
+        "ueben",
+        "vertiefung",
+        "transfer",
+        "pruefungsvorbereitung",
+        "diagnose"
+      ]
+    },
+    "sozialform": {
+      "description": "Sozialform der Hauptarbeit in der Stunde (Plenum, einzeln, Partner, Gruppen gleich oder arbeitsteilig, Stationen). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt",
+      "enum": [
+        "plenum",
+        "einzeln",
+        "partner",
+        "gruppen-gleich",
+        "gruppen-arbeitsteilig",
+        "stationen"
+      ]
+    },
+    "vorlauf": {
+      "description": "Vorlauf: ob die Lernenden den Input vor der Stunde selbst aufgenommen haben (Selbstlernphase, z. B. Flipped Classroom). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt",
+      "enum": [
+        "keiner",
+        "selbstlernphase"
+      ]
+    },
+    "planungsprofil": {
+      "description": "Planungsprofil: Begriffe und Module des Entwurfs; ohne Angabe folgt es aus Bildungsstufe und Text",
+      "enum": [
+        "schule",
+        "berufsschule",
+        "betrieb",
+        "hochschule",
+        "erwachsenenbildung"
+      ]
+    },
+    "fachbereich": {
+      "description": "Fächergruppe des Unterrichts; fachtypische Methoden werden bevorzugt, ungeeignete zurückgestellt",
+      "enum": [
+        "mathe-informatik",
+        "nawi-technik",
+        "sprachen",
+        "gesellschaft",
+        "aesthetik",
+        "sport",
+        "beruf-praxis"
+      ]
+    }
+  }
+}

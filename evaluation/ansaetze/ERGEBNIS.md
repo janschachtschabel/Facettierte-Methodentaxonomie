@@ -57,6 +57,9 @@ Das zwölfwertige Ansatzfeld liest GeistBERT in 54,5 % genau wie Opus, Sonnet in
   wenn auch in getrennten Aufrufen. Das kann den Zusammenhang verstärken.
 - **Mit wirklich gelesenem Ansatz nein:** Nennt Haiku die Familie, sinkt der Anteil passender Ketten um 3,0 Punkte (−5,6 bis −0,4), bei Sonnet um 1,2 (−3,7 bis 1,2, nicht gesichert).
   Der Ansatz geht deshalb nicht in die Kettenwahl ein.
+- **Auch als Stichentscheid nicht gesichert:** Nur bei knapper Wahl zwischen zwei Ketten den genannten Ansatz entscheiden zu lassen, ändert 31 bis 38 von 400 Fällen. Über alle
+  Fälle sind das −0,2 Punkte mit Haiku (−2,2 bis 1,8) und +0,8 mit Sonnet (−1,0 bis 2,5), jeweils zusammen mit GeistBERT. Selbst mit dem von Opus gelesenen Ansatz sind es nur 1,2
+  bis 2,0. Der Stichentscheid ist deshalb nicht eingebaut (`ergebnisse/knappe-ketten.json`).
 
 ## Lücken im Register
 
@@ -67,7 +70,7 @@ gehören zu den sechs häufigsten Ansätzen. In 91 Fällen (3,6 %) passt keiner 
 
 - Ein einzelner Vorschlag reicht nicht (74,6 statt 75 %), zwei Vorschläge schon (86,6 statt 85 %). Auch GeistBERT allein erreicht das mit 86,5 %.
 - Der Vorschlag entsteht aus den neun Merkmalen und dem Ansatzfeld und nennt die Merkmale, die ihn tragen. An der Kettenwahl ändert er nichts.
-- Nennt ein Sprachmodell den Ansatz zusätzlich selbst, steigt der Wert auf 92 bis 95 %. Das ist die nächste Stufe für die Wege mit Sprachmodell.
+- Nennt ein Sprachmodell den Ansatz zusätzlich selbst, steigt der Wert auf 92 bis 95 %. Die Wege mit Sprachmodell nutzen das seit dem 26.12.2026 (nächster Abschnitt).
 
 ## In der App
 
@@ -79,3 +82,9 @@ zum Lernen dienten. Passt am ehesten kein Ansatz, bleibt der Vorschlag weg.
 sieben in 77,3 %, bei fünf in 66,8 %, bei drei in 52,1 % (`fehlende_merkmale.py`, `ergebnisse/fehlende-merkmale.json`; alle 2.518 Fälle einschließlich „keiner“, deshalb leicht andere
 Werte als oben). Fehlende Merkmale wie den Durchschnitt zu zählen, hilft erst bei drei oder vier bekannten und reicht auch dort nicht. An der ausgelieferten Kettentabelle geprüft, bringt
 das nichts (−0,9 bis 0,0 Punkte, nicht gesichert), sie bleibt unverändert.
+
+**Direkte Nennung durch ein Sprachmodell.** Im Weg mit Sprachmodell liest das Modell neben den neun Merkmalen den Ansatz selbst (Anfragefeld `ansatzfamilie`, höchstens zwei).
+Die Nennung zählt neben der Tabelle zur Hälfte, bei zwei Nennungen zu gleichen Teilen; der Vorschlag nennt weiter die Merkmale und sagt dazu, dass das Modell ihn nennt. API und
+MCP arbeiten genauso, dort liest das Modell der Nutzenden. Alle Werte mit Erklärung und Leseregeln stehen dafür an einer Stelle, dem Merkmalsblatt (`GET /api/stundenmerkmale`,
+`describe_vocabulary` mit `feld: "stundenmerkmale"`), dasselbe Blatt geht an das Sprachmodell der App. Offen: Die Zahlen oben stammen aus getrennten Leseaufträgen, einem für die
+Merkmale und einem für den Ansatz. Die App stellt beides in einem Auftrag; ob das gleich gut liest, ist noch nicht gemessen.

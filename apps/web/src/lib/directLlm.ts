@@ -257,45 +257,21 @@ export async function runDirectTranslate(byok: ByokSettings, text: string, felde
 
   const raw = await callBrowserDirectChat(byok, briefing.llmBriefing.systemPrompt, briefing.llmBriefing.userPrompt, {
     jsonMode: true,
-    maxTokens: 1200,
+    maxTokens: briefing.llmBriefing.maxTokens ?? 1600,
     timeoutMs: 45000
   });
   const parsed = extractJsonObject(raw);
   if (!parsed) throw new Error('Das eigene LLM hat kein gültiges JSON geliefert.');
-  delete parsed.text;
-  // The matcher reads the text as in the rule path; the LLM fields are explicit and take precedence.
-  const merged = { ...parsed, ...felder, text };
-  const matchRes = await fetch('/api/match', {
+  // The server reads the answer as it reads its own model's: invented codes cost only their field, the set fields win,
+  // and its own reader counts next to the model.
+  const res = await fetch('/api/assistant/briefing', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(merged)
+    body: JSON.stringify({ task: 'translate-auswerten', payload: { ...felder, text, antwort: parsed } })
   });
-  const ergebnis = await matchRes.json();
-  if (!matchRes.ok) {
-    // Graceful fallback to pre-classified match if model invented an enum
-    const fbRes = await fetch('/api/match', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...felder, text })
-    });
-    const fb = await fbRes.json();
-    return {
-      quelle: 'regeln-fallback' as const,
-      gecacht: false,
-      hinweis: 'Eigenes LLM nutzte unbekannten Code – deterministische Regel-Zuordnung verwendet.',
-      erkanntesFach: briefing.erkanntesFach,
-      erkanntesThema: briefing.erkanntesThema,
-      ergebnis: fb
-    };
-  }
-  return {
-    quelle: 'llm' as const,
-    gecacht: false,
-    erkanntesFach: briefing.erkanntesFach,
-    erkanntesThema: briefing.erkanntesThema,
-    anfrage: merged,
-    ergebnis
-  };
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.fehler || 'Zuordnung fehlgeschlagen.');
+  return json;
 }
 
 export async function runDirectElaborate(byok: ByokSettings, payload: Record<string, unknown>) {
