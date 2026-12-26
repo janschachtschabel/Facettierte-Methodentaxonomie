@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import os
 import subprocess
@@ -8,6 +9,7 @@ import unittest
 WURZEL = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 
 
+@unittest.skipUnless(importlib.util.find_spec('sklearn'), 'scikit-learn fehlt')
 class TrainiereAnsatzwerte(unittest.TestCase):
     def test_tabelle_mit_namen_aus_dem_register(self):
         with tempfile.TemporaryDirectory() as o:
