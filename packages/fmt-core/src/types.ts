@@ -783,6 +783,11 @@ export interface MatchRequest {
   ansatz?: string | string[];
   /** Didactic approach of the register named directly (up to two ids, or keiner): counts half in ansatzVorschlaege. */
   ansatzfamilie?: string | string[];
+  /**
+   * Chain a language model holds to fit the text (up to two ids, the better first). It never decides: where it differs
+   * from the choice by the lesson features, it comes first in weitereKetten.
+   */
+  kettennennung?: string | string[];
   lernfunktion?: string | string[];
   anleitung?: string | string[];
   engagement?: string | string[];
@@ -997,7 +1002,7 @@ export interface AblaufMatchResult extends MatchHead {
    * Other sequences to choose from (as zieltyp). Chosen from the lesson features, the next best come first, with their
    * probability and the features that speak for them.
    */
-  weitereKetten?: Array<{ id: string; label: string; p?: number; gruende?: string[] }>;
+  weitereKetten?: Array<{ id: string; label: string; p?: number; gruende?: string[]; /** Named by the language model (kettennennung). */ genannt?: true }>;
   /** The first of weitereKetten fits almost as well as the chosen sequence: offer both. */
   kettenWahlKnapp?: boolean;
   /**

@@ -15,6 +15,7 @@ const FELDER: Record<string, { label?: string; vokabular?: string; typ?: Feldtyp
   text: { label: 'Anfrage in freiem Text' },
   modus: { label: 'Planungsmodus', vokabular: 'anfrage:modus' },
   zieltyp: { label: 'Zieltyp (Ablaufmuster)', vokabular: 'ablaufmuster' },
+  kettennennung: { label: 'Vom Sprachmodell genannter Ablauf', vokabular: 'ablaufmuster' },
   liefert: { label: 'Lernzustand, den die Methode liefern soll', vokabular: 'lernzustand' },
   begleitziel: { label: 'Begleitziel', vokabular: 'begleitziel' },
   handlung: { label: 'Lernhandlung', vokabular: 'actions' },
