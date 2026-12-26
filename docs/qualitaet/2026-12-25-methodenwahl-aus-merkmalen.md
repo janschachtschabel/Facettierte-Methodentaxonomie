@@ -78,18 +78,50 @@ Sonnet 5.6 sah je Szenario beide Pläne ohne Kennzeichnung in zufälliger Reihen
 
 ### 6.1 Alltagsmethoden, die nie im Plan standen
 
-Hinweis aus dem Nachbildungstest: „Ergebnissicherung im Plenum“ ist in echten Stunden die häufigste Methode und stand in keinem Plan. Abgestimmt wurde nicht an dessen Fällen, sondern an den 300 Kurzanfragen (Satz q). Die 710 Testfälle blieben unberührt.
+Hinweis aus dem Nachbildungstest: „Ergebnissicherung im Plenum“ ist in echten Stunden die häufigste Methode und stand in keinem Plan. Abgestimmt wurde an den 300 Kurzanfragen (Satz q), nicht an dessen Fällen. Die 710 Testfälle blieben unberührt.
 
-- **Ursache:** Der Eintrag trug „spezialisiert“ mit der pauschalen Begründung „Synthetischer Entwurf, nur bei explizitem Anlass“. Das Merkmal ist für anlassgebundene Formate gedacht. Dazu fehlte der Zielzustand „Wissen konsolidiert“, obwohl die Lernfunktion Konsolidierung ist.
-- **Korrigiert:** Ergebnissicherung im Plenum (nicht spezialisiert, führt auch zu „Wissen konsolidiert“, setzt nur erstes Wissen voraus), Vermutungen sammeln (nicht spezialisiert), Klassendiskussion (führt auch zu „Konzept gesichert“, passend zur Lernfunktion Verstehen).
-- **Erster Blindvergleich:** 19 neu, 15 alt (34 geänderte Pläne). In der Sicherung gewann die Ergebnissicherung drei von vier Fällen, in der Wiederkehr in Folgestunden verlor sie fünf von sechs: Sie trägt Ergebnisse zusammen, ruft aber nichts verteilt ab. Selbstabgleich mit Referenz, ebenfalls freigegeben, lag bei 16 zu 10 und bleibt deshalb zurückhaltend.
-- **Neue Regel:** Für die Wiederkehr in Folgestunden kommen Methoden, deren Sequenz nur „massiert“ ist, zuletzt. Das betrifft auch Partnerarbeit und Feynman-Methode; an ihre Stelle treten meist Freier Abruf, Abrufquiz und Nummerierte Köpfe.
-- **Zweiter Blindvergleich:** 34 neu, 8 alt (42 geänderte Pläne, p < 0,001). Alle acht verlorenen Fälle betreffen Nummerierte Köpfe oder den Zweitversuch in der Wiederkehr. Beide Vergleiche nutzen denselben Entwicklungssatz, der zweite ist also keine unabhängige Bestätigung.
-- **Grenze:** Ergebnissicherung im Plenum steht jetzt in 4 von 300 Plänen. In echten Stunden ist sie viel häufiger. Die Kette sieht nach der Erarbeitung meist Üben oder Abruf vor, die Lehrkräfte sichern im Gespräch.
+**Verlauf der Blindvergleiche** (neu : alt, Bezug ist jeweils der Stand vor PR 124, außer Zeile 3)
 
-## 7 Datenvorschläge (nicht umgesetzt)
+| Fassung | Merkmale gelesen | geändert | beurteilt | neu : alt |
+|---|---|---:|---:|---:|
+| 1 Vier Methoden freigegeben | nein | 34 | 34 | 19 : 15 |
+| 2 PR 124: drei Methoden freigegeben, Regel für die Wiederkehr | nein | 42 | 42 | 34 : 8 |
+| 3 nur die Lernfunktionen aus Abschnitt 7 (Bezug PR 124) | nein | 5 | 5 | 4 : 1 |
+| 4 PR 124 und Lernfunktionen | ja | 121 | 100 | 61 : 39 |
+| 5 **Endfassung** | ja | 85 | 85 | **62 : 23** (p < 0,001) |
 
-In den synthetischen Abläufen stehen einige Methoden überwiegend in einer anderen Lernphase, als der Katalog angibt. Zu prüfen sind Transferaufgabe (77 % Problemlösen), Partnerarbeit (48 % Anwendung), Museumsgang, Blitzlicht und Feedbackmethoden (Konsolidierung), Lückentext (Anwendung) sowie Satzmuster und Redemittel (ohne Lernfunktion).
+- **Korrektur an PR 124:** Dessen Vergleich lief ohne gelesene Merkmale. In der App liest das Textmodell sie mit, dann ändert PR 124 rund dreimal so viele Pläne. Zeile 4 zeigt zwei Fehlgriffe: Ergebnissicherung verdrängte im Schritt „Konsolidieren“ die Nummerierten Köpfe (5 gewonnen, 14 verloren), Klassendiskussion diente dem Wissenserwerb (1 zu 7). Vermutungen sammeln brachte nichts (6 zu 7).
+- **Endfassung:** Klassendiskussion steht wieder wie zuvor im Katalog. Ergebnissicherung und Vermutungen sammeln werden wieder nur mit Anlass vorgeschlagen, jetzt mit fachlicher statt pauschaler Begründung. Ergebnissicherung gilt dafür als typisch für den Schritt „Ergebnis sichern und Lernstand prüfen“ nach dem Experiment (20 zu 3).
+- **Regel für die Wiederkehr in Folgestunden:** Methoden, deren Sequenz nur „massiert“ ist, kommen zuletzt. An ihre Stelle treten meist Abrufquiz, Freier Abruf und Nummerierte Köpfe; Letztere verloren in Zeile 5 in 7 von 8 Fällen.
+- **Wie oft steht sie im Plan?** In 25 von 300 Plänen mit gelesenen Merkmalen, 17 ohne. Die frühere Angabe „4 von 300“ galt nur für PR 124 ohne gelesene Merkmale.
+- **Warum seltener als in echten Stunden?** Im Schritt „Konsolidieren“ zieht die App Methoden vor, die alle aktivieren oder besser belegt sind (Abrufquiz Grad A, Ergebnissicherung Grad C). In Übungsketten ist sie ausgeschlossen, weil dort Verfahren wiederholt werden und sie laut Katalog Konzepte sichert. Viele Ketten enden mit Reflexion statt mit Sicherung. Das Blindurteil stützt die Zurückhaltung im Schritt „Konsolidieren“.
+- **Grenze:** Alle Fassungen wurden am selben Satz ausgewählt und beurteilt. Die Merkmale las dabei ein Sprachmodell, nicht GeistBERT. Eine unabhängige Bestätigung steht aus.
+- **Methoden-Gold:** 64,1 → 62,9 % akzeptabel, ungeeignet unverändert 1,5 %. Der Goldsatz vom 17.12. kennt die am 24.12. ergänzten Methoden nicht und wertet sie immer als falsch.
+
+## 7 Lernfunktionen im Katalog
+
+Verglichen wurde die Lernfunktion laut Katalog mit der Lernphase, in der eine Methode in den synthetischen Abläufen steht. Bei 19 von 54 Methoden mit mindestens 20 Nennungen fehlt eine Funktion mit 30 % oder mehr. Die Phase sagt aber, wann eine Methode vorkommt, nicht immer, was sie bewirkt. Korrigiert ist nur, was auch der Definition im Vokabular oder der Beschreibung der Methode widerspricht.
+
+**Korrigiert (Funktion ergänzt):**
+
+- Transferaufgabe: Problemlösen & Transfer. Die Definition „Wissen auf neuartige Probleme übertragen“ beschreibt sie genau, 78 % der Nennungen.
+- Partnerarbeit: Anwendung. Beschreibung „lösen eine klar umrissene Aufgabe gemeinsam“, 48 % der Nennungen.
+- Ergebnissicherung im Plenum: Verstehen. Sie führt laut Katalog zu „Konzept gesichert“, stand aber nur unter Konsolidierung.
+
+**Zweifelsfälle, nicht geändert:**
+
+| Methode | im Katalog | in den Abläufen überwiegend | Warum offen |
+|---|---|---|---|
+| Vorführung mit Rückmeldung | Anwendung, Diagnose | Konsolidierung 91 % | steht am Stundenende, zeigt aber Können |
+| Peer-Assessment, Peer-Feedback, Zwei Sterne ein Wunsch | Diagnose, Metakognition | Konsolidierung 40 bis 62 % | Rückmeldung in der Sicherungsphase |
+| Museumsgang | Anwendung, Verstehen, Diagnose | Konsolidierung 52 % | „sichert Kernaussagen“, ist aber zuerst Präsentation |
+| Kontrastvergleich | Verstehen | Orientierung 63 % | dient dort als Einstieg |
+| Ampelabfrage | Diagnose | Metakognition 60 % | Selbsteinschätzung oder Lernstand |
+| Lückentext | Konsolidierung | Anwendung 41 %, Verstehen 34 % | uneinheitlich |
+| Partnerabgleich, Prüfen mit Checkliste, Kartensortieren | Konsolidierung und andere | Anwendung 34 bis 48 % | begleitet die Anwendung, ist sie nicht |
+| Begriffe mit Gesten verankern | Konsolidierung | Konsolidierung 42 %, Erwerb 31 % | beides möglich |
+| Blitzlicht | Orientierung, Metakognition, Diagnose | Konsolidierung 44 %, Metakognition 42 % | Reflexion am Stundenende |
+| Beobachtungsbogen, Satzmuster, Stilleübung, Silben klatschen | verschieden | Anwendung oder Konsolidierung 38 bis 49 % | begleitende Hilfen oder wenige Nennungen |
 
 ## 8 Grenzen
 

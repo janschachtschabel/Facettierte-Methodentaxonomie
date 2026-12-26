@@ -15,9 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
+  "spezialisiert": true,
   "reichweite": "r1",
   "lernfunktion": [
-    "konsolidierung"
+    "konsolidierung",
+    "verstehen"
   ],
   "handlung": [
     "act.compare",

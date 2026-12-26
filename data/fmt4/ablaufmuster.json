@@ -1323,6 +1323,9 @@
           "rolle": "rand",
           "zeitanteil": 10,
           "pflicht": true,
+          "methoden": [
+            "ergebnissicherung-plenum"
+          ],
           "nachweis": true
         }
       ],

@@ -118,6 +118,14 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "method.function",
+      "wert": "anwendung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude"
+    },
+    {
       "facette": "engagement.icap",
       "wert": "interaktiv",
       "rolle": "angebot",

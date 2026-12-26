@@ -1,11 +1,15 @@
-# Drei Alltagsmethoden im Katalog korrigiert (25.12.2026)
+# Alltagsmethoden im Katalog korrigiert (25.12.2026)
 
-Anlass: Die Methoden standen in echten Stunden häufig, in den Plänen der App nie. Die Angaben bleiben `review: entwurf`.
+Anlass: Die Methoden stehen in echten Stunden häufig, in den Plänen der App kaum. Die Angaben bleiben `review: entwurf`.
 
-| Methode | vorher | jetzt | Grund |
-|---|---|---|---|
-| Ergebnissicherung im Plenum | spezialisiert; führt zu „Konzept gesichert“; setzt Lösungsversuche voraus | nicht spezialisiert; führt auch zu „Wissen konsolidiert“; setzt erstes, ungesichertes Wissen voraus | Lernfunktion ist Konsolidierung; fachübergreifend, braucht keinen besonderen Anlass |
-| Vermutungen sammeln | spezialisiert | nicht spezialisiert | fachübergreifender Einstieg, braucht keinen besonderen Anlass |
-| Klassendiskussion | führt zu „Problem erschlossen“ | führt auch zu „Konzept gesichert“ | Lernfunktion ist Verstehen; kein Hauptschritt endet bei „Problem erschlossen“ |
+| Eintrag | Änderung | Grund |
+|---|---|---|
+| Ergebnissicherung im Plenum | führt auch zu „Wissen konsolidiert“; setzt erstes, ungesichertes Wissen voraus statt Lösungsversuche; Lernfunktion Verstehen ergänzt; Zurückhaltung fachlich begründet | Angaben widersprachen sich |
+| Vermutungen sammeln | Zurückhaltung fachlich statt pauschal begründet | braucht eine offene Frage oder ein Phänomen |
+| Transferaufgabe | Lernfunktion Problemlösen & Transfer ergänzt | entspricht der Definition im Vokabular |
+| Partnerarbeit | Lernfunktion Anwendung ergänzt | gemeinsames Lösen einer Aufgabe |
+| Kette Experiment, Schritt „Ergebnis sichern und Lernstand prüfen“ | Ergebnissicherung im Plenum als typische Methode | im Blindvergleich 20 zu 3 |
 
-Wirkung und Blindvergleich: `docs/qualitaet/2026-12-25-methodenwahl-aus-merkmalen.md`, Abschnitt 6.1.
+PR 124 hatte Ergebnissicherung und Vermutungen sammeln ganz freigegeben und Klassendiskussion um „Konzept gesichert“ ergänzt. Beides ist nach dem Blindvergleich mit gelesenen Merkmalen zurückgenommen.
+
+Messungen und Zweifelsfälle: `docs/qualitaet/2026-12-25-methodenwahl-aus-merkmalen.md`, Abschnitte 6.1 und 7.
