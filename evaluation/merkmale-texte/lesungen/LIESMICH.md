@@ -51,3 +51,21 @@ JSON oder fehlenden Fällen.
 Verstöße je Lesung, Merkmal und Art: H1 aktivitaet: keine Grundlage 14.
 
 T1-H1n bis T3-H1n entfallen: Die verworfenen ersten Antworten von H1 sind nicht gespeichert.
+
+## Große Annotation
+
+Stand 8cf7808e: G1 bis G3, 15 Texte je Aufruf, Aufwand low, bis zu 9 Aufrufe zugleich. GE: die 2.712 Trainingsfälle ohne Abläufe, Sonnet,
+Seeds 901 bis 903. GW: die 515 weiteren WLO-Einträge (faelle-wlo-weitere.txt, Text = Kurzanfrage aus der WLO-Auswertung), Sonnet, Seeds 901
+bis 903. GH: die 400 dev-Fälle und die 1.000 Fälle von Teil B, Haiku, Seeds 911 bis 913. GA: die 27.826 Kurzanfragen aus Abläufen des
+Trainingsteils, Sonnet, Portionen aus portionen.py (Stand 32362ac2, Startwert 42), innerhalb der Portion mit random.Random(921) gemischt.
+GZ: dasselbe für die 6.863 zurückgehaltenen Abläufe (Auswahl und Test), getrennt, nie zum Training. GA- und GZ-Etiketten liegen nur lokal.
+Kein Testfall, kein Fall mit dem Text eines Testfalls, kein KI-Vorbehalt (GW geprüft); GA ohne die 6.863 zurückgehaltenen. Eingelesen mit
+`bau.pruefe`; wiederholt nur bei unlesbarem JSON oder fehlenden Fällen.
+
+| Datei | Zeilen | fehlen | Merkmale mit Angabe je Fall | Verstöße | Fälle mit Verstoß | ohne lesbare Antwort | Aufrufe | Tokens Eingabe | davon aus dem Cache | Tokens Ausgabe | letzter Aufruf | Wochenkontingent danach | SHA-256 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---|
+| GE-G1.jsonl | 2712 | 0 | 10.1 | 0 | 0 | 0 | 181 | 1213719 | 671040 | 529495 | 22:39 | 65 % | `cc1b307cc59e8b8e65a3074c96c81ba4550a8b0430d5a466e5d03b42a689c733` |
+| GE-G2.jsonl | 2712 | 0 | 8.4 | 0 | 0 | 1 | 182 | 1227657 | 683456 | 440805 | 22:46 | 66 % | `60c35080c9a7843bb366191fb8e708af9fa151e21effc5681bd0f783ae5ce3bb` |
+| GE-G3.jsonl | 2712 | 0 | 5.1 | 2 | 2 | 0 | 181 | 1240053 | 697500 | 295953 | 22:52 | 66 % | `d12a62ccc4cb18c15c767e887dc3da7abceedbd30038375484d95edf14dd0967` |
+
+- GE: 8136 Zeilen, 4947682 Tokens, 1824 Tokens je Fall (alle drei Blöcke). Häufigste Verstöße: ? (unbekannt) 1, gruppenbildung (keine Grundlage) 1.

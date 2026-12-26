@@ -70,4 +70,13 @@ Der Anteil jeder Kette weicht in keinem Teil um mehr als 0,7 Punkte vom Gesamtbe
 Erwarteter Verbrauch: rund 2.100 Tokens je Fall. Am 26.12. ließen sich mindestens 3,5 Mio. Sonnet-Tokens je Prozentpunkt des Wochenkontingents messen. Höchstens nötig sind also etwa
 2 Punkte für die echten Stunden samt der 515 weiteren, 17 für den Trainingsteil und 4 für Auswahl und Test, zusammen 23.
 
+### Stand: echte Stunden und geschriebene Anfragen (26.12.2026)
+
+2.712 Fälle, G1 bis G3 mit Sonnet, 2 Verstöße, 1.824 Tokens je Fall. Lesungen `GE-G1` bis `GE-G3`.
+
+- Am häufigsten genannt: Facharbeitsweise (92 %), Anlass (91 %), Stoffumfang (89 %), Kompetenzbereich (85 %), Material (78 %).
+- Selten genannt: Sicherung (4,5 %), Rückmeldeform (5,5 %), Unterstützung (6,8 %), Beurteilung (7,7 %), Vorliebe (8,1 %). Hier entscheiden die Abläufe und die Lesung von Haiku, ob
+  GeistBERT sie lernen kann.
+- Nie gewählt: „vergleich-dann-einzeln“ (Sicherung), „keine“ (Rückmeldung), „zufall“ und „frei“ (Gruppenbildung), „keiner“ (Aufhänger), „freispiel“ (Spielform).
+
 Alle Lesungen sind Urteile eines Sprachmodells, nicht von Menschen geprüft.
