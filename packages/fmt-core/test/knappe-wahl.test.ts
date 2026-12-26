@@ -43,4 +43,11 @@ describe('Weitere Abläufe zur Wahl aus den Merkmalen', () => {
   it('eine gewählte Kette ist nie knapp', () => {
     expect(plane({ ...KLAR, zieltyp: 'konzeptaufbau' }).kettenWahlKnapp).toBeUndefined();
   });
+
+  it('nennt neben einer gewählten Kette zuerst, was nach den Merkmalen besser passt', () => {
+    const r = plane({ ...KLAR, zieltyp: 'konzeptaufbau' });
+    expect(r.kette?.id).toBe('konzeptaufbau');
+    expect(r.weitereKetten![0]).toMatchObject({ id: 'experiment', p: expect.any(Number) });
+    expect(r.weitereKetten![0].gruende!.length).toBeGreaterThan(0);
+  });
 });

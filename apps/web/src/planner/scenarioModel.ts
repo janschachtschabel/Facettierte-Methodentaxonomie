@@ -11,7 +11,9 @@ import {
   profilBegriffe,
   regelmeldungenFuerEntwurf,
   scoreDifferentiationMatrix,
+  teilgruppenAusText,
   waehlePlanungsprofil,
+  type AdaptGroupInput,
   type Arrangement,
   type Entwurf,
   type EntwurfPhase,
@@ -49,6 +51,8 @@ export interface LearnerGroup {
    * the others only order the matrix. Undefined: every value in matrixValues counts.
    */
   genannt?: string[];
+  /** Satzteil des Textes, aus dem die Gruppe gelesen ist; fehlt bei von Hand gewählten Gruppen. */
+  beleg?: string;
 }
 
 export interface StepDiffSuggestion {
@@ -196,6 +200,29 @@ export const QUICK_DIFF_GROUP_TEMPLATES: QuickDiffGroupTemplate[] = QUICK_LEARNE
   matrixValues: { ...p.selectedValues },
   kern: [...p.kern]
 }));
+
+/** Eine erkannte oder aus der Rückfrage gewählte Gruppe als Teilgruppe des Baukastens. */
+export function lerngruppeAus(g: Pick<AdaptGroupInput, 'id' | 'label' | 'count' | 'personaId' | 'selectedValues' | 'genannt' | 'beleg'>): LearnerGroup {
+  const vorlage = QUICK_DIFF_GROUP_TEMPLATES.find((t) => t.id === g.id);
+  return {
+    id: g.id,
+    label: g.label,
+    profile: vorlage?.profile ?? g.label,
+    focus: vorlage?.focus ?? (g.id === 'sprache' ? 'sprachsensibel' : 'basis'),
+    active: true,
+    count: g.count,
+    personaId: g.personaId,
+    matrixValues: g.selectedValues || {},
+    ...(g.genannt ? { genannt: g.genannt } : {}),
+    ...(g.beleg ? { beleg: g.beleg } : {})
+  };
+}
+
+/** Regelgruppe und die Teilgruppen, die der Text nennt; null, wenn er keine nennt. */
+export function gruppenAusText(text: string): LearnerGroup[] | null {
+  const erkannt = teilgruppenAusText(text).map(lerngruppeAus);
+  return erkannt.length ? [{ ...STANDARD_LEARNER_GROUPS[0], label: 'Regelgruppe', count: undefined }, ...erkannt] : null;
+}
 
 export const DEFAULT_LEARNER_GROUPS: LearnerGroup[] = [
   {

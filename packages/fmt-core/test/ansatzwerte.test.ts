@@ -40,6 +40,39 @@ describe('Vorschlag didaktischer Ansätze', () => {
   });
 });
 
+describe('Direkt genannter Ansatz (Sprachmodell oder Anfrage)', () => {
+  const familien = [{ id: 'approach.uebend', label: 'Übend' }, { id: 'approach.montessori', label: 'Montessori' }];
+  const { vorlauf: _, ...sechs } = sieben;
+
+  it('zählt je zur Hälfte mit den Merkmalen und ist gekennzeichnet', () => {
+    const ohne = ansatzVorschlaege(klein, sieben);
+    const r = ansatzVorschlaege(klein, sieben, {}, ['approach.uebend'], familien);
+    expect(r.map((x) => [x.id, x.genannt])).toEqual([['approach.uebend', true], ['approach.forschend', undefined]]);
+    expect(r[0].p).toBeCloseTo(0.5 + ohne[1].p / 2);
+    expect(r[1].p).toBeCloseTo(ohne[0].p / 2);
+    expect(r[0].gruende[0]).toMatchObject({ feld: 'stundenfunktion', wert: 'ueben' });
+  });
+
+  it('zwei Nennungen teilen sich die Hälfte', () => {
+    const r = ansatzVorschlaege(klein, sieben, {}, ['approach.uebend', 'approach.forschend'], familien);
+    expect(r.map((x) => x.id)).toEqual(['approach.forschend', 'approach.uebend']);
+    expect(r[0].p + r[1].p).toBeGreaterThan(0.9);
+  });
+
+  it('gilt allein, wenn zu wenige Merkmale bekannt sind, in der Reihenfolge der Nennung', () => {
+    const r = ansatzVorschlaege(klein, sechs, {}, ['approach.montessori', 'approach.uebend'], familien);
+    expect(r).toEqual([
+      { id: 'approach.montessori', label: 'Montessori', p: 0.5, gruende: [], genannt: true },
+      { id: 'approach.uebend', label: 'Übend', p: 0.5, gruende: [], genannt: true }
+    ]);
+  });
+
+  it('„keiner“ als Nennung zählt mit, allein schlägt sie nichts vor', () => {
+    expect(ansatzVorschlaege(klein, sechs, {}, ['keiner'], familien)).toEqual([]);
+    expect(ansatzVorschlaege(klein, sieben, {}, ['keiner'], familien)).toEqual([]);
+  });
+});
+
 describe('Ansatzvorschlag im Plan', () => {
   const versuch = {
     text: 'Biologie, Klasse 7, 45 Minuten. Thema: Keimung.',
@@ -71,6 +104,22 @@ describe('Ansatzvorschlag im Plan', () => {
     const { ansatzVorschlaege: _, ...rest } = mit;
     expect(rest).toEqual(ohne);
     expect((M.zuordnen({ ...versuch, zieltyp: 'prozedur' }) as any).ansatzVorschlaege).toHaveLength(2);
+  });
+
+  it('nimmt den genannten Ansatz als Anfragefeld; der Ablauf bleibt gleich', () => {
+    const ohne: any = M.zuordnen({ ...versuch });
+    const mit: any = M.zuordnen({ ...versuch, ansatzfamilie: ['approach.montessori'] });
+    expect(mit.ansatzVorschlaege[0]).toMatchObject({ id: 'approach.montessori', genannt: true });
+    const frei = ({ ansatzVorschlaege: _a, kriterien: _k, ...rest }: any) => rest;
+    expect(frei(mit)).toEqual(frei(ohne));
+    expect((M.zuordnen({ text: 'Mathe Klasse 7, 45 Minuten, Brüche', modus: 'ablauf', ansatzfamilie: 'approach.uebend' }) as any).ansatzVorschlaege).toHaveLength(1);
+    expect(() => M.zuordnen({ ...versuch, ansatzfamilie: ['approach.erfunden'] })).toThrow(/ansatzfamilie/);
+  });
+
+  it('das Anfragefeld nimmt genau die Ansatzfamilien des Registers und „keiner“', () => {
+    const register = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/fmt4/ansatzregister.json'), 'utf8')).ansaetze as Array<{ id: string; art: string }>;
+    const f = M.felder().find((x) => x.feld === 'ansatzfamilie')!;
+    expect(f.werte!.map((w) => w.code)).toEqual([...register.filter((a) => a.art === 'approach_family').map((a) => a.id), 'keiner']);
   });
 
   it('jeder Ansatz der Tabelle steht mit gleichem Namen im Register', () => {

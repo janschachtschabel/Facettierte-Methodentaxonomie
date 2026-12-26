@@ -1,0 +1,208 @@
+{
+ "faelle": 400,
+ "lernfaelle": 2118,
+ "knappe_lernfaelle": 365,
+ "g": 0.6,
+ "leser": {
+  "GeistBERT": {
+   "passend": [
+    86.0,
+    82.5,
+    89.2
+   ],
+   "knapp": 95,
+   "knapp_passend": [
+    69.5,
+    60.0,
+    77.9
+   ],
+   "knapp_eine_von_zwei": [
+    86.3,
+    78.9,
+    92.6
+   ],
+   "stichwahl": {
+    "Ansatz bekannt (Opus), g": {
+     "gewechselt": 26,
+     "passend": 87.2,
+     "gewinn_alle": [
+      1.2,
+      -0.8,
+      3.2
+     ],
+     "gewinn_knapp": [
+      5.3,
+      -3.2,
+      13.7
+     ]
+    },
+    "Ansatz bekannt (Opus), g/2": {
+     "gewechselt": 20,
+     "passend": 86.8,
+     "gewinn_alle": [
+      0.8,
+      -0.8,
+      2.5
+     ],
+     "gewinn_knapp": [
+      3.2,
+      -4.2,
+      9.5
+     ]
+    }
+   }
+  },
+  "Haiku und GeistBERT": {
+   "passend": [
+    87.5,
+    84.2,
+    90.8
+   ],
+   "knapp": 116,
+   "knapp_passend": [
+    73.3,
+    64.7,
+    81.0
+   ],
+   "knapp_eine_von_zwei": [
+    92.2,
+    87.1,
+    96.6
+   ],
+   "stichwahl": {
+    "Ansatz bekannt (Opus), g": {
+     "gewechselt": 36,
+     "passend": 89.5,
+     "gewinn_alle": [
+      2.0,
+      0.2,
+      4.0
+     ],
+     "gewinn_knapp": [
+      6.9,
+      0.0,
+      13.8
+     ]
+    },
+    "Ansatz bekannt (Opus), g/2": {
+     "gewechselt": 23,
+     "passend": 88.8,
+     "gewinn_alle": [
+      1.2,
+      -0.2,
+      3.0
+     ],
+     "gewinn_knapp": [
+      4.3,
+      -0.9,
+      10.3
+     ]
+    },
+    "Ansatz von Haiku genannt, g": {
+     "gewechselt": 38,
+     "passend": 87.2,
+     "gewinn_alle": [
+      -0.2,
+      -2.2,
+      1.8
+     ],
+     "gewinn_knapp": [
+      -0.9,
+      -7.8,
+      6.9
+     ]
+    },
+    "Ansatz von Haiku genannt, g/2": {
+     "gewechselt": 25,
+     "passend": 87.0,
+     "gewinn_alle": [
+      -0.5,
+      -2.0,
+      1.0
+     ],
+     "gewinn_knapp": [
+      -1.7,
+      -6.9,
+      3.4
+     ]
+    }
+   }
+  },
+  "Sonnet und GeistBERT": {
+   "passend": [
+    88.8,
+    85.5,
+    91.8
+   ],
+   "knapp": 108,
+   "knapp_passend": [
+    72.2,
+    63.9,
+    80.6
+   ],
+   "knapp_eine_von_zwei": [
+    88.9,
+    82.4,
+    94.4
+   ],
+   "stichwahl": {
+    "Ansatz bekannt (Opus), g": {
+     "gewechselt": 23,
+     "passend": 90.0,
+     "gewinn_alle": [
+      1.2,
+      0.0,
+      2.8
+     ],
+     "gewinn_knapp": [
+      4.6,
+      -0.9,
+      10.2
+     ]
+    },
+    "Ansatz bekannt (Opus), g/2": {
+     "gewechselt": 14,
+     "passend": 89.5,
+     "gewinn_alle": [
+      0.8,
+      -0.2,
+      2.0
+     ],
+     "gewinn_knapp": [
+      2.8,
+      -0.9,
+      7.4
+     ]
+    },
+    "Ansatz von Sonnet genannt, g": {
+     "gewechselt": 31,
+     "passend": 89.5,
+     "gewinn_alle": [
+      0.8,
+      -1.0,
+      2.5
+     ],
+     "gewinn_knapp": [
+      2.8,
+      -3.7,
+      9.3
+     ]
+    },
+    "Ansatz von Sonnet genannt, g/2": {
+     "gewechselt": 21,
+     "passend": 89.2,
+     "gewinn_alle": [
+      0.5,
+      -0.8,
+      2.0
+     ],
+     "gewinn_knapp": [
+      1.9,
+      -3.7,
+      7.4
+     ]
+    }
+   }
+  }
+ }
+}

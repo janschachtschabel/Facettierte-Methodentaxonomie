@@ -19,7 +19,9 @@ const BEDARF = {
   sehen: /^foerderbedarf-sehen-/,
   hoeren: /^foerderbedarf-hoeren-/,
   koerper: /^(?:foerderbedarf-koerperlich-|ohne-bewegung$)/,
-  fokus: /^(?:strukturierung-stark|foerderbedarf-emotional-sozial-|metakognitive-gering|lernstrategien-kaum|denkverarbeitung-langsam)/,
+  fokus: /^(?:strukturierung-stark|foerderbedarf-emotional-sozial-|metakognitive-gering|lernstrategien-kaum)/,
+  langsam: /^denkverarbeitung-langsam$/,
+  schnell: /^denkverarbeitung-schnell$/,
   beteiligung: /^(?:soziale-kompetenzen-eingeschraenkt|selbstwirksamkeit-gering)/,
   lernen: /^(?:foerderbedarf-lernen-|vorwissen-gering|leistungsniveau-gering)/,
   stark: /^(?:vorwissen-hoch|leistungsniveau-hoch)/
@@ -30,7 +32,8 @@ type Bedarf = keyof typeof BEDARF;
 /** Every help id this module can return (each has an entry in data/fmt4/regeln/teilgruppen-bedarf.json). */
 export const METHODEN_HILFE_IDS = [
   'vorlesen', 'schreibhilfe', 'redemittel', 'wortspeicher', 'vergroessert', 'mitsprechen', 'sicht', 'wege',
-  'takten', 'rolle', 'vorab-partner', 'teilschritte', 'tandem', 'vertiefung', 'experten'
+  'werkzeug', 'takten', 'schrittkarte', 'rolle', 'pflichtkern', 'weiterfuehrend', 'vorab-partner', 'loesungsbeispiel', 'teilschritte', 'tandem',
+  'vertiefung', 'experten'
 ].map((id) => `methode:${id}`);
 
 const ABBAU = {
@@ -38,6 +41,7 @@ const ABBAU = {
   schrift: 'Entfällt, wenn die Gruppe die Lese- oder Schreibaufgabe im Zeitrahmen der Klasse schafft.',
   sinne: 'Bleibt, solange die Beeinträchtigung besteht (Nachteilsausgleich).',
   fokus: 'Schrittweise zurücknehmen, wenn die Gruppe die Phase ohne Zwischenstopps durchhält.',
+  tempo: 'Entfällt, wenn die Gruppe im Zeitrahmen der Klasse fertig wird.',
   beteiligung: 'Entfällt, wenn sich die Gruppe von sich aus im Plenum beteiligt.',
   lernen: 'Entfällt, wenn die Gruppe die Aufgabe zweimal ohne die Stütze löst.',
   stark: 'Bleibt, solange die Regelaufgabe die Gruppe nicht fordert.'
@@ -62,6 +66,8 @@ export function methodenHilfen(block: Baustein, werte: Iterable<string>, dauerMi
   const schreibt = schrift.includes('schreibt');
   const inter = block.interaktion || [];
   const gespraech = inter.some((x) => x === 'partner' || x.startsWith('kleingruppe'));
+  /** Die Lernenden arbeiten selbst (allein, zu zweit, in Gruppen), sie hören nicht nur zu. */
+  const arbeitet = gespraech || inter.includes('einzel');
   const plenum = inter.some((x) => x.startsWith('plenum'));
   const raum = block.raumbedarf || [];
   const bewegung = raum.includes('bewegungsflaeche') || raum.includes('stellflaeche') || (block.aufgabe || []).includes('psychomotorik');
@@ -90,14 +96,25 @@ export function methodenHilfen(block: Baustein, werte: Iterable<string>, dauerMi
   if (bedarf.has('koerper') && bewegung) {
     add('wege', `In ${m} Wege freihalten und die Aufgabe auch im Sitzen oder mit Partnerhilfe ermöglichen`, ABBAU.sinne);
   }
+  if (bedarf.has('koerper') && (arbeitet || schreibt)) {
+    add('werkzeug', `Beim Schreiben und Hantieren in ${m}: angepasstes Werkzeug, digitale Eingabe oder mehr Zeit`, ABBAU.sinne);
+  }
   if (bedarf.has('fokus')) {
+    if (arbeitet) add('schrittkarte', `Schrittkarte zum Abhaken für ${m} am Platz, immer nur der nächste Schritt offen`, ABBAU.fokus);
     if (dauerMin > 20) add('takten', `${m} in Abschnitte mit Zwischenzielen teilen, nach jedem kurz prüfen`, ABBAU.fokus);
     if (gespraech) add('rolle', `Feste Rolle mit klarem Auftrag in ${m} (z. B. Zeitwächter, Schreiber)`, ABBAU.fokus);
+  }
+  if (bedarf.has('langsam') && arbeitet) {
+    add('pflichtkern', `In ${m} einen Pflichtkern kennzeichnen: weniger Aufgaben, gleiches Ziel, der Rest ist freiwillig`, ABBAU.tempo);
+  }
+  if (bedarf.has('schnell') && arbeitet) {
+    add('weiterfuehrend', `Weiterführende Aufgabe zu ${m} bereitlegen (gleicher Inhalt, neue Anforderung), nicht mehr vom Gleichen`, ABBAU.stark);
   }
   if (bedarf.has('beteiligung') && plenum) {
     add('vorab-partner', `Vor dem Plenum in ${m} erst mit einem Partner austauschen; Beitrag vorbereiten lassen`, ABBAU.beteiligung);
   }
   if (bedarf.has('lernen')) {
+    if (arbeitet) add('loesungsbeispiel', `Ausgearbeitetes Lösungsbeispiel und gestufte Tippkarten zu ${m}, die sich die Gruppe bei Bedarf holt`, ABBAU.lernen);
     if (dauerMin > 20 && !bedarf.has('fokus')) add('teilschritte', `Auftrag in ${m} in Teilschritte zerlegen, mit Lösungsbeispiel für den ersten`, ABBAU.lernen);
     if (gespraech) add('tandem', `In ${m} mit einem stärkeren Partner arbeiten, der erklärt`, ABBAU.lernen);
   }

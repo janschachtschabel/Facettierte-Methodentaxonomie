@@ -1,7 +1,6 @@
 import { APP_NAME, APP_UNTERZEILE } from '../appName.js';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  detectLearnerGroupsFromText,
   detectMatrixTraitsFromText,
   FMT_GUARDRAILS,
   hasAdjustmentProfile,
@@ -114,6 +113,7 @@ import {
   buildStructuredLessonText,
   extractSubjectAndTopic,
   getOerWwwUrl,
+  gruppenAusText,
   STANDARD_LEARNER_GROUPS,
   type GeneratedMaterialItem,
   type LearnerGroup,
@@ -125,6 +125,7 @@ import {
   entwurfBegriffe,
   lehrendeInfo
 } from '../planner/scenarioModel.js';
+import { TeilgruppenAusText } from '../components/TeilgruppenAusText.js';
 import {
   deleteSavedScenario,
   DIFF_HANDOFF_KEY,
@@ -1135,10 +1136,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
 
   /**
    * The sources of the current request, kept with a proposal: `ki` holds the fields a language model answered with. The
-   * path from the browser straight to the user's language model plans without the server's reader, so it names no reading.
+   * server's reader counts next to it in every path, also when the browser asks the user's language model itself.
    */
-  const leseStandJetzt = (ki?: Record<string, unknown>, ohneLeser = false): LeseStand => {
-    const sig = ohneLeser ? null : textsignaleRef.current;
+  const leseStandJetzt = (ki?: Record<string, unknown>): LeseStand => {
+    const sig = textsignaleRef.current;
     return {
       gewaehlt: buildStructuredMatchRequest({ mitSignalen: false }) as unknown as Record<string, unknown>,
       ...(ki ? { ki } : {}),
@@ -1215,32 +1216,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       setGeneratedMaterials([]);
       setAiDiffByStep({});
     }
-    // Only add differentiation subgroups automatically when explicit heterogeneity cues (DaZ, LRS, ADHS...) appear in the prompt
-    const matrixHit = detectMatrixTraitsFromText(scenarioText);
-    if (matrixHit.signals.length > 0) {
-      const det = detectLearnerGroupsFromText(scenarioText);
-      if (det.groups.length > 0) {
-        const detectedGroups: LearnerGroup[] = det.groups.map((g) => ({
-          id: g.id,
-          label: g.label,
-          profile: g.label,
-          focus: g.id === 'vertiefung' ? 'vertiefung' : g.id === 'regel' ? 'regel' : g.id === 'daz' ? 'sprachsensibel' : 'basis',
-          active: true,
-          count: g.count,
-          personaId: g.personaId,
-          matrixValues: g.selectedValues || {},
-          ...(g.genannt ? { genannt: g.genannt } : {})
-        }));
-        const hasRegel = detectedGroups.some((g) => g.focus === 'regel');
-        setGroups(
-          hasRegel
-            ? detectedGroups
-            : [{ ...STANDARD_LEARNER_GROUPS[0], label: 'Regelgruppe', count: undefined }, ...detectedGroups]
-        );
-      }
-      return matrixHit.signals.map((s) => s.trigger).slice(0, 3);
-    }
-    return [] as string[];
+    // Teilgruppen nur, wenn der Text welche nennt; sonst bleibt die Auswahl der Lehrkraft stehen.
+    const genannteGruppen = gruppenAusText(scenarioText);
+    if (genannteGruppen) setGroups(genannteGruppen);
+    return detectMatrixTraitsFromText(scenarioText).signals.map((s) => s.trigger).slice(0, 3);
   };
 
   /**
@@ -1342,7 +1321,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       syncTopicFromScenarioText(json.erkanntesFach, json.erkanntesThema);
       if (json.ergebnis) {
         setMatchResult(json.ergebnis);
-        setLeseStand(leseStandJetzt(json.anfrage ?? {}, byok.enabled && byok.directBrowser));
+        setLeseStand(leseStandJetzt(json.anfrage ?? {}));
       }
       if (json.ergebnis?.modus === 'ablauf' && json.ergebnis?.arrangement) {
         setArrangement(json.ergebnis.arrangement as Arrangement);
@@ -3474,6 +3453,13 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                 {bundle.teilgruppen.gesperrtText}
               </p>
             )}
+            <TeilgruppenAusText
+              text={scenarioText}
+              groups={groups}
+              onHinzufuegen={(g) =>
+                setGroups((alt) => [...(alt.some((x) => x.focus === 'regel') ? alt : [STANDARD_LEARNER_GROUPS[0]]).map((x) => (x.id === 'regel' ? { ...x, label: 'Regelgruppe' } : x)), g])
+              }
+            />
             <ScenarioStudioPanel
               mode="diff"
               kandidaten={kandidatenRahmen}

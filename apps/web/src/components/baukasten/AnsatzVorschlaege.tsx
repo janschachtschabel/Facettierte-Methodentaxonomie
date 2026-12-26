@@ -17,6 +17,7 @@ export function AnsatzVorschlaege({ vorschlaege }: { vorschlaege: NonNullable<Ab
               <Link to={`/katalog/ansaetze/${a.id}`}>
                 <strong>{a.label}</strong>
               </Link>
+              {a.genannt && <p>Das Sprachmodell nennt ihn direkt aus dem Text.</p>}
               {a.gruende.length > 0 && <p>Dafür sprechen: {a.gruende.join(', ')}.</p>}
             </li>
           ))}

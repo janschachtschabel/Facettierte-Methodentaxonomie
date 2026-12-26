@@ -25,6 +25,7 @@ export function planungsDaten(bundle: CatalogBundle): FmtData {
     methodenmodell: bundle.methodenmodell,
     kettenwerte: bundle.kettenwerte,
     ansatzwerte: bundle.ansatzwerte,
+    ansatzfamilien: bundle.ansatzfamilien,
     methodenwerte: bundle.methodenwerte,
     regeln: bundle.regeln ?? [],
     // Without the subgroup table no row triggers.

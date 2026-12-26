@@ -1,5 +1,5 @@
 import { modellDarf, modellKette } from './kettenmodell.js';
-import { ansatzVorschlaege } from './ansatzwerte.js';
+import { ansatzVorschlaege, KEINER } from './ansatzwerte.js';
 import { STUNDENMERKMALE, ZUSATZMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
 import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, stundeFuerWerte } from './methodenwerte.js';
@@ -367,7 +367,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       feld: 'zieltyp',
       typ: 'code',
       stufe: 1,
-      bedeutung: 'Zieltyp des Ablaufs; legt die Funktionskette fest',
+      bedeutung: 'Zieltyp des Ablaufs; legt die Funktionskette fest und übergeht die Stundenmerkmale. Nur setzen, wenn ausdrücklich ein bestimmter Ablauf gewünscht ist',
       werte: data.ketten.map((k) => ({ code: k.id, label: k.label }))
     },
     {
@@ -653,6 +653,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       bedeutung:
         'Vorlauf: ob die Lernenden den Input vor der Stunde selbst aufgenommen haben (Selbstlernphase, z. B. Flipped Classroom). Stundenmerkmal: ab drei gesetzten Stundenmerkmalen wählen sie mit Zielart und Lernhandlung die Kette (Gewichtstabelle), ein genannter Zieltyp bleibt',
       werte: opts(values(scheme('vorlauf')))
+    },
+    {
+      feld: 'ansatzfamilie',
+      typ: 'codes',
+      bedeutung:
+        'Didaktischer Ansatz des Registers, der die Stunde als Ganzes prägt, höchstens zwei, der wichtigere zuerst; keiner, wenn keiner passt. Zählt in ansatzVorschlaege neben den Merkmalen zur Hälfte und ändert den Ablauf nicht',
+      werte: [...(data.ansatzfamilien ?? []).map((a) => ({ code: a.id, label: a.label })), { code: KEINER, label: 'Kein Ansatz passt' }]
     },
     {
       feld: 'planungsprofil',
@@ -4101,8 +4108,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         handlung: given(anfrage.handlung) ? String(anfrage.handlung) : undefined,
         handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined
       };
-      const werteWahl =
-        data.kettenwerte && !given(anfrage.zieltyp) ? werteKette(data.kettenwerte, angaben, (id) => chains.has(id), anfrage.merkmalsverteilung) : null;
+      const nachMerkmalen = data.kettenwerte ? werteKette(data.kettenwerte, angaben, (id) => chains.has(id), anfrage.merkmalsverteilung) : null;
+      const werteWahl = given(anfrage.zieltyp) ? null : nachMerkmalen;
       // Lernhandlungen tragen ihre Bezeichnung aus ZIELART_NACH_HANDLUNG (das Vokabular actions ist kein Schema hier).
       const grundText = ({ feld, wert }: { feld: string; wert: string }) =>
         `${FELD_BEZEICHNUNG[feld] ?? feld} „${feld === 'handlung' || feld === 'handlung2' ? (ZIELART_NACH_HANDLUNG[wert]?.label ?? wert) : label(feld, wert)}“`;
@@ -4260,17 +4267,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         }
       }
       const geplant = new Set((res.schritte || []).map((s) => s.baustein));
-      // The next best sequences of the value table, as far as their phases fit the time.
-      const naechste = (werteWahl?.weitere ?? []).flatMap((w) => {
+      // The next best sequences of the value table, as far as their phases fit the time; beside a stated chain also the best.
+      const naechste = (werteWahl ? werteWahl.weitere : nachMerkmalen ? [nachMerkmalen, ...nachMerkmalen.weitere] : []).flatMap((w) => {
         const k = chains.get(w.kette);
         if (!k || k.id === res.kette?.id || planSteps(k, { ...a, zeitMin: undefined }).length * 5 > Number(a.zeitMin)) return [];
         return [{ id: k.id, label: k.label, p: Math.round(w.p * 1000) / 1000, gruende: w.gruende.map(grundText) }];
       });
       const grossformen = grossformenFuer(a, ketten.find((k) => k.id === res.kette?.id) ?? ketten[0], geplant);
-      const ansaetze = data.ansatzwerte ? ansatzVorschlaege(data.ansatzwerte, angaben, anfrage.merkmalsverteilung) : [];
+      const ansaetze = data.ansatzwerte ? ansatzVorschlaege(data.ansatzwerte, angaben, anfrage.merkmalsverteilung, list(anfrage.ansatzfamilie).map(String), data.ansatzfamilien) : [];
       return Object.assign(head, res, {
         ...(grossformen.length ? { grossformen } : {}),
-        ...(ansaetze.length ? { ansatzVorschlaege: ansaetze.map((x) => ({ id: x.id, label: x.label, p: Math.round(x.p * 1000) / 1000, gruende: x.gruende.map(grundText) })) } : {}),
+        ...(ansaetze.length ? { ansatzVorschlaege: ansaetze.map((x) => ({ id: x.id, label: x.label, p: Math.round(x.p * 1000) / 1000, gruende: x.gruende.map(grundText), ...(x.genannt ? { genannt: true as const } : {}) })) } : {}),
         weitereKetten: [...naechste, ...ketten.slice(1).filter((k) => !naechste.some((n) => n.id === k.id)).map((k) => ({ id: k.id, label: k.label }))],
         ...(werteWahl?.knapp && res.kette?.id === werteWahl.kette && naechste[0]?.id === werteWahl.weitere[0].kette ? { kettenWahlKnapp: true } : {}),
         ...mitNachweis(nachweisWunsch(a, ketten[0])),

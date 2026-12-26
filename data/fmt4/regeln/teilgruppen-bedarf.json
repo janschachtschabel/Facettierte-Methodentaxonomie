@@ -1,7 +1,7 @@
 {
   "id": "teilgruppen_bedarf",
-  "version": "1.2.0",
-  "stand": "2026-12-03",
+  "version": "1.3.0",
+  "stand": "2026-12-26",
   "status": "Setzung der App-Umsetzung, ungeprüft",
   "bedeutung": "Zuordnung zwischen der vorhandenen Binnendifferenzierung der App (data/teilgruppen.json, Binnendifferenzierungsmatrix, eigene Angaben der Gruppe) und der Prüfung der Binnendifferenzierung in FMT 3.0 (Entscheidung D7). Setzung der App-Umsetzung, ungeprüft: nicht Teil des Referenzpakets, nicht fachlich kuratiert. Einträge mit „pruefen“ sind vorsichtig eingestuft und zur fachlichen Durchsicht vorgemerkt.",
   "ausserhalb": "Für dieses Merkmal kennt das Vokabular capabilities keinen Bedarf; die 3.0-Prüfung kann darüber nichts zusagen. Der Vorschlag der App bleibt ein ungeprüfter didaktischer Hinweis.",
@@ -44,6 +44,10 @@
       "arbeitsgedaechtnis": {
         "ausserhalb": true,
         "grund": "Arbeitsgedächtnis und Verarbeitungstempo"
+      },
+      "arbeitet-schnell": {
+        "ausserhalb": true,
+        "grund": "Arbeitstempo"
       },
       "motivation-interesse": {
         "ausserhalb": true,
@@ -117,6 +121,10 @@
       "denkverarbeitung-langsam": {
         "ausserhalb": true,
         "grund": "Arbeitsgedächtnis und Verarbeitungstempo"
+      },
+      "denkverarbeitung-schnell": {
+        "ausserhalb": true,
+        "grund": "Arbeitstempo"
       },
       "arbeitsformen-einzel": {
         "ausserhalb": true,
@@ -1802,6 +1810,39 @@
         "uebernimmt": [],
         "aendert_ziel": true,
         "pruefen": "legt eine andere Aufgabe fest; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "methode:werkzeug": {
+        "name": "Beim Schreiben und Hantieren angepasstes Werkzeug, digitale Eingabe oder mehr Zeit",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "digitale Eingabe ist ein anderer Kanal; ob verlangte Handschrift entfällt, hängt am Ziel; vorsichtig ohne Übernahme eingestuft"
+      },
+      "methode:schrittkarte": {
+        "name": "Schrittkarte zum Abhaken am Platz, immer nur der nächste Schritt offen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "methode:pflichtkern": {
+        "name": "Pflichtkern kennzeichnen: weniger Aufgaben, gleiches Ziel, der Rest ist freiwillig",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "methode:weiterfuehrend": {
+        "name": "Weiterführende Aufgabe bereitlegen (gleicher Inhalt, neue Anforderung), nicht mehr vom Gleichen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt eine zusätzliche Anforderung fest; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "methode:loesungsbeispiel": {
+        "name": "Ausgearbeitetes Lösungsbeispiel und gestufte Tippkarten, die sich die Gruppe bei Bedarf holt",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
       }
     }
   }

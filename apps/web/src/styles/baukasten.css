@@ -2231,3 +2231,22 @@ html.bk-aktiv {
   border-color: var(--ink);
   color: var(--surface);
 }
+
+/* Schritt Teilgruppen: was der Text der Lehrkraft über Unterschiede sagt */
+.bk-tg-text {
+  margin: var(--s4) 0;
+  max-width: var(--prosa);
+}
+.bk-tg-text ul {
+  margin: var(--s1) 0;
+  padding-left: 1.2em;
+}
+.bk-tg-text p {
+  margin: var(--s1) 0;
+}
+.bk-tg-frage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: var(--s2) 0;
+}

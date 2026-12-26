@@ -2611,5 +2611,23 @@
     "gruppe": "teilgruppen",
     "grund": "a",
     "beleg": "Neue Lernhandlung act.predict an Reziprokes Lesen, dort ist Vorhersagen eine der vier Strategien (Entscheidung 2026-12-25), erscheint in den Handlungen der Variante; die Abweichung kommt aus den Katalogdaten"
+  },
+  {
+    "id": "teilgruppen:bewegung-gruppenpuzzle",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "Hilfenliste ohne unspezifische Maßnahmen der Matrix (Binnendifferenzierung 2026-12-26): „Audiovisuelle Medien“ ist kein Vorschlag mehr, der Hinweissatz dazu entfällt; Urteil und Anpassungen gleich"
+  },
+  {
+    "id": "teilgruppen:drei-gruppen",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "Hilfenliste ohne unspezifische Maßnahmen der Matrix (Binnendifferenzierung 2026-12-26): „Audiovisuelle Medien“ ist kein Vorschlag mehr, der Hinweissatz dazu entfällt; Urteil und Anpassungen gleich"
+  },
+  {
+    "id": "teilgruppen:ohne-handlung",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "Hilfenliste ohne unspezifische Maßnahmen der Matrix (Binnendifferenzierung 2026-12-26): „Audiovisuelle Medien“ ist kein Vorschlag mehr, der Hinweissatz dazu entfällt; Urteil und Anpassungen gleich"
   }
 ]

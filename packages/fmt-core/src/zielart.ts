@@ -73,6 +73,27 @@ export function waehleKette(
   return mitAnsatz ? { kette: mitAnsatz, grund: 'ansatz' } : null;
 }
 
+/** Sequence models with a name of their own: a text that names one asks for it. */
+const BENANNTE_ABLAEUFE: Record<string, RegExp> = {
+  'fuenf-e': /(?<![\p{L}\d])5\s?-?\s?E(?![\p{L}\d])/iu,
+  'pbl-siebensprung': /(?<!\p{L})(?:PBL|Siebensprung)(?!\p{L})/iu,
+  'direkte-instruktion': /(?<!\p{L})(?:direkte[rn]?\s+Instruktion|Explicit\s+Teaching|Rosenshine)(?!\p{L})/iu,
+  'vollstaendige-handlung': /(?<!\p{L})vollständigen?\s+Handlung(?!\p{L})/iu,
+  'design-zyklus': /(?<!\p{L})Design-?\s?zyklus(?!\p{L})/iu,
+  'flipped-qa': /(?<!\p{L})(?:Flipped|Inverted)\s+Classroom(?!\p{L})/iu,
+  aufgabenbasiert: /(?<!\p{L})(?:aufgabenbasierte[srn]?\s+Sprachenlernen|task-?\s?based)(?!\p{L})/iu
+};
+
+/**
+ * Whether the text itself asks for this chain: by the name of its model (5E, Siebensprung …), or by its label next to
+ * "Ablauf" or "Kette". A topic or a learning action that merely resembles the chain is no such wish.
+ */
+export function nenntAblauf(text: string, kette: Pick<Funktionskette, 'id' | 'label'>): boolean {
+  if (BENANNTE_ABLAEUFE[kette.id]?.test(text)) return true;
+  const name = kette.label.split(/\s*[(/:]/)[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:ablauf|kette)[\\s:„“"«»‚'-]*${name}(?!\\p{L})|(?<!\\p{L})${name}[\\s“"»'-]*(?:ablauf|kette)(?!\\p{L})`, 'iu').test(text);
+}
+
 /** The knowledge types (D1) a method carries. */
 export function wissensartenVon(b: Pick<Baustein, 'aufgabe'>): string[] {
   return (b.aufgabe || []).filter((x) => WISSENSARTEN.includes(x));

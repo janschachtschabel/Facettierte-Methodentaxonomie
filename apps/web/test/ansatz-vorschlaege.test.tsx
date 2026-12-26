@@ -22,6 +22,13 @@ describe('Passende didaktische Ansätze', () => {
     expect(screen.getByRole('link', { name: 'Entdeckend', hidden: true }).closest('li')!.textContent).not.toContain('Dafür');
   });
 
+  it('sagt, welchen Ansatz das Sprachmodell direkt aus dem Text nennt', () => {
+    render(<AnsatzVorschlaege vorschlaege={[{ ...ZWEI[0], genannt: true }, ZWEI[1]]} />, { wrapper: MemoryRouter });
+    const eintrag = (name: string) => screen.getByRole('link', { name, hidden: true }).closest('li')!.textContent;
+    expect(eintrag('Forschend')).toContain('Das Sprachmodell nennt ihn direkt aus dem Text.');
+    expect(eintrag('Entdeckend')).not.toContain('Sprachmodell');
+  });
+
   it('zeigt ohne Vorschlag nichts', () => {
     const { container } = render(<AnsatzVorschlaege vorschlaege={[]} />, { wrapper: MemoryRouter });
     expect(container.childElementCount).toBe(0);

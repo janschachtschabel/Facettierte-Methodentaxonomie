@@ -6,7 +6,7 @@ import type { MaterialAuszeichnung, MaterialVokabulare } from './materialentwurf
 import type { QualitaetEntwurf } from './fmt4/qualitaet.js';
 import type { SchrittTexte } from './ausgestaltung.js';
 import type { Kettenmodell } from './kettenmodell.js';
-import type { Ansatzwerte } from './ansatzwerte.js';
+import type { Ansatzfamilie, Ansatzwerte } from './ansatzwerte.js';
 import type { Kettenwerte } from './kettenwerte.js';
 import type { Methodenmodell } from './methodenmodell.js';
 import type { Methodenwerte } from './methodenwerte.js';
@@ -70,6 +70,13 @@ export function loadFmtData(dataDir: string): FmtData {
   const kettenwerte = fs.existsSync(path.join(dataDir, 'kettenwerte.json')) ? readJson<Kettenwerte>('kettenwerte.json') : undefined;
   // Vorschlag didaktischer Ansätze aus denselben Merkmalen (2026-12-26), optional.
   const ansatzwerte = fs.existsSync(path.join(dataDir, 'ansatzwerte.json')) ? readJson<Ansatzwerte>('ansatzwerte.json') : undefined;
+  // Ansatzfamilien des Registers: Werte des Anfragefelds ansatzfamilie.
+  const registerPfad = path.join(dataDir, 'fmt4', 'ansatzregister.json');
+  const ansatzfamilien: Ansatzfamilie[] | undefined = fs.existsSync(registerPfad)
+    ? readJson<{ ansaetze: Array<{ id: string; name: string; art: string }> }>('fmt4/ansatzregister.json')
+        .ansaetze.filter((a) => a.art === 'approach_family')
+        .map((a) => ({ id: a.id, label: a.name }))
+    : undefined;
   // Methodenwahl aus Merkmalen (2026-12-25); ohne Datei ordnet nur das Ranking.
   const methodenwerte = fs.existsSync(path.join(dataDir, 'methodenwerte.json')) ? readJson<Methodenwerte>('methodenwerte.json') : undefined;
 
@@ -90,6 +97,7 @@ export function loadFmtData(dataDir: string): FmtData {
     methodenmodell,
     kettenwerte,
     ansatzwerte,
+    ansatzfamilien,
     methodenwerte,
     regeln,
     teilgruppen,

@@ -11,7 +11,8 @@ import {
   planeAblauf,
   type Entwurf,
   computeMultiGroupSynthesis,
-  detectLearnerGroupsFromText,
+  frageNachUnterschied,
+  teilgruppenAusText,
   isRegularGroupId,
   phasesForAdjustment,
   proposeAdditionalPhases,
@@ -28,6 +29,7 @@ import {
   pruefeAblauf
 } from '@fmt/core';
 import { schemeValues, type CatalogStore } from '../catalog-store.js';
+import { merkmalsblattText } from '../merkmalsblatt.js';
 import {
   buildDeterministicThematicTable,
   extractScheduledPhases,
@@ -91,19 +93,6 @@ function collectUsedBlocks(node: unknown, out = new Set<string>()): Set<string> 
   return out;
 }
 
-/** Examples per goal kind for the translation prompt; a goal kind without one is listed with its label only. */
-const ZIELART_BEISPIEL: Record<string, string> = {
-  fakten: 'Vokabeln, Begriffslisten, Merkwissen',
-  konzepte: 'Begriffs- und Systemverständnis, z. B. Fotosynthese, Demokratie, Dichte',
-  prozeduren: 'Rechen-, Übungs- und Verfahrenskompetenzen, z. B. Bruchrechnen, Rechtschreibung',
-  problemloesen: 'offene Anwendungs- und Transferprobleme',
-  bewegung: 'Bewegung und praktische Fertigkeit, z. B. Handstand, Sägen, Pipettieren',
-  kondition: 'Ausdauer, Kraft, Schnelligkeit trainieren',
-  urteilen: 'Streitfragen beurteilen, Werte abwägen, ein Werk betrachten',
-  gestalten: 'Texte schreiben, gestalten, produzieren, programmieren',
-  handlung: 'berufliche Handlung planen, ausführen und kontrollieren (Lernfeld, Arbeitsauftrag)'
-};
-
 const codesOf = (store: CatalogStore, scheme: string) =>
   schemeValues(store.bundle, scheme)
     .map((w) => `"${w.id}" (${w.label})`)
@@ -114,17 +103,13 @@ const codesOf = (store: CatalogStore, scheme: string) =>
  * room, literacy, dates, proof and planning profile, all read from the data. The language model never picks methods.
  */
 export function translateSystemPrompt(store: CatalogStore, extra: { vorfilterung?: unknown } = {}): string {
-  const zielarten = schemeValues(store.bundle, 'zielart')
-    .map((w) => `  • "${w.id}" – ${w.label}${ZIELART_BEISPIEL[w.id] ? ` (${ZIELART_BEISPIEL[w.id]})` : ''}`)
-    .join('\n');
   const ketten = store.bundle.ketten.map((k) => `"${k.id}"`).join(', ');
   return (
     'Du übersetzt deutsche Unterrichtsszenarien strikt in ein JSON-Objekt gemäß folgendem FMT-Anfrage-Schema. ' +
     'Antworte AUSSCHLIESSLICH mit einem gültigen JSON-Objekt ohne Erklärtext. ' +
     'Verwende NUR erlaubte Enum-Codes aus dem Schema. Setze das Feld "text" NICHT. Wähle keine Methoden aus.\n' +
     'Wichtige Zuordnungsregeln:\n' +
-    '- Wenn eine ganze Stunde, Doppelstunde (90 min), Einzelstunde (45 min) oder Unterrichtsreihe beschrieben wird, setze "modus": "ablauf" und die Art des Lernziels als "zielart" (daraus folgt die Funktionskette):\n' +
-    `${zielarten}\n` +
+    '- Wenn eine ganze Stunde, Doppelstunde (90 min), Einzelstunde (45 min) oder Unterrichtsreihe beschrieben wird, setze "modus": "ablauf" und lies die Merkmale der Stunde (unten): Sie wählen den Ablauf und die passenden didaktischen Ansätze.\n' +
     `- Setze "zieltyp" nur, wenn ausdrücklich eine bestimmte Funktionskette gewünscht ist (${ketten}); z. B. "vollstaendige-handlung" für eine berufliche Handlung nach dem Modell der vollständigen Handlung.\n` +
     `- "begleitziel": was nebenbei gefördert werden soll (${codesOf(store, 'begleitziel')}); es wählt nie die Kette.\n` +
     `- "raum": der Raumtyp der Stunde (${codesOf(store, 'raumtyp')}); Eigenschaften des Raums darüber hinaus in "raumBietet".\n` +
@@ -133,13 +118,15 @@ export function translateSystemPrompt(store: CatalogStore, extra: { vorfilterung
     `- "nachweis": woran sich der Lernerfolg zeigen soll (${codesOf(store, 'nachweisform')}).\n` +
     `- "planungsprofil": nur wenn der Rahmen ausdrücklich genannt ist (${codesOf(store, 'planungsprofil')}); sonst folgt es aus der Bildungsstufe.\n` +
     '- "bewertet": true, wenn die Stunde oder ihr Ergebnis benotet wird; "einheit": die größere Einheit (Lernfeld, Unterrichtsreihe, Modul).\n' +
-    '- Wenn ein didaktischer Ansatz erwähnt wird (z. B. problemorientiertes Lernen -> ["forschend"], kooperatives Lernen -> ["kooperativ"], direkte Instruktion -> ["instruktion"]), setze das Array "ansatz".\n' +
+    '- Wenn ein didaktischer Ansatz erwähnt wird (z. B. problemorientiertes Lernen -> ["forschend"], kooperatives Lernen -> ["kooperativ"], direkte Instruktion -> ["instruktion"]), setze zusätzlich das Array "ansatz"; "ansatzfamilie" liest du immer selbst aus der ganzen Stunde.\n' +
     '- Wenn nur eine einzelne Phase gesucht wird (z. B. Einstieg, Sicherung, Diagnose), setze "modus": "phase" und die passende "lernfunktion".\n' +
-    '- Was du nicht aus dem Text liest, lässt du weg; die Zuordnung nennt fehlende Pflichtangaben selbst.\n\n' +
+    '- Alle übrigen Angaben (Zeit, Raum, Gruppengröße, Bildungsstufe …), die der Text nicht nennt, lässt du weg; die Zuordnung nennt fehlende Pflichtangaben selbst.\n\n' +
+    `${merkmalsblattText(store)}\n\n` +
     (extra.vorfilterung !== undefined
       ? `Vorfilterung (bereits deterministisch erkannt – bitte nur präzisieren/ergänzen):\n${JSON.stringify(extra.vorfilterung)}\n\n`
       : '') +
-    `Schema:\n${store.anfrageSchemaJson}`
+    // Without line breaks: the same schema at two thirds of the length.
+    `Schema:\n${JSON.stringify(store.anfrageSchemaObj)}`
   );
 }
 
@@ -166,7 +153,7 @@ export function buildTranslateBriefing(store: CatalogStore, text: string, festge
       systemPrompt,
       userPrompt: translateUserPrompt(text, festgelegt),
       jsonMode: true,
-      maxTokens: 1200,
+      maxTokens: 1600,
       leitplanken: FMT_GUARDRAILS
     } satisfies LlmBriefingPacket
   };
@@ -729,9 +716,6 @@ export interface ScenarioPlanArgs {
 
 type PlanGroup = NonNullable<ScenarioPlanArgs['gruppen']>[number];
 
-/** Whole-class statements such as "geringes Vorwissen" only count as a subgroup when a headcount is given. */
-const CLASS_WIDE_GROUP_IDS = new Set(['vorwissen-gering', 'motivation-gering']);
-
 /** Persona that supplies the remaining traits of a named group; its own detected traits take precedence. */
 const GROUP_PERSONA: Record<string, string> = {
   daz: 'languageAndCulture',
@@ -747,7 +731,7 @@ const GROUP_PERSONA: Record<string, string> = {
  * Empty when the text names none, so the caller falls back to the three standard groups.
  */
 export function subgroupsFromText(text: string, groupSize?: number): PlanGroup[] {
-  const named = detectLearnerGroupsFromText(text).groups.filter((g) => !CLASS_WIDE_GROUP_IDS.has(g.id) || g.count);
+  const named = teilgruppenAusText(text);
   if (!named.length) return [];
   const counted = named.reduce((sum, g) => sum + (g.count || 0), 0);
   const allCounted = named.every((g) => g.count);
@@ -782,6 +766,12 @@ export function teilgruppenHinweise(
 ): string[] {
   if (args.gruppen?.length) return [];
   const out: string[] = [];
+  const frage = frageNachUnterschied(args.text);
+  if (frage) {
+    out.push(
+      `Der Text nennt Unterschiede in der Lerngruppe („${frage.beleg}“), aber nicht, worin sie für einzelne Teilgruppen bestehen. Frag nach und gib die Teilgruppen im Feld gruppen an, zum Beispiel: ${frage.vorschlaege.map((v) => v.label).join('; ')}.`
+    );
+  }
   for (const { stichwort, gruppe } of teilgruppenStichworte(args.text)) {
     if (gruppe && geprueft.has(gruppe)) {
       out.push(
