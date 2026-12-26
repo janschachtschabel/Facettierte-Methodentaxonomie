@@ -1135,10 +1135,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
 
   /**
    * The sources of the current request, kept with a proposal: `ki` holds the fields a language model answered with. The
-   * path from the browser straight to the user's language model plans without the server's reader, so it names no reading.
+   * server's reader counts next to it in every path, also when the browser asks the user's language model itself.
    */
-  const leseStandJetzt = (ki?: Record<string, unknown>, ohneLeser = false): LeseStand => {
-    const sig = ohneLeser ? null : textsignaleRef.current;
+  const leseStandJetzt = (ki?: Record<string, unknown>): LeseStand => {
+    const sig = textsignaleRef.current;
     return {
       gewaehlt: buildStructuredMatchRequest({ mitSignalen: false }) as unknown as Record<string, unknown>,
       ...(ki ? { ki } : {}),
@@ -1342,7 +1342,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       syncTopicFromScenarioText(json.erkanntesFach, json.erkanntesThema);
       if (json.ergebnis) {
         setMatchResult(json.ergebnis);
-        setLeseStand(leseStandJetzt(json.anfrage ?? {}, byok.enabled && byok.directBrowser));
+        setLeseStand(leseStandJetzt(json.anfrage ?? {}));
       }
       if (json.ergebnis?.modus === 'ablauf' && json.ergebnis?.arrangement) {
         setArrangement(json.ergebnis.arrangement as Arrangement);
