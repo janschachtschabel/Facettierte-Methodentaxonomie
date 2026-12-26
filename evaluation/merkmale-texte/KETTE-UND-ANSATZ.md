@@ -43,4 +43,4 @@ stammen von Sonnet.
 
 Gemessen an Sonnet, 1.400 Fälle (`haiku-gegen-sonnet.json`): Mittel über alle Merkmale, die Sonnet mindestens 20-mal nennt: Nennung erkannt F1 64, Wert stimmt 61, behauptete Werte bestätigt 54 %.
 Verlässlich nach der Regel sind sieben: Material, fachliche Arbeitsweise, Ausdruck, Anlass, Anwendungsfeld, Vorliebe und Wissensquelle. Am schwächsten sind Transfer (22 %), Rolle (23 %),
-Funktion des Problems (25 %) und Reflexion (28 %). Haiku nennt mehr als Sonnet (27,4 gegen 23,6 Merkmale je Fall).
+Funktion des Problems (25 %) und Reflexion (28 %). Haiku nennt mehr als Sonnet (27,4 gegen 23,8 Merkmale je Fall).
