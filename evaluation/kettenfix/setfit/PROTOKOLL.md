@@ -965,3 +965,35 @@ Der Teil `test` bleibt für den Schlussvergleich.
 **Kurze Zeit.** Unter 25 Minuten achtete die Methodenwahl nicht auf die Mindestdauer der späteren Schritte. Ein Plan für 20 Minuten wurde so 23 bis 25
 Minuten lang und verworfen, die App schlug nur eine einzelne Phase vor. Ein zweiter Versuch hält diese Zeit jetzt frei. Für eine Kita-Anfrage ergeben
 bei 15 Minuten 13 statt 6 der 38 Ketten einen ganzen Ablauf, bei 20 Minuten 24 statt 18; bei 10 Minuten weiter keine.
+
+## Sieben Merkmalskandidaten: keiner hilft nachweisbar (26.12.2026)
+
+**Frage.** Haiku findet direkt aus dem Text in 88,1 % der 470 WLO-Testfälle eine passende Kette, die Gewichtstabelle mit Haikus Merkmalen in rund 79 %.
+Fehlt ein Merkmal? Geprüft wurden Reihenfolge (erklären, Aufgabe oder erkunden zuerst), Sicherung, Zusammenarbeit, Problemstruktur, Beurteilung,
+Entscheidungsrecht und Anlass (`llm/merkmalskandidaten-AUFTRAG.md`).
+
+**Daten.** Sonnet 5.6, Aufwand niedrig, eine Lesung je Fall, 2.028 WLO-Stunden und 490 Gold-Fälle, keine Testfälle. Dazu die Kette der WLO-Stunden in
+einem eigenen Aufruf, weil Merkmale und Kette bisher aus derselben Antwort stammten. Dateien ohne Texte, nicht im Repo: `merkmalskandidaten.jsonl`
+(sha256 b9b4ca1a…), `kette-getrennt.jsonl` (301a2432…). Rechenweg: `scripts/kettenfix/vergleich/merkmalskandidaten.py`.
+
+**Getrennte Kettenlesung.** In 82,7 % dieselbe Kette (Kappa 0,81), in 94,3 % eine, die schon als passend galt. Eine neue Beschriftung aller Ketten ist damit
+nicht nötig. Die Tabelle trifft an den getrennt gelesenen Ketten 90,6 % statt 93,9 %.
+
+| Zusätzlich | WLO (2.027) | Gold ohne Test (488) | Weggelassen | WLO (2.027) |
+|---|---|---|---|---|
+| Reihenfolge | −0,1 (−0,6 bis +0,4) | +0,1 (−0,9 bis +1,2) | Arbeitsgegenstand | −2,5 (−3,3 bis −1,7) |
+| Sicherung | +0,1 (−0,1 bis +0,4) | 0,0 (−0,4 bis +0,4) | Hauptarbeitsform | −2,3 (−3,1 bis −1,4) |
+| Zusammenarbeit | +0,2 (−0,3 bis +0,6) | +0,7 (−0,1 bis +1,6) | Zielart | −1,1 (−1,9 bis −0,4) |
+| Problemstruktur | +0,1 (−0,3 bis +0,6) | −0,4 (−1,6 bis +0,8) | Sozialform | −1,0 (−1,7 bis −0,3) |
+| Beurteilung | +0,2 (0,0 bis +0,4) | 0,0 (−0,4 bis +0,4) | Lernhandlung | −0,3 (−0,9 bis +0,3) |
+| Entscheidungsrecht | +0,2 (−0,2 bis +0,5) | −1,0 (−2,0 bis −0,1) | Ausgangspunkt | −0,1 (−0,7 bis +0,5) |
+| Anlass | +0,2 (−0,2 bis +0,5) | −0,4 (−1,6 bis +0,8) | Vorlauf | +0,1 (−0,1 bis +0,3) |
+| alle sieben | +0,6 (−0,1 bis +1,3) | −0,3 (−1,8 bis +1,2) | Stundenprodukt, Stundenfunktion | je +0,3 (−0,1 bis +0,8) |
+
+**Folgerung.** Die Kette hängt vor allem an Arbeitsgegenstand, Hauptarbeitsform, Zielart und Sozialform; das bestätigt sich auch an getrennt gelesenen
+Ketten. Keiner der sieben Kandidaten wird aufgenommen. Zusammenarbeit liegt in beiden Gruppen im Plus, aber nicht gesichert. Sicherung und Beurteilung
+stehen selten im Text (bei WLO 82,5 und 94,8 % ohne Angabe). Mehr bringt vermutlich, die vier tragenden Merkmale besser zu lesen.
+
+**Grenzen.** Merkmale und Ketten stammen vom selben Modell und demselben Text, das kann den Nutzen neuer Merkmale verdecken. Der Abstand zu Haikus direkter
+Lesung im Testsatz ist damit nicht erklärt; er kann auch daran liegen, dass die Gold-Ketten von Claude-Modellen stammen. Die Gold-Werte kommen aus einer eigenen
+Rechnung mit gleichem Verfahren und Haikus Merkmalen.
