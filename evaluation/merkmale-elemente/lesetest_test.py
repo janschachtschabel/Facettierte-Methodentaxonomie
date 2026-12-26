@@ -1,5 +1,5 @@
 """Aufruf: python3 lesetest_test.py"""
-from lesetest import urteil, zaehle
+from lesetest import ersetze, urteil, zaehle
 
 
 def lesung(werte):
@@ -19,4 +19,7 @@ assert fall(ja, [None] * 40) == 'offen', 'ohne gemeinsame Angaben kein Urteil'
 # Mehrere Werte: die Reihenfolge der Nennung zählt nicht, ein fehlender Wert schon.
 assert zaehle(lesung([['a', 'b']]), lesung([['b', 'a']]), 'm')['gleich'] == 1
 assert zaehle(lesung([['a', 'b']]), lesung([['a']]), 'm')['gleich'] == 0
+# Eine Nachlesung ersetzt ihre Merkmale ganz: Was sie weglässt, bleibt nicht aus der alten Lesung stehen.
+assert ersetze({'x': {'m': 1, 'n': 1}}, {'x': {}}, {'m'}) == {'x': {'n': 1}}
+assert ersetze({'x': {'m': 1}, 'y': {'m': 1}}, {'x': {'m': 2}}, {'m'}) == {'x': {'m': 2}, 'y': {}}
 print('ok')

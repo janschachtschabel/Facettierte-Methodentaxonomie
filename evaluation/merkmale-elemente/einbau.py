@@ -1,0 +1,37 @@
+"""Baut data/elementmerkmale.json aus dem Endstand der Lesungen. Aufruf: python3 einbau.py   (vorher endstand.py)"""
+import json
+from auswerten import HIER
+
+HINWEIS = ('Merkmale der Methoden, Großmethoden, Ansätze, Abläufe, Hilfen und Teilgruppen. Zwei Lesungen durch ein Sprachmodell, Widersprüche von einem '
+           'zweiten Sprachmodell entschieden, nicht von Menschen geprüft. Ohne Zeichen: Kern, +: möglich, -: passt nicht. Nur Anzeige, ohne Wirkung auf Suche und Planung.')
+
+
+def eintrag(m):
+    facette = m['facette'].split(' ')[0]
+    return {'id': m['id'], 'name': m['name'], 'frage': m['frageElement'] or m['frage'], 'gruppe': m['gruppe'],
+            **({} if facette == 'neu' else {'facette': facette}), 'werte': m['werte']}
+
+
+def baue(endstand, katalog):
+    werte = {m['id']: m['werte'] for m in katalog}
+    elemente = {}
+    for e, angaben in endstand.items():
+        for k, z in angaben.items():
+            liste = [*z['kern'], *('+' + w for w in z['moeglich']), *('-' + w for w in z['unpassend'])]
+            fremd = [w for w in liste if w.lstrip('+-') not in werte[k]]
+            if fremd:
+                raise ValueError(f'{e}, {k}: unbekannte Werte {fremd}')
+            if liste and not z['strittig']:
+                elemente.setdefault(e, {})[k] = liste
+    genutzt = {k for m in elemente.values() for k in m}
+    return {'hinweis': HINWEIS, 'merkmale': [eintrag(m) for m in katalog if m['id'] in genutzt], 'elemente': elemente}
+
+
+if __name__ == '__main__':
+    aus = baue(json.loads((HIER / 'endstand.json').read_text()), json.loads((HIER / 'katalog.json').read_text())['merkmale'])
+    ziel = HIER.parents[1] / 'data/elementmerkmale.json'
+    kopf = json.dumps({k: aus[k] for k in ('hinweis', 'merkmale')}, ensure_ascii=False, indent=1)[:-2]
+    zeilen = ',\n'.join(f'  {json.dumps(e)}: {json.dumps(m, ensure_ascii=False)}' for e, m in aus['elemente'].items())
+    ziel.write_text(f'{kopf},\n "elemente": {{\n{zeilen}\n }}\n}}\n')
+    json.loads(ziel.read_text())
+    print(len(aus['elemente']), 'Elemente,', len(aus['merkmale']), 'Merkmale,', round(ziel.stat().st_size / 1e6, 2), 'MB')

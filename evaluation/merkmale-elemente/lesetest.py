@@ -35,6 +35,19 @@ def zaehle(erste, zweite, k):
     }
 
 
+def ersetze(alt, neu, merkmale):
+    """Setzt für die nachgelesenen Merkmale nur die neue Lesung ein."""
+    return {fall: {**{k: w for k, w in m.items() if k not in merkmale}, **neu.get(fall, {})} for fall, m in alt.items()}
+
+
+def lesungen(ordner):
+    alle = {r: lies(sorted(Path(ordner).glob(f'T*-{r}.jsonl'))) for r in ('S1', 'S2', 'H1')}
+    nach = {r: lies(sorted(Path(ordner).glob(f'N1-{r}.jsonl'))) for r in ('S1', 'H1')}
+    # N1 las die Merkmale mit mehreren Werten neu, weil deren Beispiel im ersten Auftrag fehlte.
+    neu = {k for d in nach.values() for m in d.values() for k in m}
+    return ersetze(alle['S1'], nach['S1'], neu), ersetze(alle['S2'], {}, neu), ersetze(alle['H1'], nach['H1'], neu)
+
+
 def prozent(x):
     return f'{100 * x:.0f} %'
 
@@ -52,13 +65,13 @@ def urteil(z):
 
 
 def main(ordner):
-    s1, s2, h1 = (lies(sorted(Path(ordner).glob(f'T*-{r}.jsonl'))) for r in ('S1', 'S2', 'H1'))
+    s1, s2, h1 = lesungen(ordner)
     katalog = {m['id']: m for m in json.loads((HIER / 'katalog.json').read_text())['merkmale']}
     aus = {}
     for k in [k for k in katalog if any(k in m for m in s1.values())]:
         z = zaehle(s1, h1, k)
         platz, grund = urteil(z)
-        aus[k] = {**{a: round(b, 3) if isinstance(b, float) else b for a, b in z.items()}, 'selbst': round(zaehle(s1, s2, k)['gleich'] or 0, 3), 'platz': platz, 'grund': grund}
+        aus[k] = {**{a: round(b, 3) if isinstance(b, float) else b for a, b in z.items()}, 'selbst': selbst if (selbst := zaehle(s1, s2, k)['gleich']) is None else round(selbst, 3), 'platz': platz, 'grund': grund}
     (HIER / 'lesetest.json').write_text(json.dumps(aus, ensure_ascii=False, indent=1) + '\n')
     print(f'# Lesetest an Texten\n\nErzeugt von `lesetest.py`, {len(s1)} Texte, {len(aus)} Merkmale. Die Regel steht im Kopf des Skripts.\n')
     print('| Merkmal | Sonnet setzt | Haiku setzt | häufigster Wert | beide setzen | gleicher Wert | Kappa | Sonnet mit sich selbst | nach der Regel |\n|---|---:|---:|---|---:|---:|---:|---:|---|')
