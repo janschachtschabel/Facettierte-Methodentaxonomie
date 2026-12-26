@@ -68,6 +68,14 @@
       "quelle": "fmt3:synthetische_szenarien"
     },
     {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude"
+    },
+    {
       "facette": "method.approach",
       "wert": "instruktion",
       "rolle": "angebot",
@@ -445,6 +453,15 @@
       "stand": "aktiv",
       "review": "entwurf",
       "quelle": "entscheidung:claude"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "begruendung": "Zurückhaltung: Alltagsform der Sicherung, in der Konsolidierung aber im Blindvergleich schwächer als Methoden, die alle Lernenden aktivieren (Nummerierte Köpfe); kommt, wenn genannt oder für den Schritt typisch."
     }
   ],
   "komposition": {

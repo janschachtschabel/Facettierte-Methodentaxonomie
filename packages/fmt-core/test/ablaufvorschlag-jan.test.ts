@@ -55,6 +55,14 @@ describe('Jans Szenarien: der Ablaufvorschlag nach der Korrektur', () => {
     expect(wieder.filter((b) => b.sequenz?.includes('massiert') && !b.sequenz.includes('verteilt')).map((b) => b.kennung)).toEqual([]);
   });
 
+  it('nach dem Experiment sichert die Klasse das Ergebnis im Plenum', () => {
+    const r = M.zuordnen({
+      text: 'Physik Klasse 8, 90 Minuten: Die Lernenden untersuchen im Experiment, wovon die Schwingungsdauer eines Pendels abhängt.',
+      zieltyp: 'experiment'
+    }) as AblaufMatchResult;
+    expect(einsaetze(r).find((n) => n.kettenschritt === 'x5')?.baustein).toBe('ergebnissicherung-plenum');
+  });
+
   it('Einstieg und Abschluss bleiben nahe an der Mindestdauer ihrer Methode', () => {
     for (const r of [geschichte, kunst, biologie]) {
       const kette = D.ketten.find((k) => k.id === r.kette?.id)!;

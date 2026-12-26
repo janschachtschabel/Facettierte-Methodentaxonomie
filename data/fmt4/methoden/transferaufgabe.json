@@ -156,6 +156,15 @@
       "entschieden_von": "claude"
     },
     {
+      "facette": "method.function",
+      "wert": "problemloesen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "engagement.icap",
       "wert": "konstruktiv",
       "rolle": "angebot",

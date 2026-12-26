@@ -1692,7 +1692,10 @@
         "lernprodukt": "gesichertes Ergebnis",
         "ziel": "wissen-konsolidiert",
         "rolle": "rand",
-        "zeitanteil": 10
+        "zeitanteil": 10,
+        "methoden": [
+          "ergebnissicherung-plenum"
+        ]
       }
     ]
   },

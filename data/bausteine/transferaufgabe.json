@@ -23,7 +23,8 @@
   "reichweite": "r2",
   "lernfunktion": [
     "anwendung",
-    "konsolidierung"
+    "konsolidierung",
+    "problemloesen"
   ],
   "handlung": [
     "act.execute_procedure"

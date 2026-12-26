@@ -433,6 +433,15 @@
       "stand": "aktiv",
       "review": "entwurf",
       "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "begruendung": "Zurückhaltung: braucht eine offene Frage oder ein Phänomen; als Einstieg vor Regel, Wortschatz oder Feedback im Blindvergleich schwächer als Think-Pair-Share und Bildimpuls."
     }
   ],
   "komposition": {
