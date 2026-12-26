@@ -1,0 +1,254 @@
+[
+ {
+  "id": "zusammenfuehrung",
+  "name": "Umgang mit den Beiträgen",
+  "frage": "Was geschieht mit den einzelnen Beiträgen?",
+  "werteJeText": "1",
+  "werte": {
+   "keine": "sie bleiben bei den Einzelnen",
+   "vorstellen": "sie werden nacheinander vorgestellt",
+   "sammeln-ordnen": "sie werden gesammelt und geordnet",
+   "ergaenzen": "andere führen sie weiter oder ergänzen sie",
+   "einigen": "die Gruppe einigt sich auf ein Ergebnis",
+   "abstimmen": "es wird abgestimmt oder ausgewählt",
+   "zusammensetzen": "Teile ergeben zusammen das Ganze",
+   "vergleichen": "Lösungen werden verglichen oder geprüft"
+  }
+ },
+ {
+  "id": "ergebnistraeger",
+  "name": "Wessen Ergebnis",
+  "frage": "Wessen Ergebnis steht am Ende?",
+  "werteJeText": "1",
+  "werte": {
+   "person": "jede Person hat ihr eigenes",
+   "gruppe": "jede Gruppe hat eines",
+   "klasse": "alle haben zusammen eines"
+  }
+ },
+ {
+  "id": "bewegungsmuster",
+  "name": "Bewegung im Raum",
+  "frage": "Bewegen sich die Lernenden im Raum?",
+  "werteJeText": "1",
+  "werte": {
+   "sitzplatz": "sie bleiben am Platz",
+   "kreis": "Kreis, Stuhlkreis, zwei Kreise",
+   "aufstellen": "sie stellen sich zu einer Meinung oder Lösung auf",
+   "rundgang": "sie gehen zu Ergebnissen oder Stationen",
+   "frei": "sie bewegen sich frei oder treiben Sport"
+  }
+ },
+ {
+  "id": "produktart",
+  "name": "Art des Ergebnisses",
+  "frage": "Welches Ergebnis entsteht?",
+  "werteJeText": "1",
+  "werte": {
+   "loesung": "gelöste Aufgaben",
+   "notiz": "Merksatz, Mitschrift, Tabelle, Protokoll",
+   "text": "eigener Text",
+   "praesentation": "Plakat, Vortrag, Schaubild",
+   "werkstueck": "Bauwerk, Bild, Modell, Speise",
+   "auffuehrung": "Szene, Lied, Bewegung, Gespräch",
+   "digital": "Film, Programm, Internetseite",
+   "urteil": "begründete Entscheidung oder Stellungnahme",
+   "keines": "kein greifbares Ergebnis"
+  }
+ },
+ {
+  "id": "darstellungsform",
+  "name": "Form des Festhaltens",
+  "frage": "Worin wird das Ergebnis festgehalten?",
+  "werteJeText": "n",
+  "werte": {
+   "text": "Text, Heft, Protokoll",
+   "liste-tabelle": "Liste oder Tabelle",
+   "netz": "Mindmap, Schaubild, Struktur",
+   "diagramm-skala": "Diagramm, Zeitstrahl, Skala",
+   "karten": "Karten oder Zettel",
+   "plakat-tafel": "Plakat, Tafel, Wand",
+   "digital": "Folien, Video, digitales Dokument",
+   "gegenstand": "Modell oder Werkstück",
+   "nichts": "es wird nichts festgehalten"
+  }
+ },
+ {
+  "id": "sicherung",
+  "name": "Sicherung des Ergebnisses",
+  "frage": "Wie und wann werden Ergebnisse geprüft oder festgehalten?",
+  "werteJeText": "1",
+  "werte": {
+   "vor-anwendung": "ein gemeinsames Ergebnis wird gesichert, bevor es angewendet wird",
+   "nach-anwendung": "erst wird bearbeitet, dann gemeinsam ausgewertet und festgehalten",
+   "vergleich-dann-einzeln": "Ergebnisse werden verglichen, danach zeigt jede Person einzeln, was sie kann",
+   "rueckmeldung-ueberarbeitung": "Rückmeldung führt zu einer Überarbeitung"
+  }
+ },
+ {
+  "id": "oeffentlichkeit",
+  "name": "Wer das Ergebnis sieht",
+  "frage": "Wer sieht das Ergebnis der Einzelnen?",
+  "werteJeText": "1",
+  "werte": {
+   "niemand": "es bleibt bei der Person",
+   "anonym": "es wird ohne Namen gezeigt",
+   "klasse": "die eigene Gruppe oder Klasse",
+   "oeffentlich": "andere Klassen, Eltern, Publikum"
+  }
+ },
+ {
+  "id": "rueckmeldung",
+  "name": "Wer Rückmeldung gibt",
+  "frage": "Wer gibt Rückmeldung?",
+  "werteJeText": "n",
+  "werte": {
+   "lehrkraft": "die Lehrkraft",
+   "peer": "die Lernenden einander",
+   "selbst": "Selbstkontrolle, Lösungen, eigene Einschätzung",
+   "programm": "ein Programm oder eine KI",
+   "sache": "das Ergebnis selbst zeigt es, etwa Versuch oder Spiel",
+   "keine": "Rückmeldung gehört nicht dazu"
+  }
+ },
+ {
+  "id": "rueckmeldeform",
+  "name": "Form der Rückmeldung",
+  "frage": "Wie wird Rückmeldung gegeben?",
+  "werteJeText": "n",
+  "werte": {
+   "muendlich": "im Gespräch",
+   "schriftlich": "schriftlich",
+   "kriterien": "nach Kriterien oder Checkliste",
+   "signal": "Handzeichen, Karten, Punkte, Skala",
+   "automatisch": "durch Lösung, Programm oder Spiel"
+  }
+ },
+ {
+  "id": "beurteilung",
+  "name": "Zweck der Leistungsschau",
+  "frage": "Wozu wird eine Leistung angeschaut?",
+  "werteJeText": "1",
+  "werte": {
+   "lernstand": "Vorwissen oder Lernstand klären",
+   "rueckmeldung": "Rückmeldung zum Weiterlernen",
+   "pruefung": "auf eine Prüfung vorbereiten oder benoten",
+   "keine": "es wird keine Leistung angeschaut"
+  }
+ },
+ {
+  "id": "nachweisart",
+  "name": "Art des Nachweises",
+  "frage": "Woran sieht man, was gelernt wurde?",
+  "werteJeText": "n",
+  "werte": {
+   "arbeitsprobe": "ein Text, Produkt oder eine Lösung",
+   "vorfuehrung": "eine Handlung oder ein Auftritt",
+   "antwort": "Antworten auf Fragen",
+   "selbstauskunft": "die eigene Einschätzung",
+   "keiner": "es entsteht kein Nachweis"
+  }
+ },
+ {
+  "id": "nachbereitung",
+  "name": "Weiterarbeit danach",
+  "frage": "Geht die Arbeit nach der Stunde weiter?",
+  "werteJeText": "1",
+  "werte": {
+   "ja": "Hausaufgabe oder Weiterarbeit gehört dazu",
+   "nein": "es ist in der Stunde abgeschlossen"
+  }
+ },
+ {
+  "id": "unterschied",
+  "name": "Worin sich Lernende unterscheiden",
+  "frage": "Worin unterscheiden sich die Lernenden laut Text?",
+  "werteJeText": "n",
+  "werte": {
+   "grundlagen": "einigen fehlen Grundlagen",
+   "leistung": "verschieden leistungsstark, ohne dass gesagt wird, worin oder in welche Richtung",
+   "unterforderung": "einige sind weit voraus oder langweilen sich",
+   "tempo-langsam": "einige brauchen mehr Zeit",
+   "tempo-schnell": "einige sind früh fertig",
+   "deutsch-gering": "einige sprechen oder verstehen kaum Deutsch",
+   "fachsprache": "Fachbegriffe und Bildungssprache fallen einigen schwer",
+   "lesen": "Lesen fällt einigen schwer",
+   "anschauung": "einige brauchen Anschauung oder konkretes Material",
+   "selbststaendigkeit": "einige brauchen enge Führung",
+   "konzentration": "einige können sich nur kurz konzentrieren",
+   "motivation": "einige sind schwer zu gewinnen",
+   "interesse": "verschiedene Interessen",
+   "ausdruck": "einige können ihr Wissen schwer sagen oder aufschreiben",
+   "zusammenarbeit": "Zusammenarbeit fällt einigen schwer",
+   "zurueckhaltung": "einige trauen sich nicht, vor anderen zu sprechen",
+   "alter": "verschiedene Altersstufen"
+  }
+ },
+ {
+  "id": "zielstruktur",
+  "name": "Gleiches Ziel für alle",
+  "frage": "Sollen alle dasselbe Lernziel erreichen?",
+  "werteJeText": "1",
+  "werte": {
+   "gemeinsam": "alle erreichen dasselbe Ziel",
+   "mindestziel": "gemeinsamer Kern, einige gehen weiter",
+   "zieldifferent": "einzelne haben eigene Ziele, im Text nur bei ausdrücklicher Nennung"
+  }
+ },
+ {
+  "id": "differenzierungsart",
+  "name": "Was verschieden ist",
+  "frage": "Was bekommen oder tun Lernende verschieden?",
+  "werteJeText": "n",
+  "werte": {
+   "nichts": "alle tun dasselbe",
+   "niveaus": "Aufgaben auf mehreren Schwierigkeitsstufen",
+   "hilfen": "verschieden viele oder starke Hilfen",
+   "umfang": "verschieden viele Aufgaben, Pflicht und Zusatz",
+   "zeit": "verschiedenes Tempo",
+   "sprache": "sprachlich verschiedene Fassungen",
+   "zugang": "verschiedene Darstellung, etwa Bild, Handlung, Text",
+   "lernweg": "verschiedene Wege zum Ziel",
+   "thema": "verschiedene Themen oder Beispiele",
+   "produkt": "verschiedene Formen des Ergebnisses",
+   "gruppen": "verschiedene Zusammensetzung der Gruppen",
+   "rueckmeldung": "verschieden viel Rückmeldung",
+   "umgebung": "verschiedener Arbeitsplatz, etwa ruhige Ecke"
+  }
+ },
+ {
+  "id": "zuweisung",
+  "name": "Wer teilt zu",
+  "frage": "Wer entscheidet, wer was bekommt?",
+  "werteJeText": "1",
+  "werte": {
+   "lehrkraft": "die Lehrkraft teilt zu",
+   "lernende": "die Lernenden wählen",
+   "beide": "gemeinsam",
+   "entfaellt": "es wird nichts Verschiedenes verteilt"
+  }
+ },
+ {
+  "id": "lernstandskenntnis",
+  "name": "Kenntnis des Lernstands",
+  "frage": "Woher kennt die Lehrkraft den Lernstand?",
+  "werteJeText": "n",
+  "werte": {
+   "test": "durch Aufgaben oder Test",
+   "beobachtung": "durch Beobachten",
+   "selbsteinschaetzung": "durch Einschätzung der Lernenden",
+   "unbekannt": "im Text ausdrücklich unbekannt, beim Element: es liefert keine"
+  }
+ },
+ {
+  "id": "unterstuetzung",
+  "name": "Enge der Hilfe",
+  "frage": "Wie eng ist die Hilfe?",
+  "werteJeText": "1",
+  "werte": {
+   "gering": "die Lernenden kommen allein zurecht",
+   "hilfen": "es gibt Hilfen, Beispiele, Gerüste",
+   "eng": "enge Begleitung in kleinen Schritten"
+  }
+ }
+]
