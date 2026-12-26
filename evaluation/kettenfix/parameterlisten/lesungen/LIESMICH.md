@@ -15,6 +15,7 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 - HM, SM, M (Block M, Merkmale für Methoden; Auftrag und Werte: Branch janschachtschabel/project-thread-ws62by, 74747f5b,
   evaluation/methodenwahl/merkmale/, hier `anweisung-M.md`): HM die 400 dev-Fälle mit Haiku, SM die 200 Fälle von SP1 und M alle 2.518
   mit Sonnet.
+- HK (Haiku), SKD (Sonnet): erste und zweite Kette an den 400 dev-Fällen mit `anweisung-K.md`, Format wie K.jsonl.
 - Seeds: Mischung der sortierten Kennungen je Lauf.
 - `anweisung-K.md`: unverändert aus der getrennten Kettenlesung (38 Ketten). `anweisung-KP.md`: profil-AUFTRAG.md und darunter
   profil-erlaubt.json. `anweisung-N.md`: llm/neun-merkmale-grundlage-AUFTRAG.md. P1 bis P3: die Dateien im Ordner darüber.
@@ -40,14 +41,16 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | TZH.jsonl (Testfälle) | 710 / 710 | claude-haiku-5-5 | low | 15 | 602 | 2026-12-26 17:43:40 | 2026-12-26 17:48:24 | 513345 (204632) | 16 | 0 | 60,0 % | `7b360ccd82d73d3221ce752000cbb357ebac1f6963869dfb8f1239a247974689` |
 | TK.jsonl (Testfälle) | 710 / 710 | claude-opus-5-6 | low | 20 | 603 | 2026-12-26 17:48:27 | 2026-12-26 17:51:10 | 395153 (29537) | 0 | 0 | 60,0 % | `23122dcea2bcda43cad79471428cb1e99c3053c66e491e4bb63158c0c04a652d` |
 | HZ.jsonl | 15 / 2518 | claude-haiku-5-5 | low | 15 | 702 | 2026-12-26 19:26:18 | 2026-12-26 19:26:45 | 11076 (6086) | 0 | 0 | 61,0 % | `2228c8627a8b5db3d488ff884bd8da020bfa8e3322ecb426ce068ea6be667337` |
-| HP1.jsonl | 400 / 400 | claude-haiku-5-5 | low | 15 | 721 | 2026-12-26 19:28:01 | 2026-12-26 19:37:43 | 379623 (208050) | 2 | 0 | 62,0 % | `f17f4cd370ad1d799e837dbdde56c128805d24264f7171d4ffd4b1bad1b914c0` |
-| HP2.jsonl | 400 / 400 | claude-haiku-5-5 | low | 15 | 722 | 2026-12-26 19:37:47 | 2026-12-26 19:44:42 | 261941 (117193) | 23 | 0 | 62,0 % | `d1d739af783e6c4bd39377b7733b8405c329caa7e57d3b7543d26260d3a78c10` |
-| HP3.jsonl | 400 / 400 | claude-haiku-5-5 | low | 15 | 723 | 2026-12-26 19:44:47 | 2026-12-26 19:49:20 | 268445 (99608) | 77 | 0 | 62,0 % | `abd73e13f6f1e5bf70ed0d61a38769405435a355c2238da1af585eba0a95ce78` |
-| HS6.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 724 | 2026-12-26 19:49:24 | 2026-12-26 19:55:02 | 389253 (255080) | 10 | 0 | 62,0 % | `0ee12e76a0741c21d9f00b644dd9d237ff3fab6f77bdbd2554b1127cd5acaa36` |
-| HS7.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 725 | 2026-12-26 19:55:06 | 2026-12-26 19:57:34 | 217449 (94292) | 9 | 0 | 62,0 % | `749035197113438a668e0a22b3bff46abb8e3ffc9349dc206faefc45abc98b86` |
+| HP1.jsonl | 1400 / 1400 | claude-haiku-5-5 | low | 15 | 721 | 2026-12-26 19:28:01 | 2026-12-26 21:21:32 | 1339531 (750180) | 18 | 0 | 64,0 % | `45256a7ff2f7ed0db85d58f84e4c8755cdd8ba8a7216db5063ac48e7d6bb27f3` |
+| HP2.jsonl | 400 / 1400 | claude-haiku-5-5 | low | 15 | 722 | 2026-12-26 19:37:47 | 2026-12-26 19:44:42 | 261941 (117193) | 23 | 0 | 62,0 % | `d1d739af783e6c4bd39377b7733b8405c329caa7e57d3b7543d26260d3a78c10` |
+| HP3.jsonl | 400 / 1400 | claude-haiku-5-5 | low | 15 | 723 | 2026-12-26 19:44:47 | 2026-12-26 19:49:20 | 268445 (99608) | 77 | 0 | 62,0 % | `abd73e13f6f1e5bf70ed0d61a38769405435a355c2238da1af585eba0a95ce78` |
+| HS6.jsonl | 400 / 1400 | claude-haiku-5-5 | low | 20 | 724 | 2026-12-26 19:49:24 | 2026-12-26 19:55:02 | 389253 (255080) | 10 | 0 | 62,0 % | `0ee12e76a0741c21d9f00b644dd9d237ff3fab6f77bdbd2554b1127cd5acaa36` |
+| HS7.jsonl | 400 / 1400 | claude-haiku-5-5 | low | 20 | 725 | 2026-12-26 19:55:06 | 2026-12-26 19:57:34 | 217449 (94292) | 9 | 0 | 62,0 % | `749035197113438a668e0a22b3bff46abb8e3ffc9349dc206faefc45abc98b86` |
 | HM.jsonl | 400 / 400 | claude-haiku-5-5 | low | 15 | 733 | 2026-12-26 19:39:54 | 2026-12-26 20:01:12 | 314914 (147281) | 8 | 0 | 62,0 % | `b4ba0de1f365ffe76d8dae41f79ff34b86f8af381dcc358710e839cb7c508247` |
 | SM.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 732 | 2026-12-26 20:20:58 | 2026-12-26 20:22:27 | 111696 (30221) | 0 | 0 | 63,0 % | `c348630be50a953568849e67107b809c7fcff5ecad5e34e05320a89d781d1032` |
 | M.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 731 | 2026-12-26 20:22:30 | 2026-12-26 20:34:42 | 1382950 (373846) | 5 | 0 | 63,0 % | `20376bdbcb47fd0fd9110f4c0c1a3ef6386911036494f76a909933b8ae0ba8ba` |
+| HK.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 771 | 2026-12-26 23:00:08 | 2026-12-26 23:01:42 | 196839 (16915) | 1 | 0 | 66,0 % | `d9fb0b4531d245d1c739bb5239ffded3d5410164d946559c78840631f02bf826` |
+| SKD.jsonl | 400 / 400 | claude-sonnet-5-6 | low | 20 | 772 | 2026-12-26 23:01:46 | 2026-12-26 23:03:38 | 197247 (22798) | 0 | 0 | 66,0 % | `ffd03ca163e77cad7567c11a7917e4a00e9d7df881d3ad75c58fa487524a5b63` |
 
 ## Anweisungen
 
@@ -158,6 +161,20 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | regelung | 83,0 % | 0,75 |
 | rueckmeldeform | 91,5 % | 0,71 |
 | ergebnistraeger | 93,0 % | 0,89 |
+
+### K gegen HK (400 Fälle)
+
+| Merkmal | gleich | Kappa |
+|---|---:|---:|
+| kette | 58,5 % | 0,56 |
+| zweite | 25,8 % | 0,22 |
+
+### K gegen SKD (400 Fälle)
+
+| Merkmal | gleich | Kappa |
+|---|---:|---:|
+| kette | 85,5 % | 0,84 |
+| zweite | 54,8 % | 0,52 |
 
 ### KP1 gegen KP2
 
@@ -669,29 +686,29 @@ Ohne zweite Wahl: 4,1 %
 | praxis | 0,0 % | theoretisch 8 (53,3 %), nachgestellt 5 (33,3 %), praktisch 2 (13,3 %) |
 | verfahren | 80,0 % | spiel 3 (20,0 %) |
 
-### HP1 (400 Zeilen)
+### HP1 (1400 Zeilen)
 
 | Merkmal | ohne Angabe (weggelassen) | Werte |
 |---|---:|---|
-| lernprozess | 0,5 % | begriffsaufbau 132 (33,0 %), urteilen 62 (15,5 %), werkverstehen 50 (12,5 %), fertigkeit 46 (11,5 %), erfahrung 43 (10,8 %), problemloesen 33 (8,2 %), gestalten 24 (6,0 %), miteinander 5 (1,2 %), strategie 3 (0,8 %) |
-| wissensart | 2,5 % | konzept 211 (52,8 %), haltung 76 (19,0 %), verfahren 54 (13,5 %), fakten 35 (8,8 %), strategie 9 (2,2 %), koerperlich 5 (1,2 %) |
-| anforderungsbereich | 3,0 % | zwei 248 (62,0 %), drei 82 (20,5 %), eins 58 (14,5 %) |
-| kompetenzbereich | 1,0 % | fachwissen 133 (33,2 %), erkenntnisgewinnung 76 (19,0 %), bewertung 65 (16,2 %), personal-sozial 45 (11,2 %), kommunikation 45 (11,2 %), gestaltung 32 (8,0 %) |
-| facharbeitsweise | 8,5 % | textarbeit 93 (23,2 %), experiment 50 (12,5 %), recherche 39 (9,8 %), quellenarbeit 35 (8,8 %), werken-gestalten 34 (8,5 %), gespraech 32 (8,0 %), spiel 32 (8,0 %), modellieren 23 (5,8 %), sprachpraxis 13 (3,2 %), rechnen-beweisen 7 (1,8 %), bewegungspraxis 6 (1,5 %), berufspraxis 2 (0,5 %) |
-| aktivitaet | 1,0 % | konstruktiv 152 (38,0 %), interaktiv 118 (29,5 %), aktiv 97 (24,2 %), aufnehmend 29 (7,2 %) |
-| rolle | 67,5 % | begleiten 64 (16,0 %), moderieren 30 (7,5 %), anleiten 20 (5,0 %), erklaeren 16 (4,0 %) |
-| input | 72,8 % | kurz 60 (15,0 %), keiner 45 (11,2 %), ausfuehrlich 4 (1,0 %) |
-| uebung | 78,2 % | keine 32 (8,0 %), wiederholt 30 (7,5 %), einmal 25 (6,2 %) |
-| transfer | 75,2 % | aehnlich 50 (12,5 %), keiner 27 (6,8 %), neu 22 (5,5 %) |
-| komplexitaet | 51,5 % | mehrschrittig 90 (22,5 %), vernetzt 72 (18,0 %), einfach 32 (8,0 %) |
-| kreativitaet | 66,5 % | eigenes 69 (17,2 %), wiedergabe 38 (9,5 %), abwandlung 27 (6,8 %) |
-| perspektiven | 57,2 % | mehrere 112 (28,0 %), rollenuebernahme 34 (8,5 %), eine 25 (6,2 %) |
-| strittigkeit | 60,0 % | deutbar 62 (15,5 %), strittig 58 (14,5 %), unstrittig 40 (10,0 %) |
-| diskurs | 40,8 % | austausch 147 (36,8 %), argumentieren 54 (13,5 %), keiner 36 (9,0 %) |
-| reflexion | 75,2 % | keine 39 (9,8 %), ergebnis 35 (8,8 %), vorgehen 25 (6,2 %) |
-| entdeckbarkeit | 55,8 % | erschliessbar 131 (32,8 %), setzung 46 (11,5 %) |
-| praxis | 33,5 % | theoretisch 129 (32,2 %), praktisch 67 (16,8 %), nachgestellt 65 (16,2 %), echt 5 (1,2 %) |
-| produktart | 24,0 % | notiz 58 (14,5 %), urteil 52 (13,0 %), praesentation 39 (9,8 %), loesung 37 (9,2 %), text 37 (9,2 %), keines 29 (7,2 %), digital 21 (5,2 %), werkstueck 20 (5,0 %), auffuehrung 11 (2,8 %) |
+| lernprozess | 0,4 % | begriffsaufbau 412 (29,4 %), fertigkeit 224 (16,0 %), werkverstehen 185 (13,2 %), urteilen 183 (13,1 %), erfahrung 160 (11,4 %), problemloesen 111 (7,9 %), gestalten 77 (5,5 %), miteinander 22 (1,6 %), strategie 20 (1,4 %) |
+| wissensart | 5,3 % | konzept 682 (48,7 %), verfahren 241 (17,2 %), haltung 223 (15,9 %), fakten 102 (7,3 %), strategie 47 (3,4 %), koerperlich 31 (2,2 %) |
+| anforderungsbereich | 5,4 % | zwei 830 (59,3 %), drei 283 (20,2 %), eins 212 (15,1 %) |
+| kompetenzbereich | 2,9 % | fachwissen 443 (31,6 %), erkenntnisgewinnung 268 (19,1 %), bewertung 207 (14,8 %), personal-sozial 163 (11,6 %), kommunikation 145 (10,4 %), gestaltung 133 (9,5 %) |
+| facharbeitsweise | 10,9 % | textarbeit 274 (19,6 %), experiment 178 (12,7 %), quellenarbeit 133 (9,5 %), werken-gestalten 132 (9,4 %), spiel 112 (8,0 %), recherche 108 (7,7 %), gespraech 89 (6,4 %), modellieren 58 (4,1 %), sprachpraxis 56 (4,0 %), rechnen-beweisen 48 (3,4 %), bewegungspraxis 32 (2,3 %), berufspraxis 27 (1,9 %) |
+| aktivitaet | 6,0 % | konstruktiv 476 (34,0 %), aktiv 392 (28,0 %), interaktiv 359 (25,6 %), aufnehmend 89 (6,4 %) |
+| rolle | 68,2 % | begleiten 180 (12,9 %), moderieren 115 (8,2 %), anleiten 81 (5,8 %), erklaeren 69 (4,9 %) |
+| input | 75,8 % | kurz 189 (13,5 %), keiner 126 (9,0 %), ausfuehrlich 24 (1,7 %) |
+| uebung | 77,9 % | wiederholt 155 (11,1 %), keine 95 (6,8 %), einmal 59 (4,2 %) |
+| transfer | 76,8 % | aehnlich 174 (12,4 %), keiner 94 (6,7 %), neu 57 (4,1 %) |
+| komplexitaet | 53,1 % | mehrschrittig 312 (22,3 %), vernetzt 208 (14,9 %), einfach 136 (9,7 %) |
+| kreativitaet | 66,6 % | eigenes 216 (15,4 %), wiedergabe 156 (11,1 %), abwandlung 95 (6,8 %) |
+| perspektiven | 59,2 % | mehrere 342 (24,4 %), eine 115 (8,2 %), rollenuebernahme 114 (8,1 %) |
+| strittigkeit | 62,2 % | deutbar 193 (13,8 %), strittig 175 (12,5 %), unstrittig 161 (11,5 %) |
+| diskurs | 43,5 % | austausch 474 (33,9 %), argumentieren 168 (12,0 %), keiner 149 (10,6 %) |
+| reflexion | 76,8 % | keine 123 (8,8 %), ergebnis 121 (8,6 %), vorgehen 81 (5,8 %) |
+| entdeckbarkeit | 57,2 % | erschliessbar 430 (30,7 %), setzung 169 (12,1 %) |
+| praxis | 30,6 % | theoretisch 431 (30,8 %), praktisch 270 (19,3 %), nachgestellt 239 (17,1 %), echt 31 (2,2 %) |
+| produktart | 27,8 % | notiz 219 (15,6 %), urteil 160 (11,4 %), loesung 137 (9,8 %), text 116 (8,3 %), keines 96 (6,9 %), praesentation 95 (6,8 %), werkstueck 90 (6,4 %), digital 60 (4,3 %), auffuehrung 38 (2,7 %) |
 
 ### HP2 (400 Zeilen)
 
@@ -818,6 +835,96 @@ Ohne zweite Wahl: 4,1 %
 | rueckmeldeform | 84,7 % | automatisch 222 (8,8 %), muendlich 104 (4,1 %), kriterien 35 (1,4 %), schriftlich 15 (0,6 %), signal 10 (0,4 %) |
 | ergebnistraeger | 46,3 % | person 657 (26,1 %), gruppe 511 (20,3 %), klasse 185 (7,3 %) |
 
+### HK (400 Zeilen)
+
+Ohne zweite Wahl: 0,2 %
+
+| Kette | erste Wahl | zweite Wahl |
+|---|---:|---:|
+| konzeptaufbau | 14 (3,5 %) | 26 (6,5 %) |
+| prozedur | 15 (3,8 %) | 15 (3,8 %) |
+| problemloesen | 7 (1,8 %) | 9 (2,2 %) |
+| faktenwissen | 8 (2,0 %) | 14 (3,5 %) |
+| fuenf-e | 21 (5,2 %) | 17 (4,2 %) |
+| pbl-siebensprung | 4 (1,0 %) | 2 (0,5 %) |
+| direkte-instruktion | 5 (1,2 %) | 8 (2,0 %) |
+| kooperatives-lernen | 20 (5,0 %) | 30 (7,5 %) |
+| produktion | 26 (6,5 %) | 19 (4,8 %) |
+| projektlernen | 13 (3,2 %) | 24 (6,0 %) |
+| urteilsbildung | 27 (6,8 %) | 26 (6,5 %) |
+| fertigkeit-bewegung | 3 (0,8 %) | 3 (0,8 %) |
+| kondition-training | 0 (0,0 %) | 2 (0,5 %) |
+| vollstaendige-handlung | 0 (0,0 %) | 5 (1,2 %) |
+| experiment | 38 (9,5 %) | 10 (2,5 %) |
+| sprechen | 6 (1,5 %) | 7 (1,8 %) |
+| text-medienanalyse | 15 (3,8 %) | 26 (6,5 %) |
+| diagnostizieren-foerdern | 1 (0,2 %) | 7 (1,8 %) |
+| spielbasiert | 18 (4,5 %) | 11 (2,8 %) |
+| design-zyklus | 6 (1,5 %) | 7 (1,8 %) |
+| erfahrung | 38 (9,5 %) | 35 (8,8 %) |
+| simulation | 17 (4,2 %) | 8 (2,0 %) |
+| rezeption | 24 (6,0 %) | 16 (4,0 %) |
+| aufgabenbasiert | 3 (0,8 %) | 9 (2,2 %) |
+| quellenarbeit | 20 (5,0 %) | 12 (3,0 %) |
+| peer-review-feedback | 1 (0,2 %) | 0 (0,0 %) |
+| pruefungsvorbereitung | 2 (0,5 %) | 1 (0,2 %) |
+| flipped-qa | 0 (0,0 %) | 0 (0,0 %) |
+| sel-regulation | 4 (1,0 %) | 3 (0,8 %) |
+| erkundung | 4 (1,0 %) | 11 (2,8 %) |
+| recherche | 26 (6,5 %) | 14 (3,5 %) |
+| auftakt | 6 (1,5 %) | 8 (2,0 %) |
+| entscheiden | 4 (1,0 %) | 6 (1,5 %) |
+| anwendung-sicherung-transfer | 1 (0,2 %) | 2 (0,5 %) |
+| abgleich-einzelpruefung | 0 (0,0 %) | 1 (0,2 %) |
+| diagnose-nachsteuerung | 0 (0,0 %) | 1 (0,2 %) |
+| sicherung-vor-anwendung | 3 (0,8 %) | 2 (0,5 %) |
+| angebot-unter-drei | 0 (0,0 %) | 2 (0,5 %) |
+
+### SKD (400 Zeilen)
+
+Ohne zweite Wahl: 12,8 %
+
+| Kette | erste Wahl | zweite Wahl |
+|---|---:|---:|
+| konzeptaufbau | 57 (14,2 %) | 47 (11,8 %) |
+| prozedur | 9 (2,2 %) | 9 (2,2 %) |
+| problemloesen | 8 (2,0 %) | 16 (4,0 %) |
+| faktenwissen | 10 (2,5 %) | 14 (3,5 %) |
+| fuenf-e | 3 (0,8 %) | 21 (5,2 %) |
+| pbl-siebensprung | 0 (0,0 %) | 2 (0,5 %) |
+| direkte-instruktion | 0 (0,0 %) | 8 (2,0 %) |
+| kooperatives-lernen | 34 (8,5 %) | 27 (6,8 %) |
+| produktion | 31 (7,8 %) | 19 (4,8 %) |
+| projektlernen | 1 (0,2 %) | 9 (2,2 %) |
+| urteilsbildung | 38 (9,5 %) | 29 (7,2 %) |
+| fertigkeit-bewegung | 1 (0,2 %) | 5 (1,2 %) |
+| kondition-training | 0 (0,0 %) | 0 (0,0 %) |
+| vollstaendige-handlung | 1 (0,2 %) | 2 (0,5 %) |
+| experiment | 40 (10,0 %) | 5 (1,2 %) |
+| sprechen | 5 (1,2 %) | 6 (1,5 %) |
+| text-medienanalyse | 15 (3,8 %) | 19 (4,8 %) |
+| diagnostizieren-foerdern | 0 (0,0 %) | 0 (0,0 %) |
+| spielbasiert | 24 (6,0 %) | 8 (2,0 %) |
+| design-zyklus | 7 (1,8 %) | 8 (2,0 %) |
+| erfahrung | 27 (6,8 %) | 24 (6,0 %) |
+| simulation | 15 (3,8 %) | 7 (1,8 %) |
+| rezeption | 22 (5,5 %) | 16 (4,0 %) |
+| aufgabenbasiert | 1 (0,2 %) | 3 (0,8 %) |
+| quellenarbeit | 22 (5,5 %) | 3 (0,8 %) |
+| peer-review-feedback | 0 (0,0 %) | 0 (0,0 %) |
+| pruefungsvorbereitung | 0 (0,0 %) | 2 (0,5 %) |
+| flipped-qa | 0 (0,0 %) | 0 (0,0 %) |
+| sel-regulation | 0 (0,0 %) | 2 (0,5 %) |
+| erkundung | 5 (1,2 %) | 3 (0,8 %) |
+| recherche | 19 (4,8 %) | 17 (4,2 %) |
+| auftakt | 4 (1,0 %) | 8 (2,0 %) |
+| entscheiden | 0 (0,0 %) | 1 (0,2 %) |
+| anwendung-sicherung-transfer | 1 (0,2 %) | 6 (1,5 %) |
+| abgleich-einzelpruefung | 0 (0,0 %) | 2 (0,5 %) |
+| diagnose-nachsteuerung | 0 (0,0 %) | 0 (0,0 %) |
+| sicherung-vor-anwendung | 0 (0,0 %) | 0 (0,0 %) |
+| angebot-unter-drei | 0 (0,0 %) | 1 (0,2 %) |
+
 ## TA, TN: der Auftrag der App, alt gegen neu
 
 evaluation/ansaetze/app-auftrag (Stand 059207c5). 200 der 400 dev-Fälle (random.Random(741).sample der sortierten Kennungen),
@@ -837,6 +944,17 @@ Ein Codezaun um das Objekt wurde entfernt. Ungültiges JSON steht als null und w
 Je Zeile {"fall", "zieltyp", "genannt"} für die Fälle mit zieltyp. TA: 61 Fälle mit zieltyp, davon im Text genannt 0. TN: 70, davon 0.
 Gegenprobe mit 38 erfundenen Sätzen, die je eine Kette nennen: 38 von 38 erkannt.
 SHA-256 KG-TA.jsonl `a49660ac8e140e85504dfcf828887dd71a62cc9f04e68f1605afbf504c2a2971`, KG-TN.jsonl `1586c865ffb03c5d16f345a0a9e99150924af54de37e2c782aab622c7110232b`.
+
+
+## TKN: Auftrag der App mit Kettennennung
+
+evaluation/ansaetze/app-auftrag/kette.txt (Stand 9d347de9), sonst wie TN: dieselben 200 dev-Fälle, claude-haiku-5-5, Aufwand low, ein Text je
+Aufruf, ohne Werkzeuge, gleiche Filterung. Feld kettennennung als Liste, Werte außerhalb der Kettenliste als `<ungueltig>`. Die Datei heißt
+TKN.jsonl, weil TK.jsonl die Lesung der Testfälle ist.
+
+| Datei | Zeilen | antwort null | mit Codezaun | ungültige Werte | ohne kettennennung | mit zieltyp | weggelassene Felder | Tokens (davon Ausgabe) | mittlere Dauer je Aufruf | Beginn | Ende | Wochenkontingent danach | SHA-256 |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|---|---:|---|
+| TKN.jsonl | 200 | 0 | 3 | 40 | 10 | 43 | thema 99, einheit 29, text 16, unbekannt 12, bevorzugt 4 | 5663860 (156284) | 5.3 s | 2026-12-26 23:28:55 | 2026-12-26 23:33:35 | 67 % | `7d2d0b68697c1f32c2e20fcdcdd7c822085d4931e59b427a346874a5be165c7d` |
 
 
 ## W: Wortmuster-Leser ohne Sprachmodell

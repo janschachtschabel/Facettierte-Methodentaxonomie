@@ -1,0 +1,436 @@
+{
+ "faelle": 1400,
+ "leser": {
+  "G1.jsonl": {
+   "mittel_ab_20_genannten": {
+    "erkennen_f1": 0.6407,
+    "wert": 0.6148,
+    "verlaesslich": 0.536
+   },
+   "verlaesslich_genug": [
+    "anlass",
+    "wissensquelle",
+    "facharbeitsweise",
+    "ausdruck",
+    "anwendungsfeld",
+    "material",
+    "vorliebe"
+   ],
+   "je_merkmal": {
+    "kompetenzbereich": {
+     "genannt": 1208,
+     "angaben": 1377,
+     "erkennen_f1": 0.9261,
+     "wert": 0.7889,
+     "verlaesslich": 0.6921
+    },
+    "wissensart": {
+     "genannt": 934,
+     "angaben": 1332,
+     "erkennen_f1": 0.8067,
+     "wert": 0.8822,
+     "verlaesslich": 0.6186
+    },
+    "lernprozess": {
+     "genannt": 1058,
+     "angaben": 1350,
+     "erkennen_f1": 0.8605,
+     "wert": 0.8043,
+     "verlaesslich": 0.6304
+    },
+    "anforderungsbereich": {
+     "genannt": 884,
+     "angaben": 1265,
+     "erkennen_f1": 0.792,
+     "wert": 0.8416,
+     "verlaesslich": 0.5881
+    },
+    "begleitziel": {
+     "genannt": 262,
+     "angaben": 339,
+     "erkennen_f1": 0.5125,
+     "wert": 0.4574,
+     "verlaesslich": 0.3873
+    },
+    "stoffumfang": {
+     "genannt": 1258,
+     "angaben": 1180,
+     "erkennen_f1": 0.8999,
+     "wert": 0.6439,
+     "verlaesslich": 0.6864
+    },
+    "komplexitaet": {
+     "genannt": 852,
+     "angaben": 880,
+     "erkennen_f1": 0.7182,
+     "wert": 0.5822,
+     "verlaesslich": 0.5636
+    },
+    "sprachanforderung": {
+     "genannt": 620,
+     "angaben": 721,
+     "erkennen_f1": 0.6353,
+     "wert": 0.5667,
+     "verlaesslich": 0.5416
+    },
+    "zerlegbarkeit": {
+     "genannt": 189,
+     "angaben": 334,
+     "erkennen_f1": 0.4015,
+     "wert": 0.5556,
+     "verlaesslich": 0.3144
+    },
+    "strittigkeit": {
+     "genannt": 765,
+     "angaben": 654,
+     "erkennen_f1": 0.6469,
+     "wert": 0.5582,
+     "verlaesslich": 0.6529
+    },
+    "entdeckbarkeit": {
+     "genannt": 319,
+     "angaben": 666,
+     "erkennen_f1": 0.4406,
+     "wert": 0.6677,
+     "verlaesslich": 0.3198
+    },
+    "anlass": {
+     "genannt": 1259,
+     "angaben": 1234,
+     "erkennen_f1": 0.9025,
+     "wert": 0.7482,
+     "verlaesslich": 0.7634
+    },
+    "aufhaenger": {
+     "genannt": 580,
+     "angaben": 714,
+     "erkennen_f1": 0.6801,
+     "wert": 0.6483,
+     "verlaesslich": 0.5266
+    },
+    "problemfunktion": {
+     "genannt": 300,
+     "angaben": 604,
+     "erkennen_f1": 0.3783,
+     "wert": 0.5,
+     "verlaesslich": 0.2483
+    },
+    "erkenntnisweg": {
+     "genannt": 775,
+     "angaben": 1153,
+     "erkennen_f1": 0.7334,
+     "wert": 0.7729,
+     "verlaesslich": 0.5195
+    },
+    "reihenfolge": {
+     "genannt": 450,
+     "angaben": 689,
+     "erkennen_f1": 0.5988,
+     "wert": 0.6733,
+     "verlaesslich": 0.4398
+    },
+    "untersuchung": {
+     "genannt": 725,
+     "angaben": 694,
+     "erkennen_f1": 0.6286,
+     "wert": 0.5476,
+     "verlaesslich": 0.572
+    },
+    "input": {
+     "genannt": 259,
+     "angaben": 408,
+     "erkennen_f1": 0.4558,
+     "wert": 0.5328,
+     "verlaesslich": 0.3382
+    },
+    "wissensquelle": {
+     "genannt": 1069,
+     "angaben": 1235,
+     "erkennen_f1": 0.9002,
+     "wert": 0.7706,
+     "verlaesslich": 0.7482
+    },
+    "aktivierung": {
+     "genannt": 443,
+     "angaben": 413,
+     "erkennen_f1": 0.6098,
+     "wert": 0.5621,
+     "verlaesslich": 0.6029
+    },
+    "erfahrungslernen": {
+     "genannt": 640,
+     "angaben": 689,
+     "erkennen_f1": 0.7494,
+     "wert": 0.725,
+     "verlaesslich": 0.6734
+    },
+    "reflexion": {
+     "genannt": 219,
+     "angaben": 370,
+     "erkennen_f1": 0.4652,
+     "wert": 0.4703,
+     "verlaesslich": 0.2784
+    },
+    "transfer": {
+     "genannt": 204,
+     "angaben": 334,
+     "erkennen_f1": 0.3643,
+     "wert": 0.3627,
+     "verlaesslich": 0.2216
+    },
+    "uebung": {
+     "genannt": 236,
+     "angaben": 282,
+     "erkennen_f1": 0.5792,
+     "wert": 0.5508,
+     "verlaesslich": 0.461
+    },
+    "facharbeitsweise": {
+     "genannt": 1301,
+     "angaben": 1265,
+     "erkennen_f1": 0.954,
+     "wert": 0.7127,
+     "verlaesslich": 0.7938
+    },
+    "aktivitaet": {
+     "genannt": 809,
+     "angaben": 1268,
+     "erkennen_f1": 0.7588,
+     "wert": 0.7886,
+     "verlaesslich": 0.5032
+    },
+    "kreativitaet": {
+     "genannt": 361,
+     "angaben": 697,
+     "erkennen_f1": 0.5671,
+     "wert": 0.7424,
+     "verlaesslich": 0.3845
+    },
+    "ausdruck": {
+     "genannt": 1034,
+     "angaben": 1169,
+     "erkennen_f1": 0.8997,
+     "wert": 0.8238,
+     "verlaesslich": 0.7643
+    },
+    "diskurs": {
+     "genannt": 612,
+     "angaben": 824,
+     "erkennen_f1": 0.7507,
+     "wert": 0.8039,
+     "verlaesslich": 0.5971
+    },
+    "perspektiven": {
+     "genannt": 282,
+     "angaben": 534,
+     "erkennen_f1": 0.6176,
+     "wert": 0.8511,
+     "verlaesslich": 0.4494
+    },
+    "praxis": {
+     "genannt": 889,
+     "angaben": 969,
+     "erkennen_f1": 0.7653,
+     "wert": 0.7334,
+     "verlaesslich": 0.6729
+    },
+    "anwendungsfeld": {
+     "genannt": 942,
+     "angaben": 805,
+     "erkennen_f1": 0.7693,
+     "wert": 0.6444,
+     "verlaesslich": 0.754
+    },
+    "spielform": {
+     "genannt": 861,
+     "angaben": 380,
+     "erkennen_f1": 0.4754,
+     "wert": 0.3078,
+     "verlaesslich": 0.6974
+    },
+    "verfahren": {
+     "genannt": 697,
+     "angaben": 499,
+     "erkennen_f1": 0.5702,
+     "wert": 0.3989,
+     "verlaesslich": 0.5571
+    },
+    "entscheidungsrecht": {
+     "genannt": 490,
+     "angaben": 422,
+     "erkennen_f1": 0.4496,
+     "wert": 0.3102,
+     "verlaesslich": 0.3602
+    },
+    "loesungsweg": {
+     "genannt": 251,
+     "angaben": 418,
+     "erkennen_f1": 0.4335,
+     "wert": 0.5259,
+     "verlaesslich": 0.3158
+    },
+    "problemstruktur": {
+     "genannt": 830,
+     "angaben": 900,
+     "erkennen_f1": 0.7584,
+     "wert": 0.6735,
+     "verlaesslich": 0.6211
+    },
+    "rolle": {
+     "genannt": 163,
+     "angaben": 306,
+     "erkennen_f1": 0.3454,
+     "wert": 0.4294,
+     "verlaesslich": 0.2288
+    },
+    "regelung": {
+     "genannt": 375,
+     "angaben": 395,
+     "erkennen_f1": 0.4649,
+     "wert": 0.3653,
+     "verlaesslich": 0.3468
+    },
+    "lernwegorganisation": {
+     "genannt": 639,
+     "angaben": 672,
+     "erkennen_f1": 0.7353,
+     "wert": 0.529,
+     "verlaesslich": 0.503
+    },
+    "wer-mit-wem": {
+     "genannt": 803,
+     "angaben": 1029,
+     "erkennen_f1": 0.8461,
+     "wert": 0.8879,
+     "verlaesslich": 0.6929
+    },
+    "zusammenarbeit": {
+     "genannt": 658,
+     "angaben": 887,
+     "erkennen_f1": 0.7689,
+     "wert": 0.8419,
+     "verlaesslich": 0.6246
+    },
+    "abhaengigkeit": {
+     "genannt": 345,
+     "angaben": 312,
+     "erkennen_f1": 0.6088,
+     "wert": 0.5681,
+     "verlaesslich": 0.6282
+    },
+    "lernendenrolle": {
+     "genannt": 245,
+     "angaben": 212,
+     "erkennen_f1": 0.5646,
+     "wert": 0.4599,
+     "verlaesslich": 0.5631
+    },
+    "informationsverteilung": {
+     "genannt": 681,
+     "angaben": 562,
+     "erkennen_f1": 0.6179,
+     "wert": 0.464,
+     "verlaesslich": 0.5623
+    },
+    "informationsfluss": {
+     "genannt": 376,
+     "angaben": 309,
+     "erkennen_f1": 0.4496,
+     "wert": 0.375,
+     "verlaesslich": 0.4563
+    },
+    "gruppenbildung": {
+     "genannt": 288,
+     "angaben": 177,
+     "erkennen_f1": 0.4731,
+     "wert": 0.3681,
+     "verlaesslich": 0.5989
+    },
+    "zusammenfuehrung": {
+     "genannt": 264,
+     "angaben": 405,
+     "erkennen_f1": 0.6158,
+     "wert": 0.6894,
+     "verlaesslich": 0.4494
+    },
+    "ergebnistraeger": {
+     "genannt": 520,
+     "angaben": 677,
+     "erkennen_f1": 0.6984,
+     "wert": 0.7808,
+     "verlaesslich": 0.5997
+    },
+    "bewegungsmuster": {
+     "genannt": 133,
+     "angaben": 208,
+     "erkennen_f1": 0.5337,
+     "wert": 0.6015,
+     "verlaesslich": 0.3846
+    },
+    "produktart": {
+     "genannt": 776,
+     "angaben": 879,
+     "erkennen_f1": 0.806,
+     "wert": 0.7513,
+     "verlaesslich": 0.6633
+    },
+    "darstellungsform": {
+     "genannt": 402,
+     "angaben": 480,
+     "erkennen_f1": 0.7574,
+     "wert": 0.7512,
+     "verlaesslich": 0.6517
+    },
+    "sicherung": {
+     "genannt": 55,
+     "angaben": 49,
+     "erkennen_f1": 0.4231,
+     "wert": 0.3455,
+     "verlaesslich": 0.3878
+    },
+    "rueckmeldung": {
+     "genannt": 191,
+     "angaben": 216,
+     "erkennen_f1": 0.5897,
+     "wert": 0.5707,
+     "verlaesslich": 0.5132
+    },
+    "rueckmeldeform": {
+     "genannt": 76,
+     "angaben": 101,
+     "erkennen_f1": 0.4972,
+     "wert": 0.5482,
+     "verlaesslich": 0.4519
+    },
+    "beurteilung": {
+     "genannt": 67,
+     "angaben": 67,
+     "erkennen_f1": 0.4925,
+     "wert": 0.4478,
+     "verlaesslich": 0.4478
+    },
+    "unterstuetzung": {
+     "genannt": 100,
+     "angaben": 165,
+     "erkennen_f1": 0.5358,
+     "wert": 0.67,
+     "verlaesslich": 0.4061
+    },
+    "material": {
+     "genannt": 1108,
+     "angaben": 1113,
+     "erkennen_f1": 0.9365,
+     "wert": 0.8214,
+     "verlaesslich": 0.8532
+    },
+    "vorliebe": {
+     "genannt": 120,
+     "angaben": 78,
+     "erkennen_f1": 0.5859,
+     "wert": 0.475,
+     "verlaesslich": 0.7528
+    }
+   }
+  }
+ }
+}
