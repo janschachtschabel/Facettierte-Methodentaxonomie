@@ -1,0 +1,3603 @@
+{
+ "kurzform": {
+  "gleich_lang": 85.53333333333333,
+  "gleich_kurz": 74.91333333333333,
+  "gesetzt_lang": 37.66,
+  "gesetzt_kurz": 44.82666666666667,
+  "unlesbar": 7.7,
+  "genuegt": false
+ },
+ "merkmale": {
+  "kompetenzbereich": {
+   "gesetzt_ablaeufe": 88.0,
+   "gesetzt_wlo": 91.0,
+   "gesetzt": {
+    "S1": 89.5,
+    "S2": 90.0,
+    "SK": 100.0,
+    "H1": 99.0
+   },
+   "gleich_mit_S1": {
+    "S2": 87.0,
+    "SK": 77.5,
+    "H1": 65.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 89.5,
+    "gesetzt_b": 90.0,
+    "beide_gesetzt": 173,
+    "gleich_wenn_beide": 92.48554913294798,
+    "kappa": 0.8371335504885994
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 89.5,
+    "gesetzt_b": 99.0,
+    "beide_gesetzt": 177,
+    "gleich_wenn_beide": 73.44632768361582,
+    "kappa": 0.5538133027376742
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 35.5,
+    "gesetzt_b": 94.0,
+    "beide_gesetzt": 69,
+    "gleich_wenn_beide": 91.30434782608695,
+    "kappa": 0.2851916474362582
+   }
+  },
+  "wissensart": {
+   "gesetzt_ablaeufe": 78.0,
+   "gesetzt_wlo": 71.0,
+   "gesetzt": {
+    "S1": 74.5,
+    "S2": 75.5,
+    "SK": 90.0,
+    "H1": 95.0
+   },
+   "gleich_mit_S1": {
+    "S2": 84.5,
+    "SK": 70.0,
+    "H1": 69.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 74.5,
+    "gesetzt_b": 75.5,
+    "beide_gesetzt": 136,
+    "gleich_wenn_beide": 97.79411764705883,
+    "kappa": 0.7836404243439419
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 74.5,
+    "gesetzt_b": 95.0,
+    "beide_gesetzt": 144,
+    "gleich_wenn_beide": 93.05555555555556,
+    "kappa": 0.5722450124469688
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 39.5,
+    "gesetzt_b": 87.5,
+    "beide_gesetzt": 75,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.3326916907282643
+   }
+  },
+  "lernprozess": {
+   "gesetzt_ablaeufe": 79.0,
+   "gesetzt_wlo": 74.0,
+   "gesetzt": {
+    "S1": 76.5,
+    "S2": 76.5,
+    "SK": 96.5,
+    "H1": 99.5
+   },
+   "gleich_mit_S1": {
+    "S2": 81.0,
+    "SK": 72.5,
+    "H1": 61.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 76.5,
+    "gesetzt_b": 76.5,
+    "beide_gesetzt": 139,
+    "gleich_wenn_beide": 92.80575539568345,
+    "kappa": 0.7657357746131559
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 76.5,
+    "gesetzt_b": 99.5,
+    "beide_gesetzt": 153,
+    "gleich_wenn_beide": 79.73856209150327,
+    "kappa": 0.5500365230094959
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 48.5,
+    "gesetzt_b": 91.0,
+    "beide_gesetzt": 93,
+    "gleich_wenn_beide": 87.09677419354838,
+    "kappa": 0.39535285479830695
+   }
+  },
+  "anforderungsbereich": {
+   "gesetzt_ablaeufe": 73.0,
+   "gesetzt_wlo": 64.0,
+   "gesetzt": {
+    "S1": 68.5,
+    "S2": 65.5,
+    "SK": 91.0,
+    "H1": 100.0
+   },
+   "gleich_mit_S1": {
+    "S2": 84.0,
+    "SK": 71.0,
+    "H1": 57.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 68.5,
+    "gesetzt_b": 65.5,
+    "beide_gesetzt": 120,
+    "gleich_wenn_beide": 96.66666666666667,
+    "kappa": 0.7687359976873598
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 68.5,
+    "gesetzt_b": 100.0,
+    "beide_gesetzt": 137,
+    "gleich_wenn_beide": 83.21167883211679,
+    "kappa": 0.4002998500749625
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 26.0,
+    "gesetzt_b": 79.5,
+    "beide_gesetzt": 49,
+    "gleich_wenn_beide": 95.91836734693878,
+    "kappa": 0.24836601307189543
+   }
+  },
+  "begleitziel": {
+   "gesetzt_ablaeufe": 20.0,
+   "gesetzt_wlo": 16.0,
+   "gesetzt": {
+    "S1": 18.0,
+    "S2": 14.5,
+    "SK": 48.0,
+    "H1": 0.0
+   },
+   "gleich_mit_S1": {
+    "S2": 82.0,
+    "SK": 55.5,
+    "H1": 82.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 18.0,
+    "gesetzt_b": 14.5,
+    "beide_gesetzt": 16,
+    "gleich_wenn_beide": 81.25,
+    "kappa": 0.39034716342082965
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 18.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 3.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   }
+  },
+  "stoffumfang": {
+   "gesetzt_ablaeufe": 91.0,
+   "gesetzt_wlo": 89.0,
+   "gesetzt": {
+    "S1": 90.0,
+    "S2": 91.0,
+    "SK": 98.5,
+    "H1": 96.0
+   },
+   "gleich_mit_S1": {
+    "S2": 85.5,
+    "SK": 79.0,
+    "H1": 67.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 90.0,
+    "gesetzt_b": 91.0,
+    "beide_gesetzt": 172,
+    "gleich_wenn_beide": 93.6046511627907,
+    "kappa": 0.7567318178005201
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 90.0,
+    "gesetzt_b": 96.0,
+    "beide_gesetzt": 175,
+    "gleich_wenn_beide": 74.85714285714286,
+    "kappa": 0.4133594062486113
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 44.0,
+    "gesetzt_b": 72.0,
+    "beide_gesetzt": 65,
+    "gleich_wenn_beide": 92.3076923076923,
+    "kappa": 0.22125181950509462
+   }
+  },
+  "komplexitaet": {
+   "gesetzt_ablaeufe": 63.0,
+   "gesetzt_wlo": 45.0,
+   "gesetzt": {
+    "S1": 54.0,
+    "S2": 54.5,
+    "SK": 75.0,
+    "H1": 83.0
+   },
+   "gleich_mit_S1": {
+    "S2": 83.5,
+    "SK": 66.5,
+    "H1": 46.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 54.0,
+    "gesetzt_b": 54.5,
+    "beide_gesetzt": 95,
+    "gleich_wenn_beide": 93.6842105263158,
+    "kappa": 0.7479376718606782
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 54.0,
+    "gesetzt_b": 83.0,
+    "beide_gesetzt": 92,
+    "gleich_wenn_beide": 80.43478260869566,
+    "kappa": 0.3023255813953488
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 21.0,
+    "gesetzt_b": 54.5,
+    "beide_gesetzt": 38,
+    "gleich_wenn_beide": 97.36842105263158,
+    "kappa": 0.36513240330799435
+   }
+  },
+  "sprachanforderung": {
+   "gesetzt_ablaeufe": 49.0,
+   "gesetzt_wlo": 25.0,
+   "gesetzt": {
+    "S1": 37.0,
+    "S2": 41.0,
+    "SK": 52.0,
+    "H1": 2.0
+   },
+   "gleich_mit_S1": {
+    "S2": 80.5,
+    "SK": 50.0,
+    "H1": 63.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 37.0,
+    "gesetzt_b": 41.0,
+    "beide_gesetzt": 61,
+    "gleich_wenn_beide": 91.80327868852459,
+    "kappa": 0.6702599873176919
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 37.0,
+    "gesetzt_b": 2.0,
+    "beide_gesetzt": 3,
+    "gleich_wenn_beide": 33.333333333333336,
+    "kappa": 0.02887139107611551
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 7.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   }
+  },
+  "zerlegbarkeit": {
+   "gesetzt_ablaeufe": 22.0,
+   "gesetzt_wlo": 14.0,
+   "gesetzt": {
+    "S1": 18.0,
+    "S2": 14.0,
+    "SK": 23.0,
+    "H1": 45.0
+   },
+   "gleich_mit_S1": {
+    "S2": 88.0,
+    "SK": 83.0,
+    "H1": 63.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 18.0,
+    "gesetzt_b": 14.0,
+    "beide_gesetzt": 20,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5711222301644032
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 18.0,
+    "gesetzt_b": 45.0,
+    "beide_gesetzt": 28,
+    "gleich_wenn_beide": 89.28571428571429,
+    "kappa": 0.2766547760602458
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 4.0,
+    "gesetzt_b": 30.5,
+    "beide_gesetzt": 8,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.18492887351018833
+   }
+  },
+  "strittigkeit": {
+   "gesetzt_ablaeufe": 45.0,
+   "gesetzt_wlo": 37.0,
+   "gesetzt": {
+    "S1": 41.0,
+    "S2": 45.0,
+    "SK": 66.5,
+    "H1": 63.5
+   },
+   "gleich_mit_S1": {
+    "S2": 81.0,
+    "SK": 69.5,
+    "H1": 54.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 41.0,
+    "gesetzt_b": 45.0,
+    "beide_gesetzt": 68,
+    "gleich_wenn_beide": 97.05882352941177,
+    "kappa": 0.6815820345232111
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 41.0,
+    "gesetzt_b": 63.5,
+    "beide_gesetzt": 59,
+    "gleich_wenn_beide": 98.30508474576271,
+    "kappa": 0.3142005218039509
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 8.0,
+    "gesetzt_b": 40.0,
+    "beide_gesetzt": 13,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.20268808018679885
+   }
+  },
+  "entdeckbarkeit": {
+   "gesetzt_ablaeufe": 26.0,
+   "gesetzt_wlo": 25.0,
+   "gesetzt": {
+    "S1": 25.5,
+    "S2": 23.0,
+    "SK": 39.5,
+    "H1": 65.5
+   },
+   "gleich_mit_S1": {
+    "S2": 88.5,
+    "SK": 79.0,
+    "H1": 47.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 25.5,
+    "gesetzt_b": 23.0,
+    "beide_gesetzt": 37,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7078437599237853
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 25.5,
+    "gesetzt_b": 65.5,
+    "beide_gesetzt": 40,
+    "gleich_wenn_beide": 92.5,
+    "kappa": 0.1974317817014446
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 9.0,
+    "gesetzt_b": 49.0,
+    "beide_gesetzt": 17,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.19497349302964845
+   }
+  },
+  "anlass": {
+   "gesetzt_ablaeufe": 92.0,
+   "gesetzt_wlo": 84.0,
+   "gesetzt": {
+    "S1": 88.0,
+    "S2": 89.0,
+    "SK": 99.0,
+    "H1": 94.5
+   },
+   "gleich_mit_S1": {
+    "S2": 88.5,
+    "SK": 77.0,
+    "H1": 72.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 88.0,
+    "gesetzt_b": 89.0,
+    "beide_gesetzt": 168,
+    "gleich_wenn_beide": 97.02380952380952,
+    "kappa": 0.8128255208333333
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 88.0,
+    "gesetzt_b": 94.5,
+    "beide_gesetzt": 170,
+    "gleich_wenn_beide": 81.76470588235294,
+    "kappa": 0.5493320457106068
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 52.0,
+    "gesetzt_b": 81.5,
+    "beide_gesetzt": 98,
+    "gleich_wenn_beide": 91.83673469387755,
+    "kappa": 0.43927887004045707
+   }
+  },
+  "aufhaenger": {
+   "gesetzt_ablaeufe": 39.0,
+   "gesetzt_wlo": 42.0,
+   "gesetzt": {
+    "S1": 40.5,
+    "S2": 39.5,
+    "SK": 68.0,
+    "H1": 64.5
+   },
+   "gleich_mit_S1": {
+    "S2": 91.5,
+    "SK": 66.0,
+    "H1": 57.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 40.5,
+    "gesetzt_b": 39.5,
+    "beide_gesetzt": 73,
+    "gleich_wenn_beide": 95.89041095890411,
+    "kappa": 0.8549488054607509
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 40.5,
+    "gesetzt_b": 64.5,
+    "beide_gesetzt": 71,
+    "gleich_wenn_beide": 74.64788732394366,
+    "kappa": 0.4125281781542454
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 24.5,
+    "gesetzt_b": 39.0,
+    "beide_gesetzt": 42,
+    "gleich_wenn_beide": 90.47619047619048,
+    "kappa": 0.543356813213505
+   }
+  },
+  "problemfunktion": {
+   "gesetzt_ablaeufe": 26.0,
+   "gesetzt_wlo": 9.0,
+   "gesetzt": {
+    "S1": 17.5,
+    "S2": 24.0,
+    "SK": 44.0,
+    "H1": 66.5
+   },
+   "gleich_mit_S1": {
+    "S2": 85.0,
+    "SK": 71.5,
+    "H1": 42.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 17.5,
+    "gesetzt_b": 24.0,
+    "beide_gesetzt": 27,
+    "gleich_wenn_beide": 96.29629629629629,
+    "kappa": 0.580448919655968
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 17.5,
+    "gesetzt_b": 66.5,
+    "beide_gesetzt": 30,
+    "gleich_wenn_beide": 73.33333333333333,
+    "kappa": 0.15984645469689288
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 4.5,
+    "gesetzt_b": 39.0,
+    "beide_gesetzt": 7,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.11520513908247994
+   }
+  },
+  "erkenntnisweg": {
+   "gesetzt_ablaeufe": 42.0,
+   "gesetzt_wlo": 63.0,
+   "gesetzt": {
+    "S1": 52.5,
+    "S2": 55.0,
+    "SK": 70.0,
+    "H1": 92.5
+   },
+   "gleich_mit_S1": {
+    "S2": 82.0,
+    "SK": 61.5,
+    "H1": 47.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 52.5,
+    "gesetzt_b": 55.0,
+    "beide_gesetzt": 91,
+    "gleich_wenn_beide": 96.7032967032967,
+    "kappa": 0.7521855854615541
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 52.5,
+    "gesetzt_b": 92.5,
+    "beide_gesetzt": 104,
+    "gleich_wenn_beide": 76.92307692307692,
+    "kappa": 0.3978299153553371
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 29.5,
+    "gesetzt_b": 76.0,
+    "beide_gesetzt": 57,
+    "gleich_wenn_beide": 94.73684210526316,
+    "kappa": 0.3656029943538667
+   }
+  },
+  "reihenfolge": {
+   "gesetzt_ablaeufe": 39.0,
+   "gesetzt_wlo": 29.0,
+   "gesetzt": {
+    "S1": 34.0,
+    "S2": 33.5,
+    "SK": 47.5,
+    "H1": 70.0
+   },
+   "gleich_mit_S1": {
+    "S2": 90.5,
+    "SK": 75.0,
+    "H1": 52.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 34.0,
+    "gesetzt_b": 33.5,
+    "beide_gesetzt": 58,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.8192369898201886
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 34.0,
+    "gesetzt_b": 70.0,
+    "beide_gesetzt": 61,
+    "gleich_wenn_beide": 83.60655737704919,
+    "kappa": 0.3438140806561859
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 16.0,
+    "gesetzt_b": 41.0,
+    "beide_gesetzt": 27,
+    "gleich_wenn_beide": 92.5925925925926,
+    "kappa": 0.36318816762530803
+   }
+  },
+  "untersuchung": {
+   "gesetzt_ablaeufe": 54.0,
+   "gesetzt_wlo": 45.0,
+   "gesetzt": {
+    "S1": 49.5,
+    "S2": 50.5,
+    "SK": 67.0,
+    "H1": 73.0
+   },
+   "gleich_mit_S1": {
+    "S2": 71.5,
+    "SK": 66.0,
+    "H1": 55.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 49.5,
+    "gesetzt_b": 50.5,
+    "beide_gesetzt": 72,
+    "gleich_wenn_beide": 98.61111111111111,
+    "kappa": 0.5511634316311665
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 49.5,
+    "gesetzt_b": 73.0,
+    "beide_gesetzt": 82,
+    "gleich_wenn_beide": 90.2439024390244,
+    "kappa": 0.3697107042951738
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 10.0,
+    "gesetzt_b": 42.0,
+    "beide_gesetzt": 15,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.20194122404960899
+   }
+  },
+  "input": {
+   "gesetzt_ablaeufe": 17.0,
+   "gesetzt_wlo": 14.0,
+   "gesetzt": {
+    "S1": 15.5,
+    "S2": 15.5,
+    "SK": 30.0,
+    "H1": 46.0
+   },
+   "gleich_mit_S1": {
+    "S2": 90.0,
+    "SK": 77.5,
+    "H1": 61.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 15.5,
+    "gesetzt_b": 15.5,
+    "beide_gesetzt": 21,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.638923993500632
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 15.5,
+    "gesetzt_b": 46.0,
+    "beide_gesetzt": 24,
+    "gleich_wenn_beide": 91.66666666666667,
+    "kappa": 0.2522819965041756
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 5.0,
+    "gesetzt_b": 25.0,
+    "beide_gesetzt": 9,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.25293489861259355
+   }
+  },
+  "wissensquelle": {
+   "gesetzt_ablaeufe": 53.0,
+   "gesetzt_wlo": 84.0,
+   "gesetzt": {
+    "S1": 68.5,
+    "S2": 65.5,
+    "SK": 41.5,
+    "H1": 2.5
+   },
+   "gleich_mit_S1": {
+    "S2": 57.5,
+    "SK": 38.5,
+    "H1": 32.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 68.5,
+    "gesetzt_b": 65.5,
+    "beide_gesetzt": 105,
+    "gleich_wenn_beide": 74.28571428571429,
+    "kappa": 0.4924767136374492
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 68.5,
+    "gesetzt_b": 2.5,
+    "beide_gesetzt": 3,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.01659496004917027
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 34.5,
+    "gesetzt_b": 2.5,
+    "beide_gesetzt": 2,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.03047091412742385
+   }
+  },
+  "fehlvorstellungen": {
+   "gesetzt_ablaeufe": 4.0,
+   "gesetzt_wlo": 0.0,
+   "gesetzt": {
+    "S1": 2.0,
+    "S2": 3.0,
+    "SK": 3.0,
+    "H1": 32.0
+   },
+   "gleich_mit_S1": {
+    "S2": 99.0,
+    "SK": 98.0,
+    "H1": 68.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 2.0,
+    "gesetzt_b": 3.0,
+    "beide_gesetzt": 4,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7959183673469388
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 2.0,
+    "gesetzt_b": 32.0,
+    "beide_gesetzt": 2,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.038172527802825505
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 1.0,
+    "gesetzt_b": 24.5,
+    "beide_gesetzt": 2,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.06838453914767093
+   }
+  },
+  "aktivierung": {
+   "gesetzt_ablaeufe": 48.0,
+   "gesetzt_wlo": 30.0,
+   "gesetzt": {
+    "S1": 39.0,
+    "S2": 44.0,
+    "SK": 53.0,
+    "H1": 43.5
+   },
+   "gleich_mit_S1": {
+    "S2": 89.0,
+    "SK": 80.0,
+    "H1": 56.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 39.0,
+    "gesetzt_b": 44.0,
+    "beide_gesetzt": 72,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.8003629764065336
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 39.0,
+    "gesetzt_b": 43.5,
+    "beide_gesetzt": 44,
+    "gleich_wenn_beide": 75.0,
+    "kappa": 0.2576658652832259
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 9.0,
+    "gesetzt_b": 38.5,
+    "beide_gesetzt": 14,
+    "gleich_wenn_beide": 85.71428571428571,
+    "kappa": 0.19674039580908037
+   }
+  },
+  "erfahrungslernen": {
+   "gesetzt_ablaeufe": 36.0,
+   "gesetzt_wlo": 44.0,
+   "gesetzt": {
+    "S1": 40.0,
+    "S2": 40.5,
+    "SK": 48.0,
+    "H1": 61.0
+   },
+   "gleich_mit_S1": {
+    "S2": 83.0,
+    "SK": 74.5,
+    "H1": 63.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 40.0,
+    "gesetzt_b": 40.5,
+    "beide_gesetzt": 66,
+    "gleich_wenn_beide": 92.42424242424242,
+    "kappa": 0.702875120160797
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 40.0,
+    "gesetzt_b": 61.0,
+    "beide_gesetzt": 66,
+    "gleich_wenn_beide": 93.93939393939394,
+    "kappa": 0.4531885021798566
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 18.0,
+    "gesetzt_b": 51.5,
+    "beide_gesetzt": 36,
+    "gleich_wenn_beide": 94.44444444444444,
+    "kappa": 0.390674673260332
+   }
+  },
+  "reflexion": {
+   "gesetzt_ablaeufe": 14.0,
+   "gesetzt_wlo": 26.0,
+   "gesetzt": {
+    "S1": 20.0,
+    "S2": 19.5,
+    "SK": 21.0,
+    "H1": 39.5
+   },
+   "gleich_mit_S1": {
+    "S2": 89.5,
+    "SK": 82.0,
+    "H1": 62.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 20.0,
+    "gesetzt_b": 19.5,
+    "beide_gesetzt": 29,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.6830188679245284
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 20.0,
+    "gesetzt_b": 39.5,
+    "beide_gesetzt": 25,
+    "gleich_wenn_beide": 72.0,
+    "kappa": 0.234256926952141
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 5.0,
+    "gesetzt_b": 29.5,
+    "beide_gesetzt": 7,
+    "gleich_wenn_beide": 85.71428571428571,
+    "kappa": 0.1447117220313095
+   }
+  },
+  "transfer": {
+   "gesetzt_ablaeufe": 16.0,
+   "gesetzt_wlo": 13.0,
+   "gesetzt": {
+    "S1": 14.5,
+    "S2": 15.0,
+    "SK": 20.0,
+    "H1": 39.5
+   },
+   "gleich_mit_S1": {
+    "S2": 89.0,
+    "SK": 84.0,
+    "H1": 58.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 14.5,
+    "gesetzt_b": 15.0,
+    "beide_gesetzt": 20,
+    "gleich_wenn_beide": 85.0,
+    "kappa": 0.5807127882599581
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 14.5,
+    "gesetzt_b": 39.5,
+    "beide_gesetzt": 17,
+    "gleich_wenn_beide": 47.05882352941177,
+    "kappa": 0.11073016553275818
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 1.0,
+    "gesetzt_b": 29.0,
+    "beide_gesetzt": 2,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.054373522458628844
+   }
+  },
+  "uebung": {
+   "gesetzt_ablaeufe": 44.0,
+   "gesetzt_wlo": 15.0,
+   "gesetzt": {
+    "S1": 29.5,
+    "S2": 30.0,
+    "SK": 29.5,
+    "H1": 44.5
+   },
+   "gleich_mit_S1": {
+    "S2": 91.5,
+    "SK": 90.0,
+    "H1": 63.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 29.5,
+    "gesetzt_b": 30.0,
+    "beide_gesetzt": 52,
+    "gleich_wenn_beide": 96.15384615384616,
+    "kappa": 0.8168695464828181
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 29.5,
+    "gesetzt_b": 44.5,
+    "beide_gesetzt": 40,
+    "gleich_wenn_beide": 85.0,
+    "kappa": 0.3522692459188586
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 8.5,
+    "gesetzt_b": 32.0,
+    "beide_gesetzt": 10,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.17994219264636663
+   }
+  },
+  "verteilung": {
+   "gesetzt_ablaeufe": 85.0,
+   "gesetzt_wlo": 28.0,
+   "gesetzt": {
+    "S1": 56.5,
+    "S2": 63.0,
+    "SK": 43.5,
+    "H1": 70.0
+   },
+   "gleich_mit_S1": {
+    "S2": 78.5,
+    "SK": 57.0,
+    "H1": 65.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 56.5,
+    "gesetzt_b": 63.0,
+    "beide_gesetzt": 99,
+    "gleich_wenn_beide": 97.97979797979798,
+    "kappa": 0.5906905906429967
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 56.5,
+    "gesetzt_b": 70.0,
+    "beide_gesetzt": 92,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.335228093838817
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 44.0,
+    "gesetzt_b": 70.0,
+    "beide_gesetzt": 72,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.23476359661109583
+   }
+  },
+  "handlungsfolge": {
+   "gesetzt_ablaeufe": 98.0,
+   "gesetzt_wlo": 100.0,
+   "gesetzt": {
+    "S1": 99.0,
+    "S2": 91.5,
+    "SK": 18.5,
+    "H1": 15.0
+   },
+   "gleich_mit_S1": {
+    "S2": 60.5,
+    "SK": 11.0,
+    "H1": 5.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 99.0,
+    "gesetzt_b": 91.5,
+    "beide_gesetzt": 182,
+    "gleich_wenn_beide": 65.93406593406593,
+    "kappa": 0.5997568142668963
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 99.0,
+    "gesetzt_b": 15.0,
+    "beide_gesetzt": 29,
+    "gleich_wenn_beide": 31.03448275862069,
+    "kappa": 0.03999191572139555
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 60.5,
+    "gesetzt_b": 15.0,
+    "beide_gesetzt": 18,
+    "gleich_wenn_beide": 38.888888888888886,
+    "kappa": 0.04984541135660957
+   }
+  },
+  "facharbeitsweise": {
+   "gesetzt_ablaeufe": 86.0,
+   "gesetzt_wlo": 91.0,
+   "gesetzt": {
+    "S1": 88.5,
+    "S2": 79.0,
+    "SK": 53.0,
+    "H1": 14.0
+   },
+   "gleich_mit_S1": {
+    "S2": 78.5,
+    "SK": 43.0,
+    "H1": 23.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 88.5,
+    "gesetzt_b": 79.0,
+    "beide_gesetzt": 157,
+    "gleich_wenn_beide": 85.98726114649682,
+    "kappa": 0.771234006330966
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 88.5,
+    "gesetzt_b": 14.0,
+    "beide_gesetzt": 28,
+    "gleich_wenn_beide": 82.14285714285714,
+    "kappa": 0.13915984236563347
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 58.5,
+    "gesetzt_b": 14.0,
+    "beide_gesetzt": 21,
+    "gleich_wenn_beide": 85.71428571428571,
+    "kappa": 0.16973447168481234
+   }
+  },
+  "aktivitaet": {
+   "gesetzt_ablaeufe": 65.0,
+   "gesetzt_wlo": 70.0,
+   "gesetzt": {
+    "S1": 67.5,
+    "S2": 64.5,
+    "SK": 83.0,
+    "H1": 90.0
+   },
+   "gleich_mit_S1": {
+    "S2": 74.5,
+    "SK": 59.5,
+    "H1": 47.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 67.5,
+    "gesetzt_b": 64.5,
+    "beide_gesetzt": 115,
+    "gleich_wenn_beide": 85.21739130434783,
+    "kappa": 0.6429071558605238
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 67.5,
+    "gesetzt_b": 90.0,
+    "beide_gesetzt": 124,
+    "gleich_wenn_beide": 69.35483870967742,
+    "kappa": 0.29516009934886217
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 22.5,
+    "gesetzt_b": 78.5,
+    "beide_gesetzt": 39,
+    "gleich_wenn_beide": 92.3076923076923,
+    "kappa": 0.16345552152290616
+   }
+  },
+  "kreativitaet": {
+   "gesetzt_ablaeufe": 25.0,
+   "gesetzt_wlo": 19.0,
+   "gesetzt": {
+    "S1": 22.0,
+    "S2": 21.0,
+    "SK": 30.5,
+    "H1": 44.0
+   },
+   "gleich_mit_S1": {
+    "S2": 91.0,
+    "SK": 83.0,
+    "H1": 66.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 22.0,
+    "gesetzt_b": 21.0,
+    "beide_gesetzt": 34,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7526283240568955
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 22.0,
+    "gesetzt_b": 44.0,
+    "beide_gesetzt": 34,
+    "gleich_wenn_beide": 91.17647058823529,
+    "kappa": 0.3645373927064069
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 11.0,
+    "gesetzt_b": 25.5,
+    "beide_gesetzt": 19,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.4611239414934563
+   }
+  },
+  "ausdruck": {
+   "gesetzt_ablaeufe": 74.0,
+   "gesetzt_wlo": 73.0,
+   "gesetzt": {
+    "S1": 73.5,
+    "S2": 65.0,
+    "SK": 49.5,
+    "H1": 13.0
+   },
+   "gleich_mit_S1": {
+    "S2": 77.0,
+    "SK": 47.0,
+    "H1": 29.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 73.5,
+    "gesetzt_b": 65.0,
+    "beide_gesetzt": 124,
+    "gleich_wenn_beide": 86.29032258064517,
+    "kappa": 0.7316375940726912
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 73.5,
+    "gesetzt_b": 13.0,
+    "beide_gesetzt": 21,
+    "gleich_wenn_beide": 52.38095238095238,
+    "kappa": 0.0701661830651543
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 36.5,
+    "gesetzt_b": 12.5,
+    "beide_gesetzt": 11,
+    "gleich_wenn_beide": 63.63636363636363,
+    "kappa": 0.08816321878383772
+   }
+  },
+  "diskurs": {
+   "gesetzt_ablaeufe": 37.0,
+   "gesetzt_wlo": 37.0,
+   "gesetzt": {
+    "S1": 37.0,
+    "S2": 40.5,
+    "SK": 42.5,
+    "H1": 70.0
+   },
+   "gleich_mit_S1": {
+    "S2": 86.0,
+    "SK": 80.5,
+    "H1": 56.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 37.0,
+    "gesetzt_b": 40.5,
+    "beide_gesetzt": 65,
+    "gleich_wenn_beide": 95.38461538461539,
+    "kappa": 0.7548483123932933
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 37.0,
+    "gesetzt_b": 70.0,
+    "beide_gesetzt": 67,
+    "gleich_wenn_beide": 89.55223880597015,
+    "kappa": 0.39067096231965254
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 19.0,
+    "gesetzt_b": 56.5,
+    "beide_gesetzt": 33,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.3009006045153595
+   }
+  },
+  "perspektiven": {
+   "gesetzt_ablaeufe": 13.0,
+   "gesetzt_wlo": 13.0,
+   "gesetzt": {
+    "S1": 13.0,
+    "S2": 16.5,
+    "SK": 21.0,
+    "H1": 41.0
+   },
+   "gleich_mit_S1": {
+    "S2": 94.0,
+    "SK": 88.0,
+    "H1": 68.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 13.0,
+    "gesetzt_b": 16.5,
+    "beide_gesetzt": 24,
+    "gleich_wenn_beide": 95.83333333333333,
+    "kappa": 0.7712978845054315
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 13.0,
+    "gesetzt_b": 41.0,
+    "beide_gesetzt": 23,
+    "gleich_wenn_beide": 95.65217391304348,
+    "kappa": 0.3293591654247393
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 7.5,
+    "gesetzt_b": 34.0,
+    "beide_gesetzt": 14,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.28057553956834524
+   }
+  },
+  "praxis": {
+   "gesetzt_ablaeufe": 76.0,
+   "gesetzt_wlo": 56.0,
+   "gesetzt": {
+    "S1": 66.0,
+    "S2": 71.0,
+    "SK": 62.0,
+    "H1": 86.0
+   },
+   "gleich_mit_S1": {
+    "S2": 81.5,
+    "SK": 70.0,
+    "H1": 63.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 66.0,
+    "gesetzt_b": 71.0,
+    "beide_gesetzt": 119,
+    "gleich_wenn_beide": 99.15966386554622,
+    "kappa": 0.7373278432486156
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 66.0,
+    "gesetzt_b": 86.0,
+    "beide_gesetzt": 124,
+    "gleich_wenn_beide": 85.48387096774194,
+    "kappa": 0.4839609483960948
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 40.0,
+    "gesetzt_b": 79.5,
+    "beide_gesetzt": 76,
+    "gleich_wenn_beide": 94.73684210526316,
+    "kappa": 0.39207695904870066
+   }
+  },
+  "anwendungsfeld": {
+   "gesetzt_ablaeufe": 73.0,
+   "gesetzt_wlo": 64.0,
+   "gesetzt": {
+    "S1": 68.5,
+    "S2": 71.0,
+    "SK": 88.5,
+    "H1": 66.0
+   },
+   "gleich_mit_S1": {
+    "S2": 80.0,
+    "SK": 70.5,
+    "H1": 62.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 68.5,
+    "gesetzt_b": 71.0,
+    "beide_gesetzt": 123,
+    "gleich_wenn_beide": 94.3089430894309,
+    "kappa": 0.7446292335684873
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 68.5,
+    "gesetzt_b": 66.0,
+    "beide_gesetzt": 103,
+    "gleich_wenn_beide": 88.3495145631068,
+    "kappa": 0.5191228801333633
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 32.5,
+    "gesetzt_b": 48.5,
+    "beide_gesetzt": 51,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5124527688619834
+   }
+  },
+  "spielform": {
+   "gesetzt_ablaeufe": 24.0,
+   "gesetzt_wlo": 44.0,
+   "gesetzt": {
+    "S1": 34.0,
+    "S2": 51.5,
+    "SK": 54.0,
+    "H1": 36.0
+   },
+   "gleich_mit_S1": {
+    "S2": 57.5,
+    "SK": 48.0,
+    "H1": 59.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 34.0,
+    "gesetzt_b": 51.5,
+    "beide_gesetzt": 43,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.2668305516021908
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 34.0,
+    "gesetzt_b": 36.0,
+    "beide_gesetzt": 32,
+    "gleich_wenn_beide": 84.375,
+    "kappa": 0.21256015165508185
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 5.5,
+    "gesetzt_b": 33.0,
+    "beide_gesetzt": 10,
+    "gleich_wenn_beide": 90.0,
+    "kappa": 0.2064035027707463
+   }
+  },
+  "verfahren": {
+   "gesetzt_ablaeufe": 49.0,
+   "gesetzt_wlo": 54.0,
+   "gesetzt": {
+    "S1": 51.5,
+    "S2": 51.5,
+    "SK": 90.0,
+    "H1": 48.0
+   },
+   "gleich_mit_S1": {
+    "S2": 66.0,
+    "SK": 49.5,
+    "H1": 50.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 51.5,
+    "gesetzt_b": 51.5,
+    "beide_gesetzt": 73,
+    "gleich_wenn_beide": 89.04109589041096,
+    "kappa": 0.5164100558261921
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 51.5,
+    "gesetzt_b": 48.0,
+    "beide_gesetzt": 55,
+    "gleich_wenn_beide": 80.0,
+    "kappa": 0.2606011312802691
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 20.0,
+    "gesetzt_b": 43.5,
+    "beide_gesetzt": 29,
+    "gleich_wenn_beide": 93.10344827586206,
+    "kappa": 0.32876388560623965
+   }
+  },
+  "entscheidungsrecht": {
+   "gesetzt_ablaeufe": 45.0,
+   "gesetzt_wlo": 41.0,
+   "gesetzt": {
+    "S1": 43.0,
+    "S2": 50.0,
+    "SK": 86.0,
+    "H1": 52.0
+   },
+   "gleich_mit_S1": {
+    "S2": 71.0,
+    "SK": 52.5,
+    "H1": 49.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 43.0,
+    "gesetzt_b": 50.0,
+    "beide_gesetzt": 66,
+    "gleich_wenn_beide": 93.93939393939394,
+    "kappa": 0.4886263445600423
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 43.0,
+    "gesetzt_b": 52.0,
+    "beide_gesetzt": 49,
+    "gleich_wenn_beide": 81.63265306122449,
+    "kappa": 0.15111783493024034
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 6.5,
+    "gesetzt_b": 30.0,
+    "beide_gesetzt": 4,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.03151307457349326
+   }
+  },
+  "themenwahl": {
+   "gesetzt_ablaeufe": 100.0,
+   "gesetzt_wlo": 99.0,
+   "gesetzt": {
+    "S1": 99.5,
+    "S2": 100.0,
+    "SK": 100.0,
+    "H1": 96.0
+   },
+   "gleich_mit_S1": {
+    "S2": 98.0,
+    "SK": 96.5,
+    "H1": 93.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 99.5,
+    "gesetzt_b": 100.0,
+    "beide_gesetzt": 199,
+    "gleich_wenn_beide": 98.49246231155779,
+    "kappa": 0.7900813434794015
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 99.5,
+    "gesetzt_b": 96.0,
+    "beide_gesetzt": 191,
+    "gleich_wenn_beide": 97.38219895287958,
+    "kappa": 0.4761459307764269
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 94.5,
+    "gesetzt_b": 95.5,
+    "beide_gesetzt": 185,
+    "gleich_wenn_beide": 98.37837837837837,
+    "kappa": 0.6035981094679069
+   }
+  },
+  "loesungsweg": {
+   "gesetzt_ablaeufe": 21.0,
+   "gesetzt_wlo": 15.0,
+   "gesetzt": {
+    "S1": 18.0,
+    "S2": 23.5,
+    "SK": 25.5,
+    "H1": 25.5
+   },
+   "gleich_mit_S1": {
+    "S2": 87.5,
+    "SK": 80.5,
+    "H1": 81.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 18.0,
+    "gesetzt_b": 23.5,
+    "beide_gesetzt": 29,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.6367862850501235
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 18.0,
+    "gesetzt_b": 25.5,
+    "beide_gesetzt": 25,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.49109414758269704
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 6.0,
+    "gesetzt_b": 18.5,
+    "beide_gesetzt": 10,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.3626373626373627
+   }
+  },
+  "ablaufwahl": {
+   "gesetzt_ablaeufe": 4.0,
+   "gesetzt_wlo": 6.0,
+   "gesetzt": {
+    "S1": 5.0,
+    "S2": 8.0,
+    "SK": 4.5,
+    "H1": 9.0
+   },
+   "gleich_mit_S1": {
+    "S2": 93.0,
+    "SK": 95.0,
+    "H1": 92.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 5.0,
+    "gesetzt_b": 8.0,
+    "beide_gesetzt": 6,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.43502824858757105
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 5.0,
+    "gesetzt_b": 9.0,
+    "beide_gesetzt": 6,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.40029985007496266
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 1.0,
+    "gesetzt_b": 6.0,
+    "beide_gesetzt": 1,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.13263462233465753
+   }
+  },
+  "problemstruktur": {
+   "gesetzt_ablaeufe": 62.0,
+   "gesetzt_wlo": 59.0,
+   "gesetzt": {
+    "S1": 60.5,
+    "S2": 67.0,
+    "SK": 89.5,
+    "H1": 71.5
+   },
+   "gleich_mit_S1": {
+    "S2": 82.5,
+    "SK": 62.5,
+    "H1": 62.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 60.5,
+    "gesetzt_b": 67.0,
+    "beide_gesetzt": 112,
+    "gleich_wenn_beide": 96.42857142857143,
+    "kappa": 0.7570203755770766
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 60.5,
+    "gesetzt_b": 71.5,
+    "beide_gesetzt": 102,
+    "gleich_wenn_beide": 85.29411764705883,
+    "kappa": 0.5008153349529103
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 23.0,
+    "gesetzt_b": 48.5,
+    "beide_gesetzt": 37,
+    "gleich_wenn_beide": 97.29729729729729,
+    "kappa": 0.3874425727411946
+   }
+  },
+  "rolle": {
+   "gesetzt_ablaeufe": 9.0,
+   "gesetzt_wlo": 16.0,
+   "gesetzt": {
+    "S1": 12.5,
+    "S2": 12.5,
+    "SK": 12.0,
+    "H1": 24.0
+   },
+   "gleich_mit_S1": {
+    "S2": 93.0,
+    "SK": 92.5,
+    "H1": 83.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 12.5,
+    "gesetzt_b": 12.5,
+    "beide_gesetzt": 19,
+    "gleich_wenn_beide": 89.47368421052632,
+    "kappa": 0.6955528976840277
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 12.5,
+    "gesetzt_b": 24.0,
+    "beide_gesetzt": 21,
+    "gleich_wenn_beide": 90.47619047619048,
+    "kappa": 0.4943303708243947
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 2.5,
+    "gesetzt_b": 17.0,
+    "beide_gesetzt": 5,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.23270273845746783
+   }
+  },
+  "regelung": {
+   "gesetzt_ablaeufe": 13.0,
+   "gesetzt_wlo": 24.0,
+   "gesetzt": {
+    "S1": 18.5,
+    "S2": 20.5,
+    "SK": 21.5,
+    "H1": 15.0
+   },
+   "gleich_mit_S1": {
+    "S2": 85.5,
+    "SK": 84.5,
+    "H1": 84.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 18.5,
+    "gesetzt_b": 20.5,
+    "beide_gesetzt": 26,
+    "gleich_wenn_beide": 88.46153846153847,
+    "kappa": 0.5718609286188823
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 18.5,
+    "gesetzt_b": 15.0,
+    "beide_gesetzt": 18,
+    "gleich_wenn_beide": 94.44444444444444,
+    "kappa": 0.46118875231520456
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 6.0,
+    "gesetzt_b": 10.0,
+    "beide_gesetzt": 9,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5380300280481772
+   }
+  },
+  "lernwegorganisation": {
+   "gesetzt_ablaeufe": 38.0,
+   "gesetzt_wlo": 26.0,
+   "gesetzt": {
+    "S1": 32.0,
+    "S2": 34.0,
+    "SK": 42.0,
+    "H1": 42.0
+   },
+   "gleich_mit_S1": {
+    "S2": 82.5,
+    "SK": 72.0,
+    "H1": 66.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 32.0,
+    "gesetzt_b": 34.0,
+    "beide_gesetzt": 50,
+    "gleich_wenn_beide": 94.0,
+    "kappa": 0.6570476703738178
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 32.0,
+    "gesetzt_b": 42.0,
+    "beide_gesetzt": 44,
+    "gleich_wenn_beide": 84.0909090909091,
+    "kappa": 0.40650190450881396
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 12.5,
+    "gesetzt_b": 35.5,
+    "beide_gesetzt": 22,
+    "gleich_wenn_beide": 95.45454545454545,
+    "kappa": 0.3735594823001004
+   }
+  },
+  "phasenfolge": {
+   "gesetzt_ablaeufe": 71.0,
+   "gesetzt_wlo": 53.0,
+   "gesetzt": {
+    "S1": 62.0,
+    "S2": 64.5,
+    "SK": 78.5,
+    "H1": 61.5
+   },
+   "gleich_mit_S1": {
+    "S2": 86.0,
+    "SK": 66.0,
+    "H1": 72.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 62.0,
+    "gesetzt_b": 64.5,
+    "beide_gesetzt": 115,
+    "gleich_wenn_beide": 95.65217391304348,
+    "kappa": 0.7712418300653594
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 62.0,
+    "gesetzt_b": 61.5,
+    "beide_gesetzt": 103,
+    "gleich_wenn_beide": 85.4368932038835,
+    "kappa": 0.537037037037037
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 39.5,
+    "gesetzt_b": 57.5,
+    "beide_gesetzt": 63,
+    "gleich_wenn_beide": 90.47619047619048,
+    "kappa": 0.35891882526206353
+   }
+  },
+  "wer-mit-wem": {
+   "gesetzt_ablaeufe": 82.0,
+   "gesetzt_wlo": 61.0,
+   "gesetzt": {
+    "S1": 71.5,
+    "S2": 67.5,
+    "SK": 77.0,
+    "H1": 82.5
+   },
+   "gleich_mit_S1": {
+    "S2": 88.5,
+    "SK": 82.5,
+    "H1": 80.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 71.5,
+    "gesetzt_b": 67.5,
+    "beide_gesetzt": 129,
+    "gleich_wenn_beide": 97.67441860465117,
+    "kappa": 0.8374271072627673
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 71.5,
+    "gesetzt_b": 82.5,
+    "beide_gesetzt": 139,
+    "gleich_wenn_beide": 92.80575539568345,
+    "kappa": 0.7240522920906488
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 49.0,
+    "gesetzt_b": 75.0,
+    "beide_gesetzt": 91,
+    "gleich_wenn_beide": 95.6043956043956,
+    "kappa": 0.5195772279606053
+   }
+  },
+  "sozialformwechsel": {
+   "gesetzt_ablaeufe": 26.0,
+   "gesetzt_wlo": 29.0,
+   "gesetzt": {
+    "S1": 27.5,
+    "S2": 28.0,
+    "SK": 40.0,
+    "H1": 20.0
+   },
+   "gleich_mit_S1": {
+    "S2": 87.0,
+    "SK": 76.5,
+    "H1": 74.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 27.5,
+    "gesetzt_b": 28.0,
+    "beide_gesetzt": 43,
+    "gleich_wenn_beide": 97.67441860465117,
+    "kappa": 0.7084711554633627
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 27.5,
+    "gesetzt_b": 20.0,
+    "beide_gesetzt": 22,
+    "gleich_wenn_beide": 95.45454545454545,
+    "kappa": 0.3529521557892117
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 11.0,
+    "gesetzt_b": 15.5,
+    "beide_gesetzt": 13,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.4404145077720206
+   }
+  },
+  "zusammenarbeit": {
+   "gesetzt_ablaeufe": 30.0,
+   "gesetzt_wlo": 32.0,
+   "gesetzt": {
+    "S1": 31.0,
+    "S2": 31.0,
+    "SK": 63.0,
+    "H1": 42.0
+   },
+   "gleich_mit_S1": {
+    "S2": 77.0,
+    "SK": 64.0,
+    "H1": 60.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 31.0,
+    "gesetzt_b": 31.0,
+    "beide_gesetzt": 39,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5242035581299131
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 31.0,
+    "gesetzt_b": 42.0,
+    "beide_gesetzt": 34,
+    "gleich_wenn_beide": 97.05882352941177,
+    "kappa": 0.2758272985608213
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 11.0,
+    "gesetzt_b": 30.5,
+    "beide_gesetzt": 14,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.2583102960016181
+   }
+  },
+  "abhaengigkeit": {
+   "gesetzt_ablaeufe": 3.0,
+   "gesetzt_wlo": 24.0,
+   "gesetzt": {
+    "S1": 13.5,
+    "S2": 14.5,
+    "SK": 23.5,
+    "H1": 19.5
+   },
+   "gleich_mit_S1": {
+    "S2": 96.0,
+    "SK": 86.0,
+    "H1": 84.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 13.5,
+    "gesetzt_b": 14.5,
+    "beide_gesetzt": 24,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.8392928887103253
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 13.5,
+    "gesetzt_b": 19.5,
+    "beide_gesetzt": 17,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.45317840054682146
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 7.5,
+    "gesetzt_b": 13.5,
+    "beide_gesetzt": 12,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5354239256678284
+   }
+  },
+  "lernendenrolle": {
+   "gesetzt_ablaeufe": 12.0,
+   "gesetzt_wlo": 12.0,
+   "gesetzt": {
+    "S1": 12.0,
+    "S2": 10.5,
+    "SK": 24.5,
+    "H1": 0.0
+   },
+   "gleich_mit_S1": {
+    "S2": 93.0,
+    "SK": 78.5,
+    "H1": 88.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 12.0,
+    "gesetzt_b": 10.5,
+    "beide_gesetzt": 16,
+    "gleich_wenn_beide": 93.75,
+    "kappa": 0.6671026037332067
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 12.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 4.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   }
+  },
+  "arbeitsteilung": {
+   "gesetzt_ablaeufe": 50.0,
+   "gesetzt_wlo": 21.0,
+   "gesetzt": {
+    "S1": 35.5,
+    "S2": 39.0,
+    "SK": 49.5,
+    "H1": 27.5
+   },
+   "gleich_mit_S1": {
+    "S2": 86.5,
+    "SK": 76.5,
+    "H1": 85.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 35.5,
+    "gesetzt_b": 39.0,
+    "beide_gesetzt": 61,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7473802395209581
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 35.5,
+    "gesetzt_b": 27.5,
+    "beide_gesetzt": 48,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.6907375908458326
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 25.5,
+    "gesetzt_b": 24.0,
+    "beide_gesetzt": 41,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.789029535864979
+   }
+  },
+  "informationsverteilung": {
+   "gesetzt_ablaeufe": 44.0,
+   "gesetzt_wlo": 51.0,
+   "gesetzt": {
+    "S1": 47.5,
+    "S2": 50.0,
+    "SK": 58.0,
+    "H1": 40.5
+   },
+   "gleich_mit_S1": {
+    "S2": 78.0,
+    "SK": 63.5,
+    "H1": 59.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 47.5,
+    "gesetzt_b": 50.0,
+    "beide_gesetzt": 76,
+    "gleich_wenn_beide": 98.6842105263158,
+    "kappa": 0.6660214808911155
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 47.5,
+    "gesetzt_b": 40.5,
+    "beide_gesetzt": 52,
+    "gleich_wenn_beide": 82.6923076923077,
+    "kappa": 0.36102236421725237
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 18.5,
+    "gesetzt_b": 34.5,
+    "beide_gesetzt": 23,
+    "gleich_wenn_beide": 82.6086956521739,
+    "kappa": 0.2899539579519611
+   }
+  },
+  "informationsfluss": {
+   "gesetzt_ablaeufe": 7.0,
+   "gesetzt_wlo": 23.0,
+   "gesetzt": {
+    "S1": 15.0,
+    "S2": 17.5,
+    "SK": 22.0,
+    "H1": 14.0
+   },
+   "gleich_mit_S1": {
+    "S2": 87.5,
+    "SK": 85.0,
+    "H1": 84.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 15.0,
+    "gesetzt_b": 17.5,
+    "beide_gesetzt": 20,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5699664573836759
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 15.0,
+    "gesetzt_b": 14.0,
+    "beide_gesetzt": 15,
+    "gleich_wenn_beide": 80.0,
+    "kappa": 0.4096362597600455
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 4.5,
+    "gesetzt_b": 8.5,
+    "beide_gesetzt": 5,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.3606393606393612
+   }
+  },
+  "wechselprinzip": {
+   "gesetzt_ablaeufe": 4.0,
+   "gesetzt_wlo": 3.0,
+   "gesetzt": {
+    "S1": 3.5,
+    "S2": 2.5,
+    "SK": 6.0,
+    "H1": 0.0
+   },
+   "gleich_mit_S1": {
+    "S2": 99.0,
+    "SK": 97.0,
+    "H1": 96.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 3.5,
+    "gesetzt_b": 2.5,
+    "beide_gesetzt": 5,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.8296422487223166
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 3.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 2.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   }
+  },
+  "beteiligung": {
+   "gesetzt_ablaeufe": 6.0,
+   "gesetzt_wlo": 13.0,
+   "gesetzt": {
+    "S1": 9.5,
+    "S2": 16.5,
+    "SK": 11.0,
+    "H1": 5.5
+   },
+   "gleich_mit_S1": {
+    "S2": 85.0,
+    "SK": 88.5,
+    "H1": 87.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 9.5,
+    "gesetzt_b": 16.5,
+    "beide_gesetzt": 11,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.3475424097433666
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 9.5,
+    "gesetzt_b": 5.5,
+    "beide_gesetzt": 2,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.09027291812456277
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 0.5,
+    "gesetzt_b": 2.0,
+    "beide_gesetzt": 1,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.39637826961770667
+   }
+  },
+  "gruppenbildung": {
+   "gesetzt_ablaeufe": 6.0,
+   "gesetzt_wlo": 22.0,
+   "gesetzt": {
+    "S1": 14.0,
+    "S2": 14.0,
+    "SK": 39.0,
+    "H1": 7.5
+   },
+   "gleich_mit_S1": {
+    "S2": 90.0,
+    "SK": 69.5,
+    "H1": 84.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 14.0,
+    "gesetzt_b": 14.0,
+    "beide_gesetzt": 18,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5994392149008614
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 14.0,
+    "gesetzt_b": 7.5,
+    "beide_gesetzt": 6,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.2265469061876247
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 4.5,
+    "gesetzt_b": 4.0,
+    "beide_gesetzt": 3,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.3290637389447998
+   }
+  },
+  "zusammenfuehrung": {
+   "gesetzt_ablaeufe": 34.0,
+   "gesetzt_wlo": 41.0,
+   "gesetzt": {
+    "S1": 37.5,
+    "S2": 31.0,
+    "SK": 35.5,
+    "H1": 35.5
+   },
+   "gleich_mit_S1": {
+    "S2": 84.5,
+    "SK": 78.5,
+    "H1": 75.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 37.5,
+    "gesetzt_b": 31.0,
+    "beide_gesetzt": 55,
+    "gleich_wenn_beide": 92.72727272727273,
+    "kappa": 0.7166491476623554
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 37.5,
+    "gesetzt_b": 35.5,
+    "beide_gesetzt": 51,
+    "gleich_wenn_beide": 88.23529411764706,
+    "kappa": 0.562631210636809
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 16.5,
+    "gesetzt_b": 29.5,
+    "beide_gesetzt": 27,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5260663507109007
+   }
+  },
+  "ergebnistraeger": {
+   "gesetzt_ablaeufe": 45.0,
+   "gesetzt_wlo": 50.0,
+   "gesetzt": {
+    "S1": 47.5,
+    "S2": 48.5,
+    "SK": 44.0,
+    "H1": 67.5
+   },
+   "gleich_mit_S1": {
+    "S2": 87.5,
+    "SK": 85.5,
+    "H1": 70.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 47.5,
+    "gesetzt_b": 48.5,
+    "beide_gesetzt": 84,
+    "gleich_wenn_beide": 98.80952380952381,
+    "kappa": 0.8046798703074338
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 47.5,
+    "gesetzt_b": 67.5,
+    "beide_gesetzt": 87,
+    "gleich_wenn_beide": 96.55172413793103,
+    "kappa": 0.5783003359302408
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 28.5,
+    "gesetzt_b": 65.0,
+    "beide_gesetzt": 53,
+    "gleich_wenn_beide": 96.22641509433963,
+    "kappa": 0.38824396535839323
+   }
+  },
+  "bewegungsmuster": {
+   "gesetzt_ablaeufe": 12.0,
+   "gesetzt_wlo": 21.0,
+   "gesetzt": {
+    "S1": 16.5,
+    "S2": 16.0,
+    "SK": 20.5,
+    "H1": 19.5
+   },
+   "gleich_mit_S1": {
+    "S2": 92.0,
+    "SK": 88.0,
+    "H1": 86.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 16.5,
+    "gesetzt_b": 16.0,
+    "beide_gesetzt": 25,
+    "gleich_wenn_beide": 96.0,
+    "kappa": 0.7257691318879083
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 16.5,
+    "gesetzt_b": 19.5,
+    "beide_gesetzt": 22,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5605430432394256
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 8.5,
+    "gesetzt_b": 9.5,
+    "beide_gesetzt": 16,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.881516587677725
+   }
+  },
+  "produktart": {
+   "gesetzt_ablaeufe": 74.0,
+   "gesetzt_wlo": 69.0,
+   "gesetzt": {
+    "S1": 71.5,
+    "S2": 67.0,
+    "SK": 80.5,
+    "H1": 67.5
+   },
+   "gleich_mit_S1": {
+    "S2": 81.0,
+    "SK": 66.5,
+    "H1": 69.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 71.5,
+    "gesetzt_b": 67.0,
+    "beide_gesetzt": 124,
+    "gleich_wenn_beide": 92.74193548387096,
+    "kappa": 0.7732764535664212
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 71.5,
+    "gesetzt_b": 67.5,
+    "beide_gesetzt": 119,
+    "gleich_wenn_beide": 82.3529411764706,
+    "kappa": 0.6373580643243564
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 38.0,
+    "gesetzt_b": 55.0,
+    "beide_gesetzt": 70,
+    "gleich_wenn_beide": 94.28571428571429,
+    "kappa": 0.6370499419279907
+   }
+  },
+  "darstellungsform": {
+   "gesetzt_ablaeufe": 26.0,
+   "gesetzt_wlo": 39.0,
+   "gesetzt": {
+    "S1": 32.5,
+    "S2": 30.0,
+    "SK": 28.5,
+    "H1": 4.0
+   },
+   "gleich_mit_S1": {
+    "S2": 85.0,
+    "SK": 83.0,
+    "H1": 68.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 32.5,
+    "gesetzt_b": 30.0,
+    "beide_gesetzt": 51,
+    "gleich_wenn_beide": 86.27450980392157,
+    "kappa": 0.70703125
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 32.5,
+    "gesetzt_b": 4.0,
+    "beide_gesetzt": 6,
+    "gleich_wenn_beide": 66.66666666666667,
+    "kappa": 0.097615125689322
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 17.0,
+    "gesetzt_b": 4.0,
+    "beide_gesetzt": 5,
+    "gleich_wenn_beide": 80.0,
+    "kappa": 0.18134457950880659
+   }
+  },
+  "sicherung": {
+   "gesetzt_ablaeufe": 12.0,
+   "gesetzt_wlo": 4.0,
+   "gesetzt": {
+    "S1": 8.0,
+    "S2": 7.5,
+    "SK": 7.5,
+    "H1": 3.0
+   },
+   "gleich_mit_S1": {
+    "S2": 94.0,
+    "SK": 93.5,
+    "H1": 94.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 8.0,
+    "gesetzt_b": 7.5,
+    "beide_gesetzt": 10,
+    "gleich_wenn_beide": 90.0,
+    "kappa": 0.5912806539509534
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 8.0,
+    "gesetzt_b": 3.0,
+    "beide_gesetzt": 6,
+    "gleich_wenn_beide": 83.33333333333333,
+    "kappa": 0.4850187265917599
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 4.5,
+    "gesetzt_b": 3.0,
+    "beide_gesetzt": 4,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5218579234972676
+   }
+  },
+  "oeffentlichkeit": {
+   "gesetzt_ablaeufe": 17.0,
+   "gesetzt_wlo": 21.0,
+   "gesetzt": {
+    "S1": 19.0,
+    "S2": 18.5,
+    "SK": 12.0,
+    "H1": 8.5
+   },
+   "gleich_mit_S1": {
+    "S2": 92.5,
+    "SK": 88.0,
+    "H1": 86.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 19.0,
+    "gesetzt_b": 18.5,
+    "beide_gesetzt": 30,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7560380580629423
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 19.0,
+    "gesetzt_b": 8.5,
+    "beide_gesetzt": 14,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.4517209869022236
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 8.0,
+    "gesetzt_b": 6.0,
+    "beide_gesetzt": 7,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.4683880767040064
+   }
+  },
+  "rueckmeldung": {
+   "gesetzt_ablaeufe": 12.0,
+   "gesetzt_wlo": 12.0,
+   "gesetzt": {
+    "S1": 12.0,
+    "S2": 10.5,
+    "SK": 12.0,
+    "H1": 2.0
+   },
+   "gleich_mit_S1": {
+    "S2": 94.5,
+    "SK": 88.0,
+    "H1": 90.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 12.0,
+    "gesetzt_b": 10.5,
+    "beide_gesetzt": 18,
+    "gleich_wenn_beide": 88.88888888888889,
+    "kappa": 0.7367161321206316
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 12.0,
+    "gesetzt_b": 2.0,
+    "beide_gesetzt": 4,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.2696731787474895
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 3.5,
+    "gesetzt_b": 2.0,
+    "beide_gesetzt": 2,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.35245143385753924
+   }
+  },
+  "rueckmeldeform": {
+   "gesetzt_ablaeufe": 3.0,
+   "gesetzt_wlo": 8.0,
+   "gesetzt": {
+    "S1": 5.5,
+    "S2": 4.0,
+    "SK": 8.0,
+    "H1": 0.5
+   },
+   "gleich_mit_S1": {
+    "S2": 97.5,
+    "SK": 94.5,
+    "H1": 95.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 5.5,
+    "gesetzt_b": 4.0,
+    "beide_gesetzt": 7,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7254255903349804
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 5.5,
+    "gesetzt_b": 0.5,
+    "beide_gesetzt": 1,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.15931063472046925
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 0.5,
+    "gesetzt_b": 0.5,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": -0.005025125628140142
+   }
+  },
+  "beurteilung": {
+   "gesetzt_ablaeufe": 9.0,
+   "gesetzt_wlo": 5.0,
+   "gesetzt": {
+    "S1": 7.0,
+    "S2": 3.5,
+    "SK": 8.5,
+    "H1": 4.5
+   },
+   "gleich_mit_S1": {
+    "S2": 94.5,
+    "SK": 90.5,
+    "H1": 91.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 7.0,
+    "gesetzt_b": 3.5,
+    "beide_gesetzt": 5,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.4549058473736367
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 7.0,
+    "gesetzt_b": 4.5,
+    "beide_gesetzt": 3,
+    "gleich_wenn_beide": 66.66666666666667,
+    "kappa": 0.19228180390397154
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 3.5,
+    "gesetzt_b": 4.0,
+    "beide_gesetzt": 2,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.2501704158145872
+   }
+  },
+  "nachweisart": {
+   "gesetzt_ablaeufe": 64.0,
+   "gesetzt_wlo": 49.0,
+   "gesetzt": {
+    "S1": 56.5,
+    "S2": 50.0,
+    "SK": 63.5,
+    "H1": 2.5
+   },
+   "gleich_mit_S1": {
+    "S2": 73.5,
+    "SK": 51.0,
+    "H1": 45.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 56.5,
+    "gesetzt_b": 50.0,
+    "beide_gesetzt": 84,
+    "gleich_wenn_beide": 90.47619047619048,
+    "kappa": 0.6085672082717872
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 56.5,
+    "gesetzt_b": 2.5,
+    "beide_gesetzt": 5,
+    "gleich_wenn_beide": 80.0,
+    "kappa": 0.04807650320946688
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 9.5,
+    "gesetzt_b": 1.5,
+    "beide_gesetzt": 1,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.07514450867052067
+   }
+  },
+  "nachbereitung": {
+   "gesetzt_ablaeufe": 5.0,
+   "gesetzt_wlo": 5.0,
+   "gesetzt": {
+    "S1": 5.0,
+    "S2": 5.0,
+    "SK": 5.5,
+    "H1": 3.0
+   },
+   "gleich_mit_S1": {
+    "S2": 98.0,
+    "SK": 97.5,
+    "H1": 98.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 5.0,
+    "gesetzt_b": 5.0,
+    "beide_gesetzt": 8,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7915581031787386
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 5.0,
+    "gesetzt_b": 3.0,
+    "beide_gesetzt": 6,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7412677878395859
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 3.0,
+    "gesetzt_b": 2.5,
+    "beide_gesetzt": 4,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7196261682242988
+   }
+  },
+  "unterschied": {
+   "gesetzt_ablaeufe": 5.0,
+   "gesetzt_wlo": 2.0,
+   "gesetzt": {
+    "S1": 3.5,
+    "S2": 4.5,
+    "SK": 7.0,
+    "H1": 0.0
+   },
+   "gleich_mit_S1": {
+    "S2": 98.5,
+    "SK": 94.5,
+    "H1": 96.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 3.5,
+    "gesetzt_b": 4.5,
+    "beide_gesetzt": 7,
+    "gleich_wenn_beide": 85.71428571428571,
+    "kappa": 0.8079385403329062
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 3.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 3.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   }
+  },
+  "zielstruktur": {
+   "gesetzt_ablaeufe": 32.0,
+   "gesetzt_wlo": 17.0,
+   "gesetzt": {
+    "S1": 24.5,
+    "S2": 15.5,
+    "SK": 13.0,
+    "H1": 9.0
+   },
+   "gleich_mit_S1": {
+    "S2": 77.0,
+    "SK": 74.5,
+    "H1": 75.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 24.5,
+    "gesetzt_b": 15.5,
+    "beide_gesetzt": 17,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.29990107297770335
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 24.5,
+    "gesetzt_b": 9.0,
+    "beide_gesetzt": 9,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.16474899855109507
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 1.0,
+    "gesetzt_b": 4.0,
+    "beide_gesetzt": 1,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.18699186991869882
+   }
+  },
+  "differenzierungsart": {
+   "gesetzt_ablaeufe": 41.0,
+   "gesetzt_wlo": 28.0,
+   "gesetzt": {
+    "S1": 34.5,
+    "S2": 33.5,
+    "SK": 46.5,
+    "H1": 2.5
+   },
+   "gleich_mit_S1": {
+    "S2": 85.0,
+    "SK": 78.0,
+    "H1": 68.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 34.5,
+    "gesetzt_b": 33.5,
+    "beide_gesetzt": 53,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7110800789714451
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 34.5,
+    "gesetzt_b": 2.5,
+    "beide_gesetzt": 5,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.10689366452693276
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 19.0,
+    "gesetzt_b": 2.5,
+    "beide_gesetzt": 5,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.2073976221928664
+   }
+  },
+  "zuweisung": {
+   "gesetzt_ablaeufe": 25.0,
+   "gesetzt_wlo": 12.0,
+   "gesetzt": {
+    "S1": 18.5,
+    "S2": 16.0,
+    "SK": 24.5,
+    "H1": 9.0
+   },
+   "gleich_mit_S1": {
+    "S2": 91.5,
+    "SK": 87.0,
+    "H1": 86.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 18.5,
+    "gesetzt_b": 16.0,
+    "beide_gesetzt": 26,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.711228129777476
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 18.5,
+    "gesetzt_b": 9.0,
+    "beide_gesetzt": 14,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.453883495145631
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 2.0,
+    "gesetzt_b": 7.0,
+    "beide_gesetzt": 1,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.09502262443438994
+   }
+  },
+  "lernstandskenntnis": {
+   "gesetzt_ablaeufe": 0.0,
+   "gesetzt_wlo": 3.0,
+   "gesetzt": {
+    "S1": 1.5,
+    "S2": 0.5,
+    "SK": 1.0,
+    "H1": 0.0
+   },
+   "gleich_mit_S1": {
+    "S2": 98.0,
+    "SK": 98.5,
+    "H1": 98.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 1.5,
+    "gesetzt_b": 0.5,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": -0.0037641154328756517
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 1.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": null
+   }
+  },
+  "unterstuetzung": {
+   "gesetzt_ablaeufe": 12.0,
+   "gesetzt_wlo": 11.0,
+   "gesetzt": {
+    "S1": 11.5,
+    "S2": 11.5,
+    "SK": 13.5,
+    "H1": 10.5
+   },
+   "gleich_mit_S1": {
+    "S2": 96.0,
+    "SK": 90.0,
+    "H1": 90.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 11.5,
+    "gesetzt_b": 11.5,
+    "beide_gesetzt": 19,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.8068565910188312
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 11.5,
+    "gesetzt_b": 10.5,
+    "beide_gesetzt": 12,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.4946304485154771
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 7.0,
+    "gesetzt_b": 8.5,
+    "beide_gesetzt": 10,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.6175908221797319
+   }
+  },
+  "heterogenitaet": {
+   "gesetzt_ablaeufe": 12.0,
+   "gesetzt_wlo": 1.0,
+   "gesetzt": {
+    "S1": 6.5,
+    "S2": 8.0,
+    "H1": 21.5
+   },
+   "gleich_mit_S1": {
+    "S2": 93.5,
+    "H1": 79.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 6.5,
+    "gesetzt_b": 8.0,
+    "beide_gesetzt": 8,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5249406175771975
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 6.5,
+    "gesetzt_b": 21.5,
+    "beide_gesetzt": 8,
+    "gleich_wenn_beide": 87.5,
+    "kappa": 0.21335379892555673
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 3.0,
+    "gesetzt_b": 6.5,
+    "beide_gesetzt": 3,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.2934782608695656
+   }
+  },
+  "selbststaendigkeit": {
+   "gesetzt_ablaeufe": 0.0,
+   "gesetzt_wlo": 0.0,
+   "gesetzt": {
+    "S1": 0.0,
+    "S2": 1.5,
+    "H1": 18.0
+   },
+   "gleich_mit_S1": {
+    "S2": 98.5,
+    "H1": 82.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 1.5,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 18.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 3.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   }
+  },
+  "konzentration": {
+   "gesetzt_ablaeufe": 0.0,
+   "gesetzt_wlo": 0.0,
+   "gesetzt": {
+    "S1": 0.0,
+    "S2": 0.0,
+    "H1": 3.0
+   },
+   "gleich_mit_S1": {
+    "S2": 100.0,
+    "H1": 97.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": null
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 3.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": null
+   }
+  },
+  "motivation": {
+   "gesetzt_ablaeufe": 0.0,
+   "gesetzt_wlo": 0.0,
+   "gesetzt": {
+    "S1": 0.0,
+    "S2": 0.5,
+    "H1": 4.5
+   },
+   "gleich_mit_S1": {
+    "S2": 99.5,
+    "H1": 95.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 0.5,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 4.5,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 1.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   }
+  },
+  "foerderbedarf": {
+   "gesetzt_ablaeufe": 4.0,
+   "gesetzt_wlo": 2.0,
+   "gesetzt": {
+    "S1": 3.0,
+    "S2": 2.5,
+    "H1": 1.5
+   },
+   "gleich_mit_S1": {
+    "S2": 99.5,
+    "H1": 98.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 3.0,
+    "gesetzt_b": 2.5,
+    "beide_gesetzt": 5,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.9065420560747662
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 3.0,
+    "gesetzt_b": 1.5,
+    "beide_gesetzt": 3,
+    "gleich_wenn_beide": 66.66666666666667,
+    "kappa": 0.5480225988700562
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 1.5,
+    "gesetzt_b": 1.0,
+    "beide_gesetzt": 2,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7975708502024295
+   }
+  },
+  "gruppensituation": {
+   "gesetzt_ablaeufe": 1.0,
+   "gesetzt_wlo": 0.0,
+   "gesetzt": {
+    "S1": 0.5,
+    "S2": 0.0,
+    "H1": 3.5
+   },
+   "gleich_mit_S1": {
+    "S2": 99.5,
+    "H1": 96.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 0.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 0.5,
+    "gesetzt_b": 3.5,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": -0.006289308176102737
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 1.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   }
+  },
+  "granularitaet": {
+   "gesetzt_ablaeufe": 97.0,
+   "gesetzt_wlo": 36.0,
+   "gesetzt": {
+    "S1": 66.5,
+    "S2": 67.5,
+    "H1": 81.0
+   },
+   "gleich_mit_S1": {
+    "S2": 91.5,
+    "H1": 69.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 66.5,
+    "gesetzt_b": 67.5,
+    "beide_gesetzt": 128,
+    "gleich_wenn_beide": 96.09375,
+    "kappa": 0.8823895672627902
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 66.5,
+    "gesetzt_b": 81.0,
+    "beide_gesetzt": 126,
+    "gleich_wenn_beide": 85.71428571428571,
+    "kappa": 0.5806983777838877
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 60.5,
+    "gesetzt_b": 64.5,
+    "beide_gesetzt": 110,
+    "gleich_wenn_beide": 90.9090909090909,
+    "kappa": 0.7162214891277359
+   }
+  },
+  "material": {
+   "gesetzt_ablaeufe": 56.0,
+   "gesetzt_wlo": 66.0,
+   "gesetzt": {
+    "S1": 61.0,
+    "S2": 79.0,
+    "H1": 2.5
+   },
+   "gleich_mit_S1": {
+    "S2": 65.5,
+    "H1": 40.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 61.0,
+    "gesetzt_b": 79.0,
+    "beide_gesetzt": 114,
+    "gleich_wenn_beide": 85.08771929824562,
+    "kappa": 0.5994310760210154
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 61.0,
+    "gesetzt_b": 2.5,
+    "beide_gesetzt": 4,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.03655426466421084
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 45.5,
+    "gesetzt_b": 2.0,
+    "beide_gesetzt": 4,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.06355955007803651
+   }
+  },
+  "lernort": {
+   "gesetzt_ablaeufe": 8.0,
+   "gesetzt_wlo": 6.0,
+   "gesetzt": {
+    "S1": 7.0,
+    "S2": 7.0,
+    "H1": 18.0
+   },
+   "gleich_mit_S1": {
+    "S2": 98.0,
+    "H1": 85.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 7.0,
+    "gesetzt_b": 7.0,
+    "beide_gesetzt": 12,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.8502994011976047
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 7.0,
+    "gesetzt_b": 18.0,
+    "beide_gesetzt": 10,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.3593850096092247
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 4.5,
+    "gesetzt_b": 4.5,
+    "beide_gesetzt": 4,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.4295493439817451
+   }
+  },
+  "raumzeit": {
+   "gesetzt_ablaeufe": 14.0,
+   "gesetzt_wlo": 7.0,
+   "gesetzt": {
+    "S1": 10.5,
+    "S2": 15.5,
+    "H1": 0.0
+   },
+   "gleich_mit_S1": {
+    "S2": 85.0,
+    "H1": 89.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 10.5,
+    "gesetzt_b": 15.5,
+    "beide_gesetzt": 11,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.3405143987689602
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 10.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 3.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   }
+  },
+  "technik": {
+   "gesetzt_ablaeufe": 0.0,
+   "gesetzt_wlo": 21.0,
+   "gesetzt": {
+    "S1": 10.5,
+    "S2": 14.5,
+    "H1": 22.0
+   },
+   "gleich_mit_S1": {
+    "S2": 95.5,
+    "H1": 81.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 10.5,
+    "gesetzt_b": 14.5,
+    "beide_gesetzt": 21,
+    "gleich_wenn_beide": 95.23809523809524,
+    "kappa": 0.803793328973185
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 10.5,
+    "gesetzt_b": 22.0,
+    "beide_gesetzt": 15,
+    "gleich_wenn_beide": 86.66666666666667,
+    "kappa": 0.37573814746077255
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 5.5,
+    "gesetzt_b": 9.0,
+    "beide_gesetzt": 9,
+    "gleich_wenn_beide": 88.88888888888889,
+    "kappa": 0.5670214685188523
+   }
+  },
+  "ki-rolle": {
+   "gesetzt_ablaeufe": 0.0,
+   "gesetzt_wlo": 3.0,
+   "gesetzt": {
+    "S1": 1.5,
+    "S2": 2.0,
+    "H1": 0.0
+   },
+   "gleich_mit_S1": {
+    "S2": 97.5,
+    "H1": 98.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 1.5,
+    "gesetzt_b": 2.0,
+    "beide_gesetzt": 1,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.2758870383779869
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 1.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": null
+   }
+  },
+  "gruppengroesse": {
+   "gesetzt_ablaeufe": 27.0,
+   "gesetzt_wlo": 6.0,
+   "gesetzt": {
+    "S1": 16.5,
+    "S2": 20.0,
+    "H1": 51.0
+   },
+   "gleich_mit_S1": {
+    "S2": 90.5,
+    "H1": 58.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 16.5,
+    "gesetzt_b": 20.0,
+    "beide_gesetzt": 27,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.699723429474516
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 16.5,
+    "gesetzt_b": 51.0,
+    "beide_gesetzt": 27,
+    "gleich_wenn_beide": 92.5925925925926,
+    "kappa": 0.2475750158643821
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 10.5,
+    "gesetzt_b": 18.5,
+    "beide_gesetzt": 18,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.5782208588957056
+   }
+  },
+  "personal": {
+   "gesetzt_ablaeufe": 1.0,
+   "gesetzt_wlo": 1.0,
+   "gesetzt": {
+    "S1": 1.0,
+    "S2": 1.5,
+    "H1": 0.0
+   },
+   "gleich_mit_S1": {
+    "S2": 98.5,
+    "H1": 99.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 1.0,
+    "gesetzt_b": 1.5,
+    "beide_gesetzt": 1,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.39271255060728827
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 1.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": null
+   }
+  },
+  "sicherheit": {
+   "gesetzt_ablaeufe": 10.0,
+   "gesetzt_wlo": 7.0,
+   "gesetzt": {
+    "S1": 8.5,
+    "S2": 6.0,
+    "H1": 7.5
+   },
+   "gleich_mit_S1": {
+    "S2": 96.5,
+    "H1": 94.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 8.5,
+    "gesetzt_b": 6.0,
+    "beide_gesetzt": 11,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7403560830860533
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 8.5,
+    "gesetzt_b": 7.5,
+    "beide_gesetzt": 10,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.593702386998476
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 3.0,
+    "gesetzt_b": 5.0,
+    "beide_gesetzt": 6,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.7402597402597398
+   }
+  },
+  "aufwand": {
+   "gesetzt_ablaeufe": 0.0,
+   "gesetzt_wlo": 0.0,
+   "gesetzt": {
+    "S1": 0.0,
+    "S2": 0.0,
+    "H1": 1.0
+   },
+   "gleich_mit_S1": {
+    "S2": 100.0,
+    "H1": 99.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": null
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 1.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 0.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": null
+   }
+  },
+  "vorgaben": {
+   "gesetzt_ablaeufe": 2.0,
+   "gesetzt_wlo": 1.0,
+   "gesetzt": {
+    "S1": 1.5,
+    "S2": 1.0,
+    "H1": 6.0
+   },
+   "gleich_mit_S1": {
+    "S2": 98.5,
+    "H1": 93.5
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 1.5,
+    "gesetzt_b": 1.0,
+    "beide_gesetzt": 1,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.3951612903225812
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 1.5,
+    "gesetzt_b": 6.0,
+    "beide_gesetzt": 1,
+    "gleich_wenn_beide": 100.0,
+    "kappa": 0.12191827085444187
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 0.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   }
+  },
+  "vorliebe": {
+   "gesetzt_ablaeufe": 1.0,
+   "gesetzt_wlo": 7.0,
+   "gesetzt": {
+    "S1": 4.0,
+    "S2": 5.0,
+    "H1": 0.0
+   },
+   "gleich_mit_S1": {
+    "S2": 97.5,
+    "H1": 96.0
+   },
+   "sonnet_sonnet": {
+    "faelle": 200,
+    "gesetzt_a": 4.0,
+    "gesetzt_b": 5.0,
+    "beide_gesetzt": 7,
+    "gleich_wenn_beide": 85.71428571428571,
+    "kappa": 0.7131382673551344
+   },
+   "sonnet_haiku": {
+    "faelle": 200,
+    "gesetzt_a": 4.0,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   },
+   "sonnet_haiku_nur_genannt": {
+    "faelle": 200,
+    "gesetzt_a": 2.5,
+    "gesetzt_b": 0.0,
+    "beide_gesetzt": 0,
+    "gleich_wenn_beide": null,
+    "kappa": 0.0
+   }
+  }
+ }
+}
