@@ -1,10 +1,12 @@
 """Auswertung der Fehleranalyse zur Kettenwahl (evaluation/kettenfix/fehleranalyse, Auftrag dort).
 
   python scripts/kettenfix/vergleich/fehleranalyse.py urteile
+  python scripts/kettenfix/vergleich/fehleranalyse.py phasen
   python scripts/kettenfix/vergleich/fehleranalyse.py merkmale <tabelle.json> <vorhersagen.jsonl> <wlo-stellen.jsonl> <kette-getrennt.jsonl>
 
 urteile: Blindurteil über die Kette der Tabelle und die direkt gelesene. merkmale: Was bringt eine zweite, von der Kette getrennte Lesung der neun
-Merkmale, und was geschieht, wenn nicht genannte Merkmale wegfallen? Eingaben wie bei verlust.py.
+Merkmale, und was geschieht, wenn nicht genannte Merkmale wegfallen? Eingaben wie bei verlust.py. phasen: Ändert sich die gelesene Kette, wenn
+dieselbe Stunde in weniger Phasen steht (z), öfter als bei einer zweiten Lesung (u)?
 """
 import json
 import sys
@@ -43,6 +45,20 @@ def urteile():
               sum(all(u['tabelle'] for u in v) for v in f), '; besser:', dict(Counter(u['besser'] for u in alle)), '; Grund:', Counter(u['grund'] for u in alle).most_common(3))
 
 
+def phasen():
+    faelle = lies(ORDNER / 'phasen.jsonl')
+
+    def gleich(paare):
+        return bereich([sum(d[a]['kette'] == d[b]['kette'] for a, b in paare) / len(paare) for d in faelle])
+
+    print(len(faelle), 'Abläufe, Phasen vorher und nachher:', *(round(sum(d[k] for d in faelle) / len(faelle), 1) for k in ('phasen_vorher', 'phasen_nachher')))
+    print('gleiche Kette, zweimal alle Phasen:', gleich([('u1', 'u2')]))
+    print('gleiche Kette, zweimal zusammengefasst:', gleich([('z1', 'z2')]))
+    print('gleiche Kette, alle Phasen gegen zusammengefasst:', gleich([(u, z) for u in ('u1', 'u2') for z in ('z1', 'z2')]))
+    fest = [d for d in faelle if d['u1']['kette'] == d['u2']['kette'] and d['z1']['kette'] == d['z2']['kette']]
+    print('in beiden Fassungen stabil gelesen:', len(fest), 'davon andere Kette:', sum(d['u1']['kette'] != d['z1']['kette'] for d in fest))
+
+
 def merkmale(tabelle, vorhersagen, stellen, getrennt):
     with open(tabelle, encoding='utf8') as f:
         T = json.load(f)
@@ -78,6 +94,8 @@ def merkmale(tabelle, vorhersagen, stellen, getrennt):
 if __name__ == '__main__':
     if sys.argv[1:] == ['urteile']:
         urteile()
+    elif sys.argv[1:] == ['phasen']:
+        phasen()
     elif len(sys.argv) == 6 and sys.argv[1] == 'merkmale':
         merkmale(*sys.argv[2:])
     else:

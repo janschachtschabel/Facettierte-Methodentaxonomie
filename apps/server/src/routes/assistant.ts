@@ -801,7 +801,7 @@ export async function generateMaterialCore(
 export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStore, config: ServerConfig) {
   const ajv = new Ajv2020({ strict: false, validateFormats: false, allErrors: true });
   const validateAnfrage = ajv.compile(store.anfrageSchemaObj);
-  const translateCache = new LruTtlCache<{ anfrage: MatchRequest }>(config.llmCacheMax, config.llmCacheTtlMs);
+  const translateCache = new LruTtlCache<{ anfrage: MatchRequest; vomModell: string[] }>(config.llmCacheMax, config.llmCacheTtlMs);
   const diffCache = new LruTtlCache<Record<string, Array<{ groupId: string; groupLabel: string; measure: string }>>>(
     config.llmCacheMax,
     config.llmCacheTtlMs
@@ -882,7 +882,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     if (!target.isByok) {
       const cached = translateCache.get(cacheKey);
       if (cached) {
-        const ergebnis = store.matcher.zuordnen(await anfrageMitSignalen(store, cached.anfrage));
+        const ergebnis = store.matcher.zuordnen(await anfrageMitSignalen(store, { ...cached.anfrage, merkmaleAusText: cached.vomModell }));
         return reply.send({
           quelle: 'llm',
           gecacht: true,
@@ -925,13 +925,15 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
         merged.modus = 'ablauf';
       }
       const anfrage = (validateAnfrage(merged) ? merged : base) as MatchRequest;
+      // What the language model read counts next to the local reader; what the caller set (festgelegt) wins.
+      const vomModell = Object.keys(parsed).filter((k) => !(k in festgelegt));
       // As in /api/plan: the learning action (stated, or as the language model read it) orders the methods of each step.
       const handlung = typeof anfrage.handlung === 'string' && store.suchkern.suche.aktionen.has(anfrage.handlung) ? anfrage.handlung : undefined;
       const handlung2 = typeof anfrage.handlung2 === 'string' && store.suchkern.suche.aktionen.has(anfrage.handlung2) ? anfrage.handlung2 : undefined;
       if (handlung && !anfrage.bevorzugt?.length) anfrage.bevorzugt = bevorzugtNachHandlung(store, { handlung, handlung2 });
       // The local reader fills what the language model left open.
-      const ergebnis = store.matcher.zuordnen(await anfrageMitSignalen(store, anfrage));
-      if (!target.isByok) translateCache.set(cacheKey, { anfrage });
+      const ergebnis = store.matcher.zuordnen(await anfrageMitSignalen(store, { ...anfrage, merkmaleAusText: vomModell }));
+      if (!target.isByok) translateCache.set(cacheKey, { anfrage, vomModell });
       return reply.send({
         quelle: 'llm',
         gecacht: false,

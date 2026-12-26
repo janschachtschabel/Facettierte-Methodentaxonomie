@@ -1108,5 +1108,49 @@ anteilig und stehen in der App als unsicher. Lässt man alle nicht genannten Mer
 Hinweis aus mehreren Vergleichen, kein gesicherter Befund, und GeistBERTs Wahrscheinlichkeit ersetzt die Angabe nicht: Merkmale unter einer
 Schwelle von 0,4 bis 0,8 wegzulassen, brachte an 399 Fällen nichts oder schadete (−0,5 bis −4,8).
 
-**Folge.** Mehr Gewinn verspricht ein zusätzliches Merkmal für das im Text genannte Verfahren (etwa Recherche, Experiment, Spiel oder Erkundung) als weiteres Training
-auf die neun vorhandenen. Unter den sieben geprüften Merkmalskandidaten war es nicht.
+**Ein zehntes Merkmal „genanntes Verfahren“?** Naheliegend nach den Urteilen, aber nicht lohnend: In 15 Fällen, in denen die Tabelle mit GeistBERTs Merkmalen
+falsch lag und ein Urteil das genannte Verfahren anführt, trifft sie mit Sonnets getrennt gelesenen neun Merkmalen 11-mal. Das Verfahren steht also meist
+schon in Hauptarbeitsform und Arbeitsgegenstand, GeistBERT las es dort nur anders. Mehr als die übrigen 4 von 279 Fällen wäre kaum zu gewinnen, und Werte wie
+„Experiment“ oder „Recherche“ würden vor allem die Kette umbenennen. Auch mehr Rechenaufwand in der Tabelle hilft nicht (2.027 WLO-Stunden, fünffach geprüft): alle
+Merkmalspaare +0,1 (−0,5 bis 0,7), Entscheidungswald +0,5 (−0,3 bis 1,4).
+
+## Zwei Leser zusammen: Sprachmodell und GeistBERT (26.12.2026)
+
+**Anlass.** Beide Leser liegen einzeln gleichauf, aber bei verschiedenen Stunden falsch: Von 38 Fällen, in denen die Kette mit GeistBERTs Merkmalen falsch und direkt
+gelesen richtig war, trifft Sonnets getrennte Lesung 25; umgekehrt trifft GeistBERT 23 von 36.
+
+**Festlegung außerhalb des Testsatzes** (279 WLO-Stunden): Zählen beide je zur Hälfte, passt die Kette in 87,5 % statt 84,2 (GeistBERT) und 84,6 % (Sonnet). Die
+Anteile 0,3 und 0,7 liegen gleichauf (88,2 und 87,1), übernommen wurde die Hälfte.
+
+**Bestätigung am Testsatz**, einmal gerechnet mit diesem Verhältnis (704 Fälle, Tabellen ohne die geprüfte Gruppe, GeistBERT als Mittel aus drei Seeds, Rechenweg
+`scripts/kettenfix/vergleich/zwei_leser.py`, außerhalb der App):
+
+| Merkmale von | alle | WLO | gegen das Sprachmodell allein | gegen GeistBERT allein |
+|---|---|---|---|---|
+| GeistBERT | 77,3 (74,3 bis 80,0) | 79,4 | | |
+| Haiku | 78,7 (75,6 bis 81,7) | 78,3 | | |
+| Haiku und GeistBERT | 82,3 (79,5 bis 85,0) | 83,7 | +3,6 (1,2 bis 6,1) | +5,1 (2,9 bis 7,1) |
+| Sonnet | 79,4 (76,3 bis 82,2) | 78,7 | | |
+| Sonnet und GeistBERT | 81,6 (78,8 bis 84,3) | 82,7 | +2,2 (0,0 bis 4,4) | +4,4 (2,3 bis 6,5) |
+
+Ohne Sprachmodell gibt es diesen Gewinn nicht: Drei Seeds von GeistBERT zusammen bringen +0,3 (−1,1 bis 1,7) an 399 Entwicklungsfällen, GeistBERT mit gbert-large +0,9
+(−0,4 bis 2,1) am Testsatz (nur zur Erkundung).
+
+**Folge für die App.** Nennt ein Sprachmodell Stundenmerkmale, Zielart oder Lernhandlung, zählten bisher nur dessen Werte. Jetzt zählen beide Lesungen je zur Hälfte,
+über MCP (`plan_scenario`) voreingestellt, über REST mit `merkmaleAusText`, beim Übersetzen von Freitext für alles, was das Sprachmodell ergänzt hat. Was Nutzende selbst wählen, zählt
+weiter allein. Die Wahl bleibt durch dieselben neun Merkmale begründet. Der Weg ohne Sprachmodell ändert sich nicht.
+
+## Mehr oder weniger Phasen: kein nachweisbarer Einfluss auf die Kette (26.12.2026)
+
+**Frage.** Die künstlichen Abläufe haben etwa doppelt so viele Phasen wie WLO-Stunden. Bekommen sie dadurch eine andere Kette? 108 Trainingsabläufe, je zweimal mit allen
+Phasen (im Mittel 9,6) und zweimal zusammengefasst (4,2, Inhalt wörtlich gleich), Sonnet 5.6 (`fehleranalyse/phasen.jsonl`, `fehleranalyse.py phasen`).
+
+| Verglichen | gleiche Kette in % |
+|---|---|
+| zweimal alle Phasen | 83,3 (75,9 bis 89,8) |
+| zweimal zusammengefasst | 76,9 (68,5 bis 84,3) |
+| alle Phasen gegen zusammengefasst | 78,7 (72,7 bis 84,5) |
+
+Die Zusammenfassung ändert die Kette nicht nachweisbar öfter als eine zweite Lesung. Von 72 Abläufen, die in beiden Fassungen stabil gelesen wurden, wechseln 3 die Kette. Eine
+neue Beschriftung der künstlichen Abläufe wegen der Phasenzahl ist nicht nötig. Einschränkungen: 108 Fälle, kleine Unterschiede bis etwa zehn Punkte sind nicht
+ausgeschlossen; gelesen wurde die ausgewertete Fassung der Phasen, die auch deren Zweck nennt.

@@ -75,7 +75,16 @@ export function mitTextsignalen(req: MatchRequest, sig: TextsignaleEingang | nul
   if (sig.semanticScores && !out.semanticScores) out.semanticScores = sig.semanticScores;
   if (sig.bevorzugt?.length && !out.bevorzugt?.length) out.bevorzugt = sig.bevorzugt;
   if (sig.merkmalsverteilung && !out.merkmalsverteilung && leer(req.zieltyp)) {
-    const offen = Object.entries(sig.merkmalsverteilung).filter(([feld]) => leer((req as Record<string, unknown>)[feld]));
+    // A value another language model read from the same text and the reader's distribution count half each: their errors
+    // differ (PROTOKOLL.md, 26.12.2026: 82,3 % fitting chains instead of 78,7 % and 77,3 % alone). A chosen value wins.
+    const ausText = (feld: string) => (Array.isArray(req.merkmaleAusText) ? req.merkmaleAusText.includes(feld) : req.merkmaleAusText === true);
+    const offen = Object.entries(sig.merkmalsverteilung).flatMap(([feld, gelesen]): Array<[string, Record<string, number>]> => {
+      const wert = (req as Record<string, unknown>)[feld];
+      if (leer(wert)) return [[feld, gelesen]];
+      if (typeof wert !== 'string' || !ausText(feld)) return [];
+      const halb = Object.fromEntries(Object.entries(gelesen).map(([w, p]) => [w, p / 2]));
+      return [[feld, { ...halb, [wert]: (halb[wert] ?? 0) + 0.5 }]];
+    });
     if (offen.length) out.merkmalsverteilung = Object.fromEntries(offen);
   }
   return out;

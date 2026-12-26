@@ -54,6 +54,21 @@ describe('Stundenleser auf allen Wegen ohne Sprachmodell', () => {
     expect(plan.kettenWahlKnapp).toBe(match.kettenWahlKnapp);
   });
 
+  it('Merkmale eines Sprachmodells und des Stundenlesers zählen je zur Hälfte, vom Nutzer gewählte ganz', async () => {
+    const mitVerteilung = Object.fromEntries(Object.entries(LESUNG).map(([f, l]) => [f, { ...l, verteilung: { [l.wert]: l.p } }]));
+    store.stundenleser = { ...LESER, lies: async () => mitVerteilung } as never;
+    try {
+      const werte = { text: TEXT, hauptarbeitsform: 'zuhoeren-erarbeiten' };
+      const gewaehlt = await anfrageMitSignalen(store, werte);
+      expect(gewaehlt.merkmalsverteilung?.hauptarbeitsform).toBeUndefined();
+      const gelesenVomLlm = await anfrageMitSignalen(store, { ...werte, merkmaleAusText: true });
+      expect(gelesenVomLlm.merkmalsverteilung?.hauptarbeitsform).toEqual({ experimentieren: 0.45, 'zuhoeren-erarbeiten': 0.5 });
+      expect(gelesenVomLlm.hauptarbeitsform).toBe('zuhoeren-erarbeiten');
+    } finally {
+      store.stundenleser = LESER as never;
+    }
+  });
+
   it('eine vorgegebene Zielart bleibt, die übrigen Merkmale liest das Modell', async () => {
     const sig = await textsignale(store, { text: TEXT, gelesen: {}, vorgegeben: true, gesetzt: { zielart: 'konzepte' } });
     expect(sig.felder).toMatchObject({ arbeitsgegenstand: 'versuch', hauptarbeitsform: 'experimentieren' });

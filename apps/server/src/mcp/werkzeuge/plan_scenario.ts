@@ -27,7 +27,10 @@ const EIGENE = {
   lernziele: z.string().max(MAX_TEXT_CHARS).describe('Lernziele in eigenen Worten'),
   didaktischerAnsatz: z.string().max(MAX_TEXT_CHARS).describe('Didaktischer Ansatz in eigenen Worten'),
   includeWloOer: z.boolean().describe('Eine WLO-Liste für den ganzen Plan (wloOerRessourcen); je Phase: wlo'),
-  gruppen: teilgruppen.describe('Früherer Name von teilgruppen')
+  gruppen: teilgruppen.describe('Früherer Name von teilgruppen'),
+  merkmaleAusText: z
+    .union([z.boolean(), z.array(z.string()).max(20)])
+    .describe('Welche Stundenmerkmale, Zielart und Lernhandlung du aus dem Text gelesen hast (Standard alle; Liste der Felder; false: der Nutzer hat alle selbst genannt). Gelesenes zählt mit der Lesung des Servers je zur Hälfte')
 };
 
 export function registriere(ctx: WerkzeugKontext) {
@@ -55,14 +58,15 @@ export function registriere(ctx: WerkzeugKontext) {
       const { umfang, teilgruppen: gruppen, wlo, ...rest } = args as Record<string, unknown> & { umfang?: string };
       const n = normalisiereAnfrage(store, rest, { eigene: EIGENE, zusatz: { fach: freierText }, ohne: ['text'] });
       if ('fehler' in n) return normalFehler(n);
-      const { limit, gruppen: alteGruppen, ...eigene } = n.eigene as { limit?: number; gruppen?: unknown };
+      // The values come from the user's language model unless it says otherwise; the chain choice weighs them with the server's reading.
+      const { limit, gruppen: alteGruppen, merkmaleAusText = true, ...eigene } = n.eigene as { limit?: number; gruppen?: unknown; merkmaleAusText?: boolean | string[] };
       const extra = mitUebersetzt(n.uebersetzt, n.hinweise);
       const t = typeof rest.text === 'string' ? rest.text : undefined;
       if (umfang === 'kandidaten') {
         if (gruppen || alteGruppen) return errorResult('Teilgruppen gelten nur für den Plan (umfang kompakt oder voll) und differentiate_plan.');
         try {
           // Dieselbe Antwort wie REST /api/match (gemeinsamer Baustein).
-          const anfrage = await anfrageMitSignalen(store, { ...(t !== undefined ? { text: t } : {}), ...n.anfrage } as MatchRequest);
+          const anfrage = await anfrageMitSignalen(store, { ...(t !== undefined ? { text: t, merkmaleAusText } : {}), ...n.anfrage } as MatchRequest);
           return textResult({ ...zuordnungsAntwort(store, anfrage, limit ?? 10), ...extra });
         } catch (e) {
           return errorResult(e instanceof Error ? e.message : 'Ungültige Anfrage.');
@@ -73,6 +77,7 @@ export function registriere(ctx: WerkzeugKontext) {
         const plan = await buildScenarioPlanZeroLlm(store, {
           ...n.anfrage,
           ...eigene,
+          merkmaleAusText,
           text: t,
           ...(gruppen || alteGruppen ? { gruppen: (gruppen ?? alteGruppen) as never } : {}),
           ...(wlo !== undefined ? { wlo: wlo as never } : {}),

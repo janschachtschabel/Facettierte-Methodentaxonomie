@@ -93,4 +93,27 @@ describe('Kettenwahl mit den gelesenen Merkmalen und ihren Wahrscheinlichkeiten 
     expect(Object.keys(out.merkmalsverteilung ?? {})).toEqual(['ausgangspunkt', 'arbeitsgegenstand', 'hauptarbeitsform']);
     expect(mitTextsignalen({ text, zieltyp: 'konzeptaufbau' }, { text, merkmalsverteilung: v }, {}).merkmalsverteilung).toBeUndefined();
   });
+
+  describe('merkmaleAusText: die Werte hat ein Sprachmodell aus demselben Text gelesen', () => {
+    const anfrage = { text, hauptarbeitsform: 'experimentieren', zielart: 'konzepte' };
+
+    it('beide Lesungen zählen je zur Hälfte, die Werte der Anfrage bleiben', () => {
+      const out = mitTextsignalen({ ...anfrage, merkmaleAusText: true }, { text, merkmalsverteilung: v }, {});
+      expect(out.merkmalsverteilung?.hauptarbeitsform).toEqual({ 'diskutieren-abwaegen': 0.45, 'zuhoeren-erarbeiten': 0.05, experimentieren: 0.5 });
+      expect(out.merkmalsverteilung?.zielart).toEqual({ urteilen: 0.45, konzepte: 0.55 });
+      expect(out.merkmalsverteilung?.ausgangspunkt).toEqual(v.ausgangspunkt);
+      expect(out).toMatchObject({ hauptarbeitsform: 'experimentieren', zielart: 'konzepte' });
+    });
+
+    it('eine Liste nennt nur die gelesenen Felder, die übrigen gelten als gewählt', () => {
+      const out = mitTextsignalen({ ...anfrage, merkmaleAusText: ['zielart'] }, { text, merkmalsverteilung: v }, {});
+      expect(Object.keys(out.merkmalsverteilung ?? {}).sort()).toEqual(['arbeitsgegenstand', 'ausgangspunkt', 'zielart']);
+    });
+
+    it('die Zuordnung nimmt die Angabe an, auch ohne Stundenleser, und gibt sie nicht als Kriterium aus', () => {
+      const r = matcher.zuordnen({ ...anfrage, modus: 'ablauf', merkmaleAusText: true });
+      expect(r.modus).toBe('ablauf');
+      expect(r.kriterien).not.toHaveProperty('merkmaleAusText');
+    });
+  });
 });
