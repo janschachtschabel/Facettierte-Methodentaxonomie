@@ -2,7 +2,7 @@
 
   python scripts/kettenfix/vergleich/ein_auftrag.py <Ordner mit TA.jsonl und TN.jsonl> <Ordner der Kettenlesungen> <merkmale-uebrige.jsonl> <merkmalskandidaten.jsonl> <Ordner der Ansatzlesungen> <GeistBERT-Vorhersagen der dev-Fälle> <Kettentabelle ohne die dev-Fälle> <ergebnis.json>
 
-TA und TN enthalten je Fall die Antwort des Sprachmodells (Feld antwort) auf alt.txt und neu.txt, TK, falls vorhanden, auf kette.txt (mit direkter Kettennennung). Ungültige Werte entfallen einzeln wie in der App. Maßstab ist Opus:
+TA und TN enthalten je Fall die Antwort des Sprachmodells (Feld antwort) auf alt.txt und neu.txt, TKN, falls vorhanden, auf kette.txt (mit direkter Kettennennung). Ungültige Werte entfallen einzeln wie in der App. Maßstab ist Opus:
 Kette aus K.jsonl, Ansatz aus A.jsonl. Die Tabellen sind ohne die Entwicklungsfälle gelernt.
 """
 import json
@@ -69,9 +69,9 @@ def main(ordner_t, ordner, sechs, sieben, ansatzordner, vorhersagen, tabelle, zi
     handlungen |= {x.split('=', 1)[1] for x in T['gewichte'] if x.startswith('handlung=')}
     lesungen, form, zieltyp, nennung = {}, {}, {}, {}
     auftraege = [('alt', 'TA.jsonl', 'alt.txt'), ('neu', 'TN.jsonl', 'neu.txt')]
-    mit_kette = os.path.exists(os.path.join(ordner_t, 'TK.jsonl'))
+    mit_kette = os.path.exists(os.path.join(ordner_t, 'TKN.jsonl'))
     if mit_kette:
-        auftraege.append(('kette', 'TK.jsonl', 'kette.txt'))
+        auftraege.append(('kette', 'TKN.jsonl', 'kette.txt'))
     for name, datei, auftrag in auftraege:
         s, d = schema(auftrag), lies(ordner_t, datei)
         geprueft = {f: pruefe(x['antwort'], s, handlungen) for f, x in d.items()}

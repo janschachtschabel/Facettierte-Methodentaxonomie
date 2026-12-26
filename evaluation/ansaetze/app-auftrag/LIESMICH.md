@@ -51,9 +51,9 @@ Jan hat entschieden (26.12.2026, 23:06): Die Merkmale wählen den Ablauf, eine a
 direkte Nennung bisher mit einem eigenen Auftrag (`../../kettenfix/parameterlisten/DIREKTE-KETTE.md`). Die App fragt sie im selben Auftrag ab.
 
 - `kette.txt`: Auftrag der App mit dem Feld `kettennennung` und der Schrittfolge jeder Kette, rund ein Fünftel länger als `neu.txt`.
-- **Fälle und Leser:** dieselben 200 Entwicklungsfälle, Haiku 5.5, Aufwand low, ein Text je Aufruf, wie TA und TN. Antworten in `TK.jsonl`.
+- **Fälle und Leser:** dieselben 200 Entwicklungsfälle, Haiku 5.5, Aufwand low, ein Text je Aufruf, wie TA und TN. Antworten in `TKN.jsonl`.
 - **Vorab festgelegt:** Anteil passender Ketten aus den Merkmalen und passender Ansätze, `kette` gegen `neu`; dazu der Anteil der Fälle, in denen einer der beiden angebotenen Abläufe
   passt (Merkmale zuerst, abweichende Nennung an zweiter Stelle), gegen die zwei besten der Tabelle. Maßstab ist Opus (`K.jsonl`).
 - **Regel:** Liest der Auftrag die Kette aus den Merkmalen oder den Ansatz gesichert schlechter als `neu`, fragt die App die Nennung in einem eigenen Aufruf ab. Liegt einer von
   beiden Abläufen mit der Nennung gesichert unter den zwei besten der Tabelle, bietet die App bei Haiku weiter die zweitbeste Kette der Tabelle an. Sonst bleibt es beim Einbau.
-- **Auswertung:** `scripts/kettenfix/vergleich/ein_auftrag.py`, liest `TK.jsonl` mit, wenn die Datei da ist.
+- **Auswertung:** `scripts/kettenfix/vergleich/ein_auftrag.py`, liest `TKN.jsonl` mit, wenn die Datei da ist.
