@@ -1,6 +1,6 @@
 # Entspricht ein Plan dem tatsächlichen Unterrichtsverlauf?
 
-Je Zeile der Paketdatei: die Anfrage einer Lehrkraft, ihr tatsächlicher Verlauf (`echt`) und drei Pläne A, B, C in zufälliger Reihenfolge. Lies jeden
+Je Zeile der Paketdatei: die Anfrage einer Lehrkraft, ihr tatsächlicher Verlauf (`echt`) und Pläne A, B, C (manchmal auch D) in zufälliger Reihenfolge. Lies jeden
 Fall selbst, kein Skript für die Urteile. Pläne nennen allgemeine Methoden ohne Thema; denk dir das Thema der Anfrage dazu. Es geht nicht darum, ob
 der Plan gut ist, sondern ob er **grob denselben Unterricht** beschreibt wie `echt`.
 

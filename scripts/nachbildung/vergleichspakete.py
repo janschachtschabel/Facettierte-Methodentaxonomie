@@ -1,6 +1,7 @@
-"""Pakete für das Urteil „grob derselbe Unterricht?“: python scripts/nachbildung/vergleichspakete.py <pläne.jsonl> <ordner> [anzahl=100]
+"""Pakete für das Urteil „grob derselbe Unterricht?“: python scripts/nachbildung/vergleichspakete.py <pläne.jsonl> <ordner> [anzahl=100] [frühere-pläne.jsonl]
 
-Drei Pläne je Fall in zufälliger Reihenfolge: App, App mit vorgegebener Kette, Plan eines fremden Falls. Der Schlüssel liegt in schluessel.json.
+Drei Pläne je Fall in zufälliger Reihenfolge: App, App mit vorgegebener Kette, Plan eines fremden Falls. Mit früheren Plänen kommt deren App-Plan
+als vierter dazu, damit derselbe Durchgang beide Stände beurteilt. Der Schlüssel liegt in schluessel.json.
 """
 import json
 import os
@@ -18,6 +19,10 @@ methode = {b['kennung']: b for b in buendel['bausteine']}
 schritt = {s['id']: s['label'] for k in buendel['ketten'] for s in k['schritte']}
 with open(plaene, encoding='utf8') as f:
     plan = {d['fall']: d for d in map(json.loads, f)}
+frueher = {}
+if len(sys.argv) > 4:
+    with open(sys.argv[4], encoding='utf8') as f:
+        frueher = {d['fall']: d for d in map(json.loads, f)}
 echt = wlo_faelle()
 zufall = random.Random(42)
 faelle = zufall.sample(sorted(f for f in plan if plan[f]['kette']['schritte']), anzahl)
@@ -30,10 +35,10 @@ def zeig(p):
 
 zeilen, schluessel = [], {}
 for f, g in zip(faelle, fremd):
-    arten = {'app': plan[f]['app'], 'kette': plan[f]['kette'], 'fremd': plan[g]['app']}
+    arten = {'app': plan[f]['app'], 'kette': plan[f]['kette'], 'fremd': plan[g]['app'], **({'app_alt': frueher[f]['app']} if frueher else {})}
     folge = list(arten)
     zufall.shuffle(folge)
-    schluessel[f] = dict(zip('ABC', folge))
+    schluessel[f] = dict(zip('ABCD', folge))
     x = echt[f]
     zeilen.append({'fall': f, 'anfrage': {k: x['eingabe'].get(k) for k in ('fach', 'stufe', 'thema', 'ziele') if x['eingabe'].get(k)},
                    'echt': [' | '.join(str(p[k]) + (' min' if k == 'minuten' else '') for k in ('name', 'minuten', 'sozialform', 'methode', 'lernhandlung') if p.get(k)) for p in x['referenz']['phasen']],

@@ -1,0 +1,156 @@
+{
+ "faelle": 100,
+ "app": {
+  "ablauf_grob": {
+   "wert": 0.36,
+   "von": 0.27,
+   "bis": 0.45,
+   "n": 100
+  },
+  "taetigkeit_verwandt": {
+   "wert": 0.33,
+   "von": 0.24,
+   "bis": 0.42,
+   "n": 100
+  },
+  "beides": {
+   "wert": 0.26,
+   "von": 0.18,
+   "bis": 0.35,
+   "n": 100
+  },
+  "ablauf": {
+   "0": 1,
+   "1": 63,
+   "2": 34,
+   "3": 2
+  },
+  "taetigkeit": {
+   "0": 4,
+   "1": 63,
+   "2": 32,
+   "3": 1
+  },
+  "grund": {
+   "falsche-taetigkeit": 47,
+   "methode-unpassend": 23,
+   "andere-schritte": 21,
+   "schritt-fehlt": 5,
+   "schritt-zu-viel": 4
+  }
+ },
+ "app_alt": {
+  "ablauf_grob": {
+   "wert": 0.32,
+   "von": 0.23,
+   "bis": 0.41,
+   "n": 100
+  },
+  "taetigkeit_verwandt": {
+   "wert": 0.31,
+   "von": 0.22,
+   "bis": 0.4,
+   "n": 100
+  },
+  "beides": {
+   "wert": 0.2,
+   "von": 0.12,
+   "bis": 0.28,
+   "n": 100
+  },
+  "ablauf": {
+   "0": 2,
+   "1": 66,
+   "2": 29,
+   "3": 3
+  },
+  "taetigkeit": {
+   "0": 8,
+   "1": 61,
+   "2": 31
+  },
+  "grund": {
+   "falsche-taetigkeit": 52,
+   "methode-unpassend": 22,
+   "andere-schritte": 18,
+   "schritt-fehlt": 5,
+   "schritt-zu-viel": 3
+  }
+ },
+ "kette": {
+  "ablauf_grob": {
+   "wert": 0.46,
+   "von": 0.36,
+   "bis": 0.55,
+   "n": 100
+  },
+  "taetigkeit_verwandt": {
+   "wert": 0.41,
+   "von": 0.31,
+   "bis": 0.51,
+   "n": 100
+  },
+  "beides": {
+   "wert": 0.34,
+   "von": 0.25,
+   "bis": 0.43,
+   "n": 100
+  },
+  "ablauf": {
+   "0": 1,
+   "1": 53,
+   "2": 44,
+   "3": 2
+  },
+  "taetigkeit": {
+   "0": 3,
+   "1": 56,
+   "2": 38,
+   "3": 3
+  },
+  "grund": {
+   "falsche-taetigkeit": 40,
+   "methode-unpassend": 27,
+   "andere-schritte": 22,
+   "schritt-fehlt": 7,
+   "schritt-zu-viel": 4
+  }
+ },
+ "fremd": {
+  "ablauf_grob": {
+   "wert": 0.16,
+   "von": 0.09,
+   "bis": 0.24,
+   "n": 100
+  },
+  "taetigkeit_verwandt": {
+   "wert": 0.17,
+   "von": 0.1,
+   "bis": 0.25,
+   "n": 100
+  },
+  "beides": {
+   "wert": 0.09,
+   "von": 0.04,
+   "bis": 0.15,
+   "n": 100
+  },
+  "ablauf": {
+   "0": 21,
+   "1": 63,
+   "2": 16
+  },
+  "taetigkeit": {
+   "0": 24,
+   "1": 59,
+   "2": 17
+  },
+  "grund": {
+   "falsche-taetigkeit": 53,
+   "andere-schritte": 26,
+   "methode-unpassend": 14,
+   "schritt-fehlt": 6,
+   "schritt-zu-viel": 1
+  }
+ }
+}

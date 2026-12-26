@@ -1,5 +1,7 @@
 # Nachbildungstest: Kann die App vorhandene Abläufe grob nachbilden? (Ausgangsstand, 25.12.2026)
 
+**Fortsetzung:** [Schlussvergleich mit der neuen Ketten- und Methodenwahl](2026-12-26-nachbildungstest-schluss.md).
+
 Gemessen am Stand main 49c23f0, vor der neuen Kettenwahl (PR 118) und vor der neuen Methodenwahl. Der Schlussvergleich folgt mit denselben Fällen und
 Maßen. Messplan, vor der Rechnung festgelegt: `docs/superpowers/plans/2026-12-26-nachbildungstest.md`. Zahlen: `evaluation/nachbildung/`.
 
