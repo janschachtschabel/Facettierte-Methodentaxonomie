@@ -16,6 +16,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 |---|---:|---|---|---:|---:|---|---|---:|---:|---:|---:|---|
 | K.jsonl | 2518 / 2518 | claude-opus-5-6 | low | 20 | 301 | 2026-12-26 14:41:52 | 2026-12-26 15:10:46 | 1182410 (103786) | 0 | 0 | 56,0 % | `eabaf2619743f4e510594ab23c838fe36f25e77ff412f9d206902d21e874f086` |
 | KP1.jsonl | 38 / 38 | claude-opus-5-6 | medium | 5 | 302 | 2026-12-26 14:42:46 | 2026-12-26 15:12:53 | 76243 (30060) | 0 | 0 | 56,0 % | `6fe95897da1c5aa5f716b46b8f4273a50b45c61ef161dc535e3cbc5d3b704fa9` |
+| KP2.jsonl | 38 / 38 | claude-opus-5-6 | medium | 5 | 303 | 2026-12-26 15:12:57 | 2026-12-26 15:16:29 | 79500 (33286) | 0 | 0 | 56,0 % | `e3505ec76f590e6da1a3272074dd67ad2d0fd1c091bc8acd7ab7515f97cde2a6` |
 | P1.jsonl | 15 / 2518 | claude-sonnet-5-6 | low | 15 | 311 | 2026-12-26 14:43:19 | 2026-12-26 14:43:45 | 9842 (3721) | 0 | 0 | 55,0 % | `43359766a9aaa960b825dc13690b6410db3ef53cabf6b3e6da9ced79585ad758` |
 
 ## Anweisungen
@@ -31,7 +32,9 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 
 ## Übereinstimmung der Zweitlesungen
 
-Noch keine.
+### KP1 gegen KP2
+
+Paare aus Kette und Merkmal: in einem der Durchgänge 935, in beiden 699 (74,8 %). Von den gemeinsamen: gleiches Gewicht 83,0 %, gleiche typische Werte 83,4 %, mindestens ein typischer Wert gemeinsam 99,4 %.
 
 ## Verteilung der Werte
 
@@ -157,6 +160,84 @@ Ohne zweite Wahl: 2,2 %
 | aufwand | 2 | 94,7 % | hoch 2 | gering 2 | 1: 2 |
 | personal | 0 | 100,0 % |  |  |  |
 | vorliebe | 7 | 81,6 % | bewegt 4, spielerisch 3, strukturiert 1, offen 1 | ruhig 5, offen 1, spielerisch 1 | 1: 4, 2: 2, 3: 1 |
+
+### KP2 (38 Zeilen)
+
+| Merkmal | Ketten mit Angabe | ohne Angabe | typische Werte | unpassende Werte | Gewichte |
+|---|---:|---:|---|---|---|
+| ausgangspunkt | 32 | 15,8 % | vorhaben 7, koennen 7, sachfrage 7, erfahrung 5, lernstand 5, problemfall 5, streitfrage 3, werk 3 | werk 24, streitfrage 17, koennen 14, vorhaben 13, lernstand 11, sachfrage 7, erfahrung 5, problemfall 2 | 1: 12, 2: 14, 3: 6 |
+| arbeitsgegenstand | 36 | 5,3 % | aufgaben 9, fall-problem 6, sachinformation 6, eigenes-produkt 5, eigenes-erleben 4, eigenes-lernen 4, koerper 3, sprache 3, positionen 3, quelle-daten 3, versuch 2, werk-medium 2, ort-umgebung 1, produkte-anderer 1 | koerper 21, werk-medium 17, versuch 17, positionen 16, eigenes-erleben 13, aufgaben 12, quelle-daten 10, ort-umgebung 7, sprache 6, sachinformation 4, eigenes-produkt 3, fall-problem 1 | 1: 6, 2: 15, 3: 15 |
+| hauptarbeitsform | 37 | 2,6 % | ueben-anwenden 12, austauschen-reflektieren 5, zuhoeren-erarbeiten 5, gestalten-bauen 4, lesen-deuten 4, erkunden 3, sprechen-ueben 2, diskutieren-abwaegen 2, experimentieren 2, trainieren 2, recherchieren-praesentieren 2, rollenspiel-planspiel 2, spielen-regeln 1 | trainieren 20, experimentieren 19, gestalten-bauen 17, diskutieren-abwaegen 15, lesen-deuten 15, rollenspiel-planspiel 12, zuhoeren-erarbeiten 12, ueben-anwenden 8, erkunden 7, spielen-regeln 6, recherchieren-praesentieren 5, sprechen-ueben 3, austauschen-reflektieren 2 | 1: 7, 2: 14, 3: 16 |
+| stundenprodukt | 29 | 23,7 % | ergebnissicherung 12, loesung 11, keines 5, eigenes-werk 5, gemeinsames-vorhaben 4, urteil 4 | eigenes-werk 17, urteil 15, gemeinsames-vorhaben 12, keines 12, loesung 9, ergebnissicherung 3 | 1: 19, 2: 6, 3: 4 |
+| stundenfunktion | 21 | 44,7 % | erarbeitung 11, ueben 7, einfuehrung 7, transfer 3, vertiefung 3, diagnose 2, pruefungsvorbereitung 2 | pruefungsvorbereitung 8, diagnose 8, einfuehrung 7, ueben 5, transfer 4, erarbeitung 2, vertiefung 1 | 1: 12, 2: 6, 3: 3 |
+| sozialform | 17 | 55,3 % | gruppen-gleich 7, partner 6, einzeln 5, plenum 4, gruppen-arbeitsteilig 4, stationen 1 | einzeln 9, plenum 6, stationen 5, gruppen-arbeitsteilig 4 | 1: 11, 2: 5, 3: 1 |
+| vorlauf | 3 | 92,1 % | keiner 2, selbstlernphase 1 | selbstlernphase 2, keiner 1 | 1: 2, 3: 1 |
+| zielart | 36 | 5,3 % | prozeduren 11, konzepte 11, handlung 7, problemloesen 6, erfahrung 5, urteilen 5, gestalten 4, fakten 3, rezeption 2, bewegung 1, kondition 1, simulation 1 | kondition 20, bewegung 18, fakten 17, gestalten 16, urteilen 15, rezeption 13, erfahrung 12, prozeduren 9, konzepte 4, simulation 4, problemloesen 1 | 1: 13, 2: 10, 3: 13 |
+| handlung | 37 | 2,6 % | act.execute_procedure 10, act.explain 8, act.monitor_adjust 8, act.compare 7, act.plan 7, act.negotiate 6, act.recall 6, act.judge 6, act.explore 5, act.investigate 5, act.describe 5, act.observe 4, act.listen_watch 4, act.ask 4, act.justify 4, act.analyse 4, act.present 3, act.create 3, act.give_feedback 3, act.read 3, act.perform_movement 2, act.write 1 | act.perform_movement 15, act.perform_artistic 13, act.create 11, act.recall 11, act.negotiate 10, act.judge 9, act.execute_procedure 8, act.investigate 7, act.read 5, act.write 4, act.listen_watch 4, act.explore 4, act.translate 4, act.analyse 3, act.justify 1 | 1: 13, 2: 16, 3: 8 |
+| lernzielniveau | 23 | 39,5 % | anwenden 10, verstehen 5, bewerten 5, erschaffen 4, analysieren 4, erinnern 3 | erinnern 13, erschaffen 10, bewerten 9, verstehen 4, analysieren 2, anwenden 1 | 1: 12, 2: 9, 3: 2 |
+| weltbezug | 9 | 76,3 % | andere 4, selbst 4, gesellschaft 3, gegenstand 1 | gegenstand 5, selbst 2, andere 1, gesellschaft 1 | 1: 7, 2: 2 |
+| repraesentation | 6 | 84,2 % | enaktiv 6 | symbolisch 5 | 1: 2, 2: 3, 3: 1 |
+| vorwissen | 9 | 76,3 % | mittel 6, gering 4, hoch 4 | gering 4, hoch 3 | 1: 7, 2: 2 |
+| ansatz | 28 | 26,3 % | uebung 8, instruktion 6, forschend 6, diagnose-feedback 5, kooperativ 4, offen 3, spiel-simulation 3, diskurs 2, digital-ki 2, reflexion 1, kreativ 1 | instruktion 15, kreativ 12, diskurs 11, uebung 10, forschend 8, spiel-simulation 7, offen 5, digital-ki 1, reflexion 1 | 1: 11, 2: 10, 3: 7 |
+| anleitung | 12 | 68,4 % | explizit 8, geleitet 7, offen 3 | offen 9, explizit 3 | 1: 10, 2: 1, 3: 1 |
+| reihenfolge | 18 | 52,6 % | erklaerung-zuerst 8, erkunden-zuerst 6, aufgabe-zuerst 5, nur-anwendung 2 | erklaerung-zuerst 10, erkunden-zuerst 8, nur-anwendung 6, aufgabe-zuerst 2 | 1: 8, 2: 6, 3: 4 |
+| sicherung | 15 | 60,5 % | vergleich-dann-einzeln 5, rueckmeldung-ueberarbeitung 5, vor-anwendung 5, nach-anwendung 4 | vor-anwendung 6, rueckmeldung-ueberarbeitung 5, vergleich-dann-einzeln 2, nach-anwendung 1 | 1: 6, 2: 5, 3: 4 |
+| zusammenarbeit | 8 | 78,9 % | gemeinschaft 4, strukturiert 3, keine 2, einfach 2 | keine 6, strukturiert 1, gemeinschaft 1 | 1: 6, 3: 2 |
+| problemstruktur | 19 | 50,0 % | mehrere-loesungen 13, offen 9, eine-loesung 7, keine-loesung 2 | eine-loesung 11, keine-loesung 10, offen 6, mehrere-loesungen 1 | 1: 12, 2: 7 |
+| beurteilung | 16 | 57,9 % | lernstand 10, rueckmeldung 3, pruefung 1 | pruefung 8, lernstand 2, rueckmeldung 1 | 1: 10, 2: 3, 3: 3 |
+| entscheidungsrecht | 5 | 86,8 % | lernende 4, auswahl 2, lehrkraft 1 | lehrkraft 3, lernende 1 | 1: 2, 2: 2, 3: 1 |
+| anlass | 10 | 73,7 % | vorhaben 4, gruppensituation 4, lebenssituation 4, werk 2, fachinhalt 1 | werk 8, gruppensituation 4, fachinhalt 3, vorhaben 3 | 1: 2, 2: 4, 3: 4 |
+| lernprozess | 33 | 13,2 % | fertigkeit 12, begriffsaufbau 9, problemloesen 7, strategie 7, miteinander 6, urteilen 4, erfahrung 3, gestalten 3, werkverstehen 2 | werkverstehen 21, urteilen 17, gestalten 14, miteinander 14, fertigkeit 11, erfahrung 9, begriffsaufbau 8, problemloesen 4, strategie 2 | 1: 12, 2: 14, 3: 7 |
+| wissensart | 19 | 50,0 % | verfahren 9, konzept 5, strategie 5, fakten 3, haltung 3, koerperlich 2 | koerperlich 14, haltung 11, fakten 10, verfahren 4, konzept 3, strategie 1 | 1: 7, 2: 7, 3: 5 |
+| anforderungsbereich | 10 | 73,7 % | zwei 5, drei 5, eins 4 | eins 5, drei 3 | 1: 8, 2: 2 |
+| kompetenzbereich | 21 | 44,7 % | personal-sozial 6, kommunikation 6, erkenntnisgewinnung 6, bewertung 5, fachwissen 4, gestaltung 2 | gestaltung 9, erkenntnisgewinnung 8, personal-sozial 8, bewertung 6, fachwissen 6 | 1: 13, 2: 7, 3: 1 |
+| facharbeitsweise | 25 | 34,2 % | rechnen-beweisen 5, gespraech 4, berufspraxis 3, textarbeit 3, sprachpraxis 2, werken-gestalten 2, recherche 2, experiment 2, bewegungspraxis 2, quellenarbeit 2, spiel 2, modellieren 1 | experiment 15, bewegungspraxis 13, rechnen-beweisen 12, textarbeit 10, gespraech 8, quellenarbeit 8, spiel 7, werken-gestalten 6, sprachpraxis 5, recherche 1 | 1: 9, 2: 5, 3: 11 |
+| aktivitaet | 9 | 76,3 % | interaktiv 6, konstruktiv 2, aktiv 2, aufnehmend 1 | aufnehmend 8 | 1: 7, 2: 2 |
+| rolle | 20 | 47,4 % | begleiten 11, moderieren 8, anleiten 5, erklaeren 3 | erklaeren 13, moderieren 6, anleiten 4, begleiten 1 | 1: 17, 2: 3 |
+| input | 12 | 68,4 % | kurz 11, keiner 8, ausfuehrlich 1 | ausfuehrlich 10, keiner 2 | 1: 10, 2: 2 |
+| uebung | 14 | 63,2 % | wiederholt 11, einmal 2, keine 2 | keine 11, wiederholt 2 | 1: 7, 2: 7 |
+| transfer | 9 | 76,3 % | neu 5, aehnlich 4, keiner 2 | keiner 5, neu 3 | 1: 6, 2: 2, 3: 1 |
+| komplexitaet | 8 | 78,9 % | vernetzt 4, mehrschrittig 3, einfach 2 | einfach 5, vernetzt 2, mehrschrittig 1 | 1: 5, 2: 3 |
+| kreativitaet | 5 | 86,8 % | eigenes 3, wiedergabe 2, abwandlung 1 | wiedergabe 3, eigenes 2 | 1: 3, 2: 2 |
+| perspektiven | 6 | 84,2 % | mehrere 5, rollenuebernahme 1 | eine 6, rollenuebernahme 1 | 1: 3, 2: 2, 3: 1 |
+| strittigkeit | 16 | 57,9 % | unstrittig 10, deutbar 4, strittig 2 | strittig 11, unstrittig 5, deutbar 2 | 1: 11, 2: 4, 3: 1 |
+| diskurs | 11 | 71,1 % | austausch 5, keiner 3, argumentieren 3 | keiner 6, argumentieren 5 | 1: 8, 2: 2, 3: 1 |
+| reflexion | 9 | 76,3 % | vorgehen 7, ergebnis 5, keine 1 | keine 8, vorgehen 1 | 1: 8, 2: 1 |
+| entdeckbarkeit | 7 | 81,6 % | erschliessbar 5, setzung 2 | setzung 4, erschliessbar 2 | 1: 1, 2: 6 |
+| praxis | 12 | 68,4 % | praktisch 7, echt 5, nachgestellt 4 | theoretisch 12, nachgestellt 2 | 1: 7, 2: 4, 3: 1 |
+| produktart | 16 | 57,9 % | text 5, keines 4, werkstueck 4, digital 4, loesung 3, praesentation 3, urteil 3, notiz 1 | werkstueck 8, urteil 8, auffuehrung 6, keines 6, text 5, notiz 4, praesentation 2, loesung 2 | 1: 8, 2: 6, 3: 2 |
+| granularitaet | 11 | 71,1 % | doppelstunde 9, mehrere-termine 8, projekt 4, teilstunde 1, einzelstunde 1 | teilstunde 10, projekt 2, doppelstunde 1, mehrere-termine 1, einzelstunde 1 | 1: 9, 2: 1, 3: 1 |
+| stoffumfang | 3 | 92,1 % | themenfeld 2, einzelaspekt 1 | einzelaspekt 2, themenfeld 1 | 1: 2, 2: 1 |
+| anwendungsfeld | 8 | 78,9 % | alltag 6, beruf 4, gesellschaft 2 | keiner 7, beruf 1, gesellschaft 1 | 1: 7, 3: 1 |
+| aufhaenger | 10 | 73,7 % | auftrag 4, leitfrage 4, phaenomen 3 | phaenomen 3, geschichte 2, keiner 2, leitfrage 1, auftrag 1 | 1: 6, 2: 4 |
+| erfahrungslernen | 8 | 78,9 % | erleben 5, ausprobieren 5, keines 1 | keines 6, ausprobieren 1, erleben 1 | 1: 6, 2: 2 |
+| aktivierung | 5 | 86,8 % | ja 5 | nein 4 | 1: 5 |
+| fehlvorstellungen | 8 | 78,9 % | ja 8 | nein 1 | 1: 5, 2: 2, 3: 1 |
+| unterstuetzung | 3 | 92,1 % | eng 3, hilfen 2 | gering 3 | 1: 2, 2: 1 |
+| differenzierung | 4 | 89,5 % | individuell 4, niveaus 4 | keine 3 | 1: 1, 2: 2, 3: 1 |
+| heterogenitaet | 4 | 89,5 % | verschieden 4 | aehnlich 1 | 1: 3, 2: 1 |
+| selbststaendigkeit | 6 | 84,2 % | hoch 5, mittel 2, gering 1 | gering 5, hoch 1 | 1: 2, 2: 4 |
+| rueckmeldung | 9 | 76,3 % | lehrkraft 5, peer 4, selbst 3 | lehrkraft 2, peer 1 | 1: 6, 2: 2, 3: 1 |
+| affektives-ziel | 10 | 73,7 % | gemeinschaft 7, interesse 4, selbstvertrauen 4, haltung 2 | keines 2, gemeinschaft 1 | 1: 8, 2: 2 |
+| sprachanforderung | 10 | 73,7 % | viel-text 5, gering 4, argumentation 4, fachsprache 1 | gering 5, argumentation 4, viel-text 4, fachsprache 1 | 1: 7, 2: 2, 3: 1 |
+| konzentration | 2 | 94,7 % | kurz 1, lang 1 | lang 1, kurz 1 | 1: 1, 3: 1 |
+| motivation | 1 | 97,4 % | gering 1 |  | 1: 1 |
+| verfahren | 10 | 73,7 % | schreibwerkstatt 2, projekt 2, erkundung 1, experiment 1, flipped 1, kooperativ 1, rollenspiel 1, spiel 1, debatte 1 | vortrag 9, debatte 7, experiment 7, schreibwerkstatt 3, rollenspiel 3, stationen 2, projekt 1, spiel 1 | 2: 3, 3: 7 |
+| phasenfolge | 1 | 97,4 % | vollstaendig 1 |  | 1: 1 |
+| arbeitsteilung | 3 | 92,1 % | geteilt 3 | gleich 1 | 1: 2, 2: 1 |
+| zerlegbarkeit | 1 | 97,4 % | teilbar 1 | ganz 1 | 3: 1 |
+| lernort | 6 | 84,2 % | fachraum 4, aussen 2, bewegungsraum 2 | online 4, klassenraum 2, fachraum 1, bewegungsraum 1 | 1: 2, 2: 2, 3: 2 |
+| material | 18 | 52,6 % | aufgaben 6, text 5, gegenstaende 4, digital 3, karten-spiel 3, bild-film 3, ohne 1 | ohne 7, karten-spiel 7, text 5, gegenstaende 5, aufgaben 2, digital 2, bild-film 1 | 1: 11, 2: 6, 3: 1 |
+| gruppengroesse | 3 | 92,1 % | klein 3, klasse 1 | einzeln 2, gross 1 | 1: 2, 2: 1 |
+| gruppensituation | 4 | 89,5 % | konflikt 2, vertraut 2, neu 1 | konflikt 2, neu 1 | 1: 2, 2: 2 |
+| nachbereitung | 1 | 97,4 % | ja 1 |  | 1: 1 |
+| oeffentlichkeit | 3 | 92,1 % | klasse 2, oeffentlich 2 | niemand 2 | 1: 2, 2: 1 |
+| vorgaben | 4 | 89,5 % | keine 2, pruefung 2 | pruefung 2, keine 1 | 1: 3, 3: 1 |
+| foerderbedarf | 3 | 92,1 % | ja 3 | nein 1 | 1: 2, 2: 1 |
+| sicherheit | 4 | 89,5 % | ja 4 |  | 1: 2, 2: 2 |
+| aufwand | 4 | 89,5 % | hoch 4 | gering 4 | 1: 4 |
+| personal | 0 | 100,0 % |  |  |  |
+| vorliebe | 7 | 81,6 % | spielerisch 3, bewegt 3, ruhig 1, strukturiert 1 | ruhig 5, offen 1, spielerisch 1 | 1: 4, 2: 2, 3: 1 |
 
 ### P1 (15 Zeilen)
 
