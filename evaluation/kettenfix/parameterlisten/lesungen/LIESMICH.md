@@ -30,6 +30,7 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | D1.jsonl | 400 / 400 | claude-opus-5-6 | low | 20 | 501 | 2026-12-26 17:11:39 | 2026-12-26 17:19:59 | 286236 (78779) | 0 | 0 | 59,0 % | `eaf26c2d6e455a0f93957db96553daa7d3000946063002f7698e7ea293878dbc` |
 | D2.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 502 | 2026-12-26 17:20:04 | 2026-12-26 17:35:25 | 452131 (237135) | 4 | 0 | 60,0 % | `67e3b8f864acfa5983170465c2399f1d494313a9269f0075dac42ae09d17190c` |
 | TZ.jsonl (Testfälle) | 710 / 710 | claude-sonnet-5-6 | low | 15 | 601 | 2026-12-26 17:36:54 | 2026-12-26 17:43:36 | 397732 (96625) | 0 | 0 | 60,0 % | `ba9d2b3e1415bf8c89e5fc4ac5ba6b3c81205b7c678eaa550a090a717ff49707` |
+| TZH.jsonl (Testfälle) | 710 / 710 | claude-haiku-5-5 | low | 15 | 602 | 2026-12-26 17:43:40 | 2026-12-26 17:48:24 | 513345 (204632) | 16 | 0 | 60,0 % | `7b360ccd82d73d3221ce752000cbb357ebac1f6963869dfb8f1239a247974689` |
 
 ## Anweisungen
 
@@ -556,3 +557,16 @@ Ohne zweite Wahl: 2,0 %
 | diskurs | 36,3 % | austausch 303 (42,7 %), argumentieren 136 (19,2 %), keiner 13 (1,8 %) |
 | praxis | 10,3 % | theoretisch 409 (57,6 %), praktisch 109 (15,4 %), nachgestellt 78 (11,0 %), echt 41 (5,8 %) |
 | verfahren | 0,3 % | keines 523 (73,7 %), rollenspiel 43 (6,1 %), kooperativ 34 (4,8 %), anderes 26 (3,7 %), experiment 22 (3,1 %), spiel 14 (2,0 %), projekt 12 (1,7 %), stationen 11 (1,5 %), erkundung 8 (1,1 %), vortrag 7 (1,0 %), debatte 3 (0,4 %), schreibwerkstatt 3 (0,4 %), flipped 2 (0,3 %) |
+
+### TZH (710 Zeilen, Testfälle)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| lernprozess | 0,1 % | begriffsaufbau 248 (34,9 %), fertigkeit 119 (16,8 %), urteilen 101 (14,2 %), erfahrung 86 (12,1 %), werkverstehen 65 (9,2 %), problemloesen 39 (5,5 %), gestalten 24 (3,4 %), strategie 22 (3,1 %), miteinander 5 (0,7 %) |
+| wissensart | 2,8 % | konzept 352 (49,6 %), verfahren 110 (15,5 %), haltung 82 (11,5 %), fakten 76 (10,7 %), strategie 48 (6,8 %), koerperlich 22 (3,1 %) |
+| kompetenzbereich | 0,4 % | fachwissen 239 (33,7 %), bewertung 121 (17,0 %), kommunikation 114 (16,1 %), erkenntnisgewinnung 93 (13,1 %), personal-sozial 77 (10,8 %), gestaltung 63 (8,9 %) |
+| facharbeitsweise | 13,9 % | textarbeit 157 (22,1 %), recherche 98 (13,8 %), werken-gestalten 63 (8,9 %), quellenarbeit 47 (6,6 %), experiment 47 (6,6 %), gespraech 45 (6,3 %), modellieren 39 (5,5 %), spiel 33 (4,6 %), sprachpraxis 29 (4,1 %), bewegungspraxis 25 (3,5 %), rechnen-beweisen 18 (2,5 %), berufspraxis 10 (1,4 %) |
+| strittigkeit | 49,3 % | strittig 133 (18,7 %), deutbar 127 (17,9 %), unstrittig 100 (14,1 %) |
+| diskurs | 43,4 % | austausch 256 (36,1 %), argumentieren 123 (17,3 %), keiner 23 (3,2 %) |
+| praxis | 17,6 % | theoretisch 355 (50,0 %), nachgestellt 102 (14,4 %), praktisch 100 (14,1 %), echt 28 (3,9 %) |
+| verfahren | 33,4 % | keines 300 (42,3 %), rollenspiel 36 (5,1 %), anderes 32 (4,5 %), kooperativ 32 (4,5 %), spiel 15 (2,1 %), experiment 13 (1,8 %), stationen 12 (1,7 %), projekt 12 (1,7 %), erkundung 11 (1,5 %), vortrag 4 (0,6 %), debatte 3 (0,4 %), flipped 2 (0,3 %), schreibwerkstatt 1 (0,1 %) |
