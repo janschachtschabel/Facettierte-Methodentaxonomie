@@ -1000,7 +1000,7 @@ Rechnung mit gleichem Verfahren und Haikus Merkmalen.
 
 ## Nachtraining auf echten Texten: heutiges Modell bleibt (26.12.2026)
 
-Drei Fassungen des veröffentlichten Modells wurden auf WLO- und geschriebenen Fällen weitertrainiert, eine davon ohne, die anderen mit künstlichen Abläufen.
+Das veröffentlichte Modell wurde in zwei Fassungen auf WLO- und geschriebenen Fällen weitertrainiert, einmal ohne und einmal mit künstlichen Abläufen.
 Alle Einzelheiten, Auswahlregeln und Zahlen je Merkmal: `ERGEBNISSE-ECHTE-TEXTE.md`. Ausgewählt wurde ohne Testsatz; der Testsatz wurde
 für diesen Vergleich zweimal gelesen.
 
@@ -1015,9 +1015,11 @@ für diesen Vergleich zweimal gelesen.
 Ein Vorversuch schien besser (76,1 → 77,5 %, +0,4 bis +2,4). Sein Vergleichsmodell kannte 400 WLO-Fälle weniger als das veröffentlichte. Gegen das
 veröffentlichte Modell bleibt davon nichts Gesichertes.
 
-**Folgerung.** Das veröffentlichte Modell bleibt im Einsatz. Das Nachtraining liest die Sozialform auf WLO-Fällen besser (+6,9 oder +4,0 Punkte
-gegen Haikus Etiketten), der Kettenwahl hilft das nicht nachweisbar. Auf WLO-Fällen liegt der Merkmalsweg mit GeistBERT (78,5 %) nahe an den Werten mit
-Haikus oder Sonnets Merkmalen (78,7 und 79,6 %, außerhalb der App). Mehr als rund 80 % sind dort mit diesen Merkmalen und Etiketten nicht zu erwarten.
+**Folgerung.** Das veröffentlichte Modell bleibt im Einsatz. Das Nachtraining liest die Sozialform auf WLO-Fällen besser, wenn Haikus Etiketten
+der Maßstab sind (+6,9 oder +4,0 Punkte). Gegen Sonnets Etiketten bleibt bei der Mischung davon nichts (+0,3; −1,5 bis +2,2). Der Kettenwahl hilft es
+nicht nachweisbar. Auf WLO-Fällen liegt der App-Weg mit GeistBERT (78,5 %) auf der Höhe dessen, was die gelernte Tabelle außerhalb der App mit Haikus
+(76,8 %) oder Sonnets Merkmalen (78,7 %) erreicht. Beide Zahlen sind wegen der verschiedenen Wege nur grob vergleichbar. Vermutlich bringt besseres
+Lesen dort allein nicht mehr viel.
 
 Die Vorhersagen für künstliche Abläufe (rund 8 MB je Lauf) liegen nur auf den Branches `messung/gpu-training-final-2026-12-25` und
 `messung/echte-texte-2026-12-25`.
