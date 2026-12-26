@@ -18,6 +18,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | KP1.jsonl | 38 / 38 | claude-opus-5-6 | medium | 5 | 302 | 2026-12-26 14:42:46 | 2026-12-26 15:12:53 | 76243 (30060) | 0 | 0 | 56,0 % | `6fe95897da1c5aa5f716b46b8f4273a50b45c61ef161dc535e3cbc5d3b704fa9` |
 | KP2.jsonl | 38 / 38 | claude-opus-5-6 | medium | 5 | 303 | 2026-12-26 15:12:57 | 2026-12-26 15:16:29 | 79500 (33286) | 0 | 0 | 56,0 % | `e3505ec76f590e6da1a3272074dd67ad2d0fd1c091bc8acd7ab7515f97cde2a6` |
 | P1.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 311 | 2026-12-26 14:43:19 | 2026-12-26 15:52:50 | 1608430 (580670) | 0 | 0 | 57,0 % | `0c4a276ac7c25ce2d1938b97893e1089a3c7fb87277f05e0f92100c29efa49e7` |
+| P2.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 312 | 2026-12-26 15:52:54 | 2026-12-26 16:06:40 | 1136316 (307083) | 0 | 0 | 58,0 % | `d052c4ab0a63619981af3c216fb1aa411baa1762ba7f66abcc24e6799509f012` |
 
 ## Anweisungen
 
@@ -262,3 +263,24 @@ Ohne zweite Wahl: 2,2 %
 | entdeckbarkeit | 49,2 % | erschliessbar 1013 (40,2 %), setzung 266 (10,6 %) |
 | praxis | 7,6 % | theoretisch 1339 (53,2 %), praktisch 530 (21,0 %), nachgestellt 317 (12,6 %), echt 140 (5,6 %) |
 | produktart | 27,3 % | notiz 405 (16,1 %), loesung 317 (12,6 %), urteil 248 (9,8 %), werkstueck 175 (6,9 %), praesentation 172 (6,8 %), text 143 (5,7 %), digital 139 (5,5 %), auffuehrung 131 (5,2 %), keines 100 (4,0 %) |
+
+### P2 (2518 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| granularitaet | 40,3 % | doppelstunde 649 (25,8 %), einzelstunde 598 (23,7 %), mehrere-termine 159 (6,3 %), teilstunde 80 (3,2 %), projekt 16 (0,6 %) |
+| stoffumfang | 1,1 % | thema 1467 (58,3 %), einzelaspekt 899 (35,7 %), themenfeld 124 (4,9 %) |
+| anwendungsfeld | 10,9 % | gesellschaft 795 (31,6 %), keiner 667 (26,5 %), alltag 568 (22,6 %), beruf 214 (8,5 %) |
+| aufhaenger | 27,1 % | auftrag 992 (39,4 %), geschichte 401 (15,9 %), leitfrage 316 (12,5 %), phaenomen 112 (4,4 %), keiner 15 (0,6 %) |
+| erfahrungslernen | 33,8 % | ausprobieren 966 (38,4 %), erleben 425 (16,9 %), keines 277 (11,0 %) |
+| aktivierung | 65,9 % | ja 683 (27,1 %), nein 175 (6,9 %) |
+| fehlvorstellungen | 97,3 % | ja 64 (2,5 %), nein 4 (0,2 %) |
+| unterstuetzung | 79,5 % | hilfen 458 (18,2 %), eng 43 (1,7 %), gering 16 (0,6 %) |
+| differenzierung | 64,4 % | keine 649 (25,8 %), individuell 193 (7,7 %), niveaus 54 (2,1 %) |
+| heterogenitaet | 94,7 % | verschieden 119 (4,7 %), aehnlich 14 (0,6 %) |
+| selbststaendigkeit | 97,3 % | hoch 32 (1,3 %), mittel 31 (1,2 %), gering 6 (0,2 %) |
+| rueckmeldung | 85,5 % | peer 167 (6,6 %), selbst 152 (6,0 %), lehrkraft 46 (1,8 %) |
+| affektives-ziel | 71,7 % | haltung 426 (16,9 %), keines 124 (4,9 %), gemeinschaft 68 (2,7 %), interesse 57 (2,3 %), selbstvertrauen 37 (1,5 %) |
+| sprachanforderung | 37,5 % | argumentation 729 (29,0 %), fachsprache 503 (20,0 %), viel-text 178 (7,1 %), gering 165 (6,6 %) |
+| konzentration | 91,5 % | kurz 158 (6,3 %), lang 55 (2,2 %) |
+| motivation | 99,2 % | gering 16 (0,6 %), hoch 3 (0,1 %) |
