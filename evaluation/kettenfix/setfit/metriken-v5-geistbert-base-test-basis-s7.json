@@ -1,0 +1,421 @@
+{
+ "variante": "v5-geistbert-base-test-basis-s7",
+ "basismodell": "GeistBERT/GeistBERT_base",
+ "praefix": "",
+ "seed": 7,
+ "geraet": "cuda",
+ "gewichte": {},
+ "start": "v5-geistbert-base-dev-basis-s7",
+ "verfahren": "gemeinsamer Encoder + 20 Köpfe, Mean-Pooling, 0 Epochen, lr 3e-05, lr Köpfe 0.002, Batch 16",
+ "trainingszeit_s": 0.0,
+ "inferenz_ms_median": {
+  "1thread": 56.7,
+  "alle": 56.3
+ },
+ "groesse_mb": 504.7,
+ "faelle": {
+  "train": 30538,
+  "test": 710
+ },
+ "nachweis": {
+  "dateien": {
+   "daten.jsonl": {
+    "sha256": "071d68314bf37362dbbc4f768539b3bed45c81dbe288555f674366820012a518",
+    "zeilen": 31248
+   },
+   "texte.jsonl": {
+    "sha256": "3cfc58d9db930198e4c67ca2131097e56ed2f84ff13b4388f36ff2fc9af40952",
+    "zeilen": 31248
+   },
+   "texte-validation.jsonl": {
+    "sha256": "c35456547450bde26609b71966680104a792033178189fca81818cfe53a2b068",
+    "zeilen": 3422
+   },
+   "model.safetensors": {
+    "sha256": "5ca303abae6d1b1bfad13a19e9ddbda4f37916936aed8be2e2a9cc6911c5fc1d",
+    "zeilen": 1616312
+   },
+   "koepfe.pt": {
+    "sha256": "6a2a2d336efc91cca9ca1340d87d52ec941fe43edd593438921f7e9c0d54b032",
+    "zeilen": 2466
+   }
+  },
+  "software": {
+   "python": "3.13.15",
+   "torch": "2.11.0+cu128",
+   "transformers": "5.27.1",
+   "tokenizers": "0.23.3",
+   "numpy": "2.5.5",
+   "scikit-learn": "1.10.0"
+  },
+  "commit": "541958d079d76bb0675f85f88debd1791917806a",
+  "aufruf": [
+   "scripts/kettenfix/mehrkopf_lauf.py",
+   "v5-geistbert-base-test-basis-s7",
+   "GeistBERT/GeistBERT_base",
+   "",
+   "texte.jsonl",
+   "0",
+   "3e-5",
+   "2e-3",
+   "--seed=7",
+   "--daten=daten.jsonl",
+   "--lesen=texte-validation.jsonl",
+   "--start=v5-geistbert-base-dev-basis-s7",
+   "--ziele=bildungsstufe,fachbereich,planungsprofil,fach,lernzielniveau,weltbezug,repraesentation,vorwissen,ansatz,anleitung",
+   "--geraet=cuda"
+  ],
+  "modellfassung": null,
+  "grafikkarte": "NVIDIA GeForce RTX 5060 Ti"
+ },
+ "ziele": {
+  "ausgangspunkt": {
+   "n_test": 710,
+   "klassen": 8,
+   "genauigkeit": 0.7324,
+   "makro_f1": 0.5983,
+   "mehrheitsklasse_genauigkeit": 0.4366
+  },
+  "arbeitsgegenstand": {
+   "n_test": 710,
+   "klassen": 14,
+   "genauigkeit": 0.731,
+   "makro_f1": 0.6631,
+   "mehrheitsklasse_genauigkeit": 0.3394
+  },
+  "hauptarbeitsform": {
+   "n_test": 710,
+   "klassen": 13,
+   "genauigkeit": 0.6239,
+   "makro_f1": 0.6264,
+   "mehrheitsklasse_genauigkeit": 0.1831
+  },
+  "stundenprodukt": {
+   "n_test": 710,
+   "klassen": 6,
+   "genauigkeit": 0.5732,
+   "makro_f1": 0.5367,
+   "mehrheitsklasse_genauigkeit": 0.3761
+  },
+  "stundenfunktion": {
+   "n_test": 710,
+   "klassen": 7,
+   "genauigkeit": 0.8141,
+   "makro_f1": 0.5217,
+   "mehrheitsklasse_genauigkeit": 0.8056
+  },
+  "sozialform": {
+   "n_test": 710,
+   "klassen": 6,
+   "genauigkeit": 0.5028,
+   "makro_f1": 0.4607,
+   "mehrheitsklasse_genauigkeit": 0.4014
+  },
+  "vorlauf": {
+   "n_test": 710,
+   "klassen": 2,
+   "genauigkeit": 0.9761,
+   "makro_f1": 0.6244,
+   "mehrheitsklasse_genauigkeit": 0.9761
+  },
+  "zielart": {
+   "n_test": 710,
+   "klassen": 12,
+   "genauigkeit": 0.6662,
+   "makro_f1": 0.6218,
+   "mehrheitsklasse_genauigkeit": 0.3423
+  },
+  "handlung": {
+   "n_test": 710,
+   "klassen": 26,
+   "genauigkeit": 0.5042,
+   "makro_f1": 0.4751,
+   "mehrheitsklasse_genauigkeit": 0.1507
+  },
+  "kette": {
+   "n_test": 704,
+   "klassen": 38,
+   "genauigkeit": 0.5469,
+   "makro_f1": 0.3972,
+   "mehrheitsklasse_genauigkeit": 0.223
+  },
+  "bildungsstufe": {
+   "n_test": 429,
+   "klassen": 6,
+   "genauigkeit": 0.7949,
+   "makro_f1": 0.755,
+   "mehrheitsklasse_genauigkeit": 0.5478
+  },
+  "fachbereich": {
+   "n_test": 433,
+   "klassen": 8,
+   "genauigkeit": 0.9099,
+   "makro_f1": 0.7871,
+   "mehrheitsklasse_genauigkeit": 0.3764
+  },
+  "planungsprofil": {
+   "n_test": 454,
+   "klassen": 5,
+   "genauigkeit": 0.9692,
+   "makro_f1": 0.8681,
+   "mehrheitsklasse_genauigkeit": 0.8656
+  },
+  "fach": {
+   "klassen": 60,
+   "n_test": 444,
+   "genau_gleich": 0.2905,
+   "mikro_f1": 0.5207,
+   "makro_f1": 0.4921,
+   "je_klasse": {
+    "Allgemein": {
+     "n": 52,
+     "f1": 0.1967
+    },
+    "Arbeitslehre": {
+     "n": 23,
+     "f1": 0.0
+    },
+    "Astronomie": {
+     "n": 27,
+     "f1": 0.4571
+    },
+    "Berufliche Bildung": {
+     "n": 23,
+     "f1": 0.375
+    },
+    "Biologie": {
+     "n": 69,
+     "f1": 0.6957
+    },
+    "Chemie": {
+     "n": 24,
+     "f1": 0.7179
+    },
+    "Deutsch": {
+     "n": 31,
+     "f1": 0.566
+    },
+    "Deutsch als Zweitsprache": {
+     "n": 2,
+     "f1": 0.0
+    },
+    "Englisch": {
+     "n": 9,
+     "f1": 0.8235
+    },
+    "Ethik": {
+     "n": 38,
+     "f1": 0.4314
+    },
+    "Französisch": {
+     "n": 3,
+     "f1": 1.0
+    },
+    "Geografie": {
+     "n": 25,
+     "f1": 0.6383
+    },
+    "Geschichte": {
+     "n": 40,
+     "f1": 0.6
+    },
+    "Gesellschaftskunde": {
+     "n": 42,
+     "f1": 0.1429
+    },
+    "Gesundheit": {
+     "n": 40,
+     "f1": 0.1778
+    },
+    "Informatik": {
+     "n": 59,
+     "f1": 0.7308
+    },
+    "Kunst": {
+     "n": 18,
+     "f1": 0.6667
+    },
+    "MINT": {
+     "n": 9,
+     "f1": 0.0
+    },
+    "Mathematik": {
+     "n": 18,
+     "f1": 0.7143
+    },
+    "Medienbildung": {
+     "n": 28,
+     "f1": 0.6545
+    },
+    "Musik": {
+     "n": 7,
+     "f1": 0.8333
+    },
+    "Nachhaltigkeit": {
+     "n": 53,
+     "f1": 0.25
+    },
+    "Philosophie": {
+     "n": 11,
+     "f1": 0.25
+    },
+    "Physik": {
+     "n": 36,
+     "f1": 0.8406
+    },
+    "Politik": {
+     "n": 83,
+     "f1": 0.6619
+    },
+    "Religion": {
+     "n": 33,
+     "f1": 0.7
+    },
+    "Sachunterricht": {
+     "n": 61,
+     "f1": 0.4045
+    },
+    "Spanisch": {
+     "n": 2,
+     "f1": 0.6667
+    },
+    "Sport": {
+     "n": 18,
+     "f1": 0.6667
+    },
+    "Umweltgefährdung, Umweltschutz": {
+     "n": 33,
+     "f1": 0.0588
+    },
+    "Wirtschaftskunde": {
+     "n": 41,
+     "f1": 0.3385
+    },
+    "anderes-fach": {
+     "n": 40,
+     "f1": 0.4872
+    }
+   }
+  },
+  "lernzielniveau": {
+   "n_test": 620,
+   "klassen": 6,
+   "genauigkeit": 0.7758,
+   "makro_f1": 0.7152,
+   "mehrheitsklasse_genauigkeit": 0.3339
+  },
+  "weltbezug": {
+   "klassen": 4,
+   "n_test": 563,
+   "genau_gleich": 0.7549,
+   "mikro_f1": 0.903,
+   "makro_f1": 0.8327,
+   "je_klasse": {
+    "andere": {
+     "n": 53,
+     "f1": 0.6824
+    },
+    "gegenstand": {
+     "n": 468,
+     "f1": 0.9572
+    },
+    "gesellschaft": {
+     "n": 203,
+     "f1": 0.8972
+    },
+    "selbst": {
+     "n": 149,
+     "f1": 0.7941
+    }
+   }
+  },
+  "repraesentation": {
+   "klassen": 3,
+   "n_test": 647,
+   "genau_gleich": 0.8053,
+   "mikro_f1": 0.9335,
+   "makro_f1": 0.8734,
+   "je_klasse": {
+    "enaktiv": {
+     "n": 113,
+     "f1": 0.767
+    },
+    "ikonisch": {
+     "n": 282,
+     "f1": 0.8602
+    },
+    "symbolisch": {
+     "n": 630,
+     "f1": 0.9929
+    }
+   }
+  },
+  "vorwissen": {
+   "n_test": 673,
+   "klassen": 4,
+   "genauigkeit": 0.8945,
+   "makro_f1": 0.6979,
+   "mehrheitsklasse_genauigkeit": 0.6226
+  },
+  "ansatz": {
+   "klassen": 12,
+   "n_test": 599,
+   "genau_gleich": 0.7212,
+   "mikro_f1": 0.6823,
+   "makro_f1": 0.6029,
+   "je_klasse": {
+    "diagnose-feedback": {
+     "n": 18,
+     "f1": 0.6429
+    },
+    "digital-ki": {
+     "n": 38,
+     "f1": 0.5778
+    },
+    "diskurs": {
+     "n": 49,
+     "f1": 0.7629
+    },
+    "forschend": {
+     "n": 54,
+     "f1": 0.619
+    },
+    "instruktion": {
+     "n": 2,
+     "f1": 0.0
+    },
+    "kooperativ": {
+     "n": 28,
+     "f1": 0.8077
+    },
+    "kreativ": {
+     "n": 23,
+     "f1": 0.7619
+    },
+    "offen": {
+     "n": 13,
+     "f1": 0.3704
+    },
+    "reflexion": {
+     "n": 34,
+     "f1": 0.7931
+    },
+    "spiel-simulation": {
+     "n": 45,
+     "f1": 0.8101
+    },
+    "uebung": {
+     "n": 26,
+     "f1": 0.4865
+    }
+   }
+  },
+  "anleitung": {
+   "n_test": 638,
+   "klassen": 3,
+   "genauigkeit": 0.9483,
+   "makro_f1": 0.5411,
+   "mehrheitsklasse_genauigkeit": 0.9295
+  }
+ }
+}

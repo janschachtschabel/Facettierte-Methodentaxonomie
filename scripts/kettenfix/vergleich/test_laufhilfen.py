@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from laufhilfen import klassen_je_ziel, laufangaben, mehrfach_vorhersage, mehrfach_werte, vektor  # noqa: E402
+from laufhilfen import fallgewichte, gewichte_lesen, klassen_je_ziel, laufangaben, mehrfach_vorhersage, mehrfach_werte, vektor  # noqa: E402
 
 
 def fall(**labels):
@@ -55,6 +55,23 @@ class Laufangaben(unittest.TestCase):
             self.assertEqual(a['aufruf'], ['lauf.py', '--daten=daten.jsonl', 'texte.jsonl', 'deepset/gbert-base'])
             self.assertNotIn(o, str(a))
             self.assertRegex(a['commit'], r'^[0-9a-f]{40}$')
+
+
+class Fallgewichte(unittest.TestCase):
+    FAELLE = [{'satz': 'u'}] * 3 + [{'satz': 'wlo'}]
+
+    def test_mittel_ist_eins_und_das_verhaeltnis_stimmt(self):
+        g = fallgewichte(self.FAELLE, {'wlo': 5})
+        self.assertAlmostEqual(sum(g) / len(g), 1)
+        self.assertAlmostEqual(g[3] / g[0], 5)
+
+    def test_unbekannter_satz_ist_ein_fehler(self):
+        with self.assertRaises(ValueError):
+            fallgewichte(self.FAELLE, {'wlo-praxis': 5})
+
+    def test_schalter_lesen(self):
+        self.assertEqual(gewichte_lesen('wlo:5,a:0.5'), {'wlo': 5.0, 'a': 0.5})
+        self.assertEqual(gewichte_lesen(''), {})
 
 
 if __name__ == '__main__':

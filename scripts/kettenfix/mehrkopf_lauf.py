@@ -2,7 +2,7 @@
 
   python scripts/kettenfix/mehrkopf_lauf.py <variante> <basismodell> <praefix> <texte.jsonl> [epochen] [lr] [lr_koepfe]
       [--oof=K --fold=I | --lesen=<texte2.jsonl>] [--tokenizer=bert] [--alle] [--speichern=<ordner>] [--daten=<datei>]
-      [--zwischenstand=<datei.pt>]
+      [--zwischenstand=<datei.pt>] [--gewichte=satz:5,…] [--start=<ordner>]
 
 Mean-Pooling, Summe der Kreuzentropien über die Ziele (fehlende Werte ausgelassen), AdamW, linearer Warmup 10 %,
 Batch 16, max 384 Tokens, Seed 42 (anders mit --seed=N). Training nur auf split=train, Auswertung auf split=test.
@@ -32,6 +32,9 @@ Die Metrikdatei nennt unter „nachweis“ Prüfsummen der Daten, Softwarestand,
 Mit --daten=<datei.jsonl>: andere Falldatei im Format von daten.jsonl (Standard: daten.jsonl).
 Mit --zwischenstand=<datei.pt>: nach jeder Epoche Modell, Optimierer und Zufallszustände ablegen; liegt die Datei beim
 Start schon vor, dort weitermachen. Je Lauf eine eigene Datei; sie wird gelöscht, sobald die Ergebnisse geschrieben sind.
+Mit --gewichte=satz:5,anderer:2: Fälle dieser Sätze (Feld `satz`) zählen im Verlust entsprechend stärker, Mittel aller Fälle 1.
+Mit --start=<ordner>: mit einem per --speichern abgelegten Modell weitermachen (Encoder, Köpfe, Klassenlisten) statt vom
+Basismodell. Mit 0 Epochen liest der Lauf damit nur split=test.
 Mit --alle: Training auf allen Fällen mit Werten (train + test), danach keine Auswertung (für das Einsatzmodell).
 Mit --speichern=<ordner>: nach dem Training Encoder, Tokenizer, Köpfe (koepfe.pt) und koepfe.json (Ziel → Klassen in
 Ausgabereihenfolge, Pooling, max_len, Präfix) dort ablegen. Gewichte nie committen.
@@ -50,7 +53,7 @@ from transformers import (AutoModel, AutoTokenizer, BertModel, BertTokenizerFast
                           get_linear_schedule_with_warmup)
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "vergleich"))
-from laufhilfen import klassen_je_ziel, laufangaben, mehrfach_vorhersage, mehrfach_werte, vektor  # noqa: E402
+from laufhilfen import fallgewichte, gewichte_lesen, klassen_je_ziel, laufangaben, mehrfach_vorhersage, mehrfach_werte, vektor  # noqa: E402
 
 schalter = dict((a[2:] + "=").split("=")[:2] if "=" not in a else a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--"))
 argv = [a for a in sys.argv if not a.startswith("--")]
@@ -81,7 +84,17 @@ ALLE = "alle" in schalter
 if ALLE:
     train = list(daten)
 klassen, MEHRFACH = klassen_je_ziel(train, ZIELE)
-nachweis = laufangaben([schalter.get("daten") or os.path.join(AUS, "daten.jsonl"), texte_datei, *([LESEN] if LESEN else [])],
+START = schalter.get("start")
+if START:
+    with open(os.path.join(START, "koepfe.json"), encoding="utf8") as f:
+        _start = json.load(f)
+    if _start["ziele"] != ZIELE:
+        sys.exit(f"--start: Das Modell hat andere Ziele: {_start['ziele']}")
+    klassen, MEHRFACH = _start["klassen"], _start["mehrfach"]
+GEWICHTE = gewichte_lesen(schalter.get("gewichte", ""))
+gewicht = dict(zip((d["fall"] for d in train), fallgewichte(train, GEWICHTE))) if GEWICHTE else None
+nachweis = laufangaben([schalter.get("daten") or os.path.join(AUS, "daten.jsonl"), texte_datei, *([LESEN] if LESEN else []),
+                        *([os.path.join(START, n) for n in ("model.safetensors", "koepfe.pt")] if START else [])],
                        ["torch", "transformers", "tokenizers", "numpy", "scikit-learn"], sys.argv)
 extra = []
 if LESEN:
@@ -106,8 +119,19 @@ def mehrfach_verlust(ausgabe, ds, z):
     if not bekannt:
         return 0
     j, y = zip(*bekannt)
-    return torch.nn.functional.binary_cross_entropy_with_logits(ausgabe[list(j)], torch.tensor(y, device=ausgabe.device),
-                                                                reduction="sum") / len(j)
+    je_fall = torch.nn.functional.binary_cross_entropy_with_logits(ausgabe[list(j)], torch.tensor(y, device=ausgabe.device),
+                                                                   reduction="none").sum(1)
+    if gewicht:
+        je_fall = je_fall * torch.tensor([gewicht[ds[i]["fall"]] for i in j], device=ausgabe.device)
+    return je_fall.sum() / len(j)
+
+
+def einfach_verlust(ausgabe, y, ds):
+    """Kreuzentropie, gemittelt über die Fälle mit bekanntem Etikett; mit --gewichte zählt jeder Fall mit seinem Gewicht."""
+    if not gewicht:
+        return ce(ausgabe, y)
+    w = torch.tensor([gewicht[d["fall"]] for d in ds], device=ausgabe.device)
+    return (torch.nn.functional.cross_entropy(ausgabe, y, ignore_index=-100, reduction="none") * w).sum() / (y != -100).sum()
 
 
 if schalter.get("tokenizer") == "bert":
@@ -126,7 +150,7 @@ ENCODER = (ElectraModel if schalter.get("architektur") == "electra"
 class Modell(torch.nn.Module):
     def __init__(self):
         super().__init__()
-        self.enc = ENCODER.from_pretrained(basis)
+        self.enc = ENCODER.from_pretrained(START or basis)
         h = self.enc.config.hidden_size
         self.drop = torch.nn.Dropout(0.1)
         self.koepfe = torch.nn.ModuleList([torch.nn.Linear(h, len(klassen[z])) for z in ZIELE])
@@ -151,6 +175,8 @@ def rechnen(ds):
 
 
 model = Modell().to(GERAET)
+if START:
+    model.koepfe.load_state_dict(torch.load(os.path.join(START, "koepfe.pt"), map_location=GERAET, weights_only=True))
 opt = torch.optim.AdamW([{"params": model.enc.parameters(), "lr": LR}, {"params": model.koepfe.parameters(), "lr": LR_KOPF}],
                         weight_decay=0.01)
 schritte = EPOCHEN * ((len(train) + 15) // 16)
@@ -177,7 +203,7 @@ for ep in range(start_ep, EPOCHEN):
         ds = [train[j] for j in idx[i:i + 16]]
         y = torch.tensor([ziel_ids(d) for d in ds]).to(GERAET)
         out = rechnen(ds)
-        loss = sum(ce(o, y[:, k]) for k, o in enumerate(out) if (y[:, k] != -100).any())
+        loss = sum(einfach_verlust(o, y[:, k], ds) for k, o in enumerate(out) if (y[:, k] != -100).any())
         loss = loss + sum(mehrfach_verlust(out[ZIELE.index(z)], ds, z) for z in MEHRFACH)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -205,7 +231,8 @@ if schalter.get("speichern"):
     with open(os.path.join(ziel_ordner, "koepfe.json"), "w", encoding="utf8") as f:
         json.dump({"basismodell": basis, "variante": variante, "ziele": ZIELE, "klassen": klassen, "mehrfach": MEHRFACH, "pooling": "mean",
                    "max_len": 384, "praefix": praefix, "tokenizer": schalter.get("tokenizer", "auto"),
-                   "seed": SEED, "trainingsfaelle": len(train), "epochen": EPOCHEN, "lr": LR, "lr_koepfe": LR_KOPF},
+                   "seed": SEED, "trainingsfaelle": len(train), "epochen": EPOCHEN, "lr": LR, "lr_koepfe": LR_KOPF,
+                   "gewichte": GEWICHTE, "start": _start["variante"] if START else None},
                   f, ensure_ascii=False, indent=1)
     print("gespeichert in", ziel_ordner, flush=True)
 if ALLE:
@@ -286,6 +313,7 @@ with open(os.path.join(AUS, f"vorhersagen-{variante}.jsonl"), "w", encoding="utf
 groesse = sum(p.numel() * p.element_size() for p in model.parameters()) / 1e6
 with open(os.path.join(AUS, f"metriken-{variante}.json"), "w", encoding="utf8") as f:
     json.dump({"variante": variante, "basismodell": basis, "praefix": praefix, "seed": SEED, "geraet": GERAET.type,
+               "gewichte": GEWICHTE, "start": _start["variante"] if START else None,
                "verfahren": f"gemeinsamer Encoder + {len(ZIELE)} Köpfe, Mean-Pooling, {EPOCHEN} Epochen, lr {LR}, lr Köpfe {LR_KOPF}, Batch 16",
                "trainingszeit_s": round(t_train, 1), "inferenz_ms_median": zeiten, "groesse_mb": round(groesse, 1),
                "faelle": {"train": len(train), "test": len(test)},
