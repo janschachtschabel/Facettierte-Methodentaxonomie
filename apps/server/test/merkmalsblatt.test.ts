@@ -12,7 +12,7 @@ const store = loadCatalogStore(path.join(ROOT, 'dist-data'));
 describe('Merkmalsblatt', () => {
   const blatt = merkmalsblatt(store);
 
-  it('nennt die neun Merkmale der Ablaufwahl und den didaktischen Ansatz', () => {
+  it('nennt die neun Merkmale der Ablaufwahl, den didaktischen Ansatz und die direkte Kettennennung', () => {
     expect(blatt.merkmale.map((m) => m.feld)).toEqual([
       'ausgangspunkt',
       'arbeitsgegenstand',
@@ -23,10 +23,11 @@ describe('Merkmalsblatt', () => {
       'vorlauf',
       'zielart',
       'handlung',
-      'ansatzfamilie'
+      'ansatzfamilie',
+      'kettennennung'
     ]);
     expect(blatt.merkmale.map((m) => m.feld)).toEqual([...MERKMALSBLATT_FELDER]);
-    expect(blatt.merkmale.filter((m) => m.hoechstens > 1).map((m) => m.feld)).toEqual(['ansatzfamilie']);
+    expect(blatt.merkmale.filter((m) => m.hoechstens > 1).map((m) => m.feld)).toEqual(['ansatzfamilie', 'kettennennung']);
   });
 
   it('enthält genau die Werte, die die Anfrage nimmt, jeden mit Bezeichnung und Erklärung', () => {
@@ -39,6 +40,11 @@ describe('Merkmalsblatt', () => {
       for (const w of m.werte) expect(w.label && w.definition, `${m.feld}: ${w.code}`).toBeTruthy();
       expect(m.frage, m.feld).toMatch(/\?$/);
     }
+  });
+
+  it('erklärt jede Kette mit ihrer Schrittfolge', () => {
+    const ketten = blatt.merkmale.find((x) => x.feld === 'kettennennung')!.werte;
+    for (const k of store.bundle.ketten) expect(ketten.find((w) => w.code === k.id)?.definition, k.id).toBe(`${k.schritte.map((s) => s.label).join(' → ')}.`);
   });
 
   it('sagt nichts über den Umbau der Daten', () => {

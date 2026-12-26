@@ -264,6 +264,25 @@ describe('FMT Hybrid LLM Assistant (OpenAI-compatible, Cache, Fallback, BYOK SSR
     expect(j.ergebnis.ansatzVorschlaege[0]).toMatchObject({ id: 'approach.forschend', genannt: true });
   });
 
+  it('eine direkt genannte Kette entscheidet nicht, sie steht als zweiter Ablauf vorn', async () => {
+    const antwort = {
+      modus: 'ablauf',
+      zeitMin: 90,
+      ausgangspunkt: 'sachfrage',
+      arbeitsgegenstand: 'versuch',
+      hauptarbeitsform: 'experimentieren',
+      stundenfunktion: 'erarbeitung',
+      zielart: 'konzepte',
+      kettennennung: ['problemloesen', 'erfunden']
+    };
+    const payload = { text: 'Chemie Klasse 8, 90 Minuten: Was braucht eine Kerze zum Brennen?', antwort };
+    const j = (await appNoKey.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'translate-auswerten', payload } })).json();
+    expect(j.anfrage.kettennennung).toEqual(['problemloesen']);
+    expect(j.weggelassen).toEqual(['kettennennung']);
+    expect(j.ergebnis.kette.id).toBe('experiment');
+    expect(j.ergebnis.weitereKetten[0]).toMatchObject({ id: 'problemloesen', genannt: true });
+  });
+
   it('wertet die Antwort eines Modells aus dem Browser aus wie die eigene (gleiche Anfrage, gleicher Ablauf)', async () => {
     mockBehavior = 'teils-erfunden';
     const text = 'Chemie Klasse 8: Die Lernenden untersuchen in Gruppen, was eine Kerze zum Brennen braucht.';

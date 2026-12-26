@@ -122,7 +122,7 @@ function ablaufmusterVokabular(basis: string): Vokabular {
     quelle: 'register',
     werte: (j.muster as Json[])
       .filter((m) => m.status === 'aktiv' && m.kette_2_1)
-      .map((m) => ({ code: m.kette_2_1, label: m.label, altLabels: [], verweise: [] }))
+      .map((m) => ({ code: m.kette_2_1, label: m.label, definition: `${(m.ereignisse as Json[]).map((e) => e.label).join(' → ')}.`, altLabels: [], verweise: [] }))
   };
 }
 

@@ -7,7 +7,7 @@ import type { CatalogStore } from './catalog-store.js';
  * mit denen gemessen wurde (evaluation/kettenfix/llm, evaluation/ansaetze/A-AUFTRAG.md).
  */
 
-/** Die neun Merkmale der Ablaufwahl, dazu der didaktische Ansatz des Registers. */
+/** Die neun Merkmale der Ablaufwahl, dazu der didaktische Ansatz des Registers und die direkt genannte Kette. */
 export const MERKMALSBLATT_FELDER = [
   'ausgangspunkt',
   'arbeitsgegenstand',
@@ -18,7 +18,8 @@ export const MERKMALSBLATT_FELDER = [
   'vorlauf',
   'zielart',
   'handlung',
-  'ansatzfamilie'
+  'ansatzfamilie',
+  'kettennennung'
 ] as const;
 
 /** Erklärung je Zielart; das Schema zielart führt nur Bezeichnungen. */
@@ -40,10 +41,11 @@ export const ZIELART_ERKLAERUNG: Record<string, string> = {
 /** Frage je Feld, dessen Vokabular keine nennt. */
 const FRAGE: Record<string, string> = {
   zielart: 'Welche Art von Lernziel hat die Stunde vor allem?',
-  handlung: 'Was tun die Lernenden selbst vor allem (nicht die Lehrkraft)?'
+  handlung: 'Was tun die Lernenden selbst vor allem (nicht die Lehrkraft)?',
+  kettennennung: 'Welche Schrittfolge würde eine gute Lehrkraft mit diesen Zielen, dieser Lerngruppe und dieser Zeit tatsächlich durchlaufen?'
 };
 
-const HOECHSTENS: Record<string, number> = { ansatzfamilie: 2 };
+const HOECHSTENS: Record<string, number> = { ansatzfamilie: 2, kettennennung: 2 };
 
 /** Leseregeln; sie gelten für alle Merkmale. */
 export const MERKMALSBLATT_REGELN = [
@@ -51,7 +53,8 @@ export const MERKMALSBLATT_REGELN = [
   'Gib für eine ganze Stunde oder Reihe zu jedem der neun Merkmale ausgangspunkt bis handlung genau einen Wert an, auch wenn er nur aus dem Zusammenhang erschlossen ist.',
   'Material, das nur Informationen liefert, ist beim arbeitsgegenstand sachinformation; der ausgangspunkt ist dann sachfrage.',
   'Die stundenfunktion ist nur dann ueben, vertiefung oder transfer, wenn der Inhalt laut Text schon erarbeitet ist.',
-  'Die ansatzfamilie beschreibt die Stunde als Ganzes: höchstens zwei Werte, der wichtigere zuerst, keiner, wenn keiner passt. Einzelne Wörter reichen nicht: Gruppenarbeit allein ist noch nicht kooperativ, eine Anwendungsaufgabe nach einer Erklärung nicht problemorientiert.'
+  'Die ansatzfamilie beschreibt die Stunde als Ganzes: höchstens zwei Werte, der wichtigere zuerst, keiner, wenn keiner passt. Einzelne Wörter reichen nicht: Gruppenarbeit allein ist noch nicht kooperativ, eine Anwendungsaufgabe nach einer Erklärung nicht problemorientiert.',
+  'Die kettennennung vergleicht die ganze Stunde mit den Schrittfolgen der Ketten, unabhängig von den Merkmalen: die passendste zuerst, eine zweite nur, wenn sie ebenso gut passt. Eine Spezialkette (Peer-Review, Prüfungsvorbereitung, Flipped Q&A, Diagnostizieren) nur, wenn die Stunde wirklich dieses Format hat.'
 ] as const;
 
 export interface BlattMerkmal {
@@ -87,7 +90,8 @@ export function merkmalsblatt(store: CatalogStore): Merkmalsblatt {
   return {
     hinweis:
       'Merkmale einer Stunde mit allen möglichen Werten. Lies sie aus dem Text und gib sie bei plan_scenario in facetten, bei REST als Felder der Anfrage mit. ' +
-      'Die ersten neun wählen den Ablauf; ansatzfamilie zählt bei ansatzVorschlaege neben den Merkmalen zur Hälfte und ändert den Ablauf nicht.',
+      'Die ersten neun wählen den Ablauf; ansatzfamilie zählt bei ansatzVorschlaege neben den Merkmalen zur Hälfte und ändert den Ablauf nicht. ' +
+      'kettennennung ist deine eigene Einschätzung des Ablaufs: Weicht sie von der Wahl aus den Merkmalen ab, steht sie in weitereKetten vorn (genannt: true).',
     regeln: MERKMALSBLATT_REGELN,
     merkmale
   };

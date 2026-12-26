@@ -2408,6 +2408,15 @@
       "w_felder": [
         "methode"
       ]
+    },
+    {
+      "feld": "kettennennung",
+      "facette": "objective.chain",
+      "traeger": "lernziel",
+      "w_felder": [
+        "lernziele"
+      ],
+      "anmerkung": "Vom Sprachmodell genannt; entscheidet nicht, sondern steht bei Abweichung als zweiter Ablauf in weitereKetten."
     }
   ],
   "szenario_vorgesehen": [
