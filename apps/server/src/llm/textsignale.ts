@@ -1,5 +1,5 @@
 import { felderAusLesung, STUNDENLESER_ANFRAGEFELDER, type Lesung } from '../embeddings/stundenleser.js';
-import { FmtRequestError, foldDe, liesLernhandlungen, mitTextsignalen, suchkern, ZIELART_NACH_HANDLUNG, zielklauseln, type MatchRequest } from '@fmt/core';
+import { FmtRequestError, foldDe, liesLernhandlungen, mitTextsignalen, suchkern, ZIELART_NACH_HANDLUNG, ZUSATZMERKMALE, zielklauseln, type MatchRequest } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import { mitFachAufgeloest } from '../kandidaten.js';
 import type { TextmodellAnalyse } from '../embeddings/textmodell-index.js';
@@ -190,7 +190,8 @@ async function felderAusStundenleser(
   const treffer: Record<string, [string, number]> = {};
   const gerundet = (p: number) => Math.round(p * 1000) / 1000;
   for (const f of Object.keys(felder)) treffer[f] = [lesung[f].wert, gerundet(lesung[f].p)];
-  const verteilung = STUNDENLESER_ANFRAGEFELDER.filter((f) => lesung[f]?.verteilung).map(
+  // The approach counts for the chain only: it fills no request field, because it would also filter and rank the methods.
+  const verteilung = [...STUNDENLESER_ANFRAGEFELDER, ...ZUSATZMERKMALE].filter((f) => lesung[f]?.verteilung).map(
     (f) => [f, Object.fromEntries(Object.entries(lesung[f].verteilung!).map(([w, p]) => [w, gerundet(p)]))] as const
   );
   // The distribution goes out once, as merkmalsverteilung.

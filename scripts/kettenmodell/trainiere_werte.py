@@ -10,6 +10,8 @@
 # So entstand die ausgelieferte Tabelle (26.12.2026): --ablaeufe=<Ordner> --ohne-faelle=<zurückgehaltene Abläufe>.
 # --lesung=<jsonl> ersetzt die Haiku-Lesung je Fall durch eine andere (Format wie FMT_LESEN, z. B. kreuzvalidierte
 # Lesungen eines lokalen Modells, Bericht 3.13); Fälle ohne Zeile dort fallen weg.
+# --zusatz=ansatz[,…] mit --zusatzlesung=<jsonl>[,…] nimmt weitere Merkmale auf (ZUSATZMERKMALE in kettenwerte.ts), je Wert
+# eine Spalte; Zeilen {"fall","m":{feld:[wert oder Liste, Sicherheit]}}. Fälle ohne Lesung bleiben ohne diese Merkmale.
 import json,os,sys,warnings,numpy as np
 warnings.filterwarnings('ignore')
 from sklearn.linear_model import LogisticRegression
@@ -40,13 +42,18 @@ def merkmale(f):
   for k,feld in FELD.items():
     if V.get(f,{}).get(k): d[f'{feld}={V[f][k]}']=1
   return d
+ZUSATZ=[k for k in arg.get('zusatz','').split(',') if k]
+ZL={f:d['m'] for p in arg.get('zusatzlesung','').split(',') if p for f,d in L(p).items()}
+def zusatz(f):
+  werte=((k,(ZL.get(f,{}).get(k) or [None])[0]) for k in ZUSATZ)
+  return {f'{k}={x}':1 for k,v in werte if v for x in (v if isinstance(v,list) else [v])}
 F=[f for f in sorted(G) if not G[f]['passt_keine'] and f[0] not in ohne and f not in raus and f in V]
-X=[merkmale(f) for f in F]; y=[G[f]['beste'] for f in F]; w=[GEWICHT['gold'] if ABL else 1.]*len(F); zahl={'gold':len(F)}
+X=[{**merkmale(f),**zusatz(f)} for f in F]; y=[G[f]['beste'] for f in F]; w=[GEWICHT['gold'] if ABL else 1.]*len(F); zahl={'gold':len(F)}
 if ABL:
   ERLAUBT={'zielart','handlung',*FELD.values()}
   for art,datei in (('ablauf','ablaeufe-stellen.jsonl'),('wlo','wlo-stellen.jsonl')):
     D=[d for f,d in L(os.path.join(ABL,datei)).items() if f not in raus and d['merkmale'].get('kette') and d.get('im_training',True)]
-    X+=[{f'{k}={v}':1 for k,v in d['merkmale'].items() if k in ERLAUBT and v} for d in D]
+    X+=[{**{f'{k}={v}':1 for k,v in d['merkmale'].items() if k in ERLAUBT and v},**zusatz(d['fall'])} for d in D]
     y+=[d['merkmale']['kette'] for d in D]; w+=[GEWICHT[art]]*len(D); zahl[art]=len(D)
 dv=DictVectorizer(); X=dv.fit_transform(X)
 m=LogisticRegression(C=.1 if ABL else 1,max_iter=5000).fit(X,y,sample_weight=w)
