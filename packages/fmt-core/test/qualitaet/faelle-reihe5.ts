@@ -26,8 +26,7 @@ export const REIHE5: Qualitaetsfall[] = [
     text: 'Klasse 1 Mathe, Zahlen bis 10 zerlegen mit Plättchen, 20 Minuten, 22 Kinder, Klassenraum',
     // Q3 asks for the plan (modus ablauf); that /match plans on its own is Q6 (server test).
     anfrage: { modus: 'ablauf' },
-    erwartet: { ketteNicht: 'kooperatives-lernen', angenommen: ['zielart'], themaNicht: ['Klassenraum'] },
-    bekannt: { zeit: ZEIT20 }
+    erwartet: { ketteNicht: 'kooperatives-lernen', angenommen: ['zielart'], themaNicht: ['Klassenraum'] }
   },
   {
     id: 'gs1-deutsch-anlaute-ohneschrift',

@@ -909,3 +909,59 @@ Allein über Merkmale sind also rund 80 % erreichbar, etwa so viel wie mit der n
 
 Auf 3.000 synthetischen Abläufen zählen dieselben Merkmale am meisten (Zielart −3,7, Arbeitsgegenstand −1,6, Hauptarbeitsform −1,5); alle sechs
 Zusatzmerkmale zusammen bringen +0,8 ± 0,9. Die 93,9 % sind zu günstig: Sonnet hat Merkmale und Kette dort im selben Aufruf vergeben.
+
+## Gewichtstabelle mit annotierten Abläufen neu gelernt (26.12.2026)
+
+**Anlass.** Die bisherige Tabelle stammt aus 1.192 blind beurteilten Gold-Fällen und kennt 33 der 38 Ketten. Anwendung/Sicherung/Transfer, Abgleich
+und Einzelprüfung, Diagnose/Nachsteuerung, Sicherung vor Anwendung und das Angebot für Kinder unter drei konnte sie nie wählen. Genau dort lagen im
+Nachbildungstest die meisten Verwechslungen.
+
+**Daten.** 1.192 Gold-Fälle (Merkmale von Haiku), 2.027 WLO-Stunden und 27.872 synthetische Abläufe (beide von Sonnet 5.6), nur die neun Merkmale. Nicht
+gelernt: 3.422 Abläufe zur Auswahl und die 3.395 Prüffälle des Nachbildungstests. Dateien ohne Texte, nicht im Repo: `ablaeufe-stellen.jsonl` (sha256
+05c55ad9…), `wlo-stellen.jsonl` (ddd6d128…). Rechenweg: `scripts/kettenmodell/trainiere_werte.py --ablaeufe=<Ordner> --ohne-faelle=<Liste>`.
+
+**Auswahl von Gewicht je Quelle und Regularisierung** (passende Kette in %, 20 Einstellungen, alle ohne Testsatz; hier die wichtigsten)
+
+| Gewicht Gold / WLO / Ablauf, C | Abläufe, GeistBERT (3 Seeds) | 399 WLO-Fälle, GeistBERT | 488 Gold-Fälle, Haiku, fünffach geprüft | Mittel |
+|---|---|---|---|---|
+| nur Gold, 1 (bisher) | 72,2 | 73,4 | 88,5 | 78,0 |
+| 20 / 3 / 1, C 1 | 90,4 | 86,7 | 83,2 | 86,8 |
+| 20 / 10 / 1, C 1 | 90,3 | 87,5 | 83,6 | 87,1 |
+| 20 / 3 / 0,3, C 0,1 | 89,4 | 86,2 | 86,1 | 87,2 |
+| **50 / 10 / 0,3, C 0,1** | 88,6 | 88,0 | 87,1 | **87,9** |
+| 200 / 10 / 1, C 0,1 | 88,5 | 87,0 | 83,8 | 86,4 |
+
+„Nur Gold“ lernt hier ohne die Testfälle; die ausgelieferte alte Tabelle kannte sie und trifft auf den Abläufen 77,9 %.
+
+**Testsatz im ganzen App-Weg** (704 Fälle, GeistBERT mit 20 Merkmalen, Tabellen ohne die geprüfte Gruppe gelernt, einmal gemessen)
+
+| Seed | bisher (WLO / geschrieben / alle) | neu | Abstand alle |
+|---|---|---|---|
+| 42 (Einsatzmodell) | 79,1 / 65,8 / 74,7 | 79,6 / 73,5 / 77,6 | +2,8 (+0,7 bis +5,0) |
+| 7 | 77,9 / 65,4 / 73,7 | 78,5 / 71,4 / 76,1 | +2,4 (+0,3 bis +4,5) |
+| 13 | 78,3 / 67,9 / 74,9 | 77,4 / 71,4 / 75,4 | +0,6 (−1,6 bis +2,7) |
+| Mittel | 78,4 / 66,4 / 74,4 | 78,5 / 72,1 / 76,4 | |
+
+Bei zwei von drei Seeds ist der Vorsprung gesichert. Er kommt aus den geschriebenen Fällen mit seltenen Ketten; bei WLO bleibt es gleich. Mit
+Merkmalen eines LLM (außerhalb der App): Haiku 78,3 → 78,4, zwei Sonnet-Lesungen 77,3 → 79,3 (−0,4 bis +4,3).
+
+**Zurückgehaltene Abläufe je Bildungsstufe** (3.422, GeistBERT, 3 Seeds, ausgelieferte Tabellen, außerhalb der App; Elementarbereich und Hochschule waren
+im Nachbildungstest die schwächsten Stufen)
+
+| Teil | bisher | neu |
+|---|---|---|
+| B1 (Elementarbereich) | 82,9 | 90,0 |
+| B2 | 83,3 | 90,7 |
+| B3 | 78,4 | 87,7 |
+| B4 | 77,7 | 83,9 |
+| B5 | 80,9 | 90,9 |
+| B6 | 84,7 | 90,0 |
+| B7 (Hochschule) | 56,2 | 84,2 |
+| alle | 77,9 | 88,3 |
+
+Diese Werte sind zu günstig: Anfrage, Merkmale und Kette der Abläufe stammen aus demselben Aufruf, und die Auswahl der Einstellung nutzte sie mit.
+Der Teil `test` bleibt für den Schlussvergleich.
+
+**Kurze Zeit.** Unter 25 Minuten achtete die Methodenwahl nicht auf die Mindestdauer der späteren Schritte. Ein Plan für 20 Minuten wurde so 23 bis 25
+Minuten lang und verworfen, die App schlug nur eine einzelne Phase vor. Ein zweiter Versuch hält diese Zeit jetzt frei. Für eine Kita-Anfrage ergeben
+bei 15 Minuten 13 statt 6 der 38 Ketten einen ganzen Ablauf, bei 20 Minuten 24 statt 18; bei 10 Minuten weiter keine.
