@@ -585,7 +585,7 @@ function planEndpunkte(meta: ReturnType<typeof useCatalog>['meta']): Array<[stri
     ['GET /api/differentiation/meta', 'Lernvoraussetzungs-Merkmale, Schnellprofile, Personas und Handlungsebenen'],
     [
       'POST /api/differentiation/score',
-      'Deterministische Binnendifferenzierungsmatrix (115 Ausprägungen × 172 Maßnahmen, je Zelle −2..+2 Punkte, normalisiert −100..+100 %)'
+      'Deterministische Binnendifferenzierungsmatrix (116 Ausprägungen × 172 Maßnahmen, je Zelle −2..+2 Punkte, normalisiert −100..+100 %)'
     ],
     [
       'POST /api/assistant/briefing',

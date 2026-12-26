@@ -70,6 +70,13 @@
       "grundlage": "S"
     },
     {
+      "id": "anschauung",
+      "auspraegungen": ["anschauung-noetig"],
+      "antwort": "hilfe",
+      "wohin": "Bild, Modell oder Material zum Anfassen in derselben Methode, dann der Schritt zur abstrakten Form",
+      "grundlage": "S"
+    },
+    {
       "id": "motivation-interesse",
       "auspraegungen": [
         "interessen-desinteresse",
