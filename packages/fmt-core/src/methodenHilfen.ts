@@ -25,10 +25,11 @@ const BEDARF = {
   anschauung: /^anschauung-noetig$/,
   beteiligung: /^(?:soziale-kompetenzen-eingeschraenkt|selbstwirksamkeit-gering)/,
   lernen: /^(?:foerderbedarf-lernen-|vorwissen-gering|leistungsniveau-gering)/,
-  stark: /^(?:vorwissen-hoch|leistungsniveau-hoch)/
+  stark: /^(?:vorwissen-hoch|leistungsniveau-hoch)/,
+  motivation: /^(?:engagement-gering|interessen-desinteresse)$/
 } as const;
 
-type Bedarf = keyof typeof BEDARF;
+export type Bedarf = keyof typeof BEDARF;
 
 /** Every help id this module can return (each has an entry in data/fmt4/regeln/teilgruppen-bedarf.json). */
 export const METHODEN_HILFE_IDS = [
@@ -36,6 +37,9 @@ export const METHODEN_HILFE_IDS = [
   'werkzeug', 'takten', 'schrittkarte', 'rolle', 'pflichtkern', 'weiterfuehrend', 'modell', 'bild', 'bruecke', 'vorab-partner', 'loesungsbeispiel', 'teilschritte', 'tandem',
   'vertiefung', 'experten'
 ].map((id) => `methode:${id}`);
+
+/** In `ohne`: Das Lösungsbeispiel bleibt, aber ohne die Tippkarten daneben. */
+export const TIPPKARTEN = 'tippkarten';
 
 const ABBAU = {
   sprache: 'Entfällt, wenn die Gruppe die Fachbegriffe und Satzmuster ohne Vorlage nutzt.',
@@ -56,11 +60,22 @@ export function bedarfeAus(werte: Iterable<string>): Set<Bedarf> {
   return out;
 }
 
+/** Die Lernenden arbeiten selbst (allein, zu zweit, in Gruppen), sie hören nicht nur zu. */
+export const lernendeArbeiten = (block: Baustein): boolean =>
+  (block.interaktion || []).some((x) => x === 'einzel' || x === 'partner' || x.startsWith('kleingruppe'));
+
 /**
  * Helps for a group in this method, derived from what the method asks for; at most `max`, most specific first.
  * `dauerMin`: the minutes of the phase (long phases get a split for groups that need structure).
+ * `ohne`: ids the teacher rules out; the next fitting help moves up.
  */
-export function methodenHilfen(block: Baustein, werte: Iterable<string>, dauerMin = block.dauerMin, max = 2): MethodenHilfe[] {
+export function methodenHilfen(
+  block: Baustein,
+  werte: Iterable<string>,
+  dauerMin = block.dauerMin,
+  max = 2,
+  ohne: ReadonlySet<string> = new Set()
+): MethodenHilfe[] {
   const bedarf = bedarfeAus(werte);
   if (!bedarf.size) return [];
   const schrift = block.schriftbedarf || [];
@@ -68,15 +83,14 @@ export function methodenHilfen(block: Baustein, werte: Iterable<string>, dauerMi
   const schreibt = schrift.includes('schreibt');
   const inter = block.interaktion || [];
   const gespraech = inter.some((x) => x === 'partner' || x.startsWith('kleingruppe'));
-  /** Die Lernenden arbeiten selbst (allein, zu zweit, in Gruppen), sie hören nicht nur zu. */
-  const arbeitet = gespraech || inter.includes('einzel');
+  const arbeitet = lernendeArbeiten(block);
   const plenum = inter.some((x) => x.startsWith('plenum'));
   const raum = block.raumbedarf || [];
   const bewegung = raum.includes('bewegungsflaeche') || raum.includes('stellflaeche') || (block.aufgabe || []).includes('psychomotorik');
   const tafel = raum.includes('wandflaeche');
   const out: MethodenHilfe[] = [];
   const add = (id: string, name: string, abbau: string) => {
-    if (!out.some((h) => h.id === `methode:${id}`)) out.push({ id: `methode:${id}`, name, abbau, bezug: 'methode' });
+    if (!ohne.has(`methode:${id}`) && !out.some((h) => h.id === `methode:${id}`)) out.push({ id: `methode:${id}`, name, abbau, bezug: 'methode' });
   };
   const m = `„${block.name}“`;
 
@@ -121,7 +135,10 @@ export function methodenHilfen(block: Baustein, werte: Iterable<string>, dauerMi
     add('vorab-partner', `Vor dem Plenum in ${m} erst mit einem Partner austauschen; Beitrag vorbereiten lassen`, ABBAU.beteiligung);
   }
   if (bedarf.has('lernen')) {
-    if (arbeitet) add('loesungsbeispiel', `Ausgearbeitetes Lösungsbeispiel und gestufte Tippkarten zu ${m}, die sich die Gruppe bei Bedarf holt`, ABBAU.lernen);
+    if (arbeitet) {
+      const name = ohne.has(TIPPKARTEN) ? `Ausgearbeitetes Lösungsbeispiel zu ${m}` : `Ausgearbeitetes Lösungsbeispiel und gestufte Tippkarten zu ${m}, die sich die Gruppe bei Bedarf holt`;
+      add('loesungsbeispiel', name, ABBAU.lernen);
+    }
     if (dauerMin > 20 && !bedarf.has('fokus')) add('teilschritte', `Auftrag in ${m} in Teilschritte zerlegen, mit Lösungsbeispiel für den ersten`, ABBAU.lernen);
     if (gespraech) add('tandem', `In ${m} mit einem stärkeren Partner arbeiten, der erklärt`, ABBAU.lernen);
   }

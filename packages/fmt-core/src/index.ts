@@ -24,6 +24,7 @@ export * from './differentiationMatrix.js';
 export * from './adaptScenario.js';
 export { leseDifferenzierung } from './lerngruppe.js';
 export type { Bedarfsvorlage, DifferenzierungsAngaben, Differenzierungsform, Unterschiedsdimension } from './lerngruppe.js';
+export * from './wuensche.js';
 export * from './methodAdjustments.js';
 export * from './methodenHilfen.js';
 export * from './semantic.js';

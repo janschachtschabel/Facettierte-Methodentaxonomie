@@ -8,6 +8,7 @@ import {
   teilgruppenAntworten,
   teilgruppenHinweise,
   type Baustein,
+  type Differenzierungswunsch,
   type Grundlage,
   type MatchRequest,
   type MethodAdjustment,
@@ -129,7 +130,7 @@ export function teilgruppenRahmen(
 export function adjustmentSignature(
   rows: ScenarioPhaseRow[],
   groups: LearnerGroup[],
-  constraints: { maxTechnik?: string; ohneInternet?: boolean; ohneKI?: boolean; fachbereich?: string; anfrage?: MatchRequest }
+  constraints: { maxTechnik?: string; ohneInternet?: boolean; ohneKI?: boolean; fachbereich?: string; anfrage?: MatchRequest; wunsch?: Differenzierungswunsch }
 ): string {
   const anfrage = Object.entries(constraints.anfrage || {})
     .filter(([k]) => k !== 'text')
@@ -138,7 +139,8 @@ export function adjustmentSignature(
     rows.map((r) => [r.key, r.methodId]),
     activeSubgroups(groups).map((g) => [g.id, g.personaId || '', g.matrixValues || {}, g.genannt ?? null, g.ohneSchrift || [], Boolean(g.ohneBewegung)]),
     [constraints.maxTechnik || '', Boolean(constraints.ohneInternet), Boolean(constraints.ohneKI), constraints.fachbereich || ''],
-    anfrage
+    anfrage,
+    constraints.wunsch ?? null
   ]);
 }
 

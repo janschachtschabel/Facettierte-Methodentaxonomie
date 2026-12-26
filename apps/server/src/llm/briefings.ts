@@ -12,6 +12,7 @@ import {
   type Entwurf,
   computeMultiGroupSynthesis,
   frageNachUnterschied,
+  wunschAusText,
   teilgruppenAusText,
   isRegularGroupId,
   phasesForAdjustment,
@@ -767,7 +768,11 @@ export function teilgruppenHinweise(
   if (args.gruppen?.length) return [];
   const out: string[] = [];
   const frage = frageNachUnterschied(args.text);
-  if (frage) {
+  if (frage?.art === 'wunsch') {
+    out.push(
+      `Der Text nennt eine Hilfe oder ein Mindestziel („${frage.beleg}“), aber nicht, für welche Teilgruppe. Frag nach und gib die Teilgruppen im Feld gruppen an, zum Beispiel: ${frage.vorschlaege.map((v) => v.label).join('; ')}. Dann steht die gewünschte Hilfe bei dieser Gruppe vorn (Kennzeichen wunsch).`
+    );
+  } else if (frage) {
     out.push(
       `Der Text nennt Unterschiede in der Lerngruppe („${frage.beleg}“), aber nicht, worin sie für einzelne Teilgruppen bestehen. Frag nach und gib die Teilgruppen im Feld gruppen an, zum Beispiel: ${frage.vorschlaege.map((v) => v.label).join('; ')}.`
     );
@@ -1051,6 +1056,8 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     ohneInternet: effectiveOhneInternet,
     ohneKI: effectiveOhneKI,
     bildungsstufe: args.bildungsstufe || (matched.kriterien.bildungsstufe as string | undefined),
+    // Kinds of help and a minimum goal the text asks for or rules out.
+    wunsch: wunschAusText(args.text || ''),
     fachbereich: planFachbereich && planFachbereich !== 'uebergreifend' ? planFachbereich : undefined,
     // The request as the matcher read it (room, time …): a parallel method must cover its needs in that frame.
     anfrage: matched.kriterien as MatchRequest,

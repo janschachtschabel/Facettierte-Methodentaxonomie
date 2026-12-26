@@ -14,6 +14,12 @@ describe('Fix wave C, 1: im Text genannte Gruppen tragen ihre Kernwerte', () => 
     expect(teilgruppenHinweise({ text: 'Mathe Klasse 7, 28 Kinder' })).toEqual([]);
   });
 
+  it('teilgruppenHinweise: Wunsch ohne Teilgruppe wird zur Rückfrage, für wen', () => {
+    const h = teilgruppenHinweise({ text: 'Mathe Klasse 7, Brüche. Tippkarten liegen bereit.' }).join(' ');
+    expect(h).toMatch(/„Tippkarten liegen bereit“.*nicht, für welche Teilgruppe/);
+    expect(h).not.toMatch(/Unterschiede in der Lerngruppe/);
+  });
+
   it('subgroupsFromText gibt die genannten Werte weiter', () => {
     const [g] = subgroupsFromText('Mathe Klasse 8, 6 Lernende mit geringem Vorwissen', 24);
     expect(g.id).toBe('vorwissen-gering');

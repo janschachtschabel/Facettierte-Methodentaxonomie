@@ -154,6 +154,7 @@ export function TeilgruppenEntscheidung({
                               {sichtbareHilfen(a).map((h) => (
                                 <li key={h.id}>
                                   <strong>{h.name}</strong>
+                                  {h.wunsch && <span className="tg-wunsch">aus deinem Text</span>}
                                   <div className="muted tg-klein">Wann die Hilfe entfällt: {h.abbau}</div>
                                 </li>
                               ))}

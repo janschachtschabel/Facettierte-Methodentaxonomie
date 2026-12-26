@@ -64,3 +64,29 @@ Von Jan am 26.12.2026 entschieden: aufnehmen, aber nur zum Anklicken. Aus freiem
 - **Behobener Fehler:** Unter „Szenario prüfen“ blieben die Knöpfe für klare Schritte, langsames und schnelles Arbeiten, Sehen, Hören und Motorik ohne Markierung, und die meisten dieser Textbausteine wurden nicht als Teilgruppe gelesen. Jeder Baustein steht jetzt für genau seine Vorlage.
 
 Die Hilfen sind gesetzt. Ob sie Lernenden nützen, ist nicht gemessen.
+
+## Nachtrag: Ziele und Wünsche verändern den Vorschlag
+
+Bisher zeigte die App „Mindestziel“ oder „Tippkarten“ nur an. Jetzt steht die passende Hilfe bei der passenden Teilgruppe vorn, mit dem Hinweis „aus deinem Text“.
+
+| Im Text | Wirkung in Arbeitsphasen | Bei Bedarf |
+|---|---|---|
+| Mindestziel, weniger Aufgaben | Pflichtkern kennzeichnen | geringes Vorwissen, arbeitet langsam |
+| Aufgaben in Niveaus | gestufte Aufgaben | Vorwissen, Tempo, Sprache, Leistungsstarke |
+| Tipp- oder Hilfekarten | Lösungsbeispiel mit Tippkarten oder gestufte Hilfen | Vorwissen, Tempo, klare Schritte, Anschauung |
+| Satzanfänge, Wortlisten | Schreibhilfe, Redemittel oder Wortspeicher, je nach Methode | Sprache, Schreiben |
+| Zusatzaufgaben | weiterführende Aufgabe | schnell fertig, leistungsstark |
+| Mehr Zeit, eigenes Tempo | mehr Bearbeitungszeit oder eigenes Tempo | Tempo, Sprache, Schreiben, Vorwissen, Motorik, Sehen |
+| Wahlaufgaben, Lerntheke | halboffene Aufgaben mit Wahl | geringe Motivation, leistungsstark, schnell fertig |
+| Fördergruppen | zeitweise Kleingruppenförderung | Vorwissen, Tempo, Sprache, klare Schritte |
+| Vereinfachtes Material | einfache, klar gegliederte Materialien | Vorwissen, Sprache, Lesen |
+
+- Ausgeschlossenes („ohne Tippkarten“, „auf Fördergruppen verzichten“) schlägt die App nicht vor.
+- Ob eine Methode passt, eine Hilfe braucht oder getauscht wird, entscheidet weiter die Tabelle in `teilgruppen.json`. Passt eine Methode, kommt die gewünschte Hilfe dazu.
+- Nennt der Text einen Wunsch, aber keine Teilgruppe, fragt die App, für wen er gedacht ist.
+- Zieldifferentes Lernen bleibt ein Hinweis. „Alle erreichen dasselbe Ziel“ ist der Normalfall und ändert nichts.
+- Es gibt keine neuen Hilfen und keine neuen Werte. Die Zuordnung in der Tabelle ist gesetzt, ihr Nutzen nicht gemessen.
+
+**Vergleich vorher und nachher** an 1.100 vorhandenen Texten (überwiegend geschrieben oder aus WLO, keine echten Anfragen), je mit Einzelarbeit, Partnerabgleich und Lehrervortrag: 19 Texte nennen einen Wunsch, bei 12 ändern sich die Hilfen, bei 11 fragt die App neu nach. In zwei der 12 Fälle ist die Lesung zweifelhaft: „Leistungsgruppen“ beim Laufen im Sport und „Satzanfänge“ als Gegenstand einer Rückmeldung. Texte ohne Wunsch ändern sich nicht.
+
+**Behobener Fehler:** Nach „Klasse 6.“ am Satzende ging die folgende Teilgruppe verloren („Mathe Klasse 6. Fünf Kinder haben große Lücken …“). In den 1.100 Texten kommt der Fall nicht vor.

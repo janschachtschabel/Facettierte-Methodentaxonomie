@@ -49,6 +49,16 @@ describe('Fix wave C, 3: nie eine leere Hilfe-Karte', () => {
   });
 });
 
+describe('Wünsche aus dem Text', () => {
+  it('kennzeichnet nur die Hilfe, die die Lehrkraft genannt hat', () => {
+    const [h] = antwort({}).hilfen;
+    zeige({ antworten: [antwort({ hilfen: [{ ...h, id: 'w', name: 'Gestufte Hilfestellungen', wunsch: true }, h] })], vorschlaege: [], hinweise: {} });
+    const marken = within(karte()).getAllByText('aus deinem Text');
+    expect(marken).toHaveLength(1);
+    expect(marken[0].closest('li')!.textContent).toMatch(/Gestufte Hilfestellungen/);
+  });
+});
+
 describe('Fix wave C, 4: die Grundlage steht einmal', () => {
   it('der Beleg nennt die Quelle nicht noch einmal; die Belegzeile nennt sie', () => {
     zeige({ antworten: [antwort({})], vorschlaege: [], hinweise: {} });

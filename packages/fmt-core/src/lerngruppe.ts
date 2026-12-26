@@ -50,10 +50,15 @@ const GANZE_KLASSE_AB = 13;
 
 const zahlwert = (s: string): number => (/^\d/.test(s) ? Number(s) : ZAHLWERT[falten(s)]);
 
+/** Satzende nach der Klassenstufe („Mathe Klasse 6. Fünf Kinder …“); „in der 6. Klasse“ ist keins. */
+const NACH_STUFE = String.raw`(?<=\b(?:[Kk]lasse|[Kk]l\.|[Jj]ahrgang|[Jj]ahrgangsstufe|[Jj]g\.|[Ss]tufe|[Ss]emester|[Ll]ehrjahr) ?\d{1,2}\.)\s+(?=[A-ZÄÖÜ])`;
+const SATZTEILER = new RegExp(String.raw`(?<=[^\d\s.]{2}[.!?])\s+|(?<=\d{2,}[.!?])\s+(?=[A-ZÄÖÜ])|${NACH_STUFE}|[;:\n]+|\s[–—]\s`);
+const SATZENDE = new RegExp(String.raw`(?<=[^\d\s.]{2}[.!?])\s+|${NACH_STUFE}|[;\n]+`);
+
 /** Sätze, dann Satzteile: ein neuer Satzteil beginnt dort, wo wieder ein Teil der Gruppe genannt wird. */
 function satzteile(text: string): string[] {
   const saetze = text
-    .split(/(?<=[^\d\s.]{2}[.!?])\s+|(?<=\d{2,}[.!?])\s+(?=[A-ZÄÖÜ])|[;:\n]+|\s[–—]\s/)
+    .split(SATZTEILER)
     .map((s) => s.trim())
     .filter(Boolean);
   const neuAb = new RegExp(
@@ -372,7 +377,7 @@ export const mitZiffern = (text: string): string =>
 // ---------------------------------------------------------------------------------------------------------------
 
 export type Unterschiedsdimension = 'vorwissen' | 'leistung' | 'tempo' | 'sprache' | 'lesen' | 'selbststaendigkeit' | 'interesse' | 'motivation' | 'alter';
-export type Differenzierungsform = 'niveaus' | 'hilfen' | 'umfang' | 'zeit' | 'wahl' | 'gruppen' | 'material';
+export type Differenzierungsform = 'niveaus' | 'hilfen' | 'sprachhilfen' | 'zusatz' | 'umfang' | 'zeit' | 'wahl' | 'gruppen' | 'material';
 interface Angabe<T extends string> { wert: T; beleg: string }
 
 export interface DifferenzierungsAngaben {
@@ -380,6 +385,8 @@ export interface DifferenzierungsAngaben {
   spannweite?: Angabe<'aehnlich' | 'verschieden'> & { dimensionen: Unterschiedsdimension[] };
   ziel?: Angabe<'gemeinsam' | 'mindestziel' | 'zieldifferent'>;
   formen: Array<{ id: Differenzierungsform; beleg: string }>;
+  /** Ausdrücklich nicht gewollt („ohne Tippkarten“); fehlt, wenn der Text nichts ausschließt. */
+  ausgeschlossen?: Array<{ id: Differenzierungsform; beleg: string }>;
   steuerung?: Angabe<'lehrkraft' | 'lernende'>;
   grundlage?: Angabe<'test' | 'beobachtung' | 'selbsteinschaetzung' | 'unbekannt'>;
 }
@@ -403,13 +410,36 @@ const VON_LERNENDEN = new RegExp(String.raw`\b(?:klasse|gruppe|lerngruppe|kurs|$
 
 const FORMEN: Array<[Differenzierungsform, RegExp]> = [
   ['niveaus', /\b(?:(?:zwei|drei|vier|\d|mehrere\w*|verschiedene\w*|unterschiedliche\w*|auf) (?:\w+ )?(?:niveaus?|niveaustufen|schwierigkeitsstufen|schwierigkeitsgrade\w*|anforderungsniveaus?)|niveaustufe\w*|(?:niveau)?differenzierte\w* (?:aufgabe|arbeitsbl|material|text)\w*|gestufte\w* aufgabe\w*|leichtere\w*(?: \w+)? und schwerere\w*)/],
-  ['hilfen', /\b(?:tippkarte\w*|hilfekarte\w*|hilfskarte\w*|gestufte\w* hilfe\w*|lernhilfe\w*|satzanfange?\w*|satzstarter\w*|wortliste\w*|wortspeicher\w*|wortbank|formulierungshilfe\w*|scaffold\w*)/],
-  ['umfang', /\b(?:zusatzaufgabe\w*|zusatzliche aufgaben|sternchenaufgabe\w*|expertenaufgabe\w*|knobelaufgabe\w*|weniger aufgaben|reduzierte\w* umfang)/],
+  ['hilfen', /\b(?:tippkarte\w*|hilfekarte\w*|hilfskarte\w*|gestufte\w* hilfe\w*|lernhilfe\w*|scaffold\w*)/],
+  ['sprachhilfen', /\b(?:satzanfange?\w*|satzstarter\w*|satzmuster\w*|wortliste\w*|wortspeicher\w*|wortbank|formulierungshilfe\w*|sprachhilfe\w*)/],
+  ['zusatz', /\b(?:zusatzaufgabe\w*|zusatzliche aufgaben|sternchenaufgabe\w*|expertenaufgabe\w*|knobelaufgabe\w*)/],
+  ['umfang', /\b(?:weniger aufgaben|reduzierte\w* umfang)/],
   ['zeit', /\b(?:zeitzuschlag\w*|mehr (?:bearbeitungs)?zeit (?:geben|bekommen)|im eigenen tempo|individuelle\w* tempo)/],
   ['wahl', /\b(?:wahlaufgabe\w*|wahlpflicht\w*|wahlen (?:sie )?(?:\w+ )?(?:selbst|frei|aus)|freie wahl|(?:selbst|frei) (?:aus)?wahlen|lerntheke\w*|auswahlmoglichkeit\w*)/],
   ['gruppen', /\b(?:fordergruppe\w*|niveaugruppe\w*|leistungsgruppe\w*|leistungshomogene\w* gruppe\w*|leistungsheterogene\w* gruppe\w*|kleingruppenforderung)/],
   ['material', /\b(?:(?:text|material|arbeitsblatt)\w* in (?:einfacher|leichter) sprache|vereinfachte\w* text\w*|unterschiedliche\w* material\w*|differenzierungsmaterial\w*)/]
 ];
+
+/** „… und mit Tippkarten“, „… aber mit Tippkarten“: ein neues Glied, die Verneinung davor gilt nicht mehr. */
+const NEUES_GLIED = /\b(?:und|aber|sondern|dafur) (?:lieber )?mit (?:\S+ )?$/;
+/** „auf Fördergruppen möchte ich verzichten“, „Tippkarten möchte ich nicht“. */
+const VERZICHT_DAVOR = /\bauf (?:\S+ ){0,2}$/;
+const VERZICHT_DANACH = /^\S*(?: [^\s,]+){0,4} verzichte\w*\b/;
+const NACHGESTELLT = /^\S*(?: [^\s,]+){0,2} weglassen\b|^\S* (?:mochte|mochten|will|wollen|brauche|nutze|verwende)(?: [^\s,]+){0,2} (?:nicht|keine)\b/;
+
+/** Nennt der Satz die Form als gewollt, als ausgeschlossen oder gar nicht? Eine gewollte Nennung geht vor. */
+function formImSatz(satz: string, re: RegExp): 'gewollt' | 'ausgeschlossen' | null {
+  let out: 'ausgeschlossen' | null = null;
+  for (const m of satz.matchAll(new RegExp(re.source, 'g'))) {
+    const davor = satz.slice(0, m.index);
+    const danach = satz.slice(m.index + m[0].length);
+    const verneint =
+      (istVerneint(satz, m.index) && !NEUES_GLIED.test(davor)) || NACHGESTELLT.test(danach) || (VERZICHT_DAVOR.test(davor) && VERZICHT_DANACH.test(danach));
+    if (!verneint) return 'gewollt';
+    out = 'ausgeschlossen';
+  }
+  return out;
+}
 
 const angabe = <T extends string>(saetze: Array<{ roh: string; satz: string }>, regeln: Array<[T, RegExp]>): Angabe<T> | undefined => {
   for (const [wert, re] of regeln) {
@@ -422,7 +452,7 @@ const angabe = <T extends string>(saetze: Array<{ roh: string; satz: string }>, 
 /** Was der Text über die Differenzierung sagt; nichts gesagt heißt Feld fehlt. */
 export function leseDifferenzierung(text: string): DifferenzierungsAngaben {
   const saetze = (text || '')
-    .split(/(?<=[^\d\s.]{2}[.!?])\s+|[;\n]+/)
+    .split(SATZENDE)
     .map((s) => s.trim().replace(/[.!?]+$/, ''))
     .filter(Boolean)
     .map((roh) => ({ roh, satz: falten(roh) }));
@@ -440,8 +470,17 @@ export function leseDifferenzierung(text: string): DifferenzierungsAngaben {
     } else if (!out.spannweite && AEHNLICH.test(satz) && !/\bnicht\b/.test(satz)) {
       out.spannweite = { wert: 'aehnlich', dimensionen: [], beleg: roh };
     }
-    for (const [id, re] of FORMEN) if (re.test(satz) && !out.formen.some((f) => f.id === id)) out.formen.push({ id, beleg: roh });
+    for (const [id, re] of FORMEN) {
+      const wie = formImSatz(satz, re);
+      if (!wie) continue;
+      const liste = wie === 'gewollt' ? out.formen : (out.ausgeschlossen ??= []);
+      if (!liste.some((f) => f.id === id)) liste.push({ id, beleg: roh });
+    }
   }
+  // Widersprechen sich zwei Sätze („keine Tippkarten“ … „die Schwächeren bekommen Tippkarten“), gilt der Wunsch.
+  const strittig = out.ausgeschlossen?.filter((a) => !out.formen.some((f) => f.id === a.id));
+  if (strittig?.length) out.ausgeschlossen = strittig;
+  else delete out.ausgeschlossen;
 
   const ziel = angabe<'gemeinsam' | 'mindestziel' | 'zieldifferent'>(saetze, [
     ['zieldifferent', /\bzieldifferen\w*|\bandere\w* lernziel\w*|\bnach (?:eigenem|anderem) lehrplan\b/],
@@ -488,6 +527,30 @@ const vorlage = (id: string): Bedarfsvorlage => {
   const b = BEDARFE.find((x) => x.id === id)!;
   return { id: b.id, label: b.label, selectedValues: { ...b.selectedValues }, genannt: [...b.genannt] };
 };
+
+/** Bedarfe zu einem genannten Wunsch (Setzung der App). */
+const BEDARFE_ZUM_WUNSCH: Partial<Record<Differenzierungsform | 'mindestziel', string[]>> = {
+  mindestziel: ['vorwissen-gering', 'tempo-langsam'],
+  niveaus: ['vorwissen-gering', 'vertiefung'],
+  hilfen: ['vorwissen-gering', 'struktur', 'tempo-langsam'],
+  sprachhilfen: ['daz', 'sprache'],
+  zusatz: ['tempo-schnell', 'vertiefung'],
+  umfang: ['tempo-langsam', 'vorwissen-gering'],
+  zeit: ['tempo-langsam', 'lesen'],
+  gruppen: ['vorwissen-gering'],
+  material: ['lesen', 'daz', 'vorwissen-gering']
+  // wahl: „Lerntheke“ und „Wahlaufgaben“ nennen meist die Arbeitsweise aller, daher keine Rückfrage.
+};
+
+/** Bedarfe zur Auswahl, wenn der Text Hilfen oder ein Mindestziel nennt, aber nicht, für wen. */
+export function bedarfeZumWunsch(angaben: DifferenzierungsAngaben): { beleg: string; vorschlaege: Bedarfsvorlage[] } | null {
+  const wuensche = [
+    ...(angaben.ziel?.wert === 'mindestziel' ? [{ id: 'mindestziel' as const, beleg: angaben.ziel.beleg }] : []),
+    ...angaben.formen
+  ].filter((w) => BEDARFE_ZUM_WUNSCH[w.id]);
+  if (!wuensche.length) return null;
+  return { beleg: wuensche[0].beleg, vorschlaege: [...new Set(wuensche.flatMap((w) => BEDARFE_ZUM_WUNSCH[w.id]!))].map(vorlage) };
+}
 
 /** Bedarfe zur Auswahl, wenn der Text Unterschiede nennt, aber keine Teilgruppe. Übernommen wird nichts von selbst. */
 export function bedarfeZurAuswahl(angaben: DifferenzierungsAngaben): Bedarfsvorlage[] {

@@ -1,15 +1,5 @@
-import { frageNachUnterschied, leseDifferenzierung, type Differenzierungsform } from '@fmt/core';
+import { frageNachUnterschied, leseDifferenzierung, WUNSCH_LABEL, wunschAusText, type Wunsch } from '@fmt/core';
 import { lerngruppeAus, type LearnerGroup } from '../planner/scenarioModel.js';
-
-const FORM: Record<Differenzierungsform, string> = {
-  niveaus: 'Aufgaben in mehreren Niveaus',
-  hilfen: 'Hilfekarten oder Satzhilfen',
-  umfang: 'Zusatzaufgaben oder weniger Aufgaben',
-  zeit: 'eigenes Tempo',
-  wahl: 'Wahlaufgaben',
-  gruppen: 'Fördergruppen oder Niveaugruppen',
-  material: 'vereinfachtes Material'
-};
 
 /**
  * Was der Text der Lehrkraft über Unterschiede in der Klasse sagt: gelesene Teilgruppen mit Textstelle, eine Rückfrage,
@@ -26,14 +16,16 @@ export function TeilgruppenAusText({
 }) {
   const angaben = leseDifferenzierung(text);
   const frage = frageNachUnterschied(text);
+  const wunsch = wunschAusText(text);
+  const namen = (w: readonly Wunsch[]) => w.map((x) => WUNSCH_LABEL[x]).join(', ');
   const gelesen = groups.filter((g) => g.beleg && g.active);
   const hinweise = [
     angaben.ziel?.wert === 'zieldifferent' &&
       'Du nennst ein eigenes Lernziel für einen Teil der Klasse. Das setzt eine amtliche Feststellung voraus. Der Baukasten plant für alle dasselbe Ziel; Ziel und Aufgabe dieser Gruppe legst du selbst fest.',
-    angaben.ziel?.wert === 'mindestziel' && 'Du nennst ein Mindestziel für alle. Die Hilfen halten daran fest, Vertiefung kommt nur dazu.',
     angaben.grundlage?.wert === 'unbekannt' && 'Du kennst den Lernstand noch nicht. Plane am Anfang eine kurze Standortbestimmung ein, bevor du Teilgruppen festlegst.',
-    angaben.formen.length > 0 &&
-      `Du nennst selbst schon: ${angaben.formen.map((f) => FORM[f.id]).join(', ')}. Nimm das bei den Vorschlägen unten mit; der Baukasten rechnet es noch nicht ein.`
+    wunsch?.gewuenscht.length &&
+      `Du wünschst dir: ${namen(wunsch.gewuenscht)}. Wo das zu einer Teilgruppe und zur Methode passt, steht vorn bei den Hilfen, was du genannt hast.`,
+    wunsch?.ausgeschlossen.length && `Das möchtest du nicht: ${namen(wunsch.ausgeschlossen)}. Das schlägt der Baukasten nicht vor.`
   ].filter((h): h is string => Boolean(h));
   if (!gelesen.length && !frage && !hinweise.length) return null;
 
@@ -53,8 +45,10 @@ export function TeilgruppenAusText({
       {frage && (
         <>
           <p>
-            Du schreibst „{frage.beleg}“. Worin unterscheiden sich die Lernenden bei diesem Thema am stärksten? Wähle, was zutrifft; ohne
-            Auswahl plant der Baukasten für alle gleich.
+            Du schreibst „{frage.beleg}“.{' '}
+            {frage.art === 'wunsch'
+              ? 'Für wen ist das gedacht? Wähle, was zutrifft; erst dann steht es bei den Hilfen dieser Gruppe.'
+              : 'Worin unterscheiden sich die Lernenden bei diesem Thema am stärksten? Wähle, was zutrifft; ohne Auswahl plant der Baukasten für alle gleich.'}
           </p>
           <div className="bk-tg-frage" role="group" aria-label="Unterschiede in der Klasse">
             {frage.vorschlaege.map((v) => {

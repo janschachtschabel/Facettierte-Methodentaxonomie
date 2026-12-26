@@ -103,16 +103,51 @@ describe('Differenzierungsangaben aus dem Text', () => {
   it.each([
     ['Lesetexte in drei Niveaus', 'niveaus'],
     ['Tippkarten liegen am Pult', 'hilfen'],
-    ['Wer fertig ist, macht Zusatzaufgaben', 'umfang'],
+    ['Wer fertig ist, macht Zusatzaufgaben', 'zusatz'],
+    ['Einige bekommen weniger Aufgaben', 'umfang'],
+    ['Satzanfänge und Wortlisten liegen bereit', 'sprachhilfen'],
     ['Stationen mit Pflicht- und Wahlaufgaben', 'wahl'],
     ['danach Fördergruppen bilden', 'gruppen']
   ])('Form: %s → %s', (text, id) => {
     expect(leseDifferenzierung(text).formen.map((f) => f.id)).toContain(id);
   });
+  it.each([
+    ['Bitte ohne Tippkarten.', 'hilfen'],
+    ['Ich möchte keine Wahlaufgaben oder Zusatzaufgaben.', 'zusatz'],
+    ['Auf Fördergruppen möchte ich verzichten.', 'gruppen'],
+    ['Tippkarten möchte ich nicht.', 'hilfen']
+  ])('Verneint: %s schließt %s aus', (text, id) => {
+    const a = leseDifferenzierung(text);
+    expect(a.formen).toEqual([]);
+    expect(a.ausgeschlossen!.map((f) => f.id)).toContain(id);
+  });
+  it.each(['Nicht nur Tippkarten, auch ein Lösungsbeispiel', 'Ohne Zeitzuschlag, aber mit Tippkarten', 'Ohne Zeitzuschlag und mit Tippkarten', 'Tippkarten sind nicht für alle gedacht', 'Tippkarten brauche ich, keine Wahlaufgaben'])(
+    'nicht verneint: %s',
+    (text) => {
+      expect(leseDifferenzierung(text).formen.map((f) => f.id)).toEqual(['hilfen']);
+    }
+  );
+  it('verzichtet wird nur auf das, was hinter „auf“ steht', () => {
+    const a = leseDifferenzierung('Tippkarten und Zusatzaufgaben, auf Fördergruppen verzichte ich');
+    expect(a.formen.map((f) => f.id)).toEqual(['hilfen', 'zusatz']);
+    expect(a.ausgeschlossen!.map((f) => f.id)).toEqual(['gruppen']);
+  });
   it('Steuerung und Grundlage der Einschätzung', () => {
     expect(leseDifferenzierung('Ich teile die Gruppen nach dem Eingangstest ein.')).toMatchObject({ steuerung: { wert: 'lehrkraft' }, grundlage: { wert: 'test' } });
     expect(leseDifferenzierung('Die Kinder wählen selbst, welche Aufgabe sie bearbeiten.').steuerung?.wert).toBe('lernende');
     expect(leseDifferenzierung('Ich weiß noch nicht, wer was kann.').grundlage?.wert).toBe('unbekannt');
+  });
+});
+
+describe('Satzende nach der Klassenstufe', () => {
+  it.each(['Mathe Klasse 6. Fünf Kinder haben große Lücken in den Grundlagen.', 'Deutsch, Jg. 5. Fünf Kinder haben große Lücken in den Grundlagen.'])('%s', (text) => {
+    expect(teilgruppenAusText(text)).toMatchObject([{ id: 'vorwissen-gering', count: 5, beleg: 'Fünf Kinder haben große Lücken in den Grundlagen' }]);
+  });
+  it('„in der 6. Klasse“ bleibt ein Satz', () => {
+    expect(teilgruppenAusText('In der 6. Klasse haben fünf Kinder große Lücken in den Grundlagen.')).toMatchObject([{ id: 'vorwissen-gering', count: 5 }]);
+  });
+  it('auch Wünsche werden satzweise gelesen', () => {
+    expect(leseDifferenzierung('Mathe Klasse 6. Tippkarten liegen bereit.').formen).toEqual([{ id: 'hilfen', beleg: 'Tippkarten liegen bereit' }]);
   });
 });
 
@@ -129,6 +164,16 @@ describe('Rückfrage nach dem Unterschied', () => {
   it('keine Frage, wenn der Text nichts sagt oder schon Teilgruppen nennt', () => {
     expect(frageNachUnterschied('Mathe Klasse 7, Brüche')).toBeNull();
     expect(frageNachUnterschied('Sehr heterogen: vier Kinder brauchen mehr Zeit.')).toBeNull();
+  });
+  it('Wunsch ohne Teilgruppe: fragt, für wen er gedacht ist', () => {
+    const f = frageNachUnterschied('Mathe Klasse 7, Brüche. Tippkarten liegen bereit.')!;
+    expect(f).toMatchObject({ art: 'wunsch', beleg: 'Tippkarten liegen bereit' });
+    expect(f.vorschlaege.map((v) => v.id)).toContain('vorwissen-gering');
+    expect(frageNachUnterschied('Die Klasse ist sehr heterogen.')!.art).toBe('unterschied');
+  });
+  it('Lerntheke und ausgeschlossene Wünsche lösen keine Frage aus', () => {
+    expect(frageNachUnterschied('Mathe Klasse 7, Brüche an der Lerntheke')).toBeNull();
+    expect(frageNachUnterschied('Mathe Klasse 7, Brüche, ohne Tippkarten')).toBeNull();
   });
 });
 
