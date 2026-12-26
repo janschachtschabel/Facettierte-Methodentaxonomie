@@ -50,3 +50,9 @@ Ins Register kommen sie nur, wenn sie oft genug gebraucht werden, und dann als u
   drei Vorschläge, wenn einer davon in mindestens 85 % passt. Sonst bleibt es beim Ansatzfeld.
 - Merkmale, die nur für den Ansatz nötig sind, kommen nur dazu, wenn sie bestätigt sind und zusammen mindestens 3 Punkte bringen.
 - An der Kettenwahl ändert sich nichts ohne neue Prüffälle. Der alte Testsatz dient keiner Auswahl mehr, die 710 Testfälle werden hier nicht gelesen.
+
+### Festgelegte Merkmalssätze und Paare (vor der ersten Lesung)
+
+- Drei Achsen: `ausgangspunkt`, `entscheidungsrecht`, `problemstruktur`.
+- Paare: Ausgangspunkt mit Entscheidungsrecht, mit Problemstruktur und mit Reihenfolge; Entscheidungsrecht mit Problemstruktur; Hauptarbeitsform mit Reihenfolge.
+- Gerechnet wird mit `scripts/kettenfix/vergleich/ansatz_messen.py`.
