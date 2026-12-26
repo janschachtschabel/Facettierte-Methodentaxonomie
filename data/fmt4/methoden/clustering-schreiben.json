@@ -336,12 +336,11 @@
     },
     {
       "facette": "task.structure",
-      "wert": "schlecht-strukturiert",
+      "wert": "wohlstrukturiert",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "entscheidung:claude",
-      "entschieden_von": "claude"
+      "quelle": "fmt2.1"
     },
     {
       "facette": "task.context",
@@ -934,31 +933,6 @@
           {
             "facette": "task.demand_level",
             "wert": "afb2",
-            "rolle": "angebot",
-            "stand": "aktiv",
-            "review": "entwurf",
-            "quelle": "fmt2.1"
-          }
-        ]
-      },
-      {
-        "id": "KM-problemstruktur",
-        "facette": "task.structure",
-        "vorher": [
-          "wohlstrukturiert"
-        ],
-        "nachher": [
-          "schlecht-strukturiert"
-        ],
-        "angewendet": "2026-12-26",
-        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
-        "plaetze_vorher": [
-          35
-        ],
-        "aussagen_vorher": [
-          {
-            "facette": "task.structure",
-            "wert": "wohlstrukturiert",
             "rolle": "angebot",
             "stand": "aktiv",
             "review": "entwurf",

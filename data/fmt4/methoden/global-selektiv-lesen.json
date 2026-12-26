@@ -172,15 +172,6 @@
     },
     {
       "facette": "teacher.role",
-      "wert": "instrukteur",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "entscheidung:claude",
-      "entschieden_von": "claude"
-    },
-    {
-      "facette": "teacher.role",
       "wert": "coach",
       "rolle": "angebot",
       "stand": "aktiv",
@@ -640,32 +631,6 @@
           {
             "facette": "task.solution_path",
             "wert": "path.selectable",
-            "rolle": "angebot",
-            "stand": "aktiv",
-            "review": "entwurf",
-            "quelle": "fmt3:synthetische_szenarien"
-          }
-        ]
-      },
-      {
-        "id": "KM-rolle",
-        "facette": "teacher.role",
-        "vorher": [
-          "coach"
-        ],
-        "nachher": [
-          "instrukteur",
-          "coach"
-        ],
-        "angewendet": "2026-12-26",
-        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
-        "plaetze_vorher": [
-          14
-        ],
-        "aussagen_vorher": [
-          {
-            "facette": "teacher.role",
-            "wert": "coach",
             "rolle": "angebot",
             "stand": "aktiv",
             "review": "entwurf",

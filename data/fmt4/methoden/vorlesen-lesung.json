@@ -258,6 +258,14 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
       "facette": "sequencing.order",
       "wert": "instruktion-vor-problem",
       "rolle": "angebot",
@@ -663,31 +671,6 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
-      }
-    ],
-    "korrekturen_4_0": [
-      {
-        "id": "KM-problemstruktur",
-        "facette": "task.structure",
-        "vorher": [
-          "wohlstrukturiert"
-        ],
-        "nachher": [],
-        "angewendet": "2026-12-26",
-        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
-        "plaetze_vorher": [
-          25
-        ],
-        "aussagen_vorher": [
-          {
-            "facette": "task.structure",
-            "wert": "wohlstrukturiert",
-            "rolle": "angebot",
-            "stand": "aktiv",
-            "review": "entwurf",
-            "quelle": "fmt2.1"
-          }
-        ]
       }
     ]
   }

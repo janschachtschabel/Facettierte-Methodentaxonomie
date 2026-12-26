@@ -1,6 +1,6 @@
 # Berichtigte Angaben im Katalog
 
-Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 231 berichtigt, 174 mit Grund belassen, 35 meinen in beiden Vokabularen dasselbe. Nicht von Menschen geprüft. Zurücknehmen: `python3 korrektur.py --zurueck`.
+Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 138 berichtigt, 267 mit Grund belassen, 35 meinen in beiden Vokabularen dasselbe. Nicht von Menschen geprüft. Zurücknehmen: `python3 korrektur.py --zurueck`.
 
 ## Berichtigt
 
@@ -59,81 +59,6 @@ Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 231 berichtigt, 17
 | loesungsweg | pruefen-mit-checkliste | path.selectable | path.prescribed |
 | loesungsweg | soll-ist-folgerung | path.selectable | path.prescribed |
 | nachweisart | referenz-selbstabgleich | evidence.response | evidence.work_sample |
-| problemstruktur | advance-organizer | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | aktives-zuhoeren | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | alltagsprotokoll | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | anfangs-abschlussritual | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | barcamp | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | bewegungslied-geschichte | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | bewegungsparcours-primar | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | bild-leitfrage | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | bisoziation | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | catwoe-analyse | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | clustering-schreiben | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | collective-notebook | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | daumen-feedback-primar | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | dialogisches-lernen | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | drei-schritt-interview | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | ecriture-automatique | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | entscheidungsmatrix | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | fantasiereise | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | freewriting | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | freies-stoebern-leseecke | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | freinet-druckerei | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | galeriemethode | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | gefuehlskarten | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | gemeinschaftliche-wissenskonstruktion | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | godly-play | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | gruppenbildung-zufall | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | handlungsbegleitendes-sprechen | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | handlungsorientiertes-projekt | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | herausforderung-projekt | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | interaktives-whiteboard | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | jeux-dramatiques | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | ki-prompt-werkstatt | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | ki-simulationsdialog | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | kj-methode | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | korrektives-feedback | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | kraftfeldanalyse | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | kreatives-schreiben | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | kriteriales-rubric | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | kriterienurteil | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | lehrervortrag | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | lernwerkstatt | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | marshmallow-challenge | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | microteaching | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | model-united-nations | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | morphologischer-kasten | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | open-space | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | peer-assessment | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | pinnwandmoderation | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | poster-session | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | produktives-lernen | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | provokationstechnik | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | quelleninterpretation | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | redestabrunde | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | referat | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | relevanzbaum | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | reverse-brainstorming | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | rollenskript-leitfaden | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | schneeball-verfahren | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | schreiben-mit-schreibrahmen | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | selbstevaluation-bogen | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | stationstraining-bewegung | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | stegreiftheater | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | stoerungssuche | schlecht-strukturiert | wohlstrukturiert |
-| problemstruktur | storyline-methode | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | survey-feedback | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | synektik | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | tandem-lernen | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | thinking-at-the-edge | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | ursache-wirkungs-diagramm | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | vorlesen-lesung | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | vorlesung-klassisch | wohlstrukturiert | (keine Angabe) |
-| problemstruktur | wandzeitung | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | wenn-dann-planung | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | zukunftskonferenz | wohlstrukturiert | schlecht-strukturiert |
-| problemstruktur | zwei-sterne-ein-wunsch | wohlstrukturiert | schlecht-strukturiert |
 | raumbedarf | belehrbarer-ki-agent | schreibplatz | (keine Angabe) |
 | raumbedarf | beobachtungsbogen | schreibplatz | (keine Angabe) |
 | raumbedarf | collective-notebook | schreibplatz | (keine Angabe) |
@@ -178,24 +103,6 @@ Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 231 berichtigt, 17
 | reihenfolge | versuchsprotokoll | instruktion-vor-problem | problem-vor-instruktion |
 | reihenfolge | waldpaedagogik | instruktion-vor-problem | problem-vor-instruktion |
 | reihenfolge | webquest | instruktion-vor-problem | problem-vor-instruktion |
-| rolle | brain-dump | moderator | instrukteur |
-| rolle | freie-internetrecherche | moderator | coach |
-| rolle | global-selektiv-lesen | coach | instrukteur, coach |
-| rolle | gruppenbildung-zufall | moderator | instrukteur |
-| rolle | handlungsbegleitendes-sprechen | instrukteur | coach, instrukteur |
-| rolle | hoeren-hoerauftraege | coach | instrukteur |
-| rolle | laufdiktat | moderator | coach |
-| rolle | lernspiel | moderator | coach |
-| rolle | live-abstimmung | instrukteur | moderator, instrukteur |
-| rolle | loci-methode | coach | instrukteur, coach |
-| rolle | one-minute-paper | coach | instrukteur |
-| rolle | schnitzeljagd | moderator | coach |
-| rolle | sinneserkundung | coach | instrukteur |
-| rolle | stationenlernen | moderator | coach |
-| rolle | teach-back | coach | instrukteur |
-| rolle | teil-ganz-ueben | coach | instrukteur |
-| rolle | vorfuehrung-rueckmeldung | coach | moderator |
-| rolle | zickzack-dialog | coach | instrukteur, coach |
 | rueckmeldebezug | belehrbarer-ki-agent | prozessebene | aufgabenebene |
 | rueckmeldebezug | dauer-intervallmethode | aufgabenebene | prozessebene |
 | rueckmeldebezug | erlebnispaedagogik | aufgabenebene | prozessebene |
@@ -301,11 +208,86 @@ Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 231 berichtigt, 17
 | loesungsweg | teach-back | path.selectable | vorgegeben | andere Frage: Der Ablauf der Methode steht fest, der Lösungsweg nicht |
 | loesungsweg | wenn-dann-planung | path.selectable | vorgegeben | andere Frage: Der Ablauf der Methode steht fest, der Lösungsweg nicht |
 | loesungsweg | zeitstrahl | path.selectable | vorgegeben, +waehlbar | andere Frage: Der Ablauf der Methode steht fest, der Lösungsweg nicht |
+| problemstruktur | advance-organizer | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | aktives-zuhoeren | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | alltagsprotokoll | wohlstrukturiert | offen, +mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | anfangs-abschlussritual | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | barcamp | wohlstrukturiert | offen, +keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | bewegungslied-geschichte | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | bewegungsparcours-primar | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | bild-leitfrage | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | bisoziation | wohlstrukturiert | offen, +mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | catwoe-analyse | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | clustering-schreiben | wohlstrukturiert | offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | collective-notebook | wohlstrukturiert | offen, +mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | daumen-feedback-primar | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | dialogisches-lernen | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | drei-schritt-interview | wohlstrukturiert | keine-loesung, +mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | ecriture-automatique | wohlstrukturiert | offen, -eine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | entscheidungsmatrix | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | fantasiereise | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | freewriting | wohlstrukturiert | offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | freies-stoebern-leseecke | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | freinet-druckerei | wohlstrukturiert | offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | galeriemethode | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | gefuehlskarten | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | gemeinschaftliche-wissenskonstruktion | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | godly-play | wohlstrukturiert | offen, +keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | gruppenbildung-zufall | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | handlungsbegleitendes-sprechen | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | handlungsorientiertes-projekt | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | herausforderung-projekt | wohlstrukturiert | offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | interaktives-whiteboard | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | jeux-dramatiques | wohlstrukturiert | keine-loesung, +offen, -eine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | ki-prompt-werkstatt | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | ki-simulationsdialog | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | kj-methode | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | korrektives-feedback | wohlstrukturiert | keine-loesung, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | kraftfeldanalyse | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | kreatives-schreiben | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | kriteriales-rubric | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | kriterienurteil | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | lehrervortrag | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | lernwerkstatt | wohlstrukturiert | offen, +mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | marshmallow-challenge | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | microteaching | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | model-united-nations | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | morphologischer-kasten | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | open-space | wohlstrukturiert | offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | peer-assessment | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | pinnwandmoderation | wohlstrukturiert | offen, +mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | poster-session | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | produktives-lernen | wohlstrukturiert | offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | provokationstechnik | wohlstrukturiert | offen, +mehrere-loesungen, -eine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | quelleninterpretation | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | redestabrunde | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | referat | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | relevanzbaum | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | reverse-brainstorming | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | rollenskript-leitfaden | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | schneeball-verfahren | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | schreiben-mit-schreibrahmen | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | selbstevaluation-bogen | wohlstrukturiert | offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | stationstraining-bewegung | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | stegreiftheater | wohlstrukturiert | offen, +mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | stoerungssuche | schlecht-strukturiert | eine-loesung, -keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | storyline-methode | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | survey-feedback | wohlstrukturiert | keine-loesung, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | synektik | wohlstrukturiert | mehrere-loesungen, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | tandem-lernen | wohlstrukturiert | keine-loesung, +offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | thinking-at-the-edge | wohlstrukturiert | offen, +mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | ursache-wirkungs-diagramm | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | vorlesen-lesung | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | vorlesung-klassisch | wohlstrukturiert | keine-loesung | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | wandzeitung | wohlstrukturiert | offen, +mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | wenn-dann-planung | wohlstrukturiert | offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | zukunftskonferenz | wohlstrukturiert | offen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
+| problemstruktur | zwei-sterne-ein-wunsch | wohlstrukturiert | mehrere-loesungen | Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9) |
 | raumbedarf | one-minute-paper | schreibplatz | keiner | Alle schreiben, der Schreibplatz ist nötig |
 | raumbedarf | planspiel-simulation-computer | schreibplatz | fachausstattung, +keiner | Rechner stehen im Katalog unter Technikbedarf |
 | raumbedarf | serious-game | schreibplatz | fachausstattung, +keiner | Rechner stehen im Katalog unter Technikbedarf |
 | raumbedarf | stationenlernen | bewegungsflaeche | stellflaeche, +schreibplatz | Angabe ist falsch, hält die Methode aber aus einzelnen Schritten heraus (Prüfung runde2-vorschlaege: Excel-Kurs) |
-| raumbedarf | zickzack-dialog | bewegungsflaeche | stellflaeche, +keiner | Angabe ist falsch, hält die Methode aber aus fachfremden Plänen heraus: berichtigt stünde sie in 48 von 300 Plänen |
+| raumbedarf | zickzack-dialog | bewegungsflaeche | stellflaeche, +keiner | Pläne wurden im Blindvergleich schlechter (neu 19 : alt 37): Berichtigt stünde die Methode in 48 von 300 Plänen, auch fachfremd |
 | reihenfolge | ampelabfrage | instruktion-vor-problem | nur-anwendung | Der Katalog kennt keinen passenden Wert |
 | reihenfolge | aufwaermen | instruktion-vor-problem | nur-anwendung | Der Katalog kennt keinen passenden Wert |
 | reihenfolge | british-parliamentary-debate | instruktion-vor-problem | nur-anwendung, +aufgabe-zuerst | Der Katalog kennt keinen passenden Wert |
@@ -359,7 +341,25 @@ Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 231 berichtigt, 17
 | reihenfolge | wortwolke | instruktion-vor-problem | nur-anwendung | Der Katalog kennt keinen passenden Wert |
 | reihenfolge | zielscheiben-feedback | instruktion-vor-problem | nur-anwendung | Der Katalog kennt keinen passenden Wert |
 | reihenfolge | zwei-sterne-ein-wunsch | instruktion-vor-problem | nur-anwendung | Der Katalog kennt keinen passenden Wert |
-| rolle | korrektives-feedback | instrukteur | moderieren, +begleiten | Die Lehrkraft gibt selbst die richtige Form vor |
+| rolle | brain-dump | moderator | anleiten, +begleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | freie-internetrecherche | moderator | begleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | global-selektiv-lesen | coach | anleiten, +begleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | gruppenbildung-zufall | moderator | anleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | handlungsbegleitendes-sprechen | instrukteur | begleiten, +erklaeren | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | hoeren-hoerauftraege | coach | anleiten, +moderieren | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | korrektives-feedback | instrukteur | moderieren, +begleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | laufdiktat | moderator | begleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | lernspiel | moderator | begleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | live-abstimmung | instrukteur | moderieren, +erklaeren | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | loci-methode | coach | anleiten, +erklaeren, +begleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | one-minute-paper | coach | anleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | schnitzeljagd | moderator | begleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | sinneserkundung | coach | anleiten, +moderieren | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | stationenlernen | moderator | begleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | teach-back | coach | erklaeren, +anleiten, +moderieren | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | teil-ganz-ueben | coach | anleiten, +erklaeren | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | vorfuehrung-rueckmeldung | coach | moderieren | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
+| rolle | zickzack-dialog | coach | anleiten, +moderieren, +begleiten | Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9) |
 | rueckmeldebezug | one-minute-paper | selbstregulationsebene | +aufgabe, +selbststeuerung | Das Urteil legt sich nicht fest |
 | rueckmeldung | advance-organizer | fb-lehrkraft | keine | Der Katalog kennt keinen passenden Wert |
 | rueckmeldung | anfangs-abschlussritual | fb-lehrkraft | keine | Der Katalog kennt keinen passenden Wert |

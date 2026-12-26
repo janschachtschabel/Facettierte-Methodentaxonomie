@@ -257,12 +257,11 @@
     },
     {
       "facette": "teacher.role",
-      "wert": "coach",
+      "wert": "moderator",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "entscheidung:claude",
-      "entschieden_von": "claude"
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
     },
     {
       "facette": "task.knowledge_type",
@@ -1040,31 +1039,6 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Selbstkontrolle“"
-      },
-      {
-        "id": "KM-rolle",
-        "facette": "teacher.role",
-        "vorher": [
-          "moderator"
-        ],
-        "nachher": [
-          "coach"
-        ],
-        "angewendet": "2026-12-26",
-        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
-        "plaetze_vorher": [
-          24
-        ],
-        "aussagen_vorher": [
-          {
-            "facette": "teacher.role",
-            "wert": "moderator",
-            "rolle": "angebot",
-            "stand": "aktiv",
-            "review": "kuratiert",
-            "quelle": "fmt2.1"
-          }
-        ]
       }
     ]
   }

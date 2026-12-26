@@ -285,12 +285,11 @@
     },
     {
       "facette": "teacher.role",
-      "wert": "coach",
+      "wert": "moderator",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "entscheidung:claude",
-      "entschieden_von": "claude"
+      "quelle": "fmt2.1"
     },
     {
       "facette": "task.knowledge_type",
@@ -1068,31 +1067,6 @@
         "freigegeben": "2026-12-11",
         "entschieden_von": "claude",
         "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als begründete Zurückhaltung (bewegte Abschreib- und Merkübung, fachunabhängig). Geprüft: Ohne Kennzeichen kamen 28 solche Methoden in 126 von 300 Testplänen ungefragt vor, mit 26 zusätzlichen Fehlbesetzungen laut Gutachten (u. a. Schreibrahmen 7, Fantasiereise, Loci, Fishbowl, Rollenspiel)."
-      },
-      {
-        "id": "KM-rolle",
-        "facette": "teacher.role",
-        "vorher": [
-          "moderator"
-        ],
-        "nachher": [
-          "coach"
-        ],
-        "angewendet": "2026-12-26",
-        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
-        "plaetze_vorher": [
-          28
-        ],
-        "aussagen_vorher": [
-          {
-            "facette": "teacher.role",
-            "wert": "moderator",
-            "rolle": "angebot",
-            "stand": "aktiv",
-            "review": "entwurf",
-            "quelle": "fmt2.1"
-          }
-        ]
       }
     ]
   }

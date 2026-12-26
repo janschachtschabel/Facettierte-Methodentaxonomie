@@ -62,7 +62,7 @@
     "synchron"
   ],
   "rolle": [
-    "instrukteur"
+    "moderator"
   ],
   "feedback": [
     "fb-lehrkraft",
@@ -75,6 +75,7 @@
   "aufgabe": [
     "konzepte",
     "afb2",
+    "wohlstrukturiert",
     "fall"
   ],
   "sequenz": [

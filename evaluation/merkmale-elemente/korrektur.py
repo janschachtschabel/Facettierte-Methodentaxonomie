@@ -30,6 +30,8 @@ NICHT = {
     'fachbereich': 'andere Frage: „übergreifend“ heißt im Katalog „nicht an ein Fach gebunden“, gelesen wurde, wo die Methode typisch ist',
     'verteilung': 'andere Frage: Der Katalog meint verteiltes Üben, gelesen wurde auch „über mehrere Termine fortgeführt“',
     'aufgabenmischung': 'andere Frage: Der Katalog meint verschachteltes Üben, gelesen wurde jede Mischung von Aufgaben',
+    'problemstruktur': 'Pläne wurden im Blindvergleich schlechter (neu 3 : alt 9)',
+    'rolle': 'Pläne wurden im Blindvergleich schlechter (neu 1 : alt 9)',
     'handlung': 'führend ist data/entwurf/schrittpassung.json, von zwei Modellen getrennt geprüft',
 }
 EINZELN_NICHT = {
@@ -41,10 +43,9 @@ EINZELN_NICHT = {
     ('raumbedarf', 'one-minute-paper'): 'Alle schreiben, der Schreibplatz ist nötig',
     ('raumbedarf', 'planspiel-simulation-computer'): 'Rechner stehen im Katalog unter Technikbedarf',
     ('raumbedarf', 'serious-game'): 'Rechner stehen im Katalog unter Technikbedarf',
-    ('raumbedarf', 'zickzack-dialog'): 'Angabe ist falsch, hält die Methode aber aus fachfremden Plänen heraus: berichtigt stünde sie in 48 von 300 Plänen',
+    ('raumbedarf', 'zickzack-dialog'): 'Pläne wurden im Blindvergleich schlechter (neu 19 : alt 37): Berichtigt stünde die Methode in 48 von 300 Plänen, auch fachfremd',
     ('raumbedarf', 'stationenlernen'): 'Angabe ist falsch, hält die Methode aber aus einzelnen Schritten heraus (Prüfung runde2-vorschlaege: Excel-Kurs)',
     ('ansatz', 'beobachtungsbogen'): 'Verdrängt sonst den schriftlichen Test mit Note (Qualitätstest s1-mathe-bruch-test)',
-    ('rolle', 'korrektives-feedback'): 'Die Lehrkraft gibt selbst die richtige Form vor',
     ('anleitung', 'klassenarbeit-summativ'): '„Offen“ meint in der Suche freies Arbeiten, nicht eine Prüfung ohne Hilfe',
     ('technik', 'hoeren-hoerauftraege'): 'Der Text lässt sich auch vorlesen',
 }
@@ -126,12 +127,12 @@ def eintragen(profile, nur):
         alt = [a['wert'] for a in aktiv(p, facette)]
         werte = neue_werte(merkmal, alt, urteil)
         grund = EINZELN_NICHT.get((merkmal, e)) or (NICHT.get(merkmal) if e not in VERTEILT_DOCH else None)
-        if grund is None and werte is None:
+        if werte is None:
             kern = {w for w in urteil if w[0] not in '+-'}
             if kern and any(zuordnung(merkmal).get(w, w) in alt for w in kern):
                 gleich += 1
                 continue
-            grund = 'Der Katalog kennt keinen passenden Wert' if kern else 'Das Urteil legt sich nicht fest'
+            grund = grund or ( 'Der Katalog kennt keinen passenden Wert' if kern else 'Das Urteil legt sich nicht fest')
         if grund:
             bleibt.append((merkmal, e, alt, urteil, grund))
         elif not nur or merkmal in nur:
