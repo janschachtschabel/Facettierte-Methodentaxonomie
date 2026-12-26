@@ -244,3 +244,154 @@ Einsatzfassung gegen veroeffentlicht WLO Mittel +1.0 (-0.2 bis +2.3)
 Einsatzfassung gegen veroeffentlicht geschrieben Mittel +0.4 (-1.3 bis +2.1)
 ```
 `-ablaeufe-test` sind Vorhersagen für die 3.441 Abläufe des Schlussvergleichs. Sie wurden hier nicht ausgewertet.
+
+## Nachtraining mit künstlichem Anteil (26.12.2026)
+**Frage.** Bleiben die Verluste auf künstlichen Abläufen aus, wenn im Nachtraining ein Teil davon mitläuft? Zwei Mischungen, vorab festgelegt:
+gleich viele (`misch1`) und dreimal so viele künstliche (`misch3`) wie WLO- und geschriebene Fälle. Sonst wie `nach`, Start von `basis`.
+
+**Auswahlregel, vor den Ergebnissen festgelegt.** Kein Testsatz, drei Seeds. (1) Auf dem Entwicklungssatz nicht gesichert schlechter als `nach`
+(Makro-F1 der acht Planungsmerkmale ohne Vorlauf). (2) Unter den übrigen die höchste mittlere Trefferquote der 20 Merkmale auf den 3.422
+Abläufen des Teils `validation`. Gewählt: `misch3`.
+```
+Entwicklungssatz | Makro-F1 (8) | gegen nach | Treffer (8)
+basis | 77.0 | -1.8 (-2.9 bis -1.0) | 85.0
+nach | 78.8 | +0.0 (+0.0 bis +0.0) | 86.3
+misch1 | 79.3 | +0.5 (-0.4 bis +1.5) | 86.4
+misch3 | 78.8 | -0.0 (-0.9 bis +0.9) | 86.4
+
+validation | Mittel der 20 Merkmale | gegen basis | gegen nach
+basis | 87.90 | +0.00 (+0.00 bis +0.00) | +0.93 (+0.81 bis +1.04)
+nach | 86.97 | -0.93 (-1.04 bis -0.81) | +0.00 (+0.00 bis +0.00)
+misch1 | 87.57 | -0.33 (-0.42 bis -0.25) | +0.60 (+0.50 bis +0.70)
+misch3 | 87.77 | -0.13 (-0.21 bis -0.05) | +0.80 (+0.68 bis +0.91)
+
+Merkmal | basis | nach | misch1 | misch3
+ausgangspunkt | 87.4 | 86.5 | 86.8 | 87.1
+arbeitsgegenstand | 87.8 | 87.2 | 87.0 | 87.5
+hauptarbeitsform | 84.4 | 83.1 | 84.0 | 84.3
+stundenprodukt | 84.1 | 83.4 | 84.1 | 83.9
+stundenfunktion | 97.3 | 97.0 | 97.2 | 97.2
+sozialform | 93.9 | 93.4 | 93.7 | 94.0
+vorlauf | 99.9 | 99.9 | 99.9 | 99.9
+zielart | 84.9 | 83.8 | 84.3 | 84.6
+handlung | 72.7 | 71.2 | 72.1 | 72.5
+kette | 71.0 | 66.8 | 70.4 | 70.7
+bildungsstufe | 99.7 | 99.7 | 99.7 | 99.7
+fachbereich | 96.8 | 96.6 | 96.7 | 96.7
+planungsprofil | 99.5 | 99.5 | 99.5 | 99.5
+fach | 89.6 | 84.4 | 88.5 | 89.7
+lernzielniveau | 83.1 | 82.7 | 82.7 | 82.9
+weltbezug | 81.2 | 80.7 | 81.4 | 80.9
+repraesentation | 83.5 | 82.8 | 83.1 | 83.3
+vorwissen | 94.7 | 94.7 | 94.6 | 94.8
+ansatz | 74.4 | 74.0 | 73.8 | 74.5
+anleitung | 92.2 | 92.1 | 92.2 | 91.9
+```
+
+**Einsatzfassung `einsatz3`.** Das veröffentlichte Modell wurde mit 2.712 WLO- und geschriebenen und 8.136 zufälligen künstlichen Trainingsfällen
+weitertrainiert (Seeds 42, 7, 13). **Der Testsatz wurde damit zum zweiten Mal für den Vergleich mit dem veröffentlichten Modell gelesen**, seine
+Werte sind also nicht mehr ganz unvoreingenommen. Ausgewählt wurde an ihm nichts.
+
+**Ergebnis.** Die Verluste auf den Abläufen verschwinden fast ganz. Sozialform und Bildungsstufe bleiben auf WLO besser, aber weniger als ohne
+künstliche Fälle. Die Kettenwahl aus Merkmalen verbessert sich nicht: 0,0 Punkte (−1,1 bis +0,9), beim Einsatz-Seed 42 −1,3 (−2,7 bis +0,1).
+```
+veroeffentlicht WLO 78.8 geschrieben 72.6 alle 76.8 je Seed [78.1 76.  76.1]
+Einsatzfassung ohne kuenstliche WLO 79.8 geschrieben 73.1 alle 77.6 je Seed [78.6 76.3 77.8]
+Einsatzfassung 1:3 WLO 78.1 geschrieben 73.9 alle 76.7 je Seed [76.8 76.  77.3]
+Einsatzfassung 1:3 gegen veroeffentlicht alle Mittel -0.0 (-1.1 bis +0.9)
+Einsatzfassung 1:3 gegen veroeffentlicht alle Seed 42 -1.3 (-2.7 bis +0.1)
+Einsatzfassung 1:3 gegen veroeffentlicht WLO Mittel -0.7 (-1.9 bis +0.4)
+Einsatzfassung 1:3 gegen veroeffentlicht geschrieben Mittel +1.3 (-0.7 bis +3.3)
+Einsatzfassung 1:3 gegen Einsatzfassung ohne kuenstliche alle Mittel -0.9 (-1.8 bis +0.1)
+Einsatzfassung 1:3 gegen Einsatzfassung ohne kuenstliche alle Seed 42 -1.7 (-3.3 bis -0.1)
+Einsatzfassung 1:3 gegen Einsatzfassung ohne kuenstliche WLO Mittel -1.7 (-3.0 bis -0.5)
+Einsatzfassung 1:3 gegen Einsatzfassung ohne kuenstliche geschrieben Mittel +0.9 (-0.6 bis +2.4)
+```
+Alle Merkmale gegen die Etiketten des Trainingspakets, Mittel aus drei Seeds:
+```
+WLO: Merkmal | n | alt | neu | Abstand (95 %) | Seed 42 alt neu | bei mehreren Werten Mikro-F1 alt neu Abstand
+ausgangspunkt | 470 | 71.5 | 73.0 | +1.6 (+0.4 bis +2.8) besser | 71.5 72.1
+arbeitsgegenstand | 470 | 72.9 | 73.5 | +0.6 (-0.9 bis +2.1) | 72.8 72.8
+hauptarbeitsform | 470 | 59.9 | 58.9 | -1.1 (-2.3 bis +0.1) | 58.1 58.7
+stundenprodukt | 470 | 59.3 | 59.6 | +0.3 (-0.9 bis +1.4) | 58.3 59.4
+stundenfunktion | 470 | 84.0 | 83.8 | -0.1 (-1.1 bis +0.8) | 84.5 83.4
+sozialform | 470 | 51.1 | 55.2 | +4.0 (+2.3 bis +6.0) besser | 51.5 55.3
+vorlauf | 470 | 97.9 | 98.4 | +0.4 (+0.0 bis +1.0) | 97.9 98.5
+zielart | 470 | 66.5 | 66.6 | +0.1 (-1.4 bis +1.6) | 66.4 68.9
+handlung | 470 | 49.8 | 50.2 | +0.4 (-0.9 bis +1.9) | 49.4 49.8
+kette | 470 | 52.1 | 52.6 | +0.5 (-0.8 bis +1.9) | 51.3 51.1
+bildungsstufe | 429 | 83.9 | 87.2 | +3.3 (+2.0 bis +4.5) besser | 85.8 89.0
+fachbereich | 433 | 91.7 | 92.7 | +1.0 (-0.0 bis +2.1) | 91.9 92.8
+planungsprofil | 454 | 96.7 | 97.0 | +0.3 (-0.1 bis +0.7) | 98.0 98.0
+fach | 444 | 29.0 | 29.8 | +0.8 (-0.5 bis +2.3) | 27.9 29.7 | 52.9 55.0 +2.1 (+0.9 bis +3.3) besser
+lernzielniveau | 421 | 76.6 | 76.5 | -0.2 (-1.2 bis +0.9) | 77.0 77.7
+weltbezug | 380 | 76.9 | 76.8 | -0.1 (-1.4 bis +1.5) | 77.6 77.1 | 91.5 91.5 -0.1 (-0.6 bis +0.5)
+repraesentation | 418 | 77.9 | 77.8 | -0.2 (-1.5 bis +1.1) | 78.9 76.8 | 92.8 92.9 +0.1 (-0.3 bis +0.5)
+vorwissen | 447 | 92.6 | 91.6 | -1.0 (-1.8 bis -0.4) SCHLECHTER | 93.3 91.9
+ansatz | 387 | 74.8 | 75.5 | +0.7 (-0.8 bis +2.1) | 75.5 76.7 | 62.4 64.2 +1.8 (-0.1 bis +3.8)
+anleitung | 423 | 96.0 | 95.0 | -0.9 (-1.8 bis -0.2) SCHLECHTER | 96.2 95.7
+
+geschrieben: Merkmal | n | alt | neu | Abstand (95 %) | Seed 42 alt neu | bei mehreren Werten Mikro-F1 alt neu Abstand
+ausgangspunkt | 240 | 76.2 | 76.4 | +0.1 (-1.5 bis +1.8) | 75.4 76.7
+arbeitsgegenstand | 240 | 76.1 | 76.1 | -0.0 (-1.7 bis +1.7) | 76.2 75.8
+hauptarbeitsform | 240 | 75.0 | 75.0 | -0.0 (-1.9 bis +1.9) | 72.9 74.2
+stundenprodukt | 240 | 50.3 | 51.9 | +1.7 (-0.1 bis +3.5) | 48.8 51.2
+stundenfunktion | 240 | 77.1 | 76.8 | -0.3 (-2.2 bis +1.5) | 77.9 76.7
+sozialform | 240 | 59.4 | 62.9 | +3.5 (+1.2 bis +6.0) besser | 62.1 63.8
+vorlauf | 240 | 97.1 | 96.8 | -0.3 (-1.1 bis +0.3) | 96.7 96.7
+zielart | 240 | 70.6 | 71.5 | +1.0 (-1.7 bis +3.6) | 71.7 72.9
+handlung | 240 | 53.8 | 53.6 | -0.1 (-2.6 bis +2.2) | 52.9 52.5
+kette | 234 | 60.7 | 63.2 | +2.6 (+0.3 bis +4.8) besser | 60.3 64.5
+lernzielniveau | 199 | 79.4 | 80.7 | +1.3 (-0.5 bis +3.2) | 79.4 80.9
+weltbezug | 183 | 73.0 | 72.5 | -0.5 (-2.0 bis +0.9) | 73.8 72.7 | 87.8 87.7 -0.1 (-0.7 bis +0.6)
+repraesentation | 229 | 86.2 | 86.6 | +0.4 (-0.7 bis +1.7) | 86.9 88.2 | 95.0 95.2 +0.2 (-0.3 bis +0.6)
+vorwissen | 226 | 85.5 | 85.5 | +0.0 (-1.0 bis +1.0) | 85.8 85.8
+ansatz | 212 | 68.4 | 68.2 | -0.2 (-2.4 bis +1.9) | 67.5 68.4 | 74.7 75.8 +1.2 (-0.8 bis +3.2)
+anleitung | 215 | 94.0 | 93.8 | -0.2 (-1.2 bis +0.9) | 93.5 93.5
+
+validation: Merkmal | n | alt | neu | Abstand (95 %) | Seed 42 alt neu | bei mehreren Werten Mikro-F1 alt neu Abstand
+ausgangspunkt | 3422 | 87.3 | 87.1 | -0.2 (-0.6 bis +0.2) | 87.3 87.3
+arbeitsgegenstand | 3422 | 88.0 | 87.5 | -0.5 (-0.9 bis -0.1) SCHLECHTER | 87.9 87.2
+hauptarbeitsform | 3422 | 84.1 | 84.3 | +0.2 (-0.2 bis +0.6) | 84.2 84.3
+stundenprodukt | 3422 | 84.3 | 84.0 | -0.2 (-0.6 bis +0.2) | 84.2 84.0
+stundenfunktion | 3422 | 97.2 | 97.3 | +0.0 (-0.1 bis +0.2) | 97.3 97.3
+sozialform | 3422 | 94.2 | 94.3 | +0.1 (-0.2 bis +0.4) | 94.4 94.5
+vorlauf | 3422 | 99.9 | 99.9 | +0.0 (+0.0 bis +0.0) | 99.9 99.9
+zielart | 3422 | 84.9 | 84.8 | -0.1 (-0.5 bis +0.3) | 85.0 85.1
+handlung | 3422 | 72.5 | 72.7 | +0.2 (-0.3 bis +0.7) | 72.2 72.7
+kette | 3422 | 71.2 | 70.8 | -0.4 (-0.9 bis +0.1) | 70.4 70.4
+bildungsstufe | 2950 | 99.7 | 99.7 | +0.0 (+0.0 bis +0.0) | 99.7 99.7
+fachbereich | 2649 | 96.8 | 96.8 | +0.0 (-0.2 bis +0.2) | 96.8 96.7
+planungsprofil | 2950 | 99.5 | 99.6 | +0.0 (+0.0 bis +0.0) | 99.5 99.5
+fach | 3422 | 90.0 | 89.8 | -0.2 (-0.5 bis +0.1) | 89.9 89.6 | 92.6 92.5 -0.1 (-0.3 bis +0.2)
+lernzielniveau | 3368 | 83.0 | 83.2 | +0.2 (-0.2 bis +0.6) | 83.2 83.3
+weltbezug | 3421 | 81.5 | 81.3 | -0.2 (-0.7 bis +0.2) | 81.7 81.4 | 92.4 92.3 -0.1 (-0.2 bis +0.1)
+repraesentation | 3416 | 83.4 | 83.7 | +0.3 (-0.1 bis +0.8) | 83.1 83.7 | 94.0 94.2 +0.1 (-0.0 bis +0.3)
+vorwissen | 3422 | 94.8 | 94.8 | +0.0 (-0.2 bis +0.3) | 94.9 95.0
+ansatz | 3422 | 74.3 | 74.0 | -0.4 (-0.9 bis +0.1) | 74.0 74.0 | 80.4 80.0 -0.3 (-0.8 bis +0.1)
+anleitung | 3370 | 91.9 | 91.8 | -0.2 (-0.6 bis +0.2) | 92.1 92.0
+```
+Gegen den gemeinsamen Wert beider Sonnet-Lesungen (Fälle, veröffentlicht, `einsatz3` | Abstand):
+```
+WLO ausgangspunkt 433 81.4 81.8 | +0.4 (-0.9 bis +1.7)
+WLO arbeitsgegenstand 414 77.8 77.6 | -0.2 (-1.7 bis +1.5)
+WLO hauptarbeitsform 426 69.6 68.8 | -0.9 (-2.1 bis +0.4)
+WLO stundenprodukt 434 78.9 79.1 | +0.2 (-0.9 bis +1.4)
+WLO stundenfunktion 447 87.2 87.5 | +0.2 (-0.6 bis +1.1)
+WLO sozialform 393 41.2 41.6 | +0.3 (-1.5 bis +2.2)
+WLO vorlauf 469 98.2 98.6 | +0.4 (+0.0 bis +1.0)
+WLO zielart 424 77.6 77.4 | -0.2 (-1.6 bis +1.2)
+WLO handlung 400 63.6 64.4 | +0.8 (-1.0 bis +2.6)
+WLO Mittel 75.1 75.2 | +0.1 (-0.3 bis +0.6)
+geschrieben ausgangspunkt 222 77.5 77.3 | -0.2 (-1.9 bis +1.7)
+geschrieben arbeitsgegenstand 225 80.7 80.3 | -0.4 (-2.1 bis +1.3)
+geschrieben hauptarbeitsform 232 73.6 73.0 | -0.6 (-2.6 bis +1.3)
+geschrieben stundenprodukt 218 74.9 75.2 | +0.3 (-1.5 bis +2.2)
+geschrieben stundenfunktion 227 65.1 66.5 | +1.5 (-0.1 bis +3.4)
+geschrieben sozialform 214 61.7 63.9 | +2.2 (-0.0 bis +4.5)
+geschrieben vorlauf 240 97.9 97.4 | -0.6 (-1.3 bis +0.0)
+geschrieben zielart 222 76.6 77.8 | +1.2 (-1.5 bis +3.8)
+geschrieben handlung 212 55.8 55.2 | -0.6 (-3.4 bis +2.3)
+geschrieben Mittel 73.7 74.1 | +0.3 (-0.4 bis +1.0)
+```
+Die Vorhersagen `einsatz3-s42-ablaeufe-test` wurden nicht ausgewertet.
