@@ -782,3 +782,11 @@ guenstig_lauf.py, Verfahren ngramm, je Ziel die drei wahrscheinlichsten Werte mi
 
 
 SHA-256 W.jsonl: `317497902b5e60bc447bd12f30309e5d941ecf2dcd22331a695e24be924999b2`, 400 Zeilen
+
+## KG-TA, KG-TN: nennt der Text die gesetzte Kette?
+
+`scripts/kettenfix/vergleich/kette_genannt.mts` (Stand 07f10b8a) auf TA.jsonl und TN.jsonl mit den Texten der dev-Fälle, ohne Modellaufrufe.
+Je Zeile {"fall", "zieltyp", "genannt"} für die Fälle mit zieltyp. TA: 61 Fälle mit zieltyp, davon im Text genannt 0. TN: 70, davon 0.
+Gegenprobe mit 38 erfundenen Sätzen, die je eine Kette nennen: 38 von 38 erkannt.
+SHA-256 KG-TA.jsonl `a49660ac8e140e85504dfcf828887dd71a62cc9f04e68f1605afbf504c2a2971`, KG-TN.jsonl `1586c865ffb03c5d16f345a0a9e99150924af54de37e2c782aab622c7110232b`.
+

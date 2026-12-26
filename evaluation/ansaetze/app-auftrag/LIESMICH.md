@@ -29,7 +29,8 @@ Bisher gemessen sind getrennte Leseaufträge: einer für die neun Merkmale (`D2.
 ## Dabei gefunden: Das Modell legte die Kette selbst fest
 
 Der Auftrag erlaubt `zieltyp` nur, wenn der Text ausdrücklich eine Kette wünscht. Haiku setzte das Feld in 61 (`alt`) und 70 (`neu`) von 200 Fällen. Die App nahm es als Wahl,
-und die Merkmale zählten nicht mehr. Diese Auswertung war nicht vorab geplant.
+und die Merkmale zählten nicht mehr. Diese Auswertung war nicht vorab geplant. In keinem dieser 131 Fälle nennt der Text die Kette
+(`kette_genannt.mts`, Ergebnis in `KG-TA.jsonl` und `KG-TN.jsonl`).
 
 | Auftrag | Kette aus den Merkmalen, % | mit Vorrang der genannten Kette, % | Unterschied |
 |---|---:|---:|---:|
