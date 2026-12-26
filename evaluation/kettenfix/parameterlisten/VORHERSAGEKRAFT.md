@@ -155,6 +155,10 @@ vorsichtigere Zahl.
 
 ## Nachtrag: Fangen mehr Merkmale Lesefehler auf?
 
+**Korrektur (26.12.2026, 20:05): Mit echten Lesungen bestätigt sich das nicht.** Liest Haiku zusammen mit GeistBERT, sind alle 73 Merkmale um 4,2 Punkte schlechter als neun, wenn die
+Gewichte nur an Sonnet gelernt sind, und mit lückenfestem Lernen gleichauf (−0,8; −3,5 bis 2,0). Einzelheiten: `MEHRERE-LESER.md`. Die folgenden Zahlen gelten nur für künstliche,
+zufällige Fehler.
+
 Jans Vermutung (26.12.2026): Die Gewichtung mindert Zufallstreffer, und mehr Merkmale mindern den Schaden einzelner Fehler. Geprüft mit absichtlich falschen Werten
 (`stoerung.py`, `endgueltig/stoerung.json`). „Einzeln“: jedes Merkmal irrt für sich. „Gemeinsam“: gleich viele Fehler, aber gehäuft in denselben Stunden und alle aus derselben
 fremden Stunde. Passende Kette in %, in Klammern an ebenso gestörten Lesungen gelernt:
