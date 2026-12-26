@@ -1,0 +1,113 @@
+{
+ "interaktion": [
+  "lehrkraft-klasse",
+  "allein",
+  "gemeinsam-loesen",
+  "gegenseitig-erklaeren",
+  "wechselnde-partner",
+  "gegenueberstellung",
+  "vortragen"
+ ],
+ "sozialformwechsel": [
+  "keiner",
+  "allein-dann-austausch",
+  "gruppe-dann-plenum",
+  "stufenweise",
+  "neue-gruppen"
+ ],
+ "informationsverteilung": [
+  "gleich",
+  "verteilt",
+  "an-orten",
+  "ungeordnet",
+  "widerspruechlich",
+  "selbst-gesucht",
+  "selbst-erzeugt"
+ ],
+ "lernendenrolle": [
+  "keine",
+  "arbeitsrollen",
+  "experten",
+  "lehrende",
+  "figuren",
+  "beobachtende"
+ ],
+ "lernwegorganisation": [
+  "gleichschritt",
+  "parallel",
+  "stationen",
+  "eigener-plan",
+  "gemeinsames-vorhaben",
+  "runden"
+ ],
+ "abhaengigkeit": [
+  "keine",
+  "hilfreich",
+  "notwendig"
+ ],
+ "ausdruck": [
+  "muendlich",
+  "schriftlich",
+  "bildlich",
+  "koerperlich",
+  "hantieren",
+  "digital"
+ ],
+ "darstellungsform": [
+  "text",
+  "liste-tabelle",
+  "netz",
+  "karten",
+  "plakat-tafel",
+  "digital",
+  "gegenstand",
+  "nichts"
+ ],
+ "bewegungsmuster": [
+  "sitzplatz",
+  "kreis",
+  "aufstellen",
+  "rundgang",
+  "frei"
+ ],
+ "zusammenfuehrung": [
+  "keine",
+  "vorstellen",
+  "sammeln-ordnen",
+  "einigen",
+  "abstimmen",
+  "zusammensetzen",
+  "vergleichen"
+ ],
+ "beteiligung": [
+  "alle",
+  "reihum",
+  "einige"
+ ],
+ "gruppenbildung": [
+  "keine",
+  "fest",
+  "wechselnd",
+  "interesse",
+  "leistung-tempo",
+  "zufall"
+ ],
+ "regelung": [
+  "frei",
+  "auftrag",
+  "schritte",
+  "regeln"
+ ],
+ "rueckmeldeform": [
+  "muendlich",
+  "schriftlich",
+  "kriterien",
+  "signal",
+  "automatisch"
+ ],
+ "ergebnistraeger": [
+  "person",
+  "gruppe",
+  "klasse"
+ ]
+}
