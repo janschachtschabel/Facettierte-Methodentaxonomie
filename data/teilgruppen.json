@@ -63,6 +63,13 @@
       "quelle": "Melby-Lervåg et al. 2016"
     },
     {
+      "id": "arbeitet-schnell",
+      "auspraegungen": ["denkverarbeitung-schnell"],
+      "antwort": "hilfe",
+      "wohin": "weiterführende Aufgabe zum selben Inhalt, nicht mehr vom Gleichen",
+      "grundlage": "S"
+    },
+    {
       "id": "motivation-interesse",
       "auspraegungen": [
         "interessen-desinteresse",
@@ -142,7 +149,6 @@
     "foerderbedarf-autismus-nicht",
     "metakognitive-stark",
     "lernstrategien-regelmaessig",
-    "denkverarbeitung-schnell",
     "engagement-hoch",
     "relevanz-hoch",
     "selbstwirksamkeit-hoch",

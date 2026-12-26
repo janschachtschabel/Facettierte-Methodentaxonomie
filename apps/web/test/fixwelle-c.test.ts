@@ -51,7 +51,11 @@ describe('Fix wave C, 1: Schnellprofile nennen nur ihre Kernwerte', () => {
   it('ein Zusatzwert des Chips gibt in einer angeleiteten Methode keine U-Hilfe', () => {
     const g = gruppeAusVorlage(vorlage('vorwissen-gering'));
     const res = pruefeTeilgruppen(BUNDLE.bausteine, rowsFor('rosenshine-daily-review'), [regel, g], {}, REGELSATZ);
-    expect(res.antworten.find((a) => a.groupId === g.id)?.antwort).toBe('passt');
+    // Seit 2026-12-26 gibt es in Arbeitsphasen eine Stütze zum genannten Vorwissen; der Zusatzwert (Lernstrategien,
+    // Struktur) bringt weiter nichts dazu.
+    const ids = res.antworten.find((a) => a.groupId === g.id)!.hilfen.map((h) => h.id);
+    expect(ids).toContain('methode:loesungsbeispiel');
+    expect(ids).not.toContain('methode:schrittkarte');
   });
 
   it('ein von Hand gesetzter Wert wird genannt; der alte Wert derselben Kategorie nicht mehr', () => {

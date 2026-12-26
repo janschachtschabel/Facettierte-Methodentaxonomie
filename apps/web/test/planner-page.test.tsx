@@ -675,7 +675,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
   it('Hinweise zur Gruppierung stehen unter den Karten der Gruppe, mit Regel und Grundlage', () => {
     renderPlanner();
     // A cooperative small-group method with a group of low prior knowledge: leistungsschwache-nicht-unter-sich.
-    propose('Mathematik Klasse 8, lineare Funktionen, 90 Minuten, Gruppenpuzzle, Teilgruppe: 6 Lernende mit geringem Vorwissen');
+    propose('Mathematik Klasse 8, lineare Funktionen, 90 Minuten, Placemat, Teilgruppe: 6 Lernende mit geringem Vorwissen');
     zuSchritt(3);
     pruefen();
     const g = gruppen()[0];

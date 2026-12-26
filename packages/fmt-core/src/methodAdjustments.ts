@@ -363,13 +363,28 @@ export function teilgruppenAntworten(
       };
       const basis = { stepKey: p.key, groupId: g.id, groupLabel: g.label, ...beleg };
       if (e.antwort === 'passt') {
-        // M6: a high-achieving group the method fits gets a deepening in the same method instead of „wie alle“.
-        const vertiefung = methodenHilfen(p.block, genannteWerte(profil).filter((w) => STARKE.includes(w)), p.durationMin);
-        if (vertiefung.length) {
-          out.push({ ...basis, antwort: 'hilfe', grund: `${e.grund} Vertiefung in derselben Methode, damit die Gruppe gefordert bleibt.`, hilfen: vertiefung, alternativen: [] });
+        // M6: a high-achieving group the method fits gets a deepening in the same method instead of „wie alle“;
+        // a group with little prior knowledge gets a worked example where the learners work on their own.
+        const genannt = genannteWerte(profil);
+        const vertiefung = methodenHilfen(p.block, genannt.filter((w) => STARKE.includes(w)), p.durationMin);
+        const stuetze = methodenHilfen(p.block, genannt.filter((w) => SCHWACHE.includes(w)), p.durationMin);
+        const eigene = vertiefung.length ? vertiefung : stuetze;
+        if (eigene.length) {
+          const wozu = vertiefung.length ? 'Vertiefung in derselben Methode, damit die Gruppe gefordert bleibt.' : 'Eine Stütze in derselben Methode, damit die Gruppe den Einstieg schafft.';
+          out.push({ ...basis, antwort: 'hilfe', grund: `${e.grund} ${wozu}`, hilfen: eigene, alternativen: [] });
           continue;
         }
         out.push({ ...basis, antwort: 'passt', grund: e.grund, hilfen: [], alternativen: [] });
+        continue;
+      }
+      if (e.merkmal === ARBEITET_SCHNELL) {
+        // Früh fertig sein kann nur, wer selbst arbeitet; und „mehr Aufgaben“ aus der Matrix wäre das Gegenteil der Zeile.
+        const weiter = methodenHilfen(p.block, e.werte || [], p.durationMin);
+        out.push(
+          weiter.length
+            ? { ...basis, antwort: 'hilfe', grund: e.grund, hilfen: weiter, alternativen: [] }
+            : { ...basis, antwort: 'passt', grund: 'In dieser Phase gehen alle im selben Takt, das Arbeitstempo spielt keine Rolle.', hilfen: [], alternativen: [] }
+        );
         continue;
       }
       const hilfen = hilfenDerEntscheidung(p.block, e, profil, t, constraints, p.durationMin);
@@ -443,6 +458,30 @@ const MAX_HILFEN = 3;
 
 /** Values of a high-achieving group (M6: deepening in the same method). */
 const STARKE = ['vorwissen-hoch', 'leistungsniveau-hoch'];
+/** Zeile der Tabelle für Gruppen, die früh fertig sind. */
+const ARBEITET_SCHNELL = 'arbeitet-schnell';
+/** Values of a group that lacks the basics for the topic. */
+const SCHWACHE = ['vorwissen-gering', 'leistungsniveau-gering'];
+
+/**
+ * Matrix measures that say nothing a teacher can prepare for this group (an evaluation rhythm, an intensity, a medium
+ * for everyone). They stay in the matrix; the short list of helps leaves them out. Setzung der App.
+ */
+const UNSPEZIFISCH: ReadonlySet<string> = new Set([
+  'unterstuetzungsanpassung-kontinuierlich',
+  'unterstuetzungsanpassung-schrittweise',
+  'unterstuetzungsanpassung-flexibel',
+  'unterstuetzungsintensitaet-basis',
+  'unterstuetzungsintensitaet-moderat',
+  'unterstuetzungsart-fachlich',
+  'komplexitaet-struktur-mittel',
+  'medienformate-audiovisuell',
+  'medienformate-interaktiv',
+  'medienformate-text',
+  'lernwerkzeuge-digital'
+]);
+/** Models and objects to touch are a help of their own only where seeing is the need. */
+const NUR_BEI_SEHBEDARF = 'medienformate-haptisch';
 
 /** Words of the table rows that name no kind of help (the method itself, hedges). */
 const KEINE_HILFE = new Set(['method', 'dersel', 'diesel', 'vorsch', 'belegt', 'grenze', 'dafuer', 'gleich']);
@@ -485,7 +524,7 @@ export function hilfenFuer(
   const out: Hilfe[] = erste ? [erste] : [];
   const sortiert = matrix.topRecommendations
     .map((m, i) => ({ m, i }))
-    .filter(({ m }) => m.relevanz === 'kern' && !ohne.has(m.id) && !conflictsWithMethodInteraction(m.id, block))
+    .filter(({ m }) => m.relevanz === 'kern' && !ohne.has(m.id) && !UNSPEZIFISCH.has(m.id) && !conflictsWithMethodInteraction(m.id, block))
     .sort((a, b) => Number(nennt(b.m.name)) - Number(nennt(a.m.name)) || bereich(a.m.oberKategorieId) - bereich(b.m.oberKategorieId) || a.i - b.i);
   for (const { m } of sortiert) {
     if (out.length >= MAX_HILFEN) break;
@@ -564,7 +603,9 @@ export function hilfenDerEntscheidung(
     limit: 50
   });
   const foerderbedarf = [...werte].some((w) => STARKER_FOERDERBEDARF.has(w));
-  return mitEigenen(hilfenFuer(block, matrix, t, wohinVon(e, t), erste, foerderbedarf ? undefined : NUR_BEI_FOERDERBEDARF));
+  const ohne = new Set(foerderbedarf ? [] : NUR_BEI_FOERDERBEDARF);
+  if (![...werte].some((w) => w.startsWith('foerderbedarf-sehen-'))) ohne.add(NUR_BEI_SEHBEDARF);
+  return mitEigenen(hilfenFuer(block, matrix, t, wohinVon(e, t), erste, ohne));
 }
 
 /** The table row's `wohin` behind a decision (for the order of the helps). */
