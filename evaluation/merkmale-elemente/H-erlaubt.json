@@ -1,0 +1,320 @@
+{
+ "anforderungsbereich": [
+  "eins",
+  "zwei",
+  "drei"
+ ],
+ "begleitziel": [
+  "interesse",
+  "haltung",
+  "gemeinschaft",
+  "selbstvertrauen",
+  "sprache",
+  "zusammenarbeiten",
+  "selbstregulation",
+  "keines"
+ ],
+ "komplexitaet": [
+  "einfach",
+  "mehrschrittig",
+  "vernetzt"
+ ],
+ "sprachanforderung": [
+  "gering",
+  "fachsprache",
+  "argumentation",
+  "viel-text"
+ ],
+ "input": [
+  "keiner",
+  "kurz",
+  "ausfuehrlich"
+ ],
+ "wissensquelle": [
+  "lehrkraft",
+  "bereitgestellt",
+  "selbst-gesucht",
+  "mitlernende",
+  "eigene-daten",
+  "eigenes-wissen"
+ ],
+ "transfer": [
+  "keiner",
+  "aehnlich",
+  "neu"
+ ],
+ "uebung": [
+  "keine",
+  "einmal",
+  "wiederholt"
+ ],
+ "verteilung": [
+  "am-stueck",
+  "verteilt"
+ ],
+ "ausdruck": [
+  "muendlich",
+  "schriftlich",
+  "bildlich",
+  "koerperlich",
+  "hantieren",
+  "digital"
+ ],
+ "repraesentation": [
+  "enaktiv",
+  "ikonisch",
+  "symbolisch"
+ ],
+ "anleitung": [
+  "explizit",
+  "geleitet",
+  "offen"
+ ],
+ "entscheidungsrecht": [
+  "lehrkraft",
+  "auswahl",
+  "lernende"
+ ],
+ "themenwahl": [
+  "lehrkraft",
+  "auswahl",
+  "lernende"
+ ],
+ "loesungsweg": [
+  "vorgegeben",
+  "waehlbar",
+  "selbst-entwickeln"
+ ],
+ "ablaufwahl": [
+  "lehrkraft",
+  "teilweise",
+  "lernende"
+ ],
+ "problemstruktur": [
+  "eine-loesung",
+  "mehrere-loesungen",
+  "offen",
+  "keine-loesung"
+ ],
+ "sozialform": [
+  "plenum",
+  "einzeln",
+  "partner",
+  "gruppen-gleich",
+  "gruppen-arbeitsteilig",
+  "stationen"
+ ],
+ "wer-mit-wem": [
+  "lehrkraft-klasse",
+  "allein",
+  "gemeinsam-loesen",
+  "gegenseitig-erklaeren",
+  "wechselnde-partner",
+  "gegenueberstellung",
+  "vortragen"
+ ],
+ "lernendenrolle": [
+  "keine",
+  "arbeitsrollen",
+  "experten",
+  "lehrende",
+  "figuren",
+  "beobachtende"
+ ],
+ "gruppenbildung": [
+  "keine",
+  "fest",
+  "wechselnd",
+  "gemischt",
+  "nach-stand",
+  "nach-interesse",
+  "zufall",
+  "frei"
+ ],
+ "exposition": [
+  "nichts",
+  "meinung",
+  "leistung",
+  "persoenliches",
+  "vergleich",
+  "auftritt"
+ ],
+ "rueckmeldung": [
+  "lehrkraft",
+  "peer",
+  "selbst",
+  "programm",
+  "sache",
+  "keine"
+ ],
+ "rueckmeldeform": [
+  "muendlich",
+  "schriftlich",
+  "kriterien",
+  "signal",
+  "automatisch"
+ ],
+ "rueckmeldezeit": [
+  "sofort",
+  "spaeter"
+ ],
+ "rueckmeldebezug": [
+  "aufgabe",
+  "vorgehen",
+  "selbststeuerung"
+ ],
+ "rueckmeldegehalt": [
+  "nur-ergebnis",
+  "loesung",
+  "begruendung",
+  "naechster-schritt"
+ ],
+ "beurteilung": [
+  "lernstand",
+  "rueckmeldung",
+  "pruefung",
+  "keine"
+ ],
+ "bezugsnorm": [
+  "kriterien",
+  "eigener-fortschritt",
+  "gruppe"
+ ],
+ "unterschied": [
+  "grundlagen",
+  "leistung",
+  "unterforderung",
+  "tempo-langsam",
+  "tempo-schnell",
+  "sprache",
+  "lesen",
+  "anschauung",
+  "selbststaendigkeit",
+  "konzentration",
+  "motivation",
+  "interesse",
+  "ausdruck",
+  "zusammenarbeit",
+  "zurueckhaltung",
+  "alter"
+ ],
+ "zielstruktur": [
+  "gemeinsam",
+  "mindestziel",
+  "zieldifferent"
+ ],
+ "differenzierungsart": [
+  "nichts",
+  "niveaus",
+  "hilfen",
+  "umfang",
+  "zeit",
+  "sprache",
+  "zugang",
+  "lernweg",
+  "thema",
+  "produkt",
+  "gruppen",
+  "rueckmeldung",
+  "umgebung"
+ ],
+ "zuweisung": [
+  "lehrkraft",
+  "lernende",
+  "beide",
+  "entfaellt"
+ ],
+ "lernstandskenntnis": [
+  "test",
+  "beobachtung",
+  "selbsteinschaetzung",
+  "unbekannt"
+ ],
+ "unterstuetzung": [
+  "gering",
+  "hilfen",
+  "eng"
+ ],
+ "hilfefunktion": [
+  "zugang",
+  "orientierung",
+  "geruest",
+  "uebernahme",
+  "keine"
+ ],
+ "vorwissen": [
+  "gering",
+  "mittel",
+  "hoch"
+ ],
+ "selbststaendigkeit": [
+  "gering",
+  "geuebt"
+ ],
+ "konzentration": [
+  "kurz",
+  "lang"
+ ],
+ "motivation": [
+  "gering",
+  "hoch"
+ ],
+ "zugangsvoraussetzung": [
+  "sehen",
+  "hoeren",
+  "sprechen",
+  "lesen",
+  "schreiben",
+  "fortbewegen",
+  "hantieren",
+  "nichts-besonderes"
+ ],
+ "gruppensituation": [
+  "neu",
+  "vertraut",
+  "konflikt"
+ ],
+ "material": [
+  "text",
+  "bild-film",
+  "gegenstaende",
+  "digital",
+  "aufgaben",
+  "karten-spiel",
+  "ohne"
+ ],
+ "raumbedarf": [
+  "keiner",
+  "schreibplatz",
+  "stellflaeche",
+  "wandflaeche",
+  "bewegungsflaeche",
+  "fachausstattung",
+  "aussenort"
+ ],
+ "technik": [
+  "keine",
+  "projektion",
+  "je-gruppe",
+  "je-person"
+ ],
+ "ki-rolle": [
+  "keine",
+  "werkzeug",
+  "gespraechspartner",
+  "rueckmeldung",
+  "erklaerhilfe",
+  "lernende-ki",
+  "gegenstand"
+ ],
+ "personal": [
+  "allein",
+  "team",
+  "fachfremd",
+  "externe"
+ ],
+ "aufwand": [
+  "gering",
+  "hoch"
+ ]
+}

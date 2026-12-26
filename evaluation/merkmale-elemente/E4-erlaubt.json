@@ -1,0 +1,203 @@
+{
+ "unterschied": [
+  "grundlagen",
+  "leistung",
+  "unterforderung",
+  "tempo-langsam",
+  "tempo-schnell",
+  "sprache",
+  "lesen",
+  "anschauung",
+  "selbststaendigkeit",
+  "konzentration",
+  "motivation",
+  "interesse",
+  "ausdruck",
+  "zusammenarbeit",
+  "zurueckhaltung",
+  "alter"
+ ],
+ "zielstruktur": [
+  "gemeinsam",
+  "mindestziel",
+  "zieldifferent"
+ ],
+ "differenzierungsart": [
+  "nichts",
+  "niveaus",
+  "hilfen",
+  "umfang",
+  "zeit",
+  "sprache",
+  "zugang",
+  "lernweg",
+  "thema",
+  "produkt",
+  "gruppen",
+  "rueckmeldung",
+  "umgebung"
+ ],
+ "zuweisung": [
+  "lehrkraft",
+  "lernende",
+  "beide",
+  "entfaellt"
+ ],
+ "lernstandskenntnis": [
+  "test",
+  "beobachtung",
+  "selbsteinschaetzung",
+  "unbekannt"
+ ],
+ "unterstuetzung": [
+  "gering",
+  "hilfen",
+  "eng"
+ ],
+ "hilfefunktion": [
+  "zugang",
+  "orientierung",
+  "geruest",
+  "uebernahme",
+  "keine"
+ ],
+ "heterogenitaet": [
+  "aehnlich",
+  "verschieden"
+ ],
+ "vorwissen": [
+  "gering",
+  "mittel",
+  "hoch"
+ ],
+ "selbststaendigkeit": [
+  "gering",
+  "geuebt"
+ ],
+ "konzentration": [
+  "kurz",
+  "lang"
+ ],
+ "motivation": [
+  "gering",
+  "hoch"
+ ],
+ "zugangsvoraussetzung": [
+  "sehen",
+  "hoeren",
+  "sprechen",
+  "lesen",
+  "schreiben",
+  "fortbewegen",
+  "hantieren",
+  "nichts-besonderes"
+ ],
+ "gruppensituation": [
+  "neu",
+  "vertraut",
+  "konflikt"
+ ],
+ "granularitaet": [
+  "teilstunde",
+  "einzelstunde",
+  "doppelstunde",
+  "mehrere-termine",
+  "projekt"
+ ],
+ "einsatzstelle": [
+  "einstieg",
+  "hauptteil",
+  "abschluss",
+  "uebergang",
+  "ganzer-ablauf"
+ ],
+ "material": [
+  "text",
+  "bild-film",
+  "gegenstaende",
+  "digital",
+  "aufgaben",
+  "karten-spiel",
+  "ohne"
+ ],
+ "lernort": [
+  "klassenraum",
+  "fachraum",
+  "bewegungsraum",
+  "aussen",
+  "online"
+ ],
+ "raumbedarf": [
+  "keiner",
+  "schreibplatz",
+  "stellflaeche",
+  "wandflaeche",
+  "bewegungsflaeche",
+  "fachausstattung",
+  "aussenort"
+ ],
+ "raumzeit": [
+  "vor-ort",
+  "online-gleichzeitig",
+  "zeitversetzt"
+ ],
+ "technik": [
+  "keine",
+  "projektion",
+  "je-gruppe",
+  "je-person"
+ ],
+ "ki-rolle": [
+  "keine",
+  "werkzeug",
+  "gespraechspartner",
+  "rueckmeldung",
+  "erklaerhilfe",
+  "lernende-ki",
+  "gegenstand"
+ ],
+ "bildungsstufe": [
+  "primar",
+  "sek1",
+  "sek2",
+  "berufsbildung",
+  "hochschule",
+  "erwachsenenbildung"
+ ],
+ "fachbereich": [
+  "mathe-informatik",
+  "nawi-technik",
+  "sprachen",
+  "gesellschaft",
+  "aesthetik",
+  "sport",
+  "beruf-praxis",
+  "uebergreifend"
+ ],
+ "personal": [
+  "allein",
+  "team",
+  "fachfremd",
+  "externe"
+ ],
+ "sicherheit": [
+  "ja",
+  "nein"
+ ],
+ "aufwand": [
+  "gering",
+  "hoch"
+ ],
+ "vorgaben": [
+  "pruefung",
+  "lehrplan",
+  "keine"
+ ],
+ "vorliebe": [
+  "spielerisch",
+  "strukturiert",
+  "bewegt",
+  "offen",
+  "ruhig"
+ ]
+}

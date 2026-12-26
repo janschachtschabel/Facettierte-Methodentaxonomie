@@ -1,0 +1,218 @@
+{
+ "hauptarbeitsform": [
+  "zuhoeren-erarbeiten",
+  "lesen-deuten",
+  "diskutieren-abwaegen",
+  "experimentieren",
+  "erkunden",
+  "ueben-anwenden",
+  "trainieren",
+  "sprechen-ueben",
+  "gestalten-bauen",
+  "spielen-regeln",
+  "rollenspiel-planspiel",
+  "recherchieren-praesentieren",
+  "austauschen-reflektieren"
+ ],
+ "handlung": [
+  "act.explore",
+  "act.observe",
+  "act.recall",
+  "act.describe",
+  "act.explain",
+  "act.compare",
+  "act.analyse",
+  "act.justify",
+  "act.judge",
+  "act.execute_procedure",
+  "act.perform_movement",
+  "act.investigate",
+  "act.create",
+  "act.plan",
+  "act.monitor_adjust",
+  "act.negotiate",
+  "act.present",
+  "act.read",
+  "act.listen_watch",
+  "act.perform_artistic",
+  "act.give_feedback",
+  "act.ask",
+  "act.write",
+  "act.translate"
+ ],
+ "handlungsfolge": [
+  "aufnehmen",
+  "sammeln",
+  "erkunden",
+  "erarbeiten",
+  "ueben",
+  "herstellen",
+  "austauschen",
+  "vorstellen",
+  "diskutieren",
+  "sichern",
+  "reflektieren",
+  "ueberpruefen"
+ ],
+ "facharbeitsweise": [
+  "experiment",
+  "quellenarbeit",
+  "textarbeit",
+  "modellieren",
+  "rechnen-beweisen",
+  "sprachpraxis",
+  "werken-gestalten",
+  "bewegungspraxis",
+  "berufspraxis",
+  "recherche",
+  "spiel",
+  "gespraech"
+ ],
+ "aktivitaet": [
+  "aufnehmend",
+  "aktiv",
+  "konstruktiv",
+  "interaktiv"
+ ],
+ "kreativitaet": [
+  "wiedergabe",
+  "abwandlung",
+  "eigenes"
+ ],
+ "arbeitsgegenstand": [
+  "sachinformation",
+  "werk-medium",
+  "quelle-daten",
+  "fall-problem",
+  "positionen",
+  "versuch",
+  "ort-umgebung",
+  "aufgaben",
+  "sprache",
+  "koerper",
+  "eigenes-produkt",
+  "produkte-anderer",
+  "eigenes-erleben",
+  "eigenes-lernen"
+ ],
+ "ausdruck": [
+  "muendlich",
+  "schriftlich",
+  "bildlich",
+  "koerperlich",
+  "hantieren",
+  "digital"
+ ],
+ "repraesentation": [
+  "enaktiv",
+  "ikonisch",
+  "symbolisch"
+ ],
+ "diskurs": [
+  "keiner",
+  "austausch",
+  "argumentieren"
+ ],
+ "perspektiven": [
+  "eine",
+  "mehrere",
+  "rollenuebernahme"
+ ],
+ "weltbezug": [
+  "gegenstand",
+  "selbst",
+  "andere",
+  "gesellschaft"
+ ],
+ "praxis": [
+  "theoretisch",
+  "nachgestellt",
+  "praktisch",
+  "echt"
+ ],
+ "anwendungsfeld": [
+  "keiner",
+  "alltag",
+  "beruf",
+  "gesellschaft"
+ ],
+ "spielform": [
+  "keine",
+  "spielelemente",
+  "regelspiel",
+  "rolle",
+  "simulation",
+  "freispiel"
+ ],
+ "verfahren": [
+  "kooperativ",
+  "stationen",
+  "rollenspiel",
+  "experiment",
+  "debatte",
+  "projekt",
+  "flipped",
+  "vortrag",
+  "spiel",
+  "erkundung",
+  "schreibwerkstatt",
+  "anderes",
+  "keines"
+ ],
+ "anleitung": [
+  "explizit",
+  "geleitet",
+  "offen"
+ ],
+ "entscheidungsrecht": [
+  "lehrkraft",
+  "auswahl",
+  "lernende"
+ ],
+ "themenwahl": [
+  "lehrkraft",
+  "auswahl",
+  "lernende"
+ ],
+ "loesungsweg": [
+  "vorgegeben",
+  "waehlbar",
+  "selbst-entwickeln"
+ ],
+ "ablaufwahl": [
+  "lehrkraft",
+  "teilweise",
+  "lernende"
+ ],
+ "problemstruktur": [
+  "eine-loesung",
+  "mehrere-loesungen",
+  "offen",
+  "keine-loesung"
+ ],
+ "rolle": [
+  "erklaeren",
+  "anleiten",
+  "moderieren",
+  "begleiten"
+ ],
+ "regelung": [
+  "frei",
+  "auftrag",
+  "schritte",
+  "regeln"
+ ],
+ "lernwegorganisation": [
+  "gleichschritt",
+  "parallel",
+  "stationen",
+  "eigener-plan",
+  "gemeinsames-vorhaben",
+  "runden"
+ ],
+ "phasenfolge": [
+  "keine",
+  "teilweise",
+  "vollstaendig"
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "zielart": [
+  "fakten",
+  "konzepte",
+  "prozeduren",
+  "problemloesen",
+  "bewegung",
+  "kondition",
+  "urteilen",
+  "gestalten",
+  "handlung",
+  "erfahrung",
+  "simulation",
+  "rezeption"
+ ],
+ "lernzielniveau": [
+  "erinnern",
+  "verstehen",
+  "anwenden",
+  "analysieren",
+  "bewerten",
+  "erschaffen"
+ ],
+ "kompetenzbereich": [
+  "fachwissen",
+  "erkenntnisgewinnung",
+  "kommunikation",
+  "bewertung",
+  "gestaltung",
+  "personal-sozial"
+ ],
+ "wissensart": [
+  "fakten",
+  "konzept",
+  "verfahren",
+  "strategie",
+  "koerperlich",
+  "haltung"
+ ],
+ "lernprozess": [
+  "begriffsaufbau",
+  "fertigkeit",
+  "problemloesen",
+  "erfahrung",
+  "urteilen",
+  "gestalten",
+  "werkverstehen",
+  "strategie",
+  "miteinander"
+ ],
+ "anforderungsbereich": [
+  "eins",
+  "zwei",
+  "drei"
+ ],
+ "begleitziel": [
+  "interesse",
+  "haltung",
+  "gemeinschaft",
+  "selbstvertrauen",
+  "sprache",
+  "zusammenarbeiten",
+  "selbstregulation",
+  "keines"
+ ],
+ "stoffumfang": [
+  "einzelaspekt",
+  "thema",
+  "themenfeld"
+ ],
+ "komplexitaet": [
+  "einfach",
+  "mehrschrittig",
+  "vernetzt"
+ ],
+ "sprachanforderung": [
+  "gering",
+  "fachsprache",
+  "argumentation",
+  "viel-text"
+ ],
+ "zerlegbarkeit": [
+  "teilbar",
+  "ganz"
+ ],
+ "strittigkeit": [
+  "unstrittig",
+  "deutbar",
+  "strittig"
+ ],
+ "entdeckbarkeit": [
+  "erschliessbar",
+  "setzung"
+ ],
+ "lernfunktion": [
+  "orientierung",
+  "erwerb",
+  "verstehen",
+  "problemloesen",
+  "konsolidierung",
+  "anwendung",
+  "metakognition",
+  "diagnose"
+ ],
+ "stundenfunktion": [
+  "einfuehrung",
+  "erarbeitung",
+  "ueben",
+  "vertiefung",
+  "transfer",
+  "pruefungsvorbereitung",
+  "diagnose"
+ ],
+ "voraussetzung": [
+  "nichts",
+  "vorwissen-aktiviert",
+  "problem-erschlossen",
+  "erstwissen",
+  "konzept-gesichert",
+  "verfahren-gelaeufig",
+  "eigene-arbeiten"
+ ],
+ "wirkung": [
+  "vorwissen-aktiviert",
+  "fehlvorstellungen-sichtbar",
+  "problem-erschlossen",
+  "loesungsversuche",
+  "erstwissen",
+  "konzept-gesichert",
+  "verfahren-gelaeufig",
+  "wissen-gefestigt",
+  "produkt-transfer",
+  "lernstand-bekannt",
+  "lernen-reflektiert",
+  "koerper-trainiert"
+ ],
+ "ausgangspunkt": [
+  "sachfrage",
+  "erfahrung",
+  "problemfall",
+  "streitfrage",
+  "werk",
+  "vorhaben",
+  "koennen",
+  "lernstand"
+ ],
+ "anlass": [
+  "fachinhalt",
+  "werk",
+  "lebenssituation",
+  "gruppensituation",
+  "vorhaben"
+ ],
+ "aufhaenger": [
+  "leitfrage",
+  "phaenomen",
+  "auftrag",
+  "geschichte",
+  "keiner"
+ ],
+ "problemfunktion": [
+  "keine",
+  "aufhaenger",
+  "lernanlass",
+  "anwendung"
+ ],
+ "erkenntnisweg": [
+  "vermittelt",
+  "beispiel-zur-regel",
+  "untersuchen",
+  "problem-loesen",
+  "vormachen",
+  "erleben",
+  "austausch",
+  "umdenken",
+  "nichts-neues"
+ ],
+ "reihenfolge": [
+  "erklaerung-zuerst",
+  "aufgabe-zuerst",
+  "erkunden-zuerst",
+  "nur-anwendung"
+ ],
+ "untersuchung": [
+  "keine",
+  "zusehen",
+  "nach-anleitung",
+  "selbst-geplant"
+ ],
+ "input": [
+  "keiner",
+  "kurz",
+  "ausfuehrlich"
+ ],
+ "wissensquelle": [
+  "lehrkraft",
+  "bereitgestellt",
+  "selbst-gesucht",
+  "mitlernende",
+  "eigene-daten",
+  "eigenes-wissen"
+ ],
+ "fehlvorstellungen": [
+  "ja",
+  "nein"
+ ],
+ "aktivierung": [
+  "ja",
+  "nein"
+ ],
+ "vorlauf": [
+  "keiner",
+  "selbstlernphase"
+ ],
+ "erfahrungslernen": [
+  "keines",
+  "ausprobieren",
+  "erleben"
+ ],
+ "reflexion": [
+  "keine",
+  "ergebnis",
+  "vorgehen"
+ ],
+ "transfer": [
+  "keiner",
+  "aehnlich",
+  "neu"
+ ],
+ "uebung": [
+  "keine",
+  "einmal",
+  "wiederholt"
+ ],
+ "verteilung": [
+  "am-stueck",
+  "verteilt"
+ ],
+ "aufgabenmischung": [
+  "gleichartig",
+  "gemischt"
+ ],
+ "ansatz": [
+  "instruktion",
+  "kooperativ",
+  "forschend",
+  "offen",
+  "diskurs",
+  "kreativ",
+  "visualisierung",
+  "uebung",
+  "diagnose-feedback",
+  "reflexion",
+  "spiel-simulation",
+  "digital-ki"
+ ]
+}

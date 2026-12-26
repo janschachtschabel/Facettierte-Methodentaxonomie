@@ -1,0 +1,469 @@
+{
+ "hinweis": "Übernommen aus dem Entwurf der gemeinsamen Merkmalsliste (Klassifikator-Thread, 26.12.2026). kette, ansatz: Treffer in Prozent, wenn nur dieses Merkmal bekannt ist (ohne Angabe 21 und 24). Zusatz: verbessert die Wahl zusätzlich zu neun Merkmalen. mitWert: Anteil der 2.518 Fälle mit Angabe. Gilt für die Werte vor der Überarbeitung in merkmale.txt.",
+ "merkmale": {
+  "lernprozess": {
+   "kette": 56,
+   "ketteZusatz": true,
+   "ansatz": 47,
+   "ansatzZusatz": false,
+   "mitWert": "99 %",
+   "kappa": 0.86
+  },
+  "facharbeitsweise": {
+   "kette": 56,
+   "ketteZusatz": true,
+   "ansatz": 42,
+   "ansatzZusatz": true,
+   "mitWert": "89 %",
+   "kappa": 0.88
+  },
+  "kompetenzbereich": {
+   "kette": 50,
+   "ketteZusatz": true,
+   "ansatz": 42,
+   "ansatzZusatz": true,
+   "mitWert": "94 %",
+   "kappa": 0.87
+  },
+  "verfahren": {
+   "kette": 48,
+   "ketteZusatz": true,
+   "ansatz": 42,
+   "ansatzZusatz": true,
+   "mitWert": "98 %",
+   "kappa": 0.84
+  },
+  "wissensart": {
+   "kette": 41,
+   "ketteZusatz": true,
+   "ansatz": 32,
+   "ansatzZusatz": true,
+   "mitWert": "97 %",
+   "kappa": 0.93
+  },
+  "praxis": {
+   "kette": 34,
+   "ketteZusatz": true,
+   "ansatz": 29,
+   "ansatzZusatz": true,
+   "mitWert": "92 %",
+   "kappa": 0.81
+  },
+  "strittigkeit": {
+   "kette": 32,
+   "ketteZusatz": true,
+   "ansatz": 33,
+   "ansatzZusatz": false,
+   "mitWert": "74 %",
+   "kappa": 0.75
+  },
+  "material": {
+   "kette": 32,
+   "ketteZusatz": false,
+   "ansatz": 29,
+   "ansatzZusatz": true,
+   "mitWert": "81 %",
+   "kappa": 0.9
+  },
+  "problemstruktur": {
+   "kette": 29,
+   "ketteZusatz": false,
+   "ansatz": 33,
+   "ansatzZusatz": true,
+   "mitWert": "96 %",
+   "kappa": null
+  },
+  "diskurs": {
+   "kette": 27,
+   "ketteZusatz": true,
+   "ansatz": 31,
+   "ansatzZusatz": true,
+   "mitWert": "57 %",
+   "kappa": 0.9
+  },
+  "aktivitaet": {
+   "kette": 27,
+   "ketteZusatz": false,
+   "ansatz": 31,
+   "ansatzZusatz": true,
+   "mitWert": "91 %",
+   "kappa": 0.74
+  },
+  "anforderungsbereich": {
+   "kette": 34,
+   "ketteZusatz": false,
+   "ansatz": 36,
+   "ansatzZusatz": true,
+   "mitWert": "93 %",
+   "kappa": 0.84
+  },
+  "erfahrungslernen": {
+   "kette": 32,
+   "ketteZusatz": false,
+   "ansatz": 28,
+   "ansatzZusatz": true,
+   "mitWert": "66 %",
+   "kappa": 0.71
+  },
+  "sprachanforderung": {
+   "kette": 29,
+   "ketteZusatz": false,
+   "ansatz": 31,
+   "ansatzZusatz": true,
+   "mitWert": "63 %",
+   "kappa": 0.7
+  },
+  "aufhaenger": {
+   "kette": 27,
+   "ketteZusatz": false,
+   "ansatz": 26,
+   "ansatzZusatz": true,
+   "mitWert": "73 %",
+   "kappa": 0.79
+  },
+  "vorliebe": {
+   "kette": 26,
+   "ketteZusatz": false,
+   "ansatz": 27,
+   "ansatzZusatz": true,
+   "mitWert": "11 %",
+   "kappa": 0.8
+  },
+  "reihenfolge": {
+   "kette": 25,
+   "ketteZusatz": false,
+   "ansatz": 32,
+   "ansatzZusatz": true,
+   "mitWert": "77 %",
+   "kappa": null
+  },
+  "entscheidungsrecht": {
+   "kette": 25,
+   "ketteZusatz": false,
+   "ansatz": 27,
+   "ansatzZusatz": true,
+   "mitWert": "86 %",
+   "kappa": null
+  },
+  "anwendungsfeld": {
+   "kette": 24,
+   "ketteZusatz": false,
+   "ansatz": 27,
+   "ansatzZusatz": true,
+   "mitWert": "89 %",
+   "kappa": 0.83
+  },
+  "zusammenarbeit": {
+   "kette": 23,
+   "ketteZusatz": false,
+   "ansatz": 28,
+   "ansatzZusatz": true,
+   "mitWert": "73 %",
+   "kappa": null
+  },
+  "rolle": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 32,
+   "ansatzZusatz": true,
+   "mitWert": "72 %",
+   "kappa": 0.84
+  },
+  "entdeckbarkeit": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 30,
+   "ansatzZusatz": true,
+   "mitWert": "51 %",
+   "kappa": 0.58
+  },
+  "beurteilung": {
+   "kette": 20,
+   "ketteZusatz": false,
+   "ansatz": 26,
+   "ansatzZusatz": true,
+   "mitWert": "8 %",
+   "kappa": null
+  },
+  "rueckmeldung": {
+   "kette": 19,
+   "ketteZusatz": false,
+   "ansatz": 25,
+   "ansatzZusatz": true,
+   "mitWert": "14 %",
+   "kappa": 0.69
+  },
+  "unterstuetzung": {
+   "kette": 19,
+   "ketteZusatz": false,
+   "ansatz": 25,
+   "ansatzZusatz": true,
+   "mitWert": "21 %",
+   "kappa": 0.74
+  },
+  "differenzierungsart": {
+   "kette": 19,
+   "ketteZusatz": false,
+   "ansatz": 25,
+   "ansatzZusatz": true,
+   "mitWert": "36 %",
+   "kappa": 0.53
+  },
+  "fehlvorstellungen": {
+   "kette": 18,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": true,
+   "mitWert": "3 %",
+   "kappa": 0.8
+  },
+  "phasenfolge": {
+   "kette": 16,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": true,
+   "mitWert": "95 %",
+   "kappa": 0.75
+  },
+  "produktart": {
+   "kette": 45,
+   "ketteZusatz": false,
+   "ansatz": 40,
+   "ansatzZusatz": false,
+   "mitWert": "73 %",
+   "kappa": 0.85
+  },
+  "anlass": {
+   "kette": 31,
+   "ketteZusatz": false,
+   "ansatz": 31,
+   "ansatzZusatz": false,
+   "mitWert": "100 %",
+   "kappa": null
+  },
+  "kreativitaet": {
+   "kette": 29,
+   "ketteZusatz": false,
+   "ansatz": 28,
+   "ansatzZusatz": false,
+   "mitWert": "62 %",
+   "kappa": 0.69
+  },
+  "lernort": {
+   "kette": 29,
+   "ketteZusatz": false,
+   "ansatz": 25,
+   "ansatzZusatz": false,
+   "mitWert": "50 %",
+   "kappa": 0.58
+  },
+  "perspektiven": {
+   "kette": 27,
+   "ketteZusatz": false,
+   "ansatz": 34,
+   "ansatzZusatz": false,
+   "mitWert": "44 %",
+   "kappa": 0.75
+  },
+  "komplexitaet": {
+   "kette": 27,
+   "ketteZusatz": false,
+   "ansatz": 29,
+   "ansatzZusatz": false,
+   "mitWert": "88 %",
+   "kappa": 0.75
+  },
+  "uebung": {
+   "kette": 26,
+   "ketteZusatz": false,
+   "ansatz": 32,
+   "ansatzZusatz": false,
+   "mitWert": "51 %",
+   "kappa": 0.63
+  },
+  "stoffumfang": {
+   "kette": 26,
+   "ketteZusatz": false,
+   "ansatz": 25,
+   "ansatzZusatz": false,
+   "mitWert": "99 %",
+   "kappa": 0.84
+  },
+  "reflexion": {
+   "kette": 25,
+   "ketteZusatz": false,
+   "ansatz": 25,
+   "ansatzZusatz": false,
+   "mitWert": "22 %",
+   "kappa": 0.75
+  },
+  "sicherheit": {
+   "kette": 25,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": false,
+   "mitWert": "6 %",
+   "kappa": 0.7
+  },
+  "arbeitsteilung": {
+   "kette": 24,
+   "ketteZusatz": false,
+   "ansatz": 28,
+   "ansatzZusatz": false,
+   "mitWert": "54 %",
+   "kappa": 0.7
+  },
+  "input": {
+   "kette": 22,
+   "ketteZusatz": false,
+   "ansatz": 30,
+   "ansatzZusatz": false,
+   "mitWert": "52 %",
+   "kappa": 0.74
+  },
+  "transfer": {
+   "kette": 22,
+   "ketteZusatz": false,
+   "ansatz": 27,
+   "ansatzZusatz": false,
+   "mitWert": "39 %",
+   "kappa": 0.67
+  },
+  "vorgaben": {
+   "kette": 22,
+   "ketteZusatz": false,
+   "ansatz": 25,
+   "ansatzZusatz": false,
+   "mitWert": "3 %",
+   "kappa": 1.0
+  },
+  "oeffentlichkeit": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 27,
+   "ansatzZusatz": false,
+   "mitWert": "30 %",
+   "kappa": 0.77
+  },
+  "sicherung": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 25,
+   "ansatzZusatz": false,
+   "mitWert": "16 %",
+   "kappa": null
+  },
+  "heterogenitaet": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 25,
+   "ansatzZusatz": false,
+   "mitWert": "5 %",
+   "kappa": 0.95
+  },
+  "konzentration": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 25,
+   "ansatzZusatz": false,
+   "mitWert": "8 %",
+   "kappa": 0.45
+  },
+  "zerlegbarkeit": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": false,
+   "mitWert": "51 %",
+   "kappa": 0.64
+  },
+  "selbststaendigkeit": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": false,
+   "mitWert": "3 %",
+   "kappa": 0.25
+  },
+  "foerderbedarf": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": false,
+   "mitWert": "4 %",
+   "kappa": 1.0
+  },
+  "motivation": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": false,
+   "mitWert": "1 %",
+   "kappa": 0.66
+  },
+  "nachbereitung": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": false,
+   "mitWert": "6 %",
+   "kappa": 0.71
+  },
+  "aufwand": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": false,
+   "mitWert": "unter 1 %",
+   "kappa": 0.66
+  },
+  "personal": {
+   "kette": 21,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": false,
+   "mitWert": "1 %",
+   "kappa": 1.0
+  },
+  "begleitziel": {
+   "kette": 20,
+   "ketteZusatz": false,
+   "ansatz": 28,
+   "ansatzZusatz": false,
+   "mitWert": "28 %",
+   "kappa": 0.68
+  },
+  "gruppengroesse": {
+   "kette": 20,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": false,
+   "mitWert": "56 %",
+   "kappa": 0.46
+  },
+  "gruppensituation": {
+   "kette": 20,
+   "ketteZusatz": false,
+   "ansatz": 24,
+   "ansatzZusatz": false,
+   "mitWert": "3 %",
+   "kappa": 0.35
+  },
+  "granularitaet": {
+   "kette": 19,
+   "ketteZusatz": false,
+   "ansatz": 23,
+   "ansatzZusatz": false,
+   "mitWert": "60 %",
+   "kappa": 0.83
+  },
+  "aktivierung": {
+   "kette": 16,
+   "ketteZusatz": false,
+   "ansatz": 26,
+   "ansatzZusatz": false,
+   "mitWert": "34 %",
+   "kappa": 0.84
+  }
+ }
+}
