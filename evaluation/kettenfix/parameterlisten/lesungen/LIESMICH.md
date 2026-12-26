@@ -28,6 +28,7 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | SP2.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 412 | 2026-12-26 17:07:48 | 2026-12-26 17:10:05 | 90592 (23118) | 0 | 0 | 59,0 % | `d930e7724c3a6549e07daff98e1130b31da318191c2a31a9e204b7a0e08056eb` |
 | SP3.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 413 | 2026-12-26 17:10:09 | 2026-12-26 17:11:32 | 90675 (21278) | 0 | 0 | 59,0 % | `dcf1d0e442b1b5f80a8051b05b1db26bb9b910fff2b760f9874eb1d9b1332a0f` |
 | D1.jsonl | 400 / 400 | claude-opus-5-6 | low | 20 | 501 | 2026-12-26 17:11:39 | 2026-12-26 17:19:59 | 286236 (78779) | 0 | 0 | 59,0 % | `eaf26c2d6e455a0f93957db96553daa7d3000946063002f7698e7ea293878dbc` |
+| D2.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 502 | 2026-12-26 17:20:04 | 2026-12-26 17:35:25 | 452131 (237135) | 4 | 0 | 60,0 % | `67e3b8f864acfa5983170465c2399f1d494313a9269f0075dac42ae09d17190c` |
 
 ## Anweisungen
 
@@ -527,3 +528,17 @@ Ohne zweite Wahl: 2,0 %
 | vorlauf | 0,2 % | keiner 398 (99,5 %), selbstlernphase 2 (0,5 %) |
 | zielart | 0,2 % | konzepte 150 (37,5 %), urteilen 59 (14,8 %), rezeption 36 (9,0 %), prozeduren 34 (8,5 %), gestalten 34 (8,5 %), erfahrung 31 (7,8 %), fakten 27 (6,8 %), problemloesen 16 (4,0 %), simulation 9 (2,2 %), bewegung 3 (0,8 %), handlung 1 (0,2 %) |
 | handlung | 3,0 % | act.analyse 60 (15,0 %), act.investigate 51 (12,8 %), act.create 47 (11,8 %), act.judge 30 (7,5 %), act.explain 25 (6,2 %), act.compare 24 (6,0 %), act.justify 23 (5,8 %), act.execute_procedure 22 (5,5 %), act.explore 19 (4,8 %), act.recall 15 (3,8 %), act.read 13 (3,2 %), act.describe 12 (3,0 %), act.write 11 (2,8 %), act.listen_watch 10 (2,5 %), act.negotiate 9 (2,2 %), act.perform_artistic 8 (2,0 %), act.observe 6 (1,5 %), act.present 6 (1,5 %), act.plan 4 (1,0 %), act.perform_movement 3 (0,8 %), act.ask 2 (0,5 %) |
+
+### D2 (400 Zeilen)
+
+| Merkmal | ohne Angabe (Grundlage 0) | Werte |
+|---|---:|---|
+| ausgangspunkt | 1,2 % | sachfrage 177 (44,2 %), erfahrung 49 (12,2 %), streitfrage 42 (10,5 %), werk 42 (10,5 %), problemfall 34 (8,5 %), vorhaben 34 (8,5 %), koennen 19 (4,8 %), lernstand 3 (0,8 %) |
+| arbeitsgegenstand | 0,2 % | sachinformation 77 (19,2 %), versuch 58 (14,5 %), werk-medium 44 (11,0 %), eigenes-produkt 41 (10,2 %), fall-problem 36 (9,0 %), quelle-daten 31 (7,8 %), positionen 30 (7,5 %), eigenes-erleben 28 (7,0 %), aufgaben 26 (6,5 %), sprache 14 (3,5 %), koerper 7 (1,8 %), ort-umgebung 5 (1,2 %), eigenes-lernen 3 (0,8 %) |
+| hauptarbeitsform | 1,2 % | lesen-deuten 58 (14,5 %), gestalten-bauen 53 (13,2 %), zuhoeren-erarbeiten 44 (11,0 %), experimentieren 43 (10,8 %), recherchieren-praesentieren 42 (10,5 %), diskutieren-abwaegen 40 (10,0 %), austauschen-reflektieren 26 (6,5 %), ueben-anwenden 26 (6,5 %), erkunden 25 (6,2 %), rollenspiel-planspiel 18 (4,5 %), spielen-regeln 17 (4,2 %), sprechen-ueben 7 (1,8 %), trainieren 1 (0,2 %) |
+| stundenprodukt | 8,5 % | ergebnissicherung 115 (28,8 %), keines 99 (24,8 %), eigenes-werk 91 (22,8 %), urteil 49 (12,2 %), loesung 43 (10,8 %), gemeinsames-vorhaben 3 (0,8 %) |
+| stundenfunktion | 3,0 % | erarbeitung 300 (75,0 %), einfuehrung 35 (8,8 %), ueben 34 (8,5 %), vertiefung 19 (4,8 %), transfer 10 (2,5 %), pruefungsvorbereitung 1 (0,2 %), diagnose 1 (0,2 %) |
+| sozialform | 14,2 % | einzeln 119 (29,8 %), plenum 97 (24,2 %), gruppen-gleich 96 (24,0 %), gruppen-arbeitsteilig 43 (10,8 %), partner 41 (10,2 %), stationen 4 (1,0 %) |
+| vorlauf | 6,0 % | keiner 397 (99,2 %), selbstlernphase 3 (0,8 %) |
+| zielart | 1,2 % | konzepte 130 (32,5 %), urteilen 57 (14,2 %), erfahrung 43 (10,8 %), prozeduren 39 (9,8 %), rezeption 35 (8,8 %), gestalten 33 (8,2 %), fakten 27 (6,8 %), problemloesen 20 (5,0 %), simulation 12 (3,0 %), bewegung 4 (1,0 %) |
+| handlung | 1,5 % | act.create 49 (12,2 %), act.analyse 43 (10,8 %), act.investigate 36 (9,0 %), act.explain 35 (8,8 %), act.judge 32 (8,0 %), act.justify 31 (7,8 %), act.execute_procedure 23 (5,8 %), act.compare 20 (5,0 %), act.explore 17 (4,2 %), act.describe 17 (4,2 %), act.recall 16 (4,0 %), act.write 15 (3,8 %), act.listen_watch 13 (3,2 %), act.observe 13 (3,2 %), act.negotiate 8 (2,0 %), act.plan 7 (1,8 %), act.read 7 (1,8 %), act.perform_movement 7 (1,8 %), act.perform_artistic 4 (1,0 %), act.ask 4 (1,0 %), act.present 3 (0,8 %) |
