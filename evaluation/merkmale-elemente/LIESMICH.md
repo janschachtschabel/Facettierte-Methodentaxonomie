@@ -13,6 +13,7 @@ Unterrichtsabläufe und Trainingstexte folgen erst in kleinen Tests und vollstä
 | `probe-E.jsonl`, `probe-H.jsonl` | Stichprobe für den ersten Durchgang (13 und 4 bekannte Vertreter, Rest Zufall) |
 | `zweit-E.jsonl`, `zweit-H.jsonl` | 100 und 40 Elemente für die zweite Lesung im vollen Lauf (Probe und Zufall, Seed 44) |
 | `lesungen/` | Antworten des Sprachmodells mit Protokoll und Auswertung |
+| `abgleich.py` | vergleicht die Lesungen der Methoden mit den Angaben im Katalog |
 | `messwerte.json` | bisher gemessene Zahlen je Merkmal, soweit vorhanden |
 | `auswerten.py` | prüft Lesungen, zählt Festlegung, Trennschärfe und Übereinstimmung |
 
