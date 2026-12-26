@@ -1,0 +1,259 @@
+{
+ "faelle": 2518,
+ "ansatz": {
+  "3 Merkmale, unter 1": {
+   "roh": 31.3,
+   "verschoben": 40.4,
+   "unterschied": [
+    9.1,
+    7.5,
+    10.7
+   ]
+  },
+  "3 Merkmale, unter 2": {
+   "roh": 52.1,
+   "verschoben": 56.2,
+   "unterschied": [
+    4.1,
+    2.5,
+    5.8
+   ]
+  },
+  "4 Merkmale, unter 1": {
+   "roh": 43.2,
+   "verschoben": 46.6,
+   "unterschied": [
+    3.3,
+    1.9,
+    4.8
+   ]
+  },
+  "4 Merkmale, unter 2": {
+   "roh": 60.7,
+   "verschoben": 63.0,
+   "unterschied": [
+    2.3,
+    1.0,
+    3.7
+   ]
+  },
+  "5 Merkmale, unter 1": {
+   "roh": 50.0,
+   "verschoben": 50.9,
+   "unterschied": [
+    0.9,
+    -0.4,
+    2.4
+   ]
+  },
+  "5 Merkmale, unter 2": {
+   "roh": 66.8,
+   "verschoben": 66.8,
+   "unterschied": [
+    -0.1,
+    -1.4,
+    1.2
+   ]
+  },
+  "6 Merkmale, unter 1": {
+   "roh": 56.4,
+   "verschoben": 57.0,
+   "unterschied": [
+    0.6,
+    -0.5,
+    1.8
+   ]
+  },
+  "6 Merkmale, unter 2": {
+   "roh": 72.5,
+   "verschoben": 73.5,
+   "unterschied": [
+    1.0,
+    -0.0,
+    1.9
+   ]
+  },
+  "7 Merkmale, unter 1": {
+   "roh": 61.0,
+   "verschoben": 60.7,
+   "unterschied": [
+    -0.3,
+    -1.2,
+    0.6
+   ]
+  },
+  "7 Merkmale, unter 2": {
+   "roh": 77.3,
+   "verschoben": 77.1,
+   "unterschied": [
+    -0.2,
+    -1.0,
+    0.6
+   ]
+  },
+  "8 Merkmale, unter 1": {
+   "roh": 65.1,
+   "verschoben": 65.6,
+   "unterschied": [
+    0.6,
+    -0.2,
+    1.3
+   ]
+  },
+  "8 Merkmale, unter 2": {
+   "roh": 80.9,
+   "verschoben": 80.6,
+   "unterschied": [
+    -0.3,
+    -0.9,
+    0.3
+   ]
+  },
+  "9 Merkmale, unter 1": {
+   "roh": 75.7,
+   "verschoben": 75.7,
+   "unterschied": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "9 Merkmale, unter 2": {
+   "roh": 87.8,
+   "verschoben": 87.8,
+   "unterschied": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "kette": {
+  "3 Merkmale, unter 1": {
+   "roh": 48.0,
+   "verschoben": 60.0,
+   "unterschied": [
+    12.0,
+    10.2,
+    13.9
+   ]
+  },
+  "3 Merkmale, unter 2": {
+   "roh": 65.4,
+   "verschoben": 76.6,
+   "unterschied": [
+    11.2,
+    9.6,
+    12.9
+   ]
+  },
+  "4 Merkmale, unter 1": {
+   "roh": 62.6,
+   "verschoben": 69.0,
+   "unterschied": [
+    6.4,
+    4.9,
+    7.9
+   ]
+  },
+  "4 Merkmale, unter 2": {
+   "roh": 78.1,
+   "verschoben": 83.0,
+   "unterschied": [
+    5.0,
+    3.7,
+    6.3
+   ]
+  },
+  "5 Merkmale, unter 1": {
+   "roh": 71.2,
+   "verschoben": 74.6,
+   "unterschied": [
+    3.4,
+    2.1,
+    4.7
+   ]
+  },
+  "5 Merkmale, unter 2": {
+   "roh": 86.9,
+   "verschoben": 89.0,
+   "unterschied": [
+    2.1,
+    1.1,
+    3.1
+   ]
+  },
+  "6 Merkmale, unter 1": {
+   "roh": 78.6,
+   "verschoben": 79.3,
+   "unterschied": [
+    0.8,
+    -0.2,
+    1.9
+   ]
+  },
+  "6 Merkmale, unter 2": {
+   "roh": 91.1,
+   "verschoben": 91.5,
+   "unterschied": [
+    0.4,
+    -0.4,
+    1.2
+   ]
+  },
+  "7 Merkmale, unter 1": {
+   "roh": 83.6,
+   "verschoben": 83.8,
+   "unterschied": [
+    0.2,
+    -0.5,
+    0.8
+   ]
+  },
+  "7 Merkmale, unter 2": {
+   "roh": 94.0,
+   "verschoben": 94.2,
+   "unterschied": [
+    0.3,
+    -0.3,
+    0.8
+   ]
+  },
+  "8 Merkmale, unter 1": {
+   "roh": 85.9,
+   "verschoben": 86.1,
+   "unterschied": [
+    0.2,
+    -0.2,
+    0.7
+   ]
+  },
+  "8 Merkmale, unter 2": {
+   "roh": 95.4,
+   "verschoben": 95.5,
+   "unterschied": [
+    0.1,
+    -0.3,
+    0.5
+   ]
+  },
+  "9 Merkmale, unter 1": {
+   "roh": 88.6,
+   "verschoben": 88.6,
+   "unterschied": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "9 Merkmale, unter 2": {
+   "roh": 96.5,
+   "verschoben": 96.5,
+   "unterschied": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

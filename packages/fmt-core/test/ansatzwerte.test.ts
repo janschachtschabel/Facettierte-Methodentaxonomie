@@ -16,25 +16,27 @@ const klein: Ansatzwerte = {
   achsen: [0, 0, 0],
   gewichte: { 'hauptarbeitsform=experimentieren': [3, 0, 0], 'stundenfunktion=ueben': [0, 2, 0], 'ansatz=uebung': [0, 2, 0], 'sozialform=plenum': [0, 0, 5] }
 };
-const drei = { hauptarbeitsform: 'experimentieren', stundenfunktion: 'ueben', vorlauf: 'keiner' };
+const sieben = { hauptarbeitsform: 'experimentieren', stundenfunktion: 'ueben', vorlauf: 'keiner', ausgangspunkt: 'sachfrage', arbeitsgegenstand: 'versuch', zielart: 'konzepte', handlung: 'act.investigate' };
 
 describe('Vorschlag didaktischer Ansätze', () => {
   it('nennt die zwei wahrscheinlichsten mit ihren tragenden Merkmalen', () => {
-    const r = ansatzVorschlaege(klein, drei);
+    const r = ansatzVorschlaege(klein, sieben);
     expect(r.map((x) => x.id)).toEqual(['approach.forschend', 'approach.uebend']);
     expect(r[0].gruende).toEqual([{ feld: 'hauptarbeitsform', wert: 'experimentieren', beitrag: 3 }]);
     expect(r[0].p).toBeGreaterThan(r[1].p);
-    expect(ansatzVorschlaege(klein, { ...drei, ansatz: ['uebung'] })[0].id).toBe('approach.uebend');
+    expect(ansatzVorschlaege(klein, { ...sieben, ansatz: ['uebung'] })[0].id).toBe('approach.uebend');
   });
 
   it('schlägt nichts vor, wenn am ehesten kein Ansatz passt oder zu wenige Merkmale bekannt sind', () => {
-    expect(ansatzVorschlaege(klein, { ...drei, sozialform: 'plenum' })).toEqual([]);
-    expect(ansatzVorschlaege(klein, { hauptarbeitsform: 'experimentieren', stundenfunktion: 'ueben' })).toEqual([]);
+    expect(ansatzVorschlaege(klein, { ...sieben, sozialform: 'plenum' })).toEqual([]);
+    const { vorlauf: _, ...sechs } = sieben;
+    expect(ansatzVorschlaege(klein, sechs)).toEqual([]);
+    expect(ansatzVorschlaege(klein, sechs, { sozialform: { partner: 0.4 } })).toHaveLength(2);
   });
 
   it('„kein Ansatz“ an zweiter Stelle fällt weg', () => {
     const zweiter: Ansatzwerte = { ...klein, achsen: [0, -9, 1] };
-    expect(ansatzVorschlaege(zweiter, drei).map((x) => x.id)).toEqual(['approach.forschend']);
+    expect(ansatzVorschlaege(zweiter, sieben).map((x) => x.id)).toEqual(['approach.forschend']);
   });
 });
 
@@ -47,6 +49,8 @@ describe('Ansatzvorschlag im Plan', () => {
     hauptarbeitsform: 'experimentieren',
     stundenprodukt: 'ergebnissicherung',
     stundenfunktion: 'erarbeitung',
+    sozialform: 'gruppen-gleich',
+    vorlauf: 'keiner',
     zielart: 'konzepte',
     handlung: 'act.investigate'
   } as const;

@@ -73,4 +73,9 @@ gehören zu den sechs häufigsten Ansätzen. In 91 Fällen (3,6 %) passt keiner 
 
 Die App schlägt seit dem 26.12.2026 bis zu zwei Ansätze mit Gründen vor (Abschnitt „Passende didaktische Ansätze“, Feld `ansatzVorschlaege` in API und MCP). Die Tabelle
 `data/ansatzwerte.json` lernt `scripts/kettenmodell/trainiere_ansatzwerte.py` aus allen 2.518 Fällen; die Prozentwerte oben stammen aus Durchläufen, in denen die geprüften Fälle nicht
-zum Lernen dienten. Passt am ehesten kein Ansatz oder liegen weniger als drei Stundenmerkmale vor, bleibt der Vorschlag weg.
+zum Lernen dienten. Passt am ehesten kein Ansatz, bleibt der Vorschlag weg.
+
+**Mindestens sieben der neun Merkmale müssen bekannt sein.** Je mehr fehlen, desto schlechter passt der Vorschlag: Einer von zweien passt bei neun bekannten Merkmalen in 87,8 %, bei
+sieben in 77,3 %, bei fünf in 66,8 %, bei drei in 52,1 % (`fehlende_merkmale.py`, `ergebnisse/fehlende-merkmale.json`; alle 2.518 Fälle einschließlich „keiner“, deshalb leicht andere
+Werte als oben). Fehlende Merkmale wie den Durchschnitt zu zählen, hilft erst bei drei oder vier bekannten und reicht auch dort nicht. An der ausgelieferten Kettentabelle geprüft, bringt
+das nichts (−0,9 bis 0,0 Punkte, nicht gesichert), sie bleibt unverändert.

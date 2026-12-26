@@ -55,7 +55,7 @@ describe('Stundenleser auf allen Wegen ohne Sprachmodell', () => {
   });
 
   it('der Plan nennt zwei passende Ansätze des Registers mit Gründen; FMT_ANSATZWERTE=aus schaltet sie ab', async () => {
-    const plan = await post('/api/plan', { text: TEXT });
+    const plan = await post('/api/plan', { text: TEXT, stundenprodukt: 'ergebnissicherung', handlung: 'act.investigate' });
     expect(plan.ansatzVorschlaege).toHaveLength(2);
     const { ansaetze } = (await app.inject({ url: '/api/ansaetze' })).json();
     for (const a of plan.ansatzVorschlaege) {
