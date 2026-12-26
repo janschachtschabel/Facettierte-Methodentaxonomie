@@ -997,3 +997,27 @@ stehen selten im Text (bei WLO 82,5 und 94,8 % ohne Angabe). Mehr bringt vermutl
 **Grenzen.** Merkmale und Ketten stammen vom selben Modell und demselben Text, das kann den Nutzen neuer Merkmale verdecken. Der Abstand zu Haikus direkter
 Lesung im Testsatz ist damit nicht erklärt; er kann auch daran liegen, dass die Gold-Ketten von Claude-Modellen stammen. Die Gold-Werte kommen aus einer eigenen
 Rechnung mit gleichem Verfahren und Haikus Merkmalen.
+
+## Nachtraining auf echten Texten: heutiges Modell bleibt (26.12.2026)
+
+Drei Fassungen des veröffentlichten Modells wurden auf WLO- und geschriebenen Fällen weitertrainiert, eine davon ohne, die anderen mit künstlichen Abläufen.
+Alle Einzelheiten, Auswahlregeln und Zahlen je Merkmal: `ERGEBNISSE-ECHTE-TEXTE.md`. Ausgewählt wurde ohne Testsatz; der Testsatz wurde
+für diesen Vergleich zweimal gelesen.
+
+**Passende Kette im ganzen App-Weg** (704 Testfälle, drei Seeds, neue Gewichtstabelle ohne die geprüfte Gruppe, in %)
+
+| Fassung | WLO | geschrieben | alle | Abstand alle |
+|---|---|---|---|---|
+| veröffentlicht (`final`) | 78,5 | 72,1 | 76,4 | |
+| nur echte und geschriebene Fälle (`einsatz`) | 79,0 | 72,4 | 76,8 | +0,4 (−0,5 bis +1,4) |
+| Mischung 1:3 mit künstlichen Abläufen (`einsatz3`) | 77,9 | 72,5 | 76,1 | −0,3 (−1,3 bis +0,8) |
+
+Ein Vorversuch schien besser (76,1 → 77,5 %, +0,4 bis +2,4). Sein Vergleichsmodell kannte 400 WLO-Fälle weniger als das veröffentlichte. Gegen das
+veröffentlichte Modell bleibt davon nichts Gesichertes.
+
+**Folgerung.** Das veröffentlichte Modell bleibt im Einsatz. Das Nachtraining liest die Sozialform auf WLO-Fällen besser (+6,9 oder +4,0 Punkte
+gegen Haikus Etiketten), der Kettenwahl hilft das nicht nachweisbar. Auf WLO-Fällen liegt der Merkmalsweg mit GeistBERT (78,5 %) nahe an den Werten mit
+Haikus oder Sonnets Merkmalen (78,7 und 79,6 %, außerhalb der App). Mehr als rund 80 % sind dort mit diesen Merkmalen und Etiketten nicht zu erwarten.
+
+Die Vorhersagen für künstliche Abläufe (rund 8 MB je Lauf) liegen nur auf den Branches `messung/gpu-training-final-2026-12-25` und
+`messung/echte-texte-2026-12-25`.
