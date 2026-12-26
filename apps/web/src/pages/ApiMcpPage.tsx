@@ -24,7 +24,8 @@ const PLAN_FELDER: Array<[string, string, ReactNode]> = [
   ['begleitstrang', 'Antwort', 'Je Begleitziel (sozial, selbstregulation) ein kurzer Vorschlag am Ende der Stunde mit Methode, Dauer und Grund. Er steht nicht im Ablauf.'],
   ['merkmaleAusText', 'Anfrage', 'Welche Stundenmerkmale, Zielart und Lernhandlung ein Sprachmodell aus dem Text gelesen hat (true für alle oder eine Liste der Felder). Die Kettenwahl zählt sie dann mit der Lesung des Servers je zur Hälfte; ohne die Angabe gelten sie als gewählt. Über MCP ist true voreingestellt.'],
   ['weitereKetten', 'Antwort', 'Die nächstbesten Abläufe nach den Merkmalen der Stunde, mit p und gruenden. Mit kettenWahlKnapp true passt der erste fast genauso gut wie der gewählte; mit zieltyp lässt er sich planen.'],
-  ['ansatzVorschlaege', 'Antwort', 'Bis zu zwei didaktische Ansätze des Katalogs (GET /api/ansaetze), die zu den Merkmalen der Stunde passen, mit p und gruenden. Sie kommen, wenn mindestens sieben der neun Merkmale der Ablaufwahl bekannt sind, und ändern den Ablauf nicht.'],
+  ['ansatzVorschlaege', 'Antwort', 'Bis zu zwei didaktische Ansätze des Katalogs (GET /api/ansaetze), die zu den Merkmalen der Stunde passen, mit p und gruenden. Sie kommen, wenn mindestens sieben der neun Merkmale der Ablaufwahl bekannt sind, und ändern den Ablauf nicht. genannt true heißt: Das Sprachmodell nennt den Ansatz selbst.'],
+  ['ansatzfamilie', 'Anfrage', 'Didaktischer Ansatz des Katalogs, den dein Sprachmodell aus dem Text liest: höchstens zwei, der wichtigere zuerst, keiner, wenn keiner passt. Zählt bei ansatzVorschlaege neben den Merkmalen zur Hälfte.'],
   ['grossformen', 'Antwort', 'Bis zu drei Großformen (z. B. Stationenlernen, Planspiel), die zu den Merkmalen der Anfrage passen, mit dauerMin, dauerMax und gruenden. Sie stehen nicht im Ablauf und kommen nur ab drei Stundenmerkmalen.'],
   ['genannteHilfen', 'Antwort', 'Im Text genannte Hilfen (Eintragsart hilfe): nie eine Phase, sie gehören zu einer Methode.'],
   ['entwurf', 'Antwort (umfang „voll“)', 'Entwurf mit den sieben Kernfeldern in den Begriffen des Planungsprofils, dazu Spalten des Verlaufsplans und Module. In methodenDetails steht je Methode status; „entwurf“ heißt Ersterfassung, noch nicht kuratiert.'],
@@ -144,6 +145,14 @@ export const SUCHE_BEISPIEL_FEHLER = { fehler: 'EingabeFehler', meldung: 'B06: r
 
 /** Endpunkte für Vokabular, Begriffe, Suche nach Lernhandlung und Prüfungen. */
 export const SUCHE_ENDPUNKTE: Array<[string, ReactNode]> = [
+  [
+    'GET /api/stundenmerkmale',
+    <>
+      Das Merkmalsblatt für Sprachmodelle: die neun Merkmale der Ablaufwahl und der didaktische Ansatz mit allen Werten,
+      Erklärungen und Leseregeln (wie <code>describe_vocabulary</code> mit <code>feld: "stundenmerkmale"</code>). Das Modell liest die Werte aus
+      dem Text und gibt sie mit der Anfrage mit.
+    </>
+  ],
   [
     'GET /api/vocabularies',
     <>

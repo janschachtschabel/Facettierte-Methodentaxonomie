@@ -1,0 +1,2518 @@
+{"fall": "q-1", "m": {"jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "q-10", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-100", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-101", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "q-102", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "q-103", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-104", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-105", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-106", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-107", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-108", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-109", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-11", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-110", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-111", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-112", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-113", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-114", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-115", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-116", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "q-117", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-118", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "q-119", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-12", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-120", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "q-121", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-122", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-123", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-124", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-125", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-126", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-127", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-128", "m": {"schulform": ["haupt-realschule"], "jahrgang": ["5-6"], "zeit": ["kurz"]}}
+{"fall": "q-129", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-13", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-130", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-131", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "q-132", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-133", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "q-134", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-135", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "q-136", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-137", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-138", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-139", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-14", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-140", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-141", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-142", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-143", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-144", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-145", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-146", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-147", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-148", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-149", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-15", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-150", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-151", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-152", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-153", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-154", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-155", "m": {"jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "q-156", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-157", "m": {"jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "q-158", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-159", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-16", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-160", "m": {"jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "q-161", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-162", "m": {"jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "q-163", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-164", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-165", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-166", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-167", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-168", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-169", "m": {"jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "q-17", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-170", "m": {"jahrgang": ["11-13"], "zeit": ["laenger"]}}
+{"fall": "q-171", "m": {"jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "q-172", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-173", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-174", "m": {"jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "q-175", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-176", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-177", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-178", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-179", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "q-18", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-180", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-181", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-182", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-183", "m": {"jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "q-184", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-185", "m": {"jahrgang": ["11-13"], "zeit": ["laenger"]}}
+{"fall": "q-186", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-187", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-188", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-189", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "q-19", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-190", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-191", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-192", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "q-193", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-194", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-195", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-196", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-197", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "q-198", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-199", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "q-2", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-20", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-200", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-201", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-202", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-203", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-204", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-205", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "q-206", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "q-207", "m": {"schulform": ["gymnasium"], "jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "q-208", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "q-209", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-21", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-210", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "q-211", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-212", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-213", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-214", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-215", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-216", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-217", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-218", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-219", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "q-22", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-220", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-221", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "q-222", "m": {"schulform": ["kita", "berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-223", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-224", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-225", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-226", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-227", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-228", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-229", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-23", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-230", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-231", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-232", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-233", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-234", "m": {"schulform": ["hochschule"], "zeit": ["laenger"]}}
+{"fall": "q-235", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-236", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-237", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-238", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-239", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-24", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-240", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-241", "m": {"zeit": ["laenger"]}}
+{"fall": "q-242", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-243", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-244", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-245", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-246", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-247", "m": {"schulform": ["hochschule"], "zeit": ["laenger"]}}
+{"fall": "q-248", "m": {"schulform": ["hochschule"], "zeit": ["laenger"]}}
+{"fall": "q-249", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-25", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-250", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-251", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-252", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-253", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-254", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-255", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-256", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "q-257", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-258", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-259", "m": {"schulform": ["hochschule"], "zeit": ["einzelstunde"]}}
+{"fall": "q-26", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-260", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-261", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-262", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-263", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-264", "m": {"schulform": ["hochschule"], "zeit": ["laenger"]}}
+{"fall": "q-265", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "q-266", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-267", "m": {"zeit": ["laenger"]}}
+{"fall": "q-268", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-269", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-27", "m": {"jahrgang": ["1-2"], "zeit": ["kurz"]}}
+{"fall": "q-270", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-271", "m": {"zeit": ["laenger"]}}
+{"fall": "q-272", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-273", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "q-274", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-275", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "q-276", "m": {"zeit": ["laenger"]}}
+{"fall": "q-277", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-278", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-279", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-28", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-280", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "q-281", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-282", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "q-283", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "q-284", "m": {"zeit": ["laenger"]}}
+{"fall": "q-285", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "q-286", "m": {"schulform": ["foerderschule"], "zeit": ["einzelstunde"]}}
+{"fall": "q-287", "m": {"schulform": ["foerderschule"], "jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-288", "m": {"schulform": ["foerderschule"], "jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-289", "m": {"schulform": ["foerderschule"], "jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-29", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-290", "m": {"schulform": ["foerderschule"], "jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-291", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-292", "m": {"jahrgang": ["5-6"], "zeit": ["laenger"]}}
+{"fall": "q-293", "m": {"jahrgang": ["9-10"]}}
+{"fall": "q-294", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "q-295", "m": {"jahrgang": ["5-6"], "zeit": ["kurz"]}}
+{"fall": "q-296", "m": {"schulform": ["grundschule"], "jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-297", "m": {}}
+{"fall": "q-298", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "q-299", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-3", "m": {"jahrgang": ["1-2"], "zeit": ["doppelstunde"]}}
+{"fall": "q-30", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-300", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "q-31", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-32", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-33", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-34", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-35", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-36", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-37", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-38", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-39", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-4", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-40", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-41", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-42", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-43", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-44", "m": {"jahrgang": ["1-2"], "zeit": ["doppelstunde"]}}
+{"fall": "q-45", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-46", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-47", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "q-48", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-49", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "q-5", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-50", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-51", "m": {"schulform": ["gymnasium"], "jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-52", "m": {"schulform": ["haupt-realschule"], "jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-53", "m": {"schulform": ["gesamtschule"], "jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-54", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-55", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-56", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-57", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "q-58", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-59", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-6", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "q-60", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-61", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-62", "m": {"schulform": ["haupt-realschule"], "jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-63", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "q-64", "m": {"schulform": ["haupt-realschule"], "jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-65", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-66", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-67", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-68", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-69", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-7", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-70", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "q-71", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-72", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-73", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-74", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-75", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-76", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-77", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-78", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-79", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-8", "m": {"jahrgang": ["1-2"], "zeit": ["doppelstunde"]}}
+{"fall": "q-80", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-81", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-82", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-83", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-84", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-85", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-86", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "q-87", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-88", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-89", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-9", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "q-90", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-91", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-92", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "q-93", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-94", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "q-95", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-96", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "q-97", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-98", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "q-99", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-001", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-002", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-003", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-004", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-005", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-006", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-01-007", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-01-008", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-009", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-010", "m": {"zeit": ["laenger"]}}
+{"fall": "s-01-011", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-012", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-013", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-014", "m": {"zeit": ["laenger"]}}
+{"fall": "s-01-015", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-016", "m": {"schulform": ["grundschule"], "jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-017", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-018", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-019", "m": {"schulform": ["haupt-realschule", "berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-020", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-021", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-01-022", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-023", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-024", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-025", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-026", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-027", "m": {"jahrgang": ["5-6"], "zeit": ["laenger"]}}
+{"fall": "s-01-028", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-029", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "s-01-030", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-01-031", "m": {"jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "s-01-032", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-01-033", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-034", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-035", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-01-036", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-01-037", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-01-038", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-039", "m": {"zeit": ["laenger"]}}
+{"fall": "s-01-040", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "s-01-041", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-042", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-01-043", "m": {"schulform": ["hochschule"], "zeit": ["laenger"]}}
+{"fall": "s-01-044", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-01-045", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-02-001", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-002", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-003", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-004", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-02-005", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-006", "m": {"zeit": ["laenger"]}}
+{"fall": "s-02-007", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-008", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-009", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-02-010", "m": {"jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-011", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-012", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-013", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-014", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "s-02-015", "m": {"zeit": ["kurz"]}}
+{"fall": "s-02-016", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-017", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-018", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-02-019", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-020", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-021", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-02-022", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-023", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-024", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-025", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-02-026", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-027", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-028", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "s-02-029", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-030", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-02-031", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "s-02-032", "m": {"jahrgang": ["1-2", "3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-033", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-034", "m": {"zeit": ["laenger"]}}
+{"fall": "s-02-035", "m": {"schulform": ["kita", "berufsschule"], "zeit": ["laenger"]}}
+{"fall": "s-02-036", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-037", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-038", "m": {"zeit": ["laenger"]}}
+{"fall": "s-02-039", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-040", "m": {"schulform": ["grundschule"], "jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "s-02-041", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-02-042", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-02-043", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-044", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "s-02-045", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "s-03-001", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-002", "m": {"schulform": ["grundschule"], "jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-003", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-03-004", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-03-005", "m": {"jahrgang": ["1-2"], "zeit": ["kurz"]}}
+{"fall": "s-03-006", "m": {"jahrgang": ["11-13"], "zeit": ["laenger"]}}
+{"fall": "s-03-007", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "s-03-008", "m": {"schulform": ["foerderschule"], "jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-009", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-010", "m": {"schulform": ["hochschule"], "zeit": ["laenger"]}}
+{"fall": "s-03-011", "m": {"zeit": ["laenger"]}}
+{"fall": "s-03-012", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-013", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-03-014", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "s-03-015", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-016", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-03-017", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-03-018", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-019", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-020", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-03-021", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "s-03-022", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-03-023", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-024", "m": {"jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "s-03-025", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-03-026", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-027", "m": {"zeit": ["laenger"]}}
+{"fall": "s-03-028", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-029", "m": {"schulform": ["foerderschule"], "jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-030", "m": {"jahrgang": ["5-6"], "zeit": ["kurz"]}}
+{"fall": "s-03-031", "m": {"zeit": ["laenger"]}}
+{"fall": "s-03-032", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "s-03-033", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-03-034", "m": {"zeit": ["laenger"]}}
+{"fall": "s-03-035", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "s-03-036", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-03-037", "m": {"zeit": ["laenger"]}}
+{"fall": "s-03-038", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-03-039", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-03-040", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-03-041", "m": {"zeit": ["laenger"]}}
+{"fall": "s-03-042", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-03-043", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "s-03-044", "m": {"schulform": ["kita", "hochschule"], "zeit": ["laenger"]}}
+{"fall": "s-03-045", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-001", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-002", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-003", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-004", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-005", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "s-04-006", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-007", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-008", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-04-009", "m": {"schulform": ["hochschule"], "zeit": ["laenger"]}}
+{"fall": "s-04-010", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-04-011", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-012", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-013", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-04-014", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-015", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-016", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-017", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-018", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-019", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-020", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "s-04-021", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-022", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-023", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-024", "m": {"zeit": ["laenger"]}}
+{"fall": "s-04-025", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-04-026", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-027", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-028", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-029", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-030", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-04-031", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-032", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-033", "m": {"schulform": ["hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-034", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-035", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-036", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-037", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "s-04-038", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-039", "m": {"jahrgang": ["5-6"], "zeit": ["laenger"]}}
+{"fall": "s-04-040", "m": {"schulform": ["kita", "berufsschule"], "zeit": ["laenger"]}}
+{"fall": "s-04-041", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-042", "m": {"zeit": ["laenger"]}}
+{"fall": "s-04-043", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-044", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "s-04-045", "m": {"schulform": ["grundschule", "hochschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-046", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-047", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-048", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-049", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-050", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "s-04-051", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-052", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-053", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "s-04-054", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "s-04-055", "m": {"jahrgang": ["7-8"], "zeit": ["kurz"]}}
+{"fall": "x-7851beae", "m": {}}
+{"fall": "x-2c1e5e82", "m": {}}
+{"fall": "x-8d3e25a0", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-424464e1", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-814b9809", "m": {}}
+{"fall": "x-af067160", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-2003a00b", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-43b8e60a", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-2fb32a71", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-5d3f89b2", "m": {"schulform": ["grundschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-5471147b", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-11e871b5", "m": {}}
+{"fall": "x-51a43e4f", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-f743f762", "m": {}}
+{"fall": "x-445b426a", "m": {}}
+{"fall": "x-066b15ab", "m": {}}
+{"fall": "x-8a597b6e", "m": {}}
+{"fall": "x-1865ddbb", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-221a1622", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-f7268490", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-0b017e5b", "m": {}}
+{"fall": "x-b75c9936", "m": {}}
+{"fall": "x-7e9bda08", "m": {"zeit": ["laenger"]}}
+{"fall": "x-53c587b5", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-0f2bc15d", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-742e2c12", "m": {}}
+{"fall": "x-9373ddd3", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-82d97e1d", "m": {}}
+{"fall": "x-29d0b855", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "x-ca3f5bc7", "m": {}}
+{"fall": "x-3664838d", "m": {"schulform": ["grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-65cb7425", "m": {"zeit": ["laenger"]}}
+{"fall": "x-8ee2abaa", "m": {}}
+{"fall": "x-42fd3b4a", "m": {}}
+{"fall": "x-9fbdf807", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-e5e90663", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-24554f56", "m": {}}
+{"fall": "x-8e06433a", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-75de4232", "m": {}}
+{"fall": "x-1ac43d1e", "m": {}}
+{"fall": "x-749c604b", "m": {}}
+{"fall": "x-ead2de56", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-d3d8a91e", "m": {}}
+{"fall": "x-289b2d13", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-9697b586", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-3c1f0cbd", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-39f33650", "m": {}}
+{"fall": "x-e34e8552", "m": {}}
+{"fall": "x-ce49dfb6", "m": {"zeit": ["laenger"]}}
+{"fall": "x-218e8428", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-ed50d156", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-78a97230", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-5b2a664c", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-5c86ce7b", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-4f5fdd31", "m": {}}
+{"fall": "x-22ae5c72", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-d5b8c723", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-01e537b1", "m": {"jahrgang": ["11-13", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-7cae2cc9", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "x-a0d93ad6", "m": {}}
+{"fall": "x-5f34f9ea", "m": {}}
+{"fall": "x-b57aca95", "m": {}}
+{"fall": "x-dd175a9b", "m": {"schulform": ["gymnasium", "berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-7abe45f7", "m": {}}
+{"fall": "x-40d9da99", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-28ee48aa", "m": {}}
+{"fall": "x-c5a65181", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-bcc67c2f", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-3c72b2f8", "m": {"jahrgang": ["5-6"], "zeit": ["laenger"]}}
+{"fall": "x-4c87840d", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-5f9384db", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-36182f27", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-2d2526d2", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-fbcfa9d5", "m": {"zeit": ["laenger"]}}
+{"fall": "x-8ef97bab", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-988a1ba6", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-7f49cc38", "m": {"schulform": ["foerderschule"], "jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-25daf044", "m": {}}
+{"fall": "x-4bcc73b7", "m": {}}
+{"fall": "x-4ad14337", "m": {"schulform": ["gymnasium"], "jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "x-72ec7770", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-0edadccb", "m": {}}
+{"fall": "x-03a6adb8", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-0b34ba80", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-b12c30f5", "m": {}}
+{"fall": "x-1cbc95b1", "m": {}}
+{"fall": "x-76d7a5e0", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-01347093", "m": {"jahrgang": ["3-4", "5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-548dcb43", "m": {}}
+{"fall": "x-c2beb93d", "m": {}}
+{"fall": "x-f0cc958d", "m": {}}
+{"fall": "x-8e11e880", "m": {}}
+{"fall": "x-5fadebbb", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-43e81a9f", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-faeb70a8", "m": {}}
+{"fall": "x-7d13c586", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-9639e869", "m": {"zeit": ["laenger"]}}
+{"fall": "x-ff92ffa1", "m": {}}
+{"fall": "x-5eb4acfd", "m": {}}
+{"fall": "x-4d8c58b3", "m": {"schulform": ["gymnasium"], "jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-3be056d2", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "x-fb45a3d1", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-c46d9b54", "m": {}}
+{"fall": "x-d86aa47e", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-a565a992", "m": {"schulform": ["grundschule"], "zeit": ["laenger"]}}
+{"fall": "x-501d728d", "m": {"jahrgang": ["5-6", "7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-9ff16779", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-bc3c2a06", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-d00c7940", "m": {}}
+{"fall": "x-969b11c2", "m": {}}
+{"fall": "x-40a0476c", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-bc098982", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-893feb4c", "m": {}}
+{"fall": "x-aa0da87c", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-0396ec4f", "m": {}}
+{"fall": "x-45bd12a2", "m": {}}
+{"fall": "x-dd2b7ff9", "m": {}}
+{"fall": "x-439637df", "m": {}}
+{"fall": "x-016c0acb", "m": {}}
+{"fall": "x-09ac3e20", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-c6914a8a", "m": {}}
+{"fall": "x-ebe2cece", "m": {}}
+{"fall": "x-d72622a3", "m": {}}
+{"fall": "x-1381702e", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-d5d97e9e", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-b0e869ec", "m": {}}
+{"fall": "x-23b9613c", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-8e48015a", "m": {}}
+{"fall": "x-5a9f7cc6", "m": {}}
+{"fall": "x-5f48494e", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-79e386a4", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-3948bedd", "m": {}}
+{"fall": "x-2ed3b10e", "m": {}}
+{"fall": "x-26986f80", "m": {}}
+{"fall": "x-4fd45b8f", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-7c548fb9", "m": {}}
+{"fall": "x-2121099f", "m": {}}
+{"fall": "x-339c528c", "m": {}}
+{"fall": "x-ddebd208", "m": {"zeit": ["kurz"]}}
+{"fall": "x-cd248f08", "m": {}}
+{"fall": "x-e345f1c8", "m": {}}
+{"fall": "x-1408be0e", "m": {}}
+{"fall": "x-dc73d8ad", "m": {}}
+{"fall": "x-6315aea3", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-40b79e1c", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-d266f811", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-d114b7d6", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-b3e9a90c", "m": {"jahrgang": ["1-2", "3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "x-bec065e9", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-b1921078", "m": {}}
+{"fall": "x-29a15f12", "m": {}}
+{"fall": "x-cd0d0f81", "m": {}}
+{"fall": "x-2f492ec3", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-b6de8325", "m": {"schulform": ["gymnasium"], "jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-76c079e3", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-307fbb16", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-fa5f8460", "m": {}}
+{"fall": "x-2dfb11a8", "m": {"zeit": ["kurz"]}}
+{"fall": "x-b3a6da78", "m": {}}
+{"fall": "x-2d4a839d", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-5b6691eb", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-08de7c88", "m": {"jahrgang": ["5-6", "7-8"]}}
+{"fall": "x-9b4738a8", "m": {}}
+{"fall": "x-de5a107f", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-7cfe5947", "m": {}}
+{"fall": "x-33f48a88", "m": {}}
+{"fall": "x-df94126b", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-c60f26cf", "m": {}}
+{"fall": "x-91a61523", "m": {}}
+{"fall": "x-ea1b53aa", "m": {"jahrgang": ["1-2"], "zeit": ["doppelstunde"]}}
+{"fall": "x-82859ae1", "m": {}}
+{"fall": "x-ef2595c0", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-e8cba346", "m": {"schulform": ["gymnasium"], "jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-68e659e9", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-15eb7c35", "m": {}}
+{"fall": "x-5658046c", "m": {}}
+{"fall": "x-404f5d7a", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-ffeb9e58", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-b1958819", "m": {}}
+{"fall": "x-482f108b", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-7143d58e", "m": {}}
+{"fall": "x-4f128bbf", "m": {}}
+{"fall": "x-3209a020", "m": {}}
+{"fall": "x-26891232", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-56c067ec", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-3c4fc8fb", "m": {}}
+{"fall": "x-a54d1bab", "m": {"jahrgang": ["3-4", "5-6"], "zeit": ["kurz"]}}
+{"fall": "x-0ebb26e3", "m": {}}
+{"fall": "x-f68500ec", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-4a747faf", "m": {}}
+{"fall": "x-6cea2bd1", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-5edbf5bb", "m": {}}
+{"fall": "x-6f6dc325", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-d0674c33", "m": {"zeit": ["laenger"]}}
+{"fall": "x-b6080731", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-70151546", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-029e5e13", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-ef35f9cd", "m": {}}
+{"fall": "x-eed4745f", "m": {}}
+{"fall": "x-a8836888", "m": {"zeit": ["laenger"]}}
+{"fall": "x-8e496876", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-4993c130", "m": {}}
+{"fall": "x-ee798ce1", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-79170f63", "m": {}}
+{"fall": "x-a718d37c", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-d3d15c99", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-0c8877dd", "m": {}}
+{"fall": "x-03ecb596", "m": {}}
+{"fall": "x-4c573c5f", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-6b650739", "m": {"schulform": ["haupt-realschule"], "jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-1aa9f75a", "m": {}}
+{"fall": "x-69867af5", "m": {"schulform": ["grundschule"], "jahrgang": ["1-2"]}}
+{"fall": "x-da7260db", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-29339028", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-0b773867", "m": {}}
+{"fall": "x-38848e40", "m": {}}
+{"fall": "x-2a5f00d8", "m": {}}
+{"fall": "x-befd7b0f", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-d04f0e65", "m": {}}
+{"fall": "x-e890703e", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-31650dc6", "m": {}}
+{"fall": "x-fdcc9bc5", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-674e9a81", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-89787c10", "m": {}}
+{"fall": "x-cb39d573", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-a51a5d8a", "m": {}}
+{"fall": "x-95b4e3d5", "m": {"zeit": ["kurz"]}}
+{"fall": "x-29ac270b", "m": {}}
+{"fall": "x-7075cbf7", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-5e5ed704", "m": {}}
+{"fall": "x-d51223d9", "m": {}}
+{"fall": "x-1b3c930b", "m": {}}
+{"fall": "x-016e6177", "m": {}}
+{"fall": "x-c8d528ff", "m": {}}
+{"fall": "x-c4664e7d", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-6f04754f", "m": {}}
+{"fall": "x-e13a27f1", "m": {"schulform": ["kita"], "jahrgang": ["1-2"], "zeit": ["laenger"]}}
+{"fall": "x-2faf512a", "m": {}}
+{"fall": "x-33173729", "m": {}}
+{"fall": "x-88a3b0e7", "m": {}}
+{"fall": "x-eb274ad5", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-0fbd5f76", "m": {"zeit": ["kurz"]}}
+{"fall": "x-3ae2ff5c", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-1efdce19", "m": {"jahrgang": ["1-2"], "zeit": ["laenger"]}}
+{"fall": "x-d7544166", "m": {}}
+{"fall": "x-883b325e", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-085c4f22", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-0ba2a22c", "m": {"jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "x-60b535c2", "m": {}}
+{"fall": "x-365c8db6", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-10e92cc7", "m": {}}
+{"fall": "x-c546729c", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-4e8c7bcf", "m": {"schulform": ["grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-1a73c3d7", "m": {}}
+{"fall": "x-0515350b", "m": {"zeit": ["laenger"]}}
+{"fall": "x-8765ade6", "m": {}}
+{"fall": "x-9ea79dc1", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-deec422f", "m": {"jahrgang": ["7-8"], "zeit": ["kurz"]}}
+{"fall": "x-367cbbf4", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-b36c090e", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-aeb36a76", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-e3cd564a", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-a60117b5", "m": {"schulform": ["hochschule"], "zeit": ["laenger"]}}
+{"fall": "x-0a0825ea", "m": {"zeit": ["laenger"]}}
+{"fall": "x-f6ccceb5", "m": {}}
+{"fall": "x-430c241e", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-8854c6a4", "m": {}}
+{"fall": "x-f58525a9", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-fc881bca", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-f1e7cb3b", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-a3dfe527", "m": {}}
+{"fall": "x-272b3f32", "m": {"jahrgang": ["5-6", "7-8", "9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-89d554ef", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-e70a0bae", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-1470fee7", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-da2d7753", "m": {}}
+{"fall": "x-2d794404", "m": {"zeit": ["laenger"]}}
+{"fall": "x-f78f1698", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-ac6e270a", "m": {"jahrgang": ["5-6", "7-8"]}}
+{"fall": "x-b3899989", "m": {}}
+{"fall": "x-ec3747ff", "m": {"jahrgang": ["3-4", "5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-572eab82", "m": {}}
+{"fall": "x-177b269c", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-702c3f52", "m": {"schulform": ["grundschule"], "jahrgang": ["1-2", "3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "x-26f4569d", "m": {}}
+{"fall": "x-cfe0ace4", "m": {}}
+{"fall": "x-a223cd0e", "m": {}}
+{"fall": "x-7adea045", "m": {"zeit": ["laenger"]}}
+{"fall": "x-bee21c39", "m": {"zeit": ["laenger"]}}
+{"fall": "x-c1b00273", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-131ebba6", "m": {}}
+{"fall": "x-d5c3154e", "m": {}}
+{"fall": "x-f44718c9", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-b5e3f009", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-0d4b4055", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-d96ceab4", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-2cac3daa", "m": {"zeit": ["kurz"]}}
+{"fall": "x-7fa64bb4", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["laenger"]}}
+{"fall": "x-12f52577", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-ca232331", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-c30b9907", "m": {}}
+{"fall": "x-d8f483fd", "m": {}}
+{"fall": "x-7561de79", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-5e94a7ba", "m": {}}
+{"fall": "x-53c47fb1", "m": {"schulform": ["grundschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-aab09269", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-ab1e18b3", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-17450933", "m": {"jahrgang": ["3-4", "5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-e7d69de0", "m": {}}
+{"fall": "x-e322d23e", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-b19df3d9", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-728bbf73", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-c354ee05", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-1c043924", "m": {}}
+{"fall": "x-03a7b043", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-58d26a53", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-5fb60175", "m": {}}
+{"fall": "x-22053937", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-6a0fbf54", "m": {}}
+{"fall": "x-a7a4cb69", "m": {}}
+{"fall": "x-a47e4bde", "m": {"jahrgang": ["5-6"], "zeit": ["laenger"]}}
+{"fall": "x-1679589d", "m": {}}
+{"fall": "x-736aa6b6", "m": {"schulform": ["hochschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-8bdc8b98", "m": {"zeit": ["laenger"]}}
+{"fall": "x-5ba5c523", "m": {}}
+{"fall": "x-e1b184a7", "m": {}}
+{"fall": "x-c842e277", "m": {}}
+{"fall": "x-10b430b9", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-a39dfbcc", "m": {"schulform": ["kita"]}}
+{"fall": "x-8918a9c8", "m": {"zeit": ["kurz"]}}
+{"fall": "x-3dab1e0b", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-55500a38", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-e8f92723", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-2583d5fb", "m": {}}
+{"fall": "x-2f59418a", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-bb075cf3", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-a22f7c9a", "m": {}}
+{"fall": "x-d825403b", "m": {}}
+{"fall": "x-28f638e9", "m": {}}
+{"fall": "x-ecadd528", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-f9bce38e", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "x-0aa114b3", "m": {}}
+{"fall": "x-38829afc", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-b7ca2a94", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-fba4cd17", "m": {}}
+{"fall": "x-6543afa1", "m": {}}
+{"fall": "x-96077d7c", "m": {}}
+{"fall": "x-fe0676f4", "m": {"jahrgang": ["7-8"], "zeit": ["kurz"]}}
+{"fall": "x-e96d2630", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-a0187d31", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-4a975bbd", "m": {}}
+{"fall": "x-e579577f", "m": {}}
+{"fall": "x-ddb26e4f", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-6a443751", "m": {}}
+{"fall": "x-42790e07", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-6fb081e5", "m": {"jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "x-8032641c", "m": {"zeit": ["laenger"]}}
+{"fall": "x-7e879363", "m": {}}
+{"fall": "x-d645e63c", "m": {}}
+{"fall": "x-83c474e6", "m": {}}
+{"fall": "x-1ca7647c", "m": {}}
+{"fall": "x-498b5911", "m": {"schulform": ["haupt-realschule"]}}
+{"fall": "x-34c1135d", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-a2c573a2", "m": {}}
+{"fall": "x-5e437c8d", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-5201c3d1", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-c9a29499", "m": {}}
+{"fall": "x-9d410547", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-d90af018", "m": {"jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "x-2b6cb5c7", "m": {"zeit": ["laenger"]}}
+{"fall": "x-7a7abdb2", "m": {}}
+{"fall": "x-7ecd9f7e", "m": {"schulform": ["gymnasium"]}}
+{"fall": "x-513ae0f9", "m": {}}
+{"fall": "x-eab2a5c5", "m": {}}
+{"fall": "x-b0a66c3c", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-4d156c99", "m": {}}
+{"fall": "x-294d80e3", "m": {}}
+{"fall": "x-c2299072", "m": {}}
+{"fall": "x-187e1ac2", "m": {"zeit": ["laenger"]}}
+{"fall": "x-602de3cb", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-24ca1e73", "m": {}}
+{"fall": "x-bd0fdbf5", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-cb0584d2", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-0e82a8b3", "m": {}}
+{"fall": "x-70689922", "m": {}}
+{"fall": "x-be57f8c5", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-85669a2e", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-2401c71e", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-df1c8084", "m": {"jahrgang": ["5-6", "7-8"]}}
+{"fall": "x-7dc44bbe", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-bf6ec9eb", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-7476c10b", "m": {"jahrgang": ["11-13", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-311c4c0b", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "x-88d4f6fc", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-a0521b2b", "m": {"zeit": ["laenger"]}}
+{"fall": "x-004ecd2e", "m": {}}
+{"fall": "x-612df96c", "m": {}}
+{"fall": "x-589b46a9", "m": {}}
+{"fall": "x-a426c3be", "m": {"schulform": ["gymnasium"], "jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-7bc0fb40", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-07042266", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-5c665cc6", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-d91676f2", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-8076c6bf", "m": {}}
+{"fall": "x-1ae15577", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-4ba0256e", "m": {}}
+{"fall": "x-230a2684", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-9ce22067", "m": {}}
+{"fall": "x-c1bbe9d3", "m": {}}
+{"fall": "x-4faaa50e", "m": {}}
+{"fall": "x-fb19171c", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-163153c5", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-b3c65613", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-f35b64d9", "m": {}}
+{"fall": "x-f1393717", "m": {}}
+{"fall": "x-65e684cf", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-260e7fe8", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-e025925a", "m": {}}
+{"fall": "x-0795b607", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-9867c642", "m": {}}
+{"fall": "x-9851a7b4", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-eae25d9f", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-2ef21a33", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-cca16f4d", "m": {"zeit": ["kurz"]}}
+{"fall": "x-d13ba0b1", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-6abfe0d0", "m": {}}
+{"fall": "x-f61da103", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-738c33ee", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-277e1dbd", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-df9ae4b8", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-55179333", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-c00282e5", "m": {"schulform": ["grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-1a014180", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-0f7f9163", "m": {"zeit": ["laenger"]}}
+{"fall": "x-fbdebc95", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-9c4d6e93", "m": {}}
+{"fall": "x-9d49a069", "m": {}}
+{"fall": "x-b4a13ef9", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-e1fda525", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-5286508a", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "x-aeec0ace", "m": {"zeit": ["laenger"]}}
+{"fall": "x-edaed133", "m": {"jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "x-c9540858", "m": {}}
+{"fall": "x-8e416949", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-e2b0f79e", "m": {}}
+{"fall": "x-f900921f", "m": {}}
+{"fall": "x-89b17b10", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-2d20872b", "m": {}}
+{"fall": "x-e277700a", "m": {}}
+{"fall": "x-440b2b51", "m": {}}
+{"fall": "x-bbad02ff", "m": {}}
+{"fall": "x-3f8ab3d7", "m": {"zeit": ["laenger"]}}
+{"fall": "x-bb99154c", "m": {"zeit": ["kurz"]}}
+{"fall": "x-ec79735a", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-ad51e1aa", "m": {}}
+{"fall": "x-a90e242d", "m": {}}
+{"fall": "x-fc288fc2", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-82d0a5f0", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-7649de33", "m": {"zeit": ["laenger"]}}
+{"fall": "x-97a73697", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-992b5260", "m": {"jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "x-050eb41a", "m": {}}
+{"fall": "x-f017284e", "m": {}}
+{"fall": "x-90a645f7", "m": {"schulform": ["kita"]}}
+{"fall": "x-8b466277", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-fd198d24", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-ca8e0619", "m": {}}
+{"fall": "x-a51c6c88", "m": {}}
+{"fall": "x-5d765724", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-5595d516", "m": {}}
+{"fall": "x-cda49c93", "m": {}}
+{"fall": "x-54a6c7c5", "m": {}}
+{"fall": "x-82c44c45", "m": {"jahrgang": ["11-13", "9-10"], "zeit": ["laenger"]}}
+{"fall": "x-d7fcd771", "m": {}}
+{"fall": "x-0b11242c", "m": {}}
+{"fall": "x-62f9beba", "m": {}}
+{"fall": "x-61c59ffc", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-ff2395b8", "m": {}}
+{"fall": "x-7a2a9fb1", "m": {}}
+{"fall": "x-b52fbe33", "m": {}}
+{"fall": "x-d35c631c", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-d13e2960", "m": {}}
+{"fall": "x-1dc09c8b", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-4580ef6c", "m": {}}
+{"fall": "x-9e3e9b1e", "m": {}}
+{"fall": "x-6dc0460a", "m": {}}
+{"fall": "x-6fc111bf", "m": {}}
+{"fall": "x-2b5c0fb9", "m": {}}
+{"fall": "x-e2f5f023", "m": {}}
+{"fall": "x-a3f4eae8", "m": {}}
+{"fall": "x-20451837", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-34515a4e", "m": {"jahrgang": ["5-6", "7-8"]}}
+{"fall": "x-bd372b90", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-1cbfcc03", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-7bdf6b22", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-08627a36", "m": {}}
+{"fall": "x-6095ff87", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-e93675a9", "m": {}}
+{"fall": "x-9a554da5", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-c9d6fa1b", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-f396b6e2", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-5fc85e30", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-f527bf57", "m": {}}
+{"fall": "x-665da350", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "x-7241ee82", "m": {}}
+{"fall": "x-42970e2a", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-55e4ab0b", "m": {"jahrgang": ["3-4", "5-6"], "zeit": ["laenger"]}}
+{"fall": "x-957ce0dd", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-cdf65474", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-30e28546", "m": {}}
+{"fall": "x-1ba87380", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-acd9a54e", "m": {}}
+{"fall": "x-34a7f5fe", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-3f0b612e", "m": {}}
+{"fall": "x-e13827d4", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-44b5a612", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-0556eb63", "m": {}}
+{"fall": "x-f7d8c798", "m": {}}
+{"fall": "x-20d0cb88", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-18006ca7", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-94177c4b", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-242b9d31", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-5999a12d", "m": {}}
+{"fall": "x-271755c6", "m": {"zeit": ["kurz"]}}
+{"fall": "x-1438897c", "m": {}}
+{"fall": "x-61eb31be", "m": {"schulform": ["grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-93faec0c", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-324a0c9a", "m": {}}
+{"fall": "x-c9e47bd5", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-6a0191cb", "m": {}}
+{"fall": "x-648ad3e4", "m": {"jahrgang": ["1-2", "3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "x-07d5888e", "m": {}}
+{"fall": "x-e76fff1a", "m": {"zeit": ["kurz"]}}
+{"fall": "x-262f16bc", "m": {}}
+{"fall": "x-24be5d7c", "m": {}}
+{"fall": "x-5ea7e66e", "m": {}}
+{"fall": "x-7064af8f", "m": {"zeit": ["laenger"]}}
+{"fall": "x-19be26ac", "m": {}}
+{"fall": "x-f1e0c9ce", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-08f881de", "m": {}}
+{"fall": "x-d1a07db0", "m": {}}
+{"fall": "x-4c44a11a", "m": {}}
+{"fall": "x-2dcc13e5", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-32a4f386", "m": {}}
+{"fall": "x-4dac1c07", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-02a10519", "m": {}}
+{"fall": "x-768a4e31", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-ea012ef8", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-a71466c6", "m": {}}
+{"fall": "x-dd196999", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-e378c8ea", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-9df00583", "m": {"jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "x-03ccbe1d", "m": {"jahrgang": ["1-2"], "zeit": ["doppelstunde"]}}
+{"fall": "x-7578c2e6", "m": {}}
+{"fall": "x-8a148310", "m": {}}
+{"fall": "x-4ee35cf4", "m": {}}
+{"fall": "x-5bf998d5", "m": {}}
+{"fall": "x-f75ee549", "m": {}}
+{"fall": "x-cff9c5b2", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-67eafa12", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-3e3232e6", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-20b6ea3b", "m": {"zeit": ["laenger"]}}
+{"fall": "x-1ddb0fd9", "m": {"zeit": ["laenger"]}}
+{"fall": "x-4bb8e402", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-1f6c0c58", "m": {}}
+{"fall": "x-ee7364a1", "m": {}}
+{"fall": "x-052303df", "m": {}}
+{"fall": "x-a986fed0", "m": {}}
+{"fall": "x-f123334f", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-962418a5", "m": {}}
+{"fall": "x-7a1c6a15", "m": {}}
+{"fall": "x-c7d9db3f", "m": {}}
+{"fall": "x-7b87f219", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-a6941468", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-7c50af29", "m": {}}
+{"fall": "x-fdab1dae", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "x-431c978e", "m": {"zeit": ["kurz"]}}
+{"fall": "x-f10f0af1", "m": {}}
+{"fall": "x-7179a43e", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-e848cf90", "m": {}}
+{"fall": "x-2e72acb9", "m": {"schulform": ["grundschule"], "zeit": ["laenger"]}}
+{"fall": "x-f26c8f7f", "m": {"jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "x-162d9b56", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-ff62beb7", "m": {}}
+{"fall": "x-c638dfa6", "m": {}}
+{"fall": "x-4eafcbe3", "m": {}}
+{"fall": "x-a4b6581c", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-a77e825e", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-29f37295", "m": {}}
+{"fall": "x-49ff20da", "m": {"zeit": ["laenger"]}}
+{"fall": "x-f1afee06", "m": {"jahrgang": ["5-6", "7-8", "9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-52893d25", "m": {}}
+{"fall": "x-9b84ef72", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-a3bf65bd", "m": {}}
+{"fall": "x-840c039c", "m": {"schulform": ["grundschule"], "zeit": ["laenger"]}}
+{"fall": "x-f3d15e9b", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-97142f34", "m": {}}
+{"fall": "x-59efa117", "m": {"jahrgang": ["1-2", "3-4"], "zeit": ["laenger"]}}
+{"fall": "x-145a6cec", "m": {}}
+{"fall": "x-cace6e53", "m": {"jahrgang": ["3-4", "5-6", "7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-4c746cd0", "m": {}}
+{"fall": "x-c746bb7a", "m": {"schulform": ["grundschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-ef444d3f", "m": {}}
+{"fall": "x-53cf6532", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-bbfbfe1f", "m": {}}
+{"fall": "x-3da0d4b5", "m": {}}
+{"fall": "x-c4c825d2", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-bac9f4ad", "m": {}}
+{"fall": "x-16062a39", "m": {}}
+{"fall": "x-2a49c1bc", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-e9b03d04", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-124dfc0e", "m": {}}
+{"fall": "x-1f60fd0f", "m": {}}
+{"fall": "x-cc73e05c", "m": {"schulform": ["gymnasium"], "jahrgang": ["5-6"]}}
+{"fall": "x-8f18e955", "m": {}}
+{"fall": "x-01a977dc", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-d765e961", "m": {"zeit": ["kurz"]}}
+{"fall": "x-0a6f2759", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-33492045", "m": {}}
+{"fall": "x-6653c568", "m": {"jahrgang": ["5-6"], "zeit": ["laenger"]}}
+{"fall": "x-450b49b5", "m": {}}
+{"fall": "x-ff059ef9", "m": {}}
+{"fall": "x-75bff90f", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-355ad9af", "m": {}}
+{"fall": "x-6ba71910", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "x-02976d50", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-e87b3173", "m": {}}
+{"fall": "x-fcc75670", "m": {}}
+{"fall": "x-2633e20e", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-5df8ced4", "m": {}}
+{"fall": "x-0cb53245", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-1a28876a", "m": {"zeit": ["laenger"]}}
+{"fall": "x-31a920f6", "m": {}}
+{"fall": "x-7961251f", "m": {}}
+{"fall": "x-9cea7f66", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-485d4e95", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-0980bb18", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-18653b12", "m": {"zeit": ["laenger"]}}
+{"fall": "x-da12b4ea", "m": {}}
+{"fall": "x-ed32b314", "m": {}}
+{"fall": "x-ef609379", "m": {}}
+{"fall": "x-d4f7bee4", "m": {"schulform": ["grundschule"], "jahrgang": ["1-2"]}}
+{"fall": "x-609d8a3a", "m": {}}
+{"fall": "x-69c12504", "m": {}}
+{"fall": "x-a2b96ed7", "m": {}}
+{"fall": "x-14e8321b", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-6af1efcd", "m": {"zeit": ["laenger"]}}
+{"fall": "x-cef8cdc3", "m": {}}
+{"fall": "x-54ae8825", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-cb6df51f", "m": {}}
+{"fall": "x-3e04edfb", "m": {}}
+{"fall": "x-3a3f3734", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-c772c7b8", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-2059a7d9", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-1e6f3c51", "m": {}}
+{"fall": "x-83066e0d", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-30e7daaf", "m": {}}
+{"fall": "x-95d8ab16", "m": {}}
+{"fall": "x-62d06001", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-7bbbc294", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-5a44082c", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-dac36ad9", "m": {}}
+{"fall": "x-6761d3d5", "m": {}}
+{"fall": "x-d98ea501", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-3b02dfbd", "m": {"jahrgang": ["5-6", "7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-beacc2fb", "m": {}}
+{"fall": "x-dba1a398", "m": {}}
+{"fall": "x-ff2c486d", "m": {}}
+{"fall": "x-d399434f", "m": {}}
+{"fall": "x-d8c092ac", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-d774af93", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-45957a06", "m": {}}
+{"fall": "x-5f399e8d", "m": {"zeit": ["laenger"]}}
+{"fall": "x-5473dc80", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-906328fa", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-5df7aebf", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-42f083aa", "m": {}}
+{"fall": "x-ccfa289d", "m": {}}
+{"fall": "x-4b272d2b", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-c5d8f88a", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-5b5bf90a", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-71d62947", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-eecc1831", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-3d322b4d", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-a34edfc0", "m": {}}
+{"fall": "x-ed940fce", "m": {"schulform": ["hochschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-8aea981e", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-5aca1b3d", "m": {}}
+{"fall": "x-e7fd7d22", "m": {}}
+{"fall": "x-43f5efb5", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-5398d16b", "m": {"zeit": ["laenger"]}}
+{"fall": "x-bbec0570", "m": {"schulform": ["grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-83b59271", "m": {}}
+{"fall": "x-00a129f4", "m": {}}
+{"fall": "x-cb4ec89f", "m": {"schulform": ["foerderschule"]}}
+{"fall": "x-fb7055d5", "m": {}}
+{"fall": "x-2edda21e", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-df860712", "m": {}}
+{"fall": "x-90fc75aa", "m": {}}
+{"fall": "x-0e99a6a9", "m": {"schulform": ["hochschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-a9cafc02", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-10d19f5f", "m": {}}
+{"fall": "x-007f3aad", "m": {"zeit": ["laenger"]}}
+{"fall": "x-2b6588e9", "m": {"jahrgang": ["5-6", "7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-8a71f4d0", "m": {}}
+{"fall": "x-c545b2f9", "m": {}}
+{"fall": "x-0e54f2d8", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-cd9391c4", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-abe2e372", "m": {}}
+{"fall": "x-80365900", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-adc7e787", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-262d4a19", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-3a209ffd", "m": {}}
+{"fall": "x-5520706a", "m": {"schulform": ["grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-9de88951", "m": {"schulform": ["haupt-realschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-219c03d6", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-f6cb9934", "m": {"zeit": ["laenger"]}}
+{"fall": "x-2b50738a", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-97abf3e9", "m": {}}
+{"fall": "x-e44b0a12", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-1b1d042a", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-12dcbdb4", "m": {"schulform": ["kita", "grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-62cb18df", "m": {"jahrgang": ["5-6"], "zeit": ["kurz"]}}
+{"fall": "x-78b246b1", "m": {}}
+{"fall": "x-ce3eb690", "m": {}}
+{"fall": "x-dce8cb68", "m": {}}
+{"fall": "x-bdbc6c93", "m": {}}
+{"fall": "x-9028524d", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-e74785fb", "m": {}}
+{"fall": "x-c368b7d0", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-b8bce419", "m": {}}
+{"fall": "x-2f2e7cfb", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-9c1c5c29", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-002b8214", "m": {}}
+{"fall": "x-8d01a3a3", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-1b8305e9", "m": {}}
+{"fall": "x-b27a456a", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-cdcff8da", "m": {"jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "x-4fa7bb09", "m": {}}
+{"fall": "x-423a87b9", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-42f098a7", "m": {"zeit": ["laenger"]}}
+{"fall": "x-0131e5de", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "x-ae6b9ac4", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-3b63cd63", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-ac2aecd8", "m": {}}
+{"fall": "x-5ae9df82", "m": {}}
+{"fall": "x-92b7cfb0", "m": {}}
+{"fall": "x-745d0c77", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-ae5d70fd", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-0e55c1e9", "m": {}}
+{"fall": "x-e770bb37", "m": {"zeit": ["kurz"]}}
+{"fall": "x-b96b8932", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-ddf65759", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-02c125ee", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-0ab9de0c", "m": {"zeit": ["laenger"]}}
+{"fall": "x-5498d240", "m": {"zeit": ["kurz"]}}
+{"fall": "x-490384d3", "m": {}}
+{"fall": "x-0997a935", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-dcad0dcf", "m": {}}
+{"fall": "x-f8482643", "m": {}}
+{"fall": "x-9ad9b8a1", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-9fa4b4d8", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-625c686c", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-707d2445", "m": {"schulform": ["grundschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-86425243", "m": {"schulform": ["gymnasium"]}}
+{"fall": "x-66e88faa", "m": {}}
+{"fall": "x-3cc35b12", "m": {}}
+{"fall": "x-f6fad8d4", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-cc2e948f", "m": {}}
+{"fall": "x-86f83055", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-1b592d88", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-ab5baa2c", "m": {}}
+{"fall": "x-f730c9fe", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-22cdcebb", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-c4f532bd", "m": {}}
+{"fall": "x-c1f60dca", "m": {}}
+{"fall": "x-16d0c75e", "m": {"jahrgang": ["5-6", "7-8", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-017029ca", "m": {}}
+{"fall": "x-83a4970b", "m": {}}
+{"fall": "x-1df46de7", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-70ffc3d0", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-8096c727", "m": {}}
+{"fall": "x-ff254198", "m": {}}
+{"fall": "x-bcdc32f8", "m": {}}
+{"fall": "x-825bd73a", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-00628974", "m": {"zeit": ["laenger"]}}
+{"fall": "x-416ababe", "m": {}}
+{"fall": "x-d824b152", "m": {"jahrgang": ["5-6", "7-8"]}}
+{"fall": "x-36b887c0", "m": {}}
+{"fall": "x-000714c3", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-b2415ffa", "m": {}}
+{"fall": "x-9469d684", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-ae9ffa00", "m": {"schulform": ["kita"]}}
+{"fall": "x-568de132", "m": {}}
+{"fall": "x-ff423ea7", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-2a049981", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-dde7009e", "m": {}}
+{"fall": "x-989d8b1c", "m": {}}
+{"fall": "x-9ff32a06", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-b9feec9a", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-1abdeaa6", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "x-21b13d32", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-2e8bd65a", "m": {}}
+{"fall": "x-b7f898f4", "m": {}}
+{"fall": "x-7257ac1c", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-7b596f4d", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-a44b5307", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-e0fdad0b", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-6e6468ef", "m": {"jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "x-0888532b", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-eabf6950", "m": {}}
+{"fall": "x-ba9fde65", "m": {}}
+{"fall": "x-d3849d0d", "m": {"zeit": ["laenger"]}}
+{"fall": "x-c0fa5d20", "m": {}}
+{"fall": "x-82de9ed3", "m": {}}
+{"fall": "x-4d3956b8", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-5dfe051c", "m": {}}
+{"fall": "x-c533e9c1", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-83d36a1e", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-da3e6a63", "m": {"jahrgang": ["11-13", "9-10"]}}
+{"fall": "x-11565197", "m": {}}
+{"fall": "x-ecf787e1", "m": {}}
+{"fall": "x-d2cee645", "m": {}}
+{"fall": "x-2f310963", "m": {}}
+{"fall": "x-4bcf8663", "m": {}}
+{"fall": "x-51b51179", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-02dd869e", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-df620331", "m": {}}
+{"fall": "x-93c83b72", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-76cf6b25", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-6127b9fa", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-89b9b480", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-58296943", "m": {}}
+{"fall": "x-ae97aac2", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-cf164e96", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-0a0cb48f", "m": {}}
+{"fall": "x-0babcea9", "m": {"zeit": ["laenger"]}}
+{"fall": "x-94451f54", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-42db8659", "m": {"zeit": ["laenger"]}}
+{"fall": "x-cf624b8f", "m": {}}
+{"fall": "x-db49e566", "m": {}}
+{"fall": "x-dad3bdc2", "m": {"schulform": ["haupt-realschule"], "jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-0119d0bd", "m": {}}
+{"fall": "x-62b4a8e2", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-04927a1f", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-e1919dc7", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-c754dbef", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-df414590", "m": {}}
+{"fall": "x-45f8cdc8", "m": {}}
+{"fall": "x-bc7d580e", "m": {}}
+{"fall": "x-0a46e31c", "m": {"zeit": ["laenger"]}}
+{"fall": "x-af6ce3a1", "m": {}}
+{"fall": "x-1a685853", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-09600ea2", "m": {"jahrgang": ["3-4"], "zeit": ["kurz"]}}
+{"fall": "x-ad6440eb", "m": {}}
+{"fall": "x-fd69f116", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-b91a84e5", "m": {}}
+{"fall": "x-f47fdb83", "m": {}}
+{"fall": "x-89c5cf1a", "m": {}}
+{"fall": "x-721c6c1e", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "x-9e3a2cb7", "m": {}}
+{"fall": "x-c8eda3fc", "m": {"schulform": ["gymnasium"], "jahrgang": ["7-8", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-c3840e80", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-19655159", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-42846e6a", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-7d91ca67", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-fd6b83a1", "m": {}}
+{"fall": "x-d8c98068", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-fe02407b", "m": {}}
+{"fall": "x-b6595aa6", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-d137e821", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-8302667b", "m": {}}
+{"fall": "x-d06aed6f", "m": {}}
+{"fall": "x-7727b289", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-5da99655", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-0d764a33", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-9e62d4aa", "m": {}}
+{"fall": "x-0b0cdb0b", "m": {}}
+{"fall": "x-e7f42a9e", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-717d69ce", "m": {}}
+{"fall": "x-11a38953", "m": {}}
+{"fall": "x-4147b95f", "m": {}}
+{"fall": "x-51d7e40d", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-8dc0d12d", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-ca7f4646", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-7a934f01", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-a5fed7fd", "m": {}}
+{"fall": "x-a4d0231a", "m": {}}
+{"fall": "x-4b133fbc", "m": {"zeit": ["laenger"]}}
+{"fall": "x-7f331b7a", "m": {"schulform": ["hochschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-4d71c0b1", "m": {}}
+{"fall": "x-2f2b3a2b", "m": {"schulform": ["kita"]}}
+{"fall": "x-378422c3", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-907a7fee", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-d2d00f9c", "m": {"jahrgang": ["3-4", "5-6", "7-8"], "zeit": ["laenger"]}}
+{"fall": "x-0c41d133", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "x-4f796513", "m": {}}
+{"fall": "x-785288b8", "m": {"schulform": ["grundschule", "foerderschule"], "jahrgang": ["3-4", "5-6"]}}
+{"fall": "x-348e5efc", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-83c1210c", "m": {}}
+{"fall": "x-e929ae3d", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["laenger"]}}
+{"fall": "x-28e817b1", "m": {"jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "x-87dc3c2c", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "x-3753d96b", "m": {"jahrgang": ["1-2", "3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "x-1f60ce2d", "m": {"zeit": ["laenger"]}}
+{"fall": "x-04adf2b0", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-a2d4934b", "m": {}}
+{"fall": "x-8dc1af27", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-adc016fa", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "x-7059ee10", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-a4c894bf", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-cd9d6cb3", "m": {}}
+{"fall": "x-385ba269", "m": {}}
+{"fall": "x-5a5d56d1", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-f76a1d40", "m": {"jahrgang": ["3-4", "5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-fe7834f3", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-5facedcb", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-43c5d6f4", "m": {}}
+{"fall": "x-1775c03d", "m": {}}
+{"fall": "x-84e9cc69", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-b09ecd91", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-140991e0", "m": {}}
+{"fall": "x-003b6277", "m": {"schulform": ["berufsschule"], "jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-fe762200", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-6a9ed19b", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "x-d12b1e61", "m": {}}
+{"fall": "x-2972fdd5", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-17d6bb5d", "m": {"zeit": ["laenger"]}}
+{"fall": "x-297d9759", "m": {}}
+{"fall": "x-6b0d74d8", "m": {}}
+{"fall": "x-95221622", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "x-efcd7951", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-af64c674", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-89817d7d", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-fdf5d895", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-c3c97433", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-6cd70d92", "m": {"jahrgang": ["5-6", "7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-6afcc250", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-c7f16d9a", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-69dac004", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-f90bde33", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-1133f5de", "m": {"zeit": ["laenger"]}}
+{"fall": "x-32da9f69", "m": {}}
+{"fall": "x-e1338f5f", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-9f9e7481", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-b5c02099", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-b48b44b4", "m": {"jahrgang": ["5-6", "7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-48efb342", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-5a04576e", "m": {"schulform": ["grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-936598a7", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-0371c317", "m": {"schulform": ["grundschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-8b8dc182", "m": {"schulform": ["grundschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-996059d4", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-2a047a3c", "m": {}}
+{"fall": "x-f98d6fc3", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-b1fd5326", "m": {"schulform": ["foerderschule"], "jahrgang": ["3-4"]}}
+{"fall": "x-b070f5f4", "m": {"schulform": ["gesamtschule"], "jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-e7934d71", "m": {}}
+{"fall": "x-7298588e", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-525c9902", "m": {}}
+{"fall": "x-5cda2c9e", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-2742e8b7", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-4d0eebe0", "m": {}}
+{"fall": "x-af4c9449", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-d4435d25", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-9c4c5b99", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-2477662e", "m": {"jahrgang": ["1-2", "3-4"]}}
+{"fall": "x-0524a277", "m": {"schulform": ["haupt-realschule"]}}
+{"fall": "x-8a3fd3d0", "m": {}}
+{"fall": "x-67fc0b53", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-2c6d03a5", "m": {"schulform": ["grundschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-c417a145", "m": {}}
+{"fall": "x-6b85d39c", "m": {"zeit": ["laenger"]}}
+{"fall": "x-d82f2a2c", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-f60706b1", "m": {"schulform": ["gymnasium"], "jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-18aad156", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-32dd1bcf", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-9a970ed6", "m": {}}
+{"fall": "x-49f3f826", "m": {"schulform": ["foerderschule"], "jahrgang": ["1-2"], "zeit": ["doppelstunde"]}}
+{"fall": "x-33eecf35", "m": {}}
+{"fall": "x-89ee4368", "m": {}}
+{"fall": "x-056dabaf", "m": {"jahrgang": ["1-2", "3-4"]}}
+{"fall": "x-67319f04", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-e0dc0021", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-aee53afc", "m": {"jahrgang": ["5-6", "7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-8ffbeecc", "m": {"zeit": ["laenger"]}}
+{"fall": "x-b69b00b2", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "x-ccf0d05b", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-8851a5c3", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-72c44349", "m": {}}
+{"fall": "x-16423fed", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-b6289ec6", "m": {}}
+{"fall": "x-d490c48f", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-ceb2204c", "m": {}}
+{"fall": "x-b1e14cbe", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-8ac5934e", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-a594e632", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-cf54ba44", "m": {"jahrgang": ["5-6", "7-8"], "zeit": ["laenger"]}}
+{"fall": "x-67ea8e30", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "x-a794a045", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-b5b73a12", "m": {}}
+{"fall": "x-fd047563", "m": {}}
+{"fall": "x-adcebc32", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-265b8d9d", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-9944e67e", "m": {"schulform": ["grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-7c04cd00", "m": {}}
+{"fall": "x-ee07016e", "m": {"jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "x-0ed80cf5", "m": {"schulform": ["grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-4b8afba5", "m": {}}
+{"fall": "x-3cd7e61c", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-e7d83eaa", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-c5dc6ca9", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-0c46af87", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-887370db", "m": {}}
+{"fall": "x-0dfffcf5", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-15accc7e", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-9750986d", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-f13e445f", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-50ed8312", "m": {}}
+{"fall": "x-e035400c", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-ee76561a", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-775a0433", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-2d86dc7d", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "x-3019a1a9", "m": {}}
+{"fall": "x-0ac8a15f", "m": {}}
+{"fall": "x-bf209fc7", "m": {"jahrgang": ["1-2"], "zeit": ["doppelstunde"]}}
+{"fall": "x-ee5f0de1", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-c090de5f", "m": {"jahrgang": ["11-13"], "zeit": ["doppelstunde"]}}
+{"fall": "x-61b481cd", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-d8d3897b", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-43f3890e", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-1961e8a3", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-77401f52", "m": {"zeit": ["laenger"]}}
+{"fall": "x-e0fc83ad", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-2d736035", "m": {}}
+{"fall": "x-adffef42", "m": {"schulform": ["kita"], "zeit": ["einzelstunde"]}}
+{"fall": "x-dc1e2426", "m": {"jahrgang": ["11-13", "7-8", "9-10"]}}
+{"fall": "x-69e877f6", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-4fea07ec", "m": {}}
+{"fall": "x-3c6eac1e", "m": {}}
+{"fall": "x-7c590ed7", "m": {"schulform": ["gymnasium"]}}
+{"fall": "x-4d630354", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-603ac1bf", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-2c06eb7c", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-bebb2ec8", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-9fec758f", "m": {}}
+{"fall": "x-f3f745fd", "m": {}}
+{"fall": "x-553d257e", "m": {}}
+{"fall": "x-e3708012", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-784fab5f", "m": {"zeit": ["laenger"]}}
+{"fall": "x-a61d7adf", "m": {}}
+{"fall": "x-0201f489", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-ae71709e", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-bf26bb68", "m": {"jahrgang": ["5-6", "7-8"]}}
+{"fall": "x-581c8d73", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"]}}
+{"fall": "x-63fd2553", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-86663941", "m": {"schulform": ["gymnasium"], "jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-ef669b70", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-ce389724", "m": {}}
+{"fall": "x-ed29ad51", "m": {}}
+{"fall": "x-e776f65d", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-272b664b", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-a48f099d", "m": {"zeit": ["laenger"]}}
+{"fall": "x-dd2a8af7", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-28c0ef27", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-6c644ce2", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-60d5df32", "m": {"schulform": ["gymnasium"], "jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "x-ba5fb562", "m": {"zeit": ["laenger"]}}
+{"fall": "x-5cfda59d", "m": {}}
+{"fall": "x-8c000796", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-bd9c14b4", "m": {}}
+{"fall": "x-1abf7b60", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-9d922b9f", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-5282f0da", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-5d6d7b84", "m": {"schulform": ["haupt-realschule"], "jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "x-59d843a5", "m": {}}
+{"fall": "x-793ac5b9", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-43b84aba", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-02a64ecd", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-c91ce1c1", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-631640fa", "m": {"schulform": ["gymnasium"], "jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "x-ecf6c447", "m": {}}
+{"fall": "x-651dbdf4", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-9ab292d0", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-3d068bb4", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-45949c81", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-ed82d7bd", "m": {"zeit": ["laenger"]}}
+{"fall": "x-28f00b42", "m": {}}
+{"fall": "x-50c97866", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-1280a722", "m": {"schulform": ["kita"], "zeit": ["doppelstunde"]}}
+{"fall": "x-0be3d3fa", "m": {}}
+{"fall": "x-2cfedc5d", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-649bd74a", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-5b8167a8", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-dc9ee18c", "m": {}}
+{"fall": "x-f85717a9", "m": {"zeit": ["laenger"]}}
+{"fall": "x-5a499f8c", "m": {"jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "x-cce58eb1", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-da55cb63", "m": {"jahrgang": ["3-4", "5-6", "7-8"]}}
+{"fall": "x-cedc5876", "m": {}}
+{"fall": "x-4cc00249", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-6e7d095c", "m": {}}
+{"fall": "x-03d1db84", "m": {"schulform": ["gymnasium"]}}
+{"fall": "x-770e3c32", "m": {"schulform": ["berufsschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-062a7e4e", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-1745911f", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-2cd091f7", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-01ff5d99", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-ae1343ac", "m": {}}
+{"fall": "x-19819304", "m": {"schulform": ["gymnasium"], "jahrgang": ["11-13"], "zeit": ["einzelstunde"]}}
+{"fall": "x-3ec208a8", "m": {}}
+{"fall": "x-2e89a05a", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-2e76a8ce", "m": {}}
+{"fall": "x-e0b3b151", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-8cd46ba2", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-32755b68", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "x-3d00fe2c", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-06417ed9", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-9353d150", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-0a59c7fa", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-6a85372f", "m": {"jahrgang": ["3-4", "5-6"]}}
+{"fall": "x-ff9cccb6", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-8ffb2cdc", "m": {"schulform": ["gymnasium"]}}
+{"fall": "x-81af476e", "m": {"schulform": ["grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-338e1706", "m": {}}
+{"fall": "x-277433bb", "m": {}}
+{"fall": "x-4a5e1e35", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "x-ea802f91", "m": {}}
+{"fall": "x-672bd869", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-cb458910", "m": {"zeit": ["laenger"]}}
+{"fall": "x-692443df", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-bb33b4e0", "m": {}}
+{"fall": "x-66bb78d6", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-32d479e9", "m": {}}
+{"fall": "x-b2f8c81e", "m": {}}
+{"fall": "x-a7b4c970", "m": {}}
+{"fall": "x-26174ef9", "m": {}}
+{"fall": "x-9dc2e7c9", "m": {}}
+{"fall": "x-f25a528d", "m": {}}
+{"fall": "x-d9124e95", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-068e4a10", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-7db064d3", "m": {}}
+{"fall": "x-9145a0a2", "m": {}}
+{"fall": "x-49fb9d76", "m": {}}
+{"fall": "x-11364b05", "m": {}}
+{"fall": "x-aef750bb", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "x-6e2a5aed", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-55f5f076", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-eb538fda", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-d57a6ca8", "m": {}}
+{"fall": "x-ae271339", "m": {}}
+{"fall": "x-cbfe210a", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-86de823c", "m": {}}
+{"fall": "x-cbf1d25d", "m": {}}
+{"fall": "x-383545a3", "m": {}}
+{"fall": "x-1233bdba", "m": {"jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "x-a4ce5c31", "m": {}}
+{"fall": "x-82b35978", "m": {}}
+{"fall": "x-3e171f75", "m": {}}
+{"fall": "x-bb64d728", "m": {}}
+{"fall": "x-20bb6ef3", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-08355608", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "x-2a9e7d28", "m": {"jahrgang": ["7-8"], "zeit": ["kurz"]}}
+{"fall": "x-c2451ee2", "m": {}}
+{"fall": "x-92cad7f1", "m": {}}
+{"fall": "x-3e7b653e", "m": {}}
+{"fall": "x-eb31faef", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-011bec45", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-23072bfa", "m": {"zeit": ["kurz"]}}
+{"fall": "x-2369d0aa", "m": {"zeit": ["kurz"]}}
+{"fall": "x-7b986272", "m": {}}
+{"fall": "x-5a143576", "m": {}}
+{"fall": "x-c3ee8dfb", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-65093157", "m": {}}
+{"fall": "x-ce56b546", "m": {}}
+{"fall": "x-493702fc", "m": {}}
+{"fall": "x-752396d8", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-d2fe5fce", "m": {}}
+{"fall": "x-c1d645cb", "m": {"zeit": ["kurz"]}}
+{"fall": "x-82f02190", "m": {}}
+{"fall": "x-c9584e53", "m": {}}
+{"fall": "x-7ae7f2a4", "m": {}}
+{"fall": "x-c838a53f", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-7bdf7d5f", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "x-8473fcf1", "m": {"zeit": ["laenger"]}}
+{"fall": "x-64a0f732", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-cf8e714e", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-6c333ad7", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-6dfb4034", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-067bc235", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-67a18360", "m": {"schulform": ["hochschule"], "jahrgang": ["5-6"]}}
+{"fall": "x-8d0e2463", "m": {"zeit": ["laenger"]}}
+{"fall": "x-d6baecce", "m": {}}
+{"fall": "x-b9901044", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-62b74498", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-d71c85b9", "m": {}}
+{"fall": "x-95d6b8b0", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-6a0b07a2", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-75eeff1d", "m": {}}
+{"fall": "x-6f4205ba", "m": {}}
+{"fall": "x-933d322a", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-8b2c6152", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-f79a0f7d", "m": {}}
+{"fall": "x-5a1793d2", "m": {}}
+{"fall": "x-f292064e", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-36aadcc2", "m": {}}
+{"fall": "x-1b94579e", "m": {}}
+{"fall": "x-fb8e5d53", "m": {}}
+{"fall": "x-312f69b1", "m": {}}
+{"fall": "x-a531bf90", "m": {"jahrgang": ["3-4"], "zeit": ["doppelstunde"]}}
+{"fall": "x-fc9cfdd7", "m": {"zeit": ["kurz"]}}
+{"fall": "x-e55c7ec2", "m": {}}
+{"fall": "x-1fceb332", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-8cc5b2e5", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-3e3eb673", "m": {}}
+{"fall": "x-0a2b7e70", "m": {"jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "x-2021cc3d", "m": {}}
+{"fall": "x-613f32ed", "m": {}}
+{"fall": "x-206cd8e9", "m": {}}
+{"fall": "x-e58723fe", "m": {}}
+{"fall": "x-00449581", "m": {"zeit": ["laenger"]}}
+{"fall": "x-61d61270", "m": {}}
+{"fall": "x-3ecf7226", "m": {}}
+{"fall": "x-0a027c2d", "m": {}}
+{"fall": "x-802003e7", "m": {}}
+{"fall": "x-1634af6a", "m": {}}
+{"fall": "x-ee57258b", "m": {"zeit": ["kurz"]}}
+{"fall": "x-b82316dc", "m": {"zeit": ["kurz"]}}
+{"fall": "x-f6fd9239", "m": {}}
+{"fall": "x-6977dfdd", "m": {}}
+{"fall": "x-6fdeabb6", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-94ed5a7c", "m": {}}
+{"fall": "x-06db861b", "m": {}}
+{"fall": "x-df9c1c8d", "m": {}}
+{"fall": "x-f05c8e7a", "m": {}}
+{"fall": "x-1cf07752", "m": {"zeit": ["kurz"]}}
+{"fall": "x-056cbbd2", "m": {"zeit": ["kurz"]}}
+{"fall": "x-c3d30922", "m": {}}
+{"fall": "x-64988e8a", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-2ba0cbcf", "m": {}}
+{"fall": "x-6f10dec3", "m": {}}
+{"fall": "x-b2ab3f7e", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-b214fb47", "m": {}}
+{"fall": "x-96e0093d", "m": {}}
+{"fall": "x-3b0050a3", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-f78c2217", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-1307a413", "m": {}}
+{"fall": "x-fcf3a6b2", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-4c9f0507", "m": {}}
+{"fall": "x-c1d8fb58", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-ee6667a7", "m": {}}
+{"fall": "x-0cf6f471", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-eb9fff93", "m": {}}
+{"fall": "x-a3d801a5", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-7815883d", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-07fdb908", "m": {"zeit": ["laenger"]}}
+{"fall": "x-0e98ef54", "m": {}}
+{"fall": "x-6027bbab", "m": {"schulform": ["gymnasium"]}}
+{"fall": "x-aad93d89", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-04f48ffa", "m": {}}
+{"fall": "x-7d7e92cc", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-e44258da", "m": {}}
+{"fall": "x-69067530", "m": {}}
+{"fall": "x-d6124684", "m": {"jahrgang": ["11-13", "7-8", "9-10"]}}
+{"fall": "x-0090f684", "m": {}}
+{"fall": "x-dfbcf412", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-c890f084", "m": {}}
+{"fall": "x-fc1895f5", "m": {}}
+{"fall": "x-a9709660", "m": {}}
+{"fall": "x-d96d178a", "m": {}}
+{"fall": "x-c60ccd41", "m": {}}
+{"fall": "x-fac28bf0", "m": {"zeit": ["kurz"]}}
+{"fall": "x-179facf1", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-b03eea2e", "m": {"zeit": ["kurz"]}}
+{"fall": "x-0d72c24b", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-aafef76c", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-8650c6f4", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-19041256", "m": {}}
+{"fall": "x-681d0717", "m": {}}
+{"fall": "x-a5444aaf", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"]}}
+{"fall": "x-0cf8eb78", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "x-e963abf9", "m": {}}
+{"fall": "x-3f09e075", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-977d3b97", "m": {}}
+{"fall": "x-9bdae4c6", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-e0778793", "m": {}}
+{"fall": "x-cab78dbb", "m": {}}
+{"fall": "x-dc1b7629", "m": {}}
+{"fall": "x-d9314519", "m": {}}
+{"fall": "x-ef5726bf", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-86aa2c32", "m": {"jahrgang": ["7-8"], "zeit": ["kurz"]}}
+{"fall": "x-7499e3ab", "m": {}}
+{"fall": "x-5f15328b", "m": {}}
+{"fall": "x-2affc29c", "m": {}}
+{"fall": "x-c05bb0cf", "m": {}}
+{"fall": "x-d160cad4", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-88948f8d", "m": {}}
+{"fall": "x-ab9bd0ad", "m": {"jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "x-ec172750", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-a9d28778", "m": {}}
+{"fall": "x-3f6129be", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-8242afdc", "m": {"zeit": ["kurz"]}}
+{"fall": "x-d71c3a56", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-1cf90361", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-bdb370cf", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-4750bac4", "m": {}}
+{"fall": "x-bc6865da", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-66050233", "m": {}}
+{"fall": "x-333c36fe", "m": {}}
+{"fall": "x-4d212320", "m": {"jahrgang": ["11-13", "9-10"]}}
+{"fall": "x-135f65e5", "m": {}}
+{"fall": "x-a8e91e48", "m": {"schulform": ["kita"]}}
+{"fall": "x-1f76c3c9", "m": {"jahrgang": ["5-6", "7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-df8838e9", "m": {}}
+{"fall": "x-923868b0", "m": {"schulform": ["gymnasium"], "jahrgang": ["9-10"]}}
+{"fall": "x-a8d9db94", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-605d041e", "m": {}}
+{"fall": "x-cbd0d223", "m": {}}
+{"fall": "x-9af264bc", "m": {}}
+{"fall": "x-33082f95", "m": {}}
+{"fall": "x-50ba5777", "m": {}}
+{"fall": "x-1ee4f11e", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-0d4ae29c", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-c4b50776", "m": {}}
+{"fall": "x-1f4971bc", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-8d8fed8a", "m": {}}
+{"fall": "x-0d685b66", "m": {}}
+{"fall": "x-1b9f9a2a", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-0efd33f3", "m": {}}
+{"fall": "x-d5640b53", "m": {}}
+{"fall": "x-de533975", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-019766d8", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-65ac8c3c", "m": {}}
+{"fall": "x-0940847b", "m": {}}
+{"fall": "x-452e3432", "m": {}}
+{"fall": "x-94ca2c67", "m": {"jahrgang": ["11-13"]}}
+{"fall": "x-173cbed6", "m": {"schulform": ["gymnasium"], "jahrgang": ["9-10"]}}
+{"fall": "x-a437cdc5", "m": {"jahrgang": ["5-6", "7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-17f34386", "m": {}}
+{"fall": "x-44dd4f68", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-fd3720a3", "m": {}}
+{"fall": "x-92fba980", "m": {"schulform": ["grundschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-2b337f82", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-9cf7cdbd", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-a22cea75", "m": {}}
+{"fall": "x-093c9151", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-fc7f40f8", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-f2f0a596", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-dd453c7e", "m": {}}
+{"fall": "x-f36b2135", "m": {}}
+{"fall": "x-94113c22", "m": {}}
+{"fall": "x-983ac994", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-1666ea6f", "m": {}}
+{"fall": "x-362fd31f", "m": {"zeit": ["laenger"]}}
+{"fall": "x-34f0523b", "m": {}}
+{"fall": "x-dac162f1", "m": {"schulform": ["haupt-realschule"]}}
+{"fall": "x-a73b3f65", "m": {}}
+{"fall": "x-81f97743", "m": {}}
+{"fall": "x-87d23952", "m": {}}
+{"fall": "x-8fa1b186", "m": {}}
+{"fall": "x-3fab1fd2", "m": {}}
+{"fall": "x-5d80baea", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-f63d8e38", "m": {}}
+{"fall": "x-00ff2a9a", "m": {}}
+{"fall": "x-a9845541", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-192bf77f", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-e9ffba12", "m": {}}
+{"fall": "x-559140cc", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-0c633521", "m": {}}
+{"fall": "x-a90dcfe8", "m": {"schulform": ["haupt-realschule"]}}
+{"fall": "x-8aa17254", "m": {}}
+{"fall": "x-884ef657", "m": {}}
+{"fall": "x-090dd828", "m": {}}
+{"fall": "x-4e83fea8", "m": {"zeit": ["laenger"]}}
+{"fall": "x-cbf7fbb5", "m": {}}
+{"fall": "x-72c5b476", "m": {}}
+{"fall": "x-ed0599df", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-bb01d24a", "m": {}}
+{"fall": "x-b7020b6e", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-e80ca95f", "m": {}}
+{"fall": "x-98b08686", "m": {}}
+{"fall": "x-c2bc7e42", "m": {}}
+{"fall": "x-4c1c73c6", "m": {}}
+{"fall": "x-fc2a8317", "m": {}}
+{"fall": "x-94c4a56d", "m": {}}
+{"fall": "x-fffe7ea9", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-23dc8918", "m": {"zeit": ["kurz"]}}
+{"fall": "x-f9fc6090", "m": {}}
+{"fall": "x-7e8e3ae8", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-fe06db9e", "m": {}}
+{"fall": "x-fb2e3364", "m": {}}
+{"fall": "x-a3beb4c6", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-3e4d22c0", "m": {}}
+{"fall": "x-43436ffa", "m": {}}
+{"fall": "x-8389fb44", "m": {}}
+{"fall": "x-5bc16df6", "m": {}}
+{"fall": "x-483dd6a0", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-e3d9cb04", "m": {"schulform": ["grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-d1fa56c1", "m": {}}
+{"fall": "x-d4e05c22", "m": {}}
+{"fall": "x-7676c567", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-18754b1d", "m": {}}
+{"fall": "x-b4ee748f", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"]}}
+{"fall": "x-da44c7e1", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-358ba8f1", "m": {}}
+{"fall": "x-d83cd048", "m": {}}
+{"fall": "x-cadb1d7d", "m": {"schulform": ["kita"]}}
+{"fall": "x-ed0e7a7b", "m": {}}
+{"fall": "x-1b98bb7e", "m": {}}
+{"fall": "x-b71f6784", "m": {}}
+{"fall": "x-61bc754e", "m": {}}
+{"fall": "x-48723e3d", "m": {}}
+{"fall": "x-c1d2c266", "m": {}}
+{"fall": "x-60926c23", "m": {}}
+{"fall": "x-01bb65f9", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-f81a8d24", "m": {}}
+{"fall": "x-b53f1e86", "m": {}}
+{"fall": "x-bd538c71", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-6b2a8bb5", "m": {}}
+{"fall": "x-b6ee1f29", "m": {}}
+{"fall": "x-2bd0dfd6", "m": {}}
+{"fall": "x-a341bfab", "m": {}}
+{"fall": "x-e087ec51", "m": {}}
+{"fall": "x-d1f6c230", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-20c368d5", "m": {}}
+{"fall": "x-a3bb2710", "m": {}}
+{"fall": "x-b23fb22e", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-919da2fa", "m": {}}
+{"fall": "x-0f1f2893", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-edf08de2", "m": {}}
+{"fall": "x-1b1dfd2d", "m": {}}
+{"fall": "x-0cc53e46", "m": {}}
+{"fall": "x-5697e882", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-683f1ee7", "m": {}}
+{"fall": "x-bfb2ebc8", "m": {}}
+{"fall": "x-1f1b0bc7", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-fc679b2f", "m": {}}
+{"fall": "x-9da3a686", "m": {}}
+{"fall": "x-1a832df3", "m": {}}
+{"fall": "x-28f478d6", "m": {}}
+{"fall": "x-cc69e03d", "m": {}}
+{"fall": "x-5c1a54d9", "m": {}}
+{"fall": "x-ac9c6bca", "m": {}}
+{"fall": "x-296f5120", "m": {"zeit": ["kurz"]}}
+{"fall": "x-fa941fbe", "m": {}}
+{"fall": "x-214a8342", "m": {}}
+{"fall": "x-de80101c", "m": {}}
+{"fall": "x-61efa49e", "m": {}}
+{"fall": "x-687c5264", "m": {}}
+{"fall": "x-11b7b99e", "m": {}}
+{"fall": "x-7c75d709", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-d5986038", "m": {}}
+{"fall": "x-93480fb4", "m": {}}
+{"fall": "x-7f3deef1", "m": {}}
+{"fall": "x-c6779b0f", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-e344f59e", "m": {}}
+{"fall": "x-629a6865", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-6f168e44", "m": {}}
+{"fall": "x-520025c7", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-14f9856b", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-c2c93569", "m": {}}
+{"fall": "x-95a1d7af", "m": {}}
+{"fall": "x-2016062c", "m": {}}
+{"fall": "x-c3cbf83c", "m": {}}
+{"fall": "x-6fbf33cb", "m": {}}
+{"fall": "x-9974204a", "m": {}}
+{"fall": "x-57c5c16b", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-6e78b43f", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-c226c5e3", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-31d9d693", "m": {}}
+{"fall": "x-29e703be", "m": {}}
+{"fall": "x-2ca6d682", "m": {}}
+{"fall": "x-2e8b8df4", "m": {}}
+{"fall": "x-97acb567", "m": {}}
+{"fall": "x-9bf11380", "m": {}}
+{"fall": "x-5b8dfc08", "m": {}}
+{"fall": "x-723738df", "m": {}}
+{"fall": "x-d4ef6960", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-52840274", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-fbda9cb8", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-b4092c30", "m": {}}
+{"fall": "x-18d18163", "m": {}}
+{"fall": "x-5c6b2093", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-4d49a91d", "m": {}}
+{"fall": "x-3cc5f543", "m": {"jahrgang": ["11-13", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-321eddfb", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-5140cae6", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-7ca2f61f", "m": {}}
+{"fall": "x-95c16335", "m": {}}
+{"fall": "x-bb7c1dfe", "m": {"jahrgang": ["11-13", "7-8", "9-10"]}}
+{"fall": "x-87dfe35e", "m": {}}
+{"fall": "x-d396709c", "m": {}}
+{"fall": "x-b075c8e8", "m": {}}
+{"fall": "x-3549cb4e", "m": {}}
+{"fall": "x-97e0b8cb", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-d3c63159", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-9853ae80", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-1bb497c2", "m": {}}
+{"fall": "x-8650b975", "m": {}}
+{"fall": "x-4ff5df4b", "m": {}}
+{"fall": "x-e4be7855", "m": {}}
+{"fall": "x-55df15da", "m": {}}
+{"fall": "x-f805fdf7", "m": {}}
+{"fall": "x-824f4bda", "m": {}}
+{"fall": "x-6825bbdf", "m": {}}
+{"fall": "x-67d825fa", "m": {}}
+{"fall": "x-c5b41689", "m": {}}
+{"fall": "x-37102cfe", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-b03d0bee", "m": {}}
+{"fall": "x-42153a8c", "m": {"jahrgang": ["1-2", "3-4"]}}
+{"fall": "x-0e0fdb64", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-54d01aef", "m": {}}
+{"fall": "x-3ed0b4b6", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-a3e8c16a", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-dcf74f24", "m": {}}
+{"fall": "x-2d9ec3a5", "m": {}}
+{"fall": "x-0ad2b9cb", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-ba1424c9", "m": {}}
+{"fall": "x-38c2a6d6", "m": {}}
+{"fall": "x-0d704db3", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-a4fe6d27", "m": {}}
+{"fall": "x-624f267d", "m": {}}
+{"fall": "x-76f40abf", "m": {}}
+{"fall": "x-bb5f2d3f", "m": {}}
+{"fall": "x-cd036f1f", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-a3660aff", "m": {}}
+{"fall": "x-18e61e7b", "m": {}}
+{"fall": "x-32ef7846", "m": {}}
+{"fall": "x-c7bdb0a1", "m": {}}
+{"fall": "x-2762d6eb", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-d0df6f0a", "m": {}}
+{"fall": "x-ae614ff3", "m": {}}
+{"fall": "x-59a991e2", "m": {}}
+{"fall": "x-14e51a2b", "m": {}}
+{"fall": "x-298f2c17", "m": {}}
+{"fall": "x-eeed1af7", "m": {}}
+{"fall": "x-cb55d198", "m": {}}
+{"fall": "x-b33f5795", "m": {}}
+{"fall": "x-0ed5f2da", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-43be4f2e", "m": {}}
+{"fall": "x-87bd8e82", "m": {}}
+{"fall": "x-110fc129", "m": {}}
+{"fall": "x-57d73b32", "m": {}}
+{"fall": "x-93ca0660", "m": {}}
+{"fall": "x-729a3433", "m": {}}
+{"fall": "x-14a7a62d", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-1a470c83", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-dcecacf0", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-6137e439", "m": {}}
+{"fall": "x-4a7725a1", "m": {}}
+{"fall": "x-38e19d14", "m": {}}
+{"fall": "x-3160bd70", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-bf43e767", "m": {}}
+{"fall": "x-e883f79a", "m": {}}
+{"fall": "x-45382bdc", "m": {}}
+{"fall": "x-ef5622cd", "m": {"jahrgang": ["5-6", "7-8"]}}
+{"fall": "x-93e6be46", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-36d479c6", "m": {}}
+{"fall": "x-de583af4", "m": {}}
+{"fall": "x-cc92a9e2", "m": {"schulform": ["foerderschule"], "jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-6fa3cec4", "m": {}}
+{"fall": "x-613fefd1", "m": {}}
+{"fall": "x-4b44fd4b", "m": {}}
+{"fall": "x-6e7daf46", "m": {}}
+{"fall": "x-7e425908", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-d73943c5", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-c5aa9728", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-bd6ec914", "m": {}}
+{"fall": "x-bd50e24a", "m": {}}
+{"fall": "x-763a607e", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-79fe6bc9", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-e3b8067a", "m": {}}
+{"fall": "x-44febbad", "m": {}}
+{"fall": "x-eb06089b", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-627500fc", "m": {}}
+{"fall": "x-77d0bb80", "m": {}}
+{"fall": "x-5521bca9", "m": {}}
+{"fall": "x-60e2db79", "m": {}}
+{"fall": "x-35924538", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-042489da", "m": {}}
+{"fall": "x-21b0f8ab", "m": {}}
+{"fall": "x-054417fc", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-f47f4aac", "m": {}}
+{"fall": "x-23624bd9", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-0f3749c1", "m": {}}
+{"fall": "x-abcf83f2", "m": {}}
+{"fall": "x-550d2b6a", "m": {"schulform": ["kita"]}}
+{"fall": "x-84ec5b5e", "m": {"schulform": ["kita"]}}
+{"fall": "x-913ec93e", "m": {}}
+{"fall": "x-1b2f23bc", "m": {"zeit": ["kurz"]}}
+{"fall": "x-3fb21970", "m": {"zeit": ["kurz"]}}
+{"fall": "x-5fac0b1f", "m": {}}
+{"fall": "x-05eddcf0", "m": {"jahrgang": ["11-13"]}}
+{"fall": "x-734a63d4", "m": {}}
+{"fall": "x-cf29d68e", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-1c85d414", "m": {}}
+{"fall": "x-981e6825", "m": {"schulform": ["grundschule"], "zeit": ["kurz"]}}
+{"fall": "x-b3560c5a", "m": {}}
+{"fall": "x-63c49bd5", "m": {}}
+{"fall": "x-88a0ff4f", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-2ef078ec", "m": {}}
+{"fall": "x-cba72301", "m": {}}
+{"fall": "x-8a487478", "m": {}}
+{"fall": "x-45d8d44a", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"]}}
+{"fall": "x-2f32b0ba", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-55417a01", "m": {}}
+{"fall": "x-01eb68d2", "m": {}}
+{"fall": "x-fd09fff4", "m": {}}
+{"fall": "x-091dc24c", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-7da0c9f0", "m": {}}
+{"fall": "x-a07bd97f", "m": {"zeit": ["kurz"]}}
+{"fall": "x-c0d8a1fc", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-d165cbb7", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-f88ff821", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-23d168b6", "m": {}}
+{"fall": "x-25adf414", "m": {"schulform": ["kita"]}}
+{"fall": "x-bf9b61d6", "m": {}}
+{"fall": "x-817ed066", "m": {"jahrgang": ["5-6", "7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-70bae8ec", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-68231815", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-22e7524b", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-e718631e", "m": {"schulform": ["hochschule"], "zeit": ["laenger"]}}
+{"fall": "x-ec816306", "m": {}}
+{"fall": "x-b923ddc9", "m": {"schulform": ["haupt-realschule"], "jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "x-7c706663", "m": {"schulform": ["foerderschule"], "jahrgang": ["7-8"]}}
+{"fall": "x-7a31d96b", "m": {}}
+{"fall": "x-13fd5a87", "m": {}}
+{"fall": "x-cde21ae2", "m": {}}
+{"fall": "x-53a42b33", "m": {"zeit": ["laenger"]}}
+{"fall": "x-84711f0a", "m": {}}
+{"fall": "x-58867878", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-c21236e3", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-32de72b3", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-26a86869", "m": {}}
+{"fall": "x-28aeb9b3", "m": {"jahrgang": ["5-6"], "zeit": ["laenger"]}}
+{"fall": "x-b15722a4", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-96de994f", "m": {}}
+{"fall": "x-d74daab1", "m": {}}
+{"fall": "x-4817fcb9", "m": {}}
+{"fall": "x-64e9173f", "m": {}}
+{"fall": "x-75c0bad2", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-f1b07fa0", "m": {}}
+{"fall": "x-6f3d2cd2", "m": {}}
+{"fall": "x-a796f535", "m": {"jahrgang": ["3-4", "5-6"]}}
+{"fall": "x-e439fd18", "m": {}}
+{"fall": "x-b9517d78", "m": {"jahrgang": ["5-6"], "zeit": ["laenger"]}}
+{"fall": "x-7af4a6af", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-6c90d976", "m": {"zeit": ["laenger"]}}
+{"fall": "x-7f5f3aca", "m": {"zeit": ["laenger"]}}
+{"fall": "x-b2b98fe1", "m": {}}
+{"fall": "x-e84db6cb", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-0086fcb9", "m": {}}
+{"fall": "x-2ca03702", "m": {}}
+{"fall": "x-6dcd7e35", "m": {}}
+{"fall": "x-aeb21d3d", "m": {}}
+{"fall": "x-c1d9c003", "m": {}}
+{"fall": "x-d91cac78", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-47a37350", "m": {}}
+{"fall": "x-45c20d4e", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-23cc44fb", "m": {}}
+{"fall": "x-23691f03", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["laenger"]}}
+{"fall": "x-b38ec820", "m": {}}
+{"fall": "x-a8b3d0a4", "m": {}}
+{"fall": "x-f07ad68b", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-c8d69775", "m": {}}
+{"fall": "x-aa596332", "m": {}}
+{"fall": "x-bcef63f3", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-b15a86f5", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "x-c7a639f7", "m": {"jahrgang": ["11-13", "7-8", "9-10"]}}
+{"fall": "x-e4a0e92c", "m": {"schulform": ["grundschule"], "jahrgang": ["3-4"], "zeit": ["einzelstunde"]}}
+{"fall": "x-0bf5454f", "m": {"jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "x-19f0794e", "m": {}}
+{"fall": "x-32ae1ff2", "m": {}}
+{"fall": "x-ef85c6f7", "m": {"jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "x-9f692aa8", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-ea466692", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-0f0a7106", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-54bddf32", "m": {}}
+{"fall": "x-cb3abf55", "m": {}}
+{"fall": "x-5e273445", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-84d5840b", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-a22d368e", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-79317c4c", "m": {"jahrgang": ["3-4", "5-6"]}}
+{"fall": "x-7f5a916c", "m": {}}
+{"fall": "x-52729f22", "m": {}}
+{"fall": "x-a4f045c8", "m": {"jahrgang": ["7-8", "9-10"]}}
+{"fall": "x-7c068461", "m": {"schulform": ["gymnasium"], "zeit": ["laenger"]}}
+{"fall": "x-ebc08704", "m": {}}
+{"fall": "x-0a68eff3", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-e84b86af", "m": {}}
+{"fall": "x-21ca89c4", "m": {}}
+{"fall": "x-c7d86323", "m": {}}
+{"fall": "x-66d0ebd2", "m": {"jahrgang": ["3-4", "5-6"]}}
+{"fall": "x-693661cb", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-4525d495", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-0f37ce53", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-877aca72", "m": {}}
+{"fall": "x-3c254d9a", "m": {"schulform": ["grundschule"], "jahrgang": ["1-2"]}}
+{"fall": "x-87f52bea", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-d9438c6f", "m": {}}
+{"fall": "x-6c1a3393", "m": {}}
+{"fall": "x-116d516b", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-6f27f9b8", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "x-42fd4afe", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-0469e089", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-1ba0de57", "m": {}}
+{"fall": "x-ee25eeed", "m": {"schulform": ["grundschule"], "zeit": ["laenger"]}}
+{"fall": "x-a0c16574", "m": {}}
+{"fall": "x-a5dc53db", "m": {}}
+{"fall": "x-1207d5c8", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-ffe3cea2", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-ee1c5ce4", "m": {"jahrgang": ["1-2"], "zeit": ["laenger"]}}
+{"fall": "x-3e3ba737", "m": {}}
+{"fall": "x-b8b3f020", "m": {}}
+{"fall": "x-d1b6cb70", "m": {"schulform": ["grundschule"], "jahrgang": ["1-2"]}}
+{"fall": "x-9983c814", "m": {"schulform": ["berufsschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-3caf2aee", "m": {}}
+{"fall": "x-1c16c626", "m": {}}
+{"fall": "x-023ec222", "m": {}}
+{"fall": "x-03136762", "m": {"zeit": ["kurz"]}}
+{"fall": "x-06db8cb1", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-06fe6578", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-074cf9f1", "m": {"zeit": ["kurz"]}}
+{"fall": "x-d87ccb39", "m": {}}
+{"fall": "x-04dae794", "m": {}}
+{"fall": "x-07d0dd71", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-0bf6da0d", "m": {}}
+{"fall": "x-0d0acc7a", "m": {"zeit": ["kurz"]}}
+{"fall": "x-1249dc18", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-1380a3c4", "m": {}}
+{"fall": "x-14d22a84", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-183adf2a", "m": {}}
+{"fall": "x-401996cd", "m": {}}
+{"fall": "x-d7df8b6e", "m": {"jahrgang": ["3-4", "5-6", "7-8"]}}
+{"fall": "x-0bcc2352", "m": {"schulform": ["kita"]}}
+{"fall": "x-0000bd7b", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-2b85c5ba", "m": {"zeit": ["kurz"]}}
+{"fall": "x-2db2b224", "m": {}}
+{"fall": "x-32ce917a", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-3590038c", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-367f41d4", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-1a10a3cb", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-1d112536", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-1e31d6b8", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-1f4caf47", "m": {}}
+{"fall": "x-20164688", "m": {"zeit": ["kurz"]}}
+{"fall": "x-213cda74", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-2222178c", "m": {"zeit": ["kurz"]}}
+{"fall": "x-22d0617b", "m": {}}
+{"fall": "x-3d779dfb", "m": {"zeit": ["kurz"]}}
+{"fall": "x-3e9e9a6d", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-418dc491", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-3a074a9c", "m": {}}
+{"fall": "x-3ad323eb", "m": {}}
+{"fall": "x-4683483b", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-47024c42", "m": {"zeit": ["kurz"]}}
+{"fall": "x-4b39de43", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-23378fa8", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-255b75ab", "m": {"zeit": ["kurz"]}}
+{"fall": "x-261d62dd", "m": {}}
+{"fall": "x-419d1a90", "m": {"zeit": ["kurz"]}}
+{"fall": "x-447f060e", "m": {"zeit": ["kurz"]}}
+{"fall": "x-459ca1f3", "m": {"zeit": ["kurz"]}}
+{"fall": "x-4c650307", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-4ca78aef", "m": {}}
+{"fall": "x-4f3668df", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-500e0439", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-51af3a70", "m": {"zeit": ["kurz"]}}
+{"fall": "x-52ebdc13", "m": {}}
+{"fall": "x-537ef0bb", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-55e49214", "m": {"zeit": ["kurz"]}}
+{"fall": "x-6562ff00", "m": {"zeit": ["kurz"]}}
+{"fall": "x-6632191a", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-6693cb28", "m": {"zeit": ["kurz"]}}
+{"fall": "x-6781075a", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-689d6bc1", "m": {"zeit": ["kurz"]}}
+{"fall": "x-6912d518", "m": {"zeit": ["kurz"]}}
+{"fall": "x-6db320e0", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-6dcfa6b4", "m": {"zeit": ["kurz"]}}
+{"fall": "x-71286830", "m": {}}
+{"fall": "x-74cde0ae", "m": {"zeit": ["kurz"]}}
+{"fall": "x-7635ec45", "m": {"zeit": ["kurz"]}}
+{"fall": "x-7e5c585a", "m": {"zeit": ["kurz"]}}
+{"fall": "x-840a33b5", "m": {"zeit": ["kurz"]}}
+{"fall": "x-78fac6d5", "m": {"zeit": ["kurz"]}}
+{"fall": "x-7c4bb190", "m": {}}
+{"fall": "x-7d9dfc8e", "m": {"zeit": ["kurz"]}}
+{"fall": "x-8c5069e0", "m": {"zeit": ["kurz"]}}
+{"fall": "x-907f1821", "m": {"zeit": ["kurz"]}}
+{"fall": "x-913a8169", "m": {"zeit": ["kurz"]}}
+{"fall": "x-9233a2ea", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-924764ee", "m": {"zeit": ["kurz"]}}
+{"fall": "x-87b7b5cd", "m": {"zeit": ["kurz"]}}
+{"fall": "x-886407a1", "m": {}}
+{"fall": "x-89cd2ebf", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-8b1653e7", "m": {"zeit": ["kurz"]}}
+{"fall": "x-59e3cca0", "m": {"zeit": ["kurz"]}}
+{"fall": "x-5a149e2b", "m": {"zeit": ["kurz"]}}
+{"fall": "x-93ee53ae", "m": {"zeit": ["kurz"]}}
+{"fall": "x-98c89698", "m": {"zeit": ["kurz"]}}
+{"fall": "x-9bff7570", "m": {"zeit": ["kurz"]}}
+{"fall": "x-a5ef0464", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-a659c403", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-a8898faa", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-9df77624", "m": {"zeit": ["kurz"]}}
+{"fall": "x-5e88faf7", "m": {"zeit": ["kurz"]}}
+{"fall": "x-5f23e4dd", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-603cc145", "m": {}}
+{"fall": "x-9cf61e18", "m": {}}
+{"fall": "x-b3aca738", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-b712e932", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-b7d3c97b", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-b81bac87", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-c6885ba9", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-c694e14a", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-c6d8ea0b", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-c7531090", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-c75cf28e", "m": {"zeit": ["kurz"]}}
+{"fall": "x-c77e314f", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-c8d8bebd", "m": {}}
+{"fall": "x-cb65091a", "m": {"zeit": ["kurz"]}}
+{"fall": "x-cbf993bd", "m": {"zeit": ["kurz"]}}
+{"fall": "x-bbabe573", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-bf9cccd2", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-d14486ed", "m": {"zeit": ["kurz"]}}
+{"fall": "x-d1c45477", "m": {}}
+{"fall": "x-df13fc27", "m": {"zeit": ["kurz"]}}
+{"fall": "x-cd6bdc63", "m": {}}
+{"fall": "x-ce77da15", "m": {}}
+{"fall": "x-cf5d5c97", "m": {}}
+{"fall": "x-00ad141a", "m": {}}
+{"fall": "x-f39bcf19", "m": {}}
+{"fall": "x-f5be7d16", "m": {}}
+{"fall": "x-e2473ebf", "m": {"zeit": ["kurz"]}}
+{"fall": "x-e3039bd4", "m": {}}
+{"fall": "x-e8bd74e3", "m": {}}
+{"fall": "x-e986d4ed", "m": {}}
+{"fall": "x-ea964be0", "m": {}}
+{"fall": "x-04b4ce80", "m": {}}
+{"fall": "x-06527937", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-0aca89bb", "m": {"zeit": ["kurz"]}}
+{"fall": "x-0b37a265", "m": {"jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "x-0e922f74", "m": {}}
+{"fall": "x-0ec62601", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-0ff6acb8", "m": {}}
+{"fall": "x-103f0d03", "m": {}}
+{"fall": "x-08587412", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-09df8409", "m": {}}
+{"fall": "x-0a76b086", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-0d42df13", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-0dce0dc3", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-0dd1cd04", "m": {"zeit": ["laenger"]}}
+{"fall": "x-0ddb9ab8", "m": {"zeit": ["laenger"]}}
+{"fall": "x-156a2799", "m": {}}
+{"fall": "x-15d86bb3", "m": {"zeit": ["laenger"]}}
+{"fall": "x-16f646b9", "m": {}}
+{"fall": "x-108aab08", "m": {}}
+{"fall": "x-10d3be5a", "m": {}}
+{"fall": "x-1159f599", "m": {}}
+{"fall": "x-1876442e", "m": {"jahrgang": ["5-6"], "zeit": ["laenger"]}}
+{"fall": "x-19d324c0", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-1a12f104", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-1a6639a0", "m": {"jahrgang": ["1-2"], "zeit": ["laenger"]}}
+{"fall": "x-1aa932cc", "m": {}}
+{"fall": "x-234c17d8", "m": {}}
+{"fall": "x-236830c1", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-24fecd8f", "m": {"zeit": ["laenger"]}}
+{"fall": "x-259297d2", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-26e19941", "m": {"zeit": ["laenger"]}}
+{"fall": "x-27e1245f", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-28576d41", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "x-2fcf16f5", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-2fe89692", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-32c63938", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-378c2018", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-3a02ee22", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-2a221301", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-2b6be44d", "m": {"schulform": ["foerderschule"]}}
+{"fall": "x-3d5db76a", "m": {"schulform": ["foerderschule"]}}
+{"fall": "x-3d660373", "m": {}}
+{"fall": "x-40c91fd4", "m": {}}
+{"fall": "x-41ed39c4", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-1e43d371", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-1e5ee22a", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-44db0ee0", "m": {}}
+{"fall": "x-44eb290c", "m": {"zeit": ["laenger"]}}
+{"fall": "x-3f50b283", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-3fcfda62", "m": {"schulform": ["berufsschule"], "zeit": ["laenger"]}}
+{"fall": "x-3ffcdfc9", "m": {}}
+{"fall": "x-4011ebdf", "m": {"schulform": ["gymnasium"], "jahrgang": ["11-13"]}}
+{"fall": "x-4e61e788", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-4ec83803", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-4ef4d9cf", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-4f25f18d", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-4cab2da3", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-488133e9", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-48971489", "m": {}}
+{"fall": "x-495269c1", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-4ace7a98", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-43bebd9f", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-44404e1c", "m": {}}
+{"fall": "x-4f931966", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-4fa95796", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-504fe8ee", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-51163831", "m": {}}
+{"fall": "x-515ec6c1", "m": {"schulform": ["grundschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-5280c0ea", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-53d761ea", "m": {}}
+{"fall": "x-55634bf6", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-5c9817a9", "m": {"jahrgang": ["5-6"], "zeit": ["laenger"]}}
+{"fall": "x-5d0cd4eb", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-5dc32b6c", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-607b2d99", "m": {"schulform": ["gymnasium"], "jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "x-619955f6", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-61ab07be", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-62e279ad", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-5a12c2a0", "m": {}}
+{"fall": "x-5a433149", "m": {}}
+{"fall": "x-66c7311b", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-6761c06a", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-742377bc", "m": {"jahrgang": ["5-6"], "zeit": ["einzelstunde"]}}
+{"fall": "x-74653a7d", "m": {}}
+{"fall": "x-748d5b8a", "m": {"schulform": ["foerderschule"], "zeit": ["einzelstunde"]}}
+{"fall": "x-780eb34d", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-79f08091", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-7a346d37", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-749d0cd0", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-768ff724", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-76d0e68d", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-76d3e651", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-770adb6c", "m": {}}
+{"fall": "x-7bc4fd4a", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-7cd78897", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-7d97906e", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-7dacd667", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-81b7b133", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-81ea3233", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-8209ebea", "m": {"jahrgang": ["3-4"]}}
+{"fall": "x-82d78ba6", "m": {}}
+{"fall": "x-832221a0", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-8f956aca", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-90b8edd4", "m": {}}
+{"fall": "x-93bfe2fb", "m": {}}
+{"fall": "x-95ab3483", "m": {}}
+{"fall": "x-9f481571", "m": {"schulform": ["foerderschule"]}}
+{"fall": "x-98b3f4d8", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["laenger"]}}
+{"fall": "x-99dfb1ba", "m": {"zeit": ["kurz"]}}
+{"fall": "x-a52c0777", "m": {}}
+{"fall": "x-a7334214", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-a8e4e5e3", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-b5f2679b", "m": {}}
+{"fall": "x-a10ef434", "m": {"zeit": ["laenger"]}}
+{"fall": "x-a129c137", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-a20ee190", "m": {}}
+{"fall": "x-a9c4baf7", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-aadc13e8", "m": {}}
+{"fall": "x-b74aeb16", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-b98dd086", "m": {}}
+{"fall": "x-c50b83b5", "m": {}}
+{"fall": "x-c672b243", "m": {"schulform": ["grundschule"], "jahrgang": ["1-2"], "zeit": ["einzelstunde"]}}
+{"fall": "x-bb0bf723", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-bb266cd9", "m": {"schulform": ["gymnasium"], "jahrgang": ["11-13"]}}
+{"fall": "x-be5eba54", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-c93cbed3", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-d45546d0", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-d46d45ef", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-d241f3c6", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-d9ed16f7", "m": {"jahrgang": ["5-6"], "zeit": ["doppelstunde"]}}
+{"fall": "x-da916342", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-daa26d43", "m": {"zeit": ["laenger"]}}
+{"fall": "x-e9dd6f60", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-eaf6e7ee", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-ed78908b", "m": {}}
+{"fall": "x-edbecd98", "m": {"zeit": ["kurz"]}}
+{"fall": "x-edff7d12", "m": {"zeit": ["laenger"]}}
+{"fall": "x-db8d0af6", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-dc8b6b4b", "m": {}}
+{"fall": "x-de30f6fa", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-dec232de", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-dfd254ae", "m": {"schulform": ["haupt-realschule"], "jahrgang": ["9-10"], "zeit": ["laenger"]}}
+{"fall": "x-e28028ad", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-e3d06a45", "m": {"jahrgang": ["5-6", "7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-e42eaef7", "m": {}}
+{"fall": "x-e6088d6b", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-e7f4bddb", "m": {"zeit": ["laenger"]}}
+{"fall": "x-fde98735", "m": {"zeit": ["kurz"]}}
+{"fall": "x-ebd43b6b", "m": {"jahrgang": ["7-8"]}}
+{"fall": "x-ee8565e1", "m": {}}
+{"fall": "x-eef79de7", "m": {"jahrgang": ["7-8"], "zeit": ["laenger"]}}
+{"fall": "x-f1cf909d", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-f28b5ef2", "m": {}}
+{"fall": "x-f8451c14", "m": {}}
+{"fall": "x-f32a9d2f", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-f37d1c81", "m": {"zeit": ["laenger"]}}
+{"fall": "x-70d3a71b", "m": {}}
+{"fall": "x-7ebee150", "m": {"schulform": ["hochschule"]}}
+{"fall": "x-15144fbf", "m": {"schulform": ["gymnasium", "haupt-realschule"]}}
+{"fall": "x-eeb02e99", "m": {}}
+{"fall": "x-47c59110", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-3e7e7c20", "m": {"jahrgang": ["5-6"]}}
+{"fall": "x-d4ff850c", "m": {}}
+{"fall": "x-1fa32843", "m": {"schulform": ["berufsschule"]}}
+{"fall": "x-5c0f57f8", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-397e1dc2", "m": {}}
+{"fall": "x-65783ef4", "m": {"jahrgang": ["1-2"]}}
+{"fall": "x-cccf4a64", "m": {}}
+{"fall": "x-7e2021de", "m": {}}
+{"fall": "x-00666a71", "m": {"jahrgang": ["7-8"], "zeit": ["einzelstunde"]}}
+{"fall": "x-a77456da", "m": {}}
+{"fall": "x-bc51283a", "m": {"schulform": ["grundschule"]}}
+{"fall": "x-bafa09d6", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-7af9d82d", "m": {"schulform": ["kita", "grundschule"], "zeit": ["doppelstunde"]}}
+{"fall": "x-69fa73b7", "m": {"jahrgang": ["9-10"]}}
+{"fall": "x-b078bf56", "m": {"jahrgang": ["7-8"], "zeit": ["doppelstunde"]}}
+{"fall": "x-ba5df348", "m": {"jahrgang": ["7-8", "9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-56bd1a8e", "m": {"zeit": ["doppelstunde"]}}
+{"fall": "x-12e0af66", "m": {}}
+{"fall": "x-655b7e2b", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-df88b995", "m": {"zeit": ["kurz"]}}
+{"fall": "x-a907b4b5", "m": {"zeit": ["laenger"]}}
+{"fall": "x-09fd1067", "m": {}}
+{"fall": "x-301504e1", "m": {"zeit": ["einzelstunde"]}}
+{"fall": "x-dee79695", "m": {"jahrgang": ["3-4"], "zeit": ["laenger"]}}
+{"fall": "x-737e2e97", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}
+{"fall": "x-4e65462e", "m": {"jahrgang": ["9-10"], "zeit": ["einzelstunde"]}}
+{"fall": "x-04a19422", "m": {}}
+{"fall": "x-38f82ed8", "m": {}}
+{"fall": "x-f1126236", "m": {"jahrgang": ["9-10"], "zeit": ["doppelstunde"]}}

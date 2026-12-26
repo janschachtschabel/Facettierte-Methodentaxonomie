@@ -230,7 +230,8 @@ export const SZENARIO_FACETTEN = [
   { id: 'lesson.product', label: 'Produkt der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'stundenprodukt' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
   { id: 'lesson.function', label: 'Funktion der Stunde im Lernweg', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'stundenfunktion' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
   { id: 'lesson.social_form', label: 'Sozialform der Hauptarbeit', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'sozialform' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
-  { id: 'lesson.pre_phase', label: 'Vorlauf vor der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'vorlauf' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' }
+  { id: 'lesson.pre_phase', label: 'Vorlauf vor der Stunde', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'vorlauf' }, anmerkung: 'Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.' },
+  { id: 'lesson.approach_family', label: 'Ansatzfamilie der Stunde', werttyp: 'code', vokabular: { quelle: 'ansatzregister' }, anmerkung: 'Didaktischer Ansatz des Registers, der die Stunde als Ganzes prägt (26.12.2026); zählt in den Ansatzvorschlägen neben den Merkmalen zur Hälfte und wählt keine Kette.' }
 ];
 
 /**
@@ -292,7 +293,8 @@ export const ANFRAGEVERTRAG = [
   { feld: 'stundenprodukt', facette: 'lesson.product', traeger: 'szenario', w_felder: ['ueberpruefung'] },
   { feld: 'stundenfunktion', facette: 'lesson.function', traeger: 'szenario', w_felder: ['lernziele'] },
   { feld: 'sozialform', facette: 'lesson.social_form', traeger: 'szenario', w_felder: ['methode'] },
-  { feld: 'vorlauf', facette: 'lesson.pre_phase', traeger: 'szenario', w_felder: ['zeit'] }
+  { feld: 'vorlauf', facette: 'lesson.pre_phase', traeger: 'szenario', w_felder: ['zeit'] },
+  { feld: 'ansatzfamilie', facette: 'lesson.approach_family', traeger: 'szenario', w_felder: ['methode'] }
 ];
 
 /**

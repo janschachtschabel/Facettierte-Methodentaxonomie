@@ -1905,6 +1905,16 @@
       },
       "anmerkung": "Stundenmerkmal (Kettenfix 2026-12-17): beschreibt die Hauptarbeit der Stunde, nicht Methoden; ab drei gesetzten Stundenmerkmalen wählt es mit Zielart und Lernhandlung die Kette. Bezug zu Methodenmerkmalen über skos:relatedMatch an den Werten.",
       "traeger": "szenario"
+    },
+    {
+      "id": "lesson.approach_family",
+      "label": "Ansatzfamilie der Stunde",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "ansatzregister"
+      },
+      "anmerkung": "Didaktischer Ansatz des Registers, der die Stunde als Ganzes prägt (26.12.2026); zählt in den Ansatzvorschlägen neben den Merkmalen zur Hälfte und wählt keine Kette.",
+      "traeger": "szenario"
     }
   ],
   "anfragevertrag": [
@@ -2389,6 +2399,14 @@
       "traeger": "szenario",
       "w_felder": [
         "zeit"
+      ]
+    },
+    {
+      "feld": "ansatzfamilie",
+      "facette": "lesson.approach_family",
+      "traeger": "szenario",
+      "w_felder": [
+        "methode"
       ]
     }
   ],

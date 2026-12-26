@@ -629,6 +629,8 @@ export interface FmtData {
   kettenwerte?: import('./kettenwerte.js').Kettenwerte;
   /** Didactic approaches suggested from the same features (data/ansatzwerte.json). */
   ansatzwerte?: import('./ansatzwerte.js').Ansatzwerte;
+  /** Approach families of the register: values of the request field ansatzfamilie. */
+  ansatzfamilien?: import('./ansatzwerte.js').Ansatzfamilie[];
   /** Method choice from features (data/methodenwerte.json, 2026-12-25); applies from three set lesson features. */
   methodenwerte?: import('./methodenwerte.js').Methodenwerte;
   ketten: Funktionskette[];
@@ -779,6 +781,8 @@ export interface MatchRequest {
    */
   merkmaleAusText?: boolean | string[];
   ansatz?: string | string[];
+  /** Didactic approach of the register named directly (up to two ids, or keiner): counts half in ansatzVorschlaege. */
+  ansatzfamilie?: string | string[];
   lernfunktion?: string | string[];
   anleitung?: string | string[];
   engagement?: string | string[];
@@ -1000,7 +1004,7 @@ export interface AblaufMatchResult extends MatchHead {
    * Up to two didactic approaches of the register (GET /api/ansaetze) that suit the lesson features, best first, with the
    * features that speak for them. A hint next to the plan: they change neither sequence nor methods.
    */
-  ansatzVorschlaege?: Array<{ id: string; label: string; p: number; gruende: string[] }>;
+  ansatzVorschlaege?: Array<{ id: string; label: string; p: number; gruende: string[]; genannt?: true }>;
   /** Large forms that suit the features of the request, best first (only with at least three lesson features). */
   grossformen?: GrossformVorschlag[];
   /**
@@ -1042,6 +1046,8 @@ export interface CatalogBundle {
   kettenwerte?: import('./kettenwerte.js').Kettenwerte;
   /** Didactic approaches suggested from the same features (data/ansatzwerte.json). */
   ansatzwerte?: import('./ansatzwerte.js').Ansatzwerte;
+  /** Approach families of the register: values of the request field ansatzfamilie. */
+  ansatzfamilien?: import('./ansatzwerte.js').Ansatzfamilie[];
   /** Method choice from features (data/methodenwerte.json, 2026-12-25); applies from three set lesson features. */
   methodenwerte?: import('./methodenwerte.js').Methodenwerte;
   ketten: Funktionskette[];

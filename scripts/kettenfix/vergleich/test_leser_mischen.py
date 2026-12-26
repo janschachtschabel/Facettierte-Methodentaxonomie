@@ -24,6 +24,12 @@ class Mischen(unittest.TestCase):
         faelle = [([{'a': 1.0}, {'a': 1.0}], 'a')] * 4
         self.assertEqual(L.waehle(faelle, L.raster(2)), (0.5, 0.5))
 
+    def test_verteilung_liest_alle_drei_formen(self):
+        self.assertEqual(L.verteilung({'m': {'a': ['x', 'wörtlich']}}, 'a'), {'x': 1.0})
+        self.assertEqual(L.verteilung({'m': {'a': [['x', 0.7], ['y', 0.2]]}}, 'a'), {'x': 0.7, 'y': 0.2})
+        self.assertEqual(L.verteilung({'a': {'top3': [['x', 0.9]]}}, 'a'), {'x': 0.9})
+        self.assertEqual(L.verteilung({'m': {}}, 'a'), {})
+
 
 if __name__ == '__main__':
     unittest.main()
