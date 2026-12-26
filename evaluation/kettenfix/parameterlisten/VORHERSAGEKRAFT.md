@@ -108,3 +108,27 @@ sollten an mehreren Lesern lernen und „keines“ wie eine fehlende Angabe beha
 
 In 119 von 704 Testfällen nennt Opus eine Kette, die die Musterlösung nicht führt. Blind verglichen geben Fable 5.2 in 25 und Sonnet 5.6 in 23 von 40 Fällen Opus den Vorzug
 (`../widerspruch/ERGEBNIS.md`). Der Vorsprung ist nicht gesichert, aber die Musterlösung ist in diesen Fällen nicht der bessere Maßstab. Kein menschliches Urteil.
+
+## Nachtrag: Fach, Schulform, Jahrgang und Zeit; Material, Problemstruktur und Aktivitätsmodus
+
+Diese Punkte aus Jans Listen fehlten in der ersten Messung. Fach und Fachbereich kommen aus den Metadaten der Quelle, die Bildungsstufe aus der Lesung der WLO-Fälle,
+Schulform, Jahrgang und Zeit aus festen Mustern im Text (`rahmen_lesen.py`; Stichprobe von 30 Fällen: Schulform und Jahrgang ohne Fehler, Zeit einmal falsch, einmal übersehen).
+Gleiches Verfahren wie zuvor, gemessen an den Fällen mit Quelle (`rahmen_messen.py`, `endgueltig/rahmen.json`). „Allein“ und „zusätzlich“ stammen aus dem Auswahlteil.
+Ohne jede Angabe passt die häufigste Kette in 21 % (Fälle mit Fach: 23 %).
+
+| Merkmal | bekannt in | allein | zusätzlich zu den neun |
+|---|---|---|---|
+| Fach | 82 % | 45,5 % | +0,1 (−0,7 bis 1,0) |
+| Fachbereich | 82 % | 33,6 % | +0,4 (−0,3 bis 1,2) |
+| Bildungsstufe | 85 % der WLO-Fälle | 18,3 % | +0,3 (−0,2 bis 0,9) |
+| Jahrgang | 31 % | 19,7 % | −0,1 (−0,5 bis 0,3) |
+| Schulform | 16 % | 16,3 % | −0,2 (−0,6 bis 0,2) |
+| Zeitbudget | 48 % | 18,4 % | +0,2 (−0,3 bis 0,7) |
+| Material | 81 % | 32,0 % | +0,8 (0,0 bis 1,5) |
+| Problemstruktur | 96 % | 28,8 % | +0,4 (−0,1 bis 1,0) |
+| Aktivitätsmodus | 91 % | 27,1 % | +0,3 (−0,2 bis 0,8) |
+
+Der Rahmen einer Stunde sagt die Kette kaum voraus. Das Fach sagt für sich viel, aber nichts, was die neun Merkmale nicht schon sagen. Material, Problemstruktur und
+Aktivitätsmodus bringen zusammen über alle 2.518 Fälle +0,8 Punkte (0,2 bis 1,5) zu den neun. Sind die neun bestätigten neuen Merkmale schon dabei, bleibt davon nichts:
++0,1 (−0,3 bis 0,6). Die Merkmalsliste für die nächste Beschriftung bleibt deshalb bei den neun bestätigten. Fach, Stufe und Zeit wirken in der App weiter dort, wo sie hingehören:
+bei der Auswahl der Methoden und den Zeitgrenzen.

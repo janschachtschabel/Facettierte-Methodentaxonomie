@@ -8,6 +8,7 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 - stabil (S…): 200 Fälle aus alle, Zufall mit Seed 77.
 - TZ, TZH, TK: **die 710 Testfälle** (470 WLO, 240 geschriebene), Auftrag TEST-AUFTRAG.md. Nur zur Messung: nie ins Training, nichts
   an ihnen auswählen. `anweisung-Z.md`: Z-AUFTRAG.md (acht Merkmale); TK mit anweisung-K.md (erste und zweite Kette).
+- rahmen: 2.518 Trainingsfälle, Schulform, Jahrgang und Zeit aus festen Mustern im Text (`rahmen_lesen.py`), kein Modell.
 - Seeds: Mischung der sortierten Kennungen je Lauf.
 - `anweisung-K.md`: unverändert aus der getrennten Kettenlesung (38 Ketten). `anweisung-KP.md`: profil-AUFTRAG.md und darunter
   profil-erlaubt.json. `anweisung-N.md`: llm/neun-merkmale-grundlage-AUFTRAG.md. P1 bis P3: die Dateien im Ordner darüber.
