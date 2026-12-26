@@ -44,5 +44,13 @@ class Katalog(unittest.TestCase):
         self.assertEqual(len(t.splitlines()), 2 + len(P.katalog()['abgleich']))
 
 
+class Bestaetigt(unittest.TestCase):
+    def test_block_z_fasst_die_acht_bestaetigten_zusammen(self):
+        text, erlaubt = P.anweisung('Z')
+        self.assertEqual(sorted(erlaubt), sorted(P.BESTAETIGT))
+        self.assertIn('- `verfahren`', text)
+        self.assertNotIn('anforderungsbereich', text)
+
+
 if __name__ == '__main__':
     unittest.main()

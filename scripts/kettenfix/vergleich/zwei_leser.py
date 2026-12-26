@@ -27,7 +27,9 @@ def halb(a, b):
 
 
 def vorhersage(v, merkmale):
-    return {k: [x for x in v[k]['top3'] if x[0] != 'keine-angabe'] for k in merkmale if v.get(k)}
+    """Merkmale mit mehreren Werten tragen je nach Lauf alle Wahrscheinlichkeiten (p) statt der drei stärksten; die App zählt ab 0,01."""
+    werte = lambda x: x['top3'] if 'top3' in x else [(w, p) for w, p in x['p'].items() if p >= 0.01]
+    return {k: [x for x in werte(v[k]) if x[0] != 'keine-angabe'] for k in merkmale if v.get(k)}
 
 
 def sonnet_ansatz(lesung):

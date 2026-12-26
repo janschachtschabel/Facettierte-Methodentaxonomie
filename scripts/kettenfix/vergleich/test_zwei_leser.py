@@ -17,6 +17,9 @@ class Ansatz(unittest.TestCase):
         v['ansatz']['top3'] = [['forschend', .4], ['keine-angabe', .3]]
         self.assertEqual(vorhersage(v, ['zielart', 'ansatz']), {'zielart': [['a', 1.0]], 'ansatz': [['forschend', .4]]})
 
+    def test_vorhersage_mit_allen_wahrscheinlichkeiten_ab_einem_prozent(self):
+        self.assertEqual(vorhersage({'ansatz': {'werte': [], 'p': {'offen': .2, 'uebung': .004}}}, ['ansatz']), {'ansatz': [('offen', .2)]})
+
     def test_sonnet_ansatz(self):
         self.assertEqual(sonnet_ansatz({'m': {'ansatz': [['forschend', 'offen'], 2]}}), {'ansatz': [('forschend', 1), ('offen', 1)]})
         self.assertEqual(sonnet_ansatz({'m': {'ansatz': None}}), {'ansatz': []})

@@ -14,7 +14,9 @@ import sys
 from merkmale_messen import E
 
 ORDNER = os.path.join(E, 'parameterlisten')
-BLOECKE = ('P1', 'P2', 'P3')
+BLOECKE = ('P1', 'P2', 'P3', 'Z')
+# Bestätigt an getrennten Fällen (auswahl-bestaetigung.json), dazu der Ansatz, den es schon gibt. Block Z liest sie in einem Aufruf.
+BESTAETIGT = ('facharbeitsweise', 'lernprozess', 'verfahren', 'diskurs', 'strittigkeit', 'wissensart', 'kompetenzbereich', 'praxis')
 KOPF = '''# Auftrag: weitere Merkmale einer Unterrichtsstunde lesen, Block {block} (26.12.2026)
 
 Jeder TEXT ist die Anfrage einer Lehrkraft. Bestimme je Merkmal höchstens einen Wert aus der Liste, für die Stunde als Ganzes, und gib die
@@ -33,7 +35,7 @@ def katalog():
 
 def anweisung(block):
     """(Auftragstext, {Merkmal: erlaubte Werte}) eines Leseblocks; die letzte Zeile ist ein gültiges Beispiel."""
-    merkmale = [x for x in katalog()['kandidaten'] if x['block'] == block]
+    merkmale = [x for x in katalog()['kandidaten'] if (x['id'] in BESTAETIGT if block == 'Z' else x['block'] == block)]
     zeilen = [KOPF.format(block=block)]
     for x in merkmale:
         zeilen.append(f'- `{x["id"]}` ({x["frage"]})')
