@@ -87,7 +87,8 @@ describe('Taxonomie-Vollausnutzung: Felder, Bloom/DQR, Ranking und Auszeichnungs
     expect(mitBloom).toBe(methoden.length);
     expect(mitDqr).toBe(0);
     expect(mitSchrift).toBeGreaterThanOrEqual(150);
-    expect(mitRaum).toBeGreaterThanOrEqual(170);
+    // 2026-12-26: 15 Methoden verlangten einen Schreibplatz, den sie nicht brauchen (KORREKTUREN.md); leer heißt „kein besonderer Bedarf“.
+    expect(mitRaum).toBeGreaterThanOrEqual(160);
     expect(mitFachArt).toBeGreaterThanOrEqual(9);
     expect(mitSequenz).toBeGreaterThanOrEqual(270);
     expect(mitBetreuung).toBeGreaterThanOrEqual(30);

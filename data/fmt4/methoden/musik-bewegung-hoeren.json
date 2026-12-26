@@ -577,7 +577,7 @@
     },
     {
       "facette": "sequencing.order",
-      "wert": "instruktion-vor-problem",
+      "wert": "problem-vor-instruktion",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
@@ -897,6 +897,34 @@
       "datum": "2026-12-16",
       "anlass": "300-Szenarien-Benchmark (ketten-fix): Schließung von Kataloglücken in Primarstufe Kl. 1–4, Hochschule und Erwachsenenbildung (Branch-Aufnahme 2026-12-14); vervollständigt 2026-12-16 (Facetten, Komposition, Evidenz, Quellen, Darstellung, Kuration)",
       "freigabe": "Aufnahme aus Branch ketten-fix-v2-sprint, von Jan beauftragt 2026-12-16"
-    }
+    },
+    "korrekturen_4_0": [
+      {
+        "id": "KM-reihenfolge",
+        "facette": "sequencing.order",
+        "vorher": [
+          "instruktion-vor-problem"
+        ],
+        "nachher": [
+          "problem-vor-instruktion"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          54
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "sequencing.order",
+            "wert": "instruktion-vor-problem",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "entscheidung:claude",
+            "entschieden_von": "claude"
+          }
+        ]
+      }
+    ]
   }
 }

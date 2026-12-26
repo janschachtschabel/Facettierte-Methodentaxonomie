@@ -236,6 +236,15 @@
     },
     {
       "facette": "assessment.norm",
+      "wert": "bn-sozial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "assessment.norm",
       "wert": "bn-kriterial",
       "rolle": "angebot",
       "stand": "aktiv",
@@ -323,6 +332,15 @@
       "stand": "aktiv",
       "review": "entwurf",
       "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "task.structure",
@@ -1021,6 +1039,58 @@
         "freigegeben": "2026-12-11",
         "entschieden_von": "claude",
         "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): Anlass „kreativ“ (Prototyping-Aufgabe); die Spezialisierung bleibt; fehlt der Anlass in der Anfrage, rückt die Methode weiter nach hinten."
+      },
+      {
+        "id": "KM-anforderungsbereich",
+        "facette": "task.demand_level",
+        "vorher": [
+          "afb2"
+        ],
+        "nachher": [
+          "afb2",
+          "afb3"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          33
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.demand_level",
+            "wert": "afb2",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
+      },
+      {
+        "id": "KM-bezugsnorm",
+        "facette": "assessment.norm",
+        "vorher": [
+          "bn-kriterial"
+        ],
+        "nachher": [
+          "bn-sozial",
+          "bn-kriterial"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          23
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "assessment.norm",
+            "wert": "bn-kriterial",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

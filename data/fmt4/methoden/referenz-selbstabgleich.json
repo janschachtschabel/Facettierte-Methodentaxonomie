@@ -447,11 +447,12 @@
     },
     {
       "facette": "evidence.method",
-      "wert": "evidence.response",
+      "wert": "evidence.work_sample",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     }
   ],
   "komposition": {
@@ -606,6 +607,33 @@
       "datum": "2026-12-23",
       "anlass": "Clusterprüfung 19, Beispiel B6-00500. Zeitangaben und Facetten sind Entwurfsannahmen.",
       "vorbild": "kompetenzraster-checkliste"
-    }
+    },
+    "korrekturen_4_0": [
+      {
+        "id": "KM-nachweisart",
+        "facette": "evidence.method",
+        "vorher": [
+          "evidence.response"
+        ],
+        "nachher": [
+          "evidence.work_sample"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          46
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "evidence.method",
+            "wert": "evidence.response",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      }
+    ]
   }
 }

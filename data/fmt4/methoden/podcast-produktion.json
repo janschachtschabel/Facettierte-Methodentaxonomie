@@ -479,6 +479,15 @@
     },
     {
       "facette": "task.solution_path",
+      "wert": "path.selectable",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.solution_path",
       "wert": "path.develop",
       "rolle": "angebot",
       "stand": "aktiv",
@@ -1094,6 +1103,36 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung nach Abgabe, Meilenstein oder am Ende der Einheit"
+      },
+      {
+        "id": "KM-loesungsweg",
+        "facette": "task.solution_path",
+        "vorher": [
+          "path.develop"
+        ],
+        "nachher": [
+          "path.selectable",
+          "path.develop"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          50
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.solution_path",
+            "wert": "path.develop",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "unreviewed",
+            "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+            "fmt3": {
+              "merkmal": "F10",
+              "status": "ki_geprueft"
+            }
+          }
+        ]
       }
     ]
   }

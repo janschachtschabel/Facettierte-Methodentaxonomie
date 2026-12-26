@@ -41,7 +41,7 @@
     "gegenstand"
   ],
   "anleitung": [
-    "geleitet"
+    "explizit"
   ],
   "steuerung": {
     "organisation": "lehrkraft",
@@ -79,7 +79,7 @@
     "abstrakt",
     "afb1",
     "afb2",
-    "konzepte"
+    "prozeduren"
   ],
   "sequenz": [
     "geblockt",

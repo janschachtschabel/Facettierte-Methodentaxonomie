@@ -18,8 +18,7 @@
   "spezialisiert": true,
   "reichweite": "r1",
   "lernfunktion": [
-    "problemloesen",
-    "konsolidierung"
+    "anwendung"
   ],
   "handlung": [
     "act.judge",

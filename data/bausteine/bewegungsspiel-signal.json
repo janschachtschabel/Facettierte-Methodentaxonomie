@@ -18,7 +18,7 @@
   "spezialisiert": true,
   "reichweite": "r1",
   "lernfunktion": [
-    "anwendung"
+    "konsolidierung"
   ],
   "handlung": [
     "act.perform_movement",
@@ -35,7 +35,7 @@
     "aktiv"
   ],
   "weltbezug": [
-    "gegenstand"
+    "selbst"
   ],
   "anleitung": [
     "explizit"
@@ -74,7 +74,7 @@
     "wohlstrukturiert",
     "abstrakt",
     "afb1",
-    "konzepte"
+    "psychomotorik"
   ],
   "sequenz": [
     "geblockt",

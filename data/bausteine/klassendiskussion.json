@@ -102,9 +102,6 @@
   "gruppeMin": 8,
   "gruppeMax": 35,
   "vorbereitungMin": 10,
-  "raumbedarf": [
-    "schreibplatz"
-  ],
   "raumhinweis": "Sitzordnung mit Blickkontakt (Kreis oder U-Form) ist günstig, aber keine Bedingung",
   "schriftbedarf": [
     "schreibt"

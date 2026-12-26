@@ -189,11 +189,12 @@
     },
     {
       "facette": "task.solution_path",
-      "wert": "path.selectable",
+      "wert": "path.prescribed",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "sequencing.blocking",
@@ -635,6 +636,33 @@
       "datum": "2026-12-23",
       "anlass": "Clusterprüfung 19, Beispiel B4-03726. Zeitangaben und Facetten sind Entwurfsannahmen.",
       "vorbild": "fehleranalyse"
-    }
+    },
+    "korrekturen_4_0": [
+      {
+        "id": "KM-loesungsweg",
+        "facette": "task.solution_path",
+        "vorher": [
+          "path.selectable"
+        ],
+        "nachher": [
+          "path.prescribed"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          18
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.solution_path",
+            "wert": "path.selectable",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      }
+    ]
   }
 }

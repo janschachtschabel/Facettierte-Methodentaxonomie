@@ -337,11 +337,12 @@
     },
     {
       "facette": "task.solution_path",
-      "wert": "path.selectable",
+      "wert": "path.prescribed",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "sequencing.blocking",
@@ -638,6 +639,33 @@
       "datum": "2026-12-23",
       "anlass": "Eigene Auswertung der 35.000 Unterrichtsabläufe: Lücke nach Entwicklungsstand 19. Zeitfenster und Einsatzbedingungen sind Entwurfsannahmen.",
       "vorbild": "partnerabgleich"
-    }
+    },
+    "korrekturen_4_0": [
+      {
+        "id": "KM-loesungsweg",
+        "facette": "task.solution_path",
+        "vorher": [
+          "path.selectable"
+        ],
+        "nachher": [
+          "path.prescribed"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          34
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.solution_path",
+            "wert": "path.selectable",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      }
+    ]
   }
 }

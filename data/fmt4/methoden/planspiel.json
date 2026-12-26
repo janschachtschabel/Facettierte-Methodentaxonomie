@@ -254,11 +254,12 @@
     },
     {
       "facette": "feedback.timing",
-      "wert": "verzoegert",
+      "wert": "unmittelbar",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "feedback.level",
@@ -1245,6 +1246,31 @@
         "freigegeben": "2026-12-11",
         "entschieden_von": "claude",
         "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): Anlass „theorie-wirtschaft-ethik“ (Entscheidungsprozesse in Politik und Wirtschaft); die Spezialisierung bleibt; fehlt der Anlass in der Anfrage, rückt die Methode weiter nach hinten."
+      },
+      {
+        "id": "KM-rueckmeldezeit",
+        "facette": "feedback.timing",
+        "vorher": [
+          "verzoegert"
+        ],
+        "nachher": [
+          "unmittelbar"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          24
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "feedback.timing",
+            "wert": "verzoegert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

@@ -46,19 +46,12 @@
   "aussagen": [
     {
       "facette": "method.approach",
-      "wert": "visualisierung",
+      "wert": "instruktion",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
-      "facette": "method.approach",
-      "wert": "kreativ",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "subject.area",
@@ -930,6 +923,41 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg geteilt → Lehrkraft; Sozialform geteilt → Lehrkraft. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "KM-ansatz",
+        "facette": "method.approach",
+        "vorher": [
+          "visualisierung",
+          "kreativ"
+        ],
+        "nachher": [
+          "instruktion"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          0,
+          1
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "method.approach",
+            "wert": "visualisierung",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          },
+          {
+            "facette": "method.approach",
+            "wert": "kreativ",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

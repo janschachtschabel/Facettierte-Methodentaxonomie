@@ -76,7 +76,7 @@
   ],
   "feedback": [
     "fb-lehrkraft",
-    "unmittelbar",
+    "verzoegert",
     "aufgabenebene",
     "fb-elaboriert",
     "formativ",
@@ -85,11 +85,12 @@
   "aufgabe": [
     "konzepte",
     "afb2",
+    "afb3",
     "wohlstrukturiert",
     "fall"
   ],
   "sequenz": [
-    "instruktion-vor-problem",
+    "problem-vor-instruktion",
     "geblockt",
     "massiert"
   ],
@@ -114,9 +115,6 @@
   "gruppeMin": 4,
   "gruppeMax": 20,
   "vorbereitungMin": 10,
-  "raumbedarf": [
-    "schreibplatz"
-  ],
   "raumhinweis": "Klassenraum",
   "schriftbedarf": [
     "schreibt"

@@ -36,9 +36,14 @@ const BEISPIELE = GOLD.faelle.filter((f) => f.satz === 'beispiel');
  * Klasse/Status, die seit der Umstellung auf die 4.1-Profile von der Goldantwort abweichen (je Beispiel), mit Grund aus dem
  * Vergleich alt/neu (test/fixtures/abloesung/gruende.json).
  */
+// Berichtigung 2026-12-26 (evaluation/merkmale-elemente/KORREKTUREN.md): Das Collective Notebook braucht keinen Schreibplatz. Ohne diese
+// Bedingung bleibt der Suche nichts zu prüfen, der Status wird „unbekannt“.
+const NOTEBOOK = (klasse: string) => `collective-notebook: ${klasse}/conditional → ${klasse}/unknown`;
 const ABWEICHUNGEN: Record<string, string[]> = {
+  B01: [NOTEBOOK('zu klären')],
+  B05: [NOTEBOOK('zu klären')],
   // Grund a: Der Baustein verlangt heute Schreiben und einen Schreibplatz (F15, F40); die Suche kann das jetzt prüfen.
-  B03: ['lernentwicklungsgespraech: Idee/unknown → Idee/conditional'],
+  B03: [NOTEBOOK('Idee'), 'lernentwicklungsgespraech: Idee/unknown → Idee/conditional'],
   // Mindestdauer des Flipped Classroom ist seit 2026-12-08 die Präsenzzeit (45 min); die genannten 45 Minuten erfüllen sie.
   B07: ['flipped: Idee/unknown → Idee/conditional']
 };

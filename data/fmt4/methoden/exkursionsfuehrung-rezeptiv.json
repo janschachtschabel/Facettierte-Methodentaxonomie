@@ -132,11 +132,12 @@
     },
     {
       "facette": "guidance.level",
-      "wert": "geleitet",
+      "wert": "explizit",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "decision.authority",
@@ -785,6 +786,33 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "KM-anleitung",
+        "facette": "guidance.level",
+        "vorher": [
+          "geleitet"
+        ],
+        "nachher": [
+          "explizit"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          11
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "guidance.level",
+            "wert": "geleitet",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

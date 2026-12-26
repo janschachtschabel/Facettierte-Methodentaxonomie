@@ -87,6 +87,7 @@
     "fall"
   ],
   "sequenz": [
+    "problem-vor-instruktion",
     "instruktion-vor-problem",
     "geblockt",
     "massiert"

@@ -87,7 +87,7 @@
     "coach"
   ],
   "feedback": [
-    "fb-lehrkraft",
+    "peer",
     "unmittelbar",
     "aufgabenebene",
     "fb-elaboriert",
@@ -129,9 +129,6 @@
   "teamMin": 2,
   "teamMax": 2,
   "vorbereitungMin": 10,
-  "raumbedarf": [
-    "schreibplatz"
-  ],
   "raumhinweis": "Klassenraum",
   "schriftbedarf": [
     "schreibt"

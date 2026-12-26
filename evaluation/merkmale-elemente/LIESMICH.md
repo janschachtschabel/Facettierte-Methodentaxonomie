@@ -86,3 +86,26 @@ Quelle: `evaluation/merkmale-texte/lesungen` (Lauf T mit fünf Blöcken, Nachtes
   Das belegt Fehler im Katalog nur eingeschränkt: Beide Modelle stammen vom selben Anbieter, und die Angabe des Katalogs war im Auftrag daran zu erkennen,
   dass sie kein `+` enthielt. Am häufigsten betrifft es Reihenfolge, Offenheit des Ergebnisses, Rückmeldung und Vorgabe des Wegs.
 - Kein Mensch hat die Angaben geprüft. Suche und Planung lesen sie nicht.
+
+## Berichtigung des Katalogs
+
+`korrektur.py` prüft die 440 Stellen aus ABWEICHUNGEN.md gegen die Bedeutung der Katalogwerte und trägt echte Fehler in `data/fmt4/methoden` ein (KORREKTUREN.md). Die alten Aussagen stehen in `provenienz.korrekturen_4_0` jedes Profils, `python3 korrektur.py --zurueck` stellt sie wieder her.
+
+Vor dem Blindvergleich festgelegt (26.12.2026), damit das Ergebnis die Regel nicht bestimmt:
+
+- Verglichen werden die 300 Kurzanfragen mit gelesenen Merkmalen (Entwicklungssatz, die 710 Testfälle bleiben unberührt). Sonnet 5.6 urteilt, ohne zu wissen, welcher Plan neu ist.
+- Durchgang x: alle Berichtigungen ohne den Raumbedarf des Zickzack-Dialogs. Übernommen, wenn neu mindestens so oft gewinnt wie alt. Verliert ein einzelnes Merkmal oder eine einzelne Methode bei mindestens acht Urteilen zwei Drittel oder mehr, bleibt dort der alte Wert.
+- Durchgang y: zusätzlich der Raumbedarf des Zickzack-Dialogs (Stellfläche statt Bewegungsfläche). Er allein setzt die Methode in 48 von 300 Plänen neu ein. Übernommen nur, wenn neu öfter gewinnt als alt.
+
+Ergebnis (115 Paare, Urteile in `lesungen/blind-x.jsonl` und `blind-y.jsonl`, Sonnet 5.6, kein Mensch):
+
+| Durchgang | neu : alt | Folge |
+|---|---|---|
+| x, alle Berichtigungen außer drei zurückgehaltenen Stellen | 32 : 27 (p = 0,60) | übernommen, aber ohne Problemstruktur (3 : 9) und Rolle der Lehrkraft (1 : 9) |
+| y, Zickzack-Dialog zusätzlich | 19 : 37 (p = 0,02) | nicht übernommen |
+
+- Endstand: 42 von 300 Plänen ändern sich. 40 davon standen so schon im Vergleich, dort steht es 27 : 13. Das ist zu günstig, weil am selben Satz ausgewählt wurde.
+- Den Ausschlag gibt eine Stelle: Nummerierte Köpfe gelten nicht mehr als verteiltes Üben (18 : 4) und stehen seltener in der Wiederkehr in Folgestunden, meist kommt dafür das Abrufquiz.
+- Zwei Stellen fielen schon in den Qualitätstests auf (Stationenlernen, Beobachtungsbogen) und wurden zurückgehalten, bevor die Urteile vorlagen.
+- Methoden-Gold (259 Schritte): akzeptabel 62,9 → 63,7 %, ungeeignet 1,5 → 1,9 % (ein Schritt).
+- Die zurückgehaltenen Angaben zu Problemstruktur und Rolle halten wir weiter für falsch. Sie zu berichtigen hilft erst, wenn die Methodenwahl sie anders gewichtet. In „Weitere Merkmale“ stehen die geprüften Werte.

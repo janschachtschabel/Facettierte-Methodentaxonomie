@@ -109,9 +109,6 @@
   "gruppeMin": 2,
   "gruppeMax": 35,
   "vorbereitungMin": 10,
-  "raumbedarf": [
-    "schreibplatz"
-  ],
   "raumhinweis": "Klassenraum",
   "schriftbedarf": [
     "schreibt"

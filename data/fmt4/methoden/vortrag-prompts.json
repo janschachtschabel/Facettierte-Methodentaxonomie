@@ -200,6 +200,15 @@
     },
     {
       "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "feedback.level",
       "wert": "prozessebene",
       "rolle": "angebot",
       "stand": "aktiv",
@@ -804,6 +813,32 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium"
+      },
+      {
+        "id": "KM-rueckmeldebezug",
+        "facette": "feedback.level",
+        "vorher": [
+          "prozessebene"
+        ],
+        "nachher": [
+          "aufgabenebene",
+          "prozessebene"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          18
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "feedback.level",
+            "wert": "prozessebene",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "kuratiert",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

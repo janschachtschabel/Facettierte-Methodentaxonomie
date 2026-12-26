@@ -206,11 +206,12 @@
     },
     {
       "facette": "guidance.level",
-      "wert": "geleitet",
+      "wert": "explizit",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "differentiation.mode",
@@ -318,19 +319,21 @@
     },
     {
       "facette": "task.knowledge_type",
-      "wert": "konzepte",
+      "wert": "prozeduren",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "task.solution_path",
-      "wert": "path.selectable",
+      "wert": "path.prescribed",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "sequencing.blocking",
@@ -614,6 +617,83 @@
       "datum": "2026-12-24",
       "anlass": "Eigene Auswertung der 35.000 Unterrichtsabläufe: Stellen ohne passenden Eintrag, zusammengefasst nach Bedeutung. Zeitfenster und Einsatzbedingungen sind Entwurfsannahmen.",
       "vorbild": "partnerabgleich"
-    }
+    },
+    "korrekturen_4_0": [
+      {
+        "id": "KM-anleitung",
+        "facette": "guidance.level",
+        "vorher": [
+          "geleitet"
+        ],
+        "nachher": [
+          "explizit"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          18
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "guidance.level",
+            "wert": "geleitet",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      },
+      {
+        "id": "KM-loesungsweg",
+        "facette": "task.solution_path",
+        "vorher": [
+          "path.selectable"
+        ],
+        "nachher": [
+          "path.prescribed"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          33
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.solution_path",
+            "wert": "path.selectable",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      },
+      {
+        "id": "KM-wissensart",
+        "facette": "task.knowledge_type",
+        "vorher": [
+          "konzepte"
+        ],
+        "nachher": [
+          "prozeduren"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          32
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.knowledge_type",
+            "wert": "konzepte",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      }
+    ]
   }
 }

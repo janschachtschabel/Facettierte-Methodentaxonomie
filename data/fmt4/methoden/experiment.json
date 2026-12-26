@@ -107,11 +107,12 @@
     },
     {
       "facette": "method.function",
-      "wert": "anwendung",
+      "wert": "verstehen",
       "rolle": "angebot",
       "stand": "aktiv",
-      "review": "kuratiert",
-      "quelle": "fmt2.1"
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "method.function",
@@ -1206,6 +1207,42 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation"
+      },
+      {
+        "id": "KM-lernfunktion",
+        "facette": "method.function",
+        "vorher": [
+          "anwendung",
+          "problemloesen"
+        ],
+        "nachher": [
+          "verstehen",
+          "problemloesen"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          7,
+          8
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "method.function",
+            "wert": "anwendung",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "kuratiert",
+            "quelle": "fmt2.1"
+          },
+          {
+            "facette": "method.function",
+            "wert": "problemloesen",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "kuratiert",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

@@ -347,15 +347,6 @@
       "kraft": "hart"
     },
     {
-      "facette": "requirements.space",
-      "wert": "schreibplatz",
-      "rolle": "bedingung",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1",
-      "kraft": "hart"
-    },
-    {
       "facette": "objective.supported_process",
       "wert": "erinnern",
       "rolle": "angebot",
@@ -1127,6 +1118,30 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation"
+      },
+      {
+        "id": "KM-raumbedarf",
+        "facette": "requirements.space",
+        "vorher": [
+          "schreibplatz"
+        ],
+        "nachher": [],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          37
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "requirements.space",
+            "wert": "schreibplatz",
+            "rolle": "bedingung",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1",
+            "kraft": "hart"
+          }
+        ]
       }
     ]
   }

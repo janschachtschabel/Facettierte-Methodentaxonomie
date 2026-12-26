@@ -311,11 +311,12 @@
     },
     {
       "facette": "sequencing.order",
-      "wert": "instruktion-vor-problem",
+      "wert": "problem-vor-instruktion",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "learning_state.requires",
@@ -1020,6 +1021,31 @@
         "freigegeben": "2026-12-11",
         "entschieden_von": "claude",
         "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als begründete Zurückhaltung (induktive Regelentdeckung, fachunabhängig). Geprüft: Ohne Kennzeichen kamen 28 solche Methoden in 126 von 300 Testplänen ungefragt vor, mit 26 zusätzlichen Fehlbesetzungen laut Gutachten (u. a. Schreibrahmen 7, Fantasiereise, Loci, Fishbowl, Rollenspiel)."
+      },
+      {
+        "id": "KM-reihenfolge",
+        "facette": "sequencing.order",
+        "vorher": [
+          "instruktion-vor-problem"
+        ],
+        "nachher": [
+          "problem-vor-instruktion"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          31
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "sequencing.order",
+            "wert": "instruktion-vor-problem",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

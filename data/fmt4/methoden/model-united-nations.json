@@ -372,6 +372,15 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "task.demand_level",
+      "wert": "afb3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
       "facette": "task.structure",
       "wert": "wohlstrukturiert",
       "rolle": "angebot",
@@ -389,11 +398,12 @@
     },
     {
       "facette": "sequencing.order",
-      "wert": "instruktion-vor-problem",
+      "wert": "problem-vor-instruktion",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "sequencing.blocking",
@@ -1144,6 +1154,57 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg geteilt → Lernende; Sozialform geteilt → Lehrkraft; Bewertung Lehrkraft → geteilt. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "KM-anforderungsbereich",
+        "facette": "task.demand_level",
+        "vorher": [
+          "afb2"
+        ],
+        "nachher": [
+          "afb2",
+          "afb3"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          38
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.demand_level",
+            "wert": "afb2",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
+      },
+      {
+        "id": "KM-reihenfolge",
+        "facette": "sequencing.order",
+        "vorher": [
+          "instruktion-vor-problem"
+        ],
+        "nachher": [
+          "problem-vor-instruktion"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          42
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "sequencing.order",
+            "wert": "instruktion-vor-problem",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

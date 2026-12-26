@@ -81,6 +81,7 @@
   ],
   "feedback": [
     "fb-lehrkraft",
+    "verzoegert",
     "unmittelbar",
     "aufgabenebene",
     "fb-elaboriert",
@@ -95,7 +96,7 @@
     "fall"
   ],
   "sequenz": [
-    "instruktion-vor-problem",
+    "problem-vor-instruktion",
     "geblockt",
     "massiert"
   ],
