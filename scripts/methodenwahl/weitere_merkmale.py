@@ -159,7 +159,7 @@ def leservergleich(faelle, katalog, leser, felder, lam):
                 gruppen.append(f['gruppe'])
         A = 100 * np.array(zeilen_, float)
         mi, lo, hi = bereich(np.c_[A, A[:, 1] - A[:, 0]], np.array(gruppen))
-        aus[art] = {'faelle': len(A), **{n: [round(float(x[i]), 1) for x in (mi, lo, hi)] for i, n in enumerate(('bekannt', 'gelesen', 'unterschied'))}}
+        aus[art] = {'faelle': len(A), 'je_fall': (A[:, 1], gruppen), **{n: [round(float(x[i]), 1) for x in (mi, lo, hi)] for i, n in enumerate(('bekannt', 'gelesen', 'unterschied'))}}
     return aus
 
 
@@ -179,7 +179,11 @@ def lesen():
                 laeufe[name, satz] = pool.submit(leservergleich, faelle, katalog, L, felder, 2 * LAMBDA)
         for (name, satz), lauf in laeufe.items():
             aus[name][satz] = lauf.result()
-            print(name, satz, len(aus[name]['merkmale']), aus[name][satz], flush=True)
+        for name, e in aus.items():
+            for art in STELLEN:  # gepaart: alle Merkmale des Lesers gegen neun plus Rahmen, beide gelesen
+                (a, g), (b, _) = e['gelesene'][art].pop('je_fall'), e['neun_plus_rahmen'][art].pop('je_fall')
+                e.setdefault('gewinn_gelesen', {})[art] = [round(float(x[0]), 1) for x in bereich((a - b)[:, None], np.array(g))]
+            print(name, json.dumps(e, ensure_ascii=False), flush=True)
     json.dump(aus, open(ziel_datei, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
 

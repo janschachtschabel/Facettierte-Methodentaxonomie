@@ -1,0 +1,378 @@
+{
+ "haiku_alle": {
+  "merkmale": [
+   "affektives-ziel",
+   "aktivierung",
+   "aktivitaet",
+   "anforderungsbereich",
+   "anlass",
+   "anleitung",
+   "ansatz",
+   "anwendungsfeld",
+   "arbeitsgegenstand",
+   "arbeitsteilung",
+   "aufhaenger",
+   "aufwand",
+   "ausgangspunkt",
+   "beurteilung",
+   "differenzierung",
+   "diskurs",
+   "entdeckbarkeit",
+   "entscheidungsrecht",
+   "erfahrungslernen",
+   "facharbeitsweise",
+   "fehlvorstellungen",
+   "foerderbedarf",
+   "granularitaet",
+   "gruppengroesse",
+   "gruppensituation",
+   "handlung",
+   "hauptarbeitsform",
+   "heterogenitaet",
+   "input",
+   "kompetenzbereich",
+   "komplexitaet",
+   "konzentration",
+   "kreativitaet",
+   "lernort",
+   "lernprozess",
+   "lernzielniveau",
+   "material",
+   "motivation",
+   "nachbereitung",
+   "oeffentlichkeit",
+   "personal",
+   "perspektiven",
+   "phasenfolge",
+   "praxis",
+   "problemstruktur",
+   "produktart",
+   "reflexion",
+   "reihenfolge",
+   "repraesentation",
+   "rolle",
+   "rueckmeldung",
+   "selbststaendigkeit",
+   "sicherheit",
+   "sicherung",
+   "sozialform",
+   "sprachanforderung",
+   "stoffumfang",
+   "strittigkeit",
+   "stundenfunktion",
+   "stundenprodukt",
+   "transfer",
+   "uebung",
+   "unterstuetzung",
+   "verfahren",
+   "vorgaben",
+   "vorlauf",
+   "vorliebe",
+   "vorwissen",
+   "weltbezug",
+   "wissensart",
+   "zerlegbarkeit",
+   "zielart",
+   "zusammenarbeit"
+  ],
+  "gelesene": {
+   "gross": {
+    "faelle": 44,
+    "bekannt": [
+     61.4,
+     48.1,
+     76.7
+    ],
+    "gelesen": [
+     59.1,
+     46.2,
+     76.3
+    ],
+    "unterschied": [
+     -2.3,
+     -4.8,
+     0.0
+    ]
+   },
+   "klein": {
+    "faelle": 301,
+    "bekannt": [
+     56.6,
+     46.3,
+     69.7
+    ],
+    "gelesen": [
+     53.3,
+     43.7,
+     64.6
+    ],
+    "unterschied": [
+     -3.3,
+     -7.8,
+     -0.1
+    ]
+   }
+  },
+  "neun_plus_rahmen": {
+   "gross": {
+    "faelle": 44,
+    "bekannt": [
+     59.1,
+     48.4,
+     73.3
+    ],
+    "gelesen": [
+     56.8,
+     44.4,
+     73.2
+    ],
+    "unterschied": [
+     -2.3,
+     -10.0,
+     5.7
+    ]
+   },
+   "klein": {
+    "faelle": 301,
+    "bekannt": [
+     50.5,
+     40.3,
+     62.2
+    ],
+    "gelesen": [
+     49.3,
+     39.1,
+     61.1
+    ],
+    "unterschied": [
+     -1.2,
+     -3.5,
+     1.3
+    ]
+   }
+  },
+  "gewinn_gelesen": {
+   "gross": [
+    2.3,
+    -6.4,
+    13.9
+   ],
+   "klein": [
+    4.0,
+    0.4,
+    7.6
+   ]
+  }
+ },
+ "geistbert": {
+  "merkmale": [
+   "anleitung",
+   "ansatz",
+   "arbeitsgegenstand",
+   "ausgangspunkt",
+   "bildungsstufe",
+   "fachbereich",
+   "handlung",
+   "hauptarbeitsform",
+   "lernzielniveau",
+   "planungsprofil",
+   "repraesentation",
+   "sozialform",
+   "stundenfunktion",
+   "stundenprodukt",
+   "vorlauf",
+   "vorwissen",
+   "weltbezug",
+   "zielart"
+  ],
+  "gelesene": {
+   "gross": {
+    "faelle": 44,
+    "bekannt": [
+     61.4,
+     48.3,
+     73.0
+    ],
+    "gelesen": [
+     59.1,
+     50.0,
+     71.4
+    ],
+    "unterschied": [
+     -2.3,
+     -8.2,
+     7.1
+    ]
+   },
+   "klein": {
+    "faelle": 301,
+    "bekannt": [
+     55.5,
+     44.2,
+     68.6
+    ],
+    "gelesen": [
+     52.1,
+     41.7,
+     64.6
+    ],
+    "unterschied": [
+     -3.4,
+     -7.1,
+     0.4
+    ]
+   }
+  },
+  "neun_plus_rahmen": {
+   "gross": {
+    "faelle": 44,
+    "bekannt": [
+     59.1,
+     48.4,
+     73.3
+    ],
+    "gelesen": [
+     54.5,
+     42.1,
+     68.6
+    ],
+    "unterschied": [
+     -4.5,
+     -14.3,
+     4.5
+    ]
+   },
+   "klein": {
+    "faelle": 301,
+    "bekannt": [
+     50.5,
+     40.3,
+     62.2
+    ],
+    "gelesen": [
+     49.4,
+     39.9,
+     60.9
+    ],
+    "unterschied": [
+     -1.1,
+     -3.2,
+     2.2
+    ]
+   }
+  },
+  "gewinn_gelesen": {
+   "gross": [
+    4.5,
+    -4.4,
+    13.8
+   ],
+   "klein": [
+    2.7,
+    -0.4,
+    5.9
+   ]
+  }
+ },
+ "wortmuster": {
+  "merkmale": [
+   "arbeitsgegenstand",
+   "ausgangspunkt",
+   "handlung",
+   "hauptarbeitsform",
+   "sozialform",
+   "stundenfunktion",
+   "stundenprodukt",
+   "vorlauf",
+   "zielart"
+  ],
+  "gelesene": {
+   "gross": {
+    "faelle": 44,
+    "bekannt": [
+     59.1,
+     48.4,
+     73.3
+    ],
+    "gelesen": [
+     59.1,
+     47.5,
+     74.2
+    ],
+    "unterschied": [
+     0.0,
+     -11.8,
+     11.9
+    ]
+   },
+   "klein": {
+    "faelle": 301,
+    "bekannt": [
+     50.5,
+     40.3,
+     62.2
+    ],
+    "gelesen": [
+     44.0,
+     33.9,
+     55.9
+    ],
+    "unterschied": [
+     -6.5,
+     -9.4,
+     -2.3
+    ]
+   }
+  },
+  "neun_plus_rahmen": {
+   "gross": {
+    "faelle": 44,
+    "bekannt": [
+     59.1,
+     48.4,
+     73.3
+    ],
+    "gelesen": [
+     59.1,
+     47.5,
+     74.2
+    ],
+    "unterschied": [
+     0.0,
+     -11.8,
+     11.9
+    ]
+   },
+   "klein": {
+    "faelle": 301,
+    "bekannt": [
+     50.5,
+     40.3,
+     62.2
+    ],
+    "gelesen": [
+     44.0,
+     33.9,
+     55.9
+    ],
+    "unterschied": [
+     -6.5,
+     -9.4,
+     -2.3
+    ]
+   }
+  },
+  "gewinn_gelesen": {
+   "gross": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "klein": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}
