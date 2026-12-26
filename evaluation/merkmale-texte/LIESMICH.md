@@ -9,6 +9,8 @@ feststeht, welche Merkmale bleiben (Auswahl: `evaluation/merkmale-elemente`).
 | `T1` bis `T5`, `-AUFTRAG.md` | 93 Merkmale der Textseite, die GeistBERT noch nicht liest, Antwort als JSON |
 | `T1` bis `T5`, `-kurz-AUFTRAG.md` | dieselben Fragen, Antwort in Kurzform (Nummer, Buchstabe, Grundlage) |
 | `T1` bis `T5`, `-erlaubt.json` | Merkmale und Werte in der Reihenfolge der Nummern |
+| `G1` bis `G3` | endgültige Aufträge für die große Annotation: 59 Merkmale aus `merkmale-elemente/auswahl.json` („text“ ohne die 16, deren Etiketten es schon gibt) |
+| `lesetest.json` | Zahlen des kleinen Tests je Merkmal |
 | `N1` | Nachtest: Merkmale mit mehreren Werten und zwei schärfere Abgrenzungen |
 | `faelle-probe.txt` | 200 Fälle: 100 Kurzanfragen aus Abläufen (alle sieben Bildungsbereiche, ohne die Prüffälle des Nachbildungstests), 100 WLO-Stunden |
 | `lesungen/` | Antworten ohne Texte |
@@ -25,5 +27,27 @@ feststeht, welche Merkmale bleiben (Auswahl: `evaluation/merkmale-elemente`).
   immer weg oder antwortete in falscher Form, auch Sonnet brauchte in Block T1 viele Wiederholungen. Das Beispiel ist berichtigt, und zwei Abgrenzungen (Übertragung, Aktivitätsmodus) sind
   schärfer. Block N enthält nur diese Merkmale und wird an denselben 200 Fällen einmal von Sonnet (S1) und einmal von Haiku (H1) gelesen.
 - Kommt ein Merkmal an weniger als 5 % der Texte vor, sagen 200 Fälle über die Verlässlichkeit nichts aus. Solche Merkmale brauchen gezielt geschriebene Texte.
+
+## Ergebnis des kleinen Tests (26.12.2026)
+
+- **Kurzform verworfen.** Sie stimmt im Mittel 10 Punkte seltener mit der langen Antwort überein als eine zweite lange Lesung, setzt deutlich mehr Merkmale, und 7,7 % der Angaben
+  waren unlesbar. Sie bräuchte nur etwa 45 % der Tokens.
+- **Berichtigtes Beispiel wirkt.** Mit einem Merkmal mit mehreren Werten im Beispiel hatte Sonnet keinen Verstoß mehr (vorher bis zu 66 von 200 Fällen wiederholt), Haiku 14.
+- **Gleicher Wert, wenn beide etwas angeben,** ist zwischen Sonnet und Haiku meist häufig (80 bis 100 %). Uneins sind sie darüber, ob der Text genug sagt. Haiku setzt mehr.
+  Fürs Training zählen nur gesetzte Merkmale, ein fehlender Wert wird nicht gelernt.
+- Welche Merkmale bleiben, steht mit Begründung in `evaluation/merkmale-elemente/LESETEST.md`.
+
+## Große Annotation (Plan vom 26.12.2026, 22:15)
+
+Freigegeben von Jan am 26.12.2026 um 21:53 („setze es wie vorgeschlagen um“), Kosten von bis zu 55 % eines Wochenkontingents waren ihm genannt.
+
+1. **Echte Stunden und geschriebene Anfragen:** alle 2.712 Trainingsfälle, G1 bis G3 mit Sonnet 5.6, 15 Texte je Aufruf. Die 710 Testfälle bleiben draußen.
+2. **Haiku** liest 1.400 dieser Fälle mit denselben Aufträgen (die 400 Entwicklungsfälle und die 1.000 aus Teil B der Parameterlisten). Das zeigt die Verlässlichkeit
+   seltener Merkmale und erlaubt, Gewichte an zwei Lesern zu lernen. Es ersetzt die noch offenen Lesungen mit den alten Fragen.
+3. **Abläufe:** die 27.826 Kurzanfragen außerhalb der Prüffälle in zufälliger Reihenfolge, in Portionen zu 2.000, je Portion alle drei Blöcke. Jeder Halt lässt so eine
+   Zufallsauswahl zurück. Wie viele nötig sind, sagt die Lernkurve (`evaluation/kettenfix/setfit/AUFTRAG-GPU-LERNKURVE.md`).
+
+Erwarteter Verbrauch: rund 2.100 Tokens je Fall, also 6 Mio. für die echten Stunden und 58 Mio. für alle Abläufe. Am 26.12. ließen sich mindestens 3,5 Mio. Sonnet-Tokens je
+Prozentpunkt des Wochenkontingents messen, das sind zusammen höchstens etwa 19 Punkte.
 
 Alle Lesungen sind Urteile eines Sprachmodells, nicht von Menschen geprüft.

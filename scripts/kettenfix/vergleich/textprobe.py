@@ -2,7 +2,7 @@
 
   python scripts/kettenfix/vergleich/textprobe.py <Ordner evaluation/merkmale-texte> <unlesbare Angaben der Kurzform in %> <ergebnis.json>
 
-Lesungen je Block: S1 und S2 (Sonnet, lange Antwort), SK (Sonnet, Kurzform), H1 (Haiku).
+Lesungen je Block: S1 und S2 (Sonnet, lange Antwort), SK (Sonnet, Kurzform, nicht für jeden Block), H1 (Haiku).
 """
 import glob
 import json
@@ -33,9 +33,10 @@ def kurzform_genuegt(gleich_lang, gleich_kurz, gesetzt_lang, gesetzt_kurz, unles
 
 
 def main(ordner, unlesbar, ziel):
-    merkmale, reihe = {}, ('S1', 'S2', 'SK', 'H1')
+    merkmale = {}
     for p in sorted(glob.glob(os.path.join(ordner, 'T*-erlaubt.json'))):
         t = os.path.basename(p).split('-')[0]
+        reihe = [n for n in ('S1', 'S2', 'SK', 'H1') if os.path.exists(os.path.join(ordner, 'lesungen', f'{t}-{n}.jsonl'))]
         l = {n: lies(ordner, 'lesungen', f'{t}-{n}.jsonl') for n in reihe}
         with open(p, encoding='utf8') as f:
             felder = [m['id'] for m in json.load(f)]
@@ -45,7 +46,7 @@ def main(ordner, unlesbar, ziel):
                            'gesetzt': {n: gesetzt(l[n], k) for n in reihe}, 'gleich_mit_S1': {n: gleich(l['S1'], l[n], k) for n in reihe[1:]},
                            'sonnet_sonnet': vergleich(l['S1'], l['S2'], k), 'sonnet_haiku': vergleich(l['S1'], l['H1'], k),
                            'sonnet_haiku_nur_genannt': vergleich(genannt['S1'], genannt['H1'], k)}
-    mittel = lambda f: statistics.fmean(f(x) for x in merkmale.values())
+    mittel = lambda f: statistics.fmean(f(x) for x in merkmale.values() if 'SK' in x['gesetzt'])
     form = {'gleich_lang': mittel(lambda x: x['gleich_mit_S1']['S2']), 'gleich_kurz': mittel(lambda x: x['gleich_mit_S1']['SK']),
             'gesetzt_lang': mittel(lambda x: x['gesetzt']['S1']), 'gesetzt_kurz': mittel(lambda x: x['gesetzt']['SK']), 'unlesbar': float(unlesbar)}
     erg = {'kurzform': {**form, 'genuegt': kurzform_genuegt(**form)}, 'merkmale': merkmale}

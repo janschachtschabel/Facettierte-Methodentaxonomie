@@ -1,0 +1,262 @@
+[
+ {
+  "id": "wer-mit-wem",
+  "name": "Wer arbeitet mit wem",
+  "frage": "Wer arbeitet hauptsächlich mit wem?",
+  "werteJeText": "1",
+  "werte": {
+   "lehrkraft-klasse": "die Lehrkraft mit allen, Erklären oder Gespräch",
+   "allein": "jede Person für sich",
+   "gemeinsam-loesen": "Partner oder Gruppe arbeiten an derselben Aufgabe",
+   "gegenseitig-erklaeren": "Lernende vermitteln einander etwas oder fragen sich ab",
+   "wechselnde-partner": "immer neue Gesprächspartner",
+   "gegenueberstellung": "Seiten oder Rollen treten gegeneinander an oder verhandeln",
+   "vortragen": "Lernende stellen anderen etwas vor"
+  }
+ },
+ {
+  "id": "zusammenarbeit",
+  "name": "Bedeutung der Zusammenarbeit",
+  "frage": "Welche Rolle spielt das gemeinsame Arbeiten?",
+  "werteJeText": "1",
+  "werte": {
+   "strukturiert": "feste Rollen oder geregelter Wechsel, jede Person trägt etwas bei",
+   "einfach": "Partner- oder Gruppenarbeit ohne besondere Regelung",
+   "gemeinschaft": "Miteinander, Regeln oder Konflikte sind selbst das Thema",
+   "keine": "einzeln oder im Plenum"
+  }
+ },
+ {
+  "id": "abhaengigkeit",
+  "name": "Gegenseitige Abhängigkeit",
+  "frage": "Brauchen die Lernenden einander, um fertig zu werden?",
+  "werteJeText": "1",
+  "werte": {
+   "keine": "jede Person kommt allein ans Ziel",
+   "hilfreich": "Zusammenarbeit hilft, ist aber nicht nötig",
+   "notwendig": "ohne den Beitrag der anderen fehlt etwas"
+  }
+ },
+ {
+  "id": "lernendenrolle",
+  "name": "Rollen der Lernenden",
+  "frage": "Übernehmen die Lernenden besondere Rollen?",
+  "werteJeText": "n",
+  "werte": {
+   "keine": "nein",
+   "arbeitsrollen": "Aufgaben in der Gruppe, etwa Leitung oder Protokoll",
+   "experten": "sie vertreten ein Teilthema",
+   "lehrende": "sie unterrichten oder leiten andere an",
+   "figuren": "sie spielen Personen, Gruppen oder Ämter",
+   "beobachtende": "ein Teil beobachtet und gibt Rückmeldung"
+  }
+ },
+ {
+  "id": "informationsverteilung",
+  "name": "Verteilung der Information",
+  "frage": "Wer hat welche Information?",
+  "werteJeText": "1",
+  "werte": {
+   "gleich": "alle haben dasselbe",
+   "verteilt": "Personen oder Gruppen haben Verschiedenes und brauchen einander",
+   "an-orten": "Material liegt an verschiedenen Stellen",
+   "ungeordnet": "Einzelteile oder Hinweise müssen verknüpft werden",
+   "widerspruechlich": "gegensätzliche Quellen oder Positionen",
+   "selbst-gesucht": "die Lernenden suchen sie selbst",
+   "selbst-erzeugt": "sie entsteht aus eigenen Ideen, Versuchen oder Erlebnissen"
+  }
+ },
+ {
+  "id": "informationsfluss",
+  "name": "Fluss der Information",
+  "frage": "Wie fließen Informationen zwischen den Beteiligten?",
+  "werteJeText": "1",
+  "werte": {
+   "einseitig": "von einer Seite zu den anderen",
+   "gegenseitig": "hin und her",
+   "weitergereicht": "Beiträge wandern weiter und werden ergänzt",
+   "zusammenlaufend": "viele Beiträge kommen an einer Stelle zusammen",
+   "keiner": "jede Person bleibt bei ihrer Arbeit"
+  }
+ },
+ {
+  "id": "gruppenbildung",
+  "name": "Bildung der Gruppen",
+  "frage": "Wie finden Paare oder Gruppen zusammen?",
+  "werteJeText": "1",
+  "werte": {
+   "keine": "es gibt keine Paare oder Gruppen",
+   "fest": "feste Gruppen",
+   "wechselnd": "wechselnde Partner oder Gruppen",
+   "gemischt": "bewusst verschieden zusammengesetzt",
+   "nach-stand": "nach Lernstand oder Tempo",
+   "nach-interesse": "nach Interesse oder Thema",
+   "zufall": "nach Zufall",
+   "frei": "die Lernenden wählen selbst"
+  }
+ },
+ {
+  "id": "zusammenfuehrung",
+  "name": "Umgang mit den Beiträgen",
+  "frage": "Was geschieht mit den einzelnen Beiträgen?",
+  "werteJeText": "1",
+  "werte": {
+   "keine": "sie bleiben bei den Einzelnen",
+   "vorstellen": "sie werden nacheinander vorgestellt",
+   "sammeln-ordnen": "sie werden gesammelt und geordnet",
+   "ergaenzen": "andere führen sie weiter oder ergänzen sie",
+   "einigen": "die Gruppe einigt sich auf ein Ergebnis",
+   "abstimmen": "es wird abgestimmt oder ausgewählt",
+   "zusammensetzen": "Teile ergeben zusammen das Ganze",
+   "vergleichen": "Lösungen werden verglichen oder geprüft"
+  }
+ },
+ {
+  "id": "ergebnistraeger",
+  "name": "Wessen Ergebnis",
+  "frage": "Wessen Ergebnis steht am Ende?",
+  "werteJeText": "1",
+  "werte": {
+   "person": "jede Person hat ihr eigenes",
+   "gruppe": "jede Gruppe hat eines",
+   "klasse": "alle haben zusammen eines"
+  }
+ },
+ {
+  "id": "bewegungsmuster",
+  "name": "Bewegung im Raum",
+  "frage": "Bewegen sich die Lernenden im Raum?",
+  "werteJeText": "1",
+  "werte": {
+   "sitzplatz": "sie bleiben am Platz",
+   "kreis": "Kreis, Stuhlkreis, zwei Kreise",
+   "aufstellen": "sie stellen sich zu einer Meinung oder Lösung auf",
+   "rundgang": "sie gehen zu Ergebnissen oder Stationen",
+   "frei": "sie bewegen sich frei oder treiben Sport"
+  }
+ },
+ {
+  "id": "produktart",
+  "name": "Art des Ergebnisses",
+  "frage": "Welches Ergebnis entsteht?",
+  "werteJeText": "1",
+  "werte": {
+   "loesung": "gelöste Aufgaben",
+   "notiz": "Merksatz, Mitschrift, Tabelle, Protokoll",
+   "text": "eigener Text",
+   "praesentation": "Plakat, Vortrag, Schaubild",
+   "werkstueck": "Bauwerk, Bild, Modell, Speise",
+   "auffuehrung": "Szene, Lied, Bewegung, Gespräch",
+   "digital": "Film, Programm, Internetseite",
+   "urteil": "begründete Entscheidung oder Stellungnahme",
+   "keines": "kein greifbares Ergebnis"
+  }
+ },
+ {
+  "id": "darstellungsform",
+  "name": "Form des Festhaltens",
+  "frage": "Worin wird das Ergebnis festgehalten?",
+  "werteJeText": "n",
+  "werte": {
+   "text": "Text, Heft, Protokoll",
+   "liste-tabelle": "Liste oder Tabelle",
+   "netz": "Mindmap, Schaubild, Struktur",
+   "diagramm-skala": "Diagramm, Zeitstrahl, Skala",
+   "karten": "Karten oder Zettel",
+   "plakat-tafel": "Plakat, Tafel, Wand",
+   "digital": "Folien, Video, digitales Dokument",
+   "gegenstand": "Modell oder Werkstück",
+   "nichts": "es wird nichts festgehalten"
+  }
+ },
+ {
+  "id": "sicherung",
+  "name": "Sicherung des Ergebnisses",
+  "frage": "Wie und wann werden Ergebnisse geprüft oder festgehalten?",
+  "werteJeText": "1",
+  "werte": {
+   "vor-anwendung": "ein gemeinsames Ergebnis wird gesichert, bevor es angewendet wird",
+   "nach-anwendung": "erst wird bearbeitet, dann gemeinsam ausgewertet und festgehalten",
+   "vergleich-dann-einzeln": "Ergebnisse werden verglichen, danach zeigt jede Person einzeln, was sie kann",
+   "rueckmeldung-ueberarbeitung": "Rückmeldung führt zu einer Überarbeitung"
+  }
+ },
+ {
+  "id": "rueckmeldung",
+  "name": "Wer Rückmeldung gibt",
+  "frage": "Wer gibt Rückmeldung?",
+  "werteJeText": "n",
+  "werte": {
+   "lehrkraft": "die Lehrkraft",
+   "peer": "die Lernenden einander",
+   "selbst": "Selbstkontrolle, Lösungen, eigene Einschätzung",
+   "programm": "ein Programm oder eine KI",
+   "sache": "das Ergebnis selbst zeigt es, etwa Versuch oder Spiel",
+   "keine": "Rückmeldung gehört nicht dazu"
+  }
+ },
+ {
+  "id": "rueckmeldeform",
+  "name": "Form der Rückmeldung",
+  "frage": "Wie wird Rückmeldung gegeben?",
+  "werteJeText": "n",
+  "werte": {
+   "muendlich": "im Gespräch",
+   "schriftlich": "schriftlich",
+   "kriterien": "nach Kriterien oder Checkliste",
+   "signal": "Handzeichen, Karten, Punkte, Skala",
+   "automatisch": "durch Lösung, Programm oder Spiel"
+  }
+ },
+ {
+  "id": "beurteilung",
+  "name": "Zweck der Leistungsschau",
+  "frage": "Wozu wird eine Leistung angeschaut?",
+  "werteJeText": "1",
+  "werte": {
+   "lernstand": "Vorwissen oder Lernstand klären",
+   "rueckmeldung": "Rückmeldung zum Weiterlernen",
+   "pruefung": "auf eine Prüfung vorbereiten oder benoten",
+   "keine": "es wird keine Leistung angeschaut"
+  }
+ },
+ {
+  "id": "unterstuetzung",
+  "name": "Enge der Hilfe",
+  "frage": "Wie eng ist die Hilfe?",
+  "werteJeText": "1",
+  "werte": {
+   "gering": "die Lernenden kommen allein zurecht",
+   "hilfen": "es gibt Hilfen, Beispiele, Gerüste",
+   "eng": "enge Begleitung in kleinen Schritten"
+  }
+ },
+ {
+  "id": "material",
+  "name": "Material",
+  "frage": "Womit wird hauptsächlich gearbeitet?",
+  "werteJeText": "n",
+  "werte": {
+   "text": "Texte, Buch, Arbeitsblatt mit Text",
+   "bild-film": "Bilder, Film, Ton",
+   "gegenstaende": "Gegenstände, Geräte, Naturmaterial",
+   "digital": "Programme, Apps, Internet",
+   "aufgaben": "Aufgabenblätter",
+   "karten-spiel": "Karten, Spielmaterial",
+   "ohne": "ohne Material"
+  }
+ },
+ {
+  "id": "vorliebe",
+  "name": "Charakter",
+  "frage": "Welche Art wünscht sich die Lehrkraft ausdrücklich?",
+  "werteJeText": "n",
+  "werte": {
+   "spielerisch": "spielerisch",
+   "strukturiert": "klar strukturiert",
+   "bewegt": "mit Bewegung",
+   "offen": "offen und frei",
+   "ruhig": "ruhig und konzentriert"
+  }
+ }
+]
