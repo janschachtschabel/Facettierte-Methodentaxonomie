@@ -55,3 +55,8 @@ Danach geändert, vor dem vollen Lauf:
 
 Nur etwa 10 % der Anfragen sagen etwas über Unterschiede in der Gruppe (51 von 490, Thread Binnendifferenzierung). Für ein Training braucht es
 dort gezielt geschriebene Texte.
+
+Kontrolle der geschärften Fassung (zweite Lesung, 100 und 40 Elemente): Die Merkmale legen sich an den 42 Elementen der Probe öfter fest (im Mittel
+69 statt 54 %), und die Übereinstimmung mit vorhandenen Katalogangaben ist an jetzt 69 Methoden überwiegend höher als in der Probe an 24
+(`abgleich.py`, etwa Darstellungsebene 97 statt 75 %, Anforderungsbereich 78 statt 62 %). Die Fassung bleibt deshalb für den vollen Lauf.
+Reihenfolge und Problemstruktur weichen oft vom Katalog ab (47 und 24 % Widerspruch). Dort ist zu klären, ob die Lesung oder die alte Angabe stimmt.

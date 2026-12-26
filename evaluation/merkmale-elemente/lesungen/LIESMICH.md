@@ -34,3 +34,24 @@ Zusammen 70 Aufrufe, 867857 Tokens (davon Ausgabe 251171), 2026-12-26 20:12:38 b
 - E2-2 methode:nachsteuern-lernstand: handlungsfolge: Wert doppelt
 - E2-2 kette:direkte-instruktion: handlungsfolge: Wert doppelt
 - E2-2 kette:design-zyklus: handlungsfolge: Wert doppelt
+
+## Block V: voller Lauf über die Katalogelemente
+
+Quelle wie oben, Stand 739ccaef (geschärfte Aufträge, Werte und `auswerten.py`). claude-sonnet-5-6, Aufwand low, 8 Elemente je Aufruf,
+ohne Werkzeuge. Durchgang 2 (`voll-*-2`): zweit-E.jsonl (100) und zweit-H.jsonl (40), Seed 762. Durchgang 1 (`voll-*-1`): aus
+elemente.jsonl 545 Methoden, Ketten und Ansätze (E1 bis E4) und 239 Hilfen und Teilgruppen (H), Seed 761. Eine ungültige Antwort wurde
+einmal wiederholt und danach so übernommen; fehlte dann noch eine Antwort ganz, folgte ein weiterer Versuch.
+
+| Datei | Zeilen | fehlen | erste Antwort ungültig | Zeilen mit Verstößen | Aufrufe | Tokens (davon Ausgabe) | Wochenkontingent danach | SHA-256 |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| voll-E1-2.jsonl | 100 | 0 | 1 | 0 | 14 | 225008 (77129) | 63 % | `e47eec02bdfe0b478bcbc3e6b52b1cec15a4877c28c5050cc4457166336364b9` |
+| voll-E2-2.jsonl | 100 | 0 | 1 | 0 | 14 | 205167 (56960) | 63 % | `06b6b5f0a5ae4533ee3776d3225a9f2aa7efeabc4bcfae9d39722c570f42c192` |
+| voll-E3-2.jsonl | 100 | 0 | 0 | 0 | 13 | 181379 (66255) | 63 % | `1b4004d0814c7485be14c7cb19c78d5f974dfa9c2793bf4f9eabc2d94fb9d00e` |
+| voll-E4-2.jsonl | 100 | 0 | 0 | 0 | 13 | 161646 (54421) | 63 % | `35fa5f0159c4ebe506110c1f389268f1b45bad34635a0577aa59e8b566c8d584` |
+| voll-H-2.jsonl | 40 | 0 | 0 | 0 | 5 | 72721 (28286) | 63 % | `3ff1c4ef48f0807a36e03c7b36c95bbc3ebd6ed5ac9628d671736c419795bbcd` |
+
+Zusammen 59 Aufrufe, 845921 Tokens (davon Ausgabe 283051).
+
+### Übernommene Verstöße
+
+keine
