@@ -88,3 +88,41 @@ Die Nennung zählt neben der Tabelle zur Hälfte, bei zwei Nennungen zu gleichen
 MCP arbeiten genauso, dort liest das Modell der Nutzenden. Alle Werte mit Erklärung und Leseregeln stehen dafür an einer Stelle, dem Merkmalsblatt (`GET /api/stundenmerkmale`,
 `describe_vocabulary` mit `feld: "stundenmerkmale"`), dasselbe Blatt geht an das Sprachmodell der App. Offen: Die Zahlen oben stammen aus getrennten Leseaufträgen, einem für die
 Merkmale und einem für den Ansatz. Die App stellt beides in einem Auftrag; ob das gleich gut liest, ist noch nicht gemessen.
+
+## Nachtrag: Helfen mehr Merkmale dem Ansatz? (26.12.2026)
+
+### Messplan, vor dem Rechnen mit gelesenen Werten festgelegt
+
+Anlass ist die Rechnung mit bekannten Werten (`parameterlisten/endgueltig/block-m.json`, 2.518 Fälle, fünffach geprüft): Der erste vorgeschlagene Ansatz passt aus neun Merkmalen in 72,8 %, aus allen 73
+in 80,6 %. Bei den Ketten hielt ein solcher Gewinn mit echten Lesungen nicht.
+
+- Fälle, Leser, Sätze und Lernarten wie in `parameterlisten/MEHRERE-LESER.md` (400 Entwicklungsfälle, gelernt an den übrigen), Maßstab ist die Ansatzlesung von Opus (`A.jsonl`).
+- Verglichen wird, ob der erste und ob einer der ersten beiden Vorschläge passt, dazu dasselbe mit der direkten Nennung des Sprachmodells zur Hälfte, wie in der App.
+- In Frage für die App kommen weitere Merkmale nur, wenn sie mit direkter Nennung bei Haiku und GeistBERT gesichert gewinnen. Sonst bleiben die neun, und der Gewinn bei bekannten Werten zählt
+  nur für die Auswahl der Merkmale, die beschriftet werden.
+
+### Ergebnis
+
+Gelernt an lückenhaften Zeilen, in Klammern der Unterschied zu neun Merkmalen mit 95-%-Bereich, fett wenn gesichert (`mehrere_leser.py`, alle Zahlen in `parameterlisten/endgueltig/mehrere-leser-ansatz.json`):
+
+| Leser | erster Vorschlag passt, neun | alle 73 | einer von zweien passt, neun | alle 73 |
+|---|---:|---:|---:|---:|
+| GeistBERT | 72,0 | **75,8 (+3,8; 0,8 bis 6,7)** | 86,0 | 87,0 (+1,0; −1,2 bis 3,2) |
+| Haiku und GeistBERT | 73,5 | **77,8 (+4,2; 0,6 bis 7,9)** | 86,0 | **90,0 (+4,0; 1,3 bis 6,7)** |
+| Haiku und GeistBERT, dazu direkt genannt (so in der App) | 81,0 | 81,5 (+0,5; −1,2 bis 2,2) | 93,2 | 93,2 (+0,0; −1,6 bis 1,6) |
+| Sonnet und GeistBERT | 77,0 | **81,8 (+4,8; 1,3 bis 8,2)** | 87,2 | **92,0 (+4,8; 1,8 bis 7,7)** |
+| Sonnet und GeistBERT, dazu direkt genannt | 86,8 | 86,2 (−0,5; −2,2 bis 1,2) | 94,0 | 95,0 (+1,0; −0,5 bis 2,5) |
+
+- **Aus den Merkmalen allein verbessert der volle Satz den Ansatz auch mit echten Lesungen.** Bei den Ketten war das nicht so. GeistBERT gewinnt schon mit den fünfzehn Merkmalen, die es heute liest.
+- **Mit direkter Nennung bleibt davon nichts übrig.** Nach der Regel oben bleibt die App deshalb bei neun Merkmalen. Der Weg ohne Sprachmodell ist der, dem mehr Merkmale nützen würden;
+  dort ist aber nur der erste Vorschlag gesichert besser, nicht „einer von zweien“, und die App zeigt zwei.
+- **Lückenfest lernen ist hier Pflicht.** Sonst fällt GeistBERT mit allen Merkmalen auf 55,0 % zurück, weil ihm die übrigen fehlen.
+
+### Die 15 Methodenmerkmale (Block M, bekannte Werte)
+
+| Ziel | neun | neun und 15 | alle 73 | alle 73 und 15 |
+|---|---:|---:|---:|---:|
+| Kette | 88,1 | 88,6 | 91,7 | 91,9 |
+| Ansatz | 72,8 | 76,0 | 80,6 | 81,1 |
+
+Zu den neun bringen sie dem Ansatz +3,2; 2,0 bis 4,4 Punkte, der Kette +0,5; −0,3 bis 1,4. Neben allen 73 ist beides nicht mehr gesichert. Einzelwerte: `block-m.json`.

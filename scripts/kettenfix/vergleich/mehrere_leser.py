@@ -1,6 +1,8 @@
 """Halten mehr Merkmale auch bei echten Lesungen? Neun, zwölf dazu oder alle, je Leser. Messplan evaluation/kettenfix/parameterlisten/MEHRERE-LESER.md.
 
-  python scripts/kettenfix/vergleich/mehrere_leser.py <Ordner der Lesungen> <merkmale-uebrige.jsonl> <merkmalskandidaten.jsonl> <GeistBERT-Vorhersagen der dev-Fälle> <Kettentabelle ohne die dev-Fälle> <ergebnis.json>
+  python scripts/kettenfix/vergleich/mehrere_leser.py <Ordner der Lesungen> <merkmale-uebrige.jsonl> <merkmalskandidaten.jsonl> <GeistBERT-Vorhersagen der dev-Fälle> <Kettentabelle ohne die dev-Fälle> <ergebnis.json> [Ordner der Ansatzlesungen]
+
+Mit dem letzten Ordner ist der didaktische Ansatz das Ziel (A.jsonl) statt der Kette, auch zusammen mit der direkten Nennung (AH.jsonl, AS.jsonl), siehe evaluation/ansaetze/ERGEBNIS.md.
 
 Gelernt wird an den Fällen ohne die 400 Entwicklungsfälle, geprüft an diesen. Liegen Haiku-Lesungen für Lernfälle vor (HN, HP1 bis HP3, HS6, HS7 mit mehr als
 den Entwicklungsfällen), kommt die Lernart „Sonnet und Haiku“ dazu.
@@ -10,6 +12,7 @@ import os
 import random
 import sys
 
+from ansatz_messen import ansatzfaelle, treffer_unter, wahlen
 from merkmale_messen import FELDER, lies
 from parameter_messen import SECHS, SIEBEN, bereich, gewinn, lade, werte, zeile
 from parameterlisten import katalog
@@ -70,8 +73,16 @@ def staerke(faelle, felder):
     return max(C, key=guete)
 
 
-def main(ordner, sechs, sieben, geistbert, tabelle, ziel):
+def mit_nennung(p, genannt):
+    """Wie in der App: die Merkmale zur Hälfte, die genannten Ansätze teilen sich die andere."""
+    return {w: p.get(w, 0) / 2 + (0.5 / len(genannt) if w in genannt else 0) for w in {**p, **dict.fromkeys(genannt)}} if genannt else p
+
+
+def main(ordner, sechs, sieben, geistbert, tabelle, ziel, ansatzordner=None):
     faelle, gb = lade(ordner, sechs, sieben), lies(geistbert)
+    if ansatzordner:
+        faelle = ansatzfaelle(faelle, lies(ansatzordner, 'A.jsonl'))
+        nennung = {'Haiku': lies(ansatzordner, 'AH.jsonl'), 'Sonnet': lies(ansatzordner, 'AS.jsonl')}
     with open(tabelle, encoding='utf8') as f:
         T = json.load(f)
     haiku = {}
@@ -90,7 +101,7 @@ def main(ordner, sechs, sieben, geistbert, tabelle, ziel):
              'Sonnet und GeistBERT': lambda d, s: gemeinsam(aus_geistbert(gb[d['fall']], s), zeile(d, s)),
              'Sonnet allein (Werte bekannt)': zeile}
     erg = {'lernfaelle': len(lern), 'davon_auch_haiku': len(auch_haiku), 'faelle': len(dev), 'C': {}, 'tabelle_der_app': {}, 'saetze': {}, 'gegen_neun': {}}
-    for n, lies_fall in leser.items():
+    for n, lies_fall in leser.items() if not ansatzordner else ():
         erg['tabelle_der_app'][n] = [100 * x for x in bereich([float(rangfolge(T, {k: [(x.split('=', 1)[1], p) for x, p in lies_fall(d, FELDER).items() if x.startswith(f'{k}=')] for k in FELDER})[0][0] in d['ok']) for d in dev])]
     r = {}
     for s, felder in saetze.items():
@@ -101,7 +112,14 @@ def main(ordner, sechs, sieben, geistbert, tabelle, ziel):
             modelle['Sonnet und Haiku'] = lerne([*sonnet, *((aus_llm(haiku[d['fall']], felder), d['kette']) for d in auch_haiku)], c)
         for a, modell in modelle.items():
             for n, lies_fall in leser.items():
-                r[s, a, n] = [werte(d, p) for d, p in zip(dev, modell([lies_fall(d, felder) for d in dev]))]
+                ps = modell([lies_fall(d, felder) for d in dev])
+                r[s, a, n] = [werte(d, p) for d, p in zip(dev, ps)]
+                if ansatzordner:
+                    r[s, a, f'{n}, einer von zweien'] = [(0.0, treffer_unter(p, d['ok'], 2)) for d, p in zip(dev, ps)]
+                    if n.endswith(' und GeistBERT'):
+                        ps = [mit_nennung(p, wahlen(nennung[n.split()[0]][d['fall']])) for d, p in zip(dev, ps)]
+                        r[s, a, f'{n}, direkt genannt'] = [werte(d, p) for d, p in zip(dev, ps)]
+                        r[s, a, f'{n}, direkt genannt, einer von zweien'] = [(0.0, treffer_unter(p, d['ok'], 2)) for d, p in zip(dev, ps)]
     for (s, a, n), w in r.items():
         erg['saetze'][f'{n} | gelernt an {a} | {s}'] = {'passend': [100 * x for x in bereich([y[1] for y in w])], 'log2': bereich([y[0] for y in w])}
         if s != 'neun':
@@ -118,7 +136,7 @@ def main(ordner, sechs, sieben, geistbert, tabelle, ziel):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 7:
+    if len(sys.argv) not in (7, 8):
         sys.exit(__doc__)
     sys.stdout.reconfigure(encoding='utf8')
     main(*map(os.path.abspath, sys.argv[1:]))

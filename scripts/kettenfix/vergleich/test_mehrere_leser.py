@@ -14,6 +14,10 @@ class Lesungen(unittest.TestCase):
     def test_fehlende_und_leere_merkmale_stehen_nicht_in_der_zeile(self):
         self.assertEqual(M.aus_llm({'a': [[]], 'b': None, 'c': [['keine-angabe']], 'd': ['x', 2], 'e': [['x', 'y'], 1]}, 'abcde'), {'d=x': 1.0, 'e=x': 1.0, 'e=y': 1.0})
 
+    def test_nennung_teilt_sich_die_haelfte(self):
+        self.assertEqual(M.mit_nennung({'a': 0.6, 'b': 0.4}, ['b', 'c']), {'a': 0.3, 'b': 0.45, 'c': 0.25})
+        self.assertEqual(M.mit_nennung({'a': 1.0}, []), {'a': 1.0})
+
     @unittest.skipUnless(importlib.util.find_spec('sklearn'), 'braucht scikit-learn')
     def test_lueckenfest_gelernt_verkraftet_ein_fehlendes_merkmal(self):
         # b verrät die Kette immer, a in vier von fünf Fällen. Fehlt b, soll a entscheiden.
