@@ -79,3 +79,22 @@ jeder Messung an den Testfällen:
 - Erwartung am Testsatz: eher +1,3 bis +3,5 Punkte als die +5,4 aus dem Bestätigungsdrittel, weil die Grundtabelle dort eigene Fälle kannte.
 - Der Vergleich gegen Opus' Kette der Testfälle (TK) beschreibt nur. Entschieden wird am Gold-Etikett.
 - Nach dieser Messung wird am Testsatz nichts mehr ausgewählt. Weitere Fassungen werden außerhalb verglichen, gemessen wird dort nur eine vorher festgelegte.
+
+### Ergebnis Änderung 2 (18 Uhr, einmal gemessen, `testsatz-aenderung2.txt`)
+
+Passende Kette am Gold-Etikett, 704 Testfälle, neue gegen ausgelieferte Tabelle:
+
+| Leser | neu | ausgeliefert | Unterschied |
+|---|---|---|---|
+| GeistBERT allein (Ansatz zählt mit) | 77,3 | 77,3 | 0,0 (−0,8 bis 0,9) |
+| Haiku und GeistBERT | 79,7 | 82,3 | −2,6 (−4,8 bis −0,4) |
+| Sonnet und GeistBERT | 82,7 | 81,6 | +1,0 (−0,9 bis 3,0) |
+
+Änderung 2 ist damit **nicht bestätigt**, die ausgelieferte Tabelle bleibt. Mit Haikus Lesung der acht Merkmale wird die Wahl gesichert schlechter.
+
+Nur beschreibend, gegen Opus' getrennte Lesung der Ketten (TK): Haiku und GeistBERT +1,3 (−0,9 bis 3,5), Sonnet und GeistBERT +4,3 (2,3 bis 6,2). Das Vorzeichen des Befunds
+hängt also vom Leser der Merkmale ab und seine Größe vom Etikett. Dazu gehört: Opus' erste Wahl, direkt aus dem Text, passt nur in 83,1 % (80,1 bis 85,8) zum Gold.
+Die App mit Sprachmodell und GeistBERT liegt dort bei rund 82 %. An diesem Maßstab ist kaum noch Verbesserung messbar.
+
+Folgen nach den Regeln oben: Die acht Merkmale kommen nicht als Eingabefelder in die App, die Beschriftung aller 30.500 Trainingsfälle startet nicht. Die Merkmale stehen im
+Facettenregister als „vorgesehen“, ihre Werte in `Z-AUFTRAG.md`. Am Testsatz wird nichts weiter ausgewählt.

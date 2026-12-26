@@ -1,11 +1,13 @@
 # Lesungen zum Messplan Parameterlisten (26.12.2026)
 
-Ohne Texte. `fall` ist die Kennung aus training-paket-2026-12-25 (bei KP die Ketten-ID). Kein Testfall und kein Fall mit dem Text eines
-Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutung.
+Ohne Texte. `fall` ist die Kennung aus training-paket-2026-12-25 (bei KP die Ketten-ID). Außer TZ, TZH und TK: kein Testfall und kein Fall
+mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutung.
 
 - alle: 2.518 Trainingsfälle (2.028 WLO, 490 geschriebene), dieselben wie bei den sieben Merkmalskandidaten.
 - dev (D1, D2): die 400 WLO-Fälle der Fehleranalyse vom 26.12.
 - stabil (S…): 200 Fälle aus alle, Zufall mit Seed 77.
+- TZ, TZH, TK: **die 710 Testfälle** (470 WLO, 240 geschriebene), Auftrag TEST-AUFTRAG.md. Nur zur Messung: nie ins Training, nichts
+  an ihnen auswählen. `anweisung-Z.md`: Z-AUFTRAG.md (acht Merkmale); TK mit anweisung-K.md (erste und zweite Kette).
 - Seeds: Mischung der sortierten Kennungen je Lauf.
 - `anweisung-K.md`: unverändert aus der getrennten Kettenlesung (38 Ketten). `anweisung-KP.md`: profil-AUFTRAG.md und darunter
   profil-erlaubt.json. `anweisung-N.md`: llm/neun-merkmale-grundlage-AUFTRAG.md. P1 bis P3: die Dateien im Ordner darüber.
@@ -22,6 +24,14 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | P3.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 313 | 2026-12-26 16:07:05 | 2026-12-26 16:20:21 | 1114008 (260608) | 0 | 0 | 58,0 % | `0f43229e5fa90376527b509d43ec4db9dde543e3169bcd4a4c5e43a34e8ccef3` |
 | N.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 20 | 321 | 2026-12-26 16:20:26 | 2026-12-26 17:01:41 | 1745009 (458472) | 0 | 0 | 59,0 % | `a75e9f5196033d678bb9a7e4ae3e96ad7ace80ae63710b960c7c45f5cd1f6b65` |
 | SK.jsonl | 200 / 200 | claude-opus-5-6 | low | 20 | 401 | 2026-12-26 17:01:48 | 2026-12-26 17:02:49 | 93756 (8259) | 0 | 0 | 59,0 % | `f4e0b07e30c880d68710000bd45badb6e3ad2c781c6c8af2e0af3f2e583ad7a8` |
+| SP1.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 411 | 2026-12-26 17:02:55 | 2026-12-26 17:07:05 | 129784 (45762) | 0 | 0 | 59,0 % | `5d86450c64c8f8747f76f27bf1eace5f87e779b83b3206ef98e412b230950dc8` |
+| SP2.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 412 | 2026-12-26 17:07:48 | 2026-12-26 17:10:05 | 90592 (23118) | 0 | 0 | 59,0 % | `d930e7724c3a6549e07daff98e1130b31da318191c2a31a9e204b7a0e08056eb` |
+| SP3.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 413 | 2026-12-26 17:10:09 | 2026-12-26 17:11:32 | 90675 (21278) | 0 | 0 | 59,0 % | `dcf1d0e442b1b5f80a8051b05b1db26bb9b910fff2b760f9874eb1d9b1332a0f` |
+| D1.jsonl | 400 / 400 | claude-opus-5-6 | low | 20 | 501 | 2026-12-26 17:11:39 | 2026-12-26 17:19:59 | 286236 (78779) | 0 | 0 | 59,0 % | `eaf26c2d6e455a0f93957db96553daa7d3000946063002f7698e7ea293878dbc` |
+| D2.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 502 | 2026-12-26 17:20:04 | 2026-12-26 17:35:25 | 452131 (237135) | 4 | 0 | 60,0 % | `67e3b8f864acfa5983170465c2399f1d494313a9269f0075dac42ae09d17190c` |
+| TZ.jsonl (Testfälle) | 710 / 710 | claude-sonnet-5-6 | low | 15 | 601 | 2026-12-26 17:36:54 | 2026-12-26 17:43:36 | 397732 (96625) | 0 | 0 | 60,0 % | `ba9d2b3e1415bf8c89e5fc4ac5ba6b3c81205b7c678eaa550a090a717ff49707` |
+| TZH.jsonl (Testfälle) | 710 / 710 | claude-haiku-5-5 | low | 15 | 602 | 2026-12-26 17:43:40 | 2026-12-26 17:48:24 | 513345 (204632) | 16 | 0 | 60,0 % | `7b360ccd82d73d3221ce752000cbb357ebac1f6963869dfb8f1239a247974689` |
+| TK.jsonl (Testfälle) | 710 / 710 | claude-opus-5-6 | low | 20 | 603 | 2026-12-26 17:48:27 | 2026-12-26 17:51:10 | 395153 (29537) | 0 | 0 | 60,0 % | `23122dcea2bcda43cad79471428cb1e99c3053c66e491e4bb63158c0c04a652d` |
 
 ## Anweisungen
 
@@ -33,6 +43,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | anweisung-P2.md | `0a33acd724997f1a4f5e14f1b8ba2ee8d87119cf5c24f017a4f69e84fdccb4ed` |
 | anweisung-P3.md | `5f90c29fbb63e9b77b27472f22ca6f013c86d12e4be9bf2216b12dd9e461c2e5` |
 | anweisung-N.md | `53154cfa4983f510a92163b2a5f062a3e6728db668ce4d3bd0a9a907c60a1c3c` |
+| anweisung-Z.md | `9f4a509013c48506876e1f0690ccf98e43f906551b67c4e43702438d72f78cbd` |
 
 ## Übereinstimmung der Zweitlesungen
 
@@ -42,6 +53,72 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 |---|---:|---:|
 | kette | 91,0 % | 0,90 |
 | zweite | 70,0 % | 0,68 |
+
+### P1 gegen SP1 (200 Fälle)
+
+| Merkmal | gleich | Kappa |
+|---|---:|---:|
+| lernprozess | 89,0 % | 0,86 |
+| wissensart | 95,5 % | 0,93 |
+| anforderungsbereich | 90,0 % | 0,84 |
+| kompetenzbereich | 89,0 % | 0,87 |
+| facharbeitsweise | 89,5 % | 0,88 |
+| aktivitaet | 81,5 % | 0,74 |
+| rolle | 89,5 % | 0,84 |
+| input | 83,0 % | 0,74 |
+| uebung | 75,5 % | 0,63 |
+| transfer | 80,5 % | 0,67 |
+| komplexitaet | 83,0 % | 0,75 |
+| kreativitaet | 78,0 % | 0,69 |
+| perspektiven | 85,5 % | 0,75 |
+| strittigkeit | 82,5 % | 0,75 |
+| diskurs | 93,5 % | 0,90 |
+| reflexion | 90,5 % | 0,75 |
+| entdeckbarkeit | 76,0 % | 0,58 |
+| praxis | 88,0 % | 0,81 |
+| produktart | 87,5 % | 0,85 |
+
+### P2 gegen SP2 (200 Fälle)
+
+| Merkmal | gleich | Kappa |
+|---|---:|---:|
+| granularitaet | 88,0 % | 0,83 |
+| stoffumfang | 91,5 % | 0,84 |
+| anwendungsfeld | 87,0 % | 0,83 |
+| aufhaenger | 85,0 % | 0,79 |
+| erfahrungslernen | 80,0 % | 0,71 |
+| aktivierung | 92,5 % | 0,84 |
+| fehlvorstellungen | 99,5 % | 0,80 |
+| unterstuetzung | 91,5 % | 0,74 |
+| differenzierung | 76,0 % | 0,53 |
+| heterogenitaet | 99,5 % | 0,95 |
+| selbststaendigkeit | 98,5 % | 0,25 |
+| rueckmeldung | 92,0 % | 0,69 |
+| affektives-ziel | 88,0 % | 0,68 |
+| sprachanforderung | 78,5 % | 0,70 |
+| konzentration | 92,5 % | 0,45 |
+| motivation | 99,5 % | 0,66 |
+
+### P3 gegen SP3 (200 Fälle)
+
+| Merkmal | gleich | Kappa |
+|---|---:|---:|
+| verfahren | 89,5 % | 0,84 |
+| phasenfolge | 88,0 % | 0,75 |
+| arbeitsteilung | 82,0 % | 0,70 |
+| zerlegbarkeit | 77,5 % | 0,64 |
+| lernort | 72,0 % | 0,58 |
+| material | 92,0 % | 0,90 |
+| gruppengroesse | 72,5 % | 0,46 |
+| gruppensituation | 96,5 % | 0,35 |
+| nachbereitung | 97,0 % | 0,71 |
+| oeffentlichkeit | 88,5 % | 0,77 |
+| vorgaben | 100,0 % | 1,00 |
+| foerderbedarf | 100,0 % | 1,00 |
+| sicherheit | 98,0 % | 0,70 |
+| aufwand | 99,5 % | 0,66 |
+| personal | 100,0 % | 1,00 |
+| vorliebe | 96,0 % | 0,80 |
 
 ### KP1 gegen KP2
 
@@ -373,4 +450,169 @@ Ohne zweite Wahl: 2,0 %
 | abgleich-einzelpruefung | 0 (0,0 %) | 2 (1,0 %) |
 | diagnose-nachsteuerung | 0 (0,0 %) | 1 (0,5 %) |
 | sicherung-vor-anwendung | 2 (1,0 %) | 4 (2,0 %) |
+| angebot-unter-drei | 0 (0,0 %) | 0 (0,0 %) |
+
+### SP1 (200 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| lernprozess | 0,5 % | begriffsaufbau 71 (35,5 %), fertigkeit 30 (15,0 %), werkverstehen 24 (12,0 %), gestalten 23 (11,5 %), urteilen 22 (11,0 %), erfahrung 18 (9,0 %), problemloesen 7 (3,5 %), strategie 4 (2,0 %) |
+| wissensart | 2,5 % | konzept 109 (54,5 %), verfahren 37 (18,5 %), haltung 23 (11,5 %), fakten 12 (6,0 %), strategie 7 (3,5 %), koerperlich 7 (3,5 %) |
+| anforderungsbereich | 5,0 % | zwei 109 (54,5 %), drei 55 (27,5 %), eins 26 (13,0 %) |
+| kompetenzbereich | 8,0 % | fachwissen 59 (29,5 %), erkenntnisgewinnung 39 (19,5 %), gestaltung 30 (15,0 %), kommunikation 22 (11,0 %), bewertung 21 (10,5 %), personal-sozial 13 (6,5 %) |
+| facharbeitsweise | 11,5 % | werken-gestalten 27 (13,5 %), experiment 25 (12,5 %), textarbeit 22 (11,0 %), quellenarbeit 21 (10,5 %), spiel 18 (9,0 %), gespraech 15 (7,5 %), sprachpraxis 11 (5,5 %), recherche 11 (5,5 %), berufspraxis 8 (4,0 %), rechnen-beweisen 8 (4,0 %), bewegungspraxis 6 (3,0 %), modellieren 5 (2,5 %) |
+| aktivitaet | 13,0 % | konstruktiv 77 (38,5 %), interaktiv 56 (28,0 %), aktiv 37 (18,5 %), aufnehmend 4 (2,0 %) |
+| rolle | 30,5 % | begleiten 93 (46,5 %), moderieren 28 (14,0 %), anleiten 14 (7,0 %), erklaeren 4 (2,0 %) |
+| input | 49,5 % | kurz 49 (24,5 %), ausfuehrlich 27 (13,5 %), keiner 25 (12,5 %) |
+| uebung | 50,5 % | einmal 43 (21,5 %), wiederholt 28 (14,0 %), keine 28 (14,0 %) |
+| transfer | 55,5 % | aehnlich 52 (26,0 %), neu 25 (12,5 %), keiner 12 (6,0 %) |
+| komplexitaet | 13,5 % | vernetzt 82 (41,0 %), mehrschrittig 71 (35,5 %), einfach 20 (10,0 %) |
+| kreativitaet | 35,5 % | wiedergabe 67 (33,5 %), eigenes 36 (18,0 %), abwandlung 26 (13,0 %) |
+| perspektiven | 59,5 % | mehrere 47 (23,5 %), eine 23 (11,5 %), rollenuebernahme 11 (5,5 %) |
+| strittigkeit | 28,0 % | unstrittig 80 (40,0 %), deutbar 41 (20,5 %), strittig 23 (11,5 %) |
+| diskurs | 48,0 % | austausch 53 (26,5 %), keiner 30 (15,0 %), argumentieren 21 (10,5 %) |
+| reflexion | 77,5 % | ergebnis 20 (10,0 %), vorgehen 15 (7,5 %), keine 10 (5,0 %) |
+| entdeckbarkeit | 52,0 % | erschliessbar 80 (40,0 %), setzung 16 (8,0 %) |
+| praxis | 7,5 % | theoretisch 109 (54,5 %), praktisch 41 (20,5 %), nachgestellt 22 (11,0 %), echt 13 (6,5 %) |
+| produktart | 28,5 % | notiz 30 (15,0 %), loesung 26 (13,0 %), werkstueck 20 (10,0 %), praesentation 14 (7,0 %), urteil 14 (7,0 %), digital 12 (6,0 %), text 11 (5,5 %), keines 9 (4,5 %), auffuehrung 7 (3,5 %) |
+
+### SP2 (200 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| granularitaet | 36,0 % | einzelstunde 59 (29,5 %), doppelstunde 43 (21,5 %), mehrere-termine 18 (9,0 %), teilstunde 7 (3,5 %), projekt 1 (0,5 %) |
+| stoffumfang | 0,0 % | thema 113 (56,5 %), einzelaspekt 78 (39,0 %), themenfeld 9 (4,5 %) |
+| anwendungsfeld | 11,5 % | keiner 63 (31,5 %), gesellschaft 53 (26,5 %), alltag 43 (21,5 %), beruf 18 (9,0 %) |
+| aufhaenger | 32,0 % | auftrag 74 (37,0 %), geschichte 28 (14,0 %), leitfrage 17 (8,5 %), phaenomen 15 (7,5 %), keiner 2 (1,0 %) |
+| erfahrungslernen | 36,0 % | ausprobieren 72 (36,0 %), erleben 31 (15,5 %), keines 25 (12,5 %) |
+| aktivierung | 69,0 % | ja 46 (23,0 %), nein 16 (8,0 %) |
+| fehlvorstellungen | 99,0 % | ja 2 (1,0 %) |
+| unterstuetzung | 82,5 % | hilfen 29 (14,5 %), eng 5 (2,5 %), gering 1 (0,5 %) |
+| differenzierung | 66,0 % | keine 45 (22,5 %), individuell 18 (9,0 %), niveaus 5 (2,5 %) |
+| heterogenitaet | 94,5 % | verschieden 10 (5,0 %), aehnlich 1 (0,5 %) |
+| selbststaendigkeit | 99,0 % | mittel 2 (1,0 %) |
+| rueckmeldung | 85,0 % | peer 18 (9,0 %), selbst 9 (4,5 %), lehrkraft 3 (1,5 %) |
+| affektives-ziel | 78,0 % | haltung 26 (13,0 %), selbstvertrauen 5 (2,5 %), gemeinschaft 5 (2,5 %), keines 4 (2,0 %), interesse 4 (2,0 %) |
+| sprachanforderung | 43,0 % | argumentation 50 (25,0 %), fachsprache 38 (19,0 %), gering 14 (7,0 %), viel-text 12 (6,0 %) |
+| konzentration | 91,5 % | kurz 14 (7,0 %), lang 3 (1,5 %) |
+| motivation | 99,5 % | gering 1 (0,5 %) |
+
+### SP3 (200 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| verfahren | 0,5 % | keines 113 (56,5 %), experiment 24 (12,0 %), spiel 18 (9,0 %), anderes 11 (5,5 %), projekt 8 (4,0 %), rollenspiel 6 (3,0 %), kooperativ 6 (3,0 %), stationen 4 (2,0 %), vortrag 4 (2,0 %), erkundung 2 (1,0 %), debatte 1 (0,5 %), flipped 1 (0,5 %), schreibwerkstatt 1 (0,5 %) |
+| phasenfolge | 2,0 % | teilweise 135 (67,5 %), keine 47 (23,5 %), vollstaendig 14 (7,0 %) |
+| arbeitsteilung | 46,0 % | gleich 84 (42,0 %), geteilt 24 (12,0 %) |
+| zerlegbarkeit | 47,0 % | ganz 62 (31,0 %), teilbar 44 (22,0 %) |
+| lernort | 48,0 % | klassenraum 50 (25,0 %), fachraum 42 (21,0 %), bewegungsraum 6 (3,0 %), aussen 3 (1,5 %), online 3 (1,5 %) |
+| material | 18,5 % | gegenstaende 51 (25,5 %), text 38 (19,0 %), digital 35 (17,5 %), bild-film 24 (12,0 %), karten-spiel 9 (4,5 %), aufgaben 4 (2,0 %), ohne 2 (1,0 %) |
+| gruppengroesse | 35,0 % | klasse 124 (62,0 %), gross 4 (2,0 %), klein 2 (1,0 %) |
+| gruppensituation | 97,0 % | vertraut 5 (2,5 %), neu 1 (0,5 %) |
+| nachbereitung | 96,0 % | ja 8 (4,0 %) |
+| oeffentlichkeit | 64,5 % | klasse 53 (26,5 %), niemand 11 (5,5 %), oeffentlich 7 (3,5 %) |
+| vorgaben | 98,0 % | pruefung 3 (1,5 %), lehrplan 1 (0,5 %) |
+| foerderbedarf | 96,5 % | ja 7 (3,5 %) |
+| sicherheit | 97,0 % | ja 6 (3,0 %) |
+| aufwand | 99,5 % | gering 1 (0,5 %) |
+| personal | 99,5 % | team 1 (0,5 %) |
+| vorliebe | 88,5 % | spielerisch 14 (7,0 %), bewegt 4 (2,0 %), ruhig 2 (1,0 %), offen 2 (1,0 %), strukturiert 1 (0,5 %) |
+
+### D1 (400 Zeilen)
+
+| Merkmal | ohne Angabe (Grundlage 0) | Werte |
+|---|---:|---|
+| ausgangspunkt | 0,0 % | sachfrage 171 (42,8 %), werk 53 (13,2 %), koennen 40 (10,0 %), vorhaben 38 (9,5 %), streitfrage 36 (9,0 %), erfahrung 29 (7,2 %), problemfall 28 (7,0 %), lernstand 5 (1,2 %) |
+| arbeitsgegenstand | 0,0 % | sachinformation 83 (20,8 %), versuch 50 (12,5 %), eigenes-produkt 49 (12,2 %), werk-medium 46 (11,5 %), quelle-daten 33 (8,2 %), fall-problem 33 (8,2 %), positionen 32 (8,0 %), aufgaben 28 (7,0 %), eigenes-erleben 23 (5,8 %), sprache 12 (3,0 %), ort-umgebung 5 (1,2 %), koerper 3 (0,8 %), eigenes-lernen 3 (0,8 %) |
+| hauptarbeitsform | 0,8 % | zuhoeren-erarbeiten 67 (16,8 %), gestalten-bauen 56 (14,0 %), lesen-deuten 48 (12,0 %), experimentieren 43 (10,8 %), diskutieren-abwaegen 33 (8,2 %), recherchieren-praesentieren 33 (8,2 %), rollenspiel-planspiel 25 (6,2 %), erkunden 23 (5,8 %), spielen-regeln 23 (5,8 %), ueben-anwenden 23 (5,8 %), austauschen-reflektieren 22 (5,5 %), sprechen-ueben 4 (1,0 %) |
+| stundenprodukt | 8,0 % | ergebnissicherung 148 (37,0 %), eigenes-werk 85 (21,2 %), urteil 66 (16,5 %), loesung 52 (13,0 %), keines 44 (11,0 %), gemeinsames-vorhaben 5 (1,2 %) |
+| stundenfunktion | 4,5 % | erarbeitung 301 (75,2 %), ueben 28 (7,0 %), vertiefung 24 (6,0 %), einfuehrung 24 (6,0 %), transfer 21 (5,2 %), pruefungsvorbereitung 1 (0,2 %), diagnose 1 (0,2 %) |
+| sozialform | 17,8 % | gruppen-gleich 115 (28,8 %), einzeln 115 (28,8 %), plenum 79 (19,8 %), gruppen-arbeitsteilig 49 (12,2 %), partner 38 (9,5 %), stationen 4 (1,0 %) |
+| vorlauf | 0,2 % | keiner 398 (99,5 %), selbstlernphase 2 (0,5 %) |
+| zielart | 0,2 % | konzepte 150 (37,5 %), urteilen 59 (14,8 %), rezeption 36 (9,0 %), prozeduren 34 (8,5 %), gestalten 34 (8,5 %), erfahrung 31 (7,8 %), fakten 27 (6,8 %), problemloesen 16 (4,0 %), simulation 9 (2,2 %), bewegung 3 (0,8 %), handlung 1 (0,2 %) |
+| handlung | 3,0 % | act.analyse 60 (15,0 %), act.investigate 51 (12,8 %), act.create 47 (11,8 %), act.judge 30 (7,5 %), act.explain 25 (6,2 %), act.compare 24 (6,0 %), act.justify 23 (5,8 %), act.execute_procedure 22 (5,5 %), act.explore 19 (4,8 %), act.recall 15 (3,8 %), act.read 13 (3,2 %), act.describe 12 (3,0 %), act.write 11 (2,8 %), act.listen_watch 10 (2,5 %), act.negotiate 9 (2,2 %), act.perform_artistic 8 (2,0 %), act.observe 6 (1,5 %), act.present 6 (1,5 %), act.plan 4 (1,0 %), act.perform_movement 3 (0,8 %), act.ask 2 (0,5 %) |
+
+### D2 (400 Zeilen)
+
+| Merkmal | ohne Angabe (Grundlage 0) | Werte |
+|---|---:|---|
+| ausgangspunkt | 1,2 % | sachfrage 177 (44,2 %), erfahrung 49 (12,2 %), streitfrage 42 (10,5 %), werk 42 (10,5 %), problemfall 34 (8,5 %), vorhaben 34 (8,5 %), koennen 19 (4,8 %), lernstand 3 (0,8 %) |
+| arbeitsgegenstand | 0,2 % | sachinformation 77 (19,2 %), versuch 58 (14,5 %), werk-medium 44 (11,0 %), eigenes-produkt 41 (10,2 %), fall-problem 36 (9,0 %), quelle-daten 31 (7,8 %), positionen 30 (7,5 %), eigenes-erleben 28 (7,0 %), aufgaben 26 (6,5 %), sprache 14 (3,5 %), koerper 7 (1,8 %), ort-umgebung 5 (1,2 %), eigenes-lernen 3 (0,8 %) |
+| hauptarbeitsform | 1,2 % | lesen-deuten 58 (14,5 %), gestalten-bauen 53 (13,2 %), zuhoeren-erarbeiten 44 (11,0 %), experimentieren 43 (10,8 %), recherchieren-praesentieren 42 (10,5 %), diskutieren-abwaegen 40 (10,0 %), austauschen-reflektieren 26 (6,5 %), ueben-anwenden 26 (6,5 %), erkunden 25 (6,2 %), rollenspiel-planspiel 18 (4,5 %), spielen-regeln 17 (4,2 %), sprechen-ueben 7 (1,8 %), trainieren 1 (0,2 %) |
+| stundenprodukt | 8,5 % | ergebnissicherung 115 (28,8 %), keines 99 (24,8 %), eigenes-werk 91 (22,8 %), urteil 49 (12,2 %), loesung 43 (10,8 %), gemeinsames-vorhaben 3 (0,8 %) |
+| stundenfunktion | 3,0 % | erarbeitung 300 (75,0 %), einfuehrung 35 (8,8 %), ueben 34 (8,5 %), vertiefung 19 (4,8 %), transfer 10 (2,5 %), pruefungsvorbereitung 1 (0,2 %), diagnose 1 (0,2 %) |
+| sozialform | 14,2 % | einzeln 119 (29,8 %), plenum 97 (24,2 %), gruppen-gleich 96 (24,0 %), gruppen-arbeitsteilig 43 (10,8 %), partner 41 (10,2 %), stationen 4 (1,0 %) |
+| vorlauf | 6,0 % | keiner 397 (99,2 %), selbstlernphase 3 (0,8 %) |
+| zielart | 1,2 % | konzepte 130 (32,5 %), urteilen 57 (14,2 %), erfahrung 43 (10,8 %), prozeduren 39 (9,8 %), rezeption 35 (8,8 %), gestalten 33 (8,2 %), fakten 27 (6,8 %), problemloesen 20 (5,0 %), simulation 12 (3,0 %), bewegung 4 (1,0 %) |
+| handlung | 1,5 % | act.create 49 (12,2 %), act.analyse 43 (10,8 %), act.investigate 36 (9,0 %), act.explain 35 (8,8 %), act.judge 32 (8,0 %), act.justify 31 (7,8 %), act.execute_procedure 23 (5,8 %), act.compare 20 (5,0 %), act.explore 17 (4,2 %), act.describe 17 (4,2 %), act.recall 16 (4,0 %), act.write 15 (3,8 %), act.listen_watch 13 (3,2 %), act.observe 13 (3,2 %), act.negotiate 8 (2,0 %), act.plan 7 (1,8 %), act.read 7 (1,8 %), act.perform_movement 7 (1,8 %), act.perform_artistic 4 (1,0 %), act.ask 4 (1,0 %), act.present 3 (0,8 %) |
+
+### TZ (710 Zeilen, Testfälle)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| lernprozess | 0,6 % | begriffsaufbau 293 (41,3 %), urteilen 119 (16,8 %), fertigkeit 103 (14,5 %), erfahrung 57 (8,0 %), werkverstehen 46 (6,5 %), gestalten 45 (6,3 %), strategie 20 (2,8 %), problemloesen 15 (2,1 %), miteinander 8 (1,1 %) |
+| wissensart | 6,3 % | konzept 383 (53,9 %), verfahren 143 (20,1 %), haltung 56 (7,9 %), strategie 34 (4,8 %), fakten 31 (4,4 %), koerperlich 18 (2,5 %) |
+| kompetenzbereich | 4,8 % | fachwissen 255 (35,9 %), bewertung 128 (18,0 %), kommunikation 103 (14,5 %), erkenntnisgewinnung 95 (13,4 %), gestaltung 56 (7,9 %), personal-sozial 39 (5,5 %) |
+| facharbeitsweise | 23,5 % | textarbeit 101 (14,2 %), gespraech 77 (10,8 %), recherche 67 (9,4 %), werken-gestalten 54 (7,6 %), quellenarbeit 45 (6,3 %), sprachpraxis 44 (6,2 %), spiel 38 (5,4 %), experiment 37 (5,2 %), rechnen-beweisen 24 (3,4 %), bewegungspraxis 22 (3,1 %), modellieren 20 (2,8 %), berufspraxis 14 (2,0 %) |
+| strittigkeit | 15,1 % | unstrittig 317 (44,6 %), deutbar 176 (24,8 %), strittig 110 (15,5 %) |
+| diskurs | 36,3 % | austausch 303 (42,7 %), argumentieren 136 (19,2 %), keiner 13 (1,8 %) |
+| praxis | 10,3 % | theoretisch 409 (57,6 %), praktisch 109 (15,4 %), nachgestellt 78 (11,0 %), echt 41 (5,8 %) |
+| verfahren | 0,3 % | keines 523 (73,7 %), rollenspiel 43 (6,1 %), kooperativ 34 (4,8 %), anderes 26 (3,7 %), experiment 22 (3,1 %), spiel 14 (2,0 %), projekt 12 (1,7 %), stationen 11 (1,5 %), erkundung 8 (1,1 %), vortrag 7 (1,0 %), debatte 3 (0,4 %), schreibwerkstatt 3 (0,4 %), flipped 2 (0,3 %) |
+
+### TZH (710 Zeilen, Testfälle)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| lernprozess | 0,1 % | begriffsaufbau 248 (34,9 %), fertigkeit 119 (16,8 %), urteilen 101 (14,2 %), erfahrung 86 (12,1 %), werkverstehen 65 (9,2 %), problemloesen 39 (5,5 %), gestalten 24 (3,4 %), strategie 22 (3,1 %), miteinander 5 (0,7 %) |
+| wissensart | 2,8 % | konzept 352 (49,6 %), verfahren 110 (15,5 %), haltung 82 (11,5 %), fakten 76 (10,7 %), strategie 48 (6,8 %), koerperlich 22 (3,1 %) |
+| kompetenzbereich | 0,4 % | fachwissen 239 (33,7 %), bewertung 121 (17,0 %), kommunikation 114 (16,1 %), erkenntnisgewinnung 93 (13,1 %), personal-sozial 77 (10,8 %), gestaltung 63 (8,9 %) |
+| facharbeitsweise | 13,9 % | textarbeit 157 (22,1 %), recherche 98 (13,8 %), werken-gestalten 63 (8,9 %), quellenarbeit 47 (6,6 %), experiment 47 (6,6 %), gespraech 45 (6,3 %), modellieren 39 (5,5 %), spiel 33 (4,6 %), sprachpraxis 29 (4,1 %), bewegungspraxis 25 (3,5 %), rechnen-beweisen 18 (2,5 %), berufspraxis 10 (1,4 %) |
+| strittigkeit | 49,3 % | strittig 133 (18,7 %), deutbar 127 (17,9 %), unstrittig 100 (14,1 %) |
+| diskurs | 43,4 % | austausch 256 (36,1 %), argumentieren 123 (17,3 %), keiner 23 (3,2 %) |
+| praxis | 17,6 % | theoretisch 355 (50,0 %), nachgestellt 102 (14,4 %), praktisch 100 (14,1 %), echt 28 (3,9 %) |
+| verfahren | 33,4 % | keines 300 (42,3 %), rollenspiel 36 (5,1 %), anderes 32 (4,5 %), kooperativ 32 (4,5 %), spiel 15 (2,1 %), experiment 13 (1,8 %), stationen 12 (1,7 %), projekt 12 (1,7 %), erkundung 11 (1,5 %), vortrag 4 (0,6 %), debatte 3 (0,4 %), flipped 2 (0,3 %), schreibwerkstatt 1 (0,1 %) |
+
+### TK (710 Zeilen, Testfälle)
+
+Ohne zweite Wahl: 4,1 %
+
+| Kette | erste Wahl | zweite Wahl |
+|---|---:|---:|
+| konzeptaufbau | 155 (21,8 %) | 70 (9,9 %) |
+| prozedur | 17 (2,4 %) | 30 (4,2 %) |
+| problemloesen | 26 (3,7 %) | 18 (2,5 %) |
+| faktenwissen | 16 (2,3 %) | 11 (1,5 %) |
+| fuenf-e | 8 (1,1 %) | 44 (6,2 %) |
+| pbl-siebensprung | 0 (0,0 %) | 4 (0,6 %) |
+| direkte-instruktion | 5 (0,7 %) | 14 (2,0 %) |
+| kooperatives-lernen | 37 (5,2 %) | 56 (7,9 %) |
+| produktion | 36 (5,1 %) | 33 (4,6 %) |
+| projektlernen | 7 (1,0 %) | 18 (2,5 %) |
+| urteilsbildung | 55 (7,7 %) | 46 (6,5 %) |
+| fertigkeit-bewegung | 18 (2,5 %) | 9 (1,3 %) |
+| kondition-training | 1 (0,1 %) | 1 (0,1 %) |
+| vollstaendige-handlung | 7 (1,0 %) | 11 (1,5 %) |
+| experiment | 20 (2,8 %) | 11 (1,5 %) |
+| sprechen | 27 (3,8 %) | 11 (1,5 %) |
+| text-medienanalyse | 26 (3,7 %) | 37 (5,2 %) |
+| diagnostizieren-foerdern | 1 (0,1 %) | 6 (0,8 %) |
+| spielbasiert | 9 (1,3 %) | 13 (1,8 %) |
+| design-zyklus | 5 (0,7 %) | 8 (1,1 %) |
+| erfahrung | 38 (5,4 %) | 41 (5,8 %) |
+| simulation | 26 (3,7 %) | 11 (1,5 %) |
+| rezeption | 28 (3,9 %) | 29 (4,1 %) |
+| aufgabenbasiert | 4 (0,6 %) | 17 (2,4 %) |
+| quellenarbeit | 12 (1,7 %) | 13 (1,8 %) |
+| peer-review-feedback | 13 (1,8 %) | 9 (1,3 %) |
+| pruefungsvorbereitung | 2 (0,3 %) | 6 (0,8 %) |
+| flipped-qa | 4 (0,6 %) | 1 (0,1 %) |
+| sel-regulation | 2 (0,3 %) | 5 (0,7 %) |
+| erkundung | 15 (2,1 %) | 6 (0,8 %) |
+| recherche | 32 (4,5 %) | 28 (3,9 %) |
+| auftakt | 32 (4,5 %) | 9 (1,3 %) |
+| entscheiden | 11 (1,5 %) | 7 (1,0 %) |
+| anwendung-sicherung-transfer | 10 (1,4 %) | 32 (4,5 %) |
+| abgleich-einzelpruefung | 0 (0,0 %) | 1 (0,1 %) |
+| diagnose-nachsteuerung | 0 (0,0 %) | 0 (0,0 %) |
+| sicherung-vor-anwendung | 5 (0,7 %) | 15 (2,1 %) |
 | angebot-unter-drei | 0 (0,0 %) | 0 (0,0 %) |
