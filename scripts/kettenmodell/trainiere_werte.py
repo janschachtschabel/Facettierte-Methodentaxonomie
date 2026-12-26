@@ -12,6 +12,10 @@
 # Lesungen eines lokalen Modells, Bericht 3.13); Fälle ohne Zeile dort fallen weg.
 # --zusatz=ansatz[,…] mit --zusatzlesung=<jsonl>[,…] nimmt weitere Merkmale auf (ZUSATZMERKMALE in kettenwerte.ts), je Wert
 # eine Spalte; Zeilen {"fall","m":{feld:[wert oder Liste, Sicherheit]}}. Fälle ohne Lesung bleiben ohne diese Merkmale.
+# --ketten=<K.jsonl> und --neun=<N.jsonl> ersetzen je Fall die Kette und die neun Merkmale durch getrennte, neuere Lesungen
+# (evaluation/kettenfix/parameterlisten/lesungen). --gold=<Zahl> ist das Gewicht eines Gold-Falls neben den Abläufen.
+# --aufsatz=<merkmale> mit --strafe=<L2> lernt weitere Merkmale auf der fertigen Tabelle: nur an Fällen, die eine Lesung aller
+# dieser Merkmale haben. Die übrige Tabelle bleibt, wie sie ist; nennt eine Anfrage keins der Merkmale, ändert sich nichts.
 import json,os,sys,warnings,numpy as np
 warnings.filterwarnings('ignore')
 from sklearn.linear_model import LogisticRegression
@@ -20,7 +24,7 @@ arg=dict(a[2:].split('=',1) for a in sys.argv[1:] if a.startswith('--') and '=' 
 ziel=arg.get('ziel','data/kettenwerte.json'); ohne=set(arg.get('ohne',''))
 L=lambda p:{d['fall']:d for d in map(json.loads,open(p,encoding='utf8'))}
 raus={f for p in arg.get('ohne-faelle','').split(',') if p for f in L(p)}
-ABL=arg.get('ablaeufe'); GEWICHT={'gold':50.,'wlo':10.,'ablauf':.3} # nur mit --ablaeufe; allein zählt jeder Gold-Fall 1
+ABL=arg.get('ablaeufe'); GEWICHT={'gold':float(arg.get('gold',50)),'wlo':10.,'ablauf':.3} # nur mit --ablaeufe; allein zählt jeder Gold-Fall 1
 E='evaluation/kettenfix/'
 G={**L(E+'ketten-gold.jsonl'),**L(E+'synth/ketten-gold.jsonl')}
 LZ={**L(E+'llm/zielart-handlung-haiku.jsonl'),**L(E+'synth/zielart-handlung-haiku.jsonl')}
@@ -48,18 +52,34 @@ def zusatz(f):
   werte=((k,(ZL.get(f,{}).get(k) or [None])[0]) for k in ZUSATZ)
   return {f'{k}={x}':1 for k,v in werte if v for x in (v if isinstance(v,list) else [v])}
 F=[f for f in sorted(G) if not G[f]['passt_keine'] and f[0] not in ohne and f not in raus and f in V]
-X=[{**merkmale(f),**zusatz(f)} for f in F]; y=[G[f]['beste'] for f in F]; w=[GEWICHT['gold'] if ABL else 1.]*len(F); zahl={'gold':len(F)}
+ids=list(F); X=[{**merkmale(f),**zusatz(f)} for f in F]; y=[G[f]['beste'] for f in F]; w=[GEWICHT['gold'] if ABL else 1.]*len(F); zahl={'gold':len(F)}
 if ABL:
   ERLAUBT={'zielart','handlung',*FELD.values()}
   for art,datei in (('ablauf','ablaeufe-stellen.jsonl'),('wlo','wlo-stellen.jsonl')):
     D=[d for f,d in L(os.path.join(ABL,datei)).items() if f not in raus and d['merkmale'].get('kette') and d.get('im_training',True)]
     X+=[{**{f'{k}={v}':1 for k,v in d['merkmale'].items() if k in ERLAUBT and v},**zusatz(d['fall'])} for d in D]
-    y+=[d['merkmale']['kette'] for d in D]; w+=[GEWICHT[art]]*len(D); zahl[art]=len(D)
+    ids+=[d['fall'] for d in D]; y+=[d['merkmale']['kette'] for d in D]; w+=[GEWICHT[art]]*len(D); zahl[art]=len(D)
+KN=L(arg['ketten']) if 'ketten' in arg else {}; NN=L(arg['neun']) if 'neun' in arg else {}
+y=[KN[f]['kette'] if f in KN else k for f,k in zip(ids,y)]
+X=[{**{f'{k}={v[0]}':1 for k,v in NN[f]['m'].items() if v},**zusatz(f)} if f in NN else x for f,x in zip(ids,X)]
 dv=DictVectorizer(); X=dv.fit_transform(X)
 m=LogisticRegression(C=.1 if ABL else 1,max_iter=5000).fit(X,y,sample_weight=w)
 ketten=list(m.classes_); namen=dv.get_feature_names_out()
 out={'version':1,'hinweis':'Erzeugt von scripts/kettenmodell/trainiere_werte.py; nicht von Hand ändern.','faelle':len(y),**({'herkunft':zahl} if ABL else {}),
      'ketten':ketten,'achsen':[round(float(x),3) for x in m.intercept_],
      'gewichte':{n:[round(float(m.coef_[k][i]),3) for k in range(len(ketten))] for i,n in enumerate(namen)}}
+if arg.get('aufsatz'):
+  from scipy.optimize import minimize
+  AUF=arg['aufsatz'].split(','); lam=float(arg.get('strafe',3))
+  J=[i for i,f in enumerate(ids) if f in ZL and all(k in ZL[f] for k in AUF)]
+  ZUSATZ[:]=AUF; A=[zusatz(ids[i]) for i in J]; av=DictVectorizer(sparse=False); A=av.fit_transform(A)
+  B=np.array([m.decision_function(X[J])]).reshape(len(J),-1); t=np.array([ketten.index(y[i]) for i in J]); nr=np.arange(len(J))
+  def verlust(v):
+    z=B+A@v.reshape(A.shape[1],-1); z-=z.max(1,keepdims=True); p=np.exp(z); p/=p.sum(1,keepdims=True)
+    l=-np.log(p[nr,t]+1e-300).sum()+lam/2*(v@v); p[nr,t]-=1
+    return l,(A.T@p).ravel()+lam*v
+  G2=minimize(verlust,np.zeros(A.shape[1]*len(ketten)),jac=True,method='L-BFGS-B',options={'maxiter':500}).x.reshape(A.shape[1],-1)
+  out['gewichte'].update({n:[round(float(a),3) for a in G2[i]] for i,n in enumerate(av.get_feature_names_out())})
+  out['aufsatz']={'merkmale':AUF,'faelle':len(J)}
 json.dump(out,open(ziel,'w'),ensure_ascii=False,separators=(',',':')); open(ziel,'a').write('\n')
 print(f'{len(y)} Fälle {zahl}, {len(ketten)} Ketten, {len(namen)} Merkmale → {ziel}')

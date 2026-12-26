@@ -30,7 +30,7 @@ class Zusatzmerkmale(unittest.TestCase):
         cls.ordner = o
 
     def lerne(self, *optionen):
-        ziel = self.ordner / f'tabelle-{len(optionen)}.json'
+        ziel = self.ordner / f'tabelle-{abs(hash(optionen))}.json'
         subprocess.run([sys.executable, 'scripts/kettenmodell/trainiere_werte.py', f'--ablaeufe={self.ordner}', f'--ziel={ziel}', *optionen],
                        cwd=REPO, check=True, capture_output=True)
         return json.loads(ziel.read_text(encoding='utf8'))
@@ -43,6 +43,26 @@ class Zusatzmerkmale(unittest.TestCase):
         k, u = (mit['ketten'].index(x) for x in ('konzeptaufbau', 'uebungssequenz'))
         self.assertGreater(mit['gewichte']['ansatz=uebung'][u], mit['gewichte']['ansatz=uebung'][k])
         self.assertEqual(ohne['faelle'], mit['faelle'])
+
+    def test_neue_lesungen_ersetzen_kette_und_merkmale(self):
+        neu = self.ordner / 'neun.jsonl'
+        neu.write_text(json.dumps({'fall': 'x-1', 'm': {**{k: [v, 1] for k, v in WERTE.items()}, 'zielart': ['bewegung', 2], 'handlung': None}}) + '\n', encoding='utf8')
+        kette = self.ordner / 'kette.jsonl'
+        kette.write_text(json.dumps({'fall': 'x-1', 'kette': 'erkundung', 'zweite': ''}) + '\n', encoding='utf8')
+        alt, t = self.lerne('--gold=0.001'), self.lerne('--gold=0.001', f'--neun={neu}', f'--ketten={kette}')
+        e = t['ketten'].index('erkundung')
+        self.assertGreater(t['gewichte']['zielart=bewegung'][e], alt['gewichte']['zielart=bewegung'][e] + 0.1)
+
+    def test_aufsatz_laesst_die_grundtabelle_stehen(self):
+        lesung = f'--zusatzlesung={self.ordner / "zusatz.jsonl"}'
+        ohne = self.lerne(lesung, '--gold=1')
+        mit = self.lerne(lesung, '--gold=1', '--aufsatz=ansatz', '--strafe=1')
+        self.assertEqual(ohne['achsen'], mit['achsen'])
+        self.assertEqual(ohne['gewichte'], {k: v for k, v in mit['gewichte'].items() if not k.startswith('ansatz=')})
+        k, u = (mit['ketten'].index(x) for x in ('konzeptaufbau', 'uebungssequenz'))
+        self.assertGreater(mit['gewichte']['ansatz=uebung'][u], 0.5)
+        self.assertLess(mit['gewichte']['ansatz=uebung'][k], 0)
+        self.assertEqual(mit['aufsatz'], {'merkmale': ['ansatz'], 'faelle': 40})
 
 
 if __name__ == '__main__':

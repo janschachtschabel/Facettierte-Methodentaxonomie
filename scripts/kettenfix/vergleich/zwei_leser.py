@@ -1,9 +1,11 @@
 """Zwei Lesungen derselben Merkmale zusammen: Ergänzen sich ein Sprachmodell und der Stundenleser bei der Kettenwahl?
 
-  python scripts/kettenfix/vergleich/zwei_leser.py <Ordner der Tabellen> <vorhersagen.jsonl> [<weitere Seeds> …]
+  python scripts/kettenfix/vergleich/zwei_leser.py <Ordner der Tabellen> <vorhersagen.jsonl> [<weitere Seeds> …] [--gegen=<Ordner früherer Tabellen>] [--ansatz=<merkmale-uebrige.jsonl>]
 
 Tabellen: kw-pf.json, kw-w.json und kw-s2.json, jeweils ohne die geprüfte Gruppe des Testsatzes gelernt (trainiere_werte.py). Jede Lesung zählt zur
 Hälfte, der Stundenleser mit seinen Wahrscheinlichkeiten. Das Verhältnis wurde an den Entwicklungsfällen festgelegt, nicht hier.
+Kennt die Tabelle den Ansatz, zählt GeistBERTs Lesung mit, Sonnets nur mit --ansatz; Haiku hat ihn am Testsatz nicht gelesen. --gegen misst dieselben
+Lesungen auch mit den früheren Tabellen und nennt den Unterschied je Fall gepaart.
 """
 import json
 import os
@@ -24,19 +26,41 @@ def halb(a, b):
     return out
 
 
-def main(ordner, dateien):
+def vorhersage(v, merkmale):
+    return {k: [x for x in v[k]['top3'] if x[0] != 'keine-angabe'] for k in merkmale if v.get(k)}
+
+
+def sonnet_ansatz(lesung):
+    v = lesung['m'].get('ansatz')
+    return {'ansatz': [(w, 1) for w in v[0]] if v else []}
+
+
+def lade_tabellen(ordner):
     tabellen = {}
     for g, name in TABELLEN.items():
         with open(os.path.join(ordner, name), encoding='utf8') as f:
             tabellen[g] = json.load(f)
+    return tabellen
+
+
+def main(ordner, dateien, gegen=None, ansatz=None):
+    fassungen = [lade_tabellen(x) for x in (ordner, gegen) if x]
+    ansaetze = lies(ansatz) if ansatz else {}
     gold, sonnet, seeds = gold_faelle(), lies(E, 'llm', 'neun-merkmale-sonnet-zweifach.jsonl'), [lies(d) for d in dateien]
     faelle = [f for f in gold if f in sonnet and all(f in s for s in seeds)]
 
-    def treffer(lesung):
-        return [float(rangfolge(tabellen[gruppe(f)], lesung(f))[0][0] in gold[f]['ok']) for f in faelle]
+    def treffer(lesung, t=0):
+        return [float(rangfolge(fassungen[t][gruppe(f)], lesung(f))[0][0] in gold[f]['ok']) for f in faelle]
 
-    def mittel(je_seed):
-        return [sum(t) / len(t) for t in zip(*(treffer(je_seed(s)) for s in seeds))]
+    def mittel(je_seed, t=0):
+        return [sum(z) / len(z) for z in zip(*(treffer(je_seed(s), t) for s in seeds))]
+
+    def frueher(name, werte, rechne, *lesung):
+        if gegen:
+            alt = rechne(*lesung, 1)
+            zeile(f'  {name}, frühere Tabelle', alt)
+            for teil, drin in (('alle', lambda f: True), ('WLO', lambda f: f[0] != 's'), ('geschrieben', lambda f: f[0] == 's')):
+                print(f'  Unterschied {teil}:', bereich([a - b for f, a, b in zip(faelle, werte, alt) if drin(f)]))
 
     def zeile(name, werte, basis=None):
         wlo = [x for f, x in zip(faelle, werte) if f[0] != 's']
@@ -44,18 +68,23 @@ def main(ordner, dateien):
         print(f'{name}: alle {bereich(werte)}, WLO {bereich(wlo)}', *gegen, sep='; ')
 
     def modell(s):
-        return lambda f: {k: s[f][k]['top3'] for k in MERKMALE}
+        return lambda f: vorhersage(s[f], [*MERKMALE, 'ansatz'])
 
     print(len(faelle), 'Testfälle, passende Kette in % mit 95-%-Bereich')
     geistbert = mittel(modell)
     zeile('GeistBERT', geistbert)
-    for name, lesung in (('Haiku', lambda f: {k: [(v, 1)] for k, v in gold[f]['m'].items() if v}), ('Sonnet', lambda f: {k: [(sonnet[f]['m'][k][0], 1)] for k in MERKMALE})):
+    frueher('GeistBERT', geistbert, mittel, modell)
+    for name, lesung in (('Haiku', lambda f: {k: [(v, 1)] for k, v in gold[f]['m'].items() if v}), ('Sonnet', lambda f: {**{k: [(sonnet[f]['m'][k][0], 1)] for k in MERKMALE}, **(sonnet_ansatz(ansaetze[f]) if f in ansaetze else {})})):
         allein = treffer(lesung)
         zeile(name, allein)
-        zeile(f'{name} und GeistBERT', mittel(lambda s: lambda f: halb(lesung(f), modell(s)(f))), {name: allein, 'GeistBERT': geistbert})
+        frueher(name, allein, treffer, lesung)
+        beide = lambda s: lambda f: halb(lesung(f), modell(s)(f))
+        zusammen = mittel(beide)
+        zeile(f'{name} und GeistBERT', zusammen, {name: allein, 'GeistBERT': geistbert})
+        frueher(f'{name} und GeistBERT', zusammen, mittel, beide)
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3:
-        sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2:])
+    schalter = dict(a[2:].split('=', 1) for a in sys.argv[1:] if a.startswith('--'))
+    ordner, *dateien = [a for a in sys.argv[1:] if not a.startswith('--')] or sys.exit(__doc__)
+    main(ordner, dateien, **schalter)

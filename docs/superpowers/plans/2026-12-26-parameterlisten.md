@@ -44,3 +44,15 @@ gehen nicht in die Rechnung ein.
 ## Testsatz
 
 Die 710 Testfälle bleiben unberührt, bis eine Änderung nach diesen Regeln feststeht. Dann wird sie dort genau einmal gemessen.
+
+## Nachtrag 26.12.2026, 18 Uhr: Ergebnis der Auswahl und festgelegte Änderungen
+
+Auswahl und Bestätigung liefen wie oben festgelegt (`auswahl-bestaetigung.json`). Bestätigt: ansatz, facharbeitsweise, lernprozess, verfahren, diskurs, strittigkeit,
+wissensart, kompetenzbereich, praxis. Zusammen +3,9 Punkte passende Ketten (2,2 bis 5,6) und +0,25 Bit im Bestätigungsdrittel, die Regel ist erfüllt.
+
+Daraus zwei Änderungen, jede wird **einmal** am Testsatz gemessen. Festgelegt an Falten des Auswahlteils und an Entwicklungsfällen, vor der Messung:
+
+1. **Neue Grundtabelle:** neun Merkmale und der Ansatz (GeistBERT liest ihn schon). An den 2.518 Fällen ersetzen die getrennten Lesungen (Kette Opus 5.6, neun Merkmale
+   Sonnet) die alten Etiketten. Gewicht eines Gold-Falls 10 statt 50. Messung mit `zwei_leser.py --gegen=<bisherige Tabellen>`, Tabellen je Gruppe ohne deren Fälle.
+2. **Aufsatz mit den acht übrigen Merkmalen:** auf der fertigen Grundtabelle gelernt (`--aufsatz`, Strafe 3), damit sich ohne Sprachmodell nichts ändert. Messung,
+   sobald die acht Merkmale an den Testfällen gelesen sind.
