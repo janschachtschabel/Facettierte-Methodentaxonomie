@@ -1053,3 +1053,60 @@ Die Grenze 1 wurde an den WLO-Fällen gewählt und an den geschriebenen bestäti
 liefern `weitereKetten` jetzt zuerst mit den nächstbesten Ketten der Tabelle, dazu `kettenWahlKnapp`. Die erste Wahl ändert sich nicht, die
 gemessene Trefferquote also auch nicht. Merkmale unter der Schwelle hießen im Bereich „Warum dieser Vorschlag?“ bisher „nicht verwendet“, obwohl
 ihre Wahrscheinlichkeit mitzählt; das ist berichtigt.
+
+## Woran die Fehler liegen: Blindurteile und getrennte Merkmalslesung (26.12.2026)
+
+Alle Fälle liegen außerhalb des Testsatzes. Auftrag, Lesungen und Kennungen: `evaluation/kettenfix/fehleranalyse/`, Rechenweg:
+`scripts/kettenfix/vergleich/fehleranalyse.py`. Die Lesungen sind Teilstände (160 und 130 von je 195 Urteilen, 280 von 400 Merkmalslesungen), weil auf dem
+Rechner der Arbeitsspeicher fehlte. Die Reihenfolge war gemischt, die Lücken folgen keinem Inhalt.
+
+**Blindurteil.** Opus 5.6 beurteilte je Fall zwei Ketten, ohne die Herkunft zu kennen. Gezählt ist, ob eine Kette in jeder Lesung mindestens vertretbar war.
+
+| Gruppe | Fälle | direkt gelesene Kette vertretbar | Kette der Tabelle vertretbar |
+|---|---|---|---|
+| WLO, Tabelle galt als falsch | 48 | 48 | 40 |
+| geschriebene Fälle, Tabelle galt als falsch | 40 | 39 | 31 |
+| geschriebene Fälle, direkte Lesung galt als falsch | 13 | 13 | 13 |
+| Kontrolle: zufällige Kette an Stelle der Tabelle | 27 | 27 | 4 |
+
+In 71 von 88 Fehlerfällen ist die Kette der Tabelle also vertretbar, bei zufälligen Ketten nur in 4 von 27. Die direkt gelesene Kette gilt trotzdem meist als
+besser (WLO: 69 von 77 Urteilen). Als Ausschlag nennt das Urteil dort am häufigsten ein ausdrücklich genanntes Verfahren (28 von 77), danach Ziel (11),
+Produkt und Gegenstand (je 9). Von 108 doppelt beurteilten Fällen fiel die Wahl in 89 gleich aus.
+
+**Getrennte Merkmalslesung.** Sonnets frühere Merkmale waren zusammen mit der Kette gelesen worden. Eine zweite Lesung nur der Merkmale zeigt, wie viel davon
+an dieser Kopplung lag (279 Fälle, passende Kette in %):
+
+| Weg | passende Kette |
+|---|---|
+| GeistBERTs Merkmale, Tabelle | 84,2 (79,9 bis 88,5) |
+| Sonnets Merkmale, zusammen mit der Kette gelesen, Tabelle | 87,8 (83,9 bis 91,4) |
+| Sonnets Merkmale, getrennt gelesen, Tabelle | 84,6 (79,9 bis 88,9) |
+| Kette direkt gelesen | 93,9 (90,7 bis 96,4) |
+
+Damit ist eine frühere Deutung überholt: Der Vorsprung von Sonnets Merkmalen im vorigen Abschnitt stammt nicht nachweisbar aus besserem Lesen. Mit
+getrennt gelesenen Merkmalen ist Sonnet nicht nachweisbar besser als GeistBERT (+0,4 Punkte, −5,0 bis 5,7). Rund neun Punkte (4,7 bis 14,0) gehen
+verloren, weil die neun Merkmale und die Tabelle nicht alles tragen, was im Text steht. Einschränkung: Musterketten und direkte Lesung stammen beide von Sonnet, das kann
+diesen Abstand vergrößern.
+
+**Genannt, erschlossen oder geraten.** Anteil der Fälle und Übereinstimmung von GeistBERT mit der getrennten Lesung, je in %:
+
+| Merkmal | genannt | erschlossen | nicht genannt | gleich, wenn genannt | wenn erschlossen | wenn nicht genannt |
+|---|---|---|---|---|---|---|
+| Ausgangspunkt | 56 | 41 | 3 | 94 | 69 | 38 |
+| Arbeitsgegenstand | 55 | 40 | 5 | 93 | 65 | 23 |
+| Hauptarbeitsform | 49 | 47 | 4 | 92 | 69 | 27 |
+| Produkt | 32 | 48 | 20 | 93 | 66 | 66 |
+| Stundenfunktion | 35 | 53 | 11 | 88 | 85 | 88 |
+| Sozialform | 53 | 27 | 19 | 95 | 76 | 41 |
+| Vorlauf | 10 | 87 | 3 | 100 | 100 | 100 |
+| Zielart | 43 | 52 | 5 | 95 | 70 | 27 |
+| Lernhandlung | 41 | 52 | 7 | 79 | 59 | 25 |
+
+**Nicht genannte Sozialform.** Lässt man sie weg, ändert sich die Kettenwahl nicht nachweisbar (+0,7 Punkte, 0,0 bis 1,8). Die einfache Wortsuche taugt nicht als Erkennung:
+In 90 von 149 Fällen mit ausdrücklich genannter Sozialform findet sie nichts. Eine eigene Regel gibt es deshalb nicht; unsichere Werte zählen weiter
+anteilig und stehen in der App als unsicher. Lässt man alle nicht genannten Merkmale weg, passt die Kette öfter (+2,9 Punkte, 0,7 bis 5,4). Das ist ein
+Hinweis aus mehreren Vergleichen, kein gesicherter Befund, und GeistBERTs Wahrscheinlichkeit ersetzt die Angabe nicht: Merkmale unter einer
+Schwelle von 0,4 bis 0,8 wegzulassen, brachte an 399 Fällen nichts oder schadete (−0,5 bis −4,8).
+
+**Folge.** Mehr Gewinn verspricht ein zusätzliches Merkmal für das im Text genannte Verfahren (etwa Recherche, Experiment, Spiel oder Erkundung) als weiteres Training
+auf die neun vorhandenen. Unter den sieben geprüften Merkmalskandidaten war es nicht.
