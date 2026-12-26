@@ -31,6 +31,7 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | D2.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 502 | 2026-12-26 17:20:04 | 2026-12-26 17:35:25 | 452131 (237135) | 4 | 0 | 60,0 % | `67e3b8f864acfa5983170465c2399f1d494313a9269f0075dac42ae09d17190c` |
 | TZ.jsonl (Testfälle) | 710 / 710 | claude-sonnet-5-6 | low | 15 | 601 | 2026-12-26 17:36:54 | 2026-12-26 17:43:36 | 397732 (96625) | 0 | 0 | 60,0 % | `ba9d2b3e1415bf8c89e5fc4ac5ba6b3c81205b7c678eaa550a090a717ff49707` |
 | TZH.jsonl (Testfälle) | 710 / 710 | claude-haiku-5-5 | low | 15 | 602 | 2026-12-26 17:43:40 | 2026-12-26 17:48:24 | 513345 (204632) | 16 | 0 | 60,0 % | `7b360ccd82d73d3221ce752000cbb357ebac1f6963869dfb8f1239a247974689` |
+| TK.jsonl (Testfälle) | 710 / 710 | claude-opus-5-6 | low | 20 | 603 | 2026-12-26 17:48:27 | 2026-12-26 17:51:10 | 395153 (29537) | 0 | 0 | 60,0 % | `23122dcea2bcda43cad79471428cb1e99c3053c66e491e4bb63158c0c04a652d` |
 
 ## Anweisungen
 
@@ -570,3 +571,48 @@ Ohne zweite Wahl: 2,0 %
 | diskurs | 43,4 % | austausch 256 (36,1 %), argumentieren 123 (17,3 %), keiner 23 (3,2 %) |
 | praxis | 17,6 % | theoretisch 355 (50,0 %), nachgestellt 102 (14,4 %), praktisch 100 (14,1 %), echt 28 (3,9 %) |
 | verfahren | 33,4 % | keines 300 (42,3 %), rollenspiel 36 (5,1 %), anderes 32 (4,5 %), kooperativ 32 (4,5 %), spiel 15 (2,1 %), experiment 13 (1,8 %), stationen 12 (1,7 %), projekt 12 (1,7 %), erkundung 11 (1,5 %), vortrag 4 (0,6 %), debatte 3 (0,4 %), flipped 2 (0,3 %), schreibwerkstatt 1 (0,1 %) |
+
+### TK (710 Zeilen, Testfälle)
+
+Ohne zweite Wahl: 4,1 %
+
+| Kette | erste Wahl | zweite Wahl |
+|---|---:|---:|
+| konzeptaufbau | 155 (21,8 %) | 70 (9,9 %) |
+| prozedur | 17 (2,4 %) | 30 (4,2 %) |
+| problemloesen | 26 (3,7 %) | 18 (2,5 %) |
+| faktenwissen | 16 (2,3 %) | 11 (1,5 %) |
+| fuenf-e | 8 (1,1 %) | 44 (6,2 %) |
+| pbl-siebensprung | 0 (0,0 %) | 4 (0,6 %) |
+| direkte-instruktion | 5 (0,7 %) | 14 (2,0 %) |
+| kooperatives-lernen | 37 (5,2 %) | 56 (7,9 %) |
+| produktion | 36 (5,1 %) | 33 (4,6 %) |
+| projektlernen | 7 (1,0 %) | 18 (2,5 %) |
+| urteilsbildung | 55 (7,7 %) | 46 (6,5 %) |
+| fertigkeit-bewegung | 18 (2,5 %) | 9 (1,3 %) |
+| kondition-training | 1 (0,1 %) | 1 (0,1 %) |
+| vollstaendige-handlung | 7 (1,0 %) | 11 (1,5 %) |
+| experiment | 20 (2,8 %) | 11 (1,5 %) |
+| sprechen | 27 (3,8 %) | 11 (1,5 %) |
+| text-medienanalyse | 26 (3,7 %) | 37 (5,2 %) |
+| diagnostizieren-foerdern | 1 (0,1 %) | 6 (0,8 %) |
+| spielbasiert | 9 (1,3 %) | 13 (1,8 %) |
+| design-zyklus | 5 (0,7 %) | 8 (1,1 %) |
+| erfahrung | 38 (5,4 %) | 41 (5,8 %) |
+| simulation | 26 (3,7 %) | 11 (1,5 %) |
+| rezeption | 28 (3,9 %) | 29 (4,1 %) |
+| aufgabenbasiert | 4 (0,6 %) | 17 (2,4 %) |
+| quellenarbeit | 12 (1,7 %) | 13 (1,8 %) |
+| peer-review-feedback | 13 (1,8 %) | 9 (1,3 %) |
+| pruefungsvorbereitung | 2 (0,3 %) | 6 (0,8 %) |
+| flipped-qa | 4 (0,6 %) | 1 (0,1 %) |
+| sel-regulation | 2 (0,3 %) | 5 (0,7 %) |
+| erkundung | 15 (2,1 %) | 6 (0,8 %) |
+| recherche | 32 (4,5 %) | 28 (3,9 %) |
+| auftakt | 32 (4,5 %) | 9 (1,3 %) |
+| entscheiden | 11 (1,5 %) | 7 (1,0 %) |
+| anwendung-sicherung-transfer | 10 (1,4 %) | 32 (4,5 %) |
+| abgleich-einzelpruefung | 0 (0,0 %) | 1 (0,1 %) |
+| diagnose-nachsteuerung | 0 (0,0 %) | 0 (0,0 %) |
+| sicherung-vor-anwendung | 5 (0,7 %) | 15 (2,1 %) |
+| angebot-unter-drei | 0 (0,0 %) | 0 (0,0 %) |
