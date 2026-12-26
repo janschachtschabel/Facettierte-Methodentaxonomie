@@ -12,6 +12,9 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
   aus alle ohne dev (random.Random(711).sample). HP wie P1 bis P3. `anweisung-S6.md`: die sechs Merkmale, wie bei merkmale-uebrige.
   `anweisung-S7.md`: die sieben Merkmalskandidaten (anweisung-A.md der Trainingslesung). HN: anweisung-N.md.
 - HZ: nach der Formprobe auf neuen Auftrag abgebrochen (15 von 2.518), durch die Läufe oben ersetzt.
+- HM, SM, M (Block M, Merkmale für Methoden; Auftrag und Werte: Branch janschachtschabel/project-thread-ws62by, 74747f5b,
+  evaluation/methodenwahl/merkmale/, hier `anweisung-M.md`): HM die 400 dev-Fälle mit Haiku, SM die 200 Fälle von SP1 und M alle 2.518
+  mit Sonnet.
 - Seeds: Mischung der sortierten Kennungen je Lauf.
 - `anweisung-K.md`: unverändert aus der getrennten Kettenlesung (38 Ketten). `anweisung-KP.md`: profil-AUFTRAG.md und darunter
   profil-erlaubt.json. `anweisung-N.md`: llm/neun-merkmale-grundlage-AUFTRAG.md. P1 bis P3: die Dateien im Ordner darüber.
@@ -42,6 +45,7 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | HP3.jsonl | 400 / 400 | claude-haiku-5-5 | low | 15 | 723 | 2026-12-26 19:44:47 | 2026-12-26 19:49:20 | 268445 (99608) | 77 | 0 | 62,0 % | `abd73e13f6f1e5bf70ed0d61a38769405435a355c2238da1af585eba0a95ce78` |
 | HS6.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 724 | 2026-12-26 19:49:24 | 2026-12-26 19:55:02 | 389253 (255080) | 10 | 0 | 62,0 % | `0ee12e76a0741c21d9f00b644dd9d237ff3fab6f77bdbd2554b1127cd5acaa36` |
 | HS7.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 725 | 2026-12-26 19:55:06 | 2026-12-26 19:57:34 | 217449 (94292) | 9 | 0 | 62,0 % | `749035197113438a668e0a22b3bff46abb8e3ffc9349dc206faefc45abc98b86` |
+| HM.jsonl | 400 / 400 | claude-haiku-5-5 | low | 15 | 733 | 2026-12-26 19:39:54 | 2026-12-26 20:01:12 | 314914 (147281) | 8 | 0 | 62,0 % | `b4ba0de1f365ffe76d8dae41f79ff34b86f8af381dcc358710e839cb7c508247` |
 
 ## Anweisungen
 
@@ -56,6 +60,7 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | anweisung-Z.md | `9f4a509013c48506876e1f0690ccf98e43f906551b67c4e43702438d72f78cbd` |
 | anweisung-S6.md | `a71fb5e45123925054fe45bc3c61066bef50b7cb086ee73cf1cc7010fcbfd5b6` |
 | anweisung-S7.md | `fd83b8e544cb83f18774a5eaa9ea7eebe8e604b8dfdc4fb46e0a039a928b56f3` |
+| anweisung-M.md | `3a91837f1e129bf13b75c704440b0196e7ca07c23e49e547e01d6b71642f3609` |
 
 ## Übereinstimmung der Zweitlesungen
 
@@ -730,6 +735,26 @@ Ohne zweite Wahl: 4,1 %
 | beurteilung | 96,5 % | keine-angabe 386 (96,5 %), lernstand 8 (2,0 %), pruefung 3 (0,8 %), rueckmeldung 3 (0,8 %) |
 | entscheidungsrecht | 2,8 % | lehrkraft 262 (65,5 %), lernende 87 (21,8 %), auswahl 40 (10,0 %), keine-angabe 11 (2,8 %) |
 | anlass | 0,0 % | fachinhalt 219 (54,8 %), werk 98 (24,5 %), lebenssituation 42 (10,5 %), vorhaben 24 (6,0 %), gruppensituation 17 (4,2 %) |
+
+### HM (400 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| interaktion | 15,8 % | gemeinsam-loesen 132 (33,0 %), allein 115 (28,8 %), lehrkraft-klasse 39 (9,8 %), gegenueberstellung 25 (6,2 %), gegenseitig-erklaeren 15 (3,8 %), vortragen 8 (2,0 %), wechselnde-partner 3 (0,8 %) |
+| sozialformwechsel | 72,8 % | gruppe-dann-plenum 42 (10,5 %), keiner 34 (8,5 %), allein-dann-austausch 21 (5,2 %), stufenweise 9 (2,2 %), neue-gruppen 3 (0,8 %) |
+| informationsverteilung | 41,5 % | gleich 80 (20,0 %), verteilt 49 (12,2 %), selbst-erzeugt 44 (11,0 %), selbst-gesucht 28 (7,0 %), widerspruechlich 18 (4,5 %), ungeordnet 9 (2,2 %), an-orten 6 (1,5 %) |
+| lernendenrolle | 75,2 % | keine 41 (10,2 %), figuren 31 (7,8 %), experten 21 (5,2 %), arbeitsrollen 5 (1,2 %), beobachtende 1 (0,2 %) |
+| lernwegorganisation | 67,2 % | eigener-plan 36 (9,0 %), parallel 34 (8,5 %), gemeinsames-vorhaben 33 (8,2 %), gleichschritt 16 (4,0 %), runden 6 (1,5 %), stationen 6 (1,5 %) |
+| abhaengigkeit | 73,0 % | hilfreich 41 (10,2 %), keine 38 (9,5 %), notwendig 29 (7,2 %) |
+| ausdruck | 16,2 % | muendlich 96 (24,0 %), digital 73 (18,2 %), hantieren 61 (15,2 %), schriftlich 60 (15,0 %), bildlich 30 (7,5 %), koerperlich 15 (3,8 %) |
+| darstellungsform | 61,8 % | text 52 (13,0 %), digital 35 (8,8 %), plakat-tafel 14 (3,5 %), netz 13 (3,2 %), gegenstand 12 (3,0 %), nichts 12 (3,0 %), liste-tabelle 11 (2,8 %), karten 4 (1,0 %) |
+| bewegungsmuster | 85,2 % | sitzplatz 34 (8,5 %), kreis 10 (2,5 %), frei 9 (2,2 %), rundgang 4 (1,0 %), aufstellen 2 (0,5 %) |
+| zusammenfuehrung | 64,5 % | vergleichen 38 (9,5 %), keine 30 (7,5 %), vorstellen 26 (6,5 %), einigen 19 (4,8 %), sammeln-ordnen 18 (4,5 %), zusammensetzen 8 (2,0 %), abstimmen 3 (0,8 %) |
+| beteiligung | 84,8 % | alle 41 (10,2 %), einige 16 (4,0 %), reihum 4 (1,0 %) |
+| gruppenbildung | 88,2 % | fest 23 (5,8 %), keine 14 (3,5 %), wechselnd 5 (1,2 %), interesse 3 (0,8 %), zufall 1 (0,2 %), leistung-tempo 1 (0,2 %) |
+| regelung | 74,5 % | auftrag 43 (10,8 %), schritte 33 (8,2 %), regeln 16 (4,0 %), frei 10 (2,5 %) |
+| rueckmeldeform | 89,8 % | automatisch 23 (5,8 %), muendlich 13 (3,2 %), kriterien 3 (0,8 %), schriftlich 2 (0,5 %) |
+| ergebnistraeger | 60,5 % | gruppe 76 (19,0 %), person 63 (15,8 %), klasse 19 (4,8 %) |
 
 ## W: Wortmuster-Leser ohne Sprachmodell
 

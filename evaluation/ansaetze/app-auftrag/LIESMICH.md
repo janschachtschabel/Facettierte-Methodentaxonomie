@@ -9,4 +9,6 @@ Bisher gemessen sind getrennte Leseaufträge: einer für die neun Merkmale (`D2.
 - **Leser:** Haiku 5.5, ein Text je Aufruf wie in der App, Antwort als JSON-Objekt.
 - **Verglichen wird, vorab festgelegt:** Anteil passender Ketten und passender Ansätze (einer von zweien) mit GeistBERT je zur Hälfte, gegen Opus als Maßstab, für `alt`, `neu` und
   die getrennten Aufträge an denselben Fällen; dazu der Anteil ungültiger Werte und wie viele der neun Merkmale gesetzt sind.
+- **Auswertung:** `scripts/kettenfix/vergleich/ein_auftrag.py`, geschrieben und mit umgeformten getrennten Lesungen geprüft, bevor die Antworten vorlagen. Einschränkung: Die getrennten
+  Aufträge lasen 20 Texte je Aufruf, die App-Aufträge einen.
 - **Regel:** Liegt `neu` bei den Ketten gesichert unter den getrennten Aufträgen, teilt die App den Auftrag in zwei Aufrufe. Sonst bleibt es bei einem.
