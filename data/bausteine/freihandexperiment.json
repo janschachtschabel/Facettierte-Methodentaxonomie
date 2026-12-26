@@ -156,10 +156,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "evidenzBezug": "methode",
-      "befund": "Verbreitete fachdidaktische Praxis; keine kontrollierte Studie zur Methode selbst. Demonstrationen fördern Verständnis vor allem dann, wenn Lernende vorher vorhersagen und danach deuten.",
-      "quelle": "Hilscher 2004; Crouch et al. 2004",
-      "geltung": "Physik- und Chemieunterricht, deutschsprachige Fachdidaktik; Befund zu Demonstrationen aus der Hochschulphysik"
+      "evidenzBezug": "prinzip",
+      "befund": "Wer eine Demonstration nur ansieht, versteht das Thema nicht besser als ohne Demonstration. Wer das Ergebnis vorher vorhersagt, versteht es besser.",
+      "quelle": "Crouch et al. 2004",
+      "geltung": "Physikvorlesung an einer Hochschule",
+      "umstritten": "Zum Freihandexperiment in der Schule wurde keine kontrollierte Studie gefunden; die Übertragung ist eine Annahme"
     }
   ],
   "quellen": [
@@ -175,6 +176,11 @@
     },
     {
       "titel": "Kircher, Girwidz & Häußler (Hrsg.) (2015): Physikdidaktik. Theorie und Praxis. Springer",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Crouch et al. 2004 – Demonstrationen in der Physikvorlesung",
+      "url": "https://doi.org/10.1119/1.1707018",
       "quelltyp": "fachliteratur"
     }
   ],

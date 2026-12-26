@@ -152,7 +152,7 @@
       "befund": "Geleitet-entdeckendes Lernen mit Hilfen übertrifft sowohl unangeleitetes Entdecken als auch reinen Vortrag (d ≈ 0,30).",
       "quelle": "Alfieri et al. 2011; Lazonder & Harmsen 2016",
       "geltung": "Schule und Hochschule, insb. MINT",
-      "umstritten": "Abgrenzung zu direkter Instruktion bei geringem Vorwissen (Sweller et al. 2024)"
+      "umstritten": "Ohne Anleitung ist Entdecken der direkten Erklärung unterlegen (d = −0,38, Alfieri et al. 2011). Abgrenzung zu direkter Instruktion bei geringem Vorwissen (Sweller et al. 2024)"
     }
   ],
   "quellen": [
@@ -161,6 +161,11 @@
       "url": "https://de.wikipedia.org/wiki/Entdeckendes_Lernen",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Alfieri et al. 2011 – Metaanalysen zum entdeckenden Lernen",
+      "url": "https://doi.org/10.1037/a0021017",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

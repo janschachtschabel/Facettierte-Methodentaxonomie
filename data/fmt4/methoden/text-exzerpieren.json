@@ -691,12 +691,13 @@
   "evidenz": [
     {
       "grad": "A",
-      "evidenzBezug": "methode",
-      "befund": "Unangeleitetes Markieren hat geringen Nutzen; strukturiertes Zusammenfassen in eigenen Worten fördert Textverstehen nachweislich",
-      "quelle": "Dunlosky et al. 2013; Fiorella & Mayer 2016",
-      "geltung": "Sachtextarbeit, Sekundarstufe und Hochschule",
+      "evidenzBezug": "prinzip",
+      "befund": "Eigenes Markieren hilft beim Behalten (0,36), beim Verstehen ist kein Vorteil gesichert (0,20). Zusammenfassen hilft nur unter begrenzten Bedingungen und gilt in einem großen Überblick als wenig nützlich.",
+      "quelle": "Ponce, Mayer & Méndez 2022; Dunlosky et al. 2013",
+      "geltung": "Sachtextarbeit, Sekundarstufe und Hochschule als Einsatzbereich",
+      "umstritten": "Untersucht sind Markieren und Zusammenfassen einzeln, nicht das Exzerpt mit Leitfrage als Ganzes. Beim Markieren ist der Effekt in der Schule kleiner (0,24) als an der Hochschule (0,39)",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "gemischt",
         "review": "unreviewed"
       }
     }
@@ -713,6 +714,16 @@
       "url": "https://de.wikipedia.org/wiki/Exzerpt",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Ponce, Mayer & Méndez 2022 – Metaanalyse zum Markieren in Texten",
+      "url": "https://doi.org/10.1007/s10648-021-09654-1",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Dunlosky et al. 2013 – Überblick über zehn Lerntechniken",
+      "url": "https://doi.org/10.1177/1529100612453266",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

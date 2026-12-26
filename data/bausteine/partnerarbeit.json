@@ -133,11 +133,12 @@
   ],
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Didaktisch breit etablierte Praxisform; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an Strukturierung und kognitiver Aktivierung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von Aufgabenqualität, Anleitung und Sicherung"
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Kooperatives Lernen verbessert die Leistung gegenüber üblichem Unterricht mit mittlerem Effekt (0,54). In Naturwissenschaften und Mathematik ist der Effekt größer als in Sprachen und Gesellschaftsfächern.",
+      "quelle": "Kyndt et al. 2013",
+      "geltung": "Primarstufe bis Hochschule, international",
+      "umstritten": "Untersucht ist kooperatives Lernen allgemein. Zur Partnerarbeit als einzelner Form wurde keine eigene Metaanalyse geprüft"
     }
   ],
   "quellen": [
@@ -146,6 +147,16 @@
       "url": "https://de.wikipedia.org/wiki/Partnerarbeit",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Kyndt et al. 2013 – Metaanalyse zum kooperativen Lernen",
+      "url": "https://doi.org/10.1016/j.edurev.2013.02.002",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Clearing House Unterricht (TUM) – Bewertung der Metaanalyse von Kyndt et al. 2013",
+      "url": "https://www.clearinghouse.edu.tum.de/wp-content/uploads/2023/12/CHU_KR4_ENG_Kyndt_2013.pdf",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

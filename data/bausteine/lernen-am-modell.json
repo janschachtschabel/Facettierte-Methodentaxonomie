@@ -144,11 +144,11 @@
   "evidenz": [
     {
       "grad": "B",
-      "evidenzBezug": "methode",
-      "befund": "Kognitives Modellieren mit Scaffolding und Fading zeigt positive Effekte auf Strategieerwerb und Problemlösen.",
-      "quelle": "Bandura 1977; Collins et al. 1989; van de Pol et al. 2010",
-      "geltung": "Schule und Hochschule, insb. Schreiben und MINT",
-      "umstritten": "Hoher Diagnosebedarf beim rechtzeitigen Fading"
+      "evidenzBezug": "prinzip",
+      "befund": "Hilfen, die sich dem Lernstand anpassen und schrittweise wegfallen, scheinen zu wirken. Es gibt dazu nur wenige Wirkungsstudien.",
+      "quelle": "van de Pol, Volman & Beishuizen 2010",
+      "geltung": "Austausch zwischen Lehrkraft und Lernenden",
+      "umstritten": "Untersucht sind die Hilfen (Scaffolding), nicht das Vormachen und Nachmachen als ganzer Ablauf"
     }
   ],
   "quellen": [
@@ -157,6 +157,11 @@
       "url": "https://de.wikipedia.org/wiki/Lernen_am_Modell",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "van de Pol, Volman & Beishuizen 2010 – Überblick zum Scaffolding",
+      "url": "https://doi.org/10.1007/s10648-010-9127-6",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

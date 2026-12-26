@@ -616,13 +616,13 @@
   "evidenz": [
     {
       "grad": "B",
-      "befund": "Teil-Ganz-Übung ist für komplexe, gut gliederbare Abläufe dem Ganzheitsüben überlegen; für stark verbundene Bewegungen gilt das nicht.",
-      "quelle": "Wickens et al. 2013 (Part-task training meta-analysis); Schmidt & Lee 2019",
       "evidenzBezug": "prinzip",
-      "geltung": "Musik, Tanz, Sport, motorische Fertigkeiten",
-      "umstritten": "Bei fließenden Bewegungen (z. B. Wurf) kann Zerlegen den Ablauf stören",
+      "befund": "Üben in Teilen schadet dem Können im Ganzen meist, wenn die Teile gleichzeitig ausgeführt werden. Folgen die Teile aufeinander, tritt dieser Nachteil nicht auf.",
+      "quelle": "Wickens et al. 2013",
+      "geltung": "Training von Fertigkeiten, 37 Studien zu zwei Trainingsformen",
+      "umstritten": "Ein Vorteil gegenüber dem Üben im Ganzen ist für aufeinanderfolgende Teile nicht belegt. Musik und Tanz nennt die Kurzfassung nicht",
       "fmt3": {
-        "richtung_vorschlag": "unklar",
+        "richtung_vorschlag": "gemischt",
         "review": "unreviewed"
       }
     }
@@ -630,7 +630,8 @@
   "quellen": [
     {
       "titel": "Wickens, C. D., Hutchins, S., Carolan, T. & Cumming, J. (2013): Effectiveness of part-task training and increasing-difficulty training strategies. Human Factors 55",
-      "quelltyp": "fachliteratur"
+      "quelltyp": "fachliteratur",
+      "url": "https://doi.org/10.1177/0018720812451994"
     }
   ],
   "darstellung": {

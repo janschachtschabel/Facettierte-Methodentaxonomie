@@ -141,11 +141,12 @@
   ],
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Praxisbewährtes Verfahren; spezifische Meta-Analysen zum Einzelformat fehlen, Wirksamkeit hängt an klarer Aufgabenstellung und Sicherung.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul- und Hochschulunterricht",
-      "umstritten": "Wirkung stark abhängig von fachlicher Einbettung und Nachbereitung"
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Selbsteinschätzung verbessert die Leistung im Mittel (g = 0,59). Vorher-nachher-Studien fanden größere Effekte als Studien mit Vergleichsgruppe.",
+      "quelle": "Yan et al. 2022",
+      "geltung": "Verschiedene Bildungsbereiche, international",
+      "umstritten": "Untersucht ist Selbsteinschätzung allgemein, nicht der Bogen am Ende einer Einheit"
     }
   ],
   "quellen": [
@@ -154,6 +155,11 @@
       "url": "https://de.wikipedia.org/wiki/Selbstevaluation",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Yan et al. 2022 – Metaanalyse zu Selbst- und Peer-Assessment",
+      "url": "https://doi.org/10.1016/j.edurev.2022.100484",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

@@ -7,7 +7,7 @@
     "Kooperationsskript"
   ],
   "status": "entwurf",
-  "kurzbeschreibung": "Evidenzstarkes Partner-Lernverfahren nach O’Donnell & Dansereau mit festem Rollenwechsel zwischen freiem Zusammenfassen (Recall) und kriteriengeleitetem Prüfen/Ergänzen (Listener).",
+  "kurzbeschreibung": "Partner-Lernverfahren nach O’Donnell & Dansereau mit festem Rollenwechsel zwischen freiem Zusammenfassen (Recall) und kriteriengeleitetem Prüfen/Ergänzen (Listener).",
   "piktogramm": "gruppen",
   "ansatz": [
     "kooperativ",
@@ -151,11 +151,12 @@
   ],
   "evidenz": [
     {
-      "grad": "A",
-      "evidenzBezug": "methode",
-      "befund": "Kooperationsskripte erzielen in Metaanalysen robuste positive Effekte auf Fachwissen (d ≈ 0,55) und Kooperationsqualität.",
-      "quelle": "Vogel et al. (2017): Meta-analysis on CSCL scripts; O’Donnell (1999)",
-      "geltung": "Sekundarstufe und Hochschule bei informationsdichten Texten und Konzepten."
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Vorgegebene Abläufe für die Zusammenarbeit am Computer verbessern das Fachwissen wenig (d = 0,20) und die Fähigkeit zur Zusammenarbeit stark (d = 0,95). Verglichen wurde mit Zusammenarbeit ohne Vorgaben.",
+      "quelle": "Vogel et al. 2017",
+      "geltung": "Sekundarstufe und Hochschule als Einsatzbereich des Verfahrens; untersucht wurde das Lernen in Gruppen am Computer",
+      "umstritten": "Untersucht sind computergestützte Skripte. Das Lesen zu zweit mit Rollenwechsel ohne Computer kommt dort nicht vor"
     }
   ],
   "quellen": [
@@ -164,6 +165,11 @@
       "url": "https://en.wikipedia.org/wiki/Cooperative_learning",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Vogel et al. 2017 – Metaanalyse zu computergestützten Kooperationsskripten",
+      "url": "https://doi.org/10.1007/s10648-016-9361-7",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

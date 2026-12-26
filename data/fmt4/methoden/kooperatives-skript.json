@@ -11,7 +11,7 @@
   "eintragsart": "methode",
   "status": "entwurf",
   "beschreibung": {
-    "kurz": "Evidenzstarkes Partner-Lernverfahren nach O’Donnell & Dansereau mit festem Rollenwechsel zwischen freiem Zusammenfassen (Recall) und kriteriengeleitetem Prüfen/Ergänzen (Listener).",
+    "kurz": "Partner-Lernverfahren nach O’Donnell & Dansereau mit festem Rollenwechsel zwischen freiem Zusammenfassen (Recall) und kriteriengeleitetem Prüfen/Ergänzen (Listener).",
     "problem": "Unstrukturierte Partnerarbeit an Fachtexten bleibt oft oberflächlich oder verteilt sich ungleich.",
     "durchfuehrung": [
       "Fachtext in 2–4 überschaubare Abschnitte teilen; beide Partner lesen Abschnitt 1 still.",
@@ -700,11 +700,12 @@
   },
   "evidenz": [
     {
-      "grad": "A",
-      "evidenzBezug": "methode",
-      "befund": "Kooperationsskripte erzielen in Metaanalysen robuste positive Effekte auf Fachwissen (d ≈ 0,55) und Kooperationsqualität.",
-      "quelle": "Vogel et al. (2017): Meta-analysis on CSCL scripts; O’Donnell (1999)",
-      "geltung": "Sekundarstufe und Hochschule bei informationsdichten Texten und Konzepten.",
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Vorgegebene Abläufe für die Zusammenarbeit am Computer verbessern das Fachwissen wenig (d = 0,20) und die Fähigkeit zur Zusammenarbeit stark (d = 0,95). Verglichen wurde mit Zusammenarbeit ohne Vorgaben.",
+      "quelle": "Vogel et al. 2017",
+      "geltung": "Sekundarstufe und Hochschule als Einsatzbereich des Verfahrens; untersucht wurde das Lernen in Gruppen am Computer",
+      "umstritten": "Untersucht sind computergestützte Skripte. Das Lesen zu zweit mit Rollenwechsel ohne Computer kommt dort nicht vor",
       "fmt3": {
         "richtung_vorschlag": "für",
         "review": "unreviewed"
@@ -717,6 +718,11 @@
       "url": "https://en.wikipedia.org/wiki/Cooperative_learning",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Vogel et al. 2017 – Metaanalyse zu computergestützten Kooperationsskripten",
+      "url": "https://doi.org/10.1007/s10648-016-9361-7",
+      "quelltyp": "fachliteratur"
     }
   ],
   "darstellung": {

@@ -133,9 +133,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Anchored Instruction in Einzelstudien wirksam",
+      "evidenzBezug": "methode",
+      "befund": "Der Aufsatz begründet, warum Unterricht von einem gemeinsamen, lebensnahen Problemfall ausgehen soll. Eine Wirkung weist seine Zusammenfassung nicht nach.",
       "quelle": "Cognition and Technology Group at Vanderbilt 1990",
-      "geltung": "USA, Mathematik, Klasse 5 und 6"
+      "geltung": "Unterricht mit Problemfällen auf Video, USA",
+      "umstritten": "Belegt ist das Konzept, keine Wirkung"
     }
   ],
   "quellen": [
@@ -144,6 +146,11 @@
       "url": "https://de.wikipedia.org/wiki/Situiertes_Lernen",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Cognition and Technology Group at Vanderbilt 1990 – Anchored Instruction",
+      "url": "https://doi.org/10.3102/0013189X019006002",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

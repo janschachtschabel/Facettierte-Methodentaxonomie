@@ -134,11 +134,12 @@
   ],
   "evidenz": [
     {
-      "grad": "C",
-      "befund": "Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.",
-      "quelle": "Meyer 1987; Mühlhausen 2023",
-      "geltung": "Deutschsprachiger Schul-, Berufs- und Hochschulbereich",
-      "umstritten": "Wirkung stark abhängig von Strukturierung, Feedback und fachlicher Einbettung"
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Wer eine Bewegung vorgemacht bekommt, lernt den Ablauf deutlich besser als durch Üben allein (0,77). Beim Ergebnis der Bewegung ist der Vorteil klein (0,17).",
+      "quelle": "Ashford, Bennett & Davids 2006",
+      "geltung": "Lernen von Bewegungen; am stärksten bei Abläufen aus mehreren Teilen",
+      "umstritten": "Die Metaanalyse betrifft Bewegungen. Für Labor- und Kunsttechniken ist die Übertragung eine Annahme"
     }
   ],
   "quellen": [
@@ -147,6 +148,11 @@
       "url": "https://de.wikipedia.org/wiki/Bewegungslernen",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Ashford, Bennett & Davids 2006 – Metaanalyse zum Lernen durch Vormachen",
+      "url": "https://doi.org/10.3200/JMBR.38.3.185-205",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

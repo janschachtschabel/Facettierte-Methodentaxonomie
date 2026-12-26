@@ -152,10 +152,11 @@
   "evidenz": [
     {
       "grad": "B",
-      "evidenzBezug": "methode",
-      "befund": "Kriteriengeleitete Selbsteinschätzung mit Verankerung fördert Selbstregulation und Leistung leicht bis mittel",
-      "quelle": "Panadero, Brown & Strijbos 2016",
-      "geltung": "Schule und Hochschule, international"
+      "evidenzBezug": "prinzip",
+      "befund": "Selbsteinschätzung verbessert die Leistung im Mittel (g = 0,59). Vorher-nachher-Studien fanden größere Effekte als Studien mit Vergleichsgruppe.",
+      "quelle": "Yan et al. 2022",
+      "geltung": "Verschiedene Bildungsbereiche, international",
+      "umstritten": "Untersucht ist Selbsteinschätzung allgemein. Zu Kompetenzrastern wurde keine Wirkungsstudie gefunden"
     }
   ],
   "quellen": [
@@ -167,6 +168,11 @@
     },
     {
       "titel": "Panadero, Brown & Strijbos (2016): Self-assessment",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Yan et al. 2022 – Metaanalyse zu Selbst- und Peer-Assessment",
+      "url": "https://doi.org/10.1016/j.edurev.2022.100484",
       "quelltyp": "fachliteratur"
     }
   ],

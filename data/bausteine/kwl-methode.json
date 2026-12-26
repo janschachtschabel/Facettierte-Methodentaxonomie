@@ -146,9 +146,11 @@
   "evidenz": [
     {
       "grad": "C",
-      "befund": "Weit verbreitete Leseverständnis- und Aktivierungsstrategie; einzelne quasi-experimentelle Studien positiv",
-      "quelle": "Ogle 1986",
-      "geltung": "Primar- und Sekundarstufe, international"
+      "evidenzBezug": "methode",
+      "befund": "In einer Studie in der 4. Klasse verstanden Kinder Texte mit KWL nach sechs Wochen besser als die Vergleichsgruppe.",
+      "quelle": "Sayar & Anılan 2021; Ogle 1986",
+      "geltung": "Primarstufe, eine Schule in der Türkei, 40 Kinder",
+      "umstritten": "Die KWL-Gruppe unterrichtete eine forschende Person, die Vergleichsgruppe ihre gewohnte Lehrkraft"
     }
   ],
   "quellen": [
@@ -160,6 +162,11 @@
     },
     {
       "titel": "Ogle (1986): K-W-L A Teaching Model",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Sayar & Anılan 2021 – Wirkung der KWL-Strategie auf das Leseverstehen in der 4. Klasse",
+      "url": "https://files.eric.ed.gov/fulltext/EJ1341114.pdf",
       "quelltyp": "fachliteratur"
     }
   ],
