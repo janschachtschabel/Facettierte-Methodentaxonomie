@@ -482,6 +482,8 @@ const UNSPEZIFISCH: ReadonlySet<string> = new Set([
 ]);
 /** Models and objects to touch are a help of their own only where seeing is the need. */
 const NUR_BEI_SEHBEDARF = 'medienformate-haptisch';
+/** The need for something concrete is met by the help of the method (modell, bild, bruecke), which names what to do. */
+const STATT_ANSCHAUUNG = 'medienformate-visuell';
 
 /** Words of the table rows that name no kind of help (the method itself, hedges). */
 const KEINE_HILFE = new Set(['method', 'dersel', 'diesel', 'vorsch', 'belegt', 'grenze', 'dafuer', 'gleich']);
@@ -605,6 +607,7 @@ export function hilfenDerEntscheidung(
   const foerderbedarf = [...werte].some((w) => STARKER_FOERDERBEDARF.has(w));
   const ohne = new Set(foerderbedarf ? [] : NUR_BEI_FOERDERBEDARF);
   if (![...werte].some((w) => w.startsWith('foerderbedarf-sehen-'))) ohne.add(NUR_BEI_SEHBEDARF);
+  if (werte.has('anschauung-noetig')) ohne.add(STATT_ANSCHAUUNG);
   return mitEigenen(hilfenFuer(block, matrix, t, wohinVon(e, t), erste, ohne));
 }
 

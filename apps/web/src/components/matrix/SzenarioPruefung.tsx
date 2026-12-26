@@ -63,14 +63,17 @@ const CHIP_MATCHERS: Record<string, RegExp> = {
   'vorwissen-gering': /gering(?:es|em)?\s+vorwissen|wenig\s+vorwissen|basisunterstütz/i,
   vertiefung: /leistungsstark|hochbegab|vertiefung|schnell/i,
   schuechtern: /schüchtern|zurückhalt|geringe\s+beteiligung|angst/i,
-  barriere: /\bseh(?:beeintr|behind|schw[aä]ch)|blind|\bh[oö]r(?:beeintr|sch[aä]dig)|schwerh[oö]rig|geh[oö]rlos|motorik|motorisch|barriere/i
+  sehen: /\bseh(?:beeintr|behind|schw[aä]ch)|blind/i,
+  hoeren: /\bh[oö]r(?:beeintr|sch[aä]dig)|schwerh[oö]rig|geh[oö]rlos/i,
+  motorik: /motorik|motorisch/i
 };
 
 const GROUP_CHIPS: GroupChip[] = QUICK_LEARNER_GROUP_PROFILES.map((p) => ({
   id: p.id,
   label: p.chipLabel,
   snippet: p.snippet,
-  match: CHIP_MATCHERS[p.id] || new RegExp(p.id, 'i')
+  // Der eigene Textbaustein zählt immer, sonst ließe sich ein Knopf an-, aber nicht wieder abwählen.
+  match: new RegExp([CHIP_MATCHERS[p.id]?.source, p.snippet].filter(Boolean).join('|'), 'i')
 }));
 
 const QUICK_PRESETS: QuickPreset[] = [

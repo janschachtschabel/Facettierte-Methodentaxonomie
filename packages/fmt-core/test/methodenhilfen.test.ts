@@ -59,7 +59,7 @@ describe('Hilfen aus dem Bedarf der Methode: Zuordnung für die Prüfung nach FM
   it('jede Hilfe, die irgendeine Methode für irgendeinen Bedarf liefert, steht in METHODEN_HILFE_IDS', () => {
     const alle = ['sprachkompetenz-gering', 'ausdrucksfaehigkeit-eingeschraenkt', 'foerderbedarf-sehen-deutlich', 'foerderbedarf-hoeren-taub',
       'foerderbedarf-koerperlich-deutlich', 'strukturierung-stark', 'selbstwirksamkeit-gering', 'vorwissen-gering', 'vorwissen-hoch',
-      'denkverarbeitung-langsam', 'denkverarbeitung-schnell'];
+      'denkverarbeitung-langsam', 'denkverarbeitung-schnell', 'anschauung-noetig'];
     const ids = new Set<string>();
     for (const blk of D.bausteine) for (const w of alle) for (const h of methodenHilfen(blk, [w], 45, 99)) ids.add(h.id);
     expect([...ids].sort()).toEqual([...METHODEN_HILFE_IDS].sort());

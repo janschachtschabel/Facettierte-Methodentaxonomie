@@ -204,6 +204,22 @@ describe('Seite „Binnendifferenzierungsmatrix“', () => {
     zeige('/matrix?source=planner');
     expect(screen.getByLabelText('Unterrichtsszenario')).toBeTruthy();
   });
+
+  it('Szenario prüfen: jeder Teilgruppen-Knopf lässt sich einzeln an- und wieder abwählen', () => {
+    zeige();
+    fireEvent.click(screen.getByText('Szenario prüfen (bisherige Funktion)'));
+    const feld = document.getElementById('diff-groups-input') as HTMLInputElement;
+    const knoepfe = within(screen.getByRole('group', { name: 'Häufige Lernvoraussetzungen auswählen' })).getAllByRole('button');
+    const gedrueckt = () => knoepfe.filter((k) => k.getAttribute('aria-pressed') === 'true').map((k) => k.textContent);
+    expect(knoepfe.some((k) => /Braucht Anschauung/.test(k.textContent || ''))).toBe(true);
+    for (const k of knoepfe) {
+      fireEvent.change(feld, { target: { value: '' } });
+      fireEvent.click(k);
+      expect(gedrueckt(), feld.value).toEqual([k.textContent]);
+      fireEvent.click(k);
+      expect(feld.value).toBe('');
+    }
+  });
 });
 
 describe('Menü', () => {

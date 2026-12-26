@@ -238,7 +238,7 @@ export const QUICK_LEARNER_GROUP_PROFILES: QuickLearnerGroupProfile[] = [
     id: 'struktur',
     label: 'Braucht klare Schritte und Begleitung',
     chipLabel: 'Braucht klare Schritte',
-    snippet: 'Lernende, die klare Schritte brauchen',
+    snippet: 'Lernende mit Bedarf an klaren Schritten',
     profile: 'Schrittfolge zum Abhaken, kurze Etappen mit Zwischenziel, fester Ansprechpartner',
     focus: 'basis',
     defaultCount: 4,
@@ -249,7 +249,7 @@ export const QUICK_LEARNER_GROUP_PROFILES: QuickLearnerGroupProfile[] = [
     id: 'tempo-langsam',
     label: 'Arbeitet langsamer, braucht mehr Zeit',
     chipLabel: 'Arbeitet langsamer',
-    snippet: 'Lernende, die langsamer arbeiten',
+    snippet: 'langsamer arbeitende Lernende',
     profile: 'Pflichtkern statt voller Aufgabenmenge, gleiches Ziel, weniger Abschreiben',
     focus: 'basis',
     defaultCount: 4,
@@ -260,12 +260,24 @@ export const QUICK_LEARNER_GROUP_PROFILES: QuickLearnerGroupProfile[] = [
     id: 'tempo-schnell',
     label: 'Arbeitet schnell, früh fertig',
     chipLabel: 'Schnell fertig',
-    snippet: 'Lernende, die früh fertig sind',
+    snippet: 'früh fertige Lernende',
     profile: 'Weiterführende Aufgabe zum selben Inhalt statt mehr vom Gleichen',
     focus: 'vertiefung',
     defaultCount: 4,
     selectedValues: { denkverarbeitung: 'denkverarbeitung-schnell' },
     kern: ['denkverarbeitung-schnell']
+  },
+  {
+    // Nur zum Anklicken (Jan, 2026-12-26): Aus freiem Text wird dieser Bedarf nicht gelesen.
+    id: 'anschauung',
+    label: 'Braucht Anschauung',
+    chipLabel: 'Braucht Anschauung',
+    snippet: 'Lernende mit Bedarf an Anschauung',
+    profile: 'Material zum Anfassen, Modell oder Bild als Zugang, danach der Schritt zu Begriff oder Formel',
+    focus: 'basis',
+    defaultCount: 4,
+    selectedValues: { anschauung: 'anschauung-noetig' },
+    kern: ['anschauung-noetig']
   },
   // M6 (Musterszenarien 2026-12-03): Sehen, Hören und Motorik als drei Vorlagen; zusammen löste nur Sehen eine Hilfe aus.
   {
@@ -767,6 +779,15 @@ export function detectLearnerGroupsFromText(text: string): {
     if (belegt.has(g.beleg)) continue;
     groups.push(g);
     signalsByGroupId[g.id] = [g.label];
+  }
+  // Textbausteine der Vorlagen, die ein Klick ins Textfeld schreibt: Jeder steht für genau seine Vorlage.
+  for (const p of QUICK_LEARNER_GROUP_PROFILES) {
+    if (groups.some((g) => g.id === p.id)) continue;
+    const m = nennung(new RegExp(String.raw`(?<![\wäöüß])${p.snippet}(?![\wäöüß])`, 'i'), raw);
+    if (!m) continue;
+    const count = satzteilUm(raw, m.index).menge?.count;
+    groups.push({ ...schnellprofilGruppe(p), ...(count ? { count } : {}), beleg: m[0] });
+    signalsByGroupId[p.id] = [p.label];
   }
   return { groups, signalsByGroupId, klassenweit };
 }

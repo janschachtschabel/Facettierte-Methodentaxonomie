@@ -716,7 +716,7 @@ const MATRIX_TRAIT_RULES: Array<{
 
 /**
  * Deterministically maps heterogeneity, language, motivation, and inclusion cues from free text
- * onto the 115 exact traits of the Binnendifferenzierungsmatrix (zero LLM required).
+ * onto the 116 exact traits of the Binnendifferenzierungsmatrix (zero LLM required).
  */
 export function detectMatrixTraitsFromText(text: string, opts: { gesperrt?: readonly string[] } = {}): MatrixTraitDetectionResult {
   const raw = (text || '').trim();

@@ -22,6 +22,7 @@ const BEDARF = {
   fokus: /^(?:strukturierung-stark|foerderbedarf-emotional-sozial-|metakognitive-gering|lernstrategien-kaum)/,
   langsam: /^denkverarbeitung-langsam$/,
   schnell: /^denkverarbeitung-schnell$/,
+  anschauung: /^anschauung-noetig$/,
   beteiligung: /^(?:soziale-kompetenzen-eingeschraenkt|selbstwirksamkeit-gering)/,
   lernen: /^(?:foerderbedarf-lernen-|vorwissen-gering|leistungsniveau-gering)/,
   stark: /^(?:vorwissen-hoch|leistungsniveau-hoch)/
@@ -32,7 +33,7 @@ type Bedarf = keyof typeof BEDARF;
 /** Every help id this module can return (each has an entry in data/fmt4/regeln/teilgruppen-bedarf.json). */
 export const METHODEN_HILFE_IDS = [
   'vorlesen', 'schreibhilfe', 'redemittel', 'wortspeicher', 'vergroessert', 'mitsprechen', 'sicht', 'wege',
-  'werkzeug', 'takten', 'schrittkarte', 'rolle', 'pflichtkern', 'weiterfuehrend', 'vorab-partner', 'loesungsbeispiel', 'teilschritte', 'tandem',
+  'werkzeug', 'takten', 'schrittkarte', 'rolle', 'pflichtkern', 'weiterfuehrend', 'modell', 'bild', 'bruecke', 'vorab-partner', 'loesungsbeispiel', 'teilschritte', 'tandem',
   'vertiefung', 'experten'
 ].map((id) => `methode:${id}`);
 
@@ -42,6 +43,7 @@ const ABBAU = {
   sinne: 'Bleibt, solange die Beeinträchtigung besteht (Nachteilsausgleich).',
   fokus: 'Schrittweise zurücknehmen, wenn die Gruppe die Phase ohne Zwischenstopps durchhält.',
   tempo: 'Entfällt, wenn die Gruppe im Zeitrahmen der Klasse fertig wird.',
+  anschauung: 'Entfällt, wenn die Gruppe mit Text, Begriff oder Formel allein zurechtkommt.',
   beteiligung: 'Entfällt, wenn sich die Gruppe von sich aus im Plenum beteiligt.',
   lernen: 'Entfällt, wenn die Gruppe die Aufgabe zweimal ohne die Stütze löst.',
   stark: 'Bleibt, solange die Regelaufgabe die Gruppe nicht fordert.'
@@ -109,6 +111,11 @@ export function methodenHilfen(block: Baustein, werte: Iterable<string>, dauerMi
   }
   if (bedarf.has('schnell') && arbeitet) {
     add('weiterfuehrend', `Weiterführende Aufgabe zu ${m} bereitlegen (gleicher Inhalt, neue Anforderung), nicht mehr vom Gleichen`, ABBAU.stark);
+  }
+  if (bedarf.has('anschauung')) {
+    if ((block.repraesentation || []).includes('enaktiv')) add('bruecke', `Was in ${m} zu sehen und zu tun ist, gemeinsam in eine Skizze und dann in Begriff oder Formel übersetzen`, ABBAU.anschauung);
+    else if (arbeitet && !plenum) add('modell', `Material zum Anfassen oder ein Modell für ${m} an den Platz geben: erst damit handeln, dann in Worten oder Zeichen festhalten`, ABBAU.anschauung);
+    else add('bild', `Bild, Skizze oder Modell zeigen, während ${m} läuft, und jeden Begriff daran festmachen`, ABBAU.anschauung);
   }
   if (bedarf.has('beteiligung') && plenum) {
     add('vorab-partner', `Vor dem Plenum in ${m} erst mit einem Partner austauschen; Beitrag vorbereiten lassen`, ABBAU.beteiligung);
