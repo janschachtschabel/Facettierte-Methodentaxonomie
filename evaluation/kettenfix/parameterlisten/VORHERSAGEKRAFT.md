@@ -94,4 +94,7 @@ Gewichte je Merkmal. Sie bleibt. Die Wortmuster fehlen hier noch, ihre Lesung l�
 
 ## Folgerung
 
-Besseres Lesen der neun Merkmale oder ein Nachstellen ihrer Gewichte bringt wenig. Spielraum bringen Merkmale, die bisher fehlen: der Ansatz und die acht neuen.
+Besseres Lesen der neun Merkmale oder ein Nachstellen ihrer Gewichte bringt wenig. Bei bekannten Werten bringen der Ansatz und die acht neuen Merkmale zusammen +3,9 Punkte.
+Am Testsatz mit wirklich gelesenen Werten bleibt davon am Gold-Etikett nichts Gesichertes übrig: GeistBERT 0,0, Sonnet und GeistBERT +1,0 (−0,9 bis 3,0), Haiku und GeistBERT
+−2,6 (−4,8 bis −0,4). Gegen Opus' Ketten sind es mit Sonnet +4,3 (2,3 bis 6,2). Vorhersagekraft und Lesbarkeit fallen hier also auseinander, und die zwei Etiketten
+urteilen verschieden streng: Opus' eigene erste Wahl passt nur in 83 % zum Gold. Einzelheiten im Plan `docs/superpowers/plans/2026-12-26-parameterlisten.md`.

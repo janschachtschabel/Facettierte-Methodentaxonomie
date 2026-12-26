@@ -13,8 +13,8 @@ Grundlage sind die damals 54 Anfragefelder in `data/fmt4/facetten.json` und der 
 | nichts (7) | feedback, sequenz, rolle, dqr, vorhanden, raumBietet, fachausstattungArt |
 | keine Eigenschaft der Eingabe (3) | text, variante, bevorzugt |
 
-Seit dem Nachmittag gibt es acht weitere Felder (lernprozess, wissensart, kompetenzbereich, facharbeitsweise, strittigkeit, diskurs, praxis, verfahren). Ein
-Sprachmodell und die Nutzenden können sie angeben. GeistBERT liest sie erst nach einem weiteren Training.
+Acht weitere Merkmale (lernprozess, wissensart, kompetenzbereich, facharbeitsweise, strittigkeit, diskurs, praxis, verfahren) stehen als „vorgesehen“ im Register. Sie sind
+keine Eingabefelder, weil ihr Gewinn am Testsatz nicht gesichert ist (`testsatz-aenderung2.txt`).
 
 Dazu kommen Angaben, die die Taxonomie für Anfragen vorsieht, aber noch nicht oder nur teilweise als Feld führt (`szenario_vorgesehen`): Auftrag zu
 Test oder Benotung, Grenze für Offenlegung, Teilgruppen mit Bedarf, Wahlmöglichkeiten der Lernenden, Handlung der Lehrkraft, Zweck des Nachweises,
