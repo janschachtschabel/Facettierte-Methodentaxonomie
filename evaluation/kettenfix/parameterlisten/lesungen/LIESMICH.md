@@ -46,6 +46,8 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | HS6.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 724 | 2026-12-26 19:49:24 | 2026-12-26 19:55:02 | 389253 (255080) | 10 | 0 | 62,0 % | `0ee12e76a0741c21d9f00b644dd9d237ff3fab6f77bdbd2554b1127cd5acaa36` |
 | HS7.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 725 | 2026-12-26 19:55:06 | 2026-12-26 19:57:34 | 217449 (94292) | 9 | 0 | 62,0 % | `749035197113438a668e0a22b3bff46abb8e3ffc9349dc206faefc45abc98b86` |
 | HM.jsonl | 400 / 400 | claude-haiku-5-5 | low | 15 | 733 | 2026-12-26 19:39:54 | 2026-12-26 20:01:12 | 314914 (147281) | 8 | 0 | 62,0 % | `b4ba0de1f365ffe76d8dae41f79ff34b86f8af381dcc358710e839cb7c508247` |
+| SM.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 732 | 2026-12-26 20:20:58 | 2026-12-26 20:22:27 | 111696 (30221) | 0 | 0 | 63,0 % | `c348630be50a953568849e67107b809c7fcff5ecad5e34e05320a89d781d1032` |
+| M.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 731 | 2026-12-26 20:22:30 | 2026-12-26 20:34:42 | 1382950 (373846) | 5 | 0 | 63,0 % | `20376bdbcb47fd0fd9110f4c0c1a3ef6386911036494f76a909933b8ae0ba8ba` |
 
 ## Anweisungen
 
@@ -136,6 +138,26 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | aufwand | 99,5 % | 0,66 |
 | personal | 100,0 % | 1,00 |
 | vorliebe | 96,0 % | 0,80 |
+
+### M gegen SM (200 Fälle)
+
+| Merkmal | gleich | Kappa |
+|---|---:|---:|
+| interaktion | 89,0 % | 0,86 |
+| sozialformwechsel | 89,0 % | 0,80 |
+| informationsverteilung | 83,0 % | 0,76 |
+| lernendenrolle | 82,5 % | 0,70 |
+| lernwegorganisation | 81,0 % | 0,74 |
+| abhaengigkeit | 86,0 % | 0,80 |
+| ausdruck | 88,0 % | 0,85 |
+| darstellungsform | 89,0 % | 0,83 |
+| bewegungsmuster | 86,5 % | 0,76 |
+| zusammenfuehrung | 93,0 % | 0,83 |
+| beteiligung | 82,0 % | 0,67 |
+| gruppenbildung | 88,0 % | 0,76 |
+| regelung | 83,0 % | 0,75 |
+| rueckmeldeform | 91,5 % | 0,71 |
+| ergebnistraeger | 93,0 % | 0,89 |
 
 ### KP1 gegen KP2
 
@@ -756,6 +778,46 @@ Ohne zweite Wahl: 4,1 %
 | rueckmeldeform | 89,8 % | automatisch 23 (5,8 %), muendlich 13 (3,2 %), kriterien 3 (0,8 %), schriftlich 2 (0,5 %) |
 | ergebnistraeger | 60,5 % | gruppe 76 (19,0 %), person 63 (15,8 %), klasse 19 (4,8 %) |
 
+### SM (200 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| interaktion | 32,5 % | gemeinsam-loesen 55 (27,5 %), allein 41 (20,5 %), lehrkraft-klasse 24 (12,0 %), gegenueberstellung 9 (4,5 %), gegenseitig-erklaeren 6 (3,0 %) |
+| sozialformwechsel | 60,5 % | keiner 47 (23,5 %), gruppe-dann-plenum 25 (12,5 %), allein-dann-austausch 3 (1,5 %), stufenweise 2 (1,0 %), neue-gruppen 2 (1,0 %) |
+| informationsverteilung | 17,5 % | gleich 83 (41,5 %), selbst-erzeugt 44 (22,0 %), verteilt 24 (12,0 %), selbst-gesucht 11 (5,5 %), widerspruechlich 2 (1,0 %), an-orten 1 (0,5 %) |
+| lernendenrolle | 42,0 % | keine 98 (49,0 %), experten 9 (4,5 %), figuren 7 (3,5 %), arbeitsrollen 1 (0,5 %), lehrende 1 (0,5 %) |
+| lernwegorganisation | 35,5 % | parallel 65 (32,5 %), gleichschritt 32 (16,0 %), gemeinsames-vorhaben 12 (6,0 %), runden 9 (4,5 %), eigener-plan 8 (4,0 %), stationen 3 (1,5 %) |
+| abhaengigkeit | 39,5 % | keine 54 (27,0 %), hilfreich 47 (23,5 %), notwendig 20 (10,0 %) |
+| ausdruck | 29,5 % | schriftlich 38 (19,0 %), muendlich 36 (18,0 %), hantieren 28 (14,0 %), digital 19 (9,5 %), bildlich 10 (5,0 %), koerperlich 10 (5,0 %) |
+| darstellungsform | 55,5 % | text 32 (16,0 %), digital 16 (8,0 %), plakat-tafel 11 (5,5 %), nichts 11 (5,5 %), gegenstand 9 (4,5 %), netz 4 (2,0 %), liste-tabelle 3 (1,5 %), karten 3 (1,5 %) |
+| bewegungsmuster | 54,5 % | sitzplatz 73 (36,5 %), frei 10 (5,0 %), kreis 5 (2,5 %), rundgang 2 (1,0 %), aufstellen 1 (0,5 %) |
+| zusammenfuehrung | 75,5 % | vorstellen 13 (6,5 %), keine 9 (4,5 %), sammeln-ordnen 7 (3,5 %), zusammensetzen 7 (3,5 %), vergleichen 6 (3,0 %), einigen 6 (3,0 %), abstimmen 1 (0,5 %) |
+| beteiligung | 52,5 % | alle 84 (42,0 %), einige 7 (3,5 %), reihum 4 (2,0 %) |
+| gruppenbildung | 64,5 % | keine 47 (23,5 %), fest 15 (7,5 %), interesse 6 (3,0 %), wechselnd 2 (1,0 %), leistung-tempo 1 (0,5 %) |
+| regelung | 42,0 % | auftrag 51 (25,5 %), schritte 47 (23,5 %), regeln 18 (9,0 %) |
+| rueckmeldeform | 82,0 % | automatisch 18 (9,0 %), muendlich 13 (6,5 %), kriterien 5 (2,5 %) |
+| ergebnistraeger | 50,5 % | person 47 (23,5 %), gruppe 39 (19,5 %), klasse 13 (6,5 %) |
+
+### M (2518 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| interaktion | 27,2 % | gemeinsam-loesen 838 (33,3 %), allein 554 (22,0 %), lehrkraft-klasse 248 (9,8 %), gegenueberstellung 112 (4,4 %), gegenseitig-erklaeren 55 (2,2 %), vortragen 14 (0,6 %), wechselnde-partner 11 (0,4 %) |
+| sozialformwechsel | 59,5 % | keiner 553 (22,0 %), gruppe-dann-plenum 319 (12,7 %), allein-dann-austausch 71 (2,8 %), stufenweise 58 (2,3 %), neue-gruppen 18 (0,7 %) |
+| informationsverteilung | 14,5 % | gleich 944 (37,5 %), selbst-erzeugt 670 (26,6 %), verteilt 218 (8,7 %), selbst-gesucht 179 (7,1 %), widerspruechlich 77 (3,1 %), an-orten 35 (1,4 %), ungeordnet 30 (1,2 %) |
+| lernendenrolle | 43,0 % | keine 1145 (45,5 %), figuren 158 (6,3 %), experten 102 (4,1 %), arbeitsrollen 18 (0,7 %), beobachtende 10 (0,4 %), lehrende 2 (0,1 %) |
+| lernwegorganisation | 36,9 % | parallel 869 (34,5 %), gleichschritt 336 (13,3 %), eigener-plan 121 (4,8 %), runden 103 (4,1 %), gemeinsames-vorhaben 100 (4,0 %), stationen 60 (2,4 %) |
+| abhaengigkeit | 36,6 % | hilfreich 656 (26,1 %), keine 634 (25,2 %), notwendig 307 (12,2 %) |
+| ausdruck | 28,8 % | muendlich 498 (19,8 %), schriftlich 386 (15,3 %), digital 354 (14,1 %), hantieren 343 (13,6 %), koerperlich 120 (4,8 %), bildlich 91 (3,6 %) |
+| darstellungsform | 60,4 % | text 349 (13,9 %), digital 211 (8,4 %), nichts 102 (4,1 %), gegenstand 100 (4,0 %), plakat-tafel 82 (3,3 %), liste-tabelle 70 (2,8 %), netz 52 (2,1 %), karten 32 (1,3 %) |
+| bewegungsmuster | 58,1 % | sitzplatz 821 (32,6 %), frei 145 (5,8 %), rundgang 46 (1,8 %), kreis 39 (1,5 %), aufstellen 5 (0,2 %) |
+| zusammenfuehrung | 74,9 % | vorstellen 162 (6,4 %), vergleichen 109 (4,3 %), keine 91 (3,6 %), sammeln-ordnen 90 (3,6 %), zusammensetzen 81 (3,2 %), einigen 77 (3,1 %), abstimmen 22 (0,9 %) |
+| beteiligung | 51,4 % | alle 1129 (44,8 %), einige 74 (2,9 %), reihum 21 (0,8 %) |
+| gruppenbildung | 71,7 % | keine 542 (21,5 %), fest 96 (3,8 %), interesse 45 (1,8 %), wechselnd 24 (1,0 %), leistung-tempo 5 (0,2 %), zufall 1 (0,0 %) |
+| regelung | 46,1 % | schritte 615 (24,4 %), auftrag 552 (21,9 %), regeln 181 (7,2 %), frei 8 (0,3 %) |
+| rueckmeldeform | 84,7 % | automatisch 222 (8,8 %), muendlich 104 (4,1 %), kriterien 35 (1,4 %), schriftlich 15 (0,6 %), signal 10 (0,4 %) |
+| ergebnistraeger | 46,3 % | person 657 (26,1 %), gruppe 511 (20,3 %), klasse 185 (7,3 %) |
+
 ## TA, TN: der Auftrag der App, alt gegen neu
 
 evaluation/ansaetze/app-auftrag (Stand 059207c5). 200 der 400 dev-Fälle (random.Random(741).sample der sortierten Kennungen),
@@ -768,6 +830,13 @@ Ein Codezaun um das Objekt wurde entfernt. Ungültiges JSON steht als null und w
 |---|---:|---:|---:|---:|---|---:|---:|---|---|---:|---|
 | TA.jsonl | 200 | 0 | 0 | 19 | thema 120, einheit 43, unbekannt 16, text 10, bevorzugt 2 | 2375165 (147170) | 5.1 s | 2026-12-26 20:01:21 | 2026-12-26 20:12:20 | 62 % | `0b98818054ec947052ea879668af8cbba912269256428d18b46033226d12f9b6` |
 | TN.jsonl | 200 | 0 | 6 | 23 | thema 98, einheit 42, text 6, unbekannt 2, bevorzugt 2 | 4805674 (199843) | 6.3 s | 2026-12-26 20:01:20 | 2026-12-26 20:12:19 | 62 % | `333a82e34e2445a1b2cf203c26f7d1f1d9db67cc03127aa4ee335ab28cebf446` |
+
+## KG-TA, KG-TN: nennt der Text die gesetzte Kette?
+
+`scripts/kettenfix/vergleich/kette_genannt.mts` (Stand 07f10b8a) auf TA.jsonl und TN.jsonl mit den Texten der dev-Fälle, ohne Modellaufrufe.
+Je Zeile {"fall", "zieltyp", "genannt"} für die Fälle mit zieltyp. TA: 61 Fälle mit zieltyp, davon im Text genannt 0. TN: 70, davon 0.
+Gegenprobe mit 38 erfundenen Sätzen, die je eine Kette nennen: 38 von 38 erkannt.
+SHA-256 KG-TA.jsonl `a49660ac8e140e85504dfcf828887dd71a62cc9f04e68f1605afbf504c2a2971`, KG-TN.jsonl `1586c865ffb03c5d16f345a0a9e99150924af54de37e2c782aab622c7110232b`.
 
 
 ## W: Wortmuster-Leser ohne Sprachmodell
@@ -782,11 +851,3 @@ guenstig_lauf.py, Verfahren ngramm, je Ziel die drei wahrscheinlichsten Werte mi
 
 
 SHA-256 W.jsonl: `317497902b5e60bc447bd12f30309e5d941ecf2dcd22331a695e24be924999b2`, 400 Zeilen
-
-## KG-TA, KG-TN: nennt der Text die gesetzte Kette?
-
-`scripts/kettenfix/vergleich/kette_genannt.mts` (Stand 07f10b8a) auf TA.jsonl und TN.jsonl mit den Texten der dev-Fälle, ohne Modellaufrufe.
-Je Zeile {"fall", "zieltyp", "genannt"} für die Fälle mit zieltyp. TA: 61 Fälle mit zieltyp, davon im Text genannt 0. TN: 70, davon 0.
-Gegenprobe mit 38 erfundenen Sätzen, die je eine Kette nennen: 38 von 38 erkannt.
-SHA-256 KG-TA.jsonl `a49660ac8e140e85504dfcf828887dd71a62cc9f04e68f1605afbf504c2a2971`, KG-TN.jsonl `1586c865ffb03c5d16f345a0a9e99150924af54de37e2c782aab622c7110232b`.
-
