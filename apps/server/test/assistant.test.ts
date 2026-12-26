@@ -297,6 +297,28 @@ describe('FMT Hybrid LLM Assistant (OpenAI-compatible, Cache, Fallback, BYOK SSR
     expect((await auswerten({ text })).statusCode).toBe(400);
   });
 
+  it('eine Kette des Modells zählt nur, wenn der Text sie nennt; sonst wählen die Merkmale (2026-12-26)', async () => {
+    const antwort = {
+      modus: 'ablauf',
+      zieltyp: 'konzeptaufbau',
+      zeitMin: 45,
+      ausgangspunkt: 'sachfrage',
+      arbeitsgegenstand: 'versuch',
+      hauptarbeitsform: 'experimentieren',
+      stundenfunktion: 'erarbeitung',
+      zielart: 'konzepte'
+    };
+    const auswerten = async (text: string, extra: Record<string, unknown> = {}) =>
+      (await appNoKey.inject({ method: 'POST', url: '/api/assistant/briefing', payload: { task: 'translate-auswerten', payload: { text, antwort, ...extra } } })).json();
+    const text = 'Chemie Klasse 8, 45 Minuten: Die Lernenden untersuchen in Gruppen, was eine Kerze zum Brennen braucht.';
+    const ohne = await auswerten(text);
+    expect(ohne.anfrage).not.toHaveProperty('zieltyp');
+    expect(ohne.weggelassen).toBeUndefined();
+    expect(ohne.ergebnis).toMatchObject({ kettenGrund: 'werte', kette: { id: 'experiment' } });
+    expect((await auswerten(`${text} Bitte den Ablauf Konzeptaufbau.`)).ergebnis.kette.id).toBe('konzeptaufbau');
+    expect((await auswerten(text, { zieltyp: 'fuenf-e' })).ergebnis.kette.id).toBe('fuenf-e');
+  });
+
   it('works in zero-key mode (translate via fallback, elaborate answers with the instant version and says so)', async () => {
     const t = await appNoKey.inject({
       method: 'POST',

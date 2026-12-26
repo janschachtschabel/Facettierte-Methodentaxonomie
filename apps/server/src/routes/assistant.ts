@@ -2,7 +2,7 @@ import { anfrageMitSignalen, bevorzugtNachHandlung } from '../llm/textsignale.js
 import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { Ajv2020 } from 'ajv/dist/2020.js';
-import { FMT_GUARDRAILS, differenzierungOhneKi, extractSubjectAndTopic, gestaltePhase, isRegularGroupId, lernendenSchritte, ohneEigeneNummer, phasenVorlage, suchkern, wiederkehrZeile, type Arrangement, type Entwurf, type MatchRequest, type Regelmeldung, type ValidationResult, type WiederkehrNode } from '@fmt/core';
+import { FMT_GUARDRAILS, differenzierungOhneKi, extractSubjectAndTopic, gestaltePhase, isRegularGroupId, lernendenSchritte, nenntAblauf, ohneEigeneNummer, phasenVorlage, suchkern, wiederkehrZeile, type Arrangement, type Entwurf, type MatchRequest, type Regelmeldung, type ValidationResult, type WiederkehrNode } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import type { ServerConfig } from '../config.js';
 import { LruTtlCache } from '../llm/cache.js';
@@ -868,6 +868,13 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
   const anfrageAusAntwort = (text: string, antwort: Record<string, unknown>, festgelegt: Record<string, unknown>) => {
     const { felder, weggelassen } = gueltigeFelder(antwort);
     if (Object.keys(felder).length <= weggelassen.length) return null;
+    // A chain the model names on its own would overrule the features it read, and fits far less often
+    // (evaluation/ansaetze/app-auftrag/LIESMICH.md: 74,5 % instead of 87,5 % of 200 lessons). Only a chain the text asks for counts.
+    const genannt = store.bundle.ketten.find((k) => k.id === felder.zieltyp);
+    if (genannt && !nenntAblauf(text, genannt)) {
+      delete felder.zieltyp;
+      if (!felder.modus && !felder.lernfunktion && !felder.liefert) felder.modus = 'ablauf';
+    }
     // The text stays in the request, so the matcher reads it exactly as in the rule path (named methods,
     // negations, topic, subgroups). The LLM fields are explicit fields and take precedence over that reading.
     const base: Record<string, unknown> = { ...felder, ...festgelegt, text };

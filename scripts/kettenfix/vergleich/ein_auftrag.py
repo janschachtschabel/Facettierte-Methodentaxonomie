@@ -62,11 +62,12 @@ def main(ordner_t, ordner, sechs, sieben, ansatzordner, vorhersagen, tabelle, zi
         T = json.load(f)
     handlungen = {d['m']['handlung'][0] for n in ('N.jsonl', 'D2.jsonl') for d in lies(ordner, n).values() if d['m'].get('handlung')}
     handlungen |= {x.split('=', 1)[1] for x in T['gewichte'] if x.startswith('handlung=')}
-    lesungen, form = {}, {}
+    lesungen, form, zieltyp = {}, {}, {}
     for name, datei, auftrag in (('alt', 'TA.jsonl', 'alt.txt'), ('neu', 'TN.jsonl', 'neu.txt')):
         s, d = schema(auftrag), lies(ordner_t, datei)
         geprueft = {f: pruefe(x['antwort'], s, handlungen) for f, x in d.items()}
         lesungen[name] = {f: als_lesung(x) for f, (x, _) in geprueft.items()}
+        zieltyp[name] = {f: x['zieltyp'] for f, (x, _) in geprueft.items() if 'zieltyp' in x}
         form[name] = {'faelle': len(d), 'faelle_mit_ungueltigem_wert': bereich([int(bool(w)) for _, w in geprueft.values()]),
                       'ungueltige_felder': sorted(((k, sum(k in w for _, w in geprueft.values())) for k in {k for _, w in geprueft.values() for k in w}), key=lambda x: -x[1])}
     D2, AH = lies(ordner, 'D2.jsonl'), lies(ansatzordner, 'AH.jsonl')
@@ -88,6 +89,13 @@ def main(ordner_t, ordner, sechs, sieben, ansatzordner, vorhersagen, tabelle, zi
             if direkt:
                 q = {w: q.get(w, 0) / 2 + (0.5 / len(direkt) if w in direkt else 0) for w in {*q, *direkt}}
             ansatz[name].append(int(treffer_unter(q, set(wahlen(A[f])), 2)))
+    # Bis PR 135 übernahm die App eine vom Modell genannte Kette (zieltyp) ungeprüft und überging damit die Merkmale.
+    vorrang = {}
+    for name, z in zieltyp.items():
+        mit = [int(z[f] in {K[f]['kette'], K[f].get('zweite')}) if f in z else k for f, k in zip(faelle, kette[name])]
+        genannt = [i for i, f in enumerate(faelle) if f in z]
+        vorrang[name] = {'genannt': len(genannt), 'dort_passt_die_genannte': bereich([mit[i] for i in genannt]), 'dort_passt_die_aus_merkmalen': bereich([kette[name][i] for i in genannt]),
+                         'alle_mit_vorrang': bereich(mit), 'unterschied': bereich([a - b for a, b in zip(mit, kette[name])])}
     minus = lambda x, a, b: bereich([p - q for p, q in zip(x[a], x[b])])
     paare = [('neu', 'getrennt'), ('neu', 'alt'), ('alt', 'nur GeistBERT'), ('neu', 'nur GeistBERT')]
     erg = {'faelle': len(faelle), 'form': form,
@@ -95,6 +103,7 @@ def main(ordner_t, ordner, sechs, sieben, ansatzordner, vorhersagen, tabelle, zi
            'gesetzt_je_merkmal': {n: {k: sum(bool(x[f][0]['m'].get(k)) for f in faelle) for k in FELDER} for n, x in lesungen.items()},
            'ansatz_genannt': {n: sum(bool(x[f][1]) for f in faelle) for n, x in lesungen.items()},
            'kette_passend': {n: bereich(w) for n, w in kette.items()}, 'ansatz_einer_von_zweien': {n: bereich(w) for n, w in ansatz.items()},
+           'zieltyp_mit_vorrang': vorrang,
            'unterschied_kette': {f'{a} gegen {b}': minus(kette, a, b) for a, b in paare}, 'unterschied_ansatz': {f'{a} gegen {b}': minus(ansatz, a, b) for a, b in paare}}
     with open(ziel, 'w', encoding='utf8', newline='\n') as f:
         json.dump(erg, f, ensure_ascii=False, indent=1)

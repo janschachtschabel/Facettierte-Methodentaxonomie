@@ -756,6 +756,20 @@ Ohne zweite Wahl: 4,1 %
 | rueckmeldeform | 89,8 % | automatisch 23 (5,8 %), muendlich 13 (3,2 %), kriterien 3 (0,8 %), schriftlich 2 (0,5 %) |
 | ergebnistraeger | 60,5 % | gruppe 76 (19,0 %), person 63 (15,8 %), klasse 19 (4,8 %) |
 
+## TA, TN: der Auftrag der App, alt gegen neu
+
+evaluation/ansaetze/app-auftrag (Stand 059207c5). 200 der 400 dev-Fälle (random.Random(741).sample der sortierten Kennungen),
+claude-haiku-5-5, Aufwand low, ein Text je Aufruf, `alt.txt` (TA) bzw. `neu.txt` (TN) als vollständiger Systemprompt, der Falltext allein
+als Nachricht, ohne Werkzeuge. Je Zeile {"fall", "antwort"}. Übernommen sind nur Felder mit festen Werten und Zahlen; freie
+Textfelder (thema, einheit, bevorzugt und unbekannte Felder) fehlen. Ein Wert außerhalb der Listen steht als `<ungueltig>`.
+Ein Codezaun um das Objekt wurde entfernt. Ungültiges JSON steht als null und wurde nicht wiederholt.
+
+| Datei | Zeilen | antwort null | mit Codezaun | ungültige Werte | weggelassene Felder | Tokens (davon Ausgabe) | mittlere Dauer je Aufruf | Beginn | Ende | Wochenkontingent danach | SHA-256 |
+|---|---:|---:|---:|---:|---|---:|---:|---|---|---:|---|
+| TA.jsonl | 200 | 0 | 0 | 19 | thema 120, einheit 43, unbekannt 16, text 10, bevorzugt 2 | 2375165 (147170) | 5.1 s | 2026-12-26 20:01:21 | 2026-12-26 20:12:20 | 62 % | `0b98818054ec947052ea879668af8cbba912269256428d18b46033226d12f9b6` |
+| TN.jsonl | 200 | 0 | 6 | 23 | thema 98, einheit 42, text 6, unbekannt 2, bevorzugt 2 | 4805674 (199843) | 6.3 s | 2026-12-26 20:01:20 | 2026-12-26 20:12:19 | 62 % | `333a82e34e2445a1b2cf203c26f7d1f1d9db67cc03127aa4ee335ab28cebf446` |
+
+
 ## W: Wortmuster-Leser ohne Sprachmodell
 
 guenstig_lauf.py, Verfahren ngramm, je Ziel die drei wahrscheinlichsten Werte mit Wahrscheinlichkeit (`m.<ziel>` = [[wert, p], …]). Etiketten des Pakets.
