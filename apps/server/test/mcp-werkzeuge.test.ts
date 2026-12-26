@@ -41,6 +41,26 @@ describe('MCP-Werkzeuge (neuer Zuschnitt)', () => {
     await client.close();
   });
 
+  it('plan_scenario: Merkmale vom Sprachmodell zählen neben dem Stundenleser zur Hälfte, mit merkmaleAusText false ganz', async () => {
+    const lesung = Object.fromEntries(
+      Object.entries({ ausgangspunkt: 'streitfrage', arbeitsgegenstand: 'positionen', hauptarbeitsform: 'diskutieren-abwaegen', stundenprodukt: 'urteil', zielart: 'urteilen' }).map(
+        ([f, wert]) => [f, { wert, p: 0.95, verteilung: { [wert]: 0.95 } }]
+      )
+    );
+    store.stundenleser = { modelId: 'test', koepfe: { ziele: [], klassen: {}, max_len: 8 }, lies: async () => lesung } as never;
+    try {
+      const args = { text: 'Biologie, Klasse 7, 45 Minuten. Thema: Fotosynthese.', umfang: 'kandidaten', facetten: { hauptarbeitsform: 'experimentieren' } };
+      const verteilung = async (extra: object) => (await rufe('plan_scenario', { ...args, ...extra })).json.kriterien.merkmalsverteilung;
+      expect((await verteilung({})).hauptarbeitsform).toEqual({ 'diskutieren-abwaegen': 0.475, experimentieren: 0.5 });
+      expect((await verteilung({ merkmaleAusText: false })).hauptarbeitsform).toBeUndefined();
+      // The plan counts them the same way.
+      const kette = async (extra: object) => (await rufe('plan_scenario', { ...args, umfang: 'voll', ...extra })).json.weitereKetten[0].p;
+      expect(await kette({})).not.toBe(await kette({ merkmaleAusText: false }));
+    } finally {
+      store.stundenleser = null;
+    }
+  });
+
   describe('Werkzeugliste', () => {
     it('genau die neun Werkzeuge', () => {
       expect(tools.map((t) => t.name).sort()).toEqual(NEUN);

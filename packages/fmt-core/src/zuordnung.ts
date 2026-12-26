@@ -723,6 +723,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   /** Validates a request and returns it with old zielart codes normalised; the former field lernort is checked as raum. */
   function check(input: MatchRequest): MatchRequest {
     const a = ohneGrossschreibung(input);
+    // Used up by mitTextsignalen, no criterion of the match.
+    delete a.merkmaleAusText;
     Object.keys(a).forEach((key) => {
       if (key === 'semanticScores' || key === 'merkmalsverteilung' || key === 'niveau' || key === 'zielartAusText') return;
       const f = FIELDS.find((x) => x.feld === (key === 'lernort' ? 'raum' : key));

@@ -22,6 +22,7 @@ const PLAN_FELDER: Array<[string, string, ReactNode]> = [
   ['pflichtangaben', 'Antwort', 'Welche der sechs Pflichtangaben fehlen (fehlt) und was dafür angenommen ist (angenommen: Feld, Wert, Grund).'],
   ['regelmeldungen', 'Antwort', 'Jede Meldung einer Passungsregel mit regel, wirkung, grundlage, quelle, text und der Methode, wenn sie eine betrifft.'],
   ['begleitstrang', 'Antwort', 'Je Begleitziel (sozial, selbstregulation) ein kurzer Vorschlag am Ende der Stunde mit Methode, Dauer und Grund. Er steht nicht im Ablauf.'],
+  ['merkmaleAusText', 'Anfrage', 'Welche Stundenmerkmale, Zielart und Lernhandlung ein Sprachmodell aus dem Text gelesen hat (true für alle oder eine Liste der Felder). Die Kettenwahl zählt sie dann mit der Lesung des Servers je zur Hälfte; ohne die Angabe gelten sie als gewählt. Über MCP ist true voreingestellt.'],
   ['weitereKetten', 'Antwort', 'Die nächstbesten Abläufe nach den Merkmalen der Stunde, mit p und gruenden. Mit kettenWahlKnapp true passt der erste fast genauso gut wie der gewählte; mit zieltyp lässt er sich planen.'],
   ['grossformen', 'Antwort', 'Bis zu drei Großformen (z. B. Stationenlernen, Planspiel), die zu den Merkmalen der Anfrage passen, mit dauerMin, dauerMax und gruenden. Sie stehen nicht im Ablauf und kommen nur ab drei Stundenmerkmalen.'],
   ['genannteHilfen', 'Antwort', 'Im Text genannte Hilfen (Eintragsart hilfe): nie eine Phase, sie gehören zu einer Methode.'],

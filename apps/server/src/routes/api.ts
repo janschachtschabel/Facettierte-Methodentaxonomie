@@ -451,6 +451,10 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     }
     const badGroup = groupFieldError(b.gruppen);
     if (badGroup) return reply.code(400).send({ fehler: badGroup });
+    const mt = b.merkmaleAusText;
+    if (mt != null && typeof mt !== 'boolean' && !(Array.isArray(mt) && mt.every((x) => typeof x === 'string'))) {
+      return reply.code(400).send({ fehler: 'Feld „merkmaleAusText“: erwartet wird wahr, falsch oder eine Liste von Feldnamen.' });
+    }
     if (b.bewertet != null && typeof b.bewertet !== 'boolean') return reply.code(400).send({ fehler: 'Feld „bewertet“: erwartet wird wahr oder falsch.' });
     try {
       const plan = await buildScenarioPlanZeroLlm(store, {

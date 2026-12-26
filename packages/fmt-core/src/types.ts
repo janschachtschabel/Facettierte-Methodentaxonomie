@@ -770,6 +770,12 @@ export interface MatchRequest {
   zielart?: string;
   /** Set by the server when it read zielart from the text itself: the chain then still counts as inferred. */
   zielartAusText?: boolean;
+  /**
+   * A language model read the lesson features, goal kind and learning action from `text`: all of them (true) or the named
+   * fields. The chain choice then counts them and the reading of the server's local reader half each; a value the user
+   * chose does not belong here.
+   */
+  merkmaleAusText?: boolean | string[];
   ansatz?: string | string[];
   lernfunktion?: string | string[];
   anleitung?: string | string[];

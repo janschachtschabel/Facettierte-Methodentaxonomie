@@ -179,7 +179,8 @@ describe('Seite Quellen & Belege', () => {
   it('Unbekannte Filterwerte zeigen alles in der Ansicht Aussagen', () => {
     const { container } = zeige('/katalog/belege?grad=Z&ansicht=x&quelltyp=blog');
     expect(kacheln(container).length).toBe(z.aussagen);
-    expect(screen.getByRole('button', { name: /^Evidenzaussagen/ }).getAttribute('aria-pressed')).toBe('true');
+    // Within the view buttons: a role query by name over all tiles takes seconds.
+    expect(within(screen.getByRole('group', { name: 'Ansicht' })).getByRole('button', { name: /^Evidenzaussagen/ }).getAttribute('aria-pressed')).toBe('true');
   });
 
   it('Unsichere Quellenadresse: kein Link, Titel bleibt', () => {

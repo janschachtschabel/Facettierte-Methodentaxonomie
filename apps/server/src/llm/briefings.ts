@@ -704,6 +704,8 @@ export interface ScenarioPlanArgs {
   handlung2?: string;
   /** Method ids in an outside order; set from handlung when missing. */
   bevorzugt?: string[];
+  /** Fields a language model read from the text (true: all), not chosen by the user; see MatchRequest. */
+  merkmaleAusText?: boolean | string[];
   includeWloOer?: boolean;
   /** WLO-Inhalte je Phase im Kachel-Format (true oder { proPhase: 1..6 }); Voreinstellung aus. */
   wlo?: WloParameter;
@@ -851,7 +853,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   const fachFeld = args.fach?.trim() ? store.subjects.erkenne(args.fach, stufe) : null;
 
   // Every request field of the core (matcher.felder()) is passed as given; text and modus are set by the plan.
-  const matchReq: MatchRequest = { text: args.text, modus: 'ablauf' };
+  const matchReq: MatchRequest = { text: args.text, modus: 'ablauf', ...(args.merkmaleAusText ? { merkmaleAusText: args.merkmaleAusText } : {}) };
   const argsRecord = args as unknown as Record<string, unknown>;
   for (const { feld } of store.matcher.felder()) {
     if (feld === 'text' || feld === 'modus' || feld === 'lernort') continue;

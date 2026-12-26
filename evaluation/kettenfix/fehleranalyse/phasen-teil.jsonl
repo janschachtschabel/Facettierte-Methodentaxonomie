@@ -1,0 +1,108 @@
+{"fall": "B1-00318", "phasen_vorher": 7, "phasen_nachher": 5, "gruppen": [[1], [2], [3, 4, 5], [6], [7]]}
+{"fall": "B1-00424", "phasen_vorher": 9, "phasen_nachher": 4, "gruppen": [[1, 2], [3], [4, 5, 6, 7], [8, 9]]}
+{"fall": "B1-00946", "phasen_vorher": 10, "phasen_nachher": 4, "gruppen": [[1, 2, 3], [4, 5, 6], [7, 8], [9, 10]]}
+{"fall": "B1-01280", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3], [4, 5, 6], [7, 8]]}
+{"fall": "B1-01497", "phasen_vorher": 6, "phasen_nachher": 4, "gruppen": [[1], [2, 3], [4, 5], [6]]}
+{"fall": "B1-01516", "phasen_vorher": 6, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5], [6]]}
+{"fall": "B1-01799", "phasen_vorher": 6, "phasen_nachher": 4, "gruppen": [[1, 2], [3], [4, 5], [6]]}
+{"fall": "B1-02975", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1, 2], [3], [4, 5, 6], [7]]}
+{"fall": "B1-03110", "phasen_vorher": 8, "phasen_nachher": 5, "gruppen": [[1], [2, 3, 4], [5], [6, 7], [8]]}
+{"fall": "B1-03132", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4, 5], [6], [7]]}
+{"fall": "B1-03464", "phasen_vorher": 6, "phasen_nachher": 4, "gruppen": [[1], [2, 3], [4], [5, 6]]}
+{"fall": "B1-03664", "phasen_vorher": 10, "phasen_nachher": 4, "gruppen": [[1], [2, 3, 4, 5], [6, 7, 8, 9], [10]]}
+{"fall": "B1-03967", "phasen_vorher": 6, "phasen_nachher": 3, "gruppen": [[1, 2], [3, 4], [5, 6]]}
+{"fall": "B1-04366", "phasen_vorher": 7, "phasen_nachher": 5, "gruppen": [[1, 2], [3], [4], [5], [6, 7]]}
+{"fall": "B1-04530", "phasen_vorher": 6, "phasen_nachher": 5, "gruppen": [[1], [2], [3], [4, 5], [6]]}
+{"fall": "B1-04620", "phasen_vorher": 6, "phasen_nachher": 4, "gruppen": [[1], [2], [3, 4], [5, 6]]}
+{"fall": "B1-04781", "phasen_vorher": 9, "phasen_nachher": 5, "gruppen": [[1], [2], [3, 4, 5], [6], [7, 8, 9]]}
+{"fall": "B1-04976", "phasen_vorher": 9, "phasen_nachher": 5, "gruppen": [[1, 2], [3], [4], [5], [6, 7, 8, 9]]}
+{"fall": "B2-00151", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5], [6, 7]]}
+{"fall": "B2-00695", "phasen_vorher": 9, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6, 7], [8, 9]]}
+{"fall": "B2-00781", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1], [2, 3], [4, 5, 6], [7, 8]]}
+{"fall": "B2-01080", "phasen_vorher": 10, "phasen_nachher": 4, "gruppen": [[1, 2, 3], [4, 5], [6, 7, 8], [9, 10]]}
+{"fall": "B2-01151", "phasen_vorher": 16, "phasen_nachher": 5, "gruppen": [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10], [11, 12, 13, 14], [15, 16]]}
+{"fall": "B2-01186", "phasen_vorher": 10, "phasen_nachher": 5, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8], [9, 10]]}
+{"fall": "B2-02552", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8]]}
+{"fall": "B2-03177", "phasen_vorher": 10, "phasen_nachher": 5, "gruppen": [[1, 2], [3], [4, 5], [6, 7, 8], [9, 10]]}
+{"fall": "B2-03535", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8]]}
+{"fall": "B2-03671", "phasen_vorher": 13, "phasen_nachher": 5, "gruppen": [[1, 2], [3, 4], [5, 6, 7, 8], [9, 10, 11], [12, 13]]}
+{"fall": "B2-03805", "phasen_vorher": 13, "phasen_nachher": 5, "gruppen": [[1, 2], [3, 4, 5, 6], [7, 8], [9, 10, 11], [12, 13]]}
+{"fall": "B2-04046", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5], [6, 7]]}
+{"fall": "B2-04148", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1, 2, 3], [4], [5], [6, 7]]}
+{"fall": "B2-04417", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4, 5], [6], [7, 8]]}
+{"fall": "B2-04446", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7]]}
+{"fall": "B2-04503", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1], [2], [3, 4], [5, 6, 7]]}
+{"fall": "B2-04511", "phasen_vorher": 8, "phasen_nachher": 5, "gruppen": [[1], [2, 3], [4, 5], [6], [7, 8]]}
+{"fall": "B2-04950", "phasen_vorher": 17, "phasen_nachher": 5, "gruppen": [[1, 2, 3], [4, 5, 6, 7, 8], [9, 10, 11], [12, 13, 14, 15], [16, 17]]}
+{"fall": "B3-00142", "phasen_vorher": 16, "phasen_nachher": 5, "gruppen": [[1, 2], [3, 4, 5, 6, 7], [8, 9, 10], [11, 12, 13], [14, 15, 16]]}
+{"fall": "B3-00144", "phasen_vorher": 18, "phasen_nachher": 5, "gruppen": [[1, 2], [3, 4, 5], [6, 7, 8, 9, 10], [11, 12, 13], [14, 15, 16, 17, 18]]}
+{"fall": "B3-00209", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4, 5], [6], [7, 8]]}
+{"fall": "B3-00614", "phasen_vorher": 26, "phasen_nachher": 5, "gruppen": [[1, 2, 3, 4], [5, 6, 7, 8, 9, 10, 11], [12, 13, 14, 15, 16, 17], [18, 19], [20, 21, 22, 23, 24, 25, 26]]}
+{"fall": "B3-01211", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8]]}
+{"fall": "B3-01457", "phasen_vorher": 14, "phasen_nachher": 5, "gruppen": [[1, 2, 3], [4, 5, 6], [7, 8], [9, 10, 11], [12, 13, 14]]}
+{"fall": "B3-01840", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8]]}
+{"fall": "B3-01967", "phasen_vorher": 18, "phasen_nachher": 5, "gruppen": [[1, 2], [3, 4, 5], [6, 7, 8, 9, 10, 11], [12, 13, 14, 15, 16], [17, 18]]}
+{"fall": "B3-02586", "phasen_vorher": 8, "phasen_nachher": 3, "gruppen": [[1, 2, 3], [4, 5, 6], [7, 8]]}
+{"fall": "B3-02738", "phasen_vorher": 10, "phasen_nachher": 5, "gruppen": [[1], [2, 3], [4, 5], [6, 7, 8], [9, 10]]}
+{"fall": "B3-02774", "phasen_vorher": 10, "phasen_nachher": 4, "gruppen": [[1, 2, 3], [4, 5, 6], [7, 8], [9, 10]]}
+{"fall": "B3-02986", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3], [4, 5], [6, 7, 8]]}
+{"fall": "B3-03300", "phasen_vorher": 9, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6, 7], [8, 9]]}
+{"fall": "B3-03792", "phasen_vorher": 8, "phasen_nachher": 3, "gruppen": [[1, 2, 3], [4, 5, 6], [7, 8]]}
+{"fall": "B3-04263", "phasen_vorher": 11, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]]}
+{"fall": "B3-04343", "phasen_vorher": 14, "phasen_nachher": 5, "gruppen": [[1, 2, 3], [4, 5], [6, 7, 8, 9, 10], [11, 12, 13], [14]]}
+{"fall": "B3-04940", "phasen_vorher": 17, "phasen_nachher": 5, "gruppen": [[1, 2, 3, 4, 5], [6, 7], [8, 9, 10, 11, 12, 13], [14, 15], [16, 17]]}
+{"fall": "B3-04993", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1, 2], [3], [4, 5], [6, 7]]}
+{"fall": "B4-00038", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6, 7], [8]]}
+{"fall": "B4-01656", "phasen_vorher": 10, "phasen_nachher": 5, "gruppen": [[1], [2, 3, 4], [5, 6, 7], [8, 9], [10]]}
+{"fall": "B4-01681", "phasen_vorher": 15, "phasen_nachher": 4, "gruppen": [[1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11, 12], [13, 14, 15]]}
+{"fall": "B4-02422", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4, 5], [6], [7, 8]]}
+{"fall": "B4-02911", "phasen_vorher": 11, "phasen_nachher": 3, "gruppen": [[1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]]}
+{"fall": "B4-03126", "phasen_vorher": 10, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4, 5], [6, 7], [8, 9, 10]]}
+{"fall": "B4-03416", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8]]}
+{"fall": "B4-04232", "phasen_vorher": 9, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6, 7], [8, 9]]}
+{"fall": "B4-04420", "phasen_vorher": 11, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]]}
+{"fall": "B5-00291", "phasen_vorher": 8, "phasen_nachher": 3, "gruppen": [[1, 2, 3], [4, 5], [6, 7, 8]]}
+{"fall": "B5-00371", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7]]}
+{"fall": "B5-00502", "phasen_vorher": 9, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8, 9]]}
+{"fall": "B5-00635", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7]]}
+{"fall": "B5-00794", "phasen_vorher": 9, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6, 7], [8, 9]]}
+{"fall": "B5-01007", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8]]}
+{"fall": "B5-01278", "phasen_vorher": 11, "phasen_nachher": 4, "gruppen": [[1, 2, 3], [4, 5, 6], [7, 8], [9, 10, 11]]}
+{"fall": "B5-01995", "phasen_vorher": 10, "phasen_nachher": 4, "gruppen": [[1, 2, 3], [4, 5], [6, 7], [8, 9, 10]]}
+{"fall": "B5-02227", "phasen_vorher": 11, "phasen_nachher": 5, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8, 9], [10, 11]]}
+{"fall": "B5-02683", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1], [2, 3], [4, 5], [6, 7, 8]]}
+{"fall": "B5-02817", "phasen_vorher": 10, "phasen_nachher": 4, "gruppen": [[1], [2, 3, 4, 5], [6, 7, 8], [9, 10]]}
+{"fall": "B5-02833", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6, 7], [8]]}
+{"fall": "B5-03134", "phasen_vorher": 10, "phasen_nachher": 5, "gruppen": [[1, 2], [3], [4, 5], [6, 7, 8], [9, 10]]}
+{"fall": "B5-03222", "phasen_vorher": 6, "phasen_nachher": 4, "gruppen": [[1], [2, 3], [4, 5], [6]]}
+{"fall": "B5-03688", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3], [4, 5, 6], [7, 8]]}
+{"fall": "B5-04012", "phasen_vorher": 13, "phasen_nachher": 4, "gruppen": [[1, 2, 3, 4], [5, 6], [7, 8, 9, 10], [11, 12, 13]]}
+{"fall": "B5-04477", "phasen_vorher": 10, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6, 7], [8, 9, 10]]}
+{"fall": "B5-04862", "phasen_vorher": 14, "phasen_nachher": 5, "gruppen": [[1, 2], [3], [4, 5, 6, 7, 8], [9, 10, 11, 12], [13, 14]]}
+{"fall": "B6-00227", "phasen_vorher": 6, "phasen_nachher": 3, "gruppen": [[1, 2], [3, 4], [5, 6]]}
+{"fall": "B6-00228", "phasen_vorher": 17, "phasen_nachher": 5, "gruppen": [[1, 2, 3], [4, 5, 6, 7, 8], [9, 10, 11], [12, 13, 14, 15], [16, 17]]}
+{"fall": "B6-00236", "phasen_vorher": 6, "phasen_nachher": 4, "gruppen": [[1], [2, 3], [4, 5], [6]]}
+{"fall": "B6-00455", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4, 5], [6, 7], [8]]}
+{"fall": "B6-00529", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7]]}
+{"fall": "B6-01121", "phasen_vorher": 6, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5], [6]]}
+{"fall": "B6-01678", "phasen_vorher": 16, "phasen_nachher": 4, "gruppen": [[1, 2, 3, 4], [5, 6, 7, 8, 9, 10], [11, 12, 13, 14, 15], [16]]}
+{"fall": "B6-01897", "phasen_vorher": 13, "phasen_nachher": 5, "gruppen": [[1, 2], [3, 4, 5], [6, 7], [8, 9, 10], [11, 12, 13]]}
+{"fall": "B6-02077", "phasen_vorher": 8, "phasen_nachher": 5, "gruppen": [[1], [2, 3], [4, 5], [6, 7], [8]]}
+{"fall": "B6-02080", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7]]}
+{"fall": "B6-02146", "phasen_vorher": 7, "phasen_nachher": 3, "gruppen": [[1, 2, 3], [4, 5], [6, 7]]}
+{"fall": "B6-02801", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1], [2, 3, 4], [5, 6], [7]]}
+{"fall": "B6-03071", "phasen_vorher": 9, "phasen_nachher": 5, "gruppen": [[1], [2, 3, 4], [5], [6, 7], [8, 9]]}
+{"fall": "B6-04009", "phasen_vorher": 9, "phasen_nachher": 5, "gruppen": [[1], [2, 3], [4, 5, 6], [7, 8], [9]]}
+{"fall": "B6-04026", "phasen_vorher": 9, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8, 9]]}
+{"fall": "B6-04400", "phasen_vorher": 7, "phasen_nachher": 4, "gruppen": [[1], [2, 3], [4, 5], [6, 7]]}
+{"fall": "B6-04704", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4, 5], [6, 7], [8]]}
+{"fall": "B6-04858", "phasen_vorher": 7, "phasen_nachher": 3, "gruppen": [[1, 2, 3], [4, 5], [6, 7]]}
+{"fall": "B7-00204", "phasen_vorher": 11, "phasen_nachher": 4, "gruppen": [[1], [2, 3, 4], [5, 6, 7, 8, 9], [10, 11]]}
+{"fall": "B7-00385", "phasen_vorher": 12, "phasen_nachher": 4, "gruppen": [[1, 2, 3], [4, 5, 6], [7, 8], [9, 10, 11, 12]]}
+{"fall": "B7-00503", "phasen_vorher": 10, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6, 7], [8, 9, 10]]}
+{"fall": "B7-01225", "phasen_vorher": 6, "phasen_nachher": 4, "gruppen": [[1], [2, 3], [4, 5], [6]]}
+{"fall": "B7-01796", "phasen_vorher": 8, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8]]}
+{"fall": "B7-02331", "phasen_vorher": 18, "phasen_nachher": 5, "gruppen": [[1, 2, 3], [4, 5, 6, 7, 8], [9, 10, 11, 12, 13], [14, 15, 16], [17, 18]]}
+{"fall": "B7-02954", "phasen_vorher": 14, "phasen_nachher": 4, "gruppen": [[1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11, 12], [13, 14]]}
+{"fall": "B7-03448", "phasen_vorher": 13, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4, 5, 6, 7, 8], [9, 10], [11, 12, 13]]}
+{"fall": "B7-03610", "phasen_vorher": 10, "phasen_nachher": 4, "gruppen": [[1, 2], [3, 4], [5, 6], [7, 8, 9, 10]]}

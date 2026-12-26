@@ -1053,3 +1053,104 @@ Die Grenze 1 wurde an den WLO-Fällen gewählt und an den geschriebenen bestäti
 liefern `weitereKetten` jetzt zuerst mit den nächstbesten Ketten der Tabelle, dazu `kettenWahlKnapp`. Die erste Wahl ändert sich nicht, die
 gemessene Trefferquote also auch nicht. Merkmale unter der Schwelle hießen im Bereich „Warum dieser Vorschlag?“ bisher „nicht verwendet“, obwohl
 ihre Wahrscheinlichkeit mitzählt; das ist berichtigt.
+
+## Woran die Fehler liegen: Blindurteile und getrennte Merkmalslesung (26.12.2026)
+
+Alle Fälle liegen außerhalb des Testsatzes. Auftrag, Lesungen und Kennungen: `evaluation/kettenfix/fehleranalyse/`, Rechenweg:
+`scripts/kettenfix/vergleich/fehleranalyse.py`. Die Lesungen sind Teilstände (160 und 130 von je 195 Urteilen, 280 von 400 Merkmalslesungen), weil auf dem
+Rechner der Arbeitsspeicher fehlte. Die Reihenfolge war gemischt, die Lücken folgen keinem Inhalt.
+
+**Blindurteil.** Opus 5.6 beurteilte je Fall zwei Ketten, ohne die Herkunft zu kennen. Gezählt ist, ob eine Kette in jeder Lesung mindestens vertretbar war.
+
+| Gruppe | Fälle | direkt gelesene Kette vertretbar | Kette der Tabelle vertretbar |
+|---|---|---|---|
+| WLO, Tabelle galt als falsch | 48 | 48 | 40 |
+| geschriebene Fälle, Tabelle galt als falsch | 40 | 39 | 31 |
+| geschriebene Fälle, direkte Lesung galt als falsch | 13 | 13 | 13 |
+| Kontrolle: zufällige Kette an Stelle der Tabelle | 27 | 27 | 4 |
+
+In 71 von 88 Fehlerfällen ist die Kette der Tabelle also vertretbar, bei zufälligen Ketten nur in 4 von 27. Die direkt gelesene Kette gilt trotzdem meist als
+besser (WLO: 69 von 77 Urteilen). Als Ausschlag nennt das Urteil dort am häufigsten ein ausdrücklich genanntes Verfahren (28 von 77), danach Ziel (11),
+Produkt und Gegenstand (je 9). Von 108 doppelt beurteilten Fällen fiel die Wahl in 89 gleich aus.
+
+**Getrennte Merkmalslesung.** Sonnets frühere Merkmale waren zusammen mit der Kette gelesen worden. Eine zweite Lesung nur der Merkmale zeigt, wie viel davon
+an dieser Kopplung lag (279 Fälle, passende Kette in %):
+
+| Weg | passende Kette |
+|---|---|
+| GeistBERTs Merkmale, Tabelle | 84,2 (79,9 bis 88,5) |
+| Sonnets Merkmale, zusammen mit der Kette gelesen, Tabelle | 87,8 (83,9 bis 91,4) |
+| Sonnets Merkmale, getrennt gelesen, Tabelle | 84,6 (79,9 bis 88,9) |
+| Kette direkt gelesen | 93,9 (90,7 bis 96,4) |
+
+Damit ist eine frühere Deutung überholt: Der Vorsprung von Sonnets Merkmalen im vorigen Abschnitt stammt nicht nachweisbar aus besserem Lesen. Mit
+getrennt gelesenen Merkmalen ist Sonnet nicht nachweisbar besser als GeistBERT (+0,4 Punkte, −5,0 bis 5,7). Rund neun Punkte (4,7 bis 14,0) gehen
+verloren, weil die neun Merkmale und die Tabelle nicht alles tragen, was im Text steht. Einschränkung: Musterketten und direkte Lesung stammen beide von Sonnet, das kann
+diesen Abstand vergrößern.
+
+**Genannt, erschlossen oder geraten.** Anteil der Fälle und Übereinstimmung von GeistBERT mit der getrennten Lesung, je in %:
+
+| Merkmal | genannt | erschlossen | nicht genannt | gleich, wenn genannt | wenn erschlossen | wenn nicht genannt |
+|---|---|---|---|---|---|---|
+| Ausgangspunkt | 56 | 41 | 3 | 94 | 69 | 38 |
+| Arbeitsgegenstand | 55 | 40 | 5 | 93 | 65 | 23 |
+| Hauptarbeitsform | 49 | 47 | 4 | 92 | 69 | 27 |
+| Produkt | 32 | 48 | 20 | 93 | 66 | 66 |
+| Stundenfunktion | 35 | 53 | 11 | 88 | 85 | 88 |
+| Sozialform | 53 | 27 | 19 | 95 | 76 | 41 |
+| Vorlauf | 10 | 87 | 3 | 100 | 100 | 100 |
+| Zielart | 43 | 52 | 5 | 95 | 70 | 27 |
+| Lernhandlung | 41 | 52 | 7 | 79 | 59 | 25 |
+
+**Nicht genannte Sozialform.** Lässt man sie weg, ändert sich die Kettenwahl nicht nachweisbar (+0,7 Punkte, 0,0 bis 1,8). Die einfache Wortsuche taugt nicht als Erkennung:
+In 90 von 149 Fällen mit ausdrücklich genannter Sozialform findet sie nichts. Eine eigene Regel gibt es deshalb nicht; unsichere Werte zählen weiter
+anteilig und stehen in der App als unsicher. Lässt man alle nicht genannten Merkmale weg, passt die Kette öfter (+2,9 Punkte, 0,7 bis 5,4). Das ist ein
+Hinweis aus mehreren Vergleichen, kein gesicherter Befund, und GeistBERTs Wahrscheinlichkeit ersetzt die Angabe nicht: Merkmale unter einer
+Schwelle von 0,4 bis 0,8 wegzulassen, brachte an 399 Fällen nichts oder schadete (−0,5 bis −4,8).
+
+**Ein zehntes Merkmal „genanntes Verfahren“?** Naheliegend nach den Urteilen, aber nicht lohnend: In 15 Fällen, in denen die Tabelle mit GeistBERTs Merkmalen
+falsch lag und ein Urteil das genannte Verfahren anführt, trifft sie mit Sonnets getrennt gelesenen neun Merkmalen 11-mal. Das Verfahren steht also meist
+schon in Hauptarbeitsform und Arbeitsgegenstand, GeistBERT las es dort nur anders. Mehr als die übrigen 4 von 279 Fällen wäre kaum zu gewinnen, und Werte wie
+„Experiment“ oder „Recherche“ würden vor allem die Kette umbenennen. Auch mehr Rechenaufwand in der Tabelle hilft nicht (2.027 WLO-Stunden, fünffach geprüft): alle
+Merkmalspaare +0,1 (−0,5 bis 0,7), Entscheidungswald +0,5 (−0,3 bis 1,4).
+
+## Zwei Leser zusammen: Sprachmodell und GeistBERT (26.12.2026)
+
+**Anlass.** Beide Leser liegen einzeln gleichauf, aber bei verschiedenen Stunden falsch: Von 38 Fällen, in denen die Kette mit GeistBERTs Merkmalen falsch und direkt
+gelesen richtig war, trifft Sonnets getrennte Lesung 25; umgekehrt trifft GeistBERT 23 von 36.
+
+**Festlegung außerhalb des Testsatzes** (279 WLO-Stunden): Zählen beide je zur Hälfte, passt die Kette in 87,5 % statt 84,2 (GeistBERT) und 84,6 % (Sonnet). Die
+Anteile 0,3 und 0,7 liegen gleichauf (88,2 und 87,1), übernommen wurde die Hälfte.
+
+**Bestätigung am Testsatz**, einmal gerechnet mit diesem Verhältnis (704 Fälle, Tabellen ohne die geprüfte Gruppe, GeistBERT als Mittel aus drei Seeds, Rechenweg
+`scripts/kettenfix/vergleich/zwei_leser.py`, außerhalb der App):
+
+| Merkmale von | alle | WLO | gegen das Sprachmodell allein | gegen GeistBERT allein |
+|---|---|---|---|---|
+| GeistBERT | 77,3 (74,3 bis 80,0) | 79,4 | | |
+| Haiku | 78,7 (75,6 bis 81,7) | 78,3 | | |
+| Haiku und GeistBERT | 82,3 (79,5 bis 85,0) | 83,7 | +3,6 (1,2 bis 6,1) | +5,1 (2,9 bis 7,1) |
+| Sonnet | 79,4 (76,3 bis 82,2) | 78,7 | | |
+| Sonnet und GeistBERT | 81,6 (78,8 bis 84,3) | 82,7 | +2,2 (0,0 bis 4,4) | +4,4 (2,3 bis 6,5) |
+
+Ohne Sprachmodell gibt es diesen Gewinn nicht: Drei Seeds von GeistBERT zusammen bringen +0,3 (−1,1 bis 1,7) an 399 Entwicklungsfällen, GeistBERT mit gbert-large +0,9
+(−0,4 bis 2,1) am Testsatz (nur zur Erkundung).
+
+**Folge für die App.** Nennt ein Sprachmodell Stundenmerkmale, Zielart oder Lernhandlung, zählten bisher nur dessen Werte. Jetzt zählen beide Lesungen je zur Hälfte,
+über MCP (`plan_scenario`) voreingestellt, über REST mit `merkmaleAusText`, beim Übersetzen von Freitext für alles, was das Sprachmodell ergänzt hat. Was Nutzende selbst wählen, zählt
+weiter allein. Die Wahl bleibt durch dieselben neun Merkmale begründet. Der Weg ohne Sprachmodell ändert sich nicht.
+
+## Mehr oder weniger Phasen: kein nachweisbarer Einfluss auf die Kette (26.12.2026)
+
+**Frage.** Die künstlichen Abläufe haben etwa doppelt so viele Phasen wie WLO-Stunden. Bekommen sie dadurch eine andere Kette? 108 Trainingsabläufe, je zweimal mit allen
+Phasen (im Mittel 9,6) und zweimal zusammengefasst (4,2, Inhalt wörtlich gleich), Sonnet 5.6 (`fehleranalyse/phasen.jsonl`, `fehleranalyse.py phasen`).
+
+| Verglichen | gleiche Kette in % |
+|---|---|
+| zweimal alle Phasen | 83,3 (75,9 bis 89,8) |
+| zweimal zusammengefasst | 76,9 (68,5 bis 84,3) |
+| alle Phasen gegen zusammengefasst | 78,7 (72,7 bis 84,5) |
+
+Die Zusammenfassung ändert die Kette nicht nachweisbar öfter als eine zweite Lesung. Von 72 Abläufen, die in beiden Fassungen stabil gelesen wurden, wechseln 3 die Kette. Eine
+neue Beschriftung der künstlichen Abläufe wegen der Phasenzahl ist nicht nötig. Einschränkungen: 108 Fälle, kleine Unterschiede bis etwa zehn Punkte sind nicht
+ausgeschlossen; gelesen wurde die ausgewertete Fassung der Phasen, die auch deren Zweck nennt.
