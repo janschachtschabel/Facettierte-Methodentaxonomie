@@ -57,12 +57,28 @@ describe('Stundenleser auf allen Wegen ohne Sprachmodell', () => {
     expect(match.kette.id).toBe(plan.maschinenlesbar.arrangement.zieltyp);
   });
 
-  it('eine Phase, eine vorgegebene Kette und eine Anfrage ohne Text bleiben, wie sie sind', async () => {
+  it('eine Phase und eine Anfrage ohne Text bleiben, wie sie sind', async () => {
     gelesen = 0;
-    for (const a of [{ text: 'Einstieg: Mathe, Klasse 7, 10 Minuten' }, { text: TEXT, modus: 'phase' as const }, { text: TEXT, zieltyp: 'konzeptaufbau' }, { bildungsstufe: 'sek1' }]) {
+    for (const a of [{ text: 'Einstieg: Mathe, Klasse 7, 10 Minuten' }, { text: TEXT, modus: 'phase' as const }, { bildungsstufe: 'sek1' }]) {
       expect((await anfrageMitSignalen(store, a)).hauptarbeitsform).toBeUndefined();
     }
     expect(gelesen).toBe(0);
+  });
+
+  it('eine vorgegebene Kette bleibt; die gelesenen Merkmale wirken nur auf die Methodenwahl', async () => {
+    const wahl = { text: TEXT, zieltyp: 'konzeptaufbau' };
+    const plan = await post('/api/plan', wahl);
+    expect(plan.maschinenlesbar.arrangement.zieltyp).toBe('konzeptaufbau');
+    expect(plan.grossformen).toHaveLength(3);
+    const match = await post('/api/match', wahl);
+    expect(match.kette.id).toBe('konzeptaufbau');
+    expect(match.kriterien.arbeitsgegenstand).toBe('versuch');
+    // The reader's goal kind and its distribution belong to the choice of the chain, which is made.
+    const anfrage = await anfrageMitSignalen(store, wahl);
+    expect(anfrage.zielart).toBeUndefined();
+    expect(anfrage.merkmalsverteilung).toBeUndefined();
+    // Stated features win over the reading.
+    expect((await anfrageMitSignalen(store, { ...wahl, arbeitsgegenstand: 'aufgaben' })).arbeitsgegenstand).toBe('aufgaben');
   });
 
   it('der Rückfall von /api/assistant/translate liest wie /api/match', async () => {

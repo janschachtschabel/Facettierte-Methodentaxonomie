@@ -36,7 +36,7 @@ const WEITERE_ANFRAGEFELDER: Array<[string, ReactNode]> = [
     <>
       Art des Lernziels: fakten, konzepte, prozeduren, problemloesen, bewegung, kondition, urteilen, gestalten, handlung. Daraus
       folgt die Funktionskette (etwa <code>handlung</code> → vollständige Handlung); die alten Codes (psychomotorik,
-      einstellungen) gelten weiter. <code>zieltyp</code> wählt eine Kette direkt.
+      einstellungen) gelten weiter. <code>zieltyp</code> wählt eine Kette direkt; die Methoden richten sich weiter nach dem Text.
     </>
   ],
   ['komplexitaet', 'Komplexität des Inhalts (gering, mittel, hoch); Methoden mit hoher Eigenverantwortung warnen bei hoher Komplexität.'],

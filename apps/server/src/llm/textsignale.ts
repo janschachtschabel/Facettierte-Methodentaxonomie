@@ -302,7 +302,8 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     semanticScores = norm;
   }
   const ausTextmodell = textmodell ? await felderAusTextmodell(store, e, textmodell) : {};
-  const ausLeser = !extern && !(e.vorgegeben && !leer(e.gesetzt?.zieltyp)) && store.stundenleser ? await felderAusStundenleser(store, e, ausTextmodell.felder ?? {}) : ({} as Pick<Textsignale, 'felder' | 'treffer' | 'lesung' | 'merkmalsverteilung'>);
+  // Also for a stated chain: its features choose the methods (Methodenwerte); mitTextsignalen keeps goal kind and chain.
+  const ausLeser = !extern && store.stundenleser ? await felderAusStundenleser(store, e, ausTextmodell.felder ?? {}) : ({} as Pick<Textsignale, 'felder' | 'treffer' | 'lesung' | 'merkmalsverteilung'>);
   const felder = { ...(ausTextmodell.felder ?? {}), ...(ausLeser.felder ?? {}) };
   const treffer = { ...(ausTextmodell.treffer ?? {}), ...(ausLeser.treffer ?? {}) };
   // The reader's learning action goes before the one the core reads from the text (as measured, Bericht 3.13). A stated one
@@ -324,12 +325,12 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
 
 /**
  * The request of a direct match (REST /api/match, MCP umfang "kandidaten", the translate route) with the text signals the
- * plan uses, so every way without a language model chooses the same chain. Stated fields win. A request for one phase, for
- * a given chain or without a text stays as it is.
+ * plan uses, so every way without a language model chooses the same chain and methods. Stated fields win, a stated chain
+ * too. A request for one phase or without a text stays as it is.
  */
 export async function anfrageMitSignalen(store: CatalogStore, roh: MatchRequest): Promise<MatchRequest> {
   const text = typeof roh.text === 'string' ? roh.text : '';
-  if (!text.trim() || !leer(roh.zieltyp)) return roh;
+  if (!text.trim()) return roh;
   const anfrage = mitFachAufgeloest(store, roh);
   if (store.matcher.zuordnen(anfrage).modus !== 'ablauf') return roh;
   const gelesen = store.matcher.lesen(text).kriterien;
@@ -338,7 +339,7 @@ export async function anfrageMitSignalen(store: CatalogStore, roh: MatchRequest)
     fachbereich: anfrage.fachbereich as string | undefined,
     stufe: (anfrage.bildungsstufe ?? gelesen.bildungsstufe) as string | undefined,
     gelesen,
-    vorgegeben: !leer(anfrage.zielart),
+    vorgegeben: !leer(anfrage.zielart) || !leer(anfrage.zieltyp),
     gesetzt: anfrage as unknown as Record<string, unknown>
   });
   return mitTextsignalen(anfrage, { text, ...signale }, gelesen);
