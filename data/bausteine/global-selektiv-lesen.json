@@ -11,7 +11,7 @@
   "kurzbeschreibung": "Lernende lesen einen Text zuerst auf den Hauptgedanken oder gezielt nach einer Information, nicht Wort für Wort.",
   "piktogramm": "sprache",
   "ansatz": [
-    "uebung"
+    "visualisierung"
   ],
   "fachbereich": [
     "uebergreifend"
@@ -65,6 +65,7 @@
     "synchron"
   ],
   "rolle": [
+    "instrukteur",
     "coach"
   ],
   "feedback": [

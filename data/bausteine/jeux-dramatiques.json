@@ -87,11 +87,10 @@
   "aufgabe": [
     "einstellungen",
     "afb2",
-    "wohlstrukturiert",
     "fall"
   ],
   "sequenz": [
-    "instruktion-vor-problem",
+    "problem-vor-instruktion",
     "geblockt",
     "massiert"
   ],

@@ -207,11 +207,12 @@
     },
     {
       "facette": "teacher.role",
-      "wert": "coach",
+      "wert": "instrukteur",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "engagement.icap",
@@ -231,11 +232,12 @@
     },
     {
       "facette": "guidance.level",
-      "wert": "geleitet",
+      "wert": "explizit",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "differentiation.mode",
@@ -603,6 +605,58 @@
       "datum": "2026-12-22",
       "anlass": "Synthetische Unterrichtsplanungen. Prüfvorschlag im Entwicklungsbranch.",
       "vorbild": "partnerarbeit"
-    }
+    },
+    "korrekturen_4_0": [
+      {
+        "id": "KM-anleitung",
+        "facette": "guidance.level",
+        "vorher": [
+          "geleitet"
+        ],
+        "nachher": [
+          "explizit"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          21
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "guidance.level",
+            "wert": "geleitet",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      },
+      {
+        "id": "KM-rolle",
+        "facette": "teacher.role",
+        "vorher": [
+          "coach"
+        ],
+        "nachher": [
+          "instrukteur"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          18
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "teacher.role",
+            "wert": "coach",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      }
+    ]
   }
 }

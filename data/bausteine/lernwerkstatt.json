@@ -93,11 +93,11 @@
   "aufgabe": [
     "konzepte",
     "afb2",
-    "wohlstrukturiert",
+    "schlecht-strukturiert",
     "fall"
   ],
   "sequenz": [
-    "instruktion-vor-problem",
+    "problem-vor-instruktion",
     "geblockt",
     "massiert"
   ],

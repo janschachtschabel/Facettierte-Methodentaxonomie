@@ -294,14 +294,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "task.structure",
-      "wert": "wohlstrukturiert",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
       "facette": "task.context",
       "wert": "abstrakt",
       "rolle": "angebot",
@@ -827,6 +819,29 @@
         "freigegeben": "2026-12-11",
         "entschieden_von": "claude",
         "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als Format (Vortragsformat für große Gruppen, Kontrastelement); kein Situationssignal passt."
+      },
+      {
+        "id": "KM-problemstruktur",
+        "facette": "task.structure",
+        "vorher": [
+          "wohlstrukturiert"
+        ],
+        "nachher": [],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          30
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.structure",
+            "wert": "wohlstrukturiert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

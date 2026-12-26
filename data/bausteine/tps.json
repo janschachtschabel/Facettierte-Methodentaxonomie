@@ -101,9 +101,6 @@
   "teamMin": 2,
   "teamMax": 2,
   "vorbereitungMin": 5,
-  "raumbedarf": [
-    "schreibplatz"
-  ],
   "schriftbedarf": [
     "schreibt"
   ],

@@ -130,7 +130,7 @@
   "teamMax": 4,
   "vorbereitungMin": 25,
   "raumbedarf": [
-    "schreibplatz"
+    "stellflaeche"
   ],
   "raumhinweis": "Klassenraum",
   "schriftbedarf": [

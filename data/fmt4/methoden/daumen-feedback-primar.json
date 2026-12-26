@@ -424,15 +424,6 @@
       "entschieden_von": "claude"
     },
     {
-      "facette": "task.structure",
-      "wert": "wohlstrukturiert",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "entscheidung:claude",
-      "entschieden_von": "claude"
-    },
-    {
       "facette": "task.solution_path",
       "wert": "path.prescribed",
       "rolle": "angebot",
@@ -681,7 +672,33 @@
       "anlass": "300-Szenarien-Benchmark (ketten-fix): Schließung von Kataloglücken in Primarstufe Kl. 1–4, Hochschule und Erwachsenenbildung (Erstaufnahme 2026-12-14); Profil vervollständigt und korrigiert 2026-12-16 (Reichweite r1, Beschreibung entschärft)",
       "freigabe": "Aufnahme aus Branch ketten-fix-v2-sprint, von Jan beauftragt 2026-12-16",
       "vorbild": "transferaufgabe (Aufbau des Profils)"
-    }
+    },
+    "korrekturen_4_0": [
+      {
+        "id": "KM-problemstruktur",
+        "facette": "task.structure",
+        "vorher": [
+          "wohlstrukturiert"
+        ],
+        "nachher": [],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          39
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.structure",
+            "wert": "wohlstrukturiert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "entscheidung:claude",
+            "entschieden_von": "claude"
+          }
+        ]
+      }
+    ]
   },
   "darstellung": {
     "piktogramm": "feedback",

@@ -48,19 +48,12 @@
   "aussagen": [
     {
       "facette": "method.approach",
-      "wert": "instruktion",
+      "wert": "visualisierung",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
-      "facette": "method.approach",
-      "wert": "uebung",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "subject.area",
@@ -1079,6 +1072,41 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium"
+      },
+      {
+        "id": "KM-ansatz",
+        "facette": "method.approach",
+        "vorher": [
+          "instruktion",
+          "uebung"
+        ],
+        "nachher": [
+          "visualisierung"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          0,
+          1
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "method.approach",
+            "wert": "instruktion",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          },
+          {
+            "facette": "method.approach",
+            "wert": "uebung",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

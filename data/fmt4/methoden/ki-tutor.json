@@ -92,6 +92,15 @@
     },
     {
       "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "engagement.icap",
       "wert": "interaktiv",
       "rolle": "angebot",
       "stand": "aktiv",
@@ -1073,6 +1082,32 @@
         "freigegeben": "2026-12-11",
         "entschieden_von": "claude",
         "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als Format (braucht ein eingerichtetes KI-System); kein Situationssignal passt."
+      },
+      {
+        "id": "KM-aktivitaet",
+        "facette": "engagement.icap",
+        "vorher": [
+          "interaktiv"
+        ],
+        "nachher": [
+          "konstruktiv",
+          "interaktiv"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          6
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "engagement.icap",
+            "wert": "interaktiv",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "kuratiert",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

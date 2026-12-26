@@ -1,6 +1,6 @@
 # Berichtigte Angaben im Katalog
 
-Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 233 berichtigt, 172 mit Grund belassen, 35 meinen in beiden Vokabularen dasselbe. Nicht von Menschen geprüft. Zurücknehmen: `python3 korrektur.py --zurueck`.
+Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 231 berichtigt, 174 mit Grund belassen, 35 meinen in beiden Vokabularen dasselbe. Nicht von Menschen geprüft. Zurücknehmen: `python3 korrektur.py --zurueck`.
 
 ## Berichtigt
 
@@ -34,7 +34,6 @@ Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 233 berichtigt, 17
 | anleitung | gruppenrallye | geleitet | explizit |
 | anleitung | partneruebung-rollenwechsel | geleitet | explizit |
 | anleitung | teach-back | geleitet | explizit |
-| ansatz | beobachtungsbogen | reflexion, kooperativ | diagnose-feedback |
 | ansatz | fall-in-etappen | kooperativ | forschend, kooperativ |
 | ansatz | global-selektiv-lesen | uebung | visualisierung |
 | ansatz | klassen-glossar | instruktion, kooperativ | visualisierung |
@@ -151,7 +150,6 @@ Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 233 berichtigt, 17
 | raumbedarf | kanban-lernboard | schreibplatz | wandflaeche |
 | raumbedarf | klassendiskussion | schreibplatz | (keine Angabe) |
 | raumbedarf | schuelercoaching | schreibplatz | (keine Angabe) |
-| raumbedarf | stationenlernen | bewegungsflaeche | stellflaeche |
 | raumbedarf | tandem-lernen | schreibplatz | (keine Angabe) |
 | raumbedarf | tps | schreibplatz | (keine Angabe) |
 | raumbedarf | vorhersage-aufgabe | schreibplatz | (keine Angabe) |
@@ -245,6 +243,7 @@ Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 233 berichtigt, 17
 | Merkmal | Methode | Katalog | Urteil | Grund |
 |---|---|---|---|---|
 | anleitung | klassenarbeit-summativ | explizit | offen | „Offen“ meint in der Suche freies Arbeiten, nicht eine Prüfung ohne Hilfe |
+| ansatz | beobachtungsbogen | reflexion, kooperativ | diagnose-feedback | Verdrängt sonst den schriftlichen Test mit Note (Qualitätstest s1-mathe-bruch-test) |
 | aufgabenmischung | cooperatives-offenes-lernen | geblockt | gemischt | andere Frage: Der Katalog meint verschachteltes Üben, gelesen wurde jede Mischung von Aufgaben |
 | aufgabenmischung | jenaplan-kreis | geblockt | gemischt | andere Frage: Der Katalog meint verschachteltes Üben, gelesen wurde jede Mischung von Aufgaben |
 | aufgabenmischung | juniorfirma-schuelerfirma | geblockt | gemischt | andere Frage: Der Katalog meint verschachteltes Üben, gelesen wurde jede Mischung von Aufgaben |
@@ -305,7 +304,8 @@ Erzeugt von `korrektur.py` aus ABWEICHUNGEN.md (440 Stellen): 233 berichtigt, 17
 | raumbedarf | one-minute-paper | schreibplatz | keiner | Alle schreiben, der Schreibplatz ist nötig |
 | raumbedarf | planspiel-simulation-computer | schreibplatz | fachausstattung, +keiner | Rechner stehen im Katalog unter Technikbedarf |
 | raumbedarf | serious-game | schreibplatz | fachausstattung, +keiner | Rechner stehen im Katalog unter Technikbedarf |
-| raumbedarf | zickzack-dialog | bewegungsflaeche | stellflaeche, +keiner | PLATZHALTER |
+| raumbedarf | stationenlernen | bewegungsflaeche | stellflaeche, +schreibplatz | Angabe ist falsch, hält die Methode aber aus einzelnen Schritten heraus (Prüfung runde2-vorschlaege: Excel-Kurs) |
+| raumbedarf | zickzack-dialog | bewegungsflaeche | stellflaeche, +keiner | Angabe ist falsch, hält die Methode aber aus fachfremden Plänen heraus: berichtigt stünde sie in 48 von 300 Plänen |
 | reihenfolge | ampelabfrage | instruktion-vor-problem | nur-anwendung | Der Katalog kennt keinen passenden Wert |
 | reihenfolge | aufwaermen | instruktion-vor-problem | nur-anwendung | Der Katalog kennt keinen passenden Wert |
 | reihenfolge | british-parliamentary-debate | instruktion-vor-problem | nur-anwendung, +aufgabe-zuerst | Der Katalog kennt keinen passenden Wert |

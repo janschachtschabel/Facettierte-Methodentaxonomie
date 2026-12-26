@@ -165,11 +165,12 @@
     },
     {
       "facette": "task.structure",
-      "wert": "wohlstrukturiert",
+      "wert": "schlecht-strukturiert",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "task.context",
@@ -657,6 +658,33 @@
       "datum": "2026-12-23",
       "anlass": "Clusterprüfung 19, Beispiel B1-02046. Zeitangaben und Facetten sind Entwurfsannahmen.",
       "vorbild": "stummer-impuls"
-    }
+    },
+    "korrekturen_4_0": [
+      {
+        "id": "KM-problemstruktur",
+        "facette": "task.structure",
+        "vorher": [
+          "wohlstrukturiert"
+        ],
+        "nachher": [
+          "schlecht-strukturiert"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          15
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.structure",
+            "wert": "wohlstrukturiert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      }
+    ]
   }
 }

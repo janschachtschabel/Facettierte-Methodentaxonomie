@@ -104,7 +104,7 @@
   "teamMax": 5,
   "vorbereitungMin": 5,
   "raumbedarf": [
-    "bewegungsflaeche"
+    "stellflaeche"
   ],
   "raumhinweis": "Gruppentische oder Stuhlkreise",
   "schriftbedarf": [

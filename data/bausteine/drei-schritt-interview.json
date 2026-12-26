@@ -88,7 +88,6 @@
   "aufgabe": [
     "konzepte",
     "afb2",
-    "wohlstrukturiert",
     "fall"
   ],
   "sequenz": [
@@ -113,9 +112,6 @@
   "teamMin": 4,
   "teamMax": 4,
   "vorbereitungMin": 5,
-  "raumbedarf": [
-    "schreibplatz"
-  ],
   "raumhinweis": "Klassenraum",
   "schriftbedarf": [
     "schreibt"

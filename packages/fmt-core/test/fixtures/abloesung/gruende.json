@@ -2629,5 +2629,21 @@
     "gruppe": "teilgruppen",
     "grund": "a",
     "beleg": "Hilfenliste ohne unspezifische Maßnahmen der Matrix (Binnendifferenzierung 2026-12-26): „Audiovisuelle Medien“ ist kein Vorschlag mehr, der Hinweissatz dazu entfällt; Urteil und Anpassungen gleich"
+  },
+  {
+    "id": "exkursionsfuehrung-rezeptiv",
+    "grund": "a",
+    "beleg": "F47 Anleitung geleitet → explizit (Berichtigung 2026-12-26, evaluation/merkmale-elemente/KORREKTUREN.md)"
+  },
+  {
+    "id": "lernwerkstatt",
+    "grund": "a",
+    "beleg": "F47 Reihenfolge Problem vor Instruktion statt umgekehrt (Berichtigung 2026-12-26, evaluation/merkmale-elemente/KORREKTUREN.md)"
+  },
+  {
+    "id": "teilgruppen:hoeren-bewegung-gruppenpuzzle",
+    "gruppe": "teilgruppen",
+    "grund": "a",
+    "beleg": "Gruppen-Karussell braucht Platz zum Umhergehen (Berichtigung 2026-12-26) und wird der Gruppe mit Bewegungseinschränkung nicht mehr vorgeschlagen, stattdessen das kooperative Skript"
   }
 ]

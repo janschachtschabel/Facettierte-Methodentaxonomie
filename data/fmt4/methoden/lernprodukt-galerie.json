@@ -287,11 +287,12 @@
     },
     {
       "facette": "sequencing.spacing",
-      "wert": "verteilt",
+      "wert": "massiert",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "sequencing.blocking",
@@ -1143,6 +1144,31 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „kriteriengeleiteten Feedback“"
+      },
+      {
+        "id": "KM-verteilung",
+        "facette": "sequencing.spacing",
+        "vorher": [
+          "verteilt"
+        ],
+        "nachher": [
+          "massiert"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          30
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "sequencing.spacing",
+            "wert": "verteilt",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

@@ -174,11 +174,12 @@
     },
     {
       "facette": "feedback.source",
-      "wert": "fb-lehrkraft",
+      "wert": "peer",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "feedback.timing",
@@ -313,11 +314,12 @@
     },
     {
       "facette": "task.structure",
-      "wert": "wohlstrukturiert",
+      "wert": "schlecht-strukturiert",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "task.context",
@@ -1024,6 +1026,56 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg geteilt → Lehrkraft; Inhalt Lehrkraft → Lernende; Sozialform geteilt → Lehrkraft; Bewertung Lehrkraft → geteilt. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "KM-problemstruktur",
+        "facette": "task.structure",
+        "vorher": [
+          "wohlstrukturiert"
+        ],
+        "nachher": [
+          "schlecht-strukturiert"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          33
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.structure",
+            "wert": "wohlstrukturiert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
+      },
+      {
+        "id": "KM-rueckmeldung",
+        "facette": "feedback.source",
+        "vorher": [
+          "fb-lehrkraft"
+        ],
+        "nachher": [
+          "peer"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          16
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "feedback.source",
+            "wert": "fb-lehrkraft",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

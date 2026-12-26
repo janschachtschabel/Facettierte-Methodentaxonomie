@@ -12,7 +12,7 @@ from abgleich import ABBILDUNG
 from auswerten import HIER, lies
 
 METHODEN = HIER.parents[1] / 'data/fmt4/methoden'
-DATUM = '2026-12-27'
+DATUM = '2026-12-26'
 # Eigener Wert -> Katalogwert, wo ABBILDUNG für die Frage „Fehler im Katalog?“ zu grob ist. LEER: Der Katalog drückt das durch Weglassen aus.
 LEER = object()
 GLEICH = {
@@ -41,7 +41,9 @@ EINZELN_NICHT = {
     ('raumbedarf', 'one-minute-paper'): 'Alle schreiben, der Schreibplatz ist nötig',
     ('raumbedarf', 'planspiel-simulation-computer'): 'Rechner stehen im Katalog unter Technikbedarf',
     ('raumbedarf', 'serious-game'): 'Rechner stehen im Katalog unter Technikbedarf',
-    ('raumbedarf', 'zickzack-dialog'): 'PLATZHALTER',
+    ('raumbedarf', 'zickzack-dialog'): 'Angabe ist falsch, hält die Methode aber aus fachfremden Plänen heraus: berichtigt stünde sie in 48 von 300 Plänen',
+    ('raumbedarf', 'stationenlernen'): 'Angabe ist falsch, hält die Methode aber aus einzelnen Schritten heraus (Prüfung runde2-vorschlaege: Excel-Kurs)',
+    ('ansatz', 'beobachtungsbogen'): 'Verdrängt sonst den schriftlichen Test mit Note (Qualitätstest s1-mathe-bruch-test)',
     ('rolle', 'korrektives-feedback'): 'Die Lehrkraft gibt selbst die richtige Form vor',
     ('anleitung', 'klassenarbeit-summativ'): '„Offen“ meint in der Suche freies Arbeiten, nicht eine Prüfung ohne Hilfe',
     ('technik', 'hoeren-hoerauftraege'): 'Der Text lässt sich auch vorlesen',

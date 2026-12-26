@@ -81,7 +81,7 @@
     "system",
     "selbstkontrolle",
     "unmittelbar",
-    "prozessebene",
+    "aufgabenebene",
     "formativ",
     "bn-kriterial"
   ],
@@ -117,9 +117,6 @@
   "gruppeMin": 1,
   "gruppeMax": 35,
   "vorbereitungMin": 20,
-  "raumbedarf": [
-    "schreibplatz"
-  ],
   "schriftbedarf": [
     "schreibt"
   ],

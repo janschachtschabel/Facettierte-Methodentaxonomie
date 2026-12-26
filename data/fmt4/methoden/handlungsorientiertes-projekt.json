@@ -392,11 +392,12 @@
     },
     {
       "facette": "task.structure",
-      "wert": "wohlstrukturiert",
+      "wert": "schlecht-strukturiert",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "task.context",
@@ -408,11 +409,12 @@
     },
     {
       "facette": "sequencing.order",
-      "wert": "instruktion-vor-problem",
+      "wert": "problem-vor-instruktion",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "sequencing.blocking",
@@ -1115,6 +1117,56 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Sozialform geteilt → Lehrkraft. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "KM-problemstruktur",
+        "facette": "task.structure",
+        "vorher": [
+          "wohlstrukturiert"
+        ],
+        "nachher": [
+          "schlecht-strukturiert"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          41
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.structure",
+            "wert": "wohlstrukturiert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
+      },
+      {
+        "id": "KM-reihenfolge",
+        "facette": "sequencing.order",
+        "vorher": [
+          "instruktion-vor-problem"
+        ],
+        "nachher": [
+          "problem-vor-instruktion"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          43
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "sequencing.order",
+            "wert": "instruktion-vor-problem",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

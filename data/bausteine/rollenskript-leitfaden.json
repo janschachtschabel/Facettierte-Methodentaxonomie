@@ -24,8 +24,7 @@
   ],
   "reichweite": "r2",
   "lernfunktion": [
-    "verstehen",
-    "erwerb"
+    "anwendung"
   ],
   "handlung": [
     "act.plan",
@@ -91,7 +90,7 @@
     "prozeduren",
     "konzepte",
     "afb2",
-    "wohlstrukturiert",
+    "schlecht-strukturiert",
     "simulation"
   ],
   "sequenz": [

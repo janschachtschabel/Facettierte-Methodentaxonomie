@@ -10,6 +10,7 @@
   "kurzbeschreibung": "Teams bearbeiten denselben Fall über mehrere Informationsstände hinweg. Neue Angaben erfordern die Überprüfung und gegebenenfalls Revision früherer Entscheidungen.",
   "piktogramm": "stationen",
   "ansatz": [
+    "forschend",
     "kooperativ"
   ],
   "fachbereich": [
@@ -34,7 +35,7 @@
   ],
   "schrittklasse": "grossform",
   "engagement": [
-    "aktiv"
+    "interaktiv"
   ],
   "weltbezug": [
     "gegenstand"
@@ -77,6 +78,7 @@
     "wohlstrukturiert",
     "abstrakt",
     "afb2",
+    "afb3",
     "konzepte"
   ],
   "sequenz": [

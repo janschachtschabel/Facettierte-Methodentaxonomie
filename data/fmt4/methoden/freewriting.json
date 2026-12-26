@@ -325,6 +325,15 @@
     },
     {
       "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "task.demand_level",
       "wert": "afb2",
       "rolle": "angebot",
       "stand": "aktiv",
@@ -333,11 +342,12 @@
     },
     {
       "facette": "task.structure",
-      "wert": "wohlstrukturiert",
+      "wert": "schlecht-strukturiert",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "task.context",
@@ -965,6 +975,57 @@
         "freigegeben": "2026-12-11",
         "entschieden_von": "claude",
         "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als begründete Zurückhaltung (Schreibeinstieg, fachunabhängig). Geprüft: Ohne Kennzeichen kamen 28 solche Methoden in 126 von 300 Testplänen ungefragt vor, mit 26 zusätzlichen Fehlbesetzungen laut Gutachten (u. a. Schreibrahmen 7, Fantasiereise, Loci, Fishbowl, Rollenspiel)."
+      },
+      {
+        "id": "KM-anforderungsbereich",
+        "facette": "task.demand_level",
+        "vorher": [
+          "afb2"
+        ],
+        "nachher": [
+          "afb1",
+          "afb2"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          34
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.demand_level",
+            "wert": "afb2",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
+      },
+      {
+        "id": "KM-problemstruktur",
+        "facette": "task.structure",
+        "vorher": [
+          "wohlstrukturiert"
+        ],
+        "nachher": [
+          "schlecht-strukturiert"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          36
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.structure",
+            "wert": "wohlstrukturiert",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

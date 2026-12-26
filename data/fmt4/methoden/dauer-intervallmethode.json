@@ -130,11 +130,12 @@
     },
     {
       "facette": "world.reference",
-      "wert": "gegenstand",
+      "wert": "selbst",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "guidance.level",
@@ -227,11 +228,12 @@
     },
     {
       "facette": "feedback.level",
-      "wert": "aufgabenebene",
+      "wert": "prozessebene",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "assessment.function",
@@ -974,6 +976,56 @@
         "freigegeben": "2026-12-11",
         "entschieden_von": "claude",
         "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): Anlass „praxis-handwerk“ (Sportpraxis); die Spezialisierung bleibt; fehlt der Anlass in der Anfrage, rückt die Methode weiter nach hinten."
+      },
+      {
+        "id": "KM-rueckmeldebezug",
+        "facette": "feedback.level",
+        "vorher": [
+          "aufgabenebene"
+        ],
+        "nachher": [
+          "prozessebene"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          21
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "feedback.level",
+            "wert": "aufgabenebene",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
+      },
+      {
+        "id": "KM-weltbezug",
+        "facette": "world.reference",
+        "vorher": [
+          "gegenstand"
+        ],
+        "nachher": [
+          "selbst"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          10
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "world.reference",
+            "wert": "gegenstand",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

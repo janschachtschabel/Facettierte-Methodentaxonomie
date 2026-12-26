@@ -105,7 +105,7 @@
   "gruppeMax": 30,
   "vorbereitungMin": 2,
   "raumbedarf": [
-    "bewegungsflaeche"
+    "stellflaeche"
   ],
   "raumhinweis": "Freie Fläche oder Sitzecke, in der die ganze Klasse im Kreis sitzen kann",
   "technik": "t-keine",

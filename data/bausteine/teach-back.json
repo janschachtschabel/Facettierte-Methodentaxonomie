@@ -42,7 +42,7 @@
     "gegenstand"
   ],
   "anleitung": [
-    "geleitet"
+    "explizit"
   ],
   "steuerung": {
     "organisation": "lehrkraft",
@@ -65,7 +65,7 @@
     "synchron"
   ],
   "rolle": [
-    "coach"
+    "instrukteur"
   ],
   "feedback": [
     "unmittelbar",

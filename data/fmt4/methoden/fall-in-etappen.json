@@ -150,6 +150,15 @@
     },
     {
       "facette": "method.approach",
+      "wert": "forschend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
+    },
+    {
+      "facette": "method.approach",
       "wert": "kooperativ",
       "rolle": "angebot",
       "quelle": "fmt3:synthetische_szenarien",
@@ -242,11 +251,12 @@
     },
     {
       "facette": "engagement.icap",
-      "wert": "aktiv",
+      "wert": "interaktiv",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt3:synthetische_szenarien"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "world.reference",
@@ -359,6 +369,15 @@
       "stand": "aktiv",
       "review": "entwurf",
       "quelle": "fmt3:synthetische_szenarien"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "task.knowledge_type",
@@ -553,7 +572,86 @@
       "datum": "2026-12-23",
       "anlass": "Analyse 18, synthetische Szenarien. Zeitfenster und Einsatzbedingungen sind Entwurfsannahmen.",
       "vorbild": "stationsrotation-getaktet"
-    }
+    },
+    "korrekturen_4_0": [
+      {
+        "id": "KM-aktivitaet",
+        "facette": "engagement.icap",
+        "vorher": [
+          "aktiv"
+        ],
+        "nachher": [
+          "interaktiv"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          14
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "engagement.icap",
+            "wert": "aktiv",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      },
+      {
+        "id": "KM-anforderungsbereich",
+        "facette": "task.demand_level",
+        "vorher": [
+          "afb2"
+        ],
+        "nachher": [
+          "afb2",
+          "afb3"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          28
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "task.demand_level",
+            "wert": "afb2",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt3:synthetische_szenarien"
+          }
+        ]
+      },
+      {
+        "id": "KM-ansatz",
+        "facette": "method.approach",
+        "vorher": [
+          "kooperativ"
+        ],
+        "nachher": [
+          "forschend",
+          "kooperativ"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          4
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "method.approach",
+            "wert": "kooperativ",
+            "rolle": "angebot",
+            "quelle": "fmt3:synthetische_szenarien",
+            "stand": "aktiv",
+            "review": "entwurf"
+          }
+        ]
+      }
+    ]
   },
   "evidenz": [
     {

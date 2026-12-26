@@ -38,7 +38,7 @@
     "konstruktiv"
   ],
   "weltbezug": [
-    "gegenstand"
+    "selbst"
   ],
   "anleitung": [
     "geleitet"
@@ -68,14 +68,14 @@
   ],
   "feedback": [
     "unmittelbar",
-    "aufgabenebene",
+    "selbstregulationsebene",
     "fb-elaboriert",
     "formativ",
     "bn-kriterial",
     "selbstkontrolle"
   ],
   "aufgabe": [
-    "wohlstrukturiert",
+    "schlecht-strukturiert",
     "abstrakt",
     "afb2",
     "metakognitiv"

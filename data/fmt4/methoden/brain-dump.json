@@ -291,11 +291,12 @@
     },
     {
       "facette": "teacher.role",
-      "wert": "moderator",
+      "wert": "instrukteur",
       "rolle": "angebot",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "task.knowledge_type",
@@ -974,6 +975,31 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium"
+      },
+      {
+        "id": "KM-rolle",
+        "facette": "teacher.role",
+        "vorher": [
+          "moderator"
+        ],
+        "nachher": [
+          "instrukteur"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          29
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "teacher.role",
+            "wert": "moderator",
+            "rolle": "angebot",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1"
+          }
+        ]
       }
     ]
   }

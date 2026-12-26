@@ -18,8 +18,7 @@
   "spezialisiert": true,
   "reichweite": "r3",
   "lernfunktion": [
-    "anwendung",
-    "konsolidierung"
+    "verstehen"
   ],
   "handlung": [
     "act.execute_procedure",
@@ -34,7 +33,7 @@
   ],
   "schrittklasse": "grossform",
   "engagement": [
-    "aktiv"
+    "interaktiv"
   ],
   "weltbezug": [
     "gegenstand"

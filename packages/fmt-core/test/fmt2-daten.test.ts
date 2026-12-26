@@ -94,10 +94,18 @@ describe('FMT 2.0: Daten nach Durchsicht 1', () => {
         .map((p: { kennung: string }) => p.kennung)
     );
     const KONTEXT = ['authentisch', 'simulation', 'abstrakt', 'fall'];
+    // Berichtigung 2026-12-26 (evaluation/merkmale-elemente/KORREKTUREN.md): ersetzte und neue Werte stehen im Profil in korrekturen_4_0.
+    const berichtigt = new Map(
+      fs.readdirSync(path.resolve(HERE, '..', '..', '..', 'data', 'fmt4', 'methoden')).map((f) => {
+        const p = JSON.parse(fs.readFileSync(path.resolve(HERE, '..', '..', '..', 'data', 'fmt4', 'methoden', f), 'utf8'));
+        const km = ((p.provenienz?.korrekturen_4_0 || []) as { id: string; vorher: string[]; nachher: string[] }[]).filter((k) => k.id.startsWith('KM-'));
+        return [p.kennung as string, new Set(km.flatMap((k) => [...k.vorher, ...k.nachher]))] as const;
+      })
+    );
     for (const b of D.bausteine) {
       if (NEU_D3.includes(b.kennung) || ERGAENZUNGEN.has(b.kennung) || NEUAUFNAHMEN.has(b.kennung)) continue;
       const rest = (x: string[]) =>
-        x.filter((y) => !WISSENSARTEN.includes(y) && !(nachtragAfb.has(b.kennung) && /^afb[123]$/.test(y)) && !(kontextAngeglichen.has(b.kennung) && KONTEXT.includes(y)));
+        x.filter((y) => !WISSENSARTEN.includes(y) && !(nachtragAfb.has(b.kennung) && /^afb[123]$/.test(y)) && !(kontextAngeglichen.has(b.kennung) && KONTEXT.includes(y)) && !berichtigt.get(b.kennung)?.has(y));
       expect(rest(b.aufgabe || []), b.kennung).toEqual(rest(ALT[b.kennung].aufgabe));
     }
   });

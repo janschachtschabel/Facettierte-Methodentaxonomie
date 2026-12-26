@@ -332,12 +332,13 @@
     },
     {
       "facette": "requirements.space",
-      "wert": "bewegungsflaeche",
+      "wert": "stellflaeche",
       "rolle": "bedingung",
+      "kraft": "hart",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1",
-      "kraft": "hart"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "objective.supported_process",
@@ -780,6 +781,34 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "KM-raumbedarf",
+        "facette": "requirements.space",
+        "vorher": [
+          "bewegungsflaeche"
+        ],
+        "nachher": [
+          "stellflaeche"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          32
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "requirements.space",
+            "wert": "bewegungsflaeche",
+            "rolle": "bedingung",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1",
+            "kraft": "hart"
+          }
+        ]
       }
     ]
   }

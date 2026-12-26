@@ -73,7 +73,7 @@
     "coach"
   ],
   "feedback": [
-    "fb-lehrkraft",
+    "peer",
     "unmittelbar",
     "aufgabenebene",
     "fb-elaboriert",
@@ -83,7 +83,7 @@
   "aufgabe": [
     "konzepte",
     "afb2",
-    "wohlstrukturiert",
+    "schlecht-strukturiert",
     "fall"
   ],
   "sequenz": [

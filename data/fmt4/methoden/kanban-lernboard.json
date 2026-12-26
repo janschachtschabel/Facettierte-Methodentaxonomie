@@ -74,12 +74,13 @@
     },
     {
       "facette": "requirements.space",
-      "wert": "schreibplatz",
+      "wert": "wandflaeche",
       "rolle": "bedingung",
+      "kraft": "hart",
       "stand": "aktiv",
       "review": "entwurf",
-      "quelle": "fmt2.1",
-      "kraft": "hart"
+      "quelle": "entscheidung:claude",
+      "entschieden_von": "claude"
     },
     {
       "facette": "requirements.literacy",
@@ -1026,6 +1027,32 @@
         "freigegeben": "2026-12-11",
         "entschieden_von": "claude",
         "begruendung": "Spezialisierung ohne Anlass (Konsistenzregel K5), entschieden durch Claude im Auftrag von Jan (2026-12-11): bleibt spezialisiert als Format (prozessbegleitendes Board für längere Gruppenarbeit); kein Situationssignal passt."
+      },
+      {
+        "id": "KM-raumbedarf",
+        "facette": "requirements.space",
+        "vorher": [
+          "schreibplatz"
+        ],
+        "nachher": [
+          "wandflaeche"
+        ],
+        "angewendet": "2026-12-26",
+        "begruendung": "Zwei Lesungen (Sonnet 5.6) und das Urteil von Opus 5.6 widersprechen dem bisherigen Wert; siehe evaluation/merkmale-elemente/KORREKTUREN.md",
+        "plaetze_vorher": [
+          3
+        ],
+        "aussagen_vorher": [
+          {
+            "facette": "requirements.space",
+            "wert": "schreibplatz",
+            "rolle": "bedingung",
+            "stand": "aktiv",
+            "review": "entwurf",
+            "quelle": "fmt2.1",
+            "kraft": "hart"
+          }
+        ]
       }
     ]
   }

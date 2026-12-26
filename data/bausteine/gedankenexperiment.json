@@ -115,9 +115,6 @@
   "gruppeMin": 1,
   "gruppeMax": 100,
   "vorbereitungMin": 20,
-  "raumbedarf": [
-    "schreibplatz"
-  ],
   "schriftbedarf": [
     "schreibt"
   ],
