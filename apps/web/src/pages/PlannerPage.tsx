@@ -26,6 +26,7 @@ import { useCatalog } from '../data/CatalogContext.js';
 import { holeTextsignale, type Textsignale } from '../planner/textsignale.js';
 import { erkannteMerkmale, type LeseStand } from '../planner/erkannt.js';
 import { ErkannteMerkmale } from '../components/baukasten/ErkannteMerkmale.js';
+import { KnappeWahl } from '../components/baukasten/KnappeWahl.js';
 import { GrossformVorschlaege } from '../components/baukasten/GrossformVorschlaege.js';
 import { PartiturView } from '../components/PartiturView.js';
 import { VerlaufsplanView } from '../components/VerlaufsplanView.js';
@@ -3227,6 +3228,9 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                     onZelle={() => {}}
                     onPruefen={() => {}}
                   />
+                  {matchResult?.modus === 'ablauf' && matchResult.kette && (
+                    <KnappeWahl knapp={matchResult.kettenWahlKnapp} gewaehlt={matchResult.kette.label} weitere={matchResult.weitereKetten ?? []} onWaehle={waehleKette} />
+                  )}
                   {matchResult?.modus === 'ablauf' && (
                     <div className="bk-aktionen" style={{ marginTop: 'var(--s5)' }}>
                       <button type="button" className="bk-btn bk-btn--klein" aria-expanded={Boolean(alternativen)} onClick={zeigeAlternativen}>

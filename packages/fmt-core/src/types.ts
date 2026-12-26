@@ -981,7 +981,13 @@ export interface AblaufMatchResult extends MatchHead {
    * Anfrage hat keinen Titel); das macht pruefeAblauf mit titelFachbereich.
    */
   ablaufBefunde?: AblaufBefund[];
-  weitereKetten?: Array<{ id: string; label: string }>;
+  /**
+   * Other sequences to choose from (as zieltyp). Chosen from the lesson features, the next best come first, with their
+   * probability and the features that speak for them.
+   */
+  weitereKetten?: Array<{ id: string; label: string; p?: number; gruende?: string[] }>;
+  /** The first of weitereKetten fits almost as well as the chosen sequence: offer both. */
+  kettenWahlKnapp?: boolean;
   /** Large forms that suit the features of the request, best first (only with at least three lesson features). */
   grossformen?: GrossformVorschlag[];
   /**

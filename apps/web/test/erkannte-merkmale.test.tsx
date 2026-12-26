@@ -57,6 +57,13 @@ describe('Warum dieser Vorschlag?', () => {
     expect(zeile(lies(), 'sozialform')).toMatchObject({ wert: null, herkunft: 'zu unsicher, nicht verwendet', nebenbei: expect.stringContaining('41 %') });
   });
 
+  it('sagt, dass eine unsichere Lesung anteilig zählt, wenn die Wahrscheinlichkeiten in die Wahl eingehen', () => {
+    const verteilung = { sozialform: { partner: 0.41, plenum: 0.35 } };
+    const r = planeAblauf(matcher, mitTextsignalen({ text: TEXT } as MatchRequest, { text: TEXT, felder: { arbeitsgegenstand: 'versuch', hauptarbeitsform: 'experimentieren', ausgangspunkt: 'sachfrage' }, merkmalsverteilung: verteilung }, matcher.lesen(TEXT).kriterien)).ergebnis;
+    const e = erkannteMerkmale(r, { gewaehlt: { text: TEXT }, lesung: LESUNG }, labelOf, data.ketten, blocks, new Set());
+    expect(e.merkmale.find((m) => m.feld === 'sozialform')).toMatchObject({ wert: null, herkunft: 'unsicher, zählt nur anteilig' });
+  });
+
   it('die eigene Auswahl geht vor, die abweichende Lesung bleibt sichtbar', () => {
     expect(zeile(lies({ arbeitsgegenstand: 'quelle-daten' }), 'arbeitsgegenstand')).toMatchObject({
       wert: labelOf('arbeitsgegenstand', 'quelle-daten'),

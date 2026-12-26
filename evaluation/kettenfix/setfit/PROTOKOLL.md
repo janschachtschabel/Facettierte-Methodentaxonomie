@@ -1023,3 +1023,33 @@ Lesen dort allein nicht mehr viel.
 
 Die Vorhersagen für künstliche Abläufe (rund 8 MB je Lauf) liegen nur auf den Branches `messung/gpu-training-final-2026-12-25` und
 `messung/echte-texte-2026-12-25`.
+
+## Knappe Entscheidungen: beide Abläufe anbieten (26.12.2026)
+
+**Frage.** Wo geht zwischen Text und Kette Vorhersagekraft verloren? Gemessen an 399 WLO-Stunden, die weder im Testsatz noch im Training der
+geprüften Fassung waren (`setfit`-Lauf `dev-basis`, Seed 42), mit einer Tabelle ohne diese Fälle. Rechenweg: `scripts/kettenfix/vergleich/verlust.py`.
+
+| Weg | passende Kette in % |
+|---|---|
+| GeistBERT liest die Merkmale, die Tabelle wählt | 85,2 (81,7 bis 88,5) |
+| Sonnet liest die Merkmale, die Tabelle wählt | 88,7 (85,7 bis 91,7) |
+| Sonnet liest die Kette direkt | 94,0 (91,5 bis 96,2) |
+| GeistBERT und Tabelle, erste oder zweite Kette | 92,0 (89,2 bis 94,5) |
+
+Die Werte liegen höher als im Testsatz, weil Merkmale, Musterketten und direkte Lesung hier alle von Sonnet stammen.
+
+**Der Vorsprung der ersten Kette sagt, wie sicher die Wahl ist.** Knapp heißt: Die Gewichtssumme der ersten Kette liegt weniger als 1 vor der zweiten.
+
+| Fälle | Vorsprung | Anteil | erste passt | erste oder zweite passt |
+|---|---|---|---|---|
+| WLO, GeistBERTs Merkmale (399) | knapp | 24 % | 63 % | 82 % |
+| | klar | 76 % | 92 % | 95 % |
+| geschriebene Fälle ohne Test, Haikus Merkmale (488) | knapp | 26 % | 66 % | 92 % |
+| | klar | 74 % | 90 % | 96 % |
+
+Die Grenze 1 wurde an den WLO-Fällen gewählt und an den geschriebenen bestätigt, nicht am Testsatz.
+
+**Folge für die App.** Bei knapper Wahl nennt der Baukasten den zweiten Ablauf mit seinen Gründen und schlägt ihn auf Klick vor. API und MCP
+liefern `weitereKetten` jetzt zuerst mit den nächstbesten Ketten der Tabelle, dazu `kettenWahlKnapp`. Die erste Wahl ändert sich nicht, die
+gemessene Trefferquote also auch nicht. Merkmale unter der Schwelle hießen im Bereich „Warum dieser Vorschlag?“ bisher „nicht verwendet“, obwohl
+ihre Wahrscheinlichkeit mitzählt; das ist berichtigt.

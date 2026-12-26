@@ -4104,12 +4104,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             anfrage.merkmalsverteilung
           )
           : null;
+      // Lernhandlungen tragen ihre Bezeichnung aus ZIELART_NACH_HANDLUNG (das Vokabular actions ist kein Schema hier).
+      const grundText = ({ feld, wert }: { feld: string; wert: string }) =>
+        `${FELD_BEZEICHNUNG[feld] ?? feld} „${feld === 'handlung' || feld === 'handlung2' ? (ZIELART_NACH_HANDLUNG[wert]?.label ?? wert) : label(feld, wert)}“`;
       const werteKetteGewaehlt = werteWahl ? chains.get(werteWahl.kette) : undefined;
       if (werteWahl && werteKetteGewaehlt) {
-        // Lernhandlungen tragen ihre Bezeichnung aus ZIELART_NACH_HANDLUNG (das Vokabular actions ist kein Schema hier).
-        const wertLabel = (feld: string, wert: string) =>
-          feld === 'handlung' || feld === 'handlung2' ? (ZIELART_NACH_HANDLUNG[wert]?.label ?? wert) : label(feld, wert);
-        const traeger = werteWahl.gruende.map((g) => `${FELD_BEZEICHNUNG[g.feld] ?? g.feld} „${wertLabel(g.feld, g.wert)}“`);
+        const traeger = werteWahl.gruende.map(grundText);
         zielAnnahmen.push({
           feld: 'zieltyp',
           wert: werteKetteGewaehlt.id,
@@ -4261,10 +4261,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         }
       }
       const geplant = new Set((res.schritte || []).map((s) => s.baustein));
+      // The next best sequences of the value table, as far as their phases fit the time.
+      const naechste = (werteWahl?.weitere ?? []).flatMap((w) => {
+        const k = chains.get(w.kette);
+        if (!k || k.id === res.kette?.id || planSteps(k, { ...a, zeitMin: undefined }).length * 5 > Number(a.zeitMin)) return [];
+        return [{ id: k.id, label: k.label, p: Math.round(w.p * 1000) / 1000, gruende: w.gruende.map(grundText) }];
+      });
       const grossformen = grossformenFuer(a, ketten.find((k) => k.id === res.kette?.id) ?? ketten[0], geplant);
       return Object.assign(head, res, {
         ...(grossformen.length ? { grossformen } : {}),
-        weitereKetten: ketten.slice(1).map((k) => ({ id: k.id, label: k.label })),
+        weitereKetten: [...naechste, ...ketten.slice(1).filter((k) => !naechste.some((n) => n.id === k.id)).map((k) => ({ id: k.id, label: k.label }))],
+        ...(werteWahl?.knapp && res.kette?.id === werteWahl.kette && naechste[0]?.id === werteWahl.weitere[0].kette ? { kettenWahlKnapp: true } : {}),
         ...mitNachweis(nachweisWunsch(a, ketten[0])),
         pflichtangaben: pflichtangaben(bewegungsKette(ketten[0]), [
           ...zielAnnahmen,
