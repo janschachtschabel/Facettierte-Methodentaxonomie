@@ -30,12 +30,12 @@
    "gruppe": "Ziel und Anspruch",
    "facette": "objective.process",
    "werte": {
-    "erinnern": "Gelerntes wiedergeben",
-    "verstehen": "in eigenen Worten erklären, Beispiele finden",
-    "anwenden": "ein bekanntes Vorgehen ausführen",
-    "analysieren": "zerlegen, vergleichen, Zusammenhänge herausarbeiten",
-    "bewerten": "nach Maßstäben urteilen",
-    "erschaffen": "etwas Neues entwerfen"
+    "erinnern": "1 · Erinnern",
+    "verstehen": "2 · Verstehen",
+    "anwenden": "3 · Anwenden",
+    "analysieren": "4 · Analysieren",
+    "bewerten": "5 · Bewerten",
+    "erschaffen": "6 · Erschaffen"
    }
   },
   {
@@ -109,9 +109,9 @@
     "haltung": "Einstellung oder Wert",
     "gemeinschaft": "Zusammenhalt, Umgang miteinander",
     "selbstvertrauen": "sich etwas zutrauen",
-    "sprache": "Sprachkönnen neben dem Fachziel",
+    "sprache": "Fach- und Bildungssprache",
     "zusammenarbeiten": "Teamarbeit als eigenes Lernziel",
-    "selbstregulation": "das eigene Lernen planen und steuern",
+    "selbstregulation": "Selbstregulation",
     "keines": "rein fachlich"
    }
   },
@@ -189,14 +189,14 @@
    "gruppe": "Ziel und Anspruch",
    "facette": "method.function",
    "werte": {
-    "orientierung": "Ziel klären, Vorwissen aktivieren, Interesse wecken",
-    "erwerb": "neue Information aufnehmen",
-    "verstehen": "Zusammenhänge aufbauen, ein Konzept durcharbeiten",
-    "problemloesen": "Wissen auf neuartige Probleme übertragen",
-    "konsolidierung": "durch Abruf und Übung behalten und geläufig machen",
-    "anwendung": "Wissen nutzen, ein Produkt erstellen",
-    "metakognition": "das eigene Lernen planen, überwachen, bewerten",
-    "diagnose": "den Lernstand sichtbar machen"
+    "orientierung": "Orientierung & Motivierung",
+    "erwerb": "Erwerb",
+    "verstehen": "Verstehen & Konzeptaufbau",
+    "problemloesen": "Problemlösen & Transfer",
+    "konsolidierung": "Konsolidierung (Abruf, Üben)",
+    "anwendung": "Anwendung & Produktion",
+    "metakognition": "Metakognition & Reflexion",
+    "diagnose": "Diagnose (Lernstand sichtbar machen)"
    }
   },
   {
@@ -206,13 +206,13 @@
    "gruppe": "Ziel und Anspruch",
    "facette": "lesson.function",
    "werte": {
-    "einfuehrung": "die Stunde führt hin, weckt Interesse und klärt Vorwissen; der neue Inhalt selbst wird noch nicht erarbeitet.",
-    "erarbeitung": "neuer Inhalt wird in dieser Stunde erarbeitet, auch wenn es die erste Stunde zum Thema ist.",
-    "ueben": "Bekanntes wird geübt und gefestigt.",
-    "vertiefung": "Bekanntes wird vertieft, erweitert, überarbeitet oder verbessert.",
-    "transfer": "Bekanntes wird auf eine neue Situation übertragen.",
-    "pruefungsvorbereitung": "gezielte Vorbereitung auf eine Prüfung, Klausur oder einen Test.",
-    "diagnose": "Lernstand erheben und daraus Förderung ableiten."
+    "einfuehrung": "Einführung",
+    "erarbeitung": "Erarbeitung",
+    "ueben": "Üben",
+    "vertiefung": "Vertiefung",
+    "transfer": "Transfer",
+    "pruefungsvorbereitung": "Prüfungsvorbereitung",
+    "diagnose": "Diagnose"
    }
   },
   {
@@ -259,14 +259,14 @@
    "gruppe": "Anstoß und Weg zum Wissen",
    "facette": "lesson.starting_point",
    "werte": {
-    "sachfrage": "ein Sachverhalt, Begriff oder Zusammenhang soll verstanden werden.",
-    "erfahrung": "eigene Erfahrungen, Gefühle, Einstellungen oder das Miteinander der Lernenden.",
-    "problemfall": "ein offenes Problem oder ein Fall, für den die Lernenden selbst einen Lösungsweg finden müssen. Nicht, wenn das Verfahren bekannt ist und nur angewendet wird (dann koennen).",
-    "streitfrage": "eine strittige Wert- oder Entscheidungsfrage, zu der Positionen abgewogen werden.",
-    "werk": "ein Text, Kunstwerk, Medium oder eine Quelle ist selbst Gegenstand des Verstehens. Nicht, wenn Material nur Informationen zu einer Sachfrage liefert (dann sachfrage).",
-    "vorhaben": "ein eigenes Vorhaben, ein Produkt oder ein Auftrag soll geplant und umgesetzt werden.",
-    "koennen": "eine Fertigkeit, ein Verfahren oder eine Bewegung soll sitzen oder verbessert werden.",
-    "lernstand": "der Lernstand wird erhoben, oder eine Prüfung wird gezielt vorbereitet."
+    "sachfrage": "Sachfrage",
+    "erfahrung": "Erfahrung",
+    "problemfall": "Problem oder Fall",
+    "streitfrage": "Streitfrage",
+    "werk": "Werk oder Quelle",
+    "vorhaben": "Vorhaben",
+    "koennen": "Können",
+    "lernstand": "Lernstand"
    }
   },
   {
@@ -401,8 +401,8 @@
    "gruppe": "Anstoß und Weg zum Wissen",
    "facette": "lesson.pre_phase",
    "werte": {
-    "keiner": "nein, oder nur übliche Hausaufgaben und Vorwissen aus früheren Stunden.",
-    "selbstlernphase": "die Lernenden haben den Input vor der Stunde selbstständig aufgenommen (Video, Text, Lernmodul), und die Stunde baut darauf auf (Fragen klären, anwenden)."
+    "keiner": "Kein Vorlauf",
+    "selbstlernphase": "Selbstlernphase"
    }
   },
   {
@@ -478,18 +478,18 @@
    "gruppe": "Anstoß und Weg zum Wissen",
    "facette": "method.approach",
    "werte": {
-    "instruktion": "Instruktion & Darbietung: Strukturierte Vermittlung, Modellierung und angeleitetes Üben",
-    "kooperativ": "Kooperatives Lernen: Strukturierte Zusammenarbeit mit positiver Interdependenz und Verantwortlichkeit",
-    "forschend": "Forschendes & problemorientiertes Lernen: Erkunden, Hypothesen prüfen, Probleme und authentische Fälle lösen",
-    "offen": "Offener Unterricht & Freiarbeit: Lernendengesteuerte Arbeitsformen, Stationen, Projekte und Werkstattformate",
-    "diskurs": "Diskurs & Debatte: Gesprächs-, Argumentations- und Perspektivenwechsel-Methoden",
-    "kreativ": "Kreativität & Ideenfindung: Ideengenerierung, Assoziation und divergentes Denken",
-    "visualisierung": "Visualisierung & Textarbeit: Begriffsnetze, Strukturierung, Lesestrategien und grafische Aufbereitung",
-    "uebung": "Übung & Abruf: Konsolidierung, verteiltes und verschachteltes Üben sowie Abruftraining",
-    "diagnose-feedback": "Diagnose & Feedback: Formatives Assessment, Lernstandsdiagnose und Rückmeldeverfahren",
-    "reflexion": "Reflexion & Metakognition: Planung, Überwachung und Auswertung des eigenen Lernprozesses",
-    "spiel-simulation": "Spiel, Rolle & Simulation: Handlungsorientierte Rollenspiele, Planspiele, Szenarien und Exkursionen",
-    "digital-ki": "Digitales & KI-gestütztes Lernen: Digital unterstützte, hybride und KI-begleitete Lernarrangements"
+    "instruktion": "Instruktion & Darbietung",
+    "kooperativ": "Kooperatives Lernen",
+    "forschend": "Forschendes & problemorientiertes Lernen",
+    "offen": "Offener Unterricht & Freiarbeit",
+    "diskurs": "Diskurs & Debatte",
+    "kreativ": "Kreativität & Ideenfindung",
+    "visualisierung": "Visualisierung & Textarbeit",
+    "uebung": "Übung & Abruf",
+    "diagnose-feedback": "Diagnose & Feedback",
+    "reflexion": "Reflexion & Metakognition",
+    "spiel-simulation": "Spiel, Rolle & Simulation",
+    "digital-ki": "Digitales & KI-gestütztes Lernen"
    }
   },
   {
@@ -499,19 +499,19 @@
    "gruppe": "Tätigkeit und Gegenstand",
    "facette": "lesson.main_activity",
    "werte": {
-    "zuhoeren-erarbeiten": "Lehrkraft oder Medium bietet Inhalt dar, die Lernenden nehmen auf und erarbeiten ihn im gelenkten Gespräch oder mit Arbeitsblatt. Auch fragend-entwickelnder Unterricht.",
-    "lesen-deuten": "die Lernenden lesen, analysieren oder interpretieren selbst einen Text, ein Werk oder eine Quelle. Nicht, wenn Lesen nur Informationsaufnahme zu einer Sachfrage ist (dann zuhoeren-erarbeiten oder recherchieren-praesentieren).",
-    "diskutieren-abwaegen": "Positionen werden ausgetauscht und begründet abgewogen. Nicht jedes Unterrichtsgespräch.",
-    "experimentieren": "eigene Versuche planen, durchführen, auswerten.",
-    "erkunden": "etwas selbst entdecken, beobachten, vor Ort oder am Material erkunden, ohne festen Versuchsplan.",
-    "ueben-anwenden": "Aufgaben bearbeiten, ein Verfahren anwenden und festigen.",
-    "trainieren": "körperliches oder sportliches Training, Belastung und Erholung.",
-    "sprechen-ueben": "Sprechen in einer (Fremd-)Sprache üben.",
-    "gestalten-bauen": "etwas herstellen, schreiben, gestalten, bauen, programmieren.",
-    "spielen-regeln": "ein Lernspiel mit Regeln.",
-    "rollenspiel-planspiel": "Rollen übernehmen, simulieren, Planspiel.",
-    "recherchieren-praesentieren": "selbst recherchieren und die Ergebnisse vorstellen.",
-    "austauschen-reflektieren": "über Erfahrungen, Gefühle oder das eigene Lernen sprechen."
+    "zuhoeren-erarbeiten": "Zuhören und erarbeiten",
+    "lesen-deuten": "Lesen und deuten",
+    "diskutieren-abwaegen": "Diskutieren und abwägen",
+    "experimentieren": "Experimentieren",
+    "erkunden": "Erkunden",
+    "ueben-anwenden": "Üben und anwenden",
+    "trainieren": "Trainieren",
+    "sprechen-ueben": "Sprechen üben",
+    "gestalten-bauen": "Gestalten und bauen",
+    "spielen-regeln": "Lernspiel",
+    "rollenspiel-planspiel": "Rollenspiel oder Planspiel",
+    "recherchieren-praesentieren": "Recherchieren und präsentieren",
+    "austauschen-reflektieren": "Austauschen und reflektieren"
    }
   },
   {
@@ -521,30 +521,30 @@
    "gruppe": "Tätigkeit und Gegenstand",
    "facette": "performance.action",
    "werte": {
-    "act.explore": "Offen erkunden: Einen bezeichneten Gegenstand, ein Material oder Ausdrucksmöglichkeiten erproben, ohne dass dafür eine vorab bestimmte Antwort oder ein festes Produkt verlangt sein muss.",
-    "act.observe": "Beobachten: Einen bezeichneten Gegenstand gezielt wahrnehmen und relevante Merkmale aufnehmen.",
-    "act.recall": "Abrufen: Eine Information oder Vorgehensweise aus dem Gedächtnis verfügbar machen.",
-    "act.describe": "Beschreiben: Merkmale oder einen Verlauf nachvollziehbar darstellen, ohne notwendigerweise Ursachen zu erklären.",
-    "act.explain": "Erklären: Einen Zusammenhang durch nachvollziehbare Beziehungen, Gründe oder Mechanismen verständlich machen.",
-    "act.compare": "Vergleichen: Mindestens zwei Gegenstände anhand benannter oder zu entwickelnder Vergleichspunkte gegenüberstellen.",
-    "act.analyse": "Analysieren: Einen Gegenstand unter einer Frage in Bestandteile und Beziehungen erschließen.",
-    "act.justify": "Begründen: Eine Behauptung, Entscheidung oder Vorgehensweise durch einschlägige Gründe stützen.",
-    "act.judge": "Beurteilen: Einen Gegenstand oder Vorschlag anhand expliziter oder zu begründender Maßstäbe einschätzen.",
-    "act.execute_procedure": "Verfahren ausführen: Eine bezeichnete regelhafte Vorgehensweise selbst praktisch oder symbolisch durchführen.",
-    "act.perform_movement": "Bewegung ausführen: Eine bezeichnete körperliche Bewegungsfolge selbst ausführen.",
-    "act.investigate": "Untersuchung durchführen: Eine Frage durch eine bezeichnete Untersuchung mit erhobenen oder ausgewerteten Befunden bearbeiten.",
-    "act.create": "Ergebnis gestalten oder herstellen: Ein bezeichnetes neues Ergebnis selbst entwerfen, gestalten oder herstellen.",
-    "act.plan": "Planen: Einen begründeten Entwurf für künftige Schritte, Mittel und Bedingungen erstellen.",
-    "act.monitor_adjust": "Eigenes Vorgehen prüfen und anpassen: Den eigenen Arbeitsprozess anhand einer Rückmeldung oder eines Maßstabs prüfen und gegebenenfalls verändern.",
-    "act.negotiate": "Aushandeln: Mit anderen Beteiligten unterschiedliche Vorschläge oder Interessen zu einer Regelung bearbeiten.",
-    "act.present": "Präsentieren: Ein Ergebnis oder eine Darstellung einem bezeichneten Publikum zugänglich machen.",
-    "act.read": "Lesend erschließen: Einen bezeichneten Text selbst lesen; Tiefe und Ergebnis werden zusätzlich im Handlungsvertrag bestimmt.",
-    "act.listen_watch": "Eine Darbietung aufnehmen: Eine bezeichnete Audio- oder Videodarbietung oder einen Vortrag rezipieren; Kanal, eigene Verarbeitung und Ergebnis gesondert beschreiben.",
-    "act.perform_artistic": "Künstlerisch ausführen: Eine benannte künstlerische Ausführung selbst vollziehen, beispielsweise singen oder darstellen; Improvisation und Neuschöpfung gegebenenfalls zusätzlich binden.",
-    "act.give_feedback": "Rückmeldung geben: Einer benannten Person Rückmeldung zu einem benannten Gegenstand geben; Beteiligte, Informationsgehalt und geplante Nutzung der Rückmeldung beschreiben.",
-    "act.ask": "Fragen stellen: Eigene Fragen zum bezeichneten Gegenstand stellen; Funktion und Qualität durch Aufgabe und Kriterien konkretisieren.",
-    "act.write": "Schreiben: Einen eigenen Text verfassen.",
-    "act.translate": "Übersetzen: Einen Inhalt in eine andere Sprache oder Darstellungsform übertragen."
+    "act.explore": "Offen erkunden",
+    "act.observe": "Beobachten",
+    "act.recall": "Abrufen",
+    "act.describe": "Beschreiben",
+    "act.explain": "Erklären",
+    "act.compare": "Vergleichen",
+    "act.analyse": "Analysieren",
+    "act.justify": "Begründen",
+    "act.judge": "Beurteilen",
+    "act.execute_procedure": "Verfahren ausführen",
+    "act.perform_movement": "Bewegung ausführen",
+    "act.investigate": "Untersuchung durchführen",
+    "act.create": "Ergebnis gestalten oder herstellen",
+    "act.plan": "Planen",
+    "act.monitor_adjust": "Eigenes Vorgehen prüfen und anpassen",
+    "act.negotiate": "Aushandeln",
+    "act.present": "Präsentieren",
+    "act.read": "Lesend erschließen",
+    "act.listen_watch": "Eine Darbietung aufnehmen",
+    "act.perform_artistic": "Künstlerisch ausführen",
+    "act.give_feedback": "Rückmeldung geben",
+    "act.ask": "Fragen stellen",
+    "act.write": "Schreiben",
+    "act.translate": "Übersetzen"
    }
   },
   {
@@ -619,20 +619,20 @@
    "gruppe": "Tätigkeit und Gegenstand",
    "facette": "lesson.work_object",
    "werte": {
-    "sachinformation": "Texte, Erklärungen, Vorträge oder Medien dienen nur als Informationsquelle zu einer Sache.",
-    "werk-medium": "ein Text, Kunstwerk, Musikstück, Film oder Medienprodukt ist selbst Gegenstand: es wird gedeutet, analysiert oder einstudiert und aufgeführt.",
-    "quelle-daten": "historische Quellen, Daten, Statistiken, Karten oder Primärmaterial werden ausgewertet.",
-    "fall-problem": "ein konkreter realer oder simulierter Fall, ein Problem oder eine Handlungssituation (auch im Planspiel oder Rollenspiel), für den die Lernenden eine Lösung, Entscheidung oder Handlung entwickeln. Nicht reine Übungsaufgaben (dann aufgaben).",
-    "positionen": "eine strittige Frage mit Positionen, Argumenten und Gegenargumenten, die ausgetauscht und abgewogen werden.",
-    "versuch": "Versuche, Messungen, Beobachtungen oder der Umgang mit Geräten am Gegenstand.",
-    "ort-umgebung": "ein realer Ort, Betrieb, Lebensraum oder die Umgebung, die vor Ort erkundet wird.",
-    "aufgaben": "Übungs-, Rechen- oder Problemaufgaben mit bestimmter Lösung.",
-    "sprache": "Kommunikation in einer (Fremd-)Sprache als Übungsgegenstand.",
-    "koerper": "Bewegung, Belastung, Körperwahrnehmung, Bewegungsabläufe.",
-    "eigenes-produkt": "ein Produkt, das die Lernenden selbst herstellen oder gestalten.",
-    "produkte-anderer": "Arbeiten von Mitlernenden werden begutachtet oder besprochen.",
-    "eigenes-erleben": "eigene Erfahrungen, Gefühle, Einstellungen und das Miteinander in der Gruppe.",
-    "eigenes-lernen": "der eigene Lernstand, das Vorwissen, Lernstrategien oder der eigene Lern- und Arbeitsprozess."
+    "sachinformation": "Sachinformation",
+    "werk-medium": "Werk oder Medium",
+    "quelle-daten": "Quellen oder Daten",
+    "fall-problem": "Fall oder Problemsituation",
+    "positionen": "Positionen zu einer Streitfrage",
+    "versuch": "Versuch",
+    "ort-umgebung": "Ort oder Umgebung",
+    "aufgaben": "Aufgaben",
+    "sprache": "Sprache",
+    "koerper": "Körper",
+    "eigenes-produkt": "Eigenes Produkt",
+    "produkte-anderer": "Arbeiten anderer",
+    "eigenes-erleben": "Eigenes Erleben",
+    "eigenes-lernen": "Eigenes Lernen"
    }
   },
   {
@@ -656,9 +656,9 @@
    "gruppe": "Tätigkeit und Gegenstand",
    "facette": "representation.form",
    "werte": {
-    "enaktiv": "handelnd am Gegenstand",
-    "ikonisch": "mit Bild, Grafik, Modell, Film",
-    "symbolisch": "mit Sprache, Schrift, Formel"
+    "enaktiv": "enaktiv",
+    "ikonisch": "ikonisch",
+    "symbolisch": "symbolisch (Sprache, Schrift, Formel)"
    }
   },
   {
@@ -691,10 +691,10 @@
    "gruppe": "Tätigkeit und Gegenstand",
    "facette": "world.reference",
    "werte": {
-    "gegenstand": "mit einer Sache oder einem Material",
-    "selbst": "mit sich selbst",
-    "andere": "mit anderen Menschen in der Gruppe",
-    "gesellschaft": "mit Politik, Kultur, Umwelt"
+    "gegenstand": "Gegenstand & Material",
+    "selbst": "Selbst",
+    "andere": "Andere",
+    "gesellschaft": "Gesellschaft"
    }
   },
   {
@@ -766,9 +766,9 @@
    "gruppe": "Wer bestimmt",
    "facette": "guidance.level",
    "werte": {
-    "explizit": "alles Nötige wird erklärt oder vorgemacht",
-    "geleitet": "eigene Erarbeitung mit Hinweisen und Struktur",
-    "offen": "eigene Erarbeitung ohne inhaltliche Hilfen"
+    "explizit": "explizit-instruiert",
+    "geleitet": "geleitet-entdeckend",
+    "offen": "offen-entdeckend"
    }
   },
   {
@@ -889,12 +889,12 @@
    "gruppe": "Zusammenarbeit",
    "facette": "lesson.social_form",
    "werte": {
-    "plenum": "alle gemeinsam",
-    "einzeln": "jede Person für sich",
-    "partner": "zu zweit",
-    "gruppen-gleich": "Gruppen mit gleicher Aufgabe",
-    "gruppen-arbeitsteilig": "Gruppen mit verschiedenen Teilen",
-    "stationen": "Stationen oder Lernzirkel"
+    "plenum": "Plenum",
+    "einzeln": "Einzelarbeit",
+    "partner": "Partnerarbeit",
+    "gruppen-gleich": "Gruppenarbeit, gleiche Aufgabe",
+    "gruppen-arbeitsteilig": "Gruppenarbeit, arbeitsteilig",
+    "stationen": "Stationen"
    }
   },
   {
@@ -1093,12 +1093,12 @@
    "gruppe": "Ergebnis und Rückmeldung",
    "facette": "lesson.product",
    "werte": {
-    "ergebnissicherung": "gemeinsam gesicherte Ergebnisse (Tafelbild, Merksatz, Merkblatt, Plakat mit Ergebnissen).",
-    "loesung": "gelöste Aufgaben oder ein gefundener Lösungsweg.",
-    "eigenes-werk": "ein Text, Objekt, Medienprodukt je Person oder Team.",
-    "gemeinsames-vorhaben": "ein geplantes oder umgesetztes Projekt mit echtem Nutzen über die Stunde hinaus.",
-    "urteil": "eine begründete Position oder Entscheidung.",
-    "keines": "weder etwas gesichert noch hergestellt (z. B. Training, Spiel, Gespräch ohne Sicherung)."
+    "ergebnissicherung": "Ergebnissicherung",
+    "loesung": "Lösung",
+    "eigenes-werk": "Eigenes Werk",
+    "gemeinsames-vorhaben": "Gemeinsames Vorhaben",
+    "urteil": "Urteil",
+    "keines": "Kein Produkt"
    }
   },
   {
@@ -1429,9 +1429,9 @@
    "gruppe": "Unterschiede in der Lerngruppe",
    "facette": "learner.prior_knowledge",
    "werte": {
-    "gering": "kaum Vorwissen",
-    "mittel": "Grundlagen sind da",
-    "hoch": "viel Vorwissen"
+    "gering": "gering",
+    "mittel": "mittel",
+    "hoch": "hoch"
    }
   },
   {
@@ -1558,11 +1558,11 @@
    "facette": "requirements.space",
    "werte": {
     "keiner": "ein normaler Sitzplatz genügt",
-    "schreibplatz": "Tisch zum Schreiben für jede Person",
-    "stellflaeche": "Platz zum Stehen, Gehen oder für einen Stuhlkreis",
-    "wandflaeche": "Wand, Tafel oder Pinnwand",
-    "bewegungsflaeche": "große freie Fläche",
-    "fachausstattung": "Werkstatt, Labor, Küche, Instrumente, Rechner",
+    "schreibplatz": "Schreibplatz",
+    "stellflaeche": "Stellfläche",
+    "wandflaeche": "Wand- oder Tafelfläche",
+    "bewegungsflaeche": "Bewegungsfläche",
+    "fachausstattung": "Fachausstattung",
     "aussenort": "Ort außerhalb des Gebäudes"
    }
   },
@@ -1614,10 +1614,10 @@
    "gruppe": "Rahmen",
    "facette": "education.sector",
    "werte": {
-    "primar": "Grundschule",
-    "sek1": "Klasse 5 bis 10",
-    "sek2": "Oberstufe",
-    "berufsbildung": "berufliche Bildung",
+    "primar": "Primarstufe",
+    "sek1": "Sekundarstufe I",
+    "sek2": "Sekundarstufe II",
+    "berufsbildung": "Berufliche Bildung",
     "hochschule": "Hochschule",
     "erwachsenenbildung": "Erwachsenenbildung"
    }
@@ -1629,14 +1629,14 @@
    "gruppe": "Rahmen",
    "facette": "subject.area",
    "werte": {
-    "mathe-informatik": "Mathematik, Informatik",
-    "nawi-technik": "Naturwissenschaften, Technik",
-    "sprachen": "Deutsch, Fremdsprachen",
-    "gesellschaft": "Geschichte, Politik, Erdkunde, Wirtschaft, Ethik, Religion",
-    "aesthetik": "Kunst, Musik, Theater",
+    "mathe-informatik": "Mathematik und Informatik",
+    "nawi-technik": "Naturwissenschaften und Technik",
+    "sprachen": "Sprachen",
+    "gesellschaft": "Gesellschaft",
+    "aesthetik": "Ästhetische Fächer",
     "sport": "Sport und Bewegung",
-    "beruf-praxis": "berufliche Praxis, Unterweisung",
-    "uebergreifend": "in allen Fächern"
+    "beruf-praxis": "Beruf und Praxis",
+    "uebergreifend": "Fachübergreifend"
    }
   },
   {

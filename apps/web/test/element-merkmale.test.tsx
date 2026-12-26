@@ -7,7 +7,7 @@ const ANTWORT = {
   element: 'methode:x',
   hinweis: '…',
   merkmale: [
-    angabe('a', 'Beteiligung', 'Zusammenarbeit', { kern: [{ code: 'r', label: 'reihum' }], moeglich: [{ code: 'f', label: 'freiwillig, mit Karte.' }, { code: 'g', label: 'gelost' }], nicht: [{ code: 'n', label: 'niemand' }] }),
+    angabe('a', 'Beteiligung', 'Zusammenarbeit', { kern: [{ code: 'r', label: 'reihum' }], moeglich: [{ code: 'f', label: 'freiwillig, mit Karte' }, { code: 'g', label: 'gelost' }], nicht: [{ code: 'n', label: 'niemand' }] }),
     angabe('b', 'Nur vielleicht', 'Zusammenarbeit', { moeglich: [{ code: 'f', label: 'eventuell' }] }),
     angabe('d', 'Kommt nicht vor', 'Rahmen', { kern: [{ code: 'keine', label: 'keine Technik' }], moeglich: [{ code: 'f', label: 'Beamer' }] }),
     angabe('c', 'Steht schon oben', 'Rahmen', { facette: 'method.x', kern: [{ code: 'k', label: 'doppelt' }] })

@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react';
 import type { ElementAngabe, ElementWert } from '@fmt/core';
 import { Klappe } from './Klappe.js';
 
-/** Viele Bezeichnungen enthalten selbst Kommas, manche enden mit einem Punkt. */
-const liste = (werte: ElementWert[]) => werte.map((w) => w.label.replace(/\.$/, '')).join('; ');
+/** Viele Bezeichnungen enthalten selbst Kommas. */
+const liste = (werte: ElementWert[]) => werte.map((w) => w.label).join('; ');
 
 /** Werte, die nur sagen, dass etwas nicht vorkommt. Auf der Seite wären sie Ballast, in der API stehen sie. */
 const FEHLT = new Set(['kein', 'keine', 'keiner', 'keines', 'nein', 'nichts', 'niemand', 'entfaellt']);
