@@ -6,6 +6,7 @@ import type { MaterialAuszeichnung, MaterialVokabulare } from './materialentwurf
 import type { QualitaetEntwurf } from './fmt4/qualitaet.js';
 import type { SchrittTexte } from './ausgestaltung.js';
 import type { Kettenmodell } from './kettenmodell.js';
+import type { Ansatzwerte } from './ansatzwerte.js';
 import type { Kettenwerte } from './kettenwerte.js';
 import type { Methodenmodell } from './methodenmodell.js';
 import type { Methodenwerte } from './methodenwerte.js';
@@ -67,6 +68,8 @@ export function loadFmtData(dataDir: string): FmtData {
   const methodenmodell = fs.existsSync(path.join(dataDir, 'methodenmodell.json')) ? readJson<Methodenmodell>('methodenmodell.json') : undefined;
   // Wertebasierte Kettenwahl aus Stundenmerkmalen (Kettenfix 2026-12-17), optional.
   const kettenwerte = fs.existsSync(path.join(dataDir, 'kettenwerte.json')) ? readJson<Kettenwerte>('kettenwerte.json') : undefined;
+  // Vorschlag didaktischer Ansätze aus denselben Merkmalen (2026-12-26), optional.
+  const ansatzwerte = fs.existsSync(path.join(dataDir, 'ansatzwerte.json')) ? readJson<Ansatzwerte>('ansatzwerte.json') : undefined;
   // Methodenwahl aus Merkmalen (2026-12-25); ohne Datei ordnet nur das Ranking.
   const methodenwerte = fs.existsSync(path.join(dataDir, 'methodenwerte.json')) ? readJson<Methodenwerte>('methodenwerte.json') : undefined;
 
@@ -86,6 +89,7 @@ export function loadFmtData(dataDir: string): FmtData {
     kettenmodell,
     methodenmodell,
     kettenwerte,
+    ansatzwerte,
     methodenwerte,
     regeln,
     teilgruppen,

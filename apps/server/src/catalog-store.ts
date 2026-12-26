@@ -303,6 +303,10 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   const kwEinstellung = process.env.FMT_KETTENWERTE;
   if (kwEinstellung === 'aus') bundle.kettenwerte = undefined;
   else if (kwEinstellung) bundle.kettenwerte = JSON.parse(fs.readFileSync(kwEinstellung, 'utf8'));
+  // FMT_ANSATZWERTE: "aus" schlägt keine didaktischen Ansätze vor, ein Dateipfad lädt eine andere Gewichtstabelle.
+  const awEinstellung = process.env.FMT_ANSATZWERTE;
+  if (awEinstellung === 'aus') bundle.ansatzwerte = undefined;
+  else if (awEinstellung) bundle.ansatzwerte = JSON.parse(fs.readFileSync(awEinstellung, 'utf8'));
   // FMT_METHODENWERTE: "aus" ordnet Methoden ohne Stundenmerkmale, ein Dateipfad lädt eine andere Gewichtstabelle.
   const mwEinstellung = process.env.FMT_METHODENWERTE;
   if (mwEinstellung === 'aus') bundle.methodenwerte = undefined;

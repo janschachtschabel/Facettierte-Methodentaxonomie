@@ -103,3 +103,8 @@ Mögliche Erklärung für das Minus mit Haiku (Hinweis der unabhängigen Prüfun
 ist an Sonnets Lesungen gelernt, und Haiku liest anders. Ein Verfahren nennt Haiku in 473 von 710 Fällen, Sonnet in 708 (meist „keines“), eine Strittigkeit in 360 gegen 603.
 Bei Facharbeitsweise und Kompetenzbereich nennt umgekehrt Haiku öfter etwas. Wo beide einen Wert nennen, stimmen sie je Merkmal in 72 bis 87 % überein. Spätere Fassungen
 sollten an mehreren Lesern lernen und „keines“ wie eine fehlende Angabe behandeln, geprüft außerhalb des Testsatzes.
+
+## Nachtrag: Wer hat recht, wenn Musterlösung und Opus sich widersprechen?
+
+In 119 von 704 Testfällen nennt Opus eine Kette, die die Musterlösung nicht führt. Blind verglichen geben Fable 5.2 in 25 und Sonnet 5.6 in 23 von 40 Fällen Opus den Vorzug
+(`../widerspruch/ERGEBNIS.md`). Der Vorsprung ist nicht gesichert, aber die Musterlösung ist in diesen Fällen nicht der bessere Maßstab. Kein menschliches Urteil.

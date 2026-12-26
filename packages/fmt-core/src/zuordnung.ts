@@ -1,4 +1,5 @@
 import { modellDarf, modellKette } from './kettenmodell.js';
+import { ansatzVorschlaege } from './ansatzwerte.js';
 import { STUNDENMERKMALE, ZUSATZMERKMALE, werteKette } from './kettenwerte.js';
 import { modellUmordnen } from './methodenmodell.js';
 import { METHODENWERT_GRUND_MIN, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, stundeFuerWerte } from './methodenwerte.js';
@@ -4093,21 +4094,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // (etwa vom Sprachmodell der Nutzenden gelesen oder im Baukasten gewählt), wählt eine feste Gewichtstabelle die Kette
       // aus ihnen, der genannten Zielart und den genannten Lernhandlungen. Viele Werte dämpfen eine einzelne Fehlerkennung;
       // die tragenden Werte werden genannt. Ein genannter Zieltyp bleibt; eine aus dem Text gelesene Zielart zählt nicht mit.
+      const angaben = {
+        ...Object.fromEntries(STUNDENMERKMALE.map((m) => [m, given(anfrage[m]) ? String(anfrage[m]) : undefined])),
+        ...Object.fromEntries(ZUSATZMERKMALE.map((m) => [m, anfrage[m]])),
+        zielart: given(anfrage.zielart) && anfrage.zielartAusText !== true ? String(anfrage.zielart) : undefined,
+        handlung: given(anfrage.handlung) ? String(anfrage.handlung) : undefined,
+        handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined
+      };
       const werteWahl =
-        data.kettenwerte && !given(anfrage.zieltyp)
-          ? werteKette(
-            data.kettenwerte,
-            {
-              ...Object.fromEntries(STUNDENMERKMALE.map((m) => [m, given(anfrage[m]) ? String(anfrage[m]) : undefined])),
-              ...Object.fromEntries(ZUSATZMERKMALE.map((m) => [m, anfrage[m]])),
-              zielart: given(anfrage.zielart) && anfrage.zielartAusText !== true ? String(anfrage.zielart) : undefined,
-              handlung: given(anfrage.handlung) ? String(anfrage.handlung) : undefined,
-              handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined
-            },
-            (id) => chains.has(id),
-            anfrage.merkmalsverteilung
-          )
-          : null;
+        data.kettenwerte && !given(anfrage.zieltyp) ? werteKette(data.kettenwerte, angaben, (id) => chains.has(id), anfrage.merkmalsverteilung) : null;
       // Lernhandlungen tragen ihre Bezeichnung aus ZIELART_NACH_HANDLUNG (das Vokabular actions ist kein Schema hier).
       const grundText = ({ feld, wert }: { feld: string; wert: string }) =>
         `${FELD_BEZEICHNUNG[feld] ?? feld} „${feld === 'handlung' || feld === 'handlung2' ? (ZIELART_NACH_HANDLUNG[wert]?.label ?? wert) : label(feld, wert)}“`;
@@ -4272,8 +4267,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         return [{ id: k.id, label: k.label, p: Math.round(w.p * 1000) / 1000, gruende: w.gruende.map(grundText) }];
       });
       const grossformen = grossformenFuer(a, ketten.find((k) => k.id === res.kette?.id) ?? ketten[0], geplant);
+      const ansaetze = data.ansatzwerte ? ansatzVorschlaege(data.ansatzwerte, angaben, anfrage.merkmalsverteilung) : [];
       return Object.assign(head, res, {
         ...(grossformen.length ? { grossformen } : {}),
+        ...(ansaetze.length ? { ansatzVorschlaege: ansaetze.map((x) => ({ id: x.id, label: x.label, p: Math.round(x.p * 1000) / 1000, gruende: x.gruende.map(grundText) })) } : {}),
         weitereKetten: [...naechste, ...ketten.slice(1).filter((k) => !naechste.some((n) => n.id === k.id)).map((k) => ({ id: k.id, label: k.label }))],
         ...(werteWahl?.knapp && res.kette?.id === werteWahl.kette && naechste[0]?.id === werteWahl.weitere[0].kette ? { kettenWahlKnapp: true } : {}),
         ...mitNachweis(nachweisWunsch(a, ketten[0])),

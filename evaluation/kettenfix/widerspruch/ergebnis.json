@@ -1,0 +1,29 @@
+{
+ "fable": {
+  "gold": 15,
+  "opus": 25,
+  "gleich": 0,
+  "keine": 0,
+  "erste": 23,
+  "n": 40,
+  "anteil_opus_unter_entschiedenen": [
+   62.5,
+   47.5,
+   77.5
+  ]
+ },
+ "sonnet": {
+  "gold": 16,
+  "opus": 23,
+  "gleich": 1,
+  "keine": 0,
+  "erste": 19,
+  "n": 40,
+  "anteil_opus_unter_entschiedenen": [
+   59.0,
+   43.6,
+   74.4
+  ]
+ },
+ "gleiches_urteil": 29
+}

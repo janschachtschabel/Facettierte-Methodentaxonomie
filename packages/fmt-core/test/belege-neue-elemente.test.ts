@@ -23,7 +23,7 @@ const neue = fs
 
 const ansaetze = (
   JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt4', 'ansatzregister.json'), 'utf8')) as { ansaetze: Array<{ id: string; quelle?: string }> }
-).ansaetze.filter((a) => /Anlass: (Synthetische|WLO-Auswertung)/.test(a.quelle ?? ''));
+).ansaetze.filter((a) => /Anlass: (Synthetische|WLO-Auswertung|Messung)/.test(a.quelle ?? ''));
 
 const muster = (
   JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt4', 'ablaufmuster.json'), 'utf8')) as {
@@ -38,7 +38,7 @@ const NEUE_MUSTER = ['application_consolidation_transfer', 'comparison_individua
  * source of its own, but then it must say so: a method carries no finding (the app shows "keine Evidenz erfasst"), an
  * approach or pattern starts its source with "Fachquelle fehlt".
  */
-const belegtOderOffen = (quelle: string) => /\b(19|20)\d\d\b/.test(quelle.split(/Anlass: (?:Synthetische|WLO-Auswertung)/)[0]) || quelle.startsWith('Fachquelle fehlt');
+const belegtOderOffen = (quelle: string) => /\b(19|20)\d\d\b/.test(quelle.split(/Anlass: (?:Synthetische|WLO-Auswertung|Messung)/)[0]) || quelle.startsWith('Fachquelle fehlt');
 
 describe('Belege für Elemente aus synthetischen Unterrichtsplanungen', () => {
   it('findet die Elemente', () => {
