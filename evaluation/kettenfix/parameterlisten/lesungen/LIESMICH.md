@@ -1,11 +1,13 @@
 # Lesungen zum Messplan Parameterlisten (26.12.2026)
 
-Ohne Texte. `fall` ist die Kennung aus training-paket-2026-12-25 (bei KP die Ketten-ID). Kein Testfall und kein Fall mit dem Text eines
-Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutung.
+Ohne Texte. `fall` ist die Kennung aus training-paket-2026-12-25 (bei KP die Ketten-ID). Außer TZ, TZH und TK: kein Testfall und kein Fall
+mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutung.
 
 - alle: 2.518 Trainingsfälle (2.028 WLO, 490 geschriebene), dieselben wie bei den sieben Merkmalskandidaten.
 - dev (D1, D2): die 400 WLO-Fälle der Fehleranalyse vom 26.12.
 - stabil (S…): 200 Fälle aus alle, Zufall mit Seed 77.
+- TZ, TZH, TK: **die 710 Testfälle** (470 WLO, 240 geschriebene), Auftrag TEST-AUFTRAG.md. Nur zur Messung: nie ins Training, nichts
+  an ihnen auswählen. `anweisung-Z.md`: Z-AUFTRAG.md (acht Merkmale); TK mit anweisung-K.md (erste und zweite Kette).
 - Seeds: Mischung der sortierten Kennungen je Lauf.
 - `anweisung-K.md`: unverändert aus der getrennten Kettenlesung (38 Ketten). `anweisung-KP.md`: profil-AUFTRAG.md und darunter
   profil-erlaubt.json. `anweisung-N.md`: llm/neun-merkmale-grundlage-AUFTRAG.md. P1 bis P3: die Dateien im Ordner darüber.
@@ -25,6 +27,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | SP1.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 411 | 2026-12-26 17:02:55 | 2026-12-26 17:07:05 | 129784 (45762) | 0 | 0 | 59,0 % | `5d86450c64c8f8747f76f27bf1eace5f87e779b83b3206ef98e412b230950dc8` |
 | SP2.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 412 | 2026-12-26 17:07:48 | 2026-12-26 17:10:05 | 90592 (23118) | 0 | 0 | 59,0 % | `d930e7724c3a6549e07daff98e1130b31da318191c2a31a9e204b7a0e08056eb` |
 | SP3.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 413 | 2026-12-26 17:10:09 | 2026-12-26 17:11:32 | 90675 (21278) | 0 | 0 | 59,0 % | `dcf1d0e442b1b5f80a8051b05b1db26bb9b910fff2b760f9874eb1d9b1332a0f` |
+| D1.jsonl | 400 / 400 | claude-opus-5-6 | low | 20 | 501 | 2026-12-26 17:11:39 | 2026-12-26 17:19:59 | 286236 (78779) | 0 | 0 | 59,0 % | `eaf26c2d6e455a0f93957db96553daa7d3000946063002f7698e7ea293878dbc` |
 
 ## Anweisungen
 
@@ -36,6 +39,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | anweisung-P2.md | `0a33acd724997f1a4f5e14f1b8ba2ee8d87119cf5c24f017a4f69e84fdccb4ed` |
 | anweisung-P3.md | `5f90c29fbb63e9b77b27472f22ca6f013c86d12e4be9bf2216b12dd9e461c2e5` |
 | anweisung-N.md | `53154cfa4983f510a92163b2a5f062a3e6728db668ce4d3bd0a9a907c60a1c3c` |
+| anweisung-Z.md | `9f4a509013c48506876e1f0690ccf98e43f906551b67c4e43702438d72f78cbd` |
 
 ## Übereinstimmung der Zweitlesungen
 
@@ -509,3 +513,17 @@ Ohne zweite Wahl: 2,0 %
 | aufwand | 99,5 % | gering 1 (0,5 %) |
 | personal | 99,5 % | team 1 (0,5 %) |
 | vorliebe | 88,5 % | spielerisch 14 (7,0 %), bewegt 4 (2,0 %), ruhig 2 (1,0 %), offen 2 (1,0 %), strukturiert 1 (0,5 %) |
+
+### D1 (400 Zeilen)
+
+| Merkmal | ohne Angabe (Grundlage 0) | Werte |
+|---|---:|---|
+| ausgangspunkt | 0,0 % | sachfrage 171 (42,8 %), werk 53 (13,2 %), koennen 40 (10,0 %), vorhaben 38 (9,5 %), streitfrage 36 (9,0 %), erfahrung 29 (7,2 %), problemfall 28 (7,0 %), lernstand 5 (1,2 %) |
+| arbeitsgegenstand | 0,0 % | sachinformation 83 (20,8 %), versuch 50 (12,5 %), eigenes-produkt 49 (12,2 %), werk-medium 46 (11,5 %), quelle-daten 33 (8,2 %), fall-problem 33 (8,2 %), positionen 32 (8,0 %), aufgaben 28 (7,0 %), eigenes-erleben 23 (5,8 %), sprache 12 (3,0 %), ort-umgebung 5 (1,2 %), koerper 3 (0,8 %), eigenes-lernen 3 (0,8 %) |
+| hauptarbeitsform | 0,8 % | zuhoeren-erarbeiten 67 (16,8 %), gestalten-bauen 56 (14,0 %), lesen-deuten 48 (12,0 %), experimentieren 43 (10,8 %), diskutieren-abwaegen 33 (8,2 %), recherchieren-praesentieren 33 (8,2 %), rollenspiel-planspiel 25 (6,2 %), erkunden 23 (5,8 %), spielen-regeln 23 (5,8 %), ueben-anwenden 23 (5,8 %), austauschen-reflektieren 22 (5,5 %), sprechen-ueben 4 (1,0 %) |
+| stundenprodukt | 8,0 % | ergebnissicherung 148 (37,0 %), eigenes-werk 85 (21,2 %), urteil 66 (16,5 %), loesung 52 (13,0 %), keines 44 (11,0 %), gemeinsames-vorhaben 5 (1,2 %) |
+| stundenfunktion | 4,5 % | erarbeitung 301 (75,2 %), ueben 28 (7,0 %), vertiefung 24 (6,0 %), einfuehrung 24 (6,0 %), transfer 21 (5,2 %), pruefungsvorbereitung 1 (0,2 %), diagnose 1 (0,2 %) |
+| sozialform | 17,8 % | gruppen-gleich 115 (28,8 %), einzeln 115 (28,8 %), plenum 79 (19,8 %), gruppen-arbeitsteilig 49 (12,2 %), partner 38 (9,5 %), stationen 4 (1,0 %) |
+| vorlauf | 0,2 % | keiner 398 (99,5 %), selbstlernphase 2 (0,5 %) |
+| zielart | 0,2 % | konzepte 150 (37,5 %), urteilen 59 (14,8 %), rezeption 36 (9,0 %), prozeduren 34 (8,5 %), gestalten 34 (8,5 %), erfahrung 31 (7,8 %), fakten 27 (6,8 %), problemloesen 16 (4,0 %), simulation 9 (2,2 %), bewegung 3 (0,8 %), handlung 1 (0,2 %) |
+| handlung | 3,0 % | act.analyse 60 (15,0 %), act.investigate 51 (12,8 %), act.create 47 (11,8 %), act.judge 30 (7,5 %), act.explain 25 (6,2 %), act.compare 24 (6,0 %), act.justify 23 (5,8 %), act.execute_procedure 22 (5,5 %), act.explore 19 (4,8 %), act.recall 15 (3,8 %), act.read 13 (3,2 %), act.describe 12 (3,0 %), act.write 11 (2,8 %), act.listen_watch 10 (2,5 %), act.negotiate 9 (2,2 %), act.perform_artistic 8 (2,0 %), act.observe 6 (1,5 %), act.present 6 (1,5 %), act.plan 4 (1,0 %), act.perform_movement 3 (0,8 %), act.ask 2 (0,5 %) |
