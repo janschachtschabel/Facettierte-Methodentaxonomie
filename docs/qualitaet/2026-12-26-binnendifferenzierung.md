@@ -50,5 +50,17 @@ Ob die neuen Hilfen besser sind, wurde nicht gemessen, nur an drei Methoden durc
 
 ## Offen
 
-- Ein Wert für „braucht Anschauung“ (konkret, bildlich, formal) fehlt in der Taxonomie.
 - Merkmale für das nächste Training: Thread „Merkmale für alle Elemente auswählen“.
+
+## Nachtrag: Teilgruppe „Braucht Anschauung“
+
+Von Jan am 26.12.2026 entschieden: aufnehmen, aber nur zum Anklicken. Aus freiem Text wird der Bedarf nicht gelesen.
+
+- **Taxonomie:** Die Differenzierungsmatrix hat die neue Kategorie `anschauung` mit dem Wert `anschauung-noetig` (jetzt 116 Ausprägungen). Ihre Zeile folgt aus `data/elementmerkmale.json`: Bilder, Videos und Modelle +2, alle anderen Maßnahmen 0. Dazu kommt die Zeile `anschauung` in `data/teilgruppen.json` (Antwort „Hilfe“, Grundlage S).
+- **Hilfe je Methode**, abhängig davon, wie die Methode arbeitet:
+  - Lernende handeln schon am Gegenstand (`repraesentation: enaktiv`): Gesehenes in eine Skizze und dann in Begriff oder Formel übersetzen.
+  - Lernende arbeiten allein, zu zweit oder in Gruppen, aber nicht am Gegenstand: Material zum Anfassen oder ein Modell an den Platz geben.
+  - Die Methode läuft ganz oder teilweise im Plenum: Bild, Skizze oder Modell mitzeigen.
+- **Behobener Fehler:** Unter „Szenario prüfen“ blieben die Knöpfe für klare Schritte, langsames und schnelles Arbeiten, Sehen, Hören und Motorik ohne Markierung, und die meisten dieser Textbausteine wurden nicht als Teilgruppe gelesen. Jeder Baustein steht jetzt für genau seine Vorlage.
+
+Die Hilfen sind gesetzt. Ob sie Lernenden nützen, ist nicht gemessen.

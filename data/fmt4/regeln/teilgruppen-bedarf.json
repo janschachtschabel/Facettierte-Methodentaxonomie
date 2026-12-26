@@ -1,6 +1,6 @@
 {
   "id": "teilgruppen_bedarf",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "stand": "2026-12-26",
   "status": "Setzung der App-Umsetzung, ungeprüft",
   "bedeutung": "Zuordnung zwischen der vorhandenen Binnendifferenzierung der App (data/teilgruppen.json, Binnendifferenzierungsmatrix, eigene Angaben der Gruppe) und der Prüfung der Binnendifferenzierung in FMT 3.0 (Entscheidung D7). Setzung der App-Umsetzung, ungeprüft: nicht Teil des Referenzpakets, nicht fachlich kuratiert. Einträge mit „pruefen“ sind vorsichtig eingestuft und zur fachlichen Durchsicht vorgemerkt.",
@@ -48,6 +48,10 @@
       "arbeitet-schnell": {
         "ausserhalb": true,
         "grund": "Arbeitstempo"
+      },
+      "anschauung": {
+        "ausserhalb": true,
+        "grund": "Zugang zu abstrakten Inhalten"
       },
       "motivation-interesse": {
         "ausserhalb": true,
@@ -125,6 +129,10 @@
       "denkverarbeitung-schnell": {
         "ausserhalb": true,
         "grund": "Arbeitstempo"
+      },
+      "anschauung-noetig": {
+        "ausserhalb": true,
+        "grund": "Zugang zu abstrakten Inhalten"
       },
       "arbeitsformen-einzel": {
         "ausserhalb": true,
@@ -1840,6 +1848,26 @@
       },
       "methode:loesungsbeispiel": {
         "name": "Ausgearbeitetes Lösungsbeispiel und gestufte Tippkarten, die sich die Gruppe bei Bedarf holt",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "methode:modell": {
+        "name": "Material zum Anfassen oder Modell am Platz: erst damit handeln, dann in Worten oder Zeichen festhalten",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "anderer Zugang zum selben Inhalt; ob das Material eine verlangte Darstellung vorwegnimmt, hängt am Ziel"
+      },
+      "methode:bild": {
+        "name": "Bild, Skizze oder Modell zeigen und jeden Begriff daran festmachen",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "anderer Zugang zum selben Inhalt; ob das Material eine verlangte Darstellung vorwegnimmt, hängt am Ziel"
+      },
+      "methode:bruecke": {
+        "name": "Gesehenes und Getanes gemeinsam in eine Skizze und dann in Begriff oder Formel übersetzen",
         "art": "unterstuetzung",
         "typ": "support.guidance",
         "uebernimmt": []
