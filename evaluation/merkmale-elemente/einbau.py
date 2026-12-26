@@ -3,7 +3,8 @@ import json
 from auswerten import HIER
 
 HINWEIS = ('Merkmale der Methoden, Großmethoden, Ansätze, Abläufe, Hilfen und Teilgruppen. Zwei Lesungen durch ein Sprachmodell, Widersprüche von einem '
-           'zweiten Sprachmodell entschieden, nicht von Menschen geprüft. Ohne Zeichen: Kern, +: möglich, -: passt nicht. Nur Anzeige, ohne Wirkung auf Suche und Planung.')
+           'zweiten Sprachmodell entschieden, nicht von Menschen geprüft. Nur Anzeige, ohne Wirkung auf Suche und Planung.')
+ZEICHEN = 'Ohne Zeichen: gehört zum Kern. +: möglich. -: gehört eher nicht dazu.'
 
 
 def eintrag(m):
@@ -24,13 +25,13 @@ def baue(endstand, katalog):
             if liste and not z['strittig']:
                 elemente.setdefault(e, {})[k] = liste
     genutzt = {k for m in elemente.values() for k in m}
-    return {'hinweis': HINWEIS, 'merkmale': [eintrag(m) for m in katalog if m['id'] in genutzt], 'elemente': elemente}
+    return {'hinweis': HINWEIS, 'zeichen': ZEICHEN, 'merkmale': [eintrag(m) for m in katalog if m['id'] in genutzt], 'elemente': elemente}
 
 
 if __name__ == '__main__':
     aus = baue(json.loads((HIER / 'endstand.json').read_text()), json.loads((HIER / 'katalog.json').read_text())['merkmale'])
     ziel = HIER.parents[1] / 'data/elementmerkmale.json'
-    kopf = json.dumps({k: aus[k] for k in ('hinweis', 'merkmale')}, ensure_ascii=False, indent=1)[:-2]
+    kopf = json.dumps({k: aus[k] for k in ('hinweis', 'zeichen', 'merkmale')}, ensure_ascii=False, indent=1)[:-2]
     zeilen = ',\n'.join(f'  {json.dumps(e)}: {json.dumps(m, ensure_ascii=False)}' for e, m in aus['elemente'].items())
     ziel.write_text(f'{kopf},\n "elemente": {{\n{zeilen}\n }}\n}}\n')
     json.loads(ziel.read_text())

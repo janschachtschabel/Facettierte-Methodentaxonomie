@@ -68,6 +68,7 @@ describe('API-Seite: Vokabular, Suche und Prüfungen oben, Ablaufplanung darunte
       .map((z) => z.querySelector('td > code')?.textContent);
     expect(pfade).toEqual([
       'GET /api/stundenmerkmale',
+      'GET /api/elementmerkmale/:element',
       'GET /api/vocabularies',
       'GET /api/vocabularies/:id',
       'POST /api/terms',

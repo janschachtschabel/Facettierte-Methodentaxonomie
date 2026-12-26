@@ -15,6 +15,7 @@ import {
   type Baustein,
   type Begriffsaufloesung,
   type CatalogBundle,
+  type Elementmerkmale,
   type FmtData,
   type FmtMatcher,
   type FmtSearch,
@@ -93,6 +94,8 @@ export interface CatalogStore {
   vokabular: fmt4.Vokabulardienst;
   /** Ablaufmuster und didaktische Ansätze mit Klartext (aus dist-data/muster.data.json). */
   muster: fmt4.MusterAnsicht;
+  /** Merkmale der Elemente (aus dist-data/elementmerkmale.data.json); nur Anzeige, fehlt ohne Datei. */
+  elementmerkmale?: Elementmerkmale;
 }
 
 export interface SuchkernStore {
@@ -470,6 +473,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
       },
       methodeName: (kennung) => blocksById.get(kennung)?.name
     }),
+    ...(fs.existsSync(path.join(distDataDir, 'elementmerkmale.data.json')) ? { elementmerkmale: JSON.parse(read('elementmerkmale.data.json')) as Elementmerkmale } : {}),
     bausteineJsonld,
     beispieleJsonld
   };

@@ -154,6 +154,14 @@ export const SUCHE_ENDPUNKTE: Array<[string, ReactNode]> = [
     </>
   ],
   [
+    'GET /api/elementmerkmale/:element',
+    <>
+      Merkmale einer Methode, Großmethode, eines Ansatzes, Ablaufs, einer Hilfe oder Teilgruppe: was zum Kern gehört, was möglich ist und was eher nicht dazugehört
+      (z. B. <code>methode:abc-liste</code>, <code>ansatz:spielbasiert</code>). Von Sprachmodellen bestimmt, nur Anzeige. Ohne Element kommen alle Merkmale
+      mit Fragen und Werten; über MCP <code>get_methods</code> mit <code>umfang: "merkmale"</code>.
+    </>
+  ],
+  [
     'GET /api/vocabularies',
     <>
       Übersicht: Anfragefelder und Facetten mit Vokabular-ID und Anzahl der Werte (wie <code>describe_vocabulary</code> ohne{' '}
