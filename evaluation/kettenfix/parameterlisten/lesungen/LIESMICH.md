@@ -21,6 +21,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | P2.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 312 | 2026-12-26 15:52:54 | 2026-12-26 16:06:40 | 1136316 (307083) | 0 | 0 | 58,0 % | `d052c4ab0a63619981af3c216fb1aa411baa1762ba7f66abcc24e6799509f012` |
 | P3.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 313 | 2026-12-26 16:07:05 | 2026-12-26 16:20:21 | 1114008 (260608) | 0 | 0 | 58,0 % | `0f43229e5fa90376527b509d43ec4db9dde543e3169bcd4a4c5e43a34e8ccef3` |
 | N.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 20 | 321 | 2026-12-26 16:20:26 | 2026-12-26 17:01:41 | 1745009 (458472) | 0 | 0 | 59,0 % | `a75e9f5196033d678bb9a7e4ae3e96ad7ace80ae63710b960c7c45f5cd1f6b65` |
+| SK.jsonl | 200 / 200 | claude-opus-5-6 | low | 20 | 401 | 2026-12-26 17:01:48 | 2026-12-26 17:02:49 | 93756 (8259) | 0 | 0 | 59,0 % | `f4e0b07e30c880d68710000bd45badb6e3ad2c781c6c8af2e0af3f2e583ad7a8` |
 
 ## Anweisungen
 
@@ -34,6 +35,13 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | anweisung-N.md | `53154cfa4983f510a92163b2a5f062a3e6728db668ce4d3bd0a9a907c60a1c3c` |
 
 ## Übereinstimmung der Zweitlesungen
+
+### K gegen SK (200 Fälle)
+
+| Merkmal | gleich | Kappa |
+|---|---:|---:|
+| kette | 91,0 % | 0,90 |
+| zweite | 70,0 % | 0,68 |
 
 ### KP1 gegen KP2
 
@@ -321,3 +329,48 @@ Ohne zweite Wahl: 2,2 %
 | vorlauf | 8,2 % | keiner 2491 (98,9 %), selbstlernphase 27 (1,1 %) |
 | zielart | 5,4 % | konzepte 845 (33,6 %), prozeduren 343 (13,6 %), urteilen 287 (11,4 %), erfahrung 218 (8,7 %), rezeption 209 (8,3 %), gestalten 198 (7,9 %), fakten 127 (5,0 %), problemloesen 92 (3,7 %), handlung 78 (3,1 %), simulation 64 (2,5 %), bewegung 40 (1,6 %), kondition 17 (0,7 %) |
 | handlung | 9,9 % | act.investigate 325 (12,9 %), act.analyse 295 (11,7 %), act.create 289 (11,5 %), act.explain 280 (11,1 %), act.execute_procedure 261 (10,4 %), act.judge 167 (6,6 %), act.justify 105 (4,2 %), act.describe 95 (3,8 %), act.compare 85 (3,4 %), act.negotiate 75 (3,0 %), act.explore 72 (2,9 %), act.write 64 (2,5 %), act.listen_watch 60 (2,4 %), act.recall 58 (2,3 %), act.perform_movement 51 (2,0 %), act.perform_artistic 51 (2,0 %), act.read 51 (2,0 %), act.observe 41 (1,6 %), act.plan 36 (1,4 %), act.present 16 (0,6 %), act.give_feedback 14 (0,6 %), act.translate 11 (0,4 %), act.ask 10 (0,4 %), act.monitor_adjust 6 (0,2 %) |
+
+### SK (200 Zeilen)
+
+Ohne zweite Wahl: 2,0 %
+
+| Kette | erste Wahl | zweite Wahl |
+|---|---:|---:|
+| konzeptaufbau | 22 (11,0 %) | 20 (10,0 %) |
+| prozedur | 7 (3,5 %) | 14 (7,0 %) |
+| problemloesen | 6 (3,0 %) | 9 (4,5 %) |
+| faktenwissen | 3 (1,5 %) | 4 (2,0 %) |
+| fuenf-e | 1 (0,5 %) | 10 (5,0 %) |
+| pbl-siebensprung | 1 (0,5 %) | 0 (0,0 %) |
+| direkte-instruktion | 1 (0,5 %) | 5 (2,5 %) |
+| kooperatives-lernen | 8 (4,0 %) | 15 (7,5 %) |
+| produktion | 17 (8,5 %) | 12 (6,0 %) |
+| projektlernen | 1 (0,5 %) | 9 (4,5 %) |
+| urteilsbildung | 10 (5,0 %) | 11 (5,5 %) |
+| fertigkeit-bewegung | 3 (1,5 %) | 3 (1,5 %) |
+| kondition-training | 1 (0,5 %) | 0 (0,0 %) |
+| vollstaendige-handlung | 3 (1,5 %) | 2 (1,0 %) |
+| experiment | 22 (11,0 %) | 3 (1,5 %) |
+| sprechen | 2 (1,0 %) | 3 (1,5 %) |
+| text-medienanalyse | 7 (3,5 %) | 21 (10,5 %) |
+| diagnostizieren-foerdern | 2 (1,0 %) | 0 (0,0 %) |
+| spielbasiert | 15 (7,5 %) | 4 (2,0 %) |
+| design-zyklus | 3 (1,5 %) | 7 (3,5 %) |
+| erfahrung | 8 (4,0 %) | 9 (4,5 %) |
+| simulation | 6 (3,0 %) | 4 (2,0 %) |
+| rezeption | 12 (6,0 %) | 3 (1,5 %) |
+| aufgabenbasiert | 1 (0,5 %) | 1 (0,5 %) |
+| quellenarbeit | 17 (8,5 %) | 5 (2,5 %) |
+| peer-review-feedback | 3 (1,5 %) | 0 (0,0 %) |
+| pruefungsvorbereitung | 2 (1,0 %) | 0 (0,0 %) |
+| flipped-qa | 1 (0,5 %) | 0 (0,0 %) |
+| sel-regulation | 0 (0,0 %) | 1 (0,5 %) |
+| erkundung | 2 (1,0 %) | 1 (0,5 %) |
+| recherche | 8 (4,0 %) | 2 (1,0 %) |
+| auftakt | 1 (0,5 %) | 2 (1,0 %) |
+| entscheiden | 0 (0,0 %) | 2 (1,0 %) |
+| anwendung-sicherung-transfer | 2 (1,0 %) | 7 (3,5 %) |
+| abgleich-einzelpruefung | 0 (0,0 %) | 2 (1,0 %) |
+| diagnose-nachsteuerung | 0 (0,0 %) | 1 (0,5 %) |
+| sicherung-vor-anwendung | 2 (1,0 %) | 4 (2,0 %) |
+| angebot-unter-drei | 0 (0,0 %) | 0 (0,0 %) |
