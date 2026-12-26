@@ -8,7 +8,13 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 - stabil (S…): 200 Fälle aus alle, Zufall mit Seed 77.
 - TZ, TZH, TK: **die 710 Testfälle** (470 WLO, 240 geschriebene), Auftrag TEST-AUFTRAG.md. Nur zur Messung: nie ins Training, nichts
   an ihnen auswählen. `anweisung-Z.md`: Z-AUFTRAG.md (acht Merkmale); TK mit anweisung-K.md (erste und zweite Kette).
-- rahmen: 2.518 Trainingsfälle, Schulform, Jahrgang und Zeit aus festen Mustern im Text (`rahmen_lesen.py`), kein Modell.
+- HP1, HP2, HP3, HS6, HS7, HN (Haiku an Trainingsfällen): Teil A die 400 dev-Fälle (ohne HN, dort liegt D2 vor), Teil B 1.000 weitere
+  aus alle ohne dev (random.Random(711).sample). HP wie P1 bis P3. `anweisung-S6.md`: die sechs Merkmale, wie bei merkmale-uebrige.
+  `anweisung-S7.md`: die sieben Merkmalskandidaten (anweisung-A.md der Trainingslesung). HN: anweisung-N.md.
+- HZ: nach der Formprobe auf neuen Auftrag abgebrochen (15 von 2.518), durch die Läufe oben ersetzt.
+- HM, SM, M (Block M, Merkmale für Methoden; Auftrag und Werte: Branch janschachtschabel/project-thread-ws62by, 74747f5b,
+  evaluation/methodenwahl/merkmale/, hier `anweisung-M.md`): HM die 400 dev-Fälle mit Haiku, SM die 200 Fälle von SP1 und M alle 2.518
+  mit Sonnet.
 - Seeds: Mischung der sortierten Kennungen je Lauf.
 - `anweisung-K.md`: unverändert aus der getrennten Kettenlesung (38 Ketten). `anweisung-KP.md`: profil-AUFTRAG.md und darunter
   profil-erlaubt.json. `anweisung-N.md`: llm/neun-merkmale-grundlage-AUFTRAG.md. P1 bis P3: die Dateien im Ordner darüber.
@@ -33,6 +39,13 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | TZ.jsonl (Testfälle) | 710 / 710 | claude-sonnet-5-6 | low | 15 | 601 | 2026-12-26 17:36:54 | 2026-12-26 17:43:36 | 397732 (96625) | 0 | 0 | 60,0 % | `ba9d2b3e1415bf8c89e5fc4ac5ba6b3c81205b7c678eaa550a090a717ff49707` |
 | TZH.jsonl (Testfälle) | 710 / 710 | claude-haiku-5-5 | low | 15 | 602 | 2026-12-26 17:43:40 | 2026-12-26 17:48:24 | 513345 (204632) | 16 | 0 | 60,0 % | `7b360ccd82d73d3221ce752000cbb357ebac1f6963869dfb8f1239a247974689` |
 | TK.jsonl (Testfälle) | 710 / 710 | claude-opus-5-6 | low | 20 | 603 | 2026-12-26 17:48:27 | 2026-12-26 17:51:10 | 395153 (29537) | 0 | 0 | 60,0 % | `23122dcea2bcda43cad79471428cb1e99c3053c66e491e4bb63158c0c04a652d` |
+| HZ.jsonl | 15 / 2518 | claude-haiku-5-5 | low | 15 | 702 | 2026-12-26 19:26:18 | 2026-12-26 19:26:45 | 11076 (6086) | 0 | 0 | 61,0 % | `2228c8627a8b5db3d488ff884bd8da020bfa8e3322ecb426ce068ea6be667337` |
+| HP1.jsonl | 400 / 400 | claude-haiku-5-5 | low | 15 | 721 | 2026-12-26 19:28:01 | 2026-12-26 19:37:43 | 379623 (208050) | 2 | 0 | 62,0 % | `f17f4cd370ad1d799e837dbdde56c128805d24264f7171d4ffd4b1bad1b914c0` |
+| HP2.jsonl | 400 / 400 | claude-haiku-5-5 | low | 15 | 722 | 2026-12-26 19:37:47 | 2026-12-26 19:44:42 | 261941 (117193) | 23 | 0 | 62,0 % | `d1d739af783e6c4bd39377b7733b8405c329caa7e57d3b7543d26260d3a78c10` |
+| HP3.jsonl | 400 / 400 | claude-haiku-5-5 | low | 15 | 723 | 2026-12-26 19:44:47 | 2026-12-26 19:49:20 | 268445 (99608) | 77 | 0 | 62,0 % | `abd73e13f6f1e5bf70ed0d61a38769405435a355c2238da1af585eba0a95ce78` |
+| HS6.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 724 | 2026-12-26 19:49:24 | 2026-12-26 19:55:02 | 389253 (255080) | 10 | 0 | 62,0 % | `0ee12e76a0741c21d9f00b644dd9d237ff3fab6f77bdbd2554b1127cd5acaa36` |
+| HS7.jsonl | 400 / 400 | claude-haiku-5-5 | low | 20 | 725 | 2026-12-26 19:55:06 | 2026-12-26 19:57:34 | 217449 (94292) | 9 | 0 | 62,0 % | `749035197113438a668e0a22b3bff46abb8e3ffc9349dc206faefc45abc98b86` |
+| HM.jsonl | 400 / 400 | claude-haiku-5-5 | low | 15 | 733 | 2026-12-26 19:39:54 | 2026-12-26 20:01:12 | 314914 (147281) | 8 | 0 | 62,0 % | `b4ba0de1f365ffe76d8dae41f79ff34b86f8af381dcc358710e839cb7c508247` |
 
 ## Anweisungen
 
@@ -45,6 +58,9 @@ mit dem Text eines Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten i
 | anweisung-P3.md | `5f90c29fbb63e9b77b27472f22ca6f013c86d12e4be9bf2216b12dd9e461c2e5` |
 | anweisung-N.md | `53154cfa4983f510a92163b2a5f062a3e6728db668ce4d3bd0a9a907c60a1c3c` |
 | anweisung-Z.md | `9f4a509013c48506876e1f0690ccf98e43f906551b67c4e43702438d72f78cbd` |
+| anweisung-S6.md | `a71fb5e45123925054fe45bc3c61066bef50b7cb086ee73cf1cc7010fcbfd5b6` |
+| anweisung-S7.md | `fd83b8e544cb83f18774a5eaa9ea7eebe8e604b8dfdc4fb46e0a039a928b56f3` |
+| anweisung-M.md | `3a91837f1e129bf13b75c704440b0196e7ca07c23e49e547e01d6b71642f3609` |
 
 ## Übereinstimmung der Zweitlesungen
 
@@ -618,6 +634,142 @@ Ohne zweite Wahl: 4,1 %
 | sicherung-vor-anwendung | 5 (0,7 %) | 15 (2,1 %) |
 | angebot-unter-drei | 0 (0,0 %) | 0 (0,0 %) |
 
+### HZ (15 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| lernprozess | 0,0 % | begriffsaufbau 5 (33,3 %), fertigkeit 4 (26,7 %), urteilen 2 (13,3 %), erfahrung 2 (13,3 %), werkverstehen 1 (6,7 %), gestalten 1 (6,7 %) |
+| wissensart | 0,0 % | konzept 8 (53,3 %), fakten 3 (20,0 %), verfahren 2 (13,3 %), koerperlich 2 (13,3 %) |
+| kompetenzbereich | 0,0 % | kommunikation 5 (33,3 %), fachwissen 5 (33,3 %), gestaltung 3 (20,0 %), bewertung 2 (13,3 %) |
+| facharbeitsweise | 0,0 % | recherche 3 (20,0 %), bewegungspraxis 2 (13,3 %), textarbeit 2 (13,3 %), sprachpraxis 2 (13,3 %), quellenarbeit 1 (6,7 %), gespraech 1 (6,7 %), spiel 1 (6,7 %), experiment 1 (6,7 %), werken-gestalten 1 (6,7 %), modellieren 1 (6,7 %) |
+| strittigkeit | 40,0 % | deutbar 5 (33,3 %), unstrittig 3 (20,0 %), strittig 1 (6,7 %) |
+| diskurs | 6,7 % | austausch 8 (53,3 %), argumentieren 4 (26,7 %), keiner 2 (13,3 %) |
+| praxis | 0,0 % | theoretisch 8 (53,3 %), nachgestellt 5 (33,3 %), praktisch 2 (13,3 %) |
+| verfahren | 80,0 % | spiel 3 (20,0 %) |
+
+### HP1 (400 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| lernprozess | 0,5 % | begriffsaufbau 132 (33,0 %), urteilen 62 (15,5 %), werkverstehen 50 (12,5 %), fertigkeit 46 (11,5 %), erfahrung 43 (10,8 %), problemloesen 33 (8,2 %), gestalten 24 (6,0 %), miteinander 5 (1,2 %), strategie 3 (0,8 %) |
+| wissensart | 2,5 % | konzept 211 (52,8 %), haltung 76 (19,0 %), verfahren 54 (13,5 %), fakten 35 (8,8 %), strategie 9 (2,2 %), koerperlich 5 (1,2 %) |
+| anforderungsbereich | 3,0 % | zwei 248 (62,0 %), drei 82 (20,5 %), eins 58 (14,5 %) |
+| kompetenzbereich | 1,0 % | fachwissen 133 (33,2 %), erkenntnisgewinnung 76 (19,0 %), bewertung 65 (16,2 %), personal-sozial 45 (11,2 %), kommunikation 45 (11,2 %), gestaltung 32 (8,0 %) |
+| facharbeitsweise | 8,5 % | textarbeit 93 (23,2 %), experiment 50 (12,5 %), recherche 39 (9,8 %), quellenarbeit 35 (8,8 %), werken-gestalten 34 (8,5 %), gespraech 32 (8,0 %), spiel 32 (8,0 %), modellieren 23 (5,8 %), sprachpraxis 13 (3,2 %), rechnen-beweisen 7 (1,8 %), bewegungspraxis 6 (1,5 %), berufspraxis 2 (0,5 %) |
+| aktivitaet | 1,0 % | konstruktiv 152 (38,0 %), interaktiv 118 (29,5 %), aktiv 97 (24,2 %), aufnehmend 29 (7,2 %) |
+| rolle | 67,5 % | begleiten 64 (16,0 %), moderieren 30 (7,5 %), anleiten 20 (5,0 %), erklaeren 16 (4,0 %) |
+| input | 72,8 % | kurz 60 (15,0 %), keiner 45 (11,2 %), ausfuehrlich 4 (1,0 %) |
+| uebung | 78,2 % | keine 32 (8,0 %), wiederholt 30 (7,5 %), einmal 25 (6,2 %) |
+| transfer | 75,2 % | aehnlich 50 (12,5 %), keiner 27 (6,8 %), neu 22 (5,5 %) |
+| komplexitaet | 51,5 % | mehrschrittig 90 (22,5 %), vernetzt 72 (18,0 %), einfach 32 (8,0 %) |
+| kreativitaet | 66,5 % | eigenes 69 (17,2 %), wiedergabe 38 (9,5 %), abwandlung 27 (6,8 %) |
+| perspektiven | 57,2 % | mehrere 112 (28,0 %), rollenuebernahme 34 (8,5 %), eine 25 (6,2 %) |
+| strittigkeit | 60,0 % | deutbar 62 (15,5 %), strittig 58 (14,5 %), unstrittig 40 (10,0 %) |
+| diskurs | 40,8 % | austausch 147 (36,8 %), argumentieren 54 (13,5 %), keiner 36 (9,0 %) |
+| reflexion | 75,2 % | keine 39 (9,8 %), ergebnis 35 (8,8 %), vorgehen 25 (6,2 %) |
+| entdeckbarkeit | 55,8 % | erschliessbar 131 (32,8 %), setzung 46 (11,5 %) |
+| praxis | 33,5 % | theoretisch 129 (32,2 %), praktisch 67 (16,8 %), nachgestellt 65 (16,2 %), echt 5 (1,2 %) |
+| produktart | 24,0 % | notiz 58 (14,5 %), urteil 52 (13,0 %), praesentation 39 (9,8 %), loesung 37 (9,2 %), text 37 (9,2 %), keines 29 (7,2 %), digital 21 (5,2 %), werkstueck 20 (5,0 %), auffuehrung 11 (2,8 %) |
+
+### HP2 (400 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| granularitaet | 23,8 % | einzelstunde 173 (43,2 %), doppelstunde 87 (21,8 %), mehrere-termine 20 (5,0 %), teilstunde 20 (5,0 %), projekt 5 (1,2 %) |
+| stoffumfang | 0,8 % | thema 274 (68,5 %), einzelaspekt 110 (27,5 %), themenfeld 13 (3,2 %) |
+| anwendungsfeld | 2,5 % | gesellschaft 138 (34,5 %), keiner 137 (34,2 %), alltag 94 (23,5 %), beruf 21 (5,2 %) |
+| aufhaenger | 18,8 % | auftrag 122 (30,5 %), geschichte 58 (14,5 %), leitfrage 55 (13,8 %), keiner 53 (13,2 %), phaenomen 37 (9,2 %) |
+| erfahrungslernen | 20,2 % | ausprobieren 179 (44,8 %), erleben 80 (20,0 %), keines 60 (15,0 %) |
+| aktivierung | 59,2 % | ja 114 (28,5 %), nein 49 (12,2 %) |
+| fehlvorstellungen | 93,5 % | ja 18 (4,5 %), nein 8 (2,0 %) |
+| unterstuetzung | 47,5 % | hilfen 179 (44,8 %), gering 26 (6,5 %), eng 5 (1,2 %) |
+| differenzierung | 55,2 % | keine 103 (25,8 %), individuell 49 (12,2 %), niveaus 27 (6,8 %) |
+| heterogenitaet | 88,8 % | aehnlich 23 (5,8 %), verschieden 22 (5,5 %) |
+| selbststaendigkeit | 47,0 % | mittel 147 (36,8 %), hoch 51 (12,8 %), gering 14 (3,5 %) |
+| rueckmeldung | 43,0 % | peer 122 (30,5 %), selbst 73 (18,2 %), lehrkraft 33 (8,2 %) |
+| affektives-ziel | 64,8 % | haltung 94 (23,5 %), interesse 23 (5,8 %), gemeinschaft 13 (3,2 %), selbstvertrauen 9 (2,2 %), keines 2 (0,5 %) |
+| sprachanforderung | 23,5 % | argumentation 112 (28,0 %), gering 90 (22,5 %), fachsprache 76 (19,0 %), viel-text 28 (7,0 %) |
+| konzentration | 57,2 % | kurz 101 (25,2 %), lang 70 (17,5 %) |
+| motivation | 90,8 % | hoch 33 (8,2 %), gering 4 (1,0 %) |
+
+### HP3 (400 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| verfahren | 22,0 % | keines 147 (36,8 %), experiment 42 (10,5 %), kooperativ 38 (9,5 %), spiel 29 (7,2 %), rollenspiel 12 (3,0 %), projekt 11 (2,8 %), debatte 9 (2,2 %), anderes 7 (1,8 %), vortrag 6 (1,5 %), stationen 6 (1,5 %), erkundung 2 (0,5 %), flipped 2 (0,5 %), schreibwerkstatt 1 (0,2 %) |
+| phasenfolge | 19,5 % | teilweise 185 (46,2 %), keine 118 (29,5 %), vollstaendig 19 (4,8 %) |
+| arbeitsteilung | 24,2 % | gleich 232 (58,0 %), geteilt 71 (17,8 %) |
+| zerlegbarkeit | 53,8 % | teilbar 103 (25,8 %), ganz 82 (20,5 %) |
+| lernort | 48,0 % | klassenraum 136 (34,0 %), fachraum 40 (10,0 %), online 17 (4,2 %), aussen 12 (3,0 %), bewegungsraum 3 (0,8 %) |
+| material | 8,5 % | digital 101 (25,2 %), text 89 (22,2 %), bild-film 63 (15,8 %), gegenstaende 59 (14,8 %), karten-spiel 19 (4,8 %), ohne 18 (4,5 %), aufgaben 17 (4,2 %) |
+| gruppengroesse | 23,2 % | einzeln 111 (27,8 %), klein 101 (25,2 %), klasse 95 (23,8 %) |
+| gruppensituation | 80,2 % | vertraut 56 (14,0 %), neu 21 (5,2 %), konflikt 2 (0,5 %) |
+| nachbereitung | 91,8 % | ja 25 (6,2 %), nein 8 (2,0 %) |
+| oeffentlichkeit | 67,2 % | klasse 85 (21,2 %), niemand 43 (10,8 %), oeffentlich 3 (0,8 %) |
+| vorgaben | 98,0 % | lehrplan 7 (1,8 %), pruefung 1 (0,2 %) |
+| foerderbedarf | 98,5 % | ja 6 (1,5 %) |
+| sicherheit | 96,2 % | ja 13 (3,2 %), nein 2 (0,5 %) |
+| aufwand | 98,0 % | gering 4 (1,0 %), hoch 4 (1,0 %) |
+| personal | 97,5 % | team 10 (2,5 %) |
+| vorliebe | 89,2 % | spielerisch 22 (5,5 %), offen 10 (2,5 %), bewegt 6 (1,5 %), strukturiert 4 (1,0 %), ruhig 1 (0,2 %) |
+
+### HS6 (400 Zeilen)
+
+| Merkmal | ohne Angabe (null) | Werte (bei Listen jeder Wert) |
+|---|---:|---|
+| lernzielniveau | 1,0 % | bewerten 89 (22,2 %), analysieren 88 (22,0 %), verstehen 87 (21,8 %), erschaffen 56 (14,0 %), anwenden 56 (14,0 %), erinnern 20 (5,0 %) |
+| weltbezug | 0,0 % | gegenstand 241 (60,2 %), gesellschaft 130 (32,5 %), selbst 67 (16,8 %), andere 33 (8,2 %) |
+| repraesentation | 1,8 % | symbolisch 269 (67,2 %), ikonisch 155 (38,8 %), enaktiv 117 (29,2 %) |
+| vorwissen | 71,2 % | mittel 91 (22,8 %), gering 23 (5,8 %), hoch 1 (0,2 %) |
+| ansatz | 5,8 % | forschend 113 (28,2 %), diskurs 61 (15,2 %), kooperativ 47 (11,8 %), spiel-simulation 45 (11,2 %), kreativ 44 (11,0 %), digital-ki 41 (10,2 %), reflexion 32 (8,0 %), uebung 30 (7,5 %), instruktion 24 (6,0 %), visualisierung 22 (5,5 %), offen 14 (3,5 %) |
+| anleitung | 0,0 % | geleitet 306 (76,5 %), explizit 51 (12,8 %), offen 43 (10,8 %) |
+
+### HS7 (400 Zeilen)
+
+| Merkmal | ohne Angabe (Grundlage 0) | Werte |
+|---|---:|---|
+| reihenfolge | 5,5 % | aufgabe-zuerst 127 (31,8 %), erkunden-zuerst 123 (30,8 %), erklaerung-zuerst 98 (24,5 %), nur-anwendung 30 (7,5 %), keine-angabe 22 (5,5 %) |
+| sicherung | 78,2 % | keine-angabe 313 (78,2 %), nach-anwendung 43 (10,8 %), vergleich-dann-einzeln 19 (4,8 %), vor-anwendung 14 (3,5 %), rueckmeldung-ueberarbeitung 11 (2,8 %) |
+| zusammenarbeit | 10,5 % | einfach 159 (39,8 %), keine 134 (33,5 %), strukturiert 53 (13,2 %), keine-angabe 42 (10,5 %), gemeinschaft 12 (3,0 %) |
+| problemstruktur | 0,2 % | mehrere-loesungen 156 (39,0 %), eine-loesung 123 (30,8 %), offen 79 (19,8 %), keine-loesung 41 (10,2 %), keine-angabe 1 (0,2 %) |
+| beurteilung | 96,5 % | keine-angabe 386 (96,5 %), lernstand 8 (2,0 %), pruefung 3 (0,8 %), rueckmeldung 3 (0,8 %) |
+| entscheidungsrecht | 2,8 % | lehrkraft 262 (65,5 %), lernende 87 (21,8 %), auswahl 40 (10,0 %), keine-angabe 11 (2,8 %) |
+| anlass | 0,0 % | fachinhalt 219 (54,8 %), werk 98 (24,5 %), lebenssituation 42 (10,5 %), vorhaben 24 (6,0 %), gruppensituation 17 (4,2 %) |
+
+### HM (400 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| interaktion | 15,8 % | gemeinsam-loesen 132 (33,0 %), allein 115 (28,8 %), lehrkraft-klasse 39 (9,8 %), gegenueberstellung 25 (6,2 %), gegenseitig-erklaeren 15 (3,8 %), vortragen 8 (2,0 %), wechselnde-partner 3 (0,8 %) |
+| sozialformwechsel | 72,8 % | gruppe-dann-plenum 42 (10,5 %), keiner 34 (8,5 %), allein-dann-austausch 21 (5,2 %), stufenweise 9 (2,2 %), neue-gruppen 3 (0,8 %) |
+| informationsverteilung | 41,5 % | gleich 80 (20,0 %), verteilt 49 (12,2 %), selbst-erzeugt 44 (11,0 %), selbst-gesucht 28 (7,0 %), widerspruechlich 18 (4,5 %), ungeordnet 9 (2,2 %), an-orten 6 (1,5 %) |
+| lernendenrolle | 75,2 % | keine 41 (10,2 %), figuren 31 (7,8 %), experten 21 (5,2 %), arbeitsrollen 5 (1,2 %), beobachtende 1 (0,2 %) |
+| lernwegorganisation | 67,2 % | eigener-plan 36 (9,0 %), parallel 34 (8,5 %), gemeinsames-vorhaben 33 (8,2 %), gleichschritt 16 (4,0 %), runden 6 (1,5 %), stationen 6 (1,5 %) |
+| abhaengigkeit | 73,0 % | hilfreich 41 (10,2 %), keine 38 (9,5 %), notwendig 29 (7,2 %) |
+| ausdruck | 16,2 % | muendlich 96 (24,0 %), digital 73 (18,2 %), hantieren 61 (15,2 %), schriftlich 60 (15,0 %), bildlich 30 (7,5 %), koerperlich 15 (3,8 %) |
+| darstellungsform | 61,8 % | text 52 (13,0 %), digital 35 (8,8 %), plakat-tafel 14 (3,5 %), netz 13 (3,2 %), gegenstand 12 (3,0 %), nichts 12 (3,0 %), liste-tabelle 11 (2,8 %), karten 4 (1,0 %) |
+| bewegungsmuster | 85,2 % | sitzplatz 34 (8,5 %), kreis 10 (2,5 %), frei 9 (2,2 %), rundgang 4 (1,0 %), aufstellen 2 (0,5 %) |
+| zusammenfuehrung | 64,5 % | vergleichen 38 (9,5 %), keine 30 (7,5 %), vorstellen 26 (6,5 %), einigen 19 (4,8 %), sammeln-ordnen 18 (4,5 %), zusammensetzen 8 (2,0 %), abstimmen 3 (0,8 %) |
+| beteiligung | 84,8 % | alle 41 (10,2 %), einige 16 (4,0 %), reihum 4 (1,0 %) |
+| gruppenbildung | 88,2 % | fest 23 (5,8 %), keine 14 (3,5 %), wechselnd 5 (1,2 %), interesse 3 (0,8 %), zufall 1 (0,2 %), leistung-tempo 1 (0,2 %) |
+| regelung | 74,5 % | auftrag 43 (10,8 %), schritte 33 (8,2 %), regeln 16 (4,0 %), frei 10 (2,5 %) |
+| rueckmeldeform | 89,8 % | automatisch 23 (5,8 %), muendlich 13 (3,2 %), kriterien 3 (0,8 %), schriftlich 2 (0,5 %) |
+| ergebnistraeger | 60,5 % | gruppe 76 (19,0 %), person 63 (15,8 %), klasse 19 (4,8 %) |
+
+## TA, TN: der Auftrag der App, alt gegen neu
+
+evaluation/ansaetze/app-auftrag (Stand 059207c5). 200 der 400 dev-Fälle (random.Random(741).sample der sortierten Kennungen),
+claude-haiku-5-5, Aufwand low, ein Text je Aufruf, `alt.txt` (TA) bzw. `neu.txt` (TN) als vollständiger Systemprompt, der Falltext allein
+als Nachricht, ohne Werkzeuge. Je Zeile {"fall", "antwort"}. Übernommen sind nur Felder mit festen Werten und Zahlen; freie
+Textfelder (thema, einheit, bevorzugt und unbekannte Felder) fehlen. Ein Wert außerhalb der Listen steht als `<ungueltig>`.
+Ein Codezaun um das Objekt wurde entfernt. Ungültiges JSON steht als null und wurde nicht wiederholt.
+
+| Datei | Zeilen | antwort null | mit Codezaun | ungültige Werte | weggelassene Felder | Tokens (davon Ausgabe) | mittlere Dauer je Aufruf | Beginn | Ende | Wochenkontingent danach | SHA-256 |
+|---|---:|---:|---:|---:|---|---:|---:|---|---|---:|---|
+| TA.jsonl | 200 | 0 | 0 | 19 | thema 120, einheit 43, unbekannt 16, text 10, bevorzugt 2 | 2375165 (147170) | 5.1 s | 2026-12-26 20:01:21 | 2026-12-26 20:12:20 | 62 % | `0b98818054ec947052ea879668af8cbba912269256428d18b46033226d12f9b6` |
+| TN.jsonl | 200 | 0 | 6 | 23 | thema 98, einheit 42, text 6, unbekannt 2, bevorzugt 2 | 4805674 (199843) | 6.3 s | 2026-12-26 20:01:20 | 2026-12-26 20:12:19 | 62 % | `333a82e34e2445a1b2cf203c26f7d1f1d9db67cc03127aa4ee335ab28cebf446` |
+
+
 ## W: Wortmuster-Leser ohne Sprachmodell
 
 guenstig_lauf.py, Verfahren ngramm, je Ziel die drei wahrscheinlichsten Werte mit Wahrscheinlichkeit (`m.<ziel>` = [[wert, p], …]). Etiketten des Pakets.
@@ -630,3 +782,11 @@ guenstig_lauf.py, Verfahren ngramm, je Ziel die drei wahrscheinlichsten Werte mi
 
 
 SHA-256 W.jsonl: `317497902b5e60bc447bd12f30309e5d941ecf2dcd22331a695e24be924999b2`, 400 Zeilen
+
+## KG-TA, KG-TN: nennt der Text die gesetzte Kette?
+
+`scripts/kettenfix/vergleich/kette_genannt.mts` (Stand 07f10b8a) auf TA.jsonl und TN.jsonl mit den Texten der dev-Fälle, ohne Modellaufrufe.
+Je Zeile {"fall", "zieltyp", "genannt"} für die Fälle mit zieltyp. TA: 61 Fälle mit zieltyp, davon im Text genannt 0. TN: 70, davon 0.
+Gegenprobe mit 38 erfundenen Sätzen, die je eine Kette nennen: 38 von 38 erkannt.
+SHA-256 KG-TA.jsonl `a49660ac8e140e85504dfcf828887dd71a62cc9f04e68f1605afbf504c2a2971`, KG-TN.jsonl `1586c865ffb03c5d16f345a0a9e99150924af54de37e2c782aab622c7110232b`.
+

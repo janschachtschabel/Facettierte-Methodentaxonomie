@@ -367,7 +367,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       feld: 'zieltyp',
       typ: 'code',
       stufe: 1,
-      bedeutung: 'Zieltyp des Ablaufs; legt die Funktionskette fest',
+      bedeutung: 'Zieltyp des Ablaufs; legt die Funktionskette fest und übergeht die Stundenmerkmale. Nur setzen, wenn ausdrücklich ein bestimmter Ablauf gewünscht ist',
       werte: data.ketten.map((k) => ({ code: k.id, label: k.label }))
     },
     {
@@ -4108,8 +4108,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         handlung: given(anfrage.handlung) ? String(anfrage.handlung) : undefined,
         handlung2: given(anfrage.handlung2) ? String(anfrage.handlung2) : undefined
       };
-      const werteWahl =
-        data.kettenwerte && !given(anfrage.zieltyp) ? werteKette(data.kettenwerte, angaben, (id) => chains.has(id), anfrage.merkmalsverteilung) : null;
+      const nachMerkmalen = data.kettenwerte ? werteKette(data.kettenwerte, angaben, (id) => chains.has(id), anfrage.merkmalsverteilung) : null;
+      const werteWahl = given(anfrage.zieltyp) ? null : nachMerkmalen;
       // Lernhandlungen tragen ihre Bezeichnung aus ZIELART_NACH_HANDLUNG (das Vokabular actions ist kein Schema hier).
       const grundText = ({ feld, wert }: { feld: string; wert: string }) =>
         `${FELD_BEZEICHNUNG[feld] ?? feld} „${feld === 'handlung' || feld === 'handlung2' ? (ZIELART_NACH_HANDLUNG[wert]?.label ?? wert) : label(feld, wert)}“`;
@@ -4267,8 +4267,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         }
       }
       const geplant = new Set((res.schritte || []).map((s) => s.baustein));
-      // The next best sequences of the value table, as far as their phases fit the time.
-      const naechste = (werteWahl?.weitere ?? []).flatMap((w) => {
+      // The next best sequences of the value table, as far as their phases fit the time; beside a stated chain also the best.
+      const naechste = (werteWahl ? werteWahl.weitere : nachMerkmalen ? [nachMerkmalen, ...nachMerkmalen.weitere] : []).flatMap((w) => {
         const k = chains.get(w.kette);
         if (!k || k.id === res.kette?.id || planSteps(k, { ...a, zeitMin: undefined }).length * 5 > Number(a.zeitMin)) return [];
         return [{ id: k.id, label: k.label, p: Math.round(w.p * 1000) / 1000, gruende: w.gruende.map(grundText) }];

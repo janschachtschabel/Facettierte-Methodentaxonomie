@@ -1,0 +1,290 @@
+{
+ "faelle": 200,
+ "form": {
+  "alt": {
+   "faelle": 200,
+   "faelle_mit_ungueltigem_wert": [
+    13.5,
+    9.0,
+    18.5
+   ],
+   "ungueltige_felder": [
+    [
+     "nachweis",
+     9
+    ],
+    [
+     "gruppe",
+     9
+    ],
+    [
+     "handlung",
+     4
+    ],
+    [
+     "fachbereich",
+     2
+    ],
+    [
+     "stundenfunktion",
+     1
+    ],
+    [
+     "hauptarbeitsform",
+     1
+    ],
+    [
+     "sozialform",
+     1
+    ],
+    [
+     "feedback",
+     1
+    ],
+    [
+     "zeitMin",
+     1
+    ],
+    [
+     "stundenprodukt",
+     1
+    ],
+    [
+     "lernzielniveau",
+     1
+    ],
+    [
+     "ausgangspunkt",
+     1
+    ],
+    [
+     "arbeitsgegenstand",
+     1
+    ],
+    [
+     "handlung2",
+     1
+    ]
+   ]
+  },
+  "neu": {
+   "faelle": 200,
+   "faelle_mit_ungueltigem_wert": [
+    16.0,
+    11.5,
+    21.0
+   ],
+   "ungueltige_felder": [
+    [
+     "ansatz",
+     12
+    ],
+    [
+     "gruppe",
+     12
+    ],
+    [
+     "fachausstattungArt",
+     6
+    ],
+    [
+     "zieltyp",
+     5
+    ],
+    [
+     "handlung2",
+     2
+    ],
+    [
+     "stundenfunktion",
+     1
+    ],
+    [
+     "fachbereich",
+     1
+    ]
+   ]
+  }
+ },
+ "gesetzte_merkmale": {
+  "alt": 6.38,
+  "neu": 8.41,
+  "getrennt": 9.0
+ },
+ "gesetzt_je_merkmal": {
+  "alt": {
+   "ausgangspunkt": 174,
+   "arbeitsgegenstand": 174,
+   "hauptarbeitsform": 186,
+   "stundenprodukt": 171,
+   "stundenfunktion": 166,
+   "sozialform": 170,
+   "vorlauf": 40,
+   "zielart": 194,
+   "handlung": 0
+  },
+  "neu": {
+   "ausgangspunkt": 192,
+   "arbeitsgegenstand": 192,
+   "hauptarbeitsform": 193,
+   "stundenprodukt": 193,
+   "stundenfunktion": 191,
+   "sozialform": 193,
+   "vorlauf": 170,
+   "zielart": 187,
+   "handlung": 171
+  },
+  "getrennt": {
+   "ausgangspunkt": 200,
+   "arbeitsgegenstand": 200,
+   "hauptarbeitsform": 200,
+   "stundenprodukt": 200,
+   "stundenfunktion": 200,
+   "sozialform": 200,
+   "vorlauf": 200,
+   "zielart": 200,
+   "handlung": 200
+  }
+ },
+ "ansatz_genannt": {
+  "alt": 0,
+  "neu": 194,
+  "getrennt": 200
+ },
+ "kette_passend": {
+  "nur GeistBERT": [
+   86.0,
+   81.0,
+   90.5
+  ],
+  "alt": [
+   89.0,
+   84.5,
+   93.5
+  ],
+  "neu": [
+   87.5,
+   83.0,
+   92.0
+  ],
+  "getrennt": [
+   86.5,
+   81.5,
+   91.0
+  ]
+ },
+ "ansatz_einer_von_zweien": {
+  "nur GeistBERT": [
+   85.0,
+   80.0,
+   89.5
+  ],
+  "alt": [
+   82.5,
+   77.0,
+   87.5
+  ],
+  "neu": [
+   89.0,
+   84.5,
+   93.0
+  ],
+  "getrennt": [
+   91.5,
+   87.5,
+   95.5
+  ]
+ },
+ "zieltyp_mit_vorrang": {
+  "alt": {
+   "genannt": 61,
+   "dort_passt_die_genannte": [
+    67.2,
+    55.7,
+    78.7
+   ],
+   "dort_passt_die_aus_merkmalen": [
+    90.2,
+    82.0,
+    96.7
+   ],
+   "alle_mit_vorrang": [
+    82.0,
+    76.5,
+    87.5
+   ],
+   "unterschied": [
+    -7.0,
+    -11.5,
+    -3.0
+   ]
+  },
+  "neu": {
+   "genannt": 70,
+   "dort_passt_die_genannte": [
+    58.6,
+    47.1,
+    70.0
+   ],
+   "dort_passt_die_aus_merkmalen": [
+    95.7,
+    90.0,
+    100.0
+   ],
+   "alle_mit_vorrang": [
+    74.5,
+    68.5,
+    80.0
+   ],
+   "unterschied": [
+    -13.0,
+    -18.0,
+    -8.5
+   ]
+  }
+ },
+ "unterschied_kette": {
+  "neu gegen getrennt": [
+   1.0,
+   -3.5,
+   6.0
+  ],
+  "neu gegen alt": [
+   -1.5,
+   -5.0,
+   2.0
+  ],
+  "alt gegen nur GeistBERT": [
+   3.0,
+   -1.0,
+   7.0
+  ],
+  "neu gegen nur GeistBERT": [
+   1.5,
+   -3.0,
+   6.5
+  ]
+ },
+ "unterschied_ansatz": {
+  "neu gegen getrennt": [
+   -2.5,
+   -6.5,
+   1.5
+  ],
+  "neu gegen alt": [
+   6.5,
+   1.0,
+   12.0
+  ],
+  "alt gegen nur GeistBERT": [
+   -2.5,
+   -6.5,
+   1.5
+  ],
+  "neu gegen nur GeistBERT": [
+   4.0,
+   -1.0,
+   9.5
+  ]
+ }
+}

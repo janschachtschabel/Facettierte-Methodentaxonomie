@@ -23,7 +23,7 @@ const PLAN_FELDER: Array<[string, string, ReactNode]> = [
   ['regelmeldungen', 'Antwort', 'Jede Meldung einer Passungsregel mit regel, wirkung, grundlage, quelle, text und der Methode, wenn sie eine betrifft.'],
   ['begleitstrang', 'Antwort', 'Je Begleitziel (sozial, selbstregulation) ein kurzer Vorschlag am Ende der Stunde mit Methode, Dauer und Grund. Er steht nicht im Ablauf.'],
   ['merkmaleAusText', 'Anfrage', 'Welche Stundenmerkmale, Zielart und Lernhandlung ein Sprachmodell aus dem Text gelesen hat (true für alle oder eine Liste der Felder). Die Kettenwahl zählt sie dann mit der Lesung des Servers je zur Hälfte; ohne die Angabe gelten sie als gewählt. Über MCP ist true voreingestellt.'],
-  ['weitereKetten', 'Antwort', 'Die nächstbesten Abläufe nach den Merkmalen der Stunde, mit p und gruenden. Mit kettenWahlKnapp true passt der erste fast genauso gut wie der gewählte; mit zieltyp lässt er sich planen.'],
+  ['weitereKetten', 'Antwort', 'Die nächstbesten Abläufe nach den Merkmalen der Stunde, mit p und gruenden. Mit kettenWahlKnapp true passt der erste fast genauso gut wie der gewählte; mit zieltyp lässt er sich planen. Ist zieltyp schon gesetzt, steht hier zuerst, was nach den Merkmalen besser passt.'],
   ['ansatzVorschlaege', 'Antwort', 'Bis zu zwei didaktische Ansätze des Katalogs (GET /api/ansaetze), die zu den Merkmalen der Stunde passen, mit p und gruenden. Sie kommen, wenn mindestens sieben der neun Merkmale der Ablaufwahl bekannt sind, und ändern den Ablauf nicht. genannt true heißt: Das Sprachmodell nennt den Ansatz selbst.'],
   ['ansatzfamilie', 'Anfrage', 'Didaktischer Ansatz des Katalogs, den dein Sprachmodell aus dem Text liest: höchstens zwei, der wichtigere zuerst, keiner, wenn keiner passt. Zählt bei ansatzVorschlaege neben den Merkmalen zur Hälfte.'],
   ['grossformen', 'Antwort', 'Bis zu drei Großformen (z. B. Stationenlernen, Planspiel), die zu den Merkmalen der Anfrage passen, mit dauerMin, dauerMax und gruenden. Sie stehen nicht im Ablauf und kommen nur ab drei Stundenmerkmalen.'],
@@ -40,7 +40,7 @@ const WEITERE_ANFRAGEFELDER: Array<[string, ReactNode]> = [
     <>
       Art des Lernziels: fakten, konzepte, prozeduren, problemloesen, bewegung, kondition, urteilen, gestalten, handlung. Daraus
       folgt die Funktionskette (etwa <code>handlung</code> → vollständige Handlung); die alten Codes (psychomotorik,
-      einstellungen) gelten weiter. <code>zieltyp</code> wählt eine Kette direkt; die Methoden richten sich weiter nach dem Text.
+      einstellungen) gelten weiter. <code>zieltyp</code> wählt eine Kette direkt und übergeht die Stundenmerkmale; setze ihn nur auf ausdrücklichen Wunsch. Die Methoden richten sich weiter nach dem Text.
     </>
   ],
   ['komplexitaet', 'Komplexität des Inhalts (gering, mittel, hoch); Methoden mit hoher Eigenverantwortung warnen bei hoher Komplexität.'],
