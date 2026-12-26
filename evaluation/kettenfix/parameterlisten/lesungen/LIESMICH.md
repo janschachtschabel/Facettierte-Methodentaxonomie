@@ -19,6 +19,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | KP2.jsonl | 38 / 38 | claude-opus-5-6 | medium | 5 | 303 | 2026-12-26 15:12:57 | 2026-12-26 15:16:29 | 79500 (33286) | 0 | 0 | 56,0 % | `e3505ec76f590e6da1a3272074dd67ad2d0fd1c091bc8acd7ab7515f97cde2a6` |
 | P1.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 311 | 2026-12-26 14:43:19 | 2026-12-26 15:52:50 | 1608430 (580670) | 0 | 0 | 57,0 % | `0c4a276ac7c25ce2d1938b97893e1089a3c7fb87277f05e0f92100c29efa49e7` |
 | P2.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 312 | 2026-12-26 15:52:54 | 2026-12-26 16:06:40 | 1136316 (307083) | 0 | 0 | 58,0 % | `d052c4ab0a63619981af3c216fb1aa411baa1762ba7f66abcc24e6799509f012` |
+| P3.jsonl | 2518 / 2518 | claude-sonnet-5-6 | low | 15 | 313 | 2026-12-26 16:07:05 | 2026-12-26 16:20:21 | 1114008 (260608) | 0 | 0 | 58,0 % | `0f43229e5fa90376527b509d43ec4db9dde543e3169bcd4a4c5e43a34e8ccef3` |
 
 ## Anweisungen
 
@@ -284,3 +285,24 @@ Ohne zweite Wahl: 2,2 %
 | sprachanforderung | 37,5 % | argumentation 729 (29,0 %), fachsprache 503 (20,0 %), viel-text 178 (7,1 %), gering 165 (6,6 %) |
 | konzentration | 91,5 % | kurz 158 (6,3 %), lang 55 (2,2 %) |
 | motivation | 99,2 % | gering 16 (0,6 %), hoch 3 (0,1 %) |
+
+### P3 (2518 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| verfahren | 2,3 % | keines 1290 (51,2 %), experiment 288 (11,4 %), anderes 169 (6,7 %), spiel 156 (6,2 %), kooperativ 130 (5,2 %), rollenspiel 123 (4,9 %), projekt 86 (3,4 %), stationen 49 (1,9 %), debatte 42 (1,7 %), vortrag 39 (1,5 %), erkundung 38 (1,5 %), schreibwerkstatt 28 (1,1 %), flipped 23 (0,9 %) |
+| phasenfolge | 4,9 % | teilweise 1821 (72,3 %), keine 436 (17,3 %), vollstaendig 137 (5,4 %) |
+| arbeitsteilung | 45,6 % | gleich 1097 (43,6 %), geteilt 273 (10,8 %) |
+| zerlegbarkeit | 48,8 % | ganz 688 (27,3 %), teilbar 602 (23,9 %) |
+| lernort | 50,4 % | klassenraum 606 (24,1 %), fachraum 465 (18,5 %), aussen 80 (3,2 %), bewegungsraum 52 (2,1 %), online 45 (1,8 %) |
+| material | 19,1 % | gegenstaende 537 (21,3 %), digital 516 (20,5 %), text 476 (18,9 %), bild-film 307 (12,2 %), karten-spiel 103 (4,1 %), aufgaben 78 (3,1 %), ohne 21 (0,8 %) |
+| gruppengroesse | 43,9 % | klasse 1345 (53,4 %), klein 46 (1,8 %), gross 16 (0,6 %), einzeln 6 (0,2 %) |
+| gruppensituation | 96,5 % | vertraut 59 (2,3 %), neu 20 (0,8 %), konflikt 9 (0,4 %) |
+| nachbereitung | 93,8 % | ja 143 (5,7 %), nein 14 (0,6 %) |
+| oeffentlichkeit | 69,6 % | klasse 612 (24,3 %), niemand 103 (4,1 %), oeffentlich 50 (2,0 %) |
+| vorgaben | 97,3 % | pruefung 39 (1,5 %), lehrplan 20 (0,8 %), keine 10 (0,4 %) |
+| foerderbedarf | 95,5 % | ja 108 (4,3 %), nein 5 (0,2 %) |
+| sicherheit | 94,4 % | ja 139 (5,5 %), nein 2 (0,1 %) |
+| aufwand | 99,8 % | gering 4 (0,2 %) |
+| personal | 99,0 % | team 18 (0,7 %), fachfremd 7 (0,3 %) |
+| vorliebe | 88,8 % | spielerisch 134 (5,3 %), offen 50 (2,0 %), bewegt 49 (1,9 %), ruhig 26 (1,0 %), strukturiert 24 (1,0 %) |
