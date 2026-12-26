@@ -4,7 +4,8 @@ Aufruf: python3 lesetest.py ORDNER > LESETEST.md   (schreibt auch lesetest.json;
 
 S1 und S2 sind zwei Lesungen von Sonnet, H1 ist Haiku. Die Regel vergleicht verschiedene Modelle, weil ein Modell sich selbst fast immer zustimmt.
 Aus Texten gelesen wird ein Merkmal, wenn Sonnet es in mindestens 10 % der Texte setzt, kein Wert mehr als 90 % der Angaben ausmacht und beide
-Modelle dort, wo beide etwas angeben, in mindestens 70 % der Fälle dasselbe nennen. Unter zehn gemeinsamen Angaben bleibt es offen.
+Modelle dort, wo beide etwas angeben, zu mindestens 70 % dasselbe nennen. Bei Merkmalen mit mehreren Werten zählt je Text der gemeinsame Anteil
+aller genannten Werte (Deckung). Unter zehn gemeinsamen Angaben bleibt es offen.
 """
 import collections, json, sys
 from pathlib import Path
@@ -31,6 +32,7 @@ def zaehle(erste, zweite, k):
         'haeufigAnteil': haeufig[0][1] / len(gesetzt) if haeufig else 0.,
         'beide': n,
         'gleich': sum(a == b for a, b in beide) / n if n else None,
+        'deckung': sum(len(a & b) / len(a | b) for a, b in beide) / n if n else None,
         'kappa': kappa([a for a, _ in beide], [b for _, b in beide]),
     }
 
@@ -59,9 +61,9 @@ def urteil(z):
         return 'element', f"Fast immer derselbe Wert ({z['haeufig']}, {prozent(z['haeufigAnteil'])}), es unterscheidet kaum."
     if z['beide'] < GEMEINSAM:
         return 'offen', f"Nur {z['beide']} gemeinsame Angaben beider Modelle, noch kein Urteil."
-    if z['gleich'] < GLEICH:
-        return 'element', f"Die Modelle nennen nur in {prozent(z['gleich'])} der gemeinsamen Fälle dasselbe."
-    return 'text', f"Zu {prozent(z['gesetzt'])} der Texte gibt es eine Angabe, die Modelle stimmen zu {prozent(z['gleich'])} überein."
+    if z['deckung'] < GLEICH:
+        return 'element', f"Die Angaben der Modelle decken sich nur zu {prozent(z['deckung'])}."
+    return 'text', f"Zu {prozent(z['gesetzt'])} der Texte gibt es eine Angabe, die Modelle stimmen zu {prozent(z['deckung'])} überein."
 
 
 def main(ordner):
@@ -74,11 +76,11 @@ def main(ordner):
         aus[k] = {**{a: round(b, 3) if isinstance(b, float) else b for a, b in z.items()}, 'selbst': selbst if (selbst := zaehle(s1, s2, k)['gleich']) is None else round(selbst, 3), 'platz': platz, 'grund': grund}
     (HIER / 'lesetest.json').write_text(json.dumps(aus, ensure_ascii=False, indent=1) + '\n')
     print(f'# Lesetest an Texten\n\nErzeugt von `lesetest.py`, {len(s1)} Texte, {len(aus)} Merkmale. Die Regel steht im Kopf des Skripts.\n')
-    print('| Merkmal | Sonnet setzt | Haiku setzt | häufigster Wert | beide setzen | gleicher Wert | Kappa | Sonnet mit sich selbst | nach der Regel |\n|---|---:|---:|---|---:|---:|---:|---:|---|')
+    print('| Merkmal | Sonnet setzt | Haiku setzt | häufigster Wert | beide setzen | genau gleich | Deckung | Kappa | Sonnet mit sich selbst | nach der Regel |\n|---|---:|---:|---|---:|---:|---:|---:|---:|---|')
     zahl = lambda x: '–' if x is None else f'{x:.2f}'.replace('.', ',')
     for k, z in aus.items():
         print(f"| {katalog[k]['name']} (`{k}`) | {prozent(z['gesetzt'])} | {prozent(z['gesetzt2'])} | {z['haeufig']} {prozent(z['haeufigAnteil'])} | {z['beide']} | "
-              f"{zahl(z['gleich'])} | {zahl(z['kappa'])} | {zahl(z['selbst'])} | {z['platz']} |")
+              f"{zahl(z['gleich'])} | {zahl(z['deckung'])} | {zahl(z['kappa'])} | {zahl(z['selbst'])} | {z['platz']} |")
 
 
 if __name__ == '__main__':

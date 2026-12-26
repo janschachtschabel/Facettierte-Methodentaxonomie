@@ -66,10 +66,12 @@ Reihenfolge und Problemstruktur weichen oft vom Katalog ab (47 und 24 % Widerspr
 
 ## Lesetest an 200 Texten (26.12.2026)
 
-Quelle: `evaluation/merkmale-texte/lesungen` (Lauf T, erste drei von fünf Blöcken). Ergebnis in `LESETEST.md`, Folgen in `AUSWAHL.md`.
+Quelle: `evaluation/merkmale-texte/lesungen` (Lauf T mit fünf Blöcken, Nachtest N1). Ergebnis in `LESETEST.md`, Folgen in `AUSWAHL.md`.
 
-- Die Regel stand vor der Auswertung fest, bis auf eine Bedingung: Ausgeschlossen wird auch, was fast immer denselben Wert hat. Sie kam erst dazu, als
-  `themenwahl` sonst mit 95 % „Lehrkraft“ aufgenommen worden wäre.
-- Merkmale mit mehreren Werten sind zwischen den Modellen noch nicht beurteilbar: Haiku antwortete dort meist in ungültiger Form. Offen ist deshalb `wissensquelle`.
-- `transfer` erfüllt die Regel nicht (47 %), weil Haiku „ähnlich“ und „neu“ vermischt. Bei `aktivitaet` (69 %) nennt Haiku Gespräche oft konstruktiv statt interaktiv.
-  Beide bleiben wie bestätigt in der Liste und brauchen vor der großen Beschriftung eine klarere Abgrenzung.
+- Von den elf offenen Merkmalen kommen sieben zum Lesen und Trainieren dazu, vier bleiben an den Elementen.
+- N1 las dreizehn Merkmale neu: Bei mehreren Werten fehlte im ersten Auftrag das Beispiel, Haiku antwortete ungültig. `transfer` und `aktivitaet` bekamen
+  eine schärfere Abgrenzung und stimmen jetzt zu 81 und 73 % überein (vorher 47 und 69 %).
+- Zwei Festlegungen kamen erst nach dem Blick auf Zahlen dazu. Was fast immer denselben Wert hat, scheidet aus (betrifft `themenwahl`, 95 % „Lehrkraft“).
+  Bei mehreren Werten zählt der gemeinsame Anteil statt genauer Gleichheit (betrifft `wissensquelle`: 56 % genau gleich, 75 % Deckung).
+- Die bestätigten Merkmale bleiben alle in der Liste. Knapp ist dort `begleitziel` (69 % Deckung). Selten, aber nützlich sind `sicherung`, `beurteilung`,
+  `rueckmeldeform` und `vorliebe` (4 bis 8 % der Texte); ihre Zuverlässigkeit ist mit unter zehn gemeinsamen Angaben nicht belegt.

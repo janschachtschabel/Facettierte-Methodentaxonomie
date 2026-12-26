@@ -24,7 +24,7 @@
  "reihenfolge": "text",
  "untersuchung": "text",
  "input": "text",
- "wissensquelle": "offen",
+ "wissensquelle": "text",
  "fehlvorstellungen": "element",
  "aktivierung": "text",
  "vorlauf": "text",

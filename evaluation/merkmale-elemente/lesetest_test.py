@@ -18,7 +18,12 @@ assert fall(['a'] * 39 + ['b'], ['a'] * 39 + ['b']) == 'element', 'fast immer de
 assert fall(ja, [None] * 40) == 'offen', 'ohne gemeinsame Angaben kein Urteil'
 # Mehrere Werte: die Reihenfolge der Nennung zählt nicht, ein fehlender Wert schon.
 assert zaehle(lesung([['a', 'b']]), lesung([['b', 'a']]), 'm')['gleich'] == 1
-assert zaehle(lesung([['a', 'b']]), lesung([['a']]), 'm')['gleich'] == 0
+halb = zaehle(lesung([['a', 'b']]), lesung([['a']]), 'm')
+assert (halb['gleich'], halb['deckung']) == (0, .5)
+# Für die Regel zählt die Deckung: bei einem Wert dasselbe wie gleich, bei mehreren der gemeinsame Anteil.
+mehr = [['a', 'b', 'c', 'd']] * 10 + [['e']] * 10
+assert fall(mehr, [['a', 'b', 'c']] * 10 + [['e']] * 10) == 'text'
+assert fall(mehr, [['a']] * 10 + [['e', 'f']] * 10) == 'element'
 # Eine Nachlesung ersetzt ihre Merkmale ganz: Was sie weglässt, bleibt nicht aus der alten Lesung stehen.
 assert ersetze({'x': {'m': 1, 'n': 1}}, {'x': {}}, {'m'}) == {'x': {'n': 1}}
 assert ersetze({'x': {'m': 1}, 'y': {'m': 1}}, {'x': {'m': 2}}, {'m'}) == {'x': {'m': 2}, 'y': {}}

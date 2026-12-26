@@ -4,7 +4,7 @@ Erzeugt von `auswahl.py`. Herleitung und Grenzen: `ERGEBNIS.md`. Die Aufteilung 
 
 Zahlen: Gewinn in Punkten, wenn nur dieses Merkmal bekannt ist, gegen die häufigsten Elemente. Dahinter der Gewinn zusätzlich zu den neun Merkmalen der Kettenwahl. Fett: gesichert, ohne Korrektur für viele Vergleiche. Strich: nicht messbar oder schon in den neun.
 
-## Aus dem Text lesen, beschriften und trainieren (74)
+## Aus dem Text lesen, beschriften und trainieren (75)
 
 | Merkmal | Frage | Kette | Ansatz | Großmethode | Methode |
 |---|---|---:|---:|---:|---:|
@@ -78,6 +78,7 @@ Zahlen: Gewinn in Punkten, wenn nur dieses Merkmal bekannt ist, gegen die häufi
 | Rolle eines Problems oder Falls (`problemfunktion`) | Welche Rolle spielt ein Problem oder Fall? | – | – | – | – |
 | Weg zum neuen Wissen (`erkenntnisweg`) | Wie kommen die Lernenden zu neuem Wissen? | – | – | – | – |
 | Anteil an einer Untersuchung (`untersuchung`) | Welchen Teil einer Untersuchung übernehmen die Lernenden? | – | – | – | – |
+| Woher das Wissen kommt (`wissensquelle`) | Woher kommt das Wissen, mit dem gearbeitet wird? | – | – | – | – |
 | Spiel oder Simulation (`spielform`) | Welche Rolle spielt ein Spiel? | – | – | – | – |
 | Vorgabe des Wegs (`loesungsweg`) | Wie fest ist der Lösungs- oder Arbeitsweg vorgegeben? | – | – | – | – |
 | Fluss der Information (`informationsfluss`) | Wie fließen Informationen zwischen den Beteiligten? | – | – | – | – |
@@ -119,11 +120,10 @@ Zahlen: Gewinn in Punkten, wenn nur dieses Merkmal bekannt ist, gegen die häufi
 | Rolle einer KI (`ki-rolle`) | Welche Rolle hat eine KI? | – | – | – | – |
 | Planungsprofil (`planungsprofil`) | In welchem Rahmen wird geplant? | – | – | – | – |
 
-## Entscheidet der Lesetest an Texten (1)
+## Entscheidet der Lesetest an Texten (0)
 
 | Merkmal | Frage | Kette | Ansatz | Großmethode | Methode |
 |---|---|---:|---:|---:|---:|
-| Woher das Wissen kommt (`wissensquelle`) | Woher kommt das Wissen, mit dem gearbeitet wird? | – | – | – | – |
 
 ## Nur an unseren Elementen, für Filter und Begründungen (25)
 
@@ -164,8 +164,8 @@ Nutzen nicht messbar, deshalb zählt, ob Texte etwas dazu sagen und verschiedene
 | Rolle eines Problems oder Falls (`problemfunktion`) | Aus dem Text lesen, beschriften und trainieren | Zu 18 % der Texte gibt es eine Angabe, die Modelle stimmen zu 73 % überein. |
 | Weg zum neuen Wissen (`erkenntnisweg`) | Aus dem Text lesen, beschriften und trainieren | Zu 52 % der Texte gibt es eine Angabe, die Modelle stimmen zu 77 % überein. |
 | Anteil an einer Untersuchung (`untersuchung`) | Aus dem Text lesen, beschriften und trainieren | Zu 50 % der Texte gibt es eine Angabe, die Modelle stimmen zu 90 % überein. |
-| Woher das Wissen kommt (`wissensquelle`) | Entscheidet der Lesetest an Texten | Nur 3 gemeinsame Angaben beider Modelle, noch kein Urteil. |
-| Handlungsfolge (`handlungsfolge`) | Nur an unseren Elementen, für Filter und Begründungen | Die Modelle nennen nur in 31 % der gemeinsamen Fälle dasselbe. |
+| Woher das Wissen kommt (`wissensquelle`) | Aus dem Text lesen, beschriften und trainieren | Zu 78 % der Texte gibt es eine Angabe, die Modelle stimmen zu 75 % überein. |
+| Handlungsfolge (`handlungsfolge`) | Nur an unseren Elementen, für Filter und Begründungen | Die Angaben der Modelle decken sich nur zu 68 %. |
 | Spiel oder Simulation (`spielform`) | Aus dem Text lesen, beschriften und trainieren | Zu 34 % der Texte gibt es eine Angabe, die Modelle stimmen zu 84 % überein. |
 | Wahl von Thema oder Frage (`themenwahl`) | Nur an unseren Elementen, für Filter und Begründungen | Fast immer derselbe Wert (lehrkraft, 95 %), es unterscheidet kaum. |
 | Vorgabe des Wegs (`loesungsweg`) | Aus dem Text lesen, beschriften und trainieren | Zu 18 % der Texte gibt es eine Angabe, die Modelle stimmen zu 100 % überein. |
