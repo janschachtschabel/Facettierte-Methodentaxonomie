@@ -23,6 +23,12 @@ class EinAuftrag(unittest.TestCase):
         self.assertEqual(m, {'m': {'zielart': ['urteilen']}})
         self.assertEqual(a, ['diskursiv', 'keiner'])
 
+    def test_die_genannte_kette_verdraengt_nur_die_zweite(self):
+        rang = ['experiment', 'recherche', 'erkundung']
+        self.assertEqual(E.zwei_ablaeufe(rang, None), ['experiment', 'recherche'])
+        self.assertEqual(E.zwei_ablaeufe(rang, 'experiment'), ['experiment', 'recherche'])
+        self.assertEqual(E.zwei_ablaeufe(rang, 'erkundung'), ['experiment', 'erkundung'])
+
 
 if __name__ == '__main__':
     unittest.main()
