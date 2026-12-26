@@ -13,6 +13,7 @@ import { ControlBars } from '../components/ControlBars.js';
 import { InterfaceFlow } from '../components/InterfaceFlow.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
 import { EintragPruefstandKarte } from '../components/EintragPruefstand.js';
+import { ElementMerkmale } from '../components/ElementMerkmale.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import {
   EvidenzListe,
@@ -368,6 +369,9 @@ export function MethodDetailPage() {
           <p className="muted">{profile.error ?? 'Zu dieser Methode sind keine Eigenschaften erfasst.'}</p>
         )}
       </section>
+
+      {/* Features set by language models (data/elementmerkmale.json); facets shown above are left out. */}
+      {!profile.loading && <ElementMerkmale id="merkmale" element={`methode:${b.kennung}`} ohneFacetten={new Set(profileAnzeige?.felder.flatMap((f) => f.eintraege.map((e) => e.facette)))} />}
 
       {/* Evidence as catalogue statements (replaces Q4) */}
       <section id="evidenz" style={{ marginTop: 28 }} data-suchkern-bereich>

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { KennungIndex, type Baustein } from '@fmt/core';
 import { evidenzBezugVon, methodenDetail, methodenTreffer } from '../../antworten.js';
 import { suchkernMethode } from '../../suchkern-antworten.js';
+import { angabenKurz, angabenZu } from '../../elementmerkmale.js';
 import type { CatalogStore } from '../../catalog-store.js';
 import { aehnlichste, fehlerResult, textResult, type WerkzeugKontext } from '../schema.js';
 import { ohneHerkunft } from '../../herkunft.js';
@@ -45,14 +46,21 @@ export function registriere(ctx: WerkzeugKontext) {
     'get_methods',
     {
       description:
-        'Liefert Einträge des Katalogs: kurz die Trefferzeile, voll (Standard) Durchführung, Schnittstellen, Kernkomponenten, Risiken, Bedarf, Eignung, Evidenz, Quellen, das Facettenprofil, Prüfstand und Lernhandlungen. ' +
+        'Liefert Einträge des Katalogs: kurz die Trefferzeile, voll (Standard) Durchführung, Schnittstellen, Risiken, Bedarf, Eignung, Evidenz, Quellen, Facettenprofil, Prüfstand und Lernhandlungen, ' +
+        'merkmale die Merkmale (Kern, möglich, eher nicht), auch von Ansätzen (ansatz:spielbasiert). ' +
         'Mit mehreren Kennungen nennt vergleich die Unterschiede zur ersten. Frühere Kennungen führen zur aktuellen Methode.',
       inputSchema: {
         kennungen: z.array(z.string().max(200)).min(1).max(5).describe('1 bis 5 Kennungen, z. B. ["gruppenpuzzle","abrufquiz"]'),
-        umfang: z.enum(['kurz', 'voll']).optional().describe('kurz oder voll (Standard)')
+        umfang: z.enum(['kurz', 'voll', 'merkmale']).optional().describe('kurz, voll (Standard) oder merkmale')
       }
     },
     async ({ kennungen, umfang }) => {
+      if (umfang === 'merkmale') {
+        const angaben = kennungen.map((k) => angabenZu(store, k));
+        const fehlt = kennungen.find((_, i) => !angaben[i]);
+        if (fehlt !== undefined) return fehlerResult({ fehler: `Zu „${fehlt}“ gibt es keine Merkmale.`, feld: 'kennungen', eingabe: fehlt });
+        return textResult({ hinweis: angaben[0]!.hinweis, elemente: angaben.map((a) => ({ element: a!.element, merkmale: angabenKurz(a!.merkmale) })) });
+      }
       const bausteine: Baustein[] = [];
       for (const roh of kennungen) {
         const b = store.blocksById.get(roh.split(':')[0]);

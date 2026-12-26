@@ -1,5 +1,7 @@
+import { ElementMerkmale } from '../components/ElementMerkmale.js';
 import { useId, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { ansatzElement } from '@fmt/core';
 import type { fmt4 } from '@fmt/core';
 import { Seitenpanel } from '../components/Seitenpanel.js';
 import { ArtKopf } from '../components/ArtKopf.js';
@@ -369,11 +371,13 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
       {gewaehlt && (
         <Seitenpanel id={detailsId} titel={gewaehlt.label} onSchliessen={schliessen}>
           <MusterDetails m={gewaehlt} ansatzName={ansatzName} />
+          {gewaehlt.kette && <ElementMerkmale element={`kette:${gewaehlt.kette}`} />}
         </Seitenpanel>
       )}
       {ansatz && (
         <Seitenpanel id={detailsId} titel={ansatz.name} onSchliessen={schliessen}>
           <AnsatzDetails a={ansatz} />
+          <ElementMerkmale element={ansatzElement(ansatz.id)} />
         </Seitenpanel>
       )}
     </div>

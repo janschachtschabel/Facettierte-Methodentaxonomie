@@ -1,3 +1,4 @@
+import { registriereElementmerkmale } from '../elementmerkmale.js';
 import { merkmalsblatt } from '../merkmalsblatt.js';
 import { fachbereichAusFach } from '../kandidaten.js';
 import { anfrageMitSignalen, textsignale } from '../llm/textsignale.js';
@@ -298,6 +299,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
   // Was ein Sprachmodell aus dem Text lesen soll: Merkmale, Werte, Erklärungen, Leseregeln (wie describe_vocabulary).
   const blatt = merkmalsblatt(store);
   app.get('/api/stundenmerkmale', async () => blatt);
+  registriereElementmerkmale(app, store);
   app.get('/api/vocabularies', async () => uebersicht);
   app.get(
     '/api/vocabularies/:id',

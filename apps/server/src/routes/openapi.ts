@@ -207,6 +207,13 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
         })
       },
       '/api/stundenmerkmale': { get: kurz('Merkmalsblatt für Sprachmodelle: neun Merkmale der Ablaufwahl und didaktischer Ansatz mit allen Werten, Erklärungen und Leseregeln') },
+      '/api/elementmerkmale': { get: kurz('Merkmale der Elemente mit Fragen und Werten, dazu die Kennungen aller Elemente mit Angaben (von Sprachmodellen bestimmt, nur Anzeige)') },
+      '/api/elementmerkmale/{element}': {
+        get: kurz('Merkmale eines Elements: was zum Kern gehört, möglich ist oder eher nicht dazugehört (z. B. methode:abc-liste, ansatz:spielbasiert; Methoden auch ohne Vorsilbe)', {
+          parameters: [pfadParameter('element')],
+          responses: { ...ok('{element, hinweis, merkmale[{id, name, frage, gruppe, facette?, kern, moeglich, nicht}]}'), '404': { description: 'keine Angaben zu diesem Element', content: json(fehlerText) } }
+        })
+      },
       '/api/vocabularies': { get: kurz('Übersicht: Anfragefelder und Facetten mit Vokabular-ID und Anzahl der Werte') },
       '/api/vocabularies/{id}': {
         get: kurz('Werte eines Vokabulars mit Bezeichnung, Definition, altLabels und Verweisen (id: Anfragefeld, Facetten-ID oder Vokabular-ID)', {

@@ -282,6 +282,7 @@ Alle Endpunkte stehen ohne Versionsnummer unter `/api`; `GET /api/openapi` besch
 | Endpunkt | Zweck |
 |---|---|
 | `GET /api/stundenmerkmale` | Merkmalsblatt für Sprachmodelle: die neun Merkmale der Ablaufwahl und der didaktische Ansatz (`ansatzfamilie`) mit allen Werten, Erklärungen und Leseregeln |
+| `GET /api/elementmerkmale`, `GET /api/elementmerkmale/:element` | Merkmale der Methoden, Großmethoden, Ansätze, Abläufe, Hilfen und Teilgruppen (Kern, möglich, eher nicht), von Sprachmodellen bestimmt, nur Anzeige |
 | `GET /api/vocabularies` | Übersicht: Anfragefelder und Facetten mit Vokabular-ID und Anzahl der Werte |
 | `GET /api/vocabularies/:id` | Werte eines Vokabulars (`id`: Anfragefeld, Facetten-ID oder Vokabular-ID) mit Bezeichnung, Definition, `altLabels`, Verweisen; `suche`, `seite`, `proSeite` |
 | `POST /api/terms` | Begriffe → Codes der Anfragefelder (`{ begriffe: ["Sekundarstufe I", { begriff, feld }] }`) |

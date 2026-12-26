@@ -11,6 +11,8 @@ export { STUNDENMERKMALE, ZUSATZMERKMALE, STUNDENMERKMALE_MIN, stundenmerkmaleGe
 export type { Kettenwerte, WerteGrund, WerteWahl } from './kettenwerte.js';
 export { ansatzVorschlaege } from './ansatzwerte.js';
 export type { Ansatzfamilie, Ansatzwerte, AnsatzWahl } from './ansatzwerte.js';
+export { ansatzElement, elementAngaben, elementKennung } from './elementmerkmale.js';
+export type { ElementAngabe, Elementmerkmal, Elementmerkmale, ElementWert } from './elementmerkmale.js';
 export { methodenMerkmale, methodenScore, modellUmordnen } from './methodenmodell.js';
 export type { Methodenmodell } from './methodenmodell.js';
 export { METHODENWERTE_FELDER, methodenmerkmaleFuerWerte, methodenwert, methodenwertGruende, mittlereBeitraege, nachMethodenwert, phasenwert, stundeFuerWerte } from './methodenwerte.js';

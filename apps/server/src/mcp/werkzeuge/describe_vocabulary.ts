@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { DIFF_MATRIX_PERSONAS, getDifferentiationMetaSummary } from '@fmt/core';
 import { differenzierungsMerkmale } from '../../catalog-store.js';
 import { vokabularUebersicht } from '../../antworten.js';
+import { merkmalsliste } from '../../elementmerkmale.js';
 import { merkmalsblatt } from '../../merkmalsblatt.js';
 import { suchkernVertrag, suchkernVokabular } from '../../suchkern-antworten.js';
 import { MAX_TEXT_CHARS } from '../../routes/validation.js';
@@ -15,6 +16,7 @@ const WEITERE: Record<string, string> = {
   differenzierung: 'Lernvoraussetzungen, Schnellprofile, Personas und Handlungsebenen der Differenzierung (suche = Oberkategorie)',
   katalog: 'Ketten mit Schritten, Passungsregeln, Planungsprofile, W-Felder, Teilgruppen-Tabelle, Zahl der Methoden',
   stundenmerkmale: 'Merkmalsblatt: neun Merkmale der Ablaufwahl und didaktischer Ansatz mit allen Werten, Erklärungen und Leseregeln',
+  elementmerkmale: 'Merkmale der Methoden, Ansätze, Abläufe, Hilfen und Teilgruppen mit ihren Fragen (suche = Merkmal, dann mit Werten)',
   suchvertrag: 'Angaben der Suche nach Lernhandlung (search_methods modus lernhandlung) mit Werten und Beispiel'
 };
 
@@ -47,7 +49,7 @@ export function registriere(ctx: WerkzeugKontext) {
     {
       description:
         'Vokabular der Anfragen: ohne feld die Übersicht der Anfragefelder und Facetten; mit feld (Anfragefeld, Facetten-ID, Vokabular-ID) die Werte mit Bezeichnung, Definition, altLabels und Verweisen, seitenweise. ' +
-        'Dazu feld "stundenmerkmale" (was du aus dem Text lesen sollst), "differenzierung", "katalog", "suchvertrag" oder ein Werkzeugname (weitere Argumente).',
+        'Dazu feld "stundenmerkmale" (was du aus dem Text lesen sollst), "elementmerkmale", "differenzierung", "katalog", "suchvertrag" oder ein Werkzeugname (weitere Argumente).',
       inputSchema: {
         feld: z.string().max(120).optional().describe('Anfragefeld, Facetten-ID, Vokabular-ID oder Name aus der Übersicht'),
         suche: z.string().max(200).optional().describe('Nur Werte, deren Code, Bezeichnung, altLabel oder Definition dies enthält'),
@@ -68,6 +70,7 @@ export function registriere(ctx: WerkzeugKontext) {
       }
       if (feld === 'katalog') return textResult({ schemes: store.bundle.schemes.map((s) => ({ id: s.id, titel: s.titel })), ...vokabularUebersicht(store) });
       if (feld === 'stundenmerkmale') return textResult(merkmalsblatt(store));
+      if (feld === 'elementmerkmale') return textResult(merkmalsliste(store, suche));
       if (feld === 'suchvertrag') {
         const { version: _v, ergaenzung_3_2: ergaenzung, ...vertrag } = suchkernVertrag(store.suchkern);
         return textResult({ ...vertrag, ergaenzung });
