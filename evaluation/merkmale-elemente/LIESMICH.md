@@ -14,6 +14,7 @@ Unterrichtsabläufe und Trainingstexte folgen erst in kleinen Tests und vollstä
 | `zweit-E.jsonl`, `zweit-H.jsonl` | 100 und 40 Elemente für die zweite Lesung im vollen Lauf (Probe und Zufall, Seed 44) |
 | `lesungen/` | Antworten des Sprachmodells mit Protokoll und Auswertung |
 | `abgleich.py` | vergleicht die Lesungen der Methoden mit den Angaben im Katalog |
+| `ERGEBNIS.md`, `AUSWAHL.md` | Helfen die Merkmale, und welches gehört wohin (`nutzen.py`, `auswahl.py`) |
 | `messwerte.json` | bisher gemessene Zahlen je Merkmal, soweit vorhanden |
 | `auswerten.py` | prüft Lesungen, zählt Festlegung, Trennschärfe und Übereinstimmung |
 

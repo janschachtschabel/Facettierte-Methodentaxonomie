@@ -40,7 +40,8 @@ Zusammen 70 Aufrufe, 867857 Tokens (davon Ausgabe 251171), 2026-12-26 20:12:38 b
 Quelle wie oben, Stand 739ccaef (geschärfte Aufträge, Werte und `auswerten.py`). claude-sonnet-5-6, Aufwand low, 8 Elemente je Aufruf,
 ohne Werkzeuge. Durchgang 2 (`voll-*-2`): zweit-E.jsonl (100) und zweit-H.jsonl (40), Seed 762. Durchgang 1 (`voll-*-1`): aus
 elemente.jsonl 545 Methoden, Ketten und Ansätze (E1 bis E4) und 239 Hilfen und Teilgruppen (H), Seed 761. Eine ungültige Antwort wurde
-einmal wiederholt und danach so übernommen; fehlte dann noch eine Antwort ganz, folgte ein weiterer Versuch.
+einmal wiederholt und danach so übernommen; fehlte dann noch eine Antwort ganz, folgte ein weiterer Versuch. VH (`haiku-*`): die 140
+Elemente von Durchgang 2 mit claude-haiku-5-5, sonst gleich, Seed 763.
 
 | Datei | Zeilen | fehlen | erste Antwort ungültig | Zeilen mit Verstößen | Aufrufe | Tokens (davon Ausgabe) | Wochenkontingent danach | SHA-256 |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -49,9 +50,21 @@ einmal wiederholt und danach so übernommen; fehlte dann noch eine Antwort ganz,
 | voll-E3-2.jsonl | 100 | 0 | 0 | 0 | 13 | 181379 (66255) | 63 % | `1b4004d0814c7485be14c7cb19c78d5f974dfa9c2793bf4f9eabc2d94fb9d00e` |
 | voll-E4-2.jsonl | 100 | 0 | 0 | 0 | 13 | 161646 (54421) | 63 % | `35fa5f0159c4ebe506110c1f389268f1b45bad34635a0577aa59e8b566c8d584` |
 | voll-H-2.jsonl | 40 | 0 | 0 | 0 | 5 | 72721 (28286) | 63 % | `3ff1c4ef48f0807a36e03c7b36c95bbc3ebd6ed5ac9628d671736c419795bbcd` |
+| voll-E1-1.jsonl | 545 | 0 | 0 | 0 | 69 | 1160089 (405950) | 63 % | `2f834b559799c22616fa74469b85fbe826b15a846697e6910a5fc2b20c443dee` |
+| voll-E2-1.jsonl | 545 | 0 | 52 | 1 | 78 | 1179388 (324155) | 63 % | `1d7949a93d235b0c0b0ec5e2a531418c4d930de1a8d43573d7b82cf624bbcb37` |
+| voll-E3-1.jsonl | 545 | 0 | 2 | 0 | 70 | 991346 (357950) | 63 % | `54df058552e9a92501cc06350c64320e5a4a52bce02b54628777d2aad9ce4641` |
+| voll-E4-1.jsonl | 545 | 0 | 8 | 0 | 70 | 893413 (300384) | 64 % | `12a50e47d59ab49b44c9ab0d92463497d4eaf1e16d7c10962aeebd8aaeecacf0` |
+| voll-H-1.jsonl | 239 | 0 | 3 | 0 | 31 | 445261 (167973) | 64 % | `494a7370d2cb50766e7901eb095b171e5700aecaec8e5552675ea485ccbb7602` |
+| haiku-E1.jsonl | 100 | 0 | 6 | 0 | 14 | 350769 (201641) | 64 % | `d9417f29051440946b91e499c7e9f956a495be4ab95050a1711c1a33cabde723` |
+| haiku-E2.jsonl | 100 | 0 | 4 | 0 | 14 | 301844 (152931) | 64 % | `c1ccf96f1d6a6573b93955f9f5d0e6be4210c1d3141c79b02078f9b6f226e418` |
+| haiku-E3.jsonl | 100 | 0 | 4 | 0 | 14 | 295347 (172533) | 64 % | `1fe962fafd2ff78e9481289aaeb46ac1f9d247021cdb523e34eeeea541acc67f` |
+| haiku-E4.jsonl | 100 | 0 | 6 | 2 | 14 | 238455 (123695) | 64 % | `3d2292df90f344667c542d5a86d2e0793bb43b4bfbd245c74a98cf31d0e10810` |
+| haiku-H.jsonl | 40 | 0 | 0 | 0 | 5 | 91470 (47022) | 64 % | `1630543abb7cb2175db50745a4ae83ee8da4e46ee419d94796692a4354f8359c` |
 
-Zusammen 59 Aufrufe, 845921 Tokens (davon Ausgabe 283051).
+Zusammen 438 Aufrufe, 6793303 Tokens (davon Ausgabe 2537285).
 
 ### Übernommene Verstöße
 
-keine
+- voll-E2-1 methode:kollegiale-fallberatung: lernwegorganisation: unbekannter Wert runds
+- haiku-E4 ansatz:mehrsprachig: unterschied: unbekannter Wert sprache
+- haiku-E4 methode:ki-textfeedback: hilfefunktion: unbekannter Wert rueckmeldung
