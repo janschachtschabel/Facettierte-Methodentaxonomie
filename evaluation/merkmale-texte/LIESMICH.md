@@ -10,8 +10,10 @@ feststeht, welche Merkmale bleiben (Auswahl: `evaluation/merkmale-elemente`).
 | `T1` bis `T5`, `-kurz-AUFTRAG.md` | dieselben Fragen, Antwort in Kurzform (Nummer, Buchstabe, Grundlage) |
 | `T1` bis `T5`, `-erlaubt.json` | Merkmale und Werte in der Reihenfolge der Nummern |
 | `G1` bis `G3` | endgültige Aufträge für die große Annotation: 59 Merkmale aus `merkmale-elemente/auswahl.json` („text“ ohne die 16, deren Etiketten es schon gibt) |
+| `portionen.py` | Reihenfolge der Abläufe: gleich viele je Bildungsstufe, seltene Ketten zuerst |
 | `lesetest.json` | Zahlen des kleinen Tests je Merkmal |
 | `N1` | Nachtest: Merkmale mit mehreren Werten und zwei schärfere Abgrenzungen |
+| `faelle-wlo-weitere.txt` | 515 weitere WLO-Einträge für die neuen Merkmale |
 | `faelle-probe.txt` | 200 Fälle: 100 Kurzanfragen aus Abläufen (alle sieben Bildungsbereiche, ohne die Prüffälle des Nachbildungstests), 100 WLO-Stunden |
 | `lesungen/` | Antworten ohne Texte |
 
@@ -44,11 +46,28 @@ Freigegeben von Jan am 26.12.2026 um 21:53 („setze es wie vorgeschlagen um“)
 1. **Echte Stunden und geschriebene Anfragen:** alle 2.712 Trainingsfälle, G1 bis G3 mit Sonnet 5.6, 15 Texte je Aufruf. Die 710 Testfälle bleiben draußen.
 2. **Haiku** liest 1.400 dieser Fälle mit denselben Aufträgen (die 400 Entwicklungsfälle und die 1.000 aus Teil B der Parameterlisten). Das zeigt die Verlässlichkeit
    seltener Merkmale und erlaubt, Gewichte an zwei Lesern zu lernen. Es ersetzt die noch offenen Lesungen mit den alten Fragen.
-3. **Abläufe:** 14.000 der 27.826 Kurzanfragen außerhalb der Prüffälle, zufällig gezogen, in Portionen zu 2.000, je Portion alle drei Blöcke. Jeder Halt lässt so eine
-   Zufallsauswahl zurück. Die Lernkurve zeigt, dass GeistBERT mit 14.000 und auch mit 7.000 Abläufen nicht schlechter liest als mit allen
-   (`evaluation/kettenfix/setfit/AUFTRAG-GPU-LERNKURVE.md`). Danach wird gezählt, welche Werte selten bleiben, und dafür gezielt nachgelesen.
+3. **Weitere echte Texte:** 515 brauchbare WLO-Einträge zu einzelnen Stunden, die nicht im Training sind (228, weil zwei Lesungen bei der Kette oder zentralen Merkmalen abwichen, 287 ohne
+   passende Kette). Sie lernen nur die neuen Merkmale, Kette und alte Merkmale bleiben leer. Nicht dabei: 1.228 Unterrichtsreihen und 82 Methodenbeschreibungen (die Merkmale
+   beschreiben eine Stunde), 32 mit unpassendem Text, 125 mit Bezug zum Testsatz und 18 mit KI-Vorbehalt.
+4. **Abläufe, Trainingsteil:** alle 27.826, soweit das Kontingent reicht (Jan, 26.12., 22:19). Der erste Plan waren 14.000 zufällige. Reihenfolge aus `portionen.py`.
+5. **Abläufe, Auswahl- und Testteil:** alle 6.863 mit denselben Aufträgen, getrennt abgelegt, nie im Training.
 
-Erwarteter Verbrauch: rund 2.100 Tokens je Fall, also 6 Mio. für die echten Stunden und 29 Mio. für 14.000 Abläufe. Am 26.12. ließen sich mindestens 3,5 Mio. Sonnet-Tokens je
-Prozentpunkt des Wochenkontingents messen, das sind zusammen höchstens etwa 10 Punkte.
+**Warum nicht zufällig?** Der Bestand hat 206 Verbindungen aus Bildungsstufe und Kette. Bei 14.000 zufällig gezogenen Abläufen fehlten im Mittel 14 davon ganz, und nur 114 hätten
+20 oder alle ihre Fälle. In der neuen Reihenfolge enthält schon die erste Portion jede Verbindung, und ab der vierten haben alle 206 wenigstens 20 oder alle ihre Fälle. Jede Portion hat gleich
+viele Fälle je Bildungsstufe. Seltene Verbindungen sind dadurch vorn zu häufig. Wird vor dem Ende ausgewertet, stellt `gewichte()` die wahren Anteile wieder her.
+
+**Aufteilung der Abläufe.** Sie ist nach Bildungsstufen schon fast gleichmäßig und bleibt, damit Vergleiche mit dem veröffentlichten Modell gültig sind. Gezählt mit den Daten der
+Einflussanalyse; 46 Testfälle sind dort nicht gekennzeichnet und stehen in dieser Tabelle noch beim Training.
+
+| Teil | B1 | B2 | B3 | B4 | B5 | B6 | B7 | zusammen |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Training | 4.021 | 3.942 | 3.981 | 3.961 | 3.976 | 3.988 | 4.003 | 27.872 |
+| Auswahl | 472 | 515 | 490 | 488 | 488 | 502 | 467 | 3.422 |
+| Test | 484 | 500 | 488 | 502 | 482 | 470 | 469 | 3.395 |
+
+Der Anteil jeder Kette weicht in keinem Teil um mehr als 0,7 Punkte vom Gesamtbestand ab. Im Auswahlteil fehlt die Kette Prüfungsvorbereitung (30 Abläufe im ganzen Bestand).
+
+Erwarteter Verbrauch: rund 2.100 Tokens je Fall. Am 26.12. ließen sich mindestens 3,5 Mio. Sonnet-Tokens je Prozentpunkt des Wochenkontingents messen. Höchstens nötig sind also etwa
+2 Punkte für die echten Stunden samt der 515 weiteren, 17 für den Trainingsteil und 4 für Auswahl und Test, zusammen 23.
 
 Alle Lesungen sind Urteile eines Sprachmodells, nicht von Menschen geprüft.
