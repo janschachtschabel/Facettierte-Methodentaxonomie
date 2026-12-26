@@ -24,6 +24,7 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | SK.jsonl | 200 / 200 | claude-opus-5-6 | low | 20 | 401 | 2026-12-26 17:01:48 | 2026-12-26 17:02:49 | 93756 (8259) | 0 | 0 | 59,0 % | `f4e0b07e30c880d68710000bd45badb6e3ad2c781c6c8af2e0af3f2e583ad7a8` |
 | SP1.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 411 | 2026-12-26 17:02:55 | 2026-12-26 17:07:05 | 129784 (45762) | 0 | 0 | 59,0 % | `5d86450c64c8f8747f76f27bf1eace5f87e779b83b3206ef98e412b230950dc8` |
 | SP2.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 412 | 2026-12-26 17:07:48 | 2026-12-26 17:10:05 | 90592 (23118) | 0 | 0 | 59,0 % | `d930e7724c3a6549e07daff98e1130b31da318191c2a31a9e204b7a0e08056eb` |
+| SP3.jsonl | 200 / 200 | claude-sonnet-5-6 | low | 15 | 413 | 2026-12-26 17:10:09 | 2026-12-26 17:11:32 | 90675 (21278) | 0 | 0 | 59,0 % | `dcf1d0e442b1b5f80a8051b05b1db26bb9b910fff2b760f9874eb1d9b1332a0f` |
 
 ## Anweisungen
 
@@ -89,6 +90,27 @@ Testfalls. Aufrufe über `claude -p` ohne Werkzeuge. Zeiten in MEZ. Keine Deutun
 | sprachanforderung | 78,5 % | 0,70 |
 | konzentration | 92,5 % | 0,45 |
 | motivation | 99,5 % | 0,66 |
+
+### P3 gegen SP3 (200 Fälle)
+
+| Merkmal | gleich | Kappa |
+|---|---:|---:|
+| verfahren | 89,5 % | 0,84 |
+| phasenfolge | 88,0 % | 0,75 |
+| arbeitsteilung | 82,0 % | 0,70 |
+| zerlegbarkeit | 77,5 % | 0,64 |
+| lernort | 72,0 % | 0,58 |
+| material | 92,0 % | 0,90 |
+| gruppengroesse | 72,5 % | 0,46 |
+| gruppensituation | 96,5 % | 0,35 |
+| nachbereitung | 97,0 % | 0,71 |
+| oeffentlichkeit | 88,5 % | 0,77 |
+| vorgaben | 100,0 % | 1,00 |
+| foerderbedarf | 100,0 % | 1,00 |
+| sicherheit | 98,0 % | 0,70 |
+| aufwand | 99,5 % | 0,66 |
+| personal | 100,0 % | 1,00 |
+| vorliebe | 96,0 % | 0,80 |
 
 ### KP1 gegen KP2
 
@@ -466,3 +488,24 @@ Ohne zweite Wahl: 2,0 %
 | sprachanforderung | 43,0 % | argumentation 50 (25,0 %), fachsprache 38 (19,0 %), gering 14 (7,0 %), viel-text 12 (6,0 %) |
 | konzentration | 91,5 % | kurz 14 (7,0 %), lang 3 (1,5 %) |
 | motivation | 99,5 % | gering 1 (0,5 %) |
+
+### SP3 (200 Zeilen)
+
+| Merkmal | ohne Angabe (weggelassen) | Werte |
+|---|---:|---|
+| verfahren | 0,5 % | keines 113 (56,5 %), experiment 24 (12,0 %), spiel 18 (9,0 %), anderes 11 (5,5 %), projekt 8 (4,0 %), rollenspiel 6 (3,0 %), kooperativ 6 (3,0 %), stationen 4 (2,0 %), vortrag 4 (2,0 %), erkundung 2 (1,0 %), debatte 1 (0,5 %), flipped 1 (0,5 %), schreibwerkstatt 1 (0,5 %) |
+| phasenfolge | 2,0 % | teilweise 135 (67,5 %), keine 47 (23,5 %), vollstaendig 14 (7,0 %) |
+| arbeitsteilung | 46,0 % | gleich 84 (42,0 %), geteilt 24 (12,0 %) |
+| zerlegbarkeit | 47,0 % | ganz 62 (31,0 %), teilbar 44 (22,0 %) |
+| lernort | 48,0 % | klassenraum 50 (25,0 %), fachraum 42 (21,0 %), bewegungsraum 6 (3,0 %), aussen 3 (1,5 %), online 3 (1,5 %) |
+| material | 18,5 % | gegenstaende 51 (25,5 %), text 38 (19,0 %), digital 35 (17,5 %), bild-film 24 (12,0 %), karten-spiel 9 (4,5 %), aufgaben 4 (2,0 %), ohne 2 (1,0 %) |
+| gruppengroesse | 35,0 % | klasse 124 (62,0 %), gross 4 (2,0 %), klein 2 (1,0 %) |
+| gruppensituation | 97,0 % | vertraut 5 (2,5 %), neu 1 (0,5 %) |
+| nachbereitung | 96,0 % | ja 8 (4,0 %) |
+| oeffentlichkeit | 64,5 % | klasse 53 (26,5 %), niemand 11 (5,5 %), oeffentlich 7 (3,5 %) |
+| vorgaben | 98,0 % | pruefung 3 (1,5 %), lehrplan 1 (0,5 %) |
+| foerderbedarf | 96,5 % | ja 7 (3,5 %) |
+| sicherheit | 97,0 % | ja 6 (3,0 %) |
+| aufwand | 99,5 % | gering 1 (0,5 %) |
+| personal | 99,5 % | team 1 (0,5 %) |
+| vorliebe | 88,5 % | spielerisch 14 (7,0 %), bewegt 4 (2,0 %), ruhig 2 (1,0 %), offen 2 (1,0 %), strukturiert 1 (0,5 %) |
